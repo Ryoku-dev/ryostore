@@ -165,13 +165,26 @@ Item {
 
     // Environment
     Rectangle { anchors.fill: parent; color: "#000000"; z: -2000 }
+    // The greeter socket-activates PipeWire for the sddm user, so when the theme
+    // loads only PipeWire's dummy sink exists and Qt reports "No audio device
+    // detected". Follow the default output so the soundtrack starts once
+    // WirePlumber publishes the real sinks a moment later.
+    QM.MediaDevices { id: mediaDevices }
     MediaPlayer {
         id: player
         source: "bg.mp4"
         videoOutput: bgVideo
-        audioOutput: QM.AudioOutput { volume: 0.6 }
+        audioOutput: QM.AudioOutput {
+            id: bgAudio
+            volume: 0.6
+            device: mediaDevices.defaultAudioOutput
+        }
         loops: MediaPlayer.Infinite
         Component.onCompleted: player.play()
+    }
+    Connections {
+        target: mediaDevices
+        function onAudioOutputsChanged() { bgAudio.device = mediaDevices.defaultAudioOutput }
     }
     VideoOutput { id: bgVideo; anchors.fill: parent; fillMode: VideoOutput.PreserveAspectCrop; z: -1000 }
 

@@ -918,7 +918,7 @@
     {
       "id": "world-machine",
       "name": "World Machine",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "path": "lockscreens/world-machine",
       "author": "CratusGod",
       "upstream": "https://github.com/CratusGod/Oneshot-themed-Ryoku",
@@ -937,9 +937,9 @@
         "assets/preview.gif"
       ],
       "manifest": "manifest.json",
-      "manifestSha256": "9b8f74183de4546b61c8b3dcf0726757494ba39bc00bb42b49a197cbfc0f7fb9",
+      "manifestSha256": "4dd637ea29c1525ec5fbef3160049534c7234f1375a55af281e690d2e24152bf",
       "official": false,
-      "lastUpdated": "2026-10-21"
+      "lastUpdated": "2026-11-30"
     },
     {
       "id": "wuwa",
