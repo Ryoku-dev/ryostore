@@ -32,9 +32,9 @@
     {
       "source": "bin/leetcode_pulse.py",
       "destination": "bin/leetcode_pulse.py",
-      "sha256": "f0219b88d7dba36b4d3c9528d00fa6206cb33a1e21cd670d3d857ef6eefce4c3",
+      "sha256": "9536a3cf962292e5b4351a445e74d375208cbc9de31b8e67569656e1f81b7a13",
       "mode": "0755",
-      "size": 4542,
+      "size": 4965,
       "install": true
     },
     {
@@ -56,9 +56,9 @@
     {
       "source": "service/Main.qml",
       "destination": "service/Main.qml",
-      "sha256": "a90f48e8bb5fc3ef95e124ce8403839a414b583ae27f15e4827d74db3f3f59b6",
+      "sha256": "52cb429114f48fa815072681c9b4e9898071c71a63ccfda92c7127233ab0604a",
       "mode": "0644",
-      "size": 3209,
+      "size": 3253,
       "install": true
     }
   ],

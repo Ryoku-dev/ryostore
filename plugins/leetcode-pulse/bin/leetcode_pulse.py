@@ -40,7 +40,7 @@ def build_dots(raw_calendar):
     counts = {}
     for key, value in (parsed or {}).items():
         try:
-            day = dt.datetime.fromtimestamp(int(key) / 86400, dt.timezone.utc).date()
+            day = dt.datetime.fromtimestamp(int(key), dt.timezone.utc).date()
             counts[day.isoformat()] = min(int(value), 5)
         except (TypeError, ValueError, OSError, OverflowError):
             continue
@@ -62,17 +62,28 @@ def main():
             except Exception:
                 results[path] = None
 
-    live = any(value is not None for value in results.values())
-    if not live and cache_path:
+    def load_cached():
+        if not cache_path:
+            return None
         try:
             with open(cache_path, "r", encoding="utf-8") as handle:
                 cached = json.load(handle)
-            cached["live"] = False
-            cached["error"] = "offline - showing saved stats"
-            print(json.dumps(cached, separators=(",", ":")))
-            return
+            if isinstance(cached, dict) and cached.get("username") == username:
+                return cached
         except (OSError, ValueError):
             pass
+        return None
+
+    # Every endpoint must answer before a snapshot is called live: a partial
+    # outage must never overwrite a good cache with zeros.
+    live = all(value is not None for value in results.values())
+    cached = load_cached()
+    if not live and cached is not None:
+        snapshot = dict(cached)
+        snapshot["live"] = False
+        snapshot["error"] = "partial or offline API response - showing saved stats"
+        print(json.dumps(snapshot, separators=(",", ":")))
+        return
 
     profile = results.get("/profile") or {}
     solved = results.get("/solved") or {}
@@ -109,7 +120,7 @@ def main():
         "error": "" if live else "some endpoints were unavailable",
     }
 
-    if cache_path:
+    if live and cache_path:
         try:
             os.makedirs(state_dir, exist_ok=True)
             with open(cache_path, "w", encoding="utf-8") as handle:
