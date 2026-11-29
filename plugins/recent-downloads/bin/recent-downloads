@@ -9,6 +9,7 @@ import os
 import subprocess
 
 MAX_SCAN = 4000
+SCAN_CAP = MAX_SCAN  # reported to the UI so a capped scan is never shown as complete
 MAX_FILES = 60
 PARTIAL_SUFFIXES = (".part", ".crdownload", ".download", ".partial", ".tmp", ".!ut")
 
@@ -63,7 +64,12 @@ def main():
                 )
         total = len(items)
         items.sort(key=lambda item: (-item["modified"], item["name"].casefold()))
-        payload = {"dir": folder, "items": items[:MAX_FILES], "total": total}
+        payload = {
+            "dir": folder,
+            "items": items[:MAX_FILES],
+            "total": total,
+            "scanCap": SCAN_CAP,
+        }
         if scanned >= MAX_SCAN:
             payload["truncated"] = True
     except OSError:
@@ -71,6 +77,7 @@ def main():
             "dir": folder,
             "items": [],
             "total": 0,
+            "scanCap": SCAN_CAP,
             "error": "Downloads folder is unavailable or unreadable.",
         }
     print(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))

@@ -14,6 +14,7 @@ Item {
     property bool refreshing: false
     property bool truncated: false
     property int total: 0
+    property int scanCap: 4000
 
     // Settings are untrusted data: keep them to a known allowlist and range.
     readonly property string sortBy: {
@@ -44,6 +45,8 @@ Item {
             const total = Number(data.total);
             svc.total = Number.isFinite(total) && total >= 0
                 ? Math.trunc(total) : svc.items.length;
+            const cap = Number(data.scanCap);
+            svc.scanCap = Number.isFinite(cap) && cap > 0 ? Math.trunc(cap) : 4000;
             svc.truncated = data.truncated === true;
             svc.error = data.error ? String(data.error) : "";
         } catch (e) {
