@@ -48,9 +48,9 @@
     {
       "source": "assets/preview-widget.png",
       "destination": "assets/preview-widget.png",
-      "sha256": "935738ed954f6a3d85334468c2849b4da9953544e10f11ac8661b64c66726331",
+      "sha256": "8c5733c1adc500b85679fc7172657d53dc8bef7f37a1b6befbc47c440f053e92",
       "mode": "0644",
-      "size": 340,
+      "size": 12108,
       "install": false
     },
     {
@@ -64,9 +64,9 @@
     {
       "source": "content/Widget.qml",
       "destination": "content/Widget.qml",
-      "sha256": "76a9f52222bb16dd456a420766c449a630fe7e8a7eec046292a9ac1f59189ba2",
+      "sha256": "7da6f2009b0601fdec3b845202585451fb252914f2c67fba656762d5f3aa4873",
       "mode": "0644",
-      "size": 12937,
+      "size": 12941,
       "install": true
     },
     {

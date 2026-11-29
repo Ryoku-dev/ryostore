@@ -214,7 +214,7 @@ Item {
                     anchors.rightMargin: 10 * root.s
                     verticalAlignment: TextInput.AlignVCenter
                     color: Theme.cream
-                    selectedTextColor: Theme.ink
+                    selectedTextColor: Theme.cardBot
                     selectionColor: Theme.accent
                     font.family: Theme.mono
                     font.pixelSize: 14 * root.s
