@@ -16,6 +16,9 @@ Item {
     property bool open: false
     property real reveal: 0
     property bool tabActive: false
+    readonly property var service: pluginApi ? pluginApi.mainInstance : null
+    readonly property int count: root.service ? root.service.count : 0
+    readonly property bool showCount: root.service ? root.service.showCount : false
     signal requestClose()
 
     implicitWidth: 24 * root.s
@@ -54,8 +57,28 @@ Item {
                 root.pluginApi.togglePanel();
         }
         ToolTip.visible: containsMouse
-        ToolTip.text: "Recent Downloads"
+        ToolTip.text: "Recent Downloads" + (root.showCount && root.count > 0
+            ? " · " + (root.count > 99 ? "99+" : root.count) + " files" : "")
         ToolTip.delay: 450
         ToolTip.timeout: 3000
+    }
+
+    Rectangle {
+        visible: root.showCount && root.count > 0
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        width: badgeLabel.text.length > 2 ? 16 * root.s : 12 * root.s
+        height: 12 * root.s
+        radius: 6 * root.s
+        color: Theme.accent
+        Text {
+            id: badgeLabel
+            anchors.centerIn: parent
+            text: root.count > 99 ? "99+" : String(root.count)
+            color: Theme.cardBot
+            font.family: "JetBrainsMono Nerd Font Mono"
+            font.pixelSize: 8 * root.s
+            textFormat: Text.PlainText
+        }
     }
 }

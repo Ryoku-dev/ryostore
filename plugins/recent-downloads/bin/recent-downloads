@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Print a compact JSON snapshot of recent files in the user's Downloads dir."""
+"""Print a bounded JSON snapshot of completed files in the XDG Downloads dir.
+
+Read-only: no writes, no network, no privilege, no subprocess input from data.
+"""
 
 import json
 import os
 import subprocess
+
+MAX_FILES = 60
+PARTIAL_SUFFIXES = (".part", ".crdownload", ".download", ".partial", ".tmp", ".!ut")
 
 
 def downloads_dir():
@@ -30,32 +36,36 @@ def main():
     folder = downloads_dir()
     items = []
     try:
+        # Directory order is arbitrary: breaking early could hide a newly
+        # downloaded file indefinitely. Scan every eligible entry, then cap
+        # only the returned list, after sorting by modification time.
         with os.scandir(folder) as entries:
             for entry in entries:
                 if entry.name.startswith(".") or entry.name.lower().endswith(
-                    (".part", ".crdownload", ".download", ".tmp")
+                    PARTIAL_SUFFIXES
                 ):
                     continue
                 try:
                     if not entry.is_file(follow_symlinks=False):
                         continue
                     stat = entry.stat(follow_symlinks=False)
-                    items.append(
-                        {
-                            "name": entry.name,
-                            "path": entry.path,
-                            "size": stat.st_size,
-                            "modified": int(stat.st_mtime),
-                        }
-                    )
                 except OSError:
                     continue
-        items.sort(key=lambda item: item["modified"], reverse=True)
-        payload = {"dir": folder, "items": items[:10]}
+                items.append(
+                    {
+                        "name": entry.name,
+                        "path": entry.path,
+                        "size": stat.st_size,
+                        "modified": int(stat.st_mtime),
+                    }
+                )
+        items.sort(key=lambda item: (-item["modified"], item["name"].casefold()))
+        payload = {"dir": folder, "items": items[:MAX_FILES], "total": len(items)}
     except OSError:
         payload = {
             "dir": folder,
             "items": [],
+            "total": 0,
             "error": "Downloads folder is unavailable or unreadable.",
         }
     print(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))

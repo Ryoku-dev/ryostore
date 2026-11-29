@@ -1412,12 +1412,12 @@
     {
       "id": "recent-downloads",
       "name": "Recent Downloads",
-      "version": "0.1.4",
+      "version": "0.2.0",
       "path": "plugins/recent-downloads",
       "author": "Manish <159711477+mannish01@users.noreply.github.com>",
       "upstream": "https://github.com/mannish01/Recent-Downloads",
-      "summary": "A minimal bar button with a quick list of recent files from Downloads.",
-      "description": "Browse recently downloaded files directly from the Ryoku QS Bar. Open files with their default applications or open the Downloads folder.",
+      "summary": "A minimal bar button with a searchable, sortable list of recent files from Downloads.",
+      "description": "Browse recently downloaded files directly from the Ryoku QS Bar. Filter by name or type, sort by date, name or size, open files with their default applications, and open the Downloads folder.",
       "license": "MIT",
       "tags": [
         "bar-widget",
@@ -1432,14 +1432,14 @@
         "assets/preview-panel.png"
       ],
       "manifest": "product-manifest.json",
-      "manifestSha256": "bad3770df0d352674fd8694a80f1668076b7d31d690c3325a33fbae6f46dda77",
+      "manifestSha256": "1ca1eff001f33eb992405f5f1cd3e51c3209b8ff5f5e71792c5776bc8f8f0722",
       "official": false,
-      "tagline": "Your latest downloads, one click away.",
+      "tagline": "Your latest downloads, sorted your way.",
       "icon": "",
       "hosts": [
         "topbarGlyph"
       ],
-      "lastUpdated": "2026-11-11"
+      "lastUpdated": "2026-11-29"
     },
     {
       "id": "happ-status",

@@ -11,15 +11,25 @@ Item {
     property real s: 1
     property real widthBudget: 340
     property bool active: false
+    property string searchText: ""
+    property string categoryFilter: "all"
     readonly property var service: pluginApi ? pluginApi.mainInstance : null
     readonly property string monoFont: "JetBrainsMono Nerd Font Mono"
+    readonly property var categories: [
+        { id: "all", label: "All", tip: "All file types" },
+        { id: "docs", label: "Docs", tip: "Documents and spreadsheets" },
+        { id: "images", label: "Imgs", tip: "Images" },
+        { id: "media", label: "Media", tip: "Audio and video" },
+        { id: "archives", label: "Arch", tip: "Archives and disk images" },
+        { id: "other", label: "Other", tip: "Everything else" }
+    ]
 
     function formatSize(bytes) {
         const n = Number(bytes || 0);
         if (n < 1024) return n + " B";
         if (n < 1024 * 1024) return (n / 1024).toFixed(0) + " KB";
-        if (n < 1024 * 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + " MB";
-        return (n / (1024 * 1024 * 1024)).toFixed(1) + " GB";
+        if (n < 1024 * 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + " MB";
+        return (n / 1024 / 1024 / 1024).toFixed(1) + " GB";
     }
 
     function timeAgo(epoch) {
@@ -30,6 +40,72 @@ Item {
         if (hours < 24) return hours + "h ago";
         const days = Math.floor(hours / 24);
         return days < 7 ? days + "d ago" : new Date(Number(epoch) * 1000).toLocaleDateString();
+    }
+
+    function categoryOf(name) {
+        const ext = String(name || "").split(".").pop().toLowerCase();
+        if (["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "avif", "heic", "ico"].includes(ext))
+            return "images";
+        if (["pdf", "txt", "md", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "csv", "odt", "ods", "odp", "rtf", "epub"].includes(ext))
+            return "docs";
+        if (["zip", "tar", "gz", "xz", "7z", "rar", "bz2", "tgz", "zst", "iso"].includes(ext))
+            return "archives";
+        if (["mp4", "mkv", "webm", "mov", "avi", "mp3", "wav", "flac", "ogg", "m4a", "opus"].includes(ext))
+            return "media";
+        return "other";
+    }
+
+    function glyphFor(category) {
+        switch (category) {
+        case "images": return "\u25a3";
+        case "docs": return "\u2630";
+        case "media": return "\u25b6";
+        case "archives": return "\u25a6";
+        default: return "\u2193";
+        }
+    }
+
+    function sortLabel() {
+        switch (root.service ? root.service.sortBy : "newest") {
+        case "oldest": return "Oldest first";
+        case "name": return "Name A–Z";
+        case "largest": return "Largest first";
+        case "smallest": return "Smallest first";
+        default: return "Newest first";
+        }
+    }
+
+    function compareItems(a, b) {
+        const left = a && typeof a === "object" ? a : {};
+        const right = b && typeof b === "object" ? b : {};
+        const byName = String(left.name || "").toLowerCase().localeCompare(
+            String(right.name || "").toLowerCase()
+        );
+        switch (root.service ? root.service.sortBy : "newest") {
+        case "oldest": return Number(left.modified || 0) - Number(right.modified || 0) || byName;
+        case "name": return byName;
+        case "largest": return Number(right.size || 0) - Number(left.size || 0) || byName;
+        case "smallest": return Number(left.size || 0) - Number(right.size || 0) || byName;
+        default: return Number(right.modified || 0) - Number(left.modified || 0) || byName;
+        }
+    }
+
+    // Filtering and sorting happen in the view on data the helper already
+    // bounded; no setting is ever interpolated into a command line.
+    readonly property var visibleItems: {
+        const source = root.service && Array.isArray(root.service.items) ? root.service.items : [];
+        const needle = root.searchText.trim().toLowerCase();
+        const filter = root.categoryFilter;
+        const matched = source.filter(item => {
+            if (!item || typeof item !== "object" || typeof item.name !== "string")
+                return false;
+            if (needle && item.name.toLowerCase().indexOf(needle) === -1)
+                return false;
+            return filter === "all" || root.categoryOf(item.name) === filter;
+        });
+        matched.sort((a, b) => root.compareItems(a, b));
+        const limit = root.service ? root.service.limit : 10;
+        return matched.slice(0, limit);
     }
 
     function refreshIfOpen() {
@@ -114,13 +190,65 @@ Item {
 
         Rectangle { width: parent.width; height: 1; color: Theme.hair }
 
+        TextField {
+            id: searchField
+            width: parent.width
+            height: 26 * root.s
+            placeholderText: "Filter by file name…"
+            placeholderTextColor: Theme.dim
+            color: Theme.bright
+            font.family: root.monoFont
+            font.pixelSize: 10 * root.s
+            leftPadding: 8 * root.s
+            rightPadding: 8 * root.s
+            selectByMouse: true
+            background: Rectangle {
+                color: Theme.cardTop
+                radius: Theme.radius
+            }
+            onTextChanged: root.searchText = text
+        }
+
+        Row {
+            id: chipRow
+            width: parent.width
+            spacing: 4 * root.s
+            Repeater {
+                model: root.categories
+                delegate: Rectangle {
+                    required property var modelData
+                    property bool selected: root.categoryFilter === modelData.id
+                    width: (chipRow.width - 5 * chipRow.spacing) / 6
+                    height: 22 * root.s
+                    radius: Theme.radius
+                    color: selected ? Theme.accent : Theme.cardTop
+                    Text {
+                        anchors.centerIn: parent
+                        text: modelData.label
+                        color: parent.selected ? Theme.cardBot : Theme.dim
+                        font.family: root.monoFont
+                        font.pixelSize: 9 * root.s
+                        textFormat: Text.PlainText
+                    }
+                    MouseArea {
+                        id: chipArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: root.categoryFilter = modelData.id
+                    }
+                    ToolTip.visible: chipArea.containsMouse
+                    ToolTip.text: modelData.tip
+                }
+            }
+        }
+
         ListView {
             id: downloads
             width: parent.width
             height: Math.min(contentHeight, 6 * 42 * root.s)
             clip: true
             spacing: 2 * root.s
-            model: root.service ? root.service.items : []
+            model: root.visibleItems
 
             delegate: Rectangle {
                 required property var modelData
@@ -136,10 +264,11 @@ Item {
                     spacing: 9 * root.s
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "\u2193"
+                        text: root.glyphFor(root.categoryOf(modelData.name))
                         color: Theme.accent
                         font.family: root.monoFont
-                        font.pixelSize: 15 * root.s
+                        font.pixelSize: 14 * root.s
+                        textFormat: Text.PlainText
                     }
                     Column {
                         anchors.verticalCenter: parent.verticalCenter
@@ -147,7 +276,7 @@ Item {
                         spacing: 2 * root.s
                         Text {
                             width: parent.width
-                            text: modelData.name || "Downloaded file"
+                            text: typeof modelData.name === "string" ? modelData.name : "Downloaded file"
                             color: Theme.bright
                             font.family: root.monoFont
                             font.pixelSize: 11 * root.s
@@ -169,7 +298,7 @@ Item {
                     hoverEnabled: true
                     onClicked: if (root.service) root.service.openFile(modelData.path)
                     ToolTip.visible: containsMouse
-                    ToolTip.text: modelData.path || ""
+                    ToolTip.text: typeof modelData.path === "string" ? modelData.path : ""
                     ToolTip.delay: 500
                 }
             }
@@ -179,13 +308,26 @@ Item {
                 width: parent.width - 16 * root.s
                 visible: downloads.count === 0
                 text: root.service && root.service.error ? root.service.error
-                    : (root.service && root.service.refreshing ? "Looking for recent files…" : "No recent downloads")
+                    : (root.service && root.service.refreshing ? "Looking for recent files…"
+                    : ((root.searchText.length > 0 || root.categoryFilter !== "all") ? "No matching downloads" : "No recent downloads"))
                 color: Theme.dim
                 font.family: root.monoFont
                 font.pixelSize: 11 * root.s
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
+                textFormat: Text.PlainText
             }
+        }
+
+        Text {
+            width: parent.width
+            text: root.visibleItems.length + " of " + (root.service ? root.service.count : 0)
+                + " files  ·  " + root.sortLabel()
+            color: Theme.dim
+            font.family: root.monoFont
+            font.pixelSize: 9 * root.s
+            elide: Text.ElideRight
+            textFormat: Text.PlainText
         }
 
         Rectangle {

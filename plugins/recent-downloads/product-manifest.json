@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "recent-downloads",
   "category": "plugins",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "destination": "ryoku/plugins/recent-downloads",
   "files": [
     {
@@ -16,9 +16,9 @@
     {
       "source": "README.md",
       "destination": "README.md",
-      "sha256": "a7ec5cb7f41099cf82f059feeb076795e0b345c206f234fdc06e7b0b7b7af5df",
+      "sha256": "e56d8454b4d4f9ec9851f8a046491ca5e8fd717087a53b958909483a4db514d9",
       "mode": "0644",
-      "size": 1591,
+      "size": 3369,
       "install": false
     },
     {
@@ -40,9 +40,9 @@
     {
       "source": "assets/preview-widget.png",
       "destination": "assets/preview-widget.png",
-      "sha256": "a7d43d2f03c7b4e345f57706b33966f549b5198cfcbe50732e7011b1f31f9131",
+      "sha256": "017f15ea9dd91801f5404f04a15bf55cf0e4bf571d893550e4defd96affd85e1",
       "mode": "0644",
-      "size": 137457,
+      "size": 92656,
       "install": false
     },
     {
@@ -56,41 +56,41 @@
     {
       "source": "bin/recent-downloads",
       "destination": "bin/recent-downloads",
-      "sha256": "869e1e3a493d4622fb4699d0162ce3cd1036b016111486a43b00c0a635c62444",
+      "sha256": "ab9b7a6db571b1c2764565024844d4ca83e0c6e6af9771324ec3040b2e87060f",
       "mode": "0755",
-      "size": 2069,
+      "size": 2476,
       "install": true
     },
     {
       "source": "content/Panel.qml",
       "destination": "content/Panel.qml",
-      "sha256": "06b5d4afd8831a3149be1c3332e82f8a60e5f4c4f4c3b0f82e9bc5d14b8b3fed",
+      "sha256": "8ff34cabde38766ac9d2d917e78d3d01ca6e37e74104b96c1c54a564d01a1fbf",
       "mode": "0644",
-      "size": 7685,
+      "size": 13804,
       "install": true
     },
     {
       "source": "content/Widget.qml",
       "destination": "content/Widget.qml",
-      "sha256": "e99b1e46984d71365e22e5fb4168fc0a09a8246318aea2658a42e44d164baa6b",
+      "sha256": "f20c14fa733256544ddda5325435096beb7fc1d3c77702dcf45e5b30db39f837",
       "mode": "0644",
-      "size": 1586,
+      "size": 2552,
       "install": true
     },
     {
       "source": "manifest.json",
       "destination": "manifest.json",
-      "sha256": "5118bdafcf5fd512f1d7ddae86c5428d8377fba6d45e3126901e2cb9c5bc8a38",
+      "sha256": "c781549caa616e887a2024acca02647626da79c5eadda9261c82fdf1f9481be6",
       "mode": "0644",
-      "size": 792,
+      "size": 1717,
       "install": true
     },
     {
       "source": "service/Main.qml",
       "destination": "service/Main.qml",
-      "sha256": "28dd1c8d45636aec4df6dc885e7842caa36f8d4a091a8c9de782d04d9da29d1a",
+      "sha256": "e53dc2bcdeb5c36fb6994c02de29b38c46bfd61e11330b44d18e11170e920aac",
       "mode": "0644",
-      "size": 1724,
+      "size": 3039,
       "install": true
     }
   ],
