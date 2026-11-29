@@ -7,8 +7,9 @@ Derived from the Ryoku store's "last-of-us" lockscreen.
   License: GNU General Public License version 3; see LICENSE
 Changes: new OneShot palette and art, bundled Terminus font with outlined bold
 text, right-aligned layout, lightbulb avatar, a Num Lock indicator read from the
-keyboard LED under /sys/class/leds, video audio played through AudioOutput, a
-per-second clock, and a working wrong-password shake.
+keyboard LED under /sys/class/leds, video audio played through AudioOutput
+(following the default output, so the soundtrack starts once PipeWire comes up
+at the login screen), a per-second clock, and a working wrong-password shake.
 
 Author of this theme: CratusGod
 Maintainer: CratusGod, https://github.com/CratusGod/Oneshot-themed-Ryoku
