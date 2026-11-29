@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print one bounded JSON line of completed files in the XDG Downloads dir.
+"""Print a bounded JSON snapshot of completed files in the XDG Downloads dir.
 
 Read-only: no writes, no network, no privilege, no subprocess input from data.
 """
@@ -8,8 +8,6 @@ import json
 import os
 import subprocess
 
-MAX_SCAN = 4000
-SCAN_CAP = MAX_SCAN  # reported to the UI so a capped scan is never shown as complete
 MAX_FILES = 60
 PARTIAL_SUFFIXES = (".part", ".crdownload", ".download", ".partial", ".tmp", ".!ut")
 
@@ -38,12 +36,11 @@ def main():
     folder = downloads_dir()
     items = []
     try:
-        scanned = 0
+        # Directory order is arbitrary: breaking early could hide a newly
+        # downloaded file indefinitely. Scan every eligible entry, then cap
+        # only the returned list, after sorting by modification time.
         with os.scandir(folder) as entries:
             for entry in entries:
-                if scanned >= MAX_SCAN:
-                    break
-                scanned += 1
                 if entry.name.startswith(".") or entry.name.lower().endswith(
                     PARTIAL_SUFFIXES
                 ):
@@ -62,22 +59,13 @@ def main():
                         "modified": int(stat.st_mtime),
                     }
                 )
-        total = len(items)
         items.sort(key=lambda item: (-item["modified"], item["name"].casefold()))
-        payload = {
-            "dir": folder,
-            "items": items[:MAX_FILES],
-            "total": total,
-            "scanCap": SCAN_CAP,
-        }
-        if scanned >= MAX_SCAN:
-            payload["truncated"] = True
+        payload = {"dir": folder, "items": items[:MAX_FILES], "total": len(items)}
     except OSError:
         payload = {
             "dir": folder,
             "items": [],
             "total": 0,
-            "scanCap": SCAN_CAP,
             "error": "Downloads folder is unavailable or unreadable.",
         }
     print(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))

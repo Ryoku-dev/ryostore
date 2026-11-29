@@ -16,9 +16,9 @@
     {
       "source": "README.md",
       "destination": "README.md",
-      "sha256": "aa64dc4ff3a5197576b3c94f190a468e77f9dcef9265fe9f8743e1bbd62ab4b1",
+      "sha256": "e56d8454b4d4f9ec9851f8a046491ca5e8fd717087a53b958909483a4db514d9",
       "mode": "0644",
-      "size": 3465,
+      "size": 3369,
       "install": false
     },
     {
@@ -56,17 +56,17 @@
     {
       "source": "bin/recent-downloads",
       "destination": "bin/recent-downloads",
-      "sha256": "affe33a37c71c70592143555b8d57cfdb5bb2c18afe4087339f808f41a3b25ea",
+      "sha256": "ab9b7a6db571b1c2764565024844d4ca83e0c6e6af9771324ec3040b2e87060f",
       "mode": "0755",
-      "size": 2678,
+      "size": 2476,
       "install": true
     },
     {
       "source": "content/Panel.qml",
       "destination": "content/Panel.qml",
-      "sha256": "173de8ffd70120c7d1e7c1f3f7a3375e6497d4e2336112e0adcc4361986f51ce",
+      "sha256": "8ff34cabde38766ac9d2d917e78d3d01ca6e37e74104b96c1c54a564d01a1fbf",
       "mode": "0644",
-      "size": 13958,
+      "size": 13804,
       "install": true
     },
     {
@@ -88,9 +88,9 @@
     {
       "source": "service/Main.qml",
       "destination": "service/Main.qml",
-      "sha256": "700636597347e746a636e85d227a05e0edfd2c2d1cb976f524f2cb540237deaf",
+      "sha256": "e53dc2bcdeb5c36fb6994c02de29b38c46bfd61e11330b44d18e11170e920aac",
       "mode": "0644",
-      "size": 3323,
+      "size": 3039,
       "install": true
     }
   ],
