@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "gokko",
   "category": "barstyles",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "destination": "ryoku/barstyles/gokko",
   "files": [
     {
@@ -25,8 +25,8 @@
       "source": "PROVENANCE.txt",
       "destination": "PROVENANCE.txt",
       "mode": "0644",
-      "size": 1288,
-      "sha256": "2211a2b3a8989c8f4defa34982317b8c1b49832a14ca801dee70a38b5fc8e840",
+      "size": 1597,
+      "sha256": "37cc728261e8e53a61f08134e8798d32e30081c575fa739cab5c615665d08248",
       "install": true
     },
     {
@@ -50,7 +50,7 @@
       "destination": "VERSION",
       "mode": "0644",
       "size": 6,
-      "sha256": "d5d1d767be9218f02ebda081a83a2b2fede85055e910e5a94a09329966486fcc",
+      "sha256": "6d7ff4be0be7debf12dc50067f10057f5d85815ef89e542bc291bc2c893cbbbb",
       "install": true
     },
     {
@@ -265,16 +265,16 @@
       "source": "upstream/MacBar.qml",
       "destination": "upstream/MacBar.qml",
       "mode": "0644",
-      "size": 588778,
-      "sha256": "4ed7527810a9d8abc260da47e0673cfb98cff01059a55abfd383dc86bb0338ac",
+      "size": 596791,
+      "sha256": "c6b2d10a223a48c3dea15d49cedc6fce78800913fdc08a9f082bf6ed506f302b",
       "install": true
     },
     {
       "source": "upstream/MacDock.qml",
       "destination": "upstream/MacDock.qml",
       "mode": "0644",
-      "size": 309068,
-      "sha256": "ecadd2bee706c40a3e14f522a00084d144172fc3836db59850cee025cad4053d",
+      "size": 316497,
+      "sha256": "e15d4ee14a34c47bbaf1700f98b7b0db71ef645428490a9ae844b184916fe78e",
       "install": true
     },
     {
