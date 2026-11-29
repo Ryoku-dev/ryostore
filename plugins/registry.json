@@ -1498,6 +1498,38 @@
         "topbarGlyph"
       ],
       "lastUpdated": "2026-11-09"
+    },
+    {
+      "id": "leetcode-pulse",
+      "name": "LeetCode Pulse",
+      "version": "0.1.0",
+      "path": "plugins/leetcode-pulse",
+      "author": "Manish <159711477+mannish01@users.noreply.github.com>",
+      "upstream": "https://github.com/mannish01/LeetCode-Pulse",
+      "summary": "A desktop tile with your LeetCode solved counts, rank, difficulty split, streak and 12-week activity map.",
+      "description": "A paper-and-ink Ryoku desktop tile backed by the public alfa-leetcode-api. Shows solved counts, global rank, easy/medium/hard split, current streak, acceptance rate, language mix and a 12-week activity grid. Configure any LeetCode username; stats are cached for offline fallback.",
+      "license": "MIT",
+      "tags": [
+        "desktop-widget",
+        "leetcode",
+        "statistics",
+        "developer"
+      ],
+      "accent": "#8f8378",
+      "surface": "#101010",
+      "preview": "assets/preview-widget.png",
+      "screenshots": [
+        "assets/preview-widget.png"
+      ],
+      "manifest": "product-manifest.json",
+      "manifestSha256": "92e100b413f23f84aa5533c38493b2f07445aa5e20476ce28633dd6ec060d1aa",
+      "official": false,
+      "tagline": "Your LeetCode pulse, right on the desktop.",
+      "icon": "",
+      "hosts": [
+        "desktopWidget"
+      ],
+      "lastUpdated": "2026-11-29"
     }
   ]
 }

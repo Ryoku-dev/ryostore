@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "leetcode-pulse",
+  "name": "LeetCode Pulse",
+  "description": "A paper-and-ink desktop tile with live LeetCode solved counts, difficulty split, streak, acceptance and a 12-week activity map, powered by alfa-leetcode-api.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "official": false,
+  "author": "Manish <159711477+mannish01@users.noreply.github.com>",
+  "hosts": [
+    "desktopWidget"
+  ],
+  "entryPoints": {
+    "main": "service/Main.qml",
+    "content": "content/Widget.qml"
+  },
+  "capabilities": {
+    "densities": [
+      "compact"
+    ],
+    "network": [
+      "alfa-leetcode-api.onrender.com",
+      "leetcode.com"
+    ]
+  },
+  "defaults": {
+    "host": "desktopWidget",
+    "label": "LeetCode Pulse",
+    "desktopWidget": {
+      "x": 1320,
+      "y": 130,
+      "scale": 1,
+      "locked": false
+    }
+  },
+  "dependencies": {
+    "commands": [
+      "python3"
+    ]
+  },
+  "files": [
+    "bin/leetcode_pulse.py",
+    "assets/preview-widget.png"
+  ],
+  "metadata": {
+    "settings": [
+      {
+        "key": "username",
+        "type": "text",
+        "label": "LeetCode username",
+        "group": "LeetCode Pulse",
+        "default": "MANISHX01",
+        "placeholder": "LeetCode username"
+      },
+      {
+        "key": "pollSeconds",
+        "type": "int",
+        "label": "Refresh interval (seconds)",
+        "group": "LeetCode Pulse",
+        "default": 600,
+        "min": 60,
+        "max": 3600
+      }
+    ]
+  }
+}

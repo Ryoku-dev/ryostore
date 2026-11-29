@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "leetcode-pulse",
+  "category": "plugins",
+  "version": "0.1.0",
+  "destination": "ryoku/plugins/leetcode-pulse",
+  "files": [
+    {
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "sha256": "cc6fbab09c64ad8762e668ae69c36d8ebee8735c20cbc37d136e20b18aa64269",
+      "mode": "0644",
+      "size": 1063,
+      "install": false
+    },
+    {
+      "source": "README.md",
+      "destination": "README.md",
+      "sha256": "aec57119f425438dec2cab8685b63ff78ed0cd39b60bdc8a59b51ea6f3e4993c",
+      "mode": "0644",
+      "size": 2886,
+      "install": false
+    },
+    {
+      "source": "assets/preview-widget.png",
+      "destination": "assets/preview-widget.png",
+      "sha256": "8ac97773ee60aba3b96f78bd6fa078a8ba406eefec90984c82a5c58ad745e2e5",
+      "mode": "0644",
+      "size": 45629,
+      "install": false
+    },
+    {
+      "source": "bin/leetcode_pulse.py",
+      "destination": "bin/leetcode_pulse.py",
+      "sha256": "f0219b88d7dba36b4d3c9528d00fa6206cb33a1e21cd670d3d857ef6eefce4c3",
+      "mode": "0755",
+      "size": 4542,
+      "install": true
+    },
+    {
+      "source": "content/Widget.qml",
+      "destination": "content/Widget.qml",
+      "sha256": "070c8137ace6e7178a6d75904ea47bbc883ca00aa651ef3319aeaaf54ffc79dc",
+      "mode": "0644",
+      "size": 8727,
+      "install": true
+    },
+    {
+      "source": "manifest.json",
+      "destination": "manifest.json",
+      "sha256": "96ee88579c7945a442e67100c87e8869fc6b10556e2e763d9181fc8bbd989aa6",
+      "mode": "0644",
+      "size": 1465,
+      "install": true
+    },
+    {
+      "source": "service/Main.qml",
+      "destination": "service/Main.qml",
+      "sha256": "a90f48e8bb5fc3ef95e124ce8403839a414b583ae27f15e4827d74db3f3f59b6",
+      "mode": "0644",
+      "size": 3209,
+      "install": true
+    }
+  ],
+  "license": "MIT"
+}
