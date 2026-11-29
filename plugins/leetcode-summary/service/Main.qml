@@ -33,6 +33,8 @@ Item {
     property var stats: ({})
     property bool loading: false
     property string errorText: ""
+    property bool pendingRefresh: false
+    property string pendingUsername: ""
 
     function commandPath() {
         return (pluginApi ? pluginApi.pluginDir : "") + "/bin/leetcode_summary.py";
@@ -44,6 +46,9 @@ Item {
         try {
             var parsed = JSON.parse(lines[lines.length - 1]);
             if (typeof parsed !== "object" || parsed === null) return false;
+            // A result for a username that was changed while this process ran
+            // is obsolete; consume it but never let it replace the new account.
+            if (parsed.username && parsed.username !== svc.username) return true;
             svc.stats = parsed;
             svc.errorText = parsed.live === false ? (parsed.error || "saved snapshot") : "";
             return true;
@@ -53,24 +58,39 @@ Item {
     }
 
     function refresh() {
-        if (!svc.ready || statusProc.running) return;
+        if (!svc.ready) return;
+        if (statusProc.running) {
+            svc.pendingRefresh = true;
+            return;
+        }
+        svc.pendingRefresh = false;
+        svc.pendingUsername = svc.username;
         svc.loading = true;
         statusProc.command = ["/usr/bin/python3", "-u", svc.commandPath(), svc.username, String(pluginApi.stateDir || "")];
         statusProc.running = true;
+    }
+
+    function finishRefresh() {
+        if (!svc.loading) return;
+        svc.loading = false;
+        if (svc.pendingRefresh) {
+            svc.pendingRefresh = false;
+            Qt.callLater(svc.refresh);
+        }
     }
 
     Process {
         id: statusProc
         stdout: StdioCollector {
             id: summaryOut
-            onStreamFinished: if (svc.applyOutput(text)) svc.loading = false
+            onStreamFinished: svc.applyOutput(text)
         }
         stderr: StdioCollector { id: summaryErr }
         onExited: {
-            svc.loading = false;
             if (String(summaryErr.text).trim().length > 0) console.warn("LEETCODE_SUMMARY_ERR", summaryErr.text);
             if (!svc.applyOutput(summaryOut.text))
                 svc.errorText = String(summaryErr.text).trim().slice(0, 80) || "stats unavailable";
+            svc.finishRefresh();
         }
     }
 
@@ -97,4 +117,11 @@ Item {
 
     Component.onCompleted: if (svc.ready) svc.refresh()
     onReadyChanged: if (svc.ready) svc.refresh()
+    onUsernameChanged: {
+        if (!svc.ready) return;
+        svc.stats = ({});
+        svc.errorText = "";
+        svc.pendingRefresh = true;
+        svc.refresh();
+    }
 }
