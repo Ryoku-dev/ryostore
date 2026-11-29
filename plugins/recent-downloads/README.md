@@ -35,7 +35,7 @@ Settings are declared in `manifest.json`, read from `pluginApi.pluginSettings` b
 
 ## Security and privacy
 
-`bin/recent-downloads` reads names, paths, sizes and modification times in the XDG Downloads directory. It skips hidden files, symlinks, directories and common partial-download suffixes, scans at most 4,000 entries per run and returns at most 60 files. It writes nothing, contacts no network host, and requests no privilege. `xdg-open` receives a single, separate path argument, and the service only passes paths inside the resolved Downloads directory (`allowedPath`). No file content is read.
+`bin/recent-downloads` reads names, paths, sizes and modification times in the XDG Downloads directory. It skips hidden files, symlinks, directories and common partial-download suffixes, scans at most 4,000 entries per run and returns at most 60 files. If the scan cap is reached, the helper reports `truncated` and the panel says **scan capped at 4,000** so the list is not mistaken for complete; the count badge and status use the true number of eligible files found, not the 60-row cap. It writes nothing, contacts no network host, and requests no privilege. `xdg-open` receives a single, separate path argument, and the service only passes paths inside the resolved Downloads directory (`allowedPath`). No file content is read.
 
 Dependencies: Python 3, `xdg-user-dir` (with a `~/Downloads` fallback) and `xdg-open`, all declared in the manifest. There are no network or privileged capabilities.
 

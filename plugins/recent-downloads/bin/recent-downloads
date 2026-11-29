@@ -61,14 +61,16 @@ def main():
                         "modified": int(stat.st_mtime),
                     }
                 )
+        total = len(items)
         items.sort(key=lambda item: (-item["modified"], item["name"].casefold()))
-        payload = {"dir": folder, "items": items[:MAX_FILES]}
+        payload = {"dir": folder, "items": items[:MAX_FILES], "total": total}
         if scanned >= MAX_SCAN:
             payload["truncated"] = True
     except OSError:
         payload = {
             "dir": folder,
             "items": [],
+            "total": 0,
             "error": "Downloads folder is unavailable or unreadable.",
         }
     print(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))

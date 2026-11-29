@@ -322,7 +322,9 @@ Item {
         Text {
             width: parent.width
             text: root.visibleItems.length + " of " + (root.service ? root.service.count : 0)
-                + " files  ·  " + root.sortLabel()
+                + " files"
+                + (root.service && root.service.truncated ? "  ·  scan capped at 4,000" : "")
+                + "  ·  " + root.sortLabel()
             color: Theme.dim
             font.family: root.monoFont
             font.pixelSize: 9 * root.s

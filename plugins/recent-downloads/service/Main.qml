@@ -12,6 +12,8 @@ Item {
     property string downloadDir: ""
     property string error: ""
     property bool refreshing: false
+    property bool truncated: false
+    property int total: 0
 
     // Settings are untrusted data: keep them to a known allowlist and range.
     readonly property string sortBy: {
@@ -24,7 +26,7 @@ Item {
         return Number.isFinite(value) ? Math.max(5, Math.min(30, Math.trunc(value))) : 10;
     }
     readonly property bool showCount: pluginApi?.pluginSettings?.showCount ?? true
-    readonly property int count: Array.isArray(svc.items) ? svc.items.length : 0
+    readonly property int count: svc.total
 
     function refresh() {
         if (svc.refreshing || !svc.pluginApi || !svc.pluginApi.pluginDir)
@@ -39,9 +41,15 @@ Item {
             const data = JSON.parse(String(line));
             svc.downloadDir = typeof data.dir === "string" ? data.dir : "";
             svc.items = Array.isArray(data.items) ? data.items : [];
+            const total = Number(data.total);
+            svc.total = Number.isFinite(total) && total >= 0
+                ? Math.trunc(total) : svc.items.length;
+            svc.truncated = data.truncated === true;
             svc.error = data.error ? String(data.error) : "";
         } catch (e) {
             svc.items = [];
+            svc.total = 0;
+            svc.truncated = false;
             svc.error = "Could not read the Downloads folder.";
         }
     }
