@@ -101,8 +101,10 @@ Item {
         onTriggered: {
             if (svc.loading) {
                 statusProc.running = false;
-                svc.loading = false;
                 svc.errorText = svc.errorText || "refresh timed out";
+                // Drain a queued username change after the stalled process is
+                // stopped; do not leave the new account empty until next poll.
+                svc.finishRefresh();
             }
         }
     }
