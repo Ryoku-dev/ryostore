@@ -3,7 +3,7 @@
 A community `topbarGlyph` plugin for Ryoku Linux. It puts a small `LC` glyph on
 the bar; click it for a panel with your LeetCode solved counts, global rank,
 difficulty split, streak, acceptance rate and a 12-week activity map. The
-username is a setting, so **each installer sees their own summary** — type a
+username is a setting that starts empty, so **each installer sees their own summary** — type a
 username into the panel and press Enter to switch instantly.
 
 It uses the same public [alfa-leetcode-api](https://github.com/alfaarghya/alfa-leetcode-api)
@@ -13,7 +13,7 @@ API key is needed.
 ## Files
 
 - `service/Main.qml`: polls the helper every `pollSeconds` (default 600s, range
-  60–3600), keeps the last good snapshot and exposes it to both views.
+  120–3600), keeps the last good snapshot and exposes it to both views.
 - `content/Widget.qml`: the bar glyph. Shows the solved count when `showCount`
   is on and a tooltip with the handle, rank and streak.
 - `content/Panel.qml`: the click-through summary with the editable username field.
@@ -24,8 +24,8 @@ API key is needed.
 
 | key         | type   | default   | description                          |
 | ----------- | ------ | --------- | ------------------------------------ |
-| username    | text   | MANISHX01 | LeetCode handle shown in the panel   |
-| pollSeconds | int    | 600       | Refresh interval, 60–3600 seconds    |
+| username    | text   | (empty)   | LeetCode handle shown in the panel   |
+| pollSeconds | int    | 600       | Refresh interval, 120–3600 seconds   |
 | showCount   | toggle | true      | Show the solved count next to `LC`   |
 
 The panel's username field writes through `pluginApi.saveSetting`; settings can

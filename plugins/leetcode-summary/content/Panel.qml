@@ -15,7 +15,7 @@ Item {
 
     readonly property var service: pluginApi ? pluginApi.mainInstance : null
     readonly property var stats: service && service.stats ? service.stats : ({})
-    readonly property string username: stats.username || (service ? service.username : "MANISHX01")
+    readonly property string username: stats.username || (service ? service.username : "")
     readonly property bool live: stats.live === true
 
     implicitWidth: root.widthBudget
@@ -107,7 +107,9 @@ Item {
         }
 
         Text {
-            text: "@" + root.username + "  ·  press Enter to change"
+            text: root.username.length > 0
+                ? "@" + root.username + "  ·  press Enter to change"
+                : "Set your LeetCode username, then press Enter"
             color: Theme.dim
             font.family: Theme.font
             font.pixelSize: 10 * root.s

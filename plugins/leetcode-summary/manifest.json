@@ -48,7 +48,7 @@
         "type": "text",
         "label": "LeetCode username",
         "group": "LeetCode Summary",
-        "default": "MANISHX01",
+        "default": "",
         "placeholder": "LeetCode username"
       },
       {
@@ -57,7 +57,7 @@
         "label": "Refresh interval (seconds)",
         "group": "LeetCode Summary",
         "default": 600,
-        "min": 60,
+        "min": 120,
         "max": 3600
       },
       {

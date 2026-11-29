@@ -62,7 +62,10 @@ def build_dots(raw_calendar):
 
 
 def main():
-    username = sys.argv[1] if len(sys.argv) > 1 else "MANISHX01"
+    username = sys.argv[1].strip() if len(sys.argv) > 1 else ""
+    if not username:
+        print("usage: leetcode_summary.py <username> <state-dir>", file=sys.stderr)
+        sys.exit(2)
     state_dir = sys.argv[2] if len(sys.argv) > 2 else ""
     cache_path = os.path.join(state_dir, "summary.json") if state_dir else ""
 

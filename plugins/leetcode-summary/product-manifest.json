@@ -24,9 +24,9 @@
     {
       "source": "README.md",
       "destination": "README.md",
-      "sha256": "4228ac938a2e89a4d23653789691fb7328259f80d9cf5407d46f6f0a5a17985c",
+      "sha256": "b624c9986fa17506a245a299eaf1921ed90d04f68d8bdf202f06d759f9fc4b88",
       "mode": "0644",
-      "size": 2483,
+      "size": 2502,
       "install": false
     },
     {
@@ -40,41 +40,41 @@
     {
       "source": "bin/leetcode_summary.py",
       "destination": "bin/leetcode_summary.py",
-      "sha256": "f454ce46102666a6af654f228449f51bb3975373b69ab8a50685b335a41b7726",
+      "sha256": "cb0bfd81fe6b91d6bf9e6d3f0547abab105988ebb2d7e54bb2ae1e834433e703",
       "mode": "0644",
-      "size": 4965,
+      "size": 5089,
       "install": true
     },
     {
       "source": "content/Panel.qml",
       "destination": "content/Panel.qml",
-      "sha256": "cf82a850711957b34e70bb66a9669d93c5ebdb10d1811fbf0fee2fd4aacfa490",
+      "sha256": "3a966eb6a6e7bb42e3e8a66d13b27abf718b2aaaab505d1f406cd509c7d19029",
       "mode": "0644",
-      "size": 13408,
+      "size": 13507,
       "install": true
     },
     {
       "source": "content/Widget.qml",
       "destination": "content/Widget.qml",
-      "sha256": "c98526b9c5665204dc85bbbb51bb30a7d32c64449cf80c1d3bd787ad46ebd784",
+      "sha256": "e2bd30e4d11616d329bde2279290d7a22beb082fd0c403ce618664be17d7d987",
       "mode": "0644",
-      "size": 2242,
+      "size": 2318,
       "install": true
     },
     {
       "source": "manifest.json",
       "destination": "manifest.json",
-      "sha256": "eed23b0a4120a45706c2f094c83304cda806818cccfcebb23865e66b16d46dd0",
+      "sha256": "839e452d45378ee06a396caf3714698bb1daab4854cb72796e1985e1c96cf0a8",
       "mode": "0644",
-      "size": 1630,
+      "size": 1622,
       "install": true
     },
     {
       "source": "service/Main.qml",
       "destination": "service/Main.qml",
-      "sha256": "ef7e5b941f58265940ab6ad1478c45e207adb7efb279a2e1d7c592eaef62877b",
+      "sha256": "c91469bcacf5ae9c95b472b8b05b16887bb37e9df8835a682798819f37308d63",
       "mode": "0644",
-      "size": 4472,
+      "size": 4500,
       "install": true
     }
   ],

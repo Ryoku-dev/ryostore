@@ -25,8 +25,8 @@ Item {
         return fallback;
     }
 
-    readonly property string username: svc._str("username", "MANISHX01")
-    readonly property int pollSeconds: Math.min(3600, Math.max(60, svc._int("pollSeconds", 600)))
+    readonly property string username: svc._str("username", "").trim()
+    readonly property int pollSeconds: Math.min(3600, Math.max(120, svc._int("pollSeconds", 600)))
     readonly property bool showCount: settings && settings.showCount !== undefined
         ? !!settings.showCount : true
 
@@ -58,7 +58,7 @@ Item {
     }
 
     function refresh() {
-        if (!svc.ready) return;
+        if (!svc.ready || svc.username.length === 0) return;
         if (statusProc.running) {
             svc.pendingRefresh = true;
             return;

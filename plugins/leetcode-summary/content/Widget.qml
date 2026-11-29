@@ -64,7 +64,7 @@ Item {
         ToolTip.text: stats.username
             ? "@" + stats.username + "  ·  " + root.solved + " solved  ·  "
               + (stats.rankText || "-") + " rank  ·  " + root.streak + "d streak"
-            : "LeetCode Summary"
+            : (service && service.username ? "LeetCode Summary" : "LeetCode Summary  ·  set your username")
         ToolTip.delay: 450
         ToolTip.timeout: 3000
     }
