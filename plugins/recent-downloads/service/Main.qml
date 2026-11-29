@@ -13,6 +13,19 @@ Item {
     property string error: ""
     property bool refreshing: false
 
+    // Settings are untrusted data: keep them to a known allowlist and range.
+    readonly property string sortBy: {
+        const value = pluginApi?.pluginSettings?.sortBy ?? "newest";
+        return ["newest", "oldest", "name", "largest", "smallest"].includes(value)
+            ? value : "newest";
+    }
+    readonly property int limit: {
+        const value = Number(pluginApi?.pluginSettings?.limit ?? 10);
+        return Number.isFinite(value) ? Math.max(5, Math.min(30, Math.trunc(value))) : 10;
+    }
+    readonly property bool showCount: pluginApi?.pluginSettings?.showCount ?? true
+    readonly property int count: Array.isArray(svc.items) ? svc.items.length : 0
+
     function refresh() {
         if (svc.refreshing || !svc.pluginApi || !svc.pluginApi.pluginDir)
             return;
@@ -24,7 +37,7 @@ Item {
     function apply(line) {
         try {
             const data = JSON.parse(String(line));
-            svc.downloadDir = String(data.dir || "");
+            svc.downloadDir = typeof data.dir === "string" ? data.dir : "";
             svc.items = Array.isArray(data.items) ? data.items : [];
             svc.error = data.error ? String(data.error) : "";
         } catch (e) {
@@ -33,13 +46,22 @@ Item {
         }
     }
 
+    // Defence in depth: only hand xdg-open paths the scanner reported inside
+    // the Downloads directory, and only as a separate argv element.
+    function allowedPath(path) {
+        if (typeof path !== "string" || !path || !path.startsWith("/"))
+            return false;
+        const dir = svc.downloadDir.replace(/\/+$/, "");
+        return dir === "" || path === dir || path.startsWith(dir + "/");
+    }
+
     function openFile(path) {
-        if (path)
-            Quickshell.execDetached(["xdg-open", String(path)]);
+        if (svc.allowedPath(path))
+            Quickshell.execDetached(["xdg-open", path]);
     }
 
     function openFolder() {
-        if (svc.downloadDir)
+        if (svc.allowedPath(svc.downloadDir))
             Quickshell.execDetached(["xdg-open", svc.downloadDir]);
     }
 

@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-"""Print a compact JSON snapshot of recent files in the user's Downloads dir."""
+"""Print one bounded JSON line of completed files in the XDG Downloads dir.
+
+Read-only: no writes, no network, no privilege, no subprocess input from data.
+"""
 
 import json
 import os
 import subprocess
+
+MAX_SCAN = 4000
+MAX_FILES = 60
+PARTIAL_SUFFIXES = (".part", ".crdownload", ".download", ".partial", ".tmp", ".!ut")
 
 
 def downloads_dir():
@@ -30,28 +37,34 @@ def main():
     folder = downloads_dir()
     items = []
     try:
+        scanned = 0
         with os.scandir(folder) as entries:
             for entry in entries:
+                if scanned >= MAX_SCAN:
+                    break
+                scanned += 1
                 if entry.name.startswith(".") or entry.name.lower().endswith(
-                    (".part", ".crdownload", ".download", ".tmp")
+                    PARTIAL_SUFFIXES
                 ):
                     continue
                 try:
                     if not entry.is_file(follow_symlinks=False):
                         continue
                     stat = entry.stat(follow_symlinks=False)
-                    items.append(
-                        {
-                            "name": entry.name,
-                            "path": entry.path,
-                            "size": stat.st_size,
-                            "modified": int(stat.st_mtime),
-                        }
-                    )
                 except OSError:
                     continue
-        items.sort(key=lambda item: item["modified"], reverse=True)
-        payload = {"dir": folder, "items": items[:10]}
+                items.append(
+                    {
+                        "name": entry.name,
+                        "path": entry.path,
+                        "size": stat.st_size,
+                        "modified": int(stat.st_mtime),
+                    }
+                )
+        items.sort(key=lambda item: (-item["modified"], item["name"].casefold()))
+        payload = {"dir": folder, "items": items[:MAX_FILES]}
+        if scanned >= MAX_SCAN:
+            payload["truncated"] = True
     except OSError:
         payload = {
             "dir": folder,

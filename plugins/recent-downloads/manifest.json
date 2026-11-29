@@ -1,9 +1,9 @@
 {
   "id": "recent-downloads",
   "name": "Recent Downloads",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "author": "Manish <159711477+mannish01@users.noreply.github.com>",
-  "description": "A minimal bar button with a quick list of recent files from Downloads.",
+  "description": "A minimal bar button with a searchable, sortable list of recent files from Downloads.",
   "license": "MIT",
   "official": false,
   "hosts": [
@@ -35,6 +35,40 @@
       "python3",
       "xdg-user-dir",
       "xdg-open"
+    ]
+  },
+  "metadata": {
+    "settings": [
+      {
+        "key": "sortBy",
+        "type": "choice",
+        "label": "Sort files by",
+        "group": "Recent Downloads",
+        "default": "newest",
+        "options": [
+          { "value": "newest", "label": "Newest first" },
+          { "value": "oldest", "label": "Oldest first" },
+          { "value": "name", "label": "Name (A–Z)" },
+          { "value": "largest", "label": "Largest first" },
+          { "value": "smallest", "label": "Smallest first" }
+        ]
+      },
+      {
+        "key": "limit",
+        "type": "int",
+        "label": "Files to show",
+        "group": "Recent Downloads",
+        "default": 10,
+        "min": 5,
+        "max": 30
+      },
+      {
+        "key": "showCount",
+        "type": "toggle",
+        "label": "Show count on the bar glyph",
+        "group": "Recent Downloads",
+        "default": true
+      }
     ]
   }
 }
