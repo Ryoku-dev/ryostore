@@ -2,6 +2,38 @@
   "schema": 1,
   "plugins": [
     {
+      "id": "leetcode-summary",
+      "name": "LeetCode Summary",
+      "version": "0.1.0",
+      "path": "plugins/leetcode-summary",
+      "author": "Manish <159711477+mannish01@users.noreply.github.com>",
+      "upstream": "https://github.com/mannish01/LeetCode-Summary",
+      "summary": "A bar glyph with a click-through panel showing your LeetCode solved counts, rank, streak, acceptance and 12-week activity.",
+      "description": "A community topbarGlyph plugin backed by the public alfa-leetcode-api used in the author's portfolio. Type any LeetCode username in the panel and press Enter to see that profile's solved counts, global rank, easy/medium/hard split, streak, acceptance rate and 12-week activity grid. Complete snapshots are cached under the plugin state directory for offline fallback; a partial API outage never overwrites a good cache.",
+      "license": "MIT",
+      "tags": [
+        "bar-widget",
+        "leetcode",
+        "statistics",
+        "developer"
+      ],
+      "accent": "#8f8378",
+      "surface": "#101010",
+      "preview": "assets/preview-widget.png",
+      "screenshots": [
+        "assets/preview-widget.png"
+      ],
+      "manifest": "product-manifest.json",
+      "manifestSha256": "b86d04f8f4750c7d26babb2de367ad71d81c2f08a2db15d739c6a55500e8e946",
+      "official": false,
+      "tagline": "Your LeetCode summary, one click from the bar.",
+      "icon": "",
+      "hosts": [
+        "topbarGlyph"
+      ],
+      "lastUpdated": "2026-11-30"
+    },
+    {
       "id": "apptime",
       "name": "App Time",
       "version": "0.3.0",
