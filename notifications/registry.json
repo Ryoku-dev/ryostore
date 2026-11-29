@@ -4,7 +4,7 @@
     {
       "id": "tegami",
       "name": "Tegami",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "path": "notifications/tegami",
       "author": "Ryoku Team",
       "upstream": "https://github.com/ryoku-dev/ryostore/tree/main/notifications/tegami",
@@ -21,9 +21,9 @@
       "preview": "assets/preview.webp",
       "screenshots": [],
       "manifest": "manifest.json",
-      "manifestSha256": "50bd98b80fa21a00d878c72a4a8d678943102779efcf9fe962bbcfe6be76b971",
+      "manifestSha256": "0277c36b36184430f8b1f1add3458f08a8735d08ba511f35b98808ac5a65dbee",
       "license": "GPL-3.0-or-later",
-      "lastUpdated": "2026-10-21",
+      "lastUpdated": "2026-11-29",
       "official": true
     },
     {

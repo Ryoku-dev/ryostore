@@ -2,15 +2,15 @@
   "schema": 1,
   "id": "tegami",
   "category": "notifications",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "destination": "ryoku/notifications/tegami",
   "files": [
     {
       "source": "Card.qml",
       "destination": "Card.qml",
-      "sha256": "c14deffb7bfe6abde6eabbd041d4b035cc2f14cc45bffb89499faed417c7bd1e",
+      "sha256": "097c6960838b4a77d71d98fca9905125dc084c3142a2c379f5c7dbcbde4a2394",
       "mode": "0644",
-      "size": 13543,
+      "size": 13598,
       "install": true
     },
     {
