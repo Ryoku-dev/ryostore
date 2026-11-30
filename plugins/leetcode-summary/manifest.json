@@ -2,13 +2,14 @@
   "schema": 1,
   "id": "leetcode-summary",
   "name": "LeetCode Summary",
-  "description": "A bar glyph with a click-through panel showing your LeetCode solved counts, rank, streak, acceptance and 12-week activity, powered by alfa-leetcode-api.",
-  "version": "0.1.0",
+  "description": "A bar glyph and a matching desktop tile showing your LeetCode solved counts, rank, difficulty split, streak, acceptance, languages and 12-week activity, powered by alfa-leetcode-api.",
+  "version": "0.2.0",
   "license": "MIT",
   "official": false,
   "author": "Manish <159711477+mannish01@users.noreply.github.com>",
   "hosts": [
-    "topbarGlyph"
+    "topbarGlyph",
+    "desktopWidget"
   ],
   "entryPoints": {
     "main": "service/Main.qml",
@@ -30,7 +31,13 @@
   },
   "defaults": {
     "host": "topbarGlyph",
-    "label": "LeetCode Summary"
+    "label": "LeetCode Summary",
+    "desktopWidget": {
+      "x": 1320,
+      "y": 130,
+      "scale": 1,
+      "locked": false
+    }
   },
   "dependencies": {
     "commands": [
@@ -39,7 +46,10 @@
   },
   "files": [
     "bin/leetcode_summary.py",
-    "assets/preview-widget.png"
+    "content/Glyph.qml",
+    "content/Card.qml",
+    "assets/preview-widget.png",
+    "assets/preview-desktop.png"
   ],
   "metadata": {
     "settings": [

@@ -1,14 +1,14 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls
-import Ryoku.PluginKit.Singletons
 
-// The single view the bar mounts: a small LeetCode monogram plus the solved
-// count. Clicking toggles the summary panel; a tooltip carries the key numbers.
+// Both hosts mount this one view. It dispatches on density: the bar glyph at
+// "glyph" and the desktop stats tile otherwise. All state comes from the same
+// service (pluginApi.mainInstance); a click on the bar only toggles the panel.
 Item {
     id: root
 
+    // Host-set; read only, never assign.
     property var pluginApi
     property var screen
     property bool active: false
@@ -20,52 +20,34 @@ Item {
     property bool tabActive: false
     signal requestClose()
 
-    readonly property var service: pluginApi ? pluginApi.mainInstance : null
-    readonly property var stats: service && service.stats ? service.stats : ({})
-    readonly property int solved: stats.solved || 0
-    readonly property int streak: stats.streak || 0
+    readonly property bool isGlyph: density === "glyph"
+    readonly property var view: isGlyph ? glyphLoader.item : cardLoader.item
 
-    implicitWidth: Math.max(22 * root.s, row.implicitWidth)
-    implicitHeight: 24 * root.s
+    implicitWidth: view ? view.implicitWidth : 22 * root.s
+    implicitHeight: view ? view.implicitHeight : 24 * root.s
 
-    Row {
-        id: row
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: 5 * root.s
-
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            text: "LC"
-            color: (root.active || root.open || hover.containsMouse) ? Theme.accent : Theme.bright
-            font.family: "JetBrainsMono Nerd Font Mono"
-            font.pixelSize: 11 * root.s
-            font.bold: true
-        }
-
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: !!service && !!service.showCount
-            text: root.solved
-            color: Theme.dim
-            font.family: "JetBrainsMono Nerd Font Mono"
-            font.pixelSize: 11 * root.s
+    Loader {
+        id: glyphLoader
+        active: root.isGlyph
+        sourceComponent: Glyph {
+            pluginApi: root.pluginApi
+            active: root.active
+            open: root.open
+            density: root.density
+            s: root.s
+            widthBudget: root.widthBudget
         }
     }
 
-    MouseArea {
-        id: hover
-        anchors.fill: parent
-        hoverEnabled: true
-        onClicked: {
-            if (root.pluginApi && root.pluginApi.togglePanel)
-                root.pluginApi.togglePanel();
+    Loader {
+        id: cardLoader
+        active: !root.isGlyph
+        sourceComponent: Card {
+            pluginApi: root.pluginApi
+            active: root.active
+            density: root.density
+            s: root.s
+            widthBudget: root.widthBudget
         }
-        ToolTip.visible: containsMouse
-        ToolTip.text: stats.username
-            ? "@" + stats.username + "  ·  " + root.solved + " solved  ·  "
-              + (stats.rankText || "-") + " rank  ·  " + root.streak + "d streak"
-            : (service && service.username ? "LeetCode Summary" : "LeetCode Summary  ·  set your username")
-        ToolTip.delay: 450
-        ToolTip.timeout: 3000
     }
 }

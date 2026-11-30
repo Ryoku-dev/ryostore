@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "leetcode-summary",
   "category": "plugins",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "destination": "ryoku/plugins/leetcode-summary",
   "files": [
     {
@@ -24,9 +24,17 @@
     {
       "source": "README.md",
       "destination": "README.md",
-      "sha256": "b624c9986fa17506a245a299eaf1921ed90d04f68d8bdf202f06d759f9fc4b88",
+      "sha256": "2a2faf141e68b4d5264a9bce441f56115e6646ca03aa126ce5b3cb16a9bad458",
       "mode": "0644",
-      "size": 2502,
+      "size": 3772,
+      "install": false
+    },
+    {
+      "source": "assets/preview-desktop.png",
+      "destination": "assets/preview-desktop.png",
+      "sha256": "8ac97773ee60aba3b96f78bd6fa078a8ba406eefec90984c82a5c58ad745e2e5",
+      "mode": "0644",
+      "size": 45629,
       "install": false
     },
     {
@@ -40,33 +48,49 @@
     {
       "source": "bin/leetcode_summary.py",
       "destination": "bin/leetcode_summary.py",
-      "sha256": "cb0bfd81fe6b91d6bf9e6d3f0547abab105988ebb2d7e54bb2ae1e834433e703",
+      "sha256": "ef960e5524bc769c9cd1158d2b843789046cdf1dcbd91ba1948950cfd8b6a587",
       "mode": "0644",
-      "size": 5089,
+      "size": 5353,
+      "install": true
+    },
+    {
+      "source": "content/Card.qml",
+      "destination": "content/Card.qml",
+      "sha256": "e1b1eb1fd231c23c951f0452641e8d0d22a717f320c5fa20f1d568c90068fbff",
+      "mode": "0644",
+      "size": 10484,
+      "install": true
+    },
+    {
+      "source": "content/Glyph.qml",
+      "destination": "content/Glyph.qml",
+      "sha256": "1cffe9dbf0c0568a471f8312dc3f730314b72fda0b1a26c4571fec0dd3b769e2",
+      "mode": "0644",
+      "size": 2377,
       "install": true
     },
     {
       "source": "content/Panel.qml",
       "destination": "content/Panel.qml",
-      "sha256": "3a966eb6a6e7bb42e3e8a66d13b27abf718b2aaaab505d1f406cd509c7d19029",
+      "sha256": "a1f45d7626d39e8708af44d7c5e4a1206b39ab9fc851766b67cc5d41ecf05f72",
       "mode": "0644",
-      "size": 13507,
+      "size": 13774,
       "install": true
     },
     {
       "source": "content/Widget.qml",
       "destination": "content/Widget.qml",
-      "sha256": "e2bd30e4d11616d329bde2279290d7a22beb082fd0c403ce618664be17d7d987",
+      "sha256": "117df909043155e7cb6f86603b572da81d25084e1356bc188df28a6b55a3dd10",
       "mode": "0644",
-      "size": 2318,
+      "size": 1498,
       "install": true
     },
     {
       "source": "manifest.json",
       "destination": "manifest.json",
-      "sha256": "839e452d45378ee06a396caf3714698bb1daab4854cb72796e1985e1c96cf0a8",
+      "sha256": "9a8bc519a2ed36e8c391c7537dceaaa41cdab0f7c25c3291eb87253596a80c84",
       "mode": "0644",
-      "size": 1622,
+      "size": 1859,
       "install": true
     },
     {
