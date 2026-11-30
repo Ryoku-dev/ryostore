@@ -13,7 +13,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://alfa-leetcode-api.onrender.com"
-PATHS = ("/profile", "/solved", "/calendar")
+PATHS = ("/profile", "/solved", "/calendar", "/language")
 
 
 def fetch(username, path):
@@ -54,7 +54,7 @@ def build_dots(raw_calendar):
         try:
             # Calendar keys are Unix timestamps in seconds, not day counts.
             day = dt.datetime.fromtimestamp(int(key), dt.timezone.utc).date()
-            counts[day.isoformat()] = min(int(value), 3)
+            counts[day.isoformat()] = min(int(value), 5)
         except (TypeError, ValueError, OSError, OverflowError):
             continue
     today = dt.datetime.now(dt.timezone.utc).date()
@@ -62,14 +62,11 @@ def build_dots(raw_calendar):
 
 
 def main():
-    username = sys.argv[1].strip() if len(sys.argv) > 1 else ""
-    if not username:
-        print("usage: leetcode_summary.py <username> <state-dir>", file=sys.stderr)
-        sys.exit(2)
+    username = sys.argv[1] if len(sys.argv) > 1 else ""
     state_dir = sys.argv[2] if len(sys.argv) > 2 else ""
     cache_path = os.path.join(state_dir, "summary.json") if state_dir else ""
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         futures = [(path, pool.submit(fetch, username, path)) for path in PATHS]
         results = {}
         for path, future in futures:
@@ -103,10 +100,17 @@ def main():
     profile = results.get("/profile") or {}
     solved = results.get("/solved") or {}
     calendar = results.get("/calendar") or {}
+    languages = results.get("/language") or {}
 
     total_attempts = bucket(solved.get("totalSubmissionNum"), "All").get("submissions", 0) or 0
     total_accepted = bucket(solved.get("acSubmissionNum"), "All").get("submissions", 0) or 0
     acceptance = round(total_accepted / total_attempts * 100) if total_attempts else 0
+
+    langs = [
+        {"name": row.get("languageName", ""), "count": row.get("problemsSolved", 0)}
+        for row in (languages.get("languageProblemCount") or [])
+    ]
+    langs.sort(key=lambda row: row["count"], reverse=True)
 
     data = {
         "username": username,
@@ -120,6 +124,9 @@ def main():
         "streak": calendar.get("streak", 0) or 0,
         "activeDays": calendar.get("totalActiveDays", 0) or 0,
         "acceptance": acceptance,
+        "accepted": total_accepted,
+        "submissions": total_attempts,
+        "languages": langs[:3],
         "dots": build_dots(calendar.get("submissionCalendar", "{}")),
         "fetchedAt": int(dt.datetime.now(dt.timezone.utc).timestamp()),
         "live": live,
