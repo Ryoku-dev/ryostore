@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "leetcode-summary",
+  "name": "LeetCode Summary",
+  "description": "A bar glyph with a click-through panel showing your LeetCode solved counts, rank, streak, acceptance and 12-week activity, powered by alfa-leetcode-api.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "official": false,
+  "author": "Manish <159711477+mannish01@users.noreply.github.com>",
+  "hosts": [
+    "topbarGlyph"
+  ],
+  "entryPoints": {
+    "main": "service/Main.qml",
+    "content": "content/Widget.qml",
+    "panel": "content/Panel.qml"
+  },
+  "panel": {
+    "width": 320
+  },
+  "capabilities": {
+    "densities": [
+      "glyph",
+      "compact"
+    ],
+    "network": [
+      "alfa-leetcode-api.onrender.com",
+      "leetcode.com"
+    ]
+  },
+  "defaults": {
+    "host": "topbarGlyph",
+    "label": "LeetCode Summary"
+  },
+  "dependencies": {
+    "commands": [
+      "python3"
+    ]
+  },
+  "files": [
+    "bin/leetcode_summary.py",
+    "assets/preview-widget.png"
+  ],
+  "metadata": {
+    "settings": [
+      {
+        "key": "username",
+        "type": "text",
+        "label": "LeetCode username",
+        "group": "LeetCode Summary",
+        "default": "",
+        "placeholder": "LeetCode username"
+      },
+      {
+        "key": "pollSeconds",
+        "type": "int",
+        "label": "Refresh interval (seconds)",
+        "group": "LeetCode Summary",
+        "default": 600,
+        "min": 120,
+        "max": 3600
+      },
+      {
+        "key": "showCount",
+        "type": "toggle",
+        "label": "Show solved count on the bar",
+        "group": "LeetCode Summary",
+        "default": true
+      }
+    ]
+  }
+}

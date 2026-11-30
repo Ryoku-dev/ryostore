@@ -213,7 +213,7 @@
     {
       "id": "gokko",
       "name": "Gokko",
-      "version": "0.3.4",
+      "version": "0.3.6",
       "path": "barstyles/gokko",
       "author": "aethctl",
       "upstream": "https://github.com/0-ss/MacShell",
@@ -232,8 +232,8 @@
       "preview": "assets/preview.png",
       "screenshots": [],
       "manifest": "manifest.json",
-      "manifestSha256": "c2c4866c82217f662e81e4864d4de82abfbb98705389852f542e95fd2be9dfea",
-      "lastUpdated": "2026-10-29",
+      "manifestSha256": "616648b6730c645fd0148fddf6bda54618245cf5137f539cad796888cab65f3c",
+      "lastUpdated": "2026-11-29",
       "official": false,
       "license": "MIT"
     },

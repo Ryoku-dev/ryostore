@@ -301,7 +301,7 @@ Scope {
                 text: r.title
                 elide: Text.ElideRight
                 color: r.t.text
-                font.family: root.fontForWeight(font.weight, r.t.fam)
+                font.family: root.fontForWeight(Font.Normal, r.t.fam)
                 font.pixelSize: 13
             }
             Text {
@@ -310,7 +310,7 @@ Scope {
                 text: r.subtitle
                 wrapMode: Text.WordWrap
                 color: r.t.text2
-                font.family: root.fontForWeight(font.weight, r.t.fam)
+                font.family: root.fontForWeight(Font.Normal, r.t.fam)
                 font.pixelSize: 12
             }
         }
@@ -333,7 +333,7 @@ Scope {
         topPadding: header ? 8 : 0
         wrapMode: Text.WordWrap
         color: t.text2
-        font.family: root.fontForWeight(font.weight, t.fam)
+        font.family: root.fontForWeight(header ? Font.DemiBold : Font.Normal, t.fam)
         font.pixelSize: header ? 12 : 12
         font.weight: header ? Font.DemiBold : Font.Normal
     }
@@ -407,22 +407,26 @@ Scope {
         required property var t
         property string text: ""
         property bool destructive: false
+        property bool filledDestructive: false
         signal clicked()
         width: lbl.implicitWidth + 26
         height: 24
         radius: 6
-        color: ma.pressed ? t.buttonPressed : t.button
-        border.width: 1
+        opacity: enabled ? 1 : 0.45
+        color: filledDestructive
+               ? (ma.pressed ? "#D70015" : (ma.containsMouse ? "#FF453A" : "#FF3B30"))
+               : (ma.pressed ? t.buttonPressed : t.button)
+        border.width: filledDestructive ? 0 : 1
         border.color: t.buttonBorder
         Text {
             id: lbl
             anchors.centerIn: parent
             text: b.text
-            color: b.destructive ? b.t.danger : b.t.text
-            font.family: root.fontForWeight(font.weight, b.t.fam)
+            color: b.filledDestructive ? "white" : (b.destructive ? b.t.danger : b.t.text)
+            font.family: root.fontForWeight(Font.Normal, b.t.fam)
             font.pixelSize: 13
         }
-        MouseArea { id: ma; anchors.fill: parent; onClicked: b.clicked() }
+        MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; onClicked: b.clicked() }
     }
 
     // Light / Dark appearance thumbnail
@@ -495,7 +499,7 @@ Scope {
             anchors.horizontalCenter: parent.horizontalCenter
             text: I18n.tr(tile.label)
             color: tile.t.text
-            font.family: root.fontForWeight(font.weight, tile.t.fam)
+            font.family: root.fontForWeight(Font.Normal, tile.t.fam)
             font.pixelSize: 12
         }
         MouseArea { anchors.fill: parent; onClicked: tile.clicked() }
@@ -607,7 +611,7 @@ Scope {
                     anchors.centerIn: parent
                     text: "i"
                     color: "white"
-                    font.family: Fonts.forWeight(font.weight, gl.fam); font.pixelSize: 10
+                    font.family: Fonts.forWeight(((true) ? Font.Bold : Font.Normal), gl.fam); font.pixelSize: 10
                     font.bold: true
                 }
             }
@@ -1071,7 +1075,7 @@ Scope {
                         selectByMouse: true
                         color: pal.text
                         selectionColor: pal.accent
-                        font.family: root.fontForWeight(font.weight, pal.fam)
+                        font.family: root.fontForWeight(Font.Normal, pal.fam)
                         font.pixelSize: 13
                         onTextChanged: prefsWindow.query = text
                     }
@@ -1081,7 +1085,7 @@ Scope {
                         visible: searchInput.text === ""
                         text: I18n.tr("Search")
                         color: pal.text3
-                        font.family: root.fontForWeight(font.weight, pal.fam)
+                        font.family: root.fontForWeight(Font.Normal, pal.fam)
                         font.pixelSize: 13
                     }
                     Rectangle {   // clear button
@@ -1096,7 +1100,7 @@ Scope {
                             anchors.verticalCenterOffset: -0.5
                             text: "\u00D7"
                             color: pal.sidebar
-                            font.family: Fonts.forWeight(font.weight, pal.fam); font.pixelSize: 12
+                            font.family: Fonts.forWeight(((true) ? Font.Bold : Font.Normal), pal.fam); font.pixelSize: 12
                             font.bold: true
                         }
                         MouseArea { anchors.fill: parent; onClicked: searchInput.text = "" }
@@ -1123,8 +1127,8 @@ Scope {
                     }
                     Column {
                         x: 52; anchors.verticalCenter: parent.verticalCenter
-                        Text { text: root.userName; color: prefsWindow.cur === acct.idx && prefsWindow.active ? "white" : pal.text; font.family: root.fontForWeight(font.weight, pal.fam); font.pixelSize: 13; font.weight: Font.DemiBold }
-                        Text { text: I18n.tr("Local Account"); color: prefsWindow.cur === acct.idx && prefsWindow.active ? Qt.rgba(1, 1, 1, 0.8) : pal.text2; font.family: root.fontForWeight(font.weight, pal.fam); font.pixelSize: 11 }
+                        Text { text: root.userName; color: prefsWindow.cur === acct.idx && prefsWindow.active ? "white" : pal.text; font.family: root.fontForWeight(Font.DemiBold, pal.fam); font.pixelSize: 13; font.weight: Font.DemiBold }
+                        Text { text: I18n.tr("Local Account"); color: prefsWindow.cur === acct.idx && prefsWindow.active ? Qt.rgba(1, 1, 1, 0.8) : pal.text2; font.family: root.fontForWeight(Font.Normal, pal.fam); font.pixelSize: 11 }
                     }
                     MouseArea { id: acctMa; anchors.fill: parent; hoverEnabled: true; onClicked: prefsWindow.go(acct.idx) }
                 }
@@ -1199,7 +1203,7 @@ Scope {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: I18n.tr(navRow.p.name)
                                 color: (navRow.sel && prefsWindow.active) ? "white" : pal.text
-                                font.family: root.fontForWeight(font.weight, pal.fam)
+                                font.family: root.fontForWeight(Font.Normal, pal.fam)
                                 font.pixelSize: 14
                             }
                             MouseArea {
@@ -1219,7 +1223,7 @@ Scope {
                         horizontalAlignment: Text.AlignHCenter
                         text: I18n.tr("No Results")
                         color: pal.text2
-                        font.family: root.fontForWeight(font.weight, pal.fam)
+                        font.family: root.fontForWeight(Font.Normal, pal.fam)
                         font.pixelSize: 12
                     }
                 }
@@ -1280,7 +1284,7 @@ Scope {
                                 anchors.centerIn: parent
                                 anchors.verticalCenterOffset: -2
                                 text: navBtn.modelData.g
-                                font.family: Fonts.forWeight(font.weight, pal.fam); font.pixelSize: 28
+                                font.family: Fonts.forWeight(Font.Normal, pal.fam); font.pixelSize: 28
                                 color: navBtn.ok ? pal.text : pal.text3
                                 opacity: navBtn.ok ? 1 : 0.5
                                 scale: (navBtn.ok && navMa.pressed) ? 0.86 : 1
@@ -1304,7 +1308,7 @@ Scope {
                     anchors.verticalCenter: parent.verticalCenter
                     text: I18n.tr(prefsWindow.panes[prefsWindow.cur].name)
                     color: pal.text
-                    font.family: root.fontForWeight(font.weight, pal.fam)
+                    font.family: root.fontForWeight(Font.DemiBold, pal.fam)
                     font.pixelSize: 15
                     font.weight: Font.DemiBold
                 }
@@ -1501,7 +1505,7 @@ Scope {
                                     selectByMouse: true
                                     color: pal.text
                                     selectionColor: pal.accent
-                                    font.family: root.fontForWeight(font.weight, pal.fam)
+                                    font.family: root.fontForWeight(Font.Normal, pal.fam)
                                     font.pixelSize: 12
                                     text: root.bar ? root.bar.barCustomLogoPath : ""
                                     onTextEdited: { if (root.bar) root.bar.barCustomLogoPath = text; }
@@ -1519,7 +1523,7 @@ Scope {
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: "~/Pictures/logo.png"
                                     color: pal.text3
-                                    font.family: root.fontForWeight(font.weight, pal.fam)
+                                    font.family: root.fontForWeight(Font.Normal, pal.fam)
                                     font.pixelSize: 12
                                 }
                             }
@@ -1734,7 +1738,7 @@ Scope {
                                     selectByMouse: true
                                     color: pal.text
                                     selectionColor: pal.accent
-                                    font.family: root.fontForWeight(font.weight, pal.fam)
+                                    font.family: root.fontForWeight(Font.Normal, pal.fam)
                                     font.pixelSize: 12
                                     text: root.bar ? root.bar.screenshotDir : ""
                                     onTextEdited: { if (root.bar) root.bar.screenshotDir = text; }
@@ -1745,7 +1749,7 @@ Scope {
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: "~/Pictures/Screenshots"
                                     color: pal.text3
-                                    font.family: root.fontForWeight(font.weight, pal.fam)
+                                    font.family: root.fontForWeight(Font.Normal, pal.fam)
                                     font.pixelSize: 12
                                 }
                             }
@@ -1971,7 +1975,7 @@ Scope {
                                     maximumLength: 7
                                     color: pal.text
                                     selectionColor: pal.accent
-                                    font.family: root.fontForWeight(font.weight, pal.fam)
+                                    font.family: root.fontForWeight(Font.Normal, pal.fam)
                                     font.pixelSize: 12
                                     text: root.iconTintColor
                                     onEditingFinished: { if (/^#[0-9a-fA-F]{6}$/.test(text)) root.iconTintColor = text.toLowerCase(); else text = root.iconTintColor; }
@@ -2357,6 +2361,24 @@ Scope {
                 id: wifiPane
                 spacing: 10
                 property string ethInfo: ""
+                property string confirmForgetUuid: ""
+                Timer { id: wifiConfirmReset; interval: 4000; onTriggered: wifiPane.confirmForgetUuid = "" }
+                readonly property var savedNets: root.bar ? root.bar.wifiSaved : []
+                function liveNetFor(saved) {
+                    var nets = root.bar ? root.bar.wifiNets : [];
+                    for (var i = 0; i < nets.length; i++) {
+                        if (nets[i].ssid === saved.ssid)
+                            return nets[i];
+                    }
+                    return null;
+                }
+                function isSavedSsid(ssid) {
+                    for (var i = 0; i < savedNets.length; i++) {
+                        if (savedNets[i].ssid === ssid)
+                            return true;
+                    }
+                    return false;
+                }
                 Component.onCompleted: { if (root.bar) root.bar.scanWifi(); ethProc.running = true; }
                 Timer { interval: 4000; repeat: true; running: prefsWindow.visible; onTriggered: if (!ethProc.running) ethProc.running = true }
                 Process {
@@ -2389,7 +2411,7 @@ Scope {
                         SSwitch { t: pal; checked: root.bar ? root.bar.wifiOn : false; onToggled: v => { if (root.bar && root.bar.wifiOn !== v) root.bar.toggleWifi(); } }
                     }
                 }
-                SLabel { t: pal; header: true; text: I18n.tr("Known Networks & Other Networks"); visible: root.bar && root.bar.wifiOn }
+                SLabel { t: pal; header: true; text: I18n.tr("Nearby Networks"); visible: root.bar && root.bar.wifiOn }
                 SCard {
                     t: pal
                     visible: root.bar && root.bar.wifiOn
@@ -2397,15 +2419,17 @@ Scope {
                         model: root.bar ? root.bar.wifiNets : []
                         delegate: SRow {
                             required property var modelData
+                            readonly property bool saved: modelData.saved || wifiPane.isSavedSsid(modelData.ssid)
                             t: pal
                             title: modelData.ssid + (modelData.inUse ? "  ✓" : "")
-                            subtitle: (modelData.secure ? I18n.tr("Secured") : I18n.tr("Open")) + (modelData.saved ? I18n.tr(" · Saved") : "") + " · " + modelData.signal + "%"
+                            subtitle: (modelData.secure ? I18n.tr("Secured") : I18n.tr("Open")) + (saved ? I18n.tr(" · Saved") : "") + " · " + modelData.signal + "%"
                             SButton {
                                 t: pal
-                                text: modelData.inUse ? I18n.tr("Connected") : (modelData.saved || !modelData.secure ? I18n.tr("Connect") : I18n.tr("Join…"))
+                                text: modelData.inUse ? I18n.tr("Connected") : (saved || !modelData.secure ? I18n.tr("Connect") : I18n.tr("Join…"))
+                                enabled: !(root.bar && root.bar.wifiBusy !== "")
                                 onClicked: {
                                     if (modelData.inUse) return;
-                                    if (modelData.saved || !modelData.secure) root.bar.connectWifi(modelData.ssid, "");
+                                    if (saved || !modelData.secure) root.bar.connectWifi(modelData.ssid, "");
                                     else { prefsWindow.visible = false; root.bar.wifiJoin ? root.bar.wifiJoin(modelData.ssid) : null; }
                                 }
                             }
@@ -2416,6 +2440,70 @@ Scope {
                     spacing: 8
                     SButton { t: pal; text: I18n.tr("Scan Again"); onClicked: if (root.bar) root.bar.scanWifi() }
                 }
+                SLabel { t: pal; color: "#FF6961"; text: root.bar ? root.bar.wifiError : ""; visible: root.bar && root.bar.wifiError !== "" }
+                SLabel { t: pal; header: true; text: I18n.tr("Known Networks"); visible: wifiPane.savedNets.length > 0 }
+                SCard {
+                    t: pal
+                    visible: wifiPane.savedNets.length > 0
+                    Repeater {
+                        model: wifiPane.savedNets
+                        delegate: SRow {
+                            required property var modelData
+                            readonly property var liveNet: wifiPane.liveNetFor(modelData)
+                            readonly property bool forgetting: root.bar && root.bar.wifiForgetBusy === modelData.uuid
+                            readonly property bool confirming: !forgetting && wifiPane.confirmForgetUuid === modelData.uuid
+                            t: pal
+                            title: modelData.name + (modelData.active ? "  ✓" : "")
+                            subtitle: forgetting ? I18n.tr("Forgetting\u2026")
+                                      : (confirming ? I18n.tr("Remove saved network and password?")
+                                         : ((modelData.ssid && modelData.ssid !== modelData.name ? modelData.ssid + " · " : "")
+                                            + (modelData.active ? I18n.tr("Connected")
+                                               : (liveNet ? I18n.tr("In range · ") + liveNet.signal + "%" : I18n.tr("Out of range")))))
+                            Row {
+                                spacing: 6
+                                SButton {
+                                    t: pal
+                                    visible: !confirming && modelData.active
+                                    text: I18n.tr("Disconnect")
+                                    onClicked: if (root.bar) root.bar.disconnectWifi(modelData.uuid)
+                                }
+                                SButton {
+                                    t: pal
+                                    visible: !confirming && !modelData.active && liveNet !== null
+                                    text: I18n.tr("Connect")
+                                    enabled: !(root.bar && root.bar.wifiBusy !== "")
+                                    onClicked: if (root.bar) root.bar.connectSavedWifi(modelData.uuid, modelData.ssid || modelData.name)
+                                }
+                                SButton {
+                                    t: pal
+                                    visible: !confirming
+                                    destructive: true
+                                    text: I18n.tr("Forget")
+                                    enabled: !(root.bar && root.bar.wifiForgetBusy !== "")
+                                    onClicked: { wifiPane.confirmForgetUuid = modelData.uuid; wifiConfirmReset.restart(); }
+                                }
+                                SButton {
+                                    t: pal
+                                    visible: confirming
+                                    text: I18n.tr("Cancel")
+                                    onClicked: { wifiPane.confirmForgetUuid = ""; wifiConfirmReset.stop(); }
+                                }
+                                SButton {
+                                    t: pal
+                                    visible: confirming
+                                    filledDestructive: true
+                                    text: I18n.tr("Confirm")
+                                    enabled: !(root.bar && root.bar.wifiForgetBusy !== "")
+                                    onClicked: {
+                                        wifiPane.confirmForgetUuid = "";
+                                        wifiConfirmReset.stop();
+                                        if (root.bar) root.bar.forgetWifi(modelData.uuid);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -2425,6 +2513,8 @@ Scope {
             Column {
                 id: btPane
                 spacing: 10
+                property string confirmForgetMac: ""
+                Timer { id: btConfirmReset; interval: 4000; onTriggered: btPane.confirmForgetMac = "" }
                 readonly property var bar: root.bar
                 readonly property var allDevs: bar ? bar.btDevices : []
                 readonly property var myDevs: allDevs.filter(function (d) { return d.paired || d.connected; })
@@ -2447,14 +2537,40 @@ Scope {
                         model: btPane.myDevs
                         delegate: SRow {
                             required property var modelData
+                            readonly property bool busyThis: root.bar && root.bar.btBusy === modelData.mac
+                            readonly property bool confirming: !busyThis && btPane.confirmForgetMac === modelData.mac
                             t: pal
                             title: modelData.name
-                            subtitle: (root.bar && root.bar.btBusy === modelData.mac ? (modelData.connected ? I18n.tr("Disconnecting\u2026") : I18n.tr("Connecting\u2026"))
-                                       : (modelData.connected ? "Connected" : "Not Connected")) + (modelData.bat !== "" ? " \u00B7 " + modelData.bat + "%" : "")
-                            SButton {
-                                t: pal; text: modelData.connected ? I18n.tr("Disconnect") : I18n.tr("Connect")
-                                enabled: !(root.bar && root.bar.btBusy !== "")
-                                onClicked: { if (root.bar) root.bar.connectBt(modelData.mac, modelData.connected); }
+                            subtitle: busyThis
+                                      ? (root.bar.btBusyAction === "forget" ? I18n.tr("Forgetting\u2026")
+                                         : (modelData.connected ? I18n.tr("Disconnecting\u2026") : I18n.tr("Connecting\u2026")))
+                                      : (confirming ? I18n.tr("Unpair and remove this device?")
+                                         : ((modelData.connected ? I18n.tr("Connected") : I18n.tr("Not Connected")) + (modelData.bat !== "" ? " \u00B7 " + modelData.bat + "%" : "")))
+                            Row {
+                                spacing: 6
+                                SButton {
+                                    t: pal; visible: !confirming; text: modelData.connected ? I18n.tr("Disconnect") : I18n.tr("Connect")
+                                    enabled: !(root.bar && root.bar.btBusy !== "")
+                                    onClicked: { if (root.bar) root.bar.connectBt(modelData.mac, modelData.connected); }
+                                }
+                                SButton {
+                                    t: pal; visible: !confirming; destructive: true; text: I18n.tr("Forget")
+                                    enabled: !(root.bar && root.bar.btBusy !== "")
+                                    onClicked: { btPane.confirmForgetMac = modelData.mac; btConfirmReset.restart(); }
+                                }
+                                SButton {
+                                    t: pal; visible: confirming; text: I18n.tr("Cancel")
+                                    onClicked: { btPane.confirmForgetMac = ""; btConfirmReset.stop(); }
+                                }
+                                SButton {
+                                    t: pal; visible: confirming; filledDestructive: true; text: I18n.tr("Confirm")
+                                    enabled: !(root.bar && root.bar.btBusy !== "")
+                                    onClicked: {
+                                        btPane.confirmForgetMac = "";
+                                        btConfirmReset.stop();
+                                        if (root.bar) root.bar.forgetBt(modelData.mac);
+                                    }
+                                }
                             }
                         }
                     }
@@ -2549,7 +2665,7 @@ Scope {
                                 width: 120; height: 10; radius: 5; color: pal.track; anchors.verticalCenter: parent.verticalCenter
                                 Rectangle { width: parent.width * batPane.pct / 100; height: parent.height; radius: 5; color: batPane.pct <= 20 && !batPane.charging ? "#FF453A" : "#30D158" }
                             }
-                            Text { text: batPane.pct + "%"; color: pal.text; font.family: root.fontForWeight(font.weight, pal.fam); font.pixelSize: 13; anchors.verticalCenter: parent.verticalCenter }
+                            Text { text: batPane.pct + "%"; color: pal.text; font.family: root.fontForWeight(Font.Normal, pal.fam); font.pixelSize: 13; anchors.verticalCenter: parent.verticalCenter }
                         }
                     }
                     SRow {
@@ -2722,8 +2838,8 @@ Scope {
                                     id: nameCol
                                     width: parent.width - badge.width - 12
                                     spacing: 2
-                                    Text { width: parent.width; text: addRow.modelData.name; elide: Text.ElideRight; color: pal.text; font.family: root.fontForWeight(font.weight, pal.fam); font.pixelSize: 13; font.weight: Font.DemiBold }
-                                    Text { width: parent.width; text: addRow.modelData.hint; wrapMode: Text.WordWrap; color: pal.text2; font.family: root.fontForWeight(font.weight, pal.fam); font.pixelSize: 12 }
+                                    Text { width: parent.width; text: addRow.modelData.name; elide: Text.ElideRight; color: pal.text; font.family: root.fontForWeight(Font.DemiBold, pal.fam); font.pixelSize: 13; font.weight: Font.DemiBold }
+                                    Text { width: parent.width; text: addRow.modelData.hint; wrapMode: Text.WordWrap; color: pal.text2; font.family: root.fontForWeight(Font.Normal, pal.fam); font.pixelSize: 12 }
                                 }
                                 Row {
                                     id: badge
@@ -2734,7 +2850,7 @@ Scope {
                                     Text {
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: addRow.onDesktop + I18n.tr(" on desktop")
-                                        color: pal.text2; font.family: root.fontForWeight(font.weight, pal.fam); font.pixelSize: 12
+                                        color: pal.text2; font.family: root.fontForWeight(Font.Normal, pal.fam); font.pixelSize: 12
                                     }
                                     SButton { t: pal; text: "\u2212"; onClicked: wgPane.removeOne(addRow.modelData.type) }
                                 }
@@ -2864,7 +2980,7 @@ Scope {
                                 selectByMouse: true
                                 color: pal.text
                                 selectionColor: pal.accent
-                                font.family: root.fontForWeight(font.weight, pal.fam)
+                                font.family: root.fontForWeight(Font.Normal, pal.fam)
                                 font.pixelSize: 12
                                 text: wgPane.wdg ? wgPane.wdg.cityName : ""
                                 onEditingFinished: { if (wgPane.wdg) wgPane.wdg.cityName = text; }
@@ -2914,7 +3030,7 @@ Scope {
                         x: 14; anchors.verticalCenter: parent.verticalCenter
                         width: parent.width - 220; wrapMode: Text.WordWrap
                         text: I18n.tr("Keep these display settings? Reverting in ") + root.revertLeft + " s."
-                        color: pal.text; font.family: root.fontForWeight(font.weight, pal.fam); font.pixelSize: 13; font.weight: Font.DemiBold
+                        color: pal.text; font.family: root.fontForWeight(Font.DemiBold, pal.fam); font.pixelSize: 13; font.weight: Font.DemiBold
                     }
                     Row {
                         anchors.right: parent.right; anchors.rightMargin: 12; anchors.verticalCenter: parent.verticalCenter
@@ -3201,7 +3317,7 @@ Scope {
                                         Text {
                                             anchors.centerIn: parent
                                             text: "9:41"
-                                            font.family: Fonts.forWeight(font.weight, tile.modelData.fam); font.pixelSize: tile.modelData.tall ? 40 : 30
+                                            font.family: Fonts.forWeight(Math.max(100, Math.min(900, tile.modelData.w)), tile.modelData.fam); font.pixelSize: tile.modelData.tall ? 40 : 30
                                             font.weight: Math.max(100, Math.min(900, tile.modelData.w))
                                             font.variableAxes: ({ "wght": tile.modelData.w })
                                             color: tile.modelData.liquid ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(1, 1, 1, 0.78)
@@ -3210,7 +3326,7 @@ Scope {
                                         }
                                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: if (root.bar) root.bar.applyLockClockPreset(tile.modelData.id) }
                                     }
-                                    Text { anchors.horizontalCenter: parent.horizontalCenter; text: I18n.tr(tile.modelData.name); color: tile.sel ? pal.accent : pal.text; font.family: root.fontForWeight(font.weight, pal.fam); font.pixelSize: 12; font.weight: tile.sel ? Font.DemiBold : Font.Normal }
+                                    Text { anchors.horizontalCenter: parent.horizontalCenter; text: I18n.tr(tile.modelData.name); color: tile.sel ? pal.accent : pal.text; font.family: root.fontForWeight(tile.sel ? Font.DemiBold : Font.Normal, pal.fam); font.pixelSize: 12; font.weight: tile.sel ? Font.DemiBold : Font.Normal }
                                 }
                             }
                         }
@@ -3318,13 +3434,13 @@ Scope {
                             layer.enabled: true; layer.effect: MultiEffect { maskEnabled: true; maskSource: upMask; maskThresholdMin: 0.5; maskSpreadAtMin: 1.0 }
                         }
                     }
-                    Text { anchors.top: upic.bottom; anchors.topMargin: 8; anchors.horizontalCenter: parent.horizontalCenter; text: root.userName; color: pal.text; font.family: root.fontForWeight(font.weight, pal.fam); font.pixelSize: 17; font.weight: Font.DemiBold }
+                    Text { anchors.top: upic.bottom; anchors.topMargin: 8; anchors.horizontalCenter: parent.horizontalCenter; text: root.userName; color: pal.text; font.family: root.fontForWeight(Font.DemiBold, pal.fam); font.pixelSize: 17; font.weight: Font.DemiBold }
                 }
                 SCard {
                     t: pal
-                    SRow { t: pal; title: I18n.tr("Full name"); Text { text: root.userName; color: pal.text2; font.family: root.fontForWeight(font.weight, pal.fam); font.pixelSize: 13 } }
-                    SRow { t: pal; title: I18n.tr("Account name"); Text { text: Quickshell.env("USER"); color: pal.text2; font.family: root.fontForWeight(font.weight, pal.fam); font.pixelSize: 13 } }
-                    SRow { t: pal; title: I18n.tr("Home folder"); Text { text: Quickshell.env("HOME"); color: pal.text2; font.family: root.fontForWeight(font.weight, pal.fam); font.pixelSize: 13 } }
+                    SRow { t: pal; title: I18n.tr("Full name"); Text { text: root.userName; color: pal.text2; font.family: root.fontForWeight(Font.Normal, pal.fam); font.pixelSize: 13 } }
+                    SRow { t: pal; title: I18n.tr("Account name"); Text { text: Quickshell.env("USER"); color: pal.text2; font.family: root.fontForWeight(Font.Normal, pal.fam); font.pixelSize: 13 } }
+                    SRow { t: pal; title: I18n.tr("Home folder"); Text { text: Quickshell.env("HOME"); color: pal.text2; font.family: root.fontForWeight(Font.Normal, pal.fam); font.pixelSize: 13 } }
                     SRow {
                         t: pal; title: I18n.tr("Picture")
                         subtitle: I18n.tr("Used on the lock screen and here")
@@ -3484,7 +3600,7 @@ Scope {
                             horizontalAlignment: Text.AlignHCenter
                             text: "Gokko"
                             color: pal.text
-                            font.family: root.fontForWeight(font.weight, pal.fam)
+                            font.family: root.fontForWeight(Font.DemiBold, pal.fam)
                             font.pixelSize: 21
                             font.weight: Font.DemiBold
                         }
@@ -3494,7 +3610,7 @@ Scope {
                             horizontalAlignment: Text.AlignHCenter
                             text: "Ryoku • Quickshell"
                             color: pal.text2
-                            font.family: root.fontForWeight(font.weight, pal.fam)
+                            font.family: root.fontForWeight(Font.Normal, pal.fam)
                             font.pixelSize: 12
                         }
                     }
@@ -3508,7 +3624,7 @@ Scope {
                         Text {
                             text: "~/.config/ryoku"
                             color: pal.text2
-                            font.family: root.fontForWeight(font.weight, pal.fam)
+                            font.family: root.fontForWeight(Font.Normal, pal.fam)
                             font.pixelSize: 13
                         }
                     }
@@ -4476,8 +4592,10 @@ Scope {
         PanelWindow {
             id: win
             required property var modelData
+            // hotplug-safe geometry: never re-binds sizes to a dying ShellScreen (see ScreenGeom.qml)
+            MacParts.ScreenGeom { id: dockGeo; screen: win.modelData }
             screen: modelData
-            visible: root.monitor === "" || modelData.name === root.monitor
+            visible: root.monitor === "" || dockGeo.sname === root.monitor
 
             anchors { left: true; right: true; bottom: true }
             implicitHeight: root.windowHeight
@@ -4616,7 +4734,7 @@ Scope {
                 property real menuCx: 0
                 readonly property bool menuOpen: menuItem !== null
                 readonly property bool wantsHide: root.hideMode === "always"
-                    || (root.hideMode === "smart" && root.busyMonitors[win.modelData.name] === true)
+                    || (root.hideMode === "smart" && root.busyMonitors[dockGeo.sname] === true)
                 property bool dragging: false
                 property int dragIndex: -1
                 property int dragTarget: -1
@@ -4651,8 +4769,8 @@ Scope {
                 }
                 function wsel() { return 'window = "address:' + tearAddr + '"'; }
                 function realPos() {
-                    return { x: Math.round(win.modelData.x + tearX - tearW / 2),
-                             y: Math.round(win.modelData.y + tearGhost.offY + tearY - tearH * 0.035) };
+                    return { x: Math.round(dockGeo.sx + tearX - tearW / 2),
+                             y: Math.round(dockGeo.sy + tearGhost.offY + tearY - tearH * 0.035) };
                 }
                 function moveReal() {
                     if (!following || !tearAddr) return;
@@ -4699,7 +4817,7 @@ Scope {
                     if (item.kind === "win") {
                         var h = hyprOf(item.tl), o = h ? h.lastIpcObject : null;
                         tearAddr = h ? ("0x" + h.address.replace(/^0x/, "")) : "";
-                        var sw = win.modelData.width, sh = win.modelData.height;
+                        var sw = dockGeo.sw, sh = dockGeo.sh;
                         var w = (o && o.size) ? o.size[0] : (gsv.implicitWidth || 900);
                         var hh = (o && o.size) ? o.size[1] : (gsv.implicitHeight || 600);
                         // a fullscreen / huge window comes off as a comfortable floating size, like macOS restoring it
@@ -4710,7 +4828,7 @@ Scope {
                         oldSnap.shown = false; oldOut.stop();
                         oldVisible = !!(o && o.at && o.workspace && mon0 && mon0.activeWorkspace && o.workspace.id === mon0.activeWorkspace.id);
                         if (oldVisible) {
-                            oldSnap.x = o.at[0] - win.modelData.x; oldSnap.y = o.at[1] - win.modelData.y;
+                            oldSnap.x = o.at[0] - dockGeo.sx; oldSnap.y = o.at[1] - dockGeo.sy;
                             oldSnap.width = o.size[0]; oldSnap.height = o.size[1];
                             oldSv.captureSource = item.tl;          // one still frame (live: false)
                         }
@@ -4833,9 +4951,9 @@ Scope {
                     sourceComponent: Item {
                         id: bd
                         x: 0
-                        y: -(win.modelData.height - ui.height)
-                        width: win.modelData.width
-                        height: win.modelData.height
+                        y: -(dockGeo.sh - ui.height)
+                        width: dockGeo.sw
+                        height: dockGeo.sh
 
                         // placeholder until a wallpaper loads: deliberately colourful so a missing wallpaper is obvious
                         Rectangle {
@@ -4848,7 +4966,7 @@ Scope {
                         Image {
                             id: wpShown
                             anchors.fill: parent
-                            source: root.fileUrl(root.wallpaperFor(win.modelData.name))
+                            source: root.fileUrl(root.wallpaperFor(dockGeo.sname))
                             visible: status === Image.Ready
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
@@ -4864,7 +4982,7 @@ Scope {
                             anchors.fill: parent
                             video: root.bar ? root.bar.glassVideo : ""
                             live: root.glassLive
-                            paused: !!root.bar && (root.bar.gaming || root.bar.screenCovered[win.modelData.name] === true)
+                            paused: !!root.bar && (root.bar.gaming || root.bar.screenCovered[dockGeo.sname] === true)
                         }
 
                         ListModel { id: wm }
@@ -4940,7 +5058,7 @@ Scope {
                         function sync() {
                             var mon = null;
                             for (var i = 0; i < root.monData.length; i++)
-                                if (root.monData[i].name === win.modelData.name) mon = root.monData[i];
+                                if (root.monData[i].name === dockGeo.sname) mon = root.monData[i];
                             if (!mon) return;
                             var ws = [mon.activeWorkspace ? mon.activeWorkspace.id : -999];
                             if (mon.specialWorkspace && mon.specialWorkspace.id !== 0) ws.push(mon.specialWorkspace.id);
@@ -5016,7 +5134,7 @@ Scope {
                                 live: !ui.tucked
                                 visible: false
                                 sourceRect: Qt.rect(dock.x - parent.padPx - parent.margin,
-                                                    dock.y + (win.modelData.height - ui.height) - parent.padPx - parent.margin,
+                                                    dock.y + (dockGeo.sh - ui.height) - parent.padPx - parent.margin,
                                                     dock.width + 2 * (parent.padPx + parent.margin),
                                                     dock.height + 2 * (parent.padPx + parent.margin))
                                 textureSize: Qt.size(Math.max(1, Math.round(sourceRect.width * dg.ds)), Math.max(1, Math.round(sourceRect.height * dg.ds)))
@@ -5401,7 +5519,7 @@ Scope {
                                         text: cell.isSep ? "" : ((cell.modelData.kind === "win" && cell.modelData.tl && cell.modelData.tl.title) ? cell.modelData.tl.title : cell.modelData.name)
                                         color: "white"
                                         font.pixelSize: 13
-                                        font.family: root.fontForWeight(font.weight, root.fontFamily)
+                                        font.family: root.fontForWeight(Font.Normal, root.fontFamily)
                                     }
                                 }
 
@@ -5532,7 +5650,7 @@ Scope {
                                     text: mi.isSep ? "" : (mi.armedNow ? I18n.tr("Click again to confirm") : I18n.tr(mi.modelData.label))
                                     color: mi.off ? Qt.rgba(1, 1, 1, 0.4) : "white"
                                     font.pixelSize: 13
-                                    font.family: root.fontForWeight(font.weight, root.fontFamily)
+                                    font.family: root.fontForWeight(Font.Normal, root.fontFamily)
                                 }
                                 MouseArea {
                                     id: mia

@@ -1,5 +1,5 @@
 import QtQuick
-import Qt5Compat.GraphicalEffects
+import QtQuick.Effects
 import Quickshell.Services.Notifications
 import shell.services
 import Ryoku.Ui.Singletons
@@ -202,18 +202,21 @@ Item {
                             ? Image.PreserveAspectCrop : Image.PreserveAspectFit
                         asynchronous: true
                         smooth: true
-                        visible: false
+                        visible: status === Image.Ready
+                        layer.enabled: visible
+                        layer.effect: MultiEffect {
+                            maskEnabled: true
+                            maskSource: sealMask
+                        }
                     }
 
-                    OpacityMask {
+                    Rectangle {
+                        id: sealMask
+
                         anchors.fill: sealMedia
-                        source: sealMedia
-                        maskSource: Rectangle {
-                            width: sealMedia.width
-                            height: sealMedia.height
-                            radius: width / 2
-                        }
-                        visible: sealMedia.status === Image.Ready
+                        radius: width / 2
+                        visible: false
+                        layer.enabled: true
                     }
 
                     Text {

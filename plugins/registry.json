@@ -2,6 +2,38 @@
   "schema": 1,
   "plugins": [
     {
+      "id": "leetcode-summary",
+      "name": "LeetCode Summary",
+      "version": "0.1.0",
+      "path": "plugins/leetcode-summary",
+      "author": "Manish <159711477+mannish01@users.noreply.github.com>",
+      "upstream": "https://github.com/mannish01/LeetCode-Summary",
+      "summary": "A bar glyph with a click-through panel showing your LeetCode solved counts, rank, streak, acceptance and 12-week activity.",
+      "description": "A community topbarGlyph plugin backed by the public alfa-leetcode-api used in the author's portfolio. Type any LeetCode username in the panel and press Enter to see that profile's solved counts, global rank, easy/medium/hard split, streak, acceptance rate and 12-week activity grid. Complete snapshots are cached under the plugin state directory for offline fallback; a partial API outage never overwrites a good cache.",
+      "license": "MIT",
+      "tags": [
+        "bar-widget",
+        "leetcode",
+        "statistics",
+        "developer"
+      ],
+      "accent": "#8f8378",
+      "surface": "#101010",
+      "preview": "assets/preview-widget.png",
+      "screenshots": [
+        "assets/preview-widget.png"
+      ],
+      "manifest": "product-manifest.json",
+      "manifestSha256": "86e5f6542aac02d91ff62a7344ceb4ce8f72a858877b3071ef20f26807cf8f93",
+      "official": false,
+      "tagline": "Your LeetCode summary, one click from the bar.",
+      "icon": "",
+      "hosts": [
+        "topbarGlyph"
+      ],
+      "lastUpdated": "2026-11-30"
+    },
+    {
       "id": "apptime",
       "name": "App Time",
       "version": "0.3.0",
@@ -1412,12 +1444,12 @@
     {
       "id": "recent-downloads",
       "name": "Recent Downloads",
-      "version": "0.1.4",
+      "version": "0.2.0",
       "path": "plugins/recent-downloads",
       "author": "Manish <159711477+mannish01@users.noreply.github.com>",
       "upstream": "https://github.com/mannish01/Recent-Downloads",
-      "summary": "A minimal bar button with a quick list of recent files from Downloads.",
-      "description": "Browse recently downloaded files directly from the Ryoku QS Bar. Open files with their default applications or open the Downloads folder.",
+      "summary": "A minimal bar button with a searchable, sortable list of recent files from Downloads.",
+      "description": "Browse recently downloaded files directly from the Ryoku QS Bar. Filter by name or type, sort by date, name or size, open files with their default applications, and open the Downloads folder.",
       "license": "MIT",
       "tags": [
         "bar-widget",
@@ -1432,14 +1464,14 @@
         "assets/preview-panel.png"
       ],
       "manifest": "product-manifest.json",
-      "manifestSha256": "bad3770df0d352674fd8694a80f1668076b7d31d690c3325a33fbae6f46dda77",
+      "manifestSha256": "1ca1eff001f33eb992405f5f1cd3e51c3209b8ff5f5e71792c5776bc8f8f0722",
       "official": false,
-      "tagline": "Your latest downloads, one click away.",
+      "tagline": "Your latest downloads, sorted your way.",
       "icon": "",
       "hosts": [
         "topbarGlyph"
       ],
-      "lastUpdated": "2026-11-11"
+      "lastUpdated": "2026-11-29"
     },
     {
       "id": "happ-status",
@@ -1498,6 +1530,37 @@
         "topbarGlyph"
       ],
       "lastUpdated": "2026-11-09"
+    },
+    {
+      "id": "qrpin",
+      "name": "QR Pin",
+      "version": "0.1.0",
+      "path": "plugins/qrpin",
+      "author": "Visnu <109976023+visnudeva@users.noreply.github.com>",
+      "upstream": "https://github.com/visnudeva/ryostore/tree/main/plugins/qrpin",
+      "summary": "Pin any URL as a QR code on the wallpaper.",
+      "description": "Pin any URL as a QR code on the wallpaper. Stays until you clear it.",
+      "tags": [
+        "qr",
+        "url",
+        "desktop-widget",
+        "share"
+      ],
+      "accent": "#8f8378",
+      "surface": "#101010",
+      "preview": "assets/preview-widget.png",
+      "screenshots": [
+        "assets/preview-widget.png"
+      ],
+      "manifest": "product-manifest.json",
+      "manifestSha256": "23ee1e9c298a12f19e6f189ac1d64853d94c83a3b484673aa1a40f7aa43c0115",
+      "official": false,
+      "tagline": "Pin any URL as a QR code on the wallpaper.",
+      "icon": "qr_code_2",
+      "hosts": [
+        "desktopWidget"
+      ],
+      "lastUpdated": "2026-11-24"
     }
   ]
 }

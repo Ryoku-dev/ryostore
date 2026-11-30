@@ -1,24 +1,52 @@
 # Recent Downloads
 
-A small Ryoku QS Bar button for browsing the latest files in the user's XDG Downloads folder.
+A minimal Ryoku QS Bar button with a searchable, sortable list of the latest files in your Downloads folder.
 
-## Use
+![Recent Downloads panel](assets/preview-widget.png)
 
-The bar glyph shows a minimal down-arrow icon and the tooltip **Recent Downloads**. Click it to open a panel with up to ten completed files, sorted by modification time. Click a file to open it with the desktop's default application, or use **Open Downloads folder**. Refresh rescans the folder.
+The glyph on the bar is shown in [the bar capture](assets/preview-panel.png).
 
-## Placement
+## What it does
 
-The plugin is registered as a QS Bar widget but is intentionally installed without a bar placement. In Bar Studio, open **QS Bar Settings → Layout → Add widget**, add **Recent Downloads**, then move it to the left, center, or right lane and reorder it. The selected layout is stored by Ryoku and persists across bar and system restarts. The plugin manifest does not set a default lane.
+Click the down-arrow glyph to open a panel of completed downloads. Each row shows the file name, size and age; click a row to open the file with the desktop's default application. The panel has:
 
-## Data and dependencies
+- a name filter (case-insensitive substring match),
+- type chips for **All / Docs / Images / Media / Archives / Other**,
+- a status line showing how many of the scanned files are displayed and the active sort order,
+- a refresh button, a five-second refresh while open, and an **Open Downloads folder** action.
 
-`bin/recent-downloads` reads file names, paths, sizes, and modification times in the XDG Downloads directory. It skips hidden files, directories, and common partial-download suffixes. It writes no files and makes no network requests. Clicking a file or the folder launches `xdg-open` with that path as a separate argument.
+The bar glyph shows an optional count badge of the files found. All file names render as plain text, so a downloaded file cannot inject rich text into the panel.
 
-The helper uses Python 3 and `xdg-user-dir` to locate the XDG Downloads directory, falling back to `~/Downloads`. These commands and `xdg-open` are declared in the manifest.
+## Install
 
-## Files
+Install from Ryoku Settings → Add-ons → Plugins → Recent Downloads. It is a community plugin (`official: false`); Ryoku does not review or maintain it.
 
-- `service/Main.qml`: requests and holds the recent-file list.
-- `content/Widget.qml`: themed glyph and tooltip.
-- `content/Panel.qml`: recent-file panel and open actions.
+## How it plugs in
+
+The plugin registers as a `topbarGlyph`. It ships no default bar lane: in **QS Bar Settings → Layout → Add widget**, add **Recent Downloads**, then place and reorder it. The choice persists in Ryoku's bar layout.
+
+| Setting | Type | Default | Effect |
+| --- | --- | --- | --- |
+| `sortBy` | choice | `newest` | `newest`, `oldest`, `name` (A–Z), `largest`, `smallest` |
+| `limit` | int | `10` | Rows shown in the panel, clamped to 5–30 |
+| `showCount` | toggle | `true` | Show the file count badge on the bar glyph |
+
+Settings are declared in `manifest.json`, read from `pluginApi.pluginSettings` behind defaults, and clamped/allowlisted in `service/Main.qml`. No setting is ever interpolated into a command line.
+
+## Security and privacy
+
+`bin/recent-downloads` reads names, paths, sizes and modification times in the XDG Downloads directory. It skips hidden files, symlinks, directories and common partial-download suffixes, scans every eligible entry and returns at most 60 files sorted by modification time. There is no arbitrary entry cap, so directory order can never hide a newly downloaded file; the badge and status use the total number of eligible files, not the 60-row display cap. It writes nothing, contacts no network host, and requests no privilege. `xdg-open` receives a single, separate path argument, and the service only passes paths inside the resolved Downloads directory (`allowedPath`). No file content is read.
+
+Dependencies: Python 3, `xdg-user-dir` (with a `~/Downloads` fallback) and `xdg-open`, all declared in the manifest. There are no network or privileged capabilities.
+
+## Develop tree
+
+- `service/Main.qml`: settings, bounded state, path guard and open actions.
+- `content/Widget.qml`: themed glyph, count badge and tooltip.
+- `content/Panel.qml`: search, type filters, sorting, file list and status.
 - `bin/recent-downloads`: read-only XDG Downloads scanner.
+- `assets/`: real captures of the glyph and panel.
+
+## Credits and maintenance
+
+Written by Manish (<159711477+mannish01@users.noreply.github.com>), MIT licensed. The contributor maintains this plugin: compatibility, updates and security fixes are reported and released through <https://github.com/mannish01/Recent-Downloads>.

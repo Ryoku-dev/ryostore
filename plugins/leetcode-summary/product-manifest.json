@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "leetcode-summary",
+  "category": "plugins",
+  "version": "0.1.0",
+  "destination": "ryoku/plugins/leetcode-summary",
+  "files": [
+    {
+      "source": ".gitignore",
+      "destination": ".gitignore",
+      "sha256": "379dfa9273952c08fa44042de676ed4addc26a7c4d4c90235d6ff2c73dffb810",
+      "mode": "0644",
+      "size": 22,
+      "install": true
+    },
+    {
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "sha256": "cc6fbab09c64ad8762e668ae69c36d8ebee8735c20cbc37d136e20b18aa64269",
+      "mode": "0644",
+      "size": 1063,
+      "install": false
+    },
+    {
+      "source": "README.md",
+      "destination": "README.md",
+      "sha256": "b624c9986fa17506a245a299eaf1921ed90d04f68d8bdf202f06d759f9fc4b88",
+      "mode": "0644",
+      "size": 2502,
+      "install": false
+    },
+    {
+      "source": "assets/preview-widget.png",
+      "destination": "assets/preview-widget.png",
+      "sha256": "cf8bb012ab906daf5dfee2eb696ddceaba8843226979707e4d6617258f0416a3",
+      "mode": "0644",
+      "size": 86080,
+      "install": false
+    },
+    {
+      "source": "bin/leetcode_summary.py",
+      "destination": "bin/leetcode_summary.py",
+      "sha256": "cb0bfd81fe6b91d6bf9e6d3f0547abab105988ebb2d7e54bb2ae1e834433e703",
+      "mode": "0644",
+      "size": 5089,
+      "install": true
+    },
+    {
+      "source": "content/Panel.qml",
+      "destination": "content/Panel.qml",
+      "sha256": "3a966eb6a6e7bb42e3e8a66d13b27abf718b2aaaab505d1f406cd509c7d19029",
+      "mode": "0644",
+      "size": 13507,
+      "install": true
+    },
+    {
+      "source": "content/Widget.qml",
+      "destination": "content/Widget.qml",
+      "sha256": "e2bd30e4d11616d329bde2279290d7a22beb082fd0c403ce618664be17d7d987",
+      "mode": "0644",
+      "size": 2318,
+      "install": true
+    },
+    {
+      "source": "manifest.json",
+      "destination": "manifest.json",
+      "sha256": "839e452d45378ee06a396caf3714698bb1daab4854cb72796e1985e1c96cf0a8",
+      "mode": "0644",
+      "size": 1622,
+      "install": true
+    },
+    {
+      "source": "service/Main.qml",
+      "destination": "service/Main.qml",
+      "sha256": "c91469bcacf5ae9c95b472b8b05b16887bb37e9df8835a682798819f37308d63",
+      "mode": "0644",
+      "size": 4500,
+      "install": true
+    }
+  ],
+  "license": "MIT"
+}
