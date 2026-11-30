@@ -1561,6 +1561,41 @@
         "desktopWidget"
       ],
       "lastUpdated": "2026-11-24"
+    },
+    {
+      "id": "ryoku-navbar-pets",
+      "name": "Navbar Pets",
+      "version": "0.1.0",
+      "path": "plugins/ryoku-navbar-pets",
+      "author": "Manish <159711477+mannish01@users.noreply.github.com>",
+      "upstream": "https://github.com/mannish01/Ryoku-Navbar-Pets",
+      "summary": "Original pixel-art pets for the Ryoku bar and desktop: eight species, five skies, treats, ball play and head pats.",
+      "description": "A native Ryoku companion scene with two hosts: a tiny pixel pet in the bar and a matching desktop tile. Eight original 16x16 species, five QML-painted scenic skies, treat chasing with happy particles, a bouncing ball, head pats, adjustable companions and sprite size, and a calm reduced-motion mode. No network, no external commands, no file writes; only settings are persisted through the host API.",
+      "tags": [
+        "pets",
+        "pixel-art",
+        "companion",
+        "bar-widget",
+        "desktop-widget",
+        "fun"
+      ],
+      "accent": "#c88a9b",
+      "surface": "#101010",
+      "preview": "assets/preview-widget.png",
+      "screenshots": [
+        "assets/preview-widget.png",
+        "assets/preview-panel.png"
+      ],
+      "manifest": "product-manifest.json",
+      "manifestSha256": "d5eff5c462e3f35c356ba96507b4b87acabf4e0478f0ab2b62e8c55cd5fc906d",
+      "official": false,
+      "tagline": "Pixel-art companions that live in your bar and on your desktop.",
+      "icon": "pets",
+      "hosts": [
+        "topbarGlyph",
+        "desktopWidget"
+      ],
+      "lastUpdated": "2026-11-30"
     }
   ]
 }

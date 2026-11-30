@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "id": "ryoku-navbar-pets",
+  "category": "plugins",
+  "version": "0.1.0",
+  "destination": "ryoku/plugins/ryoku-navbar-pets",
+  "files": [
+    {
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "sha256": "cc6fbab09c64ad8762e668ae69c36d8ebee8735c20cbc37d136e20b18aa64269",
+      "mode": "0644",
+      "size": 1063,
+      "install": false
+    },
+    {
+      "source": "README.md",
+      "destination": "README.md",
+      "sha256": "99f6a4035c6d735bd83a8f4ecce450712d407afec241d8b39af7b24bcd08622f",
+      "mode": "0644",
+      "size": 3567,
+      "install": false
+    },
+    {
+      "source": "assets/preview-panel.png",
+      "destination": "assets/preview-panel.png",
+      "sha256": "dac4efbfa67db868ebc1e160ac38feedcb5b634cd21045e80617da61186024bb",
+      "mode": "0644",
+      "size": 75916,
+      "install": false
+    },
+    {
+      "source": "assets/preview-widget.png",
+      "destination": "assets/preview-widget.png",
+      "sha256": "76bce1231b233dd9f39ec42605ae6e25371b3c2a0fec5b6df0f02856473ed805",
+      "mode": "0644",
+      "size": 29809,
+      "install": false
+    },
+    {
+      "source": "content/Card.qml",
+      "destination": "content/Card.qml",
+      "sha256": "c04c575628b6334b7aaecc2f7ce67e10516a4918150edaefca0c163c98650590",
+      "mode": "0644",
+      "size": 3729,
+      "install": true
+    },
+    {
+      "source": "content/Glyph.qml",
+      "destination": "content/Glyph.qml",
+      "sha256": "a851123467e6523a1dc6ce8b222eb9e9e03a756a555ec0773fa2e9370debf22d",
+      "mode": "0644",
+      "size": 2391,
+      "install": true
+    },
+    {
+      "source": "content/Panel.qml",
+      "destination": "content/Panel.qml",
+      "sha256": "c915cb76db42c2237a502d128f781c513653646b355676dfc5a6ee21c92647f2",
+      "mode": "0644",
+      "size": 7140,
+      "install": true
+    },
+    {
+      "source": "content/PetSprite.qml",
+      "destination": "content/PetSprite.qml",
+      "sha256": "6839053bf2e496acab9d44ddbbcf92378720668c80a684aa12134414218034ef",
+      "mode": "0644",
+      "size": 1375,
+      "install": true
+    },
+    {
+      "source": "content/Pets.js",
+      "destination": "content/Pets.js",
+      "sha256": "5b5ff488e5a1b8779de12241c3a68119afb91097621b6f5bb8178c3ea35aeb09",
+      "mode": "0644",
+      "size": 5615,
+      "install": true
+    },
+    {
+      "source": "content/Scene.qml",
+      "destination": "content/Scene.qml",
+      "sha256": "4d3ef041f0bfaf44d79471a5ffc0b37e973bd7a969c7300632af260906ed791a",
+      "mode": "0644",
+      "size": 4431,
+      "install": true
+    },
+    {
+      "source": "content/Widget.qml",
+      "destination": "content/Widget.qml",
+      "sha256": "b7ec32a6bc1153e6c2eabf8d2ffee95e7de1c7afa79b106eaa8cd8a5b460169d",
+      "mode": "0644",
+      "size": 1523,
+      "install": true
+    },
+    {
+      "source": "manifest.json",
+      "destination": "manifest.json",
+      "sha256": "fa877c05accb66874e5c9de9a16be9b784649589b4c8ed6778aca5090a4bd962",
+      "mode": "0644",
+      "size": 2982,
+      "install": true
+    },
+    {
+      "source": "service/Main.qml",
+      "destination": "service/Main.qml",
+      "sha256": "3e7e4153d8c7215d899e8db5a7f9ae0e620949f978b6e8f10f8840c2f6db56d6",
+      "mode": "0644",
+      "size": 11079,
+      "install": true
+    }
+  ]
+}
