@@ -25,6 +25,9 @@ Item {
         ? service.pets[0].id : (service ? service.pet : "cat")
     readonly property string mood: service && service.pets.length ? service.pets[0].mood : "calm"
 
+    onActiveChanged: if (root.service) root.service.setHostActive("bar", root.active)
+    Component.onCompleted: if (root.service) root.service.setHostActive("bar", root.active)
+
     implicitWidth: Math.max(22 * root.s, sprite.implicitWidth + 10 * root.s)
     implicitHeight: Math.max(20 * root.s, sprite.implicitHeight)
 

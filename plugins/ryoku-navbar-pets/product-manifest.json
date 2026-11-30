@@ -40,17 +40,17 @@
     {
       "source": "content/Card.qml",
       "destination": "content/Card.qml",
-      "sha256": "0ad309dd5d927b23c437e774aa731ab87225c8a6202101daf8ee9f12db8c6076",
+      "sha256": "c04c575628b6334b7aaecc2f7ce67e10516a4918150edaefca0c163c98650590",
       "mode": "0644",
-      "size": 3542,
+      "size": 3729,
       "install": true
     },
     {
       "source": "content/Glyph.qml",
       "destination": "content/Glyph.qml",
-      "sha256": "3b9d11fd4fc016f6ecee9e7dc6ed50adcb95d27e388c2e92410b5553c46a7166",
+      "sha256": "a851123467e6523a1dc6ce8b222eb9e9e03a756a555ec0773fa2e9370debf22d",
       "mode": "0644",
-      "size": 2212,
+      "size": 2391,
       "install": true
     },
     {
@@ -88,9 +88,9 @@
     {
       "source": "content/Widget.qml",
       "destination": "content/Widget.qml",
-      "sha256": "ad21115060b6c776700ef9172f71601588967d9f031444b33581cc0f9cd5e0d6",
+      "sha256": "b7ec32a6bc1153e6c2eabf8d2ffee95e7de1c7afa79b106eaa8cd8a5b460169d",
       "mode": "0644",
-      "size": 1417,
+      "size": 1523,
       "install": true
     },
     {
@@ -104,9 +104,9 @@
     {
       "source": "service/Main.qml",
       "destination": "service/Main.qml",
-      "sha256": "b612401d13b7179d21200084dd1232a048249eb6c9443c1d74eb88a6c3feab0d",
+      "sha256": "3e7e4153d8c7215d899e8db5a7f9ae0e620949f978b6e8f10f8840c2f6db56d6",
       "mode": "0644",
-      "size": 8890,
+      "size": 11079,
       "install": true
     }
   ]

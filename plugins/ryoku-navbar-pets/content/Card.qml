@@ -20,6 +20,9 @@ Item {
 
     readonly property var service: pluginApi ? pluginApi.mainInstance : null
 
+    onActiveChanged: if (root.service) root.service.setHostActive("desktop", root.active)
+    Component.onCompleted: if (root.service) root.service.setHostActive("desktop", root.active)
+
     implicitWidth: 320 * root.s
     implicitHeight: 224 * root.s
 

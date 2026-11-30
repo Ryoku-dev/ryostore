@@ -27,11 +27,13 @@ Item {
 
     Loader {
         id: glyphLoader
+        anchors.fill: parent
         active: root.isGlyph
         sourceComponent: Glyph {
             pluginApi: root.pluginApi
             active: root.active
             open: root.open
+            onRequestClose: root.requestClose()
             density: root.density
             s: root.s
             widthBudget: root.widthBudget
@@ -40,6 +42,7 @@ Item {
 
     Loader {
         id: cardLoader
+        anchors.fill: parent
         active: !root.isGlyph
         sourceComponent: Card {
             pluginApi: root.pluginApi

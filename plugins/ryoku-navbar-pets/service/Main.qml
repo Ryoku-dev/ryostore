@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import "../content/Pets.js" as Pets
 
 // Headless simulation for the bar pet and its scene. It owns no UI: views only
 // read pets/ball/treats/particles and call the action functions. State lives in
@@ -12,6 +11,26 @@ Item {
     property var pluginApi
     readonly property var settings: pluginApi ? pluginApi.pluginSettings : null
     readonly property bool ready: !!(pluginApi && pluginApi.pluginDir)
+
+    // Local palette/species helpers: the service must not import from a parent
+    // directory, and the sprite definitions live with the views in Pets.js.
+    readonly property var palettes: [
+        { id: "dawn",   name: "Dawn",   skyTop: "#2b1f3d", skyBottom: "#c86b6b", far: "#6b405c", near: "#3d2b45", ground: "#241c2e", tint: "#f0a6a0" },
+        { id: "meadow", name: "Meadow", skyTop: "#123044", skyBottom: "#3f8c8c", far: "#2c6b63", near: "#1d4a46", ground: "#14302f", tint: "#9ad7b2" },
+        { id: "dusk",   name: "Dusk",   skyTop: "#1b1b38", skyBottom: "#70406b", far: "#49345e", near: "#2e2547", ground: "#1d1930", tint: "#c99ad6" },
+        { id: "night",  name: "Night",  skyTop: "#0a1024", skyBottom: "#1c2c4a", far: "#1a2542", near: "#121a30", ground: "#0c1222", tint: "#9fb8ff" },
+        { id: "candy",  name: "Candy",  skyTop: "#3a1f42", skyBottom: "#a85c8c", far: "#7a4275", near: "#502e57", ground: "#33203a", tint: "#ffb3d1" }
+    ]
+    readonly property var speciesIds: ["cat", "dog", "panda", "fox", "rat", "frog", "bird", "dragon"]
+
+    function paletteFor(id) {
+        for (var i = 0; i < svc.palettes.length; i++)
+            if (svc.palettes[i].id === id) return svc.palettes[i];
+        return svc.palettes[0];
+    }
+    function speciesName(id) {
+        return String(id).charAt(0).toUpperCase() + String(id).slice(1);
+    }
 
     function _str(key, fallback) {
         return settings && settings[key] !== undefined && String(settings[key]).length > 0
@@ -37,16 +56,18 @@ Item {
     readonly property bool ballEnabled: svc._bool("ball", true)
     readonly property bool reducedMotion: svc._bool("reducedMotion", false)
     readonly property int pixelScale: Math.min(4, Math.max(1, svc._int("pixelScale", 2)))
-    readonly property var palette: Pets.theme(svc.theme)
+    readonly property var palette: svc.paletteFor(svc.theme)
 
     readonly property real sceneWidth: 320
     readonly property real sceneHeight: 160
-    readonly property int spriteSize: 32
+    readonly property int spriteSize: 16 * svc.pixelScale
 
     property var pets: []
     property var treats: []
     property var particles: []
-    property var ball: ({ x: 150, y: 40, vx: 1.6, vy: 0.4, active: true })
+    property var ball: ({ x: 150, y: 40, vx: 1.6, vy: 0.4, active: svc.ballEnabled })
+    property var activeHosts: ({})
+    property bool hostReported: false
     property int treatsGiven: 0
     property int playCount: 0
     property string lastAction: ""
@@ -54,9 +75,23 @@ Item {
     function rand(a, b) { return a + Math.random() * (b - a); }
     function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
+    // Views report whether their host is visible. Before the first report the
+    // simulation runs so a harness or a single host still animates.
+    function setHostActive(name, active) {
+        var map = svc.hostReported ? svc.activeHosts : {};
+        map[name] = !!active;
+        svc.activeHosts = map;
+        svc.hostReported = true;
+    }
+    readonly property bool anyHostActive: {
+        if (!svc.hostReported) return true;
+        for (var key in svc.activeHosts) if (svc.activeHosts[key]) return true;
+        return false;
+    }
+
     function speciesFor(index) {
         if (svc.pet !== "mixed") return svc.pet;
-        var ids = ["cat", "dog", "panda", "fox", "rat", "frog", "bird", "dragon"];
+        var ids = svc.speciesIds;
         return ids[(index * 3 + 1) % ids.length];
     }
 
@@ -95,26 +130,23 @@ Item {
         var pet = svc.pets[idx];
         var list = svc.treats.slice();
         list.push({ x: svc.clamp(pet.x + svc.rand(-50, 50), 4, svc.sceneWidth - 12),
-                    y: svc.sceneHeight - 16, index: idx, life: 220 });
+                    y: svc.sceneHeight - svc.spriteSize - 6, index: idx, life: 220 });
         svc.treats = list;
         svc.treatsGiven++;
-        svc.lastAction = "Treat for the " + Pets.byId(pet.id).name.toLowerCase() + "!";
+        svc.lastAction = "Treat for the " + svc.speciesName(pet.id).toLowerCase() + "!";
     }
 
     function playBall() {
         svc.ball = { x: svc.rand(40, 260), y: 24, vx: svc.rand(-2.2, 2.2), vy: svc.rand(-1, 1), active: true };
+        svc.save("ball", true);
         svc.playCount++;
         svc.lastAction = "Ball is bouncing";
     }
 
     function toggleBall() {
-        if (!svc.ball.active) {
-            svc.playBall();
-        } else {
-            var b = svc.ball;
-            svc.ball = { x: b.x, y: b.y, vx: b.vx, vy: b.vy, active: false };
-            svc.lastAction = "Ball parked";
-        }
+        var next = !svc.ball.active;
+        svc.setBall(next);
+        svc.lastAction = next ? "Ball is bouncing" : "Ball parked";
     }
 
     function petAll() {
@@ -132,7 +164,7 @@ Item {
     function setPet(id) { svc.save("pet", id); svc.populate(); }
     function setTheme(id) { svc.save("theme", id); }
     function cycleTheme() {
-        var ids = Pets.THEMES.map(function (t) { return t.id; });
+        var ids = svc.palettes.map(function (t) { return t.id; });
         var at = ids.indexOf(svc.theme);
         svc.save("theme", ids[(at + 1) % ids.length]);
     }
@@ -157,7 +189,9 @@ Item {
             hop: p.hop, target: p.target
         }; });
 
-        var b = svc.ball;
+        var currentBall = svc.ball;
+        var b = { x: currentBall.x, y: currentBall.y, vx: currentBall.vx,
+                  vy: currentBall.vy, active: currentBall.active };
         if (b.active) {
             b.vy += 0.22 * step;
             b.x += b.vx * step;
@@ -181,10 +215,11 @@ Item {
                     target.vx += (dx / dist) * 0.16 * step;
                     if (dy < -8) target.vy -= 0.9 * step;
                 }
-                if (dist < 14) {
+                // Treats sit on the ground, so consume on horizontal overlap.
+                if (Math.abs(dx) < 14) {
                     target.mood = "happy";
                     svc.addParticle(treat.x, treat.y, "crumb");
-                    svc.lastAction = Pets.byId(target.id).name + " enjoyed the treat";
+                    svc.lastAction = svc.speciesName(target.id) + " enjoyed the treat";
                     continue;
                 }
             }
@@ -228,7 +263,7 @@ Item {
     }
 
     Timer {
-        running: svc.ready
+        running: svc.ready && svc.anyHostActive
         interval: svc.reducedMotion ? 240 : 50
         repeat: true
         onTriggered: svc.tick()
@@ -237,5 +272,6 @@ Item {
     onReadyChanged: if (svc.ready) svc.populate()
     onCompanionsChanged: if (svc.ready && svc.pets.length !== svc.companions) svc.populate()
     onPetChanged: if (svc.ready) svc.populate()
+    onBallEnabledChanged: svc.setBall(svc.ballEnabled)
     Component.onCompleted: if (svc.ready) svc.populate()
 }
