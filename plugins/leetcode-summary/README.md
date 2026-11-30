@@ -23,10 +23,14 @@ API key is needed.
 - `content/Widget.qml`: the view both hosts mount; dispatches on density to
   `Glyph.qml` at `glyph` and `Card.qml` at `compact`.
 - `content/Glyph.qml`: the bar glyph. Shows the solved count when `showCount`
-  is on and a tooltip with the handle, rank and streak.
+  is on and a tooltip with the handle, rank, streak and acceptance rate.
 - `content/Card.qml`: the desktop tile with the same stats, a difficulty bar,
-  a 12-week activity grid and the top languages. A click opens your profile.
-- `content/Panel.qml`: the click-through summary with the editable username field.
+  a 12-column activity grid (one column per week, today outlined), accepted /
+  submission totals, an optional solved-progress track and the top languages.
+  A click opens your profile; hovering highlights the card. The status pill
+  distinguishes `SET USERNAME`, `IDLE`, `SYNCING`, `SAVED` and `LIVE`.
+- `content/Panel.qml`: the click-through summary with the editable username field
+  and accepted / submission totals.
 - `bin/leetcode_summary.py`: fetches `/profile`, `/solved`, `/calendar` and
   `/language` in parallel, computes the compact figures and caches a good snapshot.
 

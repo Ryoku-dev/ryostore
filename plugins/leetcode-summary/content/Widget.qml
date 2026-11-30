@@ -32,6 +32,7 @@ Item {
         sourceComponent: Glyph {
             pluginApi: root.pluginApi
             active: root.active
+            open: root.open
             density: root.density
             s: root.s
             widthBudget: root.widthBudget

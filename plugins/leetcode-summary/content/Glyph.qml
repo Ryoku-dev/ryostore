@@ -65,6 +65,7 @@ Item {
         ToolTip.text: stats.username
             ? "@" + stats.username + "  ·  " + root.solved + " solved  ·  "
               + (stats.rankText || "-") + " rank  ·  " + root.streak + "d streak"
+              + "  ·  " + (stats.acceptance || 0) + "% accept"
             : "LeetCode Summary"
         ToolTip.delay: 450
         ToolTip.timeout: 3000

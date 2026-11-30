@@ -24,9 +24,9 @@
     {
       "source": "README.md",
       "destination": "README.md",
-      "sha256": "d595d51c8ef6b8f951c067b2f8f33c1d94679f5d032cf60368ec998eece5c180",
+      "sha256": "2a2faf141e68b4d5264a9bce441f56115e6646ca03aa126ce5b3cb16a9bad458",
       "mode": "0644",
-      "size": 3494,
+      "size": 3772,
       "install": false
     },
     {
@@ -56,33 +56,33 @@
     {
       "source": "content/Card.qml",
       "destination": "content/Card.qml",
-      "sha256": "4c50731090e208a7e4dd4b330885933af03991f5b078b7de14220f529aad7b42",
+      "sha256": "e1b1eb1fd231c23c951f0452641e8d0d22a717f320c5fa20f1d568c90068fbff",
       "mode": "0644",
-      "size": 8876,
+      "size": 10484,
       "install": true
     },
     {
       "source": "content/Glyph.qml",
       "destination": "content/Glyph.qml",
-      "sha256": "a069004823f57779f56aef80b4900c76250a62591ca70f4467e4d34a98ce0d2f",
+      "sha256": "1cffe9dbf0c0568a471f8312dc3f730314b72fda0b1a26c4571fec0dd3b769e2",
       "mode": "0644",
-      "size": 2313,
+      "size": 2377,
       "install": true
     },
     {
       "source": "content/Panel.qml",
       "destination": "content/Panel.qml",
-      "sha256": "3a966eb6a6e7bb42e3e8a66d13b27abf718b2aaaab505d1f406cd509c7d19029",
+      "sha256": "a1f45d7626d39e8708af44d7c5e4a1206b39ab9fc851766b67cc5d41ecf05f72",
       "mode": "0644",
-      "size": 13507,
+      "size": 13774,
       "install": true
     },
     {
       "source": "content/Widget.qml",
       "destination": "content/Widget.qml",
-      "sha256": "943d662a29c8ad9d3d436394522cf5e6aa0fecabe42867b18e2a9f6a84c3bd26",
+      "sha256": "117df909043155e7cb6f86603b572da81d25084e1356bc188df28a6b55a3dd10",
       "mode": "0644",
-      "size": 1470,
+      "size": 1498,
       "install": true
     },
     {

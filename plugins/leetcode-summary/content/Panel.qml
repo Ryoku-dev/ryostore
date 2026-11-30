@@ -135,6 +135,13 @@ Item {
                 font.pixelSize: 10 * root.s
                 font.letterSpacing: 1.2
             }
+
+            Text {
+                text: (root.stats.accepted || 0) + " accepted / " + (root.stats.submissions || 0) + " submissions"
+                color: Theme.faint
+                font.family: Theme.font
+                font.pixelSize: 9 * root.s
+            }
         }
 
         Row {

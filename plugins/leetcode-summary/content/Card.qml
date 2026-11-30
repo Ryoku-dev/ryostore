@@ -40,6 +40,8 @@ Item {
     readonly property int streak: num(root.stats.streak)
     readonly property int acceptance: num(root.stats.acceptance)
     readonly property int activeDays: num(root.stats.activeDays)
+    readonly property int accepted: num(root.stats.accepted)
+    readonly property int submissions: num(root.stats.submissions)
     readonly property string username: root.stats.username ? root.stats.username : ""
 
     implicitWidth: 320 * root.s
@@ -48,7 +50,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         color: Theme.cardTop
-        border.color: Theme.hair
+        border.color: tileMouse.containsMouse ? Theme.accent : Theme.hair
         border.width: 1
         radius: Theme.radius
     }
@@ -79,7 +81,10 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: 14 * root.s
         anchors.verticalCenter: header.verticalCenter
-        text: service && service.loading ? "SYNCING" : (service && service.errorText ? "SAVED" : "LIVE")
+        text: !root.username ? "SET USERNAME"
+            : (service && service.loading) ? "SYNCING"
+            : (service && service.errorText) ? "SAVED"
+            : (Object.keys(root.stats).length > 0) ? "LIVE" : "IDLE"
         color: Theme.cardBot
         font.family: Theme.mono
         font.pixelSize: 9 * root.s
@@ -115,6 +120,7 @@ Item {
     }
 
     Text {
+        id: rankLine
         anchors.top: solvedNumber.bottom
         anchors.topMargin: 3 * root.s
         anchors.left: parent.left
@@ -123,6 +129,24 @@ Item {
         color: Theme.dim
         font.family: Theme.mono
         font.pixelSize: 9 * root.s
+    }
+
+    // Optional progress track: solved against the platform's question total.
+    Rectangle {
+        anchors.left: rankLine.right
+        anchors.leftMargin: 10 * root.s
+        anchors.verticalCenter: rankLine.verticalCenter
+        visible: num(root.stats.total) > 0
+        width: 70 * root.s
+        height: 4 * root.s
+        radius: Theme.radius
+        color: Theme.hair
+        Rectangle {
+            width: Math.min(parent.width, parent.width * root.solved / Math.max(1, num(root.stats.total)))
+            height: parent.height
+            radius: Theme.radius
+            color: Theme.accent
+        }
     }
 
     // Difficulty split — a single hairline bar with three accent tints.
@@ -203,6 +227,17 @@ Item {
         font.pixelSize: 9 * root.s
     }
 
+    Text {
+        anchors.top: rule.bottom
+        anchors.topMargin: 22 * root.s
+        anchors.left: parent.left
+        anchors.leftMargin: 118 * root.s
+        text: root.accepted + "/" + root.submissions + " ACCEPTED"
+        color: Theme.faint
+        font.family: Theme.mono
+        font.pixelSize: 8 * root.s
+    }
+
     // Twelve weeks of activity, seven days per column.
     Text {
         id: dotsLabel
@@ -223,17 +258,20 @@ Item {
         anchors.topMargin: 8 * root.s
         anchors.right: parent.right
         anchors.rightMargin: 14 * root.s
-        columns: 7
+        columns: 12
         spacing: 3 * root.s
 
         Repeater {
             model: root.dots
             delegate: Rectangle {
                 required property var modelData
+                required property int index
                 property int level: modelData ? Number(modelData) : 0
                 width: 4 * root.s
                 height: 4 * root.s
                 radius: Theme.radius
+                border.width: index === root.dots.length - 1 ? 1 : 0
+                border.color: Theme.accent
                 color: level === 0
                     ? Theme.hair
                     : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18 + 0.82 * level / 5)
@@ -256,8 +294,9 @@ Item {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 10 * root.s
         text: {
+            if (!root.username) return "SET A USERNAME IN THE BAR PANEL";
             var langs = root.stats.languages ? root.stats.languages : [];
-            if (!langs.length) return "Fetching languages…";
+            if (!langs.length) return service && service.loading ? "Fetching languages…" : "No language data";
             return langs.map(function (item) { return item.name + " " + item.count; }).join("  ·  ");
         }
         color: Theme.dim
@@ -279,10 +318,12 @@ Item {
     }
 
     MouseArea {
+        id: tileMouse
         anchors.fill: parent
+        hoverEnabled: true
         onClicked: {
             if (root.username)
-                Qt.openUrlExternally("https://leetcode.com/u/" + root.username + "/");
+                Qt.openUrlExternally("https://leetcode.com/u/" + encodeURIComponent(root.username) + "/");
         }
     }
 }
