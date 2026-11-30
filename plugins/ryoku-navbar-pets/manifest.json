@@ -1,0 +1,118 @@
+{
+  "id": "ryoku-navbar-pets",
+  "name": "Navbar Pets",
+  "version": "0.1.0",
+  "author": "Manish <159711477+mannish01@users.noreply.github.com>",
+  "description": "Original pixel-art companions for the Ryoku bar and desktop: eight hand-built species, five scenic skies, treat chasing, a bouncing ball, head pats and a shared playful state.",
+  "license": "MIT",
+  "official": false,
+  "hosts": [
+    "topbarGlyph",
+    "desktopWidget"
+  ],
+  "entryPoints": {
+    "main": "service/Main.qml",
+    "content": "content/Widget.qml",
+    "panel": "content/Panel.qml"
+  },
+  "panel": {
+    "width": 320
+  },
+  "files": [
+    "content/Pets.js",
+    "content/PetSprite.qml",
+    "content/Scene.qml",
+    "content/Glyph.qml",
+    "content/Card.qml",
+    "assets/preview-widget.png",
+    "assets/preview-panel.png"
+  ],
+  "capabilities": {
+    "densities": [
+      "glyph",
+      "compact"
+    ]
+  },
+  "defaults": {
+    "host": "topbarGlyph",
+    "label": "Navbar Pets",
+    "desktopWidget": {
+      "x": 1280,
+      "y": 120,
+      "scale": 1,
+      "locked": false
+    },
+    "icon": "pets"
+  },
+  "dependencies": {
+    "commands": []
+  },
+  "metadata": {
+    "settings": [
+      {
+        "key": "pet",
+        "type": "choice",
+        "label": "Companion species",
+        "group": "Navbar Pets",
+        "default": "mixed",
+        "options": [
+          { "value": "mixed", "label": "Mixed (one of each)" },
+          { "value": "cat", "label": "Cat" },
+          { "value": "dog", "label": "Dog" },
+          { "value": "panda", "label": "Panda" },
+          { "value": "fox", "label": "Fox" },
+          { "value": "rat", "label": "Rat" },
+          { "value": "frog", "label": "Frog" },
+          { "value": "bird", "label": "Bird" },
+          { "value": "dragon", "label": "Dragon" }
+        ]
+      },
+      {
+        "key": "theme",
+        "type": "choice",
+        "label": "Scenic sky",
+        "group": "Navbar Pets",
+        "default": "dawn",
+        "options": [
+          { "value": "dawn", "label": "Dawn" },
+          { "value": "meadow", "label": "Meadow" },
+          { "value": "dusk", "label": "Dusk" },
+          { "value": "night", "label": "Night" },
+          { "value": "candy", "label": "Candy" }
+        ]
+      },
+      {
+        "key": "companions",
+        "type": "int",
+        "label": "Number of companions",
+        "group": "Navbar Pets",
+        "default": 2,
+        "min": 1,
+        "max": 4
+      },
+      {
+        "key": "pixelScale",
+        "type": "int",
+        "label": "Sprite pixel size",
+        "group": "Navbar Pets",
+        "default": 2,
+        "min": 1,
+        "max": 4
+      },
+      {
+        "key": "ball",
+        "type": "toggle",
+        "label": "Bouncing ball",
+        "group": "Navbar Pets",
+        "default": true
+      },
+      {
+        "key": "reducedMotion",
+        "type": "toggle",
+        "label": "Calm mode (reduced motion)",
+        "group": "Navbar Pets",
+        "default": false
+      }
+    ]
+  }
+}
