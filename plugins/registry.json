@@ -421,6 +421,8 @@
       "version": "2.1.0",
       "path": "plugins/vpn",
       "author": "neur0map <hello@ryoku.dev>",
+      "upstream": "https://github.com/ryoku-dev/ryostore/tree/main/plugins/vpn",
+      "discord": "https://discord.gg/8KjBmUEyKA",
       "summary": "Watch and switch your VPN from the bar: a Tailscale switch with the tunnel's dossier, an exit-node picker with automatic route acceptance...",
       "description": "Watch and switch your VPN from the bar: a Tailscale switch with the tunnel's dossier, an exit-node picker with automatic route acceptance and a clean-restart that flushes stale routing tables, plus your NetworkManager VPN and WireGuard profiles, in a bar panel or a desktop card.",
       "tags": [
