@@ -1,98 +1,78 @@
 # VPN
 
-A community plugin for the [Ryoku](https://ryoku.dev) desktop. It watches your
-VPN and lets you switch it from the top bar (a single mark that opens a panel) or
-from a card on the wallpaper. It knows two backends and shows whichever you have.
+Watch and switch your VPN from the Ryoku bar. A Tailscale switch with the
+tunnel's dossier, an **exit-node picker**, **automatic acceptance of advertised
+routes**, and a **clean restart** that flushes stale routing tables — plus your
+NetworkManager VPN and WireGuard profiles. Available as a bar panel
+(`topbarGlyph`) or a desktop card (`desktopWidget`).
 
-![VPN widget on the bar](assets/preview-widget.png)
-![VPN card on the desktop](assets/preview-desktop.png)
+## Features
 
-## What it does
+### Tailscale
+- One-tap **turn on / off**, with the tunnel dossier: device, MagicDNS name,
+  IPv4/IPv6 (copy the IP), tailnet, relay, peer count, version, and any health
+  warnings Tailscale reports.
+- **Exit-node picker** *(new in 2.1.0)* — when connected, every peer that
+  advertises itself as an exit node is listed; tap **USE** to route all traffic
+  through it (`tailscale set --exit-node=<ip> --exit-node-allow-lan-access`). The
+  active node is marked **IN USE**; **STOP USING** clears it.
+- **Accept advertised routes automatically** *(new in 2.1.0)* — when the
+  *Accept advertised subnet routes automatically* setting is on (default), a
+  subnet route another node announces is honoured by adding `--accept-routes` on
+  turn-on and when an exit node is picked.
+- **Clean restart** *(new in 2.1.0)* — the **CLEAN RESTART** button (two-tap
+  confirm) clears the exit node, brings Tailscale down, then restarts the
+  `tailscaled` daemon so the policy-routing table and the `ts-*` firewall chains
+  are torn down and rebuilt from scratch, leaving no stale route behind after a
+  killed session. The daemon restart goes through the edition-agnostic
+  `ryoku-host` init seam.
+- **Operator gate** — if Tailscale refuses a switch for want of an operator, the
+  panel offers a one-time **AUTHORISE** that sets the current user as operator so
+  later switches need no password.
 
-- **On the bar** it rides as one Material mark, `vpn_lock` in the accent when a
-  tunnel is up and `vpn_key_off` in the dim ink when none is, with the
-  connection name or IP beside it. A left click opens the plugin's bar panel; the
-  mark itself never changes the network.
-- **The panel** (and the desktop card) show the tunnel's details and the switches
-  that turn it on or off.
-
-### Backends
-
-**Tailscale** (when the `tailscale` command is present). The panel shows a switch
-and the dossier: device (host name), name (MagicDNS name), IPv4 (with a COPY
-button), IPv6, tailnet, exit node (with STOP USING when one is active), relay,
-peers online/total, and version, plus any health warnings Tailscale reports. An
-ADMIN CONSOLE button opens your machines page.
-
-**NetworkManager**. Every VPN and WireGuard profile NetworkManager knows, each
-with a switch; an active profile also shows its device, IPv4 and gateway.
+### NetworkManager
+- Lists your VPN and WireGuard profiles (never a `tun` device or an
+  externally-managed connection); turn each on/off by UUID, with per-active
+  address, gateway and DNS.
 
 ## Settings
 
 | Key | Type | Default | What it does |
 |---|---|---|---|
-| `poll` | int (3..60) | `10` | Seconds between refreshes. |
-| `barLabel` | choice `none`/`name`/`ip` | `name` | What rides beside the bar mark. |
-| `confirmOff` | toggle | `true` | Ask before turning off a VPN that is using an exit node. |
+| `poll` | int (3–60) | 10 | Refresh cadence in seconds. |
+| `barLabel` | choice | `name` | What rides beside the bar mark: nothing, the connection name, or the IPv4. |
+| `confirmOff` | toggle | on | Ask before turning off an exit-node tunnel. |
+| `acceptRoutes` | toggle | on | Accept advertised subnet routes automatically. |
 
-Turning off an exit-node Tailscale tunnel arms once (`TURN OFF? traffic leaves
-the exit node`) and only acts on the second tap, so you never drop your exit node
-by accident. The arm clears after three seconds.
+## What it runs, reads and writes
 
-## What it runs
+- **Reads** VPN state by running `tailscale status --json` and
+  `nmcli -t … connection/device show`. No files are read or written outside the
+  plugin's own state.
+- **Writes** only Tailscale/NetworkManager preferences, and only on an explicit
+  tap: `tailscale up|down|set`, `nmcli connection up|down`.
 
-Every external command, and exactly when:
+### Capabilities
 
-| Command | When |
-|---|---|
-| `tailscale status --json` | on load, every `poll` seconds, and 1 s after any action (also the probe that decides Tailscale is installed) |
-| `tailscale up` | the switch, turning Tailscale on |
-| `tailscale down` | the switch, turning Tailscale off |
-| `tailscale set --exit-node=` | the exit node's STOP USING button |
-| `pkexec tailscale set --operator=<user>` | the panel's AUTHORISE button only (see below) |
-| `nmcli -t -f NAME,UUID,TYPE,DEVICE,STATE connection show` | on load and every `poll` seconds |
-| `nmcli -t -f IP4.ADDRESS,IP6.ADDRESS,IP4.GATEWAY,IP4.DNS device show <device>` | for each active profile after a poll |
-| `nmcli connection up\|down uuid <uuid>` | a NetworkManager profile's switch |
-| `wl-copy <ip>` | the IPv4 COPY button |
-| `xdg-open https://login.tailscale.com/admin/machines` | the ADMIN CONSOLE button |
+- **network**: `login.tailscale.com` — opening the admin console
+  (`xdg-open`), on the **ADMIN CONSOLE** tap only.
+- **privileged** (via `pkexec`, on an explicit tap only, polkit asks once):
+  - `pkexec tailscale set --operator` — the one-time operator authorisation.
+  - `pkexec ryoku-host svc --system restart tailscaled` — the clean-restart
+    daemon flush, routed through the `ryoku-host` init seam so it works on any
+    Ryoku edition (systemd, dinit, …).
 
-`<user>` is `$USER` from the shell's environment.
+### Dependencies
 
-## What it never does
+`tailscale`, `nmcli`, `wl-copy`, `xdg-open`, and `ryoku-host` (the platform init
+seam, used for the clean restart) with a `tailscaled` service.
 
-- **It never touches a `tun` device through `nmcli`, and never a connection
-  NetworkManager reports as external or unmanaged.** Those are other software's
-  tunnels (a Tailscale `tun`, a container link, a VPN a different tool brought
-  up); switching them off from here would fight whatever owns them, so the
-  NetworkManager backend only ever lists and toggles real `vpn` and `wireguard`
-  profiles.
-- **No mutation ever happens on a bar-mark click.** The mark only opens the
-  panel; every up/down/stop is a deliberate button in the panel or the card.
+## Credits
 
-## The operator note
-
-Tailscale only lets its *operator* change its state without root. On a machine
-where no operator is set, `tailscale up` (and the other switches) fail with
-`Access denied: prefs write access denied`. When that happens the panel shows an
-AUTHORISE button that runs `pkexec tailscale set --operator=<user>` once: polkit
-asks for your password, sets you as the operator, and the action you tried is
-retried automatically. After that, the switches work without a prompt. This is
-the plugin's only privileged command, it runs only on that explicit click, and
-it is declared in the manifest's `capabilities.privileged`.
-
-## Requirements
-
-- **Tailscale** (`tailscale` on `PATH`) for the Tailscale backend, and/or
-  **NetworkManager** (`nmcli`) for the NetworkManager backend. The plugin shows
-  whichever it finds; with neither, the panel says so.
-- `wl-copy` (wl-clipboard) for the COPY button and `xdg-open` for ADMIN CONSOLE.
-
-## Where it lists
-
-This is a community plugin (`official: false`), so it appears under **QS Bar
-Settings > Community** with the store's community warning, its author, its switch
-and its settings.
+Created and maintained by **neur0map** `<hello@ryoku.dev>`.
+Exit-node picker, automatic route acceptance and clean-restart (2.1.0)
+contributed by **Jarek Armengol** ([@Glitchboi-sudo](https://github.com/Glitchboi-sudo)).
 
 ## License
 
-MIT (c) neur0map. See [LICENSE](LICENSE).
+MIT.

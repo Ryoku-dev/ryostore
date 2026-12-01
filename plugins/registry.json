@@ -418,13 +418,13 @@
     {
       "id": "vpn",
       "name": "VPN",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "path": "plugins/vpn",
       "author": "neur0map <hello@ryoku.dev>",
       "upstream": "https://github.com/ryoku-dev/ryostore/tree/main/plugins/vpn",
       "discord": "https://discord.gg/8KjBmUEyKA",
-      "summary": "Watch and switch your VPN from the bar: a Tailscale switch with the tunnel's dossier, and your NetworkManager VPN and WireGuard profiles,...",
-      "description": "Watch and switch your VPN from the bar: a Tailscale switch with the tunnel's dossier, and your NetworkManager VPN and WireGuard profiles, in a bar panel or a desktop card.",
+      "summary": "Watch and switch your VPN from the bar: a Tailscale switch with the tunnel's dossier, an exit-node picker with automatic route acceptance...",
+      "description": "Watch and switch your VPN from the bar: a Tailscale switch with the tunnel's dossier, an exit-node picker with automatic route acceptance and a clean-restart that flushes stale routing tables, plus your NetworkManager VPN and WireGuard profiles, in a bar panel or a desktop card.",
       "tags": [
         "vpn",
         "network",
@@ -440,15 +440,15 @@
         "assets/preview-desktop.png"
       ],
       "manifest": "product-manifest.json",
-      "manifestSha256": "5493894e33ace5e10fd4dd4db0007e9b1a666178cee5927d106d8011e758b80c",
+      "manifestSha256": "ae187e9406784006fcfebbe00e0d0f23bfbf283d27839ab57b5910f195293eff",
       "official": false,
-      "tagline": "Watch and switch your VPN from the bar: a Tailscale switch with the tunnel's dossier, and your NetworkManager VPN and WireGuard profiles,...",
+      "tagline": "Watch and switch your VPN from the bar: a Tailscale switch with the tunnel's dossier, an exit-node picker with automatic route acceptance...",
       "icon": "vpn_lock",
       "hosts": [
         "topbarGlyph",
         "desktopWidget"
       ],
-      "lastUpdated": "2026-09-02"
+      "lastUpdated": "2026-12-01"
     },
     {
       "id": "public-ip",

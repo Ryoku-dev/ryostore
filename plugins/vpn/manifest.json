@@ -1,9 +1,9 @@
 {
   "id": "vpn",
   "name": "VPN",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "author": "neur0map <hello@ryoku.dev>",
-  "description": "Watch and switch your VPN from the bar: a Tailscale switch with the tunnel's dossier, and your NetworkManager VPN and WireGuard profiles, in a bar panel or a desktop card.",
+  "description": "Watch and switch your VPN from the bar: a Tailscale switch with the tunnel's dossier, an exit-node picker with automatic route acceptance and a clean-restart that flushes stale routing tables, plus your NetworkManager VPN and WireGuard profiles, in a bar panel or a desktop card.",
   "license": "MIT",
   "official": false,
   "tags": [
@@ -37,7 +37,8 @@
       "login.tailscale.com"
     ],
     "privileged": [
-      "pkexec tailscale set --operator"
+      "pkexec tailscale set --operator",
+      "pkexec ryoku-host svc --system restart tailscaled"
     ]
   },
   "hosts": [
@@ -87,6 +88,13 @@
         "key": "confirmOff",
         "type": "toggle",
         "label": "Ask before turning off an exit-node VPN",
+        "group": "VPN",
+        "default": true
+      },
+      {
+        "key": "acceptRoutes",
+        "type": "toggle",
+        "label": "Accept advertised subnet routes automatically",
         "group": "VPN",
         "default": true
       }

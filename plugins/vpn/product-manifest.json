@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "vpn",
   "category": "plugins",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "destination": "ryoku/plugins/vpn",
   "files": [
     {
@@ -16,9 +16,9 @@
     {
       "source": "README.md",
       "destination": "README.md",
-      "sha256": "16a13daf4dea10d5040fda3e9e990e6ee5f43480cda63651972e7a35fc6ed6db",
+      "sha256": "c7514a324325bd5f391177ba2b09813feedad2d7629b23ce986e6cd9a8d19a68",
       "mode": "0644",
-      "size": 4572,
+      "size": 3607,
       "install": false
     },
     {
@@ -32,9 +32,9 @@
     {
       "source": "assets/preview-widget.png",
       "destination": "assets/preview-widget.png",
-      "sha256": "7f06135117d1ee94e1665f04c193d87bc9abdfdc72e2e277cd4a32707404e9ad",
+      "sha256": "1e2b5e89fe8ad386dc710b76dc7070b60bc8608912857e4c8dbae766ee5bafb7",
       "mode": "0644",
-      "size": 51983,
+      "size": 79376,
       "install": false
     },
     {
@@ -46,12 +46,12 @@
       "install": true
     },
     {
-        "source": "content/Glyph.qml",
-        "destination": "content/Glyph.qml",
-        "sha256": "302fb0a2163bbf88ab8d73f2ebd57c8b01b69ab5fdaf36534deffaf2df6b57a5",
-        "mode": "0644",
-        "size": 4046,
-        "install": true
+      "source": "content/Glyph.qml",
+      "destination": "content/Glyph.qml",
+      "sha256": "302fb0a2163bbf88ab8d73f2ebd57c8b01b69ab5fdaf36534deffaf2df6b57a5",
+      "mode": "0644",
+      "size": 4046,
+      "install": true
     },
     {
       "source": "content/InfoRow.qml",
@@ -64,9 +64,9 @@
     {
       "source": "content/Panel.qml",
       "destination": "content/Panel.qml",
-      "sha256": "0ca1e6e135d1142178b3d104773f8fc0d71d86ced122d3dd71fcf68881705268",
+      "sha256": "b5c24c61d63e2989155351631e995877afb189abce1d74e871301f79c33dc609",
       "mode": "0644",
-      "size": 15288,
+      "size": 19067,
       "install": true
     },
     {
@@ -80,17 +80,17 @@
     {
       "source": "manifest.json",
       "destination": "manifest.json",
-      "sha256": "af8cf7da1c281b130d7973fc1c9ccbea5aba043fbff95d2fc272eb7d65c13b77",
+      "sha256": "9bcf2e052b76b4b7af06cae8ab8e0889786d8d169d9bbd25607e08f1d146b6ab",
       "mode": "0644",
-      "size": 2010,
+      "size": 2365,
       "install": true
     },
     {
       "source": "service/Main.qml",
       "destination": "service/Main.qml",
-      "sha256": "02725bbdb386da47fc16c4273137e6da77634b7cd823fb7d7dfe8a108a5a1b7f",
+      "sha256": "6669bbbb3c39a9dc0689d75b4f133a3d34064e7badbe92900db88f023a74497c",
       "mode": "0644",
-      "size": 20304,
+      "size": 25804,
       "install": true
     }
   ]
