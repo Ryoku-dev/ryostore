@@ -154,6 +154,9 @@ Item {
             // arm state for the confirm-off flow
             property bool armed: false
             Timer { id: disarm; interval: 3000; repeat: false; onTriggered: tsCard.armed = false }
+            // arm state for the clean-restart flow (privileged, disruptive)
+            property bool resetArmed: false
+            Timer { id: resetDisarm; interval: 3000; repeat: false; onTriggered: tsCard.resetArmed = false }
 
             Eyebrow { label: "Tailscale"; s: root.s }
 
@@ -236,6 +239,48 @@ Item {
                 InfoRow { s: root.s; label: qsTr("Version"); value: root.ts ? root.ts.version : "" }
             }
 
+            // ── exit-node picker ──────────────────────────────────────────
+            // The peers that advertise themselves as exit nodes; tap USE to route
+            // through one (accepting advertised routes when that setting is on).
+            Column {
+                width: parent.width
+                spacing: 6 * root.s
+                visible: root.ts && root.ts.up && root.ts.exitNodes.length > 0
+
+                Divider {}
+                Eyebrow { label: "Exit nodes"; s: root.s }
+
+                Repeater {
+                    model: root.ts ? root.ts.exitNodes : []
+                    delegate: Item {
+                        id: exrow
+                        required property var modelData
+                        width: parent ? parent.width : 0
+                        height: 24 * root.s
+                        Text {
+                            anchors.left: parent.left
+                            anchors.right: exBtn.left
+                            anchors.rightMargin: 8 * root.s
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: exrow.modelData.name
+                            color: exrow.modelData.active ? Theme.accent : Theme.cream
+                            font.family: Theme.font
+                            font.pixelSize: 11.5 * root.s
+                            font.weight: exrow.modelData.active ? Font.DemiBold : Font.Normal
+                            elide: Text.ElideRight
+                        }
+                        Btn {
+                            id: exBtn
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            enabledAction: !exrow.modelData.active
+                            label: exrow.modelData.active ? qsTr("IN USE") : qsTr("USE")
+                            onTapped: if (root.ts) root.ts.useExitNode(exrow.modelData.addr)
+                        }
+                    }
+                }
+            }
+
             // health warnings, when tailscale reports any
             Column {
                 width: parent.width
@@ -274,7 +319,8 @@ Item {
 
             Divider {}
 
-            // footer
+            // footer: admin console + a clean restart that flushes the routing
+            // tables (clears the exit node, downs Tailscale, restarts the daemon).
             Item {
                 width: parent.width
                 height: 24 * root.s
@@ -284,6 +330,35 @@ Item {
                     label: qsTr("ADMIN CONSOLE")
                     onTapped: if (root.ts) root.ts.openAdmin()
                 }
+                Btn {
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    strong: tsCard.resetArmed
+                    label: tsCard.resetArmed ? qsTr("CONFIRM RESET") : qsTr("CLEAN RESTART")
+                    onTapped: {
+                        if (!root.ts) return;
+                        if (!tsCard.resetArmed) {
+                            tsCard.resetArmed = true;
+                            resetDisarm.restart();
+                        } else {
+                            tsCard.resetArmed = false;
+                            resetDisarm.stop();
+                            root.ts.resetClean();
+                        }
+                    }
+                }
+            }
+
+            // what the clean restart will do, shown only while armed
+            Text {
+                width: parent.width
+                visible: tsCard.resetArmed
+                text: qsTr("CONFIRM? downs Tailscale and restarts the daemon to clear stale routes (asks for your password)")
+                color: Theme.gold
+                font.family: Theme.mono
+                font.pixelSize: 9.5 * root.s
+                font.letterSpacing: 0.6 * root.s
+                wrapMode: Text.WordWrap
             }
         }
 

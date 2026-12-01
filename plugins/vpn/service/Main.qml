@@ -42,6 +42,10 @@ Item {
     // Whether turning off an exit-node VPN asks first. A UI arm the views honour;
     // the service only exposes the flag and the exitNodeActive state it keys on.
     readonly property bool confirmOff: _bool("confirmOff", true)
+    // Whether to accept subnet routes advertised by tailnet peers. When on, a
+    // route another node announces is honoured automatically on turn-on and when
+    // an exit node is picked (tailscale --accept-routes).
+    readonly property bool acceptRoutes: _bool("acceptRoutes", true)
 
     // ── shared nmcli terse-line splitter ─────────────────────────────────────
     // Split one nmcli terse line on unescaped ':'. Terse mode backslash-escapes
@@ -145,7 +149,12 @@ Item {
         // Raised when a mutation is refused for want of an operator; cleared by
         // authorise(), which then re-runs the action that tripped it.
         property bool needsOperator: false
-        property string _pending: ""     // "up" | "down" | "exitoff"
+        property var _pendingCmd: null   // the exact command to retry after authorise
+        property string _pendingTag: ""  // its tag, for the lastAction label
+        // Peers advertising themselves as exit nodes, for the picker.
+        // [{id, name, dns, addr, active}] sorted by name; addr is the peer's
+        // Tailscale IPv4, the value passed to --exit-node.
+        property var exitNodes: []
 
         function _apply(text) {
             var j;
@@ -171,18 +180,35 @@ Item {
             ts.tailnet = ct.Name || "";
             ts.magicDns = j.MagicDNSSuffix || "";
             ts.version = j.Version || "";
-            // exit node: ExitNodeStatus.ID resolved against the peer table.
+            // exit node: ExitNodeStatus.ID resolved against the peer table, plus
+            // the roster of peers offering themselves as exit nodes, for the picker.
             var es = j.ExitNodeStatus || null;
             ts.exitNodeActive = !!es;
             var en = "";
             var peers = j.Peer || ({});
             var keys = Object.keys(peers);
             var online = 0;
+            var opts = [];
             for (var k = 0; k < keys.length; k++) {
                 var p = peers[keys[k]];
-                if (p && p.Online === true) online++;
-                if (es && p && p.ID === es.ID) en = p.HostName || "";
+                if (!p) continue;
+                if (p.Online === true) online++;
+                var isActive = !!(es && p.ID === es.ID);
+                if (isActive) en = p.HostName || "";
+                if (p.ExitNodeOption === true) {
+                    var pips = p.TailscaleIPs || [];
+                    var paddr = "";
+                    for (var pi = 0; pi < pips.length; pi++) {
+                        if (String(pips[pi]).indexOf(":") < 0) { paddr = pips[pi]; break; }
+                    }
+                    var pdn = p.DNSName || "";
+                    if (pdn.length > 0 && pdn.charAt(pdn.length - 1) === ".") pdn = pdn.slice(0, -1);
+                    opts.push({ id: p.ID, name: p.HostName || pdn || paddr,
+                                dns: pdn, addr: paddr || pdn, active: isActive });
+                }
             }
+            opts.sort(function (a, b) { return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0); });
+            ts.exitNodes = opts;
             ts.exitNodeName = en;
             ts.peersTotal = keys.length;
             ts.peersOnline = online;
@@ -232,16 +258,18 @@ Item {
         }
         function _label(tag) {
             return tag === "up" ? "up" : tag === "down" ? "down"
-                : tag === "exitoff" ? "exit-node off" : tag;
+                : tag === "exitoff" ? "exit-node off"
+                : tag === "exiton" ? "exit-node"
+                : tag === "routes" ? "accept-routes" : tag;
         }
         function _afterAct(code) {
             var err = String(ts._actErr).trim();
             if (code !== 0 && /access denied|--operator|\boperator\b/i.test(err)) {
-                // Refused for want of an operator: remember what to retry and ask
-                // the UI to offer AUTHORISE.
+                // Refused for want of an operator: remember the exact command to
+                // retry and ask the UI to offer AUTHORISE.
                 ts.needsOperator = true;
-                if (ts._actTag === "up" || ts._actTag === "down" || ts._actTag === "exitoff")
-                    ts._pending = ts._actTag;
+                ts._pendingCmd = _act.command;
+                ts._pendingTag = ts._actTag;
                 svc.lastAction = "tailscale " + ts._label(ts._actTag) + ": needs operator";
             } else if (code !== 0) {
                 svc.lastAction = "tailscale " + ts._label(ts._actTag) + ": "
@@ -252,9 +280,27 @@ Item {
             svc._bumpSoon();
         }
 
-        function turnOn()       { ts._run(["tailscale", "up"], "up"); }
+        // The accept-routes flag, always passed with an explicit value so turning
+        // the setting off actually clears Tailscale's persisted preference rather
+        // than leaving a previously-enabled one in force.
+        function _acceptFlag() { return "--accept-routes=" + (svc.acceptRoutes ? "true" : "false"); }
+
+        function turnOn()       { ts._run(["tailscale", "up", ts._acceptFlag()], "up"); }
         function turnOff()      { ts._run(["tailscale", "down"], "down"); }
         function stopExitNode() { ts._run(["tailscale", "set", "--exit-node="], "exitoff"); }
+        // Route all traffic through the named peer. addr is its Tailscale IP (the
+        // most reliable value for --exit-node). LAN access stays on so local
+        // devices remain reachable, and the accept-routes preference is set
+        // explicitly to match the acceptRoutes setting.
+        function useExitNode(addr) {
+            if (!addr || String(addr).length === 0) return;
+            ts._run(["tailscale", "set", "--exit-node=" + addr,
+                     "--exit-node-allow-lan-access", ts._acceptFlag()], "exiton");
+        }
+        // Accept (or stop accepting) subnet routes advertised by tailnet peers.
+        function setAcceptRoutes(on) {
+            ts._run(["tailscale", "set", "--accept-routes=" + (on ? "true" : "false")], "routes");
+        }
 
         // The one privileged action, from the panel's AUTHORISE tap only: set
         // this user as the operator so future up/down need no root. pkexec asks
@@ -276,11 +322,10 @@ Item {
             if (code === 0) {
                 ts.needsOperator = false;
                 svc.lastAction = "operator set; retrying";
-                var p = ts._pending;
-                ts._pending = "";
-                if (p === "up") ts.turnOn();
-                else if (p === "down") ts.turnOff();
-                else if (p === "exitoff") ts.stopExitNode();
+                var cmd = ts._pendingCmd, tag = ts._pendingTag;
+                ts._pendingCmd = null;
+                ts._pendingTag = "";
+                if (cmd) ts._run(cmd, tag);
                 svc._bumpSoon();
             } else {
                 svc.lastAction = "authorise cancelled";
@@ -291,6 +336,57 @@ Item {
         // clipboard selection or a browser handle.
         function copyIp()   { if (ts.ip4.length > 0) Quickshell.execDetached(["wl-copy", ts.ip4]); }
         function openAdmin() { Quickshell.execDetached(["xdg-open", "https://login.tailscale.com/admin/machines"]); }
+
+        // Clean restart, in two steps so only the daemon restart needs root:
+        //  1) non-privileged teardown — clear the exit node and bring Tailscale
+        //     down (the operator is allowed to, so no password here);
+        //  2) privileged restart of tailscaled through the ryoku-host init seam
+        //     (edition-agnostic: systemd, dinit, …) — tears down and rebuilds the
+        //     policy-routing table and the ts-* firewall chains from scratch, so no
+        //     stale route survives a killed session. pkexec asks once.
+        // The down in step 1 lands before the restart, so the daemon comes back
+        // with wantRunning=false and stays cleanly off.
+        property string _resetDownErr: ""
+        property Process _resetDown: Process {
+            // non-privileged; `&&` so a failed clear skips the down and the exit
+            // code reflects the first failure. stderr is kept, not discarded.
+            command: ["sh", "-c", "tailscale set --exit-node= && tailscale down"]
+            stderr: StdioCollector { onStreamFinished: ts._resetDownErr = text }
+            onExited: (code) => {
+                if (code !== 0) {
+                    // Teardown failed — do NOT restart the daemon, or it would come
+                    // back up with the old exit node while we falsely report "ok".
+                    var e = String(ts._resetDownErr).trim();
+                    if (/access denied|--operator|\boperator\b/i.test(e)) {
+                        ts.needsOperator = true;
+                        svc.lastAction = "clean restart: teardown needs operator";
+                    } else {
+                        svc.lastAction = "clean restart: teardown failed"
+                            + (e.length > 0 ? " — " + e.split("\n")[0] : "");
+                    }
+                    svc._bumpSoon();
+                    return;
+                }
+                ts._resetRestart.running = true;
+            }
+        }
+        property string _resetErr: ""
+        property Process _resetRestart: Process {
+            command: ["pkexec", "ryoku-host", "svc", "--system", "restart", "tailscaled"]
+            stderr: StdioCollector { onStreamFinished: ts._resetErr = text }
+            onExited: (code) => {
+                var e = String(ts._resetErr).trim();
+                svc.lastAction = code === 0 ? "clean restart: ok"
+                    : (e.length > 0 ? "clean restart: " + e.split("\n")[0]
+                                    : "clean restart cancelled");
+                svc._bumpSoon();
+            }
+        }
+        function resetClean() {
+            if (_resetDown.running || _resetRestart.running) return;
+            ts._resetErr = "";
+            _resetDown.running = true;
+        }
     }
 
     // ── NetworkManager backend ───────────────────────────────────────────────
