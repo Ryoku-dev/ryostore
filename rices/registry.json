@@ -251,6 +251,70 @@
       "official": false,
       "license": "MIT",
       "lastUpdated": "2026-10-01"
+    },
+    {
+      "id": "ryoku-neon",
+      "name": "Ryoku Neon",
+      "version": "1.0.0",
+      "path": "rices/ryoku-neon",
+      "author": "Eduardo Vieira",
+      "summary": "Neon light on true black, tuned for 4K OLED panels.",
+      "description": "A neon-on-true-black Ryoku desktop for OLED panels: #000000 surfaces, hot magenta, cyan and violet accents, a 2px rotating neon border, and a neon ronin walking a rain-soaked Tokyo alley under a holographic dragon.",
+      "tags": [
+        "dark",
+        "neon",
+        "cyberpunk",
+        "oled",
+        "japan"
+      ],
+      "accent": "#FF2E97",
+      "surface": "#000000",
+      "preview": "screenshots/desktop.webp",
+      "screenshots": [
+        "screenshots/desktop.webp"
+      ],
+      "manifest": "rice.json",
+      "manifestSha256": "dbaa980c01391e3486412668b30c7c19fb98bb829cfa6ff2f83d1efa216ce75b",
+      "createdWith": "1.1.0",
+      "color": "fixed",
+      "palette": "rices/ryoku-neon/palette.json",
+      "rounding": 8,
+      "wallpaper": "https://github.com/eduardojvieira/ryostore/releases/download/rices/ryoku-neon-wall.png",
+      "upstream": "https://github.com/eduardojvieira/ryostore/tree/feat/ryoku-neon-rices/rices/ryoku-neon",
+      "official": false,
+      "lastUpdated": "2026-12-02"
+    },
+    {
+      "id": "ryoku-neon-daylight",
+      "name": "Ryoku Neon Daylight",
+      "version": "1.0.0",
+      "path": "rices/ryoku-neon-daylight",
+      "author": "Eduardo Vieira",
+      "summary": "Ryoku Neon for daylight: lilac paper, black ink, neon accents.",
+      "description": "The outdoor companion to Ryoku Neon: lilac paper surfaces (no pure white), near-black ink, deep magenta, teal and violet accents at 4.5:1 or better, and the same neon ronin wallpaper with neon desktop widgets.",
+      "tags": [
+        "light",
+        "neon",
+        "cyberpunk",
+        "outdoor",
+        "japan"
+      ],
+      "accent": "#C2006F",
+      "surface": "#EEEBF3",
+      "preview": "screenshots/desktop.webp",
+      "screenshots": [
+        "screenshots/desktop.webp"
+      ],
+      "manifest": "rice.json",
+      "manifestSha256": "eab49c83272acda1f884db901473bfce6fc86e53e0b3cc5a206d6922ee97ac86",
+      "createdWith": "1.1.0",
+      "color": "fixed",
+      "palette": "rices/ryoku-neon-daylight/palette.json",
+      "rounding": 8,
+      "wallpaper": "https://github.com/eduardojvieira/ryostore/releases/download/rices/ryoku-neon-wall.png",
+      "upstream": "https://github.com/eduardojvieira/ryostore/tree/feat/ryoku-neon-rices/rices/ryoku-neon-daylight",
+      "official": false,
+      "lastUpdated": "2026-12-02"
     }
   ]
 }

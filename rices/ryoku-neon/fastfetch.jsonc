@@ -1,0 +1,100 @@
+// Neon Grid
+// Fixed cyan/magenta cyber palette. Deliberately outside Matugen.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+  "logo": {
+    "type": "auto",
+    "color": {
+      "1": "#00E5FF",
+      "2": "#FF2E97",
+      "3": "#B266FF",
+      "4": "#00E5FF",
+      "5": "#FF2E97",
+      "6": "#B266FF"
+    },
+    "padding": {
+      "right": 5
+    }
+  },
+
+  "display": {
+    "color": {
+      "keys": "#00E5FF",
+      "title": "#FF2E97",
+      "output": "#E8E3F8",
+      "separator": "#B266FF"
+    },
+    "key": {
+      "width": 14
+    },
+    "separator": "  ::  "
+  },
+
+  "modules": [
+    {
+      "type": "custom",
+      "format": "{#keys}╭─{#} {#1;title}{#} {#keys}──────────────╮{#}"
+    },
+
+    "break",
+
+    {
+      "type": "title",
+      "key": "[IDENT]"
+    },
+    {
+      "type": "os",
+      "key": "[SYSTEM]"
+    },
+    {
+      "type": "kernel",
+      "key": "[KERNEL]"
+    },
+    {
+      "type": "wm",
+      "key": "[DESKTOP]"
+    },
+
+    "break",
+
+    {
+      "type": "cpu",
+      "key": "[CPU]"
+    },
+    {
+      "type": "gpu",
+      "key": "[GPU]",
+      "detectionMethod": "pci"
+    },
+    {
+      "type": "memory",
+      "key": "[MEM]"
+    },
+    {
+      "type": "disk",
+      "key": "[DISK]",
+      "folders": "/"
+    },
+
+    "break",
+
+    {
+      "type": "localip",
+      "key": "[NET]"
+    },
+    {
+      "type": "uptime",
+      "key": "[UP]"
+    },
+    {
+      "type": "datetime",
+      "key": "[TIME]"
+    },
+
+    {
+      "type": "custom",
+      "format": "{#keys}╰──────────────────────────────╯{#}"
+    }
+  ]
+}
