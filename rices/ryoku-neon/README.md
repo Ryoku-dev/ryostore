@@ -1,7 +1,8 @@
 # Ryoku Neon
 
-Neon light on true black, tuned for 4K OLED panels: every surface is `#000000`, so those
-pixels stay off, and no colour is brighter than `#F5F2FF`.
+Neon light on true black, tuned for 4K OLED panels: the background and base surfaces are
+`#000000`, so those pixels stay off; cards and panels sit on near-black elevations
+(`#07060C` to `#211B33`), and no colour is brighter than `#F5F2FF`.
 The desktop keeps a numbered workspace bar, a gradient clock, a calendar, a music card, system stats
 on the right and a thin audio visualizer along the bottom. The focused window gets a 2px rotating
 magenta-to-cyan border.
