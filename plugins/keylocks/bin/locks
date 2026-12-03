@@ -1,0 +1,12 @@
+#!/bin/sh
+# Reads the keyboard LED state from sysfs and prints one line per lock.
+# Pure shell builtins: no external programs, no writes, no network.
+for name in capslock numlock scrolllock; do
+  value=0
+  for file in /sys/class/leds/*::"$name"/brightness; do
+    [ -e "$file" ] || continue
+    read -r value < "$file" || value=0
+    break
+  done
+  printf '%s=%s\n' "$name" "$value"
+done

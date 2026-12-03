@@ -1,0 +1,64 @@
+{
+  "id": "keylocks",
+  "name": "Keyboard locks",
+  "version": "0.1.0",
+  "author": "Diego Pardo <diego_p_r@yahoo.es>",
+  "description": "Caps Lock, Num Lock and Scroll Lock state on the QS Bar, read from the keyboard LEDs.",
+  "license": "MIT",
+  "official": false,
+  "hosts": [
+    "topbarGlyph"
+  ],
+  "entryPoints": {
+    "main": "service/Main.qml",
+    "content": "content/Widget.qml",
+    "panel": "content/Panel.qml"
+  },
+  "panel": {
+    "width": 320
+  },
+  "files": [
+    "bin/locks",
+    "assets/preview-widget.png"
+  ],
+  "capabilities": {
+    "densities": [
+      "glyph",
+      "compact"
+    ]
+  },
+  "defaults": {
+    "host": "topbarGlyph",
+    "label": "Keyboard locks"
+  },
+  "dependencies": {
+    "commands": []
+  },
+  "metadata": {
+    "settings": [
+      {
+        "key": "hideInactive",
+        "type": "toggle",
+        "label": "Only show locks that are on",
+        "group": "Keyboard locks",
+        "default": true
+      },
+      {
+        "key": "showScroll",
+        "type": "toggle",
+        "label": "Include Scroll Lock",
+        "group": "Keyboard locks",
+        "default": true
+      },
+      {
+        "key": "poll",
+        "type": "int",
+        "label": "Poll interval",
+        "group": "Keyboard locks",
+        "default": 1000,
+        "min": 200,
+        "max": 5000
+      }
+    ]
+  }
+}
