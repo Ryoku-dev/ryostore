@@ -221,6 +221,52 @@ function syntheticMonochromeVariants(fallback: Json): Json[] {
   });
 }
 
+function surfaceLuminance(style: Json): number | null {
+  const bg = style["editor.background"] ?? style.background;
+  const rgb = hex(bg);
+  return rgb ? luminance(rgb) : null;
+}
+
+// Ryoku's palette plane can render a single (dark) scheme into both template
+// variants, leaving the "light" theme with a dark surface. When a variant
+// arrives with the wrong surface for its appearance, rebuild it from the
+// opposite variant: hue and chroma are preserved and only lightness is
+// mirrored across the source theme's own background-to-text range, then
+// improve() re-enforces WCAG contrast on the result.
+function deriveOppositeVariant(source: Json, appearance: "light" | "dark"): Json {
+  const theme = structuredClone(source);
+  theme.appearance = appearance;
+  const style = theme.style as Json;
+  const srcStyle = source.style as Json;
+  const bgL = toOklch((srcStyle["editor.background"] ?? srcStyle.background) as string)?.l ?? 0.2;
+  const textL = toOklch(srcStyle.text as string)?.l ?? (appearance === "light" ? 0.9 : 0.2);
+  const targetBg = appearance === "light" ? 0.97 : 0.17;
+  const targetText = appearance === "light" ? 0.24 : 0.93;
+  const direction = textL >= bgL ? 1 : -1;
+  const span = Math.max(0.05, Math.abs(textL - bgL));
+  const remap = (color: unknown): unknown => {
+    if (typeof color !== "string") return color;
+    const alpha = color.match(/^#?[\da-f]{6}([\da-f]{2})?$/i)?.[1];
+    const parsed = toOklch(color);
+    if (parsed === null || !/^#?[\da-f]{6}([\da-f]{2})?$/i.test(color)) return color;
+    const rel = Math.min(1.25, Math.max(-0.25, ((parsed.l - bgL) * direction) / span));
+    const l = Math.min(0.99, Math.max(0.02, targetBg + rel * (targetText - targetBg)));
+    const mapped = fromOklch({ l, c: parsed.c, h: parsed.h });
+    return alpha ? `${mapped}${alpha}` : mapped;
+  };
+  for (const [key, value] of Object.entries(style)) {
+    if (typeof value === "string") style[key] = remap(value);
+    else if (value && typeof value === "object" && !Array.isArray(value) && typeof (value as Json).color === "string")
+      (value as Json).color = remap((value as Json).color);
+  }
+  if (Array.isArray(style.accents)) style.accents = style.accents.map(remap);
+  if (Array.isArray(style.players)) for (const player of style.players as Json[]) {
+    if (!player) continue;
+    for (const key of ["cursor", "background", "selection"]) if (player[key]) player[key] = remap(player[key]);
+  }
+  return theme;
+}
+
 function checkHueSeparation(theme: Json) {
   const style = theme.style as Json;
   const categories = ["function", "string", "number", "constant", "boolean", "keyword", "type", "constructor", "operator"];
@@ -237,6 +283,7 @@ function checkHueSeparation(theme: Json) {
 }
 
 let family: Json;
+const syncNotes: string[] = [];
 if (mode === "bootstrap") {
   family = await readJson(checkedIn);
 } else if (mode === "verify-monochrome") {
@@ -254,6 +301,21 @@ if (mode === "bootstrap") {
     name: `Ryoku Dynamic ${theme.appearance === "light" ? "Light" : "Dark"}`,
   }));
   family.$schema = "https://zed.dev/schema/themes/v0.2.0.json";
+  const dark = family.themes.find((theme: Json) => theme.appearance === "dark");
+  const light = family.themes.find((theme: Json) => theme.appearance === "light");
+  if (dark && light) {
+    const lightLum = surfaceLuminance(light.style as Json);
+    const darkLum = surfaceLuminance(dark.style as Json);
+    if (lightLum !== null && lightLum < 0.45) {
+      family.themes = family.themes.map((theme: Json) =>
+        theme === light ? { ...deriveOppositeVariant(dark, "light"), name: light.name } : theme);
+      syncNotes.push(`light variant derived from dark (source rendered a dark surface, luminance ${lightLum.toFixed(3)})`);
+    } else if (darkLum !== null && darkLum >= 0.45) {
+      family.themes = family.themes.map((theme: Json) =>
+        theme === dark ? { ...deriveOppositeVariant(light, "dark"), name: dark.name } : theme);
+      syncNotes.push(`dark variant derived from light (source rendered a light surface, luminance ${darkLum.toFixed(3)})`);
+    }
+  }
 }
 
 let report = "";
@@ -275,4 +337,5 @@ if (mode === "bootstrap") {
   await mkdir(dirname(outputPath), { recursive: true });
   await writeFile(outputPath, `${JSON.stringify(family, null, 2)}\n`);
   console.log(`Wrote ${outputPath}\n${report.trim()}`);
+  for (const note of syncNotes) console.log(`note: ${note}`);
 }

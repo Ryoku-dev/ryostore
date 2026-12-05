@@ -689,7 +689,7 @@
     {
       "id": "ryoku-zed-theme",
       "name": "Ryoku for Zed",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "path": "bundles/ryoku-zed-theme",
       "author": "Ryoku Team",
       "upstream": "https://github.com/Ryoku-dev/ryostore/tree/main/bundles/ryoku-zed-theme",
@@ -712,7 +712,7 @@
         "assets/ryoku-blue.png"
       ],
       "manifest": "bundle.json",
-      "manifestSha256": "1c78bdd582669d295ad3353e85a20b4690ca89b81973ed40d99c12952c823e5f",
+      "manifestSha256": "db023a06381db4e1257ce32d8e5c6708d7de8104f701e3811fea1ccc8cb7a908",
       "components": [
         {
           "type": "package",
