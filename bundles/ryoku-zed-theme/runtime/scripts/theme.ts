@@ -107,6 +107,8 @@ const syntaxHueOffsets: Record<string, number> = {
   "text.literal": 40,
   "emphasis.strong": 0,
   "constructor": 280,
+  "variant": 280,
+  "enum": 240,
   "boolean": 160,
   "constant": 120,
   "function": 0,
