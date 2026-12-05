@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "ryoku-zed-theme",
   "category": "bundles",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "destination": "ryoku/bundles/ryoku-zed-theme",
   "name": "Ryoku for Zed",
   "description": "Keep Zed's UI and syntax colors in step with Ryoku's wallpaper palette, including monochrome wallpapers.",
@@ -104,8 +104,8 @@
       "source": "runtime/scripts/theme.ts",
       "destination": "runtime/scripts/theme.ts",
       "mode": "0644",
-      "size": 12406,
-      "sha256": "0618c3c2f3ea142a885ee0d4a2e77a2ce1e1358973c0029e4c9a13805547f968",
+      "size": 15954,
+      "sha256": "6d4ec206efe735ac7a4ac26840e6ab0af255acf7c507327ac7525d94140f2339",
       "install": false
     },
     {
