@@ -1,0 +1,428 @@
+#!/usr/bin/env python3
+"""Per-window and per-app Hyprland layout daemon bundled with Farsi Fixer."""
+
+import fcntl
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+
+DEFAULT_LOCKED = {
+    "kitty", "alacritty", "foot", "ghostty", "com.mitchellh.ghostty",
+    "wezterm", "org.wezfurlong.wezterm", "org.kde.konsole",
+}
+
+
+IGNORED_KBD_SUBSTRINGS = (
+    "virtual-keyboard",
+    "wtype",
+    "consumer-control",
+    "system-control",
+    "power-button",
+    "video-bus",
+    "extra-buttons",
+    "(mcs)",
+)
+
+
+def state_dir() -> str:
+    state_home = os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state")
+    return os.path.join(state_home, "ryoku", "plugins", "farsifix")
+
+
+def config_path() -> str:
+    return os.path.join(state_dir(), "config.json")
+
+
+def windows_path() -> str:
+    return os.path.join(state_dir(), "windows.json")
+
+
+def windows_lock_path() -> str:
+    return os.path.join(state_dir(), "windows.lock")
+
+
+class WindowsStore:
+    def __init__(self) -> None:
+        self.mtime = -1.0
+        self.last_addr = ""
+        self.windows: dict[str, int] = {}
+
+    def _read_unlocked(self) -> tuple[str, dict[str, int]]:
+        p = windows_path()
+        try:
+            with open(p, "r", encoding="utf-8") as f:
+                d = json.load(f)
+            last_addr = str(d.get("last_addr", "")).strip().removeprefix("0x")
+            raw = d.get("windows", {})
+            wins = {
+                str(k).strip().removeprefix("0x"): (1 if int(v) == 1 else 0)
+                for k, v in raw.items()
+                if str(k).strip()
+            }
+            return last_addr, wins
+        except Exception:
+            return "", {}
+
+    def reload_if_changed(self, force: bool = False) -> None:
+        p = windows_path()
+        try:
+            st = os.stat(p)
+        except FileNotFoundError:
+            return
+        if not force and st.st_mtime == self.mtime:
+            return
+        try:
+            with open(windows_lock_path(), "w") as lf:
+                fcntl.flock(lf, fcntl.LOCK_SH)
+                last_addr, wins = self._read_unlocked()
+            self.last_addr = last_addr
+            self.windows = wins
+            self.mtime = st.st_mtime
+        except Exception:
+            pass
+
+    def update(self, fn) -> None:
+        os.makedirs(state_dir(), exist_ok=True)
+        p = windows_path()
+        try:
+            with open(windows_lock_path(), "w") as lf:
+                fcntl.flock(lf, fcntl.LOCK_EX)
+                last_addr, wins = self._read_unlocked()
+                state = {"last_addr": last_addr, "windows": wins}
+                changed = fn(state)
+                self.last_addr = state["last_addr"]
+                self.windows = state["windows"]
+                if not changed and os.path.exists(p):
+                    self.mtime = os.stat(p).st_mtime
+                    return
+                tmp = p + ".tmp"
+                with open(tmp, "w", encoding="utf-8") as f:
+                    json.dump(state, f, indent=2)
+                    f.write("\n")
+                os.replace(tmp, p)
+                self.mtime = os.stat(p).st_mtime
+        except Exception:
+            pass
+
+    def set_last_addr(self, addr: str) -> None:
+        if self.last_addr == addr:
+            return
+
+        def _upd(s: dict) -> bool:
+            if s["last_addr"] == addr:
+                return False
+            s["last_addr"] = addr
+            return True
+
+        self.update(_upd)
+
+    def set_window_layout(self, addr: str, idx: int) -> None:
+        if not addr or self.windows.get(addr) == idx:
+            return
+
+        def _upd(s: dict) -> bool:
+            if s["windows"].get(addr) == idx:
+                return False
+            s["windows"][addr] = idx
+            return True
+
+        self.update(_upd)
+
+    def drop_window(self, addr: str) -> None:
+        if not addr:
+            return
+
+        def _upd(s: dict) -> bool:
+            changed = s["windows"].pop(addr, None) is not None
+            if s["last_addr"] == addr:
+                s["last_addr"] = ""
+                changed = True
+            return changed
+
+        self.update(_upd)
+
+
+class ConfigCache:
+    def __init__(self) -> None:
+        self.mtime = -1.0
+        self.default_idx = 0
+        self.alert_on_manual = True
+        self.rules: dict[str, tuple[int, str]] = {c: (0, "lock") for c in DEFAULT_LOCKED}
+
+    def reload_if_changed(self) -> None:
+        p = config_path()
+        try:
+            st = os.stat(p)
+        except FileNotFoundError:
+            return
+        if st.st_mtime == self.mtime:
+            return
+        try:
+            with open(p, "r", encoding="utf-8") as f:
+                d = json.load(f)
+            self.default_idx = 1 if d.get("defaultLayout") == "fa" else 0
+            self.alert_on_manual = bool(d.get("alertOnManual", True))
+            rules = {}
+            for r in d.get("rules", []):
+                cls = str(r.get("class", "")).strip().lower()
+                if not cls:
+                    continue
+                idx = 1 if r.get("layout") == "fa" else 0
+                mode = "lock" if r.get("mode") == "lock" else "init"
+                rules[cls] = (idx, mode)
+            self.rules = rules
+            self.mtime = st.st_mtime
+        except Exception:
+            pass
+
+
+def notify_layout(index: int, cfg: ConfigCache) -> None:
+    cfg.reload_if_changed()
+    if not cfg.alert_on_manual:
+        return
+    try:
+        if index == 1:
+            color = "rgb(e5c07b)"
+            msg = "fontsize:13  کیبورد: فارسی (FA)"
+        else:
+            color = "rgb(7aa2f7)"
+            msg = "fontsize:13  کیبورد: انگلیسی (EN)"
+        subprocess.run(
+            ["hyprctl", "notify", "-1", "950", color, msg],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=1,
+        )
+    except Exception:
+        pass
+
+
+def find_socket_path() -> str:
+    runtime = os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
+    sig = os.environ.get("HYPRLAND_INSTANCE_SIGNATURE")
+    if sig:
+        p = os.path.join(runtime, "hypr", sig, ".socket2.sock")
+        if os.path.exists(p):
+            return p
+    hypr_dir = os.path.join(runtime, "hypr")
+    if os.path.isdir(hypr_dir):
+        candidates = []
+        for entry in os.listdir(hypr_dir):
+            p = os.path.join(hypr_dir, entry, ".socket2.sock")
+            if os.path.exists(p):
+                candidates.append((os.path.getmtime(p), p))
+        if candidates:
+            candidates.sort(reverse=True)
+            return candidates[0][1]
+    return ""
+
+
+def get_main_keyboard() -> tuple[str, int]:
+    try:
+        out = subprocess.check_output(["hyprctl", "devices", "-j"], text=True, timeout=2)
+        keyboards = json.loads(out).get("keyboards", [])
+        for k in keyboards:
+            if k.get("main"):
+                return str(k.get("name", "")).strip().lower(), int(k.get("active_layout_index", 0))
+        for k in keyboards:
+            name = str(k.get("name", "")).strip().lower()
+            if name and not any(s in name for s in IGNORED_KBD_SUBSTRINGS):
+                return name, int(k.get("active_layout_index", 0))
+        if keyboards:
+            k = keyboards[0]
+            return str(k.get("name", "")).strip().lower(), int(k.get("active_layout_index", 0))
+    except Exception:
+        pass
+    return "", 0
+
+
+def get_current_layout() -> int:
+    return get_main_keyboard()[1]
+
+
+def get_live_clients() -> dict[str, str]:
+    try:
+        out = subprocess.check_output(["hyprctl", "clients", "-j"], text=True, timeout=2)
+        return {
+            str(c.get("address", "")).removeprefix("0x"): str(c.get("class", "")).strip().lower()
+            for c in json.loads(out)
+            if c.get("address")
+        }
+    except Exception:
+        return {}
+
+
+def get_active_window(expected_addr: str = "") -> tuple[str, str]:
+    try:
+        out = subprocess.check_output(["hyprctl", "activewindow", "-j"], text=True, timeout=2)
+        data = json.loads(out)
+        addr = str(data.get("address", "")).removeprefix("0x")
+        cls = str(data.get("class", "")).strip().lower()
+        if not expected_addr or addr == expected_addr:
+            return addr, cls
+        clients = get_live_clients()
+        if expected_addr in clients:
+            return expected_addr, clients[expected_addr]
+        return expected_addr, cls
+    except Exception:
+        return "", ""
+
+
+def set_layout(index: int) -> None:
+    try:
+        subprocess.run(
+            ["hyprctl", "switchxkblayout", "all", str(index)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=2,
+        )
+    except Exception:
+        pass
+
+
+def target_for_window(addr: str, cls: str, window_layouts: dict[str, int], cfg: ConfigCache) -> tuple[int, bool]:
+    cfg.reload_if_changed()
+    rule = cfg.rules.get(cls)
+    if rule is not None:
+        rule_idx, mode = rule
+        if mode == "lock":
+            return rule_idx, True
+        if addr in window_layouts:
+            return window_layouts[addr], False
+        return rule_idx, False
+    if addr in window_layouts:
+        return window_layouts[addr], False
+    return cfg.default_idx, False
+
+
+def main() -> int:
+    if not find_socket_path():
+        return 0
+
+    runtime = os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
+    lock_path = os.path.join(runtime, "farsifix-auto-layout.lock")
+    lock_fd = open(lock_path, "w")
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return 0
+
+    cfg = ConfigCache()
+    cfg.reload_if_changed()
+    win_store = WindowsStore()
+    live_clients = get_live_clients()
+
+    def prune_dead(state: dict) -> bool:
+        if not live_clients:
+            return False
+        before = len(state["windows"])
+        state["windows"] = {k: v for k, v in state["windows"].items() if k in live_clients}
+        changed = len(state["windows"]) != before
+        if state["last_addr"] and state["last_addr"] not in live_clients:
+            state["last_addr"] = ""
+            changed = True
+        return changed
+
+    win_store.update(prune_dead)
+    auto_target = None
+    auto_deadline = 0.0
+    main_kbd_name, current_layout = get_main_keyboard()
+    active_addr, active_cls = get_active_window()
+    active_locked = False
+    if active_addr:
+        win_store.set_last_addr(active_addr)
+        tgt, active_locked = target_for_window(active_addr, active_cls, win_store.windows, cfg)
+        if tgt != current_layout:
+            auto_target = tgt
+            auto_deadline = time.monotonic() + 0.45
+            set_layout(tgt)
+            current_layout = tgt
+
+    while True:
+        try:
+            sock_path = find_socket_path()
+            if not sock_path:
+                return 0
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+                s.connect(sock_path)
+                buf = ""
+                while True:
+                    chunk = s.recv(4096)
+                    if not chunk:
+                        break
+                    buf += chunk.decode("utf-8", errors="replace")
+                    while "\n" in buf:
+                        line, buf = buf.split("\n", 1)
+                        line = line.strip()
+                        if not line or ">>" not in line:
+                            continue
+                        event, payload = line.split(">>", 1)
+
+                        if event == "activewindowv2":
+                            addr = payload.strip().removeprefix("0x")
+                            if not addr:
+                                active_addr = ""
+                                active_locked = False
+                                continue
+                            win_store.reload_if_changed()
+                            _, cls = get_active_window(addr)
+                            active_addr = addr
+                            win_store.set_last_addr(addr)
+                            target, active_locked = target_for_window(addr, cls, win_store.windows, cfg)
+                            refreshed_kbd, actual_layout = get_main_keyboard()
+                            if refreshed_kbd:
+                                main_kbd_name = refreshed_kbd
+                            current_layout = actual_layout
+                            if target != actual_layout:
+                                auto_target = target
+                                auto_deadline = time.monotonic() + 0.45
+                                set_layout(target)
+                                current_layout = target
+
+                        elif event == "activelayout":
+                            parts = payload.rsplit(",", 1)
+                            kbd_name = parts[0].strip().lower() if len(parts) == 2 else ""
+                            layout_name = parts[1].strip().lower() if len(parts) == 2 else ""
+                            if layout_name in ("", "none") or any(sub in kbd_name for sub in IGNORED_KBD_SUBSTRINGS):
+                                continue
+                            if kbd_name and main_kbd_name and kbd_name != main_kbd_name:
+                                refreshed_kbd, _ = get_main_keyboard()
+                                if refreshed_kbd:
+                                    main_kbd_name = refreshed_kbd
+                                if kbd_name != main_kbd_name:
+                                    continue
+                            _, live_idx = get_main_keyboard()
+                            if "english" in layout_name:
+                                idx = 0
+                            elif "persian" in layout_name or "iran" in layout_name:
+                                idx = 1
+                            else:
+                                idx = live_idx
+                            if idx != live_idx:
+                                continue
+                            win_store.reload_if_changed()
+                            prev_layout = current_layout
+                            current_layout = idx
+                            if active_addr and not active_locked:
+                                win_store.set_window_layout(active_addr, idx)
+                            now = time.monotonic()
+                            if auto_target is not None and now < auto_deadline and idx == auto_target:
+                                auto_target = None
+                                continue
+                            if now >= auto_deadline:
+                                auto_target = None
+                            if idx != prev_layout:
+                                notify_layout(idx, cfg)
+
+                        elif event == "closewindow":
+                            addr = payload.strip().removeprefix("0x")
+                            win_store.drop_window(addr)
+        except Exception:
+            time.sleep(1.5)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

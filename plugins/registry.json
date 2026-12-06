@@ -1561,6 +1561,33 @@
         "desktopWidget"
       ],
       "lastUpdated": "2026-11-24"
+    },
+    {
+      "id": "farsifix",
+      "name": "Farsi Fixer",
+      "version": "0.2.0",
+      "path": "plugins/farsifix",
+      "author": "l8PY <304065210+l8PYGIT@users.noreply.github.com>",
+      "summary": "Live EN/FA layout badge, wrong-layout text fixer, default language and per-app rules GUI.",
+      "description": "Live EN/FA layout badge, wrong-layout text fixer, default language and per-app rules GUI.",
+      "tags": [
+        "bar-widget"
+      ],
+      "accent": "#8f8378",
+      "surface": "#101010",
+      "preview": "assets/preview-widget.png",
+      "screenshots": [
+        "assets/preview-widget.png"
+      ],
+      "manifest": "product-manifest.json",
+      "manifestSha256": "4fca5fbf4e62a7ce5046d278cf6cca6338fa698657507253493be647b60c45ea",
+      "official": false,
+      "tagline": "Live EN/FA layout badge, wrong-layout text fixer, default language and per-app rules GUI.",
+      "icon": "",
+      "hosts": [
+        "topbarGlyph"
+      ],
+      "lastUpdated": "2026-12-06"
     }
   ]
 }

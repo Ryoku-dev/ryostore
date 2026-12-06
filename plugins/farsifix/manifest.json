@@ -1,0 +1,65 @@
+{
+  "id": "farsifix",
+  "name": "Farsi Fixer",
+  "version": "0.2.0",
+  "author": "l8PY <304065210+l8PYGIT@users.noreply.github.com>",
+  "description": "Live EN/FA layout badge, wrong-layout text fixer, default language and per-app rules GUI.",
+  "license": "MIT",
+  "official": false,
+  "hosts": [
+    "topbarGlyph"
+  ],
+  "entryPoints": {
+    "main": "service/Main.qml",
+    "content": "content/Widget.qml",
+    "panel": "content/Panel.qml"
+  },
+  "panel": {
+    "width": 390
+  },
+  "files": [
+    "bin/farsifix",
+    "bin/farsifix-daemon",
+    "assets/preview-widget.png"
+  ],
+  "capabilities": {
+    "densities": [
+      "glyph",
+      "compact"
+    ]
+  },
+  "defaults": {
+    "host": "topbarGlyph",
+    "label": "Farsi Fixer"
+  },
+  "dependencies": {
+    "commands": [
+      "python3",
+      "hyprctl",
+      "wl-paste",
+      "wl-copy",
+      "wtype",
+      "notify-send"
+    ]
+  },
+  "metadata": {
+    "settings": [
+      {
+        "key": "pollMs",
+        "type": "int",
+        "label": "Refresh interval (ms)",
+        "group": "Farsi Fixer",
+        "default": 1000,
+        "min": 400,
+        "max": 5000
+      },
+      {
+        "key": "layoutAlert",
+        "type": "toggle",
+        "label": "Show alert on layout switch",
+        "group": "Farsi Fixer",
+        "default": true
+      }
+    ]
+  }
+}
