@@ -1561,6 +1561,33 @@
         "desktopWidget"
       ],
       "lastUpdated": "2026-11-24"
+    },
+    {
+      "id": "deepseek-balance",
+      "name": "DeepSeek Balance",
+      "version": "0.1.0",
+      "path": "plugins/deepseek-balance",
+      "author": "endless <endless@localhost>",
+      "summary": "The DeepSeek API wallet on the bar: the money left on the account as a mono figure, with a panel for every currency, what was topped up a...",
+      "description": "The DeepSeek API wallet on the bar: the money left on the account as a mono figure, with a panel for every currency, what was topped up and what was granted. Reads the API key from a file you own; nothing leaves the machine but the one balance request.",
+      "tags": [
+        "bar-widget"
+      ],
+      "accent": "#8f8378",
+      "surface": "#101010",
+      "preview": "assets/preview-widget.png",
+      "screenshots": [
+        "assets/preview-widget.png"
+      ],
+      "manifest": "product-manifest.json",
+      "manifestSha256": "fa84ecff2c1573eff56a8f54c3b20d7da326beccd5526196e85f6c196153f926",
+      "official": false,
+      "tagline": "The DeepSeek API wallet on the bar: the money left on the account as a mono figure, with a panel for every currency, what was topped up a...",
+      "icon": "",
+      "hosts": [
+        "topbarGlyph"
+      ],
+      "lastUpdated": "2026-12-09"
     }
   ]
 }

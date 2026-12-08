@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Read the DeepSeek account balance and print it as JSON on stdout.
+
+Usage:
+    deepseek-balance [--key-file PATH] [--state-dir DIR]
+
+Reads the API key from PATH (default ~/.config/ryoku/deepseek.key), or from
+DEEPSEEK_API_KEY when the file is empty, talks only
+to https://api.deepseek.com, and keeps one small file in the state directory:
+peak.json, the biggest balance seen per currency. The plugin uses it to scale
+its red ramp from the last real top-up instead of a guessed amount.
+
+Output:
+    {"ok": true, "available": true, "checkedAt": 1765..., "balances": [
+        {"currency": "CNY", "total": 1.67, "granted": 0.0, "toppedUp": 1.67}],
+     "peaks": {"CNY": 30.0}, "peakAt": 1765...}
+    {"ok": false, "error": "...", "checkedAt": 1765...}
+"""
+
+import argparse
+import json
+import os
+import tempfile
+import time
+import urllib.error
+import urllib.request
+
+ENDPOINT = "https://api.deepseek.com/user/balance"
+DEFAULT_KEY_FILE = "~/.config/ryoku/deepseek.key"
+DEFAULT_STATE_DIR = "~/.local/state/ryoku/plugins/deepseek-balance"
+EMPTY = 0.005
+
+
+def fail(message):
+    print(json.dumps({"ok": False, "error": message, "checkedAt": time.time()}))
+    raise SystemExit(0)
+
+
+def read_key(path):
+    try:
+        with open(os.path.expanduser(path), "r", encoding="utf-8") as handle:
+            return handle.read().strip()
+    except FileNotFoundError:
+        return ""
+    except OSError:
+        return None
+
+
+def resolve_key(path):
+    """The key file wins; DEEPSEEK_API_KEY covers the settings-field route.
+
+    The key is never passed on the command line, so it cannot be read out of
+    the process list.
+    """
+    key = read_key(path)
+    if key is None:
+        return None
+    if key:
+        return key
+    return os.environ.get("DEEPSEEK_API_KEY", "").strip()
+
+
+def load_state(state_dir):
+    path = os.path.join(state_dir, "peak.json")
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        peaks = data.get("peaks")
+        if isinstance(peaks, dict):
+            return {"peaks": peaks, "peakAt": float(data.get("peakAt") or 0)}
+    except (OSError, ValueError, TypeError):
+        pass
+    return {"peaks": {}, "peakAt": 0}
+
+
+def save_state(state_dir, state):
+    """Write peak.json atomically; a read-only or missing state dir is fine."""
+    path = os.path.join(state_dir, "peak.json")
+    try:
+        os.makedirs(state_dir, exist_ok=True)
+        handle, tmp = tempfile.mkstemp(dir=state_dir, prefix=".peak-")
+        with os.fdopen(handle, "w", encoding="utf-8") as out:
+            json.dump(state, out)
+        os.replace(tmp, path)
+    except OSError:
+        pass
+
+
+def track_peaks(state, balances):
+    """Remember the high-water mark per currency.
+
+    A top-up raises the mark; an emptied wallet drops it to zero, so the next
+    top-up becomes the new scale instead of an old, larger one.
+    """
+    peaks = state["peaks"]
+    changed = False
+    for info in balances:
+        code = info["currency"]
+        total = info["total"]
+        previous = float(peaks.get(code) or 0)
+        if total <= EMPTY:
+            if previous != 0:
+                peaks[code] = 0.0
+                changed = True
+        elif total > previous:
+            peaks[code] = total
+            changed = True
+    if changed:
+        state["peakAt"] = time.time()
+        return True
+    return False
+
+
+def main():
+    parser = argparse.ArgumentParser(add_help=True)
+    parser.add_argument("--key-file", default=DEFAULT_KEY_FILE,
+                        help="file holding the DeepSeek API key")
+    parser.add_argument("--state-dir", default=DEFAULT_STATE_DIR,
+                        help="where peak.json lives")
+    args = parser.parse_args()
+
+    key = resolve_key(args.key_file)
+    if key is None:
+        fail("cannot read the key file")
+    if not key:
+        fail("no key yet: set one in the widget settings or put it in " + args.key_file)
+
+    request = urllib.request.Request(ENDPOINT, headers={
+        "Authorization": "Bearer " + key,
+        "Accept": "application/json",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            payload = json.load(response)
+    except urllib.error.HTTPError as exc:
+        fail("HTTP %d from DeepSeek" % exc.code)
+    except (urllib.error.URLError, TimeoutError, OSError):
+        fail("DeepSeek is unreachable")
+    except ValueError:
+        fail("DeepSeek sent an unexpected reply")
+
+    balances = []
+    for info in payload.get("balance_infos") or []:
+        try:
+            balances.append({
+                "currency": str(info.get("currency", "")).upper(),
+                "total": float(info.get("total_balance", 0)),
+                "granted": float(info.get("granted_balance", 0)),
+                "toppedUp": float(info.get("topped_up_balance", 0)),
+            })
+        except (TypeError, ValueError):
+            continue
+
+    state = load_state(os.path.expanduser(args.state_dir))
+    if track_peaks(state, balances):
+        save_state(os.path.expanduser(args.state_dir), state)
+
+    print(json.dumps({
+        "ok": True,
+        "available": bool(payload.get("is_available", True)),
+        "checkedAt": time.time(),
+        "balances": balances,
+        "peaks": state["peaks"],
+        "peakAt": state["peakAt"],
+    }))
+
+
+if __name__ == "__main__":
+    main()
