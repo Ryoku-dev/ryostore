@@ -1,0 +1,115 @@
+{
+  "id": "deepseek-balance",
+  "name": "DeepSeek Balance",
+  "version": "0.1.0",
+  "author": "endless <endless@localhost>",
+  "description": "The DeepSeek API wallet on the bar: the money left on the account as a mono figure, with a panel for every currency, what was topped up and what was granted. Reads the API key from a file you own; nothing leaves the machine but the one balance request.",
+  "license": "MIT",
+  "official": false,
+  "hosts": [
+    "topbarGlyph"
+  ],
+  "entryPoints": {
+    "main": "service/Main.qml",
+    "content": "content/Widget.qml",
+    "panel": "content/Panel.qml"
+  },
+  "panel": {
+    "width": 320
+  },
+  "files": [
+    "bin/deepseek-balance",
+    "assets/preview-widget.png"
+  ],
+  "capabilities": {
+    "densities": [
+      "glyph",
+      "compact"
+    ],
+    "network": [
+      "api.deepseek.com"
+    ]
+  },
+  "defaults": {
+    "host": "topbarGlyph",
+    "label": "DeepSeek Balance"
+  },
+  "dependencies": {
+    "commands": [
+      "python3"
+    ]
+  },
+  "metadata": {
+    "settings": [
+      {
+        "key": "pollMin",
+        "type": "int",
+        "label": "Refresh every (minutes; 1440 = daily)",
+        "group": "DeepSeek Balance",
+        "min": 1,
+        "max": 1440,
+        "default": 15
+      },
+      {
+        "key": "currency",
+        "type": "choice",
+        "label": "Shown wallet",
+        "group": "DeepSeek Balance",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Funded one"
+          },
+          {
+            "value": "CNY",
+            "label": "CNY"
+          },
+          {
+            "value": "USD",
+            "label": "USD"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "lowWarnBelow",
+        "type": "int",
+        "label": "Top-up size (fallback scale)",
+        "group": "DeepSeek Balance",
+        "min": 0,
+        "max": 1000,
+        "default": 10
+      },
+      {
+        "key": "scaleToTopUp",
+        "type": "toggle",
+        "label": "Scale from the biggest top-up seen",
+        "group": "DeepSeek Balance",
+        "default": true
+      },
+      {
+        "key": "showMark",
+        "type": "toggle",
+        "label": "Show the mark beside the figure",
+        "group": "DeepSeek Balance",
+        "default": true
+      },
+      {
+        "key": "apiKey",
+        "type": "text",
+        "label": "API key (empty = read the file below)",
+        "group": "DeepSeek Balance",
+        "placeholder": "sk-…",
+        "default": ""
+      },
+      {
+        "key": "keyFile",
+        "type": "text",
+        "label": "Key file",
+        "group": "DeepSeek Balance",
+        "placeholder": "~/.config/ryoku/deepseek.key",
+        "default": "~/.config/ryoku/deepseek.key"
+      }
+    ]
+  }
+}

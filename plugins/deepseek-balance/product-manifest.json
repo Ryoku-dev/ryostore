@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "deepseek-balance",
+  "category": "plugins",
+  "version": "0.1.0",
+  "destination": "ryoku/plugins/deepseek-balance",
+  "files": [
+    {
+      "source": ".gitignore",
+      "destination": ".gitignore",
+      "sha256": "379dfa9273952c08fa44042de676ed4addc26a7c4d4c90235d6ff2c73dffb810",
+      "mode": "0644",
+      "size": 22,
+      "install": true
+    },
+    {
+      "source": "AGENTS.md",
+      "destination": "AGENTS.md",
+      "sha256": "64b49e1274001a82d8927a032dbaa0c77da4795f1a43f93129b38e2c0b54a0d3",
+      "mode": "0644",
+      "size": 4635,
+      "install": true
+    },
+    {
+      "source": "CLAUDE.md",
+      "destination": "CLAUDE.md",
+      "sha256": "09ffb8ebdb8adf50bf4bde26dfe2109b4af3a4a8cc3f30cc536be42bb912c033",
+      "mode": "0644",
+      "size": 152,
+      "install": true
+    },
+    {
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "sha256": "72e93e3837cddcde4aa84955491cb3875373119c2ad7b9b082257e161767c321",
+      "mode": "0644",
+      "size": 1064,
+      "install": false
+    },
+    {
+      "source": "README.md",
+      "destination": "README.md",
+      "sha256": "9a51fad2f20385062801108ed22b19a3efd4d9e092cdf92361387f524d77b06e",
+      "mode": "0644",
+      "size": 4285,
+      "install": false
+    },
+    {
+      "source": "assets/preview-widget.png",
+      "destination": "assets/preview-widget.png",
+      "sha256": "7adc951335278e5d59c56a5034980dd85a36e3e264eb7f03bc4282b013acaf75",
+      "mode": "0644",
+      "size": 1266,
+      "install": false
+    },
+    {
+      "source": "bin/deepseek-balance",
+      "destination": "bin/deepseek-balance",
+      "sha256": "4d3404f8dc1d077874aabd229fcde6d20966279427cd031dce053f737751ab16",
+      "mode": "0755",
+      "size": 5373,
+      "install": true
+    },
+    {
+      "source": "content/Panel.qml",
+      "destination": "content/Panel.qml",
+      "sha256": "e933b3da373d5aa45d92df49219054d5372061542a9529dcfeaac64e1c6ffdda",
+      "mode": "0644",
+      "size": 7851,
+      "install": true
+    },
+    {
+      "source": "content/Widget.qml",
+      "destination": "content/Widget.qml",
+      "sha256": "7c2091603f382c1b8aebcd7697aaecde0557515afb9b36abc8c6fc4ef7c26349",
+      "mode": "0644",
+      "size": 2843,
+      "install": true
+    },
+    {
+      "source": "manifest.json",
+      "destination": "manifest.json",
+      "sha256": "121fad664320e9b14badf51f8bd7cab86562674a5872cde9f4a4c1e488131480",
+      "mode": "0644",
+      "size": 2746,
+      "install": true
+    },
+    {
+      "source": "service/Main.qml",
+      "destination": "service/Main.qml",
+      "sha256": "7679b892fcc5e588fc0800af01aea9f348cb89aa4b1c89a86a0155a1c450b699",
+      "mode": "0644",
+      "size": 8806,
+      "install": true
+    }
+  ]
+}
