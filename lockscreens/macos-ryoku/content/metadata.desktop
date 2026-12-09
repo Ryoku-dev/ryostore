@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=macOS Ryoku
+Description=macOS-inspired centered lockscreen adapted to Ryoku's live palette, wallpaper, and typography
+Author=Felix
+Email=eu@leandrofelix.dev.br
+Copyright=(c) 2026 Felix
+License=MIT
+Type=sddm-theme
+Version=1.0.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

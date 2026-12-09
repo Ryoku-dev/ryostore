@@ -1,0 +1,15 @@
+macOS Ryoku - qylock lock skin for Ryoku
+
+Author: Felix <eu@leandrofelix.dev.br>
+Upstream: https://github.com/leandrofelix-dev/macos-ryoku
+License: MIT; see LICENSE
+
+Original QML scene authored directly for Ryoku's qylock lockscreen and SDDM
+greeter host. No third-party fonts, icons, shaders, or copyrighted wallpapers
+are bundled: the scene reads Ryoku's live Material palette (~/.cache/ryoku/colors.json
+and ~/.config/ryoku/shell.json), active wallpaper (~/.local/state/ryoku-wallpaper),
+and configured system font at runtime, with clean palette fallbacks for the SDDM
+greeter.
+
+Preview media (assets/preview.webp, assets/shot-1.png) is catalogue media and is
+not installed with the runtime payload.

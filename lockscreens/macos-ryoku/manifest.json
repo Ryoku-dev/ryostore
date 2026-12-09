@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "id": "macos-ryoku",
+  "category": "lockscreens",
+  "version": "1.0.0",
+  "destination": "qylock/themes/macos-ryoku",
+  "files": [
+    {
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "mode": "0644",
+      "size": 1062,
+      "sha256": "97483adbcfff65229fdf21ea76178690f1bfe3ccd5fbde97e344e04d625dc4bd",
+      "install": true
+    },
+    {
+      "source": "PROVENANCE.txt",
+      "destination": "PROVENANCE.txt",
+      "mode": "0644",
+      "size": 703,
+      "sha256": "b7257b06c8394c3dfb222e5506ad3073db33d7e766f690f2ad491811c7840098",
+      "install": true
+    },
+    {
+      "source": "assets/preview.webp",
+      "destination": "preview.webp",
+      "mode": "0644",
+      "size": 20030,
+      "sha256": "ab7c63bf0d6fc2f9a8e0b1372be57ac6e6cc7a773a38061970f22306bd6fad65",
+      "install": false
+    },
+    {
+      "source": "assets/shot-1.png",
+      "destination": "shot-1.png",
+      "mode": "0644",
+      "size": 610137,
+      "sha256": "eb3f7c7b6aa63346f194977e45bd14036a10d7161cbe91101cb187f9d7e15d4a",
+      "install": false
+    },
+    {
+      "source": "content/Main.qml",
+      "destination": "Main.qml",
+      "mode": "0644",
+      "size": 75384,
+      "sha256": "489682d93963872ea153abfbbab7441d17ff67b16171c7b3475b5a2b50a0c273",
+      "install": true
+    },
+    {
+      "source": "content/i18n/I18n.qml",
+      "destination": "i18n/I18n.qml",
+      "mode": "0644",
+      "size": 5149,
+      "sha256": "7bc19aac20a5be340697391276b3a7d545e9fea2ada0c181d8e76b3398567176",
+      "install": true
+    },
+    {
+      "source": "content/i18n/qmldir",
+      "destination": "i18n/qmldir",
+      "mode": "0644",
+      "size": 24,
+      "sha256": "25878fb892518053bdbfebd8892a6e6cb0dad0d3d280467ef7b34589519306ef",
+      "install": true
+    },
+    {
+      "source": "content/metadata.desktop",
+      "destination": "metadata.desktop",
+      "mode": "0644",
+      "size": 305,
+      "sha256": "c358efbb8dd043c2f5caa0787fa8dd8ce600851a5015d3966345c336044c528e",
+      "install": true
+    },
+    {
+      "source": "content/theme.conf",
+      "destination": "theme.conf",
+      "mode": "0644",
+      "size": 497,
+      "sha256": "a587867345ff666682c393721f135bfc5d5cbaa4fa6a44557b0815ad4a024bae",
+      "install": true
+    }
+  ]
+}
