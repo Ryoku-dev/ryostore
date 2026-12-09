@@ -49,6 +49,32 @@
       "lastUpdated": "2026-11-22",
       "official": false,
       "license": "MIT"
+    },
+    {
+      "id": "yu-card",
+      "version": "0.0.1",
+      "path": "notifications/yu-card",
+      "preview": "assets/preview.webp",
+      "screenshots": [],
+      "manifest": "manifest.json",
+      "manifestSha256": "58bc7e6a2e25a28166dc17f0b37ce02f19a168b63d8f3361335779249f7cb83f",
+      "name": "Yu Card",
+      "author": "Panda",
+      "upstream": "https://github.com/satodu/yu-panda/tree/main/notifications/yu-card",
+      "summary": "Notification card in three styles",
+      "description": "A notification card cut, faceted or brushed after the chosen style: Oriental Brutalismo, Galdr or Shizuka, with the style's countdown and decorations. Pick the style with the Yu Settings app.",
+      "tags": [
+        "ink",
+        "crystal",
+        "brutalist"
+      ],
+      "accent": "#e1ded0",
+      "surface": "#191111",
+      "license": "GPL-3.0-or-later",
+      "windowManager": "hyprland",
+      "windowManagerReason": "Written and tested on Hyprland only.",
+      "lastUpdated": "2026-12-09",
+      "official": false
     }
   ]
 }

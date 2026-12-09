@@ -1,0 +1,49 @@
+import QtQuick
+import QtQuick.Shapes
+
+// A filled plate: rounded corners, or 45-degree cuts when `chamfer` > 0.
+// Corner order: top left, top right, bottom right, bottom left.
+Item {
+    id: root
+
+    property color fill: "transparent"
+    property color stroke: "transparent"
+    property real line: 0
+    property real radius: 0
+    property real chamfer: 0
+    property var cuts: [false, true, false, true]
+
+    function cut(i) { return root.cuts[i] ? Math.min(root.chamfer, root.width / 2, root.height / 2) : 0; }
+
+    Rectangle {
+        anchors.fill: parent
+        visible: root.chamfer <= 0
+        color: root.fill
+        radius: Math.min(root.radius, root.height / 2, root.width / 2)
+        border.width: root.line
+        border.color: root.stroke
+    }
+
+    Loader {
+        anchors.fill: parent
+        active: root.chamfer > 0
+        sourceComponent: Shape {
+            preferredRendererType: Shape.CurveRenderer
+            ShapePath {
+                fillColor: root.fill
+                strokeColor: root.line > 0 ? root.stroke : "transparent"
+                strokeWidth: root.line > 0 ? root.line : -1
+                joinStyle: ShapePath.MiterJoin
+                startX: root.cut(0); startY: 0
+                PathLine { x: root.width - root.cut(1); y: 0 }
+                PathLine { x: root.width; y: root.cut(1) }
+                PathLine { x: root.width; y: root.height - root.cut(2) }
+                PathLine { x: root.width - root.cut(2); y: root.height }
+                PathLine { x: root.cut(3); y: root.height }
+                PathLine { x: 0; y: root.height - root.cut(3) }
+                PathLine { x: 0; y: root.cut(0) }
+                PathLine { x: root.cut(0); y: 0 }
+            }
+        }
+    }
+}

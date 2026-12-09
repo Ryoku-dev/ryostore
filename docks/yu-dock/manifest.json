@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "id": "yu-dock",
+  "category": "docks",
+  "version": "0.0.1",
+  "destination": "ryoku/docks/yu-dock",
+  "files": [
+    {
+      "source": "Brackets.qml",
+      "destination": "Brackets.qml",
+      "sha256": "00a04a3b0ada031a32dcada0bafb8ef17b6c1693e0497c5aa0df59ccf82267cd",
+      "mode": "0644",
+      "size": 1386,
+      "install": true
+    },
+    {
+      "source": "Cover.qml",
+      "destination": "Cover.qml",
+      "sha256": "8383c1c1178df01fce1c484b419e165b664a1cdf8a40a5994a35b8858654fa79",
+      "mode": "0644",
+      "size": 2680,
+      "install": true
+    },
+    {
+      "source": "Dock.qml",
+      "destination": "Dock.qml",
+      "sha256": "3888b1c6c169657331c9528123610a2a0e7ad4bacfc8c1dbbfd0cf4c0d6c9a5d",
+      "mode": "0644",
+      "size": 18168,
+      "install": true
+    },
+    {
+      "source": "Entrance.qml",
+      "destination": "Entrance.qml",
+      "sha256": "e2871317d477e645eaf3e1c3e3278c5529c63fbdc797864626bb67731e08f9a9",
+      "mode": "0644",
+      "size": 1828,
+      "install": true
+    },
+    {
+      "source": "Hanko.qml",
+      "destination": "Hanko.qml",
+      "sha256": "ab1dcf995317e8db9e89b2c694f84ee612b8d721cb2256159c5dbfe280dca91f",
+      "mode": "0644",
+      "size": 1268,
+      "install": true
+    },
+    {
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+      "mode": "0644",
+      "size": 34674,
+      "install": true
+    },
+    {
+      "source": "LauncherButton.qml",
+      "destination": "LauncherButton.qml",
+      "sha256": "9fb66097e387ebe5354c5dd4d88e56bce1a258468c53f8c7d003f9504ace3523",
+      "mode": "0644",
+      "size": 6899,
+      "install": true
+    },
+    {
+      "source": "LightBar.qml",
+      "destination": "LightBar.qml",
+      "sha256": "c1e37e9ebdb01d9c9e1a134645ce1b757bdc8e7cf800cb82ad8e6e95fd822668",
+      "mode": "0644",
+      "size": 1007,
+      "install": true
+    },
+    {
+      "source": "Look.qml",
+      "destination": "Look.qml",
+      "sha256": "475f099f4a03823da999f2125f06c19fbb0fdaa541d30a08d0dfae81bf2fcdf4",
+      "mode": "0644",
+      "size": 12292,
+      "install": true
+    },
+    {
+      "source": "MediaButton.qml",
+      "destination": "MediaButton.qml",
+      "sha256": "ebf6282d12836893f0764b138cf9840a2bff1e997c5252b065fb191cfe5fcd3b",
+      "mode": "0644",
+      "size": 3245,
+      "install": true
+    },
+    {
+      "source": "MusicCard.qml",
+      "destination": "MusicCard.qml",
+      "sha256": "712d88c84be45707dfce9c98005e17d2442d4979a39ae4d4a2adb228fe76b5d8",
+      "mode": "0644",
+      "size": 25867,
+      "install": true
+    },
+    {
+      "source": "NameTag.qml",
+      "destination": "NameTag.qml",
+      "sha256": "60af89516228341a7858847a482b25b1ba80e10ee52ba476850a305d247eccc8",
+      "mode": "0644",
+      "size": 8452,
+      "install": true
+    },
+    {
+      "source": "NowPlaying.qml",
+      "destination": "NowPlaying.qml",
+      "sha256": "e6c3b3bff6bc80a9d23a4d5042f8ef3cfcef7035152e5c956188fb2329851ead",
+      "mode": "0644",
+      "size": 17265,
+      "install": true
+    },
+    {
+      "source": "Plank.qml",
+      "destination": "Plank.qml",
+      "sha256": "947ad305c269193be90451e54a0d68a1f307a3eb78e6694bb7447ce759b8f458",
+      "mode": "0644",
+      "size": 7914,
+      "install": true
+    },
+    {
+      "source": "PlankSkin.qml",
+      "destination": "PlankSkin.qml",
+      "sha256": "ffcafe57f8c5243f99e1796670529442f13903ee8de7da9b58e8d981432f3326",
+      "mode": "0644",
+      "size": 11215,
+      "install": true
+    },
+    {
+      "source": "Prefs.qml",
+      "destination": "Prefs.qml",
+      "sha256": "6878c7b5e25f7263ece5bd5226ffcbe58c1934526cece488f60a033cfe2cb937",
+      "mode": "0644",
+      "size": 2171,
+      "install": true
+    },
+    {
+      "source": "README.md",
+      "destination": "README.md",
+      "sha256": "91e77e028fb5124dbe6cd1c9656780a8ef960a8ef13dc3fc2c0f402edc9ca4bd",
+      "mode": "0644",
+      "size": 13286,
+      "install": true
+    },
+    {
+      "source": "SeekBar.qml",
+      "destination": "SeekBar.qml",
+      "sha256": "22e71e3860a49c62dc4c1181dca3cad25c060f7eec230150591b63cfd8aef8ec",
+      "mode": "0644",
+      "size": 5272,
+      "install": true
+    },
+    {
+      "source": "Slab.qml",
+      "destination": "Slab.qml",
+      "sha256": "96a2260ebdbb0adc5a00e77affc7827414dcd5053ed80983dfda92520e5bd39c",
+      "mode": "0644",
+      "size": 2351,
+      "install": true
+    },
+    {
+      "source": "Tile.qml",
+      "destination": "Tile.qml",
+      "sha256": "94ec85930023296f79f0bff005045960662ad86de9860d288137ca4ce91ac4a8",
+      "mode": "0644",
+      "size": 11476,
+      "install": true
+    },
+    {
+      "source": "Track.qml",
+      "destination": "Track.qml",
+      "sha256": "48ccfdea7ceab598d4f47d081e37db391b4445f5197eaed26c0e0a56c871733b",
+      "mode": "0644",
+      "size": 3545,
+      "install": true
+    },
+    {
+      "source": "assets/preview.webp",
+      "destination": "assets/preview.webp",
+      "sha256": "4c56ae7824b60755bff285c8544a415bb1abb7c77fef2b8dcc84853cd34d809d",
+      "mode": "0644",
+      "size": 8470,
+      "install": false
+    },
+    {
+      "source": "lib/shapes.js",
+      "destination": "lib/shapes.js",
+      "sha256": "d8ec80549b7a39324d4f9a89324a36bb3a95ddaaf3329ea147da4b8b840761d2",
+      "mode": "0644",
+      "size": 5114,
+      "install": true
+    },
+    {
+      "source": "lib/strings.js",
+      "destination": "lib/strings.js",
+      "sha256": "33a56f35a9e6f8dfeb229ce95b3105cdf39c4ee6d8cc1790290c09fa886cf2a8",
+      "mode": "0644",
+      "size": 409,
+      "install": true
+    },
+    {
+      "source": "styles/Calm.qml",
+      "destination": "styles/Calm.qml",
+      "sha256": "a971200dbc1d0c21b7ba3c50a2f189643394f9638695e633631d9b56748d7db4",
+      "mode": "0644",
+      "size": 996,
+      "install": true
+    },
+    {
+      "source": "styles/MediaSource.qml",
+      "destination": "styles/MediaSource.qml",
+      "sha256": "e4d66b1c373a54bd7f3bf78e283dd41ae77f8b5eb690461f8812a47753929dbf",
+      "mode": "0644",
+      "size": 4220,
+      "install": true
+    },
+    {
+      "source": "styles/StyleLoader.qml",
+      "destination": "styles/StyleLoader.qml",
+      "sha256": "20219d87d2ed90bc99bb576aa6e559f9732790667b342e38b7d3d21fd8d3b7d4",
+      "mode": "0644",
+      "size": 852,
+      "install": true
+    },
+    {
+      "source": "styles/YuStyle.qml",
+      "destination": "styles/YuStyle.qml",
+      "sha256": "442c89289db64b28a6e29811d211fd4c52b4c10dd175b44fd9f45b991077910e",
+      "mode": "0644",
+      "size": 2856,
+      "install": true
+    },
+    {
+      "source": "styles/galdr/Style.qml",
+      "destination": "styles/galdr/Style.qml",
+      "sha256": "3375eaaea38de95eb0367cab7ce970d6cbc6941cb3aede38f32c7eeb7e664d1f",
+      "mode": "0644",
+      "size": 1717,
+      "install": true
+    },
+    {
+      "source": "styles/i18n.js",
+      "destination": "styles/i18n.js",
+      "sha256": "92877331d3acf36927b50d71b1cfd0c1a8c995dcba9bb07be58a0b6ad3abd0b2",
+      "mode": "0644",
+      "size": 1109,
+      "install": true
+    },
+    {
+      "source": "styles/oriental-brutalismo/Style.qml",
+      "destination": "styles/oriental-brutalismo/Style.qml",
+      "sha256": "939b47cfe7f92d323493f60b37c0cbdaa116a4181b3626761ae0d24b397add1d",
+      "mode": "0644",
+      "size": 1664,
+      "install": true
+    },
+    {
+      "source": "styles/prefs.js",
+      "destination": "styles/prefs.js",
+      "sha256": "f583e516fa7c8e4d3ff4405e0eac6807410a5f30febfda46d8223479aadf0828",
+      "mode": "0644",
+      "size": 8970,
+      "install": true
+    },
+    {
+      "source": "styles/qmldir",
+      "destination": "styles/qmldir",
+      "sha256": "fa6e23597a3e9f4b87ea338a1aec4a232b4315ff6f8c3b15b08b0884788a123a",
+      "mode": "0644",
+      "size": 136,
+      "install": true
+    },
+    {
+      "source": "styles/shizuka/Style.qml",
+      "destination": "styles/shizuka/Style.qml",
+      "sha256": "44873aefaf4e0c047c4ed7f19b0e7eeed4556a8ca9172f245ce5050b89e4c9b9",
+      "mode": "0644",
+      "size": 1590,
+      "install": true
+    }
+  ],
+  "license": "GPL-3.0-or-later"
+}
