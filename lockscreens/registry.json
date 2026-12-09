@@ -210,6 +210,33 @@
       "manifestSha256": "cb8e5fd420c113f5407144f3d2304b5541978105da25fd05ae91c484651ad242"
     },
     {
+      "id": "macos-ryoku",
+      "name": "macOS Ryoku",
+      "version": "1.0.0",
+      "path": "lockscreens/macos-ryoku",
+      "author": "Felix",
+      "upstream": "https://github.com/leandrofelix-dev/macos-ryoku",
+      "summary": "A macOS-structured lockscreen adapted to Ryoku's live palette, wallpaper, and typography.",
+      "description": "A clean macOS-inspired lock and SDDM greeter built for Ryoku: full-bleed live desktop wallpaper, whisper-quiet top-right status bar (keyboard layout, network, battery, clock), centered circular avatar and frosted password pill with cancel and hint/submit actions, and bottom-center Shut Down, Restart, and Sleep controls. Follows Ryoku's 3-layer Material palette, configured font family, fingerprint hints, and FIDO2 security-key prompts.",
+      "tags": [
+        "macos",
+        "minimal",
+        "adaptive",
+        "wallpaper",
+        "modern"
+      ],
+      "accent": "#b7cda6",
+      "surface": "#131411",
+      "preview": "assets/preview.webp",
+      "screenshots": [
+        "assets/shot-1.png"
+      ],
+      "manifest": "manifest.json",
+      "manifestSha256": "ffeff839534c9c94a668f14a9c33c60e33225739bb977240d7d12fe1707a57db",
+      "official": false,
+      "lastUpdated": "2026-12-09"
+    },
+    {
       "id": "man-bicycle",
       "name": "Evening Ride",
       "version": "1.0.1",
@@ -375,6 +402,33 @@
       ],
       "manifest": "manifest.json",
       "manifestSha256": "c59741f9666945fa068283813b76705b21280d2f5d74c302f79731653fcfb7c0"
+    },
+    {
+      "id": "nothing-interface",
+      "name": "Nothing Interface",
+      "version": "0.1.2",
+      "path": "lockscreens/nothing-interface",
+      "author": "Ivan <254410104+venchik111@users.noreply.github.com>",
+      "upstream": "https://github.com/venchik111/ryoku-nothing-interface",
+      "summary": "Dot clock and live Ryoku status over your current wallpaper.",
+      "description": "A Nothing OS-inspired lockscreen with a dot clock, battery, daily screen time and MPRIS media controls. Uses the current Ryogami wallpaper during a locked session; no wallpaper is bundled.",
+      "tags": [
+        "nothing",
+        "monochrome",
+        "live",
+        "wallpaper"
+      ],
+      "accent": "#C2C4CB",
+      "surface": "#1C1D21",
+      "preview": "assets/preview.png",
+      "screenshots": [
+        "assets/preview.png"
+      ],
+      "manifest": "manifest.json",
+      "manifestSha256": "3d68e4934b6f4acffa8580a96705fd34fa76b20336326db5ff7585d4a3db8a59",
+      "official": false,
+      "license": "MIT",
+      "lastUpdated": "2026-10-25"
     },
     {
       "id": "osu",
@@ -963,33 +1017,6 @@
       ],
       "manifest": "manifest.json",
       "manifestSha256": "cc3b45853c1f123626adf24d89beb60e3d332ec59e45b82f25ad6f93dbbb8cfe"
-    },
-    {
-      "id": "nothing-interface",
-      "name": "Nothing Interface",
-      "version": "0.1.2",
-      "path": "lockscreens/nothing-interface",
-      "author": "Ivan <254410104+venchik111@users.noreply.github.com>",
-      "upstream": "https://github.com/venchik111/ryoku-nothing-interface",
-      "summary": "Dot clock and live Ryoku status over your current wallpaper.",
-      "description": "A Nothing OS-inspired lockscreen with a dot clock, battery, daily screen time and MPRIS media controls. Uses the current Ryogami wallpaper during a locked session; no wallpaper is bundled.",
-      "tags": [
-        "nothing",
-        "monochrome",
-        "live",
-        "wallpaper"
-      ],
-      "accent": "#C2C4CB",
-      "surface": "#1C1D21",
-      "preview": "assets/preview.png",
-      "screenshots": [
-        "assets/preview.png"
-      ],
-      "manifest": "manifest.json",
-      "manifestSha256": "3d68e4934b6f4acffa8580a96705fd34fa76b20336326db5ff7585d4a3db8a59",
-      "official": false,
-      "license": "MIT",
-      "lastUpdated": "2026-10-25"
     }
   ]
 }
