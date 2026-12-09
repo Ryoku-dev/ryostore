@@ -1,5 +1,6 @@
 import QtCore
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Window
 import Qt5Compat.GraphicalEffects
 import SddmComponents 2.0
@@ -49,6 +50,14 @@ Rectangle {
                 return Math.max(0.0, Math.min(0.75, v));
         }
         return 0.22;
+    }
+    readonly property int bgBlurRadius: {
+        if (typeof config !== "undefined" && config.blurRadius !== undefined) {
+            var b = parseInt(config.blurRadius, 10);
+            if (!isNaN(b))
+                return Math.max(0, Math.min(128, b));
+        }
+        return 42;
     }
 
     readonly property bool isLight: {
@@ -716,16 +725,32 @@ Rectangle {
         }
     }
 
-    Image {
-        id: wallpaperImg
+    Item {
+        id: wallpaperLayer
         anchors.fill: parent
         z: 2
-        source: root.liveWallpaperPath
-        fillMode: Image.PreserveAspectCrop
-        smooth: true
-        asynchronous: true
-        cache: false
-        visible: status === Image.Ready
+        clip: true
+        visible: wallpaperImg.status === Image.Ready
+
+        Image {
+            id: wallpaperImg
+            anchors.fill: parent
+            anchors.margins: root.bgBlurRadius > 0 ? -Math.ceil(root.bgBlurRadius * 0.5) : 0
+            source: root.liveWallpaperPath
+            fillMode: Image.PreserveAspectCrop
+            smooth: true
+            asynchronous: true
+            cache: false
+            visible: status === Image.Ready
+            layer.enabled: root.bgBlurRadius > 0 && status === Image.Ready
+            layer.smooth: true
+            layer.effect: MultiEffect {
+                blurEnabled: true
+                blur: 1.0
+                blurMax: Math.max(2, root.bgBlurRadius)
+                autoPaddingEnabled: false
+            }
+        }
     }
 
     // Uniform soft scrim for reliable contrast over any wallpaper

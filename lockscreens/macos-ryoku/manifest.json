@@ -25,24 +25,24 @@
       "source": "assets/preview.webp",
       "destination": "preview.webp",
       "mode": "0644",
-      "size": 60212,
-      "sha256": "62aede15597411479ae06c39ce717b224772e206e18cf40e3b241f8cb84d5d00",
+      "size": 20030,
+      "sha256": "ab7c63bf0d6fc2f9a8e0b1372be57ac6e6cc7a773a38061970f22306bd6fad65",
       "install": false
     },
     {
       "source": "assets/shot-1.png",
       "destination": "shot-1.png",
       "mode": "0644",
-      "size": 1089519,
-      "sha256": "e0c1d8ed47c123fc64185dddd747aad62296a4d78d38e9c1ce1bf5bce1d72a8f",
+      "size": 610137,
+      "sha256": "eb3f7c7b6aa63346f194977e45bd14036a10d7161cbe91101cb187f9d7e15d4a",
       "install": false
     },
     {
       "source": "content/Main.qml",
       "destination": "Main.qml",
       "mode": "0644",
-      "size": 74473,
-      "sha256": "8ae5b493514d88c026c5acda58a4ad66786e2f9d9d47fbe765903a569796fb88",
+      "size": 75384,
+      "sha256": "489682d93963872ea153abfbbab7441d17ff67b16171c7b3475b5a2b50a0c273",
       "install": true
     },
     {
@@ -73,8 +73,8 @@
       "source": "content/theme.conf",
       "destination": "theme.conf",
       "mode": "0644",
-      "size": 421,
-      "sha256": "a97953e168e9c25ad0d433093c88814be902a3df437c08b14a689dd7f60dce07",
+      "size": 497,
+      "sha256": "a587867345ff666682c393721f135bfc5d5cbaa4fa6a44557b0815ad4a024bae",
       "install": true
     }
   ]
