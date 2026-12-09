@@ -1283,7 +1283,7 @@
     {
       "id": "removable-drives",
       "name": "Removable Drives",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "path": "plugins/removable-drives",
       "author": "Buxter <11074827+klopster@users.noreply.github.com>",
       "summary": "Lists mounted removable/USB drives and lets you safely unmount or eject them from the QS Bar.",
@@ -1299,7 +1299,7 @@
         "assets/mounted-devices.png"
       ],
       "manifest": "product-manifest.json",
-      "manifestSha256": "aacb388f2edcd5da37dc4e8186637f36d20706ca77436eb2cfca283699b72a47",
+      "manifestSha256": "aa99428e54846d6bd2ed515bca3aea3b412b36683be5411971551e930084a233",
       "upstream": "https://github.com/Ryoku-dev/ryostore/tree/main/plugins/removable-drives",
       "official": false,
       "tagline": "Lists mounted removable/USB drives and lets you safely unmount or eject them from the QS Bar.",
@@ -1307,7 +1307,7 @@
       "hosts": [
         "topbarGlyph"
       ],
-      "lastUpdated": "2026-11-14"
+      "lastUpdated": "2026-12-09"
     },
     {
       "id": "medkit-guide",

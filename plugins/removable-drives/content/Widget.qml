@@ -39,7 +39,11 @@ Item {
         font.family: "Material Symbols Rounded"
         renderType: Text.QtRendering
         font.pixelSize: 16 * root.s
-        color: root.readyCount > 0 ? Theme.accent : ((root.active || root.open) ? Theme.bright : Theme.dim)
+        // Follow the live palette accent like the other bar glyphs. The bar host
+        // always sets active = true, so Theme.bright here pinned the glyph to the
+        // on-surface ink (plain white/black) instead of the theme colour.
+        color: (root.active || root.open || root.readyCount > 0) ? Theme.accent : Theme.dim
+        Behavior on color { ColorAnimation { duration: 160 } }
     }
 
     // Small fixed badge, never wider than this -- the count itself can only

@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "removable-drives",
   "category": "plugins",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "destination": "ryoku/plugins/removable-drives",
   "files": [
     {
@@ -48,15 +48,15 @@
     {
       "source": "content/Widget.qml",
       "destination": "content/Widget.qml",
-      "sha256": "40bbe8fee06dc9dac3f9ce6149a67bcb0819a247bcc25c160c1e195ca13876ec",
+      "sha256": "ad07559f93140c691d6e581748100f6258ac3aa9efb906232e999779d4530441",
       "mode": "0644",
-      "size": 2491,
+      "size": 2778,
       "install": true
     },
     {
       "source": "manifest.json",
       "destination": "manifest.json",
-      "sha256": "0fd6e1b461af3e44c8bc4a08766a4755dc60385ed75c068c256687e1d67e318e",
+      "sha256": "3e6ba8f4e2aad4630e206ddbdaaf60d13ca54853fb61680f264eeb8381e58644",
       "mode": "0644",
       "size": 1231,
       "install": true
