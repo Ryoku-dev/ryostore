@@ -65,24 +65,24 @@
       "source": "Prefs.qml",
       "destination": "Prefs.qml",
       "mode": "0644",
-      "size": 1351,
-      "sha256": "208c10b4cdaf6df936432634fb23dc8775e0580ebc414edcfb37f4d9004628ce",
+      "size": 1465,
+      "sha256": "aa7ac9a547cf96cac0c1f88d0a889f3155309a1b5676e87742148294980b8f82",
       "install": true
     },
     {
       "source": "README.md",
       "destination": "README.md",
       "mode": "0644",
-      "size": 5551,
-      "sha256": "a286c160ad2a670bc9f0b1eae2c3150a533639ee80c30a42665834335e8a96c6",
+      "size": 6021,
+      "sha256": "ef998dd2ad700f4157da6cb5834337bd4cb092209b1101fadf6bcc4ec68b56e2",
       "install": true
     },
     {
       "source": "Scene.qml",
       "destination": "Scene.qml",
       "mode": "0644",
-      "size": 1450,
-      "sha256": "5538e793856f68b68853986ba6eb221e7c97e14803984a600d3980b125b93e9e",
+      "size": 1519,
+      "sha256": "533066797af742d0ea9e52cd07364f1ff3e5c9901d086d2adc6dda81ddf69d13",
       "install": true
     },
     {
@@ -129,16 +129,24 @@
       "source": "app/Panel.qml",
       "destination": "app/Panel.qml",
       "mode": "0644",
-      "size": 11512,
-      "sha256": "1bab797d7277229fc89f382b531cbe22002f2f2a304950bfadf12d336d877dbc",
+      "size": 12053,
+      "sha256": "f4fa8ad93098c2aa188e0083ee2698ead53cc695404c2fe3f7fceae088deacd0",
       "install": true
     },
     {
       "source": "app/StyleSettings.qml",
       "destination": "app/StyleSettings.qml",
       "mode": "0644",
-      "size": 3987,
-      "sha256": "cd2567e22ca16a79d7fd4a49da7dde5f4bd28af47ec7659aea61dcfce0a49d2a",
+      "size": 4176,
+      "sha256": "e902b82f02873232f8454a227179883176eebbd834ce941128c751d481f530be",
+      "install": true
+    },
+    {
+      "source": "app/TerminalDark.qml",
+      "destination": "app/TerminalDark.qml",
+      "mode": "0644",
+      "size": 2975,
+      "sha256": "1701e8d29e6a7a5664900cd0dff99f1b97aeacb035b8f524f99c0d3c7afe5ce9",
       "install": true
     },
     {
@@ -171,6 +179,30 @@
       "mode": "0644",
       "size": 2362,
       "sha256": "7f223f227033e95ed6b39ab5964fc261792f76344b4d68ea4aa7899001026130",
+      "install": true
+    },
+    {
+      "source": "app/colorschemes/terminal-dark/galdr.conf",
+      "destination": "app/colorschemes/terminal-dark/galdr.conf",
+      "mode": "0644",
+      "size": 466,
+      "sha256": "2c8e6b96d468425df8f74427dd163243cb23dbac301a8646ee30c730155055e2",
+      "install": true
+    },
+    {
+      "source": "app/colorschemes/terminal-dark/oriental-brutalismo.conf",
+      "destination": "app/colorschemes/terminal-dark/oriental-brutalismo.conf",
+      "mode": "0644",
+      "size": 480,
+      "sha256": "b1074e81e5bcdf1a8141e442319be45ec8aec3045443140505900e4f850cba6e",
+      "install": true
+    },
+    {
+      "source": "app/colorschemes/terminal-dark/shizuka.conf",
+      "destination": "app/colorschemes/terminal-dark/shizuka.conf",
+      "mode": "0644",
+      "size": 468,
+      "sha256": "930d877f32b12d01e5c6250413e9bcae2fb1b3035678cf51e7ec93f660dce585",
       "install": true
     },
     {
@@ -417,8 +449,8 @@
       "source": "app/pages/BarPage.qml",
       "destination": "app/pages/BarPage.qml",
       "mode": "0644",
-      "size": 16817,
-      "sha256": "d40a3c240a74832e9db9bf6c5d2f857982e6c6cc56315ffa8e7987fef116f721",
+      "size": 17458,
+      "sha256": "fbaf396a0afbf51c4999b8d46c873a69d0774acce4e02252843bdc1eec952b5c",
       "install": true
     },
     {
@@ -449,8 +481,8 @@
       "source": "app/pages/StylePage.qml",
       "destination": "app/pages/StylePage.qml",
       "mode": "0644",
-      "size": 8236,
-      "sha256": "3c2817446d95f64e1bdc2503d694f68e1517c94d62d5c71a31ba21d0f8f16bf0",
+      "size": 8841,
+      "sha256": "aa023a315f1ba311f999a35afb6f56362230b82d664d614cd8bda12ce34c3342",
       "install": true
     },
     {
@@ -761,8 +793,8 @@
       "source": "app/preview/styles/prefs.js",
       "destination": "app/preview/styles/prefs.js",
       "mode": "0644",
-      "size": 8970,
-      "sha256": "f583e516fa7c8e4d3ff4405e0eac6807410a5f30febfda46d8223479aadf0828",
+      "size": 10224,
+      "sha256": "144574da55734a6b36ddd306aaf494dac01c2c2eb742b6ac690153eb715192c8",
       "install": true
     },
     {
@@ -801,8 +833,8 @@
       "source": "app/strings.js",
       "destination": "app/strings.js",
       "mode": "0644",
-      "size": 11871,
-      "sha256": "b0560be2b472be0baaf14059b0d4044f48d8e8d14b8d39db060c81910a303310",
+      "size": 12032,
+      "sha256": "c7cd05be54c0cabb7e2dc88ed89d8c28805b94a07c19992ee4629dce91e8eb07",
       "install": true
     },
     {
@@ -889,8 +921,8 @@
       "source": "app/styles/prefs.js",
       "destination": "app/styles/prefs.js",
       "mode": "0644",
-      "size": 8970,
-      "sha256": "f583e516fa7c8e4d3ff4405e0eac6807410a5f30febfda46d8223479aadf0828",
+      "size": 10224,
+      "sha256": "144574da55734a6b36ddd306aaf494dac01c2c2eb742b6ac690153eb715192c8",
       "install": true
     },
     {
@@ -1609,8 +1641,8 @@
       "source": "styles/prefs.js",
       "destination": "styles/prefs.js",
       "mode": "0644",
-      "size": 8970,
-      "sha256": "f583e516fa7c8e4d3ff4405e0eac6807410a5f30febfda46d8223479aadf0828",
+      "size": 10224,
+      "sha256": "144574da55734a6b36ddd306aaf494dac01c2c2eb742b6ac690153eb715192c8",
       "install": true
     },
     {

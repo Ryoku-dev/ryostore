@@ -7,6 +7,10 @@
 // A style's own value wins. The flat top-level keys are the fallback for every
 // style, so a file written before options were per style keeps working. Keys
 // nobody knows are preserved.
+//
+// bar.json may also hold one monitor's own values, in the same shape:
+//   {"styles": {...}, "monitors": {"HDMI-A-2": {"styles": {"galdr": {...}}}}}
+// They win over the ones for all monitors, key by key.
 
 function isObject(v) {
     return v !== null && typeof v === "object" && !Array.isArray(v);
@@ -32,11 +36,33 @@ function own(data, style) {
     return isObject(all[style]) ? all[style] : {};
 }
 
-// The values in force for a style: its own over the flat ones.
-function effective(data, style) {
+// One monitor's part of the file.
+function screenData(data, monitor) {
+    const all = isObject(data) && isObject(data.monitors) ? data.monitors : {};
+    return isObject(all[monitor]) ? all[monitor] : {};
+}
+
+function withScreen(data, monitor, values) {
+    const out = Object.assign({}, data);
+    const all = Object.assign({}, isObject(out.monitors) ? out.monitors : {});
+    if (Object.keys(values).length > 0)
+        all[monitor] = values;
+    else
+        delete all[monitor];
+    if (Object.keys(all).length > 0)
+        out.monitors = all;
+    else
+        delete out.monitors;
+    return out;
+}
+
+// The values in force for a style: its own over the flat ones, and over both
+// what the monitor has, when one is named.
+function effective(data, style, monitor) {
     const out = Object.assign({}, data, own(data, style));
     delete out.styles;
-    return out;
+    delete out.monitors;
+    return monitor ? Object.assign(out, effective(screenData(data, monitor), style)) : out;
 }
 
 function withStyle(data, style, values) {
@@ -53,14 +79,19 @@ function withStyle(data, style, values) {
     return out;
 }
 
-// A copy of the file with the changes written into that style only.
-function change(data, style, changes) {
+// A copy of the file with the changes written into that style only, for one
+// monitor when it is named.
+function change(data, style, changes, monitor) {
+    if (monitor)
+        return withScreen(data, monitor, change(screenData(data, monitor), style, changes));
     return withStyle(data, style, Object.assign({}, own(data, style), changes));
 }
 
 // A copy of the file without that style's own values of the given keys, so the
 // fallback applies again. Other keys of the style are kept.
-function reset(data, style, keys) {
+function reset(data, style, keys, monitor) {
+    if (monitor)
+        return withScreen(data, monitor, reset(screenData(data, monitor), style, keys));
     const values = Object.assign({}, own(data, style));
     for (let i = 0; i < keys.length; i++)
         delete values[keys[i]];

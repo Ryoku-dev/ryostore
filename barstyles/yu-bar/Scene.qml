@@ -39,7 +39,10 @@ PanelWindow {
         screen: win.modelData || null
     }
     Look { id: barLook }
-    Prefs { id: barPrefs }
+    Prefs {
+        id: barPrefs
+        monitor: win.modelData ? win.modelData.name : ""
+    }
 
     Desk {
         id: desk

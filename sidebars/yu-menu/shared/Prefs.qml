@@ -12,8 +12,10 @@ Item {
 
     readonly property string dir: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/yu-panda"
     property string styleId: YuStyle.currentId
+    // the monitor this bar is on, for the values it has of its own
+    property string monitor: ""
     property string text: ""
-    property var value: Store.bar(Store.effective(Store.parse(root.text), root.styleId))
+    property var value: Store.bar(Store.effective(Store.parse(root.text), root.styleId, root.monitor))
 
     // FileView does not create the folder, and cannot watch a missing one.
     Process {

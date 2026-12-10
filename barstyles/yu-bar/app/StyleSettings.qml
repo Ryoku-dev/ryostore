@@ -15,13 +15,15 @@ Item {
     // turns the style's raw values into checked ones
     required property var normalize
     required property string styleId
+    // one monitor's own values over the style's; "" for all of them
+    property string monitor: ""
 
     readonly property string dir: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/yu-panda"
     readonly property string path: root.dir + "/" + root.name
     // What the file says. It changes only once a write has reached the disk, so
     // a failed write leaves the controls where they were.
     property string text: ""
-    readonly property var value: root.normalize(Store.effective(Store.parse(root.text), root.styleId))
+    readonly property var value: root.normalize(Store.effective(Store.parse(root.text), root.styleId, root.monitor))
     // Changes waiting for the folder, each for the style it was made in.
     property var pending: []
 
@@ -30,12 +32,12 @@ Item {
     function set(key, value) {
         const changes = {};
         changes[key] = value;
-        root.queue({ style: root.styleId, changes: changes });
+        root.queue({ style: root.styleId, monitor: root.monitor, changes: changes });
     }
 
     // Forget what this style has set; the fallback applies again.
     function reset() {
-        root.queue({ style: root.styleId, changes: null });
+        root.queue({ style: root.styleId, monitor: root.monitor, changes: null });
     }
 
     function queue(step) {
@@ -51,8 +53,8 @@ Item {
     function write() {
         let data = Store.parse(file.text());
         for (const step of root.pending)
-            data = step.changes ? Store.change(data, step.style, step.changes)
-                : Store.reset(data, step.style, root.keys);
+            data = step.changes ? Store.change(data, step.style, step.changes, step.monitor)
+                : Store.reset(data, step.style, root.keys, step.monitor);
         root.pending = [];
         const job = writer.createObject(root, { content: Store.stringify(data) });
         job.setText(job.content);

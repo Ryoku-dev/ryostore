@@ -35,7 +35,7 @@
       "preview": "assets/preview.webp",
       "screenshots": [],
       "manifest": "manifest.json",
-      "manifestSha256": "f9fbc2d5eec4eb9ae31f020f9633962f65f89a8a02188210bdea541359a7544a",
+      "manifestSha256": "de13f5074a40085170982aa70d23a058e9061d69bc6cf7572005bfee87206946",
       "name": "Yu Dock",
       "author": "Panda",
       "upstream": "https://github.com/satodu/yu-panda/tree/main/docks/yu-dock",
@@ -51,7 +51,7 @@
       "license": "GPL-3.0-or-later",
       "windowManager": "hyprland",
       "windowManagerReason": "Written and tested on Hyprland only.",
-      "lastUpdated": "2026-12-09",
+      "lastUpdated": "2026-12-10",
       "official": false
     }
   ]

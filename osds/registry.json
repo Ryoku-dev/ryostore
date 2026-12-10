@@ -57,7 +57,7 @@
       "preview": "assets/preview.webp",
       "screenshots": [],
       "manifest": "manifest.json",
-      "manifestSha256": "741d19179a8cce46db54c6db177b779ffbf801e33a9b9be976556cfe620e7e1e",
+      "manifestSha256": "86f9dfb8c9f93cfb857b76f2bea13931b2929432367e012d58d7ba161c1aced7",
       "name": "Yu OSD",
       "author": "Panda",
       "upstream": "https://github.com/satodu/yu-panda/tree/main/osds/yu-osd",
@@ -73,7 +73,7 @@
       "license": "GPL-3.0-or-later",
       "windowManager": "hyprland",
       "windowManagerReason": "Written and tested on Hyprland only.",
-      "lastUpdated": "2026-12-09",
+      "lastUpdated": "2026-12-10",
       "official": false
     }
   ]

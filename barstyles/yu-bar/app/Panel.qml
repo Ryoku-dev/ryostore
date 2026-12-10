@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import "styles"
 import "styles/prefs.js" as Store
 import "launcherlib/config.js" as Config
@@ -45,6 +46,10 @@ Item {
         return (root.workspaceModels[styleId] || [])["abc".indexOf(key)] || "";
     }
     readonly property bool useStyleColors: settings.useStyleColors
+    readonly property bool darkTerminal: terminal.on
+    // the monitor the top bar page is editing; "" is all of them
+    property string barMonitor: ""
+    property var screenNames: Quickshell.screens.map(s => s.name)
     readonly property bool themeBusy: themeRunner.busy
     readonly property bool notifyBusy: notifyRunner.busy
 
@@ -86,6 +91,11 @@ Item {
     function setUseStyleColors(value) {
         root.report(true, null);
         settings.setUseStyleColors(value);
+    }
+
+    function setDarkTerminal(value) {
+        root.report(true, null);
+        terminal.set(value);
     }
 
     function restoreWallpaperColors() {
@@ -133,6 +143,7 @@ Item {
     function pickImage() { picker.open(); }
 
     onPageChanged: {
+        root.barMonitor = "";
         flick.contentX = 0;
         flick.contentY = 0;
     }
@@ -166,6 +177,7 @@ Item {
 
     StyleSettings {
         id: barStore
+        monitor: root.barMonitor
         name: "bar.json"
         keys: Store.BAR_KEYS
         normalize: Store.bar
@@ -180,6 +192,12 @@ Item {
         normalize: Store.osd
         styleId: YuStyle.currentId
         onSaveError: root.saveFailed(osdStore.path)
+    }
+
+    TerminalDark {
+        id: terminal
+        styleId: YuStyle.currentId
+        onSaveError: path => root.saveFailed(path)
     }
 
     CommandRunner {

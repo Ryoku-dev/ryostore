@@ -97,22 +97,28 @@ Item {
         }
     }
 
-    Card {
-        id: colours
-        y: cards.y + cards.height + 20
-        width: parent.width
+    // two switches side by side
+    component Switch: Card {
+        id: option
+        property string title
+        property string note
+        property string name
+        property bool checked
+        signal flipped(bool value)
+
+        width: (cards.width - 17) / 2
         height: 76
         look: page.look
 
         Column {
             x: 24
-            width: colourSwitch.x - 40
+            width: flip.x - 40
             anchors.verticalCenter: parent.verticalCenter
             spacing: 4
-            Label { look: page.look; text: page.look.t("Use this style's colours"); width: parent.width; elide: Text.ElideRight; font.pixelSize: 15 }
+            Label { look: page.look; text: option.title; width: parent.width; elide: Text.ElideRight; font.pixelSize: 15 }
             Label {
                 look: page.look
-                text: page.look.t("Applies the colour scheme together with the style.")
+                text: option.note
                 width: parent.width
                 elide: Text.ElideRight
                 color: page.look.muted
@@ -120,27 +126,46 @@ Item {
             }
         }
         Toggle {
-            id: colourSwitch
-            objectName: "use-colors"
-            anchors.right: restore.left
-            anchors.rightMargin: 23
-            anchors.verticalCenter: parent.verticalCenter
-            look: page.look
-            checked: page.panel.useStyleColors
-            onToggled: value => page.panel.setUseStyleColors(value)
-        }
-        PushButton {
-            id: restore
-            objectName: "wallpaper-colors"
+            id: flip
+            objectName: option.name
             anchors.right: parent.right
             anchors.rightMargin: 23
             anchors.verticalCenter: parent.verticalCenter
-            width: 314
             look: page.look
-            text: page.look.t("Back to the wallpaper colours")
-            armed: !page.panel.themeBusy
-            onAct: page.panel.restoreWallpaperColors()
+            checked: option.checked
+            onToggled: value => option.flipped(value)
         }
+    }
+
+    Row {
+        id: colours
+        y: cards.y + cards.height + 20
+        spacing: 17
+        Switch {
+            name: "use-colors"
+            title: page.look.t("Use this style's colours")
+            note: page.look.t("The colour scheme follows the style.")
+            checked: page.panel.useStyleColors
+            onFlipped: value => page.panel.setUseStyleColors(value)
+        }
+        Switch {
+            name: "dark-terminal"
+            title: page.look.t("Keep the terminal dark")
+            note: page.look.t("Kitty stays dark in any scheme.")
+            checked: page.panel.darkTerminal
+            onFlipped: value => page.panel.setDarkTerminal(value)
+        }
+    }
+
+    PushButton {
+        objectName: "wallpaper-colors"
+        anchors.right: parent.right
+        y: 62
+        width: 314
+        look: page.look
+        text: page.look.t("Back to the wallpaper colours")
+        armed: !page.panel.themeBusy
+        onAct: page.panel.restoreWallpaperColors()
     }
 
     Heading {

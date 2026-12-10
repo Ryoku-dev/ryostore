@@ -29,6 +29,9 @@ Item {
         power: page.look.t("Power button")
     })
 
+    // with more than one monitor: which one is being edited
+    readonly property bool monitors: page.panel.screenNames.length > 1
+
     PageHeader {
         width: parent.width
         look: page.look
@@ -39,9 +42,23 @@ Item {
         onReset: page.panel.resetBar()
     }
 
+    Choice {
+        visible: page.monitors
+        y: 150
+        width: Math.min(parent.width, 130 * (page.panel.screenNames.length + 1))
+        spacing: 6
+        buttonHeight: 30
+        look: page.look
+        prefix: "monitor-"
+        options: [{ key: "", label: page.look.t("All monitors") }]
+            .concat(page.panel.screenNames.map(name => ({ key: name, label: name })))
+        current: page.panel.barMonitor
+        onChose: key => page.panel.barMonitor = key
+    }
+
     BarPreview {
         id: preview
-        y: 150
+        y: page.monitors ? 190 : 150
         width: parent.width
         look: page.look
         layout: page.value.layout

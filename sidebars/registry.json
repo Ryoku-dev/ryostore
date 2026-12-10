@@ -33,7 +33,7 @@
       "preview": "assets/preview.webp",
       "screenshots": [],
       "manifest": "manifest.json",
-      "manifestSha256": "be0adda8042aa08c659694c2c01c6998ee94b84b7e23cb6bb782658174bdfe5e",
+      "manifestSha256": "a632c01524bfb4aee37d82963d4540bd66bfd61f4477509a81747fa45e3002a7",
       "name": "Yu Menu",
       "author": "Panda",
       "upstream": "https://github.com/satodu/yu-panda/tree/main/sidebars/yu-menu",
@@ -49,7 +49,7 @@
       "license": "GPL-3.0-or-later",
       "windowManager": "hyprland",
       "windowManagerReason": "Written and tested on Hyprland only.",
-      "lastUpdated": "2026-12-09",
+      "lastUpdated": "2026-12-10",
       "official": false
     }
   ]

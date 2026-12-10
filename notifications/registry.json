@@ -57,7 +57,7 @@
       "preview": "assets/preview.webp",
       "screenshots": [],
       "manifest": "manifest.json",
-      "manifestSha256": "58bc7e6a2e25a28166dc17f0b37ce02f19a168b63d8f3361335779249f7cb83f",
+      "manifestSha256": "e03a4ba0c9c913a7204a2d98aad5ab74153018453d151f8f0c2f9fc12e797564",
       "name": "Yu Card",
       "author": "Panda",
       "upstream": "https://github.com/satodu/yu-panda/tree/main/notifications/yu-card",
@@ -73,7 +73,7 @@
       "license": "GPL-3.0-or-later",
       "windowManager": "hyprland",
       "windowManagerReason": "Written and tested on Hyprland only.",
-      "lastUpdated": "2026-12-09",
+      "lastUpdated": "2026-12-10",
       "official": false
     }
   ]

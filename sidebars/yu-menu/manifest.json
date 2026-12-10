@@ -88,9 +88,9 @@
     {
       "source": "shared/Prefs.qml",
       "destination": "shared/Prefs.qml",
-      "sha256": "208c10b4cdaf6df936432634fb23dc8775e0580ebc414edcfb37f4d9004628ce",
+      "sha256": "aa7ac9a547cf96cac0c1f88d0a889f3155309a1b5676e87742148294980b8f82",
       "mode": "0644",
-      "size": 1351,
+      "size": 1465,
       "install": true
     },
     {
@@ -784,9 +784,9 @@
     {
       "source": "shared/styles/prefs.js",
       "destination": "shared/styles/prefs.js",
-      "sha256": "f583e516fa7c8e4d3ff4405e0eac6807410a5f30febfda46d8223479aadf0828",
+      "sha256": "144574da55734a6b36ddd306aaf494dac01c2c2eb742b6ac690153eb715192c8",
       "mode": "0644",
-      "size": 8970,
+      "size": 10224,
       "install": true
     },
     {

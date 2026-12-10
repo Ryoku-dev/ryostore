@@ -4,6 +4,10 @@
 // the key; dev/app-i18n.test.mjs fails when a used key is missing here.
 var CATALOG = {
     "pt_BR": {
+        "All monitors": "Todos",
+        "Keep the terminal dark": "Manter o terminal escuro",
+        "Kitty stays dark in any scheme.": "O kitty fica escuro em qualquer esquema.",
+        "The colour scheme follows the style.": "O esquema de cores acompanha o estilo.",
         "Menu button": "Botão do menu",
         "Active window": "Janela ativa",
         "Music": "Música",
@@ -100,7 +104,6 @@ var CATALOG = {
         "In use": "Em uso",
         "Use this style": "Usar este estilo",
         "Use this style's colours": "Usar as cores deste estilo",
-        "Applies the colour scheme together with the style.": "Aplica o esquema de cores junto com o estilo.",
         "Back to the wallpaper colours": "Voltar às cores do papel de parede",
         "In this style": "Neste estilo",
         "Style card": "Cartão do estilo",

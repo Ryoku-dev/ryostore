@@ -134,7 +134,7 @@
       "preview": "assets/preview.webp",
       "screenshots": [],
       "manifest": "manifest.json",
-      "manifestSha256": "fbdbf08d7cc17bf6aa51e4a057cc747f508bfff0762e43e740f6f67945074e8e",
+      "manifestSha256": "9315a4aea074bb4dc944323f27066b6291468092c018c720805981dba2004779",
       "name": "Yu Launcher",
       "author": "Panda",
       "upstream": "https://github.com/satodu/yu-panda/tree/main/launchers/yu-launcher",
@@ -151,7 +151,7 @@
       "license": "GPL-3.0-or-later",
       "windowManager": "hyprland",
       "windowManagerReason": "Written and tested on Hyprland only.",
-      "lastUpdated": "2026-12-09",
+      "lastUpdated": "2026-12-10",
       "official": false
     }
   ]

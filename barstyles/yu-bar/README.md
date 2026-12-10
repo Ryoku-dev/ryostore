@@ -30,6 +30,9 @@ come from your colour scheme.
   dragging it in Yu Settings; the clock holds the centre while it is in the
   middle. Each item has its own options there. All per style. English and
   Brazilian Portuguese.
+- With more than one monitor, Yu Settings can give each one its own bar options
+  (**Top bar** -> the monitor's name). What you do not change there follows
+  **All monitors**.
 
 ## Install
 
@@ -78,8 +81,12 @@ is nothing else to install.
 - **Yu Settings** (the `app/` folder of this item) starts only when you click its
   button: `qs -n -p <this item's folder>/app/shell.qml`, a second Quickshell
   window that is not the desktop shell. It reads and writes the JSON files in
-  `~/.config/yu-panda/` (style, launcher, dock, bar, notifications, pill) and
-  nothing else. It reads Ryoku's `shell.json` for the language. On a click it
+  `~/.config/yu-panda/` (style, launcher, dock, bar, notifications, pill). It
+  reads Ryoku's `shell.json` for the language. Only with **Keep the terminal
+  dark** on does it write outside that folder: the palette
+  `~/.config/kitty/yu-dark.conf` and one `globinclude` line in your
+  `~/.config/kitty/user.conf`, then `pkill -USR1 -x kitty` so open windows
+  reload. Turning it off deletes the palette; the line stays and does nothing. On a click it
   runs `ryoku-shell theme <name>` (apply a colour scheme or the wallpaper's
   colours), `notify-send` (the test notification) and `mkdir` for its own
   folder. Pictures you choose for the launcher are read from where they are.
