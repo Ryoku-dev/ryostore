@@ -328,6 +328,34 @@
       "lastUpdated": "2026-11-22",
       "official": false,
       "license": "MIT"
+    },
+    {
+      "id": "yu-bar",
+      "version": "0.0.1",
+      "path": "barstyles/yu-bar",
+      "preview": "assets/preview.webp",
+      "screenshots": [],
+      "manifest": "manifest.json",
+      "manifestSha256": "c0b49ca5df2e7569629fe8ce6aaf0b3d295b67c7e5eca2593a858a471db6b6fb",
+      "name": "Yu Bar",
+      "author": "Panda",
+      "upstream": "https://github.com/satodu/yu-panda/tree/main/barstyles/yu-bar",
+      "summary": "Top bar in three hand-drawn styles",
+      "description": "A top bar in Oriental Brutalismo, Galdr and Shizuka: full or floating islands, nine workspace marks, hover panels, hold-to-confirm power menu, calendar with events and holidays, and KDE Connect. Pick the style and options with the Yu Settings app.",
+      "tags": [
+        "top",
+        "islands",
+        "calendar",
+        "kdeconnect",
+        "configurable"
+      ],
+      "accent": "#e1ded0",
+      "surface": "#191111",
+      "license": "GPL-3.0-or-later",
+      "windowManager": "hyprland",
+      "windowManagerReason": "Written and tested on Hyprland only.",
+      "lastUpdated": "2026-12-10",
+      "official": false
     }
   ]
 }

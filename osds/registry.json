@@ -49,6 +49,32 @@
       "lastUpdated": "2026-11-22",
       "official": false,
       "license": "MIT"
+    },
+    {
+      "id": "yu-osd",
+      "version": "0.0.1",
+      "path": "osds/yu-osd",
+      "preview": "assets/preview.webp",
+      "screenshots": [],
+      "manifest": "manifest.json",
+      "manifestSha256": "86f9dfb8c9f93cfb857b76f2bea13931b2929432367e012d58d7ba161c1aced7",
+      "name": "Yu OSD",
+      "author": "Panda",
+      "upstream": "https://github.com/satodu/yu-panda/tree/main/osds/yu-osd",
+      "summary": "Volume and brightness pill in three styles",
+      "description": "The volume, microphone, brightness and keyboard pill cut, faceted or brushed after the chosen style: Oriental Brutalismo, Galdr or Shizuka, lying at the foot of the screen or standing at its side. Pick the style and position with the Yu Settings app.",
+      "tags": [
+        "volume",
+        "brightness",
+        "pill"
+      ],
+      "accent": "#e1ded0",
+      "surface": "#191111",
+      "license": "GPL-3.0-or-later",
+      "windowManager": "hyprland",
+      "windowManagerReason": "Written and tested on Hyprland only.",
+      "lastUpdated": "2026-12-10",
+      "official": false
     }
   ]
 }

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "id": "yu-card",
+  "category": "notifications",
+  "version": "0.0.1",
+  "destination": "ryoku/notifications/yu-card",
+  "files": [
+    {
+      "source": "Card.qml",
+      "destination": "Card.qml",
+      "sha256": "8f90ec35712cab1f8585ffdbe02b71c6c99cbc0cf031130e4e140ca20d98b05f",
+      "mode": "0644",
+      "size": 854,
+      "install": true
+    },
+    {
+      "source": "Face.qml",
+      "destination": "Face.qml",
+      "sha256": "f3fc3ec41e69b86bce74630db17d5840b464e6c578f0a9f3324218f25e2b0963",
+      "mode": "0644",
+      "size": 49921,
+      "install": true
+    },
+    {
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+      "mode": "0644",
+      "size": 34674,
+      "install": true
+    },
+    {
+      "source": "README.md",
+      "destination": "README.md",
+      "sha256": "42e0e54e64ade3fd5d8411fa302ec3653980e843e7d96830268ba96fbac17177",
+      "mode": "0644",
+      "size": 1563,
+      "install": true
+    },
+    {
+      "source": "assets/preview.webp",
+      "destination": "assets/preview.webp",
+      "sha256": "591ac18d505f091619df7b8a03cf4ca9e57e740436bff7dade135e5b45bfc705",
+      "mode": "0644",
+      "size": 8574,
+      "install": false
+    },
+    {
+      "source": "parts/MaterialIcon.qml",
+      "destination": "parts/MaterialIcon.qml",
+      "sha256": "47827f65efde635b27861fccb1bc06d7c9781ff0fbfb5c4e567fe098a1f8f2d2",
+      "mode": "0644",
+      "size": 1204,
+      "install": true
+    },
+    {
+      "source": "styles/Calm.qml",
+      "destination": "styles/Calm.qml",
+      "sha256": "a971200dbc1d0c21b7ba3c50a2f189643394f9638695e633631d9b56748d7db4",
+      "mode": "0644",
+      "size": 996,
+      "install": true
+    },
+    {
+      "source": "styles/StyleLoader.qml",
+      "destination": "styles/StyleLoader.qml",
+      "sha256": "20219d87d2ed90bc99bb576aa6e559f9732790667b342e38b7d3d21fd8d3b7d4",
+      "mode": "0644",
+      "size": 852,
+      "install": true
+    },
+    {
+      "source": "styles/YuStyle.qml",
+      "destination": "styles/YuStyle.qml",
+      "sha256": "303566c2d2ab8c66894753eb985afc7f84e986e933e383442037fb485b188cd7",
+      "mode": "0644",
+      "size": 2663,
+      "install": true
+    },
+    {
+      "source": "styles/galdr/Style.qml",
+      "destination": "styles/galdr/Style.qml",
+      "sha256": "3375eaaea38de95eb0367cab7ce970d6cbc6941cb3aede38f32c7eeb7e664d1f",
+      "mode": "0644",
+      "size": 1717,
+      "install": true
+    },
+    {
+      "source": "styles/i18n.js",
+      "destination": "styles/i18n.js",
+      "sha256": "92877331d3acf36927b50d71b1cfd0c1a8c995dcba9bb07be58a0b6ad3abd0b2",
+      "mode": "0644",
+      "size": 1109,
+      "install": true
+    },
+    {
+      "source": "styles/oriental-brutalismo/Style.qml",
+      "destination": "styles/oriental-brutalismo/Style.qml",
+      "sha256": "939b47cfe7f92d323493f60b37c0cbdaa116a4181b3626761ae0d24b397add1d",
+      "mode": "0644",
+      "size": 1664,
+      "install": true
+    },
+    {
+      "source": "styles/prefs.js",
+      "destination": "styles/prefs.js",
+      "sha256": "144574da55734a6b36ddd306aaf494dac01c2c2eb742b6ac690153eb715192c8",
+      "mode": "0644",
+      "size": 10224,
+      "install": true
+    },
+    {
+      "source": "styles/qmldir",
+      "destination": "styles/qmldir",
+      "sha256": "d94ae352968da0626a8bb4b034f3c2dd650991196a149d4b8cc5ad98cc9c9bd8",
+      "mode": "0644",
+      "size": 94,
+      "install": true
+    },
+    {
+      "source": "styles/shizuka/Style.qml",
+      "destination": "styles/shizuka/Style.qml",
+      "sha256": "44873aefaf4e0c047c4ed7f19b0e7eeed4556a8ca9172f245ce5050b89e4c9b9",
+      "mode": "0644",
+      "size": 1590,
+      "install": true
+    }
+  ],
+  "license": "GPL-3.0-or-later"
+}
