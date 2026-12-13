@@ -113,7 +113,7 @@ second screenshot. GitHub image uploads are distinct references whose actual
 content a human must inspect. Links and statements can lie; CI is not approval.
 
 Every content PR needs a maintainer's CODEOWNER approval as well as passing
-`check` and `Ryostore submission standards` checks. New commits dismiss old
+`screen`, `check` and `Ryostore submission standards` checks. New commits dismiss old
 approvals. On every metadata run, the workflow checks GitHub's last-edit timestamp
 and dismisses approvals submitted at or before that edit. This also covers queued
 or previously failed edit events. Approvals
@@ -132,12 +132,17 @@ Keep only one open PR per head commit. GitHub stores this required status on the
 commit, so the workflow fails if another open PR shares it. Close duplicates and
 re-run the remaining PR's metadata check.
 
+The canonical repository permits `pull_request_target` only for
+`pr-security-screen.yml`. Run **Submission standards** manually against the
+default branch with the PR number after each relevant change. Confirm the
+result applies to the current head before approving.
+
 The write-enabled `submissions.yml` workflow runs only the base branch's tools.
 It reads the head's metadata and images through GitHub's API as data; it never
 checks out, imports or runs PR code. Catalogue/item tests remain in the separate
 read-only `check.yml` workflow. No extra credential is needed.
 
-Repository settings require the two checks and an approving CODEOWNER review
+The proposed protection template requires all three checks and a CODEOWNER review
 with stale approvals dismissed. Administrators retain the owner's requested
 direct-to-main maintenance control; bypassing the PR path is an explicit owner
 responsibility, never an exemption granted to contributors by a tag.
