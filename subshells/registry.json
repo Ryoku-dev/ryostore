@@ -8835,14 +8835,14 @@
       "description": "An adaptive Ryoku subshell with five distinct designs, animated expanded and tiled layouts, live Matugen colours and shared desktop services.",
       "id": "sukunabikona",
       "manifest": "manifest.json",
-      "manifestSha256": "3cbc741c82104647f47df002a592623a9e4762b099cbe9fc679258a2014294b1",
+      "manifestSha256": "5342cc739696f3c7231f749cf0a66ae0eb1c41989f62be018dbc23fa02fc1441",
       "metadata": {
         "resourceDelta": {
-          "cpuPct": 1.82,
-          "gpuMB": -6.9,
+          "cpuPct": 1.28,
+          "gpuMB": 3.2,
           "launchesPerMin": 0.0,
-          "pssMB": 9.8,
-          "wakeupsPerSec": 255.2
+          "pssMB": 8.9,
+          "wakeupsPerSec": 231.9
         },
         "resourceTier": "heavy",
         "standaloneBar": true
@@ -8899,7 +8899,7 @@
         "visualizer"
       ],
       "upstream": "",
-      "version": "2.1.0"
+      "version": "2.1.1"
     },
     {
       "accent": "#a2c9fd",
