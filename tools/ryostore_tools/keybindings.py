@@ -176,7 +176,7 @@ def binding_inventory(path: str, data: bytes) -> list[dict]:
             if "$" not in value:
                 chord = normalize_chord(value)
         elif any(call in stripped for call in ("hl.bind(", "o.bind(")) and lua:
-            chord = normalize_chord(("SUPER" if "mainMod" in stripped else "") + lua[1])
+            chord = normalize_chord(("SUPER+" if lua[0].startswith("mainMod") else "") + lua[1])
         elif "{" in stripped and "+" in stripped.split()[0]:
             chord = normalize_chord(stripped.split()[0])
         chords = sequence_chords.get(number, [])

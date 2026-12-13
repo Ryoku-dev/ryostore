@@ -25,6 +25,16 @@ def webp(width: int, height: int) -> bytes:
     return b"RIFF" + struct.pack("<I", len(body)) + body
 
 
+class DescriptorTest(unittest.TestCase):
+    def test_bad_store_and_nonfinite_values(self):
+        from ryostore_tools import datakinds
+        for store in ([], {}):
+            errors = datakinds.settings_problems({"schema": 1, "store": store, "pages": []})
+            self.assertTrue(any(error.startswith("store:") for error in errors))
+        for value in (float("inf"), float("nan")):
+            self.assertFalse(datakinds._number(value))
+
+
 class CatalogueTree:
     def __init__(self, root: Path) -> None:
         self.root = root

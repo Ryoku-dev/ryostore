@@ -2,6 +2,7 @@
 `settings`. Each check returns `field: message` problems for one parsed JSON file."""
 from __future__ import annotations
 
+import math
 import re
 from typing import Any
 
@@ -32,7 +33,7 @@ def _string(value: Any) -> bool:
 
 
 def _number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    return type(value) is int or (isinstance(value, float) and math.isfinite(value))
 
 
 def _count(value: Any) -> bool:
@@ -208,7 +209,7 @@ def settings_problems(value: Any) -> list[str]:
         problems.append("schema: expected 1")
     store = value.get("store")
     prefix = value.get("prefix", "")
-    if store not in {"item", "shell"}:
+    if not isinstance(store, str) or store not in {"item", "shell"}:
         problems.append("store: expected \"item\" or \"shell\"")
     elif store == "shell":
         if not isinstance(prefix, str) or not SETTING_KEY.fullmatch(prefix):

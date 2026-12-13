@@ -38,6 +38,10 @@ class KeybindingTests(unittest.TestCase):
         self.assertEqual(rows[0]["chord"], "SUPER+W")
         self.assertIn("wallpaper", rows[0]["definition"])
 
+    def test_compact_main_modifier_keeps_the_key_separator(self):
+        rows = binding_inventory("keybinds.lua", b'hl.bind(mainMod .. "W", "test")')
+        self.assertEqual(rows[0]["chord"], "SUPER+W")
+
     def test_repeated_dynamic_definitions_have_distinct_stable_ids(self):
         rows = binding_inventory("Host.qml", b"GlobalShortcut {\nGlobalShortcut {\n")
         self.assertEqual(len({r["id"] for r in rows}), 2)

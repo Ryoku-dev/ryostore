@@ -65,6 +65,14 @@ class RecordTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.temp.cleanup()
 
+    def test_nonfinite_deltas_are_invalid(self):
+        path = write_measurement(self.root, "thin-bar", "1.2.0")
+        value = json.loads(path.read_text())
+        for number in (float("inf"), float("nan")):
+            value["delta"]["pssMB"] = number
+            with self.assertRaises(MeasurementError):
+                measurements.validate(value, "fixture")
+
     def test_record_from_fixture_samples(self) -> None:
         path = write_measurement(self.root, "thin-bar", "1.2.0", pssMB=45.25, gpuMB=12.0, cpuPct=0.2, wakeupsPerSec=3.04, launchesPerMin=2)
         self.assertEqual(path, self.root / "measurements/thin-bar.json")
