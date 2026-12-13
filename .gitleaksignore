@@ -1,0 +1,288 @@
+# Reviewed migration history only. Each fingerprint fixes the full commit, path, rule and line.
+# Future changes produce new fingerprints and require review.
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 d8eb0013d79d94bd515cbfa91ed745345d23edd699fe237878744cfcb359401b
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:barstyles/chroma/screenshots/capture.json:generic-api-key:253
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 1bbbc0c11eac02bda0c52b68ee914151f8599f8a720e6ea58b21d20bf050b257
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:barstyles/dynamic-island/screenshots/capture.json:generic-api-key:311
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 45b9819063f1e127c1ef697295887e5bbcf11400cf727b0a72dacd732e14d367
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:barstyles/dynamic-island/screenshots/launcher-capture.json:generic-api-key:159
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 da1d71b1a29c0d85d10c9cbfdb193a77e6eaff53e6d21c56eabe75a31b3849bb
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:barstyles/karuma/screenshots/capture.json:generic-api-key:284
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 58e318a645edfbb181168ad2545d271e639dd89021dc028e8bb0ce405da4f107
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:barstyles/lumania/screenshots/capture.json:generic-api-key:509
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 a1330b22fb88782d4c42e90e8faa457ec8e253945f16c4dc9621ab8daa9ae824
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:barstyles/orbit/screenshots/capture.json:generic-api-key:271
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 7396305915370925f8489139cc86f93dfe126672116dc6d70050e447f6cd03fe
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:barstyles/qsbar/screenshots/capture.json:generic-api-key:265
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:barstyles/qsbar/screenshots/capture.json:generic-api-key:297
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 9fc9453ffa380a2913afbca5a8ae961a5a753be6d3a5aaf9b0c4f0cb9dc75bd7
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:barstyles/ricelin/screenshots/capture.json:generic-api-key:324
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:barstyles/ricelin/screenshots/capture.json:generic-api-key:338
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 13b56b9cb82d688c8658777a4dd7e76ad174886ccff55dcb77eb897c65de481a
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:barstyles/ricelin/screenshots/launcher-capture.json:generic-api-key:159
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:barstyles/ricelin/screenshots/launcher-capture.json:generic-api-key:173
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 a262c3c7eff0574b20a032ec50b2d1ebadd0634e386456a93d8ef77f45169e9a
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:barstyles/sukunabikona/screenshots/capture.json:generic-api-key:231
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 390dde01c7d32167d48ea6ab734b9c4ee0d4ff56582c010b23f209b7cfc50105
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/chroma/screenshots/capture.json:generic-api-key:253
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 a23a23429ba615bad16f879aac3c7564180039d3ad6a56ccf82076a231db9294
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/dynamic-island/screenshots/capture.json:generic-api-key:311
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 718852f7e97cb3cfd14076083cfc4ab1198b383cc98fe84358fd76e02ae10e3d
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/dynamic-island/screenshots/launcher-capture.json:generic-api-key:159
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 9a0b3d25e754352ce702a824a8b17f83ff495966e56f8e19ddba965d38bf5774
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/gokko/screenshots/capture.json:generic-api-key:38
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/gokko/screenshots/capture.json:generic-api-key:38
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 31a228d01aec41d8aab7987a4ad10e8cb49d9b8608546786105b008820e28664
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/imi/screenshots/capture.json:generic-api-key:32
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/imi/screenshots/capture.json:generic-api-key:32
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 70fd0e4eab6a35ff49c2af9b7d08fc5440ba7f2cb6b6edae5164a804eab96e8e
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/iris/screenshots/capture.json:discord-api-token:723
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/iris/screenshots/capture.json:generic-api-key:1011
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/iris/screenshots/capture.json:generic-api-key:1035
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/iris/screenshots/capture.json:generic-api-key:1088
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/iris/screenshots/capture.json:generic-api-key:1105
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/iris/screenshots/capture.json:generic-api-key:226
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/iris/screenshots/capture.json:generic-api-key:511
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/iris/screenshots/capture.json:generic-api-key:512
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 b4cf52ed1fc314f8013a79d4007416bc2acec290439bb82a8a918882a8ad99cd
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/iris/screenshots/capture.json:discord-api-token:723
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/iris/screenshots/capture.json:generic-api-key:1011
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/iris/screenshots/capture.json:generic-api-key:1035
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/iris/screenshots/capture.json:generic-api-key:1088
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/iris/screenshots/capture.json:generic-api-key:1105
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/iris/screenshots/capture.json:generic-api-key:226
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/iris/screenshots/capture.json:generic-api-key:511
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/iris/screenshots/capture.json:generic-api-key:512
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 f02d73ae7e65c9f2e7662b81c3c21d712e04096be8f3ca6494ac69156801885b
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/karuma/screenshots/capture.json:generic-api-key:284
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 83625cef4fd742f74c093860764e2292a2d683ed47c46b3d4fa9320e863c62ad
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/lumania/screenshots/capture.json:generic-api-key:509
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 6fcaab0cb8e5e4ee3cfb42f3859279bd1a71743a14d05a6daede3c911a54b608
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:209
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2106
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:211
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2111
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:213
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:214
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:215
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:216
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:218
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:219
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2257
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2259
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2261
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2262
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2263
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2264
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2266
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2267
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2343
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2351
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2377
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:2411
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:295
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:303
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:329
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:363
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:58
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/screenshots/capture.json:generic-api-key:63
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 f31b09d28b6832865d5ff4fe25b9c92bb6876e5066ac1361c6e4551e18ee8d63
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:209
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2106
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:211
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2111
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:213
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:214
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:215
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:216
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:218
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:219
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2257
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2259
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2261
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2262
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2263
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2264
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2266
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2267
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2343
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2351
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2377
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:2411
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:295
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:303
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:329
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:363
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:58
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/nomarchy/screenshots/capture.json:generic-api-key:63
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 44728ebf9c071ce092ab2bc5b5eafbc224c2939c9dfe38bba40a930347eed4e3
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/orbit/screenshots/capture.json:generic-api-key:271
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 045d7eb4a2f888f4ac667c1f36896d222549a7edadc388020667793903786814
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/python/screenshots/capture.json:generic-api-key:33
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/python/screenshots/capture.json:generic-api-key:33
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 bbc0f09a059e65815fd291f0614d5f92d9a5960d74cc5c020f36b66ec2306b46
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/qsbar/screenshots/capture.json:generic-api-key:265
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/qsbar/screenshots/capture.json:generic-api-key:297
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 d6ef5cc8284a4a119462292a4e30b639a2255ca56e1c16bed1fbcc55d07f1729
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ricelin/screenshots/capture.json:generic-api-key:324
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ricelin/screenshots/capture.json:generic-api-key:338
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 421c0de40dcb0881702ddc4a1e28011e9a4d05a9bd3f625e3c1f669e90fc01b6
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ricelin/screenshots/launcher-capture.json:generic-api-key:159
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ricelin/screenshots/launcher-capture.json:generic-api-key:173
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 05b5e659d6c4dd713ee1ef7bc2ca92a11ed012bb72610b9cdd5ffe698284e9e5
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/sukunabikona/screenshots/capture.json:generic-api-key:231
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 7da2a02854e710c8e9bcd0ada4bcb615d240ae53e13174ff7c5996a368cf192a
+6394d3a796b7952b13182b2107d2759c162d6312:subshells/tansu/screenshots/capture.json:discord-api-token:27
+6394d3a796b7952b13182b2107d2759c162d6312:subshells/tansu/screenshots/capture.json:generic-api-key:20
+6394d3a796b7952b13182b2107d2759c162d6312:subshells/tansu/screenshots/capture.json:generic-api-key:49
+6394d3a796b7952b13182b2107d2759c162d6312:subshells/tansu/screenshots/capture.json:generic-api-key:50
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/tansu/screenshots/capture.json:discord-api-token:133
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/tansu/screenshots/capture.json:discord-api-token:27
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/tansu/screenshots/capture.json:generic-api-key:122
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/tansu/screenshots/capture.json:generic-api-key:127
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/tansu/screenshots/capture.json:generic-api-key:128
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/tansu/screenshots/capture.json:generic-api-key:174
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/tansu/screenshots/capture.json:generic-api-key:20
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/tansu/screenshots/capture.json:generic-api-key:49
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/tansu/screenshots/capture.json:generic-api-key:50
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/tansu/screenshots/capture.json:generic-api-key:89
+
+# Screenshot provenance lists the SHA-256 of a source file.
+# File SHA-256 836a312b9362dbebe82381266ba685372d882caf8d2f7083a099d9f71a462704
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/tansu/screenshots/capture.json:discord-api-token:133
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/tansu/screenshots/capture.json:discord-api-token:27
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/tansu/screenshots/capture.json:generic-api-key:122
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/tansu/screenshots/capture.json:generic-api-key:127
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/tansu/screenshots/capture.json:generic-api-key:128
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/tansu/screenshots/capture.json:generic-api-key:174
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/tansu/screenshots/capture.json:generic-api-key:20
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/tansu/screenshots/capture.json:generic-api-key:49
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/tansu/screenshots/capture.json:generic-api-key:50
+eb7cd8e894c8ba7bc3840ba2f153ea87f141b063:subshells/tansu/screenshots/capture.json:generic-api-key:89
+
+# Shortcut templates contain key combinations.
+# File SHA-256 b76a388d16dc36c87f713f0b60dd42ce8f34ef3e53f74c36a40868c0f1f7d01f
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:163
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:2051
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:2066
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:2071
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:2146
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:2577
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:2982
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:88
+ad8db2d9b707e1e108537e970354190f2b93def3:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:163
+ad8db2d9b707e1e108537e970354190f2b93def3:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:2051
+ad8db2d9b707e1e108537e970354190f2b93def3:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:2066
+ad8db2d9b707e1e108537e970354190f2b93def3:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:2071
+ad8db2d9b707e1e108537e970354190f2b93def3:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:2146
+ad8db2d9b707e1e108537e970354190f2b93def3:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:2577
+ad8db2d9b707e1e108537e970354190f2b93def3:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:2982
+ad8db2d9b707e1e108537e970354190f2b93def3:subshells/ii-p3drovfx/data/defaults/keybinds/templates.json:generic-api-key:88
+
+# The JWT is the standard John Doe example with subject 1234567890. The curl search keywords contain no login.
+# File SHA-256 32170b76ab997a75abd69bed326048b22a3dbee12823bd596f625cad7401b2e7
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ii-p3drovfx/qml/modules/common/DevToolsRegistry.qml:curl-auth-user:1090
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/ii-p3drovfx/qml/modules/common/DevToolsRegistry.qml:jwt:234
+
+# The JWT is the standard John Doe example with subject 1234567890. The curl search keywords contain no login.
+# File SHA-256 cfb81f8dee7e0d025386c12d81e02c5ff76490531b6f43b81d225bef580bbbd7
+ad8db2d9b707e1e108537e970354190f2b93def3:subshells/ii-p3drovfx/qml/modules/common/DevToolsRegistry.qml:curl-auth-user:1089
+ad8db2d9b707e1e108537e970354190f2b93def3:subshells/ii-p3drovfx/qml/modules/common/DevToolsRegistry.qml:jwt:233
+
+# The public TV client constant matches the pinned iNiR source and published ytmusicapi 1.8.2 package. No user token is included.
+# File SHA-256 1d8ac23fd284e40188b49ae8dc839d29d3bcc32bd44461829e5f57a7bf7e1184
+ac561f15b8db90b79fa5b2b9fddfcc5814a53f22:barstyles/iris/qml/inir/scripts/innertube.py:generic-api-key:53
+
+# The public TV client constant matches the pinned iNiR source and published ytmusicapi 1.8.2 package. No user token is included.
+# File SHA-256 1d8ac23fd284e40188b49ae8dc839d29d3bcc32bd44461829e5f57a7bf7e1184
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/iris/qml/inir/scripts/innertube.py:generic-api-key:53
+
+# The shortcut ledger quotes a zoom key combination.
+# File SHA-256 55123b83ec33b0832f81bbc2089e4c4143f4755301e50b4228548466a5a67a24
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/data/KEYBINDINGS.md:generic-api-key:420
+
+# The shortcut ledger quotes a zoom key combination.
+# File SHA-256 9b8e300c7a7dc055b4152a996a71a46e4b0f5bb460be438fc3b818ee73e9c2c9
+848fa0121a7fd2f879d3abe4ae375b44438800b3:subshells/nomarchy/data/KEYBINDINGS.md:generic-api-key:473
+
+# Translated display strings describe a noise filter or synchronisation status.
+# File SHA-256 e2c2bccbb974758ea92abef11d996e893b92d55cc61783bfd3c15c5775a8a2ae
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/data/default/i18n/fil/shell.json:generic-api-key:480
+848fa0121a7fd2f879d3abe4ae375b44438800b3:subshells/nomarchy/data/default/i18n/fil/shell.json:generic-api-key:480
+
+# Translated display strings describe a noise filter or synchronisation status.
+# File SHA-256 c58206c74340e169ce45b50783afabfd35f9bd0a7113f3898e635e82e1bc5a3b
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/data/default/i18n/fr/shell.json:dropbox-api-token:329
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/data/default/i18n/fr/shell.json:dropbox-api-token:330
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/data/default/i18n/fr/shell.json:dropbox-api-token:331
+848fa0121a7fd2f879d3abe4ae375b44438800b3:subshells/nomarchy/data/default/i18n/fr/shell.json:dropbox-api-token:329
+848fa0121a7fd2f879d3abe4ae375b44438800b3:subshells/nomarchy/data/default/i18n/fr/shell.json:dropbox-api-token:330
+848fa0121a7fd2f879d3abe4ae375b44438800b3:subshells/nomarchy/data/default/i18n/fr/shell.json:dropbox-api-token:331
+
+# Translated display strings describe a noise filter or synchronisation status.
+# File SHA-256 5436046c5b6fff8f5407e8b7049561610ab13fa49ea37e55adc96fb390d16e65
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/data/default/i18n/sk/shell.json:dropbox-api-token:318
+848fa0121a7fd2f879d3abe4ae375b44438800b3:subshells/nomarchy/data/default/i18n/sk/shell.json:dropbox-api-token:318
+
+# Translated display strings describe a noise filter or synchronisation status.
+# File SHA-256 42c811df01afdfa077207e47913d948dbb994145b29b2dc2f178630c5a8399c2
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/data/default/i18n/sl/shell.json:dropbox-api-token:338
+6d99622f80c3d5c32057029d2739de21038bb77c:subshells/nomarchy/data/default/i18n/sl/shell.json:dropbox-api-token:339
+848fa0121a7fd2f879d3abe4ae375b44438800b3:subshells/nomarchy/data/default/i18n/sl/shell.json:dropbox-api-token:338
+848fa0121a7fd2f879d3abe4ae375b44438800b3:subshells/nomarchy/data/default/i18n/sl/shell.json:dropbox-api-token:339
