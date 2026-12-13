@@ -1,0 +1,3102 @@
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Window
+import Qt.labs.folderlistmodel
+import QtMultimedia
+import QtQuick.Effects
+import Quickshell
+import Quickshell.Io
+import "../"
+import "../reusables"
+import "."
+
+HostedPanel {
+    id: window
+    width: Screen.width
+
+    function activate(arg) {
+        window.widgetArg = (arg !== undefined && arg !== null) ? String(arg) : "";
+        window.refreshForDisplay();
+    }
+
+    // Ryoku: the scripts ship in the item's payload.
+    readonly property string scriptDir: Caching.scriptsPath + "/wallpaper"
+
+    property string widgetArg: ""
+    property string targetWallName: ""
+    property bool initialFocusSet: false
+    property int visibleItemCount: -1
+    property int scrollAccum: 0
+    property real scrollThreshold: window.s(45)
+
+    property string currentFilter: "All"
+    property string _lastFilter: "All"
+    property string searchQuery: ""
+    property bool isOnlineSearch: false
+    property bool isSearchPaused: false
+    property bool hasSearched: false
+    property var colorMap: ({})
+    property var bucketMap: ({})
+    property var thumbLookup: ({})
+    property var srcNameLookup: ({})
+    property int cacheVersion: 0
+    property int searchSessionId: 0
+
+    property bool isDownloadingWallpaper: false
+    property string currentDownloadName: ""
+    property string downloadErrorMessage: ""
+    property int downloadToken: 0
+    property string searchStatus: "idle"
+    property var searchMetaLookup: ({})
+    property var searchSeenKeys: ({})
+    property var _pendingSearchItems: []
+    property var _cachedLocalItems: []
+    property int _cachedLocalVersion: -1
+    property int searchMetaVersion: 0
+    property bool _moreRequested: false
+    property double _lastScrollTs: 0
+    property real _scrollRate: 0
+    readonly property bool isSearchAlive: searchProcess.running && (window.searchStatus === "searching" || window.searchStatus === "waiting")
+    readonly property bool isSearchRunning: searchProcess.running && window.searchStatus === "searching"
+
+    property bool isApplying: false
+    property bool isMonitorSelectorOpen: false
+    property bool allowAddAnimation: false
+
+    property bool isAnchorScrolling: false
+    property bool _silentFilterChange: false
+    property bool _refreshedForDisplay: false
+    property string _lastFilterApplied: ""
+    property int _lastProxyVersion: -1
+
+    readonly property string srcDir: Wallpaper.wallpaperDir
+    property string pickerStyle: Wallpaper.pickerStyle
+    readonly property string configuredStyle: Wallpaper.pickerStyle
+    onConfiguredStyleChanged: if (window.visible) window.pickerStyle = window.configuredStyle
+    readonly property bool isClassic: window.pickerStyle === "classic"
+    readonly property var wallpaperModel: displayModel
+    readonly property var pickerView: view
+    readonly property real toolbarTopMargin: window.isClassic ? window.s(65) : window.contentTop - window.s(48) - window.toolbarGap
+    property int gridColumns: 1
+    property real contentTop: 0
+    readonly property real toolbarGap: window.s(Festive.decorations ? 36 : 8)
+    property var toolbarArc: null
+    readonly property bool toolbarOnArc: window.toolbarArc !== null
+
+    readonly property var toolbarArcAngles: {
+        let a = window.toolbarArc;
+        if (!a) return [];
+        let items = [];
+        for (let i = 0; i < filterRow.children.length; i++) {
+            let c = filterRow.children[i];
+            if (c.visible && c.width > 0.5) items.push(c);
+        }
+        let gap = window.s(8);
+        function place(start) {
+            let out = [];
+            let ang = start;
+            for (let i = 0; i < items.length; i++) {
+                if (i > 0) {
+                    let p = items[i - 1], c = items[i];
+                    let cosT = Math.max(0.05, Math.abs(Math.sin(ang)));
+                    let sinT = Math.max(0.05, Math.abs(Math.cos(ang)));
+                    let step = Math.min((p.width + c.width) / 2 / cosT, (p.height + c.height) / 2 / sinT) + gap;
+                    ang += step / a.r;
+                }
+                out.push({ item: items[i], angle: ang });
+            }
+            return out;
+        }
+        let first = place(a.mid);
+        let span = first.length > 0 ? first[first.length - 1].angle - a.mid : 0;
+        return place(a.mid - span / 2);
+    }
+
+    function arcShift(item, axis) {
+        let a = window.toolbarArc;
+        if (!a || !item) return 0;
+        let list = window.toolbarArcAngles;
+        let ang = a.mid;
+        for (let i = 0; i < list.length; i++) {
+            if (list[i].item === item) { ang = list[i].angle; break; }
+        }
+        let cx = item.x + item.width / 2;
+        if (axis === 0) return a.cx + a.r * Math.cos(ang) - (filterBarBackground.x + filterRow.x + cx);
+        return a.cy + a.r * Math.sin(ang) - (filterBarBackground.y + filterRow.y + filterRow.height / 2);
+    }
+
+    signal snapRequested(int index)
+
+    function snapToIndex(idx) {
+        view.positionViewAtIndex(idx, ListView.Center);
+        window.snapRequested(idx);
+    }
+
+    function selectAndApply(idx, fileName, isVideo) {
+        window.initialFocusSet = true;
+        view.currentIndex = idx;
+        window.applyWallpaper(fileName, isVideo);
+    }
+
+    function handleWheel(wheel, step) {
+        if (window.isScrollingBlocked || window.isApplying || scrollThrottle.running) { wheel.accepted = true; return; }
+        let dx = wheel.angleDelta.x; let dy = wheel.angleDelta.y;
+        let delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+        scrollAccum += delta;
+        if (Math.abs(scrollAccum) >= scrollThreshold) {
+            window.stepToNextValidIndex(scrollAccum > 0 ? -step : step); scrollAccum = 0; scrollThrottle.start();
+        }
+        wheel.accepted = true;
+    }
+
+    function stepVertical(direction) {
+        let cols = Math.max(1, window.gridColumns);
+        let count = displayModel.count;
+        let cur = Math.max(0, view.currentIndex);
+        let next = cur + direction * cols;
+        if (next >= count) {
+            if (Math.floor(cur / cols) >= Math.floor((count - 1) / cols)) return;
+            next = count - 1;
+        }
+        if (next < 0) return;
+        window.stepToNextValidIndex(next - cur);
+    }
+
+    function removeFailedWallpaper(fn) {
+        if (!fn) return;
+        for (let i = displayModel.count - 1; i >= 0; i--) {
+            if (displayModel.get(i).fileName === fn) {
+                displayModel.remove(i);
+            }
+        }
+        window.updateVisibleCount();
+        if (view.currentIndex >= displayModel.count) {
+            view.currentIndex = Math.max(0, displayModel.count - 1);
+        }
+        for (let i = searchProxyModel.count - 1; i >= 0; i--) {
+            if (searchProxyModel.get(i).fileName === fn) {
+                searchProxyModel.remove(i);
+            }
+        }
+        for (let i = localProxyModel.count - 1; i >= 0; i--) {
+            if (localProxyModel.get(i).fileName === fn) {
+                localProxyModel.remove(i);
+            }
+        }
+        for (let i = videoProxyModel.count - 1; i >= 0; i--) {
+            if (videoProxyModel.get(i).fileName === fn) {
+                videoProxyModel.remove(i);
+            }
+        }
+    }
+
+    onSrcDirChanged: {
+        window.initialFocusSet = false;
+        window.syncFromSrcModel();
+        window.triggerIndexer();
+    }
+
+    Timer {
+        id: focusTimer
+        interval: 50
+        repeat: false
+        onTriggered: {
+            if (window.currentFilter === "Search" && !window.hasSearched) {
+                if (typeof searchInput.forceInputFocus === "function") searchInput.forceInputFocus();
+                else searchInput.forceActiveFocus();
+            } else {
+                view.forceActiveFocus();
+            }
+        }
+    }
+
+    Timer {
+        id: anchorScrollTimer
+        interval: 450
+        onTriggered: window.isAnchorScrolling = false
+    }
+
+    readonly property real dynamicCacheBuffer: window.itemWidth * 3
+
+    Timer {
+        id: applyUnlockTimer
+        interval: 150
+        onTriggered: window.isApplying = false
+    }
+
+    property bool isStartup: srcModel.status === FolderListModel.Loading && localProxyModel.count === 0 && videoProxyModel.count === 0
+    property bool isExiting: false
+    property bool isReady: visible && !isExiting
+    readonly property bool christmasRunning: Festive.decorations && window.visible && !window.isExiting
+
+    function startExit(onFinished) {
+        if (isExiting) return;
+        isExiting = true;
+        exitCallback = onFinished;
+        exitAnim.restart();
+    }
+
+    SequentialAnimation {
+        id: exitAnim
+        running: false
+        ParallelAnimation {
+            NumberAnimation { target: filterBarBackground; property: "anchors.topMargin"; to: window.s(-75); duration: 150; easing.type: Easing.InCubic }
+            NumberAnimation { target: filterBarBackground; property: "opacity"; to: 0.0; duration: 160; easing.type: Easing.InQuad }
+            NumberAnimation { target: view; property: "opacity"; to: 0.0; duration: 250; easing.type: Easing.InQuad }
+            NumberAnimation { target: view; property: "anchors.margins"; to: window.s(45); duration: 250; easing.type: Easing.InCubic }
+            NumberAnimation { target: styleLoader; property: "opacity"; to: 0.0; duration: 250; easing.type: Easing.InQuad }
+            NumberAnimation { target: styleLoader; property: "scale"; to: 0.96; duration: 250; easing.type: Easing.InCubic }
+        }
+        ScriptAction {
+            script: window.finishExit()
+        }
+    }
+
+    property bool _rawSearchLoading: searchFolderModel.status === FolderListModel.Loading
+    property bool isSearchActive: false
+    Timer {
+        id: searchActiveDebounce
+        interval: 150
+        onTriggered: window.isSearchActive = window._rawSearchLoading
+    }
+    on_RawSearchLoadingChanged: searchActiveDebounce.restart()
+
+    property string lastSearchName: ""
+    property bool isModelChanging: false
+    property bool searchIndexRestored: false
+    property bool trackerResolved: false
+
+    property bool isScrollingBlocked: window.currentFilter === "Search" && window.hasSearched && window.isSearchRunning && window.visibleItemCount === 0 && !window.isSearchPaused
+    onIsScrollingBlockedChanged: Qt.callLater(view.syncSettledIndex)
+    property bool jumpToLastOnFilterChange: false
+
+    property var historyList: []
+    property string recentMode: "applied"
+    onRecentModeChanged: if (window.currentFilter === "History") window.applyFilters(true)
+    property int _lastSearchFolderCount: 0
+
+    readonly property var filterData: [
+        { name: "All", hex: "", label: I18n.t("wallpaper.filters.all") },
+        { name: "Favorites", hex: "", label: "" },
+        { name: "History", hex: "", label: I18n.t("wallpaper.filters.history") },
+        { name: "Video", hex: "", label: I18n.t("wallpaper.filters.vid") },
+        { name: "Red", hex: "#FF4500", label: "" },
+        { name: "Orange", hex: "#FFA500", label: "" },
+        { name: "Yellow", hex: "#FFD700", label: "" },
+        { name: "Green", hex: "#32CD32", label: "" },
+        { name: "Blue", hex: "#1E90FF", label: "" },
+        { name: "Purple", hex: "#8A2BE2", label: "" },
+        { name: "Pink", hex: "#FF69B4", label: "" },
+        { name: "Monochrome", hex: "#A9A9A9", label: "" }
+    ]
+
+    FileView {
+        id: wallpaperHistoryReader
+        path: Caching.getCacheDir("wallpaper") + "/history.txt"
+        onLoaded: {
+            let raw = typeof text === "function" ? text() : text;
+            let lines = (raw || "").trim().split("\n").map(s => s.trim()).filter(s => s.length > 0);
+            window.historyList = lines;
+            if (window.currentFilter === "History" && window.recentMode === "applied") {
+                if (!window.reorderHistory()) {
+                    window.applyFilters(false);
+                }
+            }
+        }
+    }
+
+    property var favoritesList: []
+    property var favoriteKeys: ({})
+
+    FileView {
+        id: favoritesStore
+        path: Caching.getCacheDir("wallpaper") + "/favorites.txt"
+        onLoaded: {
+            let raw = typeof text === "function" ? text() : text;
+            window.setFavorites((raw || "").trim().split("\n").map(s => s.trim()).filter(s => s.length > 0), false);
+            if (window.currentFilter === "Favorites") window.applyFilters(false);
+        }
+    }
+
+    function setFavorites(list, persist) {
+        let keys = {};
+        for (let i = 0; i < list.length; i++) keys[window.getCleanBaseName(list[i])] = true;
+        window.favoritesList = list;
+        window.favoriteKeys = keys;
+        if (persist) favoritesStore.setText(list.join("\n") + "\n");
+    }
+
+    property string removingFavoriteKey: ""
+    property bool collapsingFavorite: false
+
+    function indexOfDisplayed(key) {
+        for (let i = 0; i < displayModel.count; i++) {
+            if (window.getCleanBaseName(displayModel.get(i).fileName) === key) return i;
+        }
+        return -1;
+    }
+
+    Timer {
+        id: favoriteRemoveTimer
+        interval: window.collapsingFavorite ? 300 : 220
+        onTriggered: {
+            let idx = window.indexOfDisplayed(window.removingFavoriteKey);
+            if (!window.collapsingFavorite && idx !== -1) {
+                window.collapsingFavorite = true;
+                if (displayModel.count > 1) view.currentIndex = idx < displayModel.count - 1 ? idx + 1 : idx - 1;
+                favoriteRemoveTimer.restart();
+                return;
+            }
+            if (idx !== -1) {
+                displayModel.remove(idx);
+                window.updateVisibleCount();
+            }
+            window.collapsingFavorite = false;
+            window.removingFavoriteKey = "";
+        }
+    }
+
+    function toggleFavorite(fileName) {
+        let key = window.getCleanBaseName(fileName);
+        if (!key) return;
+        let list = window.favoritesList.filter(n => window.getCleanBaseName(n) !== key);
+        if (list.length === window.favoritesList.length) {
+            list.unshift(window.getCleanName(fileName));
+        } else if (window.currentFilter === "Favorites") {
+            if (window.removingFavoriteKey !== "") return;
+            window.removingFavoriteKey = key;
+            favoriteRemoveTimer.restart();
+        }
+        window.setFavorites(list, true);
+    }
+
+    Timer {
+        id: downloadErrorTimer
+        interval: 3500
+        repeat: false
+        onTriggered: window.downloadErrorMessage = ""
+    }
+
+    Process {
+        id: wallpaperDownloader
+        running: false
+        property string targetDestFile: ""
+        property string targetTransition: "fade"
+        property int activeToken: 0
+
+        onExited: (exitCode) => {
+            if (activeToken !== window.downloadToken) return;
+            window.isDownloadingWallpaper = false;
+            if (exitCode === 0) {
+                window.downloadErrorMessage = "";
+                // Ryoku: the download goes into Ryogami's library, which sets it.
+                window.setWallpaperOnMonitors(targetDestFile, targetTransition, true);
+                if (typeof Matugen !== "undefined" && typeof Matugen.generate === "function") {
+                    Matugen.generate(targetDestFile);
+                }
+            } else {
+                window.downloadErrorMessage = I18n.t("wallpaper.notifications.download_failed", "Download failed");
+                downloadErrorTimer.restart();
+            }
+        }
+    }
+
+    Timer {
+        id: searchBatchTimer
+        interval: 45
+        repeat: false
+        onTriggered: window.flushSearchBatch()
+    }
+
+    Process {
+        id: searchProcess
+        running: false
+        stdinEnabled: true
+        property int activeSession: 0
+
+        stdout: SplitParser {
+            onRead: (data) => {
+                let line = String(data || "").trim();
+                if (!line) return;
+                let msg;
+                try {
+                    msg = JSON.parse(line);
+                } catch (e) {
+                    return;
+                }
+                if (!msg || typeof msg !== "object") return;
+                if (msg.sessionId !== undefined && Number(msg.sessionId) !== searchProcess.activeSession) return;
+                if (msg.type === "status") {
+                    let nextState = String(msg.state || "done");
+                    if (nextState !== "searching") {
+                        window.flushSearchBatch();
+                        window._moreRequested = false;
+                    }
+                    window.searchStatus = nextState;
+                    if (nextState === "waiting") {
+                        Qt.callLater(window.maybeRequestMoreSearch);
+                    }
+                } else if (msg.type === "item" && msg.item) {
+                    window.queueSearchItem(msg.item);
+                }
+            }
+        }
+
+        onExited: (exitCode) => {
+            if (activeSession !== window.searchSessionId) return;
+            window._moreRequested = false;
+            window.flushSearchBatch();
+            if (window.searchStatus === "searching" || window.searchStatus === "waiting") {
+                window.searchStatus = searchProxyModel.count > 0 ? "done" : (exitCode === 0 ? "empty" : "error");
+            }
+        }
+    }
+
+    // Ryoku: upstream's ffmpeg still of a clip fed Matugen; Ryogami extracts the
+    // still and runs the palette itself on every apply.
+
+    Component {
+        id: resolutionBadgeComponent
+        Rectangle {
+            readonly property string key: parent ? (parent.fileNameKey || "") : ""
+            readonly property var itemMeta: {
+                let _v = window.searchMetaVersion;
+                return key ? (window.searchMetaLookup[key] || null) : null;
+            }
+            readonly property string resolutionText: (itemMeta && itemMeta.width > 0 && itemMeta.height > 0) ? (itemMeta.width + "×" + itemMeta.height) : ""
+            visible: resolutionText !== ""
+            width: resolutionBadgeText.implicitWidth + window.s(14)
+            height: window.s(24)
+            radius: window.s(8)
+            color: Qt.rgba(ThemeBackend.base.r, ThemeBackend.base.g, ThemeBackend.base.b, 0.72)
+            transform: Matrix4x4 { property real s: -window.skewFactor; matrix: Qt.matrix4x4(1, s, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
+
+            Text {
+                id: resolutionBadgeText
+                anchors.centerIn: parent
+                text: parent.resolutionText
+                font.family: ThemeBackend.fontFamily
+                font.pixelSize: window.s(10)
+                font.bold: true
+                color: ThemeBackend.text
+            }
+        }
+    }
+
+    Component {
+        id: previewPlayerComponent
+        MediaPlayer {
+            audioOutput: AudioOutput { muted: true }
+            loops: MediaPlayer.Infinite
+        }
+    }
+
+    property var globalPreviewPlayer: null
+    readonly property bool previewPlaying: !!globalPreviewPlayer && globalPreviewPlayer.playbackState === MediaPlayer.PlayingState
+
+    function ensurePreviewPlayer() {
+        if (!globalPreviewPlayer) globalPreviewPlayer = previewPlayerComponent.createObject(window);
+        return globalPreviewPlayer;
+    }
+
+    function resetPreviewPlayer() {
+        if (!globalPreviewPlayer) return;
+        if (globalPreviewPlayer.playbackState === MediaPlayer.PlayingState) {
+            globalPreviewPlayer.stop();
+        }
+        globalPreviewPlayer.source = "";
+        globalPreviewPlayer.videoOutput = null;
+    }
+
+    // Ryoku: upstream read the engine's current_<screen>_name file; the
+    // wallpaper on this screen is Ryogami's (Wallpaper over Ryoku.Session).
+    function trackActiveWallpaper() {
+        let scName = masterWindow.screen ? masterWindow.screen.name : "";
+        let activeWallpaper = Wallpaper.getWallpaper(scName);
+        window.trackerResolved = true;
+        let newTarget = (window.widgetArg !== "") ? window.widgetArg : (activeWallpaper !== "" ? activeWallpaper : window.targetWallName);
+        let targetChanged = (newTarget !== window.targetWallName);
+        if (newTarget !== "") {
+            window.targetWallName = newTarget;
+        }
+        if (targetChanged || !window.initialFocusSet) {
+            window.initialFocusSet = false;
+            window.selectCurrentWallpaperTabAndFocus();
+        }
+    }
+
+    function getCleanBaseName(name) {
+        if (!name) return "";
+        let clean = String(name);
+        let slash = clean.lastIndexOf("/");
+        if (slash !== -1) clean = clean.substring(slash + 1);
+        if (clean.startsWith("000_")) clean = clean.substring(4);
+        clean = clean.replace(/\.(jpg|jpeg|png|webp|gif|bmp|mp4|mkv|mov|webm)$/i, "");
+        return clean;
+    }
+
+    function getCleanName(name) {
+        if (!name) return "";
+        let clean = String(name);
+        let slash = clean.lastIndexOf("/");
+        if (slash !== -1) clean = clean.substring(slash + 1);
+        return clean.startsWith("000_") ? clean.substring(4) : clean;
+    }
+
+    function getOriginalFileName(safeFileName) {
+        if (!safeFileName) return "";
+        let s = String(safeFileName);
+        let slash = s.lastIndexOf("/");
+        if (slash !== -1) s = s.substring(slash + 1);
+        if (window.srcNameLookup[s]) return window.srcNameLookup[s];
+        let clean = window.getCleanName(s);
+        if (window.srcNameLookup[clean]) return window.srcNameLookup[clean];
+        let base = window.getCleanBaseName(s);
+        if (window.srcNameLookup[base]) return window.srcNameLookup[base];
+        return clean;
+    }
+
+    function isVideoTarget(name) {
+        if (!name) return false;
+        let s = String(name).toLowerCase();
+        let slash = s.lastIndexOf("/");
+        if (slash !== -1) s = s.substring(slash + 1);
+        if (s.startsWith("000_")) return true;
+        if (s.endsWith(".mp4") || s.endsWith(".mkv") || s.endsWith(".mov") || s.endsWith(".webm")) return true;
+        let orig = window.getOriginalFileName(name).toLowerCase();
+        if (orig.endsWith(".mp4") || orig.endsWith(".mkv") || orig.endsWith(".mov") || orig.endsWith(".webm")) return true;
+        let base = window.getCleanBaseName(name);
+        let match = window.thumbLookup[base] || window.thumbLookup[s];
+        if (match && match.isVideo) return true;
+        return false;
+    }
+
+    function isDownloaded(safeFileName) {
+        if (!safeFileName) return false;
+        let clean = window.getCleanName(safeFileName);
+        let base = window.getCleanBaseName(safeFileName);
+        return !!(window.srcNameLookup[safeFileName] || window.srcNameLookup[clean] || window.srcNameLookup[base]);
+    }
+
+    function loadMonitors() {
+        monitorSelector.reloadMonitors();
+    }
+
+    function getMonitorOutputs() {
+        return monitorSelector.getOutputs();
+    }
+
+    // Ryoku: Ryogami sets the wallpaper (Wallpaper.setWallpaper); a file from
+    // outside its library (a download, the bundled wallpaper) is imported.
+    function setWallpaperOnMonitors(targetFile, transition, importFirst) {
+        let outputs = window.getMonitorOutputs();
+        if (outputs === "none") return;
+
+        if (importFirst || srcModel.isBundled(targetFile)) {
+            Wallpaper.importWallpaper(outputs === "all" ? ["all"] : outputs.split(","), targetFile, transition);
+            return;
+        }
+
+        if (outputs === "all") {
+            Wallpaper.setWallpaper("all", targetFile, transition);
+        } else {
+            let monArr = outputs.split(",");
+            for (let i = 0; i < monArr.length; i++) {
+                Wallpaper.setWallpaper(monArr[i], targetFile, transition);
+            }
+        }
+    }
+
+    function reorderHistory() {
+        if (window.currentFilter !== "History" || window.recentMode !== "applied" || displayModel.count === 0 || !window.targetWallName) {
+            return false;
+        }
+
+        let cleanTarget = window.getCleanBaseName(window.targetWallName);
+        let fullTarget = window.getCleanName(window.targetWallName);
+        let foundIdx = -1;
+
+        for (let i = 0; i < displayModel.count; i++) {
+            let fn = displayModel.get(i).fileName;
+            if (fn === window.targetWallName || window.getCleanName(fn) === fullTarget || window.getCleanBaseName(fn) === cleanTarget) {
+                foundIdx = i;
+                break;
+            }
+        }
+
+        if (foundIdx === -1) {
+            return false;
+        }
+
+        if (foundIdx === 0) {
+            view.currentIndex = 0;
+            return true;
+        }
+
+        let histItems = window.getHistoryItems();
+        if (histItems.length !== displayModel.count) {
+            return false;
+        }
+
+        let displaySet = {};
+        for (let i = 0; i < displayModel.count; i++) {
+            displaySet[displayModel.get(i).fileName] = true;
+        }
+        for (let i = 0; i < histItems.length; i++) {
+            if (!displaySet[histItems[i].fileName]) {
+                return false;
+            }
+        }
+
+        displayModel.move(foundIdx, 0, 1);
+        view.currentIndex = 0;
+        return true;
+    }
+
+    function applyWallpaper(safeFileName, isVideo) {
+        if (!safeFileName || window.isApplying) return;
+
+        let outputs = window.getMonitorOutputs();
+        if (outputs === "none") return;
+
+        window.isApplying = true;
+        applyUnlockTimer.restart();
+
+        window.targetWallName = safeFileName;
+        let realFileName = window.getOriginalFileName(safeFileName);
+
+        const transitionTypes = ["fade"];
+        const randomTransition = transitionTypes[Math.floor(Math.random() * transitionTypes.length)];
+
+        if (window.currentFilter === "History") {
+            window.reorderHistory();
+        }
+
+        wallpaperHistoryReader.reload();
+
+        if (window.currentFilter === "Search" && window.hasSearched) {
+            let alreadyExists = window.isDownloaded(safeFileName);
+            // Ryoku: a result already in Ryogami's library is set from there; a new
+            // one downloads into the item's cache and is imported into the library.
+            let existingLookup = window.thumbLookup[window.getOriginalFileName(safeFileName)] || window.thumbLookup[window.getCleanBaseName(safeFileName)] || {};
+            let existingFile = existingLookup.filePath || (window.srcDir + "/" + window.getOriginalFileName(safeFileName));
+            let targetSaveName = safeFileName.replace(/\.webp$/i, ".jpg");
+            let destFile = Caching.getCacheDir("wallpaper/downloads") + "/" + targetSaveName;
+            let cacheDir = Caching.getCacheDir("wallpaper");
+
+            if (alreadyExists) {
+                window.setWallpaperOnMonitors(existingFile, randomTransition);
+                if (typeof Matugen !== "undefined" && typeof Matugen.generate === "function") {
+                    Matugen.generate(existingFile);
+                }
+            } else {
+                let meta = window.searchMetaLookup[safeFileName] || {};
+                window.downloadToken++;
+                let token = window.downloadToken;
+                window.downloadErrorMessage = "";
+                downloadErrorTimer.stop();
+                window.isDownloadingWallpaper = true;
+                window.currentDownloadName = safeFileName;
+
+                wallpaperDownloader.running = false;
+                wallpaperDownloader.activeToken = token;
+                wallpaperDownloader.targetDestFile = destFile;
+                wallpaperDownloader.targetTransition = randomTransition;
+                wallpaperDownloader.command = [
+                    "python3",
+                    window.scriptDir + "/download_wallpaper.py",
+                    "--url", meta.fullUrl || "",
+                    "--referer", meta.referer || "",
+                    "--cache-dir", cacheDir,
+                    "--filename", safeFileName,
+                    "--dest", destFile
+                ];
+                wallpaperDownloader.running = true;
+            }
+            return;
+        }
+
+        let lookup = window.thumbLookup[safeFileName] || window.thumbLookup[window.getCleanBaseName(safeFileName)] || {};
+        let finalPath = lookup.filePath || (window.srcDir + "/" + realFileName);
+        let posterPath = lookup.posterPath || "";
+
+        window.setWallpaperOnMonitors(finalPath, randomTransition);
+
+        let isVid = isVideo || window.isVideoTarget(safeFileName) || finalPath.toLowerCase().match(/\.(mp4|mkv|mov|webm)$/) !== null;
+
+        if (isVid) {
+            if (posterPath && posterPath !== "") {
+                if (typeof Matugen !== "undefined" && typeof Matugen.generate === "function") {
+                    Matugen.generate(posterPath);
+                }
+            }
+        } else {
+            if (typeof Matugen !== "undefined" && typeof Matugen.generate === "function") {
+                Matugen.generate(finalPath);
+            }
+        }
+    }
+
+    QtObject {
+        id: searchState
+        property string query: ""
+        property bool searched: false
+        property string lastName: ""
+        property int sessionId: 0
+
+        readonly property string filePath: Caching.getCacheDir("wallpaper") + "/search_state.json"
+
+        function save() {
+            let data = JSON.stringify({
+                query: searchState.query,
+                searched: searchState.searched,
+                lastName: searchState.lastName,
+                sessionId: searchState.sessionId
+            });
+            searchStateFile.setText(data + "\n");
+        }
+    }
+
+    FileView {
+        id: searchStateFile
+        path: searchState.filePath
+    }
+
+    readonly property int maxSearchWallpapers: 200
+
+    function sendSearchCommand(cmd) {
+        if (searchProcess.running && searchProcess.stdinEnabled) {
+            searchProcess.write(cmd + "\n");
+        }
+    }
+
+    function maybeRequestMoreSearch() {
+        if (window.currentFilter !== "Search" || !window.hasSearched || window.isSearchPaused) return;
+        if (!searchProcess.running || window.searchStatus !== "waiting" || window._moreRequested) return;
+        let total = displayModel.count;
+        if (total === 0 || total >= window.maxSearchWallpapers) return;
+        let remaining = (total - 1) - Math.max(0, view.currentIndex);
+        let rate = (Date.now() - window._lastScrollTs > 700) ? 0 : window._scrollRate;
+        let threshold = Math.min(30, Math.round(10 + rate * 1.2));
+        if (remaining <= threshold) {
+            let batchCount = Math.min(rate >= 8 ? 30 : 20, window.maxSearchWallpapers - total);
+            window._moreRequested = true;
+            window.searchStatus = "searching";
+            window.sendSearchCommand("more " + batchCount);
+        }
+    }
+
+    onIsSearchPausedChanged: {
+        if (!searchProcess.running) return;
+        window.sendSearchCommand(isSearchPaused ? "pause" : "run");
+        Quickshell.execDetached([
+            "bash", // Ryoku: the payload's scripts may not keep their mode
+            window.scriptDir + "/search_control.sh",
+            isSearchPaused ? "pause" : "run",
+            Caching.getRunDir("wallpaper")
+        ]);
+        if (!isSearchPaused) {
+            Qt.callLater(window.maybeRequestMoreSearch);
+        }
+    }
+
+    function selectCurrentWallpaperTabAndFocus() {
+        if (!window.targetWallName) {
+            window.applyFilters(true);
+            return;
+        }
+
+        let isVid = window.isVideoTarget(window.targetWallName);
+        if (isVid) {
+            if (window.currentFilter !== "Video") {
+                window._silentFilterChange = true;
+                window.currentFilter = "Video";
+                window._silentFilterChange = false;
+            }
+        } else {
+            if (window.currentFilter === "Video" || window.currentFilter === "Search") {
+                window._silentFilterChange = true;
+                window.currentFilter = "All";
+                window._silentFilterChange = false;
+            } else if (window.currentFilter !== "All" && window.currentFilter !== "History" && window.currentFilter !== "Favorites") {
+                let b = window.bucketMap[window.targetWallName] || window.bucketMap[window.getCleanName(window.targetWallName)] || window.bucketMap[window.getCleanBaseName(window.targetWallName)] || "";
+                if (b && b !== window.currentFilter) {
+                    window._silentFilterChange = true;
+                    window.currentFilter = "All";
+                    window._silentFilterChange = false;
+                }
+            }
+        }
+        window.applyFilters(true);
+    }
+
+    function refreshForDisplay() {
+        window._refreshedForDisplay = true;
+        if (!window.targetWallName) {
+            let scName = masterWindow.screen ? masterWindow.screen.name : "";
+            let current = (typeof Wallpaper !== "undefined") ? Wallpaper.getWallpaper(scName) : "";
+            if (current) window.targetWallName = current;
+        }
+        window.initialFocusSet = false;
+        window.trackerResolved = false;
+        window.trackActiveWallpaper(); // Ryoku: see trackActiveWallpaper
+        wallpaperHistoryReader.reload();
+        window.isFilterAnimating = true;
+        filterAnimationTimer.restart();
+
+        if (window.currentFilter !== "Search") {
+            if (displayModel.count === 0) {
+                window.syncFromSrcModel();
+            }
+            window.selectCurrentWallpaperTabAndFocus();
+        } else if (window.hasSearched) {
+            window.searchIndexRestored = false;
+            window.isSearchPaused = false;
+            window.trySearchFocus();
+            window.syncSearchModel();
+        }
+    }
+
+    onVisibleChanged: {
+        if (!visible) {
+            window._refreshedForDisplay = false;
+            window.isExiting = false;
+            exitAnim.stop();
+            window.initialFocusSet = false;
+            window.allowAddAnimation = false;
+            window.searchIndexRestored = false;
+            window.isApplying = false;
+            window.isMonitorSelectorOpen = false;
+            window.resetPreviewPlayer();
+            if (window.hasSearched) {
+                window.isSearchPaused = true;
+                searchState.query = searchInput.text;
+                searchState.searched = window.hasSearched;
+                searchState.lastName = window.lastSearchName;
+                searchState.sessionId = window.searchSessionId;
+                searchState.save();
+                Quickshell.execDetached([
+                    "bash", // Ryoku: the payload's scripts may not keep their mode
+                    window.scriptDir + "/search_control.sh",
+                    "pause",
+                    Caching.getRunDir("wallpaper")
+                ]);
+            } else {
+                searchState.save();
+                window.sendSearchCommand("stop");
+                searchProcess.running = false;
+                Quickshell.execDetached([
+                    "bash", // Ryoku: the payload's scripts may not keep their mode
+                    window.scriptDir + "/search_control.sh",
+                    "stop",
+                    Caching.getRunDir("wallpaper")
+                ]);
+            }
+        } else {
+            window.pickerStyle = window.configuredStyle;
+            window.isExiting = false;
+            exitAnim.stop();
+            window.loadMonitors();
+            if (window.hasSearched) window.isSearchPaused = false;
+            if (!window._refreshedForDisplay) {
+                window.refreshForDisplay();
+            } else if (window.currentFilter !== "Search") {
+                window.selectCurrentWallpaperTabAndFocus();
+            } else if (displayModel.count > 0 && view.currentIndex >= 0) {
+                window.snapToIndex(view.currentIndex);
+            }
+            focusTimer.restart();
+        }
+    }
+
+    property bool isLoading: srcModel.status === FolderListModel.Loading
+
+    property bool showSpinner: window.isDownloadingWallpaper ||
+                               (window.currentFilter === "Search" && window.isSearchRunning && !window.isSearchPaused) ||
+                               (window.currentFilter !== "Search" && window.isLoading)
+
+    property string currentNotification: {
+        if (window.isDownloadingWallpaper) return I18n.t("wallpaper.notifications.downloading");
+        if (window.downloadErrorMessage !== "") return window.downloadErrorMessage;
+        if (window.currentFilter === "Search") {
+            if (!window.hasSearched) return I18n.t("wallpaper.notifications.type_to_search");
+            if (window.isSearchRunning) {
+                if (window.visibleItemCount === 0) return I18n.t("wallpaper.notifications.searching_ddg");
+                return I18n.t("wallpaper.notifications.generating_thumbnails");
+            }
+            if (window.searchStatus === "rate_limited") return I18n.t("wallpaper.notifications.search_rate_limited", "Search rate limited, try again soon");
+            if (window.searchStatus === "error") return I18n.t("wallpaper.notifications.search_failed", "Search failed");
+            if (window.visibleItemCount === 0) return I18n.t("wallpaper.notifications.no_wallpapers_found");
+            return "";
+        }
+        if (isLoading) return I18n.t("wallpaper.notifications.generating_thumbnails");
+        if (window.visibleItemCount === 0) return I18n.t("wallpaper.notifications.no_wallpapers_found");
+        if (window.currentFilter === "All" || window.currentFilter === "History") return "";
+        if (window.currentFilter === "Favorites") return I18n.t("wallpaper.notifications.favorites", "Favorites");
+        if (window.currentFilter === "Video") return I18n.t("wallpaper.notifications.videos");
+        return window.currentFilter;
+    }
+
+    property bool showNotification: !window.isStartup && currentNotification !== ""
+
+    onWidgetArgChanged: {
+        if (widgetArg !== "") {
+            targetWallName = widgetArg;
+            initialFocusSet = false;
+            selectCurrentWallpaperTabAndFocus();
+        }
+    }
+
+    Timer {
+        id: allowAddAnimationTimer
+        interval: 300
+        onTriggered: window.allowAddAnimation = true
+    }
+
+    function trySearchFocus() {
+        if (window.searchIndexRestored || searchProxyModel.count === 0) return;
+        if (window.lastSearchName === "") {
+             window.searchIndexRestored = true;
+             return;
+        }
+        window.applyFilters(true);
+        window.searchIndexRestored = true;
+    }
+
+    function updateVisibleCount() {
+        window.visibleItemCount = displayModel.count;
+    }
+
+    function triggerOnlineSearch() {
+        if (searchInput.text.trim() === "" || window.isApplying) return;
+
+        searchInput.focus = false;
+        window.allowAddAnimation = false;
+        window.isModelChanging = true;
+        window.searchSessionId++;
+        view.setSettledIndex(-1, true);
+        searchProxyModel.clear();
+        displayModel.clear();
+        searchBatchTimer.stop();
+        window._pendingSearchItems = [];
+        window.searchSeenKeys = ({});
+        window.searchMetaLookup = ({});
+        window.searchMetaVersion++;
+        window.downloadErrorMessage = "";
+        downloadErrorTimer.stop();
+        window._lastSearchFolderCount = 0;
+        window.lastSearchName = "";
+        searchState.lastName = "";
+        searchState.sessionId = window.searchSessionId;
+        window.isModelChanging = false;
+
+        window.searchIndexRestored = true;
+        window.isOnlineSearch = true;
+        window.hasSearched = true;
+        window.searchStatus = "searching";
+        window.visibleItemCount = 0;
+        searchState.searched = true;
+        searchState.query = searchInput.text.trim();
+        searchState.save();
+        window.isSearchPaused = false;
+        window.searchQuery = searchInput.text.trim();
+        window._lastFilter = window.currentFilter;
+        window.currentFilter = "Search";
+
+        let rawSearchDir = decodeURIComponent(window.searchDir.replace(/^file:\/\//, ""));
+        let currentSession = window.searchSessionId;
+        let provider = Config.getSetting("wallpaperSearchProvider", "ddg") === "wallhaven" ? "wallhaven" : "ddg";
+        let dpr = (typeof Screen !== "undefined" && Screen.devicePixelRatio > 0) ? Screen.devicePixelRatio : 1;
+        let screenW = Math.max(1, Math.round(((typeof Screen !== "undefined" && Screen.width > 0) ? Screen.width : 1920) * dpr));
+        let screenH = Math.max(1, Math.round(((typeof Screen !== "undefined" && Screen.height > 0) ? Screen.height : 1080) * dpr));
+
+        window._moreRequested = false;
+        window._scrollRate = 0;
+        window._lastScrollTs = 0;
+        window.sendSearchCommand("stop");
+        searchProcess.running = false;
+        searchProcess.activeSession = currentSession;
+        searchProcess.command = [
+            "python3", "-u",
+            window.scriptDir + "/search_worker.py",
+            "--query", window.searchQuery,
+            "--session", String(currentSession),
+            "--provider", provider,
+            "--search-dir", rawSearchDir,
+            "--cache-dir", Caching.getCacheDir("wallpaper"),
+            "--run-dir", Caching.getRunDir("wallpaper"),
+            "--width", String(screenW),
+            "--height", String(screenH),
+            "--max-results", String(window.maxSearchWallpapers),
+            "--max-pages", "0",
+            "--batch-size", "20",
+            "--on-demand"
+        ];
+        searchProcess.running = true;
+        view.forceActiveFocus();
+    }
+
+    readonly property string homeDir: "file://" + Quickshell.env("HOME")
+    readonly property string searchDir: "file://" + Caching.getCacheDir("wallpaper") + "/search_thumbs"
+
+    readonly property real itemWidth: window.s(400)
+    readonly property real itemHeight: window.s(420)
+    readonly property real borderWidth: window.s(3)
+    readonly property real spacing: window.s(10)
+    readonly property real skewFactor: -0.35
+    readonly property real selectedCenterOffset: (window.skewFactor * (window.itemHeight)) / 2 
+
+    Timer { id: scrollThrottle; interval: 140 }
+    property bool isFilterAnimating: false
+    Timer { id: filterAnimationTimer; interval: 300; onTriggered: window.isFilterAnimating = false }
+    property bool isItemAnimating: false
+    Timer { id: itemAnimationTimer; interval: 400; onTriggered: window.isItemAnimating = false }
+
+    function getHistoryItems() {
+        let items = [];
+        let seen = {};
+        
+        let listToUse = window.historyList.slice();
+        let currentClean = window.getCleanBaseName(window.targetWallName);
+        if (currentClean !== "") {
+            let existingIdx = -1;
+            for (let k = 0; k < listToUse.length; k++) {
+                if (window.getCleanBaseName(listToUse[k]) === currentClean) {
+                    existingIdx = k;
+                    break;
+                }
+            }
+            if (existingIdx !== -1) {
+                listToUse.splice(existingIdx, 1);
+            }
+            listToUse.unshift(window.targetWallName);
+        }
+
+        for (let i = 0; i < listToUse.length; i++) {
+            let hName = listToUse[i];
+            let cleanH = window.getCleanBaseName(hName);
+            if (!cleanH || seen[cleanH]) continue;
+
+            let lookup = window.thumbLookup[cleanH] || window.thumbLookup[hName];
+            if (lookup && lookup.fileName && !seen[lookup.fileName]) {
+                items.push({
+                    "fileName": lookup.fileName,
+                    "filePath": lookup.filePath,
+                    "fileUrl": String(lookup.fileUrl),
+                    "posterPath": lookup.posterPath || "",
+                    "posterUrl": String(lookup.posterUrl || ""),
+                    "isVideo": !!lookup.isVideo,
+                    "hex": lookup.hex || "#808080",
+                    "bucket": "History"
+                });
+                seen[cleanH] = true;
+                seen[lookup.fileName] = true;
+            }
+        }
+        return items;
+    }
+
+    function getRecentlyAddedItems() {
+        let entries = [];
+        for (let i = 0; i < srcModel.count; i++) {
+            let fn = srcModel.get(i, "fileName");
+            if (fn) entries.push({ "name": String(fn), "time": +srcModel.get(i, "fileModified") });
+        }
+        entries.sort((a, b) => b.time - a.time);
+
+        let items = [];
+        let seen = {};
+        for (let i = 0; i < entries.length; i++) {
+            let name = entries[i].name;
+            let lookup = window.thumbLookup[name] || window.thumbLookup[window.getCleanBaseName(name)];
+            if (!lookup || !lookup.fileName || seen[lookup.fileName]) continue;
+            seen[lookup.fileName] = true;
+            items.push({
+                "fileName": lookup.fileName,
+                "filePath": lookup.filePath,
+                "fileUrl": String(lookup.fileUrl),
+                "posterPath": lookup.posterPath || "",
+                "posterUrl": String(lookup.posterUrl || ""),
+                "isVideo": !!lookup.isVideo,
+                "hex": lookup.hex || "#808080",
+                "bucket": "History"
+            });
+        }
+        return items;
+    }
+
+    function getFavoriteItems() {
+        let items = [];
+        let seen = {};
+        for (let i = 0; i < window.favoritesList.length; i++) {
+            let name = window.favoritesList[i];
+            let clean = window.getCleanBaseName(name);
+            if (!clean || seen[clean]) continue;
+            let lookup = window.thumbLookup[clean] || window.thumbLookup[name];
+            if (!lookup || !lookup.fileName) continue;
+            seen[clean] = true;
+            items.push({
+                "fileName": lookup.fileName,
+                "filePath": lookup.filePath,
+                "fileUrl": String(lookup.fileUrl),
+                "posterPath": lookup.posterPath || "",
+                "posterUrl": String(lookup.posterUrl || ""),
+                "isVideo": !!lookup.isVideo,
+                "hex": lookup.hex || "#808080",
+                "bucket": "Favorites"
+            });
+        }
+        return items;
+    }
+
+    function syncFromSrcModel() {
+        if (srcModel.status !== FolderListModel.Ready || srcModel.count === 0) return;
+
+        if ((localProxyModel.count > 0 || videoProxyModel.count > 0) &&
+            srcModel.count === (localProxyModel.count + videoProxyModel.count)) {
+            return;
+        }
+
+        let localItems = [];
+        let videoItems = [];
+        let seen = {};
+        let newSrcLookup = Object.assign({}, window.srcNameLookup);
+        let newThumbLookup = Object.assign({}, window.thumbLookup);
+        let newColorMap = Object.assign({}, window.colorMap);
+        let newBucketMap = Object.assign({}, window.bucketMap);
+
+        for (let i = 0; i < srcModel.count; i++) {
+            let fn = srcModel.get(i, "fileName");
+            let fu = srcModel.get(i, "fileUrl");
+            if (!fn) continue;
+            let sFn = String(fn);
+            if (seen[sFn]) continue;
+            seen[sFn] = true;
+
+            let sFu = String(fu);
+            let clean = window.getCleanName(sFn);
+            let base = window.getCleanBaseName(sFn);
+            let isVid = window.isVideoTarget(sFn) || sFn.toLowerCase().match(/\.(mp4|mkv|mov|webm)$/) !== null;
+
+            let cached = newThumbLookup[sFn] || newThumbLookup[clean] || newThumbLookup[base];
+            let item = cached ? cached : {
+                "fileName": sFn,
+                // Ryoku: the library's file; its fileUrl may be Ryogami's thumbnail.
+                "filePath": srcModel.get(i, "filePath") || decodeURIComponent(sFu.replace("file://", "")),
+                "fileUrl": sFu,
+                "isVideo": isVid,
+                "posterPath": "",
+                "posterUrl": "",
+                "hex": "#808080",
+                "bucket": isVid ? "Video" : "Monochrome"
+            };
+
+            newSrcLookup[sFn] = sFn;
+            newSrcLookup[clean] = sFn;
+            newSrcLookup[base] = sFn;
+
+            newThumbLookup[sFn] = item;
+            newThumbLookup[clean] = item;
+            newThumbLookup[base] = item;
+
+            newColorMap[sFn] = item.hex;
+            newBucketMap[sFn] = item.bucket;
+
+            if (isVid) videoItems.push(item);
+            else localItems.push(item);
+        }
+
+        window.srcNameLookup = newSrcLookup;
+        window.thumbLookup = newThumbLookup;
+        window.colorMap = newColorMap;
+        window.bucketMap = newBucketMap;
+        window.cacheVersion++;
+
+        if (localProxyModel.count === 0 && videoProxyModel.count === 0) {
+            const order = { "Red": 1, "Orange": 2, "Yellow": 3, "Green": 4, "Blue": 5, "Purple": 6, "Pink": 7, "Monochrome": 8 };
+            localItems.sort((a, b) => {
+                let oA = order[a.bucket] || 10;
+                let oB = order[b.bucket] || 10;
+                if (oA !== oB) return oA - oB;
+                return String(a.fileName).localeCompare(String(b.fileName));
+            });
+            videoItems.sort((a, b) => String(a.fileName).localeCompare(String(b.fileName)));
+            if (localItems.length > 0) localProxyModel.append(localItems);
+            if (videoItems.length > 0) videoProxyModel.append(videoItems);
+            if (window.currentFilter !== "Search") {
+                window.selectCurrentWallpaperTabAndFocus();
+            }
+        }
+    }
+
+    // Ryoku: Ryogami's library (WallpaperLibrary) in place of a FolderListModel
+    // over the folder; it also stands in for serpantinum-core's indexer.
+    WallpaperLibrary {
+        id: srcModel
+        onIndexReady: (data) => window.loadIndexData(data)
+        onCountChanged: {
+            window.syncFromSrcModel();
+            if (window.isDownloadingWallpaper && window.isDownloaded(window.currentDownloadName)) {
+                window.isDownloadingWallpaper = false;
+            }
+            indexerDebounceTimer.restart();
+        }
+        onStatusChanged: {
+            if (status === FolderListModel.Ready) {
+                window.syncFromSrcModel();
+                indexerDebounceTimer.restart();
+            }
+        }
+    }
+
+    Timer {
+        id: indexerDebounceTimer
+        interval: 150
+        repeat: false
+        onTriggered: window.triggerIndexer()
+    }
+
+    FileView {
+        id: searchStateReader
+        printErrors: false
+        onLoaded: {
+            let trimmed = text().trim();
+            if (trimmed.length === 0) return;
+            try {
+                let data = JSON.parse(trimmed);
+                if (data && typeof data === "object") {
+                    searchState.query = data.query || "";
+                    searchState.searched = !!data.searched;
+                    searchState.lastName = data.lastName || "";
+                    searchState.sessionId = data.sessionId || 0;
+
+                    if (searchState.searched) {
+                        searchInput.text = searchState.query;
+                        window.searchQuery = searchState.query;
+                        window.hasSearched = true;
+                        window.lastSearchName = searchState.lastName;
+                        window.searchSessionId = searchState.sessionId;
+                        window.searchStatus = "done";
+                        window.isSearchPaused = true;
+                        searchMetaReader.reload();
+                    }
+                }
+            } catch(e) {}
+        }
+    }
+
+    FileView {
+        id: searchMetaReader
+        printErrors: false
+        onLoaded: {
+            let trimmed = text().trim();
+            if (trimmed.length === 0) return;
+            try {
+                let data = JSON.parse(trimmed);
+                if (!data || typeof data !== "object" || !Array.isArray(data.items)) return;
+                let map = window.searchMetaLookup || {};
+                for (let i = 0; i < data.items.length; i++) {
+                    let it = data.items[i];
+                    if (it && it.fileName) {
+                        map[it.fileName] = {
+                            fullUrl: it.fullUrl || "",
+                            referer: it.referer || "",
+                            width: Number(it.width || 0),
+                            height: Number(it.height || 0),
+                            title: it.title || ""
+                        };
+                    }
+                }
+                window.searchMetaLookup = map;
+                window.searchMetaVersion++;
+                if (!searchProcess.running && window.hasSearched && searchProxyModel.count === 0) {
+                    if (data.sessionId === undefined || Number(data.sessionId) === window.searchSessionId || window.searchSessionId === 0) {
+                        window.appendSearchBatch(data.items);
+                    }
+                }
+            } catch(e) {}
+        }
+    }
+
+    // Ryoku: serpantinum-core's index (and its on-disk copy) is Ryogami's
+    // library, which WallpaperLibrary hands over already coloured.
+    function triggerIndexer() {
+        srcModel.reindex();
+    }
+
+    function itemsEqualToModel(model, newItems) {
+        if (model.count !== newItems.length) return false;
+        for (let i = 0; i < newItems.length; i++) {
+            let e = model.get(i);
+            if (e.fileName !== newItems[i].fileName ||
+                e.fileUrl !== newItems[i].fileUrl ||
+                e.posterUrl !== newItems[i].posterUrl ||
+                e.hex !== newItems[i].hex ||
+                e.bucket !== newItems[i].bucket) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function loadIndexData(data) {
+        if (!data || !data.items) return;
+
+        let localItems = [];
+        let videoItems = [];
+        let seen = {};
+        let newSrcLookup = {};
+        let newThumbLookup = {};
+        let newColorMap = {};
+        let newBucketMap = {};
+
+        for (let i = 0; i < data.items.length; i++) {
+            let item = data.items[i];
+            if (!item || !item.fileName) continue;
+            let fname = String(item.fileName);
+            if (seen[fname]) continue;
+            seen[fname] = true;
+
+            let clean = window.getCleanName(fname);
+            let base = window.getCleanBaseName(fname);
+
+            newSrcLookup[fname] = fname;
+            newSrcLookup[clean] = fname;
+            newSrcLookup[base] = fname;
+
+            newThumbLookup[fname] = item;
+            newThumbLookup[clean] = item;
+            newThumbLookup[base] = item;
+
+            newColorMap[fname] = item.hex || "#808080";
+            newBucketMap[fname] = item.bucket || "Monochrome";
+
+            let isVid = !!item.isVideo || window.isVideoTarget(fname) || fname.toLowerCase().match(/\.(mp4|mkv|mov|webm)$/) !== null;
+
+            if (isVid) {
+                item.isVideo = true;
+                item.bucket = "Video";
+                videoItems.push(item);
+            } else {
+                item.isVideo = false;
+                localItems.push(item);
+            }
+        }
+
+        const order = { "Red": 1, "Orange": 2, "Yellow": 3, "Green": 4, "Blue": 5, "Purple": 6, "Pink": 7, "Monochrome": 8 };
+        localItems.sort((a, b) => {
+            let oA = order[a.bucket] || 10;
+            let oB = order[b.bucket] || 10;
+            if (oA !== oB) return oA - oB;
+            return String(a.fileName).localeCompare(String(b.fileName));
+        });
+        videoItems.sort((a, b) => String(a.fileName).localeCompare(String(b.fileName)));
+
+        let localChanged = !window.itemsEqualToModel(localProxyModel, localItems);
+        let videoChanged = !window.itemsEqualToModel(videoProxyModel, videoItems);
+
+        if (!localChanged && !videoChanged) return;
+
+        window.srcNameLookup = newSrcLookup;
+        window.thumbLookup = newThumbLookup;
+        window.colorMap = newColorMap;
+        window.bucketMap = newBucketMap;
+        window.cacheVersion++;
+
+        window.isModelChanging = true;
+        let wasAllowing = window.allowAddAnimation;
+        window.allowAddAnimation = false;
+
+        if (localChanged) {
+            localProxyModel.clear();
+            if (localItems.length > 0) localProxyModel.append(localItems);
+        }
+        if (videoChanged) {
+            videoProxyModel.clear();
+            if (videoItems.length > 0) videoProxyModel.append(videoItems);
+        }
+
+        if (window.currentFilter !== "Search") {
+            window.selectCurrentWallpaperTabAndFocus();
+        }
+
+        if (wasAllowing) allowAddAnimationTimer.restart();
+        window.isModelChanging = false;
+    }
+
+    function stepToNextValidIndex(direction) {
+        if (displayModel.count === 0) return;
+        window.initialFocusSet = true;
+
+        let nextIdx = view.currentIndex + direction;
+        if (Math.abs(direction) > 1) nextIdx = Math.max(0, Math.min(displayModel.count - 1, nextIdx));
+        if (nextIdx >= 0 && nextIdx < displayModel.count) {
+            view.currentIndex = nextIdx;
+        }
+    }
+
+    function cycleFilter(direction) {
+        let currentIdx = -1;
+        let allFilterNames = window.filterData.map(f => f.name).concat(["Search"]);
+        for (let i = 0; i < allFilterNames.length; i++) {
+            if (allFilterNames[i] === window.currentFilter) { currentIdx = i; break; }
+        }
+        if (currentIdx !== -1) {
+            let nextIdx = (currentIdx + direction + allFilterNames.length) % allFilterNames.length;
+            window.setFilter(allFilterNames[nextIdx]);
+        }
+    }
+
+    function scrollToAnchor(filter) {
+        if (filter === "All") {
+            if (displayModel.count > 0) view.currentIndex = 0;
+            return;
+        }
+        for (let i = 0; i < displayModel.count; i++) {
+            if (displayModel.get(i).bucket === filter) {
+                view.currentIndex = i;
+                return;
+            }
+        }
+    }
+
+    function setFilter(newFilter) {
+        if (window.isApplying || (window.currentFilter === newFilter && !window._silentFilterChange)) return;
+        if (window._silentFilterChange) return;
+
+        let localModes = ["All", "Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Pink", "Monochrome"];
+        let isAnchorSwitch = localModes.indexOf(window.currentFilter) !== -1 && localModes.indexOf(newFilter) !== -1;
+
+        window.allowAddAnimation = false;
+
+        let returningFromSearch = (window.currentFilter === "Search" && newFilter !== "Search");
+        window._lastFilter = window.currentFilter;
+        window.currentFilter = newFilter;
+
+        if (newFilter === "History") {
+            wallpaperHistoryReader.reload();
+        }
+
+        Qt.callLater(() => {
+            if (newFilter === "Search" && !window.hasSearched) {
+                if (typeof searchInput.forceInputFocus === "function") searchInput.forceInputFocus();
+                else searchInput.forceActiveFocus();
+            } else {
+                view.forceActiveFocus();
+            }
+            if (isAnchorSwitch) {
+                window.isAnchorScrolling = true;
+                anchorScrollTimer.restart();
+                window.scrollToAnchor(newFilter);
+            } else {
+                window.isModelChanging = true;
+                window.isFilterAnimating = true; filterAnimationTimer.restart();
+                if (returningFromSearch) window.searchIndexRestored = false;
+                window.applyFilters(true);
+                window.isModelChanging = false;
+            }
+        });
+    }
+
+    function applyFilters(forceSnap) {
+        let sourceModel = window.activeModel;
+
+        window.isModelChanging = true;
+        window.resetPreviewPlayer();
+
+        let focusName = (window.currentFilter === "Search" && window.hasSearched && !window.trackerResolved) ? window.lastSearchName : window.targetWallName;
+        let cleanTarget = window.getCleanBaseName(focusName);
+        let fullTarget = window.getCleanName(focusName);
+
+        let localModes = ["All", "Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Pink", "Monochrome"];
+        let isLocalMode = localModes.indexOf(window.currentFilter) !== -1;
+        let wasLocalMode = localModes.indexOf(window._lastFilterApplied) !== -1;
+
+        let canReuseDisplay = false;
+        if (displayModel.count > 0 && window._lastProxyVersion === window.cacheVersion) {
+            if (isLocalMode && wasLocalMode) {
+                canReuseDisplay = true;
+            } else if (window.currentFilter === window._lastFilterApplied && window.currentFilter !== "History" && window.currentFilter !== "Favorites") {
+                canReuseDisplay = true;
+            }
+        }
+
+        if (canReuseDisplay) {
+            let targetIndex = -1;
+            let anchorIndex = -1;
+
+            if (cleanTarget !== "") {
+                for (let i = 0; i < displayModel.count; i++) {
+                    let it = displayModel.get(i);
+                    let fn = it ? (it.fileName || "") : "";
+                    if (fn && (fn === focusName || fn === fullTarget || window.getCleanName(fn) === fullTarget || window.getCleanBaseName(fn) === cleanTarget)) {
+                        targetIndex = i;
+                        break;
+                    }
+                }
+            }
+
+            if (isLocalMode && window.currentFilter !== "All") {
+                for (let i = 0; i < displayModel.count; i++) {
+                    let it = displayModel.get(i);
+                    if (it && it.bucket === window.currentFilter) {
+                        anchorIndex = i;
+                        break;
+                    }
+                }
+            }
+
+            let indexToFocus = targetIndex !== -1 ? targetIndex : (anchorIndex !== -1 ? anchorIndex : (view.currentIndex >= 0 && view.currentIndex < displayModel.count ? view.currentIndex : 0));
+            window.jumpToLastOnFilterChange = false;
+
+            if (indexToFocus !== -1 && displayModel.count > 0) {
+                view.setSettledIndex(window.isScrollingBlocked ? 0 : indexToFocus, true);
+                view.currentIndex = indexToFocus;
+                if (forceSnap) {
+                    window.snapToIndex(indexToFocus);
+                    view.currentIndex = indexToFocus;
+                }
+
+                if (targetIndex !== -1 || cleanTarget === "") {
+                    window.initialFocusSet = true;
+                }
+
+                if (indexToFocus >= 0 && indexToFocus < displayModel.count && isLocalMode) {
+                    let bucket = displayModel.get(indexToFocus).bucket || "All";
+                    if (indexToFocus === 0) bucket = "All";
+                    if (window.currentFilter !== bucket && localModes.indexOf(bucket) !== -1) {
+                        window._silentFilterChange = true;
+                        window.currentFilter = bucket;
+                        window._silentFilterChange = false;
+                    }
+                }
+
+                if (window.currentFilter === "Search") window.searchIndexRestored = true;
+                allowAddAnimationTimer.restart();
+            }
+
+            window._lastFilterApplied = window.currentFilter;
+            window.isModelChanging = false;
+            return;
+        }
+
+        let newItems = [];
+        let seenNames = {};
+        let firstValidIndex = -1;
+        let lastValidIndex = -1;
+        let targetIndex = -1;
+        let anchorIndex = -1;
+
+        if (isLocalMode) {
+            if (window._cachedLocalVersion !== window.cacheVersion || window._cachedLocalItems.length !== localProxyModel.count) {
+                let built = [];
+                let builtSeen = {};
+                for (let i = 0; i < localProxyModel.count; i++) {
+                    let it = localProxyModel.get(i);
+                    if (!it || !it.fileName) continue;
+                    let fname = it.fileName;
+                    if (builtSeen[fname]) continue;
+                    builtSeen[fname] = true;
+                    built.push({
+                        "fileName": fname,
+                        "filePath": it.filePath || "",
+                        "fileUrl": String(it.fileUrl),
+                        "posterPath": it.posterPath || "",
+                        "posterUrl": String(it.posterUrl || ""),
+                        "isVideo": false,
+                        "hex": it.hex || "#808080",
+                        "bucket": it.bucket || "Monochrome"
+                    });
+                }
+                window._cachedLocalItems = built;
+                window._cachedLocalVersion = window.cacheVersion;
+            }
+
+            newItems = window._cachedLocalItems;
+            if (newItems.length > 0) {
+                firstValidIndex = 0;
+                lastValidIndex = newItems.length - 1;
+                for (let i = 0; i < newItems.length; i++) {
+                    let fname = newItems[i].fileName;
+                    if (targetIndex === -1 && cleanTarget !== "") {
+                        if (fname === focusName || fname === fullTarget || window.getCleanName(fname) === fullTarget || window.getCleanBaseName(fname) === cleanTarget) {
+                            targetIndex = i;
+                        }
+                    }
+                    if (anchorIndex === -1 && newItems[i].bucket === window.currentFilter) {
+                        anchorIndex = i;
+                    }
+                    if ((targetIndex !== -1 || cleanTarget === "") && (anchorIndex !== -1 || window.currentFilter === "All")) {
+                        break;
+                    }
+                }
+            }
+        } else if (window.currentFilter === "History" || window.currentFilter === "Favorites") {
+            let histItems = window.currentFilter !== "History" ? window.getFavoriteItems() : (window.recentMode === "added" ? window.getRecentlyAddedItems() : window.getHistoryItems());
+            for (let h = 0; h < histItems.length; h++) {
+                let fname = histItems[h].fileName;
+                if (!fname || seenNames[fname]) continue;
+                seenNames[fname] = true;
+
+                newItems.push({
+                    "fileName": fname,
+                    "filePath": histItems[h].filePath || "",
+                    "fileUrl": histItems[h].fileUrl,
+                    "posterPath": histItems[h].posterPath || "",
+                    "posterUrl": histItems[h].posterUrl || "",
+                    "isVideo": !!histItems[h].isVideo,
+                    "hex": histItems[h].hex || "#808080",
+                    "bucket": window.currentFilter
+                });
+
+                let currentIndex = newItems.length - 1;
+                if (firstValidIndex === -1) firstValidIndex = currentIndex;
+                lastValidIndex = currentIndex;
+
+                if (targetIndex === -1 && cleanTarget !== "") {
+                    if (fname === focusName || fname === fullTarget || window.getCleanName(fname) === fullTarget || window.getCleanBaseName(fname) === cleanTarget) {
+                        targetIndex = currentIndex;
+                    }
+                }
+            }
+        } else if (window.currentFilter === "Search" || window.currentFilter === "Video") {
+            if (sourceModel && sourceModel.count > 0) {
+                for (let i = 0; i < sourceModel.count; i++) {
+                    let it = sourceModel.get(i);
+                    let fname = it ? (it.fileName || "") : "";
+                    if (!fname || seenNames[fname]) continue;
+                    seenNames[fname] = true;
+
+                    newItems.push({
+                        "fileName": fname,
+                        "filePath": it.filePath || "",
+                        "fileUrl": String(it.fileUrl),
+                        "posterPath": it.posterPath || "",
+                        "posterUrl": String(it.posterUrl || ""),
+                        "isVideo": !!it.isVideo,
+                        "hex": it.hex || "#808080",
+                        "bucket": window.currentFilter
+                    });
+
+                    let currentIndex = newItems.length - 1;
+                    if (firstValidIndex === -1) firstValidIndex = currentIndex;
+                    lastValidIndex = currentIndex;
+
+                    if (targetIndex === -1 && cleanTarget !== "") {
+                        if (fname === focusName || fname === fullTarget || window.getCleanName(fname) === fullTarget || window.getCleanBaseName(fname) === cleanTarget) {
+                            targetIndex = currentIndex;
+                        }
+                    }
+                }
+            }
+        }
+
+        let isIdentical = (displayModel.count === newItems.length);
+        if (isIdentical && newItems.length > 0) {
+            let mid = Math.floor(newItems.length / 2);
+            let last = newItems.length - 1;
+            let d0 = displayModel.get(0);
+            let dMid = displayModel.get(mid);
+            let dLast = displayModel.get(last);
+            if (!d0 || !dMid || !dLast ||
+                d0.fileName !== newItems[0].fileName ||
+                d0.posterUrl !== newItems[0].posterUrl ||
+                dMid.fileName !== newItems[mid].fileName ||
+                dLast.fileName !== newItems[last].fileName) {
+                isIdentical = false;
+            } else {
+                for (let i = 0; i < newItems.length; i++) {
+                    let d = displayModel.get(i);
+                    if (!d ||
+                        d.fileName !== newItems[i].fileName ||
+                        d.fileUrl !== newItems[i].fileUrl ||
+                        d.posterUrl !== newItems[i].posterUrl ||
+                        d.bucket !== newItems[i].bucket) {
+                        isIdentical = false;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (!isIdentical) {
+            view.setSettledIndex(-1, true);
+            displayModel.clear();
+            if (newItems.length > 0) {
+                displayModel.append(newItems);
+            }
+            window.updateVisibleCount();
+        }
+
+        window._lastFilterApplied = window.currentFilter;
+        window._lastProxyVersion = window.cacheVersion;
+
+        if (window.currentFilter === "History" && window.recentMode === "added") targetIndex = firstValidIndex;
+        let indexToFocus = targetIndex !== -1 ? targetIndex : (window.jumpToLastOnFilterChange && lastValidIndex !== -1 ? lastValidIndex : (displayModel.count > 0 ? (view.currentIndex >= 0 && view.currentIndex < displayModel.count ? view.currentIndex : 0) : -1));
+        window.jumpToLastOnFilterChange = false;
+
+        if (localModes.indexOf(window.currentFilter) !== -1 && anchorIndex !== -1 && targetIndex === -1 && forceSnap) {
+             indexToFocus = anchorIndex;
+        }
+
+        if (indexToFocus !== -1 && displayModel.count > 0) {
+            view.setSettledIndex(window.isScrollingBlocked ? 0 : indexToFocus, true);
+            view.currentIndex = indexToFocus;
+            if (forceSnap) {
+                if (!isIdentical) {
+                    view.forceLayout();
+                }
+                window.snapToIndex(indexToFocus);
+                view.currentIndex = indexToFocus;
+            }
+
+            if (targetIndex !== -1 || cleanTarget === "") {
+                window.initialFocusSet = true;
+            }
+
+            if (indexToFocus >= 0 && indexToFocus < displayModel.count && localModes.indexOf(window.currentFilter) !== -1) {
+                let bucket = displayModel.get(indexToFocus).bucket || "All";
+                if (indexToFocus === 0) bucket = "All";
+                if (window.currentFilter !== bucket && localModes.indexOf(bucket) !== -1) {
+                    window._silentFilterChange = true;
+                    window.currentFilter = bucket;
+                    window._silentFilterChange = false;
+                }
+            }
+
+            if (window.currentFilter === "Search") window.searchIndexRestored = true;
+            allowAddAnimationTimer.restart();
+        } else {
+            view.setSettledIndex(-1, true);
+            if (window.currentFilter === "Search") {
+                window.searchIndexRestored = true;
+            }
+        }
+
+        window.isModelChanging = false;
+    }
+
+    Shortcut { sequence: "Left"; enabled: window.visible && !searchInput.hasFocus && !window.isScrollingBlocked && !window.isApplying; onActivated: window.stepToNextValidIndex(-1) }
+    Shortcut { sequence: "Right"; enabled: window.visible && !searchInput.hasFocus && !window.isScrollingBlocked && !window.isApplying; onActivated: window.stepToNextValidIndex(1) }
+    Shortcut { sequence: "Up"; enabled: window.visible && window.pickerStyle === "grid" && !searchInput.hasFocus && !window.isScrollingBlocked && !window.isApplying; onActivated: window.stepVertical(-1) }
+    Shortcut { sequence: "Down"; enabled: window.visible && window.pickerStyle === "grid" && !searchInput.hasFocus && !window.isScrollingBlocked && !window.isApplying; onActivated: window.stepVertical(1) }
+    Shortcut {
+        sequence: "Return"
+        enabled: window.visible && !searchInput.hasFocus && !window.isScrollingBlocked && !window.isApplying
+        onActivated: {
+            if (view.currentIndex >= 0 && view.currentIndex < displayModel.count) {
+                let item = displayModel.get(view.currentIndex);
+                if (item && item.fileName) window.applyWallpaper(String(item.fileName), !!item.isVideo);
+            }
+        }
+    }
+    Shortcut {
+        sequence: "F"
+        enabled: window.visible && !searchInput.hasFocus && !window.isScrollingBlocked && !window.isApplying && window.currentFilter !== "Search"
+        onActivated: {
+            if (view.currentIndex >= 0 && view.currentIndex < displayModel.count) {
+                let item = displayModel.get(view.currentIndex);
+                if (item && item.fileName) window.toggleFavorite(String(item.fileName));
+            }
+        }
+    }
+    Shortcut { sequence: "Tab"; enabled: window.visible && !window.isApplying; onActivated: window.cycleFilter(1) }
+    Shortcut { sequence: "Backtab"; enabled: window.visible && !window.isApplying; onActivated: window.cycleFilter(-1) }
+
+    ListModel { id: localProxyModel }
+    ListModel { id: videoProxyModel }
+    ListModel { id: searchProxyModel }
+    ListModel { id: displayModel }
+    readonly property var activeModel: window.currentFilter === "Search" ? searchProxyModel : (window.currentFilter === "Video" ? videoProxyModel : localProxyModel)
+
+    function queueSearchItem(record) {
+        if (!record || !record.fileName || !record.fileUrl) return;
+        window._pendingSearchItems.push(record);
+        if (searchProxyModel.count === 0 && window._pendingSearchItems.length === 1) {
+            window.flushSearchBatch();
+        } else if (!searchBatchTimer.running) {
+            searchBatchTimer.start();
+        }
+    }
+
+    function flushSearchBatch() {
+        searchBatchTimer.stop();
+        if (!window._pendingSearchItems || window._pendingSearchItems.length === 0) return;
+        let queued = window._pendingSearchItems;
+        window._pendingSearchItems = [];
+        window.appendSearchBatch(queued);
+    }
+
+    function appendSearchBatch(records) {
+        if (!records || records.length === 0) return;
+        let batch = [];
+        let meta = window.searchMetaLookup || {};
+        let seen = window.searchSeenKeys || {};
+        let metaUpdated = false;
+
+        for (let i = 0; i < records.length; i++) {
+            let record = records[i];
+            if (!record || !record.fileName || !record.fileUrl) continue;
+            let sFn = String(record.fileName);
+
+            meta[sFn] = {
+                fullUrl: record.fullUrl || "",
+                referer: record.referer || "",
+                width: Number(record.width || 0),
+                height: Number(record.height || 0),
+                title: record.title || ""
+            };
+            metaUpdated = true;
+
+            if (seen[sFn]) continue;
+            seen[sFn] = true;
+
+            batch.push({
+                "fileName": sFn,
+                "filePath": record.filePath || decodeURIComponent(String(record.fileUrl).replace("file://", "")),
+                "fileUrl": String(record.fileUrl),
+                "posterPath": "",
+                "posterUrl": "",
+                "isVideo": false,
+                "hex": "#808080",
+                "bucket": "Search"
+            });
+        }
+
+        if (metaUpdated) {
+            window.searchMetaLookup = meta;
+            window.searchSeenKeys = seen;
+            window.searchMetaVersion++;
+        }
+
+        if (batch.length === 0) return;
+
+        searchProxyModel.append(batch);
+
+        if (window.currentFilter === "Search") {
+            let isFirst = displayModel.count === 0;
+            displayModel.append(batch);
+            window.updateVisibleCount();
+
+            if (isFirst) {
+                view.setSettledIndex(0, true);
+                view.forceLayout();
+                view.currentIndex = 0;
+                window.snapToIndex(0);
+            }
+        }
+    }
+
+    function syncSearchModel() {
+        if (searchProcess.running) return;
+        let currentPrefix = "ddg_" + window.searchSessionId + "_";
+
+        if (searchFolderModel.count < window._lastSearchFolderCount) {
+            window.isModelChanging = true;
+            view.setSettledIndex(-1, true);
+            searchProxyModel.clear();
+            displayModel.clear();
+            window.isModelChanging = false;
+        }
+        window._lastSearchFolderCount = searchFolderModel.count;
+
+        let existingProxyNames = {};
+        for (let i = 0; i < searchProxyModel.count; i++) {
+            let item = searchProxyModel.get(i);
+            if (item && item.fileName) existingProxyNames[item.fileName] = true;
+        }
+
+        let existingDisplayNames = {};
+        if (window.currentFilter === "Search") {
+            for (let i = 0; i < displayModel.count; i++) {
+                let item = displayModel.get(i);
+                if (item && item.fileName) existingDisplayNames[item.fileName] = true;
+            }
+        }
+
+        let batchProxy = [];
+        let batchDisplay = [];
+
+        for (let i = 0; i < searchFolderModel.count; i++) {
+            let fn = searchFolderModel.get(i, "fileName");
+            let fu = searchFolderModel.get(i, "fileUrl");
+            if (fn === undefined || String(fn).length === 0 || String(fn) === "search_map.txt") continue;
+
+            let sFn = String(fn);
+            if (window.hasSearched && !sFn.startsWith(currentPrefix)) continue;
+            if (existingProxyNames[sFn]) continue;
+
+            let item = { "fileName": sFn, "filePath": decodeURIComponent(String(fu).replace("file://", "")), "fileUrl": String(fu), "posterPath": "", "posterUrl": "", "isVideo": false, "hex": "#808080", "bucket": "Search" };
+
+            batchProxy.push(item);
+            existingProxyNames[sFn] = true;
+
+            if (window.currentFilter === "Search" && !existingDisplayNames[sFn]) {
+                batchDisplay.push(item);
+                existingDisplayNames[sFn] = true;
+            }
+        }
+
+        if (batchProxy.length > 0) {
+            searchProxyModel.append(batchProxy);
+        }
+
+        if (window.currentFilter === "Search" && batchDisplay.length > 0) {
+            let isFirstBatch = displayModel.count === 0;
+            displayModel.append(batchDisplay);
+            window.updateVisibleCount();
+
+            if (isFirstBatch) {
+                view.setSettledIndex(0, true);
+                view.forceLayout();
+                view.currentIndex = 0;
+                window.snapToIndex(0);
+            }
+        }
+    }
+
+    FolderListModel {
+        id: searchFolderModel
+        folder: window.searchDir
+        nameFilters: ["*.jpg", "*.jpeg", "*.png", "*.webp", "*.gif", "*.bmp", "*.mp4", "*.mkv", "*.mov", "*.webm", "*.JPG", "*.JPEG", "*.PNG", "*.WEBP", "*.GIF", "*.BMP", "*.MP4", "*.MKV", "*.MOV", "*.WEBM"]
+        caseSensitive: true
+        showDirs: false
+        sortField: FolderListModel.Name
+        onCountChanged: window.syncSearchModel()
+        onStatusChanged: { if (status === FolderListModel.Ready) window.syncSearchModel() }
+    }
+
+    Loader {
+        id: ambientSnowLoader
+        anchors.fill: parent
+        z: -1
+        active: Festive.decorations
+        opacity: window.isReady ? 1.0 : 0.0
+        Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+        sourceComponent: Component {
+            WallpaperAmbientSnow {
+                host: window
+            }
+        }
+    }
+
+    ListView {
+        id: view
+        anchors.fill: parent
+        opacity: window.isReady ? 1.0 : 0.0
+        anchors.margins: window.isReady ? 0 : window.s(40)
+        Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+        Behavior on anchors.margins { NumberAnimation { duration: 650; easing.type: Easing.OutQuint } }
+
+        spacing: 0; orientation: ListView.Horizontal; clip: false
+        interactive: window.isClassic && !window.isScrollingBlocked && !window.isApplying
+        cacheBuffer: window.isClassic ? window.dynamicCacheBuffer : 0
+        reuseItems: true
+
+        highlightRangeMode: ListView.StrictlyEnforceRange
+        preferredHighlightBegin: (width / 2) - ((window.itemWidth * 1.5 + window.s(4)) / 2) + window.selectedCenterOffset
+        preferredHighlightEnd: (width / 2) + ((window.itemWidth * 1.5 + window.s(4)) / 2) + window.selectedCenterOffset
+
+        highlightMoveDuration: (window.isFilterAnimating || window.isModelChanging) ? 0 : 400
+        focus: true
+
+        property int settledIndex: 0
+        property int decorSettledIndex: 0
+        Timer {
+            id: decorSettleTimer
+            interval: 120
+            repeat: false
+            onTriggered: view.decorSettledIndex = view.settledIndex
+        }
+        function setSettledIndex(idx, immediateDecor) {
+            if (view.settledIndex !== idx) view.settledIndex = idx;
+            if (immediateDecor || idx < 0) {
+                decorSettleTimer.stop();
+                if (view.decorSettledIndex !== idx) view.decorSettledIndex = idx;
+            } else if (view.decorSettledIndex !== idx) {
+                view.decorSettledIndex = -1;
+                decorSettleTimer.restart();
+            }
+        }
+        function syncSettledIndex() {
+            let next = window.isScrollingBlocked ? 0 : view.currentIndex;
+            view.setSettledIndex(next, window.isModelChanging);
+        }
+
+        onCurrentIndexChanged: {
+            if (!window.isModelChanging) {
+                view.syncSettledIndex();
+            }
+            window.isItemAnimating = true; itemAnimationTimer.restart();
+
+            if (window.currentFilter === "Search") {
+                if (!window.isModelChanging && window.hasSearched && window.searchIndexRestored) {
+                    let now = Date.now();
+                    if (window._lastScrollTs > 0) {
+                        let dt = Math.max(16, now - window._lastScrollTs);
+                        let instantRate = 1000.0 / dt;
+                        window._scrollRate = dt > 600 ? instantRate : (window._scrollRate * 0.6 + instantRate * 0.4);
+                    } else {
+                        window._scrollRate = 1.0;
+                    }
+                    window._lastScrollTs = now;
+                    if (currentIndex >= 0 && currentIndex < displayModel.count) {
+                        let fname = displayModel.get(currentIndex).fileName;
+                        if (fname !== undefined && fname !== "") { window.lastSearchName = String(fname); searchState.lastName = String(fname); }
+                    }
+                    window.maybeRequestMoreSearch();
+                }
+            } else {
+                let localModes = ["All", "Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Pink", "Monochrome"];
+                if (!window.isModelChanging && !window.isFilterAnimating && !window.isAnchorScrolling && localModes.indexOf(window.currentFilter) !== -1) {
+                    if (currentIndex >= 0 && currentIndex < displayModel.count) {
+                        let bucket = displayModel.get(currentIndex).bucket || "All";
+                        if (currentIndex === 0) bucket = "All";
+                        if (window.currentFilter !== bucket && localModes.indexOf(bucket) !== -1) {
+                            window._silentFilterChange = true;
+                            window.currentFilter = bucket;
+                            window._silentFilterChange = false;
+                        }
+                    }
+                }
+            }
+        }
+
+        add: Transition {
+            enabled: window.allowAddAnimation && !window.isModelChanging && !window.isFilterAnimating && !(window.currentFilter === "Search" && window.hasSearched && !window.isSearchPaused)
+            NumberAnimation { properties: "x,y"; duration: 400; easing.type: Easing.OutCubic }
+        }
+        addDisplaced: Transition {
+            enabled: window.allowAddAnimation && !window.isModelChanging && !window.isFilterAnimating && !(window.currentFilter === "Search" && window.hasSearched && !window.isSearchPaused)
+            NumberAnimation { properties: "x,y"; duration: 400; easing.type: Easing.OutCubic }
+        }
+        move: Transition {
+            enabled: !window.isModelChanging && !window.isFilterAnimating && !(window.currentFilter === "Search" && window.hasSearched && !window.isSearchPaused)
+            NumberAnimation { properties: "x,y"; duration: 400; easing.type: Easing.OutCubic }
+        }
+        moveDisplaced: Transition {
+            enabled: !window.isModelChanging && !window.isFilterAnimating && !(window.currentFilter === "Search" && window.hasSearched && !window.isSearchPaused)
+            NumberAnimation { properties: "x,y"; duration: 400; easing.type: Easing.OutCubic }
+        }
+        remove: Transition {
+            enabled: window.allowAddAnimation && !window.isModelChanging && !window.isFilterAnimating && !(window.currentFilter === "Search" && window.hasSearched && !window.isSearchPaused)
+            NumberAnimation { properties: "x,y"; duration: 400; easing.type: Easing.OutCubic }
+        }
+        removeDisplaced: Transition {
+            enabled: window.allowAddAnimation && !window.isModelChanging && !window.isFilterAnimating && !(window.currentFilter === "Search" && window.hasSearched && !window.isSearchPaused)
+            NumberAnimation { properties: "x,y"; duration: 400; easing.type: Easing.OutCubic }
+        }
+        displaced: Transition {
+            enabled: window.allowAddAnimation && !window.isModelChanging && !window.isFilterAnimating && !(window.currentFilter === "Search" && window.hasSearched && !window.isSearchPaused)
+            NumberAnimation { properties: "x,y"; duration: 400; easing.type: Easing.OutCubic }
+        }
+
+        header: Item { width: Math.max(0, (view.width / 2) - ((window.itemWidth * 1.5) / 2) + window.selectedCenterOffset) }
+        footer: Item { width: Math.max(0, (view.width / 2) - ((window.itemWidth * 1.5) / 2) - window.selectedCenterOffset) }
+        model: displayModel
+
+        MouseArea {
+            anchors.fill: parent; acceptedButtons: Qt.NoButton
+            enabled: window.isClassic
+            onWheel: (wheel) => window.handleWheel(wheel, 1)
+        }
+
+        Component {
+            id: styleStubDelegate
+            Item {
+                width: view.width
+                height: 1
+            }
+        }
+
+        delegate: window.isClassic ? classicDelegate : styleStubDelegate
+
+        Component {
+            id: classicDelegate
+            Item {
+                id: delegateRoot
+                property bool isFailed: false
+                property bool isPooled: false
+                property bool suppressResizeAnim: false
+
+                function handleFailedImage() {
+                    if (delegateRoot.isFailed) return;
+                    delegateRoot.isFailed = true;
+                    window.removeFailedWallpaper(delegateRoot.safeFileName);
+                }
+
+                ListView.onPooled: {
+                    delegateRoot.isPooled = true;
+                    delegateRoot.suppressResizeAnim = true;
+                    imageRetryTimer.stop();
+                    if (delegateRoot.isPlayingVideo || (window.globalPreviewPlayer && previewOutputLoader.item && window.globalPreviewPlayer.videoOutput === previewOutputLoader.item)) {
+                        window.resetPreviewPlayer();
+                        delegateRoot.isPlayingVideo = false;
+                    }
+                }
+
+                ListView.onReused: {
+                    delegateRoot.isPooled = false;
+                    delegateRoot.isPlayingVideo = false;
+                    delegateRoot.isFailed = false;
+                    paperImage.retryCount = 0;
+                    Qt.callLater(() => {
+                        if (!delegateRoot.isPooled) delegateRoot.suppressResizeAnim = false;
+                    });
+                }
+
+                readonly property string safeFileName: fileName !== undefined ? String(fileName) : ""
+                readonly property string itemFileUrl: fileUrl !== undefined ? String(fileUrl) : ""
+                readonly property string itemPosterUrl: posterUrl !== undefined ? String(posterUrl) : ""
+                readonly property bool isVideo: (model.isVideo !== undefined && model.isVideo !== null) ? !!model.isVideo : (safeFileName.toLowerCase().match(/\.(mp4|mkv|mov|webm)$/) !== null || safeFileName.startsWith("000_"))
+
+                readonly property bool isActiveItem: !delegateRoot.isPooled && index >= 0
+                readonly property bool isCurrent: isActiveItem && !window.isScrollingBlocked && view.settledIndex >= 0 && index === view.settledIndex
+                readonly property bool isFakeSelected: isActiveItem && window.isScrollingBlocked && index === 0
+                readonly property bool isVisuallyEnlarged: isActiveItem && view.settledIndex >= 0 && index === view.settledIndex
+
+                readonly property int rawDist: (index >= 0 && view.settledIndex >= 0) ? Math.abs(index - view.settledIndex) : 6
+                readonly property int dist: Math.min(6, rawDist)
+                readonly property real sideScale: Math.max(0.58, Math.pow(0.88, Math.max(0, dist - 1)))
+                readonly property real sideOpacity: 1.0
+
+                readonly property real dynamicRadius: {
+                    let baseR = ThemeBackend.borderRadius;
+                    if (baseR <= 0) return 0;
+                    let k = Math.min(1.0, Math.pow(baseR / 48, 2));
+                    let decay = Math.max(0.45, Math.pow(0.85, dist));
+                    return baseR * (1.0 - k * (1.0 - decay));
+                }
+
+                readonly property real cellWidth: isVisuallyEnlarged ? (window.itemWidth * 1.5 + window.s(4)) : (window.itemWidth * 0.48 * sideScale)
+                readonly property real targetWidth: isVisuallyEnlarged ? (window.itemWidth * 1.5) : (window.itemWidth * 0.48 * sideScale)
+                readonly property real targetHeight: isVisuallyEnlarged ? (window.itemHeight + window.s(30)) : (window.itemHeight * Math.max(0.62, Math.pow(0.90, Math.max(0, dist - 1))))
+                property bool isPlayingVideo: false
+
+                function toggleVideoPlay() {
+                    if (isPlayingVideo) {
+                        window.resetPreviewPlayer();
+                        isPlayingVideo = false;
+                    } else {
+                        window.resetPreviewPlayer();
+                        let player = window.ensurePreviewPlayer();
+                        isPlayingVideo = true;
+                        player.videoOutput = previewOutputLoader.item;
+                        player.source = delegateRoot.itemFileUrl !== "" ? delegateRoot.itemFileUrl : ("file://" + window.srcDir + "/" + window.getOriginalFileName(delegateRoot.safeFileName));
+                        player.play();
+                    }
+                }
+
+                onIsVisuallyEnlargedChanged: {
+                    if (!isVisuallyEnlarged) {
+                        if (window.globalPreviewPlayer && previewOutputLoader.item && window.globalPreviewPlayer.videoOutput === previewOutputLoader.item) {
+                            window.resetPreviewPlayer();
+                        }
+                        isPlayingVideo = false;
+                    }
+                }
+
+                readonly property bool isRemoving: window.removingFavoriteKey !== "" && window.getCleanBaseName(safeFileName) === window.removingFavoriteKey
+                width: (isFailed || (isRemoving && window.collapsingFavorite)) ? 0 : cellWidth
+                visible: (opacity > 0.01) && !isFailed
+                opacity: isFailed ? 0.0 : sideOpacity
+                height: isFailed ? 0 : targetHeight
+                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                anchors.verticalCenterOffset: window.s(25)
+                z: isVisuallyEnlarged ? 100 : Math.max(1, 50 - rawDist)
+
+                Behavior on opacity { enabled: !delegateRoot.isPooled && !delegateRoot.suppressResizeAnim; NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                Behavior on width { enabled: !delegateRoot.isPooled && !delegateRoot.suppressResizeAnim && window.initialFocusSet && !window.isModelChanging && !window.isFilterAnimating; NumberAnimation { duration: isRemoving ? 280 : 400; easing.type: Easing.OutCubic } }
+                Behavior on height { enabled: !delegateRoot.isPooled && !delegateRoot.suppressResizeAnim && window.initialFocusSet && !window.isModelChanging && !window.isFilterAnimating; NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
+
+                Item {
+                    id: skewedWrapper
+                    anchors.centerIn: parent
+
+                    anchors.horizontalCenterOffset: -(window.skewFactor * height) / 2
+
+                    property real targetPadding: 0
+                    Behavior on targetPadding { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
+
+                    width: parent.width - targetPadding
+                    height: parent ? parent.height : 0
+                    opacity: delegateRoot.isRemoving ? 0.0 : 1.0
+                    scale: delegateRoot.isRemoving ? 0.85 : 1.0
+                    Behavior on opacity { NumberAnimation { duration: 220; easing.type: Easing.InOutQuad } }
+                    Behavior on scale { NumberAnimation { duration: 220; easing.type: Easing.InOutQuad } }
+                    transform: Matrix4x4 { property real s: window.skewFactor; matrix: Qt.matrix4x4(1, s, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
+
+                    MouseArea {
+                        anchors.fill: parent; enabled: !window.isScrollingBlocked && !window.isApplying && !delegateRoot.isFailed
+                        onClicked: { window.initialFocusSet = true; view.currentIndex = index; window.applyWallpaper(delegateRoot.safeFileName, delegateRoot.isVideo); }
+                    }
+
+                    Item {
+                        id: paperContentFrame
+                        anchors.fill: parent
+                        anchors.margins: window.borderWidth
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: delegateRoot.dynamicRadius
+                            color: delegateRoot.isFailed ? "transparent" : ThemeBackend.surface0
+                        }
+
+                        Rectangle {
+                            id: paperMask
+                            anchors.fill: parent
+                            radius: delegateRoot.dynamicRadius
+                            visible: false
+                            layer.enabled: true
+                        }
+
+                        Item {
+                            anchors.fill: parent
+                            layer.enabled: true
+                            layer.effect: MultiEffect {
+                                maskEnabled: true
+                                maskSource: paperMask
+                            }
+
+                            Image {
+                                id: paperImage
+                                anchors.centerIn: parent ? parent : undefined
+                                anchors.horizontalCenterOffset: window.s(-50)
+                                width: (window.itemWidth * 1.5) + ((window.itemHeight + window.s(30)) * Math.abs(window.skewFactor)) + window.s(50)
+                                height: window.itemHeight + window.s(30)
+                                fillMode: Image.PreserveAspectCrop
+                                source: delegateRoot.isVideo ? (delegateRoot.itemPosterUrl !== "" ? delegateRoot.itemPosterUrl : "") : delegateRoot.itemFileUrl
+                                asynchronous: true
+                                cache: true
+                                opacity: (status === Image.Ready && source.toString() !== "") ? 1.0 : 0.0
+                                Behavior on opacity { enabled: !delegateRoot.isPooled; NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                                sourceSize.width: Math.round((window.itemWidth * 1.5) + ((window.itemHeight + window.s(30)) * 0.35) + window.s(50))
+                                sourceSize.height: Math.round(window.itemHeight + window.s(30))
+
+                                property int retryCount: 0
+                                onStatusChanged: {
+                                    if (status === Image.Error) {
+                                        if (retryCount < 2) {
+                                            retryCount++;
+                                            imageRetryTimer.restart();
+                                        } else {
+                                            delegateRoot.handleFailedImage();
+                                        }
+                                    } else if (status === Image.Ready) {
+                                        retryCount = 0;
+                                    }
+                                }
+                                Timer {
+                                    id: imageRetryTimer
+                                    interval: 300
+                                    onTriggered: {
+                                        if (paperImage.status === Image.Error) {
+                                            let currentSrc = paperImage.source;
+                                            paperImage.source = "";
+                                            paperImage.source = currentSrc;
+                                        }
+                                    }
+                                }
+                                transform: Matrix4x4 { property real s: -window.skewFactor; matrix: Qt.matrix4x4(1, s, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
+                            }
+
+                            Loader {
+                                id: previewOutputLoader
+                                anchors.centerIn: parent ? parent : undefined
+                                anchors.horizontalCenterOffset: window.s(-50)
+                                width: (window.itemWidth * 1.5) + ((window.itemHeight + window.s(30)) * Math.abs(window.skewFactor)) + window.s(50)
+                                height: window.itemHeight + window.s(30)
+                                active: delegateRoot.isPlayingVideo
+                                visible: delegateRoot.isPlayingVideo && window.previewPlaying
+                                transform: Matrix4x4 { property real s: -window.skewFactor; matrix: Qt.matrix4x4(1, s, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
+                                sourceComponent: Component {
+                                    VideoOutput {
+                                        fillMode: VideoOutput.PreserveAspectCrop
+                                    }
+                                }
+                            }
+
+                            Loader {
+                                id: videoBtnGlowLoader
+                                active: Festive.decorations && delegateRoot.isVideo
+                                visible: videoActionButton.visible
+                                opacity: videoActionButton.opacity
+                                readonly property real cu: Math.max(0.5, videoActionButton.height / 44)
+                                anchors.centerIn: videoActionButton
+                                width: videoActionButton.width + 42 * cu
+                                height: videoActionButton.height + 42 * cu
+                                transform: Matrix4x4 { property real s: -window.skewFactor; matrix: Qt.matrix4x4(1, s, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
+                                sourceComponent: Component {
+                                    WallpaperControlGlow {
+                                        anchors.fill: parent
+                                        targetWidth: videoActionButton.width
+                                        targetHeight: videoActionButton.height
+                                        padX: 42 * videoBtnGlowLoader.cu
+                                        padY: 42 * videoBtnGlowLoader.cu
+                                        tintColor: (delegateRoot.isPlayingVideo && window.previewPlaying) ? Festive.gold : Festive.red
+                                        active: delegateRoot.isPlayingVideo && window.previewPlaying
+                                        running: window.christmasRunning && delegateRoot.isVisuallyEnlarged
+                                        peakAlpha: 0.42
+                                        midAlpha: 0.18
+                                    }
+                                }
+                            }
+
+                            IconButton {
+                                glassShadow: 0
+                                id: videoActionButton
+                                visible: delegateRoot.isVideo
+                                anchors.centerIn: parent ? parent : undefined
+                                size: window.s(50)
+                                cornerRadius: window.s(16)
+                                iconFontSize: window.s(20)
+                                buttonIcon: delegateRoot.isPlayingVideo && window.previewPlaying ? "󰏤" : "󰐊"
+                                accentColor: Festive.decorations
+                                    ? (delegateRoot.isPlayingVideo && window.previewPlaying
+                                        ? Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.72)
+                                        : Qt.rgba(Qt.darker(Festive.red, 1.45).r, Qt.darker(Festive.red, 1.45).g, Qt.darker(Festive.red, 1.45).b, 0.76))
+                                    : Qt.rgba(ThemeBackend.surface0.r, ThemeBackend.surface0.g, ThemeBackend.surface0.b, 0.65)
+                                textColor: Festive.decorations ? Festive.cream : ThemeBackend.text
+                                opacity: (delegateRoot.isPlayingVideo && window.previewPlaying) ? (isHoveredOrHighlighted ? 0.9 : 0.18) : 0.88
+                                Behavior on opacity { NumberAnimation { duration: 250 } }
+                                enabled: !window.isApplying
+                                onClicked: delegateRoot.toggleVideoPlay()
+                                transform: Matrix4x4 { property real s: -window.skewFactor; matrix: Qt.matrix4x4(1, s, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
+                            }
+
+                            Loader {
+                                id: videoBtnDecorLoader
+                                active: Festive.decorations && delegateRoot.isVideo
+                                visible: videoActionButton.visible
+                                opacity: videoActionButton.opacity
+                                anchors.fill: videoActionButton
+                                transform: Matrix4x4 { property real s: -window.skewFactor; matrix: Qt.matrix4x4(1, s, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
+                                sourceComponent: Component {
+                                    WallpaperButtonChristmasDecor {
+                                        anchors.fill: parent
+                                        cornerRadius: videoActionButton.cornerRadius
+                                    }
+                                }
+                            }
+                        }
+
+                        Loader {
+                            id: cardChristmasLoader
+                            anchors.fill: parent
+                            active: Festive.decorations && delegateRoot.isVisuallyEnlarged && index === view.decorSettledIndex
+                            opacity: status === Loader.Ready ? 1.0 : 0.0
+                            Behavior on opacity { enabled: !delegateRoot.isPooled; NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+                            sourceComponent: Component {
+                                WallpaperCardChristmasDecor {
+                                    host: window
+                                    cardRadius: delegateRoot.dynamicRadius
+                                    skewFactor: window.skewFactor
+                                    restWidth: window.itemWidth * 1.5 + window.s(4) - 2 * window.borderWidth
+                                    restHeight: window.itemHeight + window.s(30) - 2 * window.borderWidth
+                                    running: window.christmasRunning && delegateRoot.isVisuallyEnlarged
+                                }
+                            }
+                        }
+
+                        Item {
+                            id: favoriteButton
+                            visible: window.currentFilter !== "Search" && delegateRoot.isCurrent
+                            readonly property bool isFavorite: visible && window.favoriteKeys[window.getCleanBaseName(delegateRoot.safeFileName)] === true
+                            anchors.left: parent ? parent.left : undefined
+                            anchors.top: parent ? parent.top : undefined
+                            anchors.leftMargin: window.s(4)
+                            anchors.topMargin: window.s(8)
+                            width: window.s(30)
+                            height: window.s(30)
+                            scale: favoriteMouse.pressed ? 0.9 : (favoriteMouse.containsMouse ? 1.15 : 1.0)
+                            Behavior on scale { NumberAnimation { duration: 200; easing.type: Easing.OutQuint } }
+                            transform: Matrix4x4 { property real s: -window.skewFactor; matrix: Qt.matrix4x4(1, s, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1) }
+
+                            Loader {
+                                active: Festive.decorations && favoriteButton.isFavorite
+                                anchors.centerIn: parent
+                                width: favoriteButton.width + 18 * Math.max(0.5, favoriteButton.height / 30)
+                                height: width
+                                sourceComponent: Component {
+                                    WallpaperControlGlow {
+                                        anchors.fill: parent
+                                        targetWidth: favoriteButton.width
+                                        targetHeight: favoriteButton.height
+                                        padX: 18 * Math.max(0.5, favoriteButton.height / 30)
+                                        padY: 18 * Math.max(0.5, favoriteButton.height / 30)
+                                        tintColor: Festive.gold
+                                        active: true
+                                        running: window.christmasRunning && favoriteButton.visible
+                                        peakAlpha: 0.45
+                                        midAlpha: 0.18
+                                    }
+                                }
+                            }
+
+                            Text {
+                                anchors.centerIn: parent
+                                text: favoriteButton.isFavorite ? "󰓎" : "󰓒"
+                                font.family: ThemeBackend.iconFont
+                                font.pixelSize: window.s(20)
+                                color: favoriteButton.isFavorite ? (Festive.decorations ? Festive.gold : ThemeBackend.primary) : ThemeBackend.text
+                                style: Text.Outline
+                                styleColor: Qt.rgba(0, 0, 0, 0.45)
+                            }
+
+                            MouseArea {
+                                id: favoriteMouse
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                enabled: !window.isApplying
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: window.toggleFavorite(delegateRoot.safeFileName)
+                            }
+                        }
+
+                        Loader {
+                            id: resolutionBadgeLoader
+                            active: delegateRoot.isCurrent && index === view.decorSettledIndex && window.currentFilter === "Search" && window.hasSearched && model.bucket === "Search"
+                            anchors.left: parent ? parent.left : undefined
+                            anchors.top: parent ? parent.top : undefined
+                            anchors.leftMargin: window.s(4)
+                            anchors.topMargin: window.s(10)
+                            sourceComponent: resolutionBadgeComponent
+                            property string fileNameKey: delegateRoot.safeFileName
+                        }
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: delegateRoot.dynamicRadius
+                            color: "transparent"
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    Loader {
+        id: styleLoader
+        anchors.fill: parent
+        active: !window.isClassic
+        opacity: window.isReady ? 1.0 : 0.0
+        scale: window.isReady ? 1.0 : 0.97
+        Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+        Behavior on scale { NumberAnimation { duration: 650; easing.type: Easing.OutQuint } }
+        sourceComponent: window.pickerStyle === "grid" ? gridStyleComponent : galleryStyleComponent
+    }
+
+    Component {
+        id: gridStyleComponent
+        WallpaperGridStyle { host: window }
+    }
+
+    Component {
+        id: galleryStyleComponent
+        WallpaperGalleryStyle { host: window }
+    }
+
+    Rectangle {
+        id: filterBarBackground; anchors.top: parent.top
+        anchors.topMargin: window.isReady ? window.toolbarTopMargin : window.s(-75)
+        opacity: window.isReady ? 1.0 : 0.0
+        Behavior on anchors.topMargin { NumberAnimation { duration: 650; easing.type: Easing.OutQuint } }
+        Behavior on opacity { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
+        anchors.horizontalCenter: parent.horizontalCenter; z: 200; height: window.s(48); width: filterRow.width + window.s(20); radius: ThemeBackend.borderRadius
+        color: window.toolbarOnArc ? "transparent" : Qt.alpha(Festive.decorations ? Qt.tint(ThemeBackend.base, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.12)) : ThemeBackend.base, ThemeBackend.elementOpacity)
+
+        WallpaperBlur {
+            visible: !window.toolbarOnArc
+            z: -1
+            anchors.fill: parent
+            radius: parent.radius
+        }
+
+        Loader {
+            id: barChristmasUnderLoader
+            anchors.fill: parent
+            z: 0
+            active: Festive.decorations && !window.toolbarOnArc
+            sourceComponent: Component {
+                WallpaperBarChristmasUnder {
+                    host: window
+                    barRadius: filterBarBackground.radius
+                }
+            }
+        }
+
+        Row {
+            id: filterRow; z: 1; anchors.centerIn: parent ? parent : undefined; spacing: window.s(8)
+
+            Rectangle {
+                id: notifDrawer; height: window.s(34)
+                transform: Translate { x: window.arcShift(notifDrawer, 0); y: window.arcShift(notifDrawer, 1) }
+                property real paddingLeft: window.showSpinner ? window.s(36) : window.s(12)
+                property real targetWidth: window.showNotification ? Math.min(notifTextDrawer.implicitWidth + paddingLeft + window.s(16), window.s(300)) : 0
+                width: targetWidth; visible: width > 0.1; radius: ThemeBackend.borderRadius; clip: true; anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                color: Qt.alpha(Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.12)) : ThemeBackend.surface0, ThemeBackend.elementOpacity)
+                Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                Behavior on color { ColorAnimation { duration: 250 } }
+
+                Item {
+                    visible: window.showSpinner
+                    width: window.s(34)
+                    height: window.s(34)
+                    anchors.left: parent ? parent.left : undefined
+                    anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+
+                    LoaderIcon {
+                        anchors.centerIn: parent
+                        width: window.s(16)
+                        height: window.s(16)
+                        accentColor: Festive.decorations ? Festive.gold : ThemeBackend.text
+                        running: window.showSpinner && window.showNotification
+                        morphSpeed: 1.2
+                    }
+                }
+                Text {
+                    id: notifTextDrawer; anchors.left: parent ? parent.left : undefined; anchors.leftMargin: window.showSpinner ? window.s(36) : window.s(12); anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                    width: Math.min(implicitWidth, window.s(300) - anchors.leftMargin - window.s(12)); text: window.currentNotification; color: ThemeBackend.text; font.family: ThemeBackend.fontFamily; font.pixelSize: window.s(12); font.bold: true; elide: Text.ElideRight
+                    opacity: window.showNotification ? 0.9 : 0.0; Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutQuart } }
+                    Behavior on anchors.leftMargin { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                }
+            }
+
+            Rectangle {
+                id: monitorDrawer; visible: monitorSelector.monitors.length > 1; height: window.s(34)
+                transform: Translate { x: window.arcShift(monitorDrawer, 0); y: window.arcShift(monitorDrawer, 1) }
+                property real expandedWidth: window.s(34) + monitorSelector.implicitWidth + window.s(6)
+                width: visible ? (window.isMonitorSelectorOpen ? expandedWidth : window.s(34)) : 0
+                radius: ThemeBackend.borderRadius; clip: true; anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                color: Qt.alpha(
+                    Festive.decorations
+                        ? (window.isMonitorSelectorOpen
+                            ? Qt.tint(ThemeBackend.surface2, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.18))
+                            : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                        : (window.isMonitorSelectorOpen ? ThemeBackend.surface2 : ThemeBackend.surface0),
+                    ThemeBackend.elementOpacity
+                )
+                Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                Behavior on color { ColorAnimation { duration: 250 } }
+
+                CanvasIconButton {
+                    glassShadow: 0
+                    id: monitorToggleBtn
+                    size: window.s(34)
+                    cornerRadius: window.s(10)
+                    iconSize: window.s(14)
+                    accentColor: "transparent"
+                    bgOpacity: ThemeBackend.elementOpacity
+                    textColor: window.isMonitorSelectorOpen ? (Festive.decorations ? Festive.gold : ThemeBackend.text) : ThemeBackend.subtext0
+                    anchors.left: parent ? parent.left : undefined
+                    anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                    paintCanvas: function(ctx, canvas) {
+                        var s = window.s;
+                        ctx.lineWidth = s(2);
+                        ctx.strokeStyle = monitorToggleBtn.textColor;
+                        ctx.lineJoin = "round";
+                        ctx.lineCap = "round";
+                        ctx.beginPath(); ctx.rect(s(1), s(2), s(12), s(8)); ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(s(7), s(10)); ctx.lineTo(s(7), s(13)); ctx.moveTo(s(4), s(13)); ctx.lineTo(s(10), s(13)); ctx.stroke();
+                    }
+                    onClicked: {
+                        if (!window.isApplying) {
+                            window.isMonitorSelectorOpen = !window.isMonitorSelectorOpen;
+                        }
+                    }
+                }
+
+                MonitorSelector {
+                    id: monitorSelector
+                    anchors.left: monitorToggleBtn.right
+                    anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                    opacity: window.isMonitorSelectorOpen ? 1.0 : 0.0
+                    Behavior on opacity { NumberAnimation { duration: 250 } }
+                    interactive: window.isMonitorSelectorOpen && !window.isApplying
+                    buttonHeight: window.s(26)
+                    buttonCornerRadius: window.s(6)
+                    buttonHorizontalPadding: window.s(8)
+                    textFontSize: Math.round(window.s(10))
+                    spacing: window.s(6)
+                    bgOpacity: ThemeBackend.elementOpacity
+                    activeColor: Festive.decorations ? Festive.green : ThemeBackend.text
+                    activeTextColor: Festive.decorations ? Festive.cream : ThemeBackend.base
+                    inactiveColor: Festive.decorations ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.12)) : ThemeBackend.surface1
+                }
+            }
+
+            Repeater {
+                model: window.filterData
+                delegate: Item {
+                    id: filterDelegate
+                    transform: Translate { x: window.arcShift(filterDelegate, 0); y: window.arcShift(filterDelegate, 1) }
+                    width: (modelData.name === "Video" || modelData.name === "All" || modelData.name === "Favorites") ? window.s(34) : (modelData.name === "History" ? window.s(34) + recentModeContainer.width : (modelData.hex === "" ? filterText.contentWidth + window.s(16) : window.s(34)))
+                    height: window.s(34); anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+
+                    Loader {
+                        id: filterBtnGlowLoader
+                        active: Festive.decorations && window.currentFilter === modelData.name && modelData.hex === ""
+                        readonly property real cu: Math.max(0.5, filterDelegate.height / 34)
+                        readonly property real btnW: (modelData.name === "Video" || modelData.name === "All" || modelData.name === "Favorites" || modelData.name === "History") ? window.s(34) : filterDelegate.width
+                        width: btnW + 26 * cu
+                        height: filterDelegate.height + 22 * cu
+                        x: (btnW - width) / 2
+                        anchors.verticalCenter: parent.verticalCenter
+                        sourceComponent: Component {
+                            WallpaperControlGlow {
+                                anchors.fill: parent
+                                targetWidth: filterBtnGlowLoader.btnW
+                                targetHeight: filterDelegate.height
+                                padX: 26 * filterBtnGlowLoader.cu
+                                padY: 22 * filterBtnGlowLoader.cu
+                                tintColor: Qt.tint(Festive.green, Qt.rgba(Festive.gold.r, Festive.gold.g, Festive.gold.b, 0.25))
+                                active: true
+                                running: window.christmasRunning
+                                peakAlpha: 0.36
+                                midAlpha: 0.16
+                            }
+                        }
+                    }
+
+                    IconButton {
+                        glassShadow: 0
+                        visible: modelData.name === "All"
+                        anchors.fill: parent
+                        size: window.s(34)
+                        cornerRadius: window.s(10)
+                        buttonIcon: "󰕰"
+                        iconFontSize: window.s(15)
+                        accentColor: Festive.decorations
+                            ? (window.currentFilter === modelData.name ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                            : (window.currentFilter === modelData.name ? ThemeBackend.surface2 : ThemeBackend.surface0)
+                        bgOpacity: ThemeBackend.elementOpacity
+                        textColor: window.currentFilter === modelData.name ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
+                        action_highlight: window.currentFilter === modelData.name
+                        onClicked: window.setFilter(modelData.name)
+                    }
+
+                    IconButton {
+                        glassShadow: 0
+                        visible: modelData.name === "Favorites"
+                        anchors.fill: parent
+                        size: window.s(34)
+                        cornerRadius: window.s(10)
+                        buttonIcon: "󰓎"
+                        iconFontSize: window.s(16)
+                        accentColor: Festive.decorations
+                            ? (window.currentFilter === modelData.name ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                            : (window.currentFilter === modelData.name ? ThemeBackend.surface2 : ThemeBackend.surface0)
+                        bgOpacity: ThemeBackend.elementOpacity
+                        textColor: window.currentFilter === modelData.name ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
+                        action_highlight: window.currentFilter === modelData.name
+                        onClicked: window.setFilter(modelData.name)
+                    }
+
+                    IconButton {
+                        glassShadow: 0
+                        visible: modelData.name === "History"
+                        anchors.left: parent.left
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: window.s(34)
+                        height: window.s(34)
+                        size: window.s(34)
+                        cornerRadius: window.s(10)
+                        buttonIcon: "󰦛"
+                        iconFontSize: window.s(16)
+                        accentColor: Festive.decorations
+                            ? (window.currentFilter === modelData.name ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                            : (window.currentFilter === modelData.name ? ThemeBackend.surface2 : ThemeBackend.surface0)
+                        bgOpacity: ThemeBackend.elementOpacity
+                        textColor: window.currentFilter === modelData.name ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
+                        action_highlight: window.currentFilter === modelData.name
+                        onClicked: window.setFilter(modelData.name)
+                    }
+
+                    Item {
+                        id: recentModeContainer
+                        property bool shouldShow: modelData.name === "History" && window.currentFilter === "History"
+                        width: shouldShow ? window.s(8) + recentModeSwitch.width : 0
+                        height: window.s(34)
+                        clip: !Festive.decorations || width < (window.s(8) + recentModeSwitch.width - 0.5)
+                        visible: width > 0.1
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+
+                        readonly property var activeSwitchSegment: {
+                            let opts = recentModeSwitch.options;
+                            let count = opts ? opts.length : 0;
+                            let idx = recentModeSwitch.currentIndex;
+                            let totalW = recentModeSwitch.width;
+                            if (count <= 0 || idx < 0 || idx >= count || totalW <= 0) {
+                                return { x: 0, w: 0 };
+                            }
+                            let alloc = recentModeSwitch.allocatedWidths;
+                            let hasAlloc = alloc && alloc.length === count;
+                            let segW = hasAlloc ? alloc[idx] : (totalW / count);
+                            let before = 0;
+                            for (let i = 0; i < idx; i++) {
+                                before += hasAlloc ? alloc[i] : (totalW / count);
+                            }
+                            let segX = I18n.rtl ? Math.max(0, totalW - before - segW) : before;
+                            return { x: segX, w: segW };
+                        }
+
+                        Loader {
+                            id: switchGlowLoader
+                            active: Festive.decorations
+                            visible: recentModeContainer.visible && recentModeSwitch.opacity > 0.01
+                            opacity: recentModeSwitch.opacity
+                            readonly property real cu: Math.max(0.5, recentModeSwitch.height / 34)
+                            property real glideX: recentModeContainer.activeSwitchSegment.x
+                            property real glideW: recentModeContainer.activeSwitchSegment.w
+                            Behavior on glideX { NumberAnimation { duration: 250; easing.type: Easing.OutExpo } }
+                            Behavior on glideW { NumberAnimation { duration: 250; easing.type: Easing.OutExpo } }
+                            width: glideW + 38 * cu
+                            height: recentModeSwitch.height + 24 * cu
+                            x: recentModeSwitch.x + glideX - 19 * cu
+                            anchors.verticalCenter: recentModeSwitch.verticalCenter
+                            sourceComponent: Component {
+                                WallpaperControlGlow {
+                                    anchors.fill: parent
+                                    targetWidth: switchGlowLoader.glideW
+                                    targetHeight: recentModeSwitch.height
+                                    padX: 38 * switchGlowLoader.cu
+                                    padY: 24 * switchGlowLoader.cu
+                                    tintColor: Qt.tint(Festive.green, Qt.rgba(Festive.gold.r, Festive.gold.g, Festive.gold.b, 0.28))
+                                    active: true
+                                    running: window.christmasRunning && recentModeContainer.shouldShow
+                                    peakAlpha: 0.38
+                                    midAlpha: 0.17
+                                }
+                            }
+                        }
+
+                        Switch {
+                            id: recentModeSwitch
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: implicitWidth
+                            height: window.s(34)
+                            horizontalPadding: window.s(12)
+                            opacity: recentModeContainer.shouldShow ? 1.0 : 0.0
+                            Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                            options: [I18n.t("wallpaper.notifications.history"), I18n.t("wallpaper.notifications.recently_added", "Recently added")]
+                            currentIndex: window.recentMode === "added" ? 1 : 0
+                            enabled: !window.isApplying
+                            cornerRadius: ThemeBackend.borderRadius
+                            fontPixelSize: window.s(12)
+                            baseColor: Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.18)) : ThemeBackend.surface0
+                            bgOpacity: ThemeBackend.elementOpacity
+                            accentColor: Festive.decorations ? Festive.green : ThemeBackend.mauve
+                            textColor: ThemeBackend.subtext0
+                            activeTextColor: Festive.decorations ? Festive.cream : ThemeBackend.crust
+                            onValueChanged: function(index, value) {
+                                window.recentMode = index === 1 ? "added" : "applied";
+                            }
+                        }
+
+                        Loader {
+                            id: switchDecorLoader
+                            active: Festive.decorations
+                            visible: recentModeContainer.visible && recentModeSwitch.opacity > 0.01
+                            opacity: recentModeSwitch.opacity
+                            anchors.fill: recentModeSwitch
+                            sourceComponent: Component {
+                                WallpaperSwitchChristmasDecor {
+                                    anchors.fill: parent
+                                    segX: recentModeContainer.activeSwitchSegment.x
+                                    segW: recentModeContainer.activeSwitchSegment.w
+                                    running: window.christmasRunning && recentModeContainer.shouldShow
+                                    cornerRadius: recentModeSwitch.cornerRadius
+                                }
+                            }
+                        }
+                    }
+
+                    IconButton {
+                        glassShadow: 0
+                        visible: modelData.name === "Video"
+                        anchors.fill: parent
+                        size: window.s(34)
+                        cornerRadius: window.s(10)
+                        buttonIcon: "󰐊"
+                        iconFontSize: window.s(14)
+                        accentColor: Festive.decorations
+                            ? (window.currentFilter === modelData.name ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                            : (window.currentFilter === modelData.name ? ThemeBackend.surface2 : ThemeBackend.surface0)
+                        bgOpacity: ThemeBackend.elementOpacity
+                        textColor: window.currentFilter === modelData.name ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
+                        action_highlight: window.currentFilter === modelData.name
+                        onClicked: window.setFilter(modelData.name)
+                    }
+
+                    Rectangle {
+                        visible: modelData.hex === "" && modelData.name !== "Video" && modelData.name !== "All" && modelData.name !== "Favorites" && modelData.name !== "History"
+                        anchors.fill: parent
+                        radius: ThemeBackend.borderRadius
+                        color: Qt.alpha(window.currentFilter === modelData.name ? ThemeBackend.surface2 : (filterMouse.containsMouse ? ThemeBackend.surface1 : ThemeBackend.surface0), ThemeBackend.elementOpacity)
+                        scale: window.currentFilter === modelData.name ? 1.05 : (filterMouse.containsMouse ? 1.03 : 1.0)
+                        Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
+                        Behavior on color { ColorAnimation { duration: 250 } }
+
+                        Text {
+                            id: filterText
+                            text: modelData.label
+                            anchors.centerIn: parent
+                            color: window.currentFilter === modelData.name ? ThemeBackend.text : ThemeBackend.subtext0
+                            font.family: ThemeBackend.fontFamily
+                            font.pixelSize: window.s(12)
+                            font.bold: window.currentFilter === modelData.name
+                            Behavior on color { ColorAnimation { duration: 250 } }
+                        }
+
+                        MouseArea {
+                            id: filterMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            enabled: !window.isApplying
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: window.setFilter(modelData.name)
+                        }
+                    }
+
+                    Rectangle {
+                        visible: modelData.hex !== ""
+                        anchors.fill: parent
+                        radius: ThemeBackend.borderRadius
+                        color: modelData.hex
+                        scale: window.currentFilter === modelData.name ? 1.05 : (colorMouse.containsMouse ? 1.03 : 1.0)
+                        Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
+
+                        MouseArea {
+                            id: colorMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            enabled: !window.isApplying
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: window.setFilter(modelData.name)
+                        }
+                    }
+                }
+            }
+
+            Item {
+                id: searchContainer
+                transform: Translate { x: window.arcShift(searchContainer, 0); y: window.arcShift(searchContainer, 1) }
+                property bool isSearchOpen: window.currentFilter === "Search"
+                property real openWidth: window.s(34) + window.s(6) + window.s(220) + window.s(6) + window.s(34)
+                property real closedWidth: window.s(34)
+                width: isSearchOpen ? openWidth : closedWidth
+                height: window.s(34)
+                clip: !Festive.decorations || width < (openWidth - 0.5)
+                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                Behavior on width { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+
+                Loader {
+                    id: searchToggleGlowLoader
+                    active: Festive.decorations && searchContainer.isSearchOpen
+                    readonly property real cu: Math.max(0.5, searchToggleBtn.height / 34)
+                    anchors.centerIn: searchToggleBtn
+                    width: searchToggleBtn.width + 26 * cu
+                    height: searchToggleBtn.height + 22 * cu
+                    sourceComponent: Component {
+                        WallpaperControlGlow {
+                            anchors.fill: parent
+                            targetWidth: searchToggleBtn.width
+                            targetHeight: searchToggleBtn.height
+                            padX: 26 * searchToggleGlowLoader.cu
+                            padY: 22 * searchToggleGlowLoader.cu
+                            tintColor: Qt.tint(Festive.green, Qt.rgba(Festive.gold.r, Festive.gold.g, Festive.gold.b, 0.25))
+                            active: true
+                            running: window.christmasRunning
+                            peakAlpha: 0.36
+                            midAlpha: 0.16
+                        }
+                    }
+                }
+
+                CanvasIconButton {
+                    glassShadow: 0
+                    id: searchToggleBtn
+                    size: window.s(34)
+                    cornerRadius: window.s(10)
+                    iconSize: window.s(14)
+                    accentColor: Festive.decorations
+                        ? (searchContainer.isSearchOpen ? Festive.green : Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.10)))
+                        : (searchContainer.isSearchOpen ? ThemeBackend.surface2 : ThemeBackend.surface0)
+                    bgOpacity: ThemeBackend.elementOpacity
+                    textColor: searchContainer.isSearchOpen ? (Festive.decorations && !ThemeBackend.liquidGlass ? Festive.cream : ThemeBackend.text) : ThemeBackend.subtext0
+                    action_highlight: searchContainer.isSearchOpen
+                    paintCanvas: function(ctx, canvas) {
+                        var s = window.s;
+                        ctx.lineWidth = s(1.5);
+                        ctx.lineCap = "round";
+                        ctx.strokeStyle = searchToggleBtn.textColor;
+                        ctx.beginPath();
+                        ctx.arc(s(5.5), s(5.5), s(3.5), 0, Math.PI * 2);
+                        ctx.stroke();
+                        ctx.beginPath();
+                        ctx.moveTo(s(8), s(8));
+                        ctx.lineTo(s(12.5), s(12.5));
+                        ctx.stroke();
+                    }
+                    onClicked: {
+                        if (window.currentFilter === "Search") {
+                            window.setFilter("All");
+                        } else {
+                            window.setFilter("Search");
+                        }
+                    }
+                }
+
+                Loader {
+                    id: searchGlowLoader
+                    active: Festive.decorations
+                    visible: searchInput.visible
+                    opacity: searchInput.opacity
+                    readonly property real cu: Math.max(0.5, searchInput.height / 34)
+                    anchors.centerIn: searchInput
+                    width: searchInput.width + 44 * cu
+                    height: searchInput.height + 28 * cu
+                    sourceComponent: Component {
+                        WallpaperControlGlow {
+                            anchors.fill: parent
+                            targetWidth: searchInput.width
+                            targetHeight: searchInput.height
+                            padX: 44 * searchGlowLoader.cu
+                            padY: 28 * searchGlowLoader.cu
+                            tintColor: searchInput.hasFocus
+                                ? Qt.tint(Festive.gold, Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.22))
+                                : Festive.green
+                            active: searchInput.hasFocus
+                            running: window.christmasRunning && searchContainer.isSearchOpen
+                            peakAlpha: 0.38
+                            midAlpha: 0.17
+                        }
+                    }
+                }
+
+                Input {
+                    id: searchInput
+                    anchors.left: searchToggleBtn.right
+                    anchors.leftMargin: window.s(6)
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: window.s(220)
+                    implicitWidth: window.s(220)
+                    implicitHeight: window.s(34)
+                    height: window.s(34)
+                    opacity: searchContainer.isSearchOpen ? 1.0 : 0.0
+                    visible: opacity > 0.01
+                    Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                    cornerRadius: ThemeBackend.borderRadius
+                    baseColor: Qt.alpha(Festive.decorations ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.16)) : ThemeBackend.surface0, ThemeBackend.elementOpacity)
+                    borderColor: Festive.decorations ? (searchInput.hasFocus ? Festive.gold : Qt.alpha(Festive.red, 0.7)) : ThemeBackend.text
+                    textColor: ThemeBackend.text
+                    subTextColor: ThemeBackend.subtext0
+                    accentColor: Festive.decorations ? Festive.gold : ThemeBackend.text
+                    fontFamily: ThemeBackend.fontFamily
+                    fontPixelSize: window.s(12)
+                    placeholderText: I18n.t("wallpaper.notifications.type_to_search")
+                    showClearButton: true
+
+                    onTextEdited: function(newText) {
+                        window.hasSearched = false;
+                        window.searchStatus = "idle";
+                        searchState.searched = false;
+                        searchState.save();
+                    }
+
+                    onAccepted: function(finalText) {
+                        searchInput.focus = false;
+                        window.triggerOnlineSearch();
+                        view.forceActiveFocus();
+                    }
+                }
+
+                Loader {
+                    id: searchDecorLoader
+                    active: Festive.decorations
+                    visible: searchInput.visible
+                    opacity: searchInput.opacity
+                    anchors.fill: searchInput
+                    sourceComponent: Component {
+                        WallpaperInputChristmasDecor {
+                            anchors.fill: parent
+                            focused: searchInput.hasFocus
+                            hasText: searchInput.text.length > 0
+                            running: window.christmasRunning && searchContainer.isSearchOpen
+                            cornerRadius: searchInput.cornerRadius
+                        }
+                    }
+                }
+
+                CanvasIconButton {
+                    glassShadow: 0
+                    id: submitBtn
+                    anchors.left: searchInput.right
+                    anchors.leftMargin: window.s(6)
+                    anchors.verticalCenter: parent.verticalCenter
+                    opacity: searchContainer.isSearchOpen ? 1.0 : 0.0
+                    visible: opacity > 0.01
+                    Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                    size: window.s(34)
+                    cornerRadius: ThemeBackend.borderRadius
+                    iconSize: window.s(34)
+                    accentColor: Festive.decorations ? Festive.red : ThemeBackend.surface1
+                    bgOpacity: ThemeBackend.elementOpacity
+                    textColor: Festive.decorations ? Festive.cream : ThemeBackend.text
+                    paintCanvas: function(ctx, canvas) {
+                        var s = window.s;
+                        ctx.lineWidth = s(1.5);
+                        ctx.lineCap = "round";
+                        ctx.lineJoin = "round";
+                        ctx.strokeStyle = submitBtn.textColor;
+                        ctx.beginPath();
+                        ctx.moveTo(s(12), s(17));
+                        ctx.lineTo(s(22), s(17));
+                        ctx.moveTo(s(18), s(13));
+                        ctx.lineTo(s(22), s(17));
+                        ctx.lineTo(s(18), s(21));
+                        ctx.stroke();
+                    }
+                    onClicked: {
+                        if (!window.isApplying) {
+                            searchInput.focus = false;
+                            window.triggerOnlineSearch();
+                            view.forceActiveFocus();
+                        }
+                    }
+                }
+            }
+        }
+
+        Loader {
+            id: barChristmasOverLoader
+            anchors.fill: parent
+            z: 5
+            active: Festive.decorations && !window.toolbarOnArc
+            sourceComponent: Component {
+                WallpaperBarChristmasOver {
+                    host: window
+                    barRadius: filterBarBackground.radius
+                }
+            }
+        }
+    }
+
+    Component.onCompleted: {
+        Quickshell.execDetached(["bash", "-c", "mkdir -p '" + decodeURIComponent(window.searchDir.replace("file://", "")) + "'"]);
+
+        searchStateReader.path = Caching.getCacheDir("wallpaper") + "/search_state.json";
+        searchMetaReader.path = Caching.getCacheDir("wallpaper") + "/search_meta.json";
+        window.syncFromSrcModel();
+        window.triggerIndexer();
+
+        if (visible) {
+            window.loadMonitors();
+            window.refreshForDisplay();
+            focusTimer.restart();
+        }
+    }
+}

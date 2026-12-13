@@ -1,0 +1,31 @@
+Microsoft Fluent UI System Icons (MIT)
+https://github.com/microsoft/fluentui-system-icons
+Revision: a3de63245b4fa49c30e20d9838593a105affe774
+Adaptation: fill colours for light and dark modes.
+settings: assets/Settings/SVG/ic_fluent_settings_16_regular.svg
+keyboard: assets/Keyboard/SVG/ic_fluent_keyboard_16_regular.svg
+chevron: assets/Chevron Up/SVG/ic_fluent_chevron_up_16_regular.svg
+search: assets/Search/SVG/ic_fluent_search_16_regular.svg
+workspaces: assets/Window Multiple/SVG/ic_fluent_window_multiple_16_regular.svg
+taskview: assets/Window Multiple/SVG/ic_fluent_window_multiple_16_filled.svg
+ethernet: assets/Desktop/SVG/ic_fluent_desktop_16_regular.svg
+offline: assets/Globe/SVG/ic_fluent_globe_16_regular.svg
+volume: assets/Speaker 2/SVG/ic_fluent_speaker_2_16_regular.svg
+volume-low: assets/Speaker 1/SVG/ic_fluent_speaker_1_16_regular.svg
+volume-zero: assets/Speaker 0/SVG/ic_fluent_speaker_0_16_regular.svg
+muted: assets/Speaker Mute/SVG/ic_fluent_speaker_mute_16_regular.svg
+battery-0: assets/Battery 0/SVG/ic_fluent_battery_0_20_regular.svg
+battery-1: assets/Battery 2/SVG/ic_fluent_battery_2_20_regular.svg
+battery-2: assets/Battery 5/SVG/ic_fluent_battery_5_20_regular.svg
+battery-3: assets/Battery 8/SVG/ic_fluent_battery_8_20_regular.svg
+battery-4: assets/Battery 10/SVG/ic_fluent_battery_10_16_regular.svg
+charging: assets/Battery Charge/SVG/ic_fluent_battery_charge_20_regular.svg
+bell: assets/Alert/SVG/ic_fluent_alert_16_regular.svg
+power: assets/Power/SVG/ic_fluent_power_20_regular.svg
+wifi-0: assets/WiFi 1/SVG/ic_fluent_wifi_1_20_regular.svg
+wifi-1: assets/WiFi 2/SVG/ic_fluent_wifi_2_20_regular.svg
+wifi-2: assets/WiFi 3/SVG/ic_fluent_wifi_3_20_regular.svg
+wifi-3: assets/WiFi 4/SVG/ic_fluent_wifi_4_20_regular.svg
+close: assets/Dismiss/SVG/ic_fluent_dismiss_16_regular.svg
+window: assets/Window/SVG/ic_fluent_window_16_regular.svg
+pin: assets/Pin/SVG/ic_fluent_pin_16_regular.svg

@@ -1,0 +1,80 @@
+ii-p3drovfx for Ryoku
+
+Based on ii-p3drovfx by P3DROVFX (https://github.com/P3DROVFX/ii-p3drovfx),
+with Scrimas and contributors. Pinned upstream: branch dev, commit
+3086c28f452bd8f0328343898c115bb0f0c81cd6 (2026-11-30), folder
+dots/.config/quickshell/ii.
+
+Lineage: ii-p3drovfx is a fork of ii-vynx by vaguesyntax
+(https://github.com/vaguesyntax/ii-vynx), which is based on end-4's
+illogical-impulse in dots-hyprland (https://github.com/end-4/dots-hyprland).
+All three are licensed GPL-3.0; the full text is in LICENSE, unchanged.
+
+Bundled third-party code and assets
+- modules/common/widgets/shapes/: rounded-polygon-qmljs by end-4
+  (https://github.com/end-4/rounded-polygon-qmljs), commit
+  e31ec4cb4ebf6a46b267f5c42eabf6874916fa16, Apache-2.0; its LICENSE ships
+  beside it.
+- modules/common/functions/fuzzysort.js: fuzzysort by Stephen Kamenar
+  (https://github.com/farzher/fuzzysort), MIT. Upstream's licence texts for
+  bundled code ship in data/licenses/ (MIT.txt, LGPL-3.0.txt).
+- Some icons under qml/assets/icons carry their own MIT notices in the file.
+  Distribution, company and device marks among the icons and device images
+  (distro logos, AI provider logos, phone and earbud renders) belong to their
+  owners and are shown by ii only to name the matching distribution,
+  provider or device.
+- Fonts under qml/assets/fonts (LED Dot-Matrix, Ndot57, nagasaki) are
+  upstream's; their licences are not stated upstream and should be verified
+  before downloads are enabled. Apple's SF Pro Display, which upstream also
+  bundles, is not redistributed (its licence allows use on Apple platforms
+  only).
+
+What this port changes
+Files are copied from upstream with one rewrite: `import qs.*` becomes the
+matching relative import inside qml/. data/upstream/integration.json lists
+every mapping, exclusion and adapter; data/upstream/divergence.json (written
+by tools/upstream.py status) classes each file. Ryoku-owned seams:
+- Directories.qml: payload paths resolve inside the item; settings live in
+  ~/.config/ryoku/subshells/ii-p3drovfx/settings.json, state and cache in the
+  matching ryoku/subshells/ii-p3drovfx folders.
+- MaterialThemeLoader.qml: colours come from Ryoku's palette, not matugen.
+- Notifications.qml: ii reads Ryoku's notification server instead of
+  running a second one.
+- PolkitService.qml: ii's prompt answers through Ryoku's polkit agent.
+- Session.qml: session actions go through Ryoku's SessionActions.
+- ConflictKiller.qml: kills nothing; Ryoku owns notifications and the tray.
+- Wallpapers.qml (patched): wallpapers are applied by Ryogami.
+- Battery.qml and BedtimeService.qml (patched): their automatic suspend and
+  bedtime shutdown go through SessionActions instead of systemctl.
+- Calls to Quickshell.shellPath() resolve through Directories.shellPath(),
+  and the region-screenshot buttons call `ryoku-shell screenshot`.
+- Five widget faces (the media and notes faces) and the performance-monitor
+  options read the focused output and workspace through Ryoku's Wm instead
+  of Quickshell.Hyprland.
+- systemd: alarm and reminder wake-from-suspend timers are dropped; the
+  voxtype, portal, Docker, firewall and DNS checks use process checks or
+  `ryoku-host svc`; the journal viewer and journal cleanup are removed; the
+  fan-control and startup-services helpers are left out.
+- IPC targets Ryoku answers itself carry the item's prefix: `phone`, `osd`
+  and `desktopIcons` (GlobalStates.qml, DesktopShortcuts.qml),
+  `kdeconnect`, `phoneAlarm`, `phoneCall` and `wallpapers` (their services)
+  are `ii-p3drovfx-phone`, `ii-p3drovfx-osd` and so on; the OSD settings
+  preview calls the renamed target.
+- HyprlandData.qml, HyprlandConfigOption.qml, HyprlandSettings.qml and
+  Appearance.qml (patched): off Hyprland they run no hyprctl; the
+  notification card, polkit prompt and widgets load there too.
+- PanelHost.boot() builds ii's singletons on an event-loop turn of its own,
+  and every entry waits for it: ii's singletons create each other in chains
+  near QML's limit of ten nested creations. A missing settings.json counts as
+  a first run (no 5 s grace), and the panels that only draw when opened are
+  created a moment after the bar, so a cold start fills the bar first.
+- qml/ryoku/, qml/components/bar/ii-p3drovfx/, qml/extras/ and qml/components/ are Ryoku's entries.
+
+Left out
+ii's entry point, panel families and startup services (updaters, health
+watcher, game-mode wiring, OpenRGB), the standalone apps (clock, calendar,
+email, gallery, file manager), the wallpaper renderer (Background.qml),
+the settings window process, the welcome, translations, the typing-test
+word lists, the Windows-style waffle family's Fluent icons, the widget
+extension loader and upstream's prebuilt helper binaries. Upstream's
+Hyprland configuration and keybinds are never installed.

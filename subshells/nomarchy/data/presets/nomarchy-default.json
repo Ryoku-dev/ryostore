@@ -1,0 +1,11 @@
+{
+  "components": {
+    "clipboard": "nomarchy-clipboard",
+    "dock": "nomarchy-dock",
+    "launcher": "nomarchy",
+    "notification": "nomarchy-notifications",
+    "osd": "nomarchy-osd",
+    "powerMenu": "nomarchy-system"
+  },
+  "settings": {}
+}

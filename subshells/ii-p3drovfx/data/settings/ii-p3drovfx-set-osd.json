@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "osd",
+      "title": "On-screen display",
+      "icon": "volume_up",
+      "sections": [
+        {
+          "id": "osd",
+          "title": "OSD"
+        },
+        {
+          "id": "osd-indicators",
+          "title": "Indicators"
+        },
+        {
+          "id": "osd-material",
+          "title": "Material"
+        },
+        {
+          "id": "osd-tuner",
+          "title": "Tuner"
+        }
+      ],
+      "rows": [
+        {
+          "id": "osd-enable",
+          "label": "Enable",
+          "key": "osd.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "osd"
+        },
+        {
+          "id": "osd-style",
+          "label": "Style",
+          "key": "osd.style",
+          "control": "text",
+          "default": "default",
+          "section": "osd"
+        },
+        {
+          "id": "osd-position",
+          "label": "Position",
+          "key": "osd.position",
+          "control": "text",
+          "default": "right",
+          "section": "osd"
+        },
+        {
+          "id": "osd-height",
+          "label": "Height",
+          "key": "osd.height",
+          "control": "stepper",
+          "min": 0,
+          "max": 2000,
+          "step": 1,
+          "default": 500,
+          "section": "osd"
+        },
+        {
+          "id": "osd-timeout",
+          "label": "Timeout",
+          "key": "osd.timeout",
+          "control": "stepper",
+          "min": 0,
+          "max": 12000,
+          "step": 1,
+          "default": 3000,
+          "section": "osd"
+        },
+        {
+          "id": "osd-showValues",
+          "label": "Show values",
+          "key": "osd.showValues",
+          "control": "toggle",
+          "default": true,
+          "section": "osd"
+        },
+        {
+          "id": "osd-hideWhenFullscreen",
+          "label": "Hide when fullscreen",
+          "key": "osd.hideWhenFullscreen",
+          "control": "toggle",
+          "default": true,
+          "section": "osd"
+        },
+        {
+          "id": "osd-indicators-volume",
+          "label": "Volume",
+          "key": "osd.indicators.volume",
+          "control": "toggle",
+          "default": true,
+          "section": "osd-indicators"
+        },
+        {
+          "id": "osd-indicators-brightness",
+          "label": "Brightness",
+          "key": "osd.indicators.brightness",
+          "control": "toggle",
+          "default": true,
+          "section": "osd-indicators"
+        },
+        {
+          "id": "osd-indicators-keyboardBrightness",
+          "label": "Keyboard brightness",
+          "key": "osd.indicators.keyboardBrightness",
+          "control": "toggle",
+          "default": true,
+          "section": "osd-indicators"
+        },
+        {
+          "id": "osd-indicators-playerVolume",
+          "label": "Player volume",
+          "key": "osd.indicators.playerVolume",
+          "control": "toggle",
+          "default": true,
+          "section": "osd-indicators"
+        },
+        {
+          "id": "osd-indicators-gamma",
+          "label": "Gamma",
+          "key": "osd.indicators.gamma",
+          "control": "toggle",
+          "default": true,
+          "section": "osd-indicators"
+        },
+        {
+          "id": "osd-indicators-microphone",
+          "label": "Microphone",
+          "key": "osd.indicators.microphone",
+          "control": "toggle",
+          "default": true,
+          "detail": "On/off pills.",
+          "section": "osd-indicators"
+        },
+        {
+          "id": "osd-indicators-capsLock",
+          "label": "Caps lock",
+          "key": "osd.indicators.capsLock",
+          "control": "toggle",
+          "default": true,
+          "section": "osd-indicators"
+        },
+        {
+          "id": "osd-indicators-numLock",
+          "label": "Num lock",
+          "key": "osd.indicators.numLock",
+          "control": "toggle",
+          "default": true,
+          "section": "osd-indicators"
+        },
+        {
+          "id": "osd-indicators-pills",
+          "label": "Pills",
+          "key": "osd.indicators.pills",
+          "control": "toggle",
+          "default": true,
+          "detail": "Pills sent by scripts: `qs -c shell ipc call ii-p3drovfx-osd pill <icon> <label> <on|off|\"\">`",
+          "section": "osd-indicators"
+        },
+        {
+          "id": "osd-brightnessKeysOnly",
+          "label": "Brightness keys only",
+          "key": "osd.brightnessKeysOnly",
+          "control": "toggle",
+          "default": false,
+          "detail": "Backlight changes made outside the shell (keys bound straight to brightnessctl, keyd, an ambient-light daemon) raise the brightness OSD only when a key press was reported with them (`ipc call brightne",
+          "section": "osd"
+        },
+        {
+          "id": "osd-material-rotateShape",
+          "label": "Rotate shape",
+          "key": "osd.material.rotateShape",
+          "control": "toggle",
+          "default": false,
+          "section": "osd-material"
+        },
+        {
+          "id": "osd-material-minimal",
+          "label": "Minimal",
+          "key": "osd.material.minimal",
+          "control": "toggle",
+          "default": false,
+          "section": "osd-material"
+        },
+        {
+          "id": "osd-material-shapedValues",
+          "label": "Shaped values",
+          "key": "osd.material.shapedValues",
+          "control": "toggle",
+          "default": true,
+          "section": "osd-material"
+        },
+        {
+          "id": "osd-material-circledShapes",
+          "label": "Circled shapes",
+          "key": "osd.material.circledShapes",
+          "control": "toggle",
+          "default": true,
+          "section": "osd-material"
+        },
+        {
+          "id": "osd-tuner-toggleRuler",
+          "label": "Toggle ruler",
+          "key": "osd.tuner.toggleRuler",
+          "control": "toggle",
+          "default": false,
+          "detail": "On/off OSDs (Caps Lock, the microphone, script pills) slide along the ruler like the sliders.",
+          "section": "osd-tuner"
+        }
+      ]
+    }
+  ]
+}

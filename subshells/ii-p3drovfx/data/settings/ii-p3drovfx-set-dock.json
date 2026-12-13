@@ -1,0 +1,798 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "dock",
+      "title": "Dock",
+      "icon": "dock_to_bottom",
+      "sections": [
+        {
+          "id": "dock",
+          "title": "Dock"
+        },
+        {
+          "id": "dock-overviewButton",
+          "title": "Overview button"
+        },
+        {
+          "id": "dock-utilities",
+          "title": "Utilities"
+        }
+      ],
+      "rows": [
+        {
+          "id": "dock-enable",
+          "label": "Enable",
+          "key": "dock.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-smartGrouping",
+          "label": "Smart grouping",
+          "key": "dock.smartGrouping",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-isolateMonitors",
+          "label": "Isolate monitors",
+          "key": "dock.isolateMonitors",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-showOnlyOnFocusedMonitor",
+          "label": "Show only on focused monitor",
+          "key": "dock.showOnlyOnFocusedMonitor",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-onlyShowOnSingleMonitor",
+          "label": "Only show on single monitor",
+          "key": "dock.onlyShowOnSingleMonitor",
+          "control": "toggle",
+          "default": true,
+          "detail": "Keeps the dock on a single monitor by default (saves ~70-120 MB of GL context + widget RAM per extra output).",
+          "section": "dock"
+        },
+        {
+          "id": "dock-monitor",
+          "label": "Monitor",
+          "key": "dock.monitor",
+          "control": "text",
+          "default": "",
+          "section": "dock"
+        },
+        {
+          "id": "dock-lockReorder",
+          "label": "Lock reorder",
+          "key": "dock.lockReorder",
+          "control": "toggle",
+          "default": false,
+          "detail": "Nothing in the dock can be dragged to a new place (items, islands, groups made by dropping).",
+          "section": "dock"
+        },
+        {
+          "id": "dock-monochromeIcons",
+          "label": "Monochrome icons",
+          "key": "dock.monochromeIcons",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-dimInactiveIcons",
+          "label": "Dim inactive icons",
+          "key": "dock.dimInactiveIcons",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-iconSpacing",
+          "label": "Icon spacing",
+          "key": "dock.iconSpacing",
+          "control": "stepper",
+          "min": -4.0,
+          "max": 10,
+          "step": 0.1,
+          "default": -1.0,
+          "section": "dock"
+        },
+        {
+          "id": "dock-dockRadius",
+          "label": "Dock radius",
+          "key": "dock.dockRadius",
+          "control": "stepper",
+          "min": -4.0,
+          "max": 10,
+          "step": 0.1,
+          "default": -1.0,
+          "section": "dock"
+        },
+        {
+          "id": "dock-widgetRadius",
+          "label": "Widget radius",
+          "key": "dock.widgetRadius",
+          "control": "stepper",
+          "min": -4.0,
+          "max": 10,
+          "step": 0.1,
+          "default": -1.0,
+          "section": "dock"
+        },
+        {
+          "id": "dock-enableMagnification",
+          "label": "Enable magnification",
+          "key": "dock.enableMagnification",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-magnificationScale",
+          "label": "Magnification scale",
+          "key": "dock.magnificationScale",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "default": 1.5,
+          "section": "dock"
+        },
+        {
+          "id": "dock-magnificationInfluenceRadius",
+          "label": "Magnification influence radius",
+          "key": "dock.magnificationInfluenceRadius",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "default": 2.35,
+          "section": "dock"
+        },
+        {
+          "id": "dock-magnificationCurve",
+          "label": "Magnification curve",
+          "key": "dock.magnificationCurve",
+          "control": "text",
+          "default": "cosine",
+          "section": "dock"
+        },
+        {
+          "id": "dock-magnificationMotion",
+          "label": "Magnification motion",
+          "key": "dock.magnificationMotion",
+          "control": "text",
+          "default": "balanced",
+          "section": "dock"
+        },
+        {
+          "id": "dock-magnificationDynamicSpacing",
+          "label": "Magnification dynamic spacing",
+          "key": "dock.magnificationDynamicSpacing",
+          "control": "toggle",
+          "default": true,
+          "section": "dock"
+        },
+        {
+          "id": "dock-dockStyle",
+          "label": "Dock style",
+          "key": "dock.dockStyle",
+          "control": "picker",
+          "options": [
+            {
+              "value": "floating",
+              "label": "Floating"
+            },
+            {
+              "value": "islands",
+              "label": "Islands"
+            },
+            {
+              "value": "hug",
+              "label": "Hug"
+            },
+            {
+              "value": "dynamic_island",
+              "label": "Dynamic island"
+            },
+            {
+              "value": "transparent",
+              "label": "Transparent"
+            },
+            {
+              "value": "full_width",
+              "label": "Full width"
+            },
+            {
+              "value": "full_width_concave",
+              "label": "Full width concave"
+            }
+          ],
+          "default": "floating",
+          "section": "dock"
+        },
+        {
+          "id": "dock-islandsStyle",
+          "label": "Islands style",
+          "key": "dock.islandsStyle",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-islandSpacing",
+          "label": "Island spacing",
+          "key": "dock.islandSpacing",
+          "control": "stepper",
+          "min": 0,
+          "max": 32.0,
+          "step": 0.1,
+          "default": 8.0,
+          "section": "dock"
+        },
+        {
+          "id": "dock-enableAppGroups",
+          "label": "Enable app groups",
+          "key": "dock.enableAppGroups",
+          "control": "toggle",
+          "default": true,
+          "section": "dock"
+        },
+        {
+          "id": "dock-autoOverflowGroup",
+          "label": "Auto overflow group",
+          "key": "dock.autoOverflowGroup",
+          "control": "toggle",
+          "default": true,
+          "detail": "Fold the least recently used apps into one ephemeral group when the tray runs out of room.",
+          "section": "dock"
+        },
+        {
+          "id": "dock-enableShapeMask",
+          "label": "Enable shape mask",
+          "key": "dock.enableShapeMask",
+          "control": "toggle",
+          "default": true,
+          "section": "dock"
+        },
+        {
+          "id": "dock-shapeMask",
+          "label": "Shape mask",
+          "key": "dock.shapeMask",
+          "control": "text",
+          "default": "Circle",
+          "section": "dock"
+        },
+        {
+          "id": "dock-runningIndicatorStyle",
+          "label": "Running indicator style",
+          "key": "dock.runningIndicatorStyle",
+          "control": "text",
+          "default": "dot",
+          "detail": "Running mark beside each dock icon: \"dot\" is a circle, \"pill\" a bar along the icon's edge.",
+          "section": "dock"
+        },
+        {
+          "id": "dock-runningIndicatorLength",
+          "label": "Running indicator length",
+          "key": "dock.runningIndicatorLength",
+          "control": "stepper",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 10,
+          "section": "dock"
+        },
+        {
+          "id": "dock-runningIndicatorThickness",
+          "label": "Running indicator thickness",
+          "key": "dock.runningIndicatorThickness",
+          "control": "stepper",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": 3,
+          "section": "dock"
+        },
+        {
+          "id": "dock-runningIndicatorMaxVisible",
+          "label": "Running indicator max visible",
+          "key": "dock.runningIndicatorMaxVisible",
+          "control": "stepper",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 5,
+          "section": "dock"
+        },
+        {
+          "id": "dock-runningIndicatorScaleWithDock",
+          "label": "Running indicator scale with dock",
+          "key": "dock.runningIndicatorScaleWithDock",
+          "control": "toggle",
+          "default": true,
+          "section": "dock"
+        },
+        {
+          "id": "dock-runningIndicatorNeutralColor",
+          "label": "Running indicator neutral color",
+          "key": "dock.runningIndicatorNeutralColor",
+          "control": "toggle",
+          "default": false,
+          "detail": "The focused window's mark in colOnLayer0 instead of colPrimary.",
+          "section": "dock"
+        },
+        {
+          "id": "dock-height",
+          "label": "Height",
+          "key": "dock.height",
+          "control": "stepper",
+          "min": 0,
+          "max": 224.0,
+          "step": 0.1,
+          "default": 56.0,
+          "section": "dock"
+        },
+        {
+          "id": "dock-hoverRegionHeight",
+          "label": "Hover region height",
+          "key": "dock.hoverRegionHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "default": 2.0,
+          "section": "dock"
+        },
+        {
+          "id": "dock-pinnedOnStartup",
+          "label": "Pinned on startup",
+          "key": "dock.pinnedOnStartup",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-hideOnEmptyWorkspace",
+          "label": "Hide on empty workspace",
+          "key": "dock.hideOnEmptyWorkspace",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-enablePreview",
+          "label": "Enable preview",
+          "key": "dock.enablePreview",
+          "control": "toggle",
+          "default": true,
+          "section": "dock"
+        },
+        {
+          "id": "dock-enableAppTooltip",
+          "label": "Enable app tooltip",
+          "key": "dock.enableAppTooltip",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-hoverToReveal",
+          "label": "Hover to reveal",
+          "key": "dock.hoverToReveal",
+          "control": "toggle",
+          "default": true,
+          "section": "dock"
+        },
+        {
+          "id": "dock-blockHoverInFullscreen",
+          "label": "Block hover in fullscreen",
+          "key": "dock.blockHoverInFullscreen",
+          "control": "toggle",
+          "default": true,
+          "section": "dock"
+        },
+        {
+          "id": "dock-enableMediaWidget",
+          "label": "Enable media widget",
+          "key": "dock.enableMediaWidget",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-mediaSquare",
+          "label": "Media square",
+          "key": "dock.mediaSquare",
+          "control": "toggle",
+          "default": false,
+          "detail": "The media widget as one square slot (cover + play/pause) instead of three.",
+          "section": "dock"
+        },
+        {
+          "id": "dock-enableWeatherWidget",
+          "label": "Enable weather widget",
+          "key": "dock.enableWeatherWidget",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-enableSportsWidget",
+          "label": "Enable sports widget",
+          "key": "dock.enableSportsWidget",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-enableLivePreviewWidget",
+          "label": "Enable live preview widget",
+          "key": "dock.enableLivePreviewWidget",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-enableTasksWidget",
+          "label": "Enable tasks widget",
+          "key": "dock.enableTasksWidget",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-enableWidgetStack",
+          "label": "Enable widget stack",
+          "key": "dock.enableWidgetStack",
+          "control": "toggle",
+          "default": false,
+          "detail": "Several widgets sharing one slot, turned with the wheel.",
+          "section": "dock"
+        },
+        {
+          "id": "dock-overviewButton-iconFile",
+          "label": "Icon file",
+          "key": "dock.overviewButton.iconFile",
+          "control": "text",
+          "default": "",
+          "detail": "A picture from assets/icons, else a Material Symbol by name (empty: \"apps\").",
+          "section": "dock-overviewButton"
+        },
+        {
+          "id": "dock-overviewButton-symbol",
+          "label": "Symbol",
+          "key": "dock.overviewButton.symbol",
+          "control": "text",
+          "default": "",
+          "section": "dock-overviewButton"
+        },
+        {
+          "id": "dock-overviewButton-iconTint",
+          "label": "Icon tint",
+          "key": "dock.overviewButton.iconTint",
+          "control": "toggle",
+          "default": true,
+          "detail": "The picture is black-and-white and takes the theme's colour (Settings measures it when the icon is picked).",
+          "section": "dock-overviewButton"
+        },
+        {
+          "id": "dock-overviewButton-shape",
+          "label": "Shape",
+          "key": "dock.overviewButton.shape",
+          "control": "text",
+          "default": "SoftBurst",
+          "section": "dock-overviewButton"
+        },
+        {
+          "id": "dock-overviewButton-alwaysShowShape",
+          "label": "Always show shape",
+          "key": "dock.overviewButton.alwaysShowShape",
+          "control": "toggle",
+          "default": false,
+          "section": "dock-overviewButton"
+        },
+        {
+          "id": "dock-utilities-stopwatch-clickToggles",
+          "label": "Click toggles",
+          "key": "dock.utilities.stopwatch.clickToggles",
+          "control": "toggle",
+          "default": true,
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-timer-clickPauses",
+          "label": "Click pauses",
+          "key": "dock.utilities.timer.clickPauses",
+          "control": "toggle",
+          "default": true,
+          "detail": "Quick-start durations, in minutes.",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-pomodoro-clickToggles",
+          "label": "Click toggles",
+          "key": "dock.utilities.pomodoro.clickToggles",
+          "control": "toggle",
+          "default": true,
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-aiUsage-provider",
+          "label": "Provider",
+          "key": "dock.utilities.aiUsage.provider",
+          "control": "text",
+          "default": "claude",
+          "detail": "An AiPlanUsage target: \"claude\", \"chatgpt\", \"antigravity:gemini\"… or \"auto\" for the one the bar widget shows.",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-aiUsage-squareWindow",
+          "label": "Square window",
+          "key": "dock.utilities.aiUsage.squareWindow",
+          "control": "text",
+          "default": "long",
+          "detail": "\"long\" (weekly/daily/monthly) or \"short\" (the session window): the window the square ring shows.",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-files-folder",
+          "label": "Folder",
+          "key": "dock.utilities.files.folder",
+          "control": "text",
+          "default": "",
+          "detail": "Empty: the Downloads folder.",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-screenshots-folder",
+          "label": "Folder",
+          "key": "dock.utilities.screenshots.folder",
+          "control": "text",
+          "default": "",
+          "detail": "Empty: where screen snips are saved, else ~/Pictures/Screenshots.",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-shelf-removeAfterDrag",
+          "label": "Remove after drag",
+          "key": "dock.utilities.shelf.removeAfterDrag",
+          "control": "toggle",
+          "default": false,
+          "detail": "Items leave the shelf once dragged out of the panel.",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-shelf-phoneRecents",
+          "label": "Phone recents",
+          "key": "dock.utilities.shelf.phoneRecents",
+          "control": "toggle",
+          "default": true,
+          "detail": "The phone's newest photos, screenshots and videos show up on the shelf by themselves (ii tools phone); they stay on the phone until dragged.",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-search-squareShape",
+          "label": "Square shape",
+          "key": "dock.utilities.search.squareShape",
+          "control": "text",
+          "default": "Cookie9Sided",
+          "detail": "MaterialShape name of the square face's plate.",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-search-background",
+          "label": "Background",
+          "key": "dock.utilities.search.background",
+          "control": "toggle",
+          "default": true,
+          "detail": "The tile's surface (square) and the bar's pill (wide); off, the magnifier's shape fills the tile's height.",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-water-glassMl",
+          "label": "Glass ml",
+          "key": "dock.utilities.water.glassMl",
+          "control": "stepper",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "default": 250,
+          "detail": "ml per glass, for the week's total on the card.",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-converter-category",
+          "label": "Category",
+          "key": "dock.utilities.converter.category",
+          "control": "text",
+          "default": "length",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-converter-from",
+          "label": "From",
+          "key": "dock.utilities.converter.from",
+          "control": "text",
+          "default": "cm",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-converter-to",
+          "label": "To",
+          "key": "dock.utilities.converter.to",
+          "control": "text",
+          "default": "in",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-send-backend",
+          "label": "Backend",
+          "key": "dock.utilities.send.backend",
+          "control": "text",
+          "default": "kdeconnect",
+          "detail": "\"kdeconnect\" or \"localsend\".",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-send-kdeDevice",
+          "label": "Kde device",
+          "key": "dock.utilities.send.kdeDevice",
+          "control": "text",
+          "default": "",
+          "detail": "Empty: KDE Connect's active device.",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-send-localsendAlias",
+          "label": "Localsend alias",
+          "key": "dock.utilities.send.localsendAlias",
+          "control": "text",
+          "default": "",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-utilities-send-localsendIp",
+          "label": "Localsend ip",
+          "key": "dock.utilities.send.localsendIp",
+          "control": "text",
+          "default": "",
+          "section": "dock-utilities"
+        },
+        {
+          "id": "dock-livePreviewAppId",
+          "label": "Live preview app ID",
+          "key": "dock.livePreviewAppId",
+          "control": "text",
+          "default": "",
+          "section": "dock"
+        },
+        {
+          "id": "dock-livePreviewSlots",
+          "label": "Live preview slots",
+          "key": "dock.livePreviewSlots",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 2,
+          "section": "dock"
+        },
+        {
+          "id": "dock-livePreviewPaintCursor",
+          "label": "Live preview paint cursor",
+          "key": "dock.livePreviewPaintCursor",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-livePreviewCaptureMode",
+          "label": "Live preview capture mode",
+          "key": "dock.livePreviewCaptureMode",
+          "control": "text",
+          "default": "visible",
+          "section": "dock"
+        },
+        {
+          "id": "dock-livePreviewFollowActiveWindow",
+          "label": "Live preview follow active window",
+          "key": "dock.livePreviewFollowActiveWindow",
+          "control": "toggle",
+          "default": true,
+          "section": "dock"
+        },
+        {
+          "id": "dock-showPhoneButton",
+          "label": "Show phone button",
+          "key": "dock.showPhoneButton",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-showDividers",
+          "label": "Show dividers",
+          "key": "dock.showDividers",
+          "control": "toggle",
+          "default": true,
+          "section": "dock"
+        },
+        {
+          "id": "dock-showOverviewButton",
+          "label": "Show overview button",
+          "key": "dock.showOverviewButton",
+          "control": "toggle",
+          "default": true,
+          "section": "dock"
+        },
+        {
+          "id": "dock-showPinButton",
+          "label": "Show pin button",
+          "key": "dock.showPinButton",
+          "control": "toggle",
+          "default": true,
+          "section": "dock"
+        },
+        {
+          "id": "dock-showTrashButton",
+          "label": "Show trash button",
+          "key": "dock.showTrashButton",
+          "control": "toggle",
+          "default": false,
+          "section": "dock"
+        },
+        {
+          "id": "dock-showNotificationBadges",
+          "label": "Show notification badges",
+          "key": "dock.showNotificationBadges",
+          "control": "toggle",
+          "default": true,
+          "section": "dock"
+        },
+        {
+          "id": "dock-switchPresetsOnScroll",
+          "label": "Switch presets on scroll",
+          "key": "dock.switchPresetsOnScroll",
+          "control": "toggle",
+          "default": true,
+          "section": "dock"
+        },
+        {
+          "id": "dock-launchAnimation",
+          "label": "Launch animation",
+          "key": "dock.launchAnimation",
+          "control": "text",
+          "default": "bounce",
+          "detail": "Feedback on an icon: \"none\", \"bounce\", \"hop\", \"pulse\", \"wiggle\", \"ripple\"",
+          "section": "dock"
+        },
+        {
+          "id": "dock-notificationAnimation",
+          "label": "Notification animation",
+          "key": "dock.notificationAnimation",
+          "control": "text",
+          "default": "bounce",
+          "section": "dock"
+        },
+        {
+          "id": "dock-position",
+          "label": "Position",
+          "key": "dock.position",
+          "control": "text",
+          "default": "auto",
+          "section": "dock"
+        }
+      ]
+    }
+  ]
+}

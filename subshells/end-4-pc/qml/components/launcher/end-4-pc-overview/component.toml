@@ -1,0 +1,13 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "end-4-PC search"
+description = "end-4-PC's overview search: apps, commands, math, clipboard, emoji and web results above the workspace grid."
+screenshots = []
+
+# Overview's search reads these by computed path: the icon-name index, the AI
+# prompts and the keyring lookup.
+include = [
+  "qml/end4pc/assets/material_symbols_rounded.json",
+  "qml/end4pc/defaults/ai/prompts",
+  "qml/end4pc/scripts/keyring/try_lookup.sh",
+  "qml/end4pc/scripts/keyring/is_unlocked.sh",
+]

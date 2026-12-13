@@ -1,0 +1,97 @@
+#!/bin/bash
+
+# omarchy:summary=Install a coding agent's CLI
+# omarchy:args=[--check|--package] <agent>
+# omarchy:examples=omarchy install ai cli claude | omarchy install ai cli --check codex
+# omarchy:requires-sudo=true
+
+# Ryoku: started from a launcher or a terminal without run-local, the helper
+# still finds Nomarchy's compat root and the helpers beside it.
+export OMARCHY_PATH=${OMARCHY_PATH:-${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/nomarchy}
+PATH=$OMARCHY_PATH/bin:$PATH
+
+# Every coding agent ships as a package, so updates keep it current. --check
+# answers whether the agent is installed, and --package names its package.
+# Ryoku: the package comes through Ryoku's package seam (ryoku-host pkg install,
+# which looks in the distribution's repositories and the AUR), never pacman.
+
+mode=install
+if [[ ${1:-} == "--check" || ${1:-} == "--package" ]]; then
+  mode=${1#--}
+  shift
+fi
+
+agent=${1:-}
+# Ryoku: Arch and AUR names where they differ from Omarchy's repository; Ori
+# has no package anywhere outside Omarchy's.
+case "$agent" in
+claude) package=claude-code ;;
+codex) package=openai-codex ;;
+grok) package=grok-build-bin ;;
+opencode) package=opencode ;;
+copilot) package=github-copilot-cli ;;
+crush) package=crush-bin ;;
+cursor-agent) package=cursor-cli ;;
+agy) package=antigravity-cli ;;
+muse) package=muse-code-bin ;;
+omp) package=oh-my-pi ;;
+ori) package="" ;;
+kimi) package=kimi-code ;;
+qwen) package=qwen-code ;;
+dsh) package=deepseek-harness-bin ;;
+mcode) package=minimax-code ;;
+freebuff) package=freebuff-bin ;;
+kilo) package=kilo-bin ;;
+devin) package=devin-cli-bin ;;
+amp) package=amp ;;
+*)
+  echo "Usage: omarchy-install-ai-cli [--check|--package] <agent>" >&2
+  exit 1
+  ;;
+esac
+
+if [[ $mode == "package" ]]; then
+  [[ -n $package ]] || exit 1
+  echo "$package"
+  exit 0
+fi
+
+# Installed is the command on PATH: the package, or an install of the user's
+# own, such as the link Cursor's installer leaves in ~/.local/bin.
+installed() {
+  type -P "$agent"
+}
+
+if location=$(installed); then
+  if [[ $mode == "install" && -n $package ]] && ! omarchy-pkg-present "$package"; then
+    echo "$agent is already installed at $location, so the $package package isn't needed"
+  fi
+  exit 0
+elif [[ $mode == "check" ]]; then
+  exit 1
+fi
+
+if [[ -z $package ]]; then
+  echo "$agent has no package for this system; install it yourself to use it" >&2
+  exit 1
+fi
+
+# gpk owns package authorization and keeps AUR builds in the user's session.
+if (( EUID == 0 )); then
+  echo "Run this installer as your regular user, not as root." >&2
+  exit 1
+fi
+manager=$(ryoku-host pkgmgr) || exit
+if ! ryoku-host pkg available "$package" >/dev/null 2>&1 && [[ $manager == pacman ]]; then
+  manager=aur
+fi
+echo "Installing $package"
+gpk install --manager "$manager" "$package" || exit
+hash -r
+installed >/dev/null || exit 1
+
+# An installed agent gets a launcher of its own beside Agent, and the shared
+# ~/.agents/AGENTS.md from its first session.
+# Ryoku: AI accounts are Rāshin's, so there is no account dispatcher to link.
+omarchy-agent-launcher "$agent" || true
+omarchy-agent-instructions "$agent" >/dev/null || true

@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Lumania Power Notch"
+description = "Lock, log out, suspend, restart and power off in a notch at the top left of each screen. It tucks under the edge while windows are open and lifts on hover or from Ryoku's power route."

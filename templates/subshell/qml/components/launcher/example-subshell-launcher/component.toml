@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Example Launcher"
+preview = "qml/components/launcher/example-subshell-launcher/Preview.qml"
+screenshots = []

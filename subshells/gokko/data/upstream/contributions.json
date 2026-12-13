@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "roster": {
+    "file": "qml/components/desktopWidgets/gokko-widgets/roster.json",
+    "widgets": [
+      "weather",
+      "calendar",
+      "clock",
+      "player",
+      "image"
+    ]
+  },
+  "colorscheme": [
+    {
+      "id": "gokko-blue",
+      "name": "Blue",
+      "file": "data/colorschemes/gokko-blue.json"
+    },
+    {
+      "id": "gokko-purple",
+      "name": "Purple",
+      "file": "data/colorschemes/gokko-purple.json"
+    },
+    {
+      "id": "gokko-pink",
+      "name": "Pink",
+      "file": "data/colorschemes/gokko-pink.json"
+    },
+    {
+      "id": "gokko-red",
+      "name": "Red",
+      "file": "data/colorschemes/gokko-red.json"
+    },
+    {
+      "id": "gokko-orange",
+      "name": "Orange",
+      "file": "data/colorschemes/gokko-orange.json"
+    },
+    {
+      "id": "gokko-yellow",
+      "name": "Yellow",
+      "file": "data/colorschemes/gokko-yellow.json"
+    },
+    {
+      "id": "gokko-green",
+      "name": "Green",
+      "file": "data/colorschemes/gokko-green.json"
+    },
+    {
+      "id": "gokko-graphite",
+      "name": "Graphite",
+      "file": "data/colorschemes/gokko-graphite.json"
+    }
+  ],
+  "preset": [
+    {
+      "id": "gokko-blue",
+      "name": "Blue",
+      "file": "data/presets/gokko-blue.json",
+      "description": "The Blue theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-blue-light",
+      "name": "Blue Light",
+      "file": "data/presets/gokko-blue-light.json",
+      "description": "The Blue theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-purple",
+      "name": "Purple",
+      "file": "data/presets/gokko-purple.json",
+      "description": "The Purple theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-purple-light",
+      "name": "Purple Light",
+      "file": "data/presets/gokko-purple-light.json",
+      "description": "The Purple theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-pink",
+      "name": "Pink",
+      "file": "data/presets/gokko-pink.json",
+      "description": "The Pink theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-pink-light",
+      "name": "Pink Light",
+      "file": "data/presets/gokko-pink-light.json",
+      "description": "The Pink theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-red",
+      "name": "Red",
+      "file": "data/presets/gokko-red.json",
+      "description": "The Red theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-red-light",
+      "name": "Red Light",
+      "file": "data/presets/gokko-red-light.json",
+      "description": "The Red theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-orange",
+      "name": "Orange",
+      "file": "data/presets/gokko-orange.json",
+      "description": "The Orange theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-orange-light",
+      "name": "Orange Light",
+      "file": "data/presets/gokko-orange-light.json",
+      "description": "The Orange theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-yellow",
+      "name": "Yellow",
+      "file": "data/presets/gokko-yellow.json",
+      "description": "The Yellow theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-yellow-light",
+      "name": "Yellow Light",
+      "file": "data/presets/gokko-yellow-light.json",
+      "description": "The Yellow theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-green",
+      "name": "Green",
+      "file": "data/presets/gokko-green.json",
+      "description": "The Green theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-green-light",
+      "name": "Green Light",
+      "file": "data/presets/gokko-green-light.json",
+      "description": "The Green theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-graphite",
+      "name": "Graphite",
+      "file": "data/presets/gokko-graphite.json",
+      "description": "The Graphite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "gokko-graphite-light",
+      "name": "Graphite Light",
+      "file": "data/presets/gokko-graphite-light.json",
+      "description": "The Graphite theme in light mode: its colours across the desktop."
+    }
+  ],
+  "settings": [],
+  "upstreamComponents": []
+}

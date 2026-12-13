@@ -1,0 +1,24 @@
+singleton ModeUi 1.0 ModeUi.qml
+ModesApp 1.0 ModesApp.qml
+ModesAppContent 1.0 ModesAppContent.qml
+ModesAppWindow 1.0 ModesAppWindow.qml
+TriggerRow 1.0 TriggerRow.qml
+ActionRow 1.0 ActionRow.qml
+ActionList 1.0 ActionList.qml
+TypeMenu 1.0 TypeMenu.qml
+IconPicker 1.0 IconPicker.qml
+ColorDots 1.0 ColorDots.qml
+ChipInput 1.0 ChipInput.qml
+PlainField 1.0 PlainField.qml
+EditorSection 1.0 EditorSection.qml
+EditorRow 1.0 EditorRow.qml
+AddRowButton 1.0 AddRowButton.qml
+FormLabel 1.0 FormLabel.qml
+FormHint 1.0 FormHint.qml
+FormChoice 1.0 FormChoice.qml
+FormIconButton 1.0 FormIconButton.qml
+SmallButton 1.0 SmallButton.qml
+TimeField 1.0 TimeField.qml
+PercentField 1.0 PercentField.qml
+DurationField 1.0 DurationField.qml
+ModesAiAgent 1.0 ModesAiAgent.qml

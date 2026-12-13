@@ -1,0 +1,346 @@
+#!/bin/bash
+
+# omarchy:summary=Manage the webcam relay and image tuning for this laptop
+# omarchy:subcommand=on [--force] — Start the userland camera relay with this laptop's tuning
+# omarchy:subcommand=off — Stop and remove the userland camera relay
+# omarchy:subcommand=status — Show whether camera tuning is active and its current values
+# omarchy:subcommand=match — Print the camera tuning that matches this laptop, if any
+# omarchy:subcommand=set [key=value ...] — Override tuning values in ~/.config/omarchy/camera.conf and apply
+# omarchy:subcommand=reset — Remove user overrides in ~/.config/omarchy/camera.conf and restore defaults
+# omarchy:group=camera
+# omarchy:examples=omarchy camera tuning status | omarchy camera tuning set gamma=1.5 contrast=1.05 saturation=1.4 | omarchy camera tuning reset
+
+# Ryoku: Ryoku does not install or run Omarchy's camera relay (its systemd user
+# units, the v4l2loopback device and the WirePlumber restart are an Omarchy
+# setup). This port keeps the user-space half the camera panel needs: the
+# overrides file, the relay's env file values and the live control socket of a
+# relay that is already there. `on` (without --live) and `off`, which install,
+# start, stop and remove the relay, say so instead of touching services.
+
+set -uo pipefail
+
+# Ryoku: the item's compat root when the caller did not export it.
+OMARCHY_PATH=${OMARCHY_PATH:-${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/nomarchy}
+tunings_dir="$OMARCHY_PATH/default/camera/tunings"
+config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+env_file="$config_home/omarchy/camera-relay.env"
+override_file="$config_home/omarchy/camera.conf"
+user_ipa_dir="$config_home/omarchy/camera/ipa"
+
+action="${1:-status}"
+shift || true
+
+# Ryoku: omarchy-hw-match-device-tree and omarchy-hw-match, read-only, inline.
+dt_matches() {
+  local want source entry
+  local -a entries=()
+  for source in /proc/device-tree/compatible /sys/firmware/devicetree/base/compatible; do
+    [[ -r $source ]] || continue
+    mapfile -d '' -t entries <"$source"
+    break
+  done
+  for want in "$@"; do
+    for entry in "${entries[@]}"; do
+      [[ ${entry,,} == "${want,,}" ]] && return 0
+    done
+  done
+  return 1
+}
+
+dmi_matches() {
+  local want
+  for want in "$@"; do
+    grep -qi -- "$want" /sys/class/dmi/id/product_name /sys/class/dmi/id/product_family 2>/dev/null && return 0
+  done
+  return 1
+}
+
+tuning_match() {
+  local dir
+  [[ -d $tunings_dir ]] || return 1
+  for dir in "$tunings_dir"/*/; do
+    [[ -r $dir/tuning.conf ]] || continue
+
+    unset match_dt match_dmi match_command camera_name
+    # shellcheck disable=SC1090
+    source "$dir/tuning.conf"
+
+    if [[ -n ${match_command:-} ]]; then
+      "$match_command" 2>/dev/null || continue
+    elif [[ -n ${match_dt:-} ]]; then
+      dt_matches "${match_dt[@]}" || continue
+    elif [[ -n ${match_dmi:-} ]]; then
+      dmi_matches "${match_dmi[@]}" || continue
+    else
+      continue
+    fi
+
+    [[ -n ${camera_name:-} ]] || continue
+    printf '%s\n' "${dir%/}"
+    return 0
+  done
+  return 1
+}
+
+valid_override() {
+  local key="$1" val="$2"
+  case "$key" in
+    gamma|contrast|saturation)
+      [[ $val =~ ^[0-9]+(\.[0-9]+)?$ ]] ;;
+    brightness|warmth|tint)
+      [[ $val =~ ^-?[0-9]+(\.[0-9]+)?$ ]] ;;
+    width|height)
+      [[ $val =~ ^[1-9][0-9]{1,4}$ ]] ;;
+    framerate)
+      [[ $val =~ ^[1-9][0-9]*/[1-9][0-9]*$ ]] ;;
+    format)
+      [[ $val =~ ^[A-Z0-9_]+$ ]] ;;
+    card_label)
+      [[ -n $val && $val != *$'\n'* && $val != *\"* && $val != *\'* ]] ;;
+    *)
+      return 1 ;;
+  esac
+}
+
+load_overrides() {
+  local file="$1" line key val
+  [[ -r $file ]] || return 0
+  while IFS= read -r line || [[ -n $line ]]; do
+    line="${line%%#*}"
+    line="${line#"${line%%[![:space:]]*}"}"
+    line="${line%"${line##*[![:space:]]}"}"
+    [[ -z $line ]] && continue
+    [[ $line == *=* ]] || continue
+    key="${line%%=*}"
+    val="${line#*=}"
+    key="${key%"${key##*[![:space:]]}"}"
+    val="${val#"${val%%[![:space:]]*}"}"
+    val="${val#\"}"
+    val="${val%\"}"
+    val="${val#\'}"
+    val="${val%\'}"
+    if valid_override "$key" "$val"; then
+      printf -v "$key" '%s' "$val"
+    else
+      echo "omarchy-camera-tuning: ignoring invalid override '$key=$val' in $file" >&2
+    fi
+  done <"$file"
+}
+
+relay_socket() {
+  printf '%s\n' "${OMARCHY_CAMERA_RELAY_SOCKET:-${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/omarchy-camera-relay.sock}"
+}
+
+live_apply_socket() {
+  local sock
+  sock="$(relay_socket)"
+  [[ -S $sock ]] || return 1
+  python3 - "$sock" "${1:-}" "${2:-}" "${3:-}" "${4:-}" "${5:-}" "${6:-}" <<'PY'
+import socket, sys
+sock_path, gamma, contrast, saturation, brightness, warmth, tint = sys.argv[1:8]
+parts = []
+if gamma: parts.append(f"gamma={gamma}")
+if contrast: parts.append(f"contrast={contrast}")
+if saturation: parts.append(f"saturation={saturation}")
+if brightness: parts.append(f"brightness={brightness}")
+if warmth: parts.append(f"warmth={warmth}")
+if tint: parts.append(f"tint={tint}")
+if not parts:
+    raise SystemExit(0)
+s = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
+try:
+    s.sendto(" ".join(parts).encode("utf-8"), sock_path)
+finally:
+    s.close()
+PY
+}
+
+# Ryoku: upstream re-renders the whole env file from the matched tuning and
+# hot-applies only when its structural part is unchanged. The relay here is
+# Omarchy's, so the structural lines it was started with stay as they are and
+# only the live image values are rewritten, exactly what that hot path yields.
+rewrite_env_values() {
+  local tmp line key
+  local -A values=(
+    [GAMMA]="${gamma:-}" [CONTRAST]="${contrast:-}" [SATURATION]="${saturation:-}"
+    [BRIGHTNESS]="${brightness:-0}" [WARMTH]="${warmth:-0}" [TINT]="${tint:-0}"
+  )
+  local -A written=()
+  tmp="$(mktemp)" || return 1
+  while IFS= read -r line || [[ -n $line ]]; do
+    key="${line%%=*}"
+    if [[ $line == *=* && -v values[$key] ]]; then
+      printf '%s=%q\n' "$key" "${values[$key]}" >>"$tmp"
+      written["$key"]=1
+    else
+      printf '%s\n' "$line" >>"$tmp"
+    fi
+  done <"$env_file"
+  for key in GAMMA CONTRAST SATURATION BRIGHTNESS WARMTH TINT; do
+    [[ -v written[$key] ]] || printf '%s=%q\n' "$key" "${values[$key]}" >>"$tmp"
+  done
+  install -Dm644 "$tmp" "$env_file"
+  rm -f "$tmp"
+}
+
+# Structural overrides only take effect when Omarchy's relay re-renders and
+# restarts, which Ryoku does not do.
+has_structural_override() {
+  [[ -r $override_file ]] || return 1
+  grep -Eq '^[[:space:]]*(width|height|framerate|format|card_label)[[:space:]]*=' "$override_file"
+}
+
+case "$action" in
+  match)
+    tuning_match
+    ;;
+
+  status)
+    if [[ -r $env_file ]]; then
+      echo "Installed:     yes ($env_file)"
+      # shellcheck disable=SC1090
+      source "$env_file"
+      echo "Tuning:        ${DESCRIPTION:-${TUNING_NAME:-?}}"
+      echo "Active values: brightness=${BRIGHTNESS:-0} gamma=${GAMMA:-default} contrast=${CONTRAST:-default} saturation=${SATURATION:-default} warmth=${WARMTH:-0} tint=${TINT:-0} (${WIDTH}x${HEIGHT} ${FORMAT} ${FRAMERATE})"
+    else
+      echo "Installed:     no"
+    fi
+    if [[ -r $override_file ]]; then
+      echo "Overrides:     $override_file"
+    else
+      echo "Overrides:     none (edit $override_file or run: omarchy camera tuning set ...)"
+    fi
+    if [[ -d $user_ipa_dir ]]; then
+      echo "User IPA dir:  $user_ipa_dir"
+    fi
+    # Ryoku: the relay's live socket stands in for its systemd units, which
+    # Ryoku neither installs nor asks about.
+    if [[ -S $(relay_socket) ]]; then
+      echo "Relay:         running ($(relay_socket))"
+    else
+      echo "Relay:         not running"
+    fi
+    if dir="$(tuning_match)"; then
+      unset description
+      # shellcheck disable=SC1090
+      source "$dir/tuning.conf"
+      echo "Matches:       ${description:-?} ($(basename "$dir"))"
+    else
+      echo "Matches:       nothing ships for this laptop"
+    fi
+    ;;
+
+  off)
+    # Ryoku: removing the relay stops and deletes Omarchy's systemd user units.
+    echo "omarchy-camera-tuning: the camera relay is an Omarchy setup that Ryoku does not manage; nothing was changed." >&2
+    exit 1
+    ;;
+
+  set)
+    if (($# == 0)); then
+      echo "Usage: omarchy-camera-tuning set key=value [key=value ...]" >&2
+      echo "Allowed keys: brightness, gamma, contrast, saturation, warmth, tint, width, height, framerate, format, card_label" >&2
+      exit 2
+    fi
+
+    declare -A updates=()
+    for arg in "$@"; do
+      if [[ $arg != *=* ]]; then
+        echo "Invalid argument '$arg' (expected key=value)" >&2
+        exit 2
+      fi
+      key="${arg%%=*}"
+      val="${arg#*=}"
+      if ! valid_override "$key" "$val"; then
+        echo "Invalid override '$key=$val'" >&2
+        exit 2
+      fi
+      updates["$key"]="$val"
+    done
+
+    mkdir -p "$(dirname "$override_file")"
+    tmp="$(mktemp)"
+    trap 'rm -f "$tmp"' EXIT
+    declare -A written=()
+    if [[ -r $override_file ]]; then
+      while IFS= read -r line || [[ -n $line ]]; do
+        trimmed="${line#"${line%%[![:space:]]*}"}"
+        if [[ $trimmed != \#* && $trimmed == *=* ]]; then
+          existing_key="${trimmed%%=*}"
+          existing_key="${existing_key%"${existing_key##*[![:space:]]}"}"
+          if [[ -v updates[$existing_key] ]]; then
+            printf '%s=%s\n' "$existing_key" "${updates[$existing_key]}" >>"$tmp"
+            written["$existing_key"]=1
+            continue
+          fi
+        fi
+        printf '%s\n' "$line" >>"$tmp"
+      done <"$override_file"
+    fi
+    for key in "${!updates[@]}"; do
+      [[ -v written[$key] ]] && continue
+      printf '%s=%s\n' "$key" "${updates[$key]}" >>"$tmp"
+    done
+    install -Dm644 "$tmp" "$override_file"
+    rm -f "$tmp"
+    trap - EXIT
+
+    exec "$0" on --live
+    ;;
+
+  reset)
+    rm -f "$override_file"
+    echo "Cleared user overrides ($override_file)."
+    exec "$0" on --live
+    ;;
+
+  on)
+    # Ryoku: only the hot-apply path. Installing and (re)starting the relay
+    # is Omarchy's setup, which Ryoku does not run.
+    if [[ ${1:-} != "--live" ]]; then
+      echo "omarchy-camera-tuning: the camera relay is an Omarchy setup that Ryoku does not install or start; nothing was changed." >&2
+      exit 1
+    fi
+    if [[ ! -r $env_file ]]; then
+      echo "No camera tuning installed."
+      exit 0
+    fi
+
+    unset TUNING_NAME DESCRIPTION
+    # shellcheck disable=SC1090
+    tuning_name="$(source "$env_file" && printf '%s' "${TUNING_NAME:-}")"
+    description_line="$(source "$env_file" && printf '%s' "${DESCRIPTION:-}")"
+
+    unset description gamma contrast saturation brightness warmth tint
+    if [[ -n $tuning_name && -r $tunings_dir/$tuning_name/tuning.conf ]]; then
+      # shellcheck disable=SC1090
+      source "$tunings_dir/$tuning_name/tuning.conf"
+    else
+      # A tuning this item doesn't ship keeps the values the relay was set up
+      # with as its defaults.
+      eval "$(source "$env_file" && printf 'gamma=%q contrast=%q saturation=%q brightness=%q warmth=%q tint=%q' \
+        "${GAMMA:-}" "${CONTRAST:-}" "${SATURATION:-}" "${BRIGHTNESS:-}" "${WARMTH:-}" "${TINT:-}")"
+    fi
+    load_overrides "$override_file"
+
+    rewrite_env_values || {
+      echo "Couldn't update $env_file" >&2
+      exit 1
+    }
+    label="${description:-${description_line:-${tuning_name:-camera}}}"
+    if live_apply_socket "${gamma:-}" "${contrast:-}" "${saturation:-}" "${brightness:-0}" "${warmth:-0}" "${tint:-0}" 2>/dev/null; then
+      echo "Applied camera tuning live: $label (brightness=${brightness:-0} gamma=${gamma:-default} contrast=${contrast:-default} saturation=${saturation:-default} warmth=${warmth:-0} tint=${tint:-0})"
+    else
+      echo "Saved camera tuning: $label; the relay applies it when it next starts."
+    fi
+    if has_structural_override; then
+      echo "Resolution, format, framerate and label overrides apply once Omarchy's relay is set up again." >&2
+    fi
+    ;;
+
+  *)
+    echo "Usage: omarchy-camera-tuning <on|off|status|match|set|reset> [args]" >&2
+    exit 2
+    ;;
+esac

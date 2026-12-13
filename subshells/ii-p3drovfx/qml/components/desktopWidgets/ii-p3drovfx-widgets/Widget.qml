@@ -1,0 +1,114 @@
+pragma ComponentBehavior: Bound
+import QtQuick
+import shell.services as Services
+import "../../../ryoku"
+import "../../../modules/ii/background/widgets"
+
+// The ii-p3drovfx desktopWidgets entry: one instance per roster record. Ryoku's
+// WidgetSlot owns placement, lock, scale, the plate and the right-click menu;
+// this resolves the record's face through the upstream WidgetsRegistry and
+// creates it in preview mode, so the face never places, drags, persists or
+// menus itself. The face keeps its own look and reads its own options from the
+// item's Config (background.widgets.<faceId>), which the shared options page
+// edits.
+Item {
+    id: adapter
+
+    // Ryoku's widget contract (docs/shells.md, Desktop widgets).
+    property string faceId: ""
+    property string kind: "canvas"
+    property string prefix: ""
+    property var screen: null
+    property real hostX: 0
+    property real hostY: 0
+    property real scaleCfg: 1
+    property string sizeCfg: ""
+    property string inkColorA: ""
+    property bool ryokuStyle: false
+    property real radiusCfg: -1
+    property var optionOverrides: ({})
+
+    // A face draws its own cards and effects; the slot must not flatten it
+    // into its generic layer, which would clip them to the face's box.
+    readonly property bool managesOwnEffects: true
+
+    // ii's singletons (DateTime, Appearance, the registry) build each other in
+    // chains near QML's limit of ten nested creations; one first touched from
+    // inside this slot's creation fails for good and the clocks read nothing.
+    // PanelHost.boot() builds them on an event-loop turn of its own first.
+    readonly property bool ready: PanelHost.booted
+    readonly property url faceUrl: adapter.ready && adapter.faceId.length > 0 ? WidgetsRegistry.getQmlPath(adapter.faceId) : ""
+    // Compiled off the main thread: a face pulls in a deep tree of its own.
+    readonly property Component faceComp: adapter.faceUrl.toString().length > 0
+        ? Qt.createComponent(adapter.faceUrl, Component.Asynchronous) : null
+    property Item faceItem: null
+
+    // The face never reads the slot's scale, so the host applies it.
+    readonly property real _scale: adapter.scaleCfg > 0 ? adapter.scaleCfg : 1
+    implicitWidth: (adapter.faceItem ? adapter.faceItem.implicitWidth : 240) * adapter._scale
+    implicitHeight: (adapter.faceItem ? adapter.faceItem.implicitHeight : 240) * adapter._scale
+
+    Item {
+        id: faceHost
+        width: adapter.faceItem ? adapter.faceItem.implicitWidth : 0
+        height: adapter.faceItem ? adapter.faceItem.implicitHeight : 0
+        transform: Scale {
+            origin.x: 0
+            origin.y: 0
+            xScale: adapter._scale
+            yScale: adapter._scale
+        }
+    }
+
+    readonly property int _screenW: adapter.screen ? adapter.screen.width : 1920
+    readonly property int _screenH: adapter.screen ? adapter.screen.height : 1080
+
+    // isPreview is an initial value, so the face never runs a frame in its own
+    // placement mode. Its root takes no buttons, so a press falls through to
+    // WidgetSlot's grip while the face's own controls keep their clicks.
+    function create() {
+        const comp = adapter.faceComp;
+        if (comp === null || comp.status === Component.Loading || comp.status === Component.Null)
+            return;
+        if (comp.status === Component.Error) {
+            console.warn("ii face", adapter.faceId, "failed to load:", comp.errorString());
+            return;
+        }
+        if (adapter.faceItem !== null)
+            adapter.faceItem.destroy();
+        adapter.faceItem = comp.createObject(faceHost, {
+            "isPreview": true,
+            "draggable": false,
+            "acceptedButtons": Qt.NoButton,
+            "visible": true,
+            "screenWidth": adapter._screenW,
+            "screenHeight": adapter._screenH,
+            "scaledScreenWidth": adapter._screenW,
+            "scaledScreenHeight": adapter._screenH
+        });
+        if (adapter.faceItem === null)
+            console.warn("ii face", adapter.faceId, "could not be created:", comp.errorString());
+    }
+
+    onFaceCompChanged: adapter.create()
+    Component.onCompleted: {
+        if (!adapter.ready)
+            Qt.callLater(() => PanelHost.boot());
+        adapter.create();
+    }
+
+    Connections {
+        target: adapter.faceComp
+        enabled: adapter.faceComp !== null
+        function onStatusChanged() { adapter.create(); }
+    }
+
+    // A locked session or blanked display shows nothing, so the face parks its
+    // clocks and refresh timers until someone can see it again.
+    Binding {
+        target: adapter.faceItem
+        property: "paused"
+        value: Services.Presence.dark
+        when: adapter.faceItem !== null
+    }
+}

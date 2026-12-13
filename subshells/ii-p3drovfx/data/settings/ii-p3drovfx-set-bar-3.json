@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Bar (3)",
+      "icon": "toolbar",
+      "sections": [
+        {
+          "id": "bar-dashboardButton",
+          "title": "Dashboard button"
+        },
+        {
+          "id": "bar-tooltips",
+          "title": "Tooltips"
+        },
+        {
+          "id": "bar-keyboardLayout",
+          "title": "Keyboard layout"
+        },
+        {
+          "id": "bar-battery",
+          "title": "Battery"
+        },
+        {
+          "id": "bar-bluetooth",
+          "title": "Bluetooth"
+        },
+        {
+          "id": "bar",
+          "title": "Bar"
+        },
+        {
+          "id": "bar-sizes",
+          "title": "Sizes"
+        }
+      ],
+      "rows": [
+        {
+          "id": "bar-dashboardButton-showGameMode",
+          "label": "Show game mode",
+          "key": "bar.dashboardButton.showGameMode",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showPowerProfile",
+          "label": "Show power profile",
+          "key": "bar.dashboardButton.showPowerProfile",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showMusicRecognition",
+          "label": "Show music recognition",
+          "key": "bar.dashboardButton.showMusicRecognition",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showAlarms",
+          "label": "Show alarms",
+          "key": "bar.dashboardButton.showAlarms",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-tooltips-enableTooltips",
+          "label": "Enable tooltips",
+          "key": "bar.tooltips.enableTooltips",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-tooltips"
+        },
+        {
+          "id": "bar-tooltips-enablePopups",
+          "label": "Enable popups",
+          "key": "bar.tooltips.enablePopups",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-tooltips"
+        },
+        {
+          "id": "bar-tooltips-clickToShow",
+          "label": "Click to show",
+          "key": "bar.tooltips.clickToShow",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-tooltips"
+        },
+        {
+          "id": "bar-tooltips-compactPopups",
+          "label": "Compact popups",
+          "key": "bar.tooltips.compactPopups",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-tooltips"
+        },
+        {
+          "id": "bar-tooltips-popupScaleMultiplier",
+          "label": "Popup scale multiplier",
+          "key": "bar.tooltips.popupScaleMultiplier",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 1.0,
+          "section": "bar-tooltips"
+        },
+        {
+          "id": "bar-tooltips-closeDelay",
+          "label": "Close delay",
+          "key": "bar.tooltips.closeDelay",
+          "control": "stepper",
+          "min": 0,
+          "max": 200,
+          "step": 1,
+          "default": 50,
+          "section": "bar-tooltips"
+        },
+        {
+          "id": "bar-tooltips-enableColorPickerPopup",
+          "label": "Enable color picker popup",
+          "key": "bar.tooltips.enableColorPickerPopup",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-tooltips"
+        },
+        {
+          "id": "bar-tooltips-enableBluetoothConnectionPopup",
+          "label": "Enable bluetooth connection popup",
+          "key": "bar.tooltips.enableBluetoothConnectionPopup",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-tooltips"
+        },
+        {
+          "id": "bar-tooltips-enableDisplayModesPopup",
+          "label": "Enable display modes popup",
+          "key": "bar.tooltips.enableDisplayModesPopup",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-tooltips"
+        },
+        {
+          "id": "bar-tooltips-displayModesOnHotplug",
+          "label": "Display modes on hotplug",
+          "key": "bar.tooltips.displayModesOnHotplug",
+          "control": "toggle",
+          "default": true,
+          "detail": "Show the display modes popup when a new screen is plugged in",
+          "section": "bar-tooltips"
+        },
+        {
+          "id": "bar-tooltips-enableKeyboardLayoutTransitionPopup",
+          "label": "Enable keyboard layout transition popup",
+          "key": "bar.tooltips.enableKeyboardLayoutTransitionPopup",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-tooltips"
+        },
+        {
+          "id": "bar-keyboardLayout-sculptVariant",
+          "label": "Sculpt variant",
+          "key": "bar.keyboardLayout.sculptVariant",
+          "control": "text",
+          "default": "selector",
+          "section": "bar-keyboardLayout"
+        },
+        {
+          "id": "bar-keyboardLayout-sculptShowName",
+          "label": "Sculpt show name",
+          "key": "bar.keyboardLayout.sculptShowName",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-keyboardLayout"
+        },
+        {
+          "id": "bar-keyboardLayout-secondaryOpposite",
+          "label": "Secondary opposite",
+          "key": "bar.keyboardLayout.secondaryOpposite",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-keyboardLayout"
+        },
+        {
+          "id": "bar-keyboardLayout-showSecondary",
+          "label": "Show secondary",
+          "key": "bar.keyboardLayout.showSecondary",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-keyboardLayout"
+        },
+        {
+          "id": "bar-keyboardLayout-showPrimary",
+          "label": "Show primary",
+          "key": "bar.keyboardLayout.showPrimary",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-keyboardLayout"
+        },
+        {
+          "id": "bar-keyboardLayout-swapPrimaryWithSecondary",
+          "label": "Swap primary with secondary",
+          "key": "bar.keyboardLayout.swapPrimaryWithSecondary",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-keyboardLayout"
+        },
+        {
+          "id": "bar-keyboardLayout-uppercaseLayout",
+          "label": "Uppercase layout",
+          "key": "bar.keyboardLayout.uppercaseLayout",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-keyboardLayout"
+        },
+        {
+          "id": "bar-battery-secondaryOpposite",
+          "label": "Secondary opposite",
+          "key": "bar.battery.secondaryOpposite",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-battery"
+        },
+        {
+          "id": "bar-battery-showPrimary",
+          "label": "Show primary",
+          "key": "bar.battery.showPrimary",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-battery"
+        },
+        {
+          "id": "bar-battery-showSecondary",
+          "label": "Show secondary",
+          "key": "bar.battery.showSecondary",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-battery"
+        },
+        {
+          "id": "bar-battery-swapPrimaryWithSecondary",
+          "label": "Swap primary with secondary",
+          "key": "bar.battery.swapPrimaryWithSecondary",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-battery"
+        },
+        {
+          "id": "bar-battery-showPercentageInsideBattery",
+          "label": "Show percentage inside battery",
+          "key": "bar.battery.showPercentageInsideBattery",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-battery"
+        },
+        {
+          "id": "bar-battery-showPercentage",
+          "label": "Show percentage",
+          "key": "bar.battery.showPercentage",
+          "control": "text",
+          "default": "off",
+          "section": "bar-battery"
+        },
+        {
+          "id": "bar-battery-colorByPowerProfile",
+          "label": "Color by power profile",
+          "key": "bar.battery.colorByPowerProfile",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-battery"
+        },
+        {
+          "id": "bar-bluetooth-sculptVariant",
+          "label": "Sculpt variant",
+          "key": "bar.bluetooth.sculptVariant",
+          "control": "text",
+          "default": "ring",
+          "section": "bar-bluetooth"
+        },
+        {
+          "id": "bar-bluetooth-sculptShowName",
+          "label": "Sculpt show name",
+          "key": "bar.bluetooth.sculptShowName",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-bluetooth"
+        },
+        {
+          "id": "bar-bluetoothDevicesLayout",
+          "label": "Bluetooth devices layout",
+          "key": "bar.bluetoothDevicesLayout",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar"
+        },
+        {
+          "id": "bar-sizes-height",
+          "label": "Height",
+          "key": "bar.sizes.height",
+          "control": "stepper",
+          "min": 0,
+          "max": 160,
+          "step": 1,
+          "default": 40,
+          "section": "bar-sizes"
+        },
+        {
+          "id": "bar-sizes-width",
+          "label": "Width",
+          "key": "bar.sizes.width",
+          "control": "stepper",
+          "min": 0,
+          "max": 176,
+          "step": 1,
+          "default": 44,
+          "section": "bar-sizes"
+        }
+      ]
+    }
+  ]
+}

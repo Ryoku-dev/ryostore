@@ -1,0 +1,1306 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/arcane",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "PROVENANCE.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cb136a1b1b21bc0aa00905d1af80524231a52ca84600e81c0f8b7055295e92fe",
+      "size": 1674,
+      "source": "PROVENANCE.txt"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "79747afc5d59c73dcbdfdd2e321a0cecbd20387c14a1be05a57c86a4bf7765d8",
+      "size": 5708,
+      "source": "README.md"
+    },
+    {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "78b784fd2b1883fcd56a4c9657f987c4cde73c2b02f10dabfa65187bca425985",
+      "size": 1257,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "92e60c591b9dfa5e52168928334d9785636c29da393749bbca3e145350a6fc82",
+      "size": 2164,
+      "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/arcane-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1c53086f6be9933612d6da97ea7538461e2b1dafe4a800c5a311cdf90bc9fbe8",
+      "size": 181,
+      "source": "data/presets/arcane-default.json"
+    },
+    {
+      "destination": "data/settings/arcane-settings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f8eaacbc9cb4cf7105084aef2872cd3ea19f8878aa074775b2ffa23054d29b98",
+      "size": 1173,
+      "source": "data/settings/arcane-settings.json"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1b10e3062f3ecbc36873b08be171dd326db5a39239e7a7198264fc16a5788563",
+      "size": 1460,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6ecee288405b99e32a506f7a585d30c692183cb7f8688003f3b50f4bf71579c2",
+      "size": 2073734,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/GrimoirePreview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a7933a47a37035d4027acccd154c070085e23d9b042d85bac38363d5870559e9",
+      "size": 519,
+      "source": "qml/GrimoirePreview.qml"
+    },
+    {
+      "destination": "qml/LayoutCheck.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "193358a73a788d2f8452145fe1790ff56daa2927a15e780ba3bc4460c6d88eb3",
+      "size": 1893,
+      "source": "qml/LayoutCheck.qml"
+    },
+    {
+      "destination": "qml/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b221ca27f8abc92df7f7902690285dd9802c0e4cee66ce85657b053e4e343a0e",
+      "size": 2998,
+      "source": "qml/Preview.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/Bar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e1da2f39c627f8bfe12bfed529c0ae170c3c95f591285e2b27eeeaa4583d797b",
+      "size": 7825,
+      "source": "qml/components/bar/arcane/Bar.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/CardControls.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "72fcf3a29e86d3a107ee87708e458e5f9961051c37e0ef5e07f36f0683428ffb",
+      "size": 10441,
+      "source": "qml/components/bar/arcane/CardControls.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/Cards.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "511a3c77c970135f7123fcee38b502f7391a4e2cb97b4bba22d3961b9ce8db72",
+      "size": 4118,
+      "source": "qml/components/bar/arcane/Cards.js"
+    },
+    {
+      "destination": "qml/components/bar/arcane/InkButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0346008b472de79da7d312d8b81c8f301575b1996d888a8cdb074bba5b291387",
+      "size": 46,
+      "source": "qml/components/bar/arcane/InkButton.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4cf025e2c11a0442db0f4bc191d87b9f0fb8d928e6d076c7907f33eaca41093c",
+      "size": 6680,
+      "source": "qml/components/bar/arcane/Main.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/Meter.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "596a753290b0b21c1e2494035f95850c7334a13d2b270053d4c021faf0707146",
+      "size": 365,
+      "source": "qml/components/bar/arcane/Meter.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/Paper.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "41f89f4fc3d1fa664ea2ab587bb857c684023434e21aef17c301258410fecdb9",
+      "size": 42,
+      "source": "qml/components/bar/arcane/Paper.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/Reading.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2bebfb28a94c724013cb0df534a20ff0f66a835b88d43678f38bb3259f853a6c",
+      "size": 12362,
+      "source": "qml/components/bar/arcane/Reading.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/ReverseFrame.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "53b09696605d3306eeb44cb8cb0f871de356f3c329722f2af816285925ff1385",
+      "size": 2012,
+      "source": "qml/components/bar/arcane/ReverseFrame.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/SettingsFrame.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "acdc9e26c733c80c4ec50222e45f4d15e84340e68648e827b987544b8a4b26c2",
+      "size": 1975,
+      "source": "qml/components/bar/arcane/SettingsFrame.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/SettingsPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "09b9397de6fcdabe18f7d94873ddff02971544d61c5b8ef50b1e8c4271acb76e",
+      "size": 19623,
+      "source": "qml/components/bar/arcane/SettingsPanel.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/TarotFace.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f92d71f26929965709dd5c29cb8ae4b0d5da758efdca7689091ff80fc1ae323d",
+      "size": 1991,
+      "source": "qml/components/bar/arcane/TarotFace.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/WallpaperPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8300fee6a78fdba55c89326498480ac83e400ee91bdfef9789154884ff13a8a4",
+      "size": 51,
+      "source": "qml/components/bar/arcane/WallpaperPanel.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/back.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a5b73d95c35aa32a79c05c425af8e946199d95a717c17b26a34ed268d04e3ccb",
+      "size": 50685,
+      "source": "qml/components/bar/arcane/art/back.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/chariot-night.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1230b9fee24a16f69bd906475fda640f9858579bdb9aa3c0790e28a56a57b079",
+      "size": 608598,
+      "source": "qml/components/bar/arcane/art/chariot-night.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/chariot.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f8fb3321356d087c1d9220cf121587cae777cc3f910fa4456dc9c0f7b9241587",
+      "size": 681927,
+      "source": "qml/components/bar/arcane/art/chariot.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/chariot.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "209f87a52245b5254a6c2feb9d7abfaec9819d01c9f1ea334e79ddaafed092a7",
+      "size": 4932,
+      "source": "qml/components/bar/arcane/art/chariot.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/chime-critical.wav",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f5e09d0cf3acf18f4c1ebf731a005888749300466b02ee6ea8af9c780054de53",
+      "size": 149984,
+      "source": "qml/components/bar/arcane/art/chime-critical.wav"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/chime.wav",
+      "install": true,
+      "mode": "0644",
+      "sha256": "64f6bcd320c7ec25e6c0a983fdc84aa679416234d8dc74815c01eddc21b44306",
+      "size": 127934,
+      "source": "qml/components/bar/arcane/art/chime.wav"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/corner.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "09a7bef37c29cb21faf824068015b576f9ae51ac05098a0d7334e5aa19fa3e1a",
+      "size": 498,
+      "source": "qml/components/bar/arcane/art/corner.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/hermit-night.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e46e3a6affa6aa1970b25d61e97fb4dd25e1ce9fb3547dd3a57a5a02f03c60f",
+      "size": 359196,
+      "source": "qml/components/bar/arcane/art/hermit-night.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/hermit.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d2218ad9d0c4dd8ec43384533d8fa9b9def3feb7d9046c1a6ae31b72a0a8c908",
+      "size": 388742,
+      "source": "qml/components/bar/arcane/art/hermit.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/hermit.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1a506e326c2c4b915c58f7c0ff50f99db9d5e6b37df3024ea440bc7e76300044",
+      "size": 11219,
+      "source": "qml/components/bar/arcane/art/hermit.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/magician-night.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "57947ab765098bc7eb2f2894b87790ace57d0454df198d85255c1059cf85182b",
+      "size": 623843,
+      "source": "qml/components/bar/arcane/art/magician-night.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/magician.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c9493d5fa43fcb34d93f880b60eefe9fb6e4ece77f361735642ccc9166eed70d",
+      "size": 674865,
+      "source": "qml/components/bar/arcane/art/magician.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/magician.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1bd0d0f400d5ae54bd991f65b6c1852d821a0b1772f2af328a42321b2741b769",
+      "size": 7713,
+      "source": "qml/components/bar/arcane/art/magician.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/moon-night.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8fb19b43905a1b693b42eba37588b789e9e79d57982d8e6184fcc8f6d9d14ad4",
+      "size": 596491,
+      "source": "qml/components/bar/arcane/art/moon-night.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/moon.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "496e1ed9522c0d79dabae9f9f26e40ca1af884db5263812032bec5cedd8361dd",
+      "size": 636779,
+      "source": "qml/components/bar/arcane/art/moon.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/moon.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "24df12fe9003e4a7da2092fca73bd9aab1f27e7d14f5a4f3b2e37f0876f29122",
+      "size": 11106,
+      "source": "qml/components/bar/arcane/art/moon.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/paper.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fdc68a668d2991391ad956e7731b4bd2f5fcf09e899381d2e836843ead64122c",
+      "size": 34483,
+      "source": "qml/components/bar/arcane/art/paper.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/priestess-night.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cee31b38c22413a745255381869b3e333c9675e24c47733ea4ebcf492a1421be",
+      "size": 589609,
+      "source": "qml/components/bar/arcane/art/priestess-night.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/priestess.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "379f9b8ebaf24547cb43b17892a7f7962210cac784fd46eab4f5428cc2de433e",
+      "size": 655791,
+      "source": "qml/components/bar/arcane/art/priestess.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/priestess.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a8116f9b43c7c2d8e7ab467167aad68440b26f091696706889febadb5130e51f",
+      "size": 8031,
+      "source": "qml/components/bar/arcane/art/priestess.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/settings-crest.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7f5bc7b784d0e0b504cc6f5d6d9b79c689100376378c29ffabd12cbbec96dd65",
+      "size": 510,
+      "source": "qml/components/bar/arcane/art/settings-crest.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/sigil-chariot.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b2dd64b980fb084c8c046100a879bd88c5cb2d9c284523d12036f2d4fd0217f9",
+      "size": 482,
+      "source": "qml/components/bar/arcane/art/sigil-chariot.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/sigil-hermit.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "56ff6e5f4a7232cc6444c948ba3e310c3654c84171ce952142d2680894c1eb0a",
+      "size": 444,
+      "source": "qml/components/bar/arcane/art/sigil-hermit.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/sigil-magician.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "19aac92f4123191e30d5635bf3c320551dfd2a7d13be0600e9d5731757f08ffd",
+      "size": 434,
+      "source": "qml/components/bar/arcane/art/sigil-magician.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/sigil-moon.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1e03988338c35cc24e274cad19afbaa5531a1aeeb005fc6aa99701cd600a40b1",
+      "size": 451,
+      "source": "qml/components/bar/arcane/art/sigil-moon.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/sigil-priestess.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "053c7498e39bdbbe204fc3c023f6a27a23e9e951464f20c70514915ed57e1f66",
+      "size": 477,
+      "source": "qml/components/bar/arcane/art/sigil-priestess.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/sigil-star.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a189cab72fa9499531d203ed7326aa64869bdbe7ff9fb7911f2283c320a47d48",
+      "size": 446,
+      "source": "qml/components/bar/arcane/art/sigil-star.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/sigil-sun.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6b89a04051bbe4b6806c0a00cabc2f5c953bb9327d28c980c03d3d8781b21c90",
+      "size": 946,
+      "source": "qml/components/bar/arcane/art/sigil-sun.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/sigil-temperance.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "447e0d9c928a0e9c76a631b8f32f36dd2d9d81397197d7411fe5f5dc4e96f645",
+      "size": 486,
+      "source": "qml/components/bar/arcane/art/sigil-temperance.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/sigil-wheel.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a90b8d0aa7e1ba0ac18cd821a55256c3fee2df226ab7e6a80dcbe8b394c82053",
+      "size": 700,
+      "source": "qml/components/bar/arcane/art/sigil-wheel.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/star-night.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b803f45979159d78f3e16e2a28e1472dfb3ae835177f57bdf9c64f19c91189cd",
+      "size": 609650,
+      "source": "qml/components/bar/arcane/art/star-night.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/star.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "08fb11436f6b398780c08788460891cb8e0fe897cc7a7680597bb34e1ce1639a",
+      "size": 659586,
+      "source": "qml/components/bar/arcane/art/star.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/star.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1474f84a0707d0c3766e9f147601f688661f1d137d252daf177ede5a6804b447",
+      "size": 10624,
+      "source": "qml/components/bar/arcane/art/star.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/sun-night.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e9d35c662f72c96d9217addafcb6ee6378037ea4fce07590f0ba19617f113f7",
+      "size": 620356,
+      "source": "qml/components/bar/arcane/art/sun-night.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/sun.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "26d18b888df53fa3b003ebd9cec625258a160cdb32f88a19015f60d2bbdc170a",
+      "size": 677054,
+      "source": "qml/components/bar/arcane/art/sun.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/sun.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "65b5e446cbaca5d15453f678fe4cd0775c1a9e7e717dbc58da0820383448a2f5",
+      "size": 15420,
+      "source": "qml/components/bar/arcane/art/sun.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/temperance-night.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a3c2350bc930ec1da2b4c47c0c322b3af8763c1137807ba1988269dd806042ed",
+      "size": 663828,
+      "source": "qml/components/bar/arcane/art/temperance-night.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/temperance.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f24c512e01ea14fbbda95914ed4bcc7e98c1c71a2bc8a1cf8d99100d8adc5079",
+      "size": 740573,
+      "source": "qml/components/bar/arcane/art/temperance.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/temperance.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5f5c2d6b6d5adc98f817d404068b91aca90440dceb1be1b0209e7fb98be004c1",
+      "size": 7199,
+      "source": "qml/components/bar/arcane/art/temperance.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/wheel-night.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ff718dec8106cdd1136fdb86c1d68ee7503854eff78d598a0d30cf2a4513e4b5",
+      "size": 634663,
+      "source": "qml/components/bar/arcane/art/wheel-night.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/wheel.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "547cd790e603549fbca9e13b0e0a9d8a2b0a28df011f19c3a0dbd0a7b982c1e7",
+      "size": 690249,
+      "source": "qml/components/bar/arcane/art/wheel.png"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/wheel.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8d817fac45568c2acfc0444fcee9a99cbaf3602dfd87879ddef673782cd42d97",
+      "size": 9791,
+      "source": "qml/components/bar/arcane/art/wheel.svg"
+    },
+    {
+      "destination": "qml/components/bar/arcane/art/world.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2a8b9725d33de20c7238915028f927eaf13457dd55111490b1b88123a246110b",
+      "size": 8782,
+      "source": "qml/components/bar/arcane/art/world.svg"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/arcane-widgets/Instruments.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c7dca5c9093e010c16f62b3f11ce8d9f9a358fcfdd66387ec97ed98c833cd135",
+      "size": 6809,
+      "source": "qml/components/desktopWidgets/arcane-widgets/Instruments.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/arcane-widgets/TarotVisualiser.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bfb40646dfd7b1adf0f6e1b199c6edee5c27be2ab147907432fc7bdb2c949dcf",
+      "size": 3067,
+      "source": "qml/components/desktopWidgets/arcane-widgets/TarotVisualiser.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/arcane-widgets/Widget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c5ce1c3d27d33193311eb456006c2311175d2fcedd2cb2f1dfd01bd5850b953e",
+      "size": 10108,
+      "source": "qml/components/desktopWidgets/arcane-widgets/Widget.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/arcane-widgets/options/ArcaneVisualiserOptions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1c79de6025a779fc8df3b3a5a6247484fe7a8fc88660d6fde3dc40ddfd1259f2",
+      "size": 3549,
+      "source": "qml/components/desktopWidgets/arcane-widgets/options/ArcaneVisualiserOptions.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/arcane-widgets/roster.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3150c91c35a3f5436fdbf1081117f0a7182ec0edd74f47a4dd400c11a6bf457d",
+      "size": 3264,
+      "source": "qml/components/desktopWidgets/arcane-widgets/roster.json"
+    },
+    {
+      "destination": "qml/components/launcher/arcane-grimoire/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a717f32915eeccbfeea71595f6430e18928b6230a93c4917066efeb76a3b4dc2",
+      "size": 1576,
+      "source": "qml/components/launcher/arcane-grimoire/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/arcane-grimoire/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a48b8e8f872afb9746f58bd47868dbbb0b916f262ca7692f8c272812b0ee7c1d",
+      "size": 136,
+      "source": "qml/components/launcher/arcane-grimoire/Preview.qml"
+    },
+    {
+      "destination": "qml/components/launcher/arcane-grimoire/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5001046309793f99c51c6a5705e91df9269f199ec5f61d25b6e3ec6137211442",
+      "size": 173,
+      "source": "qml/components/launcher/arcane-grimoire/component.toml"
+    },
+    {
+      "destination": "qml/components/notification/arcane-letters/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1582072a3062035f5dd60f63ed4772e3ba488c19e5631f9cfde3b4cb52454792",
+      "size": 4910,
+      "source": "qml/components/notification/arcane-letters/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/arcane-letters/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2b21c0d19cd9a5c6a17872d47a4f880ccf494018b0e9e159c60930ad14cd1e54",
+      "size": 86,
+      "source": "qml/components/notification/arcane-letters/component.toml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9d5b0fe5d65ce9e3de854e04a662cbb3c3e97329fdf7140bc15da6234bfbab83",
+      "size": 2230,
+      "source": "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/arcane-wallpapers/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6b01d107ff87808f0a44fe5491075292bd719495745a78e6598dfe4bb6b219d0",
+      "size": 94,
+      "source": "qml/components/wallpaperPicker/arcane-wallpapers/component.toml"
+    },
+    {
+      "destination": "qml/shared/ArcanePalette.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bfb78bb3032c5c31c507ef1ba2d951973d14ab83b2f85d43ab42267de0241300",
+      "size": 692,
+      "source": "qml/shared/ArcanePalette.qml"
+    },
+    {
+      "destination": "qml/shared/GrimoireBody.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1684fe9ad1cbb0f4e0ce179140b153b4486cd26718157c1cf72a533e3e1e3110",
+      "size": 5915,
+      "source": "qml/shared/GrimoireBody.qml"
+    },
+    {
+      "destination": "qml/shared/GrimoireController.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1e04227b4e49f71d79c617a1150d37ae542fa0429b1fcbb16b3ecebbbad266a2",
+      "size": 2349,
+      "source": "qml/shared/GrimoireController.qml"
+    },
+    {
+      "destination": "qml/shared/InkButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6815d554fafbc194772acbae0ffa945854edd4625c547e0bdfd270855df0beaa",
+      "size": 2196,
+      "source": "qml/shared/InkButton.qml"
+    },
+    {
+      "destination": "qml/shared/Paper.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "98682ee9821a95d8e0580eec68d278efc82f0449a94487dda05c2b6b2b0e7c10",
+      "size": 954,
+      "source": "qml/shared/Paper.qml"
+    },
+    {
+      "destination": "qml/shared/WallpaperPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ba7cdfa11b722a48b3c823df281dcc4026e4a4ab0f928c0919769468b3bb1306",
+      "size": 13669,
+      "source": "qml/shared/WallpaperPanel.qml"
+    },
+    {
+      "destination": "qml/shared/art/corner.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "09a7bef37c29cb21faf824068015b576f9ae51ac05098a0d7334e5aa19fa3e1a",
+      "size": 498,
+      "source": "qml/shared/art/corner.svg"
+    },
+    {
+      "destination": "qml/shared/art/gallery-star.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8001449a5af2f276980334210a7870c2f68d7670ba0bcf0eb5bc098e9bb063fb",
+      "size": 396,
+      "source": "qml/shared/art/gallery-star.svg"
+    },
+    {
+      "destination": "qml/shared/art/paper.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fdc68a668d2991391ad956e7731b4bd2f5fcf09e899381d2e836843ead64122c",
+      "size": 34483,
+      "source": "qml/shared/art/paper.svg"
+    },
+    {
+      "destination": "tests/deck.test.mjs",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4c15344ad547a47beb36452d40bd795a03ffde6fe7b08873a1f90fef1d0decca",
+      "size": 4098,
+      "source": "tests/deck.test.mjs"
+    }
+  ],
+  "id": "arcane",
+  "parts": {
+    "bar": {
+      "bytes": 11748251,
+      "files": [
+        "qml/components/bar/arcane/Bar.qml",
+        "qml/components/bar/arcane/CardControls.qml",
+        "qml/components/bar/arcane/Cards.js",
+        "qml/components/bar/arcane/InkButton.qml",
+        "qml/components/bar/arcane/Main.qml",
+        "qml/components/bar/arcane/Meter.qml",
+        "qml/components/bar/arcane/Paper.qml",
+        "qml/components/bar/arcane/Reading.qml",
+        "qml/components/bar/arcane/ReverseFrame.qml",
+        "qml/components/bar/arcane/SettingsFrame.qml",
+        "qml/components/bar/arcane/SettingsPanel.qml",
+        "qml/components/bar/arcane/TarotFace.qml",
+        "qml/components/bar/arcane/WallpaperPanel.qml",
+        "qml/components/bar/arcane/art/back.svg",
+        "qml/components/bar/arcane/art/chariot-night.png",
+        "qml/components/bar/arcane/art/chariot.png",
+        "qml/components/bar/arcane/art/chariot.svg",
+        "qml/components/bar/arcane/art/chime-critical.wav",
+        "qml/components/bar/arcane/art/chime.wav",
+        "qml/components/bar/arcane/art/corner.svg",
+        "qml/components/bar/arcane/art/hermit-night.png",
+        "qml/components/bar/arcane/art/hermit.png",
+        "qml/components/bar/arcane/art/hermit.svg",
+        "qml/components/bar/arcane/art/magician-night.png",
+        "qml/components/bar/arcane/art/magician.png",
+        "qml/components/bar/arcane/art/magician.svg",
+        "qml/components/bar/arcane/art/moon-night.png",
+        "qml/components/bar/arcane/art/moon.png",
+        "qml/components/bar/arcane/art/moon.svg",
+        "qml/components/bar/arcane/art/paper.svg",
+        "qml/components/bar/arcane/art/priestess-night.png",
+        "qml/components/bar/arcane/art/priestess.png",
+        "qml/components/bar/arcane/art/priestess.svg",
+        "qml/components/bar/arcane/art/settings-crest.svg",
+        "qml/components/bar/arcane/art/sigil-chariot.svg",
+        "qml/components/bar/arcane/art/sigil-hermit.svg",
+        "qml/components/bar/arcane/art/sigil-magician.svg",
+        "qml/components/bar/arcane/art/sigil-moon.svg",
+        "qml/components/bar/arcane/art/sigil-priestess.svg",
+        "qml/components/bar/arcane/art/sigil-star.svg",
+        "qml/components/bar/arcane/art/sigil-sun.svg",
+        "qml/components/bar/arcane/art/sigil-temperance.svg",
+        "qml/components/bar/arcane/art/sigil-wheel.svg",
+        "qml/components/bar/arcane/art/star-night.png",
+        "qml/components/bar/arcane/art/star.png",
+        "qml/components/bar/arcane/art/star.svg",
+        "qml/components/bar/arcane/art/sun-night.png",
+        "qml/components/bar/arcane/art/sun.png",
+        "qml/components/bar/arcane/art/sun.svg",
+        "qml/components/bar/arcane/art/temperance-night.png",
+        "qml/components/bar/arcane/art/temperance.png",
+        "qml/components/bar/arcane/art/temperance.svg",
+        "qml/components/bar/arcane/art/wheel-night.png",
+        "qml/components/bar/arcane/art/wheel.png",
+        "qml/components/bar/arcane/art/wheel.svg",
+        "qml/components/bar/arcane/art/world.svg",
+        "qml/shared/ArcanePalette.qml",
+        "qml/shared/GrimoireBody.qml",
+        "qml/shared/GrimoireController.qml",
+        "qml/shared/InkButton.qml",
+        "qml/shared/Paper.qml",
+        "qml/shared/WallpaperPanel.qml",
+        "qml/shared/art/corner.svg",
+        "qml/shared/art/gallery-star.svg",
+        "qml/shared/art/paper.svg"
+      ]
+    },
+    "core": {
+      "bytes": 43991,
+      "files": [
+        "LICENSE",
+        "PROVENANCE.txt",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 13872270,
+      "files": [
+        "data/KEYBINDINGS.md",
+        "data/keybindings.json",
+        "data/presets/arcane-default.json",
+        "data/settings/arcane-settings.json",
+        "preview.webp",
+        "qml/GrimoirePreview.qml",
+        "qml/LayoutCheck.qml",
+        "qml/Preview.qml",
+        "qml/components/bar/arcane/Bar.qml",
+        "qml/components/bar/arcane/CardControls.qml",
+        "qml/components/bar/arcane/Cards.js",
+        "qml/components/bar/arcane/InkButton.qml",
+        "qml/components/bar/arcane/Main.qml",
+        "qml/components/bar/arcane/Meter.qml",
+        "qml/components/bar/arcane/Paper.qml",
+        "qml/components/bar/arcane/Reading.qml",
+        "qml/components/bar/arcane/ReverseFrame.qml",
+        "qml/components/bar/arcane/SettingsFrame.qml",
+        "qml/components/bar/arcane/SettingsPanel.qml",
+        "qml/components/bar/arcane/TarotFace.qml",
+        "qml/components/bar/arcane/WallpaperPanel.qml",
+        "qml/components/bar/arcane/art/back.svg",
+        "qml/components/bar/arcane/art/chariot-night.png",
+        "qml/components/bar/arcane/art/chariot.png",
+        "qml/components/bar/arcane/art/chariot.svg",
+        "qml/components/bar/arcane/art/chime-critical.wav",
+        "qml/components/bar/arcane/art/chime.wav",
+        "qml/components/bar/arcane/art/corner.svg",
+        "qml/components/bar/arcane/art/hermit-night.png",
+        "qml/components/bar/arcane/art/hermit.png",
+        "qml/components/bar/arcane/art/hermit.svg",
+        "qml/components/bar/arcane/art/magician-night.png",
+        "qml/components/bar/arcane/art/magician.png",
+        "qml/components/bar/arcane/art/magician.svg",
+        "qml/components/bar/arcane/art/moon-night.png",
+        "qml/components/bar/arcane/art/moon.png",
+        "qml/components/bar/arcane/art/moon.svg",
+        "qml/components/bar/arcane/art/paper.svg",
+        "qml/components/bar/arcane/art/priestess-night.png",
+        "qml/components/bar/arcane/art/priestess.png",
+        "qml/components/bar/arcane/art/priestess.svg",
+        "qml/components/bar/arcane/art/settings-crest.svg",
+        "qml/components/bar/arcane/art/sigil-chariot.svg",
+        "qml/components/bar/arcane/art/sigil-hermit.svg",
+        "qml/components/bar/arcane/art/sigil-magician.svg",
+        "qml/components/bar/arcane/art/sigil-moon.svg",
+        "qml/components/bar/arcane/art/sigil-priestess.svg",
+        "qml/components/bar/arcane/art/sigil-star.svg",
+        "qml/components/bar/arcane/art/sigil-sun.svg",
+        "qml/components/bar/arcane/art/sigil-temperance.svg",
+        "qml/components/bar/arcane/art/sigil-wheel.svg",
+        "qml/components/bar/arcane/art/star-night.png",
+        "qml/components/bar/arcane/art/star.png",
+        "qml/components/bar/arcane/art/star.svg",
+        "qml/components/bar/arcane/art/sun-night.png",
+        "qml/components/bar/arcane/art/sun.png",
+        "qml/components/bar/arcane/art/sun.svg",
+        "qml/components/bar/arcane/art/temperance-night.png",
+        "qml/components/bar/arcane/art/temperance.png",
+        "qml/components/bar/arcane/art/temperance.svg",
+        "qml/components/bar/arcane/art/wheel-night.png",
+        "qml/components/bar/arcane/art/wheel.png",
+        "qml/components/bar/arcane/art/wheel.svg",
+        "qml/components/bar/arcane/art/world.svg",
+        "qml/components/desktopWidgets/arcane-widgets/Instruments.qml",
+        "qml/components/desktopWidgets/arcane-widgets/TarotVisualiser.qml",
+        "qml/components/desktopWidgets/arcane-widgets/Widget.qml",
+        "qml/components/desktopWidgets/arcane-widgets/options/ArcaneVisualiserOptions.qml",
+        "qml/components/desktopWidgets/arcane-widgets/roster.json",
+        "qml/components/launcher/arcane-grimoire/Main.qml",
+        "qml/components/launcher/arcane-grimoire/Preview.qml",
+        "qml/components/launcher/arcane-grimoire/component.toml",
+        "qml/components/notification/arcane-letters/Main.qml",
+        "qml/components/notification/arcane-letters/component.toml",
+        "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml",
+        "qml/components/wallpaperPicker/arcane-wallpapers/component.toml",
+        "qml/shared/ArcanePalette.qml",
+        "qml/shared/GrimoireBody.qml",
+        "qml/shared/GrimoireController.qml",
+        "qml/shared/InkButton.qml",
+        "qml/shared/Paper.qml",
+        "qml/shared/WallpaperPanel.qml",
+        "qml/shared/art/corner.svg",
+        "qml/shared/art/gallery-star.svg",
+        "qml/shared/art/paper.svg",
+        "tests/deck.test.mjs"
+      ]
+    },
+    "desktopWidgets/arcane-widgets": {
+      "bytes": 11689702,
+      "files": [
+        "qml/components/bar/arcane/Cards.js",
+        "qml/components/bar/arcane/art/back.svg",
+        "qml/components/bar/arcane/art/chariot-night.png",
+        "qml/components/bar/arcane/art/chariot.png",
+        "qml/components/bar/arcane/art/chariot.svg",
+        "qml/components/bar/arcane/art/chime-critical.wav",
+        "qml/components/bar/arcane/art/chime.wav",
+        "qml/components/bar/arcane/art/corner.svg",
+        "qml/components/bar/arcane/art/hermit-night.png",
+        "qml/components/bar/arcane/art/hermit.png",
+        "qml/components/bar/arcane/art/hermit.svg",
+        "qml/components/bar/arcane/art/magician-night.png",
+        "qml/components/bar/arcane/art/magician.png",
+        "qml/components/bar/arcane/art/magician.svg",
+        "qml/components/bar/arcane/art/moon-night.png",
+        "qml/components/bar/arcane/art/moon.png",
+        "qml/components/bar/arcane/art/moon.svg",
+        "qml/components/bar/arcane/art/paper.svg",
+        "qml/components/bar/arcane/art/priestess-night.png",
+        "qml/components/bar/arcane/art/priestess.png",
+        "qml/components/bar/arcane/art/priestess.svg",
+        "qml/components/bar/arcane/art/settings-crest.svg",
+        "qml/components/bar/arcane/art/sigil-chariot.svg",
+        "qml/components/bar/arcane/art/sigil-hermit.svg",
+        "qml/components/bar/arcane/art/sigil-magician.svg",
+        "qml/components/bar/arcane/art/sigil-moon.svg",
+        "qml/components/bar/arcane/art/sigil-priestess.svg",
+        "qml/components/bar/arcane/art/sigil-star.svg",
+        "qml/components/bar/arcane/art/sigil-sun.svg",
+        "qml/components/bar/arcane/art/sigil-temperance.svg",
+        "qml/components/bar/arcane/art/sigil-wheel.svg",
+        "qml/components/bar/arcane/art/star-night.png",
+        "qml/components/bar/arcane/art/star.png",
+        "qml/components/bar/arcane/art/star.svg",
+        "qml/components/bar/arcane/art/sun-night.png",
+        "qml/components/bar/arcane/art/sun.png",
+        "qml/components/bar/arcane/art/sun.svg",
+        "qml/components/bar/arcane/art/temperance-night.png",
+        "qml/components/bar/arcane/art/temperance.png",
+        "qml/components/bar/arcane/art/temperance.svg",
+        "qml/components/bar/arcane/art/wheel-night.png",
+        "qml/components/bar/arcane/art/wheel.png",
+        "qml/components/bar/arcane/art/wheel.svg",
+        "qml/components/bar/arcane/art/world.svg",
+        "qml/components/desktopWidgets/arcane-widgets/Instruments.qml",
+        "qml/components/desktopWidgets/arcane-widgets/TarotVisualiser.qml",
+        "qml/components/desktopWidgets/arcane-widgets/Widget.qml",
+        "qml/components/desktopWidgets/arcane-widgets/options/ArcaneVisualiserOptions.qml",
+        "qml/components/desktopWidgets/arcane-widgets/roster.json",
+        "qml/shared/ArcanePalette.qml",
+        "qml/shared/InkButton.qml",
+        "qml/shared/Paper.qml",
+        "qml/shared/art/corner.svg",
+        "qml/shared/art/gallery-star.svg",
+        "qml/shared/art/paper.svg"
+      ]
+    },
+    "launcher/arcane-grimoire": {
+      "bytes": 54659,
+      "files": [
+        "qml/components/launcher/arcane-grimoire/Main.qml",
+        "qml/components/launcher/arcane-grimoire/Preview.qml",
+        "qml/shared/ArcanePalette.qml",
+        "qml/shared/GrimoireBody.qml",
+        "qml/shared/GrimoireController.qml"
+      ]
+    },
+    "notification/arcane-letters": {
+      "bytes": 87724,
+      "files": [
+        "qml/components/notification/arcane-letters/Main.qml",
+        "qml/shared/ArcanePalette.qml",
+        "qml/shared/InkButton.qml",
+        "qml/shared/Paper.qml",
+        "qml/shared/art/corner.svg",
+        "qml/shared/art/paper.svg"
+      ]
+    },
+    "preset/arcane-default": {
+      "bytes": 44172,
+      "files": [
+        "data/presets/arcane-default.json"
+      ]
+    },
+    "settings/arcane-settings": {
+      "bytes": 45164,
+      "files": [
+        "data/settings/arcane-settings.json"
+      ]
+    },
+    "wallpaperPicker/arcane-wallpapers": {
+      "bytes": 63174,
+      "files": [
+        "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml",
+        "qml/shared/ArcanePalette.qml",
+        "qml/shared/InkButton.qml",
+        "qml/shared/WallpaperPanel.qml",
+        "qml/shared/art/gallery-star.svg"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "entry": "qml/components/bar/arcane/Main.qml",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "desktopWidgets": [
+        {
+          "description": "Celestial instruments, a quick tarot rail, decorative cards and weather.",
+          "id": "arcane-widgets",
+          "name": "Arcane Instruments",
+          "options": "qml/components/desktopWidgets/arcane-widgets/options",
+          "roster": "qml/components/desktopWidgets/arcane-widgets/roster.json",
+          "rosterRecords": [
+            {
+              "icon": "schedule",
+              "id": "astrarium",
+              "kind": "canvas",
+              "label": "Arcane Astrarium",
+              "prefix": "arcaneAstrarium",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "music_note",
+              "id": "muse",
+              "kind": "canvas",
+              "label": "Arcane Muse",
+              "prefix": "arcaneMuse",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "memory",
+              "id": "wheel",
+              "kind": "canvas",
+              "label": "Arcane Wheel",
+              "prefix": "arcaneWheel",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "style",
+              "id": "quickdeck",
+              "kind": "canvas",
+              "label": "Arcane Deck Quick Access",
+              "prefix": "arcaneQuickDeck",
+              "sizes": [
+                "vertical",
+                "horizontal"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "graphic_eq",
+              "id": "visualiser",
+              "kind": "canvas",
+              "label": "Arcane Celestial Visualiser",
+              "prefix": "arcaneVisualiser",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "cloud",
+              "id": "weather",
+              "kind": "canvas",
+              "label": "Arcane Weather Almanac",
+              "prefix": "arcaneWeather",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "style",
+              "id": "decor-magician",
+              "kind": "canvas",
+              "label": "Arcane The Magician (Decorative)",
+              "prefix": "arcaneDecorMagician",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "style",
+              "id": "decor-priestess",
+              "kind": "canvas",
+              "label": "Arcane The High Priestess (Decorative)",
+              "prefix": "arcaneDecorPriestess",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "style",
+              "id": "decor-hermit",
+              "kind": "canvas",
+              "label": "Arcane The Hermit (Decorative)",
+              "prefix": "arcaneDecorHermit",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "style",
+              "id": "decor-wheel",
+              "kind": "canvas",
+              "label": "Arcane Wheel of Fortune (Decorative)",
+              "prefix": "arcaneDecorWheel",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "style",
+              "id": "decor-temperance",
+              "kind": "canvas",
+              "label": "Arcane Temperance (Decorative)",
+              "prefix": "arcaneDecorTemperance",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "style",
+              "id": "decor-star",
+              "kind": "canvas",
+              "label": "Arcane The Star (Decorative)",
+              "prefix": "arcaneDecorStar",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "style",
+              "id": "decor-moon",
+              "kind": "canvas",
+              "label": "Arcane The Moon (Decorative)",
+              "prefix": "arcaneDecorMoon",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "style",
+              "id": "decor-sun",
+              "kind": "canvas",
+              "label": "Arcane The Sun (Decorative)",
+              "prefix": "arcaneDecorSun",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "style",
+              "id": "decor-chariot",
+              "kind": "canvas",
+              "label": "Arcane The Chariot (Decorative)",
+              "prefix": "arcaneDecorChariot",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            }
+          ],
+          "widget": "qml/components/desktopWidgets/arcane-widgets/Widget.qml"
+        }
+      ],
+      "launcher": [
+        {
+          "description": "Arcane's illuminated manuscript application launcher.",
+          "entry": "qml/components/launcher/arcane-grimoire/Main.qml",
+          "id": "arcane-grimoire",
+          "name": "The Grimoire",
+          "preview": "qml/components/launcher/arcane-grimoire/Preview.qml",
+          "screenshots": []
+        }
+      ],
+      "notification": [
+        {
+          "description": "Engraved tarot-inspired notification banners.",
+          "entry": "qml/components/notification/arcane-letters/Main.qml",
+          "id": "arcane-letters",
+          "name": "Arcane Letters"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "arcane",
+              "launcher": "arcane-grimoire",
+              "notification": "arcane-letters",
+              "wallpaperPicker": "arcane-wallpapers"
+            },
+            "settings": {}
+          },
+          "description": "The Arcane bar, Grimoire launcher, Letters notifications and Arcane Wallpapers together.",
+          "file": "data/presets/arcane-default.json",
+          "id": "arcane-default",
+          "name": "Arcane"
+        }
+      ],
+      "settings": [
+        {
+          "data": {
+            "pages": [
+              {
+                "icon": "style",
+                "id": "bar",
+                "rows": [
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "motion",
+                    "key": "motion",
+                    "label": "Card animations",
+                    "section": "appearance"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": false,
+                    "id": "darkPaper",
+                    "key": "darkPaper",
+                    "label": "Nocturne dark mode",
+                    "section": "appearance"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "showMedia",
+                    "key": "showMedia",
+                    "label": "Music title",
+                    "section": "modules"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "showWeather",
+                    "key": "showWeather",
+                    "label": "Weather",
+                    "section": "modules"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "appearance",
+                    "title": "Appearance"
+                  },
+                  {
+                    "id": "modules",
+                    "title": "Bar modules"
+                  }
+                ],
+                "title": "Arcane"
+              }
+            ],
+            "schema": 1,
+            "store": "item"
+          },
+          "file": "data/settings/arcane-settings.json",
+          "id": "arcane-settings",
+          "name": "Arcane"
+        }
+      ],
+      "wallpaperPicker": [
+        {
+          "description": "An ornamental wallpaper gallery backed by Ryogami.",
+          "entry": "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml",
+          "id": "arcane-wallpapers",
+          "name": "Arcane Wallpapers"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    },
+    "standaloneBar": true
+  },
+  "version": "1.0.2"
+}

@@ -1,0 +1,7 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Tansu Lock Screen"
+description = "Tansu's lock screen: the default face or the Calendar poster, with music and lyrics."
+
+# Computed loads: the icon SVGs (MaterialIcon.qml) and the dot texture (Directories.asset).
+include = ["qml/assets/icons", "qml/assets/images/lock-dots.png"]

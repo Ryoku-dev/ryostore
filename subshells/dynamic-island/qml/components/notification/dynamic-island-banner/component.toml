@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Island Banner"
+description = "The Dynamic Island glass banner, one card per notification in Ryoku's notification column. Swipe up or sideways to put it away, pull down to expand its actions."

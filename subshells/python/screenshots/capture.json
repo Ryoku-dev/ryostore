@@ -1,0 +1,259 @@
+{
+  "capture": "real output or direct grim region; no compositing",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "wallpaper": "/home/nero/Work/ryostore-revamped/subshells/python/tests/capture-wallpaper.png",
+  "quickshell": "/tmp/ryoku-gokko-quickshell-build/src/quickshell",
+  "artifacts": {
+    "subshell": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-anxr1erc",
+    "bar": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-h_tr1wtb",
+    "dock": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-u3lm11kz",
+    "launcher": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-v9djd998"
+  },
+  "schema": 2,
+  "item": "python",
+  "version": "1.1.1",
+  "appearance": {
+    "design": "lithic",
+    "colours": "ryoku",
+    "contrast": "standard",
+    "tint": "off",
+    "mode": "dark"
+  },
+  "wallpaperSha256": "5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d6235014",
+  "wallpaperProvenance": "Existing imagegen forest test fixture; original prompt preserved in Python screenshots/README.md",
+  "runtimeSourceSha256": "366568802ac47fc457c02cc49e5430fd75e84bab7fc405bae6e4b5c7a9d15506",
+  "runtimeSourceFiles": 280,
+  "platformSha256": {
+    "ryoku/shell/quickshell/shell/services/Theme.qml": "5bf6058ed2fd25c9b24c832c5f16b4c34da00889a29debb783f3e2914368e326",
+    "ryoku/shell/quickshell/shell/barkit/StyleRect.qml": "d8154a04fc6cba3e87c853dc7706aa1e61f6722cd6dc417dbc17a78c38d7df4e",
+    "ryoku/ui/Singletons/StylePalette.qml": "813087fc755142463b2508216b4bcf4212f160503f81cba6d5d4a9d6cb31aa4f",
+    "ryoku/ui/Singletons/Tokens.qml": "2882ca17c3ea9d28a55badc904849148821e3e47cc2c495c27ef7ac3dc2a5428",
+    "docs/lithic/library/qml/Lithic/Lithic.qml": "efcff2a80096a5fdccf6e9387f164f27bbf722bef0da391b7a37e22e5f3d3791"
+  },
+  "platformArchive": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/source-final/platform",
+  "nativeSceneOnly": true,
+  "processing": "direct grim output/regions; lossless WebP encoding only where metadata uses WebP; no compositing or retouching",
+  "images": {
+    "screenshots/subshell/desktop.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/python/screenshots/subshell/desktop.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-captures/subshell/desktop.png",
+      "nativeOutputSha256": "9076739c9e5c572d1c8bba9d8752573dfc96df7055e00dc4d7c24057a3ef1189",
+      "sha256": "9076739c9e5c572d1c8bba9d8752573dfc96df7055e00dc4d7c24057a3ef1189",
+      "bytes": 2091015,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capturedAt": "2026-11-29T08:46:06.657276+00:00",
+      "region": "full native1920x1080 output",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-anxr1erc/subshell/shell.qml",
+      "sceneSha256": "64925309e603dafa19d94e0a2094769dee2c939bec060edb4740ded884184537",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-anxr1erc/subshell/qs.log"
+    },
+    "screenshots/subshell/quick-actions.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/python/screenshots/subshell/quick-actions.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-captures/subshell/quick-actions.png",
+      "nativeOutputSha256": "0cd281b132aa790d07945958c4f5462635a99af58d904114d78772e7378002ef",
+      "sha256": "0cd281b132aa790d07945958c4f5462635a99af58d904114d78772e7378002ef",
+      "bytes": 1662472,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capturedAt": "2026-11-29T08:46:13.780081+00:00",
+      "region": "full native1920x1080 output",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-anxr1erc/subshell/shell.qml",
+      "sceneSha256": "64925309e603dafa19d94e0a2094769dee2c939bec060edb4740ded884184537",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-anxr1erc/subshell/qs.log"
+    },
+    "screenshots/subshell/launcher.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/python/screenshots/subshell/launcher.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-captures/subshell/launcher.png",
+      "nativeOutputSha256": "a76ab146f64fee07c5f3129a5500eb2bf330f3cd35b375886cfcaac3798acfa1",
+      "sha256": "a76ab146f64fee07c5f3129a5500eb2bf330f3cd35b375886cfcaac3798acfa1",
+      "bytes": 2004934,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capturedAt": "2026-11-29T08:46:16.809998+00:00",
+      "region": "full native1920x1080 output",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-anxr1erc/subshell/shell.qml",
+      "sceneSha256": "64925309e603dafa19d94e0a2094769dee2c939bec060edb4740ded884184537",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-anxr1erc/subshell/qs.log"
+    },
+    "screenshots/subshell/settings.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/python/screenshots/subshell/settings.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-captures/subshell/settings.png",
+      "nativeOutputSha256": "fb5821657e63b84b93f4c396e2d7c891835c15dd1d0b58c38fb42d2dea2a602c",
+      "sha256": "fb5821657e63b84b93f4c396e2d7c891835c15dd1d0b58c38fb42d2dea2a602c",
+      "bytes": 1059139,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capturedAt": "2026-11-29T08:46:24.622783+00:00",
+      "region": "full native1920x1080 output",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-anxr1erc/subshell/shell.qml",
+      "sceneSha256": "64925309e603dafa19d94e0a2094769dee2c939bec060edb4740ded884184537",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-anxr1erc/subshell/qs.log"
+    },
+    "screenshots/bar/desktop.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/python/screenshots/bar/desktop.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-captures/bar/desktop.png",
+      "nativeOutputSha256": "e1b4a91426eb8da0ed9c8110bf294403294e1400f56f9e6f7772e2f4e7ba9837",
+      "sha256": "e1b4a91426eb8da0ed9c8110bf294403294e1400f56f9e6f7772e2f4e7ba9837",
+      "bytes": 83941,
+      "dimensions": [
+        1920,
+        90
+      ],
+      "capturedAt": "2026-11-29T08:57:54.326136+00:00",
+      "region": "0,0 1920x90",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-h_tr1wtb/bar/shell.qml",
+      "sceneSha256": "d5cc2d91d2531d5e23dc13306139a2e132b8fec6850c6a5bf117932370694098",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-h_tr1wtb/bar/qs.log"
+    },
+    "screenshots/bar/calendar.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/python/screenshots/bar/calendar.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-captures/bar/calendar.png",
+      "nativeOutputSha256": "3a4c124ca67eab55412c6407dba876ba46fef19f1e9598c887145f77af342734",
+      "sha256": "3a4c124ca67eab55412c6407dba876ba46fef19f1e9598c887145f77af342734",
+      "bytes": 238547,
+      "dimensions": [
+        1440,
+        620
+      ],
+      "capturedAt": "2026-11-29T08:57:59.370001+00:00",
+      "region": "240,0 1440x620",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-h_tr1wtb/bar/shell.qml",
+      "sceneSha256": "d5cc2d91d2531d5e23dc13306139a2e132b8fec6850c6a5bf117932370694098",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-h_tr1wtb/bar/qs.log"
+    },
+    "screenshots/bar/volume.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/python/screenshots/bar/volume.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-captures/bar/volume.png",
+      "nativeOutputSha256": "f5c9dd0cf31d619c2ac34baf9b1b161b349ed6e75d66e4d6dfb631e3c6d597f9",
+      "sha256": "f5c9dd0cf31d619c2ac34baf9b1b161b349ed6e75d66e4d6dfb631e3c6d597f9",
+      "bytes": 134091,
+      "dimensions": [
+        500,
+        720
+      ],
+      "capturedAt": "2026-11-29T08:58:01.329949+00:00",
+      "region": "1420,0 500x720",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-h_tr1wtb/bar/shell.qml",
+      "sceneSha256": "d5cc2d91d2531d5e23dc13306139a2e132b8fec6850c6a5bf117932370694098",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-h_tr1wtb/bar/qs.log"
+    },
+    "screenshots/dock/desktop.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/python/screenshots/dock/desktop.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-captures/dock/desktop.png",
+      "nativeOutputSha256": "9f743c542d7e55a8b52d92d99161778bf19b5c7bd9815d8059335cb5a2b91083",
+      "sha256": "9f743c542d7e55a8b52d92d99161778bf19b5c7bd9815d8059335cb5a2b91083",
+      "bytes": 87991,
+      "dimensions": [
+        380,
+        230
+      ],
+      "capturedAt": "2026-11-29T08:43:46.145143+00:00",
+      "region": "780,850 380x230",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-u3lm11kz/dock/shell.qml",
+      "sceneSha256": "f48fe2374ac14bc3974bbe4ee09398426263db8f6737491d4cb28f245123d360",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-u3lm11kz/dock/qs.log"
+    },
+    "screenshots/dock/app-menu.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/python/screenshots/dock/app-menu.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-captures/dock/app-menu.png",
+      "nativeOutputSha256": "455e5f4cc33551125d489bf2fd0c322b76ca6b3389d78840ec2cbd49efef44d0",
+      "sha256": "455e5f4cc33551125d489bf2fd0c322b76ca6b3389d78840ec2cbd49efef44d0",
+      "bytes": 196309,
+      "dimensions": [
+        440,
+        460
+      ],
+      "capturedAt": "2026-11-29T08:43:47.825279+00:00",
+      "region": "740,620 440x460",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-u3lm11kz/dock/shell.qml",
+      "sceneSha256": "f48fe2374ac14bc3974bbe4ee09398426263db8f6737491d4cb28f245123d360",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-u3lm11kz/dock/qs.log"
+    },
+    "screenshots/dock/compact.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/python/screenshots/dock/compact.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-captures/dock/compact.png",
+      "nativeOutputSha256": "d7ce4b27674a1f31161533d85e82718709d9dd0fe0ba6806304495535f20fb3f",
+      "sha256": "d7ce4b27674a1f31161533d85e82718709d9dd0fe0ba6806304495535f20fb3f",
+      "bytes": 95364,
+      "dimensions": [
+        380,
+        230
+      ],
+      "capturedAt": "2026-11-29T08:43:49.473060+00:00",
+      "region": "780,850 380x230",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-u3lm11kz/dock/shell.qml",
+      "sceneSha256": "f48fe2374ac14bc3974bbe4ee09398426263db8f6737491d4cb28f245123d360",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-u3lm11kz/dock/qs.log"
+    },
+    "screenshots/launcher/applications.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/python/screenshots/launcher/applications.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-captures/launcher/applications.png",
+      "nativeOutputSha256": "0012a68cc50de1715182e0fedc4acf7cc320e3e522638d94b10b08e5f5ee6e65",
+      "sha256": "0012a68cc50de1715182e0fedc4acf7cc320e3e522638d94b10b08e5f5ee6e65",
+      "bytes": 158181,
+      "dimensions": [
+        840,
+        460
+      ],
+      "capturedAt": "2026-11-29T08:44:00.652750+00:00",
+      "region": "540,0 840x460",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-v9djd998/launcher/shell.qml",
+      "sceneSha256": "1872173d4dfcd98014a392d6ea6f0b86b8bf496f39abb46d5204c49d79850e60",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-v9djd998/launcher/qs.log"
+    },
+    "screenshots/launcher/search.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/python/screenshots/launcher/search.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-captures/launcher/search.png",
+      "nativeOutputSha256": "a94203cc43574ea0834389b2ff96a9c7d508e8aa1055db6f87a310c6431c4f11",
+      "sha256": "a94203cc43574ea0834389b2ff96a9c7d508e8aa1055db6f87a310c6431c4f11",
+      "bytes": 45209,
+      "dimensions": [
+        840,
+        190
+      ],
+      "capturedAt": "2026-11-29T08:44:03.342155+00:00",
+      "region": "540,0 840x190",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-v9djd998/launcher/shell.qml",
+      "sceneSha256": "1872173d4dfcd98014a392d6ea6f0b86b8bf496f39abb46d5204c49d79850e60",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-v9djd998/launcher/qs.log"
+    },
+    "screenshots/launcher/calculator.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/python/screenshots/launcher/calculator.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-captures/launcher/calculator.png",
+      "nativeOutputSha256": "50e90682696588cb1a2d481d20e97944d338443cfdda1eb98cf6bb0ad5f4a1ce",
+      "sha256": "50e90682696588cb1a2d481d20e97944d338443cfdda1eb98cf6bb0ad5f4a1ce",
+      "bytes": 49015,
+      "dimensions": [
+        840,
+        190
+      ],
+      "capturedAt": "2026-11-29T08:44:05.968603+00:00",
+      "region": "540,0 840x190",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-v9djd998/launcher/shell.qml",
+      "sceneSha256": "1872173d4dfcd98014a392d6ea6f0b86b8bf496f39abb46d5204c49d79850e60",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/python-desktop-v9djd998/launcher/qs.log"
+    }
+  },
+  "preview": {
+    "output": "/home/nero/Work/ryostore-revamped/subshells/python/preview.webp",
+    "sha256": "9bc0f5dd70dc1f04070fb8eb55e18fe97d9a8cb8048b008a50b8052668cd5361",
+    "source": "screenshots/subshell/desktop.png"
+  },
+  "limitations": [
+    "Private hardware/system buses and audio disconnected; empty/off readings are actual fixture state",
+    "Wm output/workspace data is a fixture",
+    "Not resource measurements or owner acceptance"
+  ]
+}

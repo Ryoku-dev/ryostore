@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Imi Session"
+description = "Imi's full-screen session menu: lock, sleep, log out, OLED saver, hibernate, shut down, reboot and reboot to firmware settings."
+screenshots = ["screenshots/subshell/session.webp"]

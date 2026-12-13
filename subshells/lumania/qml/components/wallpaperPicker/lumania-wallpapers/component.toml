@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Lumania Filmstrip"
+description = "The Ryogami wallpaper filmstrip in a notch at the bottom centre of each screen. It opens on hover or with Super+W and applies a pick through Ryogami."

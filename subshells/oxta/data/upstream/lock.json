@@ -1,0 +1,3093 @@
+{
+  "files": {
+    "data/source/colors/Ayu/dark": {
+      "blob": "070b7bc82c721a509d041a2def3e93f3af43a4de",
+      "path": "assets/colors/Ayu/dark",
+      "sha256": "e6c33697314078e611eb5e94aa787e5cd7957eeeeb7d081dc67b351aa7f62b8b",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e6c33697314078e611eb5e94aa787e5cd7957eeeeb7d081dc67b351aa7f62b8b",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Ayu/dark.json": {
+      "blob": "e02a7b78d890cac5da334bf24d612d4b9e070c69",
+      "path": "assets/colors/Ayu/dark.json",
+      "sha256": "c1cc53898bb2207dcbcc70c194bf79243ff80e3c99f5786e766174c5d23744eb",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c1cc53898bb2207dcbcc70c194bf79243ff80e3c99f5786e766174c5d23744eb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Ayu/light": {
+      "blob": "ecccbb09a36fb6d5ddc18f4b86b4381e644b3803",
+      "path": "assets/colors/Ayu/light",
+      "sha256": "802e58e3f4b3defc0f6147ccc81f465c60c42eb69f8778b10d3d87f124a326a8",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "802e58e3f4b3defc0f6147ccc81f465c60c42eb69f8778b10d3d87f124a326a8",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Ayu/light.json": {
+      "blob": "2dcd8f34883c17209526f40ef6047532beb87f43",
+      "path": "assets/colors/Ayu/light.json",
+      "sha256": "5483ae9f4a42fb24941de126cab668500fd66faeb4e95671581032d0968429eb",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5483ae9f4a42fb24941de126cab668500fd66faeb4e95671581032d0968429eb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Catppuccin/dark": {
+      "blob": "8691571dcd20ea6bab712ff90aedfbf07e91ac3e",
+      "path": "assets/colors/Catppuccin/dark",
+      "sha256": "8679abe6ea32e256cdcff2a07f611717f4d7bc600d2724b8bd12aec92a111898",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "8679abe6ea32e256cdcff2a07f611717f4d7bc600d2724b8bd12aec92a111898",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Catppuccin/dark.json": {
+      "blob": "3e3df5da0c91cf11f6332ac515d56d71f38bc064",
+      "path": "assets/colors/Catppuccin/dark.json",
+      "sha256": "ca52fde76e11df8fd394bc335ae06b3d59e2a8b388ec36d39f65c976db6551b9",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ca52fde76e11df8fd394bc335ae06b3d59e2a8b388ec36d39f65c976db6551b9",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Catppuccin/light": {
+      "blob": "9a764489f11a96ae12c5753fa7fbfbd1ad584aad",
+      "path": "assets/colors/Catppuccin/light",
+      "sha256": "e44f57dd1f5308a52b591145452661d0959cc8290d5bd320e617cc15bd297371",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e44f57dd1f5308a52b591145452661d0959cc8290d5bd320e617cc15bd297371",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Catppuccin/light.json": {
+      "blob": "3b0b936fd05e867b2cb1acdcf6a2debf45ec3e93",
+      "path": "assets/colors/Catppuccin/light.json",
+      "sha256": "edff95b1b4e4562a5fa65fa6e349dd6a605b85e4d93e24caf3f389764daa0f50",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "edff95b1b4e4562a5fa65fa6e349dd6a605b85e4d93e24caf3f389764daa0f50",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Everforest/dark": {
+      "blob": "06ca56e747d291f12f4d013c89a7b3dbd678c5d5",
+      "path": "assets/colors/Everforest/dark",
+      "sha256": "0edb8a860c0bf35f2baecf05d7302304140c59077aac122538abab705191a4da",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0edb8a860c0bf35f2baecf05d7302304140c59077aac122538abab705191a4da",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Everforest/dark.json": {
+      "blob": "cd6ff07676d2eccb30c4b7c56800954fe32734e1",
+      "path": "assets/colors/Everforest/dark.json",
+      "sha256": "92961830cc02b3fe6b8349629386ec8f75560c2d80bce97fa56e7d8a8c8bd36b",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "92961830cc02b3fe6b8349629386ec8f75560c2d80bce97fa56e7d8a8c8bd36b",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Everforest/light": {
+      "blob": "d53bd555d15060756b8fb021c01ccf3098adf840",
+      "path": "assets/colors/Everforest/light",
+      "sha256": "a14b0228240e3911c462f02f60489fd77690b327340a2b28bce0d39407f9f7a4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "a14b0228240e3911c462f02f60489fd77690b327340a2b28bce0d39407f9f7a4",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Everforest/light.json": {
+      "blob": "97e2cf878376260b971502c681aefafceb3be120",
+      "path": "assets/colors/Everforest/light.json",
+      "sha256": "17ef2962ae1d997c9ccca4da4fc5507ca0c5c8e809b6f5a9caa471a42852941d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "17ef2962ae1d997c9ccca4da4fc5507ca0c5c8e809b6f5a9caa471a42852941d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/GitHub/dark": {
+      "blob": "229c8ddb6f1bc988451dd33a559a5bad6c00c078",
+      "path": "assets/colors/GitHub/dark",
+      "sha256": "bfe7ae8ab56d3227d3fa5f131b1e7cdffd69d855bd5f072a4849ae921ffec87d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "bfe7ae8ab56d3227d3fa5f131b1e7cdffd69d855bd5f072a4849ae921ffec87d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/GitHub/dark.json": {
+      "blob": "d4c588932836cca248f0a406813b33eb0ed5dd01",
+      "path": "assets/colors/GitHub/dark.json",
+      "sha256": "f16ebef7a56383eaaaebf7cea07e8b64bbfd8ebdb9dcab97bc983cd02e413ea6",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "f16ebef7a56383eaaaebf7cea07e8b64bbfd8ebdb9dcab97bc983cd02e413ea6",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/GitHub/light": {
+      "blob": "c196915a0609eb5a08e0d818abdcdb270926a36b",
+      "path": "assets/colors/GitHub/light",
+      "sha256": "104552098d265597fba5439022ce829fdc079220aaa325273a44defd3ad90cce",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "104552098d265597fba5439022ce829fdc079220aaa325273a44defd3ad90cce",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/GitHub/light.json": {
+      "blob": "66f4e9fde2371fa01e066878ec38dcb022b64564",
+      "path": "assets/colors/GitHub/light.json",
+      "sha256": "df89e65b6d9d8438046b2cdca7f93680e4f5afc4c16636c24a9724d54069295a",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "df89e65b6d9d8438046b2cdca7f93680e4f5afc4c16636c24a9724d54069295a",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Gruvbox/dark": {
+      "blob": "988d139b4424689415572db04bf395a4b4d13886",
+      "path": "assets/colors/Gruvbox/dark",
+      "sha256": "3bf8bfcd9d6a73b9b100cf95d1c18b6f681f1b0f3a91e1314c0aa34159222362",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "3bf8bfcd9d6a73b9b100cf95d1c18b6f681f1b0f3a91e1314c0aa34159222362",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Gruvbox/dark.json": {
+      "blob": "40702f8746d4fbc0fbabc7a363704a6ea37ac102",
+      "path": "assets/colors/Gruvbox/dark.json",
+      "sha256": "7ff04ced7922cc2258f386ce041a2f0e7b4732130df7fbe67f13382621cac82a",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7ff04ced7922cc2258f386ce041a2f0e7b4732130df7fbe67f13382621cac82a",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Gruvbox/light": {
+      "blob": "6116a54e79bb3dc007ab264fcf34daffc2e50c33",
+      "path": "assets/colors/Gruvbox/light",
+      "sha256": "44fc477c33f023b5a6e57def4fda4742a21c4f058d9cece359512c1ea420e06d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "44fc477c33f023b5a6e57def4fda4742a21c4f058d9cece359512c1ea420e06d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Gruvbox/light.json": {
+      "blob": "c96cef25bce9de465cb349481636886bb3060011",
+      "path": "assets/colors/Gruvbox/light.json",
+      "sha256": "fc3ea168e09f490ca92a3e980edf0e140d7691314726cd33a555bf16c20ac656",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "fc3ea168e09f490ca92a3e980edf0e140d7691314726cd33a555bf16c20ac656",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Kanagawa/dark": {
+      "blob": "5b90beacc941438211bf38ce06e7d0acb07cf26b",
+      "path": "assets/colors/Kanagawa/dark",
+      "sha256": "3fc89d15670c478bdedf2a69c23cabc31b680b0b093a17e19170350da9092975",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "3fc89d15670c478bdedf2a69c23cabc31b680b0b093a17e19170350da9092975",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Kanagawa/dark.json": {
+      "blob": "a16cb394a6a92ab95a7e99909c201309e68afb65",
+      "path": "assets/colors/Kanagawa/dark.json",
+      "sha256": "160ebad1535e5775fd81179055d307ed26710acaf3fc94448b2c2196566d9d27",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "160ebad1535e5775fd81179055d307ed26710acaf3fc94448b2c2196566d9d27",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Kanagawa/light": {
+      "blob": "301df9708eafbfd21a1d38ec83fd0839b214e2b6",
+      "path": "assets/colors/Kanagawa/light",
+      "sha256": "cbcea424e161425484f5eb06f76a3aefd55f131b14469c80e0856b4a88dec1af",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "cbcea424e161425484f5eb06f76a3aefd55f131b14469c80e0856b4a88dec1af",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Kanagawa/light.json": {
+      "blob": "c620cd7eb3a13d7536ce043457a366f930eddd72",
+      "path": "assets/colors/Kanagawa/light.json",
+      "sha256": "4bc7e9d832bfce51501ee620ec0c31dedb43fef6bd6adde3b7387f7236cee4ce",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "4bc7e9d832bfce51501ee620ec0c31dedb43fef6bd6adde3b7387f7236cee4ce",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Nord/dark": {
+      "blob": "4141e870349547349ae25280a7a4c2b2f4af3a08",
+      "path": "assets/colors/Nord/dark",
+      "sha256": "9fa5ba90e3e34c107145aaffa426a65c3548d774c13ed862b9dd0b606e1d1245",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9fa5ba90e3e34c107145aaffa426a65c3548d774c13ed862b9dd0b606e1d1245",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Nord/dark.json": {
+      "blob": "bb77d77ba092d34ffd38d19ea3b02033a073d0b5",
+      "path": "assets/colors/Nord/dark.json",
+      "sha256": "0bd41976958ebe6d64a5874674dabafd7f4a17550adb4a14eb52ec1bc6ecce11",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0bd41976958ebe6d64a5874674dabafd7f4a17550adb4a14eb52ec1bc6ecce11",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Nord/light": {
+      "blob": "e3582dc614a04263e1f3cde886c3993eeb947c88",
+      "path": "assets/colors/Nord/light",
+      "sha256": "ff3f12aa9c16b6e7815ef5a8d4f86221ef385344dd2112be160f247a8f7303a8",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ff3f12aa9c16b6e7815ef5a8d4f86221ef385344dd2112be160f247a8f7303a8",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Nord/light.json": {
+      "blob": "52c3944957316fe29b051a14a8a3e89fcbdfb776",
+      "path": "assets/colors/Nord/light.json",
+      "sha256": "00cc74efbe29278a7c7dac3add10468da51b3863baa6fd940b4f909a16f1c6ed",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "00cc74efbe29278a7c7dac3add10468da51b3863baa6fd940b4f909a16f1c6ed",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Paradise/dark": {
+      "blob": "af2aa72729943463787c91afdd851bd6e9999c86",
+      "path": "assets/colors/Paradise/dark",
+      "sha256": "d4d8470188b69958a7d644a5bafab60efe0ce79299184c1790817a6cdc81b655",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d4d8470188b69958a7d644a5bafab60efe0ce79299184c1790817a6cdc81b655",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Paradise/dark.json": {
+      "blob": "bfb4714399a344006b11c8d7f438b3959660dc3f",
+      "path": "assets/colors/Paradise/dark.json",
+      "sha256": "008be598d4e0f2decc78e29e0a0875ca5dc7fa6364386946da86ab152e5c8054",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "008be598d4e0f2decc78e29e0a0875ca5dc7fa6364386946da86ab152e5c8054",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Paradise/light": {
+      "blob": "0d769b1276890bed899573ead110460309605b65",
+      "path": "assets/colors/Paradise/light",
+      "sha256": "e0ee2c347399a6a13046652e69da589f4e2f535f5f80e28abd68bf10c66a689d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e0ee2c347399a6a13046652e69da589f4e2f535f5f80e28abd68bf10c66a689d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Paradise/light.json": {
+      "blob": "3215d85111e484adc34c73609504f0a587ad65ec",
+      "path": "assets/colors/Paradise/light.json",
+      "sha256": "b39b28ad0d1514312b3f4b60f10719efa93c568c171e7513763f2d559eff6608",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b39b28ad0d1514312b3f4b60f10719efa93c568c171e7513763f2d559eff6608",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Posterpole/dark": {
+      "blob": "280df1ca93a4ec6b9468c90d3c8775c1cc7e1904",
+      "path": "assets/colors/Posterpole/dark",
+      "sha256": "307a46486959968ea57ecc0349055348805205aaff287dc2a972e98a77437812",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "307a46486959968ea57ecc0349055348805205aaff287dc2a972e98a77437812",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Posterpole/dark.json": {
+      "blob": "0409facbeaff99c245d6efe7613340f15c99a7b3",
+      "path": "assets/colors/Posterpole/dark.json",
+      "sha256": "e4ba49820f8c3f38255d0edaf2b78ea5a1c32d43e2a1e5d4c4c374285b9cb86e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e4ba49820f8c3f38255d0edaf2b78ea5a1c32d43e2a1e5d4c4c374285b9cb86e",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Posterpole/light": {
+      "blob": "030b435a6ed328f543d03879e32f6b02d7e5ab8e",
+      "path": "assets/colors/Posterpole/light",
+      "sha256": "962c6939cad7edf8a7a9ead73f9069fc2278520b80df3b64548f53645a200de0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "962c6939cad7edf8a7a9ead73f9069fc2278520b80df3b64548f53645a200de0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Posterpole/light.json": {
+      "blob": "407112e86e2a06a0a36ebaf7ae48490c3db1aa94",
+      "path": "assets/colors/Posterpole/light.json",
+      "sha256": "5e53c85ff04e7bd2f441a88ca5105eb213bfaa0e86eab6744edfa12911fb0f01",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5e53c85ff04e7bd2f441a88ca5105eb213bfaa0e86eab6744edfa12911fb0f01",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Rose Pine/dark": {
+      "blob": "5ba4133503805dadfb6ccdc655219edc2c82c733",
+      "path": "assets/colors/Rose Pine/dark",
+      "sha256": "a925d7ba5de7ecd452dceaf9324945477e3f626ecc42ce3a5047f24382004631",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "a925d7ba5de7ecd452dceaf9324945477e3f626ecc42ce3a5047f24382004631",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Rose Pine/dark.json": {
+      "blob": "e635aab19499c1345a6a94ca645fce32d983821e",
+      "path": "assets/colors/Rose Pine/dark.json",
+      "sha256": "ffbde58f614276770bc616608144fa8dbfa1834f0e2d5055e4671591cb32acc8",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ffbde58f614276770bc616608144fa8dbfa1834f0e2d5055e4671591cb32acc8",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Rose Pine/light": {
+      "blob": "0d1172702d72adaeabac2070169bd42075aa993a",
+      "path": "assets/colors/Rose Pine/light",
+      "sha256": "415aed01218f42f773a20a66eae8d7f49da1e93af356f661f98b7580914afb07",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "415aed01218f42f773a20a66eae8d7f49da1e93af356f661f98b7580914afb07",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Rose Pine/light.json": {
+      "blob": "7735039ae03572a346b0c2cc06c47a6477eb67ca",
+      "path": "assets/colors/Rose Pine/light.json",
+      "sha256": "75c16e723e07f0977e4e6fa9d164243aff782489eb81e81fa0bf48c1aec57022",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "75c16e723e07f0977e4e6fa9d164243aff782489eb81e81fa0bf48c1aec57022",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Tokyonight/dark": {
+      "blob": "2cbd05dafeec0a2f0dd53d94335d71a215dd5ee0",
+      "path": "assets/colors/Tokyonight/dark",
+      "sha256": "1b0532dfea9dab527b523fe898670ed62c7057edbc105ee82dd74a6ab59b86d0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1b0532dfea9dab527b523fe898670ed62c7057edbc105ee82dd74a6ab59b86d0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Tokyonight/dark.json": {
+      "blob": "6939b785af9293284f54922a0ea8761021f6667a",
+      "path": "assets/colors/Tokyonight/dark.json",
+      "sha256": "0f1ec4e8661d14e7dd8eddb4d8a05ec40ae57fe97f91779a4acdeb4761909874",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0f1ec4e8661d14e7dd8eddb4d8a05ec40ae57fe97f91779a4acdeb4761909874",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Tokyonight/light": {
+      "blob": "8ec8ca3d039cef0aacae9f3c70ffc9b565ad98e0",
+      "path": "assets/colors/Tokyonight/light",
+      "sha256": "1f3d6bd1e1d3c45b06197cf126a625875afa2a52fa83db93f1ed92f3175c6a71",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1f3d6bd1e1d3c45b06197cf126a625875afa2a52fa83db93f1ed92f3175c6a71",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Tokyonight/light.json": {
+      "blob": "c4f8a88223d71a087fdbe3bb9c6788354e4bd605",
+      "path": "assets/colors/Tokyonight/light.json",
+      "sha256": "fb70a98c6b7953edf6fd3aaf00739b9dd3a4665c378d7aaf6f78d9b7d99f797f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "fb70a98c6b7953edf6fd3aaf00739b9dd3a4665c378d7aaf6f78d9b7d99f797f",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Yoru/dark": {
+      "blob": "05eefaca701a29c059ffd8d154492f860645f1bf",
+      "path": "assets/colors/Yoru/dark",
+      "sha256": "7a731720a15338548a4db457b5e1b2ca1f89f3e25f754b49bb7cc874303c0771",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7a731720a15338548a4db457b5e1b2ca1f89f3e25f754b49bb7cc874303c0771",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Yoru/dark.json": {
+      "blob": "3699a6050ff6c8df8faff05115bd7e841079fdf1",
+      "path": "assets/colors/Yoru/dark.json",
+      "sha256": "77e664c197b67142c83a01c65fdd7335fc4ae68530b476bffc2a13f66c6450dc",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "77e664c197b67142c83a01c65fdd7335fc4ae68530b476bffc2a13f66c6450dc",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Yoru/light": {
+      "blob": "6d48f50614973c938add1ca53a3a2fc28fff9f62",
+      "path": "assets/colors/Yoru/light",
+      "sha256": "565e457fb02bc6ad17a14d8081bc0ccaa0eb4a17c503682b99cb4cb6c3c20f39",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "565e457fb02bc6ad17a14d8081bc0ccaa0eb4a17c503682b99cb4cb6c3c20f39",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/colors/Yoru/light.json": {
+      "blob": "3c2a8e83a06ee70399fc9cba00926d44bfd82007",
+      "path": "assets/colors/Yoru/light.json",
+      "sha256": "bac7c9f8b2f42e7e979b58a13cd4b9aef9828c78756a97ebc0ad470504290b15",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "bac7c9f8b2f42e7e979b58a13cd4b9aef9828c78756a97ebc0ad470504290b15",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Ambxst Default/bar.json": {
+      "blob": "80b6f114393fda56d5b1f5100749ebedf1501172",
+      "path": "assets/presets/Ambxst Default/bar.json",
+      "sha256": "753ba8ac3b5f22ebacbf73ab069a38f0154f528175f5e78f35aa6fad336563bc",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "753ba8ac3b5f22ebacbf73ab069a38f0154f528175f5e78f35aa6fad336563bc",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Ambxst Default/compositor.json": {
+      "blob": "98c07de385b3dcee8634d1d12be98ca279a09fd1",
+      "path": "assets/presets/Ambxst Default/compositor.json",
+      "sha256": "697513a9d14802cb1b33cb9f2c2b3fdcdd23c15120acbadb58e555576e9b48fc",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "697513a9d14802cb1b33cb9f2c2b3fdcdd23c15120acbadb58e555576e9b48fc",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Ambxst Default/desktop.json": {
+      "blob": "9144404966f449b5d51b942339a3fc738ee00bff",
+      "path": "assets/presets/Ambxst Default/desktop.json",
+      "sha256": "c39ea9c3549ae1ffa9d29d5cdbbfa8532873a9f0dc054cdc5513a64c3a6c0adb",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c39ea9c3549ae1ffa9d29d5cdbbfa8532873a9f0dc054cdc5513a64c3a6c0adb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Ambxst Default/dock.json": {
+      "blob": "d53b16cdc125fd876bfab8b63c4d123bd20a4682",
+      "path": "assets/presets/Ambxst Default/dock.json",
+      "sha256": "f213a6fb5c03fa7d800c647df1a21b4763ecfe2c3cafde4cdbdb740eb4b1beb0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "f213a6fb5c03fa7d800c647df1a21b4763ecfe2c3cafde4cdbdb740eb4b1beb0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Ambxst Default/info.json": {
+      "blob": "a74bb85af89028e9fd202fa06c2ed2346d07d9e5",
+      "path": "assets/presets/Ambxst Default/info.json",
+      "sha256": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Ambxst Default/lockscreen.json": {
+      "blob": "7da0e440c4cc06fe24da250cbde79221d81a3cdc",
+      "path": "assets/presets/Ambxst Default/lockscreen.json",
+      "sha256": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Ambxst Default/notch.json": {
+      "blob": "19801a0aef2409cf93982f4625a9a6cf23610947",
+      "path": "assets/presets/Ambxst Default/notch.json",
+      "sha256": "a717a4a397c42317c0f9fabdac3d26b68520aab52b05b20e35f1b9fa0f125eda",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "a717a4a397c42317c0f9fabdac3d26b68520aab52b05b20e35f1b9fa0f125eda",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Ambxst Default/overview.json": {
+      "blob": "626e5273d25f5b337f946bf57a8b2e5624e7f41d",
+      "path": "assets/presets/Ambxst Default/overview.json",
+      "sha256": "e7a8c05598d7ffe46be625a34b8057c883c91ecdb7f5a3f4b5348df7b323c2e4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e7a8c05598d7ffe46be625a34b8057c883c91ecdb7f5a3f4b5348df7b323c2e4",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Ambxst Default/performance.json": {
+      "blob": "3f1e1b3678eec2d6f1c8c5daf81afd9401ce22e8",
+      "path": "assets/presets/Ambxst Default/performance.json",
+      "sha256": "6c8a5d88814c365a8475646627e3d7ee8b5bd32adafb8c34f899b45d70459a29",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "6c8a5d88814c365a8475646627e3d7ee8b5bd32adafb8c34f899b45d70459a29",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Ambxst Default/system.json": {
+      "blob": "234bfbf22debc1efb6346530dc6c339330d61725",
+      "path": "assets/presets/Ambxst Default/system.json",
+      "sha256": "f42041226139e9590eb97d27c0cfb3cff92632eff5730d29c386ce0cc390495a",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "f42041226139e9590eb97d27c0cfb3cff92632eff5730d29c386ce0cc390495a",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Ambxst Default/theme.json": {
+      "blob": "5192f49a4ab2c7d4e8977f78df26b9c28288f242",
+      "path": "assets/presets/Ambxst Default/theme.json",
+      "sha256": "52b80a300aaa0d66f742b682f85c1afe8a26e2f03bcbfb3b5ae83b3c90eb10c0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "52b80a300aaa0d66f742b682f85c1afe8a26e2f03bcbfb3b5ae83b3c90eb10c0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Ambxst Default/workspaces.json": {
+      "blob": "fe34399768d9972b1c2595697f95a0e4eafb57fa",
+      "path": "assets/presets/Ambxst Default/workspaces.json",
+      "sha256": "d1b1ce3262865e7fefa07a99bf1a9c5c261835e3e69c06ba37505f0ba6e7869f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d1b1ce3262865e7fefa07a99bf1a9c5c261835e3e69c06ba37505f0ba6e7869f",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Caelestiax/bar.json": {
+      "blob": "6c75fdc76a0caf4ed8503498c5ef38959553ade0",
+      "path": "assets/presets/Caelestiax/bar.json",
+      "sha256": "911427a9c34803a40a2c70b44434da519126270c2de72e5de21a311e9d756812",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "911427a9c34803a40a2c70b44434da519126270c2de72e5de21a311e9d756812",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Caelestiax/compositor.json": {
+      "blob": "12c7bcfd6b031d9eed3ce42af95f09c3a962ae3a",
+      "path": "assets/presets/Caelestiax/compositor.json",
+      "sha256": "fca939ef30343f8b089fef435c38374dc25b87507890d0257df85f6517787690",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "fca939ef30343f8b089fef435c38374dc25b87507890d0257df85f6517787690",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Caelestiax/desktop.json": {
+      "blob": "9144404966f449b5d51b942339a3fc738ee00bff",
+      "path": "assets/presets/Caelestiax/desktop.json",
+      "sha256": "c39ea9c3549ae1ffa9d29d5cdbbfa8532873a9f0dc054cdc5513a64c3a6c0adb",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c39ea9c3549ae1ffa9d29d5cdbbfa8532873a9f0dc054cdc5513a64c3a6c0adb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Caelestiax/dock.json": {
+      "blob": "3c60f7162bf489fa83d8c47d4ced2ae0341dd7e4",
+      "path": "assets/presets/Caelestiax/dock.json",
+      "sha256": "1f33f8a45ccfb3d76bc1aeb418423a1b580a749f75f5c614073c35b89a10f6bb",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1f33f8a45ccfb3d76bc1aeb418423a1b580a749f75f5c614073c35b89a10f6bb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Caelestiax/info.json": {
+      "blob": "a74bb85af89028e9fd202fa06c2ed2346d07d9e5",
+      "path": "assets/presets/Caelestiax/info.json",
+      "sha256": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Caelestiax/lockscreen.json": {
+      "blob": "7da0e440c4cc06fe24da250cbde79221d81a3cdc",
+      "path": "assets/presets/Caelestiax/lockscreen.json",
+      "sha256": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Caelestiax/notch.json": {
+      "blob": "b87cabfb9ac43870a7ec18ec8ee641d0e76bf460",
+      "path": "assets/presets/Caelestiax/notch.json",
+      "sha256": "73fbb0711a090b13dacbe84cad80bdb369a01f733fa5786d65b3664547dcf57c",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "73fbb0711a090b13dacbe84cad80bdb369a01f733fa5786d65b3664547dcf57c",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Caelestiax/overview.json": {
+      "blob": "64c54f5a0d92da1863fe654db0f1543a312ba755",
+      "path": "assets/presets/Caelestiax/overview.json",
+      "sha256": "ab2375bb22d9642e84b96a20ccfca3afb4dfdc2a3c8ecf438b6f4238a2c59d64",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ab2375bb22d9642e84b96a20ccfca3afb4dfdc2a3c8ecf438b6f4238a2c59d64",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Caelestiax/performance.json": {
+      "blob": "5e9983e0fd8912f373c818a5498388cf99b153db",
+      "path": "assets/presets/Caelestiax/performance.json",
+      "sha256": "974ec15a02b644a72eaa0ed90a02de925cdcdf1ffa06e0a5b96db020f9ccc937",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "974ec15a02b644a72eaa0ed90a02de925cdcdf1ffa06e0a5b96db020f9ccc937",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Caelestiax/theme.json": {
+      "blob": "31f1a261e8347094dc655f58cd18873d2b767fa9",
+      "path": "assets/presets/Caelestiax/theme.json",
+      "sha256": "911c7702f5a1e2c7160f3f244fac779f314a0acff0e5b6d6a28aff9153fb19fa",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "911c7702f5a1e2c7160f3f244fac779f314a0acff0e5b6d6a28aff9153fb19fa",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Caelestiax/workspaces.json": {
+      "blob": "6786aa63d483348b216a88d0f708efaf4e2e6837",
+      "path": "assets/presets/Caelestiax/workspaces.json",
+      "sha256": "7d6605dc55f7fc3da154bd8c6e28518c5c1c592dbaf5996183c575cb90865749",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7d6605dc55f7fc3da154bd8c6e28518c5c1c592dbaf5996183c575cb90865749",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Dotsquared/bar.json": {
+      "blob": "ea3eeea6349543b37a650a5ad58bbaddcc7e2e45",
+      "path": "assets/presets/Dotsquared/bar.json",
+      "sha256": "dc5454fc009e3681f92b48b4876271695ff6b7a636671a74b99f365fe6e73983",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "dc5454fc009e3681f92b48b4876271695ff6b7a636671a74b99f365fe6e73983",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Dotsquared/compositor.json": {
+      "blob": "07eeac06a1cccbb988a987ac9f88fc62ff203d9e",
+      "path": "assets/presets/Dotsquared/compositor.json",
+      "sha256": "bb24f7c192a32010c381261eaadcd98157878b213cb2634eef04f9369953fab7",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "bb24f7c192a32010c381261eaadcd98157878b213cb2634eef04f9369953fab7",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Dotsquared/desktop.json": {
+      "blob": "2578a68fee29aed29098e716f016d1758b0292ef",
+      "path": "assets/presets/Dotsquared/desktop.json",
+      "sha256": "9012bd130d7fcca5412256cdd3a1b218a41648b39c338bfe042b79bd8dcdb269",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9012bd130d7fcca5412256cdd3a1b218a41648b39c338bfe042b79bd8dcdb269",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Dotsquared/dock.json": {
+      "blob": "42856920bfb900d5009f4f065290f5094173c095",
+      "path": "assets/presets/Dotsquared/dock.json",
+      "sha256": "abed2ea04eff2fbb44ca607a7a73383bd6efe53a6b22f3cafecaff2ab010296f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "abed2ea04eff2fbb44ca607a7a73383bd6efe53a6b22f3cafecaff2ab010296f",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Dotsquared/info.json": {
+      "blob": "a74bb85af89028e9fd202fa06c2ed2346d07d9e5",
+      "path": "assets/presets/Dotsquared/info.json",
+      "sha256": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Dotsquared/lockscreen.json": {
+      "blob": "7da0e440c4cc06fe24da250cbde79221d81a3cdc",
+      "path": "assets/presets/Dotsquared/lockscreen.json",
+      "sha256": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Dotsquared/notch.json": {
+      "blob": "7b39e5b25f7d6c648420458853214fab02960a80",
+      "path": "assets/presets/Dotsquared/notch.json",
+      "sha256": "0d257dbcdfcd658284b8d47785b86b0180c250b8d0b88f33843ecb2965f4270d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0d257dbcdfcd658284b8d47785b86b0180c250b8d0b88f33843ecb2965f4270d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Dotsquared/overview.json": {
+      "blob": "64c54f5a0d92da1863fe654db0f1543a312ba755",
+      "path": "assets/presets/Dotsquared/overview.json",
+      "sha256": "ab2375bb22d9642e84b96a20ccfca3afb4dfdc2a3c8ecf438b6f4238a2c59d64",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ab2375bb22d9642e84b96a20ccfca3afb4dfdc2a3c8ecf438b6f4238a2c59d64",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Dotsquared/performance.json": {
+      "blob": "936905c5e62f7effae62ac44f70de38eea27ae7a",
+      "path": "assets/presets/Dotsquared/performance.json",
+      "sha256": "6f4cf02a53da2b03366d649fc7c1278df98bc6a5a7dfbf98752a74c05251941a",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "6f4cf02a53da2b03366d649fc7c1278df98bc6a5a7dfbf98752a74c05251941a",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Dotsquared/theme.json": {
+      "blob": "da01b092d2afa6a0d0ba68f3cdd9c5404842663b",
+      "path": "assets/presets/Dotsquared/theme.json",
+      "sha256": "879d699cf028336d369538d1cf1054d42f6364e34b638610894ede3a7a075a05",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "879d699cf028336d369538d1cf1054d42f6364e34b638610894ede3a7a075a05",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Dotsquared/workspaces.json": {
+      "blob": "7cc8c6187889909a324fd3f7ac0fdd56d72f9eb6",
+      "path": "assets/presets/Dotsquared/workspaces.json",
+      "sha256": "409a845a75441f68ac4b21a5b029e4c5bbc6b05f4ba1e275548e2033cc29e3a6",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "409a845a75441f68ac4b21a5b029e4c5bbc6b05f4ba1e275548e2033cc29e3a6",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aero/bar.json": {
+      "blob": "9ecc820be27b89bfeb4f58eec92b7be2c6147759",
+      "path": "assets/presets/Frutiger Aero/bar.json",
+      "sha256": "8de8f04b746df2b3ddbbb0f9c07c5ac92262eda0dc76a4e729eb819dee3930b0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "8de8f04b746df2b3ddbbb0f9c07c5ac92262eda0dc76a4e729eb819dee3930b0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aero/compositor.json": {
+      "blob": "faf816336498249fdb3878e0746fe16b1ff36642",
+      "path": "assets/presets/Frutiger Aero/compositor.json",
+      "sha256": "69fde5fcf2f73fcffab5199cc8af95c6d02b6b2a6e5250a4fbf0024bd94c7b27",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "69fde5fcf2f73fcffab5199cc8af95c6d02b6b2a6e5250a4fbf0024bd94c7b27",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aero/desktop.json": {
+      "blob": "7cb07946d17fd8c8f7878512fd33a472be5c70de",
+      "path": "assets/presets/Frutiger Aero/desktop.json",
+      "sha256": "b5d0d6e79a9b987ba2abbd559404293a83a7f2627c2c70a70107c19c7b271f60",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b5d0d6e79a9b987ba2abbd559404293a83a7f2627c2c70a70107c19c7b271f60",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aero/dock.json": {
+      "blob": "bd088f68e5080c8a082a792a8991d418689ae543",
+      "path": "assets/presets/Frutiger Aero/dock.json",
+      "sha256": "b0110fe6e8375f1e89b9b5645062829f2e4e7e1fcb00d9a0c0cc47a0feb990b9",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b0110fe6e8375f1e89b9b5645062829f2e4e7e1fcb00d9a0c0cc47a0feb990b9",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aero/info.json": {
+      "blob": "a74bb85af89028e9fd202fa06c2ed2346d07d9e5",
+      "path": "assets/presets/Frutiger Aero/info.json",
+      "sha256": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aero/lockscreen.json": {
+      "blob": "7da0e440c4cc06fe24da250cbde79221d81a3cdc",
+      "path": "assets/presets/Frutiger Aero/lockscreen.json",
+      "sha256": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aero/notch.json": {
+      "blob": "61689bbe88ded42c5de5c862c5d4f2c3752831e9",
+      "path": "assets/presets/Frutiger Aero/notch.json",
+      "sha256": "6e92e6eed4758dcf9fb00ce44bfd71f51fd820b06aee645fab329e238bffddf2",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "6e92e6eed4758dcf9fb00ce44bfd71f51fd820b06aee645fab329e238bffddf2",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aero/overview.json": {
+      "blob": "626e5273d25f5b337f946bf57a8b2e5624e7f41d",
+      "path": "assets/presets/Frutiger Aero/overview.json",
+      "sha256": "e7a8c05598d7ffe46be625a34b8057c883c91ecdb7f5a3f4b5348df7b323c2e4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e7a8c05598d7ffe46be625a34b8057c883c91ecdb7f5a3f4b5348df7b323c2e4",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aero/performance.json": {
+      "blob": "936905c5e62f7effae62ac44f70de38eea27ae7a",
+      "path": "assets/presets/Frutiger Aero/performance.json",
+      "sha256": "6f4cf02a53da2b03366d649fc7c1278df98bc6a5a7dfbf98752a74c05251941a",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "6f4cf02a53da2b03366d649fc7c1278df98bc6a5a7dfbf98752a74c05251941a",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aero/theme.json": {
+      "blob": "480a64bfe452b964686f1e61ed4411272fb20a7c",
+      "path": "assets/presets/Frutiger Aero/theme.json",
+      "sha256": "772cef87c920a4b7b9326f6a85bc3b87dc610dba9460f5dbd8d8bd6b1a8a9e9c",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "772cef87c920a4b7b9326f6a85bc3b87dc610dba9460f5dbd8d8bd6b1a8a9e9c",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aero/workspaces.json": {
+      "blob": "fe34399768d9972b1c2595697f95a0e4eafb57fa",
+      "path": "assets/presets/Frutiger Aero/workspaces.json",
+      "sha256": "d1b1ce3262865e7fefa07a99bf1a9c5c261835e3e69c06ba37505f0ba6e7869f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d1b1ce3262865e7fefa07a99bf1a9c5c261835e3e69c06ba37505f0ba6e7869f",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aqua/bar.json": {
+      "blob": "4a754f2c4bd6c932ca3b2d824c70b6117b9a38e3",
+      "path": "assets/presets/Frutiger Aqua/bar.json",
+      "sha256": "62360789f3ceda873853a0c5d771089158c6264fd846d3664cb80edc5d7362b1",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "62360789f3ceda873853a0c5d771089158c6264fd846d3664cb80edc5d7362b1",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aqua/compositor.json": {
+      "blob": "5274a34bacda7c572b6e1673a56c3a7ea5f67fc2",
+      "path": "assets/presets/Frutiger Aqua/compositor.json",
+      "sha256": "2563bd8fc189eb6168e88bea9d01b3c93a27283ae319532ce046cff00038ac45",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2563bd8fc189eb6168e88bea9d01b3c93a27283ae319532ce046cff00038ac45",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aqua/desktop.json": {
+      "blob": "7cb07946d17fd8c8f7878512fd33a472be5c70de",
+      "path": "assets/presets/Frutiger Aqua/desktop.json",
+      "sha256": "b5d0d6e79a9b987ba2abbd559404293a83a7f2627c2c70a70107c19c7b271f60",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b5d0d6e79a9b987ba2abbd559404293a83a7f2627c2c70a70107c19c7b271f60",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aqua/dock.json": {
+      "blob": "497dc58b14ff8e170963df441d1e9e955f903587",
+      "path": "assets/presets/Frutiger Aqua/dock.json",
+      "sha256": "07d1b914e5a28e3483651036318ddd5275472982ae1a0116e7f021e72737cdcf",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "07d1b914e5a28e3483651036318ddd5275472982ae1a0116e7f021e72737cdcf",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aqua/info.json": {
+      "blob": "a031c7348dfff3ba8c40adf89119eef85fb8728e",
+      "path": "assets/presets/Frutiger Aqua/info.json",
+      "sha256": "9c265103ed1bb38ab94ea2cdde8741f1cdc2b7779f658667adaa96fdef974c76",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9c265103ed1bb38ab94ea2cdde8741f1cdc2b7779f658667adaa96fdef974c76",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aqua/lockscreen.json": {
+      "blob": "7da0e440c4cc06fe24da250cbde79221d81a3cdc",
+      "path": "assets/presets/Frutiger Aqua/lockscreen.json",
+      "sha256": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aqua/notch.json": {
+      "blob": "7b39e5b25f7d6c648420458853214fab02960a80",
+      "path": "assets/presets/Frutiger Aqua/notch.json",
+      "sha256": "0d257dbcdfcd658284b8d47785b86b0180c250b8d0b88f33843ecb2965f4270d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0d257dbcdfcd658284b8d47785b86b0180c250b8d0b88f33843ecb2965f4270d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aqua/overview.json": {
+      "blob": "64c54f5a0d92da1863fe654db0f1543a312ba755",
+      "path": "assets/presets/Frutiger Aqua/overview.json",
+      "sha256": "ab2375bb22d9642e84b96a20ccfca3afb4dfdc2a3c8ecf438b6f4238a2c59d64",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ab2375bb22d9642e84b96a20ccfca3afb4dfdc2a3c8ecf438b6f4238a2c59d64",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aqua/performance.json": {
+      "blob": "dfe2cfe6a24ea8e30ad96001802ffb1052928702",
+      "path": "assets/presets/Frutiger Aqua/performance.json",
+      "sha256": "a103115f0fbcedfe3bfd2b823cc0a9e91314da55f6da430ff4450813c0fca637",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "a103115f0fbcedfe3bfd2b823cc0a9e91314da55f6da430ff4450813c0fca637",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aqua/theme.json": {
+      "blob": "76404bfba8fa8d605144695134edbdbd845706a9",
+      "path": "assets/presets/Frutiger Aqua/theme.json",
+      "sha256": "ddd52f3d0110aceecb49dd23159761ea62c77c1889c908b80a58cb65db3d1338",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ddd52f3d0110aceecb49dd23159761ea62c77c1889c908b80a58cb65db3d1338",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Frutiger Aqua/workspaces.json": {
+      "blob": "6786aa63d483348b216a88d0f708efaf4e2e6837",
+      "path": "assets/presets/Frutiger Aqua/workspaces.json",
+      "sha256": "7d6605dc55f7fc3da154bd8c6e28518c5c1c592dbaf5996183c575cb90865749",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7d6605dc55f7fc3da154bd8c6e28518c5c1c592dbaf5996183c575cb90865749",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/GNOME/bar.json": {
+      "blob": "c7d4a288a87a2bea2ed5eeaff222d685f31a1117",
+      "path": "assets/presets/GNOME/bar.json",
+      "sha256": "33a7a773ad2401e997947e797924d2367090707f6d76854ba208fc938a95a66f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "33a7a773ad2401e997947e797924d2367090707f6d76854ba208fc938a95a66f",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/GNOME/compositor.json": {
+      "blob": "bdc2aacd3e785d9323a011357c96ccc8315df227",
+      "path": "assets/presets/GNOME/compositor.json",
+      "sha256": "a8386fea59eb442bdffb9a555b3c6eacbc9e8a73cbd5a8bbec705ed3930c676d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "a8386fea59eb442bdffb9a555b3c6eacbc9e8a73cbd5a8bbec705ed3930c676d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/GNOME/desktop.json": {
+      "blob": "9144404966f449b5d51b942339a3fc738ee00bff",
+      "path": "assets/presets/GNOME/desktop.json",
+      "sha256": "c39ea9c3549ae1ffa9d29d5cdbbfa8532873a9f0dc054cdc5513a64c3a6c0adb",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c39ea9c3549ae1ffa9d29d5cdbbfa8532873a9f0dc054cdc5513a64c3a6c0adb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/GNOME/dock.json": {
+      "blob": "d58ebe2b4a46b0043790d3f78fd30ba96b7eb5da",
+      "path": "assets/presets/GNOME/dock.json",
+      "sha256": "aebf6a90d717cb923f876b0791755aff49a130943cbdd54dc5d98bf981ebda66",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "aebf6a90d717cb923f876b0791755aff49a130943cbdd54dc5d98bf981ebda66",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/GNOME/info.json": {
+      "blob": "a74bb85af89028e9fd202fa06c2ed2346d07d9e5",
+      "path": "assets/presets/GNOME/info.json",
+      "sha256": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/GNOME/lockscreen.json": {
+      "blob": "7da0e440c4cc06fe24da250cbde79221d81a3cdc",
+      "path": "assets/presets/GNOME/lockscreen.json",
+      "sha256": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/GNOME/notch.json": {
+      "blob": "19801a0aef2409cf93982f4625a9a6cf23610947",
+      "path": "assets/presets/GNOME/notch.json",
+      "sha256": "a717a4a397c42317c0f9fabdac3d26b68520aab52b05b20e35f1b9fa0f125eda",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "a717a4a397c42317c0f9fabdac3d26b68520aab52b05b20e35f1b9fa0f125eda",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/GNOME/overview.json": {
+      "blob": "626e5273d25f5b337f946bf57a8b2e5624e7f41d",
+      "path": "assets/presets/GNOME/overview.json",
+      "sha256": "e7a8c05598d7ffe46be625a34b8057c883c91ecdb7f5a3f4b5348df7b323c2e4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e7a8c05598d7ffe46be625a34b8057c883c91ecdb7f5a3f4b5348df7b323c2e4",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/GNOME/performance.json": {
+      "blob": "4484f2222537eb7c0356003386bdad27f58effee",
+      "path": "assets/presets/GNOME/performance.json",
+      "sha256": "4552a3b314fcb4d169bdee9da59dcebe214c0971e70d2106cfbe78159dd62c8e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "4552a3b314fcb4d169bdee9da59dcebe214c0971e70d2106cfbe78159dd62c8e",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/GNOME/theme.json": {
+      "blob": "b2b0f3605745529cc3798d0f33be4fdf912a6aa2",
+      "path": "assets/presets/GNOME/theme.json",
+      "sha256": "79cc1d5d2f588525d0830b004983aa7cd98d3bf3615303fdb02f70e24e01253d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "79cc1d5d2f588525d0830b004983aa7cd98d3bf3615303fdb02f70e24e01253d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/GNOME/workspaces.json": {
+      "blob": "fe34399768d9972b1c2595697f95a0e4eafb57fa",
+      "path": "assets/presets/GNOME/workspaces.json",
+      "sha256": "d1b1ce3262865e7fefa07a99bf1a9c5c261835e3e69c06ba37505f0ba6e7869f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d1b1ce3262865e7fefa07a99bf1a9c5c261835e3e69c06ba37505f0ba6e7869f",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Liquid Glass/bar.json": {
+      "blob": "97d319472d9599760d65fd5d89f61dbfe61a8090",
+      "path": "assets/presets/Liquid Glass/bar.json",
+      "sha256": "6fd0bbd7d0b334308c2623eec4b1a46cd9e9e66a6eb0b0d87a6b91e964e90860",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "6fd0bbd7d0b334308c2623eec4b1a46cd9e9e66a6eb0b0d87a6b91e964e90860",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Liquid Glass/compositor.json": {
+      "blob": "4eddd68cc2e5936cbc2a3afec04d59855f8cee76",
+      "path": "assets/presets/Liquid Glass/compositor.json",
+      "sha256": "957e803e47d88fd064b10fab2313ffb4b8396df88e35a7b06252233f07480155",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "957e803e47d88fd064b10fab2313ffb4b8396df88e35a7b06252233f07480155",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Liquid Glass/desktop.json": {
+      "blob": "0b071727292dcb40aa26bd1b0c4dc2a7e8ae8b49",
+      "path": "assets/presets/Liquid Glass/desktop.json",
+      "sha256": "1fd8af2935f2b1c26cb140a77cb68102d9f02014a97c8214a570810eda388b47",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1fd8af2935f2b1c26cb140a77cb68102d9f02014a97c8214a570810eda388b47",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Liquid Glass/dock.json": {
+      "blob": "18f79c8ccab427b1c335f5f2d3d2e3ce8bca15ba",
+      "path": "assets/presets/Liquid Glass/dock.json",
+      "sha256": "60bde05f0b8d11eb14ff2c798dc617710c30286837911b28bd9bdee06e617ca3",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "60bde05f0b8d11eb14ff2c798dc617710c30286837911b28bd9bdee06e617ca3",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Liquid Glass/info.json": {
+      "blob": "a74bb85af89028e9fd202fa06c2ed2346d07d9e5",
+      "path": "assets/presets/Liquid Glass/info.json",
+      "sha256": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Liquid Glass/lockscreen.json": {
+      "blob": "7da0e440c4cc06fe24da250cbde79221d81a3cdc",
+      "path": "assets/presets/Liquid Glass/lockscreen.json",
+      "sha256": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Liquid Glass/notch.json": {
+      "blob": "7b39e5b25f7d6c648420458853214fab02960a80",
+      "path": "assets/presets/Liquid Glass/notch.json",
+      "sha256": "0d257dbcdfcd658284b8d47785b86b0180c250b8d0b88f33843ecb2965f4270d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0d257dbcdfcd658284b8d47785b86b0180c250b8d0b88f33843ecb2965f4270d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Liquid Glass/overview.json": {
+      "blob": "64c54f5a0d92da1863fe654db0f1543a312ba755",
+      "path": "assets/presets/Liquid Glass/overview.json",
+      "sha256": "ab2375bb22d9642e84b96a20ccfca3afb4dfdc2a3c8ecf438b6f4238a2c59d64",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ab2375bb22d9642e84b96a20ccfca3afb4dfdc2a3c8ecf438b6f4238a2c59d64",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Liquid Glass/performance.json": {
+      "blob": "936905c5e62f7effae62ac44f70de38eea27ae7a",
+      "path": "assets/presets/Liquid Glass/performance.json",
+      "sha256": "6f4cf02a53da2b03366d649fc7c1278df98bc6a5a7dfbf98752a74c05251941a",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "6f4cf02a53da2b03366d649fc7c1278df98bc6a5a7dfbf98752a74c05251941a",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Liquid Glass/theme.json": {
+      "blob": "810182db4b8a47eb445ae53ecf3a47f848c20bab",
+      "path": "assets/presets/Liquid Glass/theme.json",
+      "sha256": "5a3c18426a896e535ac02e55abed69ef662f3d8910d78c5b93f929802d248d27",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5a3c18426a896e535ac02e55abed69ef662f3d8910d78c5b93f929802d248d27",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Liquid Glass/workspaces.json": {
+      "blob": "6786aa63d483348b216a88d0f708efaf4e2e6837",
+      "path": "assets/presets/Liquid Glass/workspaces.json",
+      "sha256": "7d6605dc55f7fc3da154bd8c6e28518c5c1c592dbaf5996183c575cb90865749",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7d6605dc55f7fc3da154bd8c6e28518c5c1c592dbaf5996183c575cb90865749",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Manga/bar.json": {
+      "blob": "c8f7f163a4b72579c9a8d98b6ddea2c40e70ed6a",
+      "path": "assets/presets/Manga/bar.json",
+      "sha256": "cac1fc1abcf6aeea265502565a4d154ace15b8bac1918dc8eb91928cded50a54",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "cac1fc1abcf6aeea265502565a4d154ace15b8bac1918dc8eb91928cded50a54",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Manga/compositor.json": {
+      "blob": "bdc2aacd3e785d9323a011357c96ccc8315df227",
+      "path": "assets/presets/Manga/compositor.json",
+      "sha256": "a8386fea59eb442bdffb9a555b3c6eacbc9e8a73cbd5a8bbec705ed3930c676d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "a8386fea59eb442bdffb9a555b3c6eacbc9e8a73cbd5a8bbec705ed3930c676d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Manga/desktop.json": {
+      "blob": "9144404966f449b5d51b942339a3fc738ee00bff",
+      "path": "assets/presets/Manga/desktop.json",
+      "sha256": "c39ea9c3549ae1ffa9d29d5cdbbfa8532873a9f0dc054cdc5513a64c3a6c0adb",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c39ea9c3549ae1ffa9d29d5cdbbfa8532873a9f0dc054cdc5513a64c3a6c0adb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Manga/dock.json": {
+      "blob": "d53b16cdc125fd876bfab8b63c4d123bd20a4682",
+      "path": "assets/presets/Manga/dock.json",
+      "sha256": "f213a6fb5c03fa7d800c647df1a21b4763ecfe2c3cafde4cdbdb740eb4b1beb0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "f213a6fb5c03fa7d800c647df1a21b4763ecfe2c3cafde4cdbdb740eb4b1beb0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Manga/info.json": {
+      "blob": "a74bb85af89028e9fd202fa06c2ed2346d07d9e5",
+      "path": "assets/presets/Manga/info.json",
+      "sha256": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Manga/lockscreen.json": {
+      "blob": "7da0e440c4cc06fe24da250cbde79221d81a3cdc",
+      "path": "assets/presets/Manga/lockscreen.json",
+      "sha256": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Manga/notch.json": {
+      "blob": "19801a0aef2409cf93982f4625a9a6cf23610947",
+      "path": "assets/presets/Manga/notch.json",
+      "sha256": "a717a4a397c42317c0f9fabdac3d26b68520aab52b05b20e35f1b9fa0f125eda",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "a717a4a397c42317c0f9fabdac3d26b68520aab52b05b20e35f1b9fa0f125eda",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Manga/overview.json": {
+      "blob": "626e5273d25f5b337f946bf57a8b2e5624e7f41d",
+      "path": "assets/presets/Manga/overview.json",
+      "sha256": "e7a8c05598d7ffe46be625a34b8057c883c91ecdb7f5a3f4b5348df7b323c2e4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e7a8c05598d7ffe46be625a34b8057c883c91ecdb7f5a3f4b5348df7b323c2e4",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Manga/performance.json": {
+      "blob": "3f1e1b3678eec2d6f1c8c5daf81afd9401ce22e8",
+      "path": "assets/presets/Manga/performance.json",
+      "sha256": "6c8a5d88814c365a8475646627e3d7ee8b5bd32adafb8c34f899b45d70459a29",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "6c8a5d88814c365a8475646627e3d7ee8b5bd32adafb8c34f899b45d70459a29",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Manga/theme.json": {
+      "blob": "b491870858e2a415c2c719115b79f66cb8dc71f8",
+      "path": "assets/presets/Manga/theme.json",
+      "sha256": "0f45709d388b9ba21e244b3a2f387d9f32199a18b66b69843ed90d5aea563500",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0f45709d388b9ba21e244b3a2f387d9f32199a18b66b69843ed90d5aea563500",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Manga/workspaces.json": {
+      "blob": "fe34399768d9972b1c2595697f95a0e4eafb57fa",
+      "path": "assets/presets/Manga/workspaces.json",
+      "sha256": "d1b1ce3262865e7fefa07a99bf1a9c5c261835e3e69c06ba37505f0ba6e7869f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d1b1ce3262865e7fefa07a99bf1a9c5c261835e3e69c06ba37505f0ba6e7869f",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Retro/bar.json": {
+      "blob": "f42feedfe47f1459d775eb9edc6b4449c104ad26",
+      "path": "assets/presets/Retro/bar.json",
+      "sha256": "5c60cd707a2d6101dc4b4f973cfd9f451ba6f629583afb2061917cc5decd4956",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5c60cd707a2d6101dc4b4f973cfd9f451ba6f629583afb2061917cc5decd4956",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Retro/compositor.json": {
+      "blob": "49514262dee962f675213df42b038ffda9694c0f",
+      "path": "assets/presets/Retro/compositor.json",
+      "sha256": "2e162dcbce8922026ac5952b3b86ccb1697abf26d533a58cd19357a075eb431f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2e162dcbce8922026ac5952b3b86ccb1697abf26d533a58cd19357a075eb431f",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Retro/desktop.json": {
+      "blob": "34c8082dd2e9982b0d5bda0f0fbb08f0eb050f16",
+      "path": "assets/presets/Retro/desktop.json",
+      "sha256": "c0ab9c7e2df3a191bc14c7403ec85fbf74e92be42177dfd3effb5c3e06fd9353",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c0ab9c7e2df3a191bc14c7403ec85fbf74e92be42177dfd3effb5c3e06fd9353",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Retro/dock.json": {
+      "blob": "9877a5c09507217f7b5c094768b8d82cce74329c",
+      "path": "assets/presets/Retro/dock.json",
+      "sha256": "c61302a4a41fbd4d8571af7a071e5484219401230ed70916dfed018bc60f40f1",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c61302a4a41fbd4d8571af7a071e5484219401230ed70916dfed018bc60f40f1",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Retro/info.json": {
+      "blob": "a74bb85af89028e9fd202fa06c2ed2346d07d9e5",
+      "path": "assets/presets/Retro/info.json",
+      "sha256": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d6b2fd8e882e93ece18fbcaaa8f23b9f46128f6e4227c0199c66a7fdfa77c121",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Retro/lockscreen.json": {
+      "blob": "7da0e440c4cc06fe24da250cbde79221d81a3cdc",
+      "path": "assets/presets/Retro/lockscreen.json",
+      "sha256": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9ad1e515db0f312ba4b75d7d7843840daf72787e01185a7cbfd6a59de701d413",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Retro/notch.json": {
+      "blob": "e4764285c147d4f25fe6105103965365b8829d21",
+      "path": "assets/presets/Retro/notch.json",
+      "sha256": "c829a7a02cd6e829df357880145ea12c66e34ecc86aea8d4c1b984bf31a99cbb",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c829a7a02cd6e829df357880145ea12c66e34ecc86aea8d4c1b984bf31a99cbb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Retro/overview.json": {
+      "blob": "626e5273d25f5b337f946bf57a8b2e5624e7f41d",
+      "path": "assets/presets/Retro/overview.json",
+      "sha256": "e7a8c05598d7ffe46be625a34b8057c883c91ecdb7f5a3f4b5348df7b323c2e4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e7a8c05598d7ffe46be625a34b8057c883c91ecdb7f5a3f4b5348df7b323c2e4",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Retro/performance.json": {
+      "blob": "ad08d5571e1e8b61355cf71336d1520770fcbeab",
+      "path": "assets/presets/Retro/performance.json",
+      "sha256": "3511afda82a6db5c996da8587b41ecf1d8f6899227f2b742bf39041da41ef97f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "3511afda82a6db5c996da8587b41ecf1d8f6899227f2b742bf39041da41ef97f",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Retro/theme.json": {
+      "blob": "9c253de5534e9281ddcf0a97d476854d226ebf69",
+      "path": "assets/presets/Retro/theme.json",
+      "sha256": "a9d41d237158fe57e3f0c0eda749dbd47faa049edcc0a6a21ef4816987955c6c",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "a9d41d237158fe57e3f0c0eda749dbd47faa049edcc0a6a21ef4816987955c6c",
+      "upstream": "Axenide/Ambxst"
+    },
+    "data/source/presets/Retro/workspaces.json": {
+      "blob": "d86edc51a53da3249b59b0a65abf7953f5dcf4c1",
+      "path": "assets/presets/Retro/workspaces.json",
+      "sha256": "131bb5b4ce6ed6d486a61ba0647c64be82e4f85c80d166478cf40f0e5943b8d7",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "131bb5b4ce6ed6d486a61ba0647c64be82e4f85c80d166478cf40f0e5943b8d7",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/assets/emojis.json": {
+      "blob": "f09c297ecd44df70b84cc52df3513d91a6a5002d",
+      "path": "assets/emojis.json",
+      "sha256": "482fd00f3c24687e428dcda89c619bdf7dda25e51cdf7a064c75862671c4ba31",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "482fd00f3c24687e428dcda89c619bdf7dda25e51cdf7a064c75862671c4ba31",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/assets/icons/snowflake-bold.svg": {
+      "blob": "bc1a6a1cfcab363e24ccd64d6a3c872ffc9d0757",
+      "path": "assets/icons/snowflake-bold.svg",
+      "sha256": "cd8c1b50f6b4c156e8606b87127a1cb5b638a724c353aa6baf193c2b316da964",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "cd8c1b50f6b4c156e8606b87127a1cb5b638a724c353aa6baf193c2b316da964",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/assets/linux-logos.json": {
+      "blob": "13be6dc66a46f9db8958fc414a5fec594a6e8f2f",
+      "path": "assets/linux-logos.json",
+      "sha256": "c2a3c0ce400e6f55979ac5f2a3f266ec9370a1057964055c2ffd185d1c1bacc4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c2a3c0ce400e6f55979ac5f2a3f266ec9370a1057964055c2ffd185d1c1bacc4",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/assets/sound/attribution.txt": {
+      "blob": "a61934c7a79023e7c433b21b2950d3deba4cdb18",
+      "path": "assets/sound/attribution.txt",
+      "sha256": "27b8554d1bec2fd491184c7527f021d0da4d977a8ec0a095ecb6bd69431a9d69",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "27b8554d1bec2fd491184c7527f021d0da4d977a8ec0a095ecb6bd69431a9d69",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/assets/sound/polite-warning-tone.wav": {
+      "blob": "aad0814d76f971b65c36283df62f401cf35d453d",
+      "path": "assets/sound/polite-warning-tone.wav",
+      "sha256": "27f3fb0818e219173ff7f7fe08c59c9c2e4b8e657e4e5d8c1c2adeb57bf29b4b",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "27f3fb0818e219173ff7f7fe08c59c9c2e4b8e657e4e5d8c1c2adeb57bf29b4b",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/ai.js": {
+      "blob": "dd750c919d93e3b86543178e69958bc811a6c5d8",
+      "path": "config/defaults/ai.js",
+      "sha256": "63a2975ac3a3efb7c26b1315fbd357f29889c0c4ae6785b906a98a87495276d3",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "63a2975ac3a3efb7c26b1315fbd357f29889c0c4ae6785b906a98a87495276d3",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/bar.js": {
+      "blob": "7962cddeb466eee5fc336956c3a105e4a37f1e07",
+      "path": "config/defaults/bar.js",
+      "sha256": "05d16de87a6ea9eae57640ce6b99b6916206d17034b04a27ddbe8b96cf4ecac1",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "05d16de87a6ea9eae57640ce6b99b6916206d17034b04a27ddbe8b96cf4ecac1",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/compositor.js": {
+      "blob": "88709e82493611ff67a913a779c182c3e99f3b68",
+      "path": "config/defaults/compositor.js",
+      "sha256": "088aa285879f2236a7becb331a48c254f260309741e357dc9ff90e4bbc247e97",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "088aa285879f2236a7becb331a48c254f260309741e357dc9ff90e4bbc247e97",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/dock.js": {
+      "blob": "ffde30ecd213b4e2b1e73d0eedc38ab625792764",
+      "path": "config/defaults/dock.js",
+      "sha256": "39767a8a2e1e776a15ee5869548524caac723e61c08085debb68c5d5f686a726",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "39767a8a2e1e776a15ee5869548524caac723e61c08085debb68c5d5f686a726",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/general.js": {
+      "blob": "724d719e01291af30c0a2b3ab2e3cefa9b898148",
+      "path": "config/defaults/general.js",
+      "sha256": "1c39196848ce81d486ebb1dd09a7f1d9717355144b5fb2e7ec1cbdbe8e6b7adc",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1c39196848ce81d486ebb1dd09a7f1d9717355144b5fb2e7ec1cbdbe8e6b7adc",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/lockscreen.js": {
+      "blob": "b06cbea97f9bf227a462b58d0358ff307d306db3",
+      "path": "config/defaults/lockscreen.js",
+      "sha256": "72da2ed28efe901a19a1e53572c63918179f23256d628adc807c097de37a4c7d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "72da2ed28efe901a19a1e53572c63918179f23256d628adc807c097de37a4c7d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/notch.js": {
+      "blob": "1dd263fd498326417a316b20535039f19c79d3f3",
+      "path": "config/defaults/notch.js",
+      "sha256": "688adcb59810b6f3faa7efd58c64260e6961f61586a43f229727dc59b00cfeac",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "688adcb59810b6f3faa7efd58c64260e6961f61586a43f229727dc59b00cfeac",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/overview.js": {
+      "blob": "16c83b18547d5fa34c7b46e3489224743f57b67f",
+      "path": "config/defaults/overview.js",
+      "sha256": "1f5b7344d86196a59f0019b3c16f622750ea5eff45e026aa32cdcc2969131a78",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1f5b7344d86196a59f0019b3c16f622750ea5eff45e026aa32cdcc2969131a78",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/performance.js": {
+      "blob": "160495c9fa82ddc839476151b8f7496ca6aea8e7",
+      "path": "config/defaults/performance.js",
+      "sha256": "18b6462b8a4628fa9c367ec05ad49ce3d23a8c8a2825b73647ae4abf35d4bedf",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "18b6462b8a4628fa9c367ec05ad49ce3d23a8c8a2825b73647ae4abf35d4bedf",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/prefix.js": {
+      "blob": "43f18e02ee9a405a05ad9593a1e9f4a145899920",
+      "path": "config/defaults/prefix.js",
+      "sha256": "2004aa006ef3f693f4507edf1378dbe1fbe3274f228468c5380ebfb0fad55748",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2004aa006ef3f693f4507edf1378dbe1fbe3274f228468c5380ebfb0fad55748",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/system.js": {
+      "blob": "b7b2b2a75062f0c8b817eb70c97ece4c2cebb9bb",
+      "path": "config/defaults/system.js",
+      "sha256": "f397a345b767e4d87aec72827d372db12133fa1c5a0987bc8a0ebb0c240a3eb0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "f397a345b767e4d87aec72827d372db12133fa1c5a0987bc8a0ebb0c240a3eb0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/theme.js": {
+      "blob": "ec7003db1f7c24e1eb5d9ec8af83417dccd6670d",
+      "path": "config/defaults/theme.js",
+      "sha256": "63f3780f80c9224bf48ba000262af90d0fb9ad05e51a717b844c2eb011862f69",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "63f3780f80c9224bf48ba000262af90d0fb9ad05e51a717b844c2eb011862f69",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/weather.js": {
+      "blob": "ed8852a68995604a7ed4a9425f72a8ea4b9e7368",
+      "path": "config/defaults/weather.js",
+      "sha256": "7a3922fa78119bb86e2e8c1f03346756d2becfa88bef88b05a809c12815edd5e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7a3922fa78119bb86e2e8c1f03346756d2becfa88bef88b05a809c12815edd5e",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/config/defaults/workspaces.js": {
+      "blob": "319ef06fd9939ab4a9cd38f7cf4cd02b1622f0b2",
+      "path": "config/defaults/workspaces.js",
+      "sha256": "cfeccd50cb78a58a6b4b4f5512945cb472e58a99338e75201a897dc1bb8ac692",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "cfeccd50cb78a58a6b4b4f5512945cb472e58a99338e75201a897dc1bb8ac692",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/Bar.qml": {
+      "blob": "4aa4240359850a6676386ff13cf87c7bdb571140",
+      "path": "modules/bar/Bar.qml",
+      "sha256": "bd3ef90fcd0b8be97384cd32a840593c7b33a7c0e1d038b9ab4f1fcbaffbe22f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0f66c5755a82b5092a21895c63d7d3b41413108bae20b603da2dedc06cb586b8",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/BarBg.qml": {
+      "blob": "c900dd8a523526ec2e7ad60c5a926a51da782a1b",
+      "path": "modules/bar/BarBg.qml",
+      "sha256": "8bfd166f9443a4426b8c00755a07c638c6b3b141eb485953ebeb538a61a6a8de",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b09f4a824aa8a98cb9a7cdd0a76343257f638823b0b1fe994022824d61050cdd",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/BarBgShadow.qml": {
+      "blob": "37d13b2a980b7847816fd0e468c07c4eae811559",
+      "path": "modules/bar/BarBgShadow.qml",
+      "sha256": "edcc8a38194b635f5684ed1a5604849a01fd5b3a7df4e5809643842b1d617c62",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7de0df4cfe5fbb57f166b0e04f646149cb1756065d1b42dda297db6c632408f3",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/BarContent.qml": {
+      "blob": "c8bd6e5edb9d7949d989ebcb93e92d66ad8a950b",
+      "path": "modules/bar/BarContent.qml",
+      "sha256": "70023d3ad58caa5fb987f654d488f4d4d6c9ef51d72ca9d9353ce7bf03572e66",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7ab70e0353c20a241aa785e99cccb6322ea1a294b7e9f0daf593db6c62de141c",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/BatteryIndicator.qml": {
+      "blob": "94490f92b8d93313c078750a81922e54336d205c",
+      "path": "modules/bar/BatteryIndicator.qml",
+      "sha256": "a504f09580f427e428b35fe02a4c02f081ed77f7a745765075321fcb2b04a953",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b71df87e64449b3f6d5ae391926af53bd35f95595caed5cf54f3eab9d88b05e9",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/ControlSliderRow.qml": {
+      "blob": "f157e4018d0b135ffc9b1717dcd958318e26b199",
+      "path": "modules/bar/ControlSliderRow.qml",
+      "sha256": "c138454ec2f61ca907dffda5f2389d183bbead8627238883a7527b4a64bc9779",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "496fc94623b6e4afd1a047023f84ab56d71bb8008a81b290d5c93667d1af4342",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/ControlsButton.qml": {
+      "blob": "68577a929acb5f31dc559d7de5dc1ca8c85dbc5d",
+      "path": "modules/bar/ControlsButton.qml",
+      "sha256": "5cff406540284f4620b3772bcd6d849f07757a2d1a6fd12762ead2b98a936960",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "15c510827fe75007cedf7c56771e29a2bf9990d8b21b54a8cec126ceccfe5866",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/IntegratedDock.qml": {
+      "blob": "201644dbcb270938fdbf90de8d4b846b91814201",
+      "path": "modules/bar/IntegratedDock.qml",
+      "sha256": "c932b665c9af00a2f73c540dab73f8520f93e6caaae18d9ee67ea2133d86e3fa",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c86bdc46051c244632c6202b7c3011defb101f7a13d520374b32dc1eda868397",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/IntegratedDockAppButton.qml": {
+      "blob": "28cc7da9c859ecd030dd6e12471afd8a56f0551c",
+      "path": "modules/bar/IntegratedDockAppButton.qml",
+      "sha256": "41a6b110eac87c77624f633ac517e047b7ad562ae27a193c3009c9eccaf878a2",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5359f925239f8581bd1b8299fbf1922ea38b7cb0b8b460698e39c3e6b54afeeb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/LayoutSelector.qml": {
+      "blob": "1543a34123044a2d06d616c5af26493c3ac141f0",
+      "path": "modules/bar/LayoutSelector.qml",
+      "sha256": "f8a5c49b8f46ed7b4d5d87e4231460e36496d45e078f18d8916a61740342c92c",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7464a57a1a8f735149d2d389d1048130f55efb2d28fa47bcde38927a2801e627",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/LayoutSelectorButton.qml": {
+      "blob": "a6f9357cba35b19698ed5d7703e3f20af2896059",
+      "path": "modules/bar/LayoutSelectorButton.qml",
+      "sha256": "76b8d7762d2bb35b31ebb5afc5733bd0fdcf80dc647a36bb54ca7719b8cfec04",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c258386bdf363d17d55ed32cc93daa558378aa8e80fd9a9ad9079fd117278ad2",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/MicSlider.qml": {
+      "blob": "092ae5326243d85e161c5a3a9a93ee7908157958",
+      "path": "modules/bar/MicSlider.qml",
+      "sha256": "95fa15399ab45dbc8570f435373c357c78f78dc5c34f5a60282c898784f34b43",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "129cfd3c6f690ff2c31cf019dc2fd4f84e3f8a467fb16c1470c6774ad40c1cb7",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/PowerProfileSelector.qml": {
+      "blob": "785449050b37e4f714282f76452d83d23435ba73",
+      "path": "modules/bar/PowerProfileSelector.qml",
+      "sha256": "fb82cb5a1c1b78bf18b4c4fed866ab47c0327cc4307cb0ac09cd7c4a0dc52bf8",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e92bf107573b7c4abf2bdd6631a6331112e4194f82fedee8f534eb1e0d71f9d1",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/ToolsButton.qml": {
+      "blob": "085553845a6466019338e1f858b7345632da2bde",
+      "path": "modules/bar/ToolsButton.qml",
+      "sha256": "3e3d88632e5c902eee1795f1e7f12547302fb37ba406631963d4f6ba29c9d3b9",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "df163c9d1d7299bdf0f549d7f8a9341b9ac35069e91c688d150e812a7a7d4477",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/VolumeSlider.qml": {
+      "blob": "e7e52a82d52cbf1a97e56f46c0002359ef822bb7",
+      "path": "modules/bar/VolumeSlider.qml",
+      "sha256": "2552c667f6766d72f8f581276c576e60bbd6c134203a097447f56d81a8864184",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5c85b0204dbef398bb048a8162501c5a7885d44d1cfab4df5bb2f0aaef675716",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/clock/Clock.qml": {
+      "blob": "993046877e31d5d863280d0f83c21471a0a4efc7",
+      "path": "modules/bar/clock/Clock.qml",
+      "sha256": "5d3094e7da5a6f91416ba83fb86e7a345aaea0d78f008430adcd251b28fc78af",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e112d3d674de6b3723281ed896080e50674697fdc8aaf3352e5cf3abb1240652",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/clock/ClockIndicator.qml": {
+      "blob": "b8a19a9656b5eddc9dc7a762377d3d7c6ba5d578",
+      "path": "modules/bar/clock/ClockIndicator.qml",
+      "sha256": "9f5c62698acd56033b5f29fde149ebd06ab6d052c161879697cad119229d1fe2",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "a4ba7907daf6a838a071afb7131d5d45b0e97ec108bbd35311b2ee0268e3fd66",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/clock/Pomodoro.qml": {
+      "blob": "a2a979e9d3e5ca0064b80ddd2533e5a0e1ea94fd",
+      "path": "modules/bar/clock/Pomodoro.qml",
+      "sha256": "e5ef38312cae5241b70934b53cbcf6fe54a99c9a369578b4310bc4e0cdea180e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "eb9e38844c943aa7e5d6030973325423f5cfa175ec43e7ffc4670b1fd29d6463",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/clock/PomodoroSound.qml": {
+      "blob": "2ad96284be142c3e827b25e6efad420b55bd4aa0",
+      "path": "modules/bar/clock/PomodoroSound.qml",
+      "sha256": "77ec5b00b2ebf2bd409126b3a632e9299fdbb2d76a1fd63abbf99987abe7f3a3",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "77ec5b00b2ebf2bd409126b3a632e9299fdbb2d76a1fd63abbf99987abe7f3a3",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/systray/SysTray.qml": {
+      "blob": "0c5a822ceda3790a8f965455a524a6bea8282322",
+      "path": "modules/bar/systray/SysTray.qml",
+      "sha256": "88a59662bcd1a6e515c9f83103fabe50ad9ed015fdd79047a30d0643d81aa870",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "a80a632f26b3341efe8a065e8216c74a899bbc00942d85fd4b24b99e47868d36",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/systray/SysTrayItem.qml": {
+      "blob": "2325e1f270b261ae7c6aba094edf655ab262976d",
+      "path": "modules/bar/systray/SysTrayItem.qml",
+      "sha256": "ef3036ece34f5e48ab26a6c3acb0fab0b28629de825c58154a8b4142ee961473",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d27639dc0ba85ec57021525297838c09679151b817512860c43244ab648607f4",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/systray/SystrayMenuItem.qml": {
+      "blob": "6bc474d7ab1e575b21f8522c3e489baf9be053f7",
+      "path": "modules/bar/systray/SystrayMenuItem.qml",
+      "sha256": "3fa7b024573a08b3095b9e03b45c8f7d44a646c37091a0bbbe53223ce6960354",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "8092de14679125f4621ac5845046a8fa603f4624e3abb850eddb7c4fb678ca05",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/workspaces/CompositorData.qml": {
+      "blob": "00ea9197a6c58406420db1f06818d1fa64596df0",
+      "path": "modules/bar/workspaces/CompositorData.qml",
+      "sha256": "88b39c025c7d852696096e2dfd28cd36168f5e17d2e7d161a9196249f359d324",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "3d632df0bd7229d7bf6ceb59409b5377f49df625b593a3b7d1892a365f9db562",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/bar/workspaces/Workspaces.qml": {
+      "blob": "885d03edffa419193fe40b327a54282069538167",
+      "path": "modules/bar/workspaces/Workspaces.qml",
+      "sha256": "01802fbbcafba26a3492e80b0fbce04bde419796ff2e45a1607229699371f8f8",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1aefaaad406281d9e04c775d664c21451799932d6eab766d77bde82200680e39",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/ActionGrid.qml": {
+      "blob": "c478ffa19c4afb9f4d3c9492f0c97afda6f41efd",
+      "path": "modules/components/ActionGrid.qml",
+      "sha256": "ef1150bb8f84bbf8e7da597d2241a70f224699ee75f23447ec01e9b4f1ff12cf",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d62371aef7741aab4abd907a5db3a840ae3db4a401ff8a7e43be96e1c42fdfdf",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/BarPopup.qml": {
+      "blob": "ce69a59e9ba00ba2c5463874fe56cf36973bf4b7",
+      "path": "modules/components/BarPopup.qml",
+      "sha256": "58b58671e81b3e74dcc3d05ba0ef2680111c8aefd409a3ae9d6548eab991f4e0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b4058bf3785c83e0a39bedbf4fc8d0ef09b0627734e6c0f82b7abfa42a2b8707",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/BgShadow.qml": {
+      "blob": "604f949ffc08ae0f5aa7537a64b2285da284b715",
+      "path": "modules/components/BgShadow.qml",
+      "sha256": "24a3cb57d899aaca4e335f3cb9f9e98cdd5b58ae62f1c36c299570b005c3c230",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7483d65b3c83c6c15cc0ca96fb50e6071b8c355c6f1a9821c91d28526d76c586",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/CarouselProgress.qml": {
+      "blob": "2d1107d4039013e2eb96e3d13397ad5f3cc3ba29",
+      "path": "modules/components/CarouselProgress.qml",
+      "sha256": "a52323bc9e815bacb66e6e0f11495c81746619cf899a588463d29ad6470e775e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "dd62143209f0b558f4dd88095070946fe2958b872fb8f74e0ac01137831ee58c",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/CircularControl.qml": {
+      "blob": "94d1830efe241c305a177cb0e9af376341f5fc14",
+      "path": "modules/components/CircularControl.qml",
+      "sha256": "ee49f6d972ea5489efa3fc0636f885ae750b0d358ac5852ab4950c1f96e1be55",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5e99d815fc2c0b94da958fadd77d7f5a55e09289877bf7197855acc9089d675c",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/CircularSeekBar.qml": {
+      "blob": "e246f012046c70ffe5dd7ae74522767f99cafd7a",
+      "path": "modules/components/CircularSeekBar.qml",
+      "sha256": "68a52bcb2c5ae3ea5e7e20572e6cd9853499f17af2d37720470c8c2de143b572",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "8815e1ff7a81d3e75d701255db81fd00f062c42498f971438695e262e97315a3",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/CircularWavyProgress.qml": {
+      "blob": "d67a7827031b39b3846901b3c78ffd55b8793490",
+      "path": "modules/components/CircularWavyProgress.qml",
+      "sha256": "0bd47534174fa73ac3ab897fbfa6b4f0681886550eb3f3d6ebe6bc4cdf3dc28d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0bd47534174fa73ac3ab897fbfa6b4f0681886550eb3f3d6ebe6bc4cdf3dc28d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/ContextMenu.qml": {
+      "blob": "9059743a93626a201974fd314bc4a607204d5493",
+      "path": "modules/components/ContextMenu.qml",
+      "sha256": "b306a7bad259430317aa03337db44ae532f6bdf7c3119d17994d123366d4751f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "28e5e1bfada47853d37af7fd9250b20db55ca05de5154f5313aecdf2a806d390",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/DiagonalStripePattern.qml": {
+      "blob": "64c1d7d8a5af9cd4d83532f6b4000535eaf1010c",
+      "path": "modules/components/DiagonalStripePattern.qml",
+      "sha256": "110be0516c36938378bf421db88eb4ee552e3332dc0c7b3b8f88c68fbdf8af3a",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "db220808d169b71fdbd3ca57f1f0d90617d7777d17cc22bdc8cbf9673f172cfa",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/OptionsMenu.qml": {
+      "blob": "ddf0d0df894f308d3e98b23c4aedb21e76d62836",
+      "path": "modules/components/OptionsMenu.qml",
+      "sha256": "97801dc24c3138967098973134278c5ce9b07e1f6ca4bda3255e17f588ced88e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "81068591f17aa369d81d73278de7159c19c75477c11a0498fa287d9c6ab7a42e",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/Outline.qml": {
+      "blob": "875e7c06940d6f0ac15230a3adb1ef35668bfdb4",
+      "path": "modules/components/Outline.qml",
+      "sha256": "941790e1ad2bc681927b147e8e31cf41d925acd102828192bcacf34f64e71190",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "54e907d996961b4c3eab8f51a69cea3ad324e8a48419b6ed8e28270d0a5e57d0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/PaneRect.qml": {
+      "blob": "b6ca46408fd154745727b66be947d9f88034a92b",
+      "path": "modules/components/PaneRect.qml",
+      "sha256": "b0cd152ad943683fce6cd5f0cef7ddf34fb6677141187b524f970dcf4af7743c",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5129b46a3bc4169d6ca8c488f1643b81f5f9cd61af18c6144aa1bc058855d05c",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/PositionSlider.qml": {
+      "blob": "8f135b4df03b7ccf068775a89201b473aa8bfad4",
+      "path": "modules/components/PositionSlider.qml",
+      "sha256": "c358948a5074803216636041a3163bfc6504a3a4923dc8e2c854e0957354e30c",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "095ab50d1bce1de6c7600dbf3d767ada883d850f5e5560ebcb6bf1e5eb4313c7",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/SearchInput.qml": {
+      "blob": "6fdf6170cfec5f88b4ebdfd07b343e57c654531c",
+      "path": "modules/components/SearchInput.qml",
+      "sha256": "6596b35cd20424c61918578d5d437d8cc7d19159b18ec7d86cd0732158a44f7d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9c32676376fe0b3149912b862ac758060840a57fb47fdc76ad4580e48b7dd6bf",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/SegmentedSwitch.qml": {
+      "blob": "8c1e31b5202a73427f7a15d453d69feff1b50f63",
+      "path": "modules/components/SegmentedSwitch.qml",
+      "sha256": "331796d6fee2691b882ea0d77d44c3e546336d14f3f1e9c29c9c974652bacfb1",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d5fd3d248a07cdd3fee1f4586778284d719dbc6849d67790f7afc4f6624ff71e",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/Separator.qml": {
+      "blob": "5de068bb04391f59626a92bb3400e6138cd9baad",
+      "path": "modules/components/Separator.qml",
+      "sha256": "58985bb25a6031dfb7c6d6d687d16b9391ec1e952e63d6bf0eec850337cee133",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9eedeba890f1930ec31be24602d3eb861a6d65d2a7b0cb98c687f759e6e09e6d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/Shadow.qml": {
+      "blob": "4a8b984e681d86112f46b53763d198c3337ee87d",
+      "path": "modules/components/Shadow.qml",
+      "sha256": "9805b0a89c7134785a9e20ce330df115406447e498eb0d23159cbfa289a22301",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2955a4df68edad776de8ab3c307d3d419971fe7379584b6c3d6a2652058a4ce6",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/StyledRect.qml": {
+      "blob": "38787aeb008d2eaeed52ee896b671b57fe73ca82",
+      "path": "modules/components/StyledRect.qml",
+      "sha256": "6d95a552ba21505310ae3d206fd6c3a88160c8d0f4a8e36ce1e80dcf97abe1e8",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2a930daff86ebf7280966364b238db4c23a9e891f347f5a827952282f69cda50",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/StyledSlider.qml": {
+      "blob": "bc924427965ecf1e1ab2fde7abd6e7b27d510c1e",
+      "path": "modules/components/StyledSlider.qml",
+      "sha256": "c217fbe545102828edd3f66b817fd66a1ac084b444372afb0779b94a5a0f0edc",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e95a2c3c9257a2b815d7000f9c2817f0ad93fb54c7f63c8348675fec5d516b4d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/StyledToolTip.qml": {
+      "blob": "8f4d5165b0ebda8a99a173c68e8eaa791c2f3c0d",
+      "path": "modules/components/StyledToolTip.qml",
+      "sha256": "65c41a010ed89f409dcdee5696d951b70cdf373aae3fb776e0bc2c18726c7aef",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b11faa9358784c6d1158061dd32d8e69615d4c939ae56cf55471612f6eb37184",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/Tinted.qml": {
+      "blob": "7144741f60bfde78ffaf76a06276f6255ad43191",
+      "path": "modules/components/Tinted.qml",
+      "sha256": "09e8864d114a6884cc7bbfefa77443e4984ce2db8578ee925dc1eefddb56a36f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e92f7e7924c30706857a0da58154b75c6580b2310bc33f9307f88890c419d7b4",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/TintedWallpaper.qml": {
+      "blob": "9419459ff38d00f0bf997216c3201fabb3fa0ce7",
+      "path": "modules/components/TintedWallpaper.qml",
+      "sha256": "64c4a510a3ba470001fc10d9f9c2e08af5b9b5436da874896262e8363d3de5b6",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "3e8b0ccaff2d56ead3c4ef666b85c3ccf57278ea9463df242cd5e47c3e3cdf35",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/ToggleButton.qml": {
+      "blob": "e6bcbbf4e287b61cf4d51e8b95ca50f130c8b066",
+      "path": "modules/components/ToggleButton.qml",
+      "sha256": "4598a2392d0c63fce981726e41a85e74be679c1a34caa710deba69ba34e70ec8",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c7afd0f608bee89c18ab0495b91c1621c6e9413fb15240286dc095d0b00b6ac3",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/UnifiedPanelEffect.qml": {
+      "blob": "55f4ff42b9b77e1b3fddabfe6e43e04d95124579",
+      "path": "modules/components/UnifiedPanelEffect.qml",
+      "sha256": "2c6dac81795ee05cbc27e292fcc165624e99337948123c582348ae17261fb387",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7d310ae2fe0b55b5b5492d1030cb6a6c26ecf9c54957cc99efe815859dfc4e97",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/WavyLine.qml": {
+      "blob": "c33020f1be4cab8d7a84b28187884c11ea7e7db9",
+      "path": "modules/components/WavyLine.qml",
+      "sha256": "ada294cc501f922ce760a202f2b9320a84d9d35fcf55037261e21271471b8862",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5a1b73d5c929ea0735c47bc2b4dbdc94e424f4b8e4020336b14649c5be8f734a",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/circular_wavy.frag": {
+      "blob": "20d77566f6f97422f32eee863abdc0c03de16ab2",
+      "path": "modules/components/circular_wavy.frag",
+      "sha256": "c11036eda3d74fd4d138a731798c26b998cdb57caf19d49c5a2b7733118ea9d0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c11036eda3d74fd4d138a731798c26b998cdb57caf19d49c5a2b7733118ea9d0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/circular_wavy.frag.qsb": {
+      "blob": "7df0656df4f9ece0995ec5e0ded4c24558002dbc",
+      "path": "modules/components/circular_wavy.frag.qsb",
+      "sha256": "f991909901c5a203c7b217d9925acaf12f265f224f65bfe810664faac7ac2ea4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "f991909901c5a203c7b217d9925acaf12f265f224f65bfe810664faac7ac2ea4",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/circular_wavy.vert": {
+      "blob": "0d78b48ef3617e63771734aa58634b55a1a62a6a",
+      "path": "modules/components/circular_wavy.vert",
+      "sha256": "0052708b56f82166b41a43b21def5fd6f5c373b2ded06faac94d2d51b4a311e1",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0052708b56f82166b41a43b21def5fd6f5c373b2ded06faac94d2d51b4a311e1",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/circular_wavy.vert.qsb": {
+      "blob": "386ee0d1ed6bf879b00f86477b68a692fd8d02f3",
+      "path": "modules/components/circular_wavy.vert.qsb",
+      "sha256": "9cee620ae56e1530e6962bb0eaaad25c8d24794c7ea3f846141e0d6fa0b54d05",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9cee620ae56e1530e6962bb0eaaad25c8d24794c7ea3f846141e0d6fa0b54d05",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/halftone.frag": {
+      "blob": "f0b273136dbe02d63fc623acd668fbb93992d388",
+      "path": "modules/components/halftone.frag",
+      "sha256": "2a9c5a4cdfd6a00398871705db7dd1081a9882c47f21d04e3f77064742f997fe",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2a9c5a4cdfd6a00398871705db7dd1081a9882c47f21d04e3f77064742f997fe",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/halftone.frag.qsb": {
+      "blob": "2b2d47e5414af886ca275bcba9ef5c737a406084",
+      "path": "modules/components/halftone.frag.qsb",
+      "sha256": "8627be58d3e849ca06d12269e88101b6fd68cc9c05a9c220079e631e53a5a56e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "8627be58d3e849ca06d12269e88101b6fd68cc9c05a9c220079e631e53a5a56e",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/halftone.vert": {
+      "blob": "1cf405f72e5863d5c83421066e75780e661d2838",
+      "path": "modules/components/halftone.vert",
+      "sha256": "0a4ffd2d363528d123301058e7967422d9b32b9c22a800524a5834c699b5007a",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0a4ffd2d363528d123301058e7967422d9b32b9c22a800524a5834c699b5007a",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/halftone.vert.qsb": {
+      "blob": "4f6f09eed993109255e4a613005a3051cd6b950d",
+      "path": "modules/components/halftone.vert.qsb",
+      "sha256": "78e2c138d53c4f7a2530a9e4d624cf4d49236a9a5b2243abeff33bf76b2fcb39",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "78e2c138d53c4f7a2530a9e4d624cf4d49236a9a5b2243abeff33bf76b2fcb39",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/linear_gradient.frag": {
+      "blob": "c4ed1020c4ab5dd6bd0ff627a9560b3b89cd6f8b",
+      "path": "modules/components/linear_gradient.frag",
+      "sha256": "57ae972b7fef114d5884acf5df64bb5e308589b37d4e7315b39fa4225950fd94",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "57ae972b7fef114d5884acf5df64bb5e308589b37d4e7315b39fa4225950fd94",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/linear_gradient.frag.qsb": {
+      "blob": "c49e29bdfc09bc8e15a083d77995a5d803e7412b",
+      "path": "modules/components/linear_gradient.frag.qsb",
+      "sha256": "241a20e03f27910f7ca7f4bd321f86001b0f68192e47621c5a32523bb0d432c0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "241a20e03f27910f7ca7f4bd321f86001b0f68192e47621c5a32523bb0d432c0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/linear_gradient.vert": {
+      "blob": "619e4d4edfee4f71e8af8e58ee41b3d2ed42021f",
+      "path": "modules/components/linear_gradient.vert",
+      "sha256": "d5cf30a020ee8328a262451e86a6381f896b6a1d0cf7d852f6e8472cd5abba0d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d5cf30a020ee8328a262451e86a6381f896b6a1d0cf7d852f6e8472cd5abba0d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/linear_gradient.vert.qsb": {
+      "blob": "eb3c4f71358e9b75e737429e0b95092011f4d756",
+      "path": "modules/components/linear_gradient.vert.qsb",
+      "sha256": "e5f5aaaabea791336e309e5475c720e4a2db410f53b175a9be65e1df1fc4483d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e5f5aaaabea791336e309e5475c720e4a2db410f53b175a9be65e1df1fc4483d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/radial_gradient.frag": {
+      "blob": "103c351d7749963c5b8ed8c54889f034af3b7a3d",
+      "path": "modules/components/radial_gradient.frag",
+      "sha256": "e7de18882bbb1cd69fce1d49c3347541b7d546c5b026d27a9acd81ad29d9b5ef",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e7de18882bbb1cd69fce1d49c3347541b7d546c5b026d27a9acd81ad29d9b5ef",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/radial_gradient.frag.qsb": {
+      "blob": "cdded9af0e269227dd6f41e5070464943908e17e",
+      "path": "modules/components/radial_gradient.frag.qsb",
+      "sha256": "9ec5aee17d8c3cbc436197dff6ebb046983321bd53194bec48cd0935b46b03a5",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9ec5aee17d8c3cbc436197dff6ebb046983321bd53194bec48cd0935b46b03a5",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/radial_gradient.vert": {
+      "blob": "e8983cb6d72dc9f21abfe9fd59c91e5319a032d2",
+      "path": "modules/components/radial_gradient.vert",
+      "sha256": "8886ab9bf6a6583ac9656b9df97582ad7d9ca46b8c02533e8ed5fe10def0a29e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "8886ab9bf6a6583ac9656b9df97582ad7d9ca46b8c02533e8ed5fe10def0a29e",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/radial_gradient.vert.qsb": {
+      "blob": "9b4f83265841ce646e50fb9d8ff7794d6295bc13",
+      "path": "modules/components/radial_gradient.vert.qsb",
+      "sha256": "61fd2f4507150f503a61715c4a02eeef6ecba98c56e71234272d2bb595749859",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "61fd2f4507150f503a61715c4a02eeef6ecba98c56e71234272d2bb595749859",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/unified_pass1.frag": {
+      "blob": "1381b5995a79c3328b07c4d5dbeb2724cc9243d2",
+      "path": "modules/components/unified_pass1.frag",
+      "sha256": "729df5afe454dd1c64d5cbe07d7ce071e2f31c12605aab03c5dc877cda4770bd",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "729df5afe454dd1c64d5cbe07d7ce071e2f31c12605aab03c5dc877cda4770bd",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/unified_pass1.frag.qsb": {
+      "blob": "943ded6de3cc97540f71b456cab4e4eb4d682968",
+      "path": "modules/components/unified_pass1.frag.qsb",
+      "sha256": "8a62c90bd0c76ad15d883b250e951846182533d9a66ee4e6991fbba0eb524692",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "8a62c90bd0c76ad15d883b250e951846182533d9a66ee4e6991fbba0eb524692",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/unified_pass1.vert": {
+      "blob": "6fbe55399e7ad6d90d0b5929e5db55b122f4fb4f",
+      "path": "modules/components/unified_pass1.vert",
+      "sha256": "5efbd9893df3895bf1103b93112be1b32d33a7a44abfb1fa2c83227595ff1b04",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5efbd9893df3895bf1103b93112be1b32d33a7a44abfb1fa2c83227595ff1b04",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/unified_pass1.vert.qsb": {
+      "blob": "e0b2ed7f2b052a4df58dc27ac001766c5190c1b1",
+      "path": "modules/components/unified_pass1.vert.qsb",
+      "sha256": "17f1e6e0edb7885ac5f7b9fc6679e8dd508eff387ccaedc2a05037116977f21b",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "17f1e6e0edb7885ac5f7b9fc6679e8dd508eff387ccaedc2a05037116977f21b",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/unified_pass2.frag": {
+      "blob": "963d9d6baab8df79f8cf337af2ce293a66a547f1",
+      "path": "modules/components/unified_pass2.frag",
+      "sha256": "09edbb00bbd04d7a381ef04d7bfeab2e50898499b362d65085ee0e6d34c028f9",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "09edbb00bbd04d7a381ef04d7bfeab2e50898499b362d65085ee0e6d34c028f9",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/unified_pass2.frag.qsb": {
+      "blob": "807065dd116f974c3ee0943d25e500a313148b5a",
+      "path": "modules/components/unified_pass2.frag.qsb",
+      "sha256": "c16a3b5e33265f40d3f13612ae7ef6f6716d4a23a43c4bd2ec7f8d67b6ee1ca4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c16a3b5e33265f40d3f13612ae7ef6f6716d4a23a43c4bd2ec7f8d67b6ee1ca4",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/unified_pass2.vert": {
+      "blob": "6356b366ab2b03e82310bdf5207ba726a19cd5ea",
+      "path": "modules/components/unified_pass2.vert",
+      "sha256": "cb86c03c05584a07af455b6ff32bd3967aba2570df049d4ddae7e2f707641041",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "cb86c03c05584a07af455b6ff32bd3967aba2570df049d4ddae7e2f707641041",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/unified_pass2.vert.qsb": {
+      "blob": "66d7767d43cfa180c0cf041ba3777a40c08d3d92",
+      "path": "modules/components/unified_pass2.vert.qsb",
+      "sha256": "77f05f2eed3dedbcc529442b435b791678d616a49578637b765798650546e03f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "77f05f2eed3dedbcc529442b435b791678d616a49578637b765798650546e03f",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/wavyline.frag": {
+      "blob": "ff3d45a47a637c0c4aba8e7bddf8d2c0ab06d26c",
+      "path": "modules/components/wavyline.frag",
+      "sha256": "df4d4c838d2cb6e44c6dbecdc9feaa7b1a761d14453929e9c30cf6f2749caeb3",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "df4d4c838d2cb6e44c6dbecdc9feaa7b1a761d14453929e9c30cf6f2749caeb3",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/wavyline.frag.qsb": {
+      "blob": "559f523141f9ccea0977ce34559dcf732463bf99",
+      "path": "modules/components/wavyline.frag.qsb",
+      "sha256": "1f92867a58c3f74f07b12d5014c819574b336e3346ba6b9e17fe4b98363a6ad5",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1f92867a58c3f74f07b12d5014c819574b336e3346ba6b9e17fe4b98363a6ad5",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/wavyline.vert": {
+      "blob": "f08f65dbfb5b6e974ecb421f41a06e6038ca5dad",
+      "path": "modules/components/wavyline.vert",
+      "sha256": "93e7941ac146c912cb49ab82a67e65c9c5fccaf2db4b22b8221fe27762448920",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "93e7941ac146c912cb49ab82a67e65c9c5fccaf2db4b22b8221fe27762448920",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/components/wavyline.vert.qsb": {
+      "blob": "8046c3131f510de0b5065739aaf30e2cb0217cfe",
+      "path": "modules/components/wavyline.vert.qsb",
+      "sha256": "bc880df8c29d69b1ce5ea446ad046a7483087f525cbb4798750242c052dd65c2",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "bc880df8c29d69b1ce5ea446ad046a7483087f525cbb4798750242c052dd65c2",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/corners/RoundCorner.qml": {
+      "blob": "cfc3bb8395c4de694cd7dea4c1b4df32078e0990",
+      "path": "modules/corners/RoundCorner.qml",
+      "sha256": "e2115b603de37096ff728b2bb1911be92dcbd4fa0c3b2532b59d1e7802866fc0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e2115b603de37096ff728b2bb1911be92dcbd4fa0c3b2532b59d1e7802866fc0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/corners/ScreenCorners.qml": {
+      "blob": "7820128227e92fa9686f63f305b2a25da4efd848",
+      "path": "modules/corners/ScreenCorners.qml",
+      "sha256": "1144f6ee1f1be6a436a27e859f04d7d9ff9815117fbd70cc26b2fc2bc2979ddb",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2c0743f5c474b21a0333549153500fc3e64e93d45ee16148a35e90dfb5e34084",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/corners/ScreenCornersContent.qml": {
+      "blob": "9cedb30fa3546285e42528fad7e593bf037b00f0",
+      "path": "modules/corners/ScreenCornersContent.qml",
+      "sha256": "8ab1e06b995a0ce0c89bc70fab1938b33dfff81a70ac9c0533c9fef57139b662",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "42b2773730319458a6ab6f8fff43623628e11aa2b8778eaf40a856f00e3fb2d0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/dock/Dock.qml": {
+      "blob": "ce90fab58e99ee02e95515c05cfcd1046a071680",
+      "path": "modules/dock/Dock.qml",
+      "sha256": "69e5fcf11607eb3a9acb19bb5f248af09b19dd0ec13222501159ae02adfd180c",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0604f00210d55a5617ac53ed0728cd019c53cc422fb29537ba84c0b0a8c42647",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/dock/DockAppButton.qml": {
+      "blob": "ec03ab843df2c93d96e0591fb21c2f1da9ce8e7d",
+      "path": "modules/dock/DockAppButton.qml",
+      "sha256": "c330891e1173fdc3bb162619566ee42a8375a28f926e1d477f4ada3f77fafb13",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "298b6d37920e84a17e422bf97bb2a28f3dcdbf189e02078657a783673bf9924a",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/dock/DockContent.qml": {
+      "blob": "a1b06291f846e40c2222c86bfe815c05d4e5371b",
+      "path": "modules/dock/DockContent.qml",
+      "sha256": "d313ffc500261e0293b68489f313f7c005027b7442e012ad0579be840f9caa20",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d0b31b6052abed9da29a0f351d4007f9dd86f79c2ef176c683a31aa5c1d0b0eb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/frame/ScreenFrame.qml": {
+      "blob": "3d000c944d71479e717959a0feaaa89ade3cc217",
+      "path": "modules/frame/ScreenFrame.qml",
+      "sha256": "2866348b1b0e10d9d3e2a8c3d29f7de7c5c0f9ed9199f09faeefd4fab196e569",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "3b96bb5ef6e2c2992905d1a30b2226e6792974d5ac8f40601de6153fa43b264c",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/frame/ScreenFrameContent.qml": {
+      "blob": "a4c725b86be8a4fc113971871dca16dc617dbac2",
+      "path": "modules/frame/ScreenFrameContent.qml",
+      "sha256": "ebc9b481c5349e259bcaaceddd4e4c39304e98be31e3c61c6ba9d086f912bfff",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "62f5087b3d67d04de6ade91a0e048c575cf5bb588052eee5c4cca99a81d09736",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/globals/GlobalStates.qml": {
+      "blob": "e959b822e7e5b0d650529659f8ab1e8a0655aaea",
+      "path": "modules/globals/GlobalStates.qml",
+      "sha256": "34bc632c258678a7478519707b630404f0de6817a8726cb84a68851d8cf9b093",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "4707c707bbafff9331ecfd1d09f73280f78566f2f5aa036b6d16419ecb67d373",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/lockscreen/LockScreen.qml": {
+      "blob": "c8ffe5dde5a5389241a6d4b70c4dc08c32b6562d",
+      "path": "modules/lockscreen/LockScreen.qml",
+      "sha256": "bf2c34c23a66abbb98f91b0c71c632912102a809ce7e271b1e3f242a7684ee4f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "59cc963a85282097105bcd8b518b2868ea35893c854877049c3d8f29647d4a21",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notch/Notch.qml": {
+      "blob": "28e30cf5837d1864d6b22cc5a2a5c9b160707df4",
+      "path": "modules/notch/Notch.qml",
+      "sha256": "53f08b36f63c758c891c7413da45524ca16a1a02236f296de57860e7f91f0d84",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "3e2cda02af3e022c19a3ff8ebe46d6af43d4613063776c55762ec0461018b9fa",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notch/NotchAnimationBehavior.qml": {
+      "blob": "1e57e3e8509b89001fd9cb21e1c6a4974d59a94f",
+      "path": "modules/notch/NotchAnimationBehavior.qml",
+      "sha256": "ad104d7f0f5060fbbb5ec9429ca183652bf56f8ec99a1be24b2900dda461e1f9",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0f6ff1233b4fd1c807df0b7f941067003898b5735752ee5cd56a164d0b967264",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notch/NotchContent.qml": {
+      "blob": "b9092cf6e02e847f4f653885af17c3b28df4fa5f",
+      "path": "modules/notch/NotchContent.qml",
+      "sha256": "39e4b6e58021e9607e7be5b8e009ea4ff7102e255d19fea3870e4effaad90ea4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9edfb84a9a007ec5020cae1de6c8fbeb52433811a8de94d1d570044464266764",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notch/NotchNotificationView.qml": {
+      "blob": "ad4028aafcfc9aa98e513fde6a6adaf2bd956770",
+      "path": "modules/notch/NotchNotificationView.qml",
+      "sha256": "5bec1aa89068dd34cd851cb253d899d5b4d91a341e2113901d9ad14a98c04094",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "a23058831d8269e6a39a48d30295af65856ba014bed5fbae303f78c865db179d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notch/NotchWindow.qml": {
+      "blob": "5a80e6bd69a635d0df7ede217d7de200afc9d514",
+      "path": "modules/notch/NotchWindow.qml",
+      "sha256": "9739cfb99fb30e37a81844cf95f6d40fb215ea28cafef85b50284c466eaa3a43",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c47aebc1ce266269fe39e80e35ed032e4382a436b5ab2dbf473258d20938af23",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notifications/NotificationActionButtons.qml": {
+      "blob": "2d64cabf1b4536a308921e4c2654d7096d4492d1",
+      "path": "modules/notifications/NotificationActionButtons.qml",
+      "sha256": "bd5e2af6c3ef1419ceb41e9a092849aced0b40975b82b2f44eeb01b439b1a40d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5e9d2a3cb1588e5784672a40e4147f5146732b5478492256243865fabdc40696",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notifications/NotificationAnimation.qml": {
+      "blob": "fe7cfc9be098d410099a2ada4bb94a3b1f544df8",
+      "path": "modules/notifications/NotificationAnimation.qml",
+      "sha256": "b435b6beaa6c19316dd18b002c97ee0d2c78c149913ec49c5aef07d5033b9376",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "febd5badfe6d4c7023517a38937bb6083e709bf6a136afee2d7fea4c92faccb1",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notifications/NotificationAppIcon.qml": {
+      "blob": "c6956f3521afcbadabe8a64e26e899a0fd9f6071",
+      "path": "modules/notifications/NotificationAppIcon.qml",
+      "sha256": "73021cb63cc7fde8990cba1c60509bafd606d0578ff533790cdd17e2bb549b6b",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "72bcef82fb1bb10c76ecbe9aa937e3594a5918c856c9f606411d520eb7bdb513",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notifications/NotificationDelegate.qml": {
+      "blob": "b14da8e7eb8da2a98c4dea61ddbcb728fe36294d",
+      "path": "modules/notifications/NotificationDelegate.qml",
+      "sha256": "41895d1fd7c85e6774160ab8615ecc1d5853e1fd39d34268e7febd37b5b76b70",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "4b21eefbea108cf370351d2fdb67ce3cca6e6209155a6ff33bc48012e581923c",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notifications/NotificationDismissButton.qml": {
+      "blob": "58811a6368581432196230c214ae0c84e5e619bc",
+      "path": "modules/notifications/NotificationDismissButton.qml",
+      "sha256": "1dcd79ec90da451fa2edc9884b53625e19fd8e12ba6559f8c7935b98eec6cc6f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7fd632b28b1a42c9d1a8b2d00cf48fcc6970affad19f8f9153deb49af26e410b",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notifications/NotificationGroup.qml": {
+      "blob": "8e0b1b531f52df7d8ebf5f85d9f4ad7956201319",
+      "path": "modules/notifications/NotificationGroup.qml",
+      "sha256": "60d5876bbf00d3906d6106c41b339f0dfa7345a87bf493e7d8cfdcbc9d0264bd",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2272c26aba7d9f3a78dbdbe95a62197231b0990a3dd273b8f117c8f75eb63580",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notifications/NotificationGroupExpandButton.qml": {
+      "blob": "aa28316f2a8879c9a111565d2cdad456e4049e49",
+      "path": "modules/notifications/NotificationGroupExpandButton.qml",
+      "sha256": "1103ff14bbad328c6299a35034cac75c59116949238955a8a23d4936fa148b62",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "bc12d2acedf39cfb3cba56f85661be2ddaa9076d6e14170cf78a29ebdb9ec825",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notifications/NotificationListView.qml": {
+      "blob": "b1b6f0006e591039c12f4476fb64e05dcabad4b7",
+      "path": "modules/notifications/NotificationListView.qml",
+      "sha256": "9549f622f7b3ded49f73482cadd499bd1a60c7291d0f75447b52a26be8f872be",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b498ec2958faa929138acdbb82a3285367a69913cad4ed9f03ce1fc716ae8d72",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notifications/NotificationPopup.qml": {
+      "blob": "29597f5e00e349a6ccb3fa4177e5831b57850b26",
+      "path": "modules/notifications/NotificationPopup.qml",
+      "sha256": "692c34f7cf349b9447d45344607333b49dcd33c219d2aff71900a08d16fda5ec",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "aa2d674c0a722503aca51847270120f1d10ecfeb14a0c463ee55feeb54ab1628",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/notifications/notification_utils.js": {
+      "blob": "621bac3023987a146a3c25b0773534b5e958a2e5",
+      "path": "modules/notifications/notification_utils.js",
+      "sha256": "566cee1369d5df977f2ddf5b45fba92962e041e1a78a15784b4e3adbf1bc86dd",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "566cee1369d5df977f2ddf5b45fba92962e041e1a78a15784b4e3adbf1bc86dd",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/AppSearch.qml": {
+      "blob": "ae2685cd71df50ef080abbc6914616cbc6f4d00f",
+      "path": "modules/services/AppSearch.qml",
+      "sha256": "4af0f49376ea5a189beb6a27196f41cda5d29b98adf72c1ca8ce634b45791336",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "03024faae7ad3f7385495050c3d561e5f3b3b74d8257d8f12b945b0117dc02cb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/Audio.qml": {
+      "blob": "46c7c5104cfc39edad12364c64f1caf1c6fa0089",
+      "path": "modules/services/Audio.qml",
+      "sha256": "fe2c964f4dba6bda7288af11aac3c97f48bd706e84cde31b3ef3653cdbdc92e9",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "acd60d4fc2b1dbe076ae3f8277de6b0c45cd1416bb5931d7c7472fab3e7c9fe3",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/AxctlBackend.qml": {
+      "blob": "21c795d8d008fc87ce0a54972de6035d47303910",
+      "path": "modules/services/AxctlBackend.qml",
+      "sha256": "c8eac288d8585fe4f7fdc9e20db25f4a6e011c46dd64d438202b1ba3b02e668b",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b0b6ad05725d01709c87ddeb0b97fab93ce53ebaf074f36afb99e20c7116fcc1",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/AxctlService.qml": {
+      "blob": "f1014d0eee8eebc7e7bb6a143bdd358beaf71560",
+      "path": "modules/services/AxctlService.qml",
+      "sha256": "1eb11c8b7049934060dfb3f43f10f610656d3d2ff5a1122fe0c57dfd80bdde45",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1eb11c8b7049934060dfb3f43f10f610656d3d2ff5a1122fe0c57dfd80bdde45",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/AxctlSystemTray.qml": {
+      "blob": "09f7e937083680f60af1ce7f57452bd16d0da73d",
+      "path": "modules/services/AxctlSystemTray.qml",
+      "sha256": "cf289aa6699bb02640b4bc23365d887d3168b3fffa95ab215f6822ea1fe2b497",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ad2a9f9ec579a5bb7287c7a4b95f97bcdfa73ce43d7b6feef55fc91a487bf94e",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/BackendService.qml": {
+      "blob": "f1158bb9b4932803c2988d60d5b393207a807ecb",
+      "path": "modules/services/BackendService.qml",
+      "sha256": "2ebfebf82045c89e57b3ddaade85b2182f5fc83b322a3f46b7b36f34aa873acf",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2ebfebf82045c89e57b3ddaade85b2182f5fc83b322a3f46b7b36f34aa873acf",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/Battery.qml": {
+      "blob": "6dae55a038f60e397eb761aae75e5f19ac5d64eb",
+      "path": "modules/services/Battery.qml",
+      "sha256": "27e6ae1527c2096a4f0e76e4380708ebb854b3c6e6ff95c1ce69c32045e7f681",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2f5c6bad185a3d54e551991a549787a6afdea8182cc4125e5885c21c7b61edfb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/BluetoothDevice.qml": {
+      "blob": "8c8055b810781bcc86e60e16fc04c393f6258122",
+      "path": "modules/services/BluetoothDevice.qml",
+      "sha256": "549e3e99779d47c43db2d08e411c4debbf575cb107e605d22c317dd6713a9591",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "549e3e99779d47c43db2d08e411c4debbf575cb107e605d22c317dd6713a9591",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/BluetoothService.qml": {
+      "blob": "de25678ae486f4865f5d0abc6593cc8f19cda09c",
+      "path": "modules/services/BluetoothService.qml",
+      "sha256": "4458a3c8afdc978fc03b34122e3801ee64b23d8cfd4c42a4f5063f8ca39b1701",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "fedb04adcf7aa888baf03dbd118ca1d42a0fd7716db223a7227646bec9d17812",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/Brightness.qml": {
+      "blob": "9f01e78bc68616c60ad1302725c504a6838a6c74",
+      "path": "modules/services/Brightness.qml",
+      "sha256": "0d3331dbb12f03890ec0a8acbeacb1fef754068f6c4b0b399a0614afffc00b8d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1cdc356c8e662a08e0744d48d5bbd8f423cb13375f360264c599a9d1a5101196",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/CaffeineClient.qml": {
+      "blob": "fc83b398ead402e1e191fad0bf3ab8c9fb0244f2",
+      "path": "modules/services/CaffeineClient.qml",
+      "sha256": "0f816741d23f477dae2c044bb553c763109a074025bc643beecb9df3b809c932",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0f816741d23f477dae2c044bb553c763109a074025bc643beecb9df3b809c932",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/ClipboardService.qml": {
+      "blob": "364173761215ca521955b34580e25173698f6d5d",
+      "path": "modules/services/ClipboardService.qml",
+      "sha256": "2abd18a957ea8bdc193a1a33c9e32d285c24f1abf8b49ee05f864080b2288c93",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2abd18a957ea8bdc193a1a33c9e32d285c24f1abf8b49ee05f864080b2288c93",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/FocusGrab.qml": {
+      "blob": "58806e34702d4cff4f006ad37f6af0011e0d9a05",
+      "path": "modules/services/FocusGrab.qml",
+      "sha256": "b2532010754688e05957427711148bdc1d3b23e84188b01964f3f40ad8a25738",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b2532010754688e05957427711148bdc1d3b23e84188b01964f3f40ad8a25738",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/FocusGrabManager.qml": {
+      "blob": "bb2e9ac0738ba36bbe441d3459b264df245fb594",
+      "path": "modules/services/FocusGrabManager.qml",
+      "sha256": "2b3ef457f8633bb4d4ccae668557a9bc993a88a22df733d1856d8050edf6bf13",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2b3ef457f8633bb4d4ccae668557a9bc993a88a22df733d1856d8050edf6bf13",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/GameModeClient.qml": {
+      "blob": "71f589b124e129e04900af9645bf6e90572c65f7",
+      "path": "modules/services/GameModeClient.qml",
+      "sha256": "cfc66f85b5afb78eff76ba7fd8267c5c21b825518af69d11f14025970527f751",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "cfc66f85b5afb78eff76ba7fd8267c5c21b825518af69d11f14025970527f751",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/I18n.qml": {
+      "blob": "cabbce46b89cff859802c29375a1c1201b03539d",
+      "path": "modules/services/I18n.qml",
+      "sha256": "2a504775d5a8dabee2552f774974e3c11e07f43bea8dd7d5fea5b8487077eb58",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ccb43eb700787d8832f50534bbb0ec09f04ee064bbd8c35aea84c6e2eabff2b4",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/MprisController.qml": {
+      "blob": "0443fe952d3a4cfe58c1655b51a6b8bc0255ca71",
+      "path": "modules/services/MprisController.qml",
+      "sha256": "6b768b43bc10417d77814f7ec37490dcac9f8e944c22f869dead762dc29e76db",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "300c1ef7bfd2bc4dad47756f57808d3607dd41e2322a0e700bd77cb6a63ecf55",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/NetworkService.qml": {
+      "blob": "0be8e1e29fd55af8669650604ee0804542d0f339",
+      "path": "modules/services/NetworkService.qml",
+      "sha256": "a3bd117ce609954cc9436b4719567d867c2c44339c17d4d43fb6a7c445c58707",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "a1133cef10fad6f6e347b12993e9fa83620efb4bfd614bc3e5813ed366fb5ec1",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/NightLightClient.qml": {
+      "blob": "fdabfa3fd4231ecc415a7b3ab3c311e87a54ddf9",
+      "path": "modules/services/NightLightClient.qml",
+      "sha256": "f92bb92e81635f8fffd019705d7c36aa8813ecd0145be0f6541cf611edebc264",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "f92bb92e81635f8fffd019705d7c36aa8813ecd0145be0f6541cf611edebc264",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/Notifications.qml": {
+      "blob": "e8def07f0c423dee0243a2c47da992a0fa1e8339",
+      "path": "modules/services/Notifications.qml",
+      "sha256": "1e3cfd54763092af28d492afb7805c09feba4c0a14c0a9d8af8774c49ba3cc82",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c7326f33e5db144665bf125a2d93158ffded272d5674a8374c0ed2989ac95fab",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/PomodoroIpc.qml": {
+      "blob": "b0631cfe81ea7c50ef5318f4655b3a688fa28ca4",
+      "path": "modules/services/PomodoroIpc.qml",
+      "sha256": "51846ec024e733f43200557f1c80b1f96ac070f617f00a93b0d15266b4a53ac7",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "51846ec024e733f43200557f1c80b1f96ac070f617f00a93b0d15266b4a53ac7",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/PowerProfileClient.qml": {
+      "blob": "09145781916bc77cd1e69dcc17b17f2de4658040",
+      "path": "modules/services/PowerProfileClient.qml",
+      "sha256": "6027e0f2227f1d6229f34eeb48588ea4bd981fcdd96996f8e6ce6906874024cb",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "eefddb47942431948f8df907ca1e65f44b7b8b14957743b716ea1cb9d96dda2c",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/ScreenRecorder.qml": {
+      "blob": "b46f8a2e70d5762329f0cb3b3cd56a7e2218be30",
+      "path": "modules/services/ScreenRecorder.qml",
+      "sha256": "663f7e74845cab33e7c381e1d86d9df3601980638d7bfe425675c63527a46991",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "53adea5874d2883849b3cb909085f9d90dcafdeca2764a074e22139cdacf0dc7",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/Screenshot.qml": {
+      "blob": "2e14818cab3a3a903ac2458cd8af7dbe58849b80",
+      "path": "modules/services/Screenshot.qml",
+      "sha256": "82da6a3ea24d650075affb16f14b00de9af532abfb89294996dfb21662c39124",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d00809ec61041e07a41c2221b2fff195f85bf47fba13141229c77e68b08b5b50",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/StateService.qml": {
+      "blob": "204e9562e79d8f858d478fb8c53478c867d7ae8a",
+      "path": "modules/services/StateService.qml",
+      "sha256": "03d3337808eb3ed2796681fac573f18220956863d6179be2a952b5e3e5359609",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "03d3337808eb3ed2796681fac573f18220956863d6179be2a952b5e3e5359609",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/SuspendManager.qml": {
+      "blob": "abeda0407819408177d195ceb934e6c226de88ac",
+      "path": "modules/services/SuspendManager.qml",
+      "sha256": "0afd05c8307e1b586ac3cba77793a63c73ecb56f57e98c11945a2a1994db35bf",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0afd05c8307e1b586ac3cba77793a63c73ecb56f57e98c11945a2a1994db35bf",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/SystemResources.qml": {
+      "blob": "f14ab811d7b55f5090d71f32cc2934071c1fe063",
+      "path": "modules/services/SystemResources.qml",
+      "sha256": "9f4469b206a3eefe4b818a79db53d3ecccca986e8ebd08321f39ca51d00a2313",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "10687fb073654d86d69e4f34e8680b4d0f35096cfba232a3131eebb7b0fa8292",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/TaskbarApps.qml": {
+      "blob": "240cc3d137df6d02f9d5585fcf3c7c71ad01c4e1",
+      "path": "modules/services/TaskbarApps.qml",
+      "sha256": "e0ad7d51e8598d25e9441040b68eb8ea7e055e64f42163bcaf0487afef74d9ee",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "39614454189ba2fda2ba17c4d67022b283a017c90878c576d2dd808dbc5a9e35",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/UsageTracker.qml": {
+      "blob": "06cd366de74a909f8dc8ed75f4bb379f23ca41d5",
+      "path": "modules/services/UsageTracker.qml",
+      "sha256": "d4f35054c7fcf46a86df227a79f2b04243da46223a0794bfff2061f311766947",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1b847c6818c53a7d766e1e11d4bc9ed5ed51a2ca2e732d8e2fcd28ddd251a7f5",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/Visibilities.qml": {
+      "blob": "ee97b092f32a5743c285fe7aea97d089787ac9c0",
+      "path": "modules/services/Visibilities.qml",
+      "sha256": "45fe69f38250e830c2c25aed3eea0d8b5d8ed386266d880ad7205eacd6ca285b",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e52cbba0bad0c94bdd9113e3594037210d9d45fbca8a0cc2ab0493f1f20b5bd6",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/WeatherService.qml": {
+      "blob": "9efcfcfe44968a571d4d9ba931660a3cf190c2df",
+      "path": "modules/services/WeatherService.qml",
+      "sha256": "63e15bfdf777f1ac4b37214777f318f4ec6deea85dc4b348cc1af8ed5fdd7bc3",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "18f46dc85dc0886f0ac107dab26fc642ad0a5a35265e5bf6e7ce1dc8067f31d9",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/WifiAccessPoint.qml": {
+      "blob": "27428d536d1c10bcdd433a28c5becf7193ea3549",
+      "path": "modules/services/WifiAccessPoint.qml",
+      "sha256": "88d78b96b5ea5058a056e6c0f9cd1e47335cf198526e84dbd40214779bb89fa2",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "88d78b96b5ea5058a056e6c0f9cd1e47335cf198526e84dbd40214779bb89fa2",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/services/ai/AiModel.qml": {
+      "blob": "9987d75f41a6ede25c4724072c6da341ebc665ff",
+      "path": "modules/services/ai/AiModel.qml",
+      "sha256": "9304adbb4a734e188f88d5bbd7eb8a90cdb81e4f8f70b930c5677a2dee467f31",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9304adbb4a734e188f88d5bbd7eb8a90cdb81e4f8f70b930c5677a2dee467f31",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/shell/ReservationWindows.qml": {
+      "blob": "26da91a81214501ea912c9b1706348ad1ddf3ac2",
+      "path": "modules/shell/ReservationWindows.qml",
+      "sha256": "75d0088bf9d32fdf2d8047bb333dccb57f679deee1c0972cb19c22d5fbd18021",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "9cc0aedfe574a5c573789e2d4e60762503fff4a6e936c4458a2173832e3120f7",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/shell/UnifiedShellPanel.qml": {
+      "blob": "786c98e64194147f08cbb8b1ce26a1891f9caaf2",
+      "path": "modules/shell/UnifiedShellPanel.qml",
+      "sha256": "3c9bb1a74f8635367d8cffaebc1ac59387034febb1390562c6441c15fc0ade9e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b4e94ec9f9b85ba3e265beabc7e224852f344321d26feca381cdf7b6f14ee966",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/shell/osd/OSD.qml": {
+      "blob": "f8bb863223bd09885bd1d8b02779109bd2843a7b",
+      "path": "modules/shell/osd/OSD.qml",
+      "sha256": "24971bc628e714b80bb934e44e16fddebea5d9cf5bc23593f9d03fd5ac8e6052",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "96fc4c08e97314fcb7b62b6072d4dd3e416d24bbc13b932acf9f81c3f80f410d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/sidebar/CodeBlock.qml": {
+      "blob": "48acc9588759cefe4df5e1ef112feb41ab01d86d",
+      "path": "modules/sidebar/CodeBlock.qml",
+      "sha256": "4e92fadaba9e70095148cd7ac2563a065e21846b0f4a6313d56811115f36957d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "fa5d4193b8202409c9b4b59cce6ad89250a88603e43935a4b03d5aa6cd63a0fc",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/sidebar/ModelSelectorPopup.qml": {
+      "blob": "a5fb2a16711a2072a8d08be5455cc4192a12b125",
+      "path": "modules/sidebar/ModelSelectorPopup.qml",
+      "sha256": "df69137aa7deacf52288244aae1a31c5c225e96146e2a30ab6a1f25b9ebe182e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ede1e5a09ce8bf515caaa507cc77fd4bb907daff666b1fffcbc9f7ffea930ce0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/theme/Colors.qml": {
+      "blob": "3a3cf6544be0b4049f5b679174f9e17efddec23c",
+      "path": "modules/theme/Colors.qml",
+      "sha256": "55aa40721eb1f966d4cd20e0c606c2c21484f2cee1dda1614467fc8409df637d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7850e40e7b5586eafe55c4085f80feafcf9d29b12ef3adc859be326c0d711029",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/theme/Icons.qml": {
+      "blob": "b74726748c3fa87f9dc7cb219f3cbd730aae5a89",
+      "path": "modules/theme/Icons.qml",
+      "sha256": "ffb2aa8960f77dc6e06b623bd4dddec7b63b99689e77bcb96612ac1558e71909",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ffb2aa8960f77dc6e06b623bd4dddec7b63b99689e77bcb96612ac1558e71909",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/theme/Styling.qml": {
+      "blob": "0a768f979e142af4229d01fb35c2fad6e4ccac61",
+      "path": "modules/theme/Styling.qml",
+      "sha256": "1648276c4b21af8e811650c3e204766b385df82f2a09cc7002086e116f44964b",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "db8d5909a8360c1dad64dd844d72cc4dac6899e591ff5922ac37a3576eee2d67",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/tools/ScreenrecordTool.qml": {
+      "blob": "d17bfc229c7b3779fb447052feeb1c5e3a6f50aa",
+      "path": "modules/tools/ScreenrecordTool.qml",
+      "sha256": "8b805117438318c915e86397aa19461fc3f2d8374b8fdd842577e2ea4ae5c039",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b16219cdc09247af23d01949ea8488c305194e8c4c97c2739c454ba390777d91",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/tools/ScreenshotOverlay.qml": {
+      "blob": "a51d987d83b07da1b82692d070138bf959aec537",
+      "path": "modules/tools/ScreenshotOverlay.qml",
+      "sha256": "7fcace23c4fb100f7e32aa13346254679b875e81dc8831810e7c3eb4be36b510",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "99000d0209c163b87ecc61e8e899f4063b10a350e51f9d6aed175e926554a963",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/tools/ScreenshotTool.qml": {
+      "blob": "b2c90fc34c1c5384e39ee046bedf750733a71a69",
+      "path": "modules/tools/ScreenshotTool.qml",
+      "sha256": "ac3f82b6da64ec009ea22a850fa5434bc6914c9468fb7f9b1733943b3580a312",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "4966927e330e5f199c34ea6e396ae557e368ea2b5e628d180ac863425ea8f806",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/Dashboard.qml": {
+      "blob": "6b60935c18ad75d01130c44d8155a951bd34ab79",
+      "path": "modules/widgets/dashboard/Dashboard.qml",
+      "sha256": "30d0b5a0996895d013cf82cb9d99788ebd407216451e9aa7145636b1e132a8e5",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b828af6480eb4018234439117f9365ac5a164183a1d9934e94b8b38df745036d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/DashboardView.qml": {
+      "blob": "9ec7030c05762ade1f5b34d79cbb92ed671f2d3c",
+      "path": "modules/widgets/dashboard/DashboardView.qml",
+      "sha256": "5dcd7bb9a17b334b118efe1014665b1f9a32bd4408a505719cf0ff419cb9dab3",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "18dd93c7edee6dc1606de2cb9c06250a5f6688eaff51b608bc10784ffa6845e8",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/LauncherButton.qml": {
+      "blob": "6efef1d89dcd66cd916a0417890b6541c10690d9",
+      "path": "modules/widgets/dashboard/LauncherButton.qml",
+      "sha256": "ecf87b1b1a275797fa0c45aea0d9411437150d77fe572065c977b63f5cfb3aef",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2e34a3da6f73a7b8cf3215d8762ab5e74bae791239a09396fc1d6477162e9274",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/clipboard/ClipboardPreview.qml": {
+      "blob": "b5b8b5ef63f2321f9611f7121fbb310dd4294915",
+      "path": "modules/widgets/dashboard/clipboard/ClipboardPreview.qml",
+      "sha256": "cd04295c796cdcb92c812b27abcf4f5dca87f44c6780d770303bf0b06137a19b",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "26fbb8688f838d47dd7feb0f7b9f93e184d941cc1d205e4adad168d960345925",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/clipboard/ClipboardTab.qml": {
+      "blob": "d33f374996ae8dc7c8b2d203ab12a74dbab88638",
+      "path": "modules/widgets/dashboard/clipboard/ClipboardTab.qml",
+      "sha256": "72b9251e2ddb8976a72688b77dd3e1d4cd168b1ab38d5e765e1656317db98279",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1741556b72c6a43edcf3178279161a9922e8f950e46a725309e674bcc2f79b7c",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/clipboard/clipboard_utils.js": {
+      "blob": "63bd5b803a949efca3c07bd5494f5dfd54a54e88",
+      "path": "modules/widgets/dashboard/clipboard/clipboard_utils.js",
+      "sha256": "0ae5e7a544aaf423bc35054e5ee8854bd44b0f9ba70ccd2958c50ab5200e43ee",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0ae5e7a544aaf423bc35054e5ee8854bd44b0f9ba70ccd2958c50ab5200e43ee",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml": {
+      "blob": "21ce183bd1823ca1b4cb6ec78087239c5a001a55",
+      "path": "modules/widgets/dashboard/controls/AudioDeviceItem.qml",
+      "sha256": "c5145a89c26a913689b7bd24fdc39a64ab1525fc7be11be7827aa9c98a17e5d2",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "4a2b1ae008eb4cc0a7ae103e345ab1860b61e4959165e0113944812acd4b145b",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml": {
+      "blob": "af82ba42bb1e1f385b62444eccaa03018bf54b1a",
+      "path": "modules/widgets/dashboard/controls/AudioMixerPanel.qml",
+      "sha256": "d04a77d9717a7b29cb267e1af11e6275dd6d2ce9c2213db5eea96ed9495248ff",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "f7263e6f4d442a84987c5f1ee1260ce975c00aee900c1e2a90841694fbfeec8b",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml": {
+      "blob": "289b6f4b0784bb18e53a6408a1a2af9d418ec0c5",
+      "path": "modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
+      "sha256": "acfe9a399e7d979c9bf2f2e5234a41e0782728d6f23b5898ad3bb15ff6e9cab8",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "fc605b35df284efd88ea4230738d42bbb5e76c62190c3cb0695edfd4ddb5c22e",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/BindsPanel.qml": {
+      "blob": "a53e35821d9f8480b82a6a17011a963e624fedc1",
+      "path": "modules/widgets/dashboard/controls/BindsPanel.qml",
+      "sha256": "cd09901730e1286f5c0a7d20affd1156d0b02250c236f125f6c15b83ee7cdfd5",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "33cec9a28e0831a0c0e21ad1aa6469cbc232872c7bb7bcd5ab4aebb11f2a155e",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml": {
+      "blob": "42b51be697f01c8ede450ac606a8aaaa1317ffd3",
+      "path": "modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
+      "sha256": "04d5e657a5e5e63d9dea68a63b24c196fe08bc6d386d1125996f720b5065635b",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "dd4ad11cc1e9aa00ea32d667f7abe91fc4b2d232a35a9e50abbe4b3e0914bc03",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml": {
+      "blob": "8570c939550694c3d5017e28661599d4a98e82d3",
+      "path": "modules/widgets/dashboard/controls/BluetoothPanel.qml",
+      "sha256": "1ef03723a28fd6510211bce1d245b3ced668e36c093f113b4520900f85dd2fd0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ced0273bb3958a2b09494903b0052583dc06f433659b52fc713a7822a67718a1",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/ColorButton.qml": {
+      "blob": "35c5312f49abeec5ac49fec594db0fe24fecfd70",
+      "path": "modules/widgets/dashboard/controls/ColorButton.qml",
+      "sha256": "fb8afdfe83ebec394f663e31d28b2afd0d41dc1757a4ee6cc75ad2dc63cc6fde",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "fd0898ab926bb36244cc5420b201b955709858ba5d1da526ce68c459ca170f2b",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/ColorPickerPopup.qml": {
+      "blob": "9c493201f88460d4994533998210ce32943ee937",
+      "path": "modules/widgets/dashboard/controls/ColorPickerPopup.qml",
+      "sha256": "eaa7db57f2d5705d644ba5e0a5a4acad9e11490d7d6f4a6931f379a07a673391",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5b06698e781dd1efa1669473a188d37e4f1a5710adb488b9978c608f056d2e0c",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/ColorPickerView.qml": {
+      "blob": "9bd2ad02b4c1130f7f8dc0f57d70d2b20b436977",
+      "path": "modules/widgets/dashboard/controls/ColorPickerView.qml",
+      "sha256": "67cf2e99f1955feb7dff22bd6fdd0f4eb1efc9cdb7757264eb8105464a50dd24",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "6f24fc15df751a6d128f958046870a94185232e9775402e64eebe7f670c53410",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/ColorSelector.qml": {
+      "blob": "29194333c9ca1c747f87c986fc416dec55cd8bd4",
+      "path": "modules/widgets/dashboard/controls/ColorSelector.qml",
+      "sha256": "6e50aaf74de0ed3ae91e92a1da7acc3e1e315f26c4c765872afb280b2a6db8e4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "383dc84a9fac605b3a79f1765791a89f60c650774405f86ed90fd68526475cd9",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/CompositorPanel.qml": {
+      "blob": "2347b0b8013502eb5c7cd04a8e6bde8199b58407",
+      "path": "modules/widgets/dashboard/controls/CompositorPanel.qml",
+      "sha256": "04279b7983702bbbb07e993ba700dbd503437dcb038ffa2104b679d612f5b8c2",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "93bbdb6db855b51421d3db49c659761ff012ac241155643d87846cbb1bed71ef",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/EasyEffectsPanel.qml": {
+      "blob": "b48af902604d0e5129d8bb82122d2f0457eb7c20",
+      "path": "modules/widgets/dashboard/controls/EasyEffectsPanel.qml",
+      "sha256": "398e21f35f1efcb322f339b913d9b17de003df3f700c652f158d152ab0be7a7e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "8bf7eef76d520f8bb9a743c5b1a4f254af5e4ba59e7507383e61b2e58eb6abdb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml": {
+      "blob": "74d9c49bb192bfdbaa4b105feaff135c360573c8",
+      "path": "modules/widgets/dashboard/controls/GradientStopsEditor.qml",
+      "sha256": "bdb70fbf08267752d080498215132d9cb72f46fd7c0032f5caa9b74e68132631",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "4fe2d123e6058def1953f733921170f371a19803b4ca89307c4e8e91f402607e",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml": {
+      "blob": "1113019a9c0d86ca6d2382125748160b9c1b7a11",
+      "path": "modules/widgets/dashboard/controls/PanelTitlebar.qml",
+      "sha256": "3afb1ca939b2bc5671b832620fb542ae7de4ccae67e363c33bb8310f441c14af",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "e8f1397ea4f72d43e3b25f80ed161a8acf516336916d9524affaa2e98233b6d3",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/SettingsCrawler.js": {
+      "blob": "100d581e971bca9291df68cd2ab54c56ad2c5dc7",
+      "path": "modules/widgets/dashboard/controls/SettingsCrawler.js",
+      "sha256": "54613f33352452f482f8a6965bb6ad4e43845f573636f5166e1b45dec702e022",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "54613f33352452f482f8a6965bb6ad4e43845f573636f5166e1b45dec702e022",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/VariantEditor.qml": {
+      "blob": "0bc28d544617788c481f724db01378e5f185eb5b",
+      "path": "modules/widgets/dashboard/controls/VariantEditor.qml",
+      "sha256": "7e3261962dfac1ff170e3978bef804f1bf683cb0d20d447f32fbac615b8f29a0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "015bd72320de87526aa5ca82aef3d16ecbf66c5b0aeeda66421eda0143ea7531",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/VariantPreview.qml": {
+      "blob": "267356b6e586a6545527c0e861bd20ab666dff83",
+      "path": "modules/widgets/dashboard/controls/VariantPreview.qml",
+      "sha256": "ea94fdbc88e64aee31c6bc6c69bd1a0346ce6a2bca60e806b539079af11d1d1e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "51adc932ef39097e22989090e8eb86bb2d94d2735fe32cd99b287865a68e1e44",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml": {
+      "blob": "825c1f32bc8dc64b3322ad3da96a5647a6ba59c6",
+      "path": "modules/widgets/dashboard/controls/WifiNetworkItem.qml",
+      "sha256": "052a29b72d3397bef74eef8cb4e2b266f85dc0c7a2cb2fc8f2771d3f22900327",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "115b671013f8ac0124c9d0d0b7aa3744170d687af99e97bfabc2dd5e028d8bd2",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/WifiPanel.qml": {
+      "blob": "d7bdf1db36ca6530ae12e840166d7f19ef34caca",
+      "path": "modules/widgets/dashboard/controls/WifiPanel.qml",
+      "sha256": "97d5feea04c74ff2449b5e09cc5b859c554053e20b027d4aca79c887ac560db1",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "549ee5ee5f2ccd11176d166c1892c61f54c216a7b85da996477bff9f619cdec5",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/emoji/EmojiTab.qml": {
+      "blob": "dab31700997a897cf5c2e79f6527b572d66c3b7a",
+      "path": "modules/widgets/dashboard/emoji/EmojiTab.qml",
+      "sha256": "469858e4d502efb2ec2771659ad96484a635f2fc5d4068d726c461185ad531c5",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ac8e741dc7bf8c79676fa1497af2070aa42c8ade695cf9536f094cbc5bf0380f",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/metrics/MetricsTab.qml": {
+      "blob": "6c3197b92a467cb86e1da5e1a6905c0a21f77a81",
+      "path": "modules/widgets/dashboard/metrics/MetricsTab.qml",
+      "sha256": "514dcf842aff34e058c01c994f94e95936cd1b21eb247b7fa425f571edd95fa9",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "457d11bfeefafbb9b23bebcc4bebd8d8758c1078355145dd93d3931104a24019",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/metrics/ResourceItem.qml": {
+      "blob": "cd6f1782b88591ca088cc3504bed6f9e4b496659",
+      "path": "modules/widgets/dashboard/metrics/ResourceItem.qml",
+      "sha256": "1a22fc40fa5ae6bfa848970b5e127fb8ca691db18b3bfa42da61695c7ffa83d4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "2459c34e29f53ae5c98bb1a7b65083f3bcf93181813bba8cffea76152a0baaf0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/notes/notes_utils.js": {
+      "blob": "ff4504f0c62057fb3b0c8bb5c681ede9b5fafc84",
+      "path": "modules/widgets/dashboard/notes/notes_utils.js",
+      "sha256": "08618f9125baa28360a0ce957511b20f4de46f253460b04a9c53ce6749ed1c60",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "08618f9125baa28360a0ce957511b20f4de46f253460b04a9c53ce6749ed1c60",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/tmux/TmuxTab.qml": {
+      "blob": "3de975ea8dc13236e25fa424f19ebf37cb4504b0",
+      "path": "modules/widgets/dashboard/tmux/TmuxTab.qml",
+      "sha256": "3a44db97b4d31e3d33967fa6e8c8e82cf13acb3518deabc49a59be6d8fd69dcf",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "39569b5ae7a0d6f5abacc5126297900557b84aa3f0bd6f2d8d7846842ad46d80",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/FilterBar.qml": {
+      "blob": "b60e1002e952395563d8ce17ca2306c3305beb9a",
+      "path": "modules/widgets/dashboard/wallpapers/FilterBar.qml",
+      "sha256": "3003f6fc885b9a98a35b3d76082023bfded28460c1e16cdb94d0d4dc4abe58a0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b2c34f82221f21bba85e166f4f0081fbda3385dfb2274b22a39edbd385e02e39",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/SchemeSelector.qml": {
+      "blob": "ae9b7efb66bee3b4d50b29c38c4af8124c6d7c98",
+      "path": "modules/widgets/dashboard/wallpapers/SchemeSelector.qml",
+      "sha256": "c9b2bee797f171687a75f54b0da3eb496c500449f730bbbeb7153d62575b5a85",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ad3b997f58e13815f3e28bae22b0c1242f3d301007af0dc0adc103f86bbbfef0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/WallpapersTab.qml": {
+      "blob": "195fd45f283ca09c1b3a08724552c86eb7da22c0",
+      "path": "modules/widgets/dashboard/wallpapers/WallpapersTab.qml",
+      "sha256": "9ed007d24a6fdfcbae299001be038a2bd3c46168d56c2726ceb7a3fb9f2d04de",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "bf90ac948740d6f8a67dfe0001dc4a829775601b30c931f06ad0578db2a51e37",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/palette.frag": {
+      "blob": "eabcd2eb922adf68cf798f787a74f2416e1df877",
+      "path": "modules/widgets/dashboard/wallpapers/palette.frag",
+      "sha256": "f98c80d1b80122729e3adc5469c08f190db8bb07749af1e3887573fe03119277",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "f98c80d1b80122729e3adc5469c08f190db8bb07749af1e3887573fe03119277",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/palette.frag.qsb": {
+      "blob": "1b3548ee882691a50e7a129a9b0b8fc3287768da",
+      "path": "modules/widgets/dashboard/wallpapers/palette.frag.qsb",
+      "sha256": "ddf2c7ca063a2f6d13f2f3c87df965c9956d24351bfd1a538684766a4e32555f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ddf2c7ca063a2f6d13f2f3c87df965c9956d24351bfd1a538684766a4e32555f",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/palette.vert": {
+      "blob": "fbecaa9de56c74c6ba9830dfbf2cb1601bda86bc",
+      "path": "modules/widgets/dashboard/wallpapers/palette.vert",
+      "sha256": "bc32c6721c75ed9dd0c3d22e603417b33ada8023b0103b9ce003aa7c9193c91b",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "bc32c6721c75ed9dd0c3d22e603417b33ada8023b0103b9ce003aa7c9193c91b",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/palette.vert.qsb": {
+      "blob": "a1bd0d0b32f1dd3a8dd4b094cad0369d1d4ad195",
+      "path": "modules/widgets/dashboard/wallpapers/palette.vert.qsb",
+      "sha256": "c9072ab42bbe3589b9df6886787b9a98957394944e85b588943b0970c2345c7b",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "c9072ab42bbe3589b9df6886787b9a98957394944e85b588943b0970c2345c7b",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/widgets/ControlButton.qml": {
+      "blob": "2ad87376d85c8fd04a173e6d970b65fecf59dbee",
+      "path": "modules/widgets/dashboard/widgets/ControlButton.qml",
+      "sha256": "36fb6aed9fde48ec82f3607e0132c4ef65c6a212bf911cceb848bc0ce6aea7fa",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "eba6397976b8030606716f12e281aa5dd236611ea0fe84a43b89a789ec905fcf",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/widgets/FullPlayer.qml": {
+      "blob": "5f33ccec49c557d52cae86b35e051fe19c1db0a9",
+      "path": "modules/widgets/dashboard/widgets/FullPlayer.qml",
+      "sha256": "b313941bdd11319669c9be76b8068a1276b12a31d4a89f731e179c5cc023f54f",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1f4691b64dd8adec2ca3a9f2b786d4bfddce10f41e761b074830b79449b24758",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/widgets/LockPlayer.qml": {
+      "blob": "cc1d673e286f551887c5b3e517db70ed626013a5",
+      "path": "modules/widgets/dashboard/widgets/LockPlayer.qml",
+      "sha256": "871b66dfb4c035b82afd13067103442186e82fba1f9e2a3c9e2d73e5db6ebbea",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "467d25827801a4e840eee93fd74fc90cacae75c737d722b654ad182f500b4097",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/widgets/NotificationHistory.qml": {
+      "blob": "d28f41d2b717e3d98aa5794afbe047a6c830bb9a",
+      "path": "modules/widgets/dashboard/widgets/NotificationHistory.qml",
+      "sha256": "7fddc2748662e740aec0070cb0e9d7d6a3643b7c1257388fd803093308a7217e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5fc7514d00b302cdc6988104232690056f3d6bb4256767c8a4be647b6ce6b8cb",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/widgets/QuickControls.qml": {
+      "blob": "daf05a90b627a1aae2757408e661a8c742a4ed8e",
+      "path": "modules/widgets/dashboard/widgets/QuickControls.qml",
+      "sha256": "5f4a8a680c4c51e38f260266dae1a5deb5c7279fc2024297b1923c91e71de7f9",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "52d7d056ab334183c87a87e5439fd4292d4f6bb5d29934b1cb3423bd688e12d6",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/widgets/WeatherWidget.qml": {
+      "blob": "27d4f0a8145d4c679c71a5679e11749ddd036424",
+      "path": "modules/widgets/dashboard/widgets/WeatherWidget.qml",
+      "sha256": "137b8c83ddcc4a71beb8086a380a591a88589198adc7f21c36e56e41f6be58c4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "1f917f56d39daf70a392c1738aeb86b8e009dea43079a2f538f67044735e84ca",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/widgets/WidgetsTab.qml": {
+      "blob": "18082e7d51a7d783555f13cf9d595c0cada26752",
+      "path": "modules/widgets/dashboard/widgets/WidgetsTab.qml",
+      "sha256": "070342148da6ae96aa2bbd5d4e7f6cf7429c6ef027daaa344bed22146ecff176",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "78c9c1e6385be64ce16c29dfe71cd89168e24da7221217e4779db6358ee7bf62",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/widgets/calendar/Calendar.qml": {
+      "blob": "9b9e47b9f9da8dc111d8c9a1c9b25574449b6d36",
+      "path": "modules/widgets/dashboard/widgets/calendar/Calendar.qml",
+      "sha256": "c0c9fc153e040bbdd4e69c3abbd057437ea581507a8259bccc2f41847a6f9bae",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "3b422ce209193507019e30509873d7ee94e6b933160a6336e91d4a81cbc4128b",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/widgets/calendar/CalendarDayButton.qml": {
+      "blob": "4a99c8043d87e2bccd381cb257963c7bf799bf3c",
+      "path": "modules/widgets/dashboard/widgets/calendar/CalendarDayButton.qml",
+      "sha256": "acdbbf7478cb1a87562b6cc58d052791eda5cac0c4a1be567f6be0734f1b29db",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "cc9a4c02fb8229e8654454d813e519937a3b18c784c3dd90ebd3ce3d10ab33c9",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/widgets/calendar/layout.js": {
+      "blob": "fa7388ae5b5e871bec6da9739d6c989bdd468a75",
+      "path": "modules/widgets/dashboard/widgets/calendar/layout.js",
+      "sha256": "35c5b942f435b80f681e7eae32aba7bbea582ca34a8ff9b125137b3268618491",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "35c5b942f435b80f681e7eae32aba7bbea582ca34a8ff9b125137b3268618491",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/defaultview/CompactPlayer.qml": {
+      "blob": "ea069a40c38d17889bea4aa8169b7791565d0471",
+      "path": "modules/widgets/defaultview/CompactPlayer.qml",
+      "sha256": "1b5ffd43f3d5123ca33d1bec4e6a2caf0558362550d053400a871e613e6dd1cf",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "fcc4484d707e68d6976472e6dac1a861854aeeb9f0f86eef39612228124bba66",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/defaultview/DefaultView.qml": {
+      "blob": "c75a7ad273954a424a38d20ece4e9adf077b9f3a",
+      "path": "modules/widgets/defaultview/DefaultView.qml",
+      "sha256": "e6433ce0060f34dc0cb5a967301d531955de93b880fd9c7f1d5395e16490d5ac",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b98c222475bb58b712843c5f85f6b42a7d910691d78322dd25efc4fd65031e82",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/defaultview/NotificationIndicator.qml": {
+      "blob": "a8a61a8624ba27a8245106c531b070a1739913df",
+      "path": "modules/widgets/defaultview/NotificationIndicator.qml",
+      "sha256": "7bde46eecad32ae52f26fb3679e3d256ba0e7679801170daee2a247938d4b4ea",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "35aa917dc11ded938113fa4215c879c7948d9355aeb6da31752fb96c09979981",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/defaultview/UserInfo.qml": {
+      "blob": "1d4937ef56db722888a7c03075fab0b023e1bb64",
+      "path": "modules/widgets/defaultview/UserInfo.qml",
+      "sha256": "05f8be4d02c4351206aa10e08294be7badf7e73457b0dbb8b4384ceaced816d6",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7ea6441f9c53a73a125bde6e076a02b7fb4967d56cf833ee127528704f15a4d0",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/launcher/LauncherView.qml": {
+      "blob": "593eafc97e5cfc863555bed39cbebfbfe0c21126",
+      "path": "modules/widgets/launcher/LauncherView.qml",
+      "sha256": "64a23bc063b5223bafbb9c2e61fbb1a88c2e57f93e1870502cdbd8196e65e355",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "402617ab42ce87f6d336d941526f187f24589055bfd02f81020ff9b09be5d8fd",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/launcher/qmldir": {
+      "blob": "398ef37f2fcf4120b783f1c51a003a5f316d1d4f",
+      "path": "modules/widgets/launcher/qmldir",
+      "sha256": "5647834d68d164218dd9aa12717cbc1e5f8c440bd2d5165e70ff8443628e0921",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5647834d68d164218dd9aa12717cbc1e5f8c440bd2d5165e70ff8443628e0921",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/overview/Overview.qml": {
+      "blob": "6dad0e668aa121a4441a1c6b05f321d20912c986",
+      "path": "modules/widgets/overview/Overview.qml",
+      "sha256": "166c4f7922bbc1a4a76a610f7b66d7de6640b118bc96c70c7f00c32389a2f2dc",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "4fe570da30dd3655da87ee6f5ce379aff3ddbeef91353e95e483a8ee0e3aff47",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/overview/OverviewButton.qml": {
+      "blob": "e8da1b047be2ee2a4bc00b21bf1a9008dc0c8df9",
+      "path": "modules/widgets/overview/OverviewButton.qml",
+      "sha256": "880cbbbf25b9296706eab379c8dbe6f1a5dbd64359a35f305ddcef74ad41e6a2",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "f40d0e861ffac285708e302f252fe9f703cf78d859c65cc5b2b75e4f53f29937",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/overview/OverviewPopup.qml": {
+      "blob": "ea23135eb08e54d5e8c088bee8fa2bf0fb948891",
+      "path": "modules/widgets/overview/OverviewPopup.qml",
+      "sha256": "9d3eaf382a764f8f8a3e5cea2da311b69d40a1c746aaf04b8a9b1e1932a1b241",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "261d899b3eb9b55235390197abfb6294f14933cab9e982d713ab16fd2a412e88",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/overview/OverviewView.qml": {
+      "blob": "6576d8236cd7d8c9d9682ef33ddb6b88807d0a19",
+      "path": "modules/widgets/overview/OverviewView.qml",
+      "sha256": "a7849ca733dd06b2131cb79dc607fb60cee54dc64814a08e51f3fd8763b8c9a2",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "19137db98e5622e3116efb857cd38e166f9987ce71d13e87b3cee4b2476bf33b",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/overview/OverviewWindow.qml": {
+      "blob": "68fe4c4848919612d8c07cf24e337cd82db99ff2",
+      "path": "modules/widgets/overview/OverviewWindow.qml",
+      "sha256": "c4fa9896027d7963b6645ce1a239283a7bf45d5ae2e32c46943f351822ec8c85",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "30ef182b911c3ca789d035c39d0e6539b530afd19f6eff93012b210bacdacd9d",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/overview/ScrollingOverview.qml": {
+      "blob": "66b6a465171aa49e5343375c65ebfa0d963cc8ee",
+      "path": "modules/widgets/overview/ScrollingOverview.qml",
+      "sha256": "2750ec0e6f41e7491a437ee1cba42925ad2c66905ac010c8dd50173f42adf877",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "35906e5e704ef66cd275b5b439b92d7a5ae2dbd85eadb5339528f9f56fc9dcd2",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/overview/ScrollingWorkspace.qml": {
+      "blob": "ea1d416019c6c15b3d826c026e55aa8b6ce575a9",
+      "path": "modules/widgets/overview/ScrollingWorkspace.qml",
+      "sha256": "e23604e0579516ad6cd7272c5d621a179e0e3f77d0dfa6c729b59dfc34da52cd",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "ec1368c089ef2cb237d7d0dbd4cbfdb9d656f456dd7932959ec7527e68406185",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/powermenu/PowerButton.qml": {
+      "blob": "b4c3b2ae0a86cf7398e60579912473318f38d8de",
+      "path": "modules/widgets/powermenu/PowerButton.qml",
+      "sha256": "3349721505df5ac89ca6fed0a2a2d80da51c0e7ccc34a4f576912774054abe8a",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "8d4b3ad7cd6d69dd0aa7a2c060bd054ad274ed8d8fe949a0ebb38532bc044a6f",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/powermenu/PowerMenu.qml": {
+      "blob": "653210d94f59e103f1b819d9c7358018ba1a59f1",
+      "path": "modules/widgets/powermenu/PowerMenu.qml",
+      "sha256": "655424b92dd211903a2618c5f7d11f7de1ad22db0ead4a14dc689dd0b599702d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "067ba5b3d701ba6aee5e2620a6e76ce02b262515135be98503cbb4f71ebf1153",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/powermenu/PowerMenuView.qml": {
+      "blob": "9966607ad985d13ffb440151d91e8cb53d4ffbac",
+      "path": "modules/widgets/powermenu/PowerMenuView.qml",
+      "sha256": "c94c2d893d6bc460446a554f38d7171650f15f2353c87c95bef42094bb2a0afb",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "29d7b4fd1d165ce58a58bb48ad0c95d9feb92966c6de0ffc7d9fa7d53c409b09",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/presets/PresetsButton.qml": {
+      "blob": "a633aec4699e5cfb65e1fa266e292b3a8b3f260a",
+      "path": "modules/widgets/presets/PresetsButton.qml",
+      "sha256": "937f7be65b367c731640a05de97b932f868d31e427290a3b2b80282eb97da243",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "d6190d5bb0a5677278c2a285b1303f3d2fcd1b9651071f02d2a4db7c7e5e0dee",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/presets/PresetsPopup.qml": {
+      "blob": "5afcc42b21c082253df25896bac8e3181f53c0fd",
+      "path": "modules/widgets/presets/PresetsPopup.qml",
+      "sha256": "32ac4c598fd8bab3b48314967679fa0cbcf9de06215b934662dac50531ab043c",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "475974b5bd7f6890400563ffc08771ae224dc056f587e72c2279dec518673fcd",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/presets/PresetsTab.qml": {
+      "blob": "2f466f5b8c1d990312ed88ca36e104c9b0f1012d",
+      "path": "modules/widgets/presets/PresetsTab.qml",
+      "sha256": "e5708b55fcdcf59eb5f50c41b0d6cb1037a160dacb5de0736fd64f1cdb9a04bb",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "38fa8af2d1aee0f616d477e9a36f97563b52555c3f1e989c23d43a556f360939",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/tools/ToolsMenu.qml": {
+      "blob": "4d6d54fa5cc8e6637acb8c8a7481858a96c66f72",
+      "path": "modules/widgets/tools/ToolsMenu.qml",
+      "sha256": "7dbbaffa190490aafdda4f381a0d73ebfa4546bede882c716e031d2371bca755",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "81be627fddfb8ec108b1fd2dd24754c3cfcda36ebee3edab7d09ed52d130181a",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/tools/ToolsMenuView.qml": {
+      "blob": "06da13927aeaa0b3a47965f92e6ef21515f6482d",
+      "path": "modules/widgets/tools/ToolsMenuView.qml",
+      "sha256": "4fd673de2f5fd340ea0d03e66787f44bfa93e44777fc3b83f077805b2de421ae",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7e60493f4c20f59f0622060eb977466cac6214818cccb0f9325e40b919d36fbf",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/translations/en.json": {
+      "blob": "a36ac7de036da56bbaab67957402d7f4bbbc5a82",
+      "path": "translations/en.json",
+      "sha256": "0ef2066229d4a66d962637bdd5d502164b3752d304f44cbcb0d0c54bc4585734",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "0ef2066229d4a66d962637bdd5d502164b3752d304f44cbcb0d0c54bc4585734",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/translations/es.json": {
+      "blob": "80bce4cbb0ea18e089f6475c5e1ab512704dfd8f",
+      "path": "translations/es.json",
+      "sha256": "81dd6914e84632f614ce19f105e32df13dd2e092336982763169027dc3618321",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "81dd6914e84632f614ce19f105e32df13dd2e092336982763169027dc3618321",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/translations/languages.json": {
+      "blob": "15df5e3a07c2410973607e37a90582600b49d876",
+      "path": "translations/languages.json",
+      "sha256": "f9d0ace65e17d29006e60021978b16c6600bbeac51d77901283dc8e161b9923a",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "f9d0ace65e17d29006e60021978b16c6600bbeac51d77901283dc8e161b9923a",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/translations/ru.json": {
+      "blob": "d62acc23fd88595f0bd4cf34c3d1a8da051b4775",
+      "path": "translations/ru.json",
+      "sha256": "5c229b2360b010d78ee585ae23d53e36c7dad2da92f377d2dba36a6f17caf459",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5c229b2360b010d78ee585ae23d53e36c7dad2da92f377d2dba36a6f17caf459",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/version": {
+      "blob": "347f5833ee6db7495cce808040501bf2c96269a9",
+      "path": "version",
+      "sha256": "7d072b48526b023950e4c48db01e8c273554a6401119f5691e7589ba9bc65d9d",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "7d072b48526b023950e4c48db01e8c273554a6401119f5691e7589ba9bc65d9d",
+      "upstream": "Axenide/Ambxst"
+    }
+  },
+  "schema": 1
+}

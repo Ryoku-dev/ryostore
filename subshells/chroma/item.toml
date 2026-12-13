@@ -1,0 +1,351 @@
+id = "chroma"
+name = "Chroma"
+version = "1.4.0"
+summary = "Matugen signal bar"
+description = "The CHROMA desktop ported to Ryoku: its signal bar with media drawer, notification rail and theme browser, the spotlight launcher, clipboard, control centre, OSD, notification toasts, desktop widgets and the full CHROMA settings application. Every part is selectable on its own."
+license = "MIT"
+authors = ["aethctl"]
+tags = ["top", "horizontal", "matugen", "media", "workspaces"]
+upstream = "https://github.com/aethctl/chroma-shell"
+accent = "#9bd8f5"
+surface = "#10191f"
+preview = "preview.webp"
+official = true
+
+
+screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/light.webp", "screenshots/workspaces.webp"]
+
+[shell]
+standaloneBar = true
+barScreenshots = ["screenshots/bar.webp", "screenshots/light.webp", "screenshots/workspaces.webp"]
+entry = "qml/components/bar/chroma/Main.qml"
+frameHost = "primary"
+owns = []
+modules = []
+# CHROMA's settings application (Super+.).
+settingsWindow = "qml/settings/Main.qml"
+
+[shell.settings]
+ipc = "chroma"
+call = "toggleSettings"
+args = []
+
+# The launcher, clipboard, control centre (sidebar), OSD and notification toast
+# parts are found from their folders under qml/components/.
+
+[[provides.preset]]
+id = "chroma-default"
+name = "Chroma"
+file = "data/presets/chroma-default.json"
+
+# CHROMA's 25 themes (StateStore.qml `themes`, aethctl/chroma-shell ac23177). The
+# scheme roles follow the bar's use: colours[4] (its main accent) is primary,
+# colours[5] secondary, colours[0] tertiary; see PROVENANCE.txt.
+
+[[provides.colorscheme]]
+id = "chroma-voltage"
+name = "Chroma Voltage"
+description = "CHROMA's Voltage palette (pink, cyan, yellow)."
+file = "data/colorschemes/chroma-voltage.json"
+
+[[provides.colorscheme]]
+id = "chroma-toxic"
+name = "Chroma Toxic"
+description = "CHROMA's Toxic palette (acid, orange, violet)."
+file = "data/colorschemes/chroma-toxic.json"
+
+[[provides.colorscheme]]
+id = "chroma-ultraviolet"
+name = "Chroma Ultraviolet"
+description = "CHROMA's Ultraviolet palette (magenta, blue, violet)."
+file = "data/colorschemes/chroma-ultraviolet.json"
+
+[[provides.colorscheme]]
+id = "chroma-solar-flare"
+name = "Chroma Solar Flare"
+description = "CHROMA's Solar Flare palette (crimson, amber, gold)."
+file = "data/colorschemes/chroma-solar-flare.json"
+
+[[provides.colorscheme]]
+id = "chroma-aqua-circuit"
+name = "Chroma Aqua Circuit"
+description = "CHROMA's Aqua Circuit palette (teal, cyan, electric blue)."
+file = "data/colorschemes/chroma-aqua-circuit.json"
+
+[[provides.colorscheme]]
+id = "chroma-candy-static"
+name = "Chroma Candy Static"
+description = "CHROMA's Candy Static palette (pastel neon, high energy)."
+file = "data/colorschemes/chroma-candy-static.json"
+
+[[provides.colorscheme]]
+id = "chroma-catppuccin-mocha"
+name = "Chroma Catppuccin Mocha"
+description = "CHROMA's Catppuccin Mocha palette (mauve, pink, peach)."
+file = "data/colorschemes/chroma-catppuccin-mocha.json"
+
+[[provides.colorscheme]]
+id = "chroma-gruvbox-dark"
+name = "Chroma Gruvbox Dark"
+description = "CHROMA's Gruvbox Dark palette (earth, amber, olive)."
+file = "data/colorschemes/chroma-gruvbox-dark.json"
+
+[[provides.colorscheme]]
+id = "chroma-tokyo-night"
+name = "Chroma Tokyo Night"
+description = "CHROMA's Tokyo Night palette (cyan, blue, magenta)."
+file = "data/colorschemes/chroma-tokyo-night.json"
+
+[[provides.colorscheme]]
+id = "chroma-nord"
+name = "Chroma Nord"
+description = "CHROMA's Nord palette (frost, aurora, polar night)."
+file = "data/colorschemes/chroma-nord.json"
+
+[[provides.colorscheme]]
+id = "chroma-rose-pine"
+name = "Chroma Rosé Pine"
+description = "CHROMA's Rosé Pine palette (rose, foam, iris)."
+file = "data/colorschemes/chroma-rose-pine.json"
+
+[[provides.colorscheme]]
+id = "chroma-kanagawa"
+name = "Chroma Kanagawa"
+description = "CHROMA's Kanagawa palette (wave, autumn, lotus)."
+file = "data/colorschemes/chroma-kanagawa.json"
+
+[[provides.colorscheme]]
+id = "chroma-dracula"
+name = "Chroma Dracula"
+description = "CHROMA's Dracula palette (purple, cyan, pink)."
+file = "data/colorschemes/chroma-dracula.json"
+
+[[provides.colorscheme]]
+id = "chroma-everforest-dark"
+name = "Chroma Everforest Dark"
+description = "CHROMA's Everforest Dark palette (green, aqua, autumn)."
+file = "data/colorschemes/chroma-everforest-dark.json"
+
+[[provides.colorscheme]]
+id = "chroma-matrix"
+name = "Chroma Matrix"
+description = "CHROMA's Matrix palette (phosphor, black, signal green)."
+file = "data/colorschemes/chroma-matrix.json"
+
+[[provides.colorscheme]]
+id = "chroma-moonlight"
+name = "Chroma Moonlight"
+description = "CHROMA's Moonlight palette (navy, lavender, cool cyan)."
+file = "data/colorschemes/chroma-moonlight.json"
+
+[[provides.colorscheme]]
+id = "chroma-ember"
+name = "Chroma Ember"
+description = "CHROMA's Ember palette (charcoal, copper, cream)."
+file = "data/colorschemes/chroma-ember.json"
+
+[[provides.colorscheme]]
+id = "chroma-aurora"
+name = "Chroma Aurora"
+description = "CHROMA's Aurora palette (teal, violet, pink, mint)."
+file = "data/colorschemes/chroma-aurora.json"
+
+[[provides.colorscheme]]
+id = "chroma-midnight-signal"
+name = "Chroma Midnight Signal"
+description = "CHROMA's Midnight Signal palette (deep blue, signal red, ice)."
+file = "data/colorschemes/chroma-midnight-signal.json"
+
+[[provides.colorscheme]]
+id = "chroma-sunlight"
+name = "Chroma Sunlight"
+description = "CHROMA's Sunlight palette (ivory, amber, coral, sky)."
+file = "data/colorschemes/chroma-sunlight.json"
+
+[[provides.colorscheme]]
+id = "chroma-paperwave"
+name = "Chroma Paperwave"
+description = "CHROMA's Paperwave palette (paper, muted rgb, graphite)."
+file = "data/colorschemes/chroma-paperwave.json"
+
+[[provides.colorscheme]]
+id = "chroma-glacier"
+name = "Chroma Glacier"
+description = "CHROMA's Glacier palette (cool white, slate, ice cyan)."
+file = "data/colorschemes/chroma-glacier.json"
+
+[[provides.colorscheme]]
+id = "chroma-sakura-day"
+name = "Chroma Sakura Day"
+description = "CHROMA's Sakura Day palette (cream, rose, plum)."
+file = "data/colorschemes/chroma-sakura-day.json"
+
+[[provides.colorscheme]]
+id = "chroma-mono-dark"
+name = "Chroma Mono Dark"
+description = "CHROMA's Mono Dark palette (black, graphite, white)."
+file = "data/colorschemes/chroma-mono-dark.json"
+
+[[provides.colorscheme]]
+id = "chroma-mono-light"
+name = "Chroma Mono Light"
+description = "CHROMA's Mono Light palette (white, silver, black)."
+file = "data/colorschemes/chroma-mono-light.json"
+
+[[provides.preset]]
+id = "chroma-voltage"
+name = "Chroma Voltage"
+description = "CHROMA's Voltage theme, desktop-wide in dark mode."
+file = "data/presets/chroma-voltage.json"
+
+[[provides.preset]]
+id = "chroma-toxic"
+name = "Chroma Toxic"
+description = "CHROMA's Toxic theme, desktop-wide in dark mode."
+file = "data/presets/chroma-toxic.json"
+
+[[provides.preset]]
+id = "chroma-ultraviolet"
+name = "Chroma Ultraviolet"
+description = "CHROMA's Ultraviolet theme, desktop-wide in dark mode."
+file = "data/presets/chroma-ultraviolet.json"
+
+[[provides.preset]]
+id = "chroma-solar-flare"
+name = "Chroma Solar Flare"
+description = "CHROMA's Solar Flare theme, desktop-wide in dark mode."
+file = "data/presets/chroma-solar-flare.json"
+
+[[provides.preset]]
+id = "chroma-aqua-circuit"
+name = "Chroma Aqua Circuit"
+description = "CHROMA's Aqua Circuit theme, desktop-wide in dark mode."
+file = "data/presets/chroma-aqua-circuit.json"
+
+[[provides.preset]]
+id = "chroma-candy-static"
+name = "Chroma Candy Static"
+description = "CHROMA's Candy Static theme, desktop-wide in dark mode."
+file = "data/presets/chroma-candy-static.json"
+
+[[provides.preset]]
+id = "chroma-catppuccin-mocha"
+name = "Chroma Catppuccin Mocha"
+description = "CHROMA's Catppuccin Mocha theme, desktop-wide in dark mode."
+file = "data/presets/chroma-catppuccin-mocha.json"
+
+[[provides.preset]]
+id = "chroma-gruvbox-dark"
+name = "Chroma Gruvbox Dark"
+description = "CHROMA's Gruvbox Dark theme, desktop-wide in dark mode."
+file = "data/presets/chroma-gruvbox-dark.json"
+
+[[provides.preset]]
+id = "chroma-tokyo-night"
+name = "Chroma Tokyo Night"
+description = "CHROMA's Tokyo Night theme, desktop-wide in dark mode."
+file = "data/presets/chroma-tokyo-night.json"
+
+[[provides.preset]]
+id = "chroma-nord"
+name = "Chroma Nord"
+description = "CHROMA's Nord theme, desktop-wide in dark mode."
+file = "data/presets/chroma-nord.json"
+
+[[provides.preset]]
+id = "chroma-rose-pine"
+name = "Chroma Rosé Pine"
+description = "CHROMA's Rosé Pine theme, desktop-wide in dark mode."
+file = "data/presets/chroma-rose-pine.json"
+
+[[provides.preset]]
+id = "chroma-kanagawa"
+name = "Chroma Kanagawa"
+description = "CHROMA's Kanagawa theme, desktop-wide in dark mode."
+file = "data/presets/chroma-kanagawa.json"
+
+[[provides.preset]]
+id = "chroma-dracula"
+name = "Chroma Dracula"
+description = "CHROMA's Dracula theme, desktop-wide in dark mode."
+file = "data/presets/chroma-dracula.json"
+
+[[provides.preset]]
+id = "chroma-everforest-dark"
+name = "Chroma Everforest Dark"
+description = "CHROMA's Everforest Dark theme, desktop-wide in dark mode."
+file = "data/presets/chroma-everforest-dark.json"
+
+[[provides.preset]]
+id = "chroma-matrix"
+name = "Chroma Matrix"
+description = "CHROMA's Matrix theme, desktop-wide in dark mode."
+file = "data/presets/chroma-matrix.json"
+
+[[provides.preset]]
+id = "chroma-moonlight"
+name = "Chroma Moonlight"
+description = "CHROMA's Moonlight theme, desktop-wide in dark mode."
+file = "data/presets/chroma-moonlight.json"
+
+[[provides.preset]]
+id = "chroma-ember"
+name = "Chroma Ember"
+description = "CHROMA's Ember theme, desktop-wide in dark mode."
+file = "data/presets/chroma-ember.json"
+
+[[provides.preset]]
+id = "chroma-aurora"
+name = "Chroma Aurora"
+description = "CHROMA's Aurora theme, desktop-wide in dark mode."
+file = "data/presets/chroma-aurora.json"
+
+[[provides.preset]]
+id = "chroma-midnight-signal"
+name = "Chroma Midnight Signal"
+description = "CHROMA's Midnight Signal theme, desktop-wide in dark mode."
+file = "data/presets/chroma-midnight-signal.json"
+
+[[provides.preset]]
+id = "chroma-sunlight"
+name = "Chroma Sunlight"
+description = "CHROMA's Sunlight theme, desktop-wide in light mode."
+file = "data/presets/chroma-sunlight.json"
+
+[[provides.preset]]
+id = "chroma-paperwave"
+name = "Chroma Paperwave"
+description = "CHROMA's Paperwave theme, desktop-wide in light mode."
+file = "data/presets/chroma-paperwave.json"
+
+[[provides.preset]]
+id = "chroma-glacier"
+name = "Chroma Glacier"
+description = "CHROMA's Glacier theme, desktop-wide in light mode."
+file = "data/presets/chroma-glacier.json"
+
+[[provides.preset]]
+id = "chroma-sakura-day"
+name = "Chroma Sakura Day"
+description = "CHROMA's Sakura Day theme, desktop-wide in light mode."
+file = "data/presets/chroma-sakura-day.json"
+
+[[provides.preset]]
+id = "chroma-mono-dark"
+name = "Chroma Mono Dark"
+description = "CHROMA's Mono Dark theme, desktop-wide in dark mode."
+file = "data/presets/chroma-mono-dark.json"
+
+[[provides.preset]]
+id = "chroma-mono-light"
+name = "Chroma Mono Light"
+description = "CHROMA's Mono Light theme, desktop-wide in light mode."
+file = "data/presets/chroma-mono-light.json"
+
+[[provides.desktopWidgets]]
+id = "chroma-widgets"
+name = "Chroma Widgets"
+description = "CHROMA's clock, music, system and CAVA desktop widgets."
+roster = "qml/components/desktopWidgets/chroma-widgets/roster.json"
+widget = "qml/components/desktopWidgets/chroma-widgets/Widget.qml"
+options = "qml/components/desktopWidgets/chroma-widgets/options"

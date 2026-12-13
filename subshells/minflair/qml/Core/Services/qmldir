@@ -1,0 +1,20 @@
+singleton AppState 1.0 AppState.qml
+singleton AudioService 1.0 AudioService.qml
+singleton CavaService 1.0 CavaService.qml
+singleton ClipboardService 1.0 ClipboardService.qml
+singleton ComponentService 1.0 ComponentService.qml
+singleton DisplayProfileService 1.0 DisplayProfileService.qml
+singleton GithubService 1.0 GithubService.qml
+singleton HyprlandService 1.0 HyprlandService.qml
+singleton MprisService 1.0 MprisService.qml
+NotificationData 1.0 NotificationData.qml
+NotificationService 1.0 NotificationService.qml
+singleton OsdService 1.0 OsdService.qml
+singleton PomodoroService 1.0 PomodoroService.qml
+singleton QuoteService 1.0 QuoteService.qml
+singleton RecorderService 1.0 RecorderService.qml
+singleton SettingsService 1.0 SettingsService.qml
+singleton SystemInfoService 1.0 SystemInfoService.qml
+singleton SystemStats 1.0 SystemStats.qml
+singleton UpdateService 1.0 UpdateService.qml
+singleton WallpaperManager 1.0 WallpaperManager.qml

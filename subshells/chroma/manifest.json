@@ -1,0 +1,2832 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/chroma",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f0eea7927d54e1b3349a8de3f63bae64d6562a234a88e6a9fceebb9091a20766",
+      "size": 1067,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "PROVENANCE.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "02e79da1e6d931812e756a3603f8e445594122d8496470273fa82b3f617d3434",
+      "size": 2870,
+      "source": "PROVENANCE.txt"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6e138996a53f8c78e329ac9ef9db5cf9a4924807cf6e67ba22db19bcb65b730b",
+      "size": 4678,
+      "source": "README.md"
+    },
+    {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fbe21940379c603c3e81db3f455243e1827d802c6950e9679da375c1eacef30a",
+      "size": 5941,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/colorschemes/chroma-aqua-circuit.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9860a3ff76fbb7fbb53be6d1f32ab0666e37dcfb33e2363d8c872cfcb1174e39",
+      "size": 424,
+      "source": "data/colorschemes/chroma-aqua-circuit.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-aurora.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b60432ff61a74e0e98e4454a64a9fca29d58d774c938edc6c3485f79a9b40e0d",
+      "size": 424,
+      "source": "data/colorschemes/chroma-aurora.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-candy-static.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9a67cafbf605b985982d6f7c344044d1b3144d93118d65c4ae7f753fdaed5cd4",
+      "size": 424,
+      "source": "data/colorschemes/chroma-candy-static.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-catppuccin-mocha.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5470b554b5885b6e199327b81056b29625d059b7d97e01f3a01f716369f7ea55",
+      "size": 424,
+      "source": "data/colorschemes/chroma-catppuccin-mocha.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-dracula.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d9b582c7f98fe653c58a3e61870d224dbe929a8a634dcad8489b1dba5ebccb37",
+      "size": 424,
+      "source": "data/colorschemes/chroma-dracula.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-ember.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f8d8007be7ab61071b4df5c8a38cc535f9ca5c8ee0d2cc9caefdbc3637cd7b6d",
+      "size": 424,
+      "source": "data/colorschemes/chroma-ember.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-everforest-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "74ffbd4fec36f730526931b125555176eade9473106764efed53045379df0fda",
+      "size": 424,
+      "source": "data/colorschemes/chroma-everforest-dark.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-glacier.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2780d9734911a7f37929739b44b201ad1913bce2263817fd3f28a7d8a117564f",
+      "size": 425,
+      "source": "data/colorschemes/chroma-glacier.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-gruvbox-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "108dd886bd491e68ad412897cee3d04bb92ba32356f794a4a078e0a0d3ddf263",
+      "size": 424,
+      "source": "data/colorschemes/chroma-gruvbox-dark.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-kanagawa.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6090419a2833bea5d563018ccdc88e701dbf3908e5a89b43ac79778ae4ddbc9a",
+      "size": 424,
+      "source": "data/colorschemes/chroma-kanagawa.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-matrix.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "89b3e9daef3d34a7cf63620e62e0b64bb06d012e610a3447f08d66c99cc75412",
+      "size": 424,
+      "source": "data/colorschemes/chroma-matrix.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-midnight-signal.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7108b25fbb0b8879e1f35aa57bfdace46ca959072c5d395f3d3f646b5fd0d469",
+      "size": 424,
+      "source": "data/colorschemes/chroma-midnight-signal.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-mono-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c6bbc32c8ea05722d3296d9b479f063ee7023d7aeba582ff55d691568cc96ba0",
+      "size": 424,
+      "source": "data/colorschemes/chroma-mono-dark.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-mono-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0844ce6e87678150c936d2d4c6105f6cc13fb4b7a576f3c2b3534946fcd7c7eb",
+      "size": 425,
+      "source": "data/colorschemes/chroma-mono-light.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-moonlight.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6f1b95ea411a783cf1a21778d414f0256a3dded3ed0f61406902fef0fd8946a2",
+      "size": 424,
+      "source": "data/colorschemes/chroma-moonlight.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-nord.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "04ea0e89aef896c723e47374c3e202d07a0531c556c17a070e0de2e0af548504",
+      "size": 424,
+      "source": "data/colorschemes/chroma-nord.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-paperwave.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f95116d02a0d62860ffc2adde633cbcfe9e1bedc1bba3ef7cd614fb0d526f8bb",
+      "size": 425,
+      "source": "data/colorschemes/chroma-paperwave.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-rose-pine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d3bbf0cc138725978b9e6a69137bdedeadcfad84ef978a3a88b9ffca16616cb5",
+      "size": 424,
+      "source": "data/colorschemes/chroma-rose-pine.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-sakura-day.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "43e8eb1813e727d1c2515724797c9601af891cec4201b4b6984a5021ea7a36a1",
+      "size": 425,
+      "source": "data/colorschemes/chroma-sakura-day.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-solar-flare.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cc1a61be9ea67f8e9aaf52521f628d427753974cc3692399fb45d6252b086ee5",
+      "size": 424,
+      "source": "data/colorschemes/chroma-solar-flare.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-sunlight.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "78cdca5daa9049ef61b86b39b6ed3c33a73d1743fcf2234d853a322b532ba274",
+      "size": 425,
+      "source": "data/colorschemes/chroma-sunlight.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-tokyo-night.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fc9eccbdc63b69c695cb09a4a404620774fedfd58382884f601a8669ea318c72",
+      "size": 424,
+      "source": "data/colorschemes/chroma-tokyo-night.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-toxic.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c6cd282627502947f1ccf5a7fa090bbf7a7e096ec9f108c8f71534c7900d45f7",
+      "size": 424,
+      "source": "data/colorschemes/chroma-toxic.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-ultraviolet.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "100fe6fbac42ddc294c68dfd648a6f4c84257d8055a81863f84c78b29c3bb0d9",
+      "size": 424,
+      "source": "data/colorschemes/chroma-ultraviolet.json"
+    },
+    {
+      "destination": "data/colorschemes/chroma-voltage.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f555f87077c821a54411986fd81e5c818591121528bf37ef5b51a7f4e0f1f299",
+      "size": 424,
+      "source": "data/colorschemes/chroma-voltage.json"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9b876b03a9b7377dc98c095018ebc8dae77fcb6b2d830d57214075a092e3f80a",
+      "size": 13392,
+      "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/chroma-aqua-circuit.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "09d73d0808a8b6c829555f8737a8e2b00351f924223e059b2589dbf9c86fc5df",
+      "size": 144,
+      "source": "data/presets/chroma-aqua-circuit.json"
+    },
+    {
+      "destination": "data/presets/chroma-aurora.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a91b426784735e1e18e3b5fb5cb79f3d374203f8d60e331115f7bea4cfaab941",
+      "size": 138,
+      "source": "data/presets/chroma-aurora.json"
+    },
+    {
+      "destination": "data/presets/chroma-candy-static.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a6560286e86973dfbe585d22d33534073ecde5ee4fdd85427fc287ed87c1cb2a",
+      "size": 144,
+      "source": "data/presets/chroma-candy-static.json"
+    },
+    {
+      "destination": "data/presets/chroma-catppuccin-mocha.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ea9bc7b5753c55d39d58d7316327066928b7930de55f6cd74b31588d9c4b117f",
+      "size": 148,
+      "source": "data/presets/chroma-catppuccin-mocha.json"
+    },
+    {
+      "destination": "data/presets/chroma-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cb2112279cf4c6d300fc6e384b2b74ed40dd0dcf9030e1bbc2b34fb7092086a1",
+      "size": 270,
+      "source": "data/presets/chroma-default.json"
+    },
+    {
+      "destination": "data/presets/chroma-dracula.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e96dfd33464134000433a85630cd96aea685485bff9689e8c79b09df7b087bd",
+      "size": 139,
+      "source": "data/presets/chroma-dracula.json"
+    },
+    {
+      "destination": "data/presets/chroma-ember.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5a1999adb7ede316f03f35f67bda79cf721925789b8ec975d4502eb2c3ad5a74",
+      "size": 137,
+      "source": "data/presets/chroma-ember.json"
+    },
+    {
+      "destination": "data/presets/chroma-everforest-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6cf9815f846c967114c5c839541037b7cfc5e65b801343b902c358d582cd21de",
+      "size": 147,
+      "source": "data/presets/chroma-everforest-dark.json"
+    },
+    {
+      "destination": "data/presets/chroma-glacier.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6df0ee7a791155fe5a9496df36d8297dd45c20d9e04295ee514873d7fb030bd8",
+      "size": 140,
+      "source": "data/presets/chroma-glacier.json"
+    },
+    {
+      "destination": "data/presets/chroma-gruvbox-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d75ed81662cbdcda89b37c42a3597023e643d9309ebac41d2b8750513e6cb9d0",
+      "size": 144,
+      "source": "data/presets/chroma-gruvbox-dark.json"
+    },
+    {
+      "destination": "data/presets/chroma-kanagawa.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "233e8474c72ac53f1729acbb46aad30a1b763452c8395610e46d6f952075349f",
+      "size": 140,
+      "source": "data/presets/chroma-kanagawa.json"
+    },
+    {
+      "destination": "data/presets/chroma-matrix.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "52b8cdbd0d218d896d83774bda0d5ae857cc849e3a52cbc78207701c43976dcf",
+      "size": 138,
+      "source": "data/presets/chroma-matrix.json"
+    },
+    {
+      "destination": "data/presets/chroma-midnight-signal.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2533267f6bc4ff4f8dee005e9ccb6da86a7032fe4339fdee7d3a6b32e56e4d14",
+      "size": 147,
+      "source": "data/presets/chroma-midnight-signal.json"
+    },
+    {
+      "destination": "data/presets/chroma-mono-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7108ab4f0a7c8dae78611f282cba422bfb5fa0efef5010c2f1a4f4755ec46de8",
+      "size": 141,
+      "source": "data/presets/chroma-mono-dark.json"
+    },
+    {
+      "destination": "data/presets/chroma-mono-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c56651f6c679b5161ec6695af996fec346b5ec0cbf169b3ae534722b0165b26c",
+      "size": 143,
+      "source": "data/presets/chroma-mono-light.json"
+    },
+    {
+      "destination": "data/presets/chroma-moonlight.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7da3dac2dc1dbaeebfb830b732819a86d383cfbce6782c121dbbdc389bd9b904",
+      "size": 141,
+      "source": "data/presets/chroma-moonlight.json"
+    },
+    {
+      "destination": "data/presets/chroma-nord.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a90cbfcf5d60b80fd29433ab7e47642cd2261118eca0fbd60092105f92376407",
+      "size": 136,
+      "source": "data/presets/chroma-nord.json"
+    },
+    {
+      "destination": "data/presets/chroma-paperwave.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "85fe2a1d1d4358d6844735ebb038a88b70072f4db83b913061193067af3c0c0f",
+      "size": 142,
+      "source": "data/presets/chroma-paperwave.json"
+    },
+    {
+      "destination": "data/presets/chroma-rose-pine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9c3a4326401af6e42bbe7abb9905f57ae5c52fb36e0265d25a4039bd0f9d6bac",
+      "size": 141,
+      "source": "data/presets/chroma-rose-pine.json"
+    },
+    {
+      "destination": "data/presets/chroma-sakura-day.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e89e2a649ea09a0dd6706770bb967af2600b9357e61ff1a3e904ba82973593a9",
+      "size": 143,
+      "source": "data/presets/chroma-sakura-day.json"
+    },
+    {
+      "destination": "data/presets/chroma-solar-flare.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a9a8bf7b049ff26690eb8baf32a739c321a068a6c87b0a86b474061d4c5f0bcf",
+      "size": 143,
+      "source": "data/presets/chroma-solar-flare.json"
+    },
+    {
+      "destination": "data/presets/chroma-sunlight.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5517444376c92d92316f36227dd727de46e36d41f906720eef0a184b91cab21c",
+      "size": 141,
+      "source": "data/presets/chroma-sunlight.json"
+    },
+    {
+      "destination": "data/presets/chroma-tokyo-night.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "db1a37358d640dd9d64e914493ea756ad66f376525020ac4f66e1deaec2ccf18",
+      "size": 143,
+      "source": "data/presets/chroma-tokyo-night.json"
+    },
+    {
+      "destination": "data/presets/chroma-toxic.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "79b18201d76856923723f8576d3bcd576a53b751f9cfe42eb4f02038bc13479c",
+      "size": 137,
+      "source": "data/presets/chroma-toxic.json"
+    },
+    {
+      "destination": "data/presets/chroma-ultraviolet.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "938a421116ed424e1ba8ad71c20235edd0024ca272765b92c442e95ea3162ad3",
+      "size": 143,
+      "source": "data/presets/chroma-ultraviolet.json"
+    },
+    {
+      "destination": "data/presets/chroma-voltage.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c1c2745a4eb3e6ce65b66fc4e69b4f1d9ba96cd007dedf68cd5fd518c29ef107",
+      "size": 139,
+      "source": "data/presets/chroma-voltage.json"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "054dba2fc0b5aa9a6496aeecf9b58ff932233a119716714c480986d29c969675",
+      "size": 11445,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d0a74705161c37fe9431d35802a634abac256a3a558bf89fcde49aa785862483",
+      "size": 1439108,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/chroma/AudioSpectrum.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eca2d8411d5e3821dbbeb3f44f6cdee57375efc52101a059e767e141997e2b99",
+      "size": 2374,
+      "source": "qml/chroma/AudioSpectrum.qml"
+    },
+    {
+      "destination": "qml/chroma/ChromaBar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6a5a81415d45faea4416ac501783fb32c9873023c9be62e9836d0daf76e9eb97",
+      "size": 30138,
+      "source": "qml/chroma/ChromaBar.qml"
+    },
+    {
+      "destination": "qml/chroma/ChromaLauncher.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b36ca9ef5549af3aa0a129e31b48adb7bee222225e3b37d5833fcc31388d8062",
+      "size": 21802,
+      "source": "qml/chroma/ChromaLauncher.qml"
+    },
+    {
+      "destination": "qml/chroma/ChromaOsd.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "32bb8b79d3f881f96b0d0f14e98b96c0eb79fff3cf5d7f32d4220df90267e729",
+      "size": 5409,
+      "source": "qml/chroma/ChromaOsd.qml"
+    },
+    {
+      "destination": "qml/chroma/ChromaShell.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "34ffc7a2486729d0f01b8289e6ae00ea69b98f531ee8e43b10c7135711dc7000",
+      "size": 23437,
+      "source": "qml/chroma/ChromaShell.qml"
+    },
+    {
+      "destination": "qml/chroma/ClipboardPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a72e6a1767c5d947cfb040b8ca7bd0bad24b67ef3756b77d6fd0526fe8641a7f",
+      "size": 41461,
+      "source": "qml/chroma/ClipboardPanel.qml"
+    },
+    {
+      "destination": "qml/chroma/ContextDrawer.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "91f8110a7fec2b8a8b0d0320c55ed00a9dade684f737a8191ae4704e1b33a6a7",
+      "size": 33135,
+      "source": "qml/chroma/ContextDrawer.qml"
+    },
+    {
+      "destination": "qml/chroma/ControlCentre.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9bda5e977b65f9905bb997f3eb0aae39144285aa582a51d9cf800801a952607a",
+      "size": 28115,
+      "source": "qml/chroma/ControlCentre.qml"
+    },
+    {
+      "destination": "qml/chroma/DistroInfo.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "522a1be8a14bb160c8f27edb75c7753e599dc2d6713b73b03d4fc7b70680d6d1",
+      "size": 2892,
+      "source": "qml/chroma/DistroInfo.qml"
+    },
+    {
+      "destination": "qml/chroma/NotificationButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a116c86258c32446ed2b601b8e75998ce0af64287ee94146c35d8d3ce39f7d1f",
+      "size": 4737,
+      "source": "qml/chroma/NotificationButton.qml"
+    },
+    {
+      "destination": "qml/chroma/NotificationCentre.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b9f97e7498e86d774e331a96ff4bd3259be095cf085097d3ec91be5cdca79228",
+      "size": 26665,
+      "source": "qml/chroma/NotificationCentre.qml"
+    },
+    {
+      "destination": "qml/chroma/NotificationToast.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d5bb8987c2007f36afe606239bed5e1b06a8655c490778b2d5eb63970c5b4d5a",
+      "size": 7289,
+      "source": "qml/chroma/NotificationToast.qml"
+    },
+    {
+      "destination": "qml/chroma/SettingsStore.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8ec5be25f1b1b21eb3e1849c6979ce1e963f70ec9a5521c71abd87d280bc8ad5",
+      "size": 18731,
+      "source": "qml/chroma/SettingsStore.qml"
+    },
+    {
+      "destination": "qml/chroma/SettingsWindow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "93d80cebd5f41f8bb91efac54aa8db70320f86ed9d98fe3267b81e429414c5dd",
+      "size": 15071,
+      "source": "qml/chroma/SettingsWindow.qml"
+    },
+    {
+      "destination": "qml/chroma/SpectrumBars.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0314a99c8ee938702fbf1480ac7c79f70104a976ef68caad8408af3ffc0709cf",
+      "size": 2976,
+      "source": "qml/chroma/SpectrumBars.qml"
+    },
+    {
+      "destination": "qml/chroma/StateStore.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a6875023c1557fff9464f797137e66fb73f9daf6b485ff176d5b64e267df6771",
+      "size": 24763,
+      "source": "qml/chroma/StateStore.qml"
+    },
+    {
+      "destination": "qml/chroma/StyleTokens.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ef7a87a6f17cb5793ae79ae471c037079ab827455f97e2b68170ef61cb416d96",
+      "size": 6809,
+      "source": "qml/chroma/StyleTokens.qml"
+    },
+    {
+      "destination": "qml/chroma/SystemTrayStrip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a6c6f720cc30a3bf9d83cdbd7368af2b15b1951eb155f529f216431f7a148cc3",
+      "size": 6476,
+      "source": "qml/chroma/SystemTrayStrip.qml"
+    },
+    {
+      "destination": "qml/chroma/ThemeButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "817af69cdd9707a16b52e5e6f9f03c2dd206331b1f6273629486064f1d60b7e6",
+      "size": 2721,
+      "source": "qml/chroma/ThemeButton.qml"
+    },
+    {
+      "destination": "qml/chroma/ThemeCatalog.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4dfeefd1ae204a1b9019c677ae299fa161c9ab23cdbcf91182de3b68f5ce0606",
+      "size": 7440,
+      "source": "qml/chroma/ThemeCatalog.js"
+    },
+    {
+      "destination": "qml/chroma/ThemePanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c44d3b3a0f4c3b8ac2ebb5d5dc99a98518d39a264cb5eae530a90813633febcd",
+      "size": 9227,
+      "source": "qml/chroma/ThemePanel.qml"
+    },
+    {
+      "destination": "qml/chroma/assets/branding/chroma-logo.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ec48dd5a3dda9e80b71b13f4b6664efb606d4a73b4449f7d0c4d3e8895447a54",
+      "size": 687,
+      "source": "qml/chroma/assets/branding/chroma-logo.svg"
+    },
+    {
+      "destination": "qml/chroma/desktop/SystemStats.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "34df34968f66d7f2461d945d6d6d80498100db6328e63ce0b6a87fe35a8399ef",
+      "size": 1708,
+      "source": "qml/chroma/desktop/SystemStats.qml"
+    },
+    {
+      "destination": "qml/chroma/desktop/WidgetFrame.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7c87702a63537ab2b9c90cf2ac149b23fd08d58b3d0bcf18ca37c223f4cccd05",
+      "size": 3518,
+      "source": "qml/chroma/desktop/WidgetFrame.qml"
+    },
+    {
+      "destination": "qml/chroma/desktop/WidgetLook.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2b9828eaab3047b8e12d46f8f855c50d7cf05c93be7777bd5d6e7fb947f6166e",
+      "size": 4576,
+      "source": "qml/chroma/desktop/WidgetLook.qml"
+    },
+    {
+      "destination": "qml/chroma/desktop/WidgetSettings.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ca52d4ba23759d26c0c5f97cdaefc50e4bf42e8672ed469d656fa7f58cbe0fa0",
+      "size": 4404,
+      "source": "qml/chroma/desktop/WidgetSettings.js"
+    },
+    {
+      "destination": "qml/chroma/desktop/widgets/CavaWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d5fccc8d02ac66258521bf90af7c0c45f26bfdfbea0ca69ef9907d1f465529b9",
+      "size": 1355,
+      "source": "qml/chroma/desktop/widgets/CavaWidget.qml"
+    },
+    {
+      "destination": "qml/chroma/desktop/widgets/ClockWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "69bc322dd9534a9c22a4b20eaf78c3cfb2f00a1f8ed525a0d69a3781d82b5a94",
+      "size": 2146,
+      "source": "qml/chroma/desktop/widgets/ClockWidget.qml"
+    },
+    {
+      "destination": "qml/chroma/desktop/widgets/MusicWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b33f613e7187176e37eb58e8980b1e4248265d8e6cd54a21e0bb75c507839570",
+      "size": 7505,
+      "source": "qml/chroma/desktop/widgets/MusicWidget.qml"
+    },
+    {
+      "destination": "qml/chroma/desktop/widgets/SystemWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "efdcffb98bee848deef5caaaef3507c948e96e5aed925e72bdb33517b15abc44",
+      "size": 3392,
+      "source": "qml/chroma/desktop/widgets/SystemWidget.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/components/InfoRow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5816191c1be41cb8247a679d47d0ab720f9e7c7453a0dad3c1994ef6adf532b9",
+      "size": 1007,
+      "source": "qml/chroma/settings/components/InfoRow.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/components/PageHeader.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f023917353325713b264b42c9d916f1d4500584e55c72879688e919626cf335e",
+      "size": 1213,
+      "source": "qml/chroma/settings/components/PageHeader.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/components/Report.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6f918550a431ccbdb594e1ad37e85b4d4ab95802e75b7e17a07ec252151244c1",
+      "size": 1971,
+      "source": "qml/chroma/settings/components/Report.js"
+    },
+    {
+      "destination": "qml/chroma/settings/components/SettingsButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e879cc4eea6eff6fa43e239d5368aad9bd37daed03698a33958a6927dc2de62b",
+      "size": 2198,
+      "source": "qml/chroma/settings/components/SettingsButton.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/components/SettingsCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ad7aee648a4e607da57508aa1e100cc34db3f02ce8bf4f54a78565c94462dcb5",
+      "size": 2769,
+      "source": "qml/chroma/settings/components/SettingsCard.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/components/SettingsChoice.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c572132a78ab8191edfb7a571e759771201c93abe4707da475d7c62dacc84d78",
+      "size": 1597,
+      "source": "qml/chroma/settings/components/SettingsChoice.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/components/SettingsCycle.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "063746c4dc1172a05a04b9842befcb0d55025fbfb19e2858f95a0e5b6a0ebd5f",
+      "size": 2343,
+      "source": "qml/chroma/settings/components/SettingsCycle.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/components/SettingsStepper.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8cec35692653b2e093a252f30245626bdc57d123af05e8aab2f42cee66d62142",
+      "size": 2520,
+      "source": "qml/chroma/settings/components/SettingsStepper.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/components/SettingsTextField.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b5f652eaec6d7e4c2c3efd4605603965de70fbb213a1a9bdfa1697d86d4a7c9a",
+      "size": 2106,
+      "source": "qml/chroma/settings/components/SettingsTextField.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/components/SettingsToggle.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d5176d76910e8aba64d165becfd9dda672abdd07291f5a5d0a06010bff812b1d",
+      "size": 2166,
+      "source": "qml/chroma/settings/components/SettingsToggle.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/components/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c66ba740628344d4be001ae485dd2dcab3b8766970c14425f954561cc7bcae8d",
+      "size": 323,
+      "source": "qml/chroma/settings/components/qmldir"
+    },
+    {
+      "destination": "qml/chroma/settings/pages/AboutPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b74fd96e9ac0d424f1144ca1bd994e1a7e0075c98e63096d8f86dce59c44dc52",
+      "size": 8672,
+      "source": "qml/chroma/settings/pages/AboutPage.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/pages/ApplicationsPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5e6c8336b8ab2426404f9c546d78a464a54a9866cddbcf34531d6b208e143829",
+      "size": 50026,
+      "source": "qml/chroma/settings/pages/ApplicationsPage.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/pages/BluetoothPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "37cc11e3f9dc3c8cd83f026d7bcd65ead18ad16c0e7f895ef424e72d26ba9f02",
+      "size": 13626,
+      "source": "qml/chroma/settings/pages/BluetoothPage.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/pages/ConfigPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a885484a30fbfbe032c0770698023a91de5068fa7f0bc17313508f52e9de1517",
+      "size": 44073,
+      "source": "qml/chroma/settings/pages/ConfigPage.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/pages/CreditsPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4c5ee51ec210cc249ce85fcf966e05113cd98e018de53bb7ceacd2fe04aee184",
+      "size": 6329,
+      "source": "qml/chroma/settings/pages/CreditsPage.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/pages/DisplayPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9628c88bdc29c613c25ac18f0cf6655656b206b14d4d2503792edca42b9c4c09",
+      "size": 49338,
+      "source": "qml/chroma/settings/pages/DisplayPage.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/pages/ShellPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f31f83c2e6d618be54a01cffedd0e317c6c164bf5661e5f0b18eabbc72df9bb6",
+      "size": 22987,
+      "source": "qml/chroma/settings/pages/ShellPage.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/pages/WidgetsPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7e58ffface31c11c8af8f5a8f61b9b59c0025a60afbe3740fe8497db204708eb",
+      "size": 19215,
+      "source": "qml/chroma/settings/pages/WidgetsPage.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/pages/WifiPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f40940a085466896a4418d82d69ab6892dfc8693da3aeee24449e6932ed05510",
+      "size": 15856,
+      "source": "qml/chroma/settings/pages/WifiPage.qml"
+    },
+    {
+      "destination": "qml/chroma/settings/pages/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "219e64561453d3e0823548d70995ee3614159886339133433588a7316a6b9066",
+      "size": 286,
+      "source": "qml/chroma/settings/pages/qmldir"
+    },
+    {
+      "destination": "qml/components/bar/chroma/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "30953b2edf93ec332834d2d9c51cf234588047aa3c43ad2b4e3d39d437efd6b8",
+      "size": 7956,
+      "source": "qml/components/bar/chroma/Main.qml"
+    },
+    {
+      "destination": "qml/components/clipboard/chroma-clipboard/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c58c100f2a85838195438bd2b568db9624bb93c373470f3a52877d84b86bf2ef",
+      "size": 1645,
+      "source": "qml/components/clipboard/chroma-clipboard/Main.qml"
+    },
+    {
+      "destination": "qml/components/clipboard/chroma-clipboard/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a150a6a3aebda5a70b705730d10f7a53489e9d25253687677b2be5229a65cc08",
+      "size": 233,
+      "source": "qml/components/clipboard/chroma-clipboard/component.toml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/chroma-widgets/Widget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "79a8121a5215e6852cb81d662ab8f37e4d34968fc612f0e1d4c3e84d7728c6dd",
+      "size": 2845,
+      "source": "qml/components/desktopWidgets/chroma-widgets/Widget.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/chroma-widgets/options/OptRow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1625f654b57d0cb76fd062d168604fc4a55d6e5f38b03b38d1bc9816db402a92",
+      "size": 2425,
+      "source": "qml/components/desktopWidgets/chroma-widgets/options/OptRow.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/chroma-widgets/options/OptSection.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fbcfbd788e3aacc2c53c4e294644868f7482c31af71c80e71207d53a48f7a339",
+      "size": 1768,
+      "source": "qml/components/desktopWidgets/chroma-widgets/options/OptSection.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/chroma-widgets/options/OptSlider.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0ba311e53bd3c4fd6c9dbb4d987581a0610c2b697f0850c538e1e03838a1ac4a",
+      "size": 3977,
+      "source": "qml/components/desktopWidgets/chroma-widgets/options/OptSlider.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/chroma-widgets/options/Options.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fe2b7f9c1e873781b3e51f7998cc1d46b4f1897b900c758eecfe6500438f4487",
+      "size": 5079,
+      "source": "qml/components/desktopWidgets/chroma-widgets/options/Options.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/chroma-widgets/roster.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cb8f15f1c1459c11f840010d3b1b594492bf44c7a03ab0354f2e1f6085586d49",
+      "size": 620,
+      "source": "qml/components/desktopWidgets/chroma-widgets/roster.json"
+    },
+    {
+      "destination": "qml/components/launcher/chroma-launcher/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eadf0b55ad8b4cc5dcf7cb552424e1c25bde6394a676250cd73e95a60d909fdb",
+      "size": 1784,
+      "source": "qml/components/launcher/chroma-launcher/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/chroma-launcher/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b38ab89e42e2825d3cad6569c8eb52362dc7645e522379da29066be9b5eeeb83",
+      "size": 5952,
+      "source": "qml/components/launcher/chroma-launcher/Preview.qml"
+    },
+    {
+      "destination": "qml/components/launcher/chroma-launcher/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0cc0d25f53f9da2cdcdbd5587c4329bc7da987e6440a07499bf3155e1c5ccb48",
+      "size": 231,
+      "source": "qml/components/launcher/chroma-launcher/component.toml"
+    },
+    {
+      "destination": "qml/components/notification/chroma-toast/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a22c3dc1eeb060c730f1587e4439275413624503f3d2cdf495d5e44e032dfb13",
+      "size": 2437,
+      "source": "qml/components/notification/chroma-toast/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/chroma-toast/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f826e790df2b3af5008f4c68cc20cd54b9aa4f9412260bfc29466ea3ddcc15a2",
+      "size": 253,
+      "source": "qml/components/notification/chroma-toast/component.toml"
+    },
+    {
+      "destination": "qml/components/osd/chroma-osd/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "50d2fbef242a180bf0ccd539919dd971b57213664cd0dfe687b186fa9684d991",
+      "size": 2549,
+      "source": "qml/components/osd/chroma-osd/Main.qml"
+    },
+    {
+      "destination": "qml/components/osd/chroma-osd/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b0af2e2b178e542aec3e857425823627d6419bdb6a5e98a37378f1644bc8bf69",
+      "size": 267,
+      "source": "qml/components/osd/chroma-osd/component.toml"
+    },
+    {
+      "destination": "qml/components/sidebar/chroma-control/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "16d7a32f0db6b9503ebe7bd05add409db5efbc090514c2e54f43912e7d3638e7",
+      "size": 2205,
+      "source": "qml/components/sidebar/chroma-control/Main.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/chroma-control/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "10f3f77ffa3cd8314d57746a0095ecc0a0b71abf3384a22b1561d31a1d5c9473",
+      "size": 253,
+      "source": "qml/components/sidebar/chroma-control/component.toml"
+    },
+    {
+      "destination": "qml/settings/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bdcbc0941e566dfef0cb9581ea8096345112345eda7ae25c49f79b4b9d2e776e",
+      "size": 2041,
+      "source": "qml/settings/Main.qml"
+    },
+    {
+      "destination": "screenshots/bar.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "965e294819bca80042f16bbb578484e74eef7634ffa1607ea191f3ca18d9a06f",
+      "size": 47212,
+      "source": "screenshots/bar.webp"
+    },
+    {
+      "destination": "screenshots/capture.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "390dde01c7d32167d48ea6ab734b9c4ee0d4ff56582c010b23f209b7cfc50105",
+      "size": 8451,
+      "source": "screenshots/capture.json"
+    },
+    {
+      "destination": "screenshots/desktop.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d0a74705161c37fe9431d35802a634abac256a3a558bf89fcde49aa785862483",
+      "size": 1439108,
+      "source": "screenshots/desktop.webp"
+    },
+    {
+      "destination": "screenshots/light.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2b687f08e7f9e725f38eceff52c8e3806e860ea1b5a71a629e6b180e61bcab21",
+      "size": 45090,
+      "source": "screenshots/light.webp"
+    },
+    {
+      "destination": "screenshots/workspaces.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "767c3be2be949c36b2b24e3826ad444d4a3e08d6c23b9edb7d72e3ffab3645a9",
+      "size": 12998,
+      "source": "screenshots/workspaces.webp"
+    },
+    {
+      "destination": "tests/native.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "db7db8c2099c66c807149557e2b9e3057e1887bf8aa6a70895819805a17a5d68",
+      "size": 127,
+      "source": "tests/native.json"
+    },
+    {
+      "destination": "tests/native.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eb34038b0b258f5b2ad2e97189f378ad18f72b9a80ed123b76df50db088dbbf4",
+      "size": 4437,
+      "source": "tests/native.qml"
+    },
+    {
+      "destination": "tests/test_components.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "08c6445301cdf4437504319fc09630a1c0319a06d03afbc98110b28d78fb60c9",
+      "size": 3188,
+      "source": "tests/test_components.py"
+    }
+  ],
+  "id": "chroma",
+  "parts": {
+    "bar": {
+      "bytes": 492481,
+      "files": [
+        "qml/chroma/AudioSpectrum.qml",
+        "qml/chroma/ChromaBar.qml",
+        "qml/chroma/ChromaShell.qml",
+        "qml/chroma/ContextDrawer.qml",
+        "qml/chroma/DistroInfo.qml",
+        "qml/chroma/NotificationButton.qml",
+        "qml/chroma/NotificationCentre.qml",
+        "qml/chroma/SettingsStore.qml",
+        "qml/chroma/SettingsWindow.qml",
+        "qml/chroma/SpectrumBars.qml",
+        "qml/chroma/StateStore.qml",
+        "qml/chroma/StyleTokens.qml",
+        "qml/chroma/ThemeButton.qml",
+        "qml/chroma/ThemeCatalog.js",
+        "qml/chroma/ThemePanel.qml",
+        "qml/chroma/assets/branding/chroma-logo.svg",
+        "qml/chroma/settings/components/InfoRow.qml",
+        "qml/chroma/settings/components/PageHeader.qml",
+        "qml/chroma/settings/components/Report.js",
+        "qml/chroma/settings/components/SettingsButton.qml",
+        "qml/chroma/settings/components/SettingsCard.qml",
+        "qml/chroma/settings/components/SettingsChoice.qml",
+        "qml/chroma/settings/components/SettingsCycle.qml",
+        "qml/chroma/settings/components/SettingsStepper.qml",
+        "qml/chroma/settings/components/SettingsTextField.qml",
+        "qml/chroma/settings/components/SettingsToggle.qml",
+        "qml/chroma/settings/components/qmldir",
+        "qml/chroma/settings/pages/AboutPage.qml",
+        "qml/chroma/settings/pages/ApplicationsPage.qml",
+        "qml/chroma/settings/pages/BluetoothPage.qml",
+        "qml/chroma/settings/pages/ConfigPage.qml",
+        "qml/chroma/settings/pages/CreditsPage.qml",
+        "qml/chroma/settings/pages/DisplayPage.qml",
+        "qml/chroma/settings/pages/ShellPage.qml",
+        "qml/chroma/settings/pages/WidgetsPage.qml",
+        "qml/chroma/settings/pages/WifiPage.qml",
+        "qml/chroma/settings/pages/qmldir",
+        "qml/components/bar/chroma/Main.qml",
+        "qml/settings/Main.qml"
+      ]
+    },
+    "clipboard/chroma-clipboard": {
+      "bytes": 146720,
+      "files": [
+        "qml/chroma/AudioSpectrum.qml",
+        "qml/chroma/ChromaShell.qml",
+        "qml/chroma/ClipboardPanel.qml",
+        "qml/chroma/SettingsStore.qml",
+        "qml/chroma/StateStore.qml",
+        "qml/chroma/StyleTokens.qml",
+        "qml/chroma/ThemeCatalog.js",
+        "qml/components/clipboard/chroma-clipboard/Main.qml"
+      ]
+    },
+    "colorscheme/chroma-aqua-circuit": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-aqua-circuit.json"
+      ]
+    },
+    "colorscheme/chroma-aurora": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-aurora.json"
+      ]
+    },
+    "colorscheme/chroma-candy-static": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-candy-static.json"
+      ]
+    },
+    "colorscheme/chroma-catppuccin-mocha": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-catppuccin-mocha.json"
+      ]
+    },
+    "colorscheme/chroma-dracula": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-dracula.json"
+      ]
+    },
+    "colorscheme/chroma-ember": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-ember.json"
+      ]
+    },
+    "colorscheme/chroma-everforest-dark": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-everforest-dark.json"
+      ]
+    },
+    "colorscheme/chroma-glacier": {
+      "bytes": 20485,
+      "files": [
+        "data/colorschemes/chroma-glacier.json"
+      ]
+    },
+    "colorscheme/chroma-gruvbox-dark": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-gruvbox-dark.json"
+      ]
+    },
+    "colorscheme/chroma-kanagawa": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-kanagawa.json"
+      ]
+    },
+    "colorscheme/chroma-matrix": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-matrix.json"
+      ]
+    },
+    "colorscheme/chroma-midnight-signal": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-midnight-signal.json"
+      ]
+    },
+    "colorscheme/chroma-mono-dark": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-mono-dark.json"
+      ]
+    },
+    "colorscheme/chroma-mono-light": {
+      "bytes": 20485,
+      "files": [
+        "data/colorschemes/chroma-mono-light.json"
+      ]
+    },
+    "colorscheme/chroma-moonlight": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-moonlight.json"
+      ]
+    },
+    "colorscheme/chroma-nord": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-nord.json"
+      ]
+    },
+    "colorscheme/chroma-paperwave": {
+      "bytes": 20485,
+      "files": [
+        "data/colorschemes/chroma-paperwave.json"
+      ]
+    },
+    "colorscheme/chroma-rose-pine": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-rose-pine.json"
+      ]
+    },
+    "colorscheme/chroma-sakura-day": {
+      "bytes": 20485,
+      "files": [
+        "data/colorschemes/chroma-sakura-day.json"
+      ]
+    },
+    "colorscheme/chroma-solar-flare": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-solar-flare.json"
+      ]
+    },
+    "colorscheme/chroma-sunlight": {
+      "bytes": 20485,
+      "files": [
+        "data/colorschemes/chroma-sunlight.json"
+      ]
+    },
+    "colorscheme/chroma-tokyo-night": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-tokyo-night.json"
+      ]
+    },
+    "colorscheme/chroma-toxic": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-toxic.json"
+      ]
+    },
+    "colorscheme/chroma-ultraviolet": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-ultraviolet.json"
+      ]
+    },
+    "colorscheme/chroma-voltage": {
+      "bytes": 20484,
+      "files": [
+        "data/colorschemes/chroma-voltage.json"
+      ]
+    },
+    "core": {
+      "bytes": 20060,
+      "files": [
+        "LICENSE",
+        "PROVENANCE.txt",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 3699626,
+      "files": [
+        "data/KEYBINDINGS.md",
+        "data/colorschemes/chroma-aqua-circuit.json",
+        "data/colorschemes/chroma-aurora.json",
+        "data/colorschemes/chroma-candy-static.json",
+        "data/colorschemes/chroma-catppuccin-mocha.json",
+        "data/colorschemes/chroma-dracula.json",
+        "data/colorschemes/chroma-ember.json",
+        "data/colorschemes/chroma-everforest-dark.json",
+        "data/colorschemes/chroma-glacier.json",
+        "data/colorschemes/chroma-gruvbox-dark.json",
+        "data/colorschemes/chroma-kanagawa.json",
+        "data/colorschemes/chroma-matrix.json",
+        "data/colorschemes/chroma-midnight-signal.json",
+        "data/colorschemes/chroma-mono-dark.json",
+        "data/colorschemes/chroma-mono-light.json",
+        "data/colorschemes/chroma-moonlight.json",
+        "data/colorschemes/chroma-nord.json",
+        "data/colorschemes/chroma-paperwave.json",
+        "data/colorschemes/chroma-rose-pine.json",
+        "data/colorschemes/chroma-sakura-day.json",
+        "data/colorschemes/chroma-solar-flare.json",
+        "data/colorschemes/chroma-sunlight.json",
+        "data/colorschemes/chroma-tokyo-night.json",
+        "data/colorschemes/chroma-toxic.json",
+        "data/colorschemes/chroma-ultraviolet.json",
+        "data/colorschemes/chroma-voltage.json",
+        "data/keybindings.json",
+        "data/presets/chroma-aqua-circuit.json",
+        "data/presets/chroma-aurora.json",
+        "data/presets/chroma-candy-static.json",
+        "data/presets/chroma-catppuccin-mocha.json",
+        "data/presets/chroma-default.json",
+        "data/presets/chroma-dracula.json",
+        "data/presets/chroma-ember.json",
+        "data/presets/chroma-everforest-dark.json",
+        "data/presets/chroma-glacier.json",
+        "data/presets/chroma-gruvbox-dark.json",
+        "data/presets/chroma-kanagawa.json",
+        "data/presets/chroma-matrix.json",
+        "data/presets/chroma-midnight-signal.json",
+        "data/presets/chroma-mono-dark.json",
+        "data/presets/chroma-mono-light.json",
+        "data/presets/chroma-moonlight.json",
+        "data/presets/chroma-nord.json",
+        "data/presets/chroma-paperwave.json",
+        "data/presets/chroma-rose-pine.json",
+        "data/presets/chroma-sakura-day.json",
+        "data/presets/chroma-solar-flare.json",
+        "data/presets/chroma-sunlight.json",
+        "data/presets/chroma-tokyo-night.json",
+        "data/presets/chroma-toxic.json",
+        "data/presets/chroma-ultraviolet.json",
+        "data/presets/chroma-voltage.json",
+        "preview.webp",
+        "qml/chroma/AudioSpectrum.qml",
+        "qml/chroma/ChromaBar.qml",
+        "qml/chroma/ChromaLauncher.qml",
+        "qml/chroma/ChromaOsd.qml",
+        "qml/chroma/ChromaShell.qml",
+        "qml/chroma/ClipboardPanel.qml",
+        "qml/chroma/ContextDrawer.qml",
+        "qml/chroma/ControlCentre.qml",
+        "qml/chroma/DistroInfo.qml",
+        "qml/chroma/NotificationButton.qml",
+        "qml/chroma/NotificationCentre.qml",
+        "qml/chroma/NotificationToast.qml",
+        "qml/chroma/SettingsStore.qml",
+        "qml/chroma/SettingsWindow.qml",
+        "qml/chroma/SpectrumBars.qml",
+        "qml/chroma/StateStore.qml",
+        "qml/chroma/StyleTokens.qml",
+        "qml/chroma/SystemTrayStrip.qml",
+        "qml/chroma/ThemeButton.qml",
+        "qml/chroma/ThemeCatalog.js",
+        "qml/chroma/ThemePanel.qml",
+        "qml/chroma/assets/branding/chroma-logo.svg",
+        "qml/chroma/desktop/SystemStats.qml",
+        "qml/chroma/desktop/WidgetFrame.qml",
+        "qml/chroma/desktop/WidgetLook.qml",
+        "qml/chroma/desktop/WidgetSettings.js",
+        "qml/chroma/desktop/widgets/CavaWidget.qml",
+        "qml/chroma/desktop/widgets/ClockWidget.qml",
+        "qml/chroma/desktop/widgets/MusicWidget.qml",
+        "qml/chroma/desktop/widgets/SystemWidget.qml",
+        "qml/chroma/settings/components/InfoRow.qml",
+        "qml/chroma/settings/components/PageHeader.qml",
+        "qml/chroma/settings/components/Report.js",
+        "qml/chroma/settings/components/SettingsButton.qml",
+        "qml/chroma/settings/components/SettingsCard.qml",
+        "qml/chroma/settings/components/SettingsChoice.qml",
+        "qml/chroma/settings/components/SettingsCycle.qml",
+        "qml/chroma/settings/components/SettingsStepper.qml",
+        "qml/chroma/settings/components/SettingsTextField.qml",
+        "qml/chroma/settings/components/SettingsToggle.qml",
+        "qml/chroma/settings/components/qmldir",
+        "qml/chroma/settings/pages/AboutPage.qml",
+        "qml/chroma/settings/pages/ApplicationsPage.qml",
+        "qml/chroma/settings/pages/BluetoothPage.qml",
+        "qml/chroma/settings/pages/ConfigPage.qml",
+        "qml/chroma/settings/pages/CreditsPage.qml",
+        "qml/chroma/settings/pages/DisplayPage.qml",
+        "qml/chroma/settings/pages/ShellPage.qml",
+        "qml/chroma/settings/pages/WidgetsPage.qml",
+        "qml/chroma/settings/pages/WifiPage.qml",
+        "qml/chroma/settings/pages/qmldir",
+        "qml/components/bar/chroma/Main.qml",
+        "qml/components/clipboard/chroma-clipboard/Main.qml",
+        "qml/components/clipboard/chroma-clipboard/component.toml",
+        "qml/components/desktopWidgets/chroma-widgets/Widget.qml",
+        "qml/components/desktopWidgets/chroma-widgets/options/OptRow.qml",
+        "qml/components/desktopWidgets/chroma-widgets/options/OptSection.qml",
+        "qml/components/desktopWidgets/chroma-widgets/options/OptSlider.qml",
+        "qml/components/desktopWidgets/chroma-widgets/options/Options.qml",
+        "qml/components/desktopWidgets/chroma-widgets/roster.json",
+        "qml/components/launcher/chroma-launcher/Main.qml",
+        "qml/components/launcher/chroma-launcher/Preview.qml",
+        "qml/components/launcher/chroma-launcher/component.toml",
+        "qml/components/notification/chroma-toast/Main.qml",
+        "qml/components/notification/chroma-toast/component.toml",
+        "qml/components/osd/chroma-osd/Main.qml",
+        "qml/components/osd/chroma-osd/component.toml",
+        "qml/components/sidebar/chroma-control/Main.qml",
+        "qml/components/sidebar/chroma-control/component.toml",
+        "qml/settings/Main.qml",
+        "screenshots/bar.webp",
+        "screenshots/capture.json",
+        "screenshots/desktop.webp",
+        "screenshots/light.webp",
+        "screenshots/workspaces.webp",
+        "tests/native.json",
+        "tests/native.qml",
+        "tests/test_components.py"
+      ]
+    },
+    "desktopWidgets/chroma-widgets": {
+      "bytes": 151908,
+      "files": [
+        "qml/chroma/AudioSpectrum.qml",
+        "qml/chroma/ChromaShell.qml",
+        "qml/chroma/SettingsStore.qml",
+        "qml/chroma/SpectrumBars.qml",
+        "qml/chroma/StateStore.qml",
+        "qml/chroma/StyleTokens.qml",
+        "qml/chroma/ThemeCatalog.js",
+        "qml/chroma/desktop/SystemStats.qml",
+        "qml/chroma/desktop/WidgetFrame.qml",
+        "qml/chroma/desktop/WidgetLook.qml",
+        "qml/chroma/desktop/WidgetSettings.js",
+        "qml/chroma/desktop/widgets/CavaWidget.qml",
+        "qml/chroma/desktop/widgets/ClockWidget.qml",
+        "qml/chroma/desktop/widgets/MusicWidget.qml",
+        "qml/chroma/desktop/widgets/SystemWidget.qml",
+        "qml/components/desktopWidgets/chroma-widgets/Widget.qml",
+        "qml/components/desktopWidgets/chroma-widgets/options/OptRow.qml",
+        "qml/components/desktopWidgets/chroma-widgets/options/OptSection.qml",
+        "qml/components/desktopWidgets/chroma-widgets/options/OptSlider.qml",
+        "qml/components/desktopWidgets/chroma-widgets/options/Options.qml",
+        "qml/components/desktopWidgets/chroma-widgets/roster.json"
+      ]
+    },
+    "launcher/chroma-launcher": {
+      "bytes": 127200,
+      "files": [
+        "qml/chroma/AudioSpectrum.qml",
+        "qml/chroma/ChromaLauncher.qml",
+        "qml/chroma/ChromaShell.qml",
+        "qml/chroma/SettingsStore.qml",
+        "qml/chroma/StateStore.qml",
+        "qml/chroma/StyleTokens.qml",
+        "qml/chroma/ThemeCatalog.js",
+        "qml/components/launcher/chroma-launcher/Main.qml"
+      ]
+    },
+    "notification/chroma-toast": {
+      "bytes": 113340,
+      "files": [
+        "qml/chroma/AudioSpectrum.qml",
+        "qml/chroma/ChromaShell.qml",
+        "qml/chroma/NotificationToast.qml",
+        "qml/chroma/SettingsStore.qml",
+        "qml/chroma/StateStore.qml",
+        "qml/chroma/StyleTokens.qml",
+        "qml/chroma/ThemeCatalog.js",
+        "qml/components/notification/chroma-toast/Main.qml"
+      ]
+    },
+    "osd/chroma-osd": {
+      "bytes": 111572,
+      "files": [
+        "qml/chroma/AudioSpectrum.qml",
+        "qml/chroma/ChromaOsd.qml",
+        "qml/chroma/ChromaShell.qml",
+        "qml/chroma/SettingsStore.qml",
+        "qml/chroma/StateStore.qml",
+        "qml/chroma/StyleTokens.qml",
+        "qml/chroma/ThemeCatalog.js",
+        "qml/components/osd/chroma-osd/Main.qml"
+      ]
+    },
+    "preset/chroma-aqua-circuit": {
+      "bytes": 20204,
+      "files": [
+        "data/presets/chroma-aqua-circuit.json"
+      ]
+    },
+    "preset/chroma-aurora": {
+      "bytes": 20198,
+      "files": [
+        "data/presets/chroma-aurora.json"
+      ]
+    },
+    "preset/chroma-candy-static": {
+      "bytes": 20204,
+      "files": [
+        "data/presets/chroma-candy-static.json"
+      ]
+    },
+    "preset/chroma-catppuccin-mocha": {
+      "bytes": 20208,
+      "files": [
+        "data/presets/chroma-catppuccin-mocha.json"
+      ]
+    },
+    "preset/chroma-default": {
+      "bytes": 20330,
+      "files": [
+        "data/presets/chroma-default.json"
+      ]
+    },
+    "preset/chroma-dracula": {
+      "bytes": 20199,
+      "files": [
+        "data/presets/chroma-dracula.json"
+      ]
+    },
+    "preset/chroma-ember": {
+      "bytes": 20197,
+      "files": [
+        "data/presets/chroma-ember.json"
+      ]
+    },
+    "preset/chroma-everforest-dark": {
+      "bytes": 20207,
+      "files": [
+        "data/presets/chroma-everforest-dark.json"
+      ]
+    },
+    "preset/chroma-glacier": {
+      "bytes": 20200,
+      "files": [
+        "data/presets/chroma-glacier.json"
+      ]
+    },
+    "preset/chroma-gruvbox-dark": {
+      "bytes": 20204,
+      "files": [
+        "data/presets/chroma-gruvbox-dark.json"
+      ]
+    },
+    "preset/chroma-kanagawa": {
+      "bytes": 20200,
+      "files": [
+        "data/presets/chroma-kanagawa.json"
+      ]
+    },
+    "preset/chroma-matrix": {
+      "bytes": 20198,
+      "files": [
+        "data/presets/chroma-matrix.json"
+      ]
+    },
+    "preset/chroma-midnight-signal": {
+      "bytes": 20207,
+      "files": [
+        "data/presets/chroma-midnight-signal.json"
+      ]
+    },
+    "preset/chroma-mono-dark": {
+      "bytes": 20201,
+      "files": [
+        "data/presets/chroma-mono-dark.json"
+      ]
+    },
+    "preset/chroma-mono-light": {
+      "bytes": 20203,
+      "files": [
+        "data/presets/chroma-mono-light.json"
+      ]
+    },
+    "preset/chroma-moonlight": {
+      "bytes": 20201,
+      "files": [
+        "data/presets/chroma-moonlight.json"
+      ]
+    },
+    "preset/chroma-nord": {
+      "bytes": 20196,
+      "files": [
+        "data/presets/chroma-nord.json"
+      ]
+    },
+    "preset/chroma-paperwave": {
+      "bytes": 20202,
+      "files": [
+        "data/presets/chroma-paperwave.json"
+      ]
+    },
+    "preset/chroma-rose-pine": {
+      "bytes": 20201,
+      "files": [
+        "data/presets/chroma-rose-pine.json"
+      ]
+    },
+    "preset/chroma-sakura-day": {
+      "bytes": 20203,
+      "files": [
+        "data/presets/chroma-sakura-day.json"
+      ]
+    },
+    "preset/chroma-solar-flare": {
+      "bytes": 20203,
+      "files": [
+        "data/presets/chroma-solar-flare.json"
+      ]
+    },
+    "preset/chroma-sunlight": {
+      "bytes": 20201,
+      "files": [
+        "data/presets/chroma-sunlight.json"
+      ]
+    },
+    "preset/chroma-tokyo-night": {
+      "bytes": 20203,
+      "files": [
+        "data/presets/chroma-tokyo-night.json"
+      ]
+    },
+    "preset/chroma-toxic": {
+      "bytes": 20197,
+      "files": [
+        "data/presets/chroma-toxic.json"
+      ]
+    },
+    "preset/chroma-ultraviolet": {
+      "bytes": 20203,
+      "files": [
+        "data/presets/chroma-ultraviolet.json"
+      ]
+    },
+    "preset/chroma-voltage": {
+      "bytes": 20199,
+      "files": [
+        "data/presets/chroma-voltage.json"
+      ]
+    },
+    "sidebar/chroma-control": {
+      "bytes": 133934,
+      "files": [
+        "qml/chroma/AudioSpectrum.qml",
+        "qml/chroma/ChromaShell.qml",
+        "qml/chroma/ControlCentre.qml",
+        "qml/chroma/SettingsStore.qml",
+        "qml/chroma/StateStore.qml",
+        "qml/chroma/StyleTokens.qml",
+        "qml/chroma/ThemeCatalog.js",
+        "qml/components/sidebar/chroma-control/Main.qml"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "barScreenshots": [
+      "screenshots/bar.webp",
+      "screenshots/light.webp",
+      "screenshots/workspaces.webp"
+    ],
+    "entry": "qml/components/bar/chroma/Main.qml",
+    "env": {},
+    "frameHost": "primary",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "clipboard": [
+        {
+          "description": "CHROMA's clipboard manager over Ryoku's clipboard history: search, text and picture preview, restore, delete, clear and private mode.",
+          "entry": "qml/components/clipboard/chroma-clipboard/Main.qml",
+          "id": "chroma-clipboard",
+          "name": "CHROMA Clipboard"
+        }
+      ],
+      "colorscheme": [
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff4f8b",
+              "mOnError": "#061012",
+              "mOnPrimary": "#061012",
+              "mOnSecondary": "#061012",
+              "mOnSurface": "#eaffff",
+              "mOnSurfaceVariant": "#8db4bb",
+              "mOnTertiary": "#061012",
+              "mOutline": "#2b5660",
+              "mPrimary": "#24d8ff",
+              "mSecondary": "#547cff",
+              "mShadow": "#061012",
+              "mSurface": "#071114",
+              "mSurfaceVariant": "#172e34",
+              "mTertiary": "#ff4f8b"
+            }
+          },
+          "description": "CHROMA's Aqua Circuit palette (teal, cyan, electric blue).",
+          "file": "data/colorschemes/chroma-aqua-circuit.json",
+          "id": "chroma-aqua-circuit",
+          "name": "Chroma Aqua Circuit"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5c91",
+              "mOnError": "#061012",
+              "mOnPrimary": "#061012",
+              "mOnSecondary": "#061012",
+              "mOnSurface": "#eaffff",
+              "mOnSurfaceVariant": "#8fb7bd",
+              "mOnTertiary": "#061012",
+              "mOutline": "#2d5963",
+              "mPrimary": "#42d8f5",
+              "mSecondary": "#8b78ff",
+              "mShadow": "#061012",
+              "mSurface": "#071116",
+              "mSurfaceVariant": "#18323b",
+              "mTertiary": "#ff5c91"
+            }
+          },
+          "description": "CHROMA's Aurora palette (teal, violet, pink, mint).",
+          "file": "data/colorschemes/chroma-aurora.json",
+          "id": "chroma-aurora",
+          "name": "Chroma Aurora"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff4e88",
+              "mOnError": "#0b0910",
+              "mOnPrimary": "#0b0910",
+              "mOnSecondary": "#0b0910",
+              "mOnSurface": "#fff3ff",
+              "mOnSurfaceVariant": "#b3a0ba",
+              "mOnTertiary": "#0b0910",
+              "mOutline": "#493a56",
+              "mPrimary": "#66d7ff",
+              "mSecondary": "#a67cff",
+              "mShadow": "#0b0910",
+              "mSurface": "#0d0b12",
+              "mSurfaceVariant": "#27202f",
+              "mTertiary": "#ff4e88"
+            }
+          },
+          "description": "CHROMA's Candy Static palette (pastel neon, high energy).",
+          "file": "data/colorschemes/chroma-candy-static.json",
+          "id": "chroma-candy-static",
+          "name": "Chroma Candy Static"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#11111b",
+              "mOnPrimary": "#11111b",
+              "mOnSecondary": "#11111b",
+              "mOnSurface": "#cdd6f4",
+              "mOnSurfaceVariant": "#a6adc8",
+              "mOnTertiary": "#11111b",
+              "mOutline": "#45475a",
+              "mPrimary": "#74c7ec",
+              "mSecondary": "#89b4fa",
+              "mShadow": "#11111b",
+              "mSurface": "#1e1e2e",
+              "mSurfaceVariant": "#45475a",
+              "mTertiary": "#f38ba8"
+            }
+          },
+          "description": "CHROMA's Catppuccin Mocha palette (mauve, pink, peach).",
+          "file": "data/colorschemes/chroma-catppuccin-mocha.json",
+          "id": "chroma-catppuccin-mocha",
+          "name": "Chroma Catppuccin Mocha"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5555",
+              "mOnError": "#191a21",
+              "mOnPrimary": "#191a21",
+              "mOnSecondary": "#191a21",
+              "mOnSurface": "#f8f8f2",
+              "mOnSurfaceVariant": "#bfbfc4",
+              "mOnTertiary": "#191a21",
+              "mOutline": "#44475a",
+              "mPrimary": "#8be9fd",
+              "mSecondary": "#6272a4",
+              "mShadow": "#191a21",
+              "mSurface": "#282a36",
+              "mSurfaceVariant": "#44475a",
+              "mTertiary": "#ff5555"
+            }
+          },
+          "description": "CHROMA's Dracula palette (purple, cyan, pink).",
+          "file": "data/colorschemes/chroma-dracula.json",
+          "id": "chroma-dracula",
+          "name": "Chroma Dracula"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f36c5b",
+              "mOnError": "#140b07",
+              "mOnPrimary": "#140b07",
+              "mOnSecondary": "#140b07",
+              "mOnSurface": "#f8eadc",
+              "mOnSurfaceVariant": "#b49d8b",
+              "mOnTertiary": "#140b07",
+              "mOutline": "#5a3d2d",
+              "mPrimary": "#76b8c4",
+              "mSecondary": "#aa82c9",
+              "mShadow": "#140b07",
+              "mSurface": "#120d0b",
+              "mSurfaceVariant": "#33231b",
+              "mTertiary": "#f36c5b"
+            }
+          },
+          "description": "CHROMA's Ember palette (charcoal, copper, cream).",
+          "file": "data/colorschemes/chroma-ember.json",
+          "id": "chroma-ember",
+          "name": "Chroma Ember"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e67e80",
+              "mOnError": "#232a2e",
+              "mOnPrimary": "#232a2e",
+              "mOnSecondary": "#232a2e",
+              "mOnSurface": "#d3c6aa",
+              "mOnSurfaceVariant": "#9da9a0",
+              "mOnTertiary": "#232a2e",
+              "mOutline": "#4f5b58",
+              "mPrimary": "#83c092",
+              "mSecondary": "#7fbbb3",
+              "mShadow": "#232a2e",
+              "mSurface": "#2d353b",
+              "mSurfaceVariant": "#3d484d",
+              "mTertiary": "#e67e80"
+            }
+          },
+          "description": "CHROMA's Everforest Dark palette (green, aqua, autumn).",
+          "file": "data/colorschemes/chroma-everforest-dark.json",
+          "id": "chroma-everforest-dark",
+          "name": "Chroma Everforest Dark"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#cf566e",
+              "mOnError": "#101820",
+              "mOnPrimary": "#101820",
+              "mOnSecondary": "#101820",
+              "mOnSurface": "#263841",
+              "mOnSurfaceVariant": "#617b84",
+              "mOnTertiary": "#101820",
+              "mOutline": "#a9c4cb",
+              "mPrimary": "#238fb7",
+              "mSecondary": "#6279c9",
+              "mShadow": "#000000",
+              "mSurface": "#eef6f8",
+              "mSurfaceVariant": "#d5e5e9",
+              "mTertiary": "#cf566e"
+            }
+          },
+          "description": "CHROMA's Glacier palette (cool white, slate, ice cyan).",
+          "file": "data/colorschemes/chroma-glacier.json",
+          "id": "chroma-glacier",
+          "name": "Chroma Glacier"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fb4934",
+              "mOnError": "#1d2021",
+              "mOnPrimary": "#1d2021",
+              "mOnSecondary": "#1d2021",
+              "mOnSurface": "#ebdbb2",
+              "mOnSurfaceVariant": "#a89984",
+              "mOnTertiary": "#1d2021",
+              "mOutline": "#504945",
+              "mPrimary": "#83a598",
+              "mSecondary": "#d3869b",
+              "mShadow": "#1d2021",
+              "mSurface": "#282828",
+              "mSurfaceVariant": "#504945",
+              "mTertiary": "#fb4934"
+            }
+          },
+          "description": "CHROMA's Gruvbox Dark palette (earth, amber, olive).",
+          "file": "data/colorschemes/chroma-gruvbox-dark.json",
+          "id": "chroma-gruvbox-dark",
+          "name": "Chroma Gruvbox Dark"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e46876",
+              "mOnError": "#16161d",
+              "mOnPrimary": "#16161d",
+              "mOnSecondary": "#16161d",
+              "mOnSurface": "#dcd7ba",
+              "mOnSurfaceVariant": "#c8c093",
+              "mOnTertiary": "#16161d",
+              "mOutline": "#363646",
+              "mPrimary": "#7e9cd8",
+              "mSecondary": "#957fb8",
+              "mShadow": "#16161d",
+              "mSurface": "#1f1f28",
+              "mSurfaceVariant": "#363646",
+              "mTertiary": "#e46876"
+            }
+          },
+          "description": "CHROMA's Kanagawa palette (wave, autumn, lotus).",
+          "file": "data/colorschemes/chroma-kanagawa.json",
+          "id": "chroma-kanagawa",
+          "name": "Chroma Kanagawa"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5f76",
+              "mOnError": "#031006",
+              "mOnPrimary": "#031006",
+              "mOnSecondary": "#031006",
+              "mOnSurface": "#d8ffe0",
+              "mOnSurfaceVariant": "#7dae86",
+              "mOnTertiary": "#031006",
+              "mOutline": "#1f4427",
+              "mPrimary": "#47d8bc",
+              "mSecondary": "#64ad8b",
+              "mShadow": "#031006",
+              "mSurface": "#020603",
+              "mSurfaceVariant": "#0d1d10",
+              "mTertiary": "#58ff7b"
+            }
+          },
+          "description": "CHROMA's Matrix palette (phosphor, black, signal green).",
+          "file": "data/colorschemes/chroma-matrix.json",
+          "id": "chroma-matrix",
+          "name": "Chroma Matrix"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5472",
+              "mOnError": "#070b16",
+              "mOnPrimary": "#070b16",
+              "mOnSecondary": "#070b16",
+              "mOnSurface": "#e6efff",
+              "mOnSurfaceVariant": "#8fa1c4",
+              "mOnTertiary": "#070b16",
+              "mOutline": "#2a3f6c",
+              "mPrimary": "#4ac9ff",
+              "mSecondary": "#6688ff",
+              "mShadow": "#070b16",
+              "mSurface": "#050916",
+              "mSurfaceVariant": "#172443",
+              "mTertiary": "#ff5472"
+            }
+          },
+          "description": "CHROMA's Midnight Signal palette (deep blue, signal red, ice).",
+          "file": "data/colorschemes/chroma-midnight-signal.json",
+          "id": "chroma-midnight-signal",
+          "name": "Chroma Midnight Signal"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#b8b8b8",
+              "mOnError": "#050505",
+              "mOnPrimary": "#050505",
+              "mOnSecondary": "#050505",
+              "mOnSurface": "#dddddd",
+              "mOnSurfaceVariant": "#9a9a9a",
+              "mOnTertiary": "#050505",
+              "mOutline": "#3d3d3d",
+              "mPrimary": "#8a8a8a",
+              "mSecondary": "#707070",
+              "mShadow": "#050505",
+              "mSurface": "#050505",
+              "mSurfaceVariant": "#202020",
+              "mTertiary": "#f2f2f2"
+            }
+          },
+          "description": "CHROMA's Mono Dark palette (black, graphite, white).",
+          "file": "data/colorschemes/chroma-mono-dark.json",
+          "id": "chroma-mono-dark",
+          "name": "Chroma Mono Dark"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#555555",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#111111",
+              "mOnSecondary": "#111111",
+              "mOnSurface": "#333333",
+              "mOnSurfaceVariant": "#686868",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#b7b7b7",
+              "mPrimary": "#999999",
+              "mSecondary": "#bbbbbb",
+              "mShadow": "#000000",
+              "mSurface": "#f3f3f3",
+              "mSurfaceVariant": "#dcdcdc",
+              "mTertiary": "#111111"
+            }
+          },
+          "description": "CHROMA's Mono Light palette (white, silver, black).",
+          "file": "data/colorschemes/chroma-mono-light.json",
+          "id": "chroma-mono-light",
+          "name": "Chroma Mono Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff6f9d",
+              "mOnError": "#090b18",
+              "mOnPrimary": "#090b18",
+              "mOnSecondary": "#090b18",
+              "mOnSurface": "#e8ebff",
+              "mOnSurfaceVariant": "#9aa4cc",
+              "mOnTertiary": "#090b18",
+              "mOutline": "#34436d",
+              "mPrimary": "#62d7ff",
+              "mSecondary": "#8793ff",
+              "mShadow": "#090b18",
+              "mSurface": "#090d1f",
+              "mSurfaceVariant": "#1d2544",
+              "mTertiary": "#ff6f9d"
+            }
+          },
+          "description": "CHROMA's Moonlight palette (navy, lavender, cool cyan).",
+          "file": "data/colorschemes/chroma-moonlight.json",
+          "id": "chroma-moonlight",
+          "name": "Chroma Moonlight"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#bf616a",
+              "mOnError": "#242933",
+              "mOnPrimary": "#242933",
+              "mOnSecondary": "#242933",
+              "mOnSurface": "#eceff4",
+              "mOnSurfaceVariant": "#d8dee9",
+              "mOnTertiary": "#242933",
+              "mOutline": "#4c566a",
+              "mPrimary": "#88c0d0",
+              "mSecondary": "#81a1c1",
+              "mShadow": "#242933",
+              "mSurface": "#2e3440",
+              "mSurfaceVariant": "#434c5e",
+              "mTertiary": "#bf616a"
+            }
+          },
+          "description": "CHROMA's Nord palette (frost, aurora, polar night).",
+          "file": "data/colorschemes/chroma-nord.json",
+          "id": "chroma-nord",
+          "name": "Chroma Nord"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#c95267",
+              "mOnError": "#18191c",
+              "mOnPrimary": "#18191c",
+              "mOnSecondary": "#faf9f6",
+              "mOnSurface": "#2e3036",
+              "mOnSurfaceVariant": "#6d6f74",
+              "mOnTertiary": "#18191c",
+              "mOutline": "#bbb5aa",
+              "mPrimary": "#3a85a9",
+              "mSecondary": "#6d68b5",
+              "mShadow": "#000000",
+              "mSurface": "#f2f0eb",
+              "mSurfaceVariant": "#ddd9d0",
+              "mTertiary": "#c95267"
+            }
+          },
+          "description": "CHROMA's Paperwave palette (paper, muted rgb, graphite).",
+          "file": "data/colorschemes/chroma-paperwave.json",
+          "id": "chroma-paperwave",
+          "name": "Chroma Paperwave"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eb6f92",
+              "mOnError": "#191724",
+              "mOnPrimary": "#191724",
+              "mOnSecondary": "#191724",
+              "mOnSurface": "#e0def4",
+              "mOnSurfaceVariant": "#908caa",
+              "mOnTertiary": "#191724",
+              "mOutline": "#403d52",
+              "mPrimary": "#31748f",
+              "mSecondary": "#c4a7e7",
+              "mShadow": "#191724",
+              "mSurface": "#191724",
+              "mSurfaceVariant": "#403d52",
+              "mTertiary": "#eb6f92"
+            }
+          },
+          "description": "CHROMA's Rosé Pine palette (rose, foam, iris).",
+          "file": "data/colorschemes/chroma-rose-pine.json",
+          "id": "chroma-rose-pine",
+          "name": "Chroma Rosé Pine"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#d84f78",
+              "mOnError": "#24151d",
+              "mOnPrimary": "#24151d",
+              "mOnSecondary": "#fffaf8",
+              "mOnSurface": "#432d36",
+              "mOnSurfaceVariant": "#846a73",
+              "mOnTertiary": "#24151d",
+              "mOutline": "#cda9ae",
+              "mPrimary": "#448fab",
+              "mSecondary": "#756ac1",
+              "mShadow": "#000000",
+              "mSurface": "#fff4f1",
+              "mSurfaceVariant": "#edd6d5",
+              "mTertiary": "#d84f78"
+            }
+          },
+          "description": "CHROMA's Sakura Day palette (cream, rose, plum).",
+          "file": "data/colorschemes/chroma-sakura-day.json",
+          "id": "chroma-sakura-day",
+          "name": "Chroma Sakura Day"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff365f",
+              "mOnError": "#0d0908",
+              "mOnPrimary": "#0d0908",
+              "mOnSecondary": "#0d0908",
+              "mOnSurface": "#fff2df",
+              "mOnSurfaceVariant": "#b49a83",
+              "mOnTertiary": "#0d0908",
+              "mOutline": "#573a29",
+              "mPrimary": "#54d6ff",
+              "mSecondary": "#9f67ff",
+              "mShadow": "#0d0908",
+              "mSurface": "#100b09",
+              "mSurfaceVariant": "#2f2018",
+              "mTertiary": "#ff365f"
+            }
+          },
+          "description": "CHROMA's Solar Flare palette (crimson, amber, gold).",
+          "file": "data/colorschemes/chroma-solar-flare.json",
+          "id": "chroma-solar-flare",
+          "name": "Chroma Solar Flare"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#d94d5e",
+              "mOnError": "#24180e",
+              "mOnPrimary": "#24180e",
+              "mOnSecondary": "#fffdf7",
+              "mOnSurface": "#35291d",
+              "mOnSurfaceVariant": "#756653",
+              "mOnTertiary": "#24180e",
+              "mOutline": "#d6bd94",
+              "mPrimary": "#278dc1",
+              "mSecondary": "#7167d8",
+              "mShadow": "#000000",
+              "mSurface": "#fff8e9",
+              "mSurfaceVariant": "#f0dfbf",
+              "mTertiary": "#e85568"
+            }
+          },
+          "description": "CHROMA's Sunlight palette (ivory, amber, coral, sky).",
+          "file": "data/colorschemes/chroma-sunlight.json",
+          "id": "chroma-sunlight",
+          "name": "Chroma Sunlight"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f7768e",
+              "mOnError": "#101014",
+              "mOnPrimary": "#101014",
+              "mOnSecondary": "#101014",
+              "mOnSurface": "#c0caf5",
+              "mOnSurfaceVariant": "#a9b1d6",
+              "mOnTertiary": "#101014",
+              "mOutline": "#3b4261",
+              "mPrimary": "#7dcfff",
+              "mSecondary": "#7aa2f7",
+              "mShadow": "#101014",
+              "mSurface": "#1a1b26",
+              "mSurfaceVariant": "#292e42",
+              "mTertiary": "#f7768e"
+            }
+          },
+          "description": "CHROMA's Tokyo Night palette (cyan, blue, magenta).",
+          "file": "data/colorschemes/chroma-tokyo-night.json",
+          "id": "chroma-tokyo-night",
+          "name": "Chroma Tokyo Night"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff7b2f",
+              "mOnError": "#090a10",
+              "mOnPrimary": "#090a10",
+              "mOnSecondary": "#090a10",
+              "mOnSurface": "#f1f6e9",
+              "mOnSurfaceVariant": "#9da68e",
+              "mOnTertiary": "#090a10",
+              "mOutline": "#394238",
+              "mPrimary": "#16d9ff",
+              "mSecondary": "#8c5cff",
+              "mShadow": "#090a10",
+              "mSurface": "#0b0d0b",
+              "mSurfaceVariant": "#202720",
+              "mTertiary": "#b7ff2a"
+            }
+          },
+          "description": "CHROMA's Toxic palette (acid, orange, violet).",
+          "file": "data/colorschemes/chroma-toxic.json",
+          "id": "chroma-toxic",
+          "name": "Chroma Toxic"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff3ca6",
+              "mOnError": "#090a10",
+              "mOnPrimary": "#090a10",
+              "mOnSecondary": "#090a10",
+              "mOnSurface": "#f4f0ff",
+              "mOnSurfaceVariant": "#9e96b5",
+              "mOnTertiary": "#090a10",
+              "mOutline": "#403951",
+              "mPrimary": "#4d8dff",
+              "mSecondary": "#8158ff",
+              "mShadow": "#090a10",
+              "mSurface": "#0c0b13",
+              "mSurfaceVariant": "#211e30",
+              "mTertiary": "#ff3ca6"
+            }
+          },
+          "description": "CHROMA's Ultraviolet palette (magenta, blue, violet).",
+          "file": "data/colorschemes/chroma-ultraviolet.json",
+          "id": "chroma-ultraviolet",
+          "name": "Chroma Ultraviolet"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff4f79",
+              "mOnError": "#090a10",
+              "mOnPrimary": "#090a10",
+              "mOnSecondary": "#090a10",
+              "mOnSurface": "#f2f2f7",
+              "mOnSurfaceVariant": "#777e92",
+              "mOnTertiary": "#090a10",
+              "mOutline": "#303442",
+              "mPrimary": "#42c8ff",
+              "mSecondary": "#8f7cff",
+              "mShadow": "#090a10",
+              "mSurface": "#090b12",
+              "mSurfaceVariant": "#1a1e29",
+              "mTertiary": "#ff4f79"
+            }
+          },
+          "description": "CHROMA's Voltage palette (pink, cyan, yellow).",
+          "file": "data/colorschemes/chroma-voltage.json",
+          "id": "chroma-voltage",
+          "name": "Chroma Voltage"
+        }
+      ],
+      "desktopWidgets": [
+        {
+          "description": "CHROMA's clock, music, system and CAVA desktop widgets.",
+          "id": "chroma-widgets",
+          "name": "Chroma Widgets",
+          "options": "qml/components/desktopWidgets/chroma-widgets/options",
+          "roster": "qml/components/desktopWidgets/chroma-widgets/roster.json",
+          "rosterRecords": [
+            {
+              "gloss": "時計",
+              "icon": "schedule",
+              "id": "clock",
+              "kind": "face",
+              "label": "Chroma Clock",
+              "prefix": "chromaClock",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "gloss": "音楽",
+              "icon": "music_note",
+              "id": "music",
+              "kind": "face",
+              "label": "Chroma Music",
+              "prefix": "chromaMusic",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "gloss": "計器",
+              "icon": "monitor_heart",
+              "id": "system",
+              "kind": "face",
+              "label": "Chroma System",
+              "prefix": "chromaSystem",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "gloss": "音波",
+              "icon": "graphic_eq",
+              "id": "cava",
+              "kind": "face",
+              "label": "Chroma CAVA",
+              "prefix": "chromaCava",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            }
+          ],
+          "widget": "qml/components/desktopWidgets/chroma-widgets/Widget.qml"
+        }
+      ],
+      "launcher": [
+        {
+          "description": "CHROMA's spotlight launcher: favourites first, live search over every app, keyboard navigation and the palette-cycling accent strip.",
+          "entry": "qml/components/launcher/chroma-launcher/Main.qml",
+          "id": "chroma-launcher",
+          "name": "CHROMA Launcher"
+        }
+      ],
+      "notification": [
+        {
+          "description": "CHROMA's notification toast: urgency accent edge and border, icon block, app name with a CRITICAL or LIVE tag, summary, two body lines and a dismiss button.",
+          "entry": "qml/components/notification/chroma-toast/Main.qml",
+          "id": "chroma-toast",
+          "name": "CHROMA Toasts"
+        }
+      ],
+      "osd": [
+        {
+          "description": "CHROMA's accent capsule for volume, microphone and brightness: glyph block, mode label, percentage and notched level track, at the top or bottom as CHROMA's settings choose.",
+          "entry": "qml/components/osd/chroma-osd/Main.qml",
+          "id": "chroma-osd",
+          "name": "CHROMA OSD"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-aqua-circuit",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Aqua Circuit theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-aqua-circuit.json",
+          "id": "chroma-aqua-circuit",
+          "name": "Chroma Aqua Circuit"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-aurora",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Aurora theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-aurora.json",
+          "id": "chroma-aurora",
+          "name": "Chroma Aurora"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-candy-static",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Candy Static theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-candy-static.json",
+          "id": "chroma-candy-static",
+          "name": "Chroma Candy Static"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-catppuccin-mocha",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Catppuccin Mocha theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-catppuccin-mocha.json",
+          "id": "chroma-catppuccin-mocha",
+          "name": "Chroma Catppuccin Mocha"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma",
+              "clipboard": "chroma-clipboard",
+              "desktopWidgets": "chroma-widgets",
+              "launcher": "chroma-launcher",
+              "notification": "chroma-toast",
+              "osd": "chroma-osd",
+              "sidebar": "chroma-control"
+            },
+            "settings": {}
+          },
+          "file": "data/presets/chroma-default.json",
+          "id": "chroma-default",
+          "name": "Chroma"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-dracula",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Dracula theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-dracula.json",
+          "id": "chroma-dracula",
+          "name": "Chroma Dracula"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-ember",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Ember theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-ember.json",
+          "id": "chroma-ember",
+          "name": "Chroma Ember"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-everforest-dark",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Everforest Dark theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-everforest-dark.json",
+          "id": "chroma-everforest-dark",
+          "name": "Chroma Everforest Dark"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-glacier",
+              "mode": "light"
+            }
+          },
+          "description": "CHROMA's Glacier theme, desktop-wide in light mode.",
+          "file": "data/presets/chroma-glacier.json",
+          "id": "chroma-glacier",
+          "name": "Chroma Glacier"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-gruvbox-dark",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Gruvbox Dark theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-gruvbox-dark.json",
+          "id": "chroma-gruvbox-dark",
+          "name": "Chroma Gruvbox Dark"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-kanagawa",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Kanagawa theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-kanagawa.json",
+          "id": "chroma-kanagawa",
+          "name": "Chroma Kanagawa"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-matrix",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Matrix theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-matrix.json",
+          "id": "chroma-matrix",
+          "name": "Chroma Matrix"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-midnight-signal",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Midnight Signal theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-midnight-signal.json",
+          "id": "chroma-midnight-signal",
+          "name": "Chroma Midnight Signal"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-mono-dark",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Mono Dark theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-mono-dark.json",
+          "id": "chroma-mono-dark",
+          "name": "Chroma Mono Dark"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-mono-light",
+              "mode": "light"
+            }
+          },
+          "description": "CHROMA's Mono Light theme, desktop-wide in light mode.",
+          "file": "data/presets/chroma-mono-light.json",
+          "id": "chroma-mono-light",
+          "name": "Chroma Mono Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-moonlight",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Moonlight theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-moonlight.json",
+          "id": "chroma-moonlight",
+          "name": "Chroma Moonlight"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-nord",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Nord theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-nord.json",
+          "id": "chroma-nord",
+          "name": "Chroma Nord"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-paperwave",
+              "mode": "light"
+            }
+          },
+          "description": "CHROMA's Paperwave theme, desktop-wide in light mode.",
+          "file": "data/presets/chroma-paperwave.json",
+          "id": "chroma-paperwave",
+          "name": "Chroma Paperwave"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-rose-pine",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Rosé Pine theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-rose-pine.json",
+          "id": "chroma-rose-pine",
+          "name": "Chroma Rosé Pine"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-sakura-day",
+              "mode": "light"
+            }
+          },
+          "description": "CHROMA's Sakura Day theme, desktop-wide in light mode.",
+          "file": "data/presets/chroma-sakura-day.json",
+          "id": "chroma-sakura-day",
+          "name": "Chroma Sakura Day"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-solar-flare",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Solar Flare theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-solar-flare.json",
+          "id": "chroma-solar-flare",
+          "name": "Chroma Solar Flare"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-sunlight",
+              "mode": "light"
+            }
+          },
+          "description": "CHROMA's Sunlight theme, desktop-wide in light mode.",
+          "file": "data/presets/chroma-sunlight.json",
+          "id": "chroma-sunlight",
+          "name": "Chroma Sunlight"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-tokyo-night",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Tokyo Night theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-tokyo-night.json",
+          "id": "chroma-tokyo-night",
+          "name": "Chroma Tokyo Night"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-toxic",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Toxic theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-toxic.json",
+          "id": "chroma-toxic",
+          "name": "Chroma Toxic"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-ultraviolet",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Ultraviolet theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-ultraviolet.json",
+          "id": "chroma-ultraviolet",
+          "name": "Chroma Ultraviolet"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "chroma-voltage",
+              "mode": "dark"
+            }
+          },
+          "description": "CHROMA's Voltage theme, desktop-wide in dark mode.",
+          "file": "data/presets/chroma-voltage.json",
+          "id": "chroma-voltage",
+          "name": "Chroma Voltage"
+        }
+      ],
+      "sidebar": [
+        {
+          "description": "CHROMA's control centre: output volume, Wi-Fi, Bluetooth, Awake and Do Not Disturb tiles, and lock, log out, restart and power with a second-press confirm.",
+          "entry": "qml/components/sidebar/chroma-control/Main.qml",
+          "id": "chroma-control",
+          "name": "CHROMA Control"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "toggleSettings",
+      "hubEditor": "",
+      "ipc": "chroma"
+    },
+    "settingsWindow": "qml/settings/Main.qml",
+    "standaloneBar": true
+  },
+  "version": "1.4.0"
+}

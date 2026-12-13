@@ -1,0 +1,15 @@
+module inir.modules.common
+
+singleton Appearance 1.0 Appearance.qml
+singleton Config 1.0 Config.qml
+singleton Directories 1.0 Directories.qml
+singleton Icons 1.0 Icons.qml
+singleton Images 1.0 Images.qml
+singleton MediaArtworkCache 1.0 MediaArtworkCache.qml
+singleton Persistent 1.0 Persistent.qml
+ConfigOptions 1.0 ConfigOptions.qml
+singleton FamilyStyle 1.0 FamilyStyle.qml
+singleton TextEditMenu 1.0 TextEditMenu.qml
+FamilyTransitionOverlay 1.0 FamilyTransitionOverlay.qml
+FamilyPartLoader 1.0 FamilyPartLoader.qml
+singleton Voice 1.0 Voice.qml

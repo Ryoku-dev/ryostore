@@ -1,0 +1,23 @@
+{
+  "components": {
+    "bar": "hakuspace",
+    "launcher": "hakuspace-hakumenu",
+    "sidebar": "hakuspace-sidebar",
+    "clipboard": "hakuspace-clipboard",
+    "wallpaperPicker": "hakuspace-wallpaper",
+    "overview": "hakuspace-windows",
+    "powerMenu": "hakuspace-power",
+    "lockscreen": "hakuspace-lock",
+    "dock": "hakuspace-dock",
+    "osd": "hakuspace-osd",
+    "notification": "hakuspace-notification"
+  },
+  "settings": {},
+  "system": {
+    "mode": "dark",
+    "colorscheme": "hakuspace-white",
+    "windows": {
+      "activeBorder": "primary"
+    }
+  }
+}

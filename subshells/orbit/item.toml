@@ -1,0 +1,31 @@
+id = "orbit"
+name = "Orbit"
+version = "1.2.1"
+summary = "Animated trajectory bar"
+description = "A motion-led top bar built around a live trajectory, adaptive media core, workspace satellites, native tray, and docked system popouts."
+license = "GPL-3.0-only"
+authors = ["aethctl"]
+tags = ["top", "trajectory", "animated", "media", "popouts", "minimal"]
+origin = "ryoku-original"
+accent = "#9aa7e8"
+surface = "#11131b"
+preview = "preview.webp"
+official = true
+
+
+screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/network.webp", "screenshots/audio.webp"]
+
+[shell]
+standaloneBar = true
+barScreenshots = ["screenshots/bar.webp", "screenshots/network.webp", "screenshots/audio.webp"]
+entry = "qml/components/bar/orbit/Main.qml"
+frameHost = "each"
+owns = []
+modules = []
+
+# Orbit is one bar; its popouts are docked to the trajectory, not separate parts.
+
+[[provides.preset]]
+id = "orbit-default"
+name = "Orbit"
+file = "data/presets/orbit-default.json"

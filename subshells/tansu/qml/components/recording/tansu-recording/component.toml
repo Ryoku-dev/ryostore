@@ -1,0 +1,7 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Tansu Recording Pill"
+description = "Tansu's red REC pill with the recording time; click it to stop."
+
+# Material icons are drawn from the bundled SVG set by a computed name (MaterialIcon.qml).
+include = ["qml/assets/icons"]

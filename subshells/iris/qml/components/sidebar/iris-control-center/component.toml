@@ -1,0 +1,11 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Shima Control Center"
+description = "iNiR's iRiS Control Center: tiles, sliders, devices and media, with its editable grid."
+include = [
+  "qml/inir/modules/iris/settings/IrisShortcutsPage.qml",
+  "qml/inir/modules/iris/settings/IrisAboutPage.qml",
+  "qml/inir/VERSION",
+  "qml/inir/scripts",
+  "qml/inir/assets/fonts",
+  "qml/inir/defaults/widgets",
+]

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bar": "gokko",
+    "dock": "gokko-dock",
+    "launcher": "gokko-spotlight",
+    "clipboard": "gokko-clipboard",
+    "sidebar": "gokko-control-center",
+    "wallpaperPicker": "gokko-wallpapers",
+    "overview": "gokko-switcher",
+    "osd": "gokko-osd",
+    "lockscreen": "gokko-lock"
+  },
+  "settings": {},
+  "system": {
+    "mode": "light",
+    "colorscheme": "gokko-blue"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "island",
+        "toggle"
+      ],
+      "id": "local-9b5f947e5044cffe",
+      "reason": "IPC target `island` (toggle, open, close, settings, center, tray, trayMenu, brightness, osd, dnd, timer, launcher, playPause, pause, next, previous), live while the Dynamic Island bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "9b5f947e5044cffe",
+      "status": "ported"
+    },
+    {
+      "chord": "CTRL+W",
+      "command": [],
+      "id": "local-d46d7a9756fa4b40",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d46d7a9756fa4b40",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+TAB",
+      "command": [],
+      "id": "local-602a4ff9a0c96d38",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "602a4ff9a0c96d38",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "island",
+        "launcher"
+      ],
+      "id": "local-0c30f79b6b1a8792",
+      "reason": "Wrapper for the island's named global shortcuts islandLauncher, islandToggle, islandCenter, islandTray and islandSettings (Hub.qml), registered through Ryoku's CustomShortcut with no default chord while the bar is loaded. Each has an IPC equivalent on target `island` (launcher, toggle, center, tray, settings). Add a chord for them in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "0c30f79b6b1a8792",
+      "status": "ported"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [],
+      "path": "qml/Island.qml",
+      "sha256": "d32defc37d4b6d6be0382066008fea1c6efe7498825e8ba49e4a304eb1b880ea"
+    },
+    {
+      "inventory": [],
+      "path": "qml/components/launcher/dynamic-island/Content.qml",
+      "sha256": "54282ba35860c21109bc017b46510af4e6d6d8bf055a88c909ce7d9c920e4463"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "sourceComponent: IpcHandler {",
+          "id": "9b5f947e5044cffe",
+          "line": 1092,
+          "source": "qml/Hub.qml",
+          "target": "island"
+        }
+      ],
+      "path": "qml/Hub.qml",
+      "sha256": "f3fd6e9a00c6a226c430a30f1bb4a24e715bf72513ad5f8c94dc199bd6a64d1d"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "CTRL+W",
+          "chords": [
+            "CTRL+W",
+            "ESCAPE"
+          ],
+          "definition": "Shortcut { sequences: [\"Ctrl+W\", \"Escape\"]; onActivated: Hub.settingsOpen = false }",
+          "id": "d46d7a9756fa4b40",
+          "line": 31,
+          "source": "qml/SettingsWindow.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "definition": "Shortcut { sequence: \"Ctrl+Tab\"; onActivated: win.page = (win.page + 1) % win.pages.length }",
+          "id": "602a4ff9a0c96d38",
+          "line": 32,
+          "source": "qml/SettingsWindow.qml"
+        }
+      ],
+      "path": "qml/SettingsWindow.qml",
+      "sha256": "d9414d149c1b7b9368652f0f05225ac6ee15f75dd35395aa385f42e4ac85e9ef"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "sourceComponent: Bar.CustomShortcut {",
+          "id": "0c30f79b6b1a8792",
+          "line": 11,
+          "name": "root.name",
+          "source": "qml/ShellShortcut.qml"
+        }
+      ],
+      "path": "qml/ShellShortcut.qml",
+      "sha256": "6dab038f02379efa51688717649c0ffe0e79d89d0f956fde1045e565ff86b081"
+    }
+  ]
+}

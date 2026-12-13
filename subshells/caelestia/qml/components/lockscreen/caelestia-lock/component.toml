@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Caelestia Lock Screen"
+description = "Caelestia's lock screen: the blurred backdrop, clock, profile picture and morphing password field, weather and forecast, the fetch card, media with its visualiser, resources and the notification dock, inside Ryoku's lock."

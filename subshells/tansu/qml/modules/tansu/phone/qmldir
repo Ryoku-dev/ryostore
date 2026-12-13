@@ -1,0 +1,8 @@
+module tansu.modules.tansu.phone
+singleton PanelActivity 1.0 PanelActivity.qml
+PhoneBody 1.0 PhoneBody.qml
+PhoneCard 1.0 PhoneCard.qml
+PhoneKey 1.0 PhoneKey.qml
+PhonePlate 1.0 PhonePlate.qml
+SekaiKey 1.0 SekaiKey.qml
+SekaiNavKey 1.0 SekaiNavKey.qml

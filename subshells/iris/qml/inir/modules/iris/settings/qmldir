@@ -1,0 +1,37 @@
+module inir.modules.iris.settings
+IrisSettings 1.0 IrisSettings.qml
+IrisSettingsOverlay 1.0 IrisSettingsOverlay.qml
+IrisSettingsWindow 1.0 IrisSettingsWindow.qml
+IrisSetting 1.0 IrisSetting.qml
+singleton IrisOptions 1.0 IrisOptions.qml
+singleton IrisThemes 1.0 IrisThemes.qml
+singleton IrisSearch 1.0 IrisSearch.qml
+IrisLinkRow 1.0 IrisLinkRow.qml
+IrisLinkCard 1.0 IrisLinkCard.qml
+IrisWallpaperCard 1.0 IrisWallpaperCard.qml
+IrisHomeEditor 1.0 IrisHomeEditor.qml
+IrisSettingsIsland 1.0 IrisSettingsIsland.qml
+IrisAboutPage 1.0 IrisAboutPage.qml
+IrisShortcutsPage 1.0 IrisShortcutsPage.qml
+IrisGameModeCard 1.0 IrisGameModeCard.qml
+IrisNiriMotionGallery 1.0 IrisNiriMotionGallery.qml
+IrisChoiceGrid 1.0 IrisChoiceGrid.qml
+IrisAutostartList 1.0 IrisAutostartList.qml
+IrisCalendarAccounts 1.0 IrisCalendarAccounts.qml
+IrisDisplayArrange 1.0 IrisDisplayArrange.qml
+IrisDisplayScreens 1.0 IrisDisplayScreens.qml
+IrisEffects 1.0 IrisEffects.qml
+IrisDisplayScale 1.0 IrisDisplayScale.qml
+IrisDisplayWorkspaces 1.0 IrisDisplayWorkspaces.qml
+IrisHotCorners 1.0 IrisHotCorners.qml
+IrisLayoutModes 1.0 IrisLayoutModes.qml
+IrisLayoutWidth 1.0 IrisLayoutWidth.qml
+IrisDockPinned 1.0 IrisDockPinned.qml
+IrisHubPage 1.0 IrisHubPage.qml
+IrisNotificationApps 1.0 IrisNotificationApps.qml
+IrisOrderedPieces 1.0 IrisOrderedPieces.qml
+IrisSoundApps 1.0 IrisSoundApps.qml
+IrisSoundDevices 1.0 IrisSoundDevices.qml
+IrisThemeClock 1.0 IrisThemeClock.qml
+SettingsNativeDialogGuard 1.0 SettingsNativeDialogGuard.qml
+SettingsPageHost 1.0 SettingsPageHost.qml

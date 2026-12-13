@@ -1,0 +1,50 @@
+#!/bin/bash
+
+# omarchy:summary=Minimize a window to the dock
+# omarchy:args=[window-id]
+
+# Ryoku: Nomarchy's own copy, through Ryoku's window-manager actions. The
+# window waits on the special:minimized workspace, where the Nomarchy dock
+# finds it and brings it back; where it came from is noted in the item's
+# private state, as Omarchy notes it in a window tag, for `omarchy-dock
+# visibility off` to send it home. A window manager without special workspaces
+# has nowhere to keep it, and the window stays where it is.
+
+set -uo pipefail
+
+MINIMIZED_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/subshells/nomarchy/dock-minimized"
+PATH=$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")" && pwd):$PATH
+
+command -v ryoku >/dev/null 2>&1 || exit 1
+ryoku wm caps 2>/dev/null | jq -e '(.supports // []) | index("specialWorkspace") != null' >/dev/null || exit 1
+state=$(ryoku wm state 2>/dev/null) || exit 1
+
+# The focused window when given no id, and the regular workspace it is on.
+if [[ -n ${1:-} ]]; then
+  read -r ID WORKSPACE < <(jq -r --arg id "$1" '
+    ([.workspaces[]? | select(.special != true) | .id]) as $regular
+    | first(.windows[]? | select(.id == $id) | select(.workspace as $w | $regular | index([$w])) | "\(.id) \(.workspace)") // ""' <<<"$state")
+else
+  read -r ID WORKSPACE < <(jq -r '
+    ([.workspaces[]? | select(.special != true) | .id]) as $regular
+    | first(.windows[]? | select(.focusOrder == 0) | select(.workspace as $w | $regular | index([$w])) | "\(.id) \(.workspace)") // ""' <<<"$state")
+fi
+
+[[ -n ${ID:-} && -n ${WORKSPACE:-} ]] || exit 1
+
+# Without a dock there is nowhere to bring a window back from.
+[[ $(omarchy-dock visibility) != "off" ]] || exit 0
+
+remember_minimized_from() {
+  local id=$1 workspace=$2 kept
+  mkdir -p "$(dirname "$MINIMIZED_FILE")"
+  kept=$(awk -v id="$id" '$1 != id' "$MINIMIZED_FILE" 2>/dev/null)
+  { [[ -z $kept ]] || printf '%s\n' "$kept"; printf '%s %s\n' "$id" "$workspace"; } >"$MINIMIZED_FILE"
+}
+
+ryoku wm act window.moveToWorkspace "$ID" special:minimized >/dev/null || exit 1
+remember_minimized_from "$ID" "$WORKSPACE"
+
+# Focus would otherwise stay with the minimized window, and the next window
+# opened would join it on the hidden workspace.
+ryoku wm act workspace.focus "$WORKSPACE" >/dev/null

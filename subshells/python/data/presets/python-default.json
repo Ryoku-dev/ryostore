@@ -1,0 +1,11 @@
+{
+  "components": {
+    "dock": "python",
+    "launcher": "python",
+    "notification": "python-notifications",
+    "osd": "python-osd",
+    "polkit": "python-polkit",
+    "sidebar": "python-syspanel"
+  },
+  "settings": {}
+}

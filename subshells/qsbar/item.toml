@@ -1,0 +1,41 @@
+id = "qsbar"
+name = "QS Bar"
+version = "1.4.0"
+summary = "Hancore's adaptable top bar"
+description = "Quickshell Rise's configurable horizontal bar, with five forms, draggable widgets, panels, plugin slots, and its own settings window on Ryoku's platform services. Its image picker is also selectable on its own as a wallpaper picker."
+license = "MIT"
+authors = ["HANCORE-linux", "Ryoku Team"]
+tags = ["top", "horizontal", "widgets", "panels"]
+upstream = "https://github.com/HANCORE-linux/quickshell-dots"
+origin = "upstream"
+accent = "#c4746e"
+surface = "#181616"
+preview = "preview.webp"
+official = true
+
+
+screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/settings.webp", "screenshots/layout.webp"]
+
+[shell]
+standaloneBar = true
+barScreenshots = ["screenshots/bar.webp", "screenshots/settings.webp", "screenshots/layout.webp"]
+entry = "qml/components/bar/qsbar/Main.qml"
+frameHost = "primary"
+owns = ["recording"]
+modules = []
+# The settings window opens its pages by route name (controlcenter/kit/Routes.js).
+barInclude = ["qml/controlcenter/routes"]
+
+[shell.settings]
+ipc = "qsbar"
+call = "settings"
+args = [""]
+hubEditor = ""
+
+# qml/components/wallpaperPicker/qsbar-picker/ is found without a row.
+
+[[provides.preset]]
+id = "qsbar-default"
+name = "QS Bar"
+description = "The bar with its image picker as the wallpaper picker."
+file = "data/presets/qsbar-default.json"

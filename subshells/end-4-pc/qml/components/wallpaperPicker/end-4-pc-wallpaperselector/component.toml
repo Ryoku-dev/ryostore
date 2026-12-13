@@ -1,0 +1,13 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "end-4-PC wallpapers"
+description = "end-4-PC's wallpaper selector with folder browsing, search and Wallhaven, applying through Ryogami."
+screenshots = []
+
+# Computed path (Directories.scriptPath): the keyring lookup.
+include = [
+  "qml/end4pc/scripts/keyring/try_lookup.sh",
+  "qml/end4pc/scripts/keyring/is_unlocked.sh",
+]
+
+# Only the overview's search reads the icon-name index (MaterialSymbolsSearch.qml).
+exclude = ["qml/end4pc/assets/material_symbols_rounded.json"]

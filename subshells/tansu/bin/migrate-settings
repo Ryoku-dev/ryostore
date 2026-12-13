@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Copy older Tansu and SekaiPop preferences once without replacing any file.
+
+Tansu 1 kept its preferences in ~/.config/ryoku/barstyle-tansu.json and Tansu 2
+in ~/.config/ryoku/subshells/tansu/config.json; Tansu 3 reads settings.json
+beside it, the file Ryoku Hub edits. A SekaiPop install keeps its own
+settings, state, presets and pictures under sekaipop/ in the XDG folders.
+
+Every copy is atomic (written to a private temporary file, then hard-linked
+into place) and happens only while the destination does not exist, so a file
+Tansu or the Hub already wrote is never replaced, not even an empty one. The
+old files are never changed or removed. Symlinks are never followed or copied.
+SekaiPop plugins are not copied: store items never run plugin code.
+"""
+import os
+from pathlib import Path
+import shutil
+import tempfile
+
+
+def xdg(name, fallback):
+    return Path(os.environ.get(name) or Path.home() / fallback)
+
+
+def copy_once(source, target):
+    """Copy one regular file to a missing target; True when the target exists afterwards."""
+    if target.exists() or target.is_symlink():
+        return True
+    if source.is_symlink() or not source.is_file():
+        return False
+    target.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, name = tempfile.mkstemp(prefix=".migrate-", dir=target.parent)
+    staging = Path(name)
+    try:
+        with os.fdopen(descriptor, "wb") as destination, source.open("rb") as original:
+            shutil.copyfileobj(original, destination)
+        try:
+            os.link(staging, target)
+        except FileExistsError:
+            pass
+    finally:
+        staging.unlink(missing_ok=True)
+    return True
+
+
+def copy_tree_once(source, target, skip=()):
+    """Copy every regular file under `source` to the same place under `target` when missing."""
+    if source.is_symlink() or not source.is_dir():
+        return
+    for root, folders, files in os.walk(source):
+        here = Path(root)
+        relative = here.relative_to(source)
+        folders[:] = [f for f in folders
+                      if not (here / f).is_symlink() and (relative / f).parts[0] not in skip]
+        for name in files:
+            if relative == Path(".") and name in skip:
+                continue
+            copy_once(here / name, target / relative / name)
+
+
+def main():
+    config = xdg("XDG_CONFIG_HOME", ".config")
+    state = xdg("XDG_STATE_HOME", ".local/state")
+    data = xdg("XDG_DATA_HOME", ".local/share")
+    item = config / "ryoku/subshells/tansu"
+    item.mkdir(parents=True, exist_ok=True)
+
+    # Tansu 1 -> Tansu 2 (the 2.x file stays the first source of Tansu 3's settings).
+    copy_once(config / "ryoku/barstyle-tansu.json", item / "config.json")
+
+    # Tansu 2, else SekaiPop -> Tansu 3 settings.
+    for source in (item / "config.json", config / "sekaipop/settings.json"):
+        if copy_once(source, item / "settings.json"):
+            break
+
+    # SekaiPop's other files: state (pins, notes, to-dos, widgets), presets and pictures.
+    copy_tree_once(config / "sekaipop", item, skip=("plugins", "settings.json", "update-url"))
+    copy_tree_once(state / "sekaipop", state / "ryoku/subshells/tansu")
+    copy_tree_once(data / "sekaipop", data / "ryoku/subshells/tansu")
+
+
+if __name__ == "__main__":
+    main()

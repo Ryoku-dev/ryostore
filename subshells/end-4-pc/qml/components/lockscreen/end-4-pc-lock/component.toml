@@ -1,0 +1,7 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "end-4-PC lock screen"
+description = "end-4-PC's lock screen: clock, media, battery and a shaped password field, signing in through Ryoku's lock."
+screenshots = []
+
+# Only the overview's search reads the icon-name index (MaterialSymbolsSearch.qml).
+exclude = ["qml/end4pc/assets/material_symbols_rounded.json"]

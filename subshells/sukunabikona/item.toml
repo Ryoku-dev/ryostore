@@ -1,0 +1,31 @@
+id = "sukunabikona"
+name = "Morph"
+version = "2.1.0"
+summary = "Five designs. One adaptive subshell."
+description = "An adaptive Ryoku subshell with five distinct designs, animated expanded and tiled layouts, live Matugen colours and shared desktop services."
+license = "GPL-3.0-only"
+authors = ["aethctl"]
+tags = ["adaptive", "rail", "pills", "matugen", "media", "workspaces", "visualizer"]
+origin = "ryoku-original"
+accent = "#d58b73"
+surface = "#120d0c"
+preview = "preview.webp"
+official = true
+
+
+screenshots = ["screenshots/adaptive/0-rail.webp", "screenshots/adaptive/0-compact.webp", "screenshots/adaptive/1-rail.webp", "screenshots/adaptive/1-compact.webp", "screenshots/adaptive/2-rail.webp", "screenshots/adaptive/2-compact.webp", "screenshots/adaptive/3-rail.webp", "screenshots/adaptive/3-compact.webp", "screenshots/adaptive/4-rail.webp", "screenshots/adaptive/4-compact.webp", "screenshots/adaptive/picker.webp"]
+
+[shell]
+standaloneBar = true
+barScreenshots = ["screenshots/adaptive/0-rail.webp", "screenshots/adaptive/0-compact.webp", "screenshots/adaptive/1-rail.webp", "screenshots/adaptive/1-compact.webp", "screenshots/adaptive/2-rail.webp", "screenshots/adaptive/2-compact.webp", "screenshots/adaptive/3-rail.webp", "screenshots/adaptive/3-compact.webp", "screenshots/adaptive/4-rail.webp", "screenshots/adaptive/4-compact.webp", "screenshots/adaptive/picker.webp"]
+entry = "qml/components/bar/sukunabikona/Main.qml"
+frameHost = "each"
+owns = []
+modules = []
+
+# Morph retains the original install ID for existing users.
+
+[[provides.preset]]
+id = "sukunabikona-default"
+name = "Morph"
+file = "data/presets/sukunabikona-default.json"

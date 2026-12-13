@@ -1,0 +1,54 @@
+#:schema ../../schema/item.schema.json
+id = "minflair"
+name = "Minflair"
+version = "1.1.2"
+summary = "Convex and Island bars whose panels unfold from the bar"
+description = """Based on Minflair by t4lentles5 (https://github.com/t4lentles5/minflair). Two bar styles: Convex, an organic curved frame, and Island, a floating pill that grows into its panels, plus a gaming bar for game mode. The dashboard, music, calendar, system usage, notification center, screen capture and control center unfold from the bar. Its launcher, clipboard, wallpaper carousel, power menu, control center, keybind sheet, lock screen, notification banner, OSD and recording pill are each offered on their own, and its settings window and Pomodoro come with the full subshell. Colours follow Ryoku's palette; compositor, wallpaper and system work goes through Ryoku."""
+license = "GPL-3.0-only"
+authors = ["t4lentles5 (Omar Obregon)", "Ryoku Team"]
+tags = ["subshell", "top", "island", "convex", "launcher", "clipboard", "lockscreen", "dashboard", "pomodoro"]
+upstream = "https://github.com/t4lentles5/minflair"
+origin = "upstream"
+accent = "#a77ef5"
+surface = "#030107"
+preview = "preview.webp"
+official = true
+screenshots = [
+  "screenshots/convex.webp",
+  "screenshots/island.webp",
+  "screenshots/gaming.webp",
+  "screenshots/settings.webp",
+  "screenshots/pomodoro.webp",
+]
+
+[shell]
+entry = "qml/extras/Main.qml"
+barEntry = "qml/components/bar/minflair/Main.qml"
+barScreenshots = ["screenshots/convex.webp", "screenshots/island.webp", "screenshots/osd.webp"]
+standaloneBar = true
+frameHost = "primary"
+owns = ["notifications", "osd", "recording"]
+modules = []
+# SvgIcon and SvgIconButton load qml/assets/<icon>.svg by name.
+shared = ["qml/assets/*.svg"]
+
+[shell.settings]
+ipc = "minflair"
+call = "open"
+args = ["minflair_settings"]
+
+# Launcher, clipboard, wallpaper picker, power menu, keybinds sheet, control
+# center, lock screen, notification banner, OSD and recording pill are found
+# from their folders under qml/components/. The colour schemes are derived
+# from upstream's Theme.qml into data/upstream/contributions.json.
+
+[[provides.settings]]
+id = "minflair-settings"
+name = "Minflair"
+file = "data/settings/minflair-settings.json"
+
+[[provides.preset]]
+id = "minflair-default"
+name = "Minflair"
+description = "The complete Minflair desktop: its bar with every Minflair part selected."
+file = "data/presets/minflair-default.json"

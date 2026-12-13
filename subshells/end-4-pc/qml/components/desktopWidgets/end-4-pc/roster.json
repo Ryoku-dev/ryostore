@@ -1,0 +1,18 @@
+[
+  {"id":"visualizer","prefix":"e4pcVisualizer","label":"Visualizer","icon":"graphic_eq","gloss":"視覚","kind":"canvas","sizes":[],"style":"original","face":"modules/ii/background/widgets/visualizer/VisualizerWidget.qml"},
+  {"id":"customImage","prefix":"e4pcCustomImage","label":"Custom image","icon":"image","gloss":"画像","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/images/CustomImage.qml"},
+  {"id":"imageCard","prefix":"e4pcImageCard","label":"Image card","icon":"photo_library","gloss":"写真","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/images/ImageCardWidget.qml"},
+  {"id":"sticker","prefix":"e4pcSticker","label":"Sticker","icon":"emoji_emotions","gloss":"貼紙","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/images/StickerWidget.qml"},
+  {"id":"calendar","prefix":"e4pcCalendar","label":"Calendar","icon":"calendar_month","gloss":"暦","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/calendar/CalendarWidget.qml"},
+  {"id":"weather","prefix":"e4pcWeather","label":"Weather","icon":"partly_cloudy_day","gloss":"天気","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/weather/WeatherWidget.qml"},
+  {"id":"clock","prefix":"e4pcClock","label":"Clock","icon":"schedule","gloss":"時計","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/clock/ClockWidget.qml"},
+  {"id":"notes","prefix":"e4pcNotes","label":"Notes","icon":"edit_note","gloss":"覚書","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/notes/NotesWidget.qml"},
+  {"id":"media","prefix":"e4pcMedia","label":"Media","icon":"music_note","gloss":"音楽","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/media/MediaWidget.qml"},
+  {"id":"images","prefix":"e4pcImages","label":"Image converter","icon":"transform","gloss":"変換","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/images/ImageConverterWidget.qml"},
+  {"id":"resources","prefix":"e4pcResources","label":"Resources","icon":"monitor_heart","gloss":"計測","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/resources/ResourcesWidget.qml"},
+  {"id":"worldClock","prefix":"e4pcWorldClock","label":"World clock","icon":"public","gloss":"世界","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/worldclock/WorldClockWidget.qml"},
+  {"id":"userCard","prefix":"e4pcUserCard","label":"User card","icon":"account_circle","gloss":"名刺","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/usercard/UserCardWidget.qml"},
+  {"id":"todo","prefix":"e4pcTodo","label":"To-do","icon":"checklist","gloss":"課題","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/todo/TodoWidget.qml"},
+  {"id":"timers","prefix":"e4pcTimers","label":"Timers","icon":"timer","gloss":"計時","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/timers/TimerWidget.qml"},
+  {"id":"customText","prefix":"e4pcCustomText","label":"Custom text","icon":"text_fields","gloss":"文字","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/customtext/CustomTextWidget.qml"}
+]

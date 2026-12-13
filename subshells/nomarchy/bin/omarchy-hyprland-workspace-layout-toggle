@@ -1,0 +1,72 @@
+#!/bin/bash
+
+# omarchy:summary=Cycle the current active workspace through the dwindle, floating, and scrolling layouts, or set one
+# omarchy:args=[back|dwindle|floating|scrolling]
+
+# Ryoku: Nomarchy's own copy, through Ryoku's window-manager actions. The
+# window manager keeps each workspace's tiled layout and reports it, so nothing
+# is saved here and the bar and dock follow on their own. Omarchy's floating
+# workspace mode is its own Hyprland module, which no Ryoku window manager
+# offers, so cycling moves between tiling and scrolling, and asking for
+# floating leaves the workspace as it is. A window manager without
+# per-workspace layouts has nothing to cycle.
+
+export OMARCHY_PATH=${OMARCHY_PATH:-${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/nomarchy}
+PATH=$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")" && pwd):$PATH
+
+# Layout changes replace one notification instead of stacking a new one for
+# each press, so cycling through the layouts leaves a single, current one.
+notify_layout() {
+  local state="${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/subshells/nomarchy/workspace-layout-notification"
+  local last id
+  [[ -r $state ]] && read -r last <"$state"
+  if id=$(omarchy-notification-send -p -r "${last:-0}" -g 󱂬 "$1") && [[ $id =~ ^[0-9]+$ ]]; then
+    mkdir -p "$(dirname "$state")" && printf '%s\n' "$id" >"$state"
+  fi
+}
+
+TARGET=${1:-next}
+if [[ ! $TARGET =~ ^(next|back|dwindle|floating|scrolling)$ ]]; then
+  echo "Usage: omarchy-hyprland-workspace-layout-toggle [back|dwindle|floating|scrolling]" >&2
+  exit 1
+fi
+
+command -v ryoku >/dev/null 2>&1 || exit 1
+ryoku wm caps 2>/dev/null | jq -e '(.supports // []) | index("tiledLayout") != null' >/dev/null || exit 1
+state=$(ryoku wm state 2>/dev/null) || exit 1
+
+# The workspace shown on the focused output; a special one takes no layout.
+read -r ACTIVE_WORKSPACE CURRENT_MODE < <(jq -r '
+  (.focusedOutput // "") as $output
+  | (first(.outputs[]? | select(.name == $output) | .activeWorkspace) // "") as $id
+  | first(.workspaces[]? | select(.id == $id and .special != true) | "\(.id) \(.layout // "")") // ""' <<<"$state")
+[[ -n ${ACTIVE_WORKSPACE:-} ]] || exit 1
+CURRENT_MODE=${CURRENT_MODE:-dwindle}
+
+if [[ $TARGET == "next" || $TARGET == "back" ]]; then
+  case "$CURRENT_MODE" in
+    dwindle) NEW_MODE=scrolling ;;
+    *) NEW_MODE=dwindle ;;
+  esac
+elif [[ $TARGET == "floating" ]]; then
+  exit 0
+else
+  NEW_MODE=$TARGET
+fi
+
+# A workspace asked for the layout it has is left alone.
+if [[ $NEW_MODE == "$CURRENT_MODE" ]]; then
+  exit 0
+fi
+
+# Dwindle is Hyprland's name for it; the menu and the bar call it tiling.
+case $NEW_MODE in
+  dwindle) SET_MESSAGE="Workspace layout set to tiling" ;;
+  scrolling) SET_MESSAGE="Workspace layout set to scrolling" ;;
+esac
+
+if ryoku wm act workspace.layout "$ACTIVE_WORKSPACE" "$NEW_MODE" >/dev/null 2>&1; then
+  notify_layout "$SET_MESSAGE"
+else
+  exit 1
+fi

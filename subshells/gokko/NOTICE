@@ -1,0 +1,21 @@
+# Attribution and scope
+
+Based on MacShell by Rickky (0-ss) and contributors (https://github.com/0-ss/MacShell), MIT licence; see LICENSE.
+Pinned upstream revision: a4144b3db29f9c075545524efc268e6f66e77ba5 (main). Earlier Gokko releases started from d4f8500c41577ab7d056470a7931392786ed0300.
+
+qml/macshell/ and qml/maclock/ are MacShell's MacShell/ and MacLock/ folders. 109 of their 114 files are unchanged;
+MacBar.qml, MacDock.qml, MacWidgets.qml, AboutApp.qml and ClockApp.qml carry Ryoku seams (data/upstream/integration.json).
+The Bluetooth detection, Forget Network/Device and monitor-unplug (ScreenGeom) fixes are ports of
+Ryoku-dev/ryostore#222 and #224 by zSnowww.
+Ryoku Team owns qml/gokko/, the entries under qml/components/bar/gokko, qml/components/dock/gokko-dock, qml/components/launcher/gokko-spotlight, qml/components, qml/components/desktopWidgets/gokko-widgets, qml/Scene.qml,
+qml/macshell/qmldir, qml/macshell/ryoku/ and bin/.
+
+Third-party assets:
+- Open Runde fonts (qml/macshell/assets/fonts, qml/maclock/fonts) ship as MacShell bundles them; their licence is separate from MIT.
+- Credits avatars (qml/macshell/assets/credits) belong to the people shown.
+- Apple's logo is not redistributed. qml/macshell/apple-logo-white.svg and apple-logo-black.svg are the current Ryoku logo,
+  copied from ryoku/shell/quickshell/welcome/art/logo-mark.svg (Ryoku, hyperion 512874f83) and redrawn in the Apple mark's
+  814x1000 canvas with a single white or black fill.
+
+Left out: MacShell's installers, updater, greeter, Hyprland configs and keymaps, wallpaper daemons, window decorations and
+lyrics/canvas scrapers (reasons in data/upstream/integration.json). No compositor config or Ryoku core patch is installed.

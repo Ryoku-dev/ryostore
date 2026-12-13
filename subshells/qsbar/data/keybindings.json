@@ -1,0 +1,491 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-f8a0481f4f88c5eb",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "f8a0481f4f88c5eb",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-d81c5d84947e8363",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "d81c5d84947e8363",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-8047496bd8dac19b",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "8047496bd8dac19b",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-bf9a0f1125e8b15b",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "bf9a0f1125e8b15b",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-8efd210eab10756e",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "8efd210eab10756e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-394e192fb758f588",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "394e192fb758f588",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-8623bf4f938333ca",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "8623bf4f938333ca",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-67546b521ac50b6a",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "67546b521ac50b6a",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-876990ff1806fbdf",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "876990ff1806fbdf",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-6cd2d8cde99620be",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "6cd2d8cde99620be",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-1b304fa3fee9f6c1",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "1b304fa3fee9f6c1",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ae96b53df28899b8",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "ae96b53df28899b8",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-4ed59fca90aa3a87",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "4ed59fca90aa3a87",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-fd6bd6b443bd97cc",
+      "reason": "Window-local Qt Shortcut (Qt.WindowShortcut, enabled only while the Control Center is open) that opens its own search. It is never a global chord, so there is nothing to port to Ryoku's keyboard settings.",
+      "sourceId": "fd6bd6b443bd97cc",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+K",
+      "command": [],
+      "id": "local-3f7ca63bf9edb941",
+      "reason": "Window-local Qt Shortcut (Qt.WindowShortcut, enabled only while the Control Center is open) that opens its own search. It is never a global chord, so there is nothing to port to Ryoku's keyboard settings.",
+      "sourceId": "3f7ca63bf9edb941",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-881f97911e7860d5",
+      "reason": "Readiness probe the bar's own scripts poll before dispatching; it is not an action, so it gets no chord.",
+      "sourceId": "881f97911e7860d5",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "layout",
+        "lock"
+      ],
+      "id": "local-aa78e870da3107eb",
+      "reason": "IPC target `layout` (lock, unlock), live while the qsbar bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "aa78e870da3107eb",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "ryoku.system-update",
+        "refresh"
+      ],
+      "id": "local-d2b9620e2b0d54db",
+      "reason": "IPC target `ryoku.system-update` (refresh), live while the qsbar bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "d2b9620e2b0d54db",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-739b3c1df15f66c4",
+      "reason": "Developer test hooks for the bar's reaction animations (test, monsweep, clear); not a user action.",
+      "sourceId": "739b3c1df15f66c4",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "qsbar-theme",
+        "apply",
+        "<payload>"
+      ],
+      "id": "local-b4ccdd774f2e1a96",
+      "reason": "IPC target `qsbar-theme` (apply, applyLauncher, reload), live while the qsbar bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "b4ccdd774f2e1a96",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "picker",
+        "theme"
+      ],
+      "id": "local-d0ee42057c9aa871",
+      "reason": "IPC target `picker` (theme, wallpaper, screenshots, videos), live while the qsbar bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "d0ee42057c9aa871",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "local-0cf0e7cec759e393",
+      "reason": "Ryoku forwards the active subshell settings command to qsbar.settings with the route declared in item.toml.",
+      "sourceId": "0cf0e7cec759e393",
+      "status": "ported"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ JSON.stringify({ path: \"qsbar.layout\", value: v }) + \"\\n\"",
+          "id": "f8a0481f4f88c5eb",
+          "line": 466,
+          "source": "qml/Theme.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"f=/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq; [[ -r $f ]] && { IFS= read -r v < \\\"$f\\\"; [[ $v =~ ^[0-9]+$ ]] && max=$((v / 1000)); }; \"",
+          "id": "d81c5d84947e8363",
+          "line": 1800,
+          "source": "qml/Theme.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"f=/sys/devices/system/cpu/cpu0/thermal_throttle/package_throttle_count; [[ -r $f ]] && { IFS= read -r v < \\\"$f\\\"; [[ $v =~ ^[0-9]+$ ]] && throttle=$v; }; \"",
+          "id": "8047496bd8dac19b",
+          "line": 1803,
+          "source": "qml/Theme.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"for sensor in \\\"${busy%/gpu_busy_percent}\\\"/hwmon/hwmon*/temp1_input; do \"",
+          "id": "bf9a0f1125e8b15b",
+          "line": 1834,
+          "source": "qml/Theme.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"label_file=${input%_input}_label; label=''; [[ -r $label_file ]] && IFS= read -r label < \\\"$label_file\\\"; value=$((raw / 1000)); \"",
+          "id": "8efd210eab10756e",
+          "line": 1848,
+          "source": "qml/Theme.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"case $label in 'Package id 0'|Tctl|Tdie|'CPU Package'|CPU) cpu=$value; max_file=${input%_input}_max; crit_file=${input%_input}_crit; \"",
+          "id": "394e192fb758f588",
+          "line": 1849,
+          "source": "qml/Theme.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"[[ -r $max_file ]] && { IFS= read -r v < \\\"$max_file\\\"; [[ $v =~ ^[0-9]+$ ]] && cpu_max=$((v / 1000)); }; \"",
+          "id": "8623bf4f938333ca",
+          "line": 1850,
+          "source": "qml/Theme.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"[[ -r $crit_file ]] && { IFS= read -r v < \\\"$crit_file\\\"; [[ $v =~ ^[0-9]+$ ]] && cpu_crit=$((v / 1000)); };; \"",
+          "id": "67546b521ac50b6a",
+          "line": 1851,
+          "source": "qml/Theme.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"input=${label_file%_label}_input; [[ -r $input ]] || continue; IFS= read -r raw < \\\"$input\\\"; [[ $raw =~ ^[0-9]+$ ]] || continue; nvme=$((raw / 1000)); \"",
+          "id": "876990ff1806fbdf",
+          "line": 1854,
+          "source": "qml/Theme.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"max_file=${input%_input}_max; crit_file=${input%_input}_crit; [[ -r $max_file ]] && { IFS= read -r v < \\\"$max_file\\\"; [[ $v =~ ^[0-9]+$ ]] && nvme_max=$((v / 1000)); }; \"",
+          "id": "6cd2d8cde99620be",
+          "line": 1855,
+          "source": "qml/Theme.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"[[ -r $crit_file ]] && { IFS= read -r v < \\\"$crit_file\\\"; [[ $v =~ ^[0-9]+$ ]] && nvme_crit=$((v / 1000)); }; break; done;; \"",
+          "id": "1b304fa3fee9f6c1",
+          "line": 1856,
+          "source": "qml/Theme.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"[[ $raw =~ ^[0-9]+$ ]] && { cpu=$((raw / 1000)); break; };; esac; done; fi; \"",
+          "id": "ae96b53df28899b8",
+          "line": 1861,
+          "source": "qml/Theme.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ JSON.stringify({ path: \"audio.boost\", value: audioBoost }) + \"\\n\"",
+          "id": "4ed59fca90aa3a87",
+          "line": 2781,
+          "source": "qml/Theme.qml"
+        }
+      ],
+      "path": "qml/Theme.qml",
+      "sha256": "f117d00b7d315422a9a55bd7620b4873c746aa8da379c453a4a71c1349383f7a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "fd6bd6b443bd97cc",
+          "line": 201,
+          "source": "qml/controlcenter/ControlCenter.qml"
+        },
+        {
+          "chord": "CTRL+K",
+          "definition": "sequence: \"Ctrl+K\"",
+          "id": "3f7ca63bf9edb941",
+          "line": 202,
+          "source": "qml/controlcenter/ControlCenter.qml"
+        }
+      ],
+      "path": "qml/controlcenter/ControlCenter.qml",
+      "sha256": "a8cb49cd26f78ca872a4ef7176ec595af669c8d98a3a390d268e074c59c60a2b"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "881f97911e7860d5",
+          "line": 81,
+          "source": "qml/core/IpcRouter.qml",
+          "target": "lifecycle"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "aa78e870da3107eb",
+          "line": 86,
+          "source": "qml/core/IpcRouter.qml",
+          "target": "layout"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "d2b9620e2b0d54db",
+          "line": 92,
+          "source": "qml/core/IpcRouter.qml",
+          "target": "ryoku.system-update"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "739b3c1df15f66c4",
+          "line": 97,
+          "source": "qml/core/IpcRouter.qml",
+          "target": "reactor"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "b4ccdd774f2e1a96",
+          "line": 104,
+          "source": "qml/core/IpcRouter.qml",
+          "target": "qsbar-theme"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "d0ee42057c9aa871",
+          "line": 111,
+          "source": "qml/core/IpcRouter.qml",
+          "target": "picker"
+        }
+      ],
+      "path": "qml/core/IpcRouter.qml",
+      "sha256": "e3c247b89fda3e5d400d80368fed83ae8d54e31c5219308b4f625459b0aaa2ea"
+    },
+    {
+      "inventory": [],
+      "path": "qml/modules/IdleWidget.qml",
+      "sha256": "4f26d5e35144ffedaf7a329c6fa9a115918c8f21d8baa8fa68ba14b6d3bc1310"
+    },
+    {
+      "inventory": [],
+      "path": "qml/modules/NotificationSilenceWidget.qml",
+      "sha256": "9d6df40dad76b9d6a97fbb9db2574dc366adbcd5dce1a997bdc0f31ee0b0ffff"
+    },
+    {
+      "inventory": [],
+      "path": "qml/modules/VoxtypeWidget.qml",
+      "sha256": "0b7a03b7617d1d5173f68eeefc97fd727236ac27e66ce81dba5c9b603a229c24"
+    },
+    {
+      "inventory": [],
+      "path": "qml/panels/NotificationPanel.qml",
+      "sha256": "f983fbda27aa3a8c89d8950e9d76d368549b2735840b63817cc1e6fe7ae92ea5"
+    },
+    {
+      "inventory": [],
+      "path": "qml/modules/ParticleStream.qml",
+      "sha256": "06fda85fc6221fe8b62fbd56d474ae6a1732515e24734d21005b9fb94cc24582"
+    },
+    {
+      "inventory": [],
+      "path": "qml/modules/ClockWidget.qml",
+      "sha256": "53a86cf1db545c8f42d19f648fb9eb871053abc3b5b387b9f14d2484ea0dc3d5"
+    },
+    {
+      "inventory": [],
+      "path": "qml/V1BarSlot.qml",
+      "sha256": "7078a442a5f71afaf36951225f4404da4474e77d8a7778c16aa3d5fc9b5d135e"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "0cf0e7cec759e393",
+          "line": 179,
+          "source": "qml/core/SettingsIpc.qml",
+          "target": "qsbar"
+        }
+      ],
+      "path": "qml/core/SettingsIpc.qml",
+      "sha256": "2694289def520ab75b3dff315b2b7ca5415d48f6791802de37167f8eadb24958"
+    }
+  ]
+}

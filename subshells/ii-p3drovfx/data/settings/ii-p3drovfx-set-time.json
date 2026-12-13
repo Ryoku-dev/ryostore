@@ -1,0 +1,519 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "time",
+      "title": "Time and calendar",
+      "icon": "schedule",
+      "sections": [
+        {
+          "id": "calendar",
+          "title": "Calendar"
+        },
+        {
+          "id": "calendar-holidays",
+          "title": "Holidays"
+        },
+        {
+          "id": "calendar-timetable",
+          "title": "Timetable"
+        },
+        {
+          "id": "time",
+          "title": "Time"
+        },
+        {
+          "id": "time-pomodoro",
+          "title": "Pomodoro"
+        },
+        {
+          "id": "time-timer",
+          "title": "Timer"
+        },
+        {
+          "id": "time-alarms",
+          "title": "Alarms"
+        }
+      ],
+      "rows": [
+        {
+          "id": "calendar-locale",
+          "label": "Locale",
+          "key": "calendar.locale",
+          "control": "text",
+          "default": "en-GB",
+          "section": "calendar"
+        },
+        {
+          "id": "calendar-holidays-enable",
+          "label": "Enable",
+          "key": "calendar.holidays.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "calendar-holidays"
+        },
+        {
+          "id": "calendar-holidays-countryCode",
+          "label": "Country code",
+          "key": "calendar.holidays.countryCode",
+          "control": "text",
+          "default": "auto",
+          "detail": "ISO 3166-1 alpha-2, or \"auto\" to derive it from the system locale",
+          "section": "calendar-holidays"
+        },
+        {
+          "id": "calendar-holidays-showInMonthView",
+          "label": "Show in month view",
+          "key": "calendar.holidays.showInMonthView",
+          "control": "toggle",
+          "default": true,
+          "section": "calendar-holidays"
+        },
+        {
+          "id": "calendar-timetable-defaultCalendar",
+          "label": "Default calendar",
+          "key": "calendar.timetable.defaultCalendar",
+          "control": "text",
+          "default": "",
+          "detail": "New events start in khal's configured default calendar until the user successfully creates one in another writable calendar.",
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-imports-enable",
+          "label": "Enable",
+          "key": "calendar.timetable.imports.enable",
+          "control": "toggle",
+          "default": false,
+          "detail": "Local ICS files and remote read-only subscriptions are inactive until the user enables calendar sources.",
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-imports-gmailIcs-enable",
+          "label": "Enable",
+          "key": "calendar.timetable.imports.gmailIcs.enable",
+          "control": "toggle",
+          "default": false,
+          "detail": "Scans only calendar attachments from the active Gmail account and imports through the same deduplicating calendar bridge as local files.",
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-imports-gmailIcs-maxMessages",
+          "label": "Max messages",
+          "key": "calendar.timetable.imports.gmailIcs.maxMessages",
+          "control": "stepper",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 25,
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-imports-gmailIcs-scanIntervalMinutes",
+          "label": "Scan interval minutes",
+          "key": "calendar.timetable.imports.gmailIcs.scanIntervalMinutes",
+          "control": "stepper",
+          "min": 0,
+          "max": 240,
+          "step": 1,
+          "default": 60,
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-imports-outlook-enable",
+          "label": "Enable",
+          "key": "calendar.timetable.imports.outlook.enable",
+          "control": "toggle",
+          "default": false,
+          "detail": "Direct Microsoft Graph calendar mirror.",
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-imports-outlook-syncIntervalMinutes",
+          "label": "Sync interval minutes",
+          "key": "calendar.timetable.imports.outlook.syncIntervalMinutes",
+          "control": "stepper",
+          "min": 0,
+          "max": 240,
+          "step": 1,
+          "default": 60,
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-imports-outlook-icsAttachments-enable",
+          "label": "Enable",
+          "key": "calendar.timetable.imports.outlook.icsAttachments.enable",
+          "control": "toggle",
+          "default": false,
+          "detail": "Mail.Read is used only to locate bounded .ics/text-calendar files, never mail bodies.",
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-imports-outlook-icsAttachments-maxMessages",
+          "label": "Max messages",
+          "key": "calendar.timetable.imports.outlook.icsAttachments.maxMessages",
+          "control": "stepper",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 25,
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-imports-outlook-icsAttachments-scanIntervalMinutes",
+          "label": "Scan interval minutes",
+          "key": "calendar.timetable.imports.outlook.icsAttachments.scanIntervalMinutes",
+          "control": "stepper",
+          "min": 0,
+          "max": 240,
+          "step": 1,
+          "default": 60,
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-sportsEvents",
+          "label": "Sports events",
+          "key": "calendar.timetable.sportsEvents",
+          "control": "toggle",
+          "default": false,
+          "detail": "ESPN games stay outside khal and are displayed only when explicitly requested in the Timetable.",
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-upcomingHorizonDays",
+          "label": "Upcoming horizon days",
+          "key": "calendar.timetable.upcomingHorizonDays",
+          "control": "stepper",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 14,
+          "detail": "Number of dates summarized by the month view's agenda rail.",
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-proximityColorGradient",
+          "label": "Proximity color gradient",
+          "key": "calendar.timetable.proximityColorGradient",
+          "control": "toggle",
+          "default": false,
+          "detail": "Opt-in: timeline views may replace calendar colours with a gradient centred on the next event.",
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-moonPhases-enable",
+          "label": "Enable",
+          "key": "calendar.timetable.moonPhases.enable",
+          "control": "toggle",
+          "default": false,
+          "detail": "Moon phase badges in the month grid; computed locally, never fetched from the network.",
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-birthdays-enable",
+          "label": "Enable",
+          "key": "calendar.timetable.birthdays.enable",
+          "control": "toggle",
+          "default": false,
+          "detail": "Contact birthdays are a read-only projection; they never create or mutate khal events.",
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-googleColors-enable",
+          "label": "Enable",
+          "key": "calendar.timetable.googleColors.enable",
+          "control": "toggle",
+          "default": false,
+          "detail": "Per-event colour exists only in the Google Calendar API (colorId); the synced .ics files carry no COLOR at all.",
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-googleColors-refreshHours",
+          "label": "Refresh hours",
+          "key": "calendar.timetable.googleColors.refreshHours",
+          "control": "stepper",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "default": 6,
+          "detail": "Hours before the colour map is fetched again.",
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-notifications-enable",
+          "label": "Enable",
+          "key": "calendar.timetable.notifications.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-notifications-dailySummary",
+          "label": "Daily summary",
+          "key": "calendar.timetable.notifications.dailySummary",
+          "control": "toggle",
+          "default": false,
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-notifications-dailySummaryTime",
+          "label": "Daily summary time",
+          "key": "calendar.timetable.notifications.dailySummaryTime",
+          "control": "text",
+          "default": "08:00",
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-notifications-notifyAllDay",
+          "label": "Notify all day",
+          "key": "calendar.timetable.notifications.notifyAllDay",
+          "control": "toggle",
+          "default": true,
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "calendar-timetable-notifications-sound",
+          "label": "Sound",
+          "key": "calendar.timetable.notifications.sound",
+          "control": "toggle",
+          "default": false,
+          "section": "calendar-timetable"
+        },
+        {
+          "id": "time-format",
+          "label": "Format",
+          "key": "time.format",
+          "control": "text",
+          "default": "hh:mm",
+          "detail": "https://doc.qt.io/qt-6/qtime.html#toString",
+          "section": "time"
+        },
+        {
+          "id": "time-secondsFormat",
+          "label": "Seconds format",
+          "key": "time.secondsFormat",
+          "control": "text",
+          "default": "ss",
+          "section": "time"
+        },
+        {
+          "id": "time-shortDateFormat",
+          "label": "Short date format",
+          "key": "time.shortDateFormat",
+          "control": "text",
+          "default": "dd/MM",
+          "section": "time"
+        },
+        {
+          "id": "time-longDateFormat",
+          "label": "Long date format",
+          "key": "time.longDateFormat",
+          "control": "text",
+          "default": "dd/MM/yyyy",
+          "section": "time"
+        },
+        {
+          "id": "time-dateWithYearFormat",
+          "label": "Date with year format",
+          "key": "time.dateWithYearFormat",
+          "control": "text",
+          "default": "dd/MM/yyyy",
+          "section": "time"
+        },
+        {
+          "id": "time-dateFormat",
+          "label": "Date format",
+          "key": "time.dateFormat",
+          "control": "text",
+          "default": "MM/dd, ddd",
+          "section": "time"
+        },
+        {
+          "id": "time-firstDayOfWeek",
+          "label": "First day of week",
+          "key": "time.firstDayOfWeek",
+          "control": "stepper",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "default": 6,
+          "section": "time"
+        },
+        {
+          "id": "time-pomodoro-breakTime",
+          "label": "Break time",
+          "key": "time.pomodoro.breakTime",
+          "control": "stepper",
+          "min": 0,
+          "max": 1200,
+          "step": 1,
+          "default": 300,
+          "section": "time-pomodoro"
+        },
+        {
+          "id": "time-pomodoro-cyclesBeforeLongBreak",
+          "label": "Cycles before long break",
+          "key": "time.pomodoro.cyclesBeforeLongBreak",
+          "control": "stepper",
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "default": 4,
+          "section": "time-pomodoro"
+        },
+        {
+          "id": "time-pomodoro-focus",
+          "label": "Focus",
+          "key": "time.pomodoro.focus",
+          "control": "stepper",
+          "min": 0,
+          "max": 6000,
+          "step": 1,
+          "default": 1500,
+          "section": "time-pomodoro"
+        },
+        {
+          "id": "time-pomodoro-longBreak",
+          "label": "Long break",
+          "key": "time.pomodoro.longBreak",
+          "control": "stepper",
+          "min": 0,
+          "max": 3600,
+          "step": 1,
+          "default": 900,
+          "section": "time-pomodoro"
+        },
+        {
+          "id": "time-pomodoro-notify",
+          "label": "Notify",
+          "key": "time.pomodoro.notify",
+          "control": "toggle",
+          "default": true,
+          "section": "time-pomodoro"
+        },
+        {
+          "id": "time-timer-notify",
+          "label": "Notify",
+          "key": "time.timer.notify",
+          "control": "toggle",
+          "default": true,
+          "section": "time-timer"
+        },
+        {
+          "id": "time-secondPrecision",
+          "label": "Second precision",
+          "key": "time.secondPrecision",
+          "control": "toggle",
+          "default": false,
+          "section": "time"
+        },
+        {
+          "id": "time-alarms-useFullscreenPopup",
+          "label": "Use fullscreen popup",
+          "key": "time.alarms.useFullscreenPopup",
+          "control": "toggle",
+          "default": false,
+          "section": "time-alarms"
+        },
+        {
+          "id": "time-alarms-showAnalogClock",
+          "label": "Show analog clock",
+          "key": "time.alarms.showAnalogClock",
+          "control": "toggle",
+          "default": true,
+          "section": "time-alarms"
+        },
+        {
+          "id": "time-alarms-showWorldClocks",
+          "label": "Show world clocks",
+          "key": "time.alarms.showWorldClocks",
+          "control": "toggle",
+          "default": true,
+          "section": "time-alarms"
+        },
+        {
+          "id": "time-alarms-showAlarmsSection",
+          "label": "Show alarms section",
+          "key": "time.alarms.showAlarmsSection",
+          "control": "toggle",
+          "default": true,
+          "section": "time-alarms"
+        },
+        {
+          "id": "time-alarms-snoozeMinutes",
+          "label": "Snooze minutes",
+          "key": "time.alarms.snoozeMinutes",
+          "control": "stepper",
+          "min": 0,
+          "max": 36,
+          "step": 1,
+          "default": 9,
+          "section": "time-alarms"
+        },
+        {
+          "id": "time-alarms-autoSilenceMinutes",
+          "label": "Auto silence minutes",
+          "key": "time.alarms.autoSilenceMinutes",
+          "control": "stepper",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 5,
+          "section": "time-alarms"
+        },
+        {
+          "id": "time-alarms-catchUpMinutes",
+          "label": "Catch up minutes",
+          "key": "time.alarms.catchUpMinutes",
+          "control": "stepper",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 10,
+          "detail": "An alarm whose minute passed while the shell was not looking (suspend, crash, restart) still rings if it is at most this late; older ones are reported as missed instead.",
+          "section": "time-alarms"
+        },
+        {
+          "id": "time-alarms-wakeFromSuspend",
+          "label": "Wake from suspend",
+          "key": "time.alarms.wakeFromSuspend",
+          "control": "toggle",
+          "default": true,
+          "detail": "Program a systemd user timer with WakeSystem=true so a suspended machine wakes up shortly before the next alarm.",
+          "section": "time-alarms"
+        },
+        {
+          "id": "time-alarms-wakeLeadSeconds",
+          "label": "Wake lead seconds",
+          "key": "time.alarms.wakeLeadSeconds",
+          "control": "stepper",
+          "min": 0,
+          "max": 360,
+          "step": 1,
+          "default": 90,
+          "section": "time-alarms"
+        },
+        {
+          "id": "time-alarms-upcomingMinutes",
+          "label": "Upcoming minutes",
+          "key": "time.alarms.upcomingMinutes",
+          "control": "stepper",
+          "min": 0,
+          "max": 240,
+          "step": 1,
+          "default": 60,
+          "detail": "The bar and the island show the next alarm this many minutes ahead.",
+          "section": "time-alarms"
+        },
+        {
+          "id": "time-alarms-showUpcoming",
+          "label": "Show upcoming",
+          "key": "time.alarms.showUpcoming",
+          "control": "toggle",
+          "default": true,
+          "section": "time-alarms"
+        }
+      ]
+    }
+  ]
+}

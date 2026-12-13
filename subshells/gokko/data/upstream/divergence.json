@@ -1,0 +1,671 @@
+{
+  "budget": {
+    "maxPatchedLines": 545,
+    "over": false
+  },
+  "files": {
+    "bin/__pycache__/gokko-icons.cpython-314.pyc": {
+      "class": "adapter"
+    },
+    "bin/gokko-icons.py": {
+      "class": "adapter"
+    },
+    "bin/resolve-wallpaper.sh": {
+      "class": "adapter"
+    },
+    "data/colorschemes/gokko-blue.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-graphite.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-green.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-orange.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-pink.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-purple.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-red.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-yellow.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/gokko-blue-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-blue.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-default.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-graphite-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-graphite.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-green-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-green.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-orange-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-orange.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-pink-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-pink.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-purple-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-purple.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-red-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-red.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-yellow-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-yellow.json": {
+      "class": "adapter"
+    },
+    "qml/Scene.qml": {
+      "class": "adapter"
+    },
+    "qml/components/bar/gokko/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/clipboard/gokko-clipboard/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/gokko-widgets/Widget.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/gokko-widgets/roster.json": {
+      "class": "adapter"
+    },
+    "qml/components/dock/gokko-dock/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/gokko-spotlight/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/gokko-spotlight/Preview.qml": {
+      "class": "adapter"
+    },
+    "qml/components/lockscreen/gokko-lock/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/osd/gokko-osd/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/overview/gokko-switcher/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/sidebar/gokko-control-center/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/gokko/qmldir": {
+      "class": "adapter"
+    },
+    "qml/gokko/runtime/Runtime.qml": {
+      "class": "adapter"
+    },
+    "qml/gokko/runtime/WidgetsHost.qml": {
+      "class": "adapter"
+    },
+    "qml/gokko/widgets/FaceHost.qml": {
+      "class": "adapter"
+    },
+    "qml/maclock/ClockGlyph.qml": {
+      "class": "identical",
+      "upstream": "MacLock/ClockGlyph.qml"
+    },
+    "qml/maclock/ContourGlow.qml": {
+      "class": "identical",
+      "upstream": "MacLock/ContourGlow.qml"
+    },
+    "qml/maclock/Glass.qml": {
+      "class": "identical",
+      "upstream": "MacLock/Glass.qml"
+    },
+    "qml/maclock/Glyph.qml": {
+      "class": "identical",
+      "upstream": "MacLock/Glyph.qml"
+    },
+    "qml/maclock/I18n.js": {
+      "class": "identical",
+      "upstream": "MacLock/I18n.js"
+    },
+    "qml/maclock/LockScreen.qml": {
+      "class": "patched",
+      "lines": 171,
+      "upstream": "MacLock/LockScreen.qml"
+    },
+    "qml/maclock/MorphGlyph.qml": {
+      "class": "identical",
+      "upstream": "MacLock/MorphGlyph.qml"
+    },
+    "qml/maclock/MorphText.qml": {
+      "class": "identical",
+      "upstream": "MacLock/MorphText.qml"
+    },
+    "qml/maclock/burn.frag": {
+      "class": "identical",
+      "upstream": "MacLock/burn.frag"
+    },
+    "qml/maclock/burn.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacLock/burn.frag.qsb"
+    },
+    "qml/maclock/contourglow.frag": {
+      "class": "identical",
+      "upstream": "MacLock/contourglow.frag"
+    },
+    "qml/maclock/contourglow.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacLock/contourglow.frag.qsb"
+    },
+    "qml/maclock/fade.frag": {
+      "class": "identical",
+      "upstream": "MacLock/fade.frag"
+    },
+    "qml/maclock/fade.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacLock/fade.frag.qsb"
+    },
+    "qml/maclock/fonts/OpenRunde-Regular.otf": {
+      "class": "identical",
+      "upstream": "MacLock/fonts/OpenRunde-Regular.otf"
+    },
+    "qml/maclock/fonts/OpenRunde-Semibold.otf": {
+      "class": "identical",
+      "upstream": "MacLock/fonts/OpenRunde-Semibold.otf"
+    },
+    "qml/maclock/glasstext.frag": {
+      "class": "identical",
+      "upstream": "MacLock/glasstext.frag"
+    },
+    "qml/maclock/glasstext.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacLock/glasstext.frag.qsb"
+    },
+    "qml/maclock/liquidglass.frag": {
+      "class": "identical",
+      "upstream": "MacLock/liquidglass.frag"
+    },
+    "qml/maclock/liquidglass.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacLock/liquidglass.frag.qsb"
+    },
+    "qml/maclock/ripple.frag": {
+      "class": "identical",
+      "upstream": "MacLock/ripple.frag"
+    },
+    "qml/macshell/AboutApp.qml": {
+      "class": "patched",
+      "lines": 1,
+      "upstream": "MacShell/AboutApp.qml"
+    },
+    "qml/macshell/CCHaloLayer.qml": {
+      "class": "identical",
+      "upstream": "MacShell/CCHaloLayer.qml"
+    },
+    "qml/macshell/CalendarWidget.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "MacShell/CalendarWidget.qml"
+    },
+    "qml/macshell/CaptureGate.js": {
+      "class": "identical",
+      "upstream": "MacShell/CaptureGate.js"
+    },
+    "qml/macshell/CardWidget.qml": {
+      "class": "identical",
+      "upstream": "MacShell/CardWidget.qml"
+    },
+    "qml/macshell/ClockApp.qml": {
+      "class": "patched",
+      "lines": 5,
+      "upstream": "MacShell/ClockApp.qml"
+    },
+    "qml/macshell/ClockGlyph.qml": {
+      "class": "identical",
+      "upstream": "MacShell/ClockGlyph.qml"
+    },
+    "qml/macshell/ClockWidget.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "MacShell/ClockWidget.qml"
+    },
+    "qml/macshell/CornerBorder.qml": {
+      "class": "identical",
+      "upstream": "MacShell/CornerBorder.qml"
+    },
+    "qml/macshell/Desktop.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "MacShell/Desktop.qml"
+    },
+    "qml/macshell/DesktopIcon.qml": {
+      "class": "identical",
+      "upstream": "MacShell/DesktopIcon.qml"
+    },
+    "qml/macshell/DesktopSheet.qml": {
+      "class": "identical",
+      "upstream": "MacShell/DesktopSheet.qml"
+    },
+    "qml/macshell/Dissolve.qml": {
+      "class": "identical",
+      "upstream": "MacShell/Dissolve.qml"
+    },
+    "qml/macshell/DockGlassPanel.qml": {
+      "class": "identical",
+      "upstream": "MacShell/DockGlassPanel.qml"
+    },
+    "qml/macshell/EdgeBlur.qml": {
+      "class": "identical",
+      "upstream": "MacShell/EdgeBlur.qml"
+    },
+    "qml/macshell/EmojiData.js": {
+      "class": "identical",
+      "upstream": "MacShell/EmojiData.js"
+    },
+    "qml/macshell/ExtraWidgets.qml": {
+      "class": "identical",
+      "upstream": "MacShell/ExtraWidgets.qml"
+    },
+    "qml/macshell/FeatherBlur.qml": {
+      "class": "identical",
+      "upstream": "MacShell/FeatherBlur.qml"
+    },
+    "qml/macshell/Fonts.js": {
+      "class": "identical",
+      "upstream": "MacShell/Fonts.js"
+    },
+    "qml/macshell/GlassCapture.qml": {
+      "class": "identical",
+      "upstream": "MacShell/GlassCapture.qml"
+    },
+    "qml/macshell/GlassSegmented.qml": {
+      "class": "identical",
+      "upstream": "MacShell/GlassSegmented.qml"
+    },
+    "qml/macshell/GlassShape.js": {
+      "class": "identical",
+      "upstream": "MacShell/GlassShape.js"
+    },
+    "qml/macshell/GlassSlab.qml": {
+      "class": "identical",
+      "upstream": "MacShell/GlassSlab.qml"
+    },
+    "qml/macshell/GlassSlider.qml": {
+      "class": "identical",
+      "upstream": "MacShell/GlassSlider.qml"
+    },
+    "qml/macshell/GlassSwitch.qml": {
+      "class": "identical",
+      "upstream": "MacShell/GlassSwitch.qml"
+    },
+    "qml/macshell/I18n.js": {
+      "class": "identical",
+      "upstream": "MacShell/I18n.js"
+    },
+    "qml/macshell/ImageWidget.qml": {
+      "class": "identical",
+      "upstream": "MacShell/ImageWidget.qml"
+    },
+    "qml/macshell/LiquidKnob.qml": {
+      "class": "identical",
+      "upstream": "MacShell/LiquidKnob.qml"
+    },
+    "qml/macshell/LiquidScrollBar.qml": {
+      "class": "identical",
+      "upstream": "MacShell/LiquidScrollBar.qml"
+    },
+    "qml/macshell/LiquidSlider.qml": {
+      "class": "identical",
+      "upstream": "MacShell/LiquidSlider.qml"
+    },
+    "qml/macshell/LiquidSwitch.qml": {
+      "class": "identical",
+      "upstream": "MacShell/LiquidSwitch.qml"
+    },
+    "qml/macshell/LiveWall.qml": {
+      "class": "identical",
+      "upstream": "MacShell/LiveWall.qml"
+    },
+    "qml/macshell/MacBar.qml": {
+      "class": "patched",
+      "lines": 220,
+      "upstream": "MacShell/MacBar.qml"
+    },
+    "qml/macshell/MacDock.qml": {
+      "class": "patched",
+      "lines": 129,
+      "upstream": "MacShell/MacDock.qml"
+    },
+    "qml/macshell/MacWidgets.qml": {
+      "class": "patched",
+      "lines": 4,
+      "upstream": "MacShell/MacWidgets.qml"
+    },
+    "qml/macshell/MarqueeText.qml": {
+      "class": "identical",
+      "upstream": "MacShell/MarqueeText.qml"
+    },
+    "qml/macshell/MenuBorder.qml": {
+      "class": "identical",
+      "upstream": "MacShell/MenuBorder.qml"
+    },
+    "qml/macshell/MorphGlyph.qml": {
+      "class": "identical",
+      "upstream": "MacShell/MorphGlyph.qml"
+    },
+    "qml/macshell/MorphText.qml": {
+      "class": "identical",
+      "upstream": "MacShell/MorphText.qml"
+    },
+    "qml/macshell/PictureSheet.qml": {
+      "class": "identical",
+      "upstream": "MacShell/PictureSheet.qml"
+    },
+    "qml/macshell/PlayerArt.qml": {
+      "class": "identical",
+      "upstream": "MacShell/PlayerArt.qml"
+    },
+    "qml/macshell/PlayerBtn.qml": {
+      "class": "identical",
+      "upstream": "MacShell/PlayerBtn.qml"
+    },
+    "qml/macshell/PlayerGlyph.qml": {
+      "class": "identical",
+      "upstream": "MacShell/PlayerGlyph.qml"
+    },
+    "qml/macshell/PlayerWidget.qml": {
+      "class": "identical",
+      "upstream": "MacShell/PlayerWidget.qml"
+    },
+    "qml/macshell/ResizeKnob.qml": {
+      "class": "identical",
+      "upstream": "MacShell/ResizeKnob.qml"
+    },
+    "qml/macshell/SPopUp.qml": {
+      "class": "identical",
+      "upstream": "MacShell/SPopUp.qml"
+    },
+    "qml/macshell/SafeCapture.qml": {
+      "class": "identical",
+      "upstream": "MacShell/SafeCapture.qml"
+    },
+    "qml/macshell/Spring.qml": {
+      "class": "identical",
+      "upstream": "MacShell/Spring.qml"
+    },
+    "qml/macshell/TLGlyph.qml": {
+      "class": "identical",
+      "upstream": "MacShell/TLGlyph.qml"
+    },
+    "qml/macshell/VERSION": {
+      "class": "identical",
+      "upstream": "MacShell/VERSION"
+    },
+    "qml/macshell/WGlyph.qml": {
+      "class": "identical",
+      "upstream": "MacShell/WGlyph.qml"
+    },
+    "qml/macshell/WeatherHourCol.qml": {
+      "class": "identical",
+      "upstream": "MacShell/WeatherHourCol.qml"
+    },
+    "qml/macshell/WeatherIcon.qml": {
+      "class": "identical",
+      "upstream": "MacShell/WeatherIcon.qml"
+    },
+    "qml/macshell/WeatherWidget.qml": {
+      "class": "identical",
+      "upstream": "MacShell/WeatherWidget.qml"
+    },
+    "qml/macshell/Wheel.qml": {
+      "class": "identical",
+      "upstream": "MacShell/Wheel.qml"
+    },
+    "qml/macshell/WidgetVisual.qml": {
+      "class": "identical",
+      "upstream": "MacShell/WidgetVisual.qml"
+    },
+    "qml/macshell/apple-logo-black.svg": {
+      "class": "adapter"
+    },
+    "qml/macshell/apple-logo-white.svg": {
+      "class": "adapter"
+    },
+    "qml/macshell/assets/about-info.sh": {
+      "class": "identical",
+      "upstream": "MacShell/assets/about-info.sh"
+    },
+    "qml/macshell/assets/apps-dock.svg": {
+      "class": "identical",
+      "upstream": "MacShell/assets/apps-dock.svg"
+    },
+    "qml/macshell/assets/brightness.sh": {
+      "class": "identical",
+      "upstream": "MacShell/assets/brightness.sh"
+    },
+    "qml/macshell/assets/credits/0-ss.jpg": {
+      "class": "identical",
+      "upstream": "MacShell/assets/credits/0-ss.jpg"
+    },
+    "qml/macshell/assets/credits/vsoultann.png": {
+      "class": "identical",
+      "upstream": "MacShell/assets/credits/vsoultann.png"
+    },
+    "qml/macshell/assets/fonts/OpenRunde-Regular.otf": {
+      "class": "identical",
+      "upstream": "MacShell/assets/fonts/OpenRunde-Regular.otf"
+    },
+    "qml/macshell/assets/fonts/OpenRunde-Semibold.otf": {
+      "class": "identical",
+      "upstream": "MacShell/assets/fonts/OpenRunde-Semibold.otf"
+    },
+    "qml/macshell/assets/idle-music-note.png": {
+      "class": "identical",
+      "upstream": "MacShell/assets/idle-music-note.png"
+    },
+    "qml/macshell/assets/macshell-logo.png": {
+      "class": "identical",
+      "upstream": "MacShell/assets/macshell-logo.png"
+    },
+    "qml/macshell/assets/music-app.svg": {
+      "class": "identical",
+      "upstream": "MacShell/assets/music-app.svg"
+    },
+    "qml/macshell/assets/music-note.svg": {
+      "class": "identical",
+      "upstream": "MacShell/assets/music-note.svg"
+    },
+    "qml/macshell/assets/open-folder.sh": {
+      "class": "identical",
+      "upstream": "MacShell/assets/open-folder.sh"
+    },
+    "qml/macshell/assets/open-path.sh": {
+      "class": "identical",
+      "upstream": "MacShell/assets/open-path.sh"
+    },
+    "qml/macshell/assets/recent-files.sh": {
+      "class": "identical",
+      "upstream": "MacShell/assets/recent-files.sh"
+    },
+    "qml/macshell/assets/tone.sh": {
+      "class": "identical",
+      "upstream": "MacShell/assets/tone.sh"
+    },
+    "qml/macshell/burn.frag": {
+      "class": "identical",
+      "upstream": "MacShell/burn.frag"
+    },
+    "qml/macshell/burn.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacShell/burn.frag.qsb"
+    },
+    "qml/macshell/contourglow.frag": {
+      "class": "identical",
+      "upstream": "MacShell/contourglow.frag"
+    },
+    "qml/macshell/contourglow.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacShell/contourglow.frag.qsb"
+    },
+    "qml/macshell/dockglass.frag": {
+      "class": "identical",
+      "upstream": "MacShell/dockglass.frag"
+    },
+    "qml/macshell/dockglass.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacShell/dockglass.frag.qsb"
+    },
+    "qml/macshell/dust.frag": {
+      "class": "identical",
+      "upstream": "MacShell/dust.frag"
+    },
+    "qml/macshell/dust.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacShell/dust.frag.qsb"
+    },
+    "qml/macshell/fade.frag": {
+      "class": "identical",
+      "upstream": "MacShell/fade.frag"
+    },
+    "qml/macshell/fade.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacShell/fade.frag.qsb"
+    },
+    "qml/macshell/folder.svg": {
+      "class": "identical",
+      "upstream": "MacShell/folder.svg"
+    },
+    "qml/macshell/genie.frag": {
+      "class": "identical",
+      "upstream": "MacShell/genie.frag"
+    },
+    "qml/macshell/genie.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacShell/genie.frag.qsb"
+    },
+    "qml/macshell/genie.vert": {
+      "class": "identical",
+      "upstream": "MacShell/genie.vert"
+    },
+    "qml/macshell/genie.vert.qsb": {
+      "class": "identical",
+      "upstream": "MacShell/genie.vert.qsb"
+    },
+    "qml/macshell/lang/es.js": {
+      "class": "identical",
+      "upstream": "MacShell/lang/es.js"
+    },
+    "qml/macshell/lang/ru.js": {
+      "class": "identical",
+      "upstream": "MacShell/lang/ru.js"
+    },
+    "qml/macshell/liquidglass-fixed.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacShell/liquidglass-fixed.frag.qsb"
+    },
+    "qml/macshell/liquidglass.frag": {
+      "class": "identical",
+      "upstream": "MacShell/liquidglass.frag"
+    },
+    "qml/macshell/liquidglass.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacShell/liquidglass.frag.qsb"
+    },
+    "qml/macshell/qmldir": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/DesktopWatch.qml": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/Hyprland.qml": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/MacHost.qml": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/ScreenGeom.qml": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/sounds/alarm.wav": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/sounds/charge.wav": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/sounds/glass.wav": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/sounds/lock.wav": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/sounds/pop.wav": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/sounds/shutter.wav": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/sounds/timer.wav": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/sounds/tink.wav": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/sounds/trash.wav": {
+      "class": "adapter"
+    },
+    "qml/macshell/ryoku/sounds/unlock.wav": {
+      "class": "adapter"
+    },
+    "qml/macshell/tintcard.frag": {
+      "class": "identical",
+      "upstream": "MacShell/tintcard.frag"
+    },
+    "qml/macshell/tintcard.frag.qsb": {
+      "class": "identical",
+      "upstream": "MacShell/tintcard.frag.qsb"
+    }
+  },
+  "linesCounted": true,
+  "patchedLines": 536,
+  "revisions": {
+    "0-ss/MacShell": "a4144b3db29f9c075545524efc268e6f66e77ba5"
+  },
+  "schema": 1,
+  "summary": {
+    "adapter": 54,
+    "identical": 105,
+    "patched": 9,
+    "ryoku-only": 8
+  }
+}

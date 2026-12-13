@@ -1,0 +1,763 @@
+{
+  "schema": 1,
+  "store": "shell",
+  "prefix": "oxta",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Bar",
+      "rows": [
+        {
+          "id": "bar-position",
+          "label": "Position",
+          "key": "bar.position",
+          "default": "top",
+          "control": "segmented",
+          "options": [
+            "top",
+            "bottom",
+            "left",
+            "right"
+          ]
+        },
+        {
+          "id": "bar-launcherIcon",
+          "label": "Launcher icon",
+          "key": "bar.launcherIcon",
+          "default": "",
+          "control": "text"
+        },
+        {
+          "id": "bar-launcherIconTint",
+          "label": "Launcher icon tint",
+          "key": "bar.launcherIconTint",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "bar-launcherIconFullTint",
+          "label": "Launcher icon full tint",
+          "key": "bar.launcherIconFullTint",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "bar-launcherIconSize",
+          "label": "Launcher icon size",
+          "key": "bar.launcherIconSize",
+          "default": 24,
+          "control": "stepper",
+          "min": 0,
+          "max": 96
+        },
+        {
+          "id": "bar-pillStyle",
+          "label": "Pill style",
+          "key": "bar.pillStyle",
+          "default": "default",
+          "control": "segmented",
+          "options": [
+            "default",
+            "squished"
+          ]
+        },
+        {
+          "id": "bar-enableFirefoxPlayer",
+          "label": "Enable firefox player",
+          "key": "bar.enableFirefoxPlayer",
+          "default": false,
+          "control": "toggle"
+        },
+        {
+          "id": "bar-frameEnabled",
+          "label": "Frame enabled",
+          "key": "bar.frameEnabled",
+          "default": false,
+          "control": "toggle"
+        },
+        {
+          "id": "bar-frameThickness",
+          "label": "Frame thickness",
+          "key": "bar.frameThickness",
+          "default": 6,
+          "control": "stepper",
+          "min": 0,
+          "max": 24
+        },
+        {
+          "id": "bar-pinnedOnStartup",
+          "label": "Pinned on startup",
+          "key": "bar.pinnedOnStartup",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "bar-hoverToReveal",
+          "label": "Hover to reveal",
+          "key": "bar.hoverToReveal",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "bar-hoverRegionHeight",
+          "label": "Hover region height",
+          "key": "bar.hoverRegionHeight",
+          "default": 8,
+          "control": "stepper",
+          "min": 0,
+          "max": 32
+        },
+        {
+          "id": "bar-showPinButton",
+          "label": "Show pin button",
+          "key": "bar.showPinButton",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "bar-availableOnFullscreen",
+          "label": "Available on fullscreen",
+          "key": "bar.availableOnFullscreen",
+          "default": false,
+          "control": "toggle"
+        },
+        {
+          "id": "bar-use12hFormat",
+          "label": "Use12h format",
+          "key": "bar.use12hFormat",
+          "default": false,
+          "control": "toggle"
+        },
+        {
+          "id": "bar-containBar",
+          "label": "Contain bar",
+          "key": "bar.containBar",
+          "default": false,
+          "control": "toggle"
+        },
+        {
+          "id": "bar-keepBarShadow",
+          "label": "Keep bar shadow",
+          "key": "bar.keepBarShadow",
+          "default": false,
+          "control": "toggle"
+        },
+        {
+          "id": "bar-keepBarBorder",
+          "label": "Keep bar border",
+          "key": "bar.keepBarBorder",
+          "default": false,
+          "control": "toggle"
+        }
+      ]
+    },
+    {
+      "id": "dock",
+      "title": "Dock",
+      "rows": [
+        {
+          "id": "dock-enabled",
+          "label": "Enabled",
+          "key": "dock.enabled",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "dock-theme",
+          "label": "Theme",
+          "key": "dock.theme",
+          "default": "default",
+          "control": "segmented",
+          "options": [
+            "default",
+            "floating",
+            "integrated"
+          ]
+        },
+        {
+          "id": "dock-position",
+          "label": "Position",
+          "key": "dock.position",
+          "default": "bottom",
+          "control": "segmented",
+          "options": [
+            "bottom",
+            "left",
+            "right"
+          ]
+        },
+        {
+          "id": "dock-height",
+          "label": "Height",
+          "key": "dock.height",
+          "default": 48,
+          "control": "stepper",
+          "min": 0,
+          "max": 192
+        },
+        {
+          "id": "dock-iconSize",
+          "label": "Icon size",
+          "key": "dock.iconSize",
+          "default": 24,
+          "control": "stepper",
+          "min": 0,
+          "max": 96
+        },
+        {
+          "id": "dock-spacing",
+          "label": "Spacing",
+          "key": "dock.spacing",
+          "default": 4,
+          "control": "stepper",
+          "min": 0,
+          "max": 16
+        },
+        {
+          "id": "dock-margin",
+          "label": "Margin",
+          "key": "dock.margin",
+          "default": 4,
+          "control": "stepper",
+          "min": 0,
+          "max": 16
+        },
+        {
+          "id": "dock-hoverRegionHeight",
+          "label": "Hover region height",
+          "key": "dock.hoverRegionHeight",
+          "default": 16,
+          "control": "stepper",
+          "min": 0,
+          "max": 64
+        },
+        {
+          "id": "dock-pinnedOnStartup",
+          "label": "Pinned on startup",
+          "key": "dock.pinnedOnStartup",
+          "default": false,
+          "control": "toggle"
+        },
+        {
+          "id": "dock-hoverToReveal",
+          "label": "Hover to reveal",
+          "key": "dock.hoverToReveal",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "dock-availableOnFullscreen",
+          "label": "Available on fullscreen",
+          "key": "dock.availableOnFullscreen",
+          "default": false,
+          "control": "toggle"
+        },
+        {
+          "id": "dock-showRunningIndicators",
+          "label": "Show running indicators",
+          "key": "dock.showRunningIndicators",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "dock-showPinButton",
+          "label": "Show pin button",
+          "key": "dock.showPinButton",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "dock-showOverviewButton",
+          "label": "Show overview button",
+          "key": "dock.showOverviewButton",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "dock-keepHidden",
+          "label": "Keep hidden",
+          "key": "dock.keepHidden",
+          "default": false,
+          "control": "toggle"
+        }
+      ]
+    },
+    {
+      "id": "lockscreen",
+      "title": "Lockscreen",
+      "rows": [
+        {
+          "id": "lockscreen-position",
+          "label": "Position",
+          "key": "lockscreen.position",
+          "default": "bottom",
+          "control": "segmented",
+          "options": [
+            "top",
+            "bottom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notch",
+      "title": "Notch",
+      "rows": [
+        {
+          "id": "notch-theme",
+          "label": "Theme",
+          "key": "notch.theme",
+          "default": "default",
+          "control": "segmented",
+          "options": [
+            "default",
+            "island"
+          ]
+        },
+        {
+          "id": "notch-position",
+          "label": "Position",
+          "key": "notch.position",
+          "default": "top",
+          "control": "segmented",
+          "options": [
+            "top",
+            "bottom"
+          ]
+        },
+        {
+          "id": "notch-hoverRegionHeight",
+          "label": "Hover region height",
+          "key": "notch.hoverRegionHeight",
+          "default": 8,
+          "control": "stepper",
+          "min": 0,
+          "max": 32
+        },
+        {
+          "id": "notch-hoverToReveal",
+          "label": "Hover to reveal",
+          "key": "notch.hoverToReveal",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "notch-keepHidden",
+          "label": "Keep hidden",
+          "key": "notch.keepHidden",
+          "default": false,
+          "control": "toggle"
+        },
+        {
+          "id": "notch-noMediaDisplay",
+          "label": "No media display",
+          "key": "notch.noMediaDisplay",
+          "default": "userHost",
+          "control": "segmented",
+          "options": [
+            "userHost",
+            "compositor",
+            "custom"
+          ]
+        },
+        {
+          "id": "notch-customText",
+          "label": "Custom text",
+          "key": "notch.customText",
+          "default": "0xta",
+          "control": "text"
+        },
+        {
+          "id": "notch-disableHoverExpansion",
+          "label": "Disable hover expansion",
+          "key": "notch.disableHoverExpansion",
+          "default": true,
+          "control": "toggle"
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "title": "Overview",
+      "rows": [
+        {
+          "id": "overview-rows",
+          "label": "Rows",
+          "key": "overview.rows",
+          "default": 2,
+          "control": "stepper",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "id": "overview-columns",
+          "label": "Columns",
+          "key": "overview.columns",
+          "default": 5,
+          "control": "stepper",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "id": "overview-scale",
+          "label": "Scale",
+          "key": "overview.scale",
+          "default": 0.15,
+          "control": "slider",
+          "min": 0,
+          "max": 1.0
+        },
+        {
+          "id": "overview-workspaceSpacing",
+          "label": "Workspace spacing",
+          "key": "overview.workspaceSpacing",
+          "default": 8,
+          "control": "stepper",
+          "min": 0,
+          "max": 32
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "Performance",
+      "rows": [
+        {
+          "id": "performance-blurTransition",
+          "label": "Blur transition",
+          "key": "performance.blurTransition",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "performance-windowPreview",
+          "label": "Window preview",
+          "key": "performance.windowPreview",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "performance-wavyLine",
+          "label": "Wavy line",
+          "key": "performance.wavyLine",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "performance-rotateCoverArt",
+          "label": "Rotate cover art",
+          "key": "performance.rotateCoverArt",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "performance-pauseWallpapersOnFullscreen",
+          "label": "Pause wallpapers on fullscreen",
+          "key": "performance.pauseWallpapersOnFullscreen",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "performance-dashboardPersistTabs",
+          "label": "Dashboard persist tabs",
+          "key": "performance.dashboardPersistTabs",
+          "default": false,
+          "control": "toggle"
+        },
+        {
+          "id": "performance-dashboardMaxPersistentTabs",
+          "label": "Dashboard max persistent tabs",
+          "key": "performance.dashboardMaxPersistentTabs",
+          "default": 2,
+          "control": "stepper",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "id": "performance-batteryLowThreshold",
+          "label": "Battery low threshold",
+          "key": "performance.batteryLowThreshold",
+          "default": 20,
+          "control": "stepper",
+          "min": 0,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "id": "prefix",
+      "title": "Prefix",
+      "rows": [
+        {
+          "id": "prefix-clipboard",
+          "label": "Clipboard",
+          "key": "prefix.clipboard",
+          "default": "cc",
+          "control": "text"
+        },
+        {
+          "id": "prefix-emoji",
+          "label": "Emoji",
+          "key": "prefix.emoji",
+          "default": "ee",
+          "control": "text"
+        },
+        {
+          "id": "prefix-tmux",
+          "label": "Tmux",
+          "key": "prefix.tmux",
+          "default": "tt",
+          "control": "text"
+        },
+        {
+          "id": "prefix-wallpapers",
+          "label": "Wallpapers",
+          "key": "prefix.wallpapers",
+          "default": "ww",
+          "control": "text"
+        },
+        {
+          "id": "prefix-notes",
+          "label": "Notes",
+          "key": "prefix.notes",
+          "default": "nn",
+          "control": "text"
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "title": "System",
+      "sections": [
+        {
+          "id": "pomodoro",
+          "title": "Pomodoro"
+        }
+      ],
+      "rows": [
+        {
+          "id": "system-language",
+          "label": "Language",
+          "key": "system.language",
+          "default": "auto",
+          "control": "text"
+        },
+        {
+          "id": "system-pomodoro-workTime",
+          "label": "Work time",
+          "key": "system.pomodoro.workTime",
+          "default": 1500,
+          "control": "stepper",
+          "min": 0,
+          "max": 6000,
+          "section": "pomodoro"
+        },
+        {
+          "id": "system-pomodoro-restTime",
+          "label": "Rest time",
+          "key": "system.pomodoro.restTime",
+          "default": 300,
+          "control": "stepper",
+          "min": 0,
+          "max": 1200,
+          "section": "pomodoro"
+        },
+        {
+          "id": "system-pomodoro-autoStart",
+          "label": "Auto start",
+          "key": "system.pomodoro.autoStart",
+          "default": false,
+          "control": "toggle",
+          "section": "pomodoro"
+        },
+        {
+          "id": "system-pomodoro-syncSpotify",
+          "label": "Sync spotify",
+          "key": "system.pomodoro.syncSpotify",
+          "default": false,
+          "control": "toggle",
+          "section": "pomodoro"
+        }
+      ]
+    },
+    {
+      "id": "theme",
+      "title": "Theme",
+      "rows": [
+        {
+          "id": "theme-roundness",
+          "label": "Roundness",
+          "key": "theme.roundness",
+          "default": 16,
+          "control": "stepper",
+          "min": 0,
+          "max": 64
+        },
+        {
+          "id": "theme-font",
+          "label": "Font",
+          "key": "theme.font",
+          "default": "Roboto Condensed",
+          "control": "text"
+        },
+        {
+          "id": "theme-fontSize",
+          "label": "Font size",
+          "key": "theme.fontSize",
+          "default": 14,
+          "control": "stepper",
+          "min": 0,
+          "max": 56
+        },
+        {
+          "id": "theme-monoFont",
+          "label": "Mono font",
+          "key": "theme.monoFont",
+          "default": "Iosevka Nerd Font Mono",
+          "control": "text"
+        },
+        {
+          "id": "theme-monoFontSize",
+          "label": "Mono font size",
+          "key": "theme.monoFontSize",
+          "default": 14,
+          "control": "stepper",
+          "min": 0,
+          "max": 56
+        },
+        {
+          "id": "theme-tintIcons",
+          "label": "Tint icons",
+          "key": "theme.tintIcons",
+          "default": false,
+          "control": "toggle"
+        },
+        {
+          "id": "theme-enableCorners",
+          "label": "Enable corners",
+          "key": "theme.enableCorners",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "theme-animDuration",
+          "label": "Anim duration",
+          "key": "theme.animDuration",
+          "default": 300,
+          "control": "stepper",
+          "min": 0,
+          "max": 1200
+        },
+        {
+          "id": "theme-shadowOpacity",
+          "label": "Shadow opacity",
+          "key": "theme.shadowOpacity",
+          "default": 0.5,
+          "control": "slider",
+          "min": 0,
+          "max": 1.0
+        },
+        {
+          "id": "theme-shadowXOffset",
+          "label": "Shadow x offset",
+          "key": "theme.shadowXOffset",
+          "default": 0,
+          "control": "stepper",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "id": "theme-shadowYOffset",
+          "label": "Shadow y offset",
+          "key": "theme.shadowYOffset",
+          "default": 0,
+          "control": "stepper",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "id": "theme-shadowBlur",
+          "label": "Shadow blur",
+          "key": "theme.shadowBlur",
+          "default": 1,
+          "control": "stepper",
+          "min": 0,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "title": "Weather",
+      "rows": [
+        {
+          "id": "weather-unit",
+          "label": "Unit",
+          "key": "weather.unit",
+          "default": "C",
+          "control": "segmented",
+          "options": [
+            "C",
+            "F"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workspaces",
+      "title": "Workspaces",
+      "rows": [
+        {
+          "id": "workspaces-shown",
+          "label": "Shown",
+          "key": "workspaces.shown",
+          "default": 10,
+          "control": "stepper",
+          "min": 0,
+          "max": 40
+        },
+        {
+          "id": "workspaces-showAppIcons",
+          "label": "Show app icons",
+          "key": "workspaces.showAppIcons",
+          "default": true,
+          "control": "toggle"
+        },
+        {
+          "id": "workspaces-alwaysShowNumbers",
+          "label": "Always show numbers",
+          "key": "workspaces.alwaysShowNumbers",
+          "default": false,
+          "control": "toggle"
+        },
+        {
+          "id": "workspaces-showNumbers",
+          "label": "Show numbers",
+          "key": "workspaces.showNumbers",
+          "default": false,
+          "control": "toggle"
+        },
+        {
+          "id": "workspaces-dynamic",
+          "label": "Dynamic",
+          "key": "workspaces.dynamic",
+          "default": false,
+          "control": "toggle"
+        }
+      ]
+    },
+    {
+      "id": "wallpaper",
+      "title": "Wallpaper",
+      "rows": [
+        {
+          "id": "wallpaper-tintEnabled",
+          "label": "Tint wallpaper with the palette",
+          "key": "wallpaper.tintEnabled",
+          "control": "toggle",
+          "default": false
+        }
+      ]
+    }
+  ]
+}

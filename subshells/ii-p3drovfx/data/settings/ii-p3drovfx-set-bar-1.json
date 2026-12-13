@@ -1,0 +1,1344 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Bar (1)",
+      "icon": "toolbar",
+      "sections": [
+        {
+          "id": "bar",
+          "title": "Bar"
+        },
+        {
+          "id": "bar-clock",
+          "title": "Clock"
+        },
+        {
+          "id": "bar-styles",
+          "title": "Styles"
+        },
+        {
+          "id": "bar-activeWindow",
+          "title": "Active window"
+        },
+        {
+          "id": "bar-weatherWidget",
+          "title": "Weather widget"
+        },
+        {
+          "id": "bar-autoHide",
+          "title": "Auto hide"
+        },
+        {
+          "id": "bar-dynamicIsland",
+          "title": "Dynamic island"
+        },
+        {
+          "id": "bar-floatingNotch",
+          "title": "Floating notch"
+        },
+        {
+          "id": "bar-mediaPlayer",
+          "title": "Media player"
+        },
+        {
+          "id": "bar-resources",
+          "title": "Resources"
+        }
+      ],
+      "rows": [
+        {
+          "id": "bar-enable",
+          "label": "Enable",
+          "key": "bar.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "bar"
+        },
+        {
+          "id": "bar-borderless",
+          "label": "Borderless",
+          "key": "bar.borderless",
+          "control": "toggle",
+          "default": false,
+          "section": "bar"
+        },
+        {
+          "id": "bar-expressiveGroupColor",
+          "label": "Expressive group color",
+          "key": "bar.expressiveGroupColor",
+          "control": "toggle",
+          "default": false,
+          "section": "bar"
+        },
+        {
+          "id": "bar-clock-showSeconds",
+          "label": "Show seconds",
+          "key": "bar.clock.showSeconds",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-clock"
+        },
+        {
+          "id": "bar-clock-secondaryOpposite",
+          "label": "Secondary opposite",
+          "key": "bar.clock.secondaryOpposite",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-clock"
+        },
+        {
+          "id": "bar-clock-showPrimary",
+          "label": "Show primary",
+          "key": "bar.clock.showPrimary",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-clock"
+        },
+        {
+          "id": "bar-clock-showSecondary",
+          "label": "Show secondary",
+          "key": "bar.clock.showSecondary",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-clock"
+        },
+        {
+          "id": "bar-clock-swapPrimaryWithSecondary",
+          "label": "Swap primary with secondary",
+          "key": "bar.clock.swapPrimaryWithSecondary",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-clock"
+        },
+        {
+          "id": "bar-clock-showDayName",
+          "label": "Show day name",
+          "key": "bar.clock.showDayName",
+          "control": "toggle",
+          "default": true,
+          "detail": "false drops the weekday (ddd/dddd) from the date the clock shows.",
+          "section": "bar-clock"
+        },
+        {
+          "id": "bar-styles-activeWindow",
+          "label": "Active window",
+          "key": "bar.styles.activeWindow",
+          "control": "text",
+          "default": "default",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-clock",
+          "label": "Clock",
+          "key": "bar.styles.clock",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-media",
+          "label": "Media",
+          "key": "bar.styles.media",
+          "control": "text",
+          "default": "default",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-notification",
+          "label": "Notification",
+          "key": "bar.styles.notification",
+          "control": "text",
+          "default": "default",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-utilButtons",
+          "label": "Util buttons",
+          "key": "bar.styles.utilButtons",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-workspaces",
+          "label": "Workspaces",
+          "key": "bar.styles.workspaces",
+          "control": "text",
+          "default": "default",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-weather",
+          "label": "Weather",
+          "key": "bar.styles.weather",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-dashboard",
+          "label": "Dashboard",
+          "key": "bar.styles.dashboard",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-resources",
+          "label": "Resources",
+          "key": "bar.styles.resources",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-policies",
+          "label": "Policies",
+          "key": "bar.styles.policies",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-power",
+          "label": "Power",
+          "key": "bar.styles.power",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-battery",
+          "label": "Battery",
+          "key": "bar.styles.battery",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-systray",
+          "label": "Systray",
+          "key": "bar.styles.systray",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-bluetooth",
+          "label": "Bluetooth",
+          "key": "bar.styles.bluetooth",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-keyboard",
+          "label": "Keyboard",
+          "key": "bar.styles.keyboard",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-sports",
+          "label": "Sports",
+          "key": "bar.styles.sports",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-portWatcher",
+          "label": "Port watcher",
+          "key": "bar.styles.portWatcher",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-networkSpeed",
+          "label": "Network speed",
+          "key": "bar.styles.networkSpeed",
+          "control": "text",
+          "default": "default",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-aiPlanUsage",
+          "label": "AI plan usage",
+          "key": "bar.styles.aiPlanUsage",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-passwordManager",
+          "label": "Password manager",
+          "key": "bar.styles.passwordManager",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-search",
+          "label": "Search",
+          "key": "bar.styles.search",
+          "control": "text",
+          "default": "default",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-date",
+          "label": "Date",
+          "key": "bar.styles.date",
+          "control": "text",
+          "default": "default",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-timer",
+          "label": "Timer",
+          "key": "bar.styles.timer",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-styles-recordIndicator",
+          "label": "Record indicator",
+          "key": "bar.styles.recordIndicator",
+          "control": "text",
+          "default": "expressive",
+          "section": "bar-styles"
+        },
+        {
+          "id": "bar-activeWindow-fixedSize",
+          "label": "Fixed size",
+          "key": "bar.activeWindow.fixedSize",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-activeWindow"
+        },
+        {
+          "id": "bar-activeWindow-customSize",
+          "label": "Custom size",
+          "key": "bar.activeWindow.customSize",
+          "control": "stepper",
+          "min": 0,
+          "max": 900,
+          "step": 1,
+          "default": 225,
+          "section": "bar-activeWindow"
+        },
+        {
+          "id": "bar-activeWindow-showOnAllMonitors",
+          "label": "Show on all monitors",
+          "key": "bar.activeWindow.showOnAllMonitors",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-activeWindow"
+        },
+        {
+          "id": "bar-activeWindow-animateTransition",
+          "label": "Animate transition",
+          "key": "bar.activeWindow.animateTransition",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-activeWindow"
+        },
+        {
+          "id": "bar-weatherWidget-horizonVariant",
+          "label": "Horizon variant",
+          "key": "bar.weatherWidget.horizonVariant",
+          "control": "text",
+          "default": "balanced",
+          "section": "bar-weatherWidget"
+        },
+        {
+          "id": "bar-weatherWidget-tesseraVariant",
+          "label": "Tessera variant",
+          "key": "bar.weatherWidget.tesseraVariant",
+          "control": "text",
+          "default": "paired",
+          "section": "bar-weatherWidget"
+        },
+        {
+          "id": "bar-weatherWidget-sculptVariant",
+          "label": "Sculpt variant",
+          "key": "bar.weatherWidget.sculptVariant",
+          "control": "text",
+          "default": "poster",
+          "section": "bar-weatherWidget"
+        },
+        {
+          "id": "bar-weatherWidget-sculptShowDetails",
+          "label": "Sculpt show details",
+          "key": "bar.weatherWidget.sculptShowDetails",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-weatherWidget"
+        },
+        {
+          "id": "bar-autoHide-enable",
+          "label": "Enable",
+          "key": "bar.autoHide.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-autoHide"
+        },
+        {
+          "id": "bar-autoHide-mode",
+          "label": "Mode",
+          "key": "bar.autoHide.mode",
+          "control": "text",
+          "default": "instant",
+          "section": "bar-autoHide"
+        },
+        {
+          "id": "bar-autoHide-hoverRegionWidth",
+          "label": "Hover region width",
+          "key": "bar.autoHide.hoverRegionWidth",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 2,
+          "section": "bar-autoHide"
+        },
+        {
+          "id": "bar-autoHide-hoverDelay",
+          "label": "Hover delay",
+          "key": "bar.autoHide.hoverDelay",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 0,
+          "section": "bar-autoHide"
+        },
+        {
+          "id": "bar-autoHide-pushWindows",
+          "label": "Push windows",
+          "key": "bar.autoHide.pushWindows",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-autoHide"
+        },
+        {
+          "id": "bar-autoHide-showWhenPressingSuper-enable",
+          "label": "Enable",
+          "key": "bar.autoHide.showWhenPressingSuper.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-autoHide"
+        },
+        {
+          "id": "bar-autoHide-showWhenPressingSuper-delay",
+          "label": "Delay",
+          "key": "bar.autoHide.showWhenPressingSuper.delay",
+          "control": "stepper",
+          "min": 0,
+          "max": 560,
+          "step": 1,
+          "default": 140,
+          "section": "bar-autoHide"
+        },
+        {
+          "id": "bar-bottom",
+          "label": "Bottom",
+          "key": "bar.bottom",
+          "control": "toggle",
+          "default": false,
+          "section": "bar"
+        },
+        {
+          "id": "bar-cornerStyle",
+          "label": "Corner style",
+          "key": "bar.cornerStyle",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 0,
+          "section": "bar"
+        },
+        {
+          "id": "bar-floatStyleShadow",
+          "label": "Float style shadow",
+          "key": "bar.floatStyleShadow",
+          "control": "toggle",
+          "default": true,
+          "section": "bar"
+        },
+        {
+          "id": "bar-dropShadow",
+          "label": "Drop shadow",
+          "key": "bar.dropShadow",
+          "control": "toggle",
+          "default": false,
+          "section": "bar"
+        },
+        {
+          "id": "bar-dynamicIslandSpacingHorizontal",
+          "label": "Dynamic island spacing horizontal",
+          "key": "bar.dynamicIslandSpacingHorizontal",
+          "control": "stepper",
+          "min": 0,
+          "max": 192,
+          "step": 1,
+          "default": 48,
+          "section": "bar"
+        },
+        {
+          "id": "bar-dynamicIslandSpacingVertical",
+          "label": "Dynamic island spacing vertical",
+          "key": "bar.dynamicIslandSpacingVertical",
+          "control": "stepper",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 16,
+          "section": "bar"
+        },
+        {
+          "id": "bar-dynamicIslandLoadBalance",
+          "label": "Dynamic island load balance",
+          "key": "bar.dynamicIslandLoadBalance",
+          "control": "toggle",
+          "default": true,
+          "section": "bar"
+        },
+        {
+          "id": "bar-dynamicIsland-notchMode-enable",
+          "label": "Enable",
+          "key": "bar.dynamicIsland.notchMode.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-dynamicIsland"
+        },
+        {
+          "id": "bar-dynamicIsland-notchMode-expandAnimDuration",
+          "label": "Expand anim duration",
+          "key": "bar.dynamicIsland.notchMode.expandAnimDuration",
+          "control": "stepper",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "default": 250,
+          "section": "bar-dynamicIsland"
+        },
+        {
+          "id": "bar-dynamicIsland-notchMode-fadeDelay",
+          "label": "Fade delay",
+          "key": "bar.dynamicIsland.notchMode.fadeDelay",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 0,
+          "section": "bar-dynamicIsland"
+        },
+        {
+          "id": "bar-dynamicIsland-notchMode-overlapApps",
+          "label": "Overlap apps",
+          "key": "bar.dynamicIsland.notchMode.overlapApps",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-dynamicIsland"
+        },
+        {
+          "id": "bar-floatingNotch-enable",
+          "label": "Enable",
+          "key": "bar.floatingNotch.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-autoHide",
+          "label": "Auto hide",
+          "key": "bar.floatingNotch.autoHide",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-hoverExpandDelayMs",
+          "label": "Hover expand delay ms",
+          "key": "bar.floatingNotch.hoverExpandDelayMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 2400,
+          "step": 1,
+          "default": 600,
+          "detail": "How long the pointer has to rest on the island before it opens its expanded face.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-shape",
+          "label": "Shape",
+          "key": "bar.floatingNotch.shape",
+          "control": "text",
+          "default": "notch",
+          "detail": "The island's outer shell.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-auxiliaryBubble",
+          "label": "Auxiliary bubble",
+          "key": "bar.floatingNotch.auxiliaryBubble",
+          "control": "toggle",
+          "default": true,
+          "detail": "A second, round surface beside the island.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-integratedWallpaperBrowser",
+          "label": "Integrated wallpaper browser",
+          "key": "bar.floatingNotch.integratedWallpaperBrowser",
+          "control": "toggle",
+          "default": true,
+          "detail": "The wallpaper picker opens inside the island - one row of wallpapers with the path above and the toolbars below - instead of the full-screen selector.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-wallpaperBrowserStyle",
+          "label": "Wallpaper browser style",
+          "key": "bar.floatingNotch.wallpaperBrowserStyle",
+          "control": "text",
+          "default": "row",
+          "detail": "How the island's picker lays its wallpapers out: \"carousel\" (a cover-flow that loops) or \"row\" (the plain row of four).",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-integratedOverview",
+          "label": "Integrated overview",
+          "key": "bar.floatingNotch.integratedOverview",
+          "control": "toggle",
+          "default": true,
+          "detail": "The workspace overview under the island is a small fixed grid (2 x 3) that opens with the island instead of playing its own entrance.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-integratedSessionMenu",
+          "label": "Integrated session menu",
+          "key": "bar.floatingNotch.integratedSessionMenu",
+          "control": "toggle",
+          "default": true,
+          "detail": "The session menu opens inside the island - the same eight actions in the same four-by-two grid - instead of the full-screen session screen.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-integratedPopups",
+          "label": "Integrated popups",
+          "key": "bar.floatingNotch.integratedPopups",
+          "control": "toggle",
+          "default": true,
+          "detail": "The colour picker's result and an incoming LocalSend transfer are shown in the island, in the popup's own vertical layout, instead of as floating cards by the screen edge.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-askpassSudo",
+          "label": "Askpass sudo",
+          "key": "bar.floatingNotch.askpassSudo",
+          "control": "toggle",
+          "default": false,
+          "detail": "Password prompts on the island.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-askpassTerminal",
+          "label": "Askpass terminal",
+          "key": "bar.floatingNotch.askpassTerminal",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-askpassPolkit",
+          "label": "Askpass polkit",
+          "key": "bar.floatingNotch.askpassPolkit",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-askpassSsh",
+          "label": "Askpass ssh",
+          "key": "bar.floatingNotch.askpassSsh",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-askpassStyle",
+          "label": "Askpass style",
+          "key": "bar.floatingNotch.askpassStyle",
+          "control": "text",
+          "default": "card",
+          "detail": "\"card\" or \"pill\": prompts from sudo -A / GUI apps, and from terminals.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-askpassTerminalStyle",
+          "label": "Askpass terminal style",
+          "key": "bar.floatingNotch.askpassTerminalStyle",
+          "control": "text",
+          "default": "pill",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-dropShadow",
+          "label": "Drop shadow",
+          "key": "bar.floatingNotch.dropShadow",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-onlyShowOnSingleMonitor",
+          "label": "Only show on single monitor",
+          "key": "bar.floatingNotch.onlyShowOnSingleMonitor",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-singleMonitorName",
+          "label": "Single monitor name",
+          "key": "bar.floatingNotch.singleMonitorName",
+          "control": "text",
+          "default": "",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableWorkspaces",
+          "label": "Disable workspaces",
+          "key": "bar.floatingNotch.disableWorkspaces",
+          "control": "toggle",
+          "default": false,
+          "detail": "Disables",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableWorkspacesBubble",
+          "label": "Disable workspaces bubble",
+          "key": "bar.floatingNotch.disableWorkspacesBubble",
+          "control": "toggle",
+          "default": false,
+          "detail": "The workspace change moves out into an auxiliary bubble beside the island.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableKeyboard",
+          "label": "Disable keyboard",
+          "key": "bar.floatingNotch.disableKeyboard",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableWifi",
+          "label": "Disable wifi",
+          "key": "bar.floatingNotch.disableWifi",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableBluetooth",
+          "label": "Disable bluetooth",
+          "key": "bar.floatingNotch.disableBluetooth",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableMedia",
+          "label": "Disable media",
+          "key": "bar.floatingNotch.disableMedia",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-pinMediaBubble",
+          "label": "Pin media bubble",
+          "key": "bar.floatingNotch.pinMediaBubble",
+          "control": "toggle",
+          "default": false,
+          "detail": "Media bubble stays open as a wide pill with the lyric / track name.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableNotification",
+          "label": "Disable notification",
+          "key": "bar.floatingNotch.disableNotification",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableOsd",
+          "label": "Disable OSD",
+          "key": "bar.floatingNotch.disableOsd",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableRecording",
+          "label": "Disable recording",
+          "key": "bar.floatingNotch.disableRecording",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableDictation",
+          "label": "Disable dictation",
+          "key": "bar.floatingNotch.disableDictation",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableTimer",
+          "label": "Disable timer",
+          "key": "bar.floatingNotch.disableTimer",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableClipboard",
+          "label": "Disable clipboard",
+          "key": "bar.floatingNotch.disableClipboard",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableLocalSend",
+          "label": "Disable local send",
+          "key": "bar.floatingNotch.disableLocalSend",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableKdeConnectInLocalSend",
+          "label": "Disable kde connect in local send",
+          "key": "bar.floatingNotch.disableKdeConnectInLocalSend",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableProgress",
+          "label": "Disable progress",
+          "key": "bar.floatingNotch.disableProgress",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableBattery",
+          "label": "Disable battery",
+          "key": "bar.floatingNotch.disableBattery",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableEarbuds",
+          "label": "Disable earbuds",
+          "key": "bar.floatingNotch.disableEarbuds",
+          "control": "toggle",
+          "default": true,
+          "detail": "Side glances: opt-in, unlike the announcement notches.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableWeather",
+          "label": "Disable weather",
+          "key": "bar.floatingNotch.disableWeather",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableBatteryGlance",
+          "label": "Disable battery glance",
+          "key": "bar.floatingNotch.disableBatteryGlance",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableDate",
+          "label": "Disable date",
+          "key": "bar.floatingNotch.disableDate",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableAiStatus",
+          "label": "Disable AI status",
+          "key": "bar.floatingNotch.disableAiStatus",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableMode",
+          "label": "Disable mode",
+          "key": "bar.floatingNotch.disableMode",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableUpdate",
+          "label": "Disable update",
+          "key": "bar.floatingNotch.disableUpdate",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disablePrivacy",
+          "label": "Disable privacy",
+          "key": "bar.floatingNotch.disablePrivacy",
+          "control": "toggle",
+          "default": false,
+          "detail": "Sensor-in-use dot beside the clock (microphone, camera, screen share).",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disablePhoneCall",
+          "label": "Disable phone call",
+          "key": "bar.floatingNotch.disablePhoneCall",
+          "control": "toggle",
+          "default": false,
+          "detail": "A call ringing on the paired phone, then the call in progress.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableFingerprint",
+          "label": "Disable fingerprint",
+          "key": "bar.floatingNotch.disableFingerprint",
+          "control": "toggle",
+          "default": false,
+          "detail": "Any fingerprint request (sudo, polkit) asks for a touch here.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableAlarm",
+          "label": "Disable alarm",
+          "key": "bar.floatingNotch.disableAlarm",
+          "control": "toggle",
+          "default": false,
+          "detail": "A ringing alarm; replaces the fullscreen alarm popup while on.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableWindowSwitcher",
+          "label": "Disable window switcher",
+          "key": "bar.floatingNotch.disableWindowSwitcher",
+          "control": "toggle",
+          "default": false,
+          "detail": "Alt+Tab draws on the island (off: the floating switcher panel instead).",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableReminder",
+          "label": "Disable reminder",
+          "key": "bar.floatingNotch.disableReminder",
+          "control": "toggle",
+          "default": false,
+          "detail": "A Medium/Strong reminder alerting; replaces the full-screen reminder alert.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableReminderSoon",
+          "label": "Disable reminder soon",
+          "key": "bar.floatingNotch.disableReminderSoon",
+          "control": "toggle",
+          "default": false,
+          "detail": "The next reminder within the hour beside the clock.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableSongRec",
+          "label": "Disable song rec",
+          "key": "bar.floatingNotch.disableSongRec",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableSports",
+          "label": "Disable sports",
+          "key": "bar.floatingNotch.disableSports",
+          "control": "toggle",
+          "default": false,
+          "detail": "Live games of the teams in the bar's sports team filter.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disablePhoneLive",
+          "label": "Disable phone live",
+          "key": "bar.floatingNotch.disablePhoneLive",
+          "control": "toggle",
+          "default": false,
+          "detail": "Phone live notifications relayed by the optional ii tools Android app.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableVpn",
+          "label": "Disable vpn",
+          "key": "bar.floatingNotch.disableVpn",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableDiscordVoice",
+          "label": "Disable discord voice",
+          "key": "bar.floatingNotch.disableDiscordVoice",
+          "control": "toggle",
+          "default": false,
+          "detail": "A Discord voice call: the join, then who is talking beside the clock.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disablePhoneLink",
+          "label": "Disable phone link",
+          "key": "bar.floatingNotch.disablePhoneLink",
+          "control": "toggle",
+          "default": false,
+          "detail": "The phone's camera or microphone streaming into this computer.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disablePhoneMirror",
+          "label": "Disable phone mirror",
+          "key": "bar.floatingNotch.disablePhoneMirror",
+          "control": "toggle",
+          "default": false,
+          "detail": "The phone mirrored into a scrcpy window, full screen or one app.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableSystemTray",
+          "label": "Disable system tray",
+          "key": "bar.floatingNotch.disableSystemTray",
+          "control": "toggle",
+          "default": true,
+          "detail": "The tray's programs as an auxiliary bubble beside the island: the icons contracted, the aligned grid of programs expanded.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableEasyEffects",
+          "label": "Disable easy effects",
+          "key": "bar.floatingNotch.disableEasyEffects",
+          "control": "toggle",
+          "default": false,
+          "detail": "EasyEffects' preset as a bubble for as long as it runs: scroll to switch, rest on it for the presets, bypass and the app.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-disableHealth",
+          "label": "Disable health",
+          "key": "bar.floatingNotch.disableHealth",
+          "control": "toggle",
+          "default": false,
+          "detail": "A new critical System Health problem (a service failed, a program crashed), with the fix as its button.",
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-clickToExpand",
+          "label": "Click to expand",
+          "key": "bar.floatingNotch.clickToExpand",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-floatingNotch-centerInBar",
+          "label": "Center in bar",
+          "key": "bar.floatingNotch.centerInBar",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-floatingNotch"
+        },
+        {
+          "id": "bar-barGroupStyle",
+          "label": "Bar group style",
+          "key": "bar.barGroupStyle",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 0,
+          "section": "bar"
+        },
+        {
+          "id": "bar-topLeftIcon",
+          "label": "Top left icon",
+          "key": "bar.topLeftIcon",
+          "control": "text",
+          "default": "spark",
+          "section": "bar"
+        },
+        {
+          "id": "bar-useMaterialSymbolForTopLeftIcon",
+          "label": "Use material symbol for top left icon",
+          "key": "bar.useMaterialSymbolForTopLeftIcon",
+          "control": "toggle",
+          "default": false,
+          "section": "bar"
+        },
+        {
+          "id": "bar-barBackgroundStyle",
+          "label": "Bar background style",
+          "key": "bar.barBackgroundStyle",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "section": "bar"
+        },
+        {
+          "id": "bar-transparentGlow",
+          "label": "Transparent glow",
+          "key": "bar.transparentGlow",
+          "control": "toggle",
+          "default": true,
+          "section": "bar"
+        },
+        {
+          "id": "bar-expressiveColors",
+          "label": "Expressive colors",
+          "key": "bar.expressiveColors",
+          "control": "toggle",
+          "default": false,
+          "section": "bar"
+        },
+        {
+          "id": "bar-amoledBackground",
+          "label": "Amoled background",
+          "key": "bar.amoledBackground",
+          "control": "toggle",
+          "default": false,
+          "section": "bar"
+        },
+        {
+          "id": "bar-verbose",
+          "label": "Verbose",
+          "key": "bar.verbose",
+          "control": "toggle",
+          "default": true,
+          "section": "bar"
+        },
+        {
+          "id": "bar-vertical",
+          "label": "Vertical",
+          "key": "bar.vertical",
+          "control": "toggle",
+          "default": true,
+          "section": "bar"
+        },
+        {
+          "id": "bar-enableVolumeScroll",
+          "label": "Enable volume scroll",
+          "key": "bar.enableVolumeScroll",
+          "control": "toggle",
+          "default": true,
+          "section": "bar"
+        },
+        {
+          "id": "bar-enableBrightnessScroll",
+          "label": "Enable brightness scroll",
+          "key": "bar.enableBrightnessScroll",
+          "control": "toggle",
+          "default": true,
+          "section": "bar"
+        },
+        {
+          "id": "bar-sidebarClickOpen",
+          "label": "Sidebar click open",
+          "key": "bar.sidebarClickOpen",
+          "control": "toggle",
+          "default": true,
+          "section": "bar"
+        },
+        {
+          "id": "bar-mediaPlayer-popupStyle",
+          "label": "Popup style",
+          "key": "bar.mediaPlayer.popupStyle",
+          "control": "picker",
+          "options": [
+            {
+              "value": "default",
+              "label": "Default"
+            },
+            {
+              "value": "expressive",
+              "label": "Expressive"
+            },
+            {
+              "value": "android",
+              "label": "Android"
+            }
+          ],
+          "default": "android",
+          "section": "bar-mediaPlayer"
+        },
+        {
+          "id": "bar-mediaPlayer-expressivePopup",
+          "label": "Expressive popup",
+          "key": "bar.mediaPlayer.expressivePopup",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-mediaPlayer"
+        },
+        {
+          "id": "bar-mediaPlayer-useFixedSize",
+          "label": "Use fixed size",
+          "key": "bar.mediaPlayer.useFixedSize",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-mediaPlayer"
+        },
+        {
+          "id": "bar-mediaPlayer-customSize",
+          "label": "Custom size",
+          "key": "bar.mediaPlayer.customSize",
+          "control": "stepper",
+          "min": 0,
+          "max": 800,
+          "step": 1,
+          "default": 200,
+          "section": "bar-mediaPlayer"
+        },
+        {
+          "id": "bar-mediaPlayer-maxSize",
+          "label": "Max size",
+          "key": "bar.mediaPlayer.maxSize",
+          "control": "stepper",
+          "min": 0,
+          "max": 1600,
+          "step": 1,
+          "default": 400,
+          "section": "bar-mediaPlayer"
+        },
+        {
+          "id": "bar-mediaPlayer-enableVolumeScroll",
+          "label": "Enable volume scroll",
+          "key": "bar.mediaPlayer.enableVolumeScroll",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-mediaPlayer"
+        },
+        {
+          "id": "bar-mediaPlayer-artwork-enable",
+          "label": "Enable",
+          "key": "bar.mediaPlayer.artwork.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-mediaPlayer"
+        },
+        {
+          "id": "bar-mediaPlayer-lyrics-enable",
+          "label": "Enable",
+          "key": "bar.mediaPlayer.lyrics.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-mediaPlayer"
+        },
+        {
+          "id": "bar-mediaPlayer-lyrics-customSize",
+          "label": "Custom size",
+          "key": "bar.mediaPlayer.lyrics.customSize",
+          "control": "stepper",
+          "min": 0,
+          "max": 1200,
+          "step": 1,
+          "default": 300,
+          "section": "bar-mediaPlayer"
+        },
+        {
+          "id": "bar-mediaPlayer-lyrics-style",
+          "label": "Style",
+          "key": "bar.mediaPlayer.lyrics.style",
+          "control": "text",
+          "default": "scroller",
+          "section": "bar-mediaPlayer"
+        },
+        {
+          "id": "bar-mediaPlayer-lyrics-useGradientMask",
+          "label": "Use gradient mask",
+          "key": "bar.mediaPlayer.lyrics.useGradientMask",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-mediaPlayer"
+        },
+        {
+          "id": "bar-resources-sculptVariant",
+          "label": "Sculpt variant",
+          "key": "bar.resources.sculptVariant",
+          "control": "text",
+          "default": "pressure",
+          "section": "bar-resources"
+        },
+        {
+          "id": "bar-resources-showPercentageText",
+          "label": "Show percentage text",
+          "key": "bar.resources.showPercentageText",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-resources"
+        },
+        {
+          "id": "bar-resources-alwaysShowRam",
+          "label": "Always show ram",
+          "key": "bar.resources.alwaysShowRam",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-resources"
+        },
+        {
+          "id": "bar-resources-alwaysShowCpu",
+          "label": "Always show cpu",
+          "key": "bar.resources.alwaysShowCpu",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-resources"
+        },
+        {
+          "id": "bar-resources-alwaysShowCpuTemp",
+          "label": "Always show cpu temp",
+          "key": "bar.resources.alwaysShowCpuTemp",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-resources"
+        },
+        {
+          "id": "bar-resources-alwaysShowDisk",
+          "label": "Always show disk",
+          "key": "bar.resources.alwaysShowDisk",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-resources"
+        }
+      ]
+    }
+  ]
+}

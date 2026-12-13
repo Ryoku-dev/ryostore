@@ -1,0 +1,10 @@
+module tansu.modules.tansu.visualizer
+SekaiVisualizer 1.0 SekaiVisualizer.qml
+ShaderBarsVisualizer 1.0 ShaderBarsVisualizer.qml
+ShaderVisualizerEngine 1.0 ShaderVisualizerEngine.qml
+ShaderVisualizerLayer 1.0 ShaderVisualizerLayer.qml
+TideShaderLayer 1.0 TideShaderLayer.qml
+TideVisualizer 1.0 TideVisualizer.qml
+VisualizerCover 1.0 VisualizerCover.qml
+VisualizerEngine 1.0 VisualizerEngine.qml
+VisualizerWidget 1.0 VisualizerWidget.qml

@@ -1,0 +1,6 @@
+module inir.modules.common.welcome
+singleton WelcomeHost 1.0 WelcomeHost.qml
+WelcomeChoiceRow 1.0 WelcomeChoiceRow.qml
+WelcomeFill 1.0 WelcomeFill.qml
+WelcomeSegmentedControl 1.0 WelcomeSegmentedControl.qml
+WelcomeText 1.0 WelcomeText.qml

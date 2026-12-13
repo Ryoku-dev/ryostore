@@ -1,0 +1,14 @@
+Tarot faces: Pamela Colman Smith, Rider–Waite–Smith Tarot, first published 1909. Original artwork public domain. Scans of the Pam-A deck restored by Steve P.; see https://steve-p.org/cards/RWSa.html. Source mirror: https://github.com/mixvlad/TarotCards/tree/840b84d012c6b74dc1634fa2d00d1b21f5b28093/tarot/rider-waite/full . Mirror identifies the scans as public domain. Arcane resized and recolored the illustrations. Verify redistribution provenance before listing. Original SVG placeholders and card back by Arcane.
+
+magician.png: 01_Magician.jpg (SHA256 b6fa14b9dd1359f556ab7ab8f6c9b3f04ac182d9ff24886204f8bc61e7374522)
+priestess.png: 02_High_Priestess.jpg (SHA256 30f3b3104ff1045176fce894236f1caceb943956071812b3246b99e0493ec9d3)
+chariot.png: 07_Chariot.jpg (SHA256 6712b824a659190fc0d0af896c65883f092d4ec3949dc9b95ccc2aa5b6695a3a)
+hermit.png: 09_Hermit.jpg (SHA256 c9660d6356f7c013a7102e71696cec92fb597c92b8e6f0b174deee4eac8a9b97)
+wheel.png: 10_Wheel_of_Fortune.jpg (SHA256 7294c7d92ed2a02c5662ea9f01bf97eb6e30334cdd079321812a6e44390c0295)
+temperance.png: 14_Temperance.jpg (SHA256 a936908db2088b6ac7988c8924edfa215fa4353a93d0890bf09c2c8b731b8b10)
+star.png: 17_Star.jpg (SHA256 10acd96794daab9139f6ac62fd1c7a2c7498b7f57c47b7d96a666bd02753bc5d)
+moon.png: 18_Moon.jpg (SHA256 323d925698ac2df36d807bbd4acb98494b4a265ee889909e6d8d2fd742add253)
+sun.png: 19_Sun.jpg (SHA256 8613e2fcc166c80bd9e1c2d8cc413d9d122d0a74978d89546c7849918f534f82)
+
+Nocturne faces are deterministic colour treatments of the same documented scans. The reverse-side sigils are original vector artwork.
+Version 0.4.1 replaces the monochrome engraving treatment with a pigment-preserving dark grade.

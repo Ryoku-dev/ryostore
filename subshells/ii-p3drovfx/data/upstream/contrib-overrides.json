@@ -1,0 +1,638 @@
+{
+  "schema": 1,
+  "desktopWidgets": {
+    "clock_cookie": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_digital": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_nagasaki": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_flex": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_hori": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_ios": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_ios_tile": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_ios_analog": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_california": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_nothing": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "nothing_wheel_clock": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "nagasaki_text": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_word": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_dial": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_wearos": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "wearos_arc_clock": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "concentric_clock": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "month_clock": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "scallop_dot_clock": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "scallop_number_clock": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "circle_pointer_clock": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "triple_ring_clock": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_hour_shape": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_bloom": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_capsule": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_dome": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_totem": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_type_weight": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_type_width": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_type_stack": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_numeral": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_duo": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "grid_card_clock": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "clock_expressive_card": {
+      "gloss": "時計",
+      "kind": "canvas"
+    },
+    "circular_media": {
+      "gloss": "音楽",
+      "kind": "canvas"
+    },
+    "media_circular": {
+      "gloss": "音楽",
+      "kind": "canvas"
+    },
+    "media_expressive": {
+      "gloss": "音楽",
+      "kind": "canvas"
+    },
+    "media_android": {
+      "gloss": "音楽",
+      "kind": "canvas"
+    },
+    "media_cd": {
+      "gloss": "音楽",
+      "kind": "canvas"
+    },
+    "nothing_ring_media": {
+      "gloss": "音楽",
+      "kind": "canvas"
+    },
+    "weather_default": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_expressive": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_forecast": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_card": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_icon": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_pill": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_circle": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "nothing_weather_circle": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "volume_mute_pill": {
+      "gloss": "状態",
+      "kind": "canvas"
+    },
+    "wifi_pill": {
+      "gloss": "状態",
+      "kind": "canvas"
+    },
+    "bluetooth_pill": {
+      "gloss": "状態",
+      "kind": "canvas"
+    },
+    "mic_pill": {
+      "gloss": "状態",
+      "kind": "canvas"
+    },
+    "dark_mode_pill": {
+      "gloss": "状態",
+      "kind": "canvas"
+    },
+    "screen_record_pill": {
+      "gloss": "状態",
+      "kind": "canvas"
+    },
+    "easy_effects_pill": {
+      "gloss": "状態",
+      "kind": "canvas"
+    },
+    "easyeffects_preset_portrait": {
+      "gloss": "状態",
+      "kind": "canvas"
+    },
+    "easyeffects_preset_landscape": {
+      "gloss": "状態",
+      "kind": "canvas"
+    },
+    "weather_typography": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_hourly": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_monolith": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_daylight": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_ranges": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_ribbon": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_collage": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_pattern": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_silhouette": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_strip": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "weather_dial": {
+      "gloss": "天気",
+      "kind": "canvas"
+    },
+    "date_default": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "calendar_minimal": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "calendar_grid": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "calendar_agenda": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "calendar_next_event": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "calendar_pill": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "calendar_date_stack": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "calendar_date_banner": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "calendar_week_strip": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "calendar_week_agenda": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "calendar_month_tall": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "calendar_date_type": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "calendar_date_shapes": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "calendar_upcoming_3days": {
+      "gloss": "日付",
+      "kind": "canvas"
+    },
+    "photo": {
+      "gloss": "写真",
+      "kind": "canvas"
+    },
+    "photo_plain_1x1": {
+      "gloss": "写真",
+      "kind": "canvas"
+    },
+    "photo_plain_2x1": {
+      "gloss": "写真",
+      "kind": "canvas"
+    },
+    "photo_plain_1x2": {
+      "gloss": "写真",
+      "kind": "canvas"
+    },
+    "photo_1x1": {
+      "gloss": "写真",
+      "kind": "canvas"
+    },
+    "photo_weather_2x1": {
+      "gloss": "写真",
+      "kind": "canvas"
+    },
+    "photo_pill_2x1": {
+      "gloss": "写真",
+      "kind": "canvas"
+    },
+    "photo_minimal_temp_2x1": {
+      "gloss": "写真",
+      "kind": "canvas"
+    },
+    "bluetooth_battery": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "bluetooth_headphone": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "mobile_battery": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "bluetooth_headphone_cookie": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "bluetooth_fill_cards": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "pc_battery_bars": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "pc_battery_cable": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "devices_battery_list": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "devices_battery_list_1x1": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "bluetooth_earbuds_stem": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "email_inbox": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "email_inbox_2x1": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "ai_chat": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "notes_widget": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "notes_widget_2x1": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "media_poster": {
+      "gloss": "音楽",
+      "kind": "canvas"
+    },
+    "media_deck": {
+      "gloss": "音楽",
+      "kind": "canvas"
+    },
+    "media_halo": {
+      "gloss": "音楽",
+      "kind": "canvas"
+    },
+    "media_cover": {
+      "gloss": "音楽",
+      "kind": "canvas"
+    },
+    "compact_media": {
+      "gloss": "音楽",
+      "kind": "canvas"
+    },
+    "quick_actions": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "android_search_bar": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "search_pill": {
+      "icon": "search",
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "converter_2x1": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "shelf_1x1": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "shelf_2x1": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "shelf_1x2": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "favorites_1x1": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "favorites_row": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "search_pixel": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "search_shortcuts": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "quote": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "todo_focus": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "todo_board": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "todo_column": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "timer_pomodoro": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "timer_stopwatch": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "timer_countdown": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "translator_widget": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "water_glass": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "phone_key": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "phone_deck": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "phone_tower": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "send_drop": {
+      "gloss": "電池",
+      "kind": "canvas"
+    },
+    "session_grid": {
+      "gloss": "状態",
+      "kind": "canvas"
+    },
+    "water_reminder": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "at_a_glance": {
+      "gloss": "道具",
+      "kind": "canvas"
+    },
+    "resource_cpu_pill": {
+      "gloss": "計測",
+      "kind": "canvas"
+    },
+    "resource_ram_pill": {
+      "gloss": "計測",
+      "kind": "canvas"
+    },
+    "resource_disk_pill": {
+      "gloss": "計測",
+      "kind": "canvas"
+    },
+    "resource_columns": {
+      "gloss": "計測",
+      "kind": "canvas"
+    },
+    "resource_tiles": {
+      "gloss": "計測",
+      "kind": "canvas"
+    },
+    "resource_fill_cards": {
+      "gloss": "計測",
+      "kind": "canvas"
+    },
+    "resource_nothing_disk": {
+      "gloss": "計測",
+      "kind": "canvas"
+    },
+    "resource_nothing_cpu": {
+      "gloss": "計測",
+      "kind": "canvas"
+    },
+    "resource_nothing_ram": {
+      "gloss": "計測",
+      "kind": "canvas"
+    },
+    "wellbeing_screen_ring": {
+      "gloss": "養生",
+      "kind": "canvas"
+    },
+    "wellbeing_limits": {
+      "gloss": "養生",
+      "kind": "canvas"
+    },
+    "wellbeing_bedtime": {
+      "gloss": "養生",
+      "kind": "canvas"
+    },
+    "wellbeing_vitals": {
+      "gloss": "養生",
+      "kind": "canvas"
+    },
+    "wellbeing_break": {
+      "gloss": "養生",
+      "kind": "canvas"
+    },
+    "wellbeing_day": {
+      "gloss": "養生",
+      "kind": "canvas"
+    },
+    "people_birthday": {
+      "gloss": "人々",
+      "kind": "canvas"
+    },
+    "people_birthdays": {
+      "gloss": "人々",
+      "kind": "canvas"
+    },
+    "people_holiday": {
+      "gloss": "人々",
+      "kind": "canvas"
+    },
+    "people_countdowns": {
+      "gloss": "人々",
+      "kind": "canvas"
+    },
+    "people_favorites": {
+      "gloss": "人々",
+      "kind": "canvas"
+    },
+    "home_devices": {
+      "gloss": "道具",
+      "kind": "canvas"
+    }
+  }
+}

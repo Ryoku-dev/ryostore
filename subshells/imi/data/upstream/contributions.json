@@ -1,0 +1,746 @@
+{
+  "schema": 1,
+  "colorscheme": [
+    {
+      "id": "imi-amber-crt",
+      "name": "Amber Crt",
+      "file": "data/colorschemes/imi-amber-crt.json"
+    },
+    {
+      "id": "imi-angel",
+      "name": "Angel",
+      "file": "data/colorschemes/imi-angel.json"
+    },
+    {
+      "id": "imi-angel-light",
+      "name": "Angel Light",
+      "file": "data/colorschemes/imi-angel-light.json"
+    },
+    {
+      "id": "imi-ayu",
+      "name": "Ayu",
+      "file": "data/colorschemes/imi-ayu.json"
+    },
+    {
+      "id": "imi-bauhaus",
+      "name": "Bauhaus",
+      "file": "data/colorschemes/imi-bauhaus.json"
+    },
+    {
+      "id": "imi-bauhaus-light",
+      "name": "Bauhaus Light",
+      "file": "data/colorschemes/imi-bauhaus-light.json"
+    },
+    {
+      "id": "imi-blueprint",
+      "name": "Blueprint",
+      "file": "data/colorschemes/imi-blueprint.json"
+    },
+    {
+      "id": "imi-braun",
+      "name": "Braun",
+      "file": "data/colorschemes/imi-braun.json"
+    },
+    {
+      "id": "imi-braun-light",
+      "name": "Braun Light",
+      "file": "data/colorschemes/imi-braun-light.json"
+    },
+    {
+      "id": "imi-cobalt2",
+      "name": "Cobalt2",
+      "file": "data/colorschemes/imi-cobalt2.json"
+    },
+    {
+      "id": "imi-cursor",
+      "name": "Cursor",
+      "file": "data/colorschemes/imi-cursor.json"
+    },
+    {
+      "id": "imi-dracula",
+      "name": "Dracula",
+      "file": "data/colorschemes/imi-dracula.json"
+    },
+    {
+      "id": "imi-everforest",
+      "name": "Everforest",
+      "file": "data/colorschemes/imi-everforest.json"
+    },
+    {
+      "id": "imi-everforest-light",
+      "name": "Everforest Light",
+      "file": "data/colorschemes/imi-everforest-light.json"
+    },
+    {
+      "id": "imi-flexoki",
+      "name": "Flexoki",
+      "file": "data/colorschemes/imi-flexoki.json"
+    },
+    {
+      "id": "imi-frappe",
+      "name": "Frappe",
+      "file": "data/colorschemes/imi-frappe.json"
+    },
+    {
+      "id": "imi-game-boy",
+      "name": "Game Boy",
+      "file": "data/colorschemes/imi-game-boy.json"
+    },
+    {
+      "id": "imi-github",
+      "name": "Github",
+      "file": "data/colorschemes/imi-github.json"
+    },
+    {
+      "id": "imi-gruber-darker",
+      "name": "Gruber Darker",
+      "file": "data/colorschemes/imi-gruber-darker.json"
+    },
+    {
+      "id": "imi-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/colorschemes/imi-gruvbox.json"
+    },
+    {
+      "id": "imi-gruvbox-hard",
+      "name": "Gruvbox Hard",
+      "file": "data/colorschemes/imi-gruvbox-hard.json"
+    },
+    {
+      "id": "imi-gruvbox-hard-light",
+      "name": "Gruvbox Hard Light",
+      "file": "data/colorschemes/imi-gruvbox-hard-light.json"
+    },
+    {
+      "id": "imi-gruvbox-light",
+      "name": "Gruvbox Light",
+      "file": "data/colorschemes/imi-gruvbox-light.json"
+    },
+    {
+      "id": "imi-gruvbox-material",
+      "name": "Gruvbox Material",
+      "file": "data/colorschemes/imi-gruvbox-material.json"
+    },
+    {
+      "id": "imi-gruvbox-materi-99ad",
+      "name": "Gruvbox Material Light",
+      "file": "data/colorschemes/imi-gruvbox-materi-99ad.json"
+    },
+    {
+      "id": "imi-gruvbox-soft",
+      "name": "Gruvbox Soft",
+      "file": "data/colorschemes/imi-gruvbox-soft.json"
+    },
+    {
+      "id": "imi-gruvbox-soft-light",
+      "name": "Gruvbox Soft Light",
+      "file": "data/colorschemes/imi-gruvbox-soft-light.json"
+    },
+    {
+      "id": "imi-hazard",
+      "name": "Hazard",
+      "file": "data/colorschemes/imi-hazard.json"
+    },
+    {
+      "id": "imi-kanagawa",
+      "name": "Kanagawa",
+      "file": "data/colorschemes/imi-kanagawa.json"
+    },
+    {
+      "id": "imi-kodak",
+      "name": "Kodak",
+      "file": "data/colorschemes/imi-kodak.json"
+    },
+    {
+      "id": "imi-latte",
+      "name": "Latte",
+      "file": "data/colorschemes/imi-latte.json"
+    },
+    {
+      "id": "imi-legal-pad",
+      "name": "Legal Pad",
+      "file": "data/colorschemes/imi-legal-pad.json"
+    },
+    {
+      "id": "imi-legal-pad-light",
+      "name": "Legal Pad Light",
+      "file": "data/colorschemes/imi-legal-pad-light.json"
+    },
+    {
+      "id": "imi-macchiato",
+      "name": "Macchiato",
+      "file": "data/colorschemes/imi-macchiato.json"
+    },
+    {
+      "id": "imi-material-ocean",
+      "name": "Material Ocean",
+      "file": "data/colorschemes/imi-material-ocean.json"
+    },
+    {
+      "id": "imi-matrix",
+      "name": "Matrix",
+      "file": "data/colorschemes/imi-matrix.json"
+    },
+    {
+      "id": "imi-melange",
+      "name": "Melange",
+      "file": "data/colorschemes/imi-melange.json"
+    },
+    {
+      "id": "imi-melange-light",
+      "name": "Melange Light",
+      "file": "data/colorschemes/imi-melange-light.json"
+    },
+    {
+      "id": "imi-mercury",
+      "name": "Mercury",
+      "file": "data/colorschemes/imi-mercury.json"
+    },
+    {
+      "id": "imi-mocha",
+      "name": "Mocha",
+      "file": "data/colorschemes/imi-mocha.json"
+    },
+    {
+      "id": "imi-monokai-pro",
+      "name": "Monokai Pro",
+      "file": "data/colorschemes/imi-monokai-pro.json"
+    },
+    {
+      "id": "imi-monokai-pro-light",
+      "name": "Monokai Pro Light",
+      "file": "data/colorschemes/imi-monokai-pro-light.json"
+    },
+    {
+      "id": "imi-nord",
+      "name": "Nord",
+      "file": "data/colorschemes/imi-nord.json"
+    },
+    {
+      "id": "imi-nothing-os",
+      "name": "Nothing Os",
+      "file": "data/colorschemes/imi-nothing-os.json"
+    },
+    {
+      "id": "imi-one-dark",
+      "name": "One Dark",
+      "file": "data/colorschemes/imi-one-dark.json"
+    },
+    {
+      "id": "imi-one-dark-light",
+      "name": "One Dark Light",
+      "file": "data/colorschemes/imi-one-dark-light.json"
+    },
+    {
+      "id": "imi-open-code",
+      "name": "Open Code",
+      "file": "data/colorschemes/imi-open-code.json"
+    },
+    {
+      "id": "imi-orng",
+      "name": "Orng",
+      "file": "data/colorschemes/imi-orng.json"
+    },
+    {
+      "id": "imi-osaka-jade",
+      "name": "Osaka Jade",
+      "file": "data/colorschemes/imi-osaka-jade.json"
+    },
+    {
+      "id": "imi-oxocarbon",
+      "name": "Oxocarbon",
+      "file": "data/colorschemes/imi-oxocarbon.json"
+    },
+    {
+      "id": "imi-oxocarbon-light",
+      "name": "Oxocarbon Light",
+      "file": "data/colorschemes/imi-oxocarbon-light.json"
+    },
+    {
+      "id": "imi-poimandres",
+      "name": "Poimandres",
+      "file": "data/colorschemes/imi-poimandres.json"
+    },
+    {
+      "id": "imi-rose-pine",
+      "name": "Rose Pine",
+      "file": "data/colorschemes/imi-rose-pine.json"
+    },
+    {
+      "id": "imi-sakura",
+      "name": "Sakura",
+      "file": "data/colorschemes/imi-sakura.json"
+    },
+    {
+      "id": "imi-samurai",
+      "name": "Samurai",
+      "file": "data/colorschemes/imi-samurai.json"
+    },
+    {
+      "id": "imi-solarized",
+      "name": "Solarized",
+      "file": "data/colorschemes/imi-solarized.json"
+    },
+    {
+      "id": "imi-solarized-light",
+      "name": "Solarized Light",
+      "file": "data/colorschemes/imi-solarized-light.json"
+    },
+    {
+      "id": "imi-synthwave84",
+      "name": "Synthwave84",
+      "file": "data/colorschemes/imi-synthwave84.json"
+    },
+    {
+      "id": "imi-teenage-engineering",
+      "name": "Teenage Engineering",
+      "file": "data/colorschemes/imi-teenage-engineering.json"
+    },
+    {
+      "id": "imi-teenage-engine-d391",
+      "name": "Teenage Engineering Light",
+      "file": "data/colorschemes/imi-teenage-engine-d391.json"
+    },
+    {
+      "id": "imi-thinkpad",
+      "name": "Thinkpad",
+      "file": "data/colorschemes/imi-thinkpad.json"
+    },
+    {
+      "id": "imi-tokyo-night",
+      "name": "Tokyo Night",
+      "file": "data/colorschemes/imi-tokyo-night.json"
+    },
+    {
+      "id": "imi-tokyo-night-light",
+      "name": "Tokyo Night Light",
+      "file": "data/colorschemes/imi-tokyo-night-light.json"
+    },
+    {
+      "id": "imi-vercel",
+      "name": "Vercel",
+      "file": "data/colorschemes/imi-vercel.json"
+    },
+    {
+      "id": "imi-vesper",
+      "name": "Vesper",
+      "file": "data/colorschemes/imi-vesper.json"
+    },
+    {
+      "id": "imi-zen-burn",
+      "name": "Zen Burn",
+      "file": "data/colorschemes/imi-zen-burn.json"
+    },
+    {
+      "id": "imi-zen-garden",
+      "name": "Zen Garden",
+      "file": "data/colorschemes/imi-zen-garden.json"
+    }
+  ],
+  "preset": [
+    {
+      "id": "imi-amber-crt",
+      "name": "Amber Crt",
+      "file": "data/presets/imi-amber-crt.json",
+      "description": "The Amber Crt theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-angel",
+      "name": "Angel",
+      "file": "data/presets/imi-angel.json",
+      "description": "The Angel theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-angel-light",
+      "name": "Angel Light",
+      "file": "data/presets/imi-angel-light.json",
+      "description": "The Angel Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-ayu",
+      "name": "Ayu",
+      "file": "data/presets/imi-ayu.json",
+      "description": "The Ayu theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-bauhaus",
+      "name": "Bauhaus",
+      "file": "data/presets/imi-bauhaus.json",
+      "description": "The Bauhaus theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-bauhaus-light",
+      "name": "Bauhaus Light",
+      "file": "data/presets/imi-bauhaus-light.json",
+      "description": "The Bauhaus Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-blueprint",
+      "name": "Blueprint",
+      "file": "data/presets/imi-blueprint.json",
+      "description": "The Blueprint theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-braun",
+      "name": "Braun",
+      "file": "data/presets/imi-braun.json",
+      "description": "The Braun theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-braun-light",
+      "name": "Braun Light",
+      "file": "data/presets/imi-braun-light.json",
+      "description": "The Braun Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-cobalt2",
+      "name": "Cobalt2",
+      "file": "data/presets/imi-cobalt2.json",
+      "description": "The Cobalt2 theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-cursor",
+      "name": "Cursor",
+      "file": "data/presets/imi-cursor.json",
+      "description": "The Cursor theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-dracula",
+      "name": "Dracula",
+      "file": "data/presets/imi-dracula.json",
+      "description": "The Dracula theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-everforest",
+      "name": "Everforest",
+      "file": "data/presets/imi-everforest.json",
+      "description": "The Everforest theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-everforest-light",
+      "name": "Everforest Light",
+      "file": "data/presets/imi-everforest-light.json",
+      "description": "The Everforest Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-flexoki",
+      "name": "Flexoki",
+      "file": "data/presets/imi-flexoki.json",
+      "description": "The Flexoki theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-frappe",
+      "name": "Frappe",
+      "file": "data/presets/imi-frappe.json",
+      "description": "The Frappe theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-game-boy",
+      "name": "Game Boy",
+      "file": "data/presets/imi-game-boy.json",
+      "description": "The Game Boy theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-github",
+      "name": "Github",
+      "file": "data/presets/imi-github.json",
+      "description": "The Github theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-gruber-darker",
+      "name": "Gruber Darker",
+      "file": "data/presets/imi-gruber-darker.json",
+      "description": "The Gruber Darker theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/presets/imi-gruvbox.json",
+      "description": "The Gruvbox theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-gruvbox-hard",
+      "name": "Gruvbox Hard",
+      "file": "data/presets/imi-gruvbox-hard.json",
+      "description": "The Gruvbox Hard theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-gruvbox-hard-light",
+      "name": "Gruvbox Hard Light",
+      "file": "data/presets/imi-gruvbox-hard-light.json",
+      "description": "The Gruvbox Hard Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-gruvbox-light",
+      "name": "Gruvbox Light",
+      "file": "data/presets/imi-gruvbox-light.json",
+      "description": "The Gruvbox Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-gruvbox-material",
+      "name": "Gruvbox Material",
+      "file": "data/presets/imi-gruvbox-material.json",
+      "description": "The Gruvbox Material theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-gruvbox-materi-99ad",
+      "name": "Gruvbox Material Light",
+      "file": "data/presets/imi-gruvbox-materi-99ad.json",
+      "description": "The Gruvbox Material Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-gruvbox-soft",
+      "name": "Gruvbox Soft",
+      "file": "data/presets/imi-gruvbox-soft.json",
+      "description": "The Gruvbox Soft theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-gruvbox-soft-light",
+      "name": "Gruvbox Soft Light",
+      "file": "data/presets/imi-gruvbox-soft-light.json",
+      "description": "The Gruvbox Soft Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-hazard",
+      "name": "Hazard",
+      "file": "data/presets/imi-hazard.json",
+      "description": "The Hazard theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-kanagawa",
+      "name": "Kanagawa",
+      "file": "data/presets/imi-kanagawa.json",
+      "description": "The Kanagawa theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-kodak",
+      "name": "Kodak",
+      "file": "data/presets/imi-kodak.json",
+      "description": "The Kodak theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-latte",
+      "name": "Latte",
+      "file": "data/presets/imi-latte.json",
+      "description": "The Latte theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-legal-pad",
+      "name": "Legal Pad",
+      "file": "data/presets/imi-legal-pad.json",
+      "description": "The Legal Pad theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-legal-pad-light",
+      "name": "Legal Pad Light",
+      "file": "data/presets/imi-legal-pad-light.json",
+      "description": "The Legal Pad Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-macchiato",
+      "name": "Macchiato",
+      "file": "data/presets/imi-macchiato.json",
+      "description": "The Macchiato theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-material-ocean",
+      "name": "Material Ocean",
+      "file": "data/presets/imi-material-ocean.json",
+      "description": "The Material Ocean theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-matrix",
+      "name": "Matrix",
+      "file": "data/presets/imi-matrix.json",
+      "description": "The Matrix theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-melange",
+      "name": "Melange",
+      "file": "data/presets/imi-melange.json",
+      "description": "The Melange theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-melange-light",
+      "name": "Melange Light",
+      "file": "data/presets/imi-melange-light.json",
+      "description": "The Melange Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-mercury",
+      "name": "Mercury",
+      "file": "data/presets/imi-mercury.json",
+      "description": "The Mercury theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-mocha",
+      "name": "Mocha",
+      "file": "data/presets/imi-mocha.json",
+      "description": "The Mocha theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-monokai-pro",
+      "name": "Monokai Pro",
+      "file": "data/presets/imi-monokai-pro.json",
+      "description": "The Monokai Pro theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-monokai-pro-light",
+      "name": "Monokai Pro Light",
+      "file": "data/presets/imi-monokai-pro-light.json",
+      "description": "The Monokai Pro Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-nord",
+      "name": "Nord",
+      "file": "data/presets/imi-nord.json",
+      "description": "The Nord theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-nothing-os",
+      "name": "Nothing Os",
+      "file": "data/presets/imi-nothing-os.json",
+      "description": "The Nothing Os theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-one-dark",
+      "name": "One Dark",
+      "file": "data/presets/imi-one-dark.json",
+      "description": "The One Dark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-one-dark-light",
+      "name": "One Dark Light",
+      "file": "data/presets/imi-one-dark-light.json",
+      "description": "The One Dark Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-open-code",
+      "name": "Open Code",
+      "file": "data/presets/imi-open-code.json",
+      "description": "The Open Code theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-orng",
+      "name": "Orng",
+      "file": "data/presets/imi-orng.json",
+      "description": "The Orng theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-osaka-jade",
+      "name": "Osaka Jade",
+      "file": "data/presets/imi-osaka-jade.json",
+      "description": "The Osaka Jade theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-oxocarbon",
+      "name": "Oxocarbon",
+      "file": "data/presets/imi-oxocarbon.json",
+      "description": "The Oxocarbon theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-oxocarbon-light",
+      "name": "Oxocarbon Light",
+      "file": "data/presets/imi-oxocarbon-light.json",
+      "description": "The Oxocarbon Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-poimandres",
+      "name": "Poimandres",
+      "file": "data/presets/imi-poimandres.json",
+      "description": "The Poimandres theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-rose-pine",
+      "name": "Rose Pine",
+      "file": "data/presets/imi-rose-pine.json",
+      "description": "The Rose Pine theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-sakura",
+      "name": "Sakura",
+      "file": "data/presets/imi-sakura.json",
+      "description": "The Sakura theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-samurai",
+      "name": "Samurai",
+      "file": "data/presets/imi-samurai.json",
+      "description": "The Samurai theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-solarized",
+      "name": "Solarized",
+      "file": "data/presets/imi-solarized.json",
+      "description": "The Solarized theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-solarized-light",
+      "name": "Solarized Light",
+      "file": "data/presets/imi-solarized-light.json",
+      "description": "The Solarized Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-synthwave84",
+      "name": "Synthwave84",
+      "file": "data/presets/imi-synthwave84.json",
+      "description": "The Synthwave84 theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-teenage-engineering",
+      "name": "Teenage Engineering",
+      "file": "data/presets/imi-teenage-engineering.json",
+      "description": "The Teenage Engineering theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-teenage-engine-d391",
+      "name": "Teenage Engineering Light",
+      "file": "data/presets/imi-teenage-engine-d391.json",
+      "description": "The Teenage Engineering Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-thinkpad",
+      "name": "Thinkpad",
+      "file": "data/presets/imi-thinkpad.json",
+      "description": "The Thinkpad theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-tokyo-night",
+      "name": "Tokyo Night",
+      "file": "data/presets/imi-tokyo-night.json",
+      "description": "The Tokyo Night theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-tokyo-night-light",
+      "name": "Tokyo Night Light",
+      "file": "data/presets/imi-tokyo-night-light.json",
+      "description": "The Tokyo Night Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-vercel",
+      "name": "Vercel",
+      "file": "data/presets/imi-vercel.json",
+      "description": "The Vercel theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-vesper",
+      "name": "Vesper",
+      "file": "data/presets/imi-vesper.json",
+      "description": "The Vesper theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-zen-burn",
+      "name": "Zen Burn",
+      "file": "data/presets/imi-zen-burn.json",
+      "description": "The Zen Burn theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "imi-zen-garden",
+      "name": "Zen Garden",
+      "file": "data/presets/imi-zen-garden.json",
+      "description": "The Zen Garden theme in dark mode: its colours across the desktop."
+    }
+  ],
+  "settings": [],
+  "upstreamComponents": []
+}

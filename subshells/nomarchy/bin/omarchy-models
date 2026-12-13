@@ -1,0 +1,103 @@
+#!/bin/bash
+
+# omarchy:summary=Run open models on this machine for your agents
+# omarchy:subcommand=use <best|recipe> [text|image|video|music] — Set up and run a model, best for this machine or a named recipe
+# omarchy:subcommand=list [--json] — List recipes and which fit this machine
+# omarchy:subcommand=status [--json] — Show the models that are set up, and whether a better one is recommended
+# omarchy:subcommand=start [recipe] — Start a model that's set up, the last one started by default
+# omarchy:subcommand=stop [--unless-used] [recipe...] — Stop models, or every running one; --unless-used leaves those in use
+# omarchy:subcommand=hold <recipe...> — Hold models as in use until standard input closes
+# omarchy:subcommand=update [recipe] — Update a model to the catalog's runtime, weights and settings
+# omarchy:subcommand=remove <recipe> — Remove a model's weights, manifests and unused image
+# omarchy:subcommand=share [--off] [recipe] — Share a model with the other machines on your tailnet
+# omarchy:subcommand=network [--json] — List the models shared on your tailnet
+# omarchy:subcommand=pair <host> [recipe] — Pair with a machine over SSH to use the models it shares
+# omarchy:subcommand=forget <host> — Unpair a machine and drop its models
+# omarchy:subcommand=logs [-n <lines>] [recipe] — Show a model's logs
+# omarchy:subcommand=link [setup <peer>] — Show the Spark cabled to this one, or prepare both
+# omarchy:examples=omarchy models use best text | omarchy models use best image | omarchy models use qwen3.8-27b-gufo | omarchy models stop | omarchy-models use --help
+
+# Ryoku: started without run-local, the helper still finds Nomarchy's compat root.
+export OMARCHY_PATH=${OMARCHY_PATH:-${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/nomarchy}
+PATH=$OMARCHY_PATH/bin:$PATH
+
+# The engine and its recipes come in omarchy-local-ai. Podman, which runs them,
+# and on an NVIDIA machine nvidia-container-toolkit, are installed when a model
+# is first set up. An NVIDIA GPU reaches the containers through the CDI spec the
+# toolkit writes on install and again at every boot.
+# Ryoku: omarchy-local-ai is Omarchy's own package, which Ryoku doesn't ship;
+# without it there is nothing to run, and the agents panel offers no models.
+if ! command -v omarchy-local-ai >/dev/null 2>&1; then
+  echo "Error: The local models engine (omarchy-local-ai) is not installed" >&2
+  exit 1
+fi
+run=(omarchy-local-ai "$@")
+
+# Ryoku: read from sysfs as omarchy-hw-nvidia does, without waking the GPU.
+has_nvidia() {
+  local device
+  for device in /sys/bus/pci/devices/*; do
+    [[ $(<"$device/vendor") == "0x10de" && $(<"$device/class") == 0x03* ]] && return 0
+  done 2>/dev/null
+  return 1
+}
+
+if [[ ${1:-} == "use" ]]; then
+  packages=(podman crun)
+  if has_nvidia; then
+    packages+=(nvidia-container-toolkit)
+  fi
+  missing=()
+  for package in "${packages[@]}"; do
+    omarchy-pkg-missing "$package" && missing+=("$package")
+  done
+
+  # The agents panel starts a setup in the background, with no terminal to ask
+  # for a password in, so polkit asks for it instead. The panel shows the
+  # setup's row while this runs and reads the reason from the Error line; 126
+  # is the password dialog dismissed, passed on as is.
+  # Ryoku: packages come through Ryoku's typed package helper (the one Settings
+  # and the store use, asked for through polkit), never pacman.
+  if ((${#missing[@]})); then
+    echo "Installing ${missing[*]}"
+    pkexec ryoku-host apps install --manager "$(ryoku-host pkgmgr)" "${missing[@]}" >/dev/null
+    status=$?
+    if [[ " $* " == *" --detach "* ]] && (( status == 126 )); then
+      echo "Error: Authentication was cancelled"
+      exit 126
+    fi
+    for package in "${missing[@]}"; do
+      if (( status != 0 )) || omarchy-pkg-missing "$package"; then
+        echo "Error: Couldn't install ${missing[*]}"
+        exit 1
+      fi
+    done
+  fi
+fi
+
+# Other machines pair with a shared model over SSH and start and stop it the
+# same way, so sharing first needs this machine's SSH server running.
+# Ryoku: the SSH server is a system daemon Ryoku manages, so it is never set up
+# from here: a share without one says so and opens Ryoku Settings' network
+# (VPN) page, where the tailnet and its access are looked after.
+if [[ ${1:-} == "share" && -n ${2:-} && ${2:-} != -* && " $* " != *" --off "* ]] && ! ss -Hltn 'sport = :22' 2>/dev/null | grep -q .; then
+  message="Ryoku manages the SSH server other machines use a shared model through. Turn it on, then share again."
+  echo "Error: $message"
+  if [[ ! -t 0 ]]; then
+    omarchy-notification-send -u critical "Couldn't share the model" "$message" || true
+    ryoku-shell hub open vpn >/dev/null 2>&1 || true
+  fi
+  exit 1
+fi
+
+# A model set up here gets a launcher of its own, and loses it when removed.
+# A setup handed to the background isn't done yet: the shell adds its launcher
+# once it is.
+if [[ ${1:-} == "use" || ${1:-} == "remove" ]]; then
+  "${run[@]}"
+  status=$?
+  omarchy-models-launchers
+  exit "$status"
+else
+  exec "${run[@]}"
+fi

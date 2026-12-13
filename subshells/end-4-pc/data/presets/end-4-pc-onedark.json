@@ -1,0 +1,21 @@
+{
+  "components": {
+    "bar": "end-4-pc",
+    "clipboard": "end-4-pc-clipboard",
+    "dock": "end-4-pc-dock",
+    "launcher": "end-4-pc-overview",
+    "lockscreen": "end-4-pc-lock",
+    "notification": "end-4-pc-notificationpopup",
+    "osd": "end-4-pc-onscreendisplay",
+    "overview": "end-4-pc-overview",
+    "polkit": "end-4-pc-polkit",
+    "powerMenu": "end-4-pc-sessionscreen",
+    "sidebar": "end-4-pc-sidebarright",
+    "wallpaperPicker": "end-4-pc-wallpaperselector"
+  },
+  "settings": {},
+  "system": {
+    "mode": "dark",
+    "colorscheme": "end-4-pc-onedark"
+  }
+}

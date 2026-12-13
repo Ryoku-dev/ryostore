@@ -1,0 +1,47 @@
+#!/bin/bash
+
+# omarchy:summary=Restart the shell
+# Ryoku: the shell is Ryoku's, so the restart is `ryoku-shell reload`; the
+# restart cover is Nomarchy's own small Quickshell instance.
+
+set -uo pipefail
+
+item_dir=$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." && pwd)
+cover_dir="${XDG_RUNTIME_DIR:-/run/user/$UID}/nomarchy"
+cover_socket="$cover_dir/restart-cover.sock"
+
+reveal() {
+  python3 - "$cover_socket" <<'PY' 2>/dev/null || true
+import socket, sys
+s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+s.connect(sys.argv[1])
+s.sendall(b"reveal\n")
+s.close()
+PY
+}
+
+# A restart takes the bar and wallpaper away and brings them back, and every
+# window resizes around the bar both times. The restart cover holds a still of
+# each screen over all that and fades into the fresh shell on the way out
+# (qml/covers/restart-cover). It quits at once where it has no display to cover.
+# Its socket appears once it has every still, and a line written there reveals.
+mkdir -p "$cover_dir"
+rm -f "$cover_socket"
+qs -n -p "$item_dir/qml/covers/restart-cover" >/dev/null 2>&1 &
+cover_pid=$!
+trap reveal EXIT
+
+deadline=$((SECONDS + 2))
+while (( SECONDS < deadline )) && kill -0 "$cover_pid" 2>/dev/null && [[ ! -S $cover_socket ]]; do
+  sleep 0.05
+done
+
+ryoku-shell reload || exit $?
+
+# Hold the still until the fresh desktop is up (the host answers desktopReady
+# once its bar has drawn); the cover gives up on its own after 10 seconds.
+deadline=$((SECONDS + 10))
+while (( SECONDS < deadline )) && kill -0 "$cover_pid" 2>/dev/null; do
+  [[ $(omarchy-shell -q nomarchy desktopReady 2>/dev/null) == true ]] && break
+  sleep 0.2
+done

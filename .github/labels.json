@@ -1,0 +1,6 @@
+[
+  {"name": "community", "color": "2c7fb8", "description": "Community contribution; reviewed to the same acceptance standard"},
+  {"name": "official", "color": "b78b32", "description": "Ryoku-maintained contribution authorized by a maintainer"},
+  {"name": "needs-content-review", "color": "d4a72c", "description": "A specific content concern needs human review, without automatic rejection"},
+  {"name": "declined: adult-content", "color": "b62324", "description": "Declared or maintainer-confirmed 18+ content; automatically closed"}
+]

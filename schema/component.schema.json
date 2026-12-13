@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ryoku-dev/ryostore/main/schema/component.schema.json",
+  "title": "Ryostore component folder (qml/components/<kind>/<id>/component.toml)",
+  "description": "Optional metadata for a discovered component. The folder name is the id and Main.qml is the entry; paths are relative to the item folder.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "display name; default: the folder name in title case"
+    },
+    "description": {
+      "type": "string"
+    },
+    "preview": {
+      "type": "string",
+      "pattern": "^qml/(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)[^\\\\\\u0000\\r\\n]+$"
+    },
+    "options": {
+      "type": "string",
+      "pattern": "^qml/(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)[^\\\\\\u0000\\r\\n]+\\.qml$"
+    },
+    "screenshots": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^screenshots/[^\\\\\\u0000\\r\\n]+$"
+      }
+    },
+    "requiresRuntime": {
+      "type": "boolean"
+    },
+    "windowManager": {
+      "type": "string",
+      "minLength": 1,
+      "description": "limits this part alone to one Ryoku window-manager provider (`ryoku wm use <name>`); it is unavailable and never loads elsewhere. Never with the item's requires.windowManager.",
+      "examples": [
+        "hyprland",
+        "niri",
+        "wayfire"
+      ]
+    },
+    "paths": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Item-relative globs under qml/ or bin/ (`*` and `?` within a segment, `**` across segments) for files only this part reaches; the compositor lint allows windowManager's calls in them. A glob naming a folder covers every file under it.",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:qml|bin)(?:/(?!\\.\\.?(?:/|$))[^/\\\\\\u0000\\r\\n]+)*$"
+      }
+    },
+    "include": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Item-relative globs under qml/, bin/ or data/ for files this part needs that its closure cannot see (a path it computes). Each must match a file.",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:qml|bin|data)(?:/(?!\\.\\.?(?:/|$))[^/\\\\\\u0000\\r\\n]+)*$"
+      }
+    },
+    "exclude": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Item-relative globs under qml/, bin/ or data/ for files this part's code names in string literals but never loads (pages a registry lists for a window this part never opens). Each must match a file.",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:qml|bin|data)(?:/(?!\\.\\.?(?:/|$))[^/\\\\\\u0000\\r\\n]+)*$"
+      }
+    }
+  },
+  "dependentRequired": {
+    "paths": [
+      "windowManager"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {"id":"clock","prefix":"tansuClock","label":"Tansu Clock","kind":"face","sizes":["stack","keys","tower","sticker"],"icon":"schedule","gloss":"時計"},
+  {"id":"todo","prefix":"tansuTodo","label":"Tansu To-Do","kind":"face","sizes":["full","2x2"],"icon":"checklist","gloss":"用事"},
+  {"id":"notes","prefix":"tansuNotes","label":"Tansu Sticky Notes","kind":"face","sizes":["default"],"icon":"sticky_note_2","gloss":"付箋"},
+  {"id":"image","prefix":"tansuImage","label":"Tansu Image","kind":"face","sizes":["default"],"icon":"image","gloss":"画像"},
+  {"id":"weather","prefix":"tansuWeather","label":"Tansu Weather","kind":"face","sizes":["classic","minimal"],"icon":"partly_cloudy_day","gloss":"天気"},
+  {"id":"calendar","prefix":"tansuCalendar","label":"Tansu Calendar","kind":"face","sizes":["full","2x2"],"icon":"calendar_month","gloss":"暦"},
+  {"id":"user","prefix":"tansuUser","label":"Tansu User Card","kind":"face","sizes":["default"],"icon":"account_circle","gloss":"名札"},
+  {"id":"palette","prefix":"tansuPalette","label":"Tansu Palette","kind":"face","sizes":["full","2x2"],"icon":"palette","gloss":"色"},
+  {"id":"lyrics","prefix":"tansuLyrics","label":"Tansu Lyrics","kind":"face","sizes":["default"],"icon":"lyrics","gloss":"歌詞"},
+  {"id":"visualizer","prefix":"tansuVisualizer","label":"Tansu Visualizer","kind":"face","sizes":["keycaps","bars","aurora","ring","dots","mirror","tide","ribbons","scope","pulse"],"icon":"graphic_eq","gloss":"音波"}
+]

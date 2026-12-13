@@ -1,0 +1,2313 @@
+{
+  "files": {
+    "bin/activate": {
+      "class": "adapter"
+    },
+    "bin/deactivate": {
+      "class": "adapter"
+    },
+    "bin/migrate-settings": {
+      "class": "adapter"
+    },
+    "bin/omarchy": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-account-add": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-account-exec": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-account-home": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-account-list": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-account-mode": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-account-remove": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-account-rename": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-account-state": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-account-use": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-prompt": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-usage-cache": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-usage-claude": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-usage-codex": {
+      "class": "adapter"
+    },
+    "bin/omarchy-agent-usage-update": {
+      "class": "adapter"
+    },
+    "bin/omarchy-audio-input-mute": {
+      "class": "adapter"
+    },
+    "bin/omarchy-audio-input-set-default": {
+      "class": "adapter"
+    },
+    "bin/omarchy-audio-output-set-default": {
+      "class": "adapter"
+    },
+    "bin/omarchy-audio-output-sink": {
+      "class": "adapter"
+    },
+    "bin/omarchy-audio-output-switch": {
+      "class": "adapter"
+    },
+    "bin/omarchy-audio-output-volume": {
+      "class": "adapter"
+    },
+    "bin/omarchy-audio-sink-availability": {
+      "class": "adapter"
+    },
+    "bin/omarchy-audio-source-switch": {
+      "class": "adapter"
+    },
+    "bin/omarchy-bar": {
+      "class": "adapter"
+    },
+    "bin/omarchy-bar-text-color": {
+      "class": "adapter"
+    },
+    "bin/omarchy-battery-low": {
+      "class": "adapter"
+    },
+    "bin/omarchy-battery-status": {
+      "class": "adapter"
+    },
+    "bin/omarchy-bluetooth-device": {
+      "class": "adapter"
+    },
+    "bin/omarchy-bluetooth-power": {
+      "class": "adapter"
+    },
+    "bin/omarchy-brightness-display": {
+      "class": "adapter"
+    },
+    "bin/omarchy-brightness-keyboard": {
+      "class": "adapter"
+    },
+    "bin/omarchy-capture-screenrecording": {
+      "class": "adapter"
+    },
+    "bin/omarchy-capture-screenshot": {
+      "class": "adapter"
+    },
+    "bin/omarchy-clipboard-open": {
+      "class": "adapter"
+    },
+    "bin/omarchy-clipboard-paste-file": {
+      "class": "adapter"
+    },
+    "bin/omarchy-clipboard-paste-text": {
+      "class": "adapter"
+    },
+    "bin/omarchy-cmd-missing": {
+      "class": "adapter"
+    },
+    "bin/omarchy-cmd-present": {
+      "class": "adapter"
+    },
+    "bin/omarchy-default-agent": {
+      "class": "adapter"
+    },
+    "bin/omarchy-default-browser": {
+      "class": "adapter"
+    },
+    "bin/omarchy-default-editor": {
+      "class": "adapter"
+    },
+    "bin/omarchy-default-terminal": {
+      "class": "adapter"
+    },
+    "bin/omarchy-disk-speedtest": {
+      "class": "adapter"
+    },
+    "bin/omarchy-display-text-size": {
+      "class": "adapter"
+    },
+    "bin/omarchy-dns": {
+      "class": "adapter"
+    },
+    "bin/omarchy-exec-argv": {
+      "class": "adapter"
+    },
+    "bin/omarchy-file-select": {
+      "class": "adapter"
+    },
+    "bin/omarchy-font-current": {
+      "class": "adapter"
+    },
+    "bin/omarchy-font-list": {
+      "class": "adapter"
+    },
+    "bin/omarchy-font-set": {
+      "class": "adapter"
+    },
+    "bin/omarchy-glyph": {
+      "class": "adapter"
+    },
+    "bin/omarchy-hw-display": {
+      "class": "adapter"
+    },
+    "bin/omarchy-hw-laptop-closed": {
+      "class": "adapter"
+    },
+    "bin/omarchy-image-selector": {
+      "class": "adapter"
+    },
+    "bin/omarchy-launch-browser": {
+      "class": "adapter"
+    },
+    "bin/omarchy-launch-config-editor": {
+      "class": "adapter"
+    },
+    "bin/omarchy-launch-editor": {
+      "class": "adapter"
+    },
+    "bin/omarchy-launch-floating-terminal-with-presentation": {
+      "class": "adapter"
+    },
+    "bin/omarchy-launch-or-focus": {
+      "class": "adapter"
+    },
+    "bin/omarchy-launch-or-focus-tui": {
+      "class": "adapter"
+    },
+    "bin/omarchy-launch-or-focus-webapp": {
+      "class": "adapter"
+    },
+    "bin/omarchy-launch-terminal": {
+      "class": "adapter"
+    },
+    "bin/omarchy-launch-tui": {
+      "class": "adapter"
+    },
+    "bin/omarchy-launch-versions": {
+      "class": "adapter"
+    },
+    "bin/omarchy-launch-webapp": {
+      "class": "adapter"
+    },
+    "bin/omarchy-menu": {
+      "class": "adapter"
+    },
+    "bin/omarchy-menu-emoji": {
+      "class": "adapter"
+    },
+    "bin/omarchy-menu-emoji-insert": {
+      "class": "adapter"
+    },
+    "bin/omarchy-menu-file": {
+      "class": "adapter"
+    },
+    "bin/omarchy-menu-images": {
+      "class": "adapter"
+    },
+    "bin/omarchy-menu-keybindings": {
+      "class": "adapter"
+    },
+    "bin/omarchy-menu-plugin": {
+      "class": "adapter"
+    },
+    "bin/omarchy-menu-select": {
+      "class": "adapter"
+    },
+    "bin/omarchy-menu-timezone": {
+      "class": "adapter"
+    },
+    "bin/omarchy-monitor-query": {
+      "class": "adapter"
+    },
+    "bin/omarchy-monitor-scale": {
+      "class": "adapter"
+    },
+    "bin/omarchy-monitor-state": {
+      "class": "adapter"
+    },
+    "bin/omarchy-network-band": {
+      "class": "adapter"
+    },
+    "bin/omarchy-network-password": {
+      "class": "adapter"
+    },
+    "bin/omarchy-network-qr": {
+      "class": "adapter"
+    },
+    "bin/omarchy-network-speedtest": {
+      "class": "adapter"
+    },
+    "bin/omarchy-network-status": {
+      "class": "adapter"
+    },
+    "bin/omarchy-notification-send": {
+      "class": "adapter"
+    },
+    "bin/omarchy-osd": {
+      "class": "adapter"
+    },
+    "bin/omarchy-pkg-missing": {
+      "class": "adapter"
+    },
+    "bin/omarchy-pkg-present": {
+      "class": "adapter"
+    },
+    "bin/omarchy-plugin": {
+      "class": "adapter"
+    },
+    "bin/omarchy-plugin-add": {
+      "class": "adapter"
+    },
+    "bin/omarchy-plugin-catalog": {
+      "class": "adapter"
+    },
+    "bin/omarchy-plugin-disable": {
+      "class": "adapter"
+    },
+    "bin/omarchy-plugin-enable": {
+      "class": "adapter"
+    },
+    "bin/omarchy-plugin-list": {
+      "class": "adapter"
+    },
+    "bin/omarchy-plugin-remove": {
+      "class": "adapter"
+    },
+    "bin/omarchy-plugin-rescan": {
+      "class": "adapter"
+    },
+    "bin/omarchy-plugin-update": {
+      "class": "adapter"
+    },
+    "bin/omarchy-plugin-validate": {
+      "class": "adapter"
+    },
+    "bin/omarchy-powerprofiles-list": {
+      "class": "adapter"
+    },
+    "bin/omarchy-powerprofiles-set": {
+      "class": "adapter"
+    },
+    "bin/omarchy-refresh-shell": {
+      "class": "adapter"
+    },
+    "bin/omarchy-reminder": {
+      "class": "adapter"
+    },
+    "bin/omarchy-remove-launcher-entry": {
+      "class": "adapter"
+    },
+    "bin/omarchy-restart-shell": {
+      "class": "adapter"
+    },
+    "bin/omarchy-shell": {
+      "class": "adapter"
+    },
+    "bin/omarchy-shim": {
+      "class": "adapter"
+    },
+    "bin/omarchy-sudo-passwordless": {
+      "class": "adapter"
+    },
+    "bin/omarchy-system-lock": {
+      "class": "adapter"
+    },
+    "bin/omarchy-system-logout": {
+      "class": "adapter"
+    },
+    "bin/omarchy-system-reboot": {
+      "class": "adapter"
+    },
+    "bin/omarchy-system-shutdown": {
+      "class": "adapter"
+    },
+    "bin/omarchy-system-sleep-lock": {
+      "class": "adapter"
+    },
+    "bin/omarchy-system-stats": {
+      "class": "adapter"
+    },
+    "bin/omarchy-system-wake": {
+      "class": "adapter"
+    },
+    "bin/omarchy-tailscale-send": {
+      "class": "adapter"
+    },
+    "bin/omarchy-theme-color": {
+      "class": "adapter"
+    },
+    "bin/omarchy-theme-current": {
+      "class": "adapter"
+    },
+    "bin/omarchy-theme-list": {
+      "class": "adapter"
+    },
+    "bin/omarchy-theme-set": {
+      "class": "adapter"
+    },
+    "bin/omarchy-theme-set-templates": {
+      "class": "adapter"
+    },
+    "bin/omarchy-theme-switcher": {
+      "class": "adapter"
+    },
+    "bin/omarchy-toggle-bar": {
+      "class": "adapter"
+    },
+    "bin/omarchy-toggle-idle": {
+      "class": "adapter"
+    },
+    "bin/omarchy-toggle-nightlight": {
+      "class": "adapter"
+    },
+    "bin/omarchy-toggle-notification-silencing": {
+      "class": "adapter"
+    },
+    "bin/omarchy-toggle-screensaver": {
+      "class": "adapter"
+    },
+    "bin/omarchy-toggle-touchpad": {
+      "class": "adapter"
+    },
+    "bin/omarchy-tray-context-menu": {
+      "class": "adapter"
+    },
+    "bin/omarchy-update": {
+      "class": "adapter"
+    },
+    "bin/omarchy-update-available": {
+      "class": "adapter"
+    },
+    "bin/omarchy-voxtype-config": {
+      "class": "adapter"
+    },
+    "bin/omarchy-voxtype-status": {
+      "class": "adapter"
+    },
+    "bin/omarchy-weather-icon": {
+      "class": "adapter"
+    },
+    "bin/omarchy-weather-location": {
+      "class": "adapter"
+    },
+    "bin/omarchy-weather-status": {
+      "class": "adapter"
+    },
+    "bin/palette": {
+      "class": "adapter"
+    },
+    "bin/run-local": {
+      "class": "adapter"
+    },
+    "data/colorschemes/nomarchy-catppuccin-latte.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-catppuccin.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-ethereal.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-flexoki-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-gruvbox.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-hackerman.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-jade-horse.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-kanagawa.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-last-horizon.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-lumon.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-lupine.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-matte-black.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-miasma.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-retro-82.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-ristretto.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-rose-pine.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-solitude.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-starship.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-tokyo-night.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-vantablack.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-white.json": {
+      "class": "ryoku-only"
+    },
+    "data/config/omarchy/shell.json": {
+      "class": "adapter"
+    },
+    "data/default/hypr/looknfeel.lua": {
+      "class": "adapter"
+    },
+    "data/default/i18n/ar/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ar/menu.json"
+    },
+    "data/default/i18n/ar/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ar/shell.json"
+    },
+    "data/default/i18n/bg/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/bg/menu.json"
+    },
+    "data/default/i18n/bg/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/bg/shell.json"
+    },
+    "data/default/i18n/bn/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/bn/menu.json"
+    },
+    "data/default/i18n/bn/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/bn/shell.json"
+    },
+    "data/default/i18n/ca/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ca/menu.json"
+    },
+    "data/default/i18n/ca/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ca/shell.json"
+    },
+    "data/default/i18n/cs/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/cs/menu.json"
+    },
+    "data/default/i18n/cs/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/cs/shell.json"
+    },
+    "data/default/i18n/da/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/da/menu.json"
+    },
+    "data/default/i18n/da/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/da/shell.json"
+    },
+    "data/default/i18n/de/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/de/menu.json"
+    },
+    "data/default/i18n/de/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/de/shell.json"
+    },
+    "data/default/i18n/el/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/el/menu.json"
+    },
+    "data/default/i18n/el/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/el/shell.json"
+    },
+    "data/default/i18n/en/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/en/menu.json"
+    },
+    "data/default/i18n/en/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/en/shell.json"
+    },
+    "data/default/i18n/es-MX/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/es-MX/menu.json"
+    },
+    "data/default/i18n/es-MX/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/es-MX/shell.json"
+    },
+    "data/default/i18n/et/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/et/menu.json"
+    },
+    "data/default/i18n/et/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/et/shell.json"
+    },
+    "data/default/i18n/fa/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fa/menu.json"
+    },
+    "data/default/i18n/fa/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fa/shell.json"
+    },
+    "data/default/i18n/fi/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fi/menu.json"
+    },
+    "data/default/i18n/fi/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fi/shell.json"
+    },
+    "data/default/i18n/fil/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fil/menu.json"
+    },
+    "data/default/i18n/fil/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fil/shell.json"
+    },
+    "data/default/i18n/fr/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fr/menu.json"
+    },
+    "data/default/i18n/fr/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fr/shell.json"
+    },
+    "data/default/i18n/ga/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ga/menu.json"
+    },
+    "data/default/i18n/ga/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ga/shell.json"
+    },
+    "data/default/i18n/he/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/he/menu.json"
+    },
+    "data/default/i18n/he/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/he/shell.json"
+    },
+    "data/default/i18n/hi/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/hi/menu.json"
+    },
+    "data/default/i18n/hi/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/hi/shell.json"
+    },
+    "data/default/i18n/hr/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/hr/menu.json"
+    },
+    "data/default/i18n/hr/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/hr/shell.json"
+    },
+    "data/default/i18n/hu/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/hu/menu.json"
+    },
+    "data/default/i18n/hu/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/hu/shell.json"
+    },
+    "data/default/i18n/id/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/id/menu.json"
+    },
+    "data/default/i18n/id/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/id/shell.json"
+    },
+    "data/default/i18n/is/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/is/menu.json"
+    },
+    "data/default/i18n/is/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/is/shell.json"
+    },
+    "data/default/i18n/it/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/it/menu.json"
+    },
+    "data/default/i18n/it/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/it/shell.json"
+    },
+    "data/default/i18n/ja/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ja/menu.json"
+    },
+    "data/default/i18n/ja/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ja/shell.json"
+    },
+    "data/default/i18n/ko/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ko/menu.json"
+    },
+    "data/default/i18n/ko/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ko/shell.json"
+    },
+    "data/default/i18n/locales.json": {
+      "class": "identical",
+      "upstream": "default/i18n/locales.json"
+    },
+    "data/default/i18n/lt/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/lt/menu.json"
+    },
+    "data/default/i18n/lt/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/lt/shell.json"
+    },
+    "data/default/i18n/lv/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/lv/menu.json"
+    },
+    "data/default/i18n/lv/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/lv/shell.json"
+    },
+    "data/default/i18n/ms/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ms/menu.json"
+    },
+    "data/default/i18n/ms/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ms/shell.json"
+    },
+    "data/default/i18n/nl/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/nl/menu.json"
+    },
+    "data/default/i18n/nl/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/nl/shell.json"
+    },
+    "data/default/i18n/no/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/no/menu.json"
+    },
+    "data/default/i18n/no/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/no/shell.json"
+    },
+    "data/default/i18n/pl/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/pl/menu.json"
+    },
+    "data/default/i18n/pl/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/pl/shell.json"
+    },
+    "data/default/i18n/pt-BR/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/pt-BR/menu.json"
+    },
+    "data/default/i18n/pt-BR/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/pt-BR/shell.json"
+    },
+    "data/default/i18n/pt/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/pt/menu.json"
+    },
+    "data/default/i18n/pt/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/pt/shell.json"
+    },
+    "data/default/i18n/ro/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ro/menu.json"
+    },
+    "data/default/i18n/ro/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ro/shell.json"
+    },
+    "data/default/i18n/ru/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ru/menu.json"
+    },
+    "data/default/i18n/ru/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ru/shell.json"
+    },
+    "data/default/i18n/si/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/si/menu.json"
+    },
+    "data/default/i18n/si/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/si/shell.json"
+    },
+    "data/default/i18n/sk/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sk/menu.json"
+    },
+    "data/default/i18n/sk/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sk/shell.json"
+    },
+    "data/default/i18n/sl/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sl/menu.json"
+    },
+    "data/default/i18n/sl/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sl/shell.json"
+    },
+    "data/default/i18n/sr/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sr/menu.json"
+    },
+    "data/default/i18n/sr/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sr/shell.json"
+    },
+    "data/default/i18n/sv/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sv/menu.json"
+    },
+    "data/default/i18n/sv/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sv/shell.json"
+    },
+    "data/default/i18n/sw/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sw/menu.json"
+    },
+    "data/default/i18n/sw/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sw/shell.json"
+    },
+    "data/default/i18n/ta/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ta/menu.json"
+    },
+    "data/default/i18n/ta/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ta/shell.json"
+    },
+    "data/default/i18n/th/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/th/menu.json"
+    },
+    "data/default/i18n/th/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/th/shell.json"
+    },
+    "data/default/i18n/tr/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/tr/menu.json"
+    },
+    "data/default/i18n/tr/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/tr/shell.json"
+    },
+    "data/default/i18n/uk/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/uk/menu.json"
+    },
+    "data/default/i18n/uk/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/uk/shell.json"
+    },
+    "data/default/i18n/ur/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ur/menu.json"
+    },
+    "data/default/i18n/ur/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ur/shell.json"
+    },
+    "data/default/i18n/uz/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/uz/menu.json"
+    },
+    "data/default/i18n/uz/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/uz/shell.json"
+    },
+    "data/default/i18n/vi/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/vi/menu.json"
+    },
+    "data/default/i18n/vi/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/vi/shell.json"
+    },
+    "data/default/i18n/zh-CN/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/zh-CN/menu.json"
+    },
+    "data/default/i18n/zh-CN/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/zh-CN/shell.json"
+    },
+    "data/default/i18n/zh-TW/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/zh-TW/menu.json"
+    },
+    "data/default/i18n/zh-TW/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/zh-TW/shell.json"
+    },
+    "data/default/omarchy/omarchy-menu.jsonc": {
+      "class": "adapter"
+    },
+    "data/default/omarchy/shortcuts": {
+      "class": "adapter"
+    },
+    "data/default/themed/hyprland.lua.tpl": {
+      "class": "adapter"
+    },
+    "data/default/themed/shell.toml.tpl": {
+      "class": "adapter"
+    },
+    "data/presets/nomarchy-catppuccin-latte.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-catppuccin.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-ethereal.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-flexoki-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-gruvbox.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-hackerman.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-jade-horse.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-kanagawa.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-last-horizon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-lumon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-lupine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-matte-black.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-miasma.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-retro-82.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-ristretto.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-rose-pine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-solitude.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-starship.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-tokyo-night.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-vantablack.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-white.json": {
+      "class": "ryoku-only"
+    },
+    "data/themes/catppuccin-latte/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/catppuccin-latte/colors.toml"
+    },
+    "data/themes/catppuccin-latte/preview.png": {
+      "class": "identical",
+      "upstream": "themes/catppuccin-latte/preview.png"
+    },
+    "data/themes/catppuccin/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/catppuccin/colors.toml"
+    },
+    "data/themes/catppuccin/preview.png": {
+      "class": "identical",
+      "upstream": "themes/catppuccin/preview.png"
+    },
+    "data/themes/ethereal/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/ethereal/colors.toml"
+    },
+    "data/themes/ethereal/preview.png": {
+      "class": "identical",
+      "upstream": "themes/ethereal/preview.png"
+    },
+    "data/themes/everforest/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/everforest/colors.toml"
+    },
+    "data/themes/everforest/preview.png": {
+      "class": "identical",
+      "upstream": "themes/everforest/preview.png"
+    },
+    "data/themes/flexoki-light/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/flexoki-light/colors.toml"
+    },
+    "data/themes/flexoki-light/preview.png": {
+      "class": "identical",
+      "upstream": "themes/flexoki-light/preview.png"
+    },
+    "data/themes/gruvbox/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/gruvbox/colors.toml"
+    },
+    "data/themes/gruvbox/preview.png": {
+      "class": "identical",
+      "upstream": "themes/gruvbox/preview.png"
+    },
+    "data/themes/hackerman/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/hackerman/colors.toml"
+    },
+    "data/themes/hackerman/preview.png": {
+      "class": "identical",
+      "upstream": "themes/hackerman/preview.png"
+    },
+    "data/themes/jade-horse/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/jade-horse/colors.toml"
+    },
+    "data/themes/jade-horse/preview.png": {
+      "class": "identical",
+      "upstream": "themes/jade-horse/preview.png"
+    },
+    "data/themes/kanagawa/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/kanagawa/colors.toml"
+    },
+    "data/themes/kanagawa/hyprland.lua": {
+      "class": "identical",
+      "upstream": "themes/kanagawa/hyprland.lua"
+    },
+    "data/themes/kanagawa/preview.png": {
+      "class": "identical",
+      "upstream": "themes/kanagawa/preview.png"
+    },
+    "data/themes/last-horizon/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/last-horizon/colors.toml"
+    },
+    "data/themes/last-horizon/hyprland.lua": {
+      "class": "identical",
+      "upstream": "themes/last-horizon/hyprland.lua"
+    },
+    "data/themes/last-horizon/preview.png": {
+      "class": "identical",
+      "upstream": "themes/last-horizon/preview.png"
+    },
+    "data/themes/lumon/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/lumon/colors.toml"
+    },
+    "data/themes/lumon/hyprland.lua": {
+      "class": "identical",
+      "upstream": "themes/lumon/hyprland.lua"
+    },
+    "data/themes/lumon/preview.png": {
+      "class": "identical",
+      "upstream": "themes/lumon/preview.png"
+    },
+    "data/themes/lupine/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/lupine/colors.toml"
+    },
+    "data/themes/lupine/preview.png": {
+      "class": "identical",
+      "upstream": "themes/lupine/preview.png"
+    },
+    "data/themes/matte-black/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/matte-black/colors.toml"
+    },
+    "data/themes/matte-black/preview.png": {
+      "class": "identical",
+      "upstream": "themes/matte-black/preview.png"
+    },
+    "data/themes/miasma/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/miasma/colors.toml"
+    },
+    "data/themes/miasma/preview.png": {
+      "class": "identical",
+      "upstream": "themes/miasma/preview.png"
+    },
+    "data/themes/nord/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/nord/colors.toml"
+    },
+    "data/themes/nord/preview.png": {
+      "class": "identical",
+      "upstream": "themes/nord/preview.png"
+    },
+    "data/themes/retro-82/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/retro-82/colors.toml"
+    },
+    "data/themes/retro-82/hyprland.lua": {
+      "class": "identical",
+      "upstream": "themes/retro-82/hyprland.lua"
+    },
+    "data/themes/retro-82/preview.png": {
+      "class": "identical",
+      "upstream": "themes/retro-82/preview.png"
+    },
+    "data/themes/ristretto/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/ristretto/colors.toml"
+    },
+    "data/themes/ristretto/preview.png": {
+      "class": "identical",
+      "upstream": "themes/ristretto/preview.png"
+    },
+    "data/themes/rose-pine/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/rose-pine/colors.toml"
+    },
+    "data/themes/rose-pine/preview.png": {
+      "class": "identical",
+      "upstream": "themes/rose-pine/preview.png"
+    },
+    "data/themes/solitude/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/solitude/colors.toml"
+    },
+    "data/themes/solitude/hyprland.lua": {
+      "class": "identical",
+      "upstream": "themes/solitude/hyprland.lua"
+    },
+    "data/themes/solitude/preview.png": {
+      "class": "identical",
+      "upstream": "themes/solitude/preview.png"
+    },
+    "data/themes/starship/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/starship/colors.toml"
+    },
+    "data/themes/starship/preview.png": {
+      "class": "identical",
+      "upstream": "themes/starship/preview.png"
+    },
+    "data/themes/tokyo-night/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/tokyo-night/colors.toml"
+    },
+    "data/themes/tokyo-night/preview.png": {
+      "class": "identical",
+      "upstream": "themes/tokyo-night/preview.png"
+    },
+    "data/themes/tokyo-night/shell.lock.toml": {
+      "class": "identical",
+      "upstream": "themes/tokyo-night/shell.lock.toml"
+    },
+    "data/themes/vantablack/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/vantablack/colors.toml"
+    },
+    "data/themes/vantablack/preview.png": {
+      "class": "identical",
+      "upstream": "themes/vantablack/preview.png"
+    },
+    "data/themes/white/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/white/colors.toml"
+    },
+    "data/themes/white/preview.png": {
+      "class": "identical",
+      "upstream": "themes/white/preview.png"
+    },
+    "qml/Host.qml": {
+      "class": "adapter"
+    },
+    "qml/Scene.qml": {
+      "class": "adapter"
+    },
+    "qml/components/bar/nomarchy/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/bar/nomarchy/Settings.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/nomarchy/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/nomarchy/Preview.qml": {
+      "class": "adapter"
+    },
+    "qml/components/notification/nomarchy-notifications/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/notification/nomarchy-notifications/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/osd/nomarchy-osd/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/osd/nomarchy-osd/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/powerMenu/nomarchy-system/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/powerMenu/nomarchy-system/component.toml": {
+      "class": "adapter"
+    },
+    "qml/nomarchy/Commons/AudioNodes.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Commons/AudioNodes.qml"
+    },
+    "qml/nomarchy/Commons/AudioNodesModel.js": {
+      "class": "identical",
+      "upstream": "shell/Commons/AudioNodesModel.js"
+    },
+    "qml/nomarchy/Commons/Border.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Commons/Border.qml"
+    },
+    "qml/nomarchy/Commons/BorderGeometry.js": {
+      "class": "identical",
+      "upstream": "shell/Commons/BorderGeometry.js"
+    },
+    "qml/nomarchy/Commons/Color.qml": {
+      "class": "adapter"
+    },
+    "qml/nomarchy/Commons/I18n.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Commons/I18n.qml"
+    },
+    "qml/nomarchy/Commons/InputDevices.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Commons/InputDevices.qml"
+    },
+    "qml/nomarchy/Commons/InputMethodProfile.js": {
+      "class": "identical",
+      "upstream": "shell/Commons/InputMethodProfile.js"
+    },
+    "qml/nomarchy/Commons/InputMethodState.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Commons/InputMethodState.qml"
+    },
+    "qml/nomarchy/Commons/IpcRegistry.qml": {
+      "class": "unverified",
+      "upstream": "shell/Commons/IpcRegistry.qml"
+    },
+    "qml/nomarchy/Commons/Numbers.js": {
+      "class": "identical",
+      "upstream": "shell/Commons/Numbers.js"
+    },
+    "qml/nomarchy/Commons/Plural.js": {
+      "class": "identical",
+      "upstream": "shell/Commons/Plural.js"
+    },
+    "qml/nomarchy/Commons/ShellIpc.qml": {
+      "class": "unverified",
+      "upstream": "shell/Commons/ShellIpc.qml"
+    },
+    "qml/nomarchy/Commons/Style.qml": {
+      "class": "adapter"
+    },
+    "qml/nomarchy/Commons/Translations.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Commons/Translations.qml"
+    },
+    "qml/nomarchy/Commons/UntypedInput.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Commons/UntypedInput.qml"
+    },
+    "qml/nomarchy/Commons/Util.qml": {
+      "class": "unverified",
+      "upstream": "shell/Commons/Util.qml"
+    },
+    "qml/nomarchy/Commons/WatchedFile.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Commons/WatchedFile.qml"
+    },
+    "qml/nomarchy/Commons/qmldir": {
+      "class": "adapter"
+    },
+    "qml/nomarchy/Runtime.qml": {
+      "class": "adapter"
+    },
+    "qml/nomarchy/Ui/BackgroundMedia.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/BackgroundMedia.qml"
+    },
+    "qml/nomarchy/Ui/BarIconButton.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/BarIconButton.qml"
+    },
+    "qml/nomarchy/Ui/BarIconContent.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/BarIconContent.qml"
+    },
+    "qml/nomarchy/Ui/BarIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/BarIndicator.qml"
+    },
+    "qml/nomarchy/Ui/BarWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/BarWidget.qml"
+    },
+    "qml/nomarchy/Ui/BorderOverlay.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/BorderOverlay.qml"
+    },
+    "qml/nomarchy/Ui/BorderSurface.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/BorderSurface.qml"
+    },
+    "qml/nomarchy/Ui/Button.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/Button.qml"
+    },
+    "qml/nomarchy/Ui/ButtonGroup.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/ButtonGroup.qml"
+    },
+    "qml/nomarchy/Ui/ConfirmDialog.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/ConfirmDialog.qml"
+    },
+    "qml/nomarchy/Ui/CursorSurface.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/CursorSurface.qml"
+    },
+    "qml/nomarchy/Ui/Dropdown.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/Dropdown.qml"
+    },
+    "qml/nomarchy/Ui/EdgeMist.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/EdgeMist.qml"
+    },
+    "qml/nomarchy/Ui/FilterInput.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/FilterInput.qml"
+    },
+    "qml/nomarchy/Ui/HeroButton.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/HeroButton.qml"
+    },
+    "qml/nomarchy/Ui/IconContentBounds.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/IconContentBounds.qml"
+    },
+    "qml/nomarchy/Ui/KeyboardPanel.qml": {
+      "class": "unverified",
+      "upstream": "shell/Ui/KeyboardPanel.qml"
+    },
+    "qml/nomarchy/Ui/MultiSelect.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/MultiSelect.qml"
+    },
+    "qml/nomarchy/Ui/NumberField.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/NumberField.qml"
+    },
+    "qml/nomarchy/Ui/OpticalGlyph.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/OpticalGlyph.qml"
+    },
+    "qml/nomarchy/Ui/OverlayWindow.qml": {
+      "class": "unverified",
+      "upstream": "shell/Ui/OverlayWindow.qml"
+    },
+    "qml/nomarchy/Ui/Panel.qml": {
+      "class": "unverified",
+      "upstream": "shell/Ui/Panel.qml"
+    },
+    "qml/nomarchy/Ui/PanelActionButton.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/PanelActionButton.qml"
+    },
+    "qml/nomarchy/Ui/PanelController.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/PanelController.qml"
+    },
+    "qml/nomarchy/Ui/PanelHero.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/PanelHero.qml"
+    },
+    "qml/nomarchy/Ui/PanelKeyCatcher.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/PanelKeyCatcher.qml"
+    },
+    "qml/nomarchy/Ui/PanelSectionHeader.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/PanelSectionHeader.qml"
+    },
+    "qml/nomarchy/Ui/PanelSeparator.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/PanelSeparator.qml"
+    },
+    "qml/nomarchy/Ui/PanelSlider.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/PanelSlider.qml"
+    },
+    "qml/nomarchy/Ui/PanelToolTip.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/PanelToolTip.qml"
+    },
+    "qml/nomarchy/Ui/PluginBarApi.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/PluginBarApi.qml"
+    },
+    "qml/nomarchy/Ui/PointerMoveGate.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/PointerMoveGate.qml"
+    },
+    "qml/nomarchy/Ui/PopupCard.qml": {
+      "class": "unverified",
+      "upstream": "shell/Ui/PopupCard.qml"
+    },
+    "qml/nomarchy/Ui/PopupMenuRow.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/PopupMenuRow.qml"
+    },
+    "qml/nomarchy/Ui/SearchableDropdown.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/SearchableDropdown.qml"
+    },
+    "qml/nomarchy/Ui/SizedImage.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/SizedImage.qml"
+    },
+    "qml/nomarchy/Ui/SpeedTestOverlay.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/SpeedTestOverlay.qml"
+    },
+    "qml/nomarchy/Ui/TextField.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/TextField.qml"
+    },
+    "qml/nomarchy/Ui/Toggle.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/Toggle.qml"
+    },
+    "qml/nomarchy/Ui/ToggleSwitch.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/Ui/ToggleSwitch.qml"
+    },
+    "qml/nomarchy/Ui/WheelScroll.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/WheelScroll.qml"
+    },
+    "qml/nomarchy/Ui/WidgetButton.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/WidgetButton.qml"
+    },
+    "qml/nomarchy/Ui/qmldir": {
+      "class": "adapter"
+    },
+    "qml/nomarchy/qmldir": {
+      "class": "adapter"
+    },
+    "qml/plugins/README.md": {
+      "class": "unverified",
+      "upstream": "shell/plugins/README.md"
+    },
+    "qml/plugins/agents/Agent.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/agents/Agent.qml"
+    },
+    "qml/plugins/agents/Main.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/agents/Main.qml"
+    },
+    "qml/plugins/agents/Panel.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/agents/Panel.qml"
+    },
+    "qml/plugins/agents/README.md": {
+      "class": "unverified",
+      "upstream": "shell/plugins/agents/README.md"
+    },
+    "qml/plugins/agents/assets/ace-step-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/ace-step-light.svg"
+    },
+    "qml/plugins/agents/assets/ace-step.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/ace-step.svg"
+    },
+    "qml/plugins/agents/assets/agy-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/agy-light.svg"
+    },
+    "qml/plugins/agents/assets/agy.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/agy.svg"
+    },
+    "qml/plugins/agents/assets/alibaba.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/alibaba.svg"
+    },
+    "qml/plugins/agents/assets/bfl-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/bfl-light.svg"
+    },
+    "qml/plugins/agents/assets/bfl.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/bfl.svg"
+    },
+    "qml/plugins/agents/assets/claude.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/claude.svg"
+    },
+    "qml/plugins/agents/assets/codex-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/codex-light.svg"
+    },
+    "qml/plugins/agents/assets/codex.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/codex.svg"
+    },
+    "qml/plugins/agents/assets/copilot-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/copilot-light.svg"
+    },
+    "qml/plugins/agents/assets/copilot.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/copilot.svg"
+    },
+    "qml/plugins/agents/assets/cursor-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/cursor-light.svg"
+    },
+    "qml/plugins/agents/assets/cursor.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/cursor.svg"
+    },
+    "qml/plugins/agents/assets/deepseek.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/deepseek.svg"
+    },
+    "qml/plugins/agents/assets/devin-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/devin-light.svg"
+    },
+    "qml/plugins/agents/assets/devin.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/devin.svg"
+    },
+    "qml/plugins/agents/assets/fireworks.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/fireworks.svg"
+    },
+    "qml/plugins/agents/assets/grok-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/grok-light.svg"
+    },
+    "qml/plugins/agents/assets/grok.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/grok.svg"
+    },
+    "qml/plugins/agents/assets/grokbot-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/grokbot-light.svg"
+    },
+    "qml/plugins/agents/assets/grokbot.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/grokbot.svg"
+    },
+    "qml/plugins/agents/assets/hermes-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/hermes-light.svg"
+    },
+    "qml/plugins/agents/assets/hermes.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/hermes.svg"
+    },
+    "qml/plugins/agents/assets/kimchi.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/kimchi.svg"
+    },
+    "qml/plugins/agents/assets/kimi-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/kimi-light.svg"
+    },
+    "qml/plugins/agents/assets/kimi.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/kimi.svg"
+    },
+    "qml/plugins/agents/assets/local-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/local-light.svg"
+    },
+    "qml/plugins/agents/assets/local.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/local.svg"
+    },
+    "qml/plugins/agents/assets/minimax-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/minimax-light.svg"
+    },
+    "qml/plugins/agents/assets/minimax.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/minimax.svg"
+    },
+    "qml/plugins/agents/assets/muse-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/muse-light.svg"
+    },
+    "qml/plugins/agents/assets/muse.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/muse.svg"
+    },
+    "qml/plugins/agents/assets/nvidia.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/nvidia.svg"
+    },
+    "qml/plugins/agents/assets/ollama-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/ollama-light.svg"
+    },
+    "qml/plugins/agents/assets/ollama.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/ollama.svg"
+    },
+    "qml/plugins/agents/assets/opencode-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/opencode-light.svg"
+    },
+    "qml/plugins/agents/assets/opencode.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/opencode.svg"
+    },
+    "qml/plugins/agents/assets/openrouter-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/openrouter-light.svg"
+    },
+    "qml/plugins/agents/assets/openrouter.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/openrouter.svg"
+    },
+    "qml/plugins/agents/assets/qwen.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/qwen.svg"
+    },
+    "qml/plugins/agents/assets/stability.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/stability.svg"
+    },
+    "qml/plugins/agents/assets/synthetic-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/synthetic-light.svg"
+    },
+    "qml/plugins/agents/assets/synthetic.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/synthetic.svg"
+    },
+    "qml/plugins/agents/assets/tencent.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/tencent.svg"
+    },
+    "qml/plugins/agents/assets/thinkingmachines-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/thinkingmachines-light.svg"
+    },
+    "qml/plugins/agents/assets/thinkingmachines.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/thinkingmachines.svg"
+    },
+    "qml/plugins/agents/assets/vibe.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/vibe.svg"
+    },
+    "qml/plugins/agents/assets/zai-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/zai-light.svg"
+    },
+    "qml/plugins/agents/assets/zai.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/zai.svg"
+    },
+    "qml/plugins/agents/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/manifest.json"
+    },
+    "qml/plugins/bar/Bar.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/Bar.qml"
+    },
+    "qml/plugins/bar/BarModel.js": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/BarModel.js"
+    },
+    "qml/plugins/bar/README.md": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/README.md"
+    },
+    "qml/plugins/bar/indicators/Dnd.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/bar/indicators/Dnd.qml"
+    },
+    "qml/plugins/bar/indicators/NightLight.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/indicators/NightLight.qml"
+    },
+    "qml/plugins/bar/indicators/Reminder.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/bar/indicators/Reminder.qml"
+    },
+    "qml/plugins/bar/indicators/ScreenRecording.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/indicators/ScreenRecording.qml"
+    },
+    "qml/plugins/bar/indicators/StayAwake.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/indicators/StayAwake.qml"
+    },
+    "qml/plugins/bar/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/bar/manifest.json"
+    },
+    "qml/plugins/bar/qmldir": {
+      "class": "adapter"
+    },
+    "qml/plugins/bar/widgets/ActiveWindow.manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/bar/widgets/ActiveWindow.manifest.json"
+    },
+    "qml/plugins/bar/widgets/ActiveWindow.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/widgets/ActiveWindow.qml"
+    },
+    "qml/plugins/bar/widgets/Indicators.manifest.json": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/widgets/Indicators.manifest.json"
+    },
+    "qml/plugins/bar/widgets/Indicators.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/widgets/Indicators.qml"
+    },
+    "qml/plugins/bar/widgets/KeyboardLayout.manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/bar/widgets/KeyboardLayout.manifest.json"
+    },
+    "qml/plugins/bar/widgets/KeyboardLayout.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/widgets/KeyboardLayout.qml"
+    },
+    "qml/plugins/bar/widgets/KeyboardLayoutModel.js": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/widgets/KeyboardLayoutModel.js"
+    },
+    "qml/plugins/bar/widgets/Microphone.manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/bar/widgets/Microphone.manifest.json"
+    },
+    "qml/plugins/bar/widgets/Microphone.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/widgets/Microphone.qml"
+    },
+    "qml/plugins/bar/widgets/Spacer.manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/bar/widgets/Spacer.manifest.json"
+    },
+    "qml/plugins/bar/widgets/Spacer.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/bar/widgets/Spacer.qml"
+    },
+    "qml/plugins/bar/widgets/SystemUpdate.manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/bar/widgets/SystemUpdate.manifest.json"
+    },
+    "qml/plugins/bar/widgets/SystemUpdate.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/widgets/SystemUpdate.qml"
+    },
+    "qml/plugins/bar/widgets/Tray.manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/bar/widgets/Tray.manifest.json"
+    },
+    "qml/plugins/bar/widgets/Tray.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/bar/widgets/Tray.qml"
+    },
+    "qml/plugins/bar/widgets/TrayModel.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/bar/widgets/TrayModel.js"
+    },
+    "qml/plugins/bar/widgets/Workspaces.manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/bar/widgets/Workspaces.manifest.json"
+    },
+    "qml/plugins/bar/widgets/Workspaces.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/bar/widgets/Workspaces.qml"
+    },
+    "qml/plugins/dev-gallery/GalleryPanel.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/dev-gallery/GalleryPanel.qml"
+    },
+    "qml/plugins/dev-gallery/manifest.json": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/dev-gallery/manifest.json"
+    },
+    "qml/plugins/emojis/EmojiSearch.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/emojis/EmojiSearch.js"
+    },
+    "qml/plugins/emojis/Emojis.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/emojis/Emojis.qml"
+    },
+    "qml/plugins/emojis/emojis.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/emojis/emojis.json"
+    },
+    "qml/plugins/emojis/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/emojis/manifest.json"
+    },
+    "qml/plugins/image-picker/ImagePicker.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/image-picker/ImagePicker.qml"
+    },
+    "qml/plugins/image-picker/ImagePickerModel.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/image-picker/ImagePickerModel.js"
+    },
+    "qml/plugins/image-picker/PreviewHold.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/image-picker/PreviewHold.qml"
+    },
+    "qml/plugins/image-picker/list.sh": {
+      "class": "identical",
+      "upstream": "shell/plugins/image-picker/list.sh"
+    },
+    "qml/plugins/image-picker/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/image-picker/manifest.json"
+    },
+    "qml/plugins/menu/BarWidget.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/menu/BarWidget.qml"
+    },
+    "qml/plugins/menu/Menu.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/menu/Menu.qml"
+    },
+    "qml/plugins/menu/MenuModel.js": {
+      "class": "unverified",
+      "upstream": "shell/plugins/menu/MenuModel.js"
+    },
+    "qml/plugins/menu/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/menu/manifest.json"
+    },
+    "qml/plugins/notifications/DeedButton.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/notifications/DeedButton.qml"
+    },
+    "qml/plugins/notifications/Delivery.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Delivery.js"
+    },
+    "qml/plugins/notifications/Detect.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Detect.js"
+    },
+    "qml/plugins/notifications/Icons.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Icons.js"
+    },
+    "qml/plugins/notifications/Layout.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Layout.js"
+    },
+    "qml/plugins/notifications/Markup.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Markup.js"
+    },
+    "qml/plugins/notifications/Security.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Security.js"
+    },
+    "qml/plugins/notifications/Service.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/notifications/Service.qml"
+    },
+    "qml/plugins/notifications/Store.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Store.js"
+    },
+    "qml/plugins/notifications/Toast.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/notifications/Toast.qml"
+    },
+    "qml/plugins/notifications/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/manifest.json"
+    },
+    "qml/plugins/osd/Osd.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/osd/Osd.qml"
+    },
+    "qml/plugins/osd/OsdModel.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/osd/OsdModel.js"
+    },
+    "qml/plugins/osd/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/osd/manifest.json"
+    },
+    "qml/plugins/panels/audio/Model.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/audio/Model.js"
+    },
+    "qml/plugins/panels/audio/Panel.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/panels/audio/Panel.qml"
+    },
+    "qml/plugins/panels/audio/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/audio/manifest.json"
+    },
+    "qml/plugins/panels/bluetooth/Model.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/bluetooth/Model.js"
+    },
+    "qml/plugins/panels/bluetooth/Panel.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/panels/bluetooth/Panel.qml"
+    },
+    "qml/plugins/panels/bluetooth/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/bluetooth/manifest.json"
+    },
+    "qml/plugins/panels/clock/BarWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/panels/clock/BarWidget.qml"
+    },
+    "qml/plugins/panels/clock/Model.js": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/panels/clock/Model.js"
+    },
+    "qml/plugins/panels/clock/Panel.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/panels/clock/Panel.qml"
+    },
+    "qml/plugins/panels/clock/WallClock.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/clock/WallClock.qml"
+    },
+    "qml/plugins/panels/clock/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/clock/manifest.json"
+    },
+    "qml/plugins/panels/disk-speedtest/Panel.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/disk-speedtest/Panel.qml"
+    },
+    "qml/plugins/panels/disk-speedtest/manifest.json": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/panels/disk-speedtest/manifest.json"
+    },
+    "qml/plugins/panels/dropbox/DropboxIcon.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/dropbox/DropboxIcon.qml"
+    },
+    "qml/plugins/panels/dropbox/Model.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/dropbox/Model.js"
+    },
+    "qml/plugins/panels/dropbox/Panel.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/panels/dropbox/Panel.qml"
+    },
+    "qml/plugins/panels/dropbox/Service.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/panels/dropbox/Service.qml"
+    },
+    "qml/plugins/panels/dropbox/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/dropbox/manifest.json"
+    },
+    "qml/plugins/panels/dropbox/status.py": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/dropbox/status.py"
+    },
+    "qml/plugins/panels/elsewhen/Arc.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/elsewhen/Arc.js"
+    },
+    "qml/plugins/panels/elsewhen/ArcText.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/elsewhen/ArcText.qml"
+    },
+    "qml/plugins/panels/elsewhen/Avatar.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/elsewhen/Avatar.qml"
+    },
+    "qml/plugins/panels/elsewhen/CityMatches.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/elsewhen/CityMatches.qml"
+    },
+    "qml/plugins/panels/elsewhen/CityRow.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/panels/elsewhen/CityRow.qml"
+    },
+    "qml/plugins/panels/elsewhen/CitySearch.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/elsewhen/CitySearch.qml"
+    },
+    "qml/plugins/panels/elsewhen/DaylightStrip.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/elsewhen/DaylightStrip.qml"
+    },
+    "qml/plugins/panels/elsewhen/Globe.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/panels/elsewhen/Globe.qml"
+    },
+    "qml/plugins/panels/elsewhen/GlobeFooter.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/elsewhen/GlobeFooter.qml"
+    },
+    "qml/plugins/panels/elsewhen/GlobeModel.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/elsewhen/GlobeModel.js"
+    },
+    "qml/plugins/panels/elsewhen/Greetings.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/elsewhen/Greetings.js"
+    },
+    "qml/plugins/panels/elsewhen/HeroTitle.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/elsewhen/HeroTitle.qml"
+    },
+    "qml/plugins/panels/elsewhen/MiniGlobe.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/panels/elsewhen/MiniGlobe.qml"
+    },
+    "qml/plugins/panels/elsewhen/Model.js": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/panels/elsewhen/Model.js"
+    },
+    "qml/plugins/panels/elsewhen/MoonDot.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/elsewhen/MoonDot.qml"
+    },
+    "qml/plugins/panels/elsewhen/Panel.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/panels/elsewhen/Panel.qml"
+    },
+    "qml/plugins/panels/elsewhen/Sun.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/elsewhen/Sun.js"
+    },
+    "qml/plugins/panels/elsewhen/cities.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/elsewhen/cities.json"
+    },
+    "qml/plugins/panels/elsewhen/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/elsewhen/manifest.json"
+    },
+    "qml/plugins/panels/elsewhen/world.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/elsewhen/world.json"
+    },
+    "qml/plugins/panels/monitor/Model.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/monitor/Model.js"
+    },
+    "qml/plugins/panels/monitor/Panel.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/panels/monitor/Panel.qml"
+    },
+    "qml/plugins/panels/monitor/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/monitor/manifest.json"
+    },
+    "qml/plugins/panels/network/Model.js": {
+      "class": "unverified",
+      "upstream": "shell/plugins/panels/network/Model.js"
+    },
+    "qml/plugins/panels/network/Panel.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/panels/network/Panel.qml"
+    },
+    "qml/plugins/panels/network/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/network/manifest.json"
+    },
+    "qml/plugins/panels/power/Model.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/power/Model.js"
+    },
+    "qml/plugins/panels/power/Panel.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/panels/power/Panel.qml"
+    },
+    "qml/plugins/panels/power/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/power/manifest.json"
+    },
+    "qml/plugins/panels/speedtest/Panel.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/speedtest/Panel.qml"
+    },
+    "qml/plugins/panels/speedtest/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/speedtest/manifest.json"
+    },
+    "qml/plugins/panels/tailscale/Model.js": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/panels/tailscale/Model.js"
+    },
+    "qml/plugins/panels/tailscale/Panel.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/panels/tailscale/Panel.qml"
+    },
+    "qml/plugins/panels/tailscale/README.md": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/tailscale/README.md"
+    },
+    "qml/plugins/panels/tailscale/Service.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/panels/tailscale/Service.qml"
+    },
+    "qml/plugins/panels/tailscale/TailscaleIcon.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/tailscale/TailscaleIcon.qml"
+    },
+    "qml/plugins/panels/tailscale/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/tailscale/manifest.json"
+    },
+    "qml/plugins/panels/weather/BarWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/weather/BarWidget.qml"
+    },
+    "qml/plugins/panels/weather/Model.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/weather/Model.js"
+    },
+    "qml/plugins/panels/weather/Panel.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/panels/weather/Panel.qml"
+    },
+    "qml/plugins/panels/weather/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/weather/manifest.json"
+    },
+    "qml/plugins/panels/wifiqr/Model.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/wifiqr/Model.js"
+    },
+    "qml/plugins/panels/wifiqr/Panel.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/panels/wifiqr/Panel.qml"
+    },
+    "qml/plugins/panels/wifiqr/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/panels/wifiqr/manifest.json"
+    },
+    "qml/plugins/reminders/ReminderFlow.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/reminders/ReminderFlow.qml"
+    },
+    "qml/plugins/reminders/ReminderFlowModel.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/reminders/ReminderFlowModel.js"
+    },
+    "qml/plugins/reminders/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/reminders/manifest.json"
+    },
+    "qml/plugins/services/battery/Service.qml": {
+      "class": "unverified",
+      "upstream": "shell/plugins/services/battery/Service.qml"
+    },
+    "qml/plugins/services/battery/manifest.json": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/services/battery/manifest.json"
+    },
+    "qml/plugins/services/media/BarWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/services/media/BarWidget.qml"
+    },
+    "qml/plugins/services/media/MediaModel.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/services/media/MediaModel.js"
+    },
+    "qml/plugins/services/media/Service.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "shell/plugins/services/media/Service.qml"
+    },
+    "qml/plugins/services/media/manifest.json": {
+      "class": "identical",
+      "upstream": "shell/plugins/services/media/manifest.json"
+    },
+    "qml/services/AppLibrary.qml": {
+      "class": "adapter"
+    },
+    "qml/services/AppSearch.js": {
+      "class": "adapter"
+    },
+    "qml/services/AuthServiceStore.js": {
+      "class": "adapter"
+    },
+    "qml/services/BarWidgetRegistry.qml": {
+      "class": "adapter"
+    },
+    "qml/services/BrightnessKeys.qml": {
+      "class": "adapter"
+    },
+    "qml/services/BrightnessModel.js": {
+      "class": "adapter"
+    },
+    "qml/services/PluginAppLibraryApi.qml": {
+      "class": "adapter"
+    },
+    "qml/services/PluginBarStateApi.qml": {
+      "class": "adapter"
+    },
+    "qml/services/PluginBarWidgetRegistryApi.qml": {
+      "class": "adapter"
+    },
+    "qml/services/PluginFirstPartyServiceApi.qml": {
+      "class": "adapter"
+    },
+    "qml/services/PluginRegistry.qml": {
+      "class": "adapter"
+    },
+    "qml/services/PluginRegistryApi.qml": {
+      "class": "adapter"
+    },
+    "qml/services/PluginShellApi.qml": {
+      "class": "adapter"
+    },
+    "qml/services/desktop-entries.sh": {
+      "class": "adapter"
+    },
+    "qml/services/qmldir": {
+      "class": "adapter"
+    }
+  },
+  "linesCounted": false,
+  "patchedLines": 0,
+  "revisions": {
+    "basecamp/omarchy": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b"
+  },
+  "schema": 1,
+  "summary": {
+    "adapter": 179,
+    "identical": 266,
+    "patched": 37,
+    "ryoku-only": 47,
+    "transformed-only": 51,
+    "unverified": 41
+  }
+}

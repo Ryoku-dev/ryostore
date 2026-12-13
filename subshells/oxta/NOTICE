@@ -1,0 +1,77 @@
+0xta
+====
+
+0xta is the Ryoku port of Ambxst by Axenide (Adriano Tisera),
+https://github.com/Axenide/Ambxst, pinned at commit
+730f0f7bce1cc11740ac98ff3141f14bbc968fb2 (Ambxst 1.4.1 plus seven commits).
+
+Ambxst code is licensed under the GNU Affero General Public License version 3
+(LICENSE, unchanged). The Ryoku adapters and generated files in this item are
+offered under the same terms. Ryoku and the Ryoku store are GPL-3.0; the two
+licences combine under section 13 of the AGPL.
+
+Name and trademark
+------------------
+"Ambxst is a trademark of Adriano Tisera. The name, logo and icon may not be
+used to imply official status, endorsement, or affiliation without explicit
+permission." (assets/ambxst/TRADEMARK.md upstream)
+
+This item is not affiliated with or endorsed by Ambxst or its author. It is
+named 0xta and mentions Ambxst only to credit its origin. The Ambxst logos
+(assets/ambxst/*.svg, CC BY-NC 4.0) are not shipped. Every place upstream
+draws them (the bar's launcher button, the empty notification history) shows
+the current Ryoku logo instead, at the same size, placement and tint:
+
+  qml/assets/ryoku/logo-mark.svg
+    copied from Ryoku, ryoku/shell/quickshell/welcome/art/logo-mark.svg
+    (https://github.com/Ryoku-dev/ryoku, commit
+    512874f83ae836052560c7c92ca819e3d8158ecf), GPL-3.0.
+
+Visible "Ambxst" strings (the island's default text) read "0xta".
+
+Third-party material
+--------------------
+- qml/assets/sound/polite-warning-tone.wav: "Polite Warning Tone" by nlux,
+  https://freesound.org/s/622773/, licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Unmodified.
+- qml/assets/fonts/phosphor/Phosphor-Bold.ttf: Phosphor Icons 2.1.2 by
+  Phosphor Icons (Helena Zhang and Tobias Fried), https://phosphoricons.com,
+  MIT licence (qml/assets/fonts/phosphor/LICENSE). Ambxst's installer
+  downloads the same release; this item ships it so the icons render.
+- Fonts the presets name, installed for the user with the item (sources and
+  checksums in PROVENANCE.txt), all unmodified and licensed under the SIL
+  Open Font License 1.1:
+  - Roboto Condensed and Roboto Mono, (c) 2011 The Roboto Project Authors
+    (https://github.com/googlefonts/roboto-classic), from Google Fonts:
+    data/fonts/RobotoCondensed-wght.ttf (data/fonts/OFL-RobotoCondensed.txt),
+    data/fonts/RobotoMono-wght.ttf (data/fonts/OFL-RobotoMono.txt).
+  - Terminus (TTF) 4.49.3, (c) 2010 Dimitar Toshkov Zhekov (Reserved Font
+    Name "Terminus Font") and (c) 2011-2023 Tilman Blumenbach (Reserved Font
+    Name "Terminus (TTF)"), https://files.ax86.net/terminus-ttf/:
+    data/fonts/TerminusTTF-*.ttf (data/fonts/OFL-Terminus.txt).
+  - Iosevka Nerd Font Mono, Iosevka (c) 2015-2023 Renzhi Li
+    (https://github.com/be5invis/Iosevka), patched by Nerd Fonts 3.5.1
+    (https://github.com/ryanoasis/nerd-fonts, MIT; its added glyph sets keep
+    their own licences, listed in the project's license-audit.md):
+    data/fonts/IosevkaNerdFontMono-Regular.ttf (data/fonts/OFL-Iosevka.txt).
+- qml/modules/services/Brightness.qml upstream was "From caelestia-dots/shell
+  with modifications. License: GPLv3"
+  (https://github.com/caelestia-dots/shell). The port replaces that file with
+  a Ryoku adapter; the attribution is kept here.
+- qml/modules/components/BarPopup.qml: "Inspired by end-4/dots-hyprland"
+  (https://github.com/end-4/dots-hyprland, GPL-3.0).
+- Ambxst's author credits end-4 for code he "yoinked" from end-4's projects
+  (https://github.com/end-4).
+
+Upstream credits (from the Ambxst README)
+-----------------------------------------
+- outfoxxed (https://outfoxxed.me/) for creating Quickshell.
+- end-4 (https://github.com/end-4) for his projects and code.
+- soramanew (https://github.com/soramanew) for help with Quickshell.
+- tr1x_em (https://trix.is-a.dev/).
+- Darsh (https://github.com/its-darsh), creator of Fabric.
+- Mario (https://github.com/mariokhz).
+- Samouly (https://samouly.is-a.dev/).
+- Brys (https://github.com/brys0).
+- Zen (https://github.com/wer-zen).
+- kh.

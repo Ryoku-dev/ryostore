@@ -1,0 +1,18 @@
+{
+  "components": {
+    "cheatsheet": "iris-cheatsheet",
+    "dock": "shima",
+    "launcher": "spotlight",
+    "osd": "iris-onscreendisplay",
+    "overview": "iris-orbit",
+    "polkit": "iris-polkit",
+    "powerMenu": "iris-session",
+    "sidebar": "iris-control-center",
+    "wallpaperPicker": "iris-wallpapers"
+  },
+  "settings": {},
+  "system": {
+    "mode": "light",
+    "colorscheme": "iris-catppuccin-latte"
+  }
+}

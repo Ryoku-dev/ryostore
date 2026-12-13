@@ -1,0 +1,20 @@
+HakuSpace port for Ryoku
+
+Based on HakuSpace by Hakuimaku (https://github.com/hakuimaku/hakuspace),
+MIT licence, upstream commit 1cc1afbb7ba2812cb84eac2f104396769de30f50.
+The upstream LICENSE is kept unchanged in LICENSE.
+
+qml/hakuspace/ holds the upstream Hikai Quickshell files, copied verbatim except
+where adapters/ (Ryoku seams onto Ryoku services) replace a file and the
+call-site patches data/upstream/integration.json records. qml/components/bar/hakuspace/,
+qml/components/ and adapters/ are Ryoku Team work under the same MIT terms.
+The accent colour schemes in data/colorschemes/ are derived from upstream's
+config/UiCatalog.js and config/Design.qml.
+
+screenshots/hikai-1.webp and screenshots/hikai-2.webp are upstream's captures
+(assets/screenshot/hikai-1.webp, hikai-2.webp), re-encoded to 1920x1080 WebP,
+under the same MIT terms. preview.webp is a Ryoku lab capture of this port with
+its default preset, over subshells/python/tests/capture-wallpaper.png.
+
+The bar mark is a Nerd Font (Material Design Icons) glyph; no third-party logo
+ships with this item.

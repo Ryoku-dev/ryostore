@@ -1,0 +1,294 @@
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import posixpath
+import re
+import subprocess
+import sys
+import tempfile
+
+from ..catalogue import ID_PATTERN, generate_category, load_item
+from ..keybindings import item_keybinding_problems
+from .apply import apply_plan
+from .github import GitHub
+from .merge import plan_update
+from .model import (ANNOUNCEMENT, CANDIDATE, CONFIG, CONFLICTS, DIVERGENCE, LOCK, Integration, UpstreamError, glob_match,
+                    json_bytes, load_conflicts, load_lock, local_path, lock_value, safe_glob)
+from .report import local_commits, markdown, record
+from .repository import advance_branch, check_policy, commit_candidate, preflight_outputs, publication_pending
+from .source import GitSource
+
+
+def item_path(root: Path, item_id: str) -> Path:
+    if not ID_PATTERN.fullmatch(item_id):
+        raise UpstreamError("Invalid subshell id")
+    item = local_path(root, "subshells/" + item_id)
+    if not local_path(item, "item.toml").is_file():
+        raise UpstreamError("Unknown subshell")
+    return item
+
+
+def output(name: str, value: str) -> None:
+    if file := os.environ.get("GITHUB_OUTPUT"):
+        with open(file, "a") as target:
+            target.write(name + "=" + value + "\n")
+
+
+def tracked_items(root: Path) -> list[str]:
+    """Every subshell with an integration that tracks an upstream (disabled ones included)."""
+    items = []
+    for config in sorted(local_path(root, "subshells").glob("*/" + CONFIG)):
+        item = config.parents[2]
+        if (item / "item.toml").is_file() and Integration.load(item).origin == "upstream":
+            items.append(item.name)
+    return items
+
+
+def open_sources(args, integration: Integration, *, fetch: bool = True) -> dict:
+    cache = Path(args.cache).expanduser()
+    return {u.repo: GitSource(cache, u.repo, u.branch, [u.revision], fetch=fetch) for u in integration.upstreams}
+
+
+def write_item(item: Path, relative: str, data: bytes | None) -> None:
+    path = local_path(item, relative)
+    if data is None:
+        path.unlink(missing_ok=True)
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+
+
+def derive_inputs(entries, paths) -> set[str]:
+    """The upstream files the extractors may read: every path an entry string names exactly or by glob, everything
+    under a named folder, and, for a named file, everything beside and below it (extractors check sibling faces,
+    widget folders and manifests). `paths` are item-relative upstream paths."""
+    paths = set(paths)
+    every = {d for p in paths for d in _parents(p)}
+    globs, prefixes = [], []
+    for entry in entries if isinstance(entries, list) else []:
+        for value in entry.values() if isinstance(entry, dict) else ():
+            if not isinstance(value, str) or ":" in value or not safe_glob(value.rstrip("/")):
+                continue
+            value = value.rstrip("/")
+            if "*" in value:
+                globs.append(value)
+            elif value in paths:
+                parent = posixpath.dirname(value)
+                prefixes.append(parent + "/" if parent else None)
+                globs.append(value)
+            elif value in every:
+                prefixes.append(value + "/")
+    return {p for p in paths if any(glob_match(g, p) is not None for g in globs) or any(x and p.startswith(x) for x in prefixes)}
+
+
+def _parents(path: str):
+    while (path := posixpath.dirname(path)):
+        yield path
+
+
+def upstream_new(item: Path, integration: Integration, sources: dict) -> tuple[list[str], list[str]]:
+    """Run the static extractors on the primary upstream's head, for the PR's "New: ..." list."""
+    entries = integration.raw.get("derive")
+    if not entries:
+        return [], []
+    from .derive import derive
+    primary = integration.primary
+    source = sources[primary.repo]
+    tree = {primary.item_path(p): p for p in source.files(source.head)}
+    tree.pop(None, None)
+    wanted = {tree[p] for p in derive_inputs(entries, tree)}
+    with tempfile.TemporaryDirectory(prefix="ryoku-upstream-tree-") as folder:
+        root = Path(folder)
+        source.extract(source.head, root, wanted)
+        if primary.subdir:
+            root = root / primary.subdir
+        try:
+            result = derive(item, integration.raw, root, write=False)
+        except (UpstreamError, ValueError, OSError, KeyError) as error:
+            return [], [f"Derive on upstream head failed: {error}"]
+    return list(result.get("new", [])), [f"Derive on upstream head: {w}" for w in result.get("warnings", [])]
+
+
+def update(args, root: Path, item: Path, integration: Integration) -> int:
+    if args.command == "publish":
+        body = (item / ANNOUNCEMENT).read_text()
+        client = GitHub(os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GH_TOKEN", ""))
+        pr = client.publish(root, item.name, f"upstream/{item.name}", args.base, body)
+        print(pr["html_url"])
+        return 0
+    merge_problem = None
+    if args.command == "prepare":
+        try:
+            advance_branch(root, f"origin/{args.base}", item.name)
+        except UpstreamError as error:
+            if "merge conflicts" not in str(error):
+                raise
+            merge_problem = str(error)
+        integration = Integration.load(item)
+        check_policy(root, f"origin/{args.base}", item.name, integration)
+        preflight_outputs(root)
+    sources = open_sources(args, integration)
+    plan = plan_update(item, integration, sources)
+    if merge_problem:
+        plan.blockers.append(merge_problem)
+    relevant = plan.blockers or plan.writes or plan.conflicts or plan.warnings or any(r["local"] for r in plan.changes)
+    unchanged = all(plan.heads.get(repo) == pin for repo, pin in plan.pins.items())
+    if args.command == "prepare" and ((unchanged and not merge_problem) or not relevant):
+        print(f"{item.name}: no port update")
+        output("changed", "false")
+        output("publish", "true" if publication_pending(root, f"origin/{args.base}", item.name) else "false")
+        return 0
+    plan.new, notes = upstream_new(item, integration, sources)
+    plan.warnings.extend(notes)
+    if debt := item_keybinding_problems(item, acceptance=True):
+        plan.warnings.append(f"{len(debt)} keybinding ledger finding(s) still need a decision; see data/KEYBINDINGS.md")
+    if args.command == "inspect":
+        report = record(plan, integration, local_commits(root, item))
+        folder = Path(args.out)
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "report.json").write_bytes(json_bytes(report))
+        (folder / "UPDATE.md").write_text(markdown(item.name, report))
+        print(json.dumps({"item": item.name, "old": plan.previous, "candidate": plan.candidate, "commits": len(plan.commits),
+                          "changes": len(plan.changes), "conflicts": len(plan.conflicts), "adopted": len(plan.adopted),
+                          "blockers": len(plan.blockers), "report": str(folder / "report.json")}))
+        return 0
+    derive_step = None
+    if integration.raw.get("derive"):
+        from .derive import derive
+        derive_step = lambda write: derive(item, integration.raw, None, write=write)
+    steps = (lambda: load_item(root, "subshells", item), lambda: generate_category(root, "subshells"))
+    try:
+        report = apply_plan(root, item, integration, plan, *steps, derive=derive_step)
+    except Exception as error:
+        plan.blockers.append(f"Candidate static validation failed: {error}")
+        plan.writes.clear()
+        plan.revisions = dict(plan.pins)
+        plan.revision = plan.previous
+        report = apply_plan(root, item, integration, plan, *steps)
+    changed = commit_candidate(root, item.name, plan.candidate, bool(plan.blockers or plan.conflicts))
+    output("changed", "true" if changed else "false")
+    output("publish", "true" if publication_pending(root, f"origin/{args.base}", item.name) else "false")
+    print(json.dumps({"item": item.name, "changed": changed, "conflicts": len(report["conflicts"]), "blockers": len(report["blockers"]), "pinAdvanced": plan.advanced}))
+    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a") as target:
+            target.write(markdown(item.name, report))
+    return 0
+
+
+def status(args, item: Path, integration: Integration) -> int:
+    from .status import divergence
+    sources = open_sources(args, integration) if args.fetch else None
+    report, lock = divergence(item, integration, sources)
+    write_item(item, DIVERGENCE, json_bytes(report))
+    if sources and lock != load_lock(item):
+        write_item(item, LOCK, json_bytes(lock_value(lock)))
+    print(json.dumps({"item": item.name, "summary": report["summary"], "patchedLines": report["patchedLines"],
+                      "linesCounted": report["linesCounted"], **({"budget": report["budget"]} if "budget" in report else {})}))
+    return 1 if report.get("budget", {}).get("over") else 0
+
+
+def resolve(args, item: Path, integration: Integration) -> int:
+    """Mark hand-resolved conflicts: drop them from conflicts.json and move each file's merge base to its current pin."""
+    if not args.paths:
+        raise UpstreamError("Name the resolved files")
+    conflicts, lock = load_conflicts(item), load_lock(item)
+    remaining = []
+    for row in conflicts:
+        if row.get("target") not in args.paths and row["path"] not in args.paths:
+            remaining.append(row)
+            continue
+        if row.get("target"):
+            repo, path = integration.split(row["path"])
+            if repo in {u.repo for u in integration.upstreams}:
+                lock[row["target"]] = {"upstream": repo, "path": path, "since": integration.upstream(repo).revision}
+    if len(remaining) == len(conflicts):
+        raise UpstreamError("No listed conflict matches " + ", ".join(args.paths))
+    write_item(item, CONFLICTS, json_bytes({"schema": 1, "conflicts": remaining}) if remaining else None)
+    write_item(item, LOCK, json_bytes(lock_value(lock)))
+    print(json.dumps({"item": item.name, "resolved": len(conflicts) - len(remaining), "remaining": len(remaining)}))
+    return 0
+
+
+def run(args) -> int:
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_./-]*", args.base) or ".." in args.base:
+        raise UpstreamError("Invalid target branch")
+    root = Path(args.root).resolve()
+    if args.command == "list":
+        items = tracked_items(root)
+        if args.only and args.only != "all":
+            items = [i for i in items if i == args.only]
+        print(json.dumps(items) if args.json else "\n".join(items))
+        return 0
+    if not args.item:
+        raise UpstreamError(f"{args.command} needs an item id")
+    item = item_path(root, args.item)
+    if args.command == "adopt":
+        from .adopt import adopt
+        if local_path(item, CONFIG).exists():
+            raise UpstreamError(f"{item.name} already has {CONFIG}; adopt only bootstraps items without one")
+        if not args.upstream or not args.branch:
+            raise UpstreamError("adopt needs --upstream owner/repo and --branch")
+        source = GitSource(Path(args.cache).expanduser(), args.upstream, args.branch, [args.revision] if args.revision else [])
+        candidate, summary = adopt(item, source, args.revision or source.head)
+        write_item(item, CANDIDATE, json_bytes(candidate))
+        print(json.dumps(dict(summary, candidate=CANDIDATE), indent=2))
+        return 0
+    integration = Integration.load(item)
+    if integration.origin != "upstream":
+        print(f"{item.name}: Ryoku-original, no upstream to track")
+        output("changed", "false")
+        output("publish", "false")
+        return 0
+    if args.command == "status":
+        return status(args, item, integration)
+    if args.command == "resolve":
+        return resolve(args, item, integration)
+    if args.command == "derive":
+        from .derive import derive
+        result = derive(item, integration.raw, None)
+        print(json.dumps({"item": item.name, "changed": result.get("changed", []), "new": result.get("new", []), "warnings": result.get("warnings", [])}, indent=2))
+        return 0
+    if args.command == "discover-pin":
+        from .discover import discover
+        report, lock = discover(item, integration, open_sources(args, integration))
+        if args.write:
+            write_item(item, LOCK, json_bytes(lock_value(lock)))
+        print(json.dumps(report, indent=2))
+        return 0
+    if not integration.enabled and args.command != "inspect":
+        if args.command == "publish":
+            raise UpstreamError("Disabled integration: " + integration.raw["reason"])
+        print(f"{item.name}: disabled — {integration.raw['reason']}")
+        output("changed", "false")
+        output("publish", "false")
+        return 0
+    if not integration.enabled:
+        integration = Integration.parse(dict(integration.raw, enabled=True))
+    return update(args, root, item, integration)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Maintain faithful upstream ports without running upstream code")
+    parser.add_argument("command", choices=("list", "status", "inspect", "prepare", "publish", "resolve", "adopt", "discover-pin", "derive"))
+    parser.add_argument("item", nargs="?")
+    parser.add_argument("paths", nargs="*", help="resolve: the resolved local files (or upstream paths)")
+    parser.add_argument("--root", default=str(Path(__file__).resolve().parents[3]))
+    parser.add_argument("--base", default="main")
+    parser.add_argument("--cache", default=str(Path.home() / ".cache/ryostore-upstream"))
+    parser.add_argument("--out", default="upstream-report")
+    parser.add_argument("--json", action="store_true", help="list: print a JSON array (the workflow matrix)")
+    parser.add_argument("--only", default="", help="list: keep only this item (or all)")
+    parser.add_argument("--fetch", action="store_true", help="status: read upstream to count patched lines and fill lock.json")
+    parser.add_argument("--write", action="store_true", help="discover-pin: record each file's since in lock.json")
+    parser.add_argument("--upstream", help="adopt: owner/repo")
+    parser.add_argument("--branch", help="adopt: tracked branch")
+    parser.add_argument("--revision", help="adopt: full revision (default: branch head)")
+    args = parser.parse_args(argv)
+    try:
+        return run(args)
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        print(f"upstream: {error}", file=sys.stderr)
+        return 1

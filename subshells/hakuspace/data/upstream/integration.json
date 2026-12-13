@@ -1,0 +1,382 @@
+{
+  "schema": 2,
+  "enabled": true,
+  "reason": "Hikai (Quickshell) mode ported part by part; Classic mode is not Quickshell. The exit report and task manager use Ryoku's on-demand process service.",
+  "origin": "upstream",
+  "upstreams": [
+    {
+      "repo": "hakuimaku/hakuspace",
+      "branch": "main",
+      "revision": "1cc1afbb7ba2812cb84eac2f104396769de30f50"
+    }
+  ],
+  "rules": [
+    {
+      "from": "src/home/.config/quickshell/hakuspace/**",
+      "to": "qml/hakuspace/**"
+    }
+  ],
+  "exceptions": {},
+  "excluded": {
+    ".gitignore": "Repository metadata.",
+    "LICENSE": "Kept unchanged at the item root as LICENSE.",
+    "README.md": "Upstream documentation and screenshots; README.md credits the project and links them.",
+    "assets/**": "Upstream documentation and screenshots; README.md credits the project and links them.",
+    "docs/**": "Upstream documentation and screenshots; README.md credits the project and links them.",
+    "doctor.sh": "Installer, updater and packaging; the Ryoku store installs the item.",
+    "install.sh": "Installer, updater and packaging; the Ryoku store installs the item.",
+    "link.sh": "Installer, updater and packaging; the Ryoku store installs the item.",
+    "nix/**": "Installer, updater and packaging; the Ryoku store installs the item.",
+    "packages.sh": "Installer, updater and packaging; the Ryoku store installs the item.",
+    "rollback.sh": "Installer, updater and packaging; the Ryoku store installs the item.",
+    "scripts/**": "Installer, updater and packaging; the Ryoku store installs the item.",
+    "src/README.txt": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/core/**": "Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+    "src/core/classic/**": "Classic shell variant (Waybar, Rofi and SwayNC), dropped: it is not Quickshell and cannot run inside Ryoku's shell.",
+    "src/home/.config/Thunar/**": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.config/btop/**": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.config/cava/**": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.config/fastfetch/**": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.config/fish/**": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.config/gtk-3.0/**": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.config/hypr/**": "Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config.",
+    "src/home/.config/kitty/**": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.config/labwc/**": "Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config.",
+    "src/home/.config/mango/**": "Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config.",
+    "src/home/.config/mimeapps.list": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.config/mpv/**": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.config/niri/**": "Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config.",
+    "src/home/.config/quickshell/hakuspace/cava.qml": "The Cava renderer runs as a second Quickshell process; Ryoku's AudioBars service supplies the spectrum to the underbar instead.",
+    "src/home/.config/quickshell/hakuspace/components/CavaUnderbarWindow.qml": "The Cava underbar: a screen-edge spectrum drawn by a second Quickshell process (cava.qml) fed by its own cava. Ryoku's own visualizer draws the screen-edge spectrum from the shared AudioBars feed, which the item's bar wave and dashboard use too.",
+    "src/home/.config/quickshell/hakuspace/components/EphemeralSurfaces.qml": "Ryoku hosts each part from its own entry (qml/components/bar/hakuspace and qml/components/<kind>/<id>, with the floating utilities in qml/components/shared/Utilities.qml), so the upstream ShellRoot and its per-screen surface list are not loaded.",
+    "src/home/.config/quickshell/hakuspace/components/LockSession.qml": "The Wayland session lock and its post-unlock reveal. Ryoku's lock process owns the session lock and PAM; the hakuspace-lock contribution draws inside it.",
+    "src/home/.config/quickshell/hakuspace/components/MemoryMaintenanceHost.qml": "Hikai's own memory supervisor recycles its Quickshell process; the item runs inside Ryoku's shell and follows its resource rule.",
+    "src/home/.config/quickshell/hakuspace/components/NotificationPopup.qml": "Upstream's own popup stack. Ryoku keeps the notification server and the popup column; the hakuspace-notification contribution draws each banner with upstream's NotificationCard.",
+    "src/home/.config/quickshell/hakuspace/components/NotificationPopupFlare.qml": "Upstream's own popup stack. Ryoku keeps the notification server and the popup column; the hakuspace-notification contribution draws each banner with upstream's NotificationCard.",
+    "src/home/.config/quickshell/hakuspace/components/SettingsPanel.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/ShellTransitionOverlay.qml": "The Classic-to-Hikai wipe belongs to upstream's backend switcher.",
+    "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/BackendPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
+    "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/NiriAnimationOptionPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
+    "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/NiriAnimationPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
+    "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/RecordSourcePage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
+    "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ShellPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
+    "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ShortcutPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
+    "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeWaybarPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
+    "src/home/.config/quickshell/hakuspace/components/cava/**": "The Cava underbar: a screen-edge spectrum drawn by a second Quickshell process (cava.qml) fed by its own cava. Ryoku's own visualizer draws the screen-edge spectrum from the shared AudioBars feed, which the item's bar wave and dashboard use too.",
+    "src/home/.config/quickshell/hakuspace/components/cava/CavaRenderer.qml": "The Cava renderer runs as a second Quickshell process; Ryoku's AudioBars service supplies the spectrum to the underbar instead.",
+    "src/home/.config/quickshell/hakuspace/components/imageeditor/**": "The image editor needs upstream's ImageMagick backend (image_edit_ctl.py); Ryoku's screenshot tools (Ryoshot) edit captures.",
+    "src/home/.config/quickshell/hakuspace/components/lock/LockReleaseOverlay.qml": "The Wayland session lock and its post-unlock reveal. Ryoku's lock process owns the session lock and PAM; the hakuspace-lock contribution draws inside it.",
+    "src/home/.config/quickshell/hakuspace/components/settings/ActionLayerAnimationPreview.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/AdvancedSettingsPage.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/CaptureSettingsPage.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/ConfigEditorPage.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/ConfigTreeConnector.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/ConfigTreeModel.js": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/GeneralSettingsForm.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/GeneralSettingsPage.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/IdleTimeline.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/InfoPage.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/LookSettingsPage.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/PowerSessionSettingsPage.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SessionSettingsPage.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsArguments.js": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsArgumentsForm.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsCategoryPage.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsChipList.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsChoiceOptionContent.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsChoiceRow.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsConfigBrowser.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsDurationField.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsFooter.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsNavigation.js": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsNumberRow.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsPathField.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsReveal.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsScroll.js": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsSearchField.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsSectionCard.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsSegmentedControl.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsSegmentedToggle.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsShortcutGuide.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsSidebar.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsSlider.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsSliderRow.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsSwitch.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsToggleRow.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsTopBar.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsValueLogic.js": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/SettingsValueSlider.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/ShellBarPreview.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/ShellLayoutControl.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/ShellSettingsPage.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/StatusEdgeControl.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/WallpaperCachePanel.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/settings/WallpaperSettingsPage.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/components/shortcut/**": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
+    "src/home/.config/quickshell/hakuspace/components/wallpaper/NativeWallpaperWindow.qml": "Wallpaper renderers and their worker process. Ryogami renders every wallpaper; the picker applies through Ryogami.",
+    "src/home/.config/quickshell/hakuspace/components/wallpaper/VideoWallpaperSurface.qml": "Wallpaper renderers and their worker process. Ryogami renders every wallpaper; the picker applies through Ryogami.",
+    "src/home/.config/quickshell/hakuspace/components/wallpaper/WallpaperRenderer.qml": "Wallpaper renderers and their worker process. Ryogami renders every wallpaper; the picker applies through Ryogami.",
+    "src/home/.config/quickshell/hakuspace/components/wallpaper/WallpaperSettingsPopover.qml": "Wallpaper folder, video and cache settings now live with Ryogami and the item's Hub settings page.",
+    "src/home/.config/quickshell/hakuspace/components/wallpaper/WallpaperSurface.qml": "Wallpaper renderers and their worker process. Ryogami renders every wallpaper; the picker applies through Ryogami.",
+    "src/home/.config/quickshell/hakuspace/config/Memory.js": "Hikai's own memory supervisor recycles its Quickshell process; the item runs inside Ryoku's shell and follows its resource rule.",
+    "src/home/.config/quickshell/hakuspace/config/SettingsCatalog.js": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/ipc/**": "Upstream's own `qs -c hakuspace ipc call ...` surface. Ryoku reaches each part through its component kind's route; the item's own verbs are the `hakuspace` target in qml/components/shared/Utilities.qml. data/KEYBINDINGS.md records the decision for every upstream target.",
+    "src/home/.config/quickshell/hakuspace/modules/**": "FIFO picker for upstream's Rofi-replacement scripts; no Ryoku caller.",
+    "src/home/.config/quickshell/hakuspace/services/CavaRendererHost.qml": "The Cava renderer runs as a second Quickshell process; Ryoku's AudioBars service supplies the spectrum to the underbar instead.",
+    "src/home/.config/quickshell/hakuspace/services/ConfigEditorStore.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/services/DesktopColorScheme.qml": "Writes the GTK and kitty colour scheme; Ryoku's palette bridge owns desktop colours and light/dark.",
+    "src/home/.config/quickshell/hakuspace/services/IdleService.qml": "Hikai's idle, lock and suspend policy. Ryoku owns idle, lock and suspend on every init system.",
+    "src/home/.config/quickshell/hakuspace/services/ImageEditor.qml": "The image editor needs upstream's ImageMagick backend (image_edit_ctl.py); Ryoku's screenshot tools (Ryoshot) edit captures.",
+    "src/home/.config/quickshell/hakuspace/services/InfoStore.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/services/MemoryMaintenance.qml": "Hikai's own memory supervisor recycles its Quickshell process; the item runs inside Ryoku's shell and follows its resource rule.",
+    "src/home/.config/quickshell/hakuspace/services/MemoryPolicy.js": "Hikai's own memory supervisor recycles its Quickshell process; the item runs inside Ryoku's shell and follows its resource rule.",
+    "src/home/.config/quickshell/hakuspace/services/SettingsCoordinator.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/services/SettingsStore.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+    "src/home/.config/quickshell/hakuspace/services/WM/*Backend.qml": "Compositor backends that talk to Hyprland, niri, Mango and ext-workspace directly. Ryoku's Wm facade feeds the WM adapter on every compositor.",
+    "src/home/.config/quickshell/hakuspace/services/WallpaperRendererHost.qml": "Wallpaper renderers and their worker process. Ryogami renders every wallpaper; the picker applies through Ryogami.",
+    "src/home/.config/quickshell/hakuspace/services/cava/**": "The Cava underbar: a screen-edge spectrum drawn by a second Quickshell process (cava.qml) fed by its own cava. Ryoku's own visualizer draws the screen-edge spectrum from the shared AudioBars feed, which the item's bar wave and dashboard use too.",
+    "src/home/.config/quickshell/hakuspace/services/cava/CavaFrameParser.js": "The Cava renderer runs as a second Quickshell process; Ryoku's AudioBars service supplies the spectrum to the underbar instead.",
+    "src/home/.config/quickshell/hakuspace/services/idle/**": "Hikai's idle, lock and suspend policy. Ryoku owns idle, lock and suspend on every init system.",
+    "src/home/.config/quickshell/hakuspace/shell.qml": "Ryoku hosts each part from its own entry (qml/components/bar/hakuspace and qml/components/<kind>/<id>, with the floating utilities in qml/components/shared/Utilities.qml), so the upstream ShellRoot and its per-screen surface list are not loaded.",
+    "src/home/.config/rofi/**": "Classic shell variant (Waybar, Rofi and SwayNC), dropped: it is not Quickshell and cannot run inside Ryoku's shell.",
+    "src/home/.config/starship.toml": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.config/swaync/**": "Classic shell variant (Waybar, Rofi and SwayNC), dropped: it is not Quickshell and cannot run inside Ryoku's shell.",
+    "src/home/.config/systemd/**": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.config/waybar/**": "Classic shell variant (Waybar, Rofi and SwayNC), dropped: it is not Quickshell and cannot run inside Ryoku's shell.",
+    "src/home/.config/xdg-desktop-portal/**": "Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config.",
+    "src/home/.config/xfce4/**": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.local/**": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.nanorc": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/.themes/**": "Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config.",
+    "src/home/.zshrc": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/hakucfg/**": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+    "src/home/hakucfg/wm/**": "Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config.",
+    "src/packages/**": "Installer, updater and packaging; the Ryoku store installs the item.",
+    "unlink.sh": "Installer, updater and packaging; the Ryoku store installs the item.",
+    "update.sh": "Installer, updater and packaging; the Ryoku store installs the item.",
+    "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/EmojiPage.qml": "Reached only through upstream's IPC (emoji_menu.sh) and reads rofi-emoji's database; Ryoku's clipboard history covers copying."
+  },
+  "adapters": [
+    {
+      "target": "qml/components/bar/hakuspace/**",
+      "reason": "Ryoku entry: hosts the bar per screen."
+    },
+    {
+      "target": "qml/components/**",
+      "reason": "Ryoku entries for each component kind."
+    },
+    {
+      "target": "qml/hakuspace/services/AppState.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/AppState.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/Audio.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/Audio.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/Avatar.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/Avatar.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/Brightness.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/Brightness.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/Cava.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/Cava.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/DeviceHubService.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/DeviceHubService.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/DockApps.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/DockApps.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/Env.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/Env.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/LockState.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/LockState.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/Notifications.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/Notifications.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/PowerProfile.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/PowerProfile.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/Recorder.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/Recorder.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/RyokuBridge.qml",
+      "reason": "Ryoku-owned bridge to Ryoku's daemon verbs and shell routes."
+    },
+    {
+      "target": "qml/hakuspace/services/RyokuSession.qml",
+      "reason": "Ryoku-owned bridge to Ryoku's daemon verbs and shell routes."
+    },
+    {
+      "target": "qml/hakuspace/services/ShellSettingsStore.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/ShellSettingsStore.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/SysStats.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/SysStats.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/TaskbarPins.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/TaskbarPins.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/Theme.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/Theme.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/UserIdentity.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/UserIdentity.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/WM/WM.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/WM/WM.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/qmldir",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/qmldir"
+    },
+    {
+      "target": "qml/hakuspace/services/WallpaperService.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/WallpaperService.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/WallpaperLibrary.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/WallpaperLibrary.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/WallpaperSettingsStore.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/WallpaperSettingsStore.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/ShellHealth.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/ShellHealth.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/TaskManagerService.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/TaskManagerService.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/TextStore.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/TextStore.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/AgendaStore.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/AgendaStore.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/GeneralMenuService.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/GeneralMenuService.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/WindowNavigator.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/WindowNavigator.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/ClipboardHistory.qml",
+      "reason": "Ryoku-owned bridge: clipboard_ctl.sh rows from Ryoku's clipboard history."
+    },
+    {
+      "target": "qml/hakuspace/components/actionmenu/pages/ThemeFontPage.qml",
+      "reason": "Ryoku seam: HakuSpace's font family and size are the item's own settings, so the Theme page's font rows open them in Hub instead of listing fc-list's fonts.",
+      "replaces": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeFontPage.qml"
+    },
+    {
+      "target": "qml/hakuspace/components/actionmenu/pages/ThemeFontSizePage.qml",
+      "reason": "Ryoku seam: HakuSpace's font family and size are the item's own settings, so the Theme page's font rows open them in Hub instead of listing fc-list's fonts.",
+      "replaces": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeFontSizePage.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/HakuThemes.qml",
+      "reason": "Ryoku seam: HakuSpace's accents as its store presets (hakuspace-<accent>[-light]); the Theme tab and accent page apply them through Ryoku and mark the one in the shells index's lookApplied."
+    }
+  ],
+  "identityExclusions": {},
+  "bindingSources": [
+    "src/home/.config/hypr/config/keybinding.lua",
+    "src/home/.config/niri/keybinds.kdl",
+    "src/home/.config/mango/bind.conf",
+    "src/home/hakucfg/wm/niri-custom.kdl",
+    "src/home/.config/quickshell/hakuspace/ipc/MediaIpc.qml",
+    "src/home/.config/quickshell/hakuspace/ipc/NavigationIpc.qml",
+    "src/home/.config/quickshell/hakuspace/ipc/SystemIpc.qml",
+    "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+    "src/home/.config/quickshell/hakuspace/services/WindowNavigator.qml",
+    "src/home/.config/quickshell/hakuspace/components/MemoryMaintenanceHost.qml"
+  ],
+  "budget": {
+    "maxPatchedLines": 535
+  },
+  "derive": [
+    {
+      "extractor": "hakuspace-accents",
+      "from": "src/home/.config/quickshell/hakuspace/config/UiCatalog.js",
+      "design": "src/home/.config/quickshell/hakuspace/config/Design.qml"
+    },
+    {
+      "extractor": "scheme-presets",
+      "schemes": "hakuspace-accents",
+      "from": "src/home/.config/quickshell/hakuspace/config/UiCatalog.js",
+      "schemeOptions": {
+        "design": "src/home/.config/quickshell/hakuspace/config/Design.qml"
+      },
+      "windows": {
+        "activeBorder": "primary"
+      },
+      "components": {
+        "bar": "hakuspace",
+        "launcher": "hakuspace-hakumenu",
+        "sidebar": "hakuspace-sidebar",
+        "clipboard": "hakuspace-clipboard",
+        "wallpaperPicker": "hakuspace-wallpaper",
+        "overview": "hakuspace-windows",
+        "powerMenu": "hakuspace-power",
+        "lockscreen": "hakuspace-lock",
+        "dock": "hakuspace-dock",
+        "osd": "hakuspace-osd",
+        "notification": "hakuspace-notification"
+      }
+    }
+  ]
+}

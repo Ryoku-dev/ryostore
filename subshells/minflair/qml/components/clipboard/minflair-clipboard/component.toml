@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Minflair Clipboard"
+description = "Minflair's searchable clipboard history over Ryoku's clipboard, with image previews."

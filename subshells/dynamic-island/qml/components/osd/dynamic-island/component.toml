@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Island OSD"
+description = "A liquid-glass island for volume, microphone, brightness and keyboard changes."

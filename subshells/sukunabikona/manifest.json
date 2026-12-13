@@ -1,0 +1,399 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/sukunabikona",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "PROVENANCE.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1652388bfc3fd9690c5a8efe9fdf45812291317e3a961d9cf9038f9f6fca3e00",
+      "size": 4689,
+      "source": "PROVENANCE.txt"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c2b7770d7df9e4f3f031c4d4cbc9fd497d53605f885483459e11b729b32a9f56",
+      "size": 8833,
+      "source": "README.md"
+    },
+    {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "059c383e8568a6fa9f3ead692c0e059e3bf14c633e2c72ff29e46495619db075",
+      "size": 973,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9a9ba5b112d59bdf124a76c320baf04aebe2be2548bf257b02342bf6e1d4ab09",
+      "size": 1351,
+      "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/sukunabikona-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bc4d0dbcbbcee8c1a237a45e426aa04a8812428587415324ebe537130b02bc92",
+      "size": 70,
+      "source": "data/presets/sukunabikona-default.json"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0fa62bde6cbc19cb8237332cd41bc87d3d0bc1d8a8116a8e0883cdf9fe25fb18",
+      "size": 1651,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "84b0d07f89000933af8faf654eaea0cccc8d0be622022d40687f3299c2fba8d1",
+      "size": 18600,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/components/AdaptiveStylePicker.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fe049de2c53925630168f6fafc24b17401d8ff8077086f0d2508a83d3bde2afd",
+      "size": 5302,
+      "source": "qml/components/AdaptiveStylePicker.qml"
+    },
+    {
+      "destination": "qml/components/KairoDeck.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "48efe5d1049127eee0ec680a51f3ef233c3eaedee6b37712e1a302cd584518b6",
+      "size": 18383,
+      "source": "qml/components/KairoDeck.qml"
+    },
+    {
+      "destination": "qml/components/Kintsugi.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9adb611a9f7746a1b31d38ab0d467182de903b7a67dbedf1efa265d80d9241ac",
+      "size": 24063,
+      "source": "qml/components/Kintsugi.qml"
+    },
+    {
+      "destination": "qml/components/RyokuRail.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b990de5185429a136f185de54e718e0f76c80401bdaa0e67c7a7769c2a2e30ce",
+      "size": 12580,
+      "source": "qml/components/RyokuRail.qml"
+    },
+    {
+      "destination": "qml/components/Shinkai.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "710568c0cd77ef2a61a3222f95595591f8c280973a715ab99b534936223f63ce",
+      "size": 20545,
+      "source": "qml/components/Shinkai.qml"
+    },
+    {
+      "destination": "qml/components/Tsukiyo.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6d71b5498057641f3006eab6effd2a6b42aa4a345a13615e77ece88db025555c",
+      "size": 13253,
+      "source": "qml/components/Tsukiyo.qml"
+    },
+    {
+      "destination": "qml/components/bar/sukunabikona/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4485123a687a6886f3122910967f8cd0fa17a5dc4fba5d5a7c4636acc890a8e1",
+      "size": 34235,
+      "source": "qml/components/bar/sukunabikona/Main.qml"
+    },
+    {
+      "destination": "screenshots/adaptive/0-compact.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9c3024280f0b44dd48d1124e65d5b67fb4a6c5e8c72bd454dd1bf66c1a352a8a",
+      "size": 6496,
+      "source": "screenshots/adaptive/0-compact.webp"
+    },
+    {
+      "destination": "screenshots/adaptive/0-rail.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b080047d427e9d6d62d39d335b02ae7f1cf96582eb34298465e33268a8ffaadd",
+      "size": 178224,
+      "source": "screenshots/adaptive/0-rail.webp"
+    },
+    {
+      "destination": "screenshots/adaptive/1-compact.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c7f4a602661e6edf9b665ad0d8382e6e42589a958cd2666d6deef091f6a806ab",
+      "size": 5558,
+      "source": "screenshots/adaptive/1-compact.webp"
+    },
+    {
+      "destination": "screenshots/adaptive/1-rail.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1c3aaffb11b81ec478b3422bee7e03f3b1a8848fc44f84e74aaa56eb07b9fc4d",
+      "size": 178070,
+      "source": "screenshots/adaptive/1-rail.webp"
+    },
+    {
+      "destination": "screenshots/adaptive/2-compact.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e0b8e86952d748a4a74c7e4d61cc1e1b2127475ecee7693a217df99f96372994",
+      "size": 7046,
+      "source": "screenshots/adaptive/2-compact.webp"
+    },
+    {
+      "destination": "screenshots/adaptive/2-rail.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0e8d19878c4994bf4195110a93f4adb99d81f086a9171431b0f14164b964a5b4",
+      "size": 182252,
+      "source": "screenshots/adaptive/2-rail.webp"
+    },
+    {
+      "destination": "screenshots/adaptive/3-compact.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3dcf7ab70ffa29134d078d2187d9fff5cda1eed50806ed5e8fd097a5bb05fbf6",
+      "size": 3840,
+      "source": "screenshots/adaptive/3-compact.webp"
+    },
+    {
+      "destination": "screenshots/adaptive/3-rail.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f5835ead7a1d11bdf95423197772f2c59305a4271457735ad5a6b1b9489fe4d8",
+      "size": 180422,
+      "source": "screenshots/adaptive/3-rail.webp"
+    },
+    {
+      "destination": "screenshots/adaptive/4-compact.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ee4c5bf274aec27c31bde07d8016bc4b39d519f06ca396a52745bbdcbffb4e9e",
+      "size": 4376,
+      "source": "screenshots/adaptive/4-compact.webp"
+    },
+    {
+      "destination": "screenshots/adaptive/4-rail.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "60f47aa0c83838215377dd06c9b6375e9ac1b04eee93628859138d11a4981c9a",
+      "size": 190412,
+      "source": "screenshots/adaptive/4-rail.webp"
+    },
+    {
+      "destination": "screenshots/adaptive/picker.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "84b0d07f89000933af8faf654eaea0cccc8d0be622022d40687f3299c2fba8d1",
+      "size": 18600,
+      "source": "screenshots/adaptive/picker.webp"
+    },
+    {
+      "destination": "screenshots/adaptive/validation.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4211d20a89dcb4ff94f17c61e13284078303febf226fc4e303ef83e425ebf5bc",
+      "size": 2389,
+      "source": "screenshots/adaptive/validation.json"
+    },
+    {
+      "destination": "screenshots/capture.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "05b5e659d6c4dd713ee1ef7bc2ca92a11ed012bb72610b9cdd5ffe698284e9e5",
+      "size": 7494,
+      "source": "screenshots/capture.json"
+    },
+    {
+      "destination": "screenshots/compact.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a3624efc1b21de7cd632c896459154139c9d585afeee9a4603129534f8ddf17a",
+      "size": 68710,
+      "source": "screenshots/compact.webp"
+    },
+    {
+      "destination": "screenshots/desktop.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "454d6b42d8fc7247eb5595ec043ea4ac7904eaa924f0b57baef8c678d865cd2e",
+      "size": 1277866,
+      "source": "screenshots/desktop.webp"
+    },
+    {
+      "destination": "screenshots/rail.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2ab91d51c1b6084d2be7039aceacc7944f96c71cc1b52009c22b54e56f9a4729",
+      "size": 218170,
+      "source": "screenshots/rail.webp"
+    },
+    {
+      "destination": "tests/motion_checks.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d1f52e603c39274c4487f1ba3cc58361cc615d94888d8725fff0d7cd868e9b3f",
+      "size": 1662,
+      "source": "tests/motion_checks.py"
+    },
+    {
+      "destination": "tests/native.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8ef81679698fe5055f6c25b46ad2569ff5c215ed1ccb1bf3a3fc0bfaad6607fd",
+      "size": 101,
+      "source": "tests/native.json"
+    },
+    {
+      "destination": "tests/native.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d1cbf41c634608302697feb64902ab7201b8f552ab5f1946d664fdd5b8919211",
+      "size": 7535,
+      "source": "tests/native.qml"
+    },
+    {
+      "destination": "tests/test_components.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "92b8c7243d2d7c9ca893ea12145f9cbedb6208f40426348ace4d0fd169fd192d",
+      "size": 3194,
+      "source": "tests/test_components.py"
+    }
+  ],
+  "id": "sukunabikona",
+  "parts": {
+    "bar": {
+      "bytes": 178683,
+      "files": [
+        "qml/components/AdaptiveStylePicker.qml",
+        "qml/components/KairoDeck.qml",
+        "qml/components/Kintsugi.qml",
+        "qml/components/RyokuRail.qml",
+        "qml/components/Shinkai.qml",
+        "qml/components/Tsukiyo.qml",
+        "qml/components/bar/sukunabikona/Main.qml"
+      ]
+    },
+    "core": {
+      "bytes": 50322,
+      "files": [
+        "LICENSE",
+        "PROVENANCE.txt",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 2742094,
+      "files": [
+        "data/KEYBINDINGS.md",
+        "data/keybindings.json",
+        "data/presets/sukunabikona-default.json",
+        "preview.webp",
+        "qml/components/AdaptiveStylePicker.qml",
+        "qml/components/KairoDeck.qml",
+        "qml/components/Kintsugi.qml",
+        "qml/components/RyokuRail.qml",
+        "qml/components/Shinkai.qml",
+        "qml/components/Tsukiyo.qml",
+        "qml/components/bar/sukunabikona/Main.qml",
+        "screenshots/adaptive/0-compact.webp",
+        "screenshots/adaptive/0-rail.webp",
+        "screenshots/adaptive/1-compact.webp",
+        "screenshots/adaptive/1-rail.webp",
+        "screenshots/adaptive/2-compact.webp",
+        "screenshots/adaptive/2-rail.webp",
+        "screenshots/adaptive/3-compact.webp",
+        "screenshots/adaptive/3-rail.webp",
+        "screenshots/adaptive/4-compact.webp",
+        "screenshots/adaptive/4-rail.webp",
+        "screenshots/adaptive/picker.webp",
+        "screenshots/adaptive/validation.json",
+        "screenshots/capture.json",
+        "screenshots/compact.webp",
+        "screenshots/desktop.webp",
+        "screenshots/rail.webp",
+        "tests/motion_checks.py",
+        "tests/native.json",
+        "tests/native.qml",
+        "tests/test_components.py"
+      ]
+    },
+    "preset/sukunabikona-default": {
+      "bytes": 50392,
+      "files": [
+        "data/presets/sukunabikona-default.json"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "barScreenshots": [
+      "screenshots/adaptive/0-rail.webp",
+      "screenshots/adaptive/0-compact.webp",
+      "screenshots/adaptive/1-rail.webp",
+      "screenshots/adaptive/1-compact.webp",
+      "screenshots/adaptive/2-rail.webp",
+      "screenshots/adaptive/2-compact.webp",
+      "screenshots/adaptive/3-rail.webp",
+      "screenshots/adaptive/3-compact.webp",
+      "screenshots/adaptive/4-rail.webp",
+      "screenshots/adaptive/4-compact.webp",
+      "screenshots/adaptive/picker.webp"
+    ],
+    "entry": "qml/components/bar/sukunabikona/Main.qml",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "sukunabikona"
+            },
+            "settings": {}
+          },
+          "file": "data/presets/sukunabikona-default.json",
+          "id": "sukunabikona-default",
+          "name": "Morph"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    },
+    "standaloneBar": true
+  },
+  "version": "2.1.0"
+}

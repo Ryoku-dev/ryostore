@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Arcane",
+      "icon": "style",
+      "sections": [
+        {
+          "id": "appearance",
+          "title": "Appearance"
+        },
+        {
+          "id": "modules",
+          "title": "Bar modules"
+        }
+      ],
+      "rows": [
+        {
+          "id": "motion",
+          "section": "appearance",
+          "label": "Card animations",
+          "control": "toggle",
+          "key": "motion",
+          "default": true
+        },
+        {
+          "id": "darkPaper",
+          "section": "appearance",
+          "label": "Nocturne dark mode",
+          "control": "toggle",
+          "key": "darkPaper",
+          "default": false
+        },
+        {
+          "id": "showMedia",
+          "section": "modules",
+          "label": "Music title",
+          "control": "toggle",
+          "key": "showMedia",
+          "default": true
+        },
+        {
+          "id": "showWeather",
+          "section": "modules",
+          "label": "Weather",
+          "control": "toggle",
+          "key": "showWeather",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

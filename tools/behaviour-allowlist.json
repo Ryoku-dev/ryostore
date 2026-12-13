@@ -1,0 +1,418 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "bin/runtime-wanted",
+      "key": "niri",
+      "reason": "Reads NIRI_SOCKET to decide whether the pinned upstream runtime applies; it calls nothing."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/scripts/niri-config.py",
+      "key": "niri",
+      "reason": "Run only from IrisCompositorBlur.reload(), which is gated on CompositorService.compositorBlur (false in this port)."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/services/brightnessPolicy.js",
+      "key": "niri",
+      "reason": "iNiR's display-sleep queue speaks `niri msg`; it runs only when the user puts displays to sleep, and outside niri the command exits with an error and the outputs stay on (kept as upstream)."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/services/DateTime.qml",
+      "key": "Timer@1",
+      "reason": "60 s uptime refresh from upstream iNiR; reads /proc/uptime, no process."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/services/WorldClock.qml",
+      "key": "Timer@1",
+      "reason": "1 s world-clock tick; runs only while the World Clock desktop widget is enabled."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/services/YtMusic.qml",
+      "key": "Timer@3",
+      "reason": "500 ms playback-position read from the in-process mpv player; runs only while a YouTube Music track is loaded."
+    },
+    {
+      "item": "subshells/karuma",
+      "check": "timer",
+      "file": "qml/KarumaHub.qml",
+      "key": "Timer@1",
+      "reason": "1 s clock in the hub's Clock section; the hub exists only while it is open (Loader active: root.hubOpen)."
+    },
+    {
+      "item": "subshells/lumania",
+      "check": "timer",
+      "file": "qml/island/Island.qml",
+      "key": "Timer@1",
+      "reason": "1 s tick of the island clock the bar always shows; no process."
+    },
+    {
+      "item": "subshells/nomarchy",
+      "check": "compositor",
+      "file": "bin/omarchy-tray-context-menu",
+      "key": "hyprland",
+      "reason": "Upstream's tray context-menu helper asks Hyprland for the pointer only when HYPRLAND_INSTANCE_SIGNATURE is set; elsewhere the Wine app's own menu opens at the Xwayland origin."
+    },
+    {
+      "item": "subshells/nomarchy",
+      "check": "timer",
+      "file": "qml/plugins/agents/Main.qml",
+      "key": "Timer@2",
+      "reason": "Agent usage refresh every refreshIntervalSec (default 900 s, at least 30 s; 180 s near a limit)."
+    },
+    {
+      "item": "subshells/nomarchy",
+      "check": "timer",
+      "file": "qml/plugins/bar/widgets/SystemUpdate.qml",
+      "key": "Timer@1",
+      "reason": "Update check every 6 hours."
+    },
+    {
+      "item": "subshells/nomarchy",
+      "check": "timer",
+      "file": "qml/plugins/panels/dropbox/Service.qml",
+      "key": "refreshTimer",
+      "reason": "Dropbox status refresh every refreshIntervalSec (default 60 s, at least 10 s)."
+    },
+    {
+      "item": "subshells/nomarchy",
+      "check": "timer",
+      "file": "qml/plugins/panels/dropbox/Service.qml",
+      "key": "startupRamp",
+      "reason": "2 s start-up ramp that stops itself once dropboxd answers or after about 30 s."
+    },
+    {
+      "item": "subshells/nomarchy",
+      "check": "process",
+      "file": "qml/nomarchy/Commons/InputDevices.qml",
+      "key": "watcher",
+      "reason": "One shared inotify watch on input devices, in a lazily built singleton nothing in the port references (the keyboard layout reads Ryoku's Wm), so it never starts."
+    },
+    {
+      "item": "subshells/nomarchy",
+      "check": "timer",
+      "file": "qml/plugins/notifications/Toast.qml",
+      "key": "Timer@2",
+      "reason": "Per-card expiry countdown: runs only while a live card's timeout is unpaused and unexpired, then expires the card; Ryoku's notification part passes duration 0, so it never runs there."
+    },
+    {
+      "item": "subshells/nomarchy",
+      "check": "timer",
+      "file": "qml/plugins/panels/tailscale/Service.qml",
+      "key": "refreshTimer",
+      "reason": "Tailscale status refresh every refreshIntervalSec."
+    },
+    {
+      "item": "subshells/nomarchy",
+      "check": "timer",
+      "file": "qml/plugins/panels/tailscale/Service.qml",
+      "key": "startupRamp",
+      "reason": "2 s start-up ramp that stops itself once tailscaled answers or after about 30 s."
+    },
+    {
+      "item": "subshells/nomarchy",
+      "check": "timer",
+      "file": "qml/plugins/panels/weather/Panel.qml",
+      "key": "refreshTimer",
+      "reason": "Weather refresh every refreshMinutes (default 15 min)."
+    },
+    {
+      "item": "subshells/qsbar",
+      "check": "timer",
+      "file": "qml/Theme.qml",
+      "key": "Timer@1",
+      "reason": "AI usage labels refresh: 5 s while the usage module is visible, 30 s otherwise, scaled by Ryoku.Perf.pollFactor."
+    },
+    {
+      "item": "subshells/qsbar",
+      "check": "timer",
+      "file": "qml/Theme.qml",
+      "key": "Timer@2",
+      "reason": "System telemetry file reads (/proc stat, loadavg, meminfo): 2 s while a CPU or memory module is shown, 10 s otherwise, scaled by Ryoku.Perf.pollFactor; no process."
+    },
+    {
+      "item": "subshells/caelestia",
+      "check": "process",
+      "file": "qml/services/Nmcli.qml",
+      "key": "monitorProc",
+      "reason": "Upstream Caelestia restarts `nmcli monitor` 2 s after it exits; it exits when NetworkManager restarts, and without NetworkManager it is retried every 2 s (item downloads are paused)."
+    },
+    {
+      "item": "subshells/caelestia",
+      "check": "timer",
+      "file": "qml/components/controls/LoadingIndicator.qml",
+      "key": "Timer@1",
+      "reason": "650 ms shape morph of a loading indicator while its `animated` property is true; no process."
+    },
+    {
+      "item": "subshells/imi",
+      "check": "timer",
+      "file": "qml/bar/widgets/resources/ExpressiveResources.qml",
+      "key": "Timer@1",
+      "reason": "700 ms warning pulse; runs only while a resource reading is in its warning range."
+    },
+    {
+      "item": "subshells/imi",
+      "check": "timer",
+      "file": "qml/bar/island/styles/notch/NotchRestingFace.qml",
+      "key": "Timer@1",
+      "reason": "1 s call duration; runs only during a phone call."
+    },
+    {
+      "item": "subshells/imi",
+      "check": "timer",
+      "file": "qml/extras/sidebarPolicies/phone/PhoneMirrorPage.qml",
+      "key": "frameSampler",
+      "reason": "60 ms frame sampling; runs only while the phone mirror page is visible (pageLive) and not yet settled."
+    },
+    {
+      "item": "subshells/imi",
+      "check": "timer",
+      "file": "qml/shared/services/AlarmService.qml",
+      "key": "alarmCheckTimer",
+      "reason": "1 s alarm check; alarms must fire with every panel closed. No process."
+    },
+    {
+      "item": "subshells/imi",
+      "check": "timer",
+      "file": "qml/shared/services/AlarmService.qml",
+      "key": "Timer@5",
+      "reason": "Hourly re-arm of the wake schedule."
+    },
+    {
+      "item": "subshells/imi",
+      "check": "timer",
+      "file": "qml/shared/services/BluetoothStatus.qml",
+      "key": "Timer@2",
+      "reason": "Device list resort: 2 s, 500 ms while a Bluetooth panel is open or discovering; runs only while the adapter is on. No process."
+    },
+    {
+      "item": "subshells/imi",
+      "check": "timer",
+      "file": "qml/shared/services/CalendarNotifier.qml",
+      "key": "Timer@1",
+      "reason": "60 s calendar reminder check."
+    },
+    {
+      "item": "subshells/imi",
+      "check": "timer",
+      "file": "qml/shared/services/DateTime.qml",
+      "key": "Timer@1",
+      "reason": "10 s uptime reload from /proc/uptime; no process."
+    },
+    {
+      "item": "subshells/imi",
+      "check": "timer",
+      "file": "qml/shared/services/Idle.qml",
+      "key": "countdownTimer",
+      "reason": "1 s countdown; runs only while a timed idle inhibit is active."
+    },
+    {
+      "item": "subshells/imi",
+      "check": "timer",
+      "file": "qml/shared/services/MprisController.qml",
+      "key": "playersRefreshTimer",
+      "reason": "10 s MPRIS player list refresh."
+    },
+    {
+      "item": "subshells/imi",
+      "check": "timer",
+      "file": "qml/shared/services/NetworkSpeed.qml",
+      "key": "pollTimer",
+      "reason": "1 s /proc/net/dev read; runs only while monitoring is on or a widget holds the service (polling = monitoring || holderCount > 0)."
+    },
+    {
+      "item": "subshells/python",
+      "check": "timer",
+      "file": "qml/singletons/system/DateTime.qml",
+      "key": "clockTimer",
+      "reason": "1 s tick of the clock the bar always shows; no process."
+    },
+    {
+      "item": "subshells/python",
+      "check": "timer",
+      "file": "qml/widgets/faces/notes/NotesFace.qml",
+      "key": "Timer@1",
+      "reason": "10 s relative-time ticker of the notes widget face; no process."
+    },
+    {
+      "item": "subshells/oxta",
+      "check": "timer",
+      "file": "qml/modules/lockscreen/LockScreen.qml",
+      "key": "Timer@1",
+      "reason": "Lock-screen clock. LockScreen is loaded only by Ryoku's lock process (ryoku-shell lock, lock_shell.qml) inside its WlSessionLockSurface, and that process quits on unlock, so the 1 s tick runs only while the lock is on screen."
+    },
+    {
+      "item": "subshells/oxta",
+      "check": "timer",
+      "file": "qml/modules/lockscreen/LockScreen.qml",
+      "key": "spinnerTimer",
+      "reason": "Avatar spinner during sign-in: runs only while authenticating, inside Ryoku's lock process, which exists only while the session is locked and quits on unlock."
+    },
+    {
+      "item": "subshells/gokko",
+      "check": "timer",
+      "file": "qml/macshell/ClockApp.qml",
+      "key": "Timer@3",
+      "reason": "Alarm and timer check: 1 s, 33 ms only while the stopwatch tab is shown; alarms and timers must ring while the Clock window is closed. No process."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/modules/common/panels/lock/LockScreen.qml",
+      "key": "resumeWatch",
+      "reason": "Runs only between `lock sleep` and wake, while the sleep shade is up and nothing is drawn: it notices a resume when the compositor's wake hook goes missing, so the black shade never stays over a lock that still takes input."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/AlarmService.qml",
+      "key": "alarmCheckTimer",
+      "reason": "Upstream's alarm clock: alarms must ring with no panel open. The singleton exists only once a panel touches AlarmService (Ryoku starts none of ii's deferred services)."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/AlarmService.qml",
+      "key": "Timer@5",
+      "reason": "Hourly re-arm of the alarm wake timer after a DST change or an edited clock; background duty of the alarm clock above."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/AtAGlanceService.qml",
+      "key": "Timer@1",
+      "reason": "Runs only while an At a glance face is placed (widgetActive) and a stopwatch, countdown or pomodoro is running on it (needsSeconds)."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/BedtimeService.qml",
+      "key": "Timer@2",
+      "reason": "Bedtime's shutdown countdown: runs only after the last snooze is spent (shutdownAt > 0) and must power off whatever is on screen."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/CalendarNotifier.qml",
+      "key": "Timer@1",
+      "reason": "Once-a-minute calendar reminder check; reminders must fire with no panel open. The singleton exists only when a panel reads it (ii's deferred start is not run)."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/DateTime.qml",
+      "key": "Timer@1",
+      "reason": "10 s /proc/uptime read for ii's uptime readouts; the singleton lives only while an ii part is loaded."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/DictationService.qml",
+      "key": "Timer@2",
+      "reason": "Runs only while dictation is enabled, installed and its model ready but its daemon is stopped: FileView cannot watch a state file that does not exist yet, so this is how a daemon started from its shortcut is noticed."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/GoogleDriveService.qml",
+      "key": "syncElapsedTimer",
+      "reason": "Counts seconds only while a Drive sync runs (syncing); the count is the sync duration recorded when it finishes."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/Idle.qml",
+      "key": "countdownTimer",
+      "reason": "Runs only while a timed keep-awake is active; it ends the inhibit when the time is up, whether or not anything is open."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/IiCameraService.qml",
+      "key": "elapsedTicker",
+      "reason": "Counts the session time only while the phone camera is live."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/KeyboardBacklight.qml",
+      "key": "pollTimer",
+      "reason": "Runs only when a keyboard backlight device exists. Ryoku publishes no keyboard backlight level (its daemon only dims the keyboard LED for the saver, and OsdFeed carries the panel backlight alone), so drivers without brightness_hw_changed report the keyboard's own key presses only through this read, which the OSD must show with no panel open (5 s once direct reads fail)."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/MprisController.qml",
+      "key": "playersRefreshTimer",
+      "reason": "Upstream's 10 s re-filter of the MPRIS player list, catching players whose identity settles after they appear; lives only while an ii part with media is loaded."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "process",
+      "file": "qml/services/PhoneMicService.qml",
+      "key": "micSessionStopProc",
+      "reason": "Not a loop: one stop runs `stop audio` then `stop scrcpy-mic` once; the second exit resets the target and returns without restarting."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/ProgressService.qml",
+      "key": "cleanupTimer",
+      "reason": "Runs only while finished or failed jobs wait to be cleared, and stops once the list holds none."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/ResourceUsage.qml",
+      "key": "cpuRamTimer",
+      "reason": "CPU and RAM for the bar's always-visible resource readout, at the user's update interval; disk, temperature, GPU and history are request-counted and stop with no consumer. Lives only while an ii part reading it is loaded."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/RustHelperBuild.qml",
+      "key": "Timer@1",
+      "reason": "Counts build time only while a helper build is in progress."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/SmartDevicesService.qml",
+      "key": "periodicPoll",
+      "reason": "45 s device sync. The singleton exists only once the user opts in: it is referenced only by the Smart Devices quick toggle (no default layout includes it), the dialog that toggle opens, and the Home desktop widget; until then nothing polls."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "process",
+      "file": "qml/services/TaskbarApps.qml",
+      "key": "iconChangedWatch",
+      "reason": "A persistent dbus-monitor for KIconLoader's iconChanged, so the dock redraws icons a theme tool rewrote; restarted 5 s after an exit and only while the ii dock is loaded."
+    },
+    {
+      "item": "subshells/ii-p3drovfx",
+      "check": "timer",
+      "file": "qml/services/WaterReminderService.qml",
+      "key": "checkTimer",
+      "reason": "Once-a-minute water reminder check; reminders must fire with no panel open. The singleton exists only when a panel reads it."
+    },
+    {
+      "item": "subshells/tansu",
+      "check": "timer",
+      "file": "qml/services/WallhavenService.qml",
+      "key": "Timer@1",
+      "reason": "Ticks the Wallhaven \"Try again in m:ss\" countdown only while a rate-limit wait is running (retryAt > now); it stops itself when the wait ends and starts no process."
+    }
+  ]
+}

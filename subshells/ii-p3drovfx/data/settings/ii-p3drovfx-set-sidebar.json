@@ -1,0 +1,770 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "sidebar",
+      "title": "Sidebars",
+      "icon": "side_navigation",
+      "sections": [
+        {
+          "id": "policies",
+          "title": "Policies"
+        },
+        {
+          "id": "sidebar-dashboardHeader",
+          "title": "Dashboard header"
+        },
+        {
+          "id": "sidebar",
+          "title": "Sidebar"
+        },
+        {
+          "id": "sidebar-dashboardSubHeader",
+          "title": "Dashboard sub header"
+        },
+        {
+          "id": "sidebar-tabletShade",
+          "title": "Tablet shade"
+        },
+        {
+          "id": "sidebar-bottomGroup",
+          "title": "Bottom group"
+        },
+        {
+          "id": "sidebar-translator",
+          "title": "Translator"
+        },
+        {
+          "id": "sidebar-ai",
+          "title": "AI"
+        },
+        {
+          "id": "sidebar-booru",
+          "title": "Booru"
+        },
+        {
+          "id": "sidebar-cornerOpen",
+          "title": "Corner open"
+        },
+        {
+          "id": "sidebar-quickToggles",
+          "title": "Quick toggles"
+        },
+        {
+          "id": "sidebar-quickSliders",
+          "title": "Quick sliders"
+        }
+      ],
+      "rows": [
+        {
+          "id": "policies-ai",
+          "label": "AI",
+          "key": "policies.ai",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "section": "policies"
+        },
+        {
+          "id": "policies-weeb",
+          "label": "Weeb",
+          "key": "policies.weeb",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 0,
+          "section": "policies"
+        },
+        {
+          "id": "policies-wallpapers",
+          "label": "Wallpapers",
+          "key": "policies.wallpapers",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 0,
+          "section": "policies"
+        },
+        {
+          "id": "policies-translator",
+          "label": "Translator",
+          "key": "policies.translator",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "section": "policies"
+        },
+        {
+          "id": "policies-player",
+          "label": "Player",
+          "key": "policies.player",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 0,
+          "section": "policies"
+        },
+        {
+          "id": "policies-phone",
+          "label": "Phone",
+          "key": "policies.phone",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "section": "policies"
+        },
+        {
+          "id": "policies-anki",
+          "label": "Anki",
+          "key": "policies.anki",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 0,
+          "section": "policies"
+        },
+        {
+          "id": "sidebar-dashboardHeader-profileImageType",
+          "label": "Profile image type",
+          "key": "sidebar.dashboardHeader.profileImageType",
+          "control": "picker",
+          "options": [
+            {
+              "value": "user_profile",
+              "label": "User profile"
+            },
+            {
+              "value": "distro",
+              "label": "Distro"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "user_profile",
+          "detail": "\"custom\" was never a value SidebarDashboardContent.qml checks for — it only branches on \"user_profile\" | \"distro\" | \"none\" (falling through to nothing rendered otherwise).",
+          "section": "sidebar-dashboardHeader"
+        },
+        {
+          "id": "sidebar-dashboardHeader-avatarShape",
+          "label": "Avatar shape",
+          "key": "sidebar.dashboardHeader.avatarShape",
+          "control": "text",
+          "default": "Cookie9Sided",
+          "detail": "Independent from userProfile.avatarShape: the sidebar avatar is shaped on its own so the settings/general avatar can differ.",
+          "section": "sidebar-dashboardHeader"
+        },
+        {
+          "id": "sidebar-dashboardHeader-textMode",
+          "label": "Text mode",
+          "key": "sidebar.dashboardHeader.textMode",
+          "control": "picker",
+          "options": [
+            {
+              "value": "username",
+              "label": "Username"
+            },
+            {
+              "value": "uptime",
+              "label": "Uptime"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "custom",
+              "label": "Custom"
+            }
+          ],
+          "default": "username",
+          "section": "sidebar-dashboardHeader"
+        },
+        {
+          "id": "sidebar-dashboardHeader-customText",
+          "label": "Custom text",
+          "key": "sidebar.dashboardHeader.customText",
+          "control": "text",
+          "default": "",
+          "section": "sidebar-dashboardHeader"
+        },
+        {
+          "id": "sidebar-dashboardHeader-buttonsDesign",
+          "label": "Buttons design",
+          "key": "sidebar.dashboardHeader.buttonsDesign",
+          "control": "picker",
+          "options": [
+            {
+              "value": "default",
+              "label": "Default"
+            },
+            {
+              "value": "circles",
+              "label": "Circles"
+            }
+          ],
+          "default": "circles",
+          "section": "sidebar-dashboardHeader"
+        },
+        {
+          "id": "sidebar-bannerImage",
+          "label": "Banner image",
+          "key": "sidebar.bannerImage",
+          "control": "text",
+          "default": "",
+          "section": "sidebar"
+        },
+        {
+          "id": "sidebar-dashboardSubHeader-greetingSubtextMode",
+          "label": "Greeting subtext mode",
+          "key": "sidebar.dashboardSubHeader.greetingSubtextMode",
+          "control": "text",
+          "default": "uptime",
+          "section": "sidebar-dashboardSubHeader"
+        },
+        {
+          "id": "sidebar-dashboardSubHeader-customText",
+          "label": "Custom text",
+          "key": "sidebar.dashboardSubHeader.customText",
+          "control": "text",
+          "default": "",
+          "section": "sidebar-dashboardSubHeader"
+        },
+        {
+          "id": "sidebar-position",
+          "label": "Position",
+          "key": "sidebar.position",
+          "control": "picker",
+          "options": [
+            {
+              "value": "default",
+              "label": "Default"
+            },
+            {
+              "value": "inverted",
+              "label": "Inverted"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "default",
+          "section": "sidebar"
+        },
+        {
+          "id": "sidebar-sidebarStyle",
+          "label": "Sidebar style",
+          "key": "sidebar.sidebarStyle",
+          "control": "picker",
+          "options": [
+            {
+              "value": "default",
+              "label": "Default"
+            },
+            {
+              "value": "connect",
+              "label": "Connect"
+            }
+          ],
+          "default": "default",
+          "section": "sidebar"
+        },
+        {
+          "id": "sidebar-dashboardStyle",
+          "label": "Dashboard style",
+          "key": "sidebar.dashboardStyle",
+          "control": "text",
+          "default": "sidebar",
+          "detail": "How the dashboard opens in the Default shell mode: the full-height sidebar, or the control center, a floating card that drops from the bar next to the dashboard button (header + quick toggles only).",
+          "section": "sidebar"
+        },
+        {
+          "id": "sidebar-dashboardEnabled",
+          "label": "Dashboard enabled",
+          "key": "sidebar.dashboardEnabled",
+          "control": "toggle",
+          "default": true,
+          "detail": "Off: the dashboard (sidebar and control center) is never loaded and its keybinds, IPC and buttons open nothing.",
+          "section": "sidebar"
+        },
+        {
+          "id": "sidebar-tabletShade-edgeDragHeight",
+          "label": "Edge drag height",
+          "key": "sidebar.tabletShade.edgeDragHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "default": 8,
+          "detail": "Height of the strip at the very top that starts the pull-down.",
+          "section": "sidebar-tabletShade"
+        },
+        {
+          "id": "sidebar-tabletShade-liveBackdrop",
+          "label": "Live backdrop",
+          "key": "sidebar.tabletShade.liveBackdrop",
+          "control": "toggle",
+          "default": false,
+          "detail": "The tablet shade blurs a screencopy of the desktop so the blur can ramp with the drag.",
+          "section": "sidebar-tabletShade"
+        },
+        {
+          "id": "sidebar-keepRightSidebarLoaded",
+          "label": "Keep right sidebar loaded",
+          "key": "sidebar.keepRightSidebarLoaded",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar"
+        },
+        {
+          "id": "sidebar-keepLeftSidebarLoaded",
+          "label": "Keep left sidebar loaded",
+          "key": "sidebar.keepLeftSidebarLoaded",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar"
+        },
+        {
+          "id": "sidebar-dashboardEntranceAnimations",
+          "label": "Dashboard entrance animations",
+          "key": "sidebar.dashboardEntranceAnimations",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar"
+        },
+        {
+          "id": "sidebar-volumeDialogMediaWidget",
+          "label": "Volume dialog media widget",
+          "key": "sidebar.volumeDialogMediaWidget",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar"
+        },
+        {
+          "id": "sidebar-bottomGroup-notesTab",
+          "label": "Notes tab",
+          "key": "sidebar.bottomGroup.notesTab",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-bottomGroup"
+        },
+        {
+          "id": "sidebar-translator-enable",
+          "label": "Enable",
+          "key": "sidebar.translator.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-translator"
+        },
+        {
+          "id": "sidebar-translator-delay",
+          "label": "Delay",
+          "key": "sidebar.translator.delay",
+          "control": "stepper",
+          "min": 0,
+          "max": 1200,
+          "step": 1,
+          "default": 300,
+          "section": "sidebar-translator"
+        },
+        {
+          "id": "sidebar-ai-textFadeIn",
+          "label": "Text fade in",
+          "key": "sidebar.ai.textFadeIn",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-density",
+          "label": "Density",
+          "key": "sidebar.ai.density",
+          "control": "text",
+          "default": "comfortable",
+          "detail": "Transcript presentation.",
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-showTimestamps",
+          "label": "Show timestamps",
+          "key": "sidebar.ai.showTimestamps",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-showResponseTime",
+          "label": "Show response time",
+          "key": "sidebar.ai.showResponseTime",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-showAnswerModel",
+          "label": "Show answer model",
+          "key": "sidebar.ai.showAnswerModel",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-thinkingDefault",
+          "label": "Thinking default",
+          "key": "sidebar.ai.thinkingDefault",
+          "control": "text",
+          "default": "",
+          "detail": "Empty follows the persisted per-model default; valid values are off, low, medium and high.",
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-activityDefault",
+          "label": "Activity default",
+          "key": "sidebar.ai.activityDefault",
+          "control": "text",
+          "default": "auto",
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-autoScroll",
+          "label": "Auto scroll",
+          "key": "sidebar.ai.autoScroll",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-reducedMotion",
+          "label": "Reduced motion",
+          "key": "sidebar.ai.reducedMotion",
+          "control": "toggle",
+          "default": false,
+          "detail": "One source of truth for chat motion.",
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-sendKey",
+          "label": "Send key",
+          "key": "sidebar.ai.sendKey",
+          "control": "text",
+          "default": "enter",
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-renderMarkdown",
+          "label": "Render markdown",
+          "key": "sidebar.ai.renderMarkdown",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-renderLatex",
+          "label": "Render latex",
+          "key": "sidebar.ai.renderLatex",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-codeWrap",
+          "label": "Code wrap",
+          "key": "sidebar.ai.codeWrap",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-codeLineNumbers",
+          "label": "Code line numbers",
+          "key": "sidebar.ai.codeLineNumbers",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-collapseLongAnswers",
+          "label": "Collapse long answers",
+          "key": "sidebar.ai.collapseLongAnswers",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-greeting",
+          "label": "Greeting",
+          "key": "sidebar.ai.greeting",
+          "control": "text",
+          "default": "",
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-emptyStateKeys",
+          "label": "Empty state keys",
+          "key": "sidebar.ai.emptyStateKeys",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-ai-soundOnAnswer",
+          "label": "Sound on answer",
+          "key": "sidebar.ai.soundOnAnswer",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-ai"
+        },
+        {
+          "id": "sidebar-booru-allowNsfw",
+          "label": "Allow nsfw",
+          "key": "sidebar.booru.allowNsfw",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-booru"
+        },
+        {
+          "id": "sidebar-booru-defaultProvider",
+          "label": "Default provider",
+          "key": "sidebar.booru.defaultProvider",
+          "control": "text",
+          "default": "yandere",
+          "section": "sidebar-booru"
+        },
+        {
+          "id": "sidebar-booru-limit",
+          "label": "Limit",
+          "key": "sidebar.booru.limit",
+          "control": "stepper",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 20,
+          "section": "sidebar-booru"
+        },
+        {
+          "id": "sidebar-booru-zerochan-username",
+          "label": "Username",
+          "key": "sidebar.booru.zerochan.username",
+          "control": "text",
+          "default": "[unset]",
+          "section": "sidebar-booru"
+        },
+        {
+          "id": "sidebar-cornerOpen-enable",
+          "label": "Enable",
+          "key": "sidebar.cornerOpen.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-cornerOpen"
+        },
+        {
+          "id": "sidebar-cornerOpen-bottom",
+          "label": "Bottom",
+          "key": "sidebar.cornerOpen.bottom",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-cornerOpen"
+        },
+        {
+          "id": "sidebar-cornerOpen-valueScroll",
+          "label": "Value scroll",
+          "key": "sidebar.cornerOpen.valueScroll",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-cornerOpen"
+        },
+        {
+          "id": "sidebar-cornerOpen-clickless",
+          "label": "Clickless",
+          "key": "sidebar.cornerOpen.clickless",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-cornerOpen"
+        },
+        {
+          "id": "sidebar-cornerOpen-cornerRegionWidth",
+          "label": "Corner region width",
+          "key": "sidebar.cornerOpen.cornerRegionWidth",
+          "control": "stepper",
+          "min": 0,
+          "max": 400,
+          "step": 1,
+          "default": 100,
+          "section": "sidebar-cornerOpen"
+        },
+        {
+          "id": "sidebar-cornerOpen-cornerRegionHeight",
+          "label": "Corner region height",
+          "key": "sidebar.cornerOpen.cornerRegionHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 5,
+          "section": "sidebar-cornerOpen"
+        },
+        {
+          "id": "sidebar-cornerOpen-visualize",
+          "label": "Visualize",
+          "key": "sidebar.cornerOpen.visualize",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-cornerOpen"
+        },
+        {
+          "id": "sidebar-cornerOpen-clicklessCornerEnd",
+          "label": "Clickless corner end",
+          "key": "sidebar.cornerOpen.clicklessCornerEnd",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-cornerOpen"
+        },
+        {
+          "id": "sidebar-cornerOpen-clicklessCornerVerticalOffset",
+          "label": "Clickless corner vertical offset",
+          "key": "sidebar.cornerOpen.clicklessCornerVerticalOffset",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "section": "sidebar-cornerOpen"
+        },
+        {
+          "id": "sidebar-quickToggles-style",
+          "label": "Style",
+          "key": "sidebar.quickToggles.style",
+          "control": "text",
+          "default": "android",
+          "section": "sidebar-quickToggles"
+        },
+        {
+          "id": "sidebar-quickToggles-expressive",
+          "label": "Expressive",
+          "key": "sidebar.quickToggles.expressive",
+          "control": "toggle",
+          "default": false,
+          "detail": "Android style only: the Material 3 Expressive faces, one design per tile size.",
+          "section": "sidebar-quickToggles"
+        },
+        {
+          "id": "sidebar-quickToggles-useThreeWaySliders",
+          "label": "Use three way sliders",
+          "key": "sidebar.quickToggles.useThreeWaySliders",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-quickToggles"
+        },
+        {
+          "id": "sidebar-quickToggles-androidTablet-columns",
+          "label": "Columns",
+          "key": "sidebar.quickToggles.androidTablet.columns",
+          "control": "stepper",
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "default": 4,
+          "section": "sidebar-quickToggles"
+        },
+        {
+          "id": "sidebar-quickToggles-androidTablet-layoutVersion",
+          "label": "Layout version",
+          "key": "sidebar.quickToggles.androidTablet.layoutVersion",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 2,
+          "section": "sidebar-quickToggles"
+        },
+        {
+          "id": "sidebar-quickToggles-android-columns",
+          "label": "Columns",
+          "key": "sidebar.quickToggles.android.columns",
+          "control": "stepper",
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "default": 4,
+          "section": "sidebar-quickToggles"
+        },
+        {
+          "id": "sidebar-quickToggles-android-layoutVersion",
+          "label": "Layout version",
+          "key": "sidebar.quickToggles.android.layoutVersion",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 2,
+          "section": "sidebar-quickToggles"
+        },
+        {
+          "id": "sidebar-quickSliders-enable",
+          "label": "Enable",
+          "key": "sidebar.quickSliders.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-quickSliders"
+        },
+        {
+          "id": "sidebar-quickSliders-vertical",
+          "label": "Vertical",
+          "key": "sidebar.quickSliders.vertical",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-quickSliders"
+        },
+        {
+          "id": "sidebar-quickSliders-showMic",
+          "label": "Show mic",
+          "key": "sidebar.quickSliders.showMic",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-quickSliders"
+        },
+        {
+          "id": "sidebar-quickSliders-showGamma",
+          "label": "Show gamma",
+          "key": "sidebar.quickSliders.showGamma",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-quickSliders"
+        },
+        {
+          "id": "sidebar-quickSliders-showVolume",
+          "label": "Show volume",
+          "key": "sidebar.quickSliders.showVolume",
+          "control": "toggle",
+          "default": true,
+          "section": "sidebar-quickSliders"
+        },
+        {
+          "id": "sidebar-quickSliders-showBrightness",
+          "label": "Show brightness",
+          "key": "sidebar.quickSliders.showBrightness",
+          "control": "toggle",
+          "default": false,
+          "section": "sidebar-quickSliders"
+        }
+      ]
+    }
+  ]
+}

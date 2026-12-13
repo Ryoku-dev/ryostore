@@ -1,0 +1,19 @@
+{
+  "components": {
+    "bar": "ii-p3drovfx",
+    "dock": "ii-p3drovfx-dock",
+    "launcher": "ii-p3drovfx-search",
+    "overview": "ii-p3drovfx-overview",
+    "clipboard": "ii-p3drovfx-clipboard",
+    "sidebar": "ii-p3drovfx-dashboard",
+    "osd": "ii-p3drovfx-osd",
+    "notification": "ii-p3drovfx-notification",
+    "cheatsheet": "ii-p3drovfx-cheatsheet",
+    "powerMenu": "ii-p3drovfx-session",
+    "wallpaperPicker": "ii-p3drovfx-wallpapers",
+    "polkit": "ii-p3drovfx-polkit",
+    "lockscreen": "ii-p3drovfx-lock",
+    "recording": "ii-p3drovfx-recording"
+  },
+  "settings": {}
+}

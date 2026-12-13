@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Caelestia Launcher"
+description = "Caelestia's launcher drawer: app search, and behind \">\" its actions, among them the calculator, colour schemes, wallpapers and session commands. It slides out of Caelestia's frame when the whole Caelestia desktop is selected, otherwise out of the bottom edge of the screen on its own."

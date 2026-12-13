@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "cheatsheet",
+      "title": "Cheatsheet",
+      "icon": "keyboard",
+      "sections": [
+        {
+          "id": "cheatsheet",
+          "title": "Cheatsheet"
+        },
+        {
+          "id": "cheatsheet-football",
+          "title": "Football"
+        }
+      ],
+      "rows": [
+        {
+          "id": "cheatsheet-keepLastTabLoaded",
+          "label": "Keep last tab loaded",
+          "key": "cheatsheet.keepLastTabLoaded",
+          "control": "toggle",
+          "default": false,
+          "detail": "Retain only the last selected tab for immediate reopening.",
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-superKey",
+          "label": "Super key",
+          "key": "cheatsheet.superKey",
+          "control": "text",
+          "default": "",
+          "detail": "Use a nerdfont to see the icons 0: 󰖳 | 1: 󰌽 | 2: 󰘳 | 3:  | 4: 󰨡 5:  | 6:  | 7: 󰣇 | 8:  | 9:  10:  | 11:  | 12:  | 13:  | 14: 󱄛",
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-useMacSymbol",
+          "label": "Use mac symbol",
+          "key": "cheatsheet.useMacSymbol",
+          "control": "toggle",
+          "default": false,
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-splitButtons",
+          "label": "Split buttons",
+          "key": "cheatsheet.splitButtons",
+          "control": "toggle",
+          "default": false,
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-useMouseSymbol",
+          "label": "Use mouse symbol",
+          "key": "cheatsheet.useMouseSymbol",
+          "control": "toggle",
+          "default": false,
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-useFnSymbol",
+          "label": "Use fn symbol",
+          "key": "cheatsheet.useFnSymbol",
+          "control": "toggle",
+          "default": false,
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-filterUnbinds",
+          "label": "Filter unbinds",
+          "key": "cheatsheet.filterUnbinds",
+          "control": "toggle",
+          "default": true,
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-enableGmail",
+          "label": "Enable gmail",
+          "key": "cheatsheet.enableGmail",
+          "control": "toggle",
+          "default": true,
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-enableTimetable",
+          "label": "Enable timetable",
+          "key": "cheatsheet.enableTimetable",
+          "control": "toggle",
+          "default": true,
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-timetableTodayFirst",
+          "label": "Timetable today first",
+          "key": "cheatsheet.timetableTodayFirst",
+          "control": "toggle",
+          "default": false,
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-enablePeriodicTable",
+          "label": "Enable periodic table",
+          "key": "cheatsheet.enablePeriodicTable",
+          "control": "toggle",
+          "default": false,
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-enableAminoAcids",
+          "label": "Enable amino acids",
+          "key": "cheatsheet.enableAminoAcids",
+          "control": "toggle",
+          "default": false,
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-aminoAcidScheme",
+          "label": "Amino acid scheme",
+          "key": "cheatsheet.aminoAcidScheme",
+          "control": "picker",
+          "options": [
+            {
+              "value": "five",
+              "label": "Five"
+            },
+            {
+              "value": "seven",
+              "label": "Seven"
+            },
+            {
+              "value": "four",
+              "label": "Four"
+            }
+          ],
+          "default": "seven",
+          "detail": "\"five\" | \"seven\" | \"four\" — side chain classification scheme",
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-enableCommands",
+          "label": "Enable commands",
+          "key": "cheatsheet.enableCommands",
+          "control": "toggle",
+          "default": true,
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-commandsTagsSidebar",
+          "label": "Commands tags sidebar",
+          "key": "cheatsheet.commandsTagsSidebar",
+          "control": "toggle",
+          "default": false,
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-enableWorkspaceProfiles",
+          "label": "Enable workspace profiles",
+          "key": "cheatsheet.enableWorkspaceProfiles",
+          "control": "toggle",
+          "default": false,
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-enableTypingTest",
+          "label": "Enable typing test",
+          "key": "cheatsheet.enableTypingTest",
+          "control": "toggle",
+          "default": true,
+          "detail": "The typing test also lives in the Overview search.",
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-enableDevTools",
+          "label": "Enable dev tools",
+          "key": "cheatsheet.enableDevTools",
+          "control": "toggle",
+          "default": false,
+          "detail": "The Search Tools panel as a full-size page.",
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-enableFootball",
+          "label": "Enable football",
+          "key": "cheatsheet.enableFootball",
+          "control": "toggle",
+          "default": false,
+          "detail": "Football overview: matches, lineups, stats, tables and teams from ESPN.",
+          "section": "cheatsheet"
+        },
+        {
+          "id": "cheatsheet-football-refreshInterval",
+          "label": "Refresh interval",
+          "key": "cheatsheet.football.refreshInterval",
+          "control": "stepper",
+          "min": 0,
+          "max": 120,
+          "step": 1,
+          "default": 30,
+          "section": "cheatsheet-football"
+        }
+      ]
+    }
+  ]
+}

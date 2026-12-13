@@ -1,0 +1,1972 @@
+{
+  "budget": {
+    "maxPatchedLines": 147,
+    "over": true
+  },
+  "files": {
+    "data/colorschemes/oxta-ayu.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/oxta-catppuccin.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/oxta-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/oxta-github.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/oxta-gruvbox.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/oxta-kanagawa.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/oxta-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/oxta-paradise.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/oxta-posterpole.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/oxta-rose-pine.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/oxta-tokyonight.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/oxta-yoru.json": {
+      "class": "ryoku-only"
+    },
+    "data/fonts/IosevkaNerdFontMono-Regular.ttf": {
+      "class": "ryoku-only"
+    },
+    "data/fonts/OFL-Iosevka.txt": {
+      "class": "ryoku-only"
+    },
+    "data/fonts/OFL-RobotoCondensed.txt": {
+      "class": "ryoku-only"
+    },
+    "data/fonts/OFL-RobotoMono.txt": {
+      "class": "ryoku-only"
+    },
+    "data/fonts/OFL-Terminus.txt": {
+      "class": "ryoku-only"
+    },
+    "data/fonts/RobotoCondensed-wght.ttf": {
+      "class": "ryoku-only"
+    },
+    "data/fonts/RobotoMono-wght.ttf": {
+      "class": "ryoku-only"
+    },
+    "data/fonts/TerminusTTF-4.49.3.ttf": {
+      "class": "ryoku-only"
+    },
+    "data/fonts/TerminusTTF-Bold-4.49.3.ttf": {
+      "class": "ryoku-only"
+    },
+    "data/presets/oxta-caelestiax.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/oxta-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/oxta-dotsquared.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/oxta-frutiger-aero.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/oxta-frutiger-aqua.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/oxta-gnome.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/oxta-liquid-glass.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/oxta-manga.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/oxta-retro.json": {
+      "class": "ryoku-only"
+    },
+    "data/settings/oxta-settings.json": {
+      "class": "ryoku-only"
+    },
+    "data/source/colors/Ayu/dark": {
+      "class": "identical",
+      "upstream": "assets/colors/Ayu/dark"
+    },
+    "data/source/colors/Ayu/dark.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Ayu/dark.json"
+    },
+    "data/source/colors/Ayu/light": {
+      "class": "identical",
+      "upstream": "assets/colors/Ayu/light"
+    },
+    "data/source/colors/Ayu/light.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Ayu/light.json"
+    },
+    "data/source/colors/Catppuccin/dark": {
+      "class": "identical",
+      "upstream": "assets/colors/Catppuccin/dark"
+    },
+    "data/source/colors/Catppuccin/dark.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Catppuccin/dark.json"
+    },
+    "data/source/colors/Catppuccin/light": {
+      "class": "identical",
+      "upstream": "assets/colors/Catppuccin/light"
+    },
+    "data/source/colors/Catppuccin/light.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Catppuccin/light.json"
+    },
+    "data/source/colors/Everforest/dark": {
+      "class": "identical",
+      "upstream": "assets/colors/Everforest/dark"
+    },
+    "data/source/colors/Everforest/dark.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Everforest/dark.json"
+    },
+    "data/source/colors/Everforest/light": {
+      "class": "identical",
+      "upstream": "assets/colors/Everforest/light"
+    },
+    "data/source/colors/Everforest/light.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Everforest/light.json"
+    },
+    "data/source/colors/GitHub/dark": {
+      "class": "identical",
+      "upstream": "assets/colors/GitHub/dark"
+    },
+    "data/source/colors/GitHub/dark.json": {
+      "class": "identical",
+      "upstream": "assets/colors/GitHub/dark.json"
+    },
+    "data/source/colors/GitHub/light": {
+      "class": "identical",
+      "upstream": "assets/colors/GitHub/light"
+    },
+    "data/source/colors/GitHub/light.json": {
+      "class": "identical",
+      "upstream": "assets/colors/GitHub/light.json"
+    },
+    "data/source/colors/Gruvbox/dark": {
+      "class": "identical",
+      "upstream": "assets/colors/Gruvbox/dark"
+    },
+    "data/source/colors/Gruvbox/dark.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Gruvbox/dark.json"
+    },
+    "data/source/colors/Gruvbox/light": {
+      "class": "identical",
+      "upstream": "assets/colors/Gruvbox/light"
+    },
+    "data/source/colors/Gruvbox/light.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Gruvbox/light.json"
+    },
+    "data/source/colors/Kanagawa/dark": {
+      "class": "identical",
+      "upstream": "assets/colors/Kanagawa/dark"
+    },
+    "data/source/colors/Kanagawa/dark.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Kanagawa/dark.json"
+    },
+    "data/source/colors/Kanagawa/light": {
+      "class": "identical",
+      "upstream": "assets/colors/Kanagawa/light"
+    },
+    "data/source/colors/Kanagawa/light.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Kanagawa/light.json"
+    },
+    "data/source/colors/Nord/dark": {
+      "class": "identical",
+      "upstream": "assets/colors/Nord/dark"
+    },
+    "data/source/colors/Nord/dark.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Nord/dark.json"
+    },
+    "data/source/colors/Nord/light": {
+      "class": "identical",
+      "upstream": "assets/colors/Nord/light"
+    },
+    "data/source/colors/Nord/light.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Nord/light.json"
+    },
+    "data/source/colors/Paradise/dark": {
+      "class": "identical",
+      "upstream": "assets/colors/Paradise/dark"
+    },
+    "data/source/colors/Paradise/dark.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Paradise/dark.json"
+    },
+    "data/source/colors/Paradise/light": {
+      "class": "identical",
+      "upstream": "assets/colors/Paradise/light"
+    },
+    "data/source/colors/Paradise/light.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Paradise/light.json"
+    },
+    "data/source/colors/Posterpole/dark": {
+      "class": "identical",
+      "upstream": "assets/colors/Posterpole/dark"
+    },
+    "data/source/colors/Posterpole/dark.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Posterpole/dark.json"
+    },
+    "data/source/colors/Posterpole/light": {
+      "class": "identical",
+      "upstream": "assets/colors/Posterpole/light"
+    },
+    "data/source/colors/Posterpole/light.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Posterpole/light.json"
+    },
+    "data/source/colors/Rose Pine/dark": {
+      "class": "identical",
+      "upstream": "assets/colors/Rose Pine/dark"
+    },
+    "data/source/colors/Rose Pine/dark.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Rose Pine/dark.json"
+    },
+    "data/source/colors/Rose Pine/light": {
+      "class": "identical",
+      "upstream": "assets/colors/Rose Pine/light"
+    },
+    "data/source/colors/Rose Pine/light.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Rose Pine/light.json"
+    },
+    "data/source/colors/Tokyonight/dark": {
+      "class": "identical",
+      "upstream": "assets/colors/Tokyonight/dark"
+    },
+    "data/source/colors/Tokyonight/dark.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Tokyonight/dark.json"
+    },
+    "data/source/colors/Tokyonight/light": {
+      "class": "identical",
+      "upstream": "assets/colors/Tokyonight/light"
+    },
+    "data/source/colors/Tokyonight/light.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Tokyonight/light.json"
+    },
+    "data/source/colors/Yoru/dark": {
+      "class": "identical",
+      "upstream": "assets/colors/Yoru/dark"
+    },
+    "data/source/colors/Yoru/dark.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Yoru/dark.json"
+    },
+    "data/source/colors/Yoru/light": {
+      "class": "identical",
+      "upstream": "assets/colors/Yoru/light"
+    },
+    "data/source/colors/Yoru/light.json": {
+      "class": "identical",
+      "upstream": "assets/colors/Yoru/light.json"
+    },
+    "data/source/presets/Ambxst Default/bar.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Ambxst Default/bar.json"
+    },
+    "data/source/presets/Ambxst Default/compositor.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Ambxst Default/compositor.json"
+    },
+    "data/source/presets/Ambxst Default/desktop.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Ambxst Default/desktop.json"
+    },
+    "data/source/presets/Ambxst Default/dock.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Ambxst Default/dock.json"
+    },
+    "data/source/presets/Ambxst Default/info.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Ambxst Default/info.json"
+    },
+    "data/source/presets/Ambxst Default/lockscreen.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Ambxst Default/lockscreen.json"
+    },
+    "data/source/presets/Ambxst Default/notch.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Ambxst Default/notch.json"
+    },
+    "data/source/presets/Ambxst Default/overview.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Ambxst Default/overview.json"
+    },
+    "data/source/presets/Ambxst Default/performance.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Ambxst Default/performance.json"
+    },
+    "data/source/presets/Ambxst Default/system.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Ambxst Default/system.json"
+    },
+    "data/source/presets/Ambxst Default/theme.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Ambxst Default/theme.json"
+    },
+    "data/source/presets/Ambxst Default/workspaces.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Ambxst Default/workspaces.json"
+    },
+    "data/source/presets/Caelestiax/bar.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Caelestiax/bar.json"
+    },
+    "data/source/presets/Caelestiax/compositor.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Caelestiax/compositor.json"
+    },
+    "data/source/presets/Caelestiax/desktop.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Caelestiax/desktop.json"
+    },
+    "data/source/presets/Caelestiax/dock.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Caelestiax/dock.json"
+    },
+    "data/source/presets/Caelestiax/info.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Caelestiax/info.json"
+    },
+    "data/source/presets/Caelestiax/lockscreen.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Caelestiax/lockscreen.json"
+    },
+    "data/source/presets/Caelestiax/notch.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Caelestiax/notch.json"
+    },
+    "data/source/presets/Caelestiax/overview.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Caelestiax/overview.json"
+    },
+    "data/source/presets/Caelestiax/performance.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Caelestiax/performance.json"
+    },
+    "data/source/presets/Caelestiax/theme.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Caelestiax/theme.json"
+    },
+    "data/source/presets/Caelestiax/workspaces.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Caelestiax/workspaces.json"
+    },
+    "data/source/presets/Dotsquared/bar.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Dotsquared/bar.json"
+    },
+    "data/source/presets/Dotsquared/compositor.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Dotsquared/compositor.json"
+    },
+    "data/source/presets/Dotsquared/desktop.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Dotsquared/desktop.json"
+    },
+    "data/source/presets/Dotsquared/dock.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Dotsquared/dock.json"
+    },
+    "data/source/presets/Dotsquared/info.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Dotsquared/info.json"
+    },
+    "data/source/presets/Dotsquared/lockscreen.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Dotsquared/lockscreen.json"
+    },
+    "data/source/presets/Dotsquared/notch.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Dotsquared/notch.json"
+    },
+    "data/source/presets/Dotsquared/overview.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Dotsquared/overview.json"
+    },
+    "data/source/presets/Dotsquared/performance.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Dotsquared/performance.json"
+    },
+    "data/source/presets/Dotsquared/theme.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Dotsquared/theme.json"
+    },
+    "data/source/presets/Dotsquared/workspaces.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Dotsquared/workspaces.json"
+    },
+    "data/source/presets/Frutiger Aero/bar.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aero/bar.json"
+    },
+    "data/source/presets/Frutiger Aero/compositor.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aero/compositor.json"
+    },
+    "data/source/presets/Frutiger Aero/desktop.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aero/desktop.json"
+    },
+    "data/source/presets/Frutiger Aero/dock.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aero/dock.json"
+    },
+    "data/source/presets/Frutiger Aero/info.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aero/info.json"
+    },
+    "data/source/presets/Frutiger Aero/lockscreen.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aero/lockscreen.json"
+    },
+    "data/source/presets/Frutiger Aero/notch.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aero/notch.json"
+    },
+    "data/source/presets/Frutiger Aero/overview.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aero/overview.json"
+    },
+    "data/source/presets/Frutiger Aero/performance.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aero/performance.json"
+    },
+    "data/source/presets/Frutiger Aero/theme.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aero/theme.json"
+    },
+    "data/source/presets/Frutiger Aero/workspaces.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aero/workspaces.json"
+    },
+    "data/source/presets/Frutiger Aqua/bar.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aqua/bar.json"
+    },
+    "data/source/presets/Frutiger Aqua/compositor.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aqua/compositor.json"
+    },
+    "data/source/presets/Frutiger Aqua/desktop.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aqua/desktop.json"
+    },
+    "data/source/presets/Frutiger Aqua/dock.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aqua/dock.json"
+    },
+    "data/source/presets/Frutiger Aqua/info.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aqua/info.json"
+    },
+    "data/source/presets/Frutiger Aqua/lockscreen.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aqua/lockscreen.json"
+    },
+    "data/source/presets/Frutiger Aqua/notch.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aqua/notch.json"
+    },
+    "data/source/presets/Frutiger Aqua/overview.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aqua/overview.json"
+    },
+    "data/source/presets/Frutiger Aqua/performance.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aqua/performance.json"
+    },
+    "data/source/presets/Frutiger Aqua/theme.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aqua/theme.json"
+    },
+    "data/source/presets/Frutiger Aqua/workspaces.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Frutiger Aqua/workspaces.json"
+    },
+    "data/source/presets/GNOME/bar.json": {
+      "class": "identical",
+      "upstream": "assets/presets/GNOME/bar.json"
+    },
+    "data/source/presets/GNOME/compositor.json": {
+      "class": "identical",
+      "upstream": "assets/presets/GNOME/compositor.json"
+    },
+    "data/source/presets/GNOME/desktop.json": {
+      "class": "identical",
+      "upstream": "assets/presets/GNOME/desktop.json"
+    },
+    "data/source/presets/GNOME/dock.json": {
+      "class": "identical",
+      "upstream": "assets/presets/GNOME/dock.json"
+    },
+    "data/source/presets/GNOME/info.json": {
+      "class": "identical",
+      "upstream": "assets/presets/GNOME/info.json"
+    },
+    "data/source/presets/GNOME/lockscreen.json": {
+      "class": "identical",
+      "upstream": "assets/presets/GNOME/lockscreen.json"
+    },
+    "data/source/presets/GNOME/notch.json": {
+      "class": "identical",
+      "upstream": "assets/presets/GNOME/notch.json"
+    },
+    "data/source/presets/GNOME/overview.json": {
+      "class": "identical",
+      "upstream": "assets/presets/GNOME/overview.json"
+    },
+    "data/source/presets/GNOME/performance.json": {
+      "class": "identical",
+      "upstream": "assets/presets/GNOME/performance.json"
+    },
+    "data/source/presets/GNOME/theme.json": {
+      "class": "identical",
+      "upstream": "assets/presets/GNOME/theme.json"
+    },
+    "data/source/presets/GNOME/workspaces.json": {
+      "class": "identical",
+      "upstream": "assets/presets/GNOME/workspaces.json"
+    },
+    "data/source/presets/Liquid Glass/bar.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Liquid Glass/bar.json"
+    },
+    "data/source/presets/Liquid Glass/compositor.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Liquid Glass/compositor.json"
+    },
+    "data/source/presets/Liquid Glass/desktop.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Liquid Glass/desktop.json"
+    },
+    "data/source/presets/Liquid Glass/dock.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Liquid Glass/dock.json"
+    },
+    "data/source/presets/Liquid Glass/info.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Liquid Glass/info.json"
+    },
+    "data/source/presets/Liquid Glass/lockscreen.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Liquid Glass/lockscreen.json"
+    },
+    "data/source/presets/Liquid Glass/notch.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Liquid Glass/notch.json"
+    },
+    "data/source/presets/Liquid Glass/overview.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Liquid Glass/overview.json"
+    },
+    "data/source/presets/Liquid Glass/performance.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Liquid Glass/performance.json"
+    },
+    "data/source/presets/Liquid Glass/theme.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Liquid Glass/theme.json"
+    },
+    "data/source/presets/Liquid Glass/workspaces.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Liquid Glass/workspaces.json"
+    },
+    "data/source/presets/Manga/bar.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Manga/bar.json"
+    },
+    "data/source/presets/Manga/compositor.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Manga/compositor.json"
+    },
+    "data/source/presets/Manga/desktop.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Manga/desktop.json"
+    },
+    "data/source/presets/Manga/dock.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Manga/dock.json"
+    },
+    "data/source/presets/Manga/info.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Manga/info.json"
+    },
+    "data/source/presets/Manga/lockscreen.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Manga/lockscreen.json"
+    },
+    "data/source/presets/Manga/notch.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Manga/notch.json"
+    },
+    "data/source/presets/Manga/overview.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Manga/overview.json"
+    },
+    "data/source/presets/Manga/performance.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Manga/performance.json"
+    },
+    "data/source/presets/Manga/theme.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Manga/theme.json"
+    },
+    "data/source/presets/Manga/workspaces.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Manga/workspaces.json"
+    },
+    "data/source/presets/Retro/bar.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Retro/bar.json"
+    },
+    "data/source/presets/Retro/compositor.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Retro/compositor.json"
+    },
+    "data/source/presets/Retro/desktop.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Retro/desktop.json"
+    },
+    "data/source/presets/Retro/dock.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Retro/dock.json"
+    },
+    "data/source/presets/Retro/info.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Retro/info.json"
+    },
+    "data/source/presets/Retro/lockscreen.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Retro/lockscreen.json"
+    },
+    "data/source/presets/Retro/notch.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Retro/notch.json"
+    },
+    "data/source/presets/Retro/overview.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Retro/overview.json"
+    },
+    "data/source/presets/Retro/performance.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Retro/performance.json"
+    },
+    "data/source/presets/Retro/theme.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Retro/theme.json"
+    },
+    "data/source/presets/Retro/workspaces.json": {
+      "class": "identical",
+      "upstream": "assets/presets/Retro/workspaces.json"
+    },
+    "qml/assets/emojis.json": {
+      "class": "identical",
+      "upstream": "assets/emojis.json"
+    },
+    "qml/assets/fonts/phosphor/LICENSE": {
+      "class": "adapter"
+    },
+    "qml/assets/fonts/phosphor/Phosphor-Bold.ttf": {
+      "class": "adapter"
+    },
+    "qml/assets/icons/snowflake-bold.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/snowflake-bold.svg"
+    },
+    "qml/assets/linux-logos.json": {
+      "class": "identical",
+      "upstream": "assets/linux-logos.json"
+    },
+    "qml/assets/ryoku/logo-mark.svg": {
+      "class": "adapter"
+    },
+    "qml/assets/sound/attribution.txt": {
+      "class": "identical",
+      "upstream": "assets/sound/attribution.txt"
+    },
+    "qml/assets/sound/polite-warning-tone.wav": {
+      "class": "identical",
+      "upstream": "assets/sound/polite-warning-tone.wav"
+    },
+    "qml/components/bar/oxta/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/bar/oxta/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/clipboard/oxta-clipboard/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/clipboard/oxta-clipboard/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/clipboard/oxta-clipboard/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/dock/oxta-dock/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/dock/oxta-dock/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/dock/oxta-dock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/oxta-launcher/LauncherWindow.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/oxta-launcher/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/oxta-launcher/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/oxta-launcher/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/lockscreen/oxta-lockscreen/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/lockscreen/oxta-lockscreen/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/lockscreen/oxta-lockscreen/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/notification/oxta-notification/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/notification/oxta-notification/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/notification/oxta-notification/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/osd/oxta-osd/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/osd/oxta-osd/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/osd/oxta-osd/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/overview/oxta-overview/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/overview/oxta-overview/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/overview/oxta-overview/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/powerMenu/oxta-powermenu/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/powerMenu/oxta-powermenu/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/powerMenu/oxta-powermenu/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/recording/oxta-recording/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/recording/oxta-recording/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/recording/oxta-recording/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/sidebar/oxta-widgets/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/sidebar/oxta-widgets/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/sidebar/oxta-widgets/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/wallpaperPicker/oxta-wallpapers/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/wallpaperPicker/oxta-wallpapers/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/wallpaperPicker/oxta-wallpapers/qmldir": {
+      "class": "adapter"
+    },
+    "qml/config/Config.qml": {
+      "class": "adapter"
+    },
+    "qml/config/KeybindActions.js": {
+      "class": "adapter"
+    },
+    "qml/config/defaults/ai.js": {
+      "class": "identical",
+      "upstream": "config/defaults/ai.js"
+    },
+    "qml/config/defaults/bar.js": {
+      "class": "identical",
+      "upstream": "config/defaults/bar.js"
+    },
+    "qml/config/defaults/compositor.js": {
+      "class": "identical",
+      "upstream": "config/defaults/compositor.js"
+    },
+    "qml/config/defaults/dock.js": {
+      "class": "identical",
+      "upstream": "config/defaults/dock.js"
+    },
+    "qml/config/defaults/general.js": {
+      "class": "identical",
+      "upstream": "config/defaults/general.js"
+    },
+    "qml/config/defaults/lockscreen.js": {
+      "class": "identical",
+      "upstream": "config/defaults/lockscreen.js"
+    },
+    "qml/config/defaults/notch.js": {
+      "class": "identical",
+      "upstream": "config/defaults/notch.js"
+    },
+    "qml/config/defaults/overview.js": {
+      "class": "identical",
+      "upstream": "config/defaults/overview.js"
+    },
+    "qml/config/defaults/performance.js": {
+      "class": "identical",
+      "upstream": "config/defaults/performance.js"
+    },
+    "qml/config/defaults/prefix.js": {
+      "class": "identical",
+      "upstream": "config/defaults/prefix.js"
+    },
+    "qml/config/defaults/system.js": {
+      "class": "identical",
+      "upstream": "config/defaults/system.js"
+    },
+    "qml/config/defaults/theme.js": {
+      "class": "identical",
+      "upstream": "config/defaults/theme.js"
+    },
+    "qml/config/defaults/weather.js": {
+      "class": "identical",
+      "upstream": "config/defaults/weather.js"
+    },
+    "qml/config/defaults/workspaces.js": {
+      "class": "identical",
+      "upstream": "config/defaults/workspaces.js"
+    },
+    "qml/config/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/bar/Bar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/Bar.qml"
+    },
+    "qml/modules/bar/BarBg.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/BarBg.qml"
+    },
+    "qml/modules/bar/BarBgShadow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/BarBgShadow.qml"
+    },
+    "qml/modules/bar/BarContent.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/bar/BarContent.qml"
+    },
+    "qml/modules/bar/BatteryIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/BatteryIndicator.qml"
+    },
+    "qml/modules/bar/ControlSliderRow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/ControlSliderRow.qml"
+    },
+    "qml/modules/bar/ControlsButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/ControlsButton.qml"
+    },
+    "qml/modules/bar/IntegratedDock.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/IntegratedDock.qml"
+    },
+    "qml/modules/bar/IntegratedDockAppButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/IntegratedDockAppButton.qml"
+    },
+    "qml/modules/bar/LayoutSelector.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/LayoutSelector.qml"
+    },
+    "qml/modules/bar/LayoutSelectorButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/LayoutSelectorButton.qml"
+    },
+    "qml/modules/bar/MicSlider.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/MicSlider.qml"
+    },
+    "qml/modules/bar/PowerProfileSelector.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/PowerProfileSelector.qml"
+    },
+    "qml/modules/bar/ToolsButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/ToolsButton.qml"
+    },
+    "qml/modules/bar/VolumeSlider.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/VolumeSlider.qml"
+    },
+    "qml/modules/bar/clock/Clock.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/clock/Clock.qml"
+    },
+    "qml/modules/bar/clock/ClockIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/clock/ClockIndicator.qml"
+    },
+    "qml/modules/bar/clock/Pomodoro.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/clock/Pomodoro.qml"
+    },
+    "qml/modules/bar/clock/PomodoroSound.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/bar/clock/PomodoroSound.qml"
+    },
+    "qml/modules/bar/clock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/bar/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/bar/systray/SysTray.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/systray/SysTray.qml"
+    },
+    "qml/modules/bar/systray/SysTrayItem.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/systray/SysTrayItem.qml"
+    },
+    "qml/modules/bar/systray/SystrayMenuItem.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/systray/SystrayMenuItem.qml"
+    },
+    "qml/modules/bar/systray/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/bar/workspaces/CompositorData.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/bar/workspaces/CompositorData.qml"
+    },
+    "qml/modules/bar/workspaces/Workspaces.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/bar/workspaces/Workspaces.qml"
+    },
+    "qml/modules/bar/workspaces/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/components/ActionGrid.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/ActionGrid.qml"
+    },
+    "qml/modules/components/BarPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/BarPopup.qml"
+    },
+    "qml/modules/components/BgShadow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/BgShadow.qml"
+    },
+    "qml/modules/components/CarouselProgress.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/CarouselProgress.qml"
+    },
+    "qml/modules/components/CircularControl.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/CircularControl.qml"
+    },
+    "qml/modules/components/CircularSeekBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/CircularSeekBar.qml"
+    },
+    "qml/modules/components/CircularWavyProgress.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/components/CircularWavyProgress.qml"
+    },
+    "qml/modules/components/ContextMenu.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/ContextMenu.qml"
+    },
+    "qml/modules/components/DiagonalStripePattern.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/DiagonalStripePattern.qml"
+    },
+    "qml/modules/components/OptionsMenu.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/OptionsMenu.qml"
+    },
+    "qml/modules/components/Outline.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/Outline.qml"
+    },
+    "qml/modules/components/PaneRect.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/PaneRect.qml"
+    },
+    "qml/modules/components/PositionSlider.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/PositionSlider.qml"
+    },
+    "qml/modules/components/SearchInput.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/SearchInput.qml"
+    },
+    "qml/modules/components/SegmentedSwitch.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/SegmentedSwitch.qml"
+    },
+    "qml/modules/components/Separator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/Separator.qml"
+    },
+    "qml/modules/components/Shadow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/Shadow.qml"
+    },
+    "qml/modules/components/StyledRect.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/StyledRect.qml"
+    },
+    "qml/modules/components/StyledSlider.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/StyledSlider.qml"
+    },
+    "qml/modules/components/StyledToolTip.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/StyledToolTip.qml"
+    },
+    "qml/modules/components/Tinted.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/Tinted.qml"
+    },
+    "qml/modules/components/TintedWallpaper.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/TintedWallpaper.qml"
+    },
+    "qml/modules/components/ToggleButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/ToggleButton.qml"
+    },
+    "qml/modules/components/UnifiedPanelEffect.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/UnifiedPanelEffect.qml"
+    },
+    "qml/modules/components/WavyLine.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/components/WavyLine.qml"
+    },
+    "qml/modules/components/circular_wavy.frag": {
+      "class": "identical",
+      "upstream": "modules/components/circular_wavy.frag"
+    },
+    "qml/modules/components/circular_wavy.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/circular_wavy.frag.qsb"
+    },
+    "qml/modules/components/circular_wavy.vert": {
+      "class": "identical",
+      "upstream": "modules/components/circular_wavy.vert"
+    },
+    "qml/modules/components/circular_wavy.vert.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/circular_wavy.vert.qsb"
+    },
+    "qml/modules/components/halftone.frag": {
+      "class": "identical",
+      "upstream": "modules/components/halftone.frag"
+    },
+    "qml/modules/components/halftone.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/halftone.frag.qsb"
+    },
+    "qml/modules/components/halftone.vert": {
+      "class": "identical",
+      "upstream": "modules/components/halftone.vert"
+    },
+    "qml/modules/components/halftone.vert.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/halftone.vert.qsb"
+    },
+    "qml/modules/components/linear_gradient.frag": {
+      "class": "identical",
+      "upstream": "modules/components/linear_gradient.frag"
+    },
+    "qml/modules/components/linear_gradient.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/linear_gradient.frag.qsb"
+    },
+    "qml/modules/components/linear_gradient.vert": {
+      "class": "identical",
+      "upstream": "modules/components/linear_gradient.vert"
+    },
+    "qml/modules/components/linear_gradient.vert.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/linear_gradient.vert.qsb"
+    },
+    "qml/modules/components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/components/radial_gradient.frag": {
+      "class": "identical",
+      "upstream": "modules/components/radial_gradient.frag"
+    },
+    "qml/modules/components/radial_gradient.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/radial_gradient.frag.qsb"
+    },
+    "qml/modules/components/radial_gradient.vert": {
+      "class": "identical",
+      "upstream": "modules/components/radial_gradient.vert"
+    },
+    "qml/modules/components/radial_gradient.vert.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/radial_gradient.vert.qsb"
+    },
+    "qml/modules/components/unified_pass1.frag": {
+      "class": "identical",
+      "upstream": "modules/components/unified_pass1.frag"
+    },
+    "qml/modules/components/unified_pass1.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/unified_pass1.frag.qsb"
+    },
+    "qml/modules/components/unified_pass1.vert": {
+      "class": "identical",
+      "upstream": "modules/components/unified_pass1.vert"
+    },
+    "qml/modules/components/unified_pass1.vert.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/unified_pass1.vert.qsb"
+    },
+    "qml/modules/components/unified_pass2.frag": {
+      "class": "identical",
+      "upstream": "modules/components/unified_pass2.frag"
+    },
+    "qml/modules/components/unified_pass2.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/unified_pass2.frag.qsb"
+    },
+    "qml/modules/components/unified_pass2.vert": {
+      "class": "identical",
+      "upstream": "modules/components/unified_pass2.vert"
+    },
+    "qml/modules/components/unified_pass2.vert.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/unified_pass2.vert.qsb"
+    },
+    "qml/modules/components/wavyline.frag": {
+      "class": "identical",
+      "upstream": "modules/components/wavyline.frag"
+    },
+    "qml/modules/components/wavyline.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/wavyline.frag.qsb"
+    },
+    "qml/modules/components/wavyline.vert": {
+      "class": "identical",
+      "upstream": "modules/components/wavyline.vert"
+    },
+    "qml/modules/components/wavyline.vert.qsb": {
+      "class": "identical",
+      "upstream": "modules/components/wavyline.vert.qsb"
+    },
+    "qml/modules/corners/RoundCorner.qml": {
+      "class": "identical",
+      "upstream": "modules/corners/RoundCorner.qml"
+    },
+    "qml/modules/corners/ScreenCorners.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/corners/ScreenCorners.qml"
+    },
+    "qml/modules/corners/ScreenCornersContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/corners/ScreenCornersContent.qml"
+    },
+    "qml/modules/corners/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/dock/Dock.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/dock/Dock.qml"
+    },
+    "qml/modules/dock/DockAppButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/dock/DockAppButton.qml"
+    },
+    "qml/modules/dock/DockContent.qml": {
+      "class": "patched",
+      "lines": 12,
+      "upstream": "modules/dock/DockContent.qml"
+    },
+    "qml/modules/dock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/frame/ScreenFrame.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/frame/ScreenFrame.qml"
+    },
+    "qml/modules/frame/ScreenFrameContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/frame/ScreenFrameContent.qml"
+    },
+    "qml/modules/frame/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/globals/GlobalStates.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/globals/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/lockscreen/LockScreen.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/lockscreen/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/notch/Notch.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/notch/Notch.qml"
+    },
+    "qml/modules/notch/NotchAnimationBehavior.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/notch/NotchAnimationBehavior.qml"
+    },
+    "qml/modules/notch/NotchContent.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/notch/NotchContent.qml"
+    },
+    "qml/modules/notch/NotchNotificationView.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/notch/NotchNotificationView.qml"
+    },
+    "qml/modules/notch/NotchWindow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/notch/NotchWindow.qml"
+    },
+    "qml/modules/notch/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/notifications/NotificationActionButtons.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/notifications/NotificationActionButtons.qml"
+    },
+    "qml/modules/notifications/NotificationAnimation.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/notifications/NotificationAnimation.qml"
+    },
+    "qml/modules/notifications/NotificationAppIcon.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/notifications/NotificationAppIcon.qml"
+    },
+    "qml/modules/notifications/NotificationDelegate.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/notifications/NotificationDelegate.qml"
+    },
+    "qml/modules/notifications/NotificationDismissButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/notifications/NotificationDismissButton.qml"
+    },
+    "qml/modules/notifications/NotificationGroup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/notifications/NotificationGroup.qml"
+    },
+    "qml/modules/notifications/NotificationGroupExpandButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/notifications/NotificationGroupExpandButton.qml"
+    },
+    "qml/modules/notifications/NotificationListView.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/notifications/NotificationListView.qml"
+    },
+    "qml/modules/notifications/NotificationPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/notifications/NotificationPopup.qml"
+    },
+    "qml/modules/notifications/notification_utils.js": {
+      "class": "identical",
+      "upstream": "modules/notifications/notification_utils.js"
+    },
+    "qml/modules/notifications/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/services/Ai.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/AppSearch.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/services/AppSearch.qml"
+    },
+    "qml/modules/services/Audio.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/services/Audio.qml"
+    },
+    "qml/modules/services/AxctlBackend.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/AxctlService.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/AxctlSystemTray.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/BackendService.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/Battery.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/services/Battery.qml"
+    },
+    "qml/modules/services/BluetoothDevice.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/BluetoothService.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/Brightness.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/CaffeineClient.qml": {
+      "class": "identical",
+      "upstream": "modules/services/CaffeineClient.qml"
+    },
+    "qml/modules/services/ClipboardService.qml": {
+      "class": "identical",
+      "upstream": "modules/services/ClipboardService.qml"
+    },
+    "qml/modules/services/CompositorConfig.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/CompositorKeybinds.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/EasyEffectsService.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/FocusGrab.qml": {
+      "class": "identical",
+      "upstream": "modules/services/FocusGrab.qml"
+    },
+    "qml/modules/services/FocusGrabManager.qml": {
+      "class": "identical",
+      "upstream": "modules/services/FocusGrabManager.qml"
+    },
+    "qml/modules/services/GameModeClient.qml": {
+      "class": "identical",
+      "upstream": "modules/services/GameModeClient.qml"
+    },
+    "qml/modules/services/GlobalShortcuts.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/I18n.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/services/I18n.qml"
+    },
+    "qml/modules/services/MprisController.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/services/MprisController.qml"
+    },
+    "qml/modules/services/NetworkService.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/services/NetworkService.qml"
+    },
+    "qml/modules/services/NightLightClient.qml": {
+      "class": "identical",
+      "upstream": "modules/services/NightLightClient.qml"
+    },
+    "qml/modules/services/NotesStore.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/Notifications.qml": {
+      "class": "patched",
+      "lines": 4,
+      "upstream": "modules/services/Notifications.qml"
+    },
+    "qml/modules/services/OxtaDesktop.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/OxtaRpc.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/OxtaWallpapers.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/PomodoroIpc.qml": {
+      "class": "identical",
+      "upstream": "modules/services/PomodoroIpc.qml"
+    },
+    "qml/modules/services/PowerProfileClient.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/services/PowerProfileClient.qml"
+    },
+    "qml/modules/services/PresetsService.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/ScreenRecorder.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/Screenshot.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/StateService.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/SuspendManager.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/SystemResources.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/services/SystemResources.qml"
+    },
+    "qml/modules/services/TaskbarApps.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/services/TaskbarApps.qml"
+    },
+    "qml/modules/services/TerminalService.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/UsageTracker.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/services/UsageTracker.qml"
+    },
+    "qml/modules/services/Visibilities.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/services/WeatherService.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/services/WeatherService.qml"
+    },
+    "qml/modules/services/WifiAccessPoint.qml": {
+      "class": "identical",
+      "upstream": "modules/services/WifiAccessPoint.qml"
+    },
+    "qml/modules/services/ai/AiModel.qml": {
+      "class": "identical",
+      "upstream": "modules/services/ai/AiModel.qml"
+    },
+    "qml/modules/services/ai/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/services/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/shell/ReservationWindows.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/shell/ReservationWindows.qml"
+    },
+    "qml/modules/shell/UnifiedShellPanel.qml": {
+      "class": "patched",
+      "lines": 3,
+      "upstream": "modules/shell/UnifiedShellPanel.qml"
+    },
+    "qml/modules/shell/osd/OSD.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/shell/osd/OSD.qml"
+    },
+    "qml/modules/shell/osd/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/shell/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/sidebar/AssistantSidebar.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/sidebar/CodeBlock.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/sidebar/CodeBlock.qml"
+    },
+    "qml/modules/sidebar/ModelSelectorPopup.qml": {
+      "class": "patched",
+      "lines": 14,
+      "upstream": "modules/sidebar/ModelSelectorPopup.qml"
+    },
+    "qml/modules/sidebar/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/theme/Colors.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/theme/Icons.qml": {
+      "class": "patched",
+      "lines": 1,
+      "upstream": "modules/theme/Icons.qml"
+    },
+    "qml/modules/theme/Styling.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/theme/Styling.qml"
+    },
+    "qml/modules/theme/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/tools/ScreenrecordTool.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/tools/ScreenrecordTool.qml"
+    },
+    "qml/modules/tools/ScreenshotOverlay.qml": {
+      "class": "patched",
+      "lines": 61,
+      "upstream": "modules/tools/ScreenshotOverlay.qml"
+    },
+    "qml/modules/tools/ScreenshotTool.qml": {
+      "class": "patched",
+      "lines": 68,
+      "upstream": "modules/tools/ScreenshotTool.qml"
+    },
+    "qml/modules/tools/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/config/AiPanel.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/config/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/config/SettingsWindow.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/config/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/Dashboard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/Dashboard.qml"
+    },
+    "qml/modules/widgets/dashboard/DashboardView.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/DashboardView.qml"
+    },
+    "qml/modules/widgets/dashboard/LauncherButton.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/widgets/dashboard/LauncherButton.qml"
+    },
+    "qml/modules/widgets/dashboard/clipboard/ClipboardGaps.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/clipboard/ClipboardPreview.qml": {
+      "class": "patched",
+      "lines": 4,
+      "upstream": "modules/widgets/dashboard/clipboard/ClipboardPreview.qml"
+    },
+    "qml/modules/widgets/dashboard/clipboard/ClipboardTab.qml": {
+      "class": "patched",
+      "lines": 16,
+      "upstream": "modules/widgets/dashboard/clipboard/ClipboardTab.qml"
+    },
+    "qml/modules/widgets/dashboard/clipboard/clipboard_utils.js": {
+      "class": "identical",
+      "upstream": "modules/widgets/dashboard/clipboard/clipboard_utils.js"
+    },
+    "qml/modules/widgets/dashboard/clipboard/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/controls/AudioDeviceItem.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/widgets/dashboard/controls/AudioMixerPanel.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/controls/AudioVolumeEntry.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/BindsPanel.qml": {
+      "class": "patched",
+      "lines": 743,
+      "upstream": "modules/widgets/dashboard/controls/BindsPanel.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/controls/BluetoothDeviceItem.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/widgets/dashboard/controls/BluetoothPanel.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/ColorButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/controls/ColorButton.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/ColorPickerPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/controls/ColorPickerPopup.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/ColorPickerView.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/controls/ColorPickerView.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/ColorSelector.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/controls/ColorSelector.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/CompositorPanel.qml": {
+      "class": "patched",
+      "lines": 198,
+      "upstream": "modules/widgets/dashboard/controls/CompositorPanel.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/EasyEffectsPanel.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/controls/EasyEffectsPanel.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/controls/GradientStopsEditor.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/ModsPanel.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/controls/PanelTitlebar.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/SettingsCrawler.js": {
+      "class": "identical",
+      "upstream": "modules/widgets/dashboard/controls/SettingsCrawler.js"
+    },
+    "qml/modules/widgets/dashboard/controls/SettingsIndex.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/controls/SettingsTab.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/controls/ShellPanel.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/controls/SystemPanel.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/controls/ThemePanel.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/controls/VariantEditor.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/controls/VariantEditor.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/VariantPreview.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/controls/VariantPreview.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/controls/WifiNetworkItem.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/WifiPanel.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/widgets/dashboard/controls/WifiPanel.qml"
+    },
+    "qml/modules/widgets/dashboard/controls/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/emoji/EmojiTab.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/emoji/EmojiTab.qml"
+    },
+    "qml/modules/widgets/dashboard/emoji/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/metrics/MetricsTab.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/metrics/MetricsTab.qml"
+    },
+    "qml/modules/widgets/dashboard/metrics/ResourceItem.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/metrics/ResourceItem.qml"
+    },
+    "qml/modules/widgets/dashboard/metrics/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/notes/NotesTab.qml": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/notes/notes_utils.js": {
+      "class": "identical",
+      "upstream": "modules/widgets/dashboard/notes/notes_utils.js"
+    },
+    "qml/modules/widgets/dashboard/notes/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/tmux/TmuxTab.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/tmux/TmuxTab.qml"
+    },
+    "qml/modules/widgets/dashboard/tmux/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/FilterBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/wallpapers/FilterBar.qml"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/SchemeSelector.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/wallpapers/SchemeSelector.qml"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/WallpapersTab.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/wallpapers/WallpapersTab.qml"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/palette.frag": {
+      "class": "identical",
+      "upstream": "modules/widgets/dashboard/wallpapers/palette.frag"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/palette.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/widgets/dashboard/wallpapers/palette.frag.qsb"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/palette.vert": {
+      "class": "identical",
+      "upstream": "modules/widgets/dashboard/wallpapers/palette.vert"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/palette.vert.qsb": {
+      "class": "identical",
+      "upstream": "modules/widgets/dashboard/wallpapers/palette.vert.qsb"
+    },
+    "qml/modules/widgets/dashboard/wallpapers/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/widgets/ControlButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/widgets/ControlButton.qml"
+    },
+    "qml/modules/widgets/dashboard/widgets/FullPlayer.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/widgets/FullPlayer.qml"
+    },
+    "qml/modules/widgets/dashboard/widgets/LockPlayer.qml": {
+      "class": "patched",
+      "lines": 6,
+      "upstream": "modules/widgets/dashboard/widgets/LockPlayer.qml"
+    },
+    "qml/modules/widgets/dashboard/widgets/NotificationHistory.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/widgets/dashboard/widgets/NotificationHistory.qml"
+    },
+    "qml/modules/widgets/dashboard/widgets/QuickControls.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/widgets/QuickControls.qml"
+    },
+    "qml/modules/widgets/dashboard/widgets/WeatherWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/widgets/WeatherWidget.qml"
+    },
+    "qml/modules/widgets/dashboard/widgets/WidgetsTab.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/widgets/WidgetsTab.qml"
+    },
+    "qml/modules/widgets/dashboard/widgets/calendar/Calendar.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/widgets/dashboard/widgets/calendar/Calendar.qml"
+    },
+    "qml/modules/widgets/dashboard/widgets/calendar/CalendarDayButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/dashboard/widgets/calendar/CalendarDayButton.qml"
+    },
+    "qml/modules/widgets/dashboard/widgets/calendar/layout.js": {
+      "class": "identical",
+      "upstream": "modules/widgets/dashboard/widgets/calendar/layout.js"
+    },
+    "qml/modules/widgets/dashboard/widgets/calendar/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/dashboard/widgets/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/defaultview/CompactPlayer.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/defaultview/CompactPlayer.qml"
+    },
+    "qml/modules/widgets/defaultview/DefaultView.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/widgets/defaultview/DefaultView.qml"
+    },
+    "qml/modules/widgets/defaultview/NotificationIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/defaultview/NotificationIndicator.qml"
+    },
+    "qml/modules/widgets/defaultview/UserInfo.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/defaultview/UserInfo.qml"
+    },
+    "qml/modules/widgets/defaultview/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/launcher/LauncherView.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/launcher/LauncherView.qml"
+    },
+    "qml/modules/widgets/launcher/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/overview/Overview.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/overview/Overview.qml"
+    },
+    "qml/modules/widgets/overview/OverviewButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/overview/OverviewButton.qml"
+    },
+    "qml/modules/widgets/overview/OverviewPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/overview/OverviewPopup.qml"
+    },
+    "qml/modules/widgets/overview/OverviewView.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/overview/OverviewView.qml"
+    },
+    "qml/modules/widgets/overview/OverviewWindow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/overview/OverviewWindow.qml"
+    },
+    "qml/modules/widgets/overview/ScrollingOverview.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/overview/ScrollingOverview.qml"
+    },
+    "qml/modules/widgets/overview/ScrollingWorkspace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/overview/ScrollingWorkspace.qml"
+    },
+    "qml/modules/widgets/overview/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/powermenu/PowerButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/powermenu/PowerButton.qml"
+    },
+    "qml/modules/widgets/powermenu/PowerMenu.qml": {
+      "class": "patched",
+      "lines": 42,
+      "upstream": "modules/widgets/powermenu/PowerMenu.qml"
+    },
+    "qml/modules/widgets/powermenu/PowerMenuView.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/powermenu/PowerMenuView.qml"
+    },
+    "qml/modules/widgets/powermenu/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/presets/PresetsButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/presets/PresetsButton.qml"
+    },
+    "qml/modules/widgets/presets/PresetsPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/presets/PresetsPopup.qml"
+    },
+    "qml/modules/widgets/presets/PresetsTab.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/presets/PresetsTab.qml"
+    },
+    "qml/modules/widgets/presets/qmldir": {
+      "class": "adapter"
+    },
+    "qml/modules/widgets/tools/ToolsMenu.qml": {
+      "class": "patched",
+      "lines": 3,
+      "upstream": "modules/widgets/tools/ToolsMenu.qml"
+    },
+    "qml/modules/widgets/tools/ToolsMenuView.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/tools/ToolsMenuView.qml"
+    },
+    "qml/modules/widgets/tools/qmldir": {
+      "class": "adapter"
+    },
+    "qml/translations/en.json": {
+      "class": "patched",
+      "lines": 8,
+      "upstream": "translations/en.json"
+    },
+    "qml/translations/es.json": {
+      "class": "patched",
+      "lines": 8,
+      "upstream": "translations/es.json"
+    },
+    "qml/translations/languages.json": {
+      "class": "identical",
+      "upstream": "translations/languages.json"
+    },
+    "qml/translations/ru.json": {
+      "class": "patched",
+      "lines": 8,
+      "upstream": "translations/ru.json"
+    },
+    "qml/version": {
+      "class": "identical",
+      "upstream": "version"
+    }
+  },
+  "linesCounted": true,
+  "patchedLines": 1225,
+  "revisions": {
+    "Axenide/Ambxst": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2"
+  },
+  "schema": 1,
+  "summary": {
+    "adapter": 116,
+    "identical": 216,
+    "patched": 30,
+    "ryoku-only": 31,
+    "transformed-only": 124
+  }
+}

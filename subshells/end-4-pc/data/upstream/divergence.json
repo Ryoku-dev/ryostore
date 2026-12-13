@@ -1,0 +1,3538 @@
+{
+  "budget": {
+    "maxPatchedLines": 1100,
+    "over": false
+  },
+  "files": {
+    "data/colorschemes/end-4-pc-catppuccin-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-catppuccin.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-dracula-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-dracula.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-everforest-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-gruvbox-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-gruvbox.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-nord-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-onedark-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-onedark.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-rosepine-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-rosepine.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-tokyonight-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/end-4-pc-tokyonight.json": {
+      "class": "ryoku-only"
+    },
+    "data/end4pc/schemes/_template.json": {
+      "class": "identical",
+      "upstream": "scripts/colors/schemes/_template.json"
+    },
+    "data/end4pc/schemes/catppuccin.json": {
+      "class": "identical",
+      "upstream": "scripts/colors/schemes/catppuccin.json"
+    },
+    "data/end4pc/schemes/dracula.json": {
+      "class": "identical",
+      "upstream": "scripts/colors/schemes/dracula.json"
+    },
+    "data/end4pc/schemes/everforest.json": {
+      "class": "identical",
+      "upstream": "scripts/colors/schemes/everforest.json"
+    },
+    "data/end4pc/schemes/gruvbox.json": {
+      "class": "identical",
+      "upstream": "scripts/colors/schemes/gruvbox.json"
+    },
+    "data/end4pc/schemes/nord.json": {
+      "class": "identical",
+      "upstream": "scripts/colors/schemes/nord.json"
+    },
+    "data/end4pc/schemes/onedark.json": {
+      "class": "identical",
+      "upstream": "scripts/colors/schemes/onedark.json"
+    },
+    "data/end4pc/schemes/rosepine.json": {
+      "class": "identical",
+      "upstream": "scripts/colors/schemes/rosepine.json"
+    },
+    "data/end4pc/schemes/tokyonight.json": {
+      "class": "identical",
+      "upstream": "scripts/colors/schemes/tokyonight.json"
+    },
+    "data/presets/end-4-pc-catppuccin-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-catppuccin.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-dracula-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-dracula.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-everforest-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-gruvbox-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-gruvbox.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-nord-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-onedark-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-onedark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-rosepine-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-rosepine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-tokyonight-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-tokyonight.json": {
+      "class": "ryoku-only"
+    },
+    "data/settings/end-4-pc-settings.json": {
+      "class": "ryoku-only"
+    },
+    "qml/components/bar/end-4-pc/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/clipboard/end-4-pc-clipboard/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/clipboard/end-4-pc-clipboard/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/desktopWidgets/end-4-pc/Widget.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/desktopWidgets/end-4-pc/roster.json": {
+      "class": "ryoku-only"
+    },
+    "qml/components/dock/end-4-pc-dock/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/dock/end-4-pc-dock/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/launcher/end-4-pc-overview/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/launcher/end-4-pc-overview/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/lockscreen/end-4-pc-lock/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/lockscreen/end-4-pc-lock/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/notification/end-4-pc-notificationpopup/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/notification/end-4-pc-notificationpopup/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/osd/end-4-pc-onscreendisplay/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/osd/end-4-pc-onscreendisplay/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/overview/end-4-pc-overview/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/overview/end-4-pc-overview/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/polkit/end-4-pc-polkit/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/polkit/end-4-pc-polkit/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/powerMenu/end-4-pc-sessionscreen/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/powerMenu/end-4-pc-sessionscreen/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/sidebar/end-4-pc-sidebarright/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/sidebar/end-4-pc-sidebarright/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/wallpaperPicker/end-4-pc-wallpaperselector/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/wallpaperPicker/end-4-pc-wallpaperselector/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/GlobalStates.qml": {
+      "class": "transformed-only",
+      "upstream": "GlobalStates.qml"
+    },
+    "qml/end4pc/assets/fonts/MaterialSymbolsLite.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/MaterialSymbolsLite.ttf"
+    },
+    "qml/end4pc/assets/fonts/handwriting/Caveat.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/handwriting/Caveat.ttf"
+    },
+    "qml/end4pc/assets/fonts/handwriting/DancingScript.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/handwriting/DancingScript.ttf"
+    },
+    "qml/end4pc/assets/fonts/handwriting/GreatVibes.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/handwriting/GreatVibes.ttf"
+    },
+    "qml/end4pc/assets/fonts/handwriting/IndieFlower.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/handwriting/IndieFlower.ttf"
+    },
+    "qml/end4pc/assets/fonts/handwriting/Kalam.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/handwriting/Kalam.ttf"
+    },
+    "qml/end4pc/assets/fonts/handwriting/LICENSES.txt": {
+      "class": "identical",
+      "upstream": "assets/fonts/handwriting/LICENSES.txt"
+    },
+    "qml/end4pc/assets/fonts/handwriting/Pacifico.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/handwriting/Pacifico.ttf"
+    },
+    "qml/end4pc/assets/fonts/handwriting/PatrickHand.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/handwriting/PatrickHand.ttf"
+    },
+    "qml/end4pc/assets/fonts/handwriting/PermanentMarker.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/handwriting/PermanentMarker.ttf"
+    },
+    "qml/end4pc/assets/icons/anilib-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/anilib-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/anime_fanz-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/anime_fanz-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/arch-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/arch-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/archs-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/archs-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/avatar1-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/avatar1-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/cachyos-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/cachyos-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/circle-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/circle-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/claude-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/claude-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/cloudflare-dns-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/cloudflare-dns-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/crosshair-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/crosshair-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/debian-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/debian-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/deepseek-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/deepseek-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/desktop-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/desktop-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/endeavouros-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/endeavouros-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/fedora-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/fedora-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/flatpak-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/flatpak-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/gentoo-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/gentoo-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/github-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/github-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/linux-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/linux-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/microsoft-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/microsoft-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/mistral-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/mistral-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/nixos-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/nixos-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/nyarch-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/nyarch-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/ollama-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/ollama-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/openai-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/openai-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/openrouter-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/openrouter-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/spark-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/spark-symbolic.svg"
+    },
+    "qml/end4pc/assets/icons/ubuntu-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/ubuntu-symbolic.svg"
+    },
+    "qml/end4pc/assets/material_symbols_rounded.json": {
+      "class": "identical",
+      "upstream": "assets/material_symbols_rounded.json"
+    },
+    "qml/end4pc/assets/sounds/football-corner.ogg": {
+      "class": "identical",
+      "upstream": "assets/sounds/football-corner.ogg"
+    },
+    "qml/end4pc/assets/sounds/football-goal.ogg": {
+      "class": "identical",
+      "upstream": "assets/sounds/football-goal.ogg"
+    },
+    "qml/end4pc/compat/hyprland/GlobalShortcut.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/compat/hyprland/Hyprland.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/compat/hyprland/HyprlandFocusGrab.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/compat/hyprland/HyprlandMonitor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/compat/hyprland/HyprlandToplevel.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/compat/hyprland/HyprlandWorkspace.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/compat/hyprland/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/defaults/ai/prompts/NoPrompt.md": {
+      "class": "identical",
+      "upstream": "defaults/ai/prompts/NoPrompt.md"
+    },
+    "qml/end4pc/defaults/ai/prompts/ii-Default.md": {
+      "class": "identical",
+      "upstream": "defaults/ai/prompts/ii-Default.md"
+    },
+    "qml/end4pc/defaults/ai/prompts/ii-Imouto.md": {
+      "class": "identical",
+      "upstream": "defaults/ai/prompts/ii-Imouto.md"
+    },
+    "qml/end4pc/defaults/ai/prompts/nyarch-Acchan.md": {
+      "class": "identical",
+      "upstream": "defaults/ai/prompts/nyarch-Acchan.md"
+    },
+    "qml/end4pc/defaults/ai/prompts/w-FourPointedSparkle.md": {
+      "class": "identical",
+      "upstream": "defaults/ai/prompts/w-FourPointedSparkle.md"
+    },
+    "qml/end4pc/defaults/ai/prompts/w-OpenMechanicalFlower.md": {
+      "class": "identical",
+      "upstream": "defaults/ai/prompts/w-OpenMechanicalFlower.md"
+    },
+    "qml/end4pc/modules/common/Appearance.qml": {
+      "class": "patched",
+      "lines": 101,
+      "upstream": "modules/common/Appearance.qml"
+    },
+    "qml/end4pc/modules/common/Config.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/Config.qml"
+    },
+    "qml/end4pc/modules/common/Directories.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/DockMagnify.qml": {
+      "class": "identical",
+      "upstream": "modules/common/DockMagnify.qml"
+    },
+    "qml/end4pc/modules/common/DockStyle.qml": {
+      "class": "patched",
+      "lines": 3,
+      "upstream": "modules/common/DockStyle.qml"
+    },
+    "qml/end4pc/modules/common/Icons.qml": {
+      "class": "identical",
+      "upstream": "modules/common/Icons.qml"
+    },
+    "qml/end4pc/modules/common/Images.qml": {
+      "class": "identical",
+      "upstream": "modules/common/Images.qml"
+    },
+    "qml/end4pc/modules/common/Persistent.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/common/Persistent.qml"
+    },
+    "qml/end4pc/modules/common/functions/ColorUtils.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/ColorUtils.qml"
+    },
+    "qml/end4pc/modules/common/functions/DateUtils.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/DateUtils.qml"
+    },
+    "qml/end4pc/modules/common/functions/FileUtils.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/FileUtils.qml"
+    },
+    "qml/end4pc/modules/common/functions/Fuzzy.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/Fuzzy.qml"
+    },
+    "qml/end4pc/modules/common/functions/Levendist.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/Levendist.qml"
+    },
+    "qml/end4pc/modules/common/functions/NotificationUtils.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/NotificationUtils.qml"
+    },
+    "qml/end4pc/modules/common/functions/NumberUtils.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/NumberUtils.qml"
+    },
+    "qml/end4pc/modules/common/functions/ObjectUtils.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/ObjectUtils.qml"
+    },
+    "qml/end4pc/modules/common/functions/Session.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/functions/ShapeUtils.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/functions/ShapeUtils.qml"
+    },
+    "qml/end4pc/modules/common/functions/StringUtils.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/StringUtils.qml"
+    },
+    "qml/end4pc/modules/common/functions/fuzzysort.js": {
+      "class": "identical",
+      "upstream": "modules/common/functions/fuzzysort.js"
+    },
+    "qml/end4pc/modules/common/functions/levendist.js": {
+      "class": "identical",
+      "upstream": "modules/common/functions/levendist.js"
+    },
+    "qml/end4pc/modules/common/functions/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/models/AdaptedMaterialScheme.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/AdaptedMaterialScheme.qml"
+    },
+    "qml/end4pc/modules/common/models/AnimatedTabIndexPair.qml": {
+      "class": "identical",
+      "upstream": "modules/common/models/AnimatedTabIndexPair.qml"
+    },
+    "qml/end4pc/modules/common/models/FolderListModelWithHistory.qml": {
+      "class": "identical",
+      "upstream": "modules/common/models/FolderListModelWithHistory.qml"
+    },
+    "qml/end4pc/modules/common/models/LauncherSearchResult.qml": {
+      "class": "identical",
+      "upstream": "modules/common/models/LauncherSearchResult.qml"
+    },
+    "qml/end4pc/modules/common/models/NestableObject.qml": {
+      "class": "identical",
+      "upstream": "modules/common/models/NestableObject.qml"
+    },
+    "qml/end4pc/modules/common/models/WorkspaceModel.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/models/gCloud/GCloudApi.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/gCloud/GCloudApi.qml"
+    },
+    "qml/end4pc/modules/common/models/gCloud/GCloudTranslate.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/gCloud/GCloudTranslate.qml"
+    },
+    "qml/end4pc/modules/common/models/gCloud/GCloudVision.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/gCloud/GCloudVision.qml"
+    },
+    "qml/end4pc/modules/common/models/gCloud/GCloudVisionResult.qml": {
+      "class": "identical",
+      "upstream": "modules/common/models/gCloud/GCloudVisionResult.qml"
+    },
+    "qml/end4pc/modules/common/models/gCloud/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/models/hyprland/HyprlandConfigOption.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/models/hyprland/MonitorConfigOption.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/models/niri/MonitorConfigOption.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/models/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/AntiFlashbangToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/AntiFlashbangToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/AudioToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/AudioToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/BluetoothToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/BluetoothToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/CloudflareWarpToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/CloudflareWarpToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/ColorPickerToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/ColorPickerToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/DarkModeToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/DarkModeToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/EasyEffectsToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/EasyEffectsToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/GameModeToggle.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/IdleInhibitorToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/IdleInhibitorToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/MicToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/MicToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/MusicRecognitionToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/MusicRecognitionToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/NetworkToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/NetworkToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/NightLightToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/NightLightToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/NotificationToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/NotificationToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/OnScreenKeyboardToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/OnScreenKeyboardToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/PowerProfilesToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/PowerProfilesToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/QuickToggleModel.qml": {
+      "class": "identical",
+      "upstream": "modules/common/models/quickToggles/QuickToggleModel.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/ScreenSnipToggle.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/common/models/quickToggles/ScreenSnipToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/VpnToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/VpnToggle.qml"
+    },
+    "qml/end4pc/modules/common/models/quickToggles/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/panels/lock/LockContext.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/panels/lock/LockScreen.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/common/panels/lock/LockScreen.qml"
+    },
+    "qml/end4pc/modules/common/panels/lock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/utils/ImageDownloaderProcess.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/utils/ImageDownloaderProcess.qml"
+    },
+    "qml/end4pc/modules/common/utils/MultiTurnProcess.qml": {
+      "class": "identical",
+      "upstream": "modules/common/utils/MultiTurnProcess.qml"
+    },
+    "qml/end4pc/modules/common/utils/ScreenshotAction.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/utils/ScreenshotAction.qml"
+    },
+    "qml/end4pc/modules/common/utils/TempScreenshotProcess.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/utils/TempScreenshotProcess.qml"
+    },
+    "qml/end4pc/modules/common/utils/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/widgets/AboutCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/AboutCard.qml"
+    },
+    "qml/end4pc/modules/common/widgets/AddressBreadcrumb.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/AddressBreadcrumb.qml"
+    },
+    "qml/end4pc/modules/common/widgets/AndroidClock.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/common/widgets/AndroidClock.qml"
+    },
+    "qml/end4pc/modules/common/widgets/AppIcon.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/AppIcon.qml"
+    },
+    "qml/end4pc/modules/common/widgets/AttachedFileIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/AttachedFileIndicator.qml"
+    },
+    "qml/end4pc/modules/common/widgets/AutostartApps.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/common/widgets/AutostartApps.qml"
+    },
+    "qml/end4pc/modules/common/widgets/BarWidgetSwitcher.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/BarWidgetSwitcher.qml"
+    },
+    "qml/end4pc/modules/common/widgets/BarWidgetSwitcherArea.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/BarWidgetSwitcherArea.qml"
+    },
+    "qml/end4pc/modules/common/widgets/BouncyPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/BouncyPopup.qml"
+    },
+    "qml/end4pc/modules/common/widgets/Box.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/Box.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ButtonGroup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ButtonGroup.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ButtonMouseArea.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/ButtonMouseArea.qml"
+    },
+    "qml/end4pc/modules/common/widgets/Carousel.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/Carousel.qml"
+    },
+    "qml/end4pc/modules/common/widgets/Circle.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/Circle.qml"
+    },
+    "qml/end4pc/modules/common/widgets/CircleUtilButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/CircleUtilButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/CircularProgress.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/CircularProgress.qml"
+    },
+    "qml/end4pc/modules/common/widgets/CliphistImage.qml": {
+      "class": "patched",
+      "lines": 23,
+      "upstream": "modules/common/widgets/CliphistImage.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ClippedFilledCircularProgress.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ClippedFilledCircularProgress.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ClippedOutlineCircularProgress.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ClippedOutlineCircularProgress.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ClippedProgressBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ClippedProgressBar.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ClockPicker.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ClockPicker.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ColorSelectionArray.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ColorSelectionArray.qml"
+    },
+    "qml/end4pc/modules/common/widgets/Colorizer.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/Colorizer.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ComboChevronBadge.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ComboChevronBadge.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ConfigComboBox.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ConfigComboBox.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ConfigRow.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/ConfigRow.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ConfigSelectionArray.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ConfigSelectionArray.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ConfigSelectionShapeArray.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ConfigSelectionShapeArray.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ConfigSlider.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ConfigSlider.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ConfigSpinBox.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ConfigSpinBox.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ConfigSwitch.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ConfigSwitch.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ConfigTextArea.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ConfigTextArea.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ContentPage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ContentPage.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ContentSection.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ContentSection.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ContentSubsection.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ContentSubsection.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ContentSubsectionLabel.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ContentSubsectionLabel.qml"
+    },
+    "qml/end4pc/modules/common/widgets/CustomColorSelectionArray.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/CustomColorSelectionArray.qml"
+    },
+    "qml/end4pc/modules/common/widgets/CustomIcon.qml": {
+      "class": "patched",
+      "lines": 7,
+      "upstream": "modules/common/widgets/CustomIcon.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DashboardCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DashboardCard.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DashedBorder.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DashedBorder.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DialogButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DialogButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DialogListItem.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DialogListItem.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DirectoryIcon.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DirectoryIcon.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DockAppButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DockAppButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DockAppIcon.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DockAppIcon.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DockButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DockButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DockContextMenu.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DockContextMenu.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DockPreviewCloseButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DockPreviewCloseButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DockSeparator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DockSeparator.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DockTooltip.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DockTooltip.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DragApps.qml": {
+      "class": "patched",
+      "lines": 3,
+      "upstream": "modules/common/widgets/DragApps.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DragManager.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DragManager.qml"
+    },
+    "qml/end4pc/modules/common/widgets/DropShelf.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/DropShelf.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ErrorShakeAnimation.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/ErrorShakeAnimation.qml"
+    },
+    "qml/end4pc/modules/common/widgets/FadeLoader.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/FadeLoader.qml"
+    },
+    "qml/end4pc/modules/common/widgets/FastBlurred.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/FastBlurred.qml"
+    },
+    "qml/end4pc/modules/common/widgets/Favicon.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/Favicon.qml"
+    },
+    "qml/end4pc/modules/common/widgets/FlipCard.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/FlipCard.qml"
+    },
+    "qml/end4pc/modules/common/widgets/FloatingActionButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/FloatingActionButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/FlowButtonGroup.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/FlowButtonGroup.qml"
+    },
+    "qml/end4pc/modules/common/widgets/FocusedScrollMouseArea.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/FocusedScrollMouseArea.qml"
+    },
+    "qml/end4pc/modules/common/widgets/FrostedGlass.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/FrostedGlass.qml"
+    },
+    "qml/end4pc/modules/common/widgets/FullscreenPolkitWindow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/FullscreenPolkitWindow.qml"
+    },
+    "qml/end4pc/modules/common/widgets/Graph.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/Graph.qml"
+    },
+    "qml/end4pc/modules/common/widgets/GroupButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/GroupButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/GroupedList.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/GroupedList.qml"
+    },
+    "qml/end4pc/modules/common/widgets/HyprOptionSelection.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/HyprOptionSelection.qml"
+    },
+    "qml/end4pc/modules/common/widgets/HyprOptionSpinBox.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/HyprOptionSpinBox.qml"
+    },
+    "qml/end4pc/modules/common/widgets/HyprOptionSwitch.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/HyprOptionSwitch.qml"
+    },
+    "qml/end4pc/modules/common/widgets/HyprOptionText.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/HyprOptionText.qml"
+    },
+    "qml/end4pc/modules/common/widgets/IconPickerGrid.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/common/widgets/IconPickerGrid.qml"
+    },
+    "qml/end4pc/modules/common/widgets/IconToolbarButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/IconToolbarButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/KeyboardKey.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/KeyboardKey.qml"
+    },
+    "qml/end4pc/modules/common/widgets/LayoutSection.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/LayoutSection.qml"
+    },
+    "qml/end4pc/modules/common/widgets/LightDarkPreferenceButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/LightDarkPreferenceButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/Lyrics.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/Lyrics.qml"
+    },
+    "qml/end4pc/modules/common/widgets/MaskMultiEffect.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/MaskMultiEffect.qml"
+    },
+    "qml/end4pc/modules/common/widgets/MaterialCookie.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialCookie.qml"
+    },
+    "qml/end4pc/modules/common/widgets/MaterialDial.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialDial.qml"
+    },
+    "qml/end4pc/modules/common/widgets/MaterialLoadingIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialLoadingIndicator.qml"
+    },
+    "qml/end4pc/modules/common/widgets/MaterialShape.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialShape.qml"
+    },
+    "qml/end4pc/modules/common/widgets/MaterialShapeWrappedMaterialSymbol.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialShapeWrappedMaterialSymbol.qml"
+    },
+    "qml/end4pc/modules/common/widgets/MaterialSymbol.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialSymbol.qml"
+    },
+    "qml/end4pc/modules/common/widgets/MaterialTextArea.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialTextArea.qml"
+    },
+    "qml/end4pc/modules/common/widgets/MaterialTextField.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialTextField.qml"
+    },
+    "qml/end4pc/modules/common/widgets/MenuButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MenuButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/MonitorCanvas.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MonitorCanvas.qml"
+    },
+    "qml/end4pc/modules/common/widgets/MonitorRect.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MonitorRect.qml"
+    },
+    "qml/end4pc/modules/common/widgets/NavigationRail.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NavigationRail.qml"
+    },
+    "qml/end4pc/modules/common/widgets/NavigationRailButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NavigationRailButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/NavigationRailTabArray.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NavigationRailTabArray.qml"
+    },
+    "qml/end4pc/modules/common/widgets/NoticeBox.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NoticeBox.qml"
+    },
+    "qml/end4pc/modules/common/widgets/NotificationActionButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NotificationActionButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/NotificationAppIcon.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NotificationAppIcon.qml"
+    },
+    "qml/end4pc/modules/common/widgets/NotificationGroup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NotificationGroup.qml"
+    },
+    "qml/end4pc/modules/common/widgets/NotificationGroupExpandButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NotificationGroupExpandButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/NotificationItem.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NotificationItem.qml"
+    },
+    "qml/end4pc/modules/common/widgets/NotificationListView.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NotificationListView.qml"
+    },
+    "qml/end4pc/modules/common/widgets/OptionalMaterialSymbol.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/OptionalMaterialSymbol.qml"
+    },
+    "qml/end4pc/modules/common/widgets/PagePlaceholder.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/PagePlaceholder.qml"
+    },
+    "qml/end4pc/modules/common/widgets/Pill.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/Pill.qml"
+    },
+    "qml/end4pc/modules/common/widgets/Player.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/Player.qml"
+    },
+    "qml/end4pc/modules/common/widgets/PlayerContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/PlayerContent.qml"
+    },
+    "qml/end4pc/modules/common/widgets/PointingHandInteraction.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/PointingHandInteraction.qml"
+    },
+    "qml/end4pc/modules/common/widgets/PointingHandLinkHover.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/PointingHandLinkHover.qml"
+    },
+    "qml/end4pc/modules/common/widgets/PopupToolTip.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/PopupToolTip.qml"
+    },
+    "qml/end4pc/modules/common/widgets/PresetPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/PresetPopup.qml"
+    },
+    "qml/end4pc/modules/common/widgets/PresetsCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/PresetsCard.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ReorderableColumn.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ReorderableColumn.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ResizeHandler.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ResizeHandler.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ResourceCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ResourceCard.qml"
+    },
+    "qml/end4pc/modules/common/widgets/Revealer.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/Revealer.qml"
+    },
+    "qml/end4pc/modules/common/widgets/RippleButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/RippleButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/RippleButtonWithIcon.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/RippleButtonWithIcon.qml"
+    },
+    "qml/end4pc/modules/common/widgets/RoundCorner.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/RoundCorner.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ScrollEdgeFade.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ScrollEdgeFade.qml"
+    },
+    "qml/end4pc/modules/common/widgets/SecondaryTabBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/SecondaryTabBar.qml"
+    },
+    "qml/end4pc/modules/common/widgets/SecondaryTabButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/SecondaryTabButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/SelectionDialog.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/SelectionDialog.qml"
+    },
+    "qml/end4pc/modules/common/widgets/SelectionGroupButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/SelectionGroupButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/SineCookie.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/SineCookie.qml"
+    },
+    "qml/end4pc/modules/common/widgets/SmoothScreencopyView.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/SmoothScreencopyView.qml"
+    },
+    "qml/end4pc/modules/common/widgets/SqueezedAnnotationStyledText.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/SqueezedAnnotationStyledText.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StateLayer.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/StateLayer.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StateOverlay.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StateOverlay.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledBlurEffect.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/StyledBlurEffect.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledComboBox.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledComboBox.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledComboBoxSearch.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledComboBoxSearch.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledDropShadow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledDropShadow.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledFlickable.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledFlickable.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledGridView.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/StyledGridView.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledImage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledImage.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledIndeterminateProgressBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledIndeterminateProgressBar.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledListView.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledListView.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledOuterShadow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledOuterShadow.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledPopup.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledProgressBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledProgressBar.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledRadioButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledRadioButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledRectangle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledRectangle.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledRectangularShadow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledRectangularShadow.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledScrollBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledScrollBar.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledSlider.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledSlider.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledSpinBox.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledSpinBox.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledSwitch.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledSwitch.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledText.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledText.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledTextArea.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledTextArea.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledTextEditMenu.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledTextEditMenu.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledTextInput.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledTextInput.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledToolTip.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledToolTip.qml"
+    },
+    "qml/end4pc/modules/common/widgets/StyledToolTipContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledToolTipContent.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ThumbnailImage.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/common/widgets/ThumbnailImage.qml"
+    },
+    "qml/end4pc/modules/common/widgets/TitleScanLine.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/TitleScanLine.qml"
+    },
+    "qml/end4pc/modules/common/widgets/Toolbar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/Toolbar.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ToolbarButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ToolbarButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ToolbarPairedFab.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ToolbarPairedFab.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ToolbarTabBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ToolbarTabBar.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ToolbarTabButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ToolbarTabButton.qml"
+    },
+    "qml/end4pc/modules/common/widgets/ToolbarTextField.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ToolbarTextField.qml"
+    },
+    "qml/end4pc/modules/common/widgets/TouchpadScrollArea.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/TouchpadScrollArea.qml"
+    },
+    "qml/end4pc/modules/common/widgets/UserAvatar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/UserAvatar.qml"
+    },
+    "qml/end4pc/modules/common/widgets/VerticalButtonGroup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/VerticalButtonGroup.qml"
+    },
+    "qml/end4pc/modules/common/widgets/VerticalTabBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/VerticalTabBar.qml"
+    },
+    "qml/end4pc/modules/common/widgets/Visualizer.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/Visualizer.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WallpaperSubmenu.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WallpaperSubmenu.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WaveVisualizer.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WaveVisualizer.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WavyLine.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WavyLine.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WeekRow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WeekRow.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WidgetCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WidgetCard.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WidgetFlipHandle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WidgetFlipHandle.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WidgetsMonitorSelector.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WidgetsMonitorSelector.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WidgetsSubmenu.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WidgetsSubmenu.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WindowDialog.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WindowDialog.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WindowDialogButtonRow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WindowDialogButtonRow.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WindowDialogParagraph.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WindowDialogParagraph.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WindowDialogSectionHeader.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WindowDialogSectionHeader.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WindowDialogSeparator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WindowDialogSeparator.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WindowDialogSlider.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WindowDialogSlider.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WindowDialogTitle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WindowDialogTitle.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WindowGlass.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WindowGlass.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WorldCities.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/WorldCities.js"
+    },
+    "qml/end4pc/modules/common/widgets/WorldMap.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WorldMap.qml"
+    },
+    "qml/end4pc/modules/common/widgets/WorldMapDots.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/WorldMapDots.js"
+    },
+    "qml/end4pc/modules/common/widgets/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/widgets/shaders/areaDownsample.frag": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shaders/areaDownsample.frag"
+    },
+    "qml/end4pc/modules/common/widgets/shaders/areaDownsample.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shaders/areaDownsample.frag.qsb"
+    },
+    "qml/end4pc/modules/common/widgets/shaders/frostedEdge.frag": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shaders/frostedEdge.frag"
+    },
+    "qml/end4pc/modules/common/widgets/shaders/frostedEdge.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shaders/frostedEdge.frag.qsb"
+    },
+    "qml/end4pc/modules/common/widgets/shaders/liquidLens.frag": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shaders/liquidLens.frag"
+    },
+    "qml/end4pc/modules/common/widgets/shaders/liquidLens.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shaders/liquidLens.frag.qsb"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/.gitignore": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/.gitignore"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/LICENSE": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/LICENSE"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/ShapeCanvas.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/ShapeCanvas.qml"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/geometry/offset.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/geometry/offset.js"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/graphics/matrix.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/graphics/matrix.js"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/material-shapes.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/material-shapes.js"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/shapes/corner-rounding.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/corner-rounding.js"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/shapes/cubic.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/cubic.js"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/shapes/feature-mapping.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/feature-mapping.js"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/shapes/feature.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/feature.js"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/shapes/float-mapping.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/float-mapping.js"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/shapes/morph.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/morph.js"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/shapes/point.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/point.js"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/shapes/polygon-measure.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/polygon-measure.js"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/shapes/rounded-corner.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/rounded-corner.js"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/shapes/rounded-polygon.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/rounded-polygon.js"
+    },
+    "qml/end4pc/modules/common/widgets/shapes/shapes/utils.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/utils.js"
+    },
+    "qml/end4pc/modules/common/widgets/widgetCanvas/AbstractOverlayWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/widgetCanvas/AbstractOverlayWidget.qml"
+    },
+    "qml/end4pc/modules/common/widgets/widgetCanvas/AbstractWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/widgetCanvas/AbstractWidget.qml"
+    },
+    "qml/end4pc/modules/common/widgets/widgetCanvas/WidgetCanvas.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/widgetCanvas/WidgetCanvas.qml"
+    },
+    "qml/end4pc/modules/common/widgets/widgetCanvas/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/CenteredWallpaper.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/MultipleWalls.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/MultipleWallsDrop.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/MultipleWallsEditor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/WallpaperDropArea.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/WidgetsLoader.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/WidgetsLoader.qml"
+    },
+    "qml/end4pc/modules/ii/background/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/shaders/Doom.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/shaders/Peel.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/shaders/circle.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/shaders/circlePit.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/shaders/circleSelect.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/shaders/crt.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/shaders/dissolve.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/shaders/glitch.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/shaders/magic.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/shaders/pixelate.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/shaders/ripple.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/shaders/shatter.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/shaders/stripes.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/shaders/transition.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/background/widgets/AbstractBackgroundWidget.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/calendar/CalendarWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/calendar/CalendarWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/calendar/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/ClockText.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/ClockText.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/ClockWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/ClockWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/CookieClock.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/CookieClock.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/CookieQuote.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/CookieQuote.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/DailyClock.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/DailyClock.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/DigitalClock.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/DigitalClock.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/HourHand.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/HourHand.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/HourMarks.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/HourMarks.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/MinuteHand.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/MinuteHand.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/PixelClock.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/PixelClock.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/SecondHand.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/SecondHand.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/TimeColumn.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/TimeColumn.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/dateIndicator/BubbleDate.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/dateIndicator/BubbleDate.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/dateIndicator/DateIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/dateIndicator/DateIndicator.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/dateIndicator/RectangleDate.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/dateIndicator/RectangleDate.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/dateIndicator/RotatingDate.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/dateIndicator/RotatingDate.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/dateIndicator/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/minuteMarks/BigHourNumbers.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/minuteMarks/BigHourNumbers.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/minuteMarks/Dots.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/minuteMarks/Dots.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/minuteMarks/Lines.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/minuteMarks/Lines.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/minuteMarks/MinuteMarks.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/clock/minuteMarks/MinuteMarks.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/minuteMarks/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/clock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/customtext/CustomTextWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/customtext/CustomTextWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/customtext/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/images/CustomImage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/images/CustomImage.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/images/ImageCardWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/images/ImageCardWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/images/ImageConverterWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/images/ImageConverterWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/images/StickerWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/images/StickerWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/images/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/media/MediaWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/media/MediaWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/media/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/notes/NotesWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/notes/NotesWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/notes/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/resources/ResourcesWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/resources/ResourcesWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/resources/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/timers/TimerWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/timers/TimerWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/timers/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/todo/TodoWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/todo/TodoWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/todo/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/usercard/UserCardWidget.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/ii/background/widgets/usercard/UserCardWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/usercard/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/visualizer/VisualizerEngine.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/visualizer/VisualizerEngine.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/visualizer/VisualizerShader.qml": {
+      "class": "identical",
+      "upstream": "modules/ii/background/widgets/visualizer/VisualizerShader.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/visualizer/VisualizerWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/visualizer/VisualizerWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/visualizer/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/visualizer/shaders/aurora.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/ii/background/widgets/visualizer/shaders/aurora.frag.qsb"
+    },
+    "qml/end4pc/modules/ii/background/widgets/visualizer/shaders/dots.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/ii/background/widgets/visualizer/shaders/dots.frag.qsb"
+    },
+    "qml/end4pc/modules/ii/background/widgets/visualizer/shaders/mirror.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/ii/background/widgets/visualizer/shaders/mirror.frag.qsb"
+    },
+    "qml/end4pc/modules/ii/background/widgets/visualizer/shaders/ring.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/ii/background/widgets/visualizer/shaders/ring.frag.qsb"
+    },
+    "qml/end4pc/modules/ii/background/widgets/weather/WeatherWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/weather/WeatherWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/weather/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/background/widgets/worldclock/WorldClockWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/background/widgets/worldclock/WorldClockWidget.qml"
+    },
+    "qml/end4pc/modules/ii/background/widgets/worldclock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/bar/ActiveWindow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/ActiveWindow.qml"
+    },
+    "qml/end4pc/modules/ii/bar/AiUsage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/AiUsage.qml"
+    },
+    "qml/end4pc/modules/ii/bar/AiUsagePopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/AiUsagePopup.qml"
+    },
+    "qml/end4pc/modules/ii/bar/Avatar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/Avatar.qml"
+    },
+    "qml/end4pc/modules/ii/bar/AvatarPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/AvatarPopup.qml"
+    },
+    "qml/end4pc/modules/ii/bar/Bar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/Bar.qml"
+    },
+    "qml/end4pc/modules/ii/bar/BarContent.qml": {
+      "class": "patched",
+      "lines": 19,
+      "upstream": "modules/ii/bar/BarContent.qml"
+    },
+    "qml/end4pc/modules/ii/bar/BarGroup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/BarGroup.qml"
+    },
+    "qml/end4pc/modules/ii/bar/BarGroupStylePopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/BarGroupStylePopup.qml"
+    },
+    "qml/end4pc/modules/ii/bar/BatteryGlyph.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/BatteryGlyph.qml"
+    },
+    "qml/end4pc/modules/ii/bar/BatteryIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/BatteryIndicator.qml"
+    },
+    "qml/end4pc/modules/ii/bar/BatteryPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/BatteryPopup.qml"
+    },
+    "qml/end4pc/modules/ii/bar/Bluetooth.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/Bluetooth.qml"
+    },
+    "qml/end4pc/modules/ii/bar/BluetoothPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/BluetoothPopup.qml"
+    },
+    "qml/end4pc/modules/ii/bar/CircleUtilButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/CircleUtilButton.qml"
+    },
+    "qml/end4pc/modules/ii/bar/ClockWidget.qml": {
+      "class": "patched",
+      "lines": 3,
+      "upstream": "modules/ii/bar/ClockWidget.qml"
+    },
+    "qml/end4pc/modules/ii/bar/ClockWidgetPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/ClockWidgetPopup.qml"
+    },
+    "qml/end4pc/modules/ii/bar/DiIdle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/DiIdle.qml"
+    },
+    "qml/end4pc/modules/ii/bar/DiMedia.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/DiMedia.qml"
+    },
+    "qml/end4pc/modules/ii/bar/DiNotifs.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/DiNotifs.qml"
+    },
+    "qml/end4pc/modules/ii/bar/DiOsd.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/DiOsd.qml"
+    },
+    "qml/end4pc/modules/ii/bar/DiSession.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/DiSession.qml"
+    },
+    "qml/end4pc/modules/ii/bar/DiTimers.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/DiTimers.qml"
+    },
+    "qml/end4pc/modules/ii/bar/Divisor.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/Divisor.qml"
+    },
+    "qml/end4pc/modules/ii/bar/DocktoPanel.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/DocktoPanel.qml"
+    },
+    "qml/end4pc/modules/ii/bar/DynamicIsland.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/DynamicIsland.qml"
+    },
+    "qml/end4pc/modules/ii/bar/HyprlandXkbIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/HyprlandXkbIndicator.qml"
+    },
+    "qml/end4pc/modules/ii/bar/LauncherButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/LauncherButton.qml"
+    },
+    "qml/end4pc/modules/ii/bar/LeftSidebarButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/LeftSidebarButton.qml"
+    },
+    "qml/end4pc/modules/ii/bar/LiveWallpaper.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/LiveWallpaper.qml"
+    },
+    "qml/end4pc/modules/ii/bar/Media.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/Media.qml"
+    },
+    "qml/end4pc/modules/ii/bar/NetworkSpeed.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/NetworkSpeed.qml"
+    },
+    "qml/end4pc/modules/ii/bar/NetworkSpeedPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/NetworkSpeedPopup.qml"
+    },
+    "qml/end4pc/modules/ii/bar/NotificationUnreadCount.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/NotificationUnreadCount.qml"
+    },
+    "qml/end4pc/modules/ii/bar/PowerButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/PowerButton.qml"
+    },
+    "qml/end4pc/modules/ii/bar/Resource.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/Resource.qml"
+    },
+    "qml/end4pc/modules/ii/bar/Resources.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/Resources.qml"
+    },
+    "qml/end4pc/modules/ii/bar/ResourcesPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/ResourcesPopup.qml"
+    },
+    "qml/end4pc/modules/ii/bar/StyledPopupValueRow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/StyledPopupValueRow.qml"
+    },
+    "qml/end4pc/modules/ii/bar/SysTray.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/SysTray.qml"
+    },
+    "qml/end4pc/modules/ii/bar/SysTrayItem.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/SysTrayItem.qml"
+    },
+    "qml/end4pc/modules/ii/bar/SysTrayMenu.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/SysTrayMenu.qml"
+    },
+    "qml/end4pc/modules/ii/bar/SysTrayMenuEntry.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/SysTrayMenuEntry.qml"
+    },
+    "qml/end4pc/modules/ii/bar/SystemIcons.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/SystemIcons.qml"
+    },
+    "qml/end4pc/modules/ii/bar/UpdatesCount.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/UpdatesCount.qml"
+    },
+    "qml/end4pc/modules/ii/bar/UtilButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/UtilButton.qml"
+    },
+    "qml/end4pc/modules/ii/bar/UtilButtons.qml": {
+      "class": "patched",
+      "lines": 4,
+      "upstream": "modules/ii/bar/UtilButtons.qml"
+    },
+    "qml/end4pc/modules/ii/bar/Visualizer.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/Visualizer.qml"
+    },
+    "qml/end4pc/modules/ii/bar/WeatherBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/WeatherBar.qml"
+    },
+    "qml/end4pc/modules/ii/bar/WeatherCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/WeatherCard.qml"
+    },
+    "qml/end4pc/modules/ii/bar/WeatherPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/WeatherPopup.qml"
+    },
+    "qml/end4pc/modules/ii/bar/Workspaces.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/Workspaces.qml"
+    },
+    "qml/end4pc/modules/ii/bar/WorkspacesAlt.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/bar/WorkspacesAlt.qml"
+    },
+    "qml/end4pc/modules/ii/bar/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/desktopMenu/DesktopMenu.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/desktopMenu/DesktopMenu.qml"
+    },
+    "qml/end4pc/modules/ii/desktopMenu/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/dock/Dock.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/dock/Dock.qml"
+    },
+    "qml/end4pc/modules/ii/dock/DockActiveApps.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/dock/DockActiveApps.qml"
+    },
+    "qml/end4pc/modules/ii/dock/DockAppsButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/dock/DockAppsButton.qml"
+    },
+    "qml/end4pc/modules/ii/dock/DockMedia.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/dock/DockMedia.qml"
+    },
+    "qml/end4pc/modules/ii/dock/DockPinButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/dock/DockPinButton.qml"
+    },
+    "qml/end4pc/modules/ii/dock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/dropover/DropShelfPanel.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/dropover/DropShelfPanel.qml"
+    },
+    "qml/end4pc/modules/ii/dropover/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/equalizer/EqualizerAutoService.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/equalizer/EqualizerPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/equalizer/EqualizerPopup.qml"
+    },
+    "qml/end4pc/modules/ii/equalizer/EqualizerView.qml": {
+      "class": "patched",
+      "lines": 7,
+      "upstream": "modules/ii/equalizer/EqualizerView.qml"
+    },
+    "qml/end4pc/modules/ii/equalizer/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/frame/ScreenFrame.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/frame/ScreenFrame.qml"
+    },
+    "qml/end4pc/modules/ii/frame/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/lock/LockSurface.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/lock/LockSurface.qml"
+    },
+    "qml/end4pc/modules/ii/lock/PasswordChars.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/lock/PasswordChars.qml"
+    },
+    "qml/end4pc/modules/ii/lock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/mediaControls/MediaControls.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/mediaControls/MediaControls.qml"
+    },
+    "qml/end4pc/modules/ii/mediaControls/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/notificationPopup/NotificationPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/notificationPopup/NotificationPopup.qml"
+    },
+    "qml/end4pc/modules/ii/notificationPopup/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/onScreenDisplay/OnScreenDisplay.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/onScreenDisplay/OnScreenDisplay.qml"
+    },
+    "qml/end4pc/modules/ii/onScreenDisplay/OsdValueIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/onScreenDisplay/OsdValueIndicator.qml"
+    },
+    "qml/end4pc/modules/ii/onScreenDisplay/indicators/BrightnessIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/onScreenDisplay/indicators/BrightnessIndicator.qml"
+    },
+    "qml/end4pc/modules/ii/onScreenDisplay/indicators/GammaIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/onScreenDisplay/indicators/GammaIndicator.qml"
+    },
+    "qml/end4pc/modules/ii/onScreenDisplay/indicators/VolumeIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/onScreenDisplay/indicators/VolumeIndicator.qml"
+    },
+    "qml/end4pc/modules/ii/onScreenDisplay/indicators/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/onScreenDisplay/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/onScreenKeyboard/OnScreenKeyboard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/onScreenKeyboard/OnScreenKeyboard.qml"
+    },
+    "qml/end4pc/modules/ii/onScreenKeyboard/OskContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/onScreenKeyboard/OskContent.qml"
+    },
+    "qml/end4pc/modules/ii/onScreenKeyboard/OskKey.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/onScreenKeyboard/OskKey.qml"
+    },
+    "qml/end4pc/modules/ii/onScreenKeyboard/layouts.js": {
+      "class": "identical",
+      "upstream": "modules/ii/onScreenKeyboard/layouts.js"
+    },
+    "qml/end4pc/modules/ii/onScreenKeyboard/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/overlay/Overlay.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/Overlay.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/OverlayBackground.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/OverlayBackground.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/OverlayContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/OverlayContent.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/OverlayContext.qml": {
+      "class": "identical",
+      "upstream": "modules/ii/overlay/OverlayContext.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/OverlayTaskbar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/OverlayTaskbar.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/OverlayWidgetDelegateChooser.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/OverlayWidgetDelegateChooser.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/StyledOverlayWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/StyledOverlayWidget.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/crosshair/Crosshair.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/crosshair/Crosshair.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/crosshair/CrosshairContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/crosshair/CrosshairContent.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/crosshair/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/overlay/floatingImage/FloatingImage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/floatingImage/FloatingImage.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/floatingImage/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/overlay/fpsLimiter/FpsLimiter.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/fpsLimiter/FpsLimiter.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/fpsLimiter/FpsLimiterContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/fpsLimiter/FpsLimiterContent.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/fpsLimiter/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/overlay/notes/Notes.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/notes/Notes.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/notes/NotesContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/notes/NotesContent.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/notes/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/overlay/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/overlay/recorder/Recorder.qml": {
+      "class": "patched",
+      "lines": 4,
+      "upstream": "modules/ii/overlay/recorder/Recorder.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/recorder/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/overlay/resources/Resources.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/resources/Resources.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/resources/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/overlay/volumeMixer/VolumeMixer.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/volumeMixer/VolumeMixer.qml"
+    },
+    "qml/end4pc/modules/ii/overlay/volumeMixer/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/overview/ClipboardPopover.qml": {
+      "class": "patched",
+      "lines": 20,
+      "upstream": "modules/ii/overview/ClipboardPopover.qml"
+    },
+    "qml/end4pc/modules/ii/overview/NiriOverview.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overview/NiriOverview.qml"
+    },
+    "qml/end4pc/modules/ii/overview/Overview.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/ii/overview/Overview.qml"
+    },
+    "qml/end4pc/modules/ii/overview/OverviewWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overview/OverviewWidget.qml"
+    },
+    "qml/end4pc/modules/ii/overview/OverviewWindow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overview/OverviewWindow.qml"
+    },
+    "qml/end4pc/modules/ii/overview/SearchBar.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/ii/overview/SearchBar.qml"
+    },
+    "qml/end4pc/modules/ii/overview/SearchItem.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/ii/overview/SearchItem.qml"
+    },
+    "qml/end4pc/modules/ii/overview/SearchWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overview/SearchWidget.qml"
+    },
+    "qml/end4pc/modules/ii/overview/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/polkit/Polkit.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/polkit/Polkit.qml"
+    },
+    "qml/end4pc/modules/ii/polkit/PolkitContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/polkit/PolkitContent.qml"
+    },
+    "qml/end4pc/modules/ii/polkit/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/screenCorners/ScreenCorners.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/screenCorners/ScreenCorners.qml"
+    },
+    "qml/end4pc/modules/ii/screenCorners/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sessionScreen/SessionActionButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sessionScreen/SessionActionButton.qml"
+    },
+    "qml/end4pc/modules/ii/sessionScreen/SessionScreen.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sessionScreen/SessionScreen.qml"
+    },
+    "qml/end4pc/modules/ii/sessionScreen/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/settings/Dashboard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/Dashboard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardBarLayoutCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardBarLayoutCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardBarPositionCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardBarPositionCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardBarWidgets.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardBarWidgets.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardBatteryCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardBatteryCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardCollageLayoutsCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardCollageLayoutsCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardComboCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardComboCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardContent.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/ii/settings/DashboardContent.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardDurationCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardDurationCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardGroupRail.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardGroupRail.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardHomePage.qml": {
+      "class": "patched",
+      "lines": 3,
+      "upstream": "modules/ii/settings/DashboardHomePage.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardIconCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardIconCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardMediaPage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardMediaPage.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardMediaState.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardMediaState.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardPaletteCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardPaletteCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardPresetDetail.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardPresetDetail.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardPresetUploadGuide.qml": {
+      "class": "patched",
+      "lines": 12,
+      "upstream": "modules/ii/settings/DashboardPresetUploadGuide.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardPresetsPage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardPresetsPage.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardResetCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardResetCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardSchemeCard.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/ii/settings/DashboardSchemeCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardSelectCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardSelectCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardSettingsCatalog.qml": {
+      "class": "patched",
+      "lines": 27,
+      "upstream": "modules/ii/settings/DashboardSettingsCatalog.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardSettingsPage.qml": {
+      "class": "patched",
+      "lines": 14,
+      "upstream": "modules/ii/settings/DashboardSettingsPage.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardShapeCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardShapeCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardSliderCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardSliderCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardSpinCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardSpinCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardStyleCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardStyleCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardSwatchCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardSwatchCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardSwatchDot.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardSwatchDot.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardTextCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardTextCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardTimeCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardTimeCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardToggleCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardToggleCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardWallpaperPreviewCard.qml": {
+      "class": "patched",
+      "lines": 46,
+      "upstream": "modules/ii/settings/DashboardWallpaperPreviewCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardWallpaperToolsCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardWallpaperToolsCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardWallpapersPage.qml": {
+      "class": "patched",
+      "lines": 61,
+      "upstream": "modules/ii/settings/DashboardWallpapersPage.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardWeatherMapCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardWeatherMapCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardWebappsCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardWebappsCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/DashboardWidgetsCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/DashboardWidgetsCard.qml"
+    },
+    "qml/end4pc/modules/ii/settings/PresetAuthorChip.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/PresetAuthorChip.qml"
+    },
+    "qml/end4pc/modules/ii/settings/Settings.qml": {
+      "class": "patched",
+      "lines": 5,
+      "upstream": "modules/ii/settings/Settings.qml"
+    },
+    "qml/end4pc/modules/ii/settings/SettingsContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/SettingsContent.qml"
+    },
+    "qml/end4pc/modules/ii/settings/pages/About.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/pages/About.qml"
+    },
+    "qml/end4pc/modules/ii/settings/pages/BackgroundConfig.qml": {
+      "class": "patched",
+      "lines": 480,
+      "upstream": "modules/ii/settings/pages/BackgroundConfig.qml"
+    },
+    "qml/end4pc/modules/ii/settings/pages/BarConfig.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/pages/BarConfig.qml"
+    },
+    "qml/end4pc/modules/ii/settings/pages/GeneralConfig.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/ii/settings/pages/GeneralConfig.qml"
+    },
+    "qml/end4pc/modules/ii/settings/pages/HyprlandConfig.qml": {
+      "class": "dropped"
+    },
+    "qml/end4pc/modules/ii/settings/pages/HyprlandSettingsPage.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/settings/pages/InterfaceConfig.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/pages/InterfaceConfig.qml"
+    },
+    "qml/end4pc/modules/ii/settings/pages/NiriConfig.qml": {
+      "class": "dropped"
+    },
+    "qml/end4pc/modules/ii/settings/pages/NiriSettingsPage.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/end4pc/modules/ii/settings/pages/Profile.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/pages/Profile.qml"
+    },
+    "qml/end4pc/modules/ii/settings/pages/QuickConfig.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/pages/QuickConfig.qml"
+    },
+    "qml/end4pc/modules/ii/settings/pages/ServicesConfig.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/settings/pages/ServicesConfig.qml"
+    },
+    "qml/end4pc/modules/ii/settings/pages/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/settings/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/AiChat.qml": {
+      "class": "patched",
+      "lines": 20,
+      "upstream": "modules/ii/sidebarLeft/AiChat.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/Anime.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/Anime.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/ApiCommandButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/ApiCommandButton.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/ApiInputBoxIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/ApiInputBoxIndicator.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/DescriptionBox.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/DescriptionBox.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/FootballCompareRow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/FootballCompareRow.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/FootballFormStrip.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/FootballFormStrip.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/FootballPage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/FootballPage.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/ScrollToBottomButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/ScrollToBottomButton.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/SidebarHomeCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/SidebarHomeCard.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/SidebarHomePage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/SidebarHomePage.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/SidebarLeft.qml": {
+      "class": "patched",
+      "lines": 37,
+      "upstream": "modules/ii/sidebarLeft/SidebarLeft.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/SidebarLeftContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/SidebarLeftContent.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/SidebarPlayerControl.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/SidebarPlayerControl.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/SidebarPop.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/SidebarPop.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/Translator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/Translator.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/aiChat/AiMessage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/aiChat/AiMessage.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/aiChat/AiMessageControlButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/aiChat/AiMessageControlButton.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/aiChat/AnnotationSourceButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/aiChat/AnnotationSourceButton.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/aiChat/AttachedFileIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/aiChat/AttachedFileIndicator.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/aiChat/MessageCodeBlock.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/aiChat/MessageCodeBlock.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/aiChat/MessageTextBlock.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/aiChat/MessageTextBlock.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/aiChat/MessageThinkBlock.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/aiChat/MessageThinkBlock.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/aiChat/SearchQueryButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/aiChat/SearchQueryButton.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/aiChat/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/anime/BooruImage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/anime/BooruImage.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/anime/BooruResponse.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/anime/BooruResponse.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/anime/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/translator/LanguageSelectorButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/translator/LanguageSelectorButton.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/translator/TextCanvas.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarLeft/translator/TextCanvas.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarLeft/translator/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/BottomWidgetGroup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/BottomWidgetGroup.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/CenterWidgetGroup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/CenterWidgetGroup.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/QuickSliders.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/QuickSliders.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/SidebarRight.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/SidebarRight.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/SidebarRightContent.qml": {
+      "class": "patched",
+      "lines": 10,
+      "upstream": "modules/ii/sidebarRight/SidebarRightContent.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/bluetoothDevices/BluetoothDeviceItem.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/bluetoothDevices/BluetoothDeviceItem.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/bluetoothDevices/BluetoothDialog.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/bluetoothDevices/BluetoothDialog.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/bluetoothDevices/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/calendar/CalendarDayButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/calendar/CalendarDayButton.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/calendar/CalendarHeaderButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/calendar/CalendarHeaderButton.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/calendar/CalendarWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/calendar/CalendarWidget.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/calendar/calendar_layout.js": {
+      "class": "identical",
+      "upstream": "modules/ii/sidebarRight/calendar/calendar_layout.js"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/calendar/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/iconPicker/IconPickerDialog.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "modules/ii/sidebarRight/iconPicker/IconPickerDialog.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/iconPicker/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/nightLight/NightLightDialog.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/nightLight/NightLightDialog.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/nightLight/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/notifications/NotificationList.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/notifications/NotificationList.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/notifications/NotificationStatusButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/notifications/NotificationStatusButton.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/notifications/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/pomodoro/PomodoroTimer.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/pomodoro/PomodoroTimer.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/pomodoro/PomodoroWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/pomodoro/PomodoroWidget.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/pomodoro/Stopwatch.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/pomodoro/Stopwatch.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/pomodoro/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/AbstractQuickPanel.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/AbstractQuickPanel.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/AndroidQuickPanel.qml": {
+      "class": "patched",
+      "lines": 4,
+      "upstream": "modules/ii/sidebarRight/quickToggles/AndroidQuickPanel.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/ClassicQuickPanel.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/ClassicQuickPanel.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidAntiFlashbangToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidAntiFlashbangToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidAudioToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidAudioToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidBluetoothToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidBluetoothToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidCloudflareWarpToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidCloudflareWarpToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidColorPickerToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidColorPickerToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidDarkModeToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidDarkModeToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidEasyEffectsToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidEasyEffectsToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidGameModeToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidGameModeToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidIdleInhibitorToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidIdleInhibitorToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidMicToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidMicToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidMusicRecognition.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidMusicRecognition.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidNetworkToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidNetworkToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidNightLightToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidNightLightToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidNotificationToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidNotificationToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidOnScreenKeyboardToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidOnScreenKeyboardToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidPowerProfileToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidPowerProfileToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidQuickToggleButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidQuickToggleButton.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidScreenSnipToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidScreenSnipToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidToggleDelegateChooser.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidToggleDelegateChooser.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidVpnToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidVpnToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/androidStyle/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/classicStyle/BluetoothToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/classicStyle/BluetoothToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/classicStyle/CloudflareWarp.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/classicStyle/CloudflareWarp.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/classicStyle/EasyEffectsToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/classicStyle/EasyEffectsToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/classicStyle/GameMode.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/classicStyle/IdleInhibitor.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/classicStyle/IdleInhibitor.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/classicStyle/LiveWallpaperToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/classicStyle/LiveWallpaperToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/classicStyle/NetworkToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/classicStyle/NetworkToggle.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/classicStyle/NightLight.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/classicStyle/NightLight.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/classicStyle/QuickToggleButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/quickToggles/classicStyle/QuickToggleButton.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/classicStyle/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/quickToggles/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/todo/TaskList.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/todo/TaskList.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/todo/TodoItemActionButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/todo/TodoItemActionButton.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/todo/TodoWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/todo/TodoWidget.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/todo/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/volumeMixer/VolumeDialog.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/volumeMixer/VolumeDialog.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/volumeMixer/VolumeDialogContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/volumeMixer/VolumeDialogContent.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/volumeMixer/VolumeMixerEntry.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/volumeMixer/VolumeMixerEntry.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/volumeMixer/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/vpn/VpnDialog.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/vpn/VpnDialog.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/vpn/VpnProfileItem.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/vpn/VpnProfileItem.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/vpn/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/wifiNetworks/WifiDialog.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/wifiNetworks/WifiDialog.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/wifiNetworks/WifiNetworkItem.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/sidebarRight/wifiNetworks/WifiNetworkItem.qml"
+    },
+    "qml/end4pc/modules/ii/sidebarRight/wifiNetworks/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/verticalBar/VerticalBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/verticalBar/VerticalBar.qml"
+    },
+    "qml/end4pc/modules/ii/verticalBar/VerticalBarContent.qml": {
+      "class": "patched",
+      "lines": 13,
+      "upstream": "modules/ii/verticalBar/VerticalBarContent.qml"
+    },
+    "qml/end4pc/modules/ii/verticalBar/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/modules/ii/wallpaperSelector/LocalWallpaperGrid.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/wallpaperSelector/LocalWallpaperGrid.qml"
+    },
+    "qml/end4pc/modules/ii/wallpaperSelector/OnlineWallpaperGrid.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/wallpaperSelector/OnlineWallpaperGrid.qml"
+    },
+    "qml/end4pc/modules/ii/wallpaperSelector/WallhavenSearchGrid.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/wallpaperSelector/WallhavenSearchGrid.qml"
+    },
+    "qml/end4pc/modules/ii/wallpaperSelector/WallhavenSettingsPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/wallpaperSelector/WallhavenSettingsPopup.qml"
+    },
+    "qml/end4pc/modules/ii/wallpaperSelector/WallpaperDirectoryItem.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/wallpaperSelector/WallpaperDirectoryItem.qml"
+    },
+    "qml/end4pc/modules/ii/wallpaperSelector/WallpaperSelector.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/wallpaperSelector/WallpaperSelector.qml"
+    },
+    "qml/end4pc/modules/ii/wallpaperSelector/WallpaperSelectorContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/wallpaperSelector/WallpaperSelectorContent.qml"
+    },
+    "qml/end4pc/modules/ii/wallpaperSelector/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/scripts/ai/claude-usage.py": {
+      "class": "identical",
+      "upstream": "scripts/ai/claude-usage.py"
+    },
+    "qml/end4pc/scripts/ai/codex-usage.py": {
+      "class": "identical",
+      "upstream": "scripts/ai/codex-usage.py"
+    },
+    "qml/end4pc/scripts/ai/gemini-translate.sh": {
+      "class": "identical",
+      "upstream": "scripts/ai/gemini-translate.sh"
+    },
+    "qml/end4pc/scripts/ai/prepare-openai-payload.py": {
+      "class": "identical",
+      "upstream": "scripts/ai/prepare-openai-payload.py"
+    },
+    "qml/end4pc/scripts/ai/show-installed-ollama-models.sh": {
+      "class": "identical",
+      "upstream": "scripts/ai/show-installed-ollama-models.sh"
+    },
+    "qml/end4pc/scripts/ai/show-running-vllm-models.sh": {
+      "class": "identical",
+      "upstream": "scripts/ai/show-running-vllm-models.sh"
+    },
+    "qml/end4pc/scripts/colors/named_scheme.py": {
+      "class": "adapter"
+    },
+    "qml/end4pc/scripts/colors/random/random_konachan_wall.sh": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "scripts/colors/random/random_konachan_wall.sh"
+    },
+    "qml/end4pc/scripts/colors/random/random_osu_wall.sh": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "scripts/colors/random/random_osu_wall.sh"
+    },
+    "qml/end4pc/scripts/colors/switchwall.sh": {
+      "class": "adapter"
+    },
+    "qml/end4pc/scripts/eq/equalizer.sh": {
+      "class": "adapter"
+    },
+    "qml/end4pc/scripts/football/football.py": {
+      "class": "identical",
+      "upstream": "scripts/football/football.py"
+    },
+    "qml/end4pc/scripts/icon-resolve.py": {
+      "class": "identical",
+      "upstream": "scripts/icon-resolve.py"
+    },
+    "qml/end4pc/scripts/keyring/is_unlocked.sh": {
+      "class": "identical",
+      "upstream": "scripts/keyring/is_unlocked.sh"
+    },
+    "qml/end4pc/scripts/keyring/try_lookup.sh": {
+      "class": "identical",
+      "upstream": "scripts/keyring/try_lookup.sh"
+    },
+    "qml/end4pc/scripts/keyring/unlock.sh": {
+      "class": "identical",
+      "upstream": "scripts/keyring/unlock.sh"
+    },
+    "qml/end4pc/scripts/lib/config.sh": {
+      "class": "identical",
+      "upstream": "scripts/lib/config.sh"
+    },
+    "qml/end4pc/scripts/lyrics/lyrics.py": {
+      "class": "identical",
+      "upstream": "scripts/lyrics/lyrics.py"
+    },
+    "qml/end4pc/scripts/musicRecognition/recognize-music.sh": {
+      "class": "identical",
+      "upstream": "scripts/musicRecognition/recognize-music.sh"
+    },
+    "qml/end4pc/scripts/preset_install.py": {
+      "class": "identical",
+      "upstream": "scripts/preset_install.py"
+    },
+    "qml/end4pc/scripts/presets.sh": {
+      "class": "adapter"
+    },
+    "qml/end4pc/scripts/super_menu_helper.py": {
+      "class": "identical",
+      "upstream": "scripts/super_menu_helper.py"
+    },
+    "qml/end4pc/scripts/thumbnails/generate-thumbnails-magick.sh": {
+      "class": "identical",
+      "upstream": "scripts/thumbnails/generate-thumbnails-magick.sh"
+    },
+    "qml/end4pc/scripts/thumbnails/thumbgen-venv.sh": {
+      "class": "identical",
+      "upstream": "scripts/thumbnails/thumbgen-venv.sh"
+    },
+    "qml/end4pc/scripts/thumbnails/thumbgen.py": {
+      "class": "identical",
+      "upstream": "scripts/thumbnails/thumbgen.py"
+    },
+    "qml/end4pc/scripts/videos/record.sh": {
+      "class": "adapter"
+    },
+    "qml/end4pc/scripts/wallpapers/stream-wallpapers.py": {
+      "class": "identical",
+      "upstream": "scripts/wallpapers/stream-wallpapers.py"
+    },
+    "qml/end4pc/scripts/webapp/webapp.sh": {
+      "class": "identical",
+      "upstream": "scripts/webapp/webapp.sh"
+    },
+    "qml/end4pc/services/Ai.qml": {
+      "class": "transformed-only",
+      "upstream": "services/Ai.qml"
+    },
+    "qml/end4pc/services/AppSearch.qml": {
+      "class": "transformed-only",
+      "upstream": "services/AppSearch.qml"
+    },
+    "qml/end4pc/services/Audio.qml": {
+      "class": "transformed-only",
+      "upstream": "services/Audio.qml"
+    },
+    "qml/end4pc/services/Battery.qml": {
+      "class": "patched",
+      "lines": 12,
+      "upstream": "services/Battery.qml"
+    },
+    "qml/end4pc/services/BluetoothStatus.qml": {
+      "class": "identical",
+      "upstream": "services/BluetoothStatus.qml"
+    },
+    "qml/end4pc/services/Booru.qml": {
+      "class": "transformed-only",
+      "upstream": "services/Booru.qml"
+    },
+    "qml/end4pc/services/BooruResponseData.qml": {
+      "class": "transformed-only",
+      "upstream": "services/BooruResponseData.qml"
+    },
+    "qml/end4pc/services/Brightness.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/ClaudeUsage.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "services/ClaudeUsage.qml"
+    },
+    "qml/end4pc/services/Cliphist.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/CodexUsage.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "services/CodexUsage.qml"
+    },
+    "qml/end4pc/services/Collage.qml": {
+      "class": "transformed-only",
+      "upstream": "services/Collage.qml"
+    },
+    "qml/end4pc/services/ColorSchemes.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/CompositorGlobalShortcut.qml": {
+      "class": "transformed-only",
+      "upstream": "services/CompositorGlobalShortcut.qml"
+    },
+    "qml/end4pc/services/ConflictKiller.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/DateTime.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/DesktopWidgets.qml": {
+      "class": "transformed-only",
+      "upstream": "services/DesktopWidgets.qml"
+    },
+    "qml/end4pc/services/DotsUpdater.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/EasyEffects.qml": {
+      "class": "transformed-only",
+      "upstream": "services/EasyEffects.qml"
+    },
+    "qml/end4pc/services/Emojis.qml": {
+      "class": "transformed-only",
+      "upstream": "services/Emojis.qml"
+    },
+    "qml/end4pc/services/FirstRunExperience.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/Fonts.qml": {
+      "class": "patched",
+      "lines": 5,
+      "upstream": "services/Fonts.qml"
+    },
+    "qml/end4pc/services/Football.qml": {
+      "class": "patched",
+      "lines": 4,
+      "upstream": "services/Football.qml"
+    },
+    "qml/end4pc/services/GlassFloating.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/GlassLayers.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/GlobalFocusGrab.qml": {
+      "class": "transformed-only",
+      "upstream": "services/GlobalFocusGrab.qml"
+    },
+    "qml/end4pc/services/GoogleCloud.qml": {
+      "class": "patched",
+      "lines": 3,
+      "upstream": "services/GoogleCloud.qml"
+    },
+    "qml/end4pc/services/HyprlandAntiFlashbangShader.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/HyprlandBackend.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/HyprlandConfig.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/HyprlandData.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/HyprlandKeybinds.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/HyprlandOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/HyprlandXkb.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/Hyprsunset.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/Idle.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/KeyringStorage.qml": {
+      "class": "transformed-only",
+      "upstream": "services/KeyringStorage.qml"
+    },
+    "qml/end4pc/services/LatexRenderer.qml": {
+      "class": "transformed-only",
+      "upstream": "services/LatexRenderer.qml"
+    },
+    "qml/end4pc/services/LauncherSearch.qml": {
+      "class": "patched",
+      "lines": 4,
+      "upstream": "services/LauncherSearch.qml"
+    },
+    "qml/end4pc/services/LiveWallpaper.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/LyricsService.qml": {
+      "class": "transformed-only",
+      "upstream": "services/LyricsService.qml"
+    },
+    "qml/end4pc/services/MaterialSymbolsSearch.qml": {
+      "class": "transformed-only",
+      "upstream": "services/MaterialSymbolsSearch.qml"
+    },
+    "qml/end4pc/services/MaterialThemeLoader.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/MprisController.qml": {
+      "class": "transformed-only",
+      "upstream": "services/MprisController.qml"
+    },
+    "qml/end4pc/services/Network.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/NiriBackend.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/NiriConfig.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/NiriXkb.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/Notes.qml": {
+      "class": "transformed-only",
+      "upstream": "services/Notes.qml"
+    },
+    "qml/end4pc/services/Notifications.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/OnlineWallpapers.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "services/OnlineWallpapers.qml"
+    },
+    "qml/end4pc/services/PeripheralBattery.qml": {
+      "class": "transformed-only",
+      "upstream": "services/PeripheralBattery.qml"
+    },
+    "qml/end4pc/services/PolkitService.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/PresetThumbs.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/Presets.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/PresetsOnline.qml": {
+      "class": "patched",
+      "lines": 12,
+      "upstream": "services/PresetsOnline.qml"
+    },
+    "qml/end4pc/services/Privacy.qml": {
+      "class": "transformed-only",
+      "upstream": "services/Privacy.qml"
+    },
+    "qml/end4pc/services/ResourceUsage.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/SessionWarnings.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/SettingsPages.qml": {
+      "class": "patched",
+      "lines": 7,
+      "upstream": "services/SettingsPages.qml"
+    },
+    "qml/end4pc/services/SettingsQuickControls.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "services/SettingsQuickControls.qml"
+    },
+    "qml/end4pc/services/SettingsSearchIndex.qml": {
+      "class": "patched",
+      "lines": 3,
+      "upstream": "services/SettingsSearchIndex.qml"
+    },
+    "qml/end4pc/services/SongRec.qml": {
+      "class": "transformed-only",
+      "upstream": "services/SongRec.qml"
+    },
+    "qml/end4pc/services/SystemAppearance.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/SystemInfo.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/SystemTheming.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/TaskbarApps.qml": {
+      "class": "transformed-only",
+      "upstream": "services/TaskbarApps.qml"
+    },
+    "qml/end4pc/services/TimerService.qml": {
+      "class": "transformed-only",
+      "upstream": "services/TimerService.qml"
+    },
+    "qml/end4pc/services/Todo.qml": {
+      "class": "transformed-only",
+      "upstream": "services/Todo.qml"
+    },
+    "qml/end4pc/services/Translation.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "services/Translation.qml"
+    },
+    "qml/end4pc/services/TrayService.qml": {
+      "class": "transformed-only",
+      "upstream": "services/TrayService.qml"
+    },
+    "qml/end4pc/services/Updates.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/Vpn.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/WM.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/WallhavenSearch.qml": {
+      "class": "transformed-only",
+      "upstream": "services/WallhavenSearch.qml"
+    },
+    "qml/end4pc/services/Wallpapers.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/Weather.qml": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/Webapps.qml": {
+      "class": "transformed-only",
+      "upstream": "services/Webapps.qml"
+    },
+    "qml/end4pc/services/WorldClock.qml": {
+      "class": "transformed-only",
+      "upstream": "services/WorldClock.qml"
+    },
+    "qml/end4pc/services/Ydotool.qml": {
+      "class": "transformed-only",
+      "upstream": "services/Ydotool.qml"
+    },
+    "qml/end4pc/services/ai/AiMessageData.qml": {
+      "class": "identical",
+      "upstream": "services/ai/AiMessageData.qml"
+    },
+    "qml/end4pc/services/ai/AiModel.qml": {
+      "class": "identical",
+      "upstream": "services/ai/AiModel.qml"
+    },
+    "qml/end4pc/services/ai/ApiStrategy.qml": {
+      "class": "identical",
+      "upstream": "services/ai/ApiStrategy.qml"
+    },
+    "qml/end4pc/services/ai/GeminiApiStrategy.qml": {
+      "class": "transformed-only",
+      "upstream": "services/ai/GeminiApiStrategy.qml"
+    },
+    "qml/end4pc/services/ai/MistralApiStrategy.qml": {
+      "class": "identical",
+      "upstream": "services/ai/MistralApiStrategy.qml"
+    },
+    "qml/end4pc/services/ai/OpenAiApiStrategy.qml": {
+      "class": "transformed-only",
+      "upstream": "services/ai/OpenAiApiStrategy.qml"
+    },
+    "qml/end4pc/services/ai/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/gCloud/token-from-key-venv.sh": {
+      "class": "identical",
+      "upstream": "services/gCloud/token-from-key-venv.sh"
+    },
+    "qml/end4pc/services/gCloud/token_from_key.py": {
+      "class": "identical",
+      "upstream": "services/gCloud/token_from_key.py"
+    },
+    "qml/end4pc/services/network/WifiAccessPoint.qml": {
+      "class": "identical",
+      "upstream": "services/network/WifiAccessPoint.qml"
+    },
+    "qml/end4pc/services/network/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/services/qmldir": {
+      "class": "adapter"
+    },
+    "qml/end4pc/translations/de_DE.json": {
+      "class": "identical",
+      "upstream": "translations/de_DE.json"
+    },
+    "qml/end4pc/translations/en_US.json": {
+      "class": "identical",
+      "upstream": "translations/en_US.json"
+    },
+    "qml/end4pc/translations/es_ES.json": {
+      "class": "identical",
+      "upstream": "translations/es_ES.json"
+    },
+    "qml/end4pc/translations/fr_FR.json": {
+      "class": "identical",
+      "upstream": "translations/fr_FR.json"
+    },
+    "qml/end4pc/translations/he_HE.json": {
+      "class": "identical",
+      "upstream": "translations/he_HE.json"
+    },
+    "qml/end4pc/translations/id_ID.json": {
+      "class": "identical",
+      "upstream": "translations/id_ID.json"
+    },
+    "qml/end4pc/translations/it_IT.json": {
+      "class": "identical",
+      "upstream": "translations/it_IT.json"
+    },
+    "qml/end4pc/translations/ja_JP.json": {
+      "class": "identical",
+      "upstream": "translations/ja_JP.json"
+    },
+    "qml/end4pc/translations/pt_BR.json": {
+      "class": "identical",
+      "upstream": "translations/pt_BR.json"
+    },
+    "qml/end4pc/translations/ru_RU.json": {
+      "class": "identical",
+      "upstream": "translations/ru_RU.json"
+    },
+    "qml/end4pc/translations/tr_TR.json": {
+      "class": "identical",
+      "upstream": "translations/tr_TR.json"
+    },
+    "qml/end4pc/translations/uk_UA.json": {
+      "class": "identical",
+      "upstream": "translations/uk_UA.json"
+    },
+    "qml/end4pc/translations/vi_VN.json": {
+      "class": "identical",
+      "upstream": "translations/vi_VN.json"
+    },
+    "qml/end4pc/translations/zh_CN.json": {
+      "class": "identical",
+      "upstream": "translations/zh_CN.json"
+    },
+    "qml/end4pc/welcome.qml": {
+      "class": "patched",
+      "lines": 6,
+      "upstream": "welcome.qml"
+    },
+    "qml/extras/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/ryoku/Panels.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/ryoku/qmldir": {
+      "class": "ryoku-only"
+    }
+  },
+  "linesCounted": true,
+  "patchedLines": 1026,
+  "revisions": {
+    "pctrade/end4-pC": "fdbcc083bc524ee8ec14251916740892ec7676c5"
+  },
+  "schema": 1,
+  "summary": {
+    "adapter": 132,
+    "dropped": 2,
+    "identical": 169,
+    "patched": 55,
+    "ryoku-only": 89,
+    "transformed-only": 474
+  }
+}

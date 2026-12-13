@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "colorscheme": [
+    {
+      "id": "caelestia-signature",
+      "name": "Caelestia",
+      "file": "data/colorschemes/caelestia-signature.json"
+    },
+    {
+      "id": "caelestia-catppuccin-frappe",
+      "name": "Catppuccin Frappe",
+      "file": "data/colorschemes/caelestia-catppuccin-frappe.json"
+    },
+    {
+      "id": "caelestia-catppuccin-latte",
+      "name": "Catppuccin Latte",
+      "file": "data/colorschemes/caelestia-catppuccin-latte.json"
+    },
+    {
+      "id": "caelestia-catppuccin-macchiato",
+      "name": "Catppuccin Macchiato",
+      "file": "data/colorschemes/caelestia-catppuccin-macchiato.json"
+    },
+    {
+      "id": "caelestia-catppuccin-mocha",
+      "name": "Catppuccin Mocha",
+      "file": "data/colorschemes/caelestia-catppuccin-mocha.json"
+    },
+    {
+      "id": "caelestia-darkgreen-hard",
+      "name": "Darkgreen Hard",
+      "file": "data/colorschemes/caelestia-darkgreen-hard.json"
+    },
+    {
+      "id": "caelestia-darkgreen",
+      "name": "Darkgreen",
+      "file": "data/colorschemes/caelestia-darkgreen.json"
+    },
+    {
+      "id": "caelestia-dracula",
+      "name": "Dracula",
+      "file": "data/colorschemes/caelestia-dracula.json"
+    },
+    {
+      "id": "caelestia-everblush",
+      "name": "Everblush",
+      "file": "data/colorschemes/caelestia-everblush.json"
+    },
+    {
+      "id": "caelestia-everforest-hard",
+      "name": "Everforest Hard",
+      "file": "data/colorschemes/caelestia-everforest-hard.json"
+    },
+    {
+      "id": "caelestia-everforest",
+      "name": "Everforest",
+      "file": "data/colorschemes/caelestia-everforest.json"
+    },
+    {
+      "id": "caelestia-everforest-soft",
+      "name": "Everforest Soft",
+      "file": "data/colorschemes/caelestia-everforest-soft.json"
+    },
+    {
+      "id": "caelestia-gruvbox-hard",
+      "name": "Gruvbox Hard",
+      "file": "data/colorschemes/caelestia-gruvbox-hard.json"
+    },
+    {
+      "id": "caelestia-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/colorschemes/caelestia-gruvbox.json"
+    },
+    {
+      "id": "caelestia-gruvbox-soft",
+      "name": "Gruvbox Soft",
+      "file": "data/colorschemes/caelestia-gruvbox-soft.json"
+    },
+    {
+      "id": "caelestia-nord",
+      "name": "Nord",
+      "file": "data/colorschemes/caelestia-nord.json"
+    },
+    {
+      "id": "caelestia-oldworld",
+      "name": "Oldworld",
+      "file": "data/colorschemes/caelestia-oldworld.json"
+    },
+    {
+      "id": "caelestia-onedark",
+      "name": "Onedark",
+      "file": "data/colorschemes/caelestia-onedark.json"
+    },
+    {
+      "id": "caelestia-rosepine-dawn",
+      "name": "Rosepine Dawn",
+      "file": "data/colorschemes/caelestia-rosepine-dawn.json"
+    },
+    {
+      "id": "caelestia-rosepine",
+      "name": "Rosepine",
+      "file": "data/colorschemes/caelestia-rosepine.json"
+    },
+    {
+      "id": "caelestia-rosepine-moon",
+      "name": "Rosepine Moon",
+      "file": "data/colorschemes/caelestia-rosepine-moon.json"
+    },
+    {
+      "id": "caelestia-shadotheme",
+      "name": "Shadotheme",
+      "file": "data/colorschemes/caelestia-shadotheme.json"
+    },
+    {
+      "id": "caelestia-solarized",
+      "name": "Solarized",
+      "file": "data/colorschemes/caelestia-solarized.json"
+    },
+    {
+      "id": "caelestia-tokyonight",
+      "name": "Tokyonight",
+      "file": "data/colorschemes/caelestia-tokyonight.json"
+    }
+  ],
+  "preset": [
+    {
+      "id": "caelestia-signature",
+      "name": "Caelestia",
+      "file": "data/presets/caelestia-signature.json",
+      "description": "The Caelestia theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-signature-light",
+      "name": "Caelestia Light",
+      "file": "data/presets/caelestia-signature-light.json",
+      "description": "The Caelestia theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-catppuccin-frappe",
+      "name": "Catppuccin Frappe",
+      "file": "data/presets/caelestia-catppuccin-frappe.json",
+      "description": "The Catppuccin Frappe theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-catppuccin-latte",
+      "name": "Catppuccin Latte",
+      "file": "data/presets/caelestia-catppuccin-latte.json",
+      "description": "The Catppuccin Latte theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-catppuccin-macchiato",
+      "name": "Catppuccin Macchiato",
+      "file": "data/presets/caelestia-catppuccin-macchiato.json",
+      "description": "The Catppuccin Macchiato theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-catppuccin-mocha",
+      "name": "Catppuccin Mocha",
+      "file": "data/presets/caelestia-catppuccin-mocha.json",
+      "description": "The Catppuccin Mocha theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-darkgreen-hard",
+      "name": "Darkgreen Hard",
+      "file": "data/presets/caelestia-darkgreen-hard.json",
+      "description": "The Darkgreen Hard theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-darkgreen",
+      "name": "Darkgreen",
+      "file": "data/presets/caelestia-darkgreen.json",
+      "description": "The Darkgreen theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-dracula",
+      "name": "Dracula",
+      "file": "data/presets/caelestia-dracula.json",
+      "description": "The Dracula theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-everblush",
+      "name": "Everblush",
+      "file": "data/presets/caelestia-everblush.json",
+      "description": "The Everblush theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-everforest-hard",
+      "name": "Everforest Hard",
+      "file": "data/presets/caelestia-everforest-hard.json",
+      "description": "The Everforest Hard theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-everforest",
+      "name": "Everforest",
+      "file": "data/presets/caelestia-everforest.json",
+      "description": "The Everforest theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-everforest-light",
+      "name": "Everforest Light",
+      "file": "data/presets/caelestia-everforest-light.json",
+      "description": "The Everforest theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-everforest-soft",
+      "name": "Everforest Soft",
+      "file": "data/presets/caelestia-everforest-soft.json",
+      "description": "The Everforest Soft theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-gruvbox-hard",
+      "name": "Gruvbox Hard",
+      "file": "data/presets/caelestia-gruvbox-hard.json",
+      "description": "The Gruvbox Hard theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-gruvbox-hard-light",
+      "name": "Gruvbox Hard Light",
+      "file": "data/presets/caelestia-gruvbox-hard-light.json",
+      "description": "The Gruvbox Hard theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/presets/caelestia-gruvbox.json",
+      "description": "The Gruvbox theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-gruvbox-light",
+      "name": "Gruvbox Light",
+      "file": "data/presets/caelestia-gruvbox-light.json",
+      "description": "The Gruvbox theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-gruvbox-soft",
+      "name": "Gruvbox Soft",
+      "file": "data/presets/caelestia-gruvbox-soft.json",
+      "description": "The Gruvbox Soft theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-gruvbox-soft-light",
+      "name": "Gruvbox Soft Light",
+      "file": "data/presets/caelestia-gruvbox-soft-light.json",
+      "description": "The Gruvbox Soft theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-nord",
+      "name": "Nord",
+      "file": "data/presets/caelestia-nord.json",
+      "description": "The Nord theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-oldworld",
+      "name": "Oldworld",
+      "file": "data/presets/caelestia-oldworld.json",
+      "description": "The Oldworld theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-onedark",
+      "name": "Onedark",
+      "file": "data/presets/caelestia-onedark.json",
+      "description": "The Onedark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-rosepine-dawn",
+      "name": "Rosepine Dawn",
+      "file": "data/presets/caelestia-rosepine-dawn.json",
+      "description": "The Rosepine Dawn theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-rosepine",
+      "name": "Rosepine",
+      "file": "data/presets/caelestia-rosepine.json",
+      "description": "The Rosepine theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-rosepine-moon",
+      "name": "Rosepine Moon",
+      "file": "data/presets/caelestia-rosepine-moon.json",
+      "description": "The Rosepine Moon theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-shadotheme",
+      "name": "Shadotheme",
+      "file": "data/presets/caelestia-shadotheme.json",
+      "description": "The Shadotheme theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-solarized",
+      "name": "Solarized",
+      "file": "data/presets/caelestia-solarized.json",
+      "description": "The Solarized theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-tokyonight",
+      "name": "Tokyonight",
+      "file": "data/presets/caelestia-tokyonight.json",
+      "description": "The Tokyonight theme in dark mode: its colours across the desktop."
+    }
+  ],
+  "settings": [],
+  "upstreamComponents": [
+    {
+      "kind": "launcher",
+      "id": "caelestia-launcher",
+      "name": "Launcher",
+      "description": "",
+      "folder": "modules/launcher",
+      "entry": "qml/components/launcher/caelestia-launcher/Main.qml"
+    },
+    {
+      "kind": "lockscreen",
+      "id": "caelestia-lock",
+      "name": "Lock",
+      "description": "",
+      "folder": "modules/lock",
+      "entry": "qml/components/lockscreen/caelestia-lock/Main.qml"
+    },
+    {
+      "kind": "notification",
+      "id": "caelestia-notifications",
+      "name": "Notifications",
+      "description": "",
+      "folder": "modules/notifications",
+      "entry": null
+    },
+    {
+      "kind": "osd",
+      "id": "caelestia-osd",
+      "name": "Osd",
+      "description": "",
+      "folder": "modules/osd",
+      "entry": null
+    },
+    {
+      "kind": "powerMenu",
+      "id": "caelestia-session",
+      "name": "Session",
+      "description": "",
+      "folder": "modules/session",
+      "entry": null
+    },
+    {
+      "kind": "sidebar",
+      "id": "caelestia-sidebar",
+      "name": "Sidebar",
+      "description": "",
+      "folder": "modules/sidebar",
+      "entry": null
+    }
+  ]
+}

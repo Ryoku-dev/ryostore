@@ -1,0 +1,169 @@
+id = "iris"
+name = "Shima"
+version = "3.0.0"
+summary = "Island bar, Shima dock, Spotlight and widgets for Ryoku"
+description = "Shima adapts iNiR 3's iRiS family as a modular subshell: the Island bar with its designs, notice cards and widget shelf, Prism Settings and Studio, and independently selectable dock, Spotlight, Orbit overview, wallpaper picker, Control Center, desktop widgets, OSD, session screen, shortcuts sheet and password prompt."
+license = "GPL-3.0-only"
+authors = ["snowarch and iNiR contributors", "Ryoku Team"]
+tags = ["panels", "widgets", "music", "visualizer"]
+upstream = "https://github.com/snowarch/iNiR"
+origin = "upstream"
+accent = "#c75a2b"
+surface = "#000000"
+preview = "preview.webp"
+official = true
+screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png", "screenshots/subshell/widgets.png", "screenshots/widgets/clocks.png", "screenshots/widgets/tools.png", "screenshots/widgets/typography.png", "screenshots/extras/notification.png", "screenshots/extras/cheatsheet.png"]
+
+[requires]
+qmlModules = ["QtCore", "QtMultimedia", "QtQml", "Qt.labs.folderlistmodel", "Qt5Compat.GraphicalEffects"]
+
+[shell]
+entry = "qml/Scene.qml"
+barEntry = "qml/components/bar/iris/Main.qml"
+barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/today.png", "screenshots/bar/island.png"]
+standaloneBar = true
+subshellOwns = ["notifications", "osd", "polkit", "cheatsheet", "windowClose"]
+frameHost = "primary"
+# The island in the bar shows a running capture (dot, time, stop), so the bar
+# owns the recording surface as well.
+owns = ["notifications", "osd", "recording"]
+modules = ["inir"]
+# iNiR reaches its payload through Directories.payloadPath and scriptPath: the
+# settings pages, VERSION, scripts, IrisStyle's bundled fonts and the shipped
+# custom widgets. Each part that runs iNiR's services declares them.
+barInclude = [
+  "qml/inir/modules/iris/settings/IrisShortcutsPage.qml",
+  "qml/inir/modules/iris/settings/IrisAboutPage.qml",
+  "qml/inir/VERSION",
+  "qml/inir/scripts",
+  "qml/inir/assets/fonts",
+  "qml/inir/defaults/widgets",
+]
+# Directories runs bin/migrate-settings before any face loads; the [runtime]
+# scripts in core read data/runtime and put bin/ryoku-shima-wallpaper on PATH.
+shared = [
+  "bin/migrate-settings",
+  "bin/ryoku-shima-wallpaper",
+  "data/runtime",
+  "qml/inir/scripts",
+  "qml/inir/assets/fonts",
+  "qml/inir/assets/textures",
+  "qml/inir/defaults",
+  "qml/inir/modules/iris/bar/island/designs",
+  "qml/inir/modules/iris/assets/fonts",
+  "qml/inir/modules/iris/settings/SettingsPageHost.qml",
+  "qml/inir/modules/iris/field",
+  "qml/inir/modules/iris/settings/layouts",
+  "qml/inir/modules/iris/designs",
+  "qml/inir/modules/iris/plugin.json",
+  "qml/inir/modules/iris/IrisFamilyStyle.qml",
+  "qml/inir/modules/iris/IrisFamilyTransition.qml",
+  "qml/inir/modules/background/widgets/widgets.list",
+  "qml/inir/modules/background/widgets/*/widget.json",
+]
+
+[shell.preset]
+dock = "shima"
+launcher = "spotlight"
+
+[shell.ownsSetting]
+notifications = "inir.iris.modules.notificationPopup"
+osd = "inir.iris.modules.osd"
+
+[shell.settings]
+ipc = "iris"
+call = "settings"
+args = []
+
+[[provides.dock]]
+id = "shima"
+name = "Shima"
+entry = "qml/components/dock/shima/Main.qml"
+include = [
+  "qml/inir/modules/iris/settings/IrisShortcutsPage.qml",
+  "qml/inir/modules/iris/settings/IrisAboutPage.qml",
+  "qml/inir/VERSION",
+  "qml/inir/scripts",
+  "qml/inir/assets/fonts",
+  "qml/inir/defaults/widgets",
+]
+screenshots = ["screenshots/dock/desktop.png", "screenshots/dock/app-menu.png", "screenshots/dock/compact.png"]
+
+[[provides.launcher]]
+id = "spotlight"
+name = "Spotlight"
+description = "The Shima launcher: the frame's morphing-glass search, with apps, actions, commands and web in one row."
+entry = "qml/components/launcher/spotlight/Main.qml"
+preview = "qml/components/launcher/spotlight/Preview.qml"
+include = [
+  "qml/inir/modules/iris/settings/IrisShortcutsPage.qml",
+  "qml/inir/modules/iris/settings/IrisAboutPage.qml",
+  "qml/inir/VERSION",
+  "qml/inir/scripts",
+  "qml/inir/assets/fonts",
+  "qml/inir/defaults/widgets",
+]
+screenshots = ["screenshots/launcher/launcher.png", "screenshots/launcher/search.png", "screenshots/launcher/calculator.png"]
+
+[[provides.overview]]
+id = "iris-orbit"
+name = "Shima Orbit"
+description = "Shima's workspace and window overview."
+entry = "qml/components/overview/iris-orbit/Main.qml"
+
+[[provides.wallpaperPicker]]
+id = "iris-wallpapers"
+name = "Shima Wallpapers"
+description = "Shima's wallpaper picker."
+entry = "qml/components/wallpaperPicker/iris-wallpapers/Main.qml"
+
+[[provides.sidebar]]
+id = "iris-control-center"
+name = "Shima Control Center"
+description = "Shima's control center."
+entry = "qml/components/sidebar/iris-control-center/Main.qml"
+
+[[provides.osd]]
+id = "iris-onscreendisplay"
+name = "Shima On-screen Display"
+entry = "qml/components/osd/iris-onscreendisplay/Main.qml"
+
+[[provides.powerMenu]]
+id = "iris-session"
+name = "Shima Session"
+entry = "qml/components/powerMenu/iris-session/Main.qml"
+
+[[provides.cheatsheet]]
+id = "iris-cheatsheet"
+name = "Shima Shortcuts"
+entry = "qml/components/cheatsheet/iris-cheatsheet/Main.qml"
+
+[[provides.polkit]]
+id = "iris-polkit"
+name = "Shima Authentication"
+entry = "qml/components/polkit/iris-polkit/Main.qml"
+
+[[provides.desktopWidgets]]
+id = "inir"
+roster = "qml/components/desktopWidgets/inir/roster.json"
+widget = "qml/components/desktopWidgets/inir/Widget.qml"
+options = "qml/components/desktopWidgets/inir/options"
+include = [
+  "qml/inir/modules/iris/settings/IrisShortcutsPage.qml",
+  "qml/inir/modules/iris/settings/IrisAboutPage.qml",
+  "qml/inir/VERSION",
+  "qml/inir/scripts",
+  "qml/inir/assets/fonts",
+  "qml/inir/defaults/widgets",
+]
+
+[[provides.preset]]
+id = "iris-default"
+name = "Shima"
+description = "The complete Shima desktop: its bar, dock, Spotlight, Orbit, wallpaper picker, Control Center, OSD, session screen, shortcuts sheet and password prompt."
+file = "data/presets/iris-default.json"
+
+[runtime]
+check = "bin/runtime-wanted"
+install = "bin/runtime-install"
+start = "bin/runtime-start"

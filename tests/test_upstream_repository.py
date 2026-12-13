@@ -1,0 +1,265 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+from urllib.parse import parse_qs, urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from ryostore_tools.upstream.github import GitHub, update_body
+from ryostore_tools.upstream.model import Integration, UpstreamError
+from ryostore_tools.upstream.repository import advance_branch, git
+from ryostore_tools.upstream.source import GitSource
+from ryostore_tools.upstream.apply import apply_plan
+from ryostore_tools.upstream.merge import UpdatePlan
+
+
+class OfflineGitHub(GitHub):
+    def __init__(self, pr=None):
+        super().__init__("example/store", "test-token")
+        self.pr = pr
+        self.calls = []
+        self.fail_create = False
+        self.fail_dispatch = False
+
+    def request(self, method, path, value=None):
+        self.calls.append((method, path, value))
+        if method == "GET" and "/pulls?" in path:
+            base = parse_qs(urlparse(path).query).get("base", [None])[0]
+            return [dict(self.pr)] if self.pr and (base is None or base == self.pr["base"]["ref"]) else []
+        if path == "/graphql":
+            self.pr["draft"] = True
+            return {"data": {"convertPullRequestToDraft": {"pullRequest": {"id": "P1"}}}}
+        if method == "POST" and path.endswith("/pulls"):
+            if self.fail_create:
+                self.fail_create = False
+                raise UpstreamError("PR creation unavailable")
+            self.pr = {"number": 1, "node_id": "P1", "base": {"ref": value["base"]}, "head": {"sha": "a" * 40}, "body": value["body"], "draft": value["draft"], "html_url": "https://github.com/example/store/pull/1"}
+            return dict(self.pr)
+        if method == "PATCH" and "/pulls/" in path:
+            self.pr.update(value)
+            return dict(self.pr)
+        if path.endswith("/dispatches"):
+            if self.fail_dispatch:
+                self.fail_dispatch = False
+                raise UpstreamError("CI dispatch unavailable")
+            return None
+        raise AssertionError((method, path, value))
+
+
+class RepositoryTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name) / "repo"
+        self.root.mkdir()
+        git(self.root, "init", "-b", "main")
+        git(self.root, "config", "user.name", "Local Contributor")
+        git(self.root, "config", "user.email", "contributor@example.test")
+        (self.root / "base").write_text("base\n")
+        self.commit("Initial")
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def commit(self, subject):
+        git(self.root, "add", "--all")
+        git(self.root, "commit", "-m", subject)
+
+    def test_rolling_branch_keeps_contributor_commits_and_new_base(self):
+        advance_branch(self.root, "main", "python")
+        (self.root / "contributor").write_text("local enhancement\n")
+        self.commit("Improve port")
+        contributor = git(self.root, "rev-parse", "HEAD").stdout.strip()
+        git(self.root, "switch", "main")
+        (self.root / "new-base").write_text("new base\n")
+        self.commit("Update base")
+        advance_branch(self.root, "main", "python")
+        self.assertEqual(git(self.root, "merge-base", "--is-ancestor", contributor, "HEAD").returncode, 0)
+        self.assertEqual((self.root / "contributor").read_text(), "local enhancement\n")
+        self.assertTrue((self.root / "new-base").is_file())
+
+    def test_conflicting_base_does_not_destroy_contributor_source(self):
+        advance_branch(self.root, "main", "python")
+        (self.root / "base").write_text("contributor\n")
+        self.commit("Edit port")
+        before = git(self.root, "rev-parse", "HEAD").stdout
+        git(self.root, "switch", "main")
+        (self.root / "base").write_text("other\n")
+        self.commit("Different base")
+        with self.assertRaises(UpstreamError):
+            advance_branch(self.root, "main", "python")
+        self.assertEqual(git(self.root, "rev-parse", "HEAD").stdout, before)
+        self.assertEqual((self.root / "base").read_text(), "contributor\n")
+        self.assertFalse(git(self.root, "status", "--porcelain").stdout.strip())
+
+    def test_real_git_source_includes_every_author_without_api_pagination(self):
+        base = git(self.root, "rev-parse", "HEAD").stdout.strip()
+        (self.root / "base").write_text("updated\n")
+        self.commit("Improve desktop")
+        source = GitSource(Path(self.temp.name) / "cache", "example/shell", "main", [base], remote=str(self.root))
+        self.assertTrue(source.ancestor(base, source.head))
+        self.assertEqual(source.read(base, "base"), b"base\n")
+        self.assertEqual(source.read(source.head, "base"), b"updated\n")
+        self.assertEqual(source.commits(base, source.head)[0]["author"], "Local Contributor")
+        self.assertEqual(source.changes(base, source.head)[0]["status"], "M")
+
+    def test_archive_reader_handles_renamed_mapped_source(self):
+        import io
+        import tarfile
+        base = git(self.root, "rev-parse", "HEAD").stdout.strip()
+        (self.root / "src/shared").mkdir(parents=True)
+        (self.root / "base").rename(self.root / "src/shared/Routed.qml")
+        self.commit("Move source")
+        source = GitSource(Path(self.temp.name) / "cache", "example/shell", "main", [base], remote=str(self.root))
+        source.local = False
+        archive = source.directory / (source.head + ".tar.gz")
+        with tarfile.open(archive, "w:gz") as target:
+            info = tarfile.TarInfo("source/src/shared/Routed.qml")
+            info.size = 5
+            target.addfile(info, io.BytesIO(b"base\n"))
+        self.assertTrue(source.changes(base, source.head)[0]["status"].startswith("R"))
+        self.assertEqual(source.read(source.head, "src/shared/Routed.qml"), b"base\n")
+
+    def test_validation_failure_rolls_back_all_runtime_and_metadata(self):
+        item = self.root / "subshells/python"
+        (item / "qml").mkdir(parents=True)
+        (item / "qml/Clock.qml").write_bytes(b"original")
+        (item / "item.toml").write_text('version = "1.1.1"\ndownloadPaused = true\ndownloadPauseReason = "Pending"\n')
+        cfg = Integration.parse({"schema": 1, "enabled": True, "reason": "", "repository": "example/shell", "branch": "main", "revision": "a" * 40,
+                                 "roots": ["src/"], "mappings": {"src/Clock.qml": "qml/Clock.qml"}, "protected": [], "excluded": {}, "bindingSources": []})
+        before = (item / "item.toml").read_bytes()
+        plan = UpdatePlan("a" * 40, "b" * 40, "b" * 40, pins={"example/shell": "a" * 40}, revisions={"example/shell": "b" * 40},
+                          heads={"example/shell": "b" * 40}, writes={"qml/Clock.qml": b"proposed"})
+        with self.assertRaisesRegex(ValueError, "static failure"):
+            apply_plan(self.root, item, cfg, plan, lambda: (_ for _ in ()).throw(ValueError("static failure")))
+        self.assertEqual((item / "qml/Clock.qml").read_bytes(), b"original")
+        self.assertEqual((item / "item.toml").read_bytes(), before)
+        self.assertFalse((item / "data/upstream/integration.json").exists())
+
+    def test_manual_pr_notes_are_preserved(self):
+        current = "Maintainer notes\n<!-- ryoku-upstream:start -->old<!-- ryoku-upstream:end -->\nMore notes"
+        updated = update_body(current, "new analysis")
+        self.assertIn("Maintainer notes", updated)
+        self.assertIn("More notes", updated)
+        self.assertNotIn("old", updated)
+        self.assertIn("new analysis", updated)
+
+    def test_existing_pr_body_updated_in_place_and_owner_notes_preserved(self):
+        client = GitHub("example/store", "test-token")
+        client.request = mock.Mock(side_effect=[[{"number": 12, "node_id": "PR12", "draft": False, "body": "Owner note", "base": {"ref": "main"}}], {"number": 12}])
+        client.pull_request("python", "upstream/python", "main", "new")
+        calls = client.request.call_args_list
+        self.assertEqual(calls[1].args[:2], ("PATCH", "/repos/example/store/pulls/12"))
+        self.assertIn("Owner note", calls[1].args[2]["body"])
+
+    def test_new_pr_is_draft_and_no_merge_endpoint_is_used(self):
+        client = GitHub("example/store", "test-token")
+        client.request = mock.Mock(side_effect=[[], {"number": 1}])
+        client.pull_request("python", "upstream/python", "main", "analysis")
+        self.assertTrue(client.request.call_args_list[1].args[2]["draft"])
+        self.assertNotIn("merge", str(client.request.call_args_list))
+
+    @mock.patch("ryostore_tools.upstream.github.publish_scope")
+    @mock.patch("ryostore_tools.upstream.github.subprocess.run")
+    def test_push_never_forces_and_dispatches_candidate_ci(self, run, scope):
+        client = OfflineGitHub()
+        run.return_value = subprocess.CompletedProcess([], 0, stdout="a" * 40 + "\n")
+        client.publish(self.root, "python", "upstream/python", "main", "analysis")
+        command = next(call.args[0] for call in run.call_args_list if "push" in call.args[0])
+        self.assertNotIn("--force", command)
+        self.assertNotIn("test-token", str(command))
+        dispatch = next(call for call in client.calls if call[1].endswith("/dispatches"))
+        self.assertEqual(dispatch[2], {"ref": "upstream/python", "inputs": {"base": "main"}})
+
+    @mock.patch("ryostore_tools.upstream.github.publish_scope")
+    @mock.patch("ryostore_tools.upstream.github.subprocess.run")
+    def test_failed_remote_push_does_not_rewrite_or_open_pr(self, run, scope):
+        client = GitHub("example/store", "test-token")
+        client.request = mock.Mock(return_value=[])
+        run.side_effect = [subprocess.CompletedProcess([], 0, stdout="a" * 40 + "\n"), subprocess.CompletedProcess([], 1)]
+        with self.assertRaisesRegex(UpstreamError, "not overwritten"):
+            client.publish(self.root, "python", "upstream/python", "main", "analysis")
+        self.assertEqual(client.request.call_count, 1)
+
+    @mock.patch("ryostore_tools.upstream.github.publish_scope")
+    @mock.patch("ryostore_tools.upstream.github.subprocess.run")
+    def test_draft_conversion_failure_prevents_pushing_new_code(self, run, scope):
+        client = GitHub("example/store", "test-token")
+        client.request = mock.Mock(side_effect=[[{"draft": False, "node_id": "P1", "base": {"ref": "main"}, "head": {"sha": "b" * 40}}], {"errors": [{"message": "Forbidden"}]}])
+        run.return_value = subprocess.CompletedProcess([], 0, stdout="a" * 40 + "\n")
+        with self.assertRaisesRegex(UpstreamError, "before updating"):
+            client.publish(self.root, "python", "upstream/python", "main", "analysis")
+        self.assertFalse(any("push" in call.args[0] for call in run.call_args_list))
+
+    @mock.patch("ryostore_tools.upstream.github.publish_scope")
+    @mock.patch("ryostore_tools.upstream.github.subprocess.run")
+    def test_shared_head_pr_for_another_base_prevents_any_push(self, run, scope):
+        run.return_value = subprocess.CompletedProcess([], 0, stdout="a" * 40 + "\n")
+        client = OfflineGitHub({"number": 1, "node_id": "P1", "draft": False, "body": "Owner notes", "base": {"ref": "main"}, "head": {"sha": "b" * 40}})
+        with self.assertRaisesRegex(UpstreamError, "base"):
+            client.publish(self.root, "python", "upstream/python", "trial", "analysis")
+        self.assertFalse(any("push" in call.args[0] for call in run.call_args_list))
+        self.assertFalse(client.pr["draft"])
+
+    @mock.patch("ryostore_tools.upstream.github.publish_scope")
+    @mock.patch("ryostore_tools.upstream.github.subprocess.run")
+    def test_publication_recovers_after_pr_creation_failure(self, run, scope):
+        run.return_value = subprocess.CompletedProcess([], 0, stdout="a" * 40 + "\n")
+        client = OfflineGitHub()
+        client.fail_create = True
+        with self.assertRaisesRegex(UpstreamError, "creation"):
+            client.publish(self.root, "python", "upstream/python", "main", "analysis")
+        self.assertIsNone(client.pr)
+        client.publish(self.root, "python", "upstream/python", "main", "analysis")
+        self.assertTrue(client.pr["draft"])
+        before = len([c for c in client.calls if c[1].endswith("/dispatches")])
+        client.pr["draft"] = False
+        run.reset_mock()
+        client.publish(self.root, "python", "upstream/python", "main", "analysis")
+        self.assertFalse(client.pr["draft"])
+        self.assertFalse(any("push" in call.args[0] for call in run.call_args_list))
+        self.assertEqual(len([c for c in client.calls if c[1].endswith("/dispatches")]), before)
+
+    @mock.patch("ryostore_tools.upstream.github.publish_scope")
+    @mock.patch("ryostore_tools.upstream.github.subprocess.run")
+    def test_failed_dispatch_retries_once_then_preserves_ready_pr(self, run, scope):
+        run.return_value = subprocess.CompletedProcess([], 0, stdout="a" * 40 + "\n")
+        client = OfflineGitHub()
+        client.fail_dispatch = True
+        with self.assertRaisesRegex(UpstreamError, "dispatch"):
+            client.publish(self.root, "python", "upstream/python", "main", "analysis")
+        client.pr["draft"] = False
+        client.pr["body"] += "\nOwner acceptance notes"
+        client.publish(self.root, "python", "upstream/python", "main", "analysis")
+        client.publish(self.root, "python", "upstream/python", "main", "analysis")
+        self.assertFalse(client.pr["draft"])
+        self.assertIn("Owner acceptance notes", client.pr["body"])
+        self.assertEqual(len([c for c in client.calls if c[1].endswith("/dispatches")]), 2)
+
+    @mock.patch("ryostore_tools.upstream.github.publish_scope")
+    @mock.patch("ryostore_tools.upstream.github.subprocess.run")
+    def test_new_head_returns_ready_pr_to_draft_before_push_and_checks_new_sha(self, run, scope):
+        client = OfflineGitHub()
+        run.return_value = subprocess.CompletedProcess([], 0, stdout="a" * 40 + "\n")
+        client.publish(self.root, "python", "upstream/python", "main", "first analysis")
+        client.pr["draft"] = False
+
+        def changed_git(command, **kwargs):
+            if "push" in command:
+                self.assertTrue(client.pr["draft"])
+                client.pr["head"]["sha"] = "b" * 40
+            return subprocess.CompletedProcess(command, 0, stdout="b" * 40 + "\n")
+
+        run.side_effect = changed_git
+        client.publish(self.root, "python", "upstream/python", "main", "new analysis")
+        self.assertIn("ryoku-upstream-ci:" + "b" * 40, client.pr["body"])
+        self.assertNotIn("ryoku-upstream-ci:" + "a" * 40, client.pr["body"])
+        self.assertEqual(len([c for c in client.calls if c[1].endswith("/dispatches")]), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "colorscheme": [
+    {
+      "id": "oxta-ayu",
+      "name": "Ayu",
+      "file": "data/colorschemes/oxta-ayu.json"
+    },
+    {
+      "id": "oxta-catppuccin",
+      "name": "Catppuccin",
+      "file": "data/colorschemes/oxta-catppuccin.json"
+    },
+    {
+      "id": "oxta-everforest",
+      "name": "Everforest",
+      "file": "data/colorschemes/oxta-everforest.json"
+    },
+    {
+      "id": "oxta-github",
+      "name": "GitHub",
+      "file": "data/colorschemes/oxta-github.json"
+    },
+    {
+      "id": "oxta-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/colorschemes/oxta-gruvbox.json"
+    },
+    {
+      "id": "oxta-kanagawa",
+      "name": "Kanagawa",
+      "file": "data/colorschemes/oxta-kanagawa.json"
+    },
+    {
+      "id": "oxta-nord",
+      "name": "Nord",
+      "file": "data/colorschemes/oxta-nord.json"
+    },
+    {
+      "id": "oxta-paradise",
+      "name": "Paradise",
+      "file": "data/colorschemes/oxta-paradise.json"
+    },
+    {
+      "id": "oxta-posterpole",
+      "name": "Posterpole",
+      "file": "data/colorschemes/oxta-posterpole.json"
+    },
+    {
+      "id": "oxta-rose-pine",
+      "name": "Rose Pine",
+      "file": "data/colorschemes/oxta-rose-pine.json"
+    },
+    {
+      "id": "oxta-tokyonight",
+      "name": "Tokyonight",
+      "file": "data/colorschemes/oxta-tokyonight.json"
+    },
+    {
+      "id": "oxta-yoru",
+      "name": "Yoru",
+      "file": "data/colorschemes/oxta-yoru.json"
+    }
+  ],
+  "preset": [
+    {
+      "id": "oxta-default",
+      "name": "0xta Default",
+      "file": "data/presets/oxta-default.json",
+      "description": "By Axenide."
+    },
+    {
+      "id": "oxta-caelestiax",
+      "name": "Caelestiax",
+      "file": "data/presets/oxta-caelestiax.json",
+      "description": "By Axenide."
+    },
+    {
+      "id": "oxta-dotsquared",
+      "name": "Dotsquared",
+      "file": "data/presets/oxta-dotsquared.json",
+      "description": "By Axenide."
+    },
+    {
+      "id": "oxta-frutiger-aero",
+      "name": "Frutiger Aero",
+      "file": "data/presets/oxta-frutiger-aero.json",
+      "description": "By Axenide."
+    },
+    {
+      "id": "oxta-frutiger-aqua",
+      "name": "Frutiger Aqua",
+      "file": "data/presets/oxta-frutiger-aqua.json",
+      "description": "By Luwiblu."
+    },
+    {
+      "id": "oxta-gnome",
+      "name": "GNOME",
+      "file": "data/presets/oxta-gnome.json",
+      "description": "By Axenide."
+    },
+    {
+      "id": "oxta-liquid-glass",
+      "name": "Liquid Glass",
+      "file": "data/presets/oxta-liquid-glass.json",
+      "description": "By Axenide."
+    },
+    {
+      "id": "oxta-manga",
+      "name": "Manga",
+      "file": "data/presets/oxta-manga.json",
+      "description": "By Axenide."
+    },
+    {
+      "id": "oxta-retro",
+      "name": "Retro",
+      "file": "data/presets/oxta-retro.json",
+      "description": "By Axenide."
+    }
+  ],
+  "settings": [
+    {
+      "id": "oxta-settings",
+      "name": "0xta",
+      "file": "data/settings/oxta-settings.json"
+    }
+  ],
+  "upstreamComponents": [
+    {
+      "kind": "dock",
+      "id": "oxta-dock",
+      "name": "Dock",
+      "description": "",
+      "folder": "modules/dock",
+      "entry": "qml/components/dock/oxta-dock/Main.qml"
+    },
+    {
+      "kind": "lockscreen",
+      "id": "oxta-lockscreen",
+      "name": "Lockscreen",
+      "description": "",
+      "folder": "modules/lockscreen",
+      "entry": "qml/components/lockscreen/oxta-lockscreen/Main.qml"
+    },
+    {
+      "kind": "notification",
+      "id": "oxta-notifications",
+      "name": "Notifications",
+      "description": "",
+      "folder": "modules/notifications",
+      "entry": null
+    },
+    {
+      "kind": "launcher",
+      "id": "oxta-launcher",
+      "name": "Launcher",
+      "description": "",
+      "folder": "modules/widgets/launcher",
+      "entry": "qml/components/launcher/oxta-launcher/Main.qml"
+    },
+    {
+      "kind": "overview",
+      "id": "oxta-overview",
+      "name": "Overview",
+      "description": "",
+      "folder": "modules/widgets/overview",
+      "entry": "qml/components/overview/oxta-overview/Main.qml"
+    },
+    {
+      "kind": "powerMenu",
+      "id": "oxta-powermenu",
+      "name": "Powermenu",
+      "description": "",
+      "folder": "modules/widgets/powermenu",
+      "entry": "qml/components/powerMenu/oxta-powermenu/Main.qml"
+    },
+    {
+      "kind": "clipboard",
+      "id": "oxta-clipboard",
+      "name": "Clipboard",
+      "description": "",
+      "folder": "modules/widgets/dashboard/clipboard",
+      "entry": "qml/components/clipboard/oxta-clipboard/Main.qml"
+    },
+    {
+      "kind": "wallpaperPicker",
+      "id": "oxta-wallpapers",
+      "name": "Wallpapers",
+      "description": "",
+      "folder": "modules/widgets/dashboard/wallpapers",
+      "entry": "qml/components/wallpaperPicker/oxta-wallpapers/Main.qml"
+    },
+    {
+      "kind": "sidebar",
+      "id": "oxta-widgets",
+      "name": "Widgets",
+      "description": "",
+      "folder": "modules/widgets/dashboard/widgets",
+      "entry": "qml/components/sidebar/oxta-widgets/Main.qml"
+    }
+  ]
+}

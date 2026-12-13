@@ -1,0 +1,98 @@
+{
+  "version": "2.1.0",
+  "capture": "Direct private niri/Xvfb Quickshell output; software Qt backend; synthetic WM frames; neutral gradient; Matugen dark palette",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "layouts": [
+    "Default",
+    "Terminal",
+    "Material 3",
+    "Minimal",
+    "Lithic"
+  ],
+  "states": [
+    "empty",
+    "floating",
+    "tiled",
+    "fullscreen"
+  ],
+  "persistenceReload": true,
+  "resourceClaimsAfterUnload": {
+    "sysinfo": 0,
+    "stats": 0,
+    "audio": 0,
+    "session": 0
+  },
+  "limitations": [
+    "No real audio or system service integration in private bus",
+    "No live multi-monitor test",
+    "No current performance benchmark"
+  ],
+  "passed": true,
+  "hiddenModuleNativeChecks": true,
+  "railDimensionsPreserved": true,
+  "railSurfaceMatchesPanel": true,
+  "compactRibbonNativeChecks": true,
+  "kairo": {
+    "expandedHeight": 96,
+    "compactHeight": 44,
+    "compactExclusiveZone": 52,
+    "nativeSurfaceChecks": true,
+    "hiddenWidthReflow": true
+  },
+  "shinkai": {
+    "expandedHeight": 148,
+    "compactHeight": 48,
+    "compactExclusiveZone": 60,
+    "nativeSurfaceChecks": true,
+    "hiddenMediaWidthReflow": true,
+    "telemetryClaims": 0,
+    "matugenRolesVerified": true,
+    "livePaletteReload": true
+  },
+  "tsukiyo": {
+    "expanded": [
+      224,
+      354
+    ],
+    "compact": [
+      76,
+      196
+    ],
+    "compactExclusiveZone": 90,
+    "nativeSurfaceChecks": true,
+    "hiddenMediaHeight": 144,
+    "telemetryAndSpectrumClaims": 0
+  },
+  "kintsugi": {
+    "expandedHeight": 236,
+    "compactHeight": 42,
+    "compactExclusiveZone": 50,
+    "nativeSurfaceChecks": true,
+    "telemetryAndSpectrumClaims": 0,
+    "designReference": "ce6714b0b docs/lithic/design.md and motion.md",
+    "expandedWidth": 920,
+    "hiddenMediaHeight": 184,
+    "hiddenMediaWidth": 420,
+    "liveMatugenDarkAndLight": true,
+    "compactModuleAlignment": true,
+    "fiveWorkspaceCheck": true,
+    "hiddenCompactMediaCheck": true
+  },
+  "legacyStyleMigration": true,
+  "styleCycleWrap": true,
+  "nativeStateCases": 20,
+  "motion": {
+    "directionsTested": 10,
+    "rapidReversals": 5,
+    "fullscreenInterruptions": 5,
+    "reducedMotionInterruptions": 5,
+    "intermediateFrameCaptures": 10,
+    "nativeTransitionChecksPassed": true,
+    "liveAnimationVisualCheck": false
+  },
+  "productName": "Morph",
+  "legacyInstallID": "sukunabikona"
+}

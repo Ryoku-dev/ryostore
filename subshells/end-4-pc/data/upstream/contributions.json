@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "roster": {
+    "file": "qml/components/desktopWidgets/end-4-pc/roster.json",
+    "widgets": [
+      "visualizer",
+      "customImage",
+      "imageCard",
+      "sticker",
+      "calendar",
+      "weather",
+      "clock",
+      "notes",
+      "media",
+      "images",
+      "resources",
+      "worldClock",
+      "userCard",
+      "todo",
+      "timers",
+      "customText"
+    ]
+  },
+  "colorscheme": [
+    {
+      "id": "end-4-pc-catppuccin",
+      "name": "Catppuccin",
+      "file": "data/colorschemes/end-4-pc-catppuccin.json"
+    },
+    {
+      "id": "end-4-pc-catppuccin-light",
+      "name": "Catppuccin Light",
+      "file": "data/colorschemes/end-4-pc-catppuccin-light.json"
+    },
+    {
+      "id": "end-4-pc-dracula",
+      "name": "Dracula",
+      "file": "data/colorschemes/end-4-pc-dracula.json"
+    },
+    {
+      "id": "end-4-pc-dracula-light",
+      "name": "Dracula Light",
+      "file": "data/colorschemes/end-4-pc-dracula-light.json"
+    },
+    {
+      "id": "end-4-pc-everforest",
+      "name": "Everforest",
+      "file": "data/colorschemes/end-4-pc-everforest.json"
+    },
+    {
+      "id": "end-4-pc-everforest-light",
+      "name": "Everforest Light",
+      "file": "data/colorschemes/end-4-pc-everforest-light.json"
+    },
+    {
+      "id": "end-4-pc-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/colorschemes/end-4-pc-gruvbox.json"
+    },
+    {
+      "id": "end-4-pc-gruvbox-light",
+      "name": "Gruvbox Light",
+      "file": "data/colorschemes/end-4-pc-gruvbox-light.json"
+    },
+    {
+      "id": "end-4-pc-nord",
+      "name": "Nord",
+      "file": "data/colorschemes/end-4-pc-nord.json"
+    },
+    {
+      "id": "end-4-pc-nord-light",
+      "name": "Nord Light",
+      "file": "data/colorschemes/end-4-pc-nord-light.json"
+    },
+    {
+      "id": "end-4-pc-onedark",
+      "name": "One Dark",
+      "file": "data/colorschemes/end-4-pc-onedark.json"
+    },
+    {
+      "id": "end-4-pc-onedark-light",
+      "name": "One Dark Light",
+      "file": "data/colorschemes/end-4-pc-onedark-light.json"
+    },
+    {
+      "id": "end-4-pc-rosepine",
+      "name": "Rosé Pine",
+      "file": "data/colorschemes/end-4-pc-rosepine.json"
+    },
+    {
+      "id": "end-4-pc-rosepine-light",
+      "name": "Rosé Pine Light",
+      "file": "data/colorschemes/end-4-pc-rosepine-light.json"
+    },
+    {
+      "id": "end-4-pc-tokyonight",
+      "name": "Tokyo Night",
+      "file": "data/colorschemes/end-4-pc-tokyonight.json"
+    },
+    {
+      "id": "end-4-pc-tokyonight-light",
+      "name": "Tokyo Night Light",
+      "file": "data/colorschemes/end-4-pc-tokyonight-light.json"
+    }
+  ],
+  "preset": [
+    {
+      "id": "end-4-pc-catppuccin",
+      "name": "Catppuccin",
+      "file": "data/presets/end-4-pc-catppuccin.json",
+      "description": "The Catppuccin theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-catppuccin-light",
+      "name": "Catppuccin Light",
+      "file": "data/presets/end-4-pc-catppuccin-light.json",
+      "description": "The Catppuccin Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-dracula",
+      "name": "Dracula",
+      "file": "data/presets/end-4-pc-dracula.json",
+      "description": "The Dracula theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-dracula-light",
+      "name": "Dracula Light",
+      "file": "data/presets/end-4-pc-dracula-light.json",
+      "description": "The Dracula Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-everforest",
+      "name": "Everforest",
+      "file": "data/presets/end-4-pc-everforest.json",
+      "description": "The Everforest theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-everforest-light",
+      "name": "Everforest Light",
+      "file": "data/presets/end-4-pc-everforest-light.json",
+      "description": "The Everforest Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/presets/end-4-pc-gruvbox.json",
+      "description": "The Gruvbox theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-gruvbox-light",
+      "name": "Gruvbox Light",
+      "file": "data/presets/end-4-pc-gruvbox-light.json",
+      "description": "The Gruvbox Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-nord",
+      "name": "Nord",
+      "file": "data/presets/end-4-pc-nord.json",
+      "description": "The Nord theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-nord-light",
+      "name": "Nord Light",
+      "file": "data/presets/end-4-pc-nord-light.json",
+      "description": "The Nord Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-onedark",
+      "name": "One Dark",
+      "file": "data/presets/end-4-pc-onedark.json",
+      "description": "The One Dark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-onedark-light",
+      "name": "One Dark Light",
+      "file": "data/presets/end-4-pc-onedark-light.json",
+      "description": "The One Dark Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-rosepine",
+      "name": "Rosé Pine",
+      "file": "data/presets/end-4-pc-rosepine.json",
+      "description": "The Rosé Pine theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-rosepine-light",
+      "name": "Rosé Pine Light",
+      "file": "data/presets/end-4-pc-rosepine-light.json",
+      "description": "The Rosé Pine Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-tokyonight",
+      "name": "Tokyo Night",
+      "file": "data/presets/end-4-pc-tokyonight.json",
+      "description": "The Tokyo Night theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-tokyonight-light",
+      "name": "Tokyo Night Light",
+      "file": "data/presets/end-4-pc-tokyonight-light.json",
+      "description": "The Tokyo Night Light theme in light mode: its colours across the desktop."
+    }
+  ],
+  "settings": [],
+  "upstreamComponents": [
+    {
+      "kind": "dock",
+      "id": "end-4-pc-dock",
+      "name": "Dock",
+      "description": "",
+      "folder": "modules/ii/dock",
+      "entry": "qml/components/dock/end-4-pc-dock/Main.qml"
+    },
+    {
+      "kind": "lockscreen",
+      "id": "end-4-pc-lock",
+      "name": "Lock",
+      "description": "",
+      "folder": "modules/ii/lock",
+      "entry": "qml/components/lockscreen/end-4-pc-lock/Main.qml"
+    },
+    {
+      "kind": "notification",
+      "id": "end-4-pc-notificationpopup",
+      "name": "Notification popup",
+      "description": "",
+      "folder": "modules/ii/notificationPopup",
+      "entry": "qml/components/notification/end-4-pc-notificationpopup/Main.qml"
+    },
+    {
+      "kind": "osd",
+      "id": "end-4-pc-onscreendisplay",
+      "name": "On screen display",
+      "description": "",
+      "folder": "modules/ii/onScreenDisplay",
+      "entry": "qml/components/osd/end-4-pc-onscreendisplay/Main.qml"
+    },
+    {
+      "kind": "launcher",
+      "id": "end-4-pc-overview",
+      "name": "Overview",
+      "description": "",
+      "folder": "modules/ii/overview",
+      "entry": "qml/components/launcher/end-4-pc-overview/Main.qml"
+    },
+    {
+      "kind": "polkit",
+      "id": "end-4-pc-polkit",
+      "name": "Polkit",
+      "description": "",
+      "folder": "modules/ii/polkit",
+      "entry": "qml/components/polkit/end-4-pc-polkit/Main.qml"
+    },
+    {
+      "kind": "powerMenu",
+      "id": "end-4-pc-sessionscreen",
+      "name": "Session screen",
+      "description": "",
+      "folder": "modules/ii/sessionScreen",
+      "entry": "qml/components/powerMenu/end-4-pc-sessionscreen/Main.qml"
+    },
+    {
+      "kind": "sidebar",
+      "id": "end-4-pc-sidebarright",
+      "name": "Sidebar right",
+      "description": "",
+      "folder": "modules/ii/sidebarRight",
+      "entry": "qml/components/sidebar/end-4-pc-sidebarright/Main.qml"
+    },
+    {
+      "kind": "wallpaperPicker",
+      "id": "end-4-pc-wallpaperselector",
+      "name": "Wallpaper selector",
+      "description": "",
+      "folder": "modules/ii/wallpaperSelector",
+      "entry": "qml/components/wallpaperPicker/end-4-pc-wallpaperselector/Main.qml"
+    }
+  ]
+}

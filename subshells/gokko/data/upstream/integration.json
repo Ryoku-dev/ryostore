@@ -1,0 +1,151 @@
+{
+  "schema": 2,
+  "enabled": true,
+  "reason": "MacShell uses Ryoku's system services through its adapters; MacLock reads shared music lyrics and canvas instead of running its own network helpers.",
+  "origin": "upstream",
+  "upstreams": [
+    {
+      "repo": "0-ss/MacShell",
+      "branch": "main",
+      "revision": "a4144b3db29f9c075545524efc268e6f66e77ba5"
+    }
+  ],
+  "rules": [
+    {
+      "from": "MacShell/**",
+      "to": "qml/macshell/**"
+    },
+    {
+      "from": "MacLock/**",
+      "to": "qml/maclock/**"
+    }
+  ],
+  "exceptions": {},
+  "excluded": {
+    "LICENSE": "Kept unchanged at the item root as LICENSE; the bot's licence check watches it.",
+    "README.md": "Upstream's install guide for its own Hyprland setup; Gokko's README credits it instead.",
+    "install.sh": "Upstream's dependency installer; Ryoku never runs installers from a store item.",
+    "MacInstaller/**": "Upstream's graphical installer; Ryoku installs nothing from a store item.",
+    "MacGreeter/**": "Upstream's greetd login screen: installing it rewrites greetd's system config and restarts greetd with sudo (outside the user's space). Its Settings rows route to Ryoku's login screen: Lock Screen › Sync wallpaper and picture opens Ryoku Settings › Lock screen (MacHost.openLoginScreen); Restart Greetd stays hidden, as Ryoku's login screen runs no greetd for the user to restart.",
+    "hypr-macshell/**": "Upstream's Hyprland config and helper scripts, each mapped to its Ryoku owner: macshell-gaming.sh (Hyprland blur/shadow/animation options and powerprofilesctl) is Ryoku's Game Mode through MacHost.gameMode; macshell-make-sounds.py's output ships as qml/macshell/ryoku/sounds (generated once from it, MacHost.soundDir); macshell-dynwall.sh's light/dark/time-of-day pairs apply through Ryogami in MacBar.wpApplyAppearance; macshell-setwall.sh, macshell-wallpaper.sh and macshell-wallpause.sh (awww/mpvpaper daemons) are Ryogami's job; 75-apple-emoji.conf rewrites fontconfig for Apple's emoji font (Apple's, not redistributable; Ryoku Settings › Fonts owns fonts); scripts.zip repeats the scripts.",
+    "MacShell/.gitkeep": "Empty placeholder.",
+    "MacShell/__pycache__/**": "Python bytecode.",
+    "MacShell/shell.qml": "Upstream's composition root; Gokko's Runtime (an adapter) composes the parts and loads each only while an entry uses it.",
+    "MacShell/Installer.qml": "Upstream's first-run installer window: installs packages with the system package manager (sudo). Settings › General › Install dependencies stays hidden: the store installs what Gokko needs.",
+    "MacShell/macshell-update": "Upstream's self-updater; Ryoku Hub owns updates.",
+    "MacShell/macshell.lua": "Upstream's Hyprland keymap; Ryoku never installs compositor keymaps. The ledger tracks it (bindingSources).",
+    "MacShell/fixfont.py": "Installer helper that rewrites system font files.",
+    "MacShell/genius-lyrics.py": "Scrapes Genius with the playing song's title and artist (user data to a third party). The Player widget's lyrics come from Ryoku's music service instead (FaceHost: the daemon's LRCLIB lookup every Ryoku lyric surface shares).",
+    "MacShell/assets/check-update.sh": "Upstream release check; Ryoku Hub owns updates (MacHost.openUpdates).",
+    "MacShell/WindowDecor.qml": "Draws title bars over Hyprland clients through window props Ryoku's Wm facade does not expose; upstream's own shell.qml never creates it and no MacShell setting reaches it, so MacShell does not run it either. Drawing it would also rewrite Hyprland's per-window border and rounding (compositor config).",
+    "MacShell/WindowBar.qml": "Traffic-light window bar for Hyprland clients; upstream's own shell.qml never creates it and no MacShell setting reaches it, so MacShell does not run it either. Drawing it would also rewrite Hyprland's per-window border and rounding (compositor config).",
+    "MacShell/MinimizeFx.qml": "Minimise animation driven by Hyprland special workspaces; upstream's own shell.qml never creates it and no MacShell setting reaches it, so MacShell does not run it either. Drawing it would also rewrite Hyprland's per-window border and rounding (compositor config).",
+    "MacLock/.gitkeep": "Empty placeholder.",
+    "MacLock/README.md": "Upstream's install guide for its own lock process.",
+    "MacLock/__pycache__/**": "Python bytecode.",
+    "MacLock/shell.qml": "Upstream's lock process (session lock and PAM); Ryoku's lock process keeps both and loads the lockscreen entry instead.",
+    "MacLock/hyprland.lua": "Upstream's Hyprland lock keymap; Super+L stays Ryoku's lock route. The ledger tracks it (bindingSources).",
+    "MacLock/lock-via-ipc.sh": "Starts upstream's own lock process; Ryoku's lock is `ryoku-shell lock`.",
+    "MacLock/enable-sleep-lock.sh": "Installs a systemd sleep hook; Ryoku's lock owns suspend protection on every init system.",
+    "MacLock/build-shaders.sh": "Developer shader build script; the compiled .qsb files ship.",
+    "MacLock/genius-lyrics.py": "Scrapes Genius with the playing song's title and artist. The lock screen reads Ryoku's shared music topic instead.",
+    "MacLock/spotify-canvas.py": "Sends the playing Spotify track to Spotify's private canvas endpoint. The lock screen reads Ryoku's shared music topic instead."
+  },
+  "adapters": [
+    {
+      "target": "qml/macshell/apple-logo-white.svg",
+      "replaces": "MacShell/apple-logo-white.svg",
+      "reason": "The current Ryoku logo (ryoku/shell/quickshell/welcome/art/logo-mark.svg) in the Apple mark's place: same 814x1000 canvas, fitted the same way, white fill."
+    },
+    {
+      "target": "qml/macshell/apple-logo-black.svg",
+      "replaces": "MacShell/apple-logo-black.svg",
+      "reason": "The current Ryoku logo in the Apple mark's place: same canvas, black fill."
+    },
+    {
+      "target": "qml/macshell/qmldir",
+      "reason": "Registers the seam types MacShell's files read by bare name: the Hyprland and MacHost singletons and ScreenGeom."
+    },
+    {
+      "target": "qml/macshell/ryoku/**",
+      "reason": "Seam types: Hyprland is Quickshell's Hyprland API over Ryoku's Wm facade; MacHost hands session actions, wallpaper, Night Shift, Keep Awake, Do Not Disturb, forgetting networks and devices, updates and screen recording (Ryoku's recorder in place of MacBar's wf-recorder, Gokko 0.6.0) to their Ryoku owners; ScreenGeom keeps a per-screen window's last valid geometry so unplugging a monitor never resizes a window that is being torn down (Gokko 0.3.5, Ryoku-dev/ryostore#222 by zSnowww)."
+    },
+    {
+      "target": "qml/gokko/runtime/Runtime.qml",
+      "replaces": "MacShell/shell.qml",
+      "reason": "Ryoku's composition root in place of shell.qml: upstream's shared hub over Wm, Ryogami's wallpaper, Ryoku's notification server and Settings palette, loading each part only while an entry uses it."
+    },
+    {
+      "target": "qml/gokko/**",
+      "reason": "Gokko's module: its qmldir and the data host Ryoku-hosted desktop widgets read (Ryoku weather, MPRIS, palette)."
+    },
+    {
+      "target": "qml/Scene.qml",
+      "reason": "Complete-subshell extras: the reversible icon-theme activation."
+    },
+    {
+      "target": "qml/components/bar/gokko/**",
+      "reason": "Bar entry: counts the bar in; MacBar draws it."
+    },
+    {
+      "target": "qml/components/dock/gokko-dock/**",
+      "reason": "Dock contract entry over MacDock."
+    },
+    {
+      "target": "qml/components/launcher/gokko-spotlight/**",
+      "reason": "Launcher controller over MacBar's Spotlight, and its Hub preview."
+    },
+    {
+      "target": "qml/components/**",
+      "reason": "Controller and surface entries for the clipboard, Control Center, wallpaper picker, switcher, OSD and MacLock's lock screen."
+    },
+    {
+      "target": "qml/components/desktopWidgets/gokko-widgets/**",
+      "reason": "Desktop widget entry around upstream's WidgetVisual, and its derived roster."
+    },
+    {
+      "target": "data/presets/**",
+      "reason": "The complete-subshell preset."
+    },
+    {
+      "target": "bin/**",
+      "reason": "Gokko helpers: reversible icon-theme activation and the wallpaper still for the glass."
+    }
+  ],
+  "identityExclusions": {
+    "MacShell/apple-logo-*.svg": "Apple's logo is Apple's trademark; MacShell's MIT licence cannot grant it. Gokko draws the current Ryoku logo in its place (adapters)."
+  },
+  "bindingSources": [
+    "MacShell/macshell.lua",
+    "MacLock/hyprland.lua"
+  ],
+  "budget": {
+    "maxPatchedLines": 545
+  },
+  "derive": [
+    {
+      "extractor": "macshell-widgets",
+      "from": "MacShell/MacWidgets.qml"
+    },
+    {
+      "extractor": "macshell-accents",
+      "from": "MacShell/MacDock.qml"
+    },
+    {
+      "extractor": "scheme-presets",
+      "schemes": "macshell-accents",
+      "from": "MacShell/MacDock.qml",
+      "components": {
+        "bar": "gokko",
+        "dock": "gokko-dock",
+        "launcher": "gokko-spotlight",
+        "clipboard": "gokko-clipboard",
+        "sidebar": "gokko-control-center",
+        "wallpaperPicker": "gokko-wallpapers",
+        "overview": "gokko-switcher",
+        "osd": "gokko-osd",
+        "lockscreen": "gokko-lock"
+      }
+    }
+  ]
+}

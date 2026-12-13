@@ -1,0 +1,11 @@
+module tansu.modules.tansu.equalizer
+EqualizerPopup 1.0 EqualizerPopup.qml
+PadBody 1.0 PadBody.qml
+PadCartridge 1.0 PadCartridge.qml
+PadChip 1.0 PadChip.qml
+PadDome 1.0 PadDome.qml
+PadDpad 1.0 PadDpad.qml
+PadField 1.0 PadField.qml
+PadScreen 1.0 PadScreen.qml
+PadShoulder 1.0 PadShoulder.qml
+PadWheel 1.0 PadWheel.qml

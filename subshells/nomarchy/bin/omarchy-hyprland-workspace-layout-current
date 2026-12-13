@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# omarchy:summary=Print the layout of a workspace: dwindle, floating, or scrolling
+# omarchy:args=[workspace-id]
+
+# Ryoku: Nomarchy's own copy. The window manager reports each workspace's tiled
+# layout, so it is read from there rather than from Omarchy's saved modes; a
+# window manager that reports none reads as dwindle, as Omarchy's default.
+
+state=$(ryoku wm state 2>/dev/null) || state='{}'
+
+MODE=$(jq -r --arg id "${1:-}" '
+  (if $id != "" then $id
+   else (.focusedOutput // "") as $output | (first(.outputs[]? | select(.name == $output) | .activeWorkspace) // "")
+   end) as $key
+  | first(.workspaces[]? | select(.id == $key or .name == $key) | .layout // empty) // ""' <<<"$state" 2>/dev/null)
+
+echo "${MODE:-dwindle}"

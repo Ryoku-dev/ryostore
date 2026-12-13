@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "0xta Overview"
+description = "0xta's workspace overview: a live grid of every workspace and its windows (a scrolling tape on scrolling layouts), with window search and drag-to-move."

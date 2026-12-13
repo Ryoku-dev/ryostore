@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Preserve legacy Imi settings and isolate its private state from the platform."""
+import os
+from pathlib import Path
+import shutil
+import tempfile
+
+
+def prepare_settings(source, target):
+    if target.exists():
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if not source.is_dir():
+        target.mkdir(exist_ok=True)
+        return
+    staging = Path(tempfile.mkdtemp(prefix=".imi-migrate-", dir=target.parent))
+    try:
+        shutil.copytree(source, staging, dirs_exist_ok=True, symlinks=True)
+        if not target.exists():
+            staging.rename(target)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging)
+
+
+def preserve_state(source, target):
+    if target.exists() or not source.is_file():
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, name = tempfile.mkstemp(prefix=".imi-state-", dir=target.parent)
+    staging = Path(name)
+    try:
+        with os.fdopen(descriptor, "wb") as destination, source.open("rb") as original:
+            shutil.copyfileobj(original, destination)
+        try:
+            os.link(staging, target)
+        except FileExistsError:
+            pass
+    finally:
+        staging.unlink(missing_ok=True)
+
+
+def main():
+    config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    state = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state")
+    target = config / "ryoku/subshells/imi"
+    prepare_settings(config / "ryoku/barstyle-imi", target)
+    preserve_state(state / "quickshell/states.json", target / "states.json")
+    preserve_state(state / "ryoku/barstyles/imi/keyring.json", state / "ryoku/subshells/imi/keyring.json")
+
+
+if __name__ == "__main__":
+    main()

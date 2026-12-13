@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "HakuSpace Notifications"
+description = "HakuSpace's notification card on its rounded surface, with the app icon and a dismiss button."

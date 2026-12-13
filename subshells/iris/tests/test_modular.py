@@ -1,0 +1,66 @@
+"""Public modular boundaries; native behavior is exercised by native_check.py."""
+from pathlib import Path
+import tomllib
+import unittest
+
+ITEM = Path(__file__).resolve().parents[1]
+
+class ModularContract(unittest.TestCase):
+    def test_distinct_bar_and_full_entries(self):
+        shell = tomllib.loads((ITEM / 'item.toml').read_text())['shell']
+        self.assertTrue(shell.get('standaloneBar'))
+        self.assertEqual(shell.get('barEntry'), 'qml/components/bar/iris/Main.qml')
+        self.assertNotEqual(shell['entry'], shell['barEntry'])
+        self.assertEqual(shell['preset'], {'dock': 'shima', 'launcher': 'spotlight'})
+        self.assertIn('polkit', shell['subshellOwns'])
+        self.assertNotIn('polkit', shell['owns'])
+
+    def test_launcher_renders_only_on_its_selected_host(self):
+        source = (ITEM / 'qml/components/launcher/spotlight/Main.qml').read_text()
+        self.assertNotIn('barStyle', source)
+        self.assertNotIn('frameHosts', source)
+        self.assertIn('RyokuRuntime.acquire("launcher")', source)
+        self.assertIn('RyokuRuntime.release("launcher")', source)
+        self.assertRegex(source, r'Loader\s*\{\s*active: !RyokuRuntime\.barActive && [^{}]+'
+                                 r'sourceComponent: SpotlightVariant\.StandaloneSurface\s*\{')
+        bar = (ITEM / 'qml/inir/modules/iris/bar/IrisBar.qml').read_text()
+        self.assertEqual(bar.count('sourceComponent: IrisPalette'), 1)
+        self.assertRegex(bar, r'id: spotlightLoader\b[^{}]*active: RyokuRuntime\.ownLauncher && '
+                              r'[^{}]*sourceComponent: IrisPalette\s*\{')
+        runtime = (ITEM / 'qml/inir/RyokuRuntime.qml').read_text()
+        self.assertIn('readonly property bool ownLauncher: launcherUsers > 0', runtime)
+
+    def test_search_requests_route_to_the_selected_launcher(self):
+        bar = (ITEM / 'qml/inir/modules/iris/bar/IrisBar.qml').read_text()
+        dock = (ITEM / 'qml/inir/modules/iris/dock/IrisDock.qml').read_text()
+        self.assertIn('GlobalStates.searchOpen = true', bar)
+        self.assertIn('GlobalStates.searchOpen = !GlobalStates.searchOpen', dock)
+        states = (ITEM / 'qml/inir/GlobalStates.qml').read_text()
+        self.assertRegex(states, r'onSearchOpenChanged:\s*\{\s*'
+                                 r'if \(!root\.searchOpen \|\| RyokuRuntime\.ownLauncher\) return\s+'
+                                 r'root\.searchOpen = false\s+'
+                                 r'Ryoku\.ShellState\.requestSurfaceActive\("launcher", root\.focusedScreen')
+
+    def test_icons_use_platform_fallback_resolution(self):
+        source = (ITEM / "qml/inir/services/AppSearch.qml").read_text()
+        self.assertIn("Ryoku.Icons.path(iconNameOrPath, fallback)", source)
+
+    def test_global_style_is_the_only_appearance_owner(self):
+        source = (ITEM / "qml/inir/modules/iris/style/IrisStyle.qml").read_text()
+        self.assertIn("Ryoku.Theme.surface", source)
+        self.assertIn("readonly property bool ryokuFrontend: true", source)
+
+    def test_contribution_ids_stay_compatible(self):
+        provides = tomllib.loads((ITEM / 'item.toml').read_text())['provides']
+        self.assertEqual([x['id'] for x in provides['dock']], ['shima'])
+        self.assertEqual([x['id'] for x in provides['launcher']], ['spotlight'])
+        self.assertEqual([x['id'] for x in provides['desktopWidgets']], ['inir'])
+
+    def test_independent_dock_paints_its_own_surface(self):
+        source = (ITEM / 'qml/inir/modules/iris/dock/IrisDock.qml').read_text()
+        self.assertIn('quiet: root.fieldBacked', source)
+        self.assertIn('fieldBacked: root.fieldBacked', source)
+        host = (ITEM / 'qml/inir/modules/iris/dock/IrisDockSurface.qml').read_text()
+        self.assertIn('fieldBacked: RyokuRuntime.barActive', host)
+
+if __name__ == '__main__': unittest.main()

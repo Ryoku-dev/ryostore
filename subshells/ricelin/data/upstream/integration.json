@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "enabled": false,
+  "reason": "The full upstream port and per-file merge bases are not yet established; automatic adoption would bypass Ryoku's service and compositor integration.",
+  "origin": "upstream",
+  "upstreams": [
+    {
+      "repo": "Gakuseei/Ricelin",
+      "branch": "main",
+      "revision": "d2ac40c52da868d7774660f131cd14f12f2e482d"
+    }
+  ],
+  "rules": [
+    {
+      "from": "configs/quickshell/lock/**",
+      "to": "qml/lock/**"
+    },
+    {
+      "from": "configs/quickshell/pill/**",
+      "to": "qml/**"
+    }
+  ],
+  "exceptions": {},
+  "excluded": {},
+  "adapters": [],
+  "identityExclusions": {},
+  "bindingSources": [],
+  "budget": {
+    "maxPatchedLines": 20000
+  },
+  "derive": []
+}

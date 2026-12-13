@@ -1,0 +1,21 @@
+{
+  "components": {
+    "launcher": "nomarchy",
+    "notification": "nomarchy-notifications",
+    "osd": "nomarchy-osd",
+    "powerMenu": "nomarchy-system"
+  },
+  "settings": {},
+  "system": {
+    "mode": "dark",
+    "colorscheme": "nomarchy-hackerman",
+    "windows": {
+      "activeBorder": "#26a269",
+      "inactiveBorder": "#595959",
+      "rounding": 0,
+      "shadow": {
+        "enabled": false
+      }
+    }
+  }
+}

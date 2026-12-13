@@ -1,0 +1,50 @@
+Lumania Ryoku Bar Style
+
+Source: Ported from Lumania Shell
+Upstream: https://github.com/rover-001/lumania-shell
+Commit: 8f1c07f74c109900f7f6a9f898573410baf7b75f
+Author: rover (port by dodo986)
+Description: The screen frame and its notches, ported to Ryoku
+License: MIT; see LICENSE
+
+Lumania draws a thin frame around the screen and hangs seven notches on it: the
+island at the top centre, the power menu at the top left, the tray at the top
+right, the workspace rail down the left edge, the control centre in the bottom
+right corner, the wallpaper filmstrip at the bottom centre, and the search lip
+in the bottom left corner.
+
+The port keeps that picture and replaces the Omarchy plumbing with Ryoku's:
+workspaces and fullscreen state come from the Wm facade, system state and
+actions from shell.services, Bluetooth from Quickshell.Bluetooth, media from
+the Media service, notifications from the one resident Notifs server (through
+services/NotificationModel.qml), the audio spectrum from AudioBars, and
+wallpapers from ryogami. The wallpaper colour engine, the keyboard backlight
+sync, the voice-call view and the timer engine were left out.
+
+The search lip no longer blooms into a search panel: it opens Ryoku's app
+launcher instead, which ships beside this style as the Lumania launcher. Its
+right-click opens this style's own settings panel.
+
+Settings are written to ~/.config/ryoku/barstyle-lumania.json.
+
+2026-11-29 Hyperion v2 migration
+`qml/components/bar/lumania/Main.qml` owns the frame and its notches. `components/`, `island/`, `power/`, `tray/`, `workspaces/`, `control/`, `wallpaper/`, `search/` and `settings/` each implement one frame feature. `GlobalState.qml` preserves frame geometry settings. The unused preview-only dock prototype was removed: it had no runtime host and referenced configuration fields the frame did not supply.
+Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
+route to the platform selection. Existing source licences and credits are kept.
+Native media and runtime provenance: screenshots/capture.json.
+Captured on a private niri/Xvfb output against the existing Python forest
+wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d6235014)
+with a matugen dry-run palette; no fake UI, compositing or retouching. Original
+raw PNGs, real layer snapshots and logs remain at the artifact paths in those
+JSON files. New downloads stay paused pending actual measurements and owner test.
+
+2026-11-30 Component decomposition (1.2.0)
+The power notch (power/PowerNotch.qml) and the wallpaper filmstrip
+(wallpaper/WallpaperStrip.qml) moved out of qml/components/bar/lumania/Main.qml into the
+powerMenu contribution `lumania-power` and the wallpaperPicker contribution
+`lumania-wallpapers` (qml/components/<kind>/<id>/Main.qml). Each draws its
+notch per output with the frame's settings, exactly as the frame did, and
+answers Ryoku's power and wallpaper-picker routes. PowerNotch gains a `forced`
+raise and an `actionRun` signal for the route. The per-output fullscreen,
+open-window and focus facts moved to shared/FrameScreen.qml. `componentsOnly`
+is dropped and `lumania-default` selects the frame and both notches together.

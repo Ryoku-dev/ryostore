@@ -1,0 +1,41 @@
+#:schema ../../schema/item.schema.json
+
+id = "hakuspace"
+name = "HakuSpace"
+version = "0.2.3"
+summary = "HakuSpace's Hikai shell: flared top bar, HakuMenu, dock and dashboard"
+description = """The Quickshell (Hikai) side of HakuSpace: a monochrome, accent-led bar with flared panels, HakuMenu, a dock, navigation dashboard and lock screen, wearing Ryoku's colours. Every part is offered on its own, and its accent presets come as colour schemes."""
+license = "MIT"
+authors = ["Hakuimaku"]
+tags = ["subshell", "top", "monochrome", "flare", "dock"]
+upstream = "https://github.com/hakuimaku/hakuspace"
+origin = "upstream"
+official = true
+listed = true
+preview = "preview.webp"
+screenshots = ["screenshots/hikai-1.webp", "screenshots/hikai-2.webp"]
+
+[shell]
+# The action layer loads its theme pages by path (ActionMenuSurface, UiCatalog).
+shared = ["qml/hakuspace/components/actionmenu/pages/ThemePage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeAccentPage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeFontPage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeFontSizePage.qml"]
+entry = "qml/components/bar/hakuspace/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = ["recording"]
+modules = []
+
+# Launcher, control menu, clipboard, wallpaper picker, overview, power menu,
+# lock screen, dock, OSD and notification card are found from their folders
+# under qml/components/. The accent colour schemes are derived from upstream
+# (data/upstream/integration.json `derive`).
+
+[[provides.preset]]
+id = "hakuspace-default"
+name = "HakuSpace"
+description = "The complete HakuSpace desktop: its bar with every HakuSpace part selected."
+file = "data/presets/hakuspace-default.json"
+
+[[provides.settings]]
+id = "hakuspace-settings"
+name = "HakuSpace"
+file = "data/settings/hakuspace-settings.json"

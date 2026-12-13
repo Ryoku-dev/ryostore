@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Bar",
+      "icon": "toast",
+      "sections": [
+        {"id": "place", "title": "Placement"},
+        {"id": "modules", "title": "Modules"}
+      ],
+      "rows": [
+        {"id": "barVisible", "section": "place", "label": "Show the bar", "control": "toggle", "key": "bar.visible", "default": true},
+        {"id": "barHideMode", "section": "place", "label": "Hide", "control": "segmented", "key": "bar.hideMode", "default": "off",
+         "options": [{"value": "off", "label": "Never"}, {"value": "auto", "label": "Until the pointer reaches the edge"}]},
+        {"id": "barWorkspaces", "section": "modules", "label": "Workspaces", "control": "toggle", "key": "bar.workspaces", "default": true},
+        {"id": "barActiveWindow", "section": "modules", "label": "Active window", "control": "toggle", "key": "bar.activeWindow", "default": true},
+        {"id": "barMedia", "section": "modules", "label": "Media", "control": "toggle", "key": "bar.media", "default": true},
+        {"id": "barResources", "section": "modules", "label": "CPU and memory", "control": "toggle", "key": "bar.resources", "default": false},
+        {"id": "barBattery", "section": "modules", "label": "Battery", "control": "toggle", "key": "bar.battery", "default": true},
+        {"id": "barWeather", "section": "modules", "label": "Weather", "control": "toggle", "key": "bar.weather", "default": true},
+        {"id": "barTray", "section": "modules", "label": "Tray", "control": "toggle", "key": "bar.tray", "default": true},
+        {"id": "barPrivacy", "section": "modules", "label": "Microphone and screen in use", "control": "toggle", "key": "bar.privacy", "default": true},
+        {"id": "barClock", "section": "modules", "label": "Clock", "control": "toggle", "key": "bar.clock", "default": true},
+        {"id": "barDate", "section": "modules", "label": "Date", "control": "toggle", "key": "bar.date", "default": true},
+        {"id": "time24", "section": "modules", "label": "24-hour clock", "control": "toggle", "key": "time.use24h", "default": false}
+      ]
+    },
+    {
+      "id": "dock",
+      "title": "Dock",
+      "icon": "dock_to_bottom",
+      "sections": [
+        {"id": "place", "title": "Placement"},
+        {"id": "look", "title": "Look"},
+        {"id": "keys", "title": "Keys"},
+        {"id": "files", "title": "Files"}
+      ],
+      "rows": [
+        {"id": "dockPosition", "section": "place", "label": "Edge", "control": "segmented", "key": "dock.position", "default": "bottom",
+         "options": [{"value": "bottom", "label": "Bottom"}, {"value": "top", "label": "Top"}, {"value": "left", "label": "Left"}, {"value": "right", "label": "Right"}]},
+        {"id": "dockPerMonitor", "section": "place", "label": "A dock on every monitor", "control": "toggle", "key": "dock.perMonitor", "default": false},
+        {"id": "dockHideMode", "section": "place", "label": "Hide", "control": "segmented", "key": "dock.hideMode", "default": "off",
+         "options": [{"value": "off", "label": "Never"}, {"value": "auto", "label": "Always"}, {"value": "smart", "label": "When a window is in the way"}]},
+        {"id": "dockStyle", "section": "look", "label": "Style", "control": "segmented", "key": "dock.style", "default": "float",
+         "options": [{"value": "float", "label": "Float"}, {"value": "transparent", "label": "Transparent"}, {"value": "capsule", "label": "Capsule"}]},
+        {"id": "dockIconSize", "section": "look", "label": "Key size", "control": "slider", "key": "dock.iconSize", "default": 35, "min": 24, "max": 64},
+        {"id": "dockMagnify", "section": "look", "label": "Grow keys under the pointer", "control": "toggle", "key": "dock.magnify", "default": true},
+        {"id": "dockMagnifyAmount", "section": "look", "label": "Growth", "control": "slider", "key": "dock.magnifyAmount", "default": 160, "min": 110, "max": 220},
+        {"id": "dockIndicators", "section": "keys", "label": "Dot under running apps", "control": "toggle", "key": "dock.indicators", "default": true},
+        {"id": "dockBadges", "section": "keys", "label": "Notification counts", "control": "toggle", "key": "dock.badges", "default": true},
+        {"id": "dockClickMinimizes", "section": "keys", "label": "Clicking the focused app minimizes it", "control": "toggle", "key": "dock.clickMinimizes", "default": true},
+        {"id": "dockMedia", "section": "keys", "label": "Media player", "control": "toggle", "key": "dock.media", "default": true},
+        {"id": "dockFilesMode", "section": "files", "label": "Files key", "control": "segmented", "key": "dock.filesMode", "default": "stack",
+         "options": [{"value": "stack", "label": "Folder stack"}, {"value": "manager", "label": "File manager"}]},
+        {"id": "dockFilesView", "section": "files", "label": "Stack view", "control": "segmented", "key": "dock.files.view", "default": "grid",
+         "options": [{"value": "grid", "label": "Grid"}, {"value": "list", "label": "List"}]},
+        {"id": "dockFilesSort", "section": "files", "label": "Sort by", "control": "segmented", "key": "dock.files.sort", "default": "name",
+         "options": [{"value": "name", "label": "Name"}, {"value": "date", "label": "Date"}, {"value": "type", "label": "Type"}]},
+        {"id": "dockFilesHidden", "section": "files", "label": "Show hidden files", "control": "toggle", "key": "dock.files.hidden", "default": false}
+      ]
+    },
+    {
+      "id": "lock",
+      "title": "Lock screen",
+      "icon": "lock",
+      "sections": [
+        {"id": "look", "title": "Look"},
+        {"id": "extras", "title": "Extras"}
+      ],
+      "rows": [
+        {"id": "lockStyle", "section": "look", "label": "Face", "control": "segmented", "key": "lock.style", "default": "gacha",
+         "options": [{"value": "gacha", "label": "Stage"}, {"value": "calendar", "label": "Calendar"}]},
+        {"id": "lockTone", "section": "look", "label": "Picture", "control": "segmented", "key": "lock.tone", "default": "color",
+         "options": [{"value": "color", "label": "Colour"}, {"value": "mono", "label": "Monochrome"}]},
+        {"id": "lockBlur", "section": "look", "label": "Blur the wallpaper", "control": "toggle", "key": "lock.blur", "default": false},
+        {"id": "lockAnimations", "section": "look", "label": "Animations", "control": "toggle", "key": "lock.animations", "default": true},
+        {"id": "lockPowerButtons", "section": "extras", "label": "Power keys", "control": "toggle", "key": "lock.powerButtons", "default": true},
+        {"id": "lockLyrics", "section": "extras", "label": "Lyrics of the playing song", "control": "toggle", "key": "lock.lyrics", "default": false}
+      ]
+    },
+    {
+      "id": "notifications",
+      "title": "Notifications",
+      "icon": "notifications",
+      "rows": [
+        {"id": "notifyStyle", "label": "Alert", "control": "segmented", "key": "notify.style", "default": "phone",
+         "options": [{"value": "phone", "label": "The phone comes up"}, {"value": "popup", "label": "Cards in the corner"}]},
+        {"id": "notifyBuzz", "label": "The phone buzzes", "control": "toggle", "key": "notify.buzz", "default": true},
+        {"id": "notifyQuietFullscreen", "label": "Quiet over fullscreen windows", "control": "toggle", "key": "notify.quietFullscreen", "default": false}
+      ]
+    },
+    {
+      "id": "overview",
+      "title": "Overview",
+      "icon": "grid_view",
+      "rows": [
+        {"id": "overviewPosition", "label": "Position", "control": "segmented", "key": "overview.position", "default": "center",
+         "options": [{"value": "left", "label": "Left"}, {"value": "center", "label": "Centre"}, {"value": "right", "label": "Right"}]},
+        {"id": "overviewWorkspaces", "label": "Workspace cards", "control": "stepper", "key": "overview.workspaces", "default": 5, "min": 1, "max": 10}
+      ]
+    },
+    {
+      "id": "phone",
+      "title": "Phone",
+      "icon": "smartphone",
+      "rows": [
+        {"id": "panelHotEdge", "label": "Open from the screen edge", "control": "toggle", "key": "panel.hotEdge", "default": true},
+        {"id": "panelHotDwell", "label": "Edge wait (ms)", "control": "slider", "key": "panel.hotDwell", "default": 140, "min": 0, "max": 1000},
+        {"id": "panelPeek", "label": "How much of the phone shows", "control": "slider", "key": "panel.peek", "default": 76, "min": 40, "max": 100},
+        {"id": "panelTypeToSearch", "label": "Type to search", "control": "toggle", "key": "panel.typeToSearch", "default": true}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "desktopWidgets": {
+    "weather": {
+      "label": "Gokko Weather",
+      "icon": "partly_cloudy_day",
+      "gloss": "天気"
+    },
+    "calendar": {
+      "label": "Gokko Calendar",
+      "icon": "calendar_month",
+      "gloss": "暦"
+    },
+    "clock": {
+      "label": "Gokko Clock",
+      "icon": "schedule",
+      "gloss": "時計"
+    },
+    "player": {
+      "label": "Gokko Player",
+      "icon": "music_note",
+      "gloss": "音楽"
+    },
+    "image": {
+      "label": "Gokko Image",
+      "icon": "image",
+      "gloss": "画像"
+    }
+  }
+}

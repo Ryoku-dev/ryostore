@@ -1,0 +1,9 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Nomarchy Dock"
+description = "Omarchy's app dock: pinned and running apps, an all-apps grid, drag to reorder, keep or remove, and its own position, visibility and backdrop menu."
+# Runtime loads the app library by path, and the shared dock reads the item's default
+# shell.json by path; the dock and the app library run the bin helpers (omarchy-dock)
+# through bin/run-local. Host and the bar settings load only with the bar, the OSD
+# plugin only with the OSD part.
+include = ["qml/services/AppLibrary.qml", "qml/services/desktop-entries.sh", "qml/plugins/dock", "data/config/omarchy/shell.json", "bin"]
+exclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml", "qml/plugins/osd/Osd.qml"]

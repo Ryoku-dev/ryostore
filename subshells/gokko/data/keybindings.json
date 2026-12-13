@@ -1,0 +1,820 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+SPACE",
+      "command": [
+        "ryoku-shell",
+        "launcher"
+      ],
+      "id": "shell.launcher",
+      "reason": "Ryoku's launcher route; it opens Gokko Spotlight while gokko-spotlight is the selected launcher.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+TAB",
+      "command": [
+        "ryoku-shell",
+        "overview"
+      ],
+      "id": "workspace.overview",
+      "reason": "Ryoku's overview route; it opens the Gokko window switcher while gokko-switcher is the selected overview.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+L",
+      "command": [
+        "ryoku-shell",
+        "lock"
+      ],
+      "id": "shell.lock",
+      "reason": "Ryoku's lock route; Ryoku's lock draws MacLock's lock screen while gokko-lock is the selected lock screen.",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "macshell-settings",
+        "open"
+      ],
+      "id": "local-551f7514529f5471",
+      "reason": "shell.qml's settings target (open, toggle, pane), now in Gokko's Runtime, prefixed. Hub's Subshell settings action calls it.",
+      "sourceId": "551f7514529f5471",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "macshell-clock",
+        "open"
+      ],
+      "id": "local-c0259e5897bad061",
+      "reason": "shell.qml's Clock app target (open, tab, stop, snooze), prefixed.",
+      "sourceId": "c0259e5897bad061",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "macshell-about",
+        "toggle"
+      ],
+      "id": "local-460d68f395429a3b",
+      "reason": "shell.qml's About window target, prefixed.",
+      "sourceId": "460d68f395429a3b",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "macshell-notifications",
+        "open"
+      ],
+      "id": "local-cbbeafedd7604d30",
+      "reason": "shell.qml's notification centre target (open, close, clear, dismiss), prefixed.",
+      "sourceId": "cbbeafedd7604d30",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "macshell-gaming",
+        "toggle"
+      ],
+      "id": "local-08b6a037f8e12ce2",
+      "reason": "shell.qml's Game Mode target (toggle, on, off), prefixed.",
+      "sourceId": "08b6a037f8e12ce2",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "macshell-glass",
+        "captures",
+        "true"
+      ],
+      "id": "local-4b1df2b71e528eba",
+      "reason": "shell.qml's window-capture switch, prefixed.",
+      "sourceId": "4b1df2b71e528eba",
+      "status": "ported"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-6337514cd3af9d25",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "6337514cd3af9d25",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-b39fde0f93b069c4",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "b39fde0f93b069c4",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-91859e6cc4309bbd",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "91859e6cc4309bbd",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-352f529ac7bcfd5d",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "352f529ac7bcfd5d",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-a52c33c4e0287fa7",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "a52c33c4e0287fa7",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-74f33f4ede87b466",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "74f33f4ede87b466",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-2ea9f24516c72d9c",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "2ea9f24516c72d9c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-775a5199a35fa8d3",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "775a5199a35fa8d3",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "macshell-controlcenter",
+        "toggle"
+      ],
+      "id": "local-1909b6d4ea3cf927",
+      "reason": "MacBar's Control Center target (toggle, open, close), prefixed. Super+Escape reaches it while gokko-control-center is the selected control menu.",
+      "sourceId": "1909b6d4ea3cf927",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "macshell-hardware",
+        "volumeUp"
+      ],
+      "id": "local-fcd52d020ee44026",
+      "reason": "MacBar's hardware-key target, prefixed. No default chord: Ryoku's own keys change volume and brightness.",
+      "sourceId": "fcd52d020ee44026",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "macshell-spotlight",
+        "toggle"
+      ],
+      "id": "local-49144ca487375c0b",
+      "reason": "MacBar's Spotlight target (toggle, clipboard, emoji, apps), prefixed so it never meets another item's. Ryoku routes Super+Space and Super+V to it while Gokko's launcher and clipboard are selected.",
+      "sourceId": "49144ca487375c0b",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "macshell-screenshot",
+        "region"
+      ],
+      "id": "local-ba54983b872c0de7",
+      "reason": "MacBar's screenshot picker (region, screen, window), prefixed. No default chord; Print stays Ryoku's.",
+      "sourceId": "ba54983b872c0de7",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "macshell-wallpapers",
+        "toggle"
+      ],
+      "id": "local-be135260d8545e0a",
+      "reason": "MacBar's wallpaper picker target, prefixed. Super+W reaches it through Ryogami while gokko-wallpapers is selected.",
+      "sourceId": "be135260d8545e0a",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "macshell-switcher",
+        "next"
+      ],
+      "id": "local-9166e5d65072e0ff",
+      "reason": "MacBar's window switcher target (next, prev, commit, cancel), prefixed. Super+Tab reaches it while gokko-switcher is selected.",
+      "sourceId": "9166e5d65072e0ff",
+      "status": "ported"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-ea8399142f8dd6b0",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ea8399142f8dd6b0",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-b8a4ed6cb7cf93b4",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "b8a4ed6cb7cf93b4",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-fb6dd2a6d9a01c51",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "fb6dd2a6d9a01c51",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-2a37de494fe09919",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "2a37de494fe09919",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-11b8a96f439a57a9",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "11b8a96f439a57a9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "macshell-widgets",
+        "refresh"
+      ],
+      "id": "local-0c50c630b05b112b",
+      "reason": "MacWidgets' target, prefixed. Gokko does not load MacWidgets (Ryoku hosts the widget faces), so it never registers.",
+      "sourceId": "0c50c630b05b112b",
+      "status": "ported"
+    },
+    {
+      "chord": "SUPER+Z",
+      "command": [],
+      "id": "upstream-c657d97bce05e5db",
+      "reason": "Upstream opened MacShell Settings. Hub's Subshell settings action (`qs -c shell ipc call macshell-settings open`) does it; Ryoku never installs this keymap.",
+      "sourceId": "c657d97bce05e5db",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "upstream-4f7880df7a43e967",
+      "reason": "Ryoku-owned chord keeps its canonical action; it opens Gokko Clipboard while gokko-clipboard is selected.",
+      "sourceId": "4f7880df7a43e967",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "upstream-84fb49d5dca7dbc5",
+      "reason": "Ryoku-owned chord keeps its canonical action (the active subshell's settings); upstream opened its emoji picker here. Bind `qs -c shell ipc call macshell-spotlight emoji` in Ryoku Settings > Windows > Keyboard shortcuts if wanted.",
+      "sourceId": "84fb49d5dca7dbc5",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+SPACE",
+      "command": [],
+      "id": "upstream-e565e07c63c170b1",
+      "reason": "Platform chord: Ryoku's launcher route opens Gokko Spotlight while it is the selected launcher.",
+      "sourceId": "e565e07c63c170b1",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+TAB",
+      "command": [],
+      "id": "upstream-6ac6fee71a5d3d02",
+      "reason": "Upstream's switcher bind. Ryoku's overview route (Super+Tab) opens the Gokko switcher while it is selected; Alt+Tab stays the window manager's.",
+      "sourceId": "6ac6fee71a5d3d02",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+ALT+W",
+      "command": [],
+      "id": "upstream-b83796ca359da425",
+      "reason": "Upstream's wallpaper picker bind. Super+W reaches Gokko Wallpapers through Ryogami while it is selected.",
+      "sourceId": "b83796ca359da425",
+      "status": "excluded"
+    },
+    {
+      "chord": "PRINT",
+      "command": [],
+      "id": "upstream-253053078d33c471",
+      "reason": "Upstream's screenshot bind. Print stays Ryoku's screenshot; MacShell's picker is `qs -c shell ipc call macshell-screenshot region` for a custom shortcut.",
+      "sourceId": "253053078d33c471",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-05ad169323c01548",
+      "reason": "Upstream's hardware-key table (volume, mute, brightness). Ryoku's own keys drive them, and Ryoku's OSD feeds Gokko's popup while gokko-osd is selected.",
+      "sourceId": "05ad169323c01548",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+L",
+      "command": [],
+      "id": "upstream-88ebc50406694e1d",
+      "reason": "Platform chord: Ryoku's lock route draws MacLock's lock screen while gokko-lock is selected.",
+      "sourceId": "88ebc50406694e1d",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+L",
+      "command": [],
+      "id": "upstream-8b598a8087492e37",
+      "reason": "Platform chord: Ryoku's lock route draws MacLock's lock screen while gokko-lock is selected.",
+      "sourceId": "8b598a8087492e37",
+      "status": "excluded"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [],
+      "path": "qml/maclock/LockScreen.qml",
+      "sha256": "963fd0e96e2d18d79123f0d35cf6b1b2cdd788053e1944b390afc4afbfe1e0b2"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+L",
+          "definition": "hl.bind(\"SUPER + L\", hl.dsp.exec_cmd(\"sh ~/.config/quickshell/MacLock/lock-via-ipc.sh\"))",
+          "id": "8b598a8087492e37",
+          "line": 4,
+          "source": "MacLock/hyprland.lua"
+        }
+      ],
+      "path": "MacLock/hyprland.lua",
+      "sha256": "730c699c26738fa41adc89ddca5d09015056d95d7303615f86ed63bf6b72b3fd"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+Z",
+          "definition": "hl.bind(\"SUPER + Z\",          hl.dsp.exec_cmd(qs .. \"settings toggle\"))",
+          "id": "c657d97bce05e5db",
+          "line": 15,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "SUPER+V",
+          "definition": "hl.bind(\"SUPER + V\",          hl.dsp.exec_cmd(qs .. \"spotlight clipboard\"))",
+          "id": "4f7880df7a43e967",
+          "line": 16,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "SUPER+PERIOD",
+          "definition": "hl.bind(\"SUPER + period\",     hl.dsp.exec_cmd(qs .. \"spotlight emoji\"))",
+          "id": "84fb49d5dca7dbc5",
+          "line": 17,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "SUPER+SPACE",
+          "definition": "hl.bind(\"SUPER + Space\",      hl.dsp.exec_cmd(qs .. \"spotlight toggle\"))",
+          "id": "e565e07c63c170b1",
+          "line": 18,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "ALT+TAB",
+          "definition": "hl.bind(\"ALT + TAB\",          hl.dsp.exec_cmd(qs .. \"switcher next\"))",
+          "id": "6ac6fee71a5d3d02",
+          "line": 19,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "CTRL+ALT+W",
+          "definition": "hl.bind(\"CTRL + ALT + W\",     hl.dsp.exec_cmd(qs .. \"wallpapers toggle\"))",
+          "id": "b83796ca359da425",
+          "line": 20,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "PRINT",
+          "definition": "hl.bind(\"PRINT\",              hl.dsp.exec_cmd(qs .. \"screenshot region\"))",
+          "id": "253053078d33c471",
+          "line": 21,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "",
+          "definition": "hl.bind(k[1], hl.dsp.exec_cmd(k[2]), { locked = true, repeating = k[3] })",
+          "id": "05ad169323c01548",
+          "line": 45,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "SUPER+L",
+          "definition": "hl.bind(\"SUPER + L\",          hl.dsp.exec_cmd(\"sh ~/.config/quickshell/MacLock/lock-via-ipc.sh\"))",
+          "id": "88ebc50406694e1d",
+          "line": 49,
+          "source": "MacShell/macshell.lua"
+        }
+      ],
+      "path": "MacShell/macshell.lua",
+      "sha256": "5cefac1baba7f3a7739adfa465431ebae74e781b3e1716a21c6beb7074f0fb9a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "551f7514529f5471",
+          "line": 521,
+          "source": "qml/gokko/runtime/Runtime.qml",
+          "target": "macshell-settings"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "c0259e5897bad061",
+          "line": 531,
+          "source": "qml/gokko/runtime/Runtime.qml",
+          "target": "macshell-clock"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "460d68f395429a3b",
+          "line": 538,
+          "source": "qml/gokko/runtime/Runtime.qml",
+          "target": "macshell-about"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "cbbeafedd7604d30",
+          "line": 544,
+          "source": "qml/gokko/runtime/Runtime.qml",
+          "target": "macshell-notifications"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "08b6a037f8e12ce2",
+          "line": 556,
+          "source": "qml/gokko/runtime/Runtime.qml",
+          "target": "macshell-gaming"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "4b1df2b71e528eba",
+          "line": 567,
+          "source": "qml/gokko/runtime/Runtime.qml",
+          "target": "macshell-glass"
+        }
+      ],
+      "path": "qml/gokko/runtime/Runtime.qml",
+      "sha256": "039591a0b8ff136be07aac6dfeb8c89c9b6963d45941ebc08f1511b0398d7444"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "ESCAPE",
+          "chords": [
+            "ESCAPE",
+            "CTRL+W"
+          ],
+          "definition": "Shortcut { sequences: [\"Escape\", \"Ctrl+W\"]; onActivated: win.visible = false }",
+          "id": "6337514cd3af9d25",
+          "line": 129,
+          "source": "qml/macshell/AboutApp.qml"
+        }
+      ],
+      "path": "qml/macshell/AboutApp.qml",
+      "sha256": "5eb8117d613c9b5783d02f874e89c9ab5d3819b2d568f135070e7988324acbd1"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \"if [ -d \\\"$1\\\" ]; then ls -A -- \\\"$1\\\" 2>/dev/null | wc -l; else { file -b --mime-type -- \\\"$1\\\" 2>/dev/null || echo; }; fi; \"",
+          "id": "b39fde0f93b069c4",
+          "line": 346,
+          "source": "qml/macshell/Desktop.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"[ \\\"$p\\\" != / ] && p=\\\"${p%/}\\\"; [ -e \\\"$p\\\" ] || exit 1; mkdir -p \\\"$d\\\"; \"",
+          "id": "91859e6cc4309bbd",
+          "line": 391,
+          "source": "qml/macshell/Desktop.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"exec_line=$(awk -F= '$0 == \\\"[Desktop Entry]\\\" { active=1; next } active && /^\\\\[/ { exit } active && $1 == \\\"Exec\\\" { sub(/^[^=]*=/, \\\"\\\"); print; exit }' \\\"$1\\\"); \"",
+          "id": "352f529ac7bcfd5d",
+          "line": 491,
+          "source": "qml/macshell/Desktop.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"terminal=$(awk -F= '$0 == \\\"[Desktop Entry]\\\" { active=1; next } active && /^\\\\[/ { exit } active && $1 == \\\"Terminal\\\" { print tolower($2); exit }' \\\"$1\\\"); \"",
+          "id": "a52c33c4e0287fa7",
+          "line": 492,
+          "source": "qml/macshell/Desktop.qml"
+        }
+      ],
+      "path": "qml/macshell/Desktop.qml",
+      "sha256": "4a99a22c5db35cf4747a313a6d145827676880c9b57be7aee42e6a40d7a130f5"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \"| jq -c --arg s \\\"$s\\\" '{s: $s, name: (.chart.result[0].meta.shortName // $s), p: .chart.result[0].meta.regularMarketPrice, pc: .chart.result[0].meta.chartPreviousClose, c: [.chart.result[0].indicators.quote[0].close[] | select(. != null)]}' 2>/dev/null; sleep 0.3; done\", \"sh\"].concat(root.stockSymbols)",
+          "id": "74f33f4ede87b466",
+          "line": 38,
+          "source": "qml/macshell/ExtraWidgets.qml"
+        }
+      ],
+      "path": "qml/macshell/ExtraWidgets.qml",
+      "sha256": "002eea8b25d37c6a84ce5a61bd7d3c9228e7736bae3cf7ea1eb145d41f72cc3d"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \", touchpad = { natural_scroll = \" + b(tpNatural) + \", tap_to_click = \" + b(tpTap) + \", disable_while_typing = \" + b(tpDwt)",
+          "id": "2ea9f24516c72d9c",
+          "line": 177,
+          "source": "qml/macshell/MacBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"fail() { m=$(printf '%s\\\\n' \\\"$1\\\" | grep -iE 'fail|error|not available|timeout|rejected|canceled' | tail -n1); \"",
+          "id": "775a5199a35fa8d3",
+          "line": 2641,
+          "source": "qml/macshell/MacBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "1909b6d4ea3cf927",
+          "line": 3111,
+          "source": "qml/macshell/MacBar.qml",
+          "target": "macshell-controlcenter"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "fcd52d020ee44026",
+          "line": 3120,
+          "source": "qml/macshell/MacBar.qml",
+          "target": "macshell-hardware"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "49144ca487375c0b",
+          "line": 3129,
+          "source": "qml/macshell/MacBar.qml",
+          "target": "macshell-spotlight"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "ba54983b872c0de7",
+          "line": 3797,
+          "source": "qml/macshell/MacBar.qml",
+          "target": "macshell-screenshot"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "be135260d8545e0a",
+          "line": 4742,
+          "source": "qml/macshell/MacBar.qml",
+          "target": "macshell-wallpapers"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "9166e5d65072e0ff",
+          "line": 4897,
+          "source": "qml/macshell/MacBar.qml",
+          "target": "macshell-switcher"
+        }
+      ],
+      "path": "qml/macshell/MacBar.qml",
+      "sha256": "0adf784bb923d043d8a71ed1d3c02deb8ce49f01b446d770e627bb37563ab1af"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "ESCAPE",
+          "chords": [
+            "ESCAPE",
+            "CTRL+W"
+          ],
+          "definition": "Shortcut { sequences: [\"Escape\", \"Ctrl+W\"]; onActivated: prefsWindow.visible = false }",
+          "id": "ea8399142f8dd6b0",
+          "line": 746,
+          "source": "qml/macshell/MacDock.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"d=\\\"${XDG_DATA_HOME:-$HOME/.local/share}/Trash\\\"; \"",
+          "id": "b8a4ed6cb7cf93b4",
+          "line": 4504,
+          "source": "qml/macshell/MacDock.qml"
+        }
+      ],
+      "path": "qml/macshell/MacDock.qml",
+      "sha256": "eeee36ba1e583a05fd6a66577b987309a791153c9ecdb6f51fb5ae4d34095ad6"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \"d=\\\"$1/images\\\"; mkdir -p \\\"$d\\\" || { echo 'ERR:cannot create the images folder'; exit 0; }; \"",
+          "id": "fb6dd2a6d9a01c51",
+          "line": 283,
+          "source": "qml/macshell/MacWidgets.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"if [ -n \\\"$gp\\\" ]; then jq -nc --arg p \\\"$gp\\\" '{plainLyrics:$p}'; \"",
+          "id": "2a37de494fe09919",
+          "line": 461,
+          "source": "qml/macshell/MacWidgets.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"elif [ -n \\\"$r\\\" ]; then printf '%s' \\\"$r\\\"; else printf '{}'; fi\",",
+          "id": "11b8a96f439a57a9",
+          "line": 462,
+          "source": "qml/macshell/MacWidgets.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "0c50c630b05b112b",
+          "line": 883,
+          "source": "qml/macshell/MacWidgets.qml",
+          "target": "macshell-widgets"
+        }
+      ],
+      "path": "qml/macshell/MacWidgets.qml",
+      "sha256": "42e15fd89291a15cd4c45c321a5dee849444f77371dd24398a7b15bf4c1ac944"
+    }
+  ]
+}

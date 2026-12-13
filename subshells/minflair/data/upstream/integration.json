@@ -1,0 +1,246 @@
+{
+  "schema": 2,
+  "enabled": true,
+  "reason": "",
+  "origin": "upstream",
+  "upstreams": [
+    {
+      "repo": "t4lentles5/minflair",
+      "branch": "main",
+      "revision": "0410b148eb8dc314ae428e2906251966839e0fb9"
+    }
+  ],
+  "transform": [
+    "imports:qs->relative:qml"
+  ],
+  "rules": [
+    {
+      "from": "config/quickshell/Core/**",
+      "to": "qml/Core/**"
+    },
+    {
+      "from": "config/quickshell/Modules/**",
+      "to": "qml/Modules/**"
+    },
+    {
+      "from": "config/quickshell/assets/**",
+      "to": "qml/assets/**"
+    }
+  ],
+  "exceptions": {},
+  "excluded": {
+    "config/quickshell/Scripts/**": "Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+    "config/quickshell/Core/Services/scripts/**": "Compositor preference readers/writers, game-mode and GitHub fetch scripts; the service adapters use Wm, Ryoku services and XMLHttpRequest.",
+    "config/quickshell/Modules/*/scripts/**": "Per-module helper scripts (Wi-Fi, Bluetooth, apps, browsers, keybinds, players, capture, socket openers); Ryoku services and verbs replace them.",
+    "config/quickshell/Modules/PackageManager/**": "A pacman/AUR store with privileged installs; Ryoku installs software through Hub and RyoStore.",
+    "config/quickshell/Modules/Music/cava.conf": "Ryoku's shared AudioBars spectrum feeds the visualizer.",
+    "config/quickshell/Modules/LockScreen/LockScreen.qml": "The session lock and PAM stay Ryoku's; the design is the minflair-lockscreen contribution.",
+    "config/quickshell/Modules/LockScreen/Components/LockScreenIpcController.qml": "Ran upstream's PAM helper and a socket; Ryoku's lock process authenticates.",
+    "config/quickshell/Core/Windows/ShellModules.qml": "Its loaders became separate Ryoku contributions (launcher, clipboard, wallpaper picker, keybinds, lock) and the bar entry.",
+    "config/quickshell/components.tsv": "Installer component manifest; Ryoku installs nothing from an item.",
+    "config/cava/**": "Dotfiles Ryoku does not install.",
+    "config/fastfetch/**": "Dotfiles Ryoku does not install.",
+    "config/gtk-3.0/**": "Ryoku's app styling owns GTK.",
+    "config/gtk-4.0/**": "Ryoku's app styling owns GTK.",
+    "config/hypr/**": "Compositor configuration and keymaps stay in Ryoku's provider catalogue.",
+    "config/kitty/**": "Dotfiles Ryoku does not install.",
+    "config/lazygit/**": "Dotfiles Ryoku does not install.",
+    "config/nvim/**": "Dotfiles Ryoku does not install.",
+    "config/qt5ct/**": "Ryoku's app styling owns Qt.",
+    "config/qt6ct/**": "Ryoku's app styling owns Qt.",
+    "config/starship/**": "Dotfiles Ryoku does not install.",
+    "config/zsh/**": "Dotfiles Ryoku does not install.",
+    "cli/**": "The minflair CLI installer; Ryoku installs nothing from an item.",
+    "packaging/**": "AUR packaging.",
+    "etc/**": "System files (sudoers, SDDM) Ryoku never installs.",
+    "home/**": "Home dotfiles Ryoku does not install.",
+    "lib/**": "Installer library.",
+    "tests/**": "Installer tests.",
+    "docs/**": "Upstream documentation; README.md credits it.",
+    "assets/**": "README images; the Store images are under screenshots/.",
+    ".github/**": "Upstream CI.",
+    "*.sh": "Installer, bootstrap and updater scripts.",
+    "*.txt": "Installer package lists.",
+    "Cargo.toml": "CLI build file.",
+    "Cargo.lock": "CLI build file.",
+    "rust-toolchain.toml": "CLI build file.",
+    "CHANGELOG.md": "Upstream changelog.",
+    "CONTRIBUTING.md": "Upstream contribution guide.",
+    "README.md": "Upstream readme; this item's README credits it.",
+    ".gitignore": "Upstream repository file."
+  },
+  "adapters": [
+    {
+      "target": "qml/Core/Theme.qml",
+      "reason": "Ryoku adapter: colours read live from Ryoku's palette bridge onto minflair's slot names; upstream's wallpaper theme pipeline is replaced by Settings > Appearance > Style."
+    },
+    {
+      "target": "qml/Core/Services/SettingsService.qml",
+      "reason": "Ryoku adapter: preferences in ~/.config/ryoku/subshells/minflair/settings.json (Hub's Subshell settings), legacy file migrated without touching it; fonts, cursor, layouts and scale read from Ryoku."
+    },
+    {
+      "target": "qml/Core/Services/HyprlandService.qml",
+      "reason": "Ryoku adapter: compositor state through the Wm facade; compositor configuration is Hub's, look switches stay minflair's."
+    },
+    {
+      "target": "qml/Core/Services/AudioService.qml",
+      "reason": "Ryoku adapter: microphone state from Ryoku.Audio and the OSD feed."
+    },
+    {
+      "target": "qml/Core/Services/OsdService.qml",
+      "reason": "Ryoku adapter: driven by Ryoku's OSD feed with the same show rules as Ryoku's OSD source."
+    },
+    {
+      "target": "qml/Core/Services/NotificationService.qml",
+      "reason": "Ryoku adapter: follows Ryoku's notification server (Ryoku.Notifs) instead of running a second NotificationServer."
+    },
+    {
+      "target": "qml/Core/Services/MprisService.qml",
+      "reason": "Ryoku adapter: players from Ryoku.Media; launching through AppLaunch, no player-probing script."
+    },
+    {
+      "target": "qml/Core/Services/ClipboardService.qml",
+      "reason": "Ryoku adapter: history from Ryoku.Clipboard instead of cliphist processes."
+    },
+    {
+      "target": "qml/Core/Services/SystemStats.qml",
+      "reason": "Ryoku adapter: readings from Ryoku.Sysinfo and StatsFeed, claimed only while shown."
+    },
+    {
+      "target": "qml/Core/Services/SystemInfoService.qml",
+      "reason": "Ryoku adapter: battery from Ryoku.Battery, profile from Ryoku.PowerProfiles."
+    },
+    {
+      "target": "qml/Core/Services/WallpaperManager.qml",
+      "reason": "Ryoku adapter: current wallpaper from Ryoku.Session; applying through Ryogami."
+    },
+    {
+      "target": "qml/Core/Services/RecorderService.qml",
+      "reason": "Ryoku adapter: recording state and control through Ryoku.Recorder."
+    },
+    {
+      "target": "qml/Core/Services/UpdateService.qml",
+      "reason": "Ryoku adapter: update counts from the daemon's updates topic; updating runs from Hub."
+    },
+    {
+      "target": "qml/Core/Services/DisplayProfileService.qml",
+      "reason": "Ryoku adapter: night light, keep-awake and game mode through Ryoku's Nightlight and Flags."
+    },
+    {
+      "target": "qml/Core/Services/CavaService.qml",
+      "reason": "Ryoku adapter: spectrum from Ryoku's shared AudioBars demand instead of its own cava process."
+    },
+    {
+      "target": "qml/Core/Services/ComponentService.qml",
+      "reason": "Ryoku adapter: the item installs no dotfile components, so none reports as enabled."
+    },
+    {
+      "target": "qml/Core/Services/GithubService.qml",
+      "reason": "Ryoku adapter: XMLHttpRequest to the same GitHub endpoints on demand, replacing python fetchers."
+    },
+    {
+      "target": "qml/Core/Services/PomodoroService.qml",
+      "reason": "Ryoku adapter: state under ~/.local/state/ryoku, alarm through the notification service and Ryoku's sound cue."
+    },
+    {
+      "target": "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/WifiControl.qml",
+      "reason": "Ryoku adapter: Wi-Fi state and actions from Ryoku.Network instead of nmcli scripts."
+    },
+    {
+      "target": "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/BluetoothControl.qml",
+      "reason": "Ryoku adapter: adapter and devices from Ryoku's Bluetooth services instead of bluetoothctl scripts."
+    },
+    {
+      "target": "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/BrightnessSlider.qml",
+      "reason": "Ryoku adapter: backlight from Ryoku.Devices and the daemon's backlight.set."
+    },
+    {
+      "target": "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/BatteryLimitControl.qml",
+      "reason": "Ryoku adapter: the charge limit is a privileged Hub > Power setting with no readable topic; the tile opens it."
+    },
+    {
+      "target": "qml/components/bar/minflair/Main.qml",
+      "replaces": "config/quickshell/shell.qml",
+      "reason": "Ryoku adapter: the bar entry: upstream's bar surfaces from shell.qml, its widget sockets and IPC targets folded into the `minflair` IPC target."
+    },
+    {
+      "target": "qml/**/qmldir",
+      "reason": "Ryoku adapter: upstream relies on Quickshell's implicit qs modules; relative imports need a qmldir per folder to declare singletons."
+    },
+    {
+      "target": "qml/Core/Windows/OverlayStyles/FloatingOverlayStyle.qml",
+      "reason": "Ryoku adapter: upstream's floating overlay style from fb80e9a, removed upstream in 0529875 while OverlayWindow still selects it; the parts Ryoku offers beside another bar open in it."
+    }
+  ],
+  "identityExclusions": {
+    "config/quickshell/assets/hyprland.svg": "The Hyprland logo is a compositor's mark; qml/assets/hyprland.svg holds the current Ryoku logo at the same path and size."
+  },
+  "bindingSources": [
+    "config/hypr/keybinds.lua",
+    "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+    "config/quickshell/Modules/Settings/Settings.qml",
+    "config/quickshell/shell.qml"
+  ],
+  "budget": {
+    "maxPatchedLines": 1000
+  },
+  "derive": [
+    {
+      "extractor": "minflair-theme",
+      "from": "config/quickshell/Core/Theme.qml"
+    },
+    {
+      "extractor": "scheme-presets",
+      "schemes": "minflair-theme",
+      "from": "config/quickshell/Core/Theme.qml",
+      "rename": {
+        "Default": "dark",
+        "Default Light": "light"
+      },
+      "windows": {
+        "activeBorder": "primary",
+        "inactiveBorder": "outline"
+      },
+      "components": {
+        "bar": "minflair",
+        "cheatsheet": "minflair-keybindscheatsheet",
+        "clipboard": "minflair-clipboard",
+        "launcher": "minflair-launcher",
+        "lockscreen": "minflair-lockscreen",
+        "notification": "minflair-notifications",
+        "osd": "minflair-osd",
+        "powerMenu": "minflair-powermenu",
+        "recording": "minflair-recording",
+        "sidebar": "minflair-controlcenter",
+        "wallpaperPicker": "minflair-wallpaperselector"
+      }
+    },
+    {
+      "extractor": "component-folders",
+      "from": "config/quickshell/Modules",
+      "folders": {
+        "Launcher": "launcher",
+        "Clipboard": "clipboard",
+        "WallpaperSelector": "wallpaperPicker",
+        "PowerMenu": "powerMenu",
+        "KeybindsCheatSheet": "cheatsheet",
+        "ControlCenter": "sidebar",
+        "LockScreen": "lockscreen",
+        "Notifications": "notification"
+      },
+      "ignore": {
+        "Bar": "The bar is the item's bar entry (qml/components/bar/minflair/Main.qml), not a component.",
+        "Calendar": "A bar panel: Island and Convex unfold it from the bar.",
+        "Dashboard": "A bar panel: Island and Convex unfold it from the bar.",
+        "Music": "A bar panel: Island and Convex unfold it from the bar.",
+        "NotificationCenter": "A bar panel: Island and Convex unfold it from the bar.",
+        "SystemUsage": "A bar panel: Island and Convex unfold it from the bar.",
+        "ScreenCapture": "A bar panel; screenshots and recordings run through Ryoku's capture and recorder.",
+        "Pomodoro": "A standalone app window, part of the full subshell's extras.",
+        "Settings": "The item's own settings window, opened from the bar and Hub.",
+        "PackageManager": "Excluded: Ryoku installs software through Hub and RyoStore."
+      },
+      "local": "qml/Modules"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+Ricelin bar style
+
+Source: Ricelin, https://github.com/Gakuseei/Ricelin
+Author: Gakuseei
+Ryoku adaptation: feelyourwarmth and Ryoku contributors
+License: MIT License; see LICENSE
+
+This product carries Ricelin's scene, widgets, components and product-local
+runtime, adapted to run as a Ryoku bar style. Ryoku owns the desktop's host
+configuration (Hyprland, theme, idle/lock, updates), so the original standalone
+shell's host-config editors are not part of a bar style's capability and are not
+shipped here.
+
+The Ryostore version is adapted for Ryoku. Upstream and the Ryoku port are
+maintained independently.
+
+Ryoku integration notes (2026-09-07): the per-monitor screen dedup helper is now
+product-local (lib/screens.js) instead of reaching into the shell tree; the
+notification model reads the active shell's notification server through
+shell.services rather than starting a second one; the once-only controllers (the
+"pill" IPC handler and the keep-awake idle inhibitor) are gated to the primary
+monitor so a multi-head session does not build duplicates; and the orphaned
+wallpaper / manual-hue palette apply (an unshipped wallcolors.py the surface no
+longer invoked) was removed, since the pill already follows Ryoku's active theme
+through the Dyn singleton.
+
+Two classes of the original standalone-shell UI were adapted because Ryoku, not
+Ricelin, owns the host configuration:
+
+  - Retired outright (they wrote or clobbered host config, or shelled to unshipped
+    Ricelin dotfiles, and were only reachable through the generic "pill" page IPC):
+    idlelock (hypridle.conf + scripts/lock.sh), input (modules/{input,env,
+    autostart}.lua), display (modules/monitors.lua + scripts/display-apply.sh),
+    animation (modules/animations.lua), updates (scripts/ricelin-update.py), and
+    the custom special-workspace / stash / app-routing editors (WorkspacesSurface,
+    Stash, SpaceApps and the Spaces store over modules/{spaces,stash-apps}.lua) --
+    concepts a Ryoku host has no equivalent for and never sources. Live Hyprland
+    workspace switching, window move/minimize, the scratchpad and the active
+    special-workspace label are kept, driven from live compositor state.
+
+  - Delegated to Ryoku Settings, which owns them: the Look surface keeps its own
+    pill geometry/opacity (Ricelin Flags) but hands window decoration -- gaps,
+    rounding, borders, blur, shadow, opacity -- to Ryoku Settings > Appearance
+    ("ryoku-shell hub open appearance"); the Keybinds surface is now a read-only
+    live listing of the shortcuts that opens Ryoku Settings > Keybinds
+    ("ryoku-shell hub open keybinds") to edit. No surface writes a managed hypr
+    module.
+
+Remaining integration changes:
+
+  - Game mode retains the working pill-local notification, keep-awake and
+    visualizer flags. It does not change Hyprland effects through gamemode.sh.
+  - App drops use Ryoku's native stash-install.sh with RYOKU_STASH_KEEP=1, so
+    originals are retained. Image drops use Ryogami; fonts install into a
+    content-addressed, per-user fonts/ricelin directory. App rename/delete
+    affordances tied to Ricelin's absent app-install.sh were removed; normal
+    app launching remains.
+  - Clipboard thumbnails use cliphist and ImageMagick; recording covers use
+    ffmpeg. Neither depends on private scripts from the author's dotfiles.
+  - The local wallpaper filmstrip uses Ryogami's wallpaper state and set command.
+    Its Browse action opens Ryogami's full picker instead of an absent private
+    search/downloader script. Video posters are generated locally with ffmpeg.
+  - The updated tray lifecycle fix uses the daemon-owned shell.services.Tray
+    frame and the native BarKit menu, matching Obi and Nacre. Closed services
+    disappear and restarted apps can reappear; no persistent dead-ID blacklist
+    or swallowed activation errors are used. Native left/right click and scroll
+    are retained; the old unsupported secondary-activation route is not exposed.
+
+1.2.0 (2026-10-11): the top reserve strip is no longer released while something
+is fullscreen, so tiled windows keep a constant size when switching between a
+fullscreen app and the desktop (no more resize flicker); the pill itself is
+destroyed while fullscreen and rebuilt on exit or when summoned. The system tray
+now sits behind an animated arrow that slides the icons out inline and folds
+them again on a second click or after the pointer has been away for a while.
+
+1.2.2 (2026-10-11): right-clicking a tray icon keeps the pill expanded while its
+menu is open instead of dropping back to the rest form; the tray folds away
+whenever the pill leaves its expanded form. The overlay's fullscreen hide is
+back to the original logic; only the reserve strip changed (see 1.2.0). Fullscreen
+changes are logged as "ricelin: output <name> fullscreen = <bool>".
+
+1.2.3 (2026-11-07): the clipboard watcher (`wl-paste --watch`) still respawns two
+seconds after it exits, but stops after five exits in a row with no clipboard
+event in between, so a missing or failing wl-paste no longer launches a process
+every two seconds for the whole session.
+
+2026-11-29 Hyperion v2 migration
+`qml/components/bar/ricelin/Main.qml` owns the reserve bands, pill overlays, settings IPC and idle inhibitor. `Pill.qml` owns bar popouts. `qml/components/launcher/ricelin/Main.qml` hosts the independent app search in `Content.qml`; it never constructs a Pill. Root controls and `Singletons/` are shared helpers, with `Runtime.qml` counting active hosts.
+Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
+route to the platform selection. Existing source licences and credits are kept.
+Native media and runtime provenance: screenshots/capture.json and screenshots/launcher-capture.json.
+Captured on a private niri/Xvfb output against the existing Python forest
+wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d6235014)
+with a matugen dry-run palette; no fake UI, compositing or retouching. Original
+raw PNGs, real layer snapshots and logs remain at the artifact paths in those
+JSON files. New downloads stay paused pending actual measurements and owner test.
+
+1.4.0 (2026-11-30) component split: the pill's clipboard, wallpaper strip,
+power, keybinds, volume/brightness flash and toast became separately selectable
+desktop parts (ricelin-clipboard, ricelin-wallpaper, ricelin-power,
+ricelin-keybinds, ricelin-osd, ricelin-toast), with the ricelin-default preset
+selecting them all and the ricelin-settings descriptor for Ryoku Hub. The overlay
+moved from bar/Main.qml into PillOverlay.qml unchanged in behaviour.
+Preferences moved from ~/.local/state/ricelin/flags.json to
+~/.config/ryoku/subshells/ricelin/settings.json by a one-time, no-clobber copy;
+flags.json is left with its values. No new captures were made for these parts.
+
+1.5.0 (2026-12-01) recording: ScreenRec no longer runs or polls
+gpu-screen-recorder. The 録 RECORD surface, the pill's record indicator and the
+record OSD start, stop and follow Ryoku's recorder (shell.services Recorder),
+and Ryoku announces the saved file. Frame rate, quality, cursor and the save
+folder are Ryoku's recording settings, so their rows left the ricelin-settings
+descriptor; the countdown and the audio choice stay Ricelin's. The bar draws the
+recording state itself, so it owns `recording` and Ryoku's island stays closed.

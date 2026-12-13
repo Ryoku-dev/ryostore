@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "CHROMA Control"
+description = "CHROMA's control centre: output volume, Wi-Fi, Bluetooth, Awake and Do Not Disturb tiles, and lock, log out, restart and power with a second-press confirm."

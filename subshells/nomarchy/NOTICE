@@ -1,0 +1,59 @@
+Nomarchy
+
+This directory contains a modified port of the Omarchy quattro shell from:
+
+  https://github.com/basecamp/omarchy
+  commit 9bc01e7c
+
+Omarchy is copyright 37signals LLC and Omarchy contributors and is distributed
+under the MIT License. The upstream license is preserved in LICENSE.
+
+The shared shell component lineage also credits Noctalia Shell and its
+contributors:
+
+  https://github.com/noctalia-dev/noctalia
+
+Ryoku calls this port Nomarchy to distinguish the modified work from Omarchy.
+The port retains the upstream bar, panels, widgets, menus, plugin host,
+notification presentation, OSD, reminders, media and battery integrations.
+
+Ryoku adaptations include:
+
+- all output, workspace, window, focus and keyboard-layout operations use the
+  neutral Ryoku window-manager contract;
+- shared QML primitives use Ryoku tokens and output state;
+- the resident Ryoku notification server feeds Nomarchy's history and toast UI;
+- Ryogami owns wallpaper selection and ryoshot/Recorder own capture;
+- Ryoku owns lock, clipboard, policy authentication, idle inhibition,
+  night-light and update flows;
+- the Agents panel keeps upstream usage and extension surfaces, while account
+  controls stay hidden when the platform account capability reports unavailable;
+- the Agents launch action opens Ryoku Ask and the duplicate starter-prompt
+  surface is omitted;
+- third-party plugins are fail-closed behind `ryoku wm compat <plugin-dir>`;
+- the shell's translated strings follow Ryoku's language setting instead of
+  ~/.config/omarchy/language;
+- state and data paths honor XDG_STATE_HOME and XDG_DATA_HOME;
+- bar settings expose Nomarchy layout/plugin controls and forward appearance to Ryoku;
+- every QML file imports `QtQuick 6.11`, because Qt 6.12's new QtQuick `Color`
+  singleton shadows the shell's own `Color` (QTBUG-151278).
+- the shared Commons and Ui kit is the `nomarchy.Commons` / `nomarchy.Ui`
+  module, and third-party plugins load from a staged copy whose `qs.Commons`
+  / `qs.Ui` imports are rewritten to it.
+
+The 1.1.0 adaptation separates the full subshell extras, independent bar and
+launcher; uses canonical Ryoku style/palette roles; and copies legacy private
+preferences without replacing canonical files. See README.md for the entry map.
+
+No Omarchy trademark, logo or endorsement is claimed. Omarchy is not responsible
+for this modified port.
+
+Omarchy's theme backgrounds (themes/<name>/backgrounds/) are not included, and
+the theme presets set no wallpaper. The images are third-party artwork that
+Omarchy publishes without a licence for each image (for example
+catppuccin/1-totoro.webp and lumon/01-united-in-severance.webp). Omarchy's MIT
+licence covers its own work, not that art.
+
+The Omarchy OSD's `osd` IPC target (plugins/osd/Osd.qml), which Ryoku answers
+itself, is `nomarchy-osd`; the omarchy-shell helpers and the app library's
+launch feedback call it there.

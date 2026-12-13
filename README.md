@@ -1,104 +1,124 @@
 # Ryostore
 
-The content catalogue for the [Ryoku](https://ryoku.dev) desktop. This is the
-repository behind **Ryostore**, the in-desktop store: everything you browse and
-install from Ryoku Settings and the Store lives here, and the shell fetches it
-from this repo's `main` on demand.
+The subshell catalogue for Ryoku v2 Hyperion. Every item is one folder with its source, metadata, licence, preview, tests and a generated manifest. Ryoku itself ships only the Orpheus and Kairos subshells; everything else lives here.
 
-Every top-level folder is one independent catalogue with its own `registry.json`
-index. An item is invisible to the desktop until it is listed in that registry.
+The `main` branch carries the Ryoku v2 catalogue. The [old branch](https://github.com/Ryoku-dev/ryostore/tree/old)
+preserves the v1 catalogue for legacy installations. Submit new subshells and
+independent parts against `main`. See the [migration reviews](docs/upstream-reviews/README.md)
+for the open upstream proposals carried over with their original contributor credits.
 
-| Catalogue | What it holds | Where it shows up |
-| --- | --- | --- |
-| `rices/` | Whole-desktop looks: window style, shell skin, colour mode, wallpaper | Settings -> Appearance -> Rices |
-| `plugins/` | Shell plugins: desktop widgets, frame popouts, and QS Bar widgets | Settings -> Add-ons -> Plugins |
-| `colorschemes/` | Colour schemes | Settings -> Colour scheme -> Download |
-| `lockscreens/` | Lockscreen looks | Settings -> Lockscreen |
-| `decors/` | Poster / ornament art for the desktop | Settings -> Appearance |
-| `barstyles/` | Bar skins | Settings -> Bar |
-| `docks/` | Docks: the app strip on a screen edge, shared by every bar style, built by the community | Edit desktop -> Dock |
-| `launchers/` | App launchers: what Super+Space opens, built by the community | Settings -> App Launcher |
-| `osds/` | On-screen display designs for volume, brightness and keyboard pop-ups | Settings -> Overlays |
-| `notifications/` | Notification card designs | Settings -> Overlays |
-| `sidebars/` | Designs for the Super+Esc sidebar | Settings -> Overlays |
-| `fastfetch/` | Fastfetch presets | Settings -> Fastfetch |
-| `launcher-images/` | Launcher hero images | Settings -> Appearance |
-| `livewalls/` | Live (video) wallpapers | ryowalls -> Ryoku source |
-| `bundles/` | Curated sets of packages, scripts, and plugins installed together | Settings -> Extras |
-| `nautilus/` | Right-click file-manager script packs (installed by a bundle) | Files right-click menu |
-| `ryotunes-skins/` | Ryotunes skins: palette, type, radii and motion for the music player | Ryotunes -> Settings -> Appearance |
+Run `bash tools/install-hooks.sh` in a trusted checkout to install the local
+scanner. Each reviewed exception in `security/exceptions.json` names one rule
+and one file by path and SHA-256, and expires on its stated date. A changed file
+needs a fresh review. Reinstall the hooks after reviewing policy changes.
 
-`installers/` holds small, auditable curl/script installers that a bundle item
-can reference; it is not a browsable catalogue of its own.
+New here? Start with [the first-item walkthrough](docs/first-item.md),
+[CONTRIBUTING.md](CONTRIBUTING.md) and [the acceptance requirements](docs/submissions.md).
+You write the code and `item.toml`; the build command generates manifests and the
+registry. For independent parts, see [docs/modular-subshells.md](docs/modular-subshells.md).
+To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 
-## Community maintenance and trust
+## Map
 
-**Community submissions, including plugins, are maintained by their contributors,
-not by the Ryoku team.** Submitting an item means taking responsibility for its
-compatibility, dependencies, bug fixes, security fixes, and future updates. When
-Ryoku changes, the contributor must return and update their item. A maintainer
-helping an item into the store does not transfer that responsibility to Ryoku.
-Unmaintained, incompatible, or unsafe items may be removed from the catalogue.
+| Path | What it is |
+|---|---|
+| `subshells/<id>/` | one folder per item, with its real bar, dock, launcher, widgets and extras |
+| `subshells/registry.json` | the single generated catalogue |
+| `customization/` | reserved categories for future customization content; empty apart from Git placeholders |
+| `templates/subshell/` | the one starter; `--bar-only` keeps only its independent bar |
+| `schema/item.schema.json` | schema for item metadata |
+| `schema/preset.schema.json` | schema for preset files, including the `system` block |
+| `tools/build.py` | validates items, writes manifests and registries; `--check` requires current generated files and measurements for downloadable items |
+| `tools/parts.py` | prints each item part's files and bytes and the loads the build could not follow, so an owner knows what to declare with `include` ([items.md](docs/items.md#parts)) |
+| `tools/new.py` | scaffolds an item from a template |
+| `tools/test.py` | runs every item's own tests |
+| `tools/upstream.py` | inspects and prepares protected upstream update PRs |
+| `tools/keybindings.py` | inventories shortcuts and checks porting announcements |
+| `tools/submissions.py` | checks PR evidence, classification and content declarations using trusted base tools |
+| `tools/measure.py` | measures each installed item against Orpheus inside a Ryoku desktop and writes `measurements/<id>.json` |
+| `tools/behaviour-allowlist.json` | reviewed exceptions to the compositor, Timer and Process checks ([review.md](docs/review.md#behaviour-checks)) |
+| `tools/platform.json` | the QML modules and `shell.services` names Ryoku provides to items |
+| `measurements/` | one resource record per subshell; its tier and delta go into the registry ([items.md](docs/items.md#resource-measurements)) |
+| `tests/` | tests for the tooling |
+| `docs/` | [items.md](docs/items.md) (`item.toml` and folder layout), [shells.md](docs/shells.md) (component contracts), [paths.md](docs/paths.md), [review.md](docs/review.md), [host-a-store.md](docs/host-a-store.md) (hosting a store users can add) |
+| `.github/workflows/check.yml` | catalogue validation and read-only item tests; item-owned workflows are named `<id>-*.yml` |
+| `.github/workflows/submissions.yml` | PR evidence and tags; declared/confirmed adult content is closed without running PR code |
 
-To pause downloads without delisting an item, supported product registries accept
-`"downloadPaused": true` and a user-facing `"downloadPauseReason"`. Updated Store
-clients keep the item visible as **Under construction**, block installs and
-updates, and still allow removal. Older clients do not enforce this flag.
-Remove these fields after the contributor's fix is ready to release.
+The reserved customization categories share one parent:
 
-Every item carries an `upstream`: the https project it comes from - an author's
-repo, or the catalogue folder in this repo when there is no separate home. The
-Store shows it as a link icon on the item so you can read the source before you
-install. An item may also carry an optional `discord` invite, shown as a Discord
-icon for reaching its author.
+```text
+customization/
+├── clipboard/
+├── desktop-widgets/
+├── notifications/
+├── quick-settings/
+├── rices/
+└── ryogami/
+```
 
-**Users remain responsible for reviewing the code they install and its updates.**
-Plugins, bar styles, docks, launchers, OSD designs, notification designs and
-sidebar designs run inside your desktop with your user permissions; being listed
-is not sandboxing, an endorsement, or a promise of safety. Review external
-commands, network access, file access, and any permission prompts before enabling
-an item. Do not install code you do not trust.
+`customization/desktop-widgets/` is for standalone desktop widgets. Widgets
+provided by a subshell stay inside that subshell's item folder.
 
-Ryostore provides automated security screening and maintainer review to filter out
-possible problems and reduce exposure. These are defensive filters, **not a
-complete security audit or a guarantee**: static analysis can miss malicious,
-obfuscated, or simply buggy behavior, and upstream dependencies can change.
-See [SECURITY.md](SECURITY.md) for the screening boundary, secure coding rules,
-local hooks, and vulnerability reporting.
+## One item, independent parts
 
-## Want to add something?
+```text
+subshells/<id>/
+├── item.toml
+├── README.md
+├── LICENSE
+├── preview.webp
+├── screenshots/
+├── qml/
+│   ├── bar/
+│   ├── dock/          # only when implemented
+│   ├── launcher/      # only when implemented
+│   ├── extras/        # full-desktop features, when present
+│   └── shared/
+├── data/              # assets and shortcut ledger
+├── bin/               # owned scripts, when needed
+└── tests/
+```
 
-Two guides, one job each:
+Full presets and packages supplying only independent components share this tree.
+`[shell] componentsOnly = true` marks an item without a full desktop preset;
+`standaloneBar = true` makes its bar available in Appearance. Users choose full
+presets in Desktop > Subshells and mix individual parts in Appearance. No second
+category, duplicate source tree or duplicate starter is needed.
 
-- **[DEVELOP.md](DEVELOP.md)** build it and test it live in Ryoku before you
-  submit. Point the running desktop at your local copy, watch it hot-reload, and
-  validate the catalogue.
-- **[CONTRIBUTING.md](CONTRIBUTING.md)** submit it: open a pull request, or fill
-  in the [submission form](https://github.com/ryoku-dev/ryostore/issues/new?template=submit-item.yml)
-  and a maintainer helps land it.
+## Paths
 
-Deep, per-catalogue authoring references live beside each catalogue
-(`plugins/AUTHORING.md`, `docks/AUTHORING.md`, `launchers/AUTHORING.md`,
-`osds/AUTHORING.md`, `notifications/AUTHORING.md`, `sidebars/AUTHORING.md`,
-`rices/AUTHORING.md`, `colorschemes/AUTHORING.md`, `fastfetch/AUTHORING.md`,
-`ryotunes-skins/AUTHORING.md`, `nautilus/AUTHORING.md`, `bundles/README.md`,
-`installers/README.md`, `livewalls/README.md`).
+| What | Where |
+|---|---|
+| Shipped subshell (Ryoku package) | `/usr/share/ryoku/config/quickshell/shell/subshells/<id>/`, materialized to `~/.config/quickshell/shell/subshells/<id>/` |
+| Installed store item (packed) | `$XDG_DATA_HOME/ryoku/subshells/<id>/bundle.tar.gz` |
+| Receipt | `$XDG_STATE_HOME/ryoku/store/subshells/<id>.json` |
+| Unpacked while in use | `$XDG_STATE_HOME/ryoku/store/unpacked/subshells/<id>/<digest>/` (mirrors the repo item folder) |
+| QML module links while in use | `$XDG_STATE_HOME/ryoku/store/qml/<module>` -> `<unpacked>/qml/<module>` |
+| Shells index the shell, Hub and daemon read | `$XDG_STATE_HOME/ryoku/store/shells.json` |
+| Selections | `~/.config/ryoku/shell.json` `barStyle`, `dock.design`; `~/.config/ryoku/launcher.json` `variant`; `~/.config/ryoku/widgets.json` desktop widget keys |
 
-## The rules, briefly
+`$XDG_DATA_HOME` defaults to `~/.local/share`, `$XDG_STATE_HOME` to `~/.local/state`. The digest is a SHA-256 over the item id, version and every file path and hash, so a new version unpacks to a new folder. `RYOSTORE_SHIPPED_ROOT` overrides the shipped root (`${XDG_CONFIG_HOME:-~/.config}/quickshell/shell`) for tests and labs. [docs/paths.md](docs/paths.md) explains when each path exists.
 
-- **One folder per item, listed in its catalogue's `registry.json`.** Nothing
-  ships until it is in the registry.
-- **Ship only what you have the right to ship.** Your own work, CC0, or content
-  under a licence that permits redistribution. Colour schemes, wallpapers, and
-  art are the usual traps.
-- **Run the check before you push:** `tests/validate-catalogue.sh`. Trusted CI
-  validates the catalogue on main; pull requests receive the isolated security
-  screen and catalogue-integrity checks described in [SECURITY.md](SECURITY.md).
-- **Plugins and Ryotunes skins carry a per-file manifest.** After any change to
-  such a product's files, regenerate it and its registry hash with
-  `tools/pack-product.py <category>/<id>` (e.g. `plugins/obsidian` or
-  `ryotunes-skins/nord-light`).
-  Remove generated `__pycache__`, `.pyc` and `.pyo` artifacts first; the packer
-  refuses to publish Python bytecode.
+## From repo folder to Loader
 
-  
+Take `subshells/qsbar/` with `[shell] entry = "qml/bar/Main.qml"`:
+
+1. **Repo folder.** `subshells/qsbar/` holds `item.toml`, `qml/`, `bin/`, `data/` and the rest. `tools/build.py` lists every file in `subshells/qsbar/manifest.json` and adds a row to `subshells/registry.json`.
+2. **Packed bundle.** `ryostore install subshells qsbar` downloads the files the manifest lists, checks each hash, stores them as `~/.local/share/ryoku/subshells/qsbar/bundle.tar.gz` and writes the receipt `~/.local/state/ryoku/store/subshells/qsbar.json`. Nothing is unpacked or loaded yet.
+3. **Unpacked folder.** Once `shell.json` says `"barStyle": "qsbar"` (or a selection names one of the item's contributions), `ryostore internal shells-sync` verifies the bundle and unpacks it to `~/.local/state/ryoku/store/unpacked/subshells/qsbar/<digest>/`, the same tree as the repo folder. Each `[shell] modules` root gets a link in `~/.local/state/ryoku/store/qml/`.
+4. **shells.json.** The same sync writes `~/.local/state/ryoku/store/shells.json`: every installed and shipped item, with `entry` set to `<unpacked>/qml/bar/Main.qml`, `inUse`, `prepared`, its contributions, and the active item's `activeOwns`.
+5. **Loader.** The shell's `Shells` singleton reads `shells.json`; the bar Loader's source is the active item's `entry`. Contributions load the same way through `Shells.contributions(kind)`. Switching away restarts the shell under the reload cover and prunes the unpacked folder and links.
+
+Shipped Orpheus and Kairos skip steps 1 to 3: their `shells.json` paths are relative to the shell config root.
+
+## The resource rule
+
+An installed item costs nothing unless it is the active bar style or one of its contributions is selected. It stays packed otherwise, no Ryoku file imports it, and a committed switch restarts the shell so nothing of the previous item keeps running.
+
+## Develop for Hyperion
+
+Start at [CONTRIBUTING.md](CONTRIBUTING.md). The [modular subshell tutorial](docs/modular-subshells.md)
+explains the folder tree, full presets and independent bar/dock/launcher entries.
+[Porting](docs/porting.md) covers platform services, safe preference migration,
+live appearance and native checks. [Showcases](docs/showcases.md) documents real
+screenshots, component groups and reproducible capture evidence.

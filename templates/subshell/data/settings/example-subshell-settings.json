@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Bar",
+      "icon": "dock_to_bottom",
+      "sections": [
+        {"id": "buttons", "title": "Buttons"}
+      ],
+      "rows": [
+        {
+          "id": "launcherButton",
+          "section": "buttons",
+          "label": "Applications button",
+          "control": "toggle",
+          "key": "launcherButton",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

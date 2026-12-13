@@ -1,0 +1,8 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Nomarchy"
+description = "Omarchy's System menu: lock, suspend, log out, reboot and shut down."
+# Runtime loads the app library by path; menu entries run the bin helpers through
+# bin/run-local. Host and the bar settings load only with the bar, the OSD plugin only
+# with the OSD part.
+include = ["qml/services/AppLibrary.qml", "bin"]
+exclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml", "qml/plugins/osd/Osd.qml"]

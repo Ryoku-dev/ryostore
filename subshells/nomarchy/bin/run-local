@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+item_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+export OMARCHY_PATH=${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/nomarchy
+export PATH=$item_dir/bin:$PATH
+if [[ ${1:-} == --command ]]; then
+  shift
+  exec bash -c "$1"
+fi
+exec "$@"

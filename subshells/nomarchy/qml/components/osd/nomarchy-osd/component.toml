@@ -1,0 +1,7 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Nomarchy"
+description = "Omarchy's volume, microphone and brightness overlay: a glyph, a level bar and the percentage."
+# Runtime loads the app library and this part's OSD plugin by path; the app library runs
+# commands through bin/run-local. Host and the bar settings load only with the bar.
+include = ["qml/services/AppLibrary.qml", "qml/plugins/osd/Osd.qml", "bin/run-local", "bin/omarchy-shell", "bin/omarchy-notification-send"]
+exclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml"]

@@ -1,0 +1,181 @@
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+import "../../"
+import "../../reusables"
+
+GuideModal {
+    id: issuePopup
+
+    preferredWidth: s(520)
+    padding: s(20)
+    cornerRadius: ThemeBackend.clampedBorderRadius
+    contentSpacing: s(14)
+    showHeader: false
+
+    property var app: null
+    property int copiedIndex: -1
+
+    readonly property var manualCodes: ["missing_config", "system_config", "read_only", "manual"]
+
+    readonly property var entries: {
+        let out = [];
+        if (!app) return out;
+        if (app.error !== "") {
+            out.push({ text: I18n.t("guide.theme.apps.status.error", { detail: "" }), code: app.error, file: "" });
+        }
+        for (let i = 0; i < app.issues.length; i++) {
+            let issue = app.issues[i];
+            let manual = manualCodes.indexOf(issue.code) >= 0;
+            out.push({
+                text: I18n.t("guide.theme.apps.issue." + issue.code, { file: issue.display || issue.file, line: manual ? "" : issue.line }),
+                code: manual ? issue.line : "",
+                file: manual ? issue.file : ""
+            });
+        }
+        return out;
+    }
+
+    function openFor(appData) {
+        app = appData;
+        copiedIndex = -1;
+        open();
+    }
+
+    Connections {
+        target: AppTheming
+
+        function onAppsChanged() {
+            if (!issuePopup.app) return;
+            let fresh = AppTheming.apps.find(a => a.id === issuePopup.app.id);
+            // Ryoku: an app Ryoku can't theme is never switched on, and its note stays open.
+            if (!fresh || (fresh.route !== "none" && !fresh.enabled) || (fresh.error === "" && fresh.issues.length === 0)) {
+                issuePopup.close();
+                return;
+            }
+            issuePopup.app = fresh;
+        }
+    }
+
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: issuePopup.s(10)
+
+        Text {
+            text: "󰀦"
+            color: ThemeBackend.red
+            font.family: ThemeBackend.fontFamily
+            font.pixelSize: issuePopup.s(18)
+        }
+
+        Text {
+            text: issuePopup.app ? issuePopup.app.name : ""
+            color: ThemeBackend.text
+            font.family: ThemeBackend.fontFamily
+            font.pixelSize: issuePopup.s(16)
+            font.bold: true
+            elide: Text.ElideRight
+            Layout.fillWidth: true
+        }
+
+        CloseButton {
+            size: issuePopup.s(30)
+            cornerRadius: issuePopup.s(8)
+            iconFontSize: issuePopup.s(14)
+            onClicked: issuePopup.close()
+        }
+    }
+
+    Repeater {
+        model: issuePopup.entries
+
+        delegate: ColumnLayout {
+            id: entryCol
+            required property var modelData
+            required property int index
+            Layout.fillWidth: true
+            spacing: issuePopup.s(8)
+
+            Text {
+                Layout.fillWidth: true
+                text: entryCol.modelData.text
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                color: ThemeBackend.text
+                font.family: ThemeBackend.fontFamily
+                font.pixelSize: issuePopup.s(12)
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                visible: entryCol.modelData.code !== ""
+                implicitHeight: codeRow.implicitHeight + issuePopup.s(16)
+                radius: ThemeBackend.borderRadius
+                color: Qt.alpha(ThemeBackend.surface0, 0.6)
+
+                RowLayout {
+                    id: codeRow
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.leftMargin: issuePopup.s(12)
+                    anchors.rightMargin: issuePopup.s(8)
+                    spacing: issuePopup.s(8)
+
+                    Text {
+                        Layout.fillWidth: true
+                        text: entryCol.modelData.code
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WrapAnywhere
+                        color: ThemeBackend.mauve
+                        font.family: ThemeBackend.fontFamily
+                        font.pixelSize: issuePopup.s(11)
+                    }
+
+                    IconButton {
+                        visible: entryCol.modelData.file !== ""
+                        size: issuePopup.s(28)
+                        cornerRadius: issuePopup.s(6)
+                        buttonIcon: "󰉋"
+                        iconFontSize: issuePopup.s(13)
+                        accentColor: ThemeBackend.surface1
+                        textColor: ThemeBackend.text
+                        onClicked: AppTheming.openFolder(entryCol.modelData.file.replace(/\/[^\/]*$/, ""))
+                    }
+
+                    IconButton {
+                        size: issuePopup.s(28)
+                        cornerRadius: issuePopup.s(6)
+                        buttonIcon: issuePopup.copiedIndex === entryCol.index ? "󰄬" : "󰆏"
+                        iconFontSize: issuePopup.s(13)
+                        accentColor: ThemeBackend.surface1
+                        textColor: issuePopup.copiedIndex === entryCol.index ? ThemeBackend.green : ThemeBackend.text
+                        onClicked: {
+                            Quickshell.execDetached(["wl-copy", "--", entryCol.modelData.code]);
+                            issuePopup.copiedIndex = entryCol.index;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Ryoku: where the user can act on these notes, Ryogami's Colours settings (own
+    // Matugen templates, the palette bridge service).
+    ClickButton {
+        Layout.alignment: I18n.rtl ? Qt.AlignLeft : Qt.AlignRight
+        implicitHeight: issuePopup.s(32)
+        horizontalPadding: issuePopup.s(14)
+        cornerRadius: ThemeBackend.borderRadius
+        buttonText: I18n.t("guide.theme.apps.open_settings", "Open colour settings")
+        buttonIcon: "󰏘"
+        iconFontSize: issuePopup.s(14)
+        textFontSize: issuePopup.s(12)
+        accentColor: ThemeBackend.mauve
+        textColor: ThemeBackend.crust
+        onTriggered: {
+            AppTheming.openFolder("");
+            issuePopup.close();
+        }
+    }
+}

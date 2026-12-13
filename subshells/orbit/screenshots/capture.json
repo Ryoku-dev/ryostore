@@ -1,0 +1,295 @@
+{
+  "item": "orbit",
+  "capture": "native niri output and direct grim regions; lossless WebP encoding",
+  "wallpaper": "/home/nero/Work/ryostore-revamped/subshells/python/tests/capture-wallpaper.png",
+  "wallpaperSha256": "5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d6235014",
+  "paletteCommand": "matugen --dry-run -j hex --source-color-index 0 image /home/nero/Work/ryostore-revamped/subshells/python/tests/capture-wallpaper.png",
+  "source": "/home/nero/Work/ryostore-revamped/barstyles/orbit",
+  "launcherOnly": false,
+  "states": {
+    "bar": {
+      "region": "0,0 1920x80",
+      "report": {
+        "bar": true,
+        "launcher": null,
+        "theme": {
+          "design": "material",
+          "colours": "wallpaper",
+          "dark": true,
+          "primary": "#a1ced7",
+          "surface": "#101510"
+        },
+        "resources": {
+          "sysinfo": 0,
+          "stats": 0,
+          "audio": 0,
+          "session": 0
+        }
+      },
+      "layers": [
+        {
+          "namespace": "bar-native-wallpaper",
+          "output": "winit",
+          "layer": "Background",
+          "keyboard_interactivity": "None"
+        },
+        {
+          "namespace": "ryoku-orbit",
+          "output": "winit",
+          "layer": "Overlay",
+          "keyboard_interactivity": "None"
+        },
+        {
+          "namespace": "ryoku-orbit-reserve",
+          "output": "winit",
+          "layer": "Top",
+          "keyboard_interactivity": "None"
+        }
+      ]
+    },
+    "network": {
+      "region": "1570,0 350x285",
+      "report": {
+        "bar": true,
+        "launcher": null,
+        "theme": {
+          "design": "material",
+          "colours": "wallpaper",
+          "dark": true,
+          "primary": "#a1ced7",
+          "surface": "#101510"
+        },
+        "resources": {
+          "sysinfo": 0,
+          "stats": 0,
+          "audio": 0,
+          "session": 0
+        }
+      },
+      "layers": [
+        {
+          "namespace": "bar-native-wallpaper",
+          "output": "winit",
+          "layer": "Background",
+          "keyboard_interactivity": "None"
+        },
+        {
+          "namespace": "ryoku-orbit",
+          "output": "winit",
+          "layer": "Overlay",
+          "keyboard_interactivity": "None"
+        },
+        {
+          "namespace": "ryoku-orbit-reserve",
+          "output": "winit",
+          "layer": "Top",
+          "keyboard_interactivity": "None"
+        }
+      ]
+    },
+    "audio": {
+      "region": "1570,0 350x430",
+      "report": {
+        "bar": true,
+        "launcher": null,
+        "theme": {
+          "design": "material",
+          "colours": "wallpaper",
+          "dark": true,
+          "primary": "#a1ced7",
+          "surface": "#101510"
+        },
+        "resources": {
+          "sysinfo": 0,
+          "stats": 0,
+          "audio": 0,
+          "session": 0
+        }
+      },
+      "layers": [
+        {
+          "namespace": "bar-native-wallpaper",
+          "output": "winit",
+          "layer": "Background",
+          "keyboard_interactivity": "None"
+        },
+        {
+          "namespace": "ryoku-orbit",
+          "output": "winit",
+          "layer": "Overlay",
+          "keyboard_interactivity": "None"
+        },
+        {
+          "namespace": "ryoku-orbit-reserve",
+          "output": "winit",
+          "layer": "Top",
+          "keyboard_interactivity": "None"
+        }
+      ]
+    }
+  },
+  "capturedAt": "2026-11-29T07:48:00.390331+00:00",
+  "sourceModuleStaging": {
+    "Ryoku.Ui": {
+      "path": "/home/nero/.cache/ryoku-hyperion-catalogue/bars/orbit-desktop-_c5e5ey1/imports/qml/Ryoku/Ui",
+      "source": "/home/nero/Work/hyperion/ryoku/ui"
+    },
+    "Lithic": {
+      "path": "/home/nero/.cache/ryoku-hyperion-catalogue/bars/orbit-desktop-_c5e5ey1/imports/qml/Lithic",
+      "source": "/home/nero/Work/hyperion/docs/lithic/library/qml/Lithic"
+    },
+    "Lithic.fonts": {
+      "path": "/home/nero/.cache/ryoku-hyperion-catalogue/bars/orbit-desktop-_c5e5ey1/imports/go/fonts",
+      "source": "/home/nero/Work/hyperion/docs/lithic/library/go/fonts"
+    }
+  },
+  "harnessSha256": {
+    "/home/nero/Work/ryostore-revamped/barstyles/qsbar/tests/native_check.py": "7eab9e478481d6d859ba73010a9b173542a299bb78194bff792ef99d5d0511c1",
+    "/home/nero/Work/ryostore-revamped/tools/ryostore_tools/desktop.py": "45dfe7ca138634c87de80d49cb38ea295ecca02e8b27955e4aa25b3b41476173"
+  },
+  "artifacts": "/home/nero/.cache/ryoku-hyperion-catalogue/bars/orbit-desktop-_c5e5ey1/bar",
+  "initial": {
+    "bar": true,
+    "launcher": null,
+    "theme": {
+      "design": "material",
+      "colours": "wallpaper",
+      "dark": true,
+      "primary": "#a1ced7",
+      "surface": "#101510"
+    },
+    "resources": {
+      "sysinfo": 0,
+      "stats": 0,
+      "audio": 0,
+      "session": 0
+    }
+  },
+  "filePreferences": [
+    {
+      "design": "lithic",
+      "colours": "wallpaper",
+      "dark": true,
+      "primary": "#7fcf86",
+      "surface": "#080f08"
+    },
+    {
+      "design": "material",
+      "colours": "wallpaper",
+      "dark": true,
+      "primary": "#a1ced7",
+      "surface": "#101510"
+    },
+    {
+      "design": "adwaita",
+      "colours": "wallpaper",
+      "dark": true,
+      "primary": "#a1ced7",
+      "surface": "#101510"
+    },
+    {
+      "design": "fluent",
+      "colours": "wallpaper",
+      "dark": true,
+      "primary": "#a1ced7",
+      "surface": "#101510"
+    },
+    {
+      "design": "adwaita",
+      "colours": "ryoku",
+      "dark": false,
+      "primary": "#ce5e32",
+      "surface": "#e8e6e4"
+    }
+  ],
+  "helpersBeforeUnload": [],
+  "helpersAfterUnload": [],
+  "unloadedBar": {
+    "report": {
+      "bar": false,
+      "launcher": null,
+      "theme": {
+        "design": "material",
+        "colours": "wallpaper",
+        "dark": true,
+        "primary": "#a1ced7",
+        "surface": "#101510"
+      },
+      "resources": {
+        "sysinfo": 0,
+        "stats": 0,
+        "audio": 0,
+        "session": 0
+      }
+    },
+    "layers": [
+      {
+        "namespace": "bar-native-wallpaper",
+        "output": "winit",
+        "layer": "Background",
+        "keyboard_interactivity": "None"
+      },
+      {
+        "namespace": "bar-native-sentinel",
+        "output": "winit",
+        "layer": "Top",
+        "keyboard_interactivity": "None"
+      }
+    ]
+  },
+  "unloadedAll": {
+    "report": {
+      "bar": false,
+      "launcher": null,
+      "theme": {
+        "design": "material",
+        "colours": "wallpaper",
+        "dark": true,
+        "primary": "#a1ced7",
+        "surface": "#101510"
+      },
+      "resources": {
+        "sysinfo": 0,
+        "stats": 0,
+        "audio": 0,
+        "session": 0
+      }
+    },
+    "layers": [
+      {
+        "namespace": "bar-native-wallpaper",
+        "output": "winit",
+        "layer": "Background",
+        "keyboard_interactivity": "None"
+      }
+    ]
+  },
+  "platformSha256": {
+    "ryoku/shell/quickshell/shell/services/Theme.qml": "5bf6058ed2fd25c9b24c832c5f16b4c34da00889a29debb783f3e2914368e326",
+    "ryoku/shell/quickshell/shell/barkit/StyleRect.qml": "d8154a04fc6cba3e87c853dc7706aa1e61f6722cd6dc417dbc17a78c38d7df4e",
+    "ryoku/ui/Singletons/StylePalette.qml": "813087fc755142463b2508216b4bcf4212f160503f81cba6d5d4a9d6cb31aa4f",
+    "ryoku/ui/Singletons/Tokens.qml": "2882ca17c3ea9d28a55badc904849148821e3e47cc2c495c27ef7ac3dc2a5428"
+  },
+  "sourceSha256": {
+    "qml/components/bar/orbit/Main.qml": "6c4249b3c5a60f9b1658d8f5c300afca0a6f99436a88267c77f109dea7a80608",
+    "qml/components/OrbitEqualizer.qml": "77ecd85d65ed09bceafad60a3c8446df1a41ebaa97cdf68cb9e7bbbd7edbd8b1",
+    "qml/components/OrbitIconButton.qml": "8e930659e9b3f64a6302b67d5491005966b0be0bbaeeacb869c94ba85d5154a0",
+    "qml/components/OrbitMetric.qml": "273de7b031abe8ee5ec00ae5fce0ddc673cef55fafea467b1c59617113dfb29f",
+    "qml/components/OrbitNode.qml": "0719f58d6d2a952b7793cbbe59e827974b3fd6a79316765dda54aa82de186185",
+    "qml/components/OrbitPopup.qml": "d9bc790c20e239c3dd836e8eba96bc1cd631c8e120b389b3ce893c3435d8b34d",
+    "qml/components/OrbitStage.qml": "6e8bbf4a2deedef55dce03541c004923d11edd3799c74e489211b48ba3ef0385",
+    "qml/components/OrbitTrajectory.qml": "9dd9f751d704fee782a8f3eaeacf2991c5345a103fbda8a00f8f6641a3233eb7",
+    "qml/components/TrayStrip.qml": "e089d73d0d9b5057d195726bec49dc1fe31d547bd7882e863f3f61cb81d464f1",
+    "qml/popouts/AudioPopout.qml": "1fa96dbbf06f113c17e339e2060cac668b712116162e4e09107fa6877fc39cc4",
+    "qml/popouts/BatteryPopout.qml": "042586d0c17fe4109e6ff4b348d8935f86ab77786b353d57ee2b94d1b1870ad1",
+    "qml/popouts/BluetoothPopout.qml": "fb1d361ec02fc493d4ee054e7dfc00e368e8a0dc89668c1587d441de42d2ad5b",
+    "qml/popouts/MediaPopout.qml": "add4bd325dcd5000200615094d9a9a977601c26dce81fd5b1401e3a640e423d4",
+    "qml/popouts/NetworkPopout.qml": "6062d6822b788d5da9405c369c53584d0b2ae94d1eaa68fd82d22853cae527d5"
+  },
+  "passed": true,
+  "sourceSnapshots": {
+    "/home/nero/Work/ryostore-revamped/barstyles/qsbar/tests/native_check.py": "/home/nero/.cache/ryoku-hyperion-catalogue/bars/capture-harness-before-qs-layout/native_check.py",
+    "/home/nero/Work/ryostore-revamped/tools/ryostore_tools/desktop.py": "/home/nero/.cache/ryoku-hyperion-catalogue/bars/capture-harness-before-qs-layout/desktop.py"
+  },
+  "postCaptureHelperChanges": "The shared native helper later adopted Desktop runtime aliases and public QS Bar settings navigation. Capture timestamps and helper hashes remain unchanged. Exact original helper content is resolved through sourceSnapshots; the Desktop snapshot was reconstructed by reversing the runtime-alias addition and verified against its original recorded SHA256."
+}

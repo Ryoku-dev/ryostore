@@ -1,0 +1,24 @@
+{
+  "components": {
+    "bar": "minflair",
+    "cheatsheet": "minflair-keybindscheatsheet",
+    "clipboard": "minflair-clipboard",
+    "launcher": "minflair-launcher",
+    "lockscreen": "minflair-lockscreen",
+    "notification": "minflair-notifications",
+    "osd": "minflair-osd",
+    "powerMenu": "minflair-powermenu",
+    "recording": "minflair-recording",
+    "sidebar": "minflair-controlcenter",
+    "wallpaperPicker": "minflair-wallpaperselector"
+  },
+  "settings": {},
+  "system": {
+    "mode": "light",
+    "colorscheme": "minflair-default-light",
+    "windows": {
+      "activeBorder": "primary",
+      "inactiveBorder": "outline"
+    }
+  }
+}

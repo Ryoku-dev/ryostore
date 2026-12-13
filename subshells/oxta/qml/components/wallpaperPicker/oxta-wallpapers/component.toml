@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "0xta Wallpapers"
+description = "Ambxst's wallpaper grid with type and folder filters, per-screen mode, palette tint and the Material scheme selector, over Ryogami's library. Opens on the island's dashboard with the whole 0xta desktop, else in its own island-shaped panel; Ryogami applies the choice."

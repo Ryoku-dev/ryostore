@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "CHROMA Toasts"
+description = "CHROMA's notification toast: urgency accent edge and border, icon block, app name with a CRITICAL or LIVE tag, summary, two body lines and a dismiss button."

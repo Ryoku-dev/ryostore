@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# omarchy:summary=Shut down the computer
+# Ryoku: the power action is Ryoku's (`ryoku-host power`); Nomarchy's host
+# fades in the shutdown cover first, as omarchy-system does.
+
+set -uo pipefail
+
+action=poweroff
+[[ ${0##*/} == omarchy-system-reboot ]] && action=reboot
+
+cover_shown=0
+cover_ms=$(omarchy-shell nomarchy showShutdownCover 2>/dev/null || true)
+if [[ $cover_ms =~ ^[0-9]+$ ]]; then
+  cover_shown=1
+  if (( cover_ms > 0 )); then
+    wait_ms=$(( cover_ms + 100 ))
+    printf -v wait_sec '%d.%03d' $(( wait_ms / 1000 )) $(( wait_ms % 1000 ))
+    sleep "$wait_sec"
+  fi
+fi
+
+ryoku-host power "$action"
+status=$?
+if (( status != 0 && cover_shown )); then
+  omarchy-shell -q nomarchy hideShutdownCover
+fi
+exit "$status"

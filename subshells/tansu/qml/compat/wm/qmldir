@@ -1,0 +1,4 @@
+module tansu.compat.wm
+singleton Hyprland 1.0 Hyprland.qml
+HyprlandFocusGrab 1.0 HyprlandFocusGrab.qml
+GlobalShortcut 1.0 GlobalShortcut.qml

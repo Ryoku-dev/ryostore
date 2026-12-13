@@ -1,0 +1,3318 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-7923a3dc7e26c33d",
+      "reason": "Receives the colour the picker returns and shows it; the picker itself starts from imi's own UI, so this callback gets no chord.",
+      "sourceId": "7923a3dc7e26c33d",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "launchVideoEditor",
+        "handle",
+        "<path>"
+      ],
+      "id": "local-1db27704cadaf2be",
+      "reason": "IPC target `launchVideoEditor` (handle), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "1db27704cadaf2be",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "videoEditorRender",
+        "open"
+      ],
+      "id": "local-e794a142b458681a",
+      "reason": "IPC target `videoEditorRender` (mock, open, openFile, toggle, toggleFile, close, back), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "e794a142b458681a",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "videoEditor",
+        "toggle"
+      ],
+      "id": "local-ecca019ba13942b9",
+      "reason": "IPC target `videoEditor` (toggle, toggleFile, open, openFile, close), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "ecca019ba13942b9",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "videoEditor",
+        "toggle"
+      ],
+      "id": "local-0456140836f5e310",
+      "reason": "Upstream shortcut videoEditorToggle. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is videoEditor toggle over IPC. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "0456140836f5e310",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "recordingToolbar",
+        "toggle"
+      ],
+      "id": "local-717acbf4d39586c4",
+      "reason": "IPC target `recordingToolbar` opens Imi's recording toolbar; capture runs through Ryoku's Recorder. Add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "717acbf4d39586c4",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "recordingToolbar",
+        "toggle"
+      ],
+      "id": "local-3436c3e49ffb0eae",
+      "reason": "Upstream shortcut recordingToolbarToggle. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is recordingToolbar toggle over IPC. Add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "3436c3e49ffb0eae",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "settings",
+        "toggle"
+      ],
+      "id": "local-31bc45941f3bcd5f",
+      "reason": "IPC target `settings` (toggle, open, openPage, openSection, openSubPage), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "31bc45941f3bcd5f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "welcome",
+        "toggle"
+      ],
+      "id": "local-4f8683ae2aad0449",
+      "reason": "IPC target `welcome` (toggle, open, close), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "4f8683ae2aad0449",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "imi-osd",
+        "toggle"
+      ],
+      "id": "local-afa67f9976c3ccfd",
+      "reason": "IPC target `imi-osd` (trigger, toggle, hide, open, pill), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "afa67f9976c3ccfd",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "settings",
+        "toggle"
+      ],
+      "id": "local-f2fa7007b0127654",
+      "reason": "Upstream shortcut settingsToggle. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is settings toggle over IPC. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "f2fa7007b0127654",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "imi-phone",
+        "keyboard"
+      ],
+      "id": "local-93d23af65ff0b9fb",
+      "reason": "IPC target `imi-phone` (keyboard, mirror, closeMirror, mirrorWindow, stopMirroring, toggleRecording), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "93d23af65ff0b9fb",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "searchPanel",
+        "open",
+        "<panelId>"
+      ],
+      "id": "local-e522320e1d2f9fe1",
+      "reason": "IPC target `searchPanel` (open), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "e522320e1d2f9fe1",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarRight",
+        "toggle"
+      ],
+      "id": "local-e9a566fd75e0bcdf",
+      "reason": "IPC target `sidebarRight` (toggle, close, open), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "e9a566fd75e0bcdf",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "appDrawer",
+        "toggle"
+      ],
+      "id": "local-721f759ea85b171d",
+      "reason": "Upstream shortcut appDrawerToggle. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is appDrawer toggle over IPC. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "721f759ea85b171d",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "recents",
+        "toggle"
+      ],
+      "id": "local-49a8f57a223f1e2e",
+      "reason": "Upstream shortcut recentsToggle. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is recents toggle over IPC. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "49a8f57a223f1e2e",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "appDrawer",
+        "toggle"
+      ],
+      "id": "local-94c253dd536b518a",
+      "reason": "IPC target `appDrawer` (toggle, close, open), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "94c253dd536b518a",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tabletApp",
+        "open",
+        "<appId>"
+      ],
+      "id": "local-62ba6a06e6421471",
+      "reason": "IPC target `tabletApp` (open, close), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "62ba6a06e6421471",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "recents",
+        "toggle"
+      ],
+      "id": "local-1eef4be4c33f2853",
+      "reason": "IPC target `recents` (toggle, close, open), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "1eef4be4c33f2853",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarLeft",
+        "toggle"
+      ],
+      "id": "local-a4fea2a0b504662e",
+      "reason": "IPC target `sidebarLeft` (toggle, close, open), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "a4fea2a0b504662e",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarRight",
+        "toggle"
+      ],
+      "id": "local-b3c20b7e9a1746cf",
+      "reason": "Upstream shortcut sidebarRightToggle. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is sidebarRight toggle over IPC. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "b3c20b7e9a1746cf",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarRight",
+        "open"
+      ],
+      "id": "local-882331028618ff96",
+      "reason": "Upstream shortcut sidebarRightOpen. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is sidebarRight open over IPC. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "882331028618ff96",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarRight",
+        "close"
+      ],
+      "id": "local-1435f7a9ed413b75",
+      "reason": "Upstream shortcut sidebarRightClose. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is sidebarRight close over IPC. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "1435f7a9ed413b75",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarLeft",
+        "toggle"
+      ],
+      "id": "local-9281a59032246182",
+      "reason": "Upstream shortcut sidebarLeftToggle. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is sidebarLeft toggle over IPC. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "9281a59032246182",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarLeft",
+        "open"
+      ],
+      "id": "local-7d90b7d20a9e1d0a",
+      "reason": "Upstream shortcut sidebarLeftOpen. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is sidebarLeft open over IPC. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "7d90b7d20a9e1d0a",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarLeft",
+        "close"
+      ],
+      "id": "local-4171a591f1eb25ad",
+      "reason": "Upstream shortcut sidebarLeftClose. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is sidebarLeft close over IPC. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "4171a591f1eb25ad",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-74014a9180fb7e9f",
+      "reason": "Upstream shortcut workspaceNumber. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. Hold-Super workspace numbers need key press and release events from the compositor and have no IPC equivalent.",
+      "sourceId": "74014a9180fb7e9f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "editMode",
+        "toggle"
+      ],
+      "id": "local-240bfec6e7d3dbf0",
+      "reason": "IPC target `editMode` (toggle, open, close), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "240bfec6e7d3dbf0",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "editMode",
+        "toggle"
+      ],
+      "id": "local-c7741e770d642e93",
+      "reason": "Upstream shortcut editModeToggle, which upstream binds to Super+Shift+E. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it (Super+Shift+E is unused by Ryoku; Super+Shift+D stays Ryoku's Stage Editor). The same action is editMode toggle over IPC; the imi desktop mounts Edit Mode's chrome while the mode is on. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "c7741e770d642e93",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaMode",
+        "toggle"
+      ],
+      "id": "local-bde675e1099dae7e",
+      "reason": "IPC target `mediaMode` (toggle, open, close, chooseFiles, chooseFolder, setImmersiveLayout, setPanelsVisible, setImmersiveOptionsOpen, setMusicVideo, musicVideoStatus), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "bde675e1099dae7e",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "imi",
+        "open"
+      ],
+      "id": "local-f63fd3507f14b96e",
+      "reason": "IPC target `imi` (open, openSettings, toggle), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "f63fd3507f14b96e",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "imi-desktopIcons",
+        "refresh"
+      ],
+      "id": "local-56f5ccb9b1d3b4b6",
+      "reason": "IPC target `imi-desktopIcons` (toggleHidden, refresh, newFolder, newFile, openFolder, sort, align, undo, biggerIcons, smallerIcons), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "56f5ccb9b1d3b4b6",
+      "status": "ported"
+    },
+    {
+      "chord": "SUPER+SHIFT+R",
+      "command": [],
+      "id": "local-2cf33a39b2bfa491",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "2cf33a39b2bfa491",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-05a0003b22b9927f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "05a0003b22b9927f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "launcherSearch",
+        "setQuery",
+        "<q>"
+      ],
+      "id": "local-0c3de579664a078f",
+      "reason": "IPC target `launcherSearch` (setQuery), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "0c3de579664a078f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-4d62897b016a31b6",
+      "reason": "osdCapsLock observes a non-consuming lock-key release. A global command would intercept the lock key.",
+      "sourceId": "4d62897b016a31b6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-6828e1ea433a7dba",
+      "reason": "osdNumLock observes a non-consuming lock-key release. A global command would intercept the lock key.",
+      "sourceId": "6828e1ea433a7dba",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osdVolume",
+        "toggle"
+      ],
+      "id": "local-5b52e1375303120d",
+      "reason": "The loaded component exposes osdVolume.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "5b52e1375303120d",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osdVolume",
+        "trigger"
+      ],
+      "id": "local-3d2392f07e54940a",
+      "reason": "The loaded component exposes osdVolume.trigger() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "3d2392f07e54940a",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osdVolume",
+        "hide"
+      ],
+      "id": "local-a5164d4b586c52ee",
+      "reason": "The loaded component exposes osdVolume.hide() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "a5164d4b586c52ee",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osdVolume",
+        "toggle"
+      ],
+      "id": "local-7bb5361c25469375",
+      "reason": "The loaded component exposes osdVolume.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "7bb5361c25469375",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osdVolume",
+        "trigger"
+      ],
+      "id": "local-3f98889bfb80a108",
+      "reason": "The loaded component exposes osdVolume.trigger() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "3f98889bfb80a108",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osdVolume",
+        "hide"
+      ],
+      "id": "local-1d700d1daf8f960f",
+      "reason": "The loaded component exposes osdVolume.hide() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "1d700d1daf8f960f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "dynamicIsland",
+        "toggleDashboard"
+      ],
+      "id": "local-df8ef3dd169f84ad",
+      "reason": "The loaded component exposes dynamicIsland.toggleDashboard() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "df8ef3dd169f84ad",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "toggle"
+      ],
+      "id": "local-ca0e7590e90499bd",
+      "reason": "The loaded component exposes bar.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "ca0e7590e90499bd",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "toggle"
+      ],
+      "id": "local-ffeef2f34eb93423",
+      "reason": "The loaded component exposes bar.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "ffeef2f34eb93423",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "open"
+      ],
+      "id": "local-119730f980678a84",
+      "reason": "The loaded component exposes bar.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "119730f980678a84",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "close"
+      ],
+      "id": "local-d5baa72a3967468f",
+      "reason": "The loaded component exposes bar.close() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "d5baa72a3967468f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "clock",
+        "toggle"
+      ],
+      "id": "local-95c47989b324f164",
+      "reason": "The loaded component exposes clock.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "95c47989b324f164",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "clock",
+        "open"
+      ],
+      "id": "local-003bebbd0e4be9b5",
+      "reason": "The loaded component exposes clock.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "003bebbd0e4be9b5",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "clock",
+        "close"
+      ],
+      "id": "local-081d0ed25b508c03",
+      "reason": "The loaded component exposes clock.close() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "081d0ed25b508c03",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "clock",
+        "toggle"
+      ],
+      "id": "local-6ee06ea616e78ed2",
+      "reason": "The loaded component exposes clock.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "6ee06ea616e78ed2",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-fdc28a55239a914a",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "fdc28a55239a914a",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-02a9fa3faf664672",
+      "reason": "bedtime IPC. The schedule is edited in the clock. No global key changes an active bedtime routine.",
+      "sourceId": "02a9fa3faf664672",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-cc1140ecbb3adaf6",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "cc1140ecbb3adaf6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-b6beb2c50cb27544",
+      "reason": "googleDriveBackup IPC. A backup affects remote data. Leave start and cancel with the backup UI.",
+      "sourceId": "b6beb2c50cb27544",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-28fa7b917fd411a7",
+      "reason": "reminders IPC. Reminder actions require the selected reminder or a new reminder payload.",
+      "sourceId": "28fa7b917fd411a7",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ede1b904de7cb3f1",
+      "reason": "remindersSync IPC. Account synchronization is controlled from the reminders UI.",
+      "sourceId": "ede1b904de7cb3f1",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaControls",
+        "toggle"
+      ],
+      "id": "local-46fb947195b0d9c9",
+      "reason": "The loaded component exposes mediaControls.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "46fb947195b0d9c9",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaControls",
+        "toggle"
+      ],
+      "id": "local-9073c2d1ec07a8f1",
+      "reason": "The loaded component exposes mediaControls.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "9073c2d1ec07a8f1",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaControls",
+        "open"
+      ],
+      "id": "local-41e38b9769ed7445",
+      "reason": "The loaded component exposes mediaControls.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "41e38b9769ed7445",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaControls",
+        "close"
+      ],
+      "id": "local-282a562dea01416b",
+      "reason": "The loaded component exposes mediaControls.close() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "282a562dea01416b",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "modes",
+        "toggle"
+      ],
+      "id": "local-62a49f23427e4902",
+      "reason": "The loaded component exposes modes.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "62a49f23427e4902",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "modes",
+        "open"
+      ],
+      "id": "local-3f8e87a03d9a52ce",
+      "reason": "The loaded component exposes modes.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "3f8e87a03d9a52ce",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "modes",
+        "close"
+      ],
+      "id": "local-5953af5b42f4425f",
+      "reason": "The loaded component exposes modes.close() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "5953af5b42f4425f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-e3591e69e44d07e2",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "e3591e69e44d07e2",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-1a14c3ecfc338c27",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1a14c3ecfc338c27",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ad9255a9dee4b945",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ad9255a9dee4b945",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-757ad70e61be4cf3",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "757ad70e61be4cf3",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-874fc9f54a96a1c5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "874fc9f54a96a1c5",
+      "status": "excluded"
+    },
+    {
+      "chord": "RETURN",
+      "command": [],
+      "id": "local-512467001d60edf7",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "512467001d60edf7",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "session",
+        "toggle"
+      ],
+      "id": "local-5790c7eca9c58e7f",
+      "reason": "The loaded component exposes session.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "5790c7eca9c58e7f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "session",
+        "toggle"
+      ],
+      "id": "local-c6a8950ea2ba0b64",
+      "reason": "The loaded component exposes session.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "c6a8950ea2ba0b64",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "session",
+        "open"
+      ],
+      "id": "local-f3bb884dc9da2c97",
+      "reason": "The loaded component exposes session.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "f3bb884dc9da2c97",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "session",
+        "close"
+      ],
+      "id": "local-cae57c05874d6610",
+      "reason": "The loaded component exposes session.close() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "cae57c05874d6610",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-b2e42ce5a14c8f8a",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "b2e42ce5a14c8f8a",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+D",
+      "command": [],
+      "id": "local-e2c083e5d6d03cdc",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "e2c083e5d6d03cdc",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-562ec310dcb60b01",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "562ec310dcb60b01",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+O",
+      "command": [],
+      "id": "local-00e040e7da7b6b2f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "00e040e7da7b6b2f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-a76364a64555c1e1",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a76364a64555c1e1",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+P",
+      "command": [],
+      "id": "local-44d0d41204918614",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "44d0d41204918614",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-31af9e7fdea927ab",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "31af9e7fdea927ab",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+TAB",
+      "command": [],
+      "id": "local-84e6d0b993180cf6",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "84e6d0b993180cf6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-28370f98c88286d4",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "28370f98c88286d4",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+TAB",
+      "command": [],
+      "id": "local-01b57f20ed86fcb4",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "01b57f20ed86fcb4",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-083c7603548173f6",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "083c7603548173f6",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+D",
+      "command": [],
+      "id": "local-e07db08e09fd32af",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "e07db08e09fd32af",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-cb0a18ceb905a224",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "cb0a18ceb905a224",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+O",
+      "command": [],
+      "id": "local-f9af48e799f8f5ec",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "f9af48e799f8f5ec",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-b966b1c270d0a6c6",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "b966b1c270d0a6c6",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+P",
+      "command": [],
+      "id": "local-6341435fa5dacef5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "6341435fa5dacef5",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-2d707dfa86274306",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "2d707dfa86274306",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+TAB",
+      "command": [],
+      "id": "local-c09ba0a38c7144be",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c09ba0a38c7144be",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-eccb0c4bb5af3156",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "eccb0c4bb5af3156",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+TAB",
+      "command": [],
+      "id": "local-dbbf37f6f0616e6f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "dbbf37f6f0616e6f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-dc694bfebd13b957",
+      "reason": "Detaching the left sidebar requires its current output and attachment state. The open and close commands do not preserve that interaction.",
+      "sourceId": "dc694bfebd13b957",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-5f88d847797069e9",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "5f88d847797069e9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-0116bbd4c82c52e8",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0116bbd4c82c52e8",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-abed28954700cbb9",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "abed28954700cbb9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-69207360ebceef28",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "69207360ebceef28",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-165dd78f76531902",
+      "reason": "alarmService IPC. Alarm management acts on a particular alarm or wake event.",
+      "sourceId": "165dd78f76531902",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-b96ec226130b5f9e",
+      "reason": "barPopup IPC. Popup selection requires a widget name. Named popup endpoints are inventoried separately.",
+      "sourceId": "b96ec226130b5f9e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-73cb1a3b1fefe652",
+      "reason": "barPopups IPC. Popup selection requires a widget name. Named popup endpoints are inventoried separately.",
+      "sourceId": "73cb1a3b1fefe652",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "clockPopup",
+        "toggle"
+      ],
+      "id": "local-c23dfdfe91b0c305",
+      "reason": "The loaded component exposes clockPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "c23dfdfe91b0c305",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barClockPopup",
+        "toggle"
+      ],
+      "id": "local-06ae950415d27151",
+      "reason": "The loaded component exposes barClockPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "06ae950415d27151",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "weatherPopup",
+        "toggle"
+      ],
+      "id": "local-5fec1af1331123d3",
+      "reason": "The loaded component exposes weatherPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "5fec1af1331123d3",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barWeatherPopup",
+        "toggle"
+      ],
+      "id": "local-e1471873e026d034",
+      "reason": "The loaded component exposes barWeatherPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "e1471873e026d034",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "batteryPopup",
+        "toggle"
+      ],
+      "id": "local-7883c3231f6ab0d3",
+      "reason": "The loaded component exposes batteryPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "7883c3231f6ab0d3",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barBatteryPopup",
+        "toggle"
+      ],
+      "id": "local-f2729e9664dcaad6",
+      "reason": "The loaded component exposes barBatteryPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "f2729e9664dcaad6",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bluetoothPopup",
+        "toggle"
+      ],
+      "id": "local-fb295635f8526e6e",
+      "reason": "The loaded component exposes bluetoothPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "fb295635f8526e6e",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barBluetoothPopup",
+        "toggle"
+      ],
+      "id": "local-9ed52b7d5adef1ac",
+      "reason": "The loaded component exposes barBluetoothPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "9ed52b7d5adef1ac",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "resourcesPopup",
+        "toggle"
+      ],
+      "id": "local-22fe950df7ab3479",
+      "reason": "The loaded component exposes resourcesPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "22fe950df7ab3479",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barResourcesPopup",
+        "toggle"
+      ],
+      "id": "local-811540ca20604a67",
+      "reason": "The loaded component exposes barResourcesPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "811540ca20604a67",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "keyboardLayoutPopup",
+        "toggle"
+      ],
+      "id": "local-3d0c1f06c377a417",
+      "reason": "The loaded component exposes keyboardLayoutPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "3d0c1f06c377a417",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barKeyboardPopup",
+        "toggle"
+      ],
+      "id": "local-68e2c740d7a84621",
+      "reason": "The loaded component exposes barKeyboardPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "68e2c740d7a84621",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "activeWindowPopup",
+        "toggle"
+      ],
+      "id": "local-5d913b69e425d805",
+      "reason": "The loaded component exposes activeWindowPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "5d913b69e425d805",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barActiveWindowPopup",
+        "toggle"
+      ],
+      "id": "local-a39166f2aca75309",
+      "reason": "The loaded component exposes barActiveWindowPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "a39166f2aca75309",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sportsPopup",
+        "toggle"
+      ],
+      "id": "local-16babbe7d5305817",
+      "reason": "The loaded component exposes sportsPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "16babbe7d5305817",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barSportsPopup",
+        "toggle"
+      ],
+      "id": "local-de7e3f06f94b38f6",
+      "reason": "The loaded component exposes barSportsPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "de7e3f06f94b38f6",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "portWatcherPopup",
+        "toggle"
+      ],
+      "id": "local-fc98285492fd7d25",
+      "reason": "The loaded component exposes portWatcherPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "fc98285492fd7d25",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barPortWatcherPopup",
+        "toggle"
+      ],
+      "id": "local-0f4265d6d5318b2d",
+      "reason": "The loaded component exposes barPortWatcherPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "0f4265d6d5318b2d",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "privacyPopup",
+        "toggle"
+      ],
+      "id": "local-bb6cea922001b688",
+      "reason": "The loaded component exposes privacyPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "bb6cea922001b688",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barPrivacyPopup",
+        "toggle"
+      ],
+      "id": "local-9fe0c53ff707aefd",
+      "reason": "The loaded component exposes barPrivacyPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "9fe0c53ff707aefd",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "aiPlanUsagePopup",
+        "toggle"
+      ],
+      "id": "local-a38dbc333233ec9a",
+      "reason": "The loaded component exposes aiPlanUsagePopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "a38dbc333233ec9a",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barAiPlanUsagePopup",
+        "toggle"
+      ],
+      "id": "local-fb7460374c5a90d9",
+      "reason": "The loaded component exposes barAiPlanUsagePopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "fb7460374c5a90d9",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaPopup",
+        "toggle"
+      ],
+      "id": "local-0af4076488a1fcac",
+      "reason": "The loaded component exposes mediaPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "0af4076488a1fcac",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barMediaPopup",
+        "toggle"
+      ],
+      "id": "local-4f50d75d1edce5f0",
+      "reason": "The loaded component exposes barMediaPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "4f50d75d1edce5f0",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "trayPopup",
+        "toggle"
+      ],
+      "id": "local-76d75a181b26647d",
+      "reason": "The loaded component exposes trayPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "76d75a181b26647d",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barTrayPopup",
+        "toggle"
+      ],
+      "id": "local-da4efca30eb04aaf",
+      "reason": "The loaded component exposes barTrayPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "da4efca30eb04aaf",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "recordPopup",
+        "toggle"
+      ],
+      "id": "local-1b07a92b381e58f7",
+      "reason": "The loaded component exposes recordPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "1b07a92b381e58f7",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barRecordPopup",
+        "toggle"
+      ],
+      "id": "local-e819365c9c90674d",
+      "reason": "The loaded component exposes barRecordPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "e819365c9c90674d",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "dictationPopup",
+        "toggle"
+      ],
+      "id": "local-60add9b2983b32b3",
+      "reason": "The loaded component exposes dictationPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "60add9b2983b32b3",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barDictationPopup",
+        "toggle"
+      ],
+      "id": "local-39258e2c661bc1a5",
+      "reason": "The loaded component exposes barDictationPopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "39258e2c661bc1a5",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "modePopup",
+        "toggle"
+      ],
+      "id": "local-355851d5dc1aa7d9",
+      "reason": "The loaded component exposes modePopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "355851d5dc1aa7d9",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barModePopup",
+        "toggle"
+      ],
+      "id": "local-6b8e39844ce64a12",
+      "reason": "The loaded component exposes barModePopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "6b8e39844ce64a12",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "screenSharePopup",
+        "toggle"
+      ],
+      "id": "local-d5d6fd88988516ae",
+      "reason": "The loaded component exposes screenSharePopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "d5d6fd88988516ae",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barScreenSharePopup",
+        "toggle"
+      ],
+      "id": "local-2f57ae8e9d1b33dc",
+      "reason": "The loaded component exposes barScreenSharePopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "2f57ae8e9d1b33dc",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "shellUpdatePopup",
+        "toggle"
+      ],
+      "id": "local-f83c844e6fabf36e",
+      "reason": "The loaded component exposes shellUpdatePopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "f83c844e6fabf36e",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "barShellUpdatePopup",
+        "toggle"
+      ],
+      "id": "local-bf8a8b9ba84b93ec",
+      "reason": "The loaded component exposes barShellUpdatePopup.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "bf8a8b9ba84b93ec",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-f67fc2ea351dc61d",
+      "reason": "calendar IPC. The calendar handles app arguments or account synchronization in context.",
+      "sourceId": "f67fc2ea351dc61d",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-9a624031de6038f7",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "9a624031de6038f7",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-1cb757d4cdb648fe",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1cb757d4cdb648fe",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-6c247bb44134c9b3",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "6c247bb44134c9b3",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-a9e2a480220d43c9",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a9e2a480220d43c9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-138aa438fcdef81f",
+      "reason": "modes IPC. Routine selection and activation depend on the user’s saved mode identifiers.",
+      "sourceId": "138aa438fcdef81f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-bb3a1c0a439886ac",
+      "reason": "This registration depends on a user-defined mode or action. A fixed shortcut would address the wrong entry.",
+      "sourceId": "bb3a1c0a439886ac",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-43c6660730402584",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "43c6660730402584",
+      "status": "excluded"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "7923a3dc7e26c33d",
+          "line": 1695,
+          "source": "qml/GlobalStates.qml",
+          "target": "pickColor"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "1db27704cadaf2be",
+          "line": 1727,
+          "source": "qml/GlobalStates.qml",
+          "target": "launchVideoEditor"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "e794a142b458681a",
+          "line": 1747,
+          "source": "qml/GlobalStates.qml",
+          "target": "videoEditorRender"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "ecca019ba13942b9",
+          "line": 1791,
+          "source": "qml/GlobalStates.qml",
+          "target": "videoEditor"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "0456140836f5e310",
+          "line": 1818,
+          "name": "videoEditorToggle",
+          "source": "qml/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "717acbf4d39586c4",
+          "line": 1869,
+          "source": "qml/GlobalStates.qml",
+          "target": "recordingToolbar"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "3436c3e49ffb0eae",
+          "line": 1906,
+          "name": "recordingToolbarToggle",
+          "source": "qml/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "31bc45941f3bcd5f",
+          "line": 2051,
+          "source": "qml/GlobalStates.qml",
+          "target": "settings"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "4f8683ae2aad0449",
+          "line": 2075,
+          "source": "qml/GlobalStates.qml",
+          "target": "welcome"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "afa67f9976c3ccfd",
+          "line": 2092,
+          "source": "qml/GlobalStates.qml",
+          "target": "imi-osd"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "f2fa7007b0127654",
+          "line": 2127,
+          "name": "settingsToggle",
+          "source": "qml/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "93d23af65ff0b9fb",
+          "line": 2678,
+          "source": "qml/GlobalStates.qml",
+          "target": "imi-phone"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "e522320e1d2f9fe1",
+          "line": 3150,
+          "source": "qml/GlobalStates.qml",
+          "target": "searchPanel"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "e9a566fd75e0bcdf",
+          "line": 3281,
+          "source": "qml/GlobalStates.qml",
+          "target": "sidebarRight"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "721f759ea85b171d",
+          "line": 3300,
+          "name": "appDrawerToggle",
+          "source": "qml/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "49a8f57a223f1e2e",
+          "line": 3306,
+          "name": "recentsToggle",
+          "source": "qml/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "94c253dd536b518a",
+          "line": 3313,
+          "source": "qml/GlobalStates.qml",
+          "target": "appDrawer"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "62ba6a06e6421471",
+          "line": 3331,
+          "source": "qml/GlobalStates.qml",
+          "target": "tabletApp"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "1eef4be4c33f2853",
+          "line": 3344,
+          "source": "qml/GlobalStates.qml",
+          "target": "recents"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "a4fea2a0b504662e",
+          "line": 3361,
+          "source": "qml/GlobalStates.qml",
+          "target": "sidebarLeft"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "b3c20b7e9a1746cf",
+          "line": 3375,
+          "name": "sidebarRightToggle",
+          "source": "qml/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "882331028618ff96",
+          "line": 3382,
+          "name": "sidebarRightOpen",
+          "source": "qml/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "1435f7a9ed413b75",
+          "line": 3389,
+          "name": "sidebarRightClose",
+          "source": "qml/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "9281a59032246182",
+          "line": 3398,
+          "name": "sidebarLeftToggle",
+          "source": "qml/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "7d90b7d20a9e1d0a",
+          "line": 3405,
+          "name": "sidebarLeftOpen",
+          "source": "qml/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "4171a591f1eb25ad",
+          "line": 3412,
+          "name": "sidebarLeftClose",
+          "source": "qml/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "74014a9180fb7e9f",
+          "line": 3420,
+          "name": "workspaceNumber",
+          "source": "qml/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "240bfec6e7d3dbf0",
+          "line": 3439,
+          "source": "qml/GlobalStates.qml",
+          "target": "editMode"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "c7741e770d642e93",
+          "line": 3455,
+          "name": "editModeToggle",
+          "source": "qml/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "bde675e1099dae7e",
+          "line": 3462,
+          "source": "qml/GlobalStates.qml",
+          "target": "mediaMode"
+        }
+      ],
+      "path": "qml/GlobalStates.qml",
+      "sha256": "673d9e573a095b24d74f8a8271a24a28b7cf3954927de8cd2c13ff536765ac2a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+SHIFT+R",
+          "definition": "text: `hl.bind(\"SUPER + SHIFT + R\", hl.dsp.global(\"${form.globalName}\"))\\n`",
+          "id": "2cf33a39b2bfa491",
+          "line": 109,
+          "source": "qml/extras/modes/forms/TriggerShortcut.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `bind = SUPER SHIFT, R, global, ${form.globalName}`",
+          "id": "05a0003b22b9927f",
+          "line": 110,
+          "source": "qml/extras/modes/forms/TriggerShortcut.qml"
+        }
+      ],
+      "path": "qml/extras/modes/forms/TriggerShortcut.qml",
+      "sha256": "e4c18a2d16b891a7994bd68ca970673077da12a3d4cdf50aebd29bc0149c756e"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "f63fd3507f14b96e",
+          "line": 88,
+          "source": "qml/shared/Runtime.qml",
+          "target": "imi"
+        }
+      ],
+      "path": "qml/shared/Runtime.qml",
+      "sha256": "debc3ede379f1cdcc38c2819d9f8f8f0c5620fa1368b1a76674e884c6f4b51cf"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "0c3de579664a078f",
+          "line": 3801,
+          "source": "qml/shared/services/LauncherSearch.qml",
+          "target": "launcherSearch"
+        }
+      ],
+      "path": "qml/shared/services/LauncherSearch.qml",
+      "sha256": "e313e2c5c50fb7241712a8488dc49ee740b762815d9617025c351c16cc36b497"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "56f5ccb9b1d3b4b6",
+          "line": 1654,
+          "source": "qml/shared/shortcuts/DesktopShortcuts.qml",
+          "target": "imi-desktopIcons"
+        }
+      ],
+      "path": "qml/shared/shortcuts/DesktopShortcuts.qml",
+      "sha256": "814c77295ab3295bcbd96bd87e484ce74239d7dfdc392e980f482ba35fae8f53"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "4d62897b016a31b6",
+          "line": 320,
+          "name": "osdCapsLock",
+          "source": "qml/bar/feedback/osd/OnScreenDisplay.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "6828e1ea433a7dba",
+          "line": 326,
+          "name": "osdNumLock",
+          "source": "qml/bar/feedback/osd/OnScreenDisplay.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "5b52e1375303120d",
+          "line": 1783,
+          "source": "qml/bar/feedback/osd/OnScreenDisplay.qml",
+          "target": "osdVolume"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "3d2392f07e54940a",
+          "line": 1810,
+          "name": "osdVolumeTrigger",
+          "source": "qml/bar/feedback/osd/OnScreenDisplay.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "a5164d4b586c52ee",
+          "line": 1818,
+          "name": "osdVolumeHide",
+          "source": "qml/bar/feedback/osd/OnScreenDisplay.qml"
+        }
+      ],
+      "path": "qml/bar/feedback/osd/OnScreenDisplay.qml",
+      "sha256": "3e844c9eb35946379d50c40b40008c31ec39a3a9ce698294777be5ce71bd7f30"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "7bb5361c25469375",
+          "line": 298,
+          "source": "qml/bar/feedback/osd/minimalist/MinimalistOsd.qml",
+          "target": "osdVolume"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "3f98889bfb80a108",
+          "line": 313,
+          "name": "osdVolumeTrigger",
+          "source": "qml/bar/feedback/osd/minimalist/MinimalistOsd.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "1d700d1daf8f960f",
+          "line": 321,
+          "name": "osdVolumeHide",
+          "source": "qml/bar/feedback/osd/minimalist/MinimalistOsd.qml"
+        }
+      ],
+      "path": "qml/bar/feedback/osd/minimalist/MinimalistOsd.qml",
+      "sha256": "a8cbc4b7a6c4a49b16c410a9a67e993885ca46fc68b8a8899b6cd314b20051bc"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "df8ef3dd169f84ad",
+          "line": 235,
+          "source": "qml/bar/island/styles/notch/NotchIsland.qml",
+          "target": "dynamicIsland"
+        }
+      ],
+      "path": "qml/bar/island/styles/notch/NotchIsland.qml",
+      "sha256": "b4651b47cea3a1e47c74463dc86e9b6e50be06b807738a9524202790bd69bb1a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "ca0e7590e90499bd",
+          "line": 379,
+          "source": "qml/bar/vertical/VerticalBar.qml",
+          "target": "bar"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "ffeef2f34eb93423",
+          "line": 395,
+          "name": "barToggle",
+          "source": "qml/bar/vertical/VerticalBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "119730f980678a84",
+          "line": 404,
+          "name": "barOpen",
+          "source": "qml/bar/vertical/VerticalBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "d5baa72a3967468f",
+          "line": 413,
+          "name": "barClose",
+          "source": "qml/bar/vertical/VerticalBar.qml"
+        }
+      ],
+      "path": "qml/bar/vertical/VerticalBar.qml",
+      "sha256": "575714b87c77452ddbfae7995a728ec8ad614aa1923e99b8f696bbf2f7d39d6a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "95c47989b324f164",
+          "line": 68,
+          "name": "clockToggle",
+          "source": "qml/dock/clockapp/ClockApp.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "003bebbd0e4be9b5",
+          "line": 74,
+          "name": "clockOpen",
+          "source": "qml/dock/clockapp/ClockApp.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "081d0ed25b508c03",
+          "line": 80,
+          "name": "clockClose",
+          "source": "qml/dock/clockapp/ClockApp.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "6ee06ea616e78ed2",
+          "line": 86,
+          "source": "qml/dock/clockapp/ClockApp.qml",
+          "target": "clock"
+        }
+      ],
+      "path": "qml/dock/clockapp/ClockApp.qml",
+      "sha256": "584dddd9606b18f39a5a6d7920d315b801d2529d6cbec5cbca6d64f935b926a7"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ `M${cx - r} ${cy}A${r} ${r} 0 1 0 ${cx + r} ${cy}A${r} ${r} 0 1 0 ${cx - r} ${cy}Z`",
+          "id": "fdc28a55239a914a",
+          "line": 785,
+          "source": "qml/dock/draw/LiveDrawWindow.qml"
+        }
+      ],
+      "path": "qml/dock/draw/LiveDrawWindow.qml",
+      "sha256": "a51f9048b7e251b10f830d387d17cf5672875b7c010cd1bad772d22966894545"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "02a9fa3faf664672",
+          "line": 292,
+          "source": "qml/dock/services/BedtimeService.qml",
+          "target": "bedtime"
+        },
+        {
+          "chord": "",
+          "definition": "+ ` | active ${root.active} | tonight ${last ? Qt.formatTime(new Date(last.lastActive), \"HH:mm\") + \" late \" + last.lateSeconds + \"s\" : \"-\"}`;",
+          "id": "cc1140ecbb3adaf6",
+          "line": 313,
+          "source": "qml/dock/services/BedtimeService.qml"
+        }
+      ],
+      "path": "qml/dock/services/BedtimeService.qml",
+      "sha256": "a635c0107e82b25e919c7aac769fa566ba026bf03e49e2d3feb4e1c379ab5d2a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "b6beb2c50cb27544",
+          "line": 703,
+          "source": "qml/dock/services/GoogleDriveService.qml",
+          "target": "googleDriveBackup"
+        }
+      ],
+      "path": "qml/dock/services/GoogleDriveService.qml",
+      "sha256": "d3dd2e8d564c8ea2b0a0495b9949e784e4ae24bb2f903cce54bc761964743aaa"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "28fa7b917fd411a7",
+          "line": 950,
+          "source": "qml/dock/services/RemindersService.qml",
+          "target": "reminders"
+        }
+      ],
+      "path": "qml/dock/services/RemindersService.qml",
+      "sha256": "ee4e78ce42e98e33602592bb5c563b856ad3be3eecdeb937fba23a9177c7eeb9"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "ede1b904de7cb3f1",
+          "line": 213,
+          "source": "qml/dock/services/RemindersSync.qml",
+          "target": "remindersSync"
+        }
+      ],
+      "path": "qml/dock/services/RemindersSync.qml",
+      "sha256": "ac8292eda68eced4def733eafe038892b850a43d1a81d36f86e563bccb1e4be1"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "46fb947195b0d9c9",
+          "line": 408,
+          "source": "qml/extras/mediaControls/MediaControls.qml",
+          "target": "mediaControls"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "9073c2d1ec07a8f1",
+          "line": 427,
+          "name": "mediaControlsToggle",
+          "source": "qml/extras/mediaControls/MediaControls.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "41e38b9769ed7445",
+          "line": 435,
+          "name": "mediaControlsOpen",
+          "source": "qml/extras/mediaControls/MediaControls.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "282a562dea01416b",
+          "line": 443,
+          "name": "mediaControlsClose",
+          "source": "qml/extras/mediaControls/MediaControls.qml"
+        }
+      ],
+      "path": "qml/extras/mediaControls/MediaControls.qml",
+      "sha256": "1d465375ad72f3dfb699f8da249871273950f5b6a1d14e526f00c89afcfd12f5"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "62a49f23427e4902",
+          "line": 42,
+          "name": "modesToggle",
+          "source": "qml/extras/modes/ModesApp.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "3f8e87a03d9a52ce",
+          "line": 48,
+          "name": "modesOpen",
+          "source": "qml/extras/modes/ModesApp.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "5953af5b42f4425f",
+          "line": 54,
+          "name": "modesClose",
+          "source": "qml/extras/modes/ModesApp.qml"
+        }
+      ],
+      "path": "qml/extras/modes/ModesApp.qml",
+      "sha256": "2cc46c44b4fc1591272f0c3855d2a23d7d971a3dc84e1bfc3aa83b5450d54a2f"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "e3591e69e44d07e2",
+          "line": 49,
+          "source": "qml/extras/recordingToolbar/RecordingCountdownOverlay.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "1a14c3ecfc338c27",
+          "line": 50,
+          "source": "qml/extras/recordingToolbar/RecordingCountdownOverlay.qml"
+        }
+      ],
+      "path": "qml/extras/recordingToolbar/RecordingCountdownOverlay.qml",
+      "sha256": "8e3da74b38622e8df9b2b7ecad2498c7d50429d90de61274e7dc2751143b61d4"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "ad9255a9dee4b945",
+          "line": 67,
+          "source": "qml/extras/recordingToolbar/RecordingToolbar.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "757ad70e61be4cf3",
+          "line": 68,
+          "source": "qml/extras/recordingToolbar/RecordingToolbar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "874fc9f54a96a1c5",
+          "line": 79,
+          "source": "qml/extras/recordingToolbar/RecordingToolbar.qml"
+        },
+        {
+          "chord": "RETURN",
+          "definition": "sequence: \"Return\"",
+          "id": "512467001d60edf7",
+          "line": 80,
+          "source": "qml/extras/recordingToolbar/RecordingToolbar.qml"
+        }
+      ],
+      "path": "qml/extras/recordingToolbar/RecordingToolbar.qml",
+      "sha256": "a3ff29b64275d66670e4ccd2b05a40827b31527d87b00ff23a239a6f5acc573a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "5790c7eca9c58e7f",
+          "line": 403,
+          "source": "qml/extras/sessionScreen/SessionScreen.qml",
+          "target": "session"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "c6a8950ea2ba0b64",
+          "line": 419,
+          "name": "sessionToggle",
+          "source": "qml/extras/sessionScreen/SessionScreen.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "f3bb884dc9da2c97",
+          "line": 428,
+          "name": "sessionOpen",
+          "source": "qml/extras/sessionScreen/SessionScreen.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "cae57c05874d6610",
+          "line": 437,
+          "name": "sessionClose",
+          "source": "qml/extras/sessionScreen/SessionScreen.qml"
+        }
+      ],
+      "path": "qml/extras/sessionScreen/SessionScreen.qml",
+      "sha256": "ff9fddf6f611b1c82551528ff21391e9fc86d1cc6a0084d2c4fea334f5f68994"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "b2e42ce5a14c8f8a",
+          "line": 284,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "CTRL+D",
+          "definition": "sequence: \"Ctrl+D\"",
+          "id": "e2c083e5d6d03cdc",
+          "line": 285,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "562ec310dcb60b01",
+          "line": 289,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "CTRL+O",
+          "definition": "sequence: \"Ctrl+O\"",
+          "id": "00e040e7da7b6b2f",
+          "line": 290,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "a76364a64555c1e1",
+          "line": 294,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "CTRL+P",
+          "definition": "sequence: \"Ctrl+P\"",
+          "id": "44d0d41204918614",
+          "line": 295,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "31af9e7fdea927ab",
+          "line": 302,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "chords": [
+            "CTRL+TAB",
+            "CTRL+PGDOWN"
+          ],
+          "definition": "sequences: [\"Ctrl+Tab\", \"Ctrl+PgDown\"]",
+          "id": "84e6d0b993180cf6",
+          "line": 303,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "28370f98c88286d4",
+          "line": 307,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "chords": [
+            "CTRL+SHIFT+TAB",
+            "CTRL+BACKTAB",
+            "CTRL+PGUP"
+          ],
+          "definition": "sequences: [\"Ctrl+Shift+Tab\", \"Ctrl+Backtab\", \"Ctrl+PgUp\"]",
+          "id": "01b57f20ed86fcb4",
+          "line": 308,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "083c7603548173f6",
+          "line": 627,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "CTRL+D",
+          "definition": "sequence: \"Ctrl+D\"",
+          "id": "e07db08e09fd32af",
+          "line": 628,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "cb0a18ceb905a224",
+          "line": 632,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "CTRL+O",
+          "definition": "sequence: \"Ctrl+O\"",
+          "id": "f9af48e799f8f5ec",
+          "line": 633,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "b966b1c270d0a6c6",
+          "line": 637,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "CTRL+P",
+          "definition": "sequence: \"Ctrl+P\"",
+          "id": "6341435fa5dacef5",
+          "line": 638,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "2d707dfa86274306",
+          "line": 645,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "chords": [
+            "CTRL+TAB",
+            "CTRL+PGDOWN"
+          ],
+          "definition": "sequences: [\"Ctrl+Tab\", \"Ctrl+PgDown\"]",
+          "id": "c09ba0a38c7144be",
+          "line": 646,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "eccb0c4bb5af3156",
+          "line": 650,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "chords": [
+            "CTRL+SHIFT+TAB",
+            "CTRL+BACKTAB",
+            "CTRL+PGUP"
+          ],
+          "definition": "sequences: [\"Ctrl+Shift+Tab\", \"Ctrl+Backtab\", \"Ctrl+PgUp\"]",
+          "id": "dbbf37f6f0616e6f",
+          "line": 651,
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "dc694bfebd13b957",
+          "line": 703,
+          "name": "sidebarLeftToggleDetach",
+          "source": "qml/extras/sidebarPolicies/SidebarPolicies.qml"
+        }
+      ],
+      "path": "qml/extras/sidebarPolicies/SidebarPolicies.qml",
+      "sha256": "7debb01bb64cecaa0fd3440505c9b7eec32703ed9b5df23553b3edc418e3d37f"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ (BluetoothStatus.activeDeviceCount > 1 ? ` +${BluetoothStatus.activeDeviceCount - 1}` : \"\")",
+          "id": "5f88d847797069e9",
+          "line": 13,
+          "source": "qml/shared/common/models/quickToggles/BluetoothToggle.qml"
+        }
+      ],
+      "path": "qml/shared/common/models/quickToggles/BluetoothToggle.qml",
+      "sha256": "4c8cee25857b702cdfb4bf3685fd20104728564d1211302e7838e1f4c5272edd"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "0116bbd4c82c52e8",
+          "line": 76,
+          "source": "qml/shared/common/quickToggles/AndroidQuickPanel.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "abed28954700cbb9",
+          "line": 77,
+          "source": "qml/shared/common/quickToggles/AndroidQuickPanel.qml"
+        }
+      ],
+      "path": "qml/shared/common/quickToggles/AndroidQuickPanel.qml",
+      "sha256": "52bd65ecc8cc8f85b2a9131f01dd08a701d2285c17d1a287af7040a661aeb0ff"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ (BluetoothStatus.activeDeviceCount > 1 ? ` +${BluetoothStatus.activeDeviceCount - 1}` : \"\")",
+          "id": "69207360ebceef28",
+          "line": 26,
+          "source": "qml/shared/common/quickToggles/classicStyle/BluetoothToggle.qml"
+        }
+      ],
+      "path": "qml/shared/common/quickToggles/classicStyle/BluetoothToggle.qml",
+      "sha256": "950778e5c0cc5862e119aa7454a8ef2713823a88b3ea706649a6d35f6d068e65"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "165dd78f76531902",
+          "line": 693,
+          "source": "qml/shared/services/AlarmService.qml",
+          "target": "alarmService"
+        }
+      ],
+      "path": "qml/shared/services/AlarmService.qml",
+      "sha256": "a7a7d399d6123131a4f4401502cb0800b3eaed6b33245a42057a8fb8e093aa07"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "b96ec226130b5f9e",
+          "line": 32,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "73cb1a3b1fefe652",
+          "line": 45,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barPopups"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "c23dfdfe91b0c305",
+          "line": 59,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "clockPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "06ae950415d27151",
+          "line": 69,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barClockPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "5fec1af1331123d3",
+          "line": 80,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "weatherPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "e1471873e026d034",
+          "line": 90,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barWeatherPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "7883c3231f6ab0d3",
+          "line": 101,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "batteryPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "f2729e9664dcaad6",
+          "line": 111,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barBatteryPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "fb295635f8526e6e",
+          "line": 122,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "bluetoothPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "9ed52b7d5adef1ac",
+          "line": 132,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barBluetoothPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "22fe950df7ab3479",
+          "line": 143,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "resourcesPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "811540ca20604a67",
+          "line": 153,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barResourcesPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "3d0c1f06c377a417",
+          "line": 164,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "keyboardLayoutPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "68e2c740d7a84621",
+          "line": 174,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barKeyboardPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "5d913b69e425d805",
+          "line": 185,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "activeWindowPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "a39166f2aca75309",
+          "line": 195,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barActiveWindowPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "16babbe7d5305817",
+          "line": 206,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "sportsPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "de7e3f06f94b38f6",
+          "line": 216,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barSportsPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "fc98285492fd7d25",
+          "line": 227,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "portWatcherPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "0f4265d6d5318b2d",
+          "line": 237,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barPortWatcherPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "bb6cea922001b688",
+          "line": 248,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "privacyPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "9fe0c53ff707aefd",
+          "line": 258,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barPrivacyPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "a38dbc333233ec9a",
+          "line": 269,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "aiPlanUsagePopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "fb7460374c5a90d9",
+          "line": 279,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barAiPlanUsagePopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "0af4076488a1fcac",
+          "line": 290,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "mediaPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "4f50d75d1edce5f0",
+          "line": 300,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barMediaPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "76d75a181b26647d",
+          "line": 311,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "trayPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "da4efca30eb04aaf",
+          "line": 321,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barTrayPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "1b07a92b381e58f7",
+          "line": 332,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "recordPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "e819365c9c90674d",
+          "line": 342,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barRecordPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "60add9b2983b32b3",
+          "line": 353,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "dictationPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "39258e2c661bc1a5",
+          "line": 363,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barDictationPopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "355851d5dc1aa7d9",
+          "line": 374,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "modePopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "6b8e39844ce64a12",
+          "line": 384,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barModePopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "d5d6fd88988516ae",
+          "line": 395,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "screenSharePopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "2f57ae8e9d1b33dc",
+          "line": 405,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barScreenSharePopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "f83c844e6fabf36e",
+          "line": 416,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "shellUpdatePopup"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "bf8a8b9ba84b93ec",
+          "line": 426,
+          "source": "qml/shared/services/BarPopupService.qml",
+          "target": "barShellUpdatePopup"
+        }
+      ],
+      "path": "qml/shared/services/BarPopupService.qml",
+      "sha256": "8687062a829564e41cdff4bc4b3060724f62e85780352b0a180bdf49525c8b23"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "f67fc2ea351dc61d",
+          "line": 598,
+          "source": "qml/shared/services/CalendarService.qml",
+          "target": "calendar"
+        }
+      ],
+      "path": "qml/shared/services/CalendarService.qml",
+      "sha256": "a0c47308467e435358222ef3bd3f7b78fb30b0288559e4134b0a69c0eda528f5"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ `triggers=${trig} [${sat}] actions=${r.actions.length}${suffix}`;",
+          "id": "9a624031de6038f7",
+          "line": 1279,
+          "source": "qml/shared/services/Modes.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `actions=${m.actions.length}${suffix}`;",
+          "id": "1cb757d4cdb648fe",
+          "line": 1296,
+          "source": "qml/shared/services/Modes.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `ends=${ends}`);",
+          "id": "6c247bb44134c9b3",
+          "line": 1306,
+          "source": "qml/shared/services/Modes.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `at ${root.clockText(s.dueAt, \"hh:mm:ss\")}`);",
+          "id": "a9e2a480220d43c9",
+          "line": 1324,
+          "source": "qml/shared/services/Modes.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "138aa438fcdef81f",
+          "line": 1332,
+          "source": "qml/shared/services/Modes.qml",
+          "target": "modes"
+        }
+      ],
+      "path": "qml/shared/services/Modes.qml",
+      "sha256": "585d61e7f2f03fa3095b95a9d883b8e025652e41b9dbf9560cb50c289f2a9873"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "readonly property GlobalShortcut shortcut: GlobalShortcut {",
+          "id": "bb3a1c0a439886ac",
+          "line": 14,
+          "name": "`modes-${root.name",
+          "source": "qml/shared/services/modes/conditions/ShortcutCondition.qml"
+        }
+      ],
+      "path": "qml/shared/services/modes/conditions/ShortcutCondition.qml",
+      "sha256": "d6afc71b579069d25e3026ff94f713b52873d7662a56d1c1a96a3118b3dcdc85"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ `cd -- \"$p\" 2>/dev/null || cd -- \"$(dirname -- \"$1\")\" || exit 1; exec ${terminal}${run}`,",
+          "id": "43c6660730402584",
+          "line": 94,
+          "source": "qml/shared/shortcuts/DesktopShortcutContextDialog.qml"
+        }
+      ],
+      "path": "qml/shared/shortcuts/DesktopShortcutContextDialog.qml",
+      "sha256": "52a8543630eceab7ccba9da02d9fa5165c6b5f19f9a5149f1464b3ec708e05c2"
+    }
+  ]
+}

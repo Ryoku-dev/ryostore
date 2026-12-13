@@ -1,0 +1,243 @@
+{
+  "item": "ricelin",
+  "capture": "native niri output and direct grim regions; lossless WebP encoding",
+  "wallpaper": "/home/nero/Work/ryostore-revamped/subshells/python/tests/capture-wallpaper.png",
+  "wallpaperSha256": "5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d6235014",
+  "paletteCommand": "matugen --dry-run -j hex --source-color-index 0 image /home/nero/Work/ryostore-revamped/subshells/python/tests/capture-wallpaper.png",
+  "source": "/home/nero/Work/ryostore-revamped/barstyles/ricelin",
+  "launcherOnly": true,
+  "states": {
+    "launcher": {
+      "region": "670,0 580x530",
+      "report": {
+        "bar": false,
+        "launcher": {
+          "shown": true,
+          "query": "",
+          "resultCount": 64
+        },
+        "theme": {
+          "design": "material",
+          "colours": "wallpaper",
+          "dark": true,
+          "primary": "#a1ced7",
+          "surface": "#101510"
+        },
+        "resources": {
+          "sysinfo": 0,
+          "stats": 0,
+          "audio": 0,
+          "session": 0
+        }
+      },
+      "layers": [
+        {
+          "namespace": "bar-native-wallpaper",
+          "output": "winit",
+          "layer": "Background",
+          "keyboard_interactivity": "None"
+        },
+        {
+          "namespace": "ryoku-ricelin-launcher",
+          "output": "winit",
+          "layer": "Overlay",
+          "keyboard_interactivity": "Exclusive"
+        }
+      ]
+    },
+    "launcher-search": {
+      "region": "670,0 580x530",
+      "report": {
+        "bar": false,
+        "launcher": {
+          "shown": true,
+          "query": "term",
+          "resultCount": 5
+        },
+        "theme": {
+          "design": "material",
+          "colours": "wallpaper",
+          "dark": true,
+          "primary": "#a1ced7",
+          "surface": "#101510"
+        },
+        "resources": {
+          "sysinfo": 0,
+          "stats": 0,
+          "audio": 0,
+          "session": 0
+        }
+      },
+      "layers": [
+        {
+          "namespace": "bar-native-wallpaper",
+          "output": "winit",
+          "layer": "Background",
+          "keyboard_interactivity": "None"
+        },
+        {
+          "namespace": "ryoku-ricelin-launcher",
+          "output": "winit",
+          "layer": "Overlay",
+          "keyboard_interactivity": "Exclusive"
+        }
+      ]
+    }
+  },
+  "capturedAt": "2026-11-29T07:55:59.434371+00:00",
+  "sourceModuleStaging": {
+    "Ryoku.Ui": {
+      "path": "/home/nero/.cache/ryoku-hyperion-catalogue/bars/ricelin-desktop-klyorr3f/imports/qml/Ryoku/Ui",
+      "source": "/home/nero/Work/hyperion/ryoku/ui"
+    },
+    "Lithic": {
+      "path": "/home/nero/.cache/ryoku-hyperion-catalogue/bars/ricelin-desktop-klyorr3f/imports/qml/Lithic",
+      "source": "/home/nero/Work/hyperion/docs/lithic/library/qml/Lithic"
+    },
+    "Lithic.fonts": {
+      "path": "/home/nero/.cache/ryoku-hyperion-catalogue/bars/ricelin-desktop-klyorr3f/imports/go/fonts",
+      "source": "/home/nero/Work/hyperion/docs/lithic/library/go/fonts"
+    }
+  },
+  "harnessSha256": {
+    "/home/nero/Work/ryostore-revamped/barstyles/qsbar/tests/native_check.py": "7eab9e478481d6d859ba73010a9b173542a299bb78194bff792ef99d5d0511c1",
+    "/home/nero/Work/ryostore-revamped/tools/ryostore_tools/desktop.py": "45dfe7ca138634c87de80d49cb38ea295ecca02e8b27955e4aa25b3b41476173"
+  },
+  "artifacts": "/home/nero/.cache/ryoku-hyperion-catalogue/bars/ricelin-desktop-klyorr3f/launcher",
+  "initial": {
+    "bar": false,
+    "launcher": {
+      "shown": true,
+      "query": "",
+      "resultCount": 64
+    },
+    "theme": {
+      "design": "material",
+      "colours": "wallpaper",
+      "dark": true,
+      "primary": "#a1ced7",
+      "surface": "#101510"
+    },
+    "resources": {
+      "sysinfo": 0,
+      "stats": 0,
+      "audio": 0,
+      "session": 0
+    }
+  },
+  "unloadedAll": {
+    "report": {
+      "bar": false,
+      "launcher": null,
+      "theme": {
+        "design": "material",
+        "colours": "wallpaper",
+        "dark": true,
+        "primary": "#a1ced7",
+        "surface": "#101510"
+      },
+      "resources": {
+        "sysinfo": 0,
+        "stats": 0,
+        "audio": 0,
+        "session": 0
+      }
+    },
+    "layers": [
+      {
+        "namespace": "bar-native-wallpaper",
+        "output": "winit",
+        "layer": "Background",
+        "keyboard_interactivity": "None"
+      }
+    ]
+  },
+  "platformSha256": {
+    "ryoku/shell/quickshell/shell/services/Theme.qml": "5bf6058ed2fd25c9b24c832c5f16b4c34da00889a29debb783f3e2914368e326",
+    "ryoku/shell/quickshell/shell/barkit/StyleRect.qml": "d8154a04fc6cba3e87c853dc7706aa1e61f6722cd6dc417dbc17a78c38d7df4e",
+    "ryoku/ui/Singletons/StylePalette.qml": "813087fc755142463b2508216b4bcf4212f160503f81cba6d5d4a9d6cb31aa4f",
+    "ryoku/ui/Singletons/Tokens.qml": "2882ca17c3ea9d28a55badc904849148821e3e47cc2c495c27ef7ac3dc2a5428"
+  },
+  "sourceSha256": {
+    "qml/Ame.qml": "eac74e89110ab8087f1cbfd3d21d6755fc355ba5f90497c6c7a56b38ee7cbbc6",
+    "qml/Appearance.qml": "88c6596ebe7f33b4dcb08b66abe172910e0a126521082f2328bcc92e97abd1f9",
+    "qml/BatterySurface.qml": "a16fa40eb8ce5213965c810f9a6d3403bcf31742dfc77fa2d1a27113b8d79f61",
+    "qml/BtSurface.qml": "be277c3096dfc89eb140b6f95df4f043d460a41081673a38c7cd07c80cdb1073",
+    "qml/Calendar.qml": "1401dee5b128406056ab814460faea3102170aec1245288ceee96f8f8c016afe",
+    "qml/Clipboard.qml": "f8ee8534d147ce3b0e6448ebb95576fb677fb454aecf88b201fc6aa345b72abb",
+    "qml/Filament.qml": "d856a0051927fd5a73a18cf5144c2b99c21123b171b59102444bee0f206111ed",
+    "qml/FontPicker.qml": "1334a3834a925dd67f60655081956a2cc9d549a4221f479aa758168ca5f4c995",
+    "qml/GlyphIcon.qml": "6f4dd3d9b5af586f75abaadd315dd40fd426bddb712e2fbf8cdf27ce27415c21",
+    "qml/HFader.qml": "7c7d1cf2b83831834030dec3c078da9edd062fce3a59d835cd47e80013a6554d",
+    "qml/HeatHold.qml": "e7446fbef0917989a85c392bbc5c52b8409040854391916780cc4e7c7d70b0b2",
+    "qml/Keybinds.qml": "36c5fcf4c70ddfb21cfb4cf1b967e41b850ac737842a3829a144a72aca4f580c",
+    "qml/Link.qml": "ad8726a69fb9368fc0dc3b8cf4a15572e18ab6ae2457af8c22532cc5812635c2",
+    "qml/LinkToggle.qml": "1557791549ed5047294abf3ab6cab02280ab5bb33dc62b379e80d8aeac92700d",
+    "qml/Look.qml": "a87d630a6e6e1eac9a9d14e4f88f23deff86a7a62bb59e9eb9f68fed0953760f",
+    "qml/Marquee.qml": "35b9942e3f190034a444190da03cbdebf8b08aaf26c16f7539945f3b66ce0e10",
+    "qml/Media.qml": "ee0bd864aae9b9fa1f75598887c89ce44dee7cea1df789d4d7ce2f2d65600914",
+    "qml/MinimizedTray.qml": "9ebdff06661367b13a2c6242678a5d6b9868ad6eb5484fa59cffaa93d2172d54",
+    "qml/Mixer.qml": "f074d2bbffddfe0b8bb69a0e1c254ad7c29ee337fb54654c380d6002b03ce536",
+    "qml/MusicBars.qml": "b0f494086f4bf1dd74b53bc50d277ac3e00d35adfab6733796ccb207762157c8",
+    "qml/Osd.qml": "f00d018227036ea5efb472f82570f114793f0e905c085c25c8ad282eaa10b7c5",
+    "qml/Pill.qml": "4f38563efd660a09de033aac2970822ebf196e3eff8b80eb193164ffed706937",
+    "qml/PillSurface.qml": "81964e2306e39b6590398a25b97769feaa90c60a360ec52e5191f8981078df12",
+    "qml/Power.qml": "706993ffa4166c92571485b71e5345a36618822cf3c98fb67a909357b05393f9",
+    "qml/Recorder.qml": "a2d055b205cc5d7f10bf82df636a608908edbdeabafa4763f3afebf9b7bfb035",
+    "qml/ScrubValue.qml": "2389b2083a38cbb55a83eac0375b424285c7280f3abe1172cb1bff5e0e75a1db",
+    "qml/SearchField.qml": "af8b974f1289d8aeff2aae1e39e4e94c1cef46624f5c60fae614c5627eab6363",
+    "qml/Settings.qml": "448e11a0d6c9ecc3918b48fee83333f6032d3e633d98baf1ddf1217e04865df7",
+    "qml/SettingsHeader.qml": "351cbbe4c96d8a2c593c7eebb5d312963266e60c1977c8599d32f9be89210ab3",
+    "qml/SettingsRow.qml": "9861c534bd81492d9929254066e4412de9300ec13502c2c0eb4d71b9dd70a179",
+    "qml/SettingsSeg.qml": "e8ae0c219807b032302ff6838f91d85d0331259cf4598063f1c914d088ec31b6",
+    "qml/SettingsSurface.qml": "3748baf1f761bdb03c53a32d0238d8d5463e5f63d7709377b6e60258cf48741a",
+    "qml/Singletons/Backlight.qml": "c9208f6beef60c2b871ebdd5414747c6820816b0ec0905817b7b005a412ae448",
+    "qml/Singletons/Battery.qml": "bf1af628109ddac1ae7f29138a998af8be1f8231933ecf65fd685f97eae9e799",
+    "qml/Singletons/Cava.qml": "2ec47fc54ff71f000dfbfda19426c4f72cc4ddf51364d39883b85dcb3f095f26",
+    "qml/Singletons/Cliphist.qml": "820a149ddfff832b371f3c129586665848437e60ad7eff33064249da132b7518",
+    "qml/Singletons/Devices.qml": "e5551ffaaa68abd5fccc58c1dcad5b931f6fb8bc72f8f5f742c02de9e018572c",
+    "qml/Singletons/Dyn.qml": "5bbd8b80e3270bb1bc90181a697962c096874ec23cdf7c00611e13f171f029d6",
+    "qml/Singletons/Events.qml": "2151285b6baa66bfcc2eb5289d5b89e50f4bc357ecd00d319484d04cc77a1a43",
+    "qml/Singletons/Flags.qml": "fa2a920b0b95aae7df3dde40d8c182eda16abe4843e121940483fe217473f826",
+    "qml/Singletons/Fullscreen.qml": "69849f13da10c22a2faf3eb9aec82a6334aeeb19173a1118a1cf59c50c4a636e",
+    "qml/Singletons/GameMode.qml": "680d8e7e96aeef4f0ddf789a966ebfe18cdea25b2709da9a5c9d5a6ac0076b23",
+    "qml/Singletons/MediaShortcuts.qml": "162524f56d61fb299f07134eb47c6bd2debe6513f98629688c1df863fbc6bdf9",
+    "qml/Singletons/Motion.qml": "6683a1273fb0094ee20fde2fe290b8bfe81ae806abfb8de41b40932cf96d897d",
+    "qml/Singletons/Notifs.qml": "2c9e0e36417d38c9099fd51fc9c688cc263213fe6c27a1e1016c65d6b147980d",
+    "qml/Singletons/Players.qml": "2e10769d2730140de44b96abe3cbe7988d1ed1ffbec2b44fc3f521b5b2d6127a",
+    "qml/Singletons/Runtime.qml": "757a4499e9b83a14a19dab98ac1d23583eef52073723a8232d78412dedcf6365",
+    "qml/Singletons/ScreenRec.qml": "fdfa9b98f103757b8d5b66503b91fcbdbc8dad52ff0fb0fb49b0e74b2ad909cf",
+    "qml/Singletons/Sysmon.qml": "ff53c25a2c0a7ad6dd8bacd7f07f915adeaf7b0acf2a31e7a3fb33339fe17a7b",
+    "qml/Singletons/Theme.qml": "3ebe133ce33b09a0a30f2c419795bbe93e69459c44801594fdf688f4d735e05b",
+    "qml/Singletons/Walls.qml": "9de48adcacaecb1f2da2c69ed28bd445f6ad4ac1b1cef58414b0741b61a88627",
+    "qml/Singletons/Weather.qml": "71141dd2a7342efe2cfea9e6795b1d20e09bd7331ff48bf39d73bbbcce420b46",
+    "qml/Singletons/Workspacerules.qml": "0d481bd6fce5c1ef1dce673db5516bfcd8db0b0bc0405e0d6f5e81f15041cd2c",
+    "qml/Singletons/qmldir": "6481ab009daa8ef55b77285692bdb9b8bebec5c362cf8a98ece750cbd2aae78c",
+    "qml/SysmonSurface.qml": "c502ccb78957f3358fd3b9f05b5e10f920ae48c130e0bc0ba116bcf97d63ec41",
+    "qml/Toast.qml": "0bceed09f3780868be5c6a60a24f645777e6bbf0c4fde1b33cb7cdc00ffdea8a",
+    "qml/Tooltip.qml": "1659c505d79934491f8fdef05bfc26599bda291eaf5de012d69bc35135698d73",
+    "qml/Tray.qml": "9b49a6a0c898d3933168388648a03033cbbb1ea23abca25f2230981a827f7326",
+    "qml/VFader.qml": "7d35feb2d3a6f31307655e749798dd89aed1a793a62220db1771c33bde453f4c",
+    "qml/Wallpaper.qml": "0a3f25a03d51f8e9b544d5d49dcf6fc3fa900d446e6ee07cc6d400dcc7bedfee",
+    "qml/WheelScroller.qml": "0eba51b304ff7a70ac4fda4f888a41d017afb5320aff8c8e27588c567be5be32",
+    "qml/WifiGlyph.qml": "f256493839bad5bf9dc93bb3de07e175d2dc07f8fc3b34726fb8ead1d00a8545",
+    "qml/WifiSurface.qml": "b1b9924d96e0b12c33a4901c68e6b5112920af0525eac159282e56a2f1361625",
+    "qml/Workspaces.qml": "abffcb0978a771269d4fe43407e05b326b81eda72395b223e356a0e2f2b7d08f",
+    "qml/components/bar/ricelin/Main.qml": "6d509a756c2d7bd11fc68707f8a69af0442c4fa2a96a078eaa29b28700f74510",
+    "qml/bin/install-font.py": "b101f2c464f6d582ad9d165dbd9224bef406ad5ac28e9ee6540b09944a93fa96",
+    "qml/components/launcher/ricelin/Content.qml": "914c04a086c9e55be45ee0418dbb912742f9384c13da0fe7cd498ce0a2d3d867",
+    "qml/components/launcher/ricelin/Main.qml": "fbc1b036fac9f934dcf65ea21f1fea62682200759ddb103ece24864f758630cf",
+    "qml/components/launcher/ricelin/Preview.qml": "0967bc2c6997ba0339feeaf510c93c55f033e3979f4a1a2216a9de15331ebb26",
+    "qml/lib/calc.js": "1c6b88041316f446fa512d2144caf6626f1c753d51a11deaa98ea28697d9c8c0",
+    "qml/lib/fuzzy.js": "b762676230a2d6d1ef0475cd90d5cf281d91d55a35b62eda5d0ad3aed7034e11",
+    "qml/lib/screens.js": "12060f7a4047d911d2c2d517f7e28c002f20f2fb65bcfd0c74379ef93efb582f",
+    "qml/lib/weather-migration.js": "43f986f139ee539c29f765a6375b5dafdb42736d5d9a84bfaa8228d2853f6f1a",
+    "qml/qmldir": "136096f79de81aba4d793eb20760691296045f212c869451e4f1bdbfa64760d0"
+  },
+  "passed": true,
+  "sourceSnapshots": {
+    "/home/nero/Work/ryostore-revamped/barstyles/qsbar/tests/native_check.py": "/home/nero/.cache/ryoku-hyperion-catalogue/bars/capture-harness-before-qs-layout/native_check.py",
+    "/home/nero/Work/ryostore-revamped/tools/ryostore_tools/desktop.py": "/home/nero/.cache/ryoku-hyperion-catalogue/bars/capture-harness-before-qs-layout/desktop.py"
+  },
+  "postCaptureHelperChanges": "The shared native helper later adopted Desktop runtime aliases and public QS Bar settings navigation. Capture timestamps and helper hashes remain unchanged. Exact original helper content is resolved through sourceSnapshots; the Desktop snapshot was reconstructed by reversing the runtime-alias addition and verified against its original recorded SHA256."
+}

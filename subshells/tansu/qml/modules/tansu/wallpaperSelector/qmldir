@@ -1,0 +1,14 @@
+module tansu.modules.tansu.wallpaperSelector
+MagnetButton 1.0 MagnetButton.qml
+SortChip 1.0 SortChip.qml
+WallhavenChip 1.0 WallhavenChip.qml
+WallhavenFilterCard 1.0 WallhavenFilterCard.qml
+WallhavenFilterChip 1.0 WallhavenFilterChip.qml
+WallhavenMessage 1.0 WallhavenMessage.qml
+WallhavenSortCard 1.0 WallhavenSortCard.qml
+WallpaperActionKey 1.0 WallpaperActionKey.qml
+WallpaperFace 1.0 WallpaperFace.qml
+WallpaperSourceSwitch 1.0 WallpaperSourceSwitch.qml
+WallpaperStage 1.0 WallpaperStage.qml
+WallpaperTargetSwitch 1.0 WallpaperTargetSwitch.qml
+WallpaperWheel 1.0 WallpaperWheel.qml

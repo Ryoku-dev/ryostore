@@ -1,0 +1,23 @@
+Orbit
+=====
+
+Original Ryoku bar style by aethctl.
+Designed for the Ryostore catalogue.
+
+The product code and layout are original work.
+The bundled preview is a desktop screenshot of Orbit in use.
+
+License: GPL-3.0-only
+
+2026-11-29 Hyperion v2 migration
+`qml/components/bar/orbit/Main.qml` owns the trajectory bar and system popouts. `qml/components/` contains reusable visual primitives and `qml/popouts/` the bar-attached media, network, Bluetooth, audio and battery surfaces. These popouts are not independent desktop components.
+Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
+route to the platform selection. Existing source licences and credits are kept.
+Native media and runtime provenance: screenshots/capture.json.
+Captured on a private niri/Xvfb output against the existing Python forest
+wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d6235014)
+with a matugen dry-run palette; no fake UI, compositing or retouching. Original
+raw PNGs, real layer snapshots and logs remain at the artifact paths in those
+JSON files. New downloads stay paused pending actual measurements and owner test.
+
+1.2.0 (2026-11-30): orbit-default preset added; it selects this bar, the item's only part.

@@ -1,0 +1,84 @@
+id = "imi"
+name = "Imi"
+version = "2.4.0"
+summary = "Imi's complete desktop, with an independent bar, dock, pop-ups and session screen"
+description = """A full-desktop Material 3 shell: island bar with edit mode, dynamic island, sidebars, on-screen display, notification banners, session screen and vertical bar. Its dock, notification card, volume and brightness pill, password prompt, session screen and recording card are each selectable on their own. Colors from the shell matugen palette, compositor state through the host facade."""
+license = "GPL-3.0-only"
+authors = ["dodo986"]
+tags = ["top", "material3", "islands", "subshell", "island", "customizable", "vertical"]
+upstream = "https://github.com/P3DROVFX/ii-p3drovfx"
+origin = "upstream"
+accent = "#9ecaff"
+surface = "#141318"
+preview = "preview.webp"
+official = true
+screenshots = ["screenshots/subshell/desktop.webp", "screenshots/subshell/dashboard.webp", "screenshots/subshell/session.webp", "screenshots/subshell/settings.webp"]
+
+[requires]
+windowManager = "hyprland"
+reason = "Imi drives Hyprland directly (hyprctl and Quickshell.Hyprland) for keyboard layouts, popups, workspaces and settings."
+qmlModules = ["org.kde.syntaxhighlighting"]
+
+[shell]
+entry = "qml/Scene.qml"
+barEntry = "qml/components/bar/imi/Main.qml"
+standaloneBar = true
+barScreenshots = ["screenshots/bar/vertical.webp", "screenshots/bar/horizontal.webp", "screenshots/bar/notification.webp"]
+frameHost = "primary"
+# The bar draws notifications, the OSD and the recording (its record indicator
+# and island) itself.
+owns = ["notifications", "osd", "recording"]
+modules = []
+# Loaded by computed path or Directories.shellPath from code every part reaches (the
+# settings window, whose bar pages preview the island): the settings pages, the dock
+# edit menu's option pages, the dock utility tiles and panels, the island registry's
+# activity faces, the notch's on-demand pages, the OSD indicators and the Modes
+# editor's condition and action forms. qml/assets is read by name through
+# Directories.assetsPath/shellPath (icons, weather and device images, themes, the
+# icon picker's symbol list, the default banner); the About page reads
+# qml/CONTRIBUTORS.json. Directories runs bin/migrate-settings before the shell is
+# ready; qml/scripts holds the helpers shared services run through
+# Directories.scriptPath (notes, calendar, translator, privacy probe, desktop
+# shortcuts, screen-share state, image picker, AI plan usage, browser sites, world
+# clock, Outlook and Drive sync, Bluetooth agent).
+shared = [
+  "qml/settings/configs",
+  "qml/dock/settings",
+  "qml/dock/utilities/*Tile.qml",
+  "qml/dock/utilities/*Panel.qml",
+  "qml/bar/island/widgets/FloatingNotch*.qml",
+  "qml/bar/island/activities",
+  "qml/bar/island/dashboard/IslandDashboard.qml",
+  "qml/extras/topLayer/osd/indicators",
+  "qml/extras/sidebarPolicies/phone/PhoneScrcpyPage.qml",
+  "qml/extras/sidebarPolicies/phone/PhoneMicPage.qml",
+  "qml/extras/sidebarPolicies/phone/PhoneWebcamPage.qml",
+  "qml/assets",
+  "qml/CONTRIBUTORS.json",
+  "bin/migrate-settings",
+  "qml/scripts",
+  "qml/dock/services/jobview_monitor.py",
+  "qml/extras/modes/forms",
+]
+
+[shell.settings]
+ipc = "imi"
+call = "openSettings"
+args = []
+
+[[provides.dock]]
+id = "ii"
+name = "Imi"
+entry = "qml/components/dock/ii/Main.qml"
+options = "qml/dock/settings/Options.qml"
+screenshots = ["screenshots/dock/desktop.webp", "screenshots/dock/app-menu.webp", "screenshots/dock/islands.webp"]
+
+# qml/components/<kind>/<id>/ folders are found without a row:
+# notification/imi-notification, osd/imi-osd, polkit/imi-polkit,
+# powerMenu/imi-session and recording/imi-recording.
+
+[[provides.preset]]
+id = "imi-default"
+name = "Imi"
+description = "Imi's bar, dock, notification card, pill, password prompt, session screen and recording card with the full-desktop extras."
+file = "data/presets/imi-default.json"

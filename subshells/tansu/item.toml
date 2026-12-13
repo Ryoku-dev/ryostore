@@ -1,0 +1,82 @@
+id = "tansu"
+name = "Tansu"
+version = "3.1.2"
+summary = "A keycap desktop with a phone control centre: bar, dock, lock screen, widgets and more"
+description = """Tansu brings SekaiPop's keycap desktop to Ryoku as separate parts: the bar with its equalizer pad and visualizers, the phone app drawer, the dock, the lock screen, notification cards, the volume plate, the password prompt, the overview board, the shortcut board, the recording pill, the power rail, the wallpaper phone and the desktop widgets. The complete subshell adds the phone itself: quick controls, notifications, media and lyrics, wallpapers and Tansu's settings."""
+license = "GPL-3.0-only"
+authors = ["Blapples", "dodo986", "Ryoku Team"]
+tags = ["subshell", "top", "phone", "quickpanel", "dock", "lockscreen", "widgets", "media", "wallpapers", "customizable"]
+upstream = "https://github.com/Blapples/SekaiPop"
+origin = "upstream"
+accent = "#a2c9fd"
+surface = "#111418"
+preview = "preview.webp"
+official = true
+screenshots = ["screenshots/subshell/quick-panel.webp", "screenshots/subshell/settings.webp", "screenshots/subshell/wallpapers.webp", "screenshots/subshell/applications.webp", "screenshots/subshell/quick-panel-detail.webp", "screenshots/subshell/settings-detail.webp", "screenshots/subshell/wallpapers-detail.webp", "screenshots/subshell/desktop.webp"]
+
+[shell]
+entry = "qml/Scene.qml"
+barEntry = "qml/components/bar/tansu/Main.qml"
+barScreenshots = ["screenshots/bar/desktop-detail.webp", "screenshots/bar/calendar-detail.webp", "screenshots/bar/resources-detail.webp", "screenshots/bar/desktop.webp", "screenshots/bar/calendar.webp", "screenshots/bar/resources.webp"]
+standaloneBar = true
+subshellOwns = ["notifications"]
+frameHost = "each"
+owns = []
+modules = []
+# Loads the part build cannot follow (paths built by Directories.script/asset and
+# MaterialIcon's computed icon names). Every part compiles the item's services
+# folder, whose services run the scripts under qml/scripts, so those go with
+# every part.
+shared = ["qml/scripts"]
+barInclude = ["qml/assets/icons"]
+
+[shell.settings]
+ipc = "tansu"
+call = "settings"
+args = []
+requiresSubshell = true
+
+# The dock, OSD, notification card, password prompt, lock screen, overview,
+# cheatsheet, recording pill, power rail and wallpaper phone are found from
+# their folders under qml/components/.
+
+[[provides.launcher]]
+id = "tansu-phone"
+name = "Tansu Phone"
+screenshots = ["screenshots/launcher/applications.webp", "screenshots/launcher/search.webp", "screenshots/launcher/no-matches.webp", "screenshots/launcher/applications-detail.webp", "screenshots/launcher/search-detail.webp", "screenshots/launcher/no-matches-detail.webp"]
+description = "Tansu's phone-shaped application drawer with search and keyboard navigation."
+entry = "qml/components/launcher/tansu-phone/Main.qml"
+preview = "qml/components/launcher/tansu-phone/Preview.qml"
+include = ["qml/assets/icons", "qml/assets/images/lcd-mesh.png", "qml/assets/images/phone-shadow.png"]
+
+[[provides.preset]]
+id = "tansu-default"
+name = "Tansu"
+description = "The complete Tansu desktop: every Tansu part selected together with the phone."
+file = "data/presets/tansu-default.json"
+
+[[provides.preset]]
+id = "tansu-monochrome"
+name = "Tansu Monochrome"
+description = "SekaiPop's Monochrome theme: the complete Tansu desktop in neutral greys, the window borders in its accent and muted tones."
+file = "data/presets/tansu-monochrome.json"
+
+[[provides.settings]]
+id = "tansu-settings"
+name = "Tansu"
+file = "data/settings/tansu-settings.json"
+
+[[provides.colorscheme]]
+id = "tansu-monochrome"
+name = "Tansu Monochrome"
+description = "SekaiPop's neutral grey theme."
+file = "data/colorschemes/tansu-monochrome.json"
+
+[[provides.desktopWidgets]]
+id = "tansu-widgets"
+name = "Tansu Widgets"
+description = "SekaiPop's desktop widgets as faces: clock, to-do, sticky notes, image, weather, calendar, user card, palette, lyrics and visualizer."
+roster = "qml/components/desktopWidgets/tansu-widgets/roster.json"
+widget = "qml/components/desktopWidgets/tansu-widgets/Widget.qml"
+# The visualizer face picks its shader by style.
+include = ["qml/assets/icons", "qml/shaders/visualizer/*.qsb"]

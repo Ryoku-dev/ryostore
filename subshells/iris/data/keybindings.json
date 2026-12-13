@@ -1,0 +1,5283 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Ryoku owns this global shortcut; the package must not replace its handler.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Ryoku owns this global shortcut; the package must not replace its handler.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Ryoku owns this global shortcut; the package must not replace its handler.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Ryoku owns this global shortcut; the package must not replace its handler.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Ryoku owns this global shortcut; the package must not replace its handler.",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-5cf7585dd72ff7a8",
+      "reason": "Ryoku handles numbered workspaces in its window manager provider. The imported desktop does not bind workspaceNumber.",
+      "sourceId": "5cf7585dd72ff7a8",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+TAB",
+      "command": [
+        "ryoku-shell",
+        "overview"
+      ],
+      "id": "upstream-77a69547c38a6e25",
+      "reason": "Ryoku owns SUPER+TAB and routes it to workspace.overview. The upstream assignment is not installed.",
+      "sourceId": "77a69547c38a6e25",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+SHIFT+E",
+      "command": [],
+      "id": "upstream-8c74bfc1ae41348d",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "8c74bfc1ae41348d",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "upstream-42ef61c09fa4dc95",
+      "reason": "Ryoku-owned chord keeps its canonical action; the upstream definition is retained.",
+      "sourceId": "42ef61c09fa4dc95",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+SHIFT+O",
+      "command": [],
+      "id": "upstream-92d1688fa2220828",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "92d1688fa2220828",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+G",
+      "command": [],
+      "id": "upstream-b9438399798510b5",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "b9438399798510b5",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SPACE",
+      "command": [
+        "ryoku-shell",
+        "launcher"
+      ],
+      "id": "upstream-433cddea9dc6e5a1",
+      "reason": "Ryoku owns SUPER+SPACE and routes it to shell.launcher. The upstream assignment is not installed.",
+      "sourceId": "433cddea9dc6e5a1",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "upstream-1c5d906c28317634",
+      "reason": "Ryoku-owned chord keeps its canonical action; the upstream definition is retained.",
+      "sourceId": "1c5d906c28317634",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ALT+L",
+      "command": [],
+      "id": "upstream-1998eae8a98ab439",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "1998eae8a98ab439",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+SHIFT+L",
+      "command": [],
+      "id": "upstream-c5ef5d7b552d582a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "c5ef5d7b552d582a",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+S",
+      "command": [],
+      "id": "upstream-8db5300b23e5a22e",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "8db5300b23e5a22e",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+X",
+      "command": [],
+      "id": "upstream-edafd0c6be34def7",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "edafd0c6be34def7",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+A",
+      "command": [],
+      "id": "upstream-5062dd4b82ed0d19",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "5062dd4b82ed0d19",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+S",
+      "command": [],
+      "id": "upstream-95e7008d002d395f",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "95e7008d002d395f",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+ALT+T",
+      "command": [],
+      "id": "upstream-de1c71608caf0b35",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "de1c71608caf0b35",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "upstream-e5789927f30ac078",
+      "reason": "Ryoku-owned chord keeps its canonical action; the upstream definition is retained.",
+      "sourceId": "e5789927f30ac078",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+SLASH",
+      "command": [],
+      "id": "upstream-0c015f018a26ba5a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0c015f018a26ba5a",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+W",
+      "command": [],
+      "id": "upstream-f8993a42a5bd769b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f8993a42a5bd769b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+Q",
+      "command": [],
+      "id": "upstream-9afc9809a706ddb1",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "9afc9809a706ddb1",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+ALT+F",
+      "command": [],
+      "id": "upstream-279500427d7ce0bb",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "279500427d7ce0bb",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+T",
+      "command": [],
+      "id": "upstream-e1b453c9c0c05548",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e1b453c9c0c05548",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+RETURN",
+      "command": [],
+      "id": "upstream-8a5d4370aa6f37f8",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "8a5d4370aa6f37f8",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+E",
+      "command": [],
+      "id": "upstream-0860c87369d97a4a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0860c87369d97a4a",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "upstream-485c3ab133ea68f3",
+      "reason": "Ryoku-owned chord keeps its canonical action; the upstream definition is retained.",
+      "sourceId": "485c3ab133ea68f3",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+Q",
+      "command": [],
+      "id": "upstream-7c1daf317ca65a5f",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "7c1daf317ca65a5f",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+D",
+      "command": [],
+      "id": "upstream-1b5c9b86c0d0ee39",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "1b5c9b86c0d0ee39",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+F",
+      "command": [],
+      "id": "upstream-471acb7858f00589",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "471acb7858f00589",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+A",
+      "command": [],
+      "id": "upstream-ed80b5d137ecbcbf",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ed80b5d137ecbcbf",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+V",
+      "command": [],
+      "id": "upstream-6ac2848502e6fbd3",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "6ac2848502e6fbd3",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+R",
+      "command": [],
+      "id": "upstream-389700e4ce58a318",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "389700e4ce58a318",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+R",
+      "command": [],
+      "id": "upstream-ed80ae005138950d",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ed80ae005138950d",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+R",
+      "command": [],
+      "id": "upstream-c684c78053fe1277",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "c684c78053fe1277",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+C",
+      "command": [],
+      "id": "upstream-2c760b2214246f01",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2c760b2214246f01",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+MINUS",
+      "command": [],
+      "id": "upstream-0cb057c3e5844f67",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0cb057c3e5844f67",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+EQUAL",
+      "command": [],
+      "id": "upstream-f1cd02d24bfd0e06",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f1cd02d24bfd0e06",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+MINUS",
+      "command": [],
+      "id": "upstream-5fd7f4da6fd3bed2",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "5fd7f4da6fd3bed2",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+EQUAL",
+      "command": [],
+      "id": "upstream-ec6218d4edc9cf78",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ec6218d4edc9cf78",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+BRACKETLEFT",
+      "command": [],
+      "id": "upstream-14b5bdb8cf8e9267",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "14b5bdb8cf8e9267",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+BRACKETRIGHT",
+      "command": [],
+      "id": "upstream-4cd43b0872911da2",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "4cd43b0872911da2",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+LEFT",
+      "command": [],
+      "id": "upstream-ea54c4fc584d3083",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ea54c4fc584d3083",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+RIGHT",
+      "command": [],
+      "id": "upstream-a0a4ed69dc9a31b5",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "a0a4ed69dc9a31b5",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+UP",
+      "command": [],
+      "id": "upstream-3a1f291b1f3fb111",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "3a1f291b1f3fb111",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+DOWN",
+      "command": [],
+      "id": "upstream-60821d54ca683999",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "60821d54ca683999",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+H",
+      "command": [],
+      "id": "upstream-a95b58f80d397ad1",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "a95b58f80d397ad1",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+J",
+      "command": [],
+      "id": "upstream-dce6456157871afa",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "dce6456157871afa",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+K",
+      "command": [
+        "ryoku-shell",
+        "cheatsheet"
+      ],
+      "id": "upstream-44cb7ceacea43f65",
+      "reason": "Ryoku owns SUPER+K and routes it to shell.cheatsheet. The upstream assignment is not installed.",
+      "sourceId": "44cb7ceacea43f65",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+L",
+      "command": [
+        "ryoku-shell",
+        "lock"
+      ],
+      "id": "upstream-b05cec4336f6c696",
+      "reason": "Ryoku owns SUPER+L and routes it to shell.lock. The upstream assignment is not installed.",
+      "sourceId": "b05cec4336f6c696",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+HOME",
+      "command": [],
+      "id": "upstream-a80622daeac4a068",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "a80622daeac4a068",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+END",
+      "command": [],
+      "id": "upstream-9c13282f6edfd8c6",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "9c13282f6edfd8c6",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+LEFT",
+      "command": [],
+      "id": "upstream-34eb0e86bd01533b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "34eb0e86bd01533b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+RIGHT",
+      "command": [],
+      "id": "upstream-6791890fc08a99cd",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "6791890fc08a99cd",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+UP",
+      "command": [],
+      "id": "upstream-e1d7d7020b99ef5e",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e1d7d7020b99ef5e",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+DOWN",
+      "command": [],
+      "id": "upstream-0bba2a327c39e48a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0bba2a327c39e48a",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+H",
+      "command": [],
+      "id": "upstream-d73581662d30d8b4",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d73581662d30d8b4",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+J",
+      "command": [],
+      "id": "upstream-331b52e6a0d268f3",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "331b52e6a0d268f3",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+K",
+      "command": [],
+      "id": "upstream-20050417ad34dd6a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "20050417ad34dd6a",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+L",
+      "command": [],
+      "id": "upstream-dff87ad490030b41",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "dff87ad490030b41",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+HOME",
+      "command": [],
+      "id": "upstream-e8554735b55fb892",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e8554735b55fb892",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+END",
+      "command": [],
+      "id": "upstream-eb80a32b9ac569e0",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "eb80a32b9ac569e0",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+LEFT",
+      "command": [],
+      "id": "upstream-284730c6c15906ba",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "284730c6c15906ba",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+RIGHT",
+      "command": [],
+      "id": "upstream-e095813fb3cf02e5",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e095813fb3cf02e5",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+UP",
+      "command": [],
+      "id": "upstream-09512d40fdad7a32",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "09512d40fdad7a32",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+DOWN",
+      "command": [],
+      "id": "upstream-b54c58cc31e617a3",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "b54c58cc31e617a3",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+SHIFT+LEFT",
+      "command": [],
+      "id": "upstream-1736bc2e1a731e64",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "1736bc2e1a731e64",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+SHIFT+RIGHT",
+      "command": [],
+      "id": "upstream-394b427ca062d845",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "394b427ca062d845",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+SHIFT+UP",
+      "command": [],
+      "id": "upstream-90ac2b451994f1fb",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "90ac2b451994f1fb",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+SHIFT+DOWN",
+      "command": [],
+      "id": "upstream-3de43ba38c6cb759",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "3de43ba38c6cb759",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+1",
+      "command": [],
+      "id": "upstream-b3677848a1faf930",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "b3677848a1faf930",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+2",
+      "command": [],
+      "id": "upstream-8227a45ba246331b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "8227a45ba246331b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+3",
+      "command": [],
+      "id": "upstream-cb44ae3f44b46534",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "cb44ae3f44b46534",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+4",
+      "command": [],
+      "id": "upstream-d56058ea8b9714ef",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d56058ea8b9714ef",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+5",
+      "command": [],
+      "id": "upstream-3a6f8175df1fbfbf",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "3a6f8175df1fbfbf",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+6",
+      "command": [],
+      "id": "upstream-3e404618c1482393",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "3e404618c1482393",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+7",
+      "command": [],
+      "id": "upstream-c9fdf883b57b31cd",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "c9fdf883b57b31cd",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+8",
+      "command": [],
+      "id": "upstream-a41659cc69032214",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "a41659cc69032214",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+9",
+      "command": [],
+      "id": "upstream-1ca5d00cc5e139c6",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "1ca5d00cc5e139c6",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+1",
+      "command": [],
+      "id": "upstream-dcb8e3e317b167cf",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "dcb8e3e317b167cf",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+2",
+      "command": [],
+      "id": "upstream-2b671a0b2e27fec4",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2b671a0b2e27fec4",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+3",
+      "command": [],
+      "id": "upstream-2da052c870248a0c",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2da052c870248a0c",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+4",
+      "command": [],
+      "id": "upstream-341f32d02c3581d1",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "341f32d02c3581d1",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+5",
+      "command": [],
+      "id": "upstream-f508059c85e02887",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f508059c85e02887",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+6",
+      "command": [],
+      "id": "upstream-1d569e81c9fba3dc",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "1d569e81c9fba3dc",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+7",
+      "command": [],
+      "id": "upstream-306b70990b08287b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "306b70990b08287b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+8",
+      "command": [],
+      "id": "upstream-06c8cda714036e94",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "06c8cda714036e94",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+9",
+      "command": [],
+      "id": "upstream-f075dc9844b1fbd3",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f075dc9844b1fbd3",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+PAGE_DOWN",
+      "command": [],
+      "id": "upstream-142bdc8b088df4dd",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "142bdc8b088df4dd",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+PAGE_UP",
+      "command": [],
+      "id": "upstream-a29207dd911c6436",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "a29207dd911c6436",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+PAGE_DOWN",
+      "command": [],
+      "id": "upstream-0721f383e88da22d",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0721f383e88da22d",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+PAGE_UP",
+      "command": [],
+      "id": "upstream-bde72ca0402cdbe7",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "bde72ca0402cdbe7",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+WHEELSCROLLDOWN",
+      "command": [],
+      "id": "upstream-350c01586c587586",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "350c01586c587586",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+WHEELSCROLLUP",
+      "command": [],
+      "id": "upstream-9a3485cc3b876557",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "9a3485cc3b876557",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+WHEELSCROLLDOWN",
+      "command": [],
+      "id": "upstream-de94e5391886c500",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "de94e5391886c500",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+WHEELSCROLLUP",
+      "command": [],
+      "id": "upstream-11655fbad57aaa6b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "11655fbad57aaa6b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+WHEELSCROLLRIGHT",
+      "command": [],
+      "id": "upstream-10f4e527944a5ae0",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "10f4e527944a5ae0",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+WHEELSCROLLLEFT",
+      "command": [],
+      "id": "upstream-d80c191e8fbf8928",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d80c191e8fbf8928",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-3e2d11b5ed05c354",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "3e2d11b5ed05c354",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+PRINT",
+      "command": [],
+      "id": "upstream-5ea701de01cab134",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "5ea701de01cab134",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+PRINT",
+      "command": [],
+      "id": "upstream-28cbfed7ddd0e27c",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "28cbfed7ddd0e27c",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+PRINT",
+      "command": [],
+      "id": "upstream-ed0396573c43faa2",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ed0396573c43faa2",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-3fd72f768d387db2",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "3fd72f768d387db2",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-45a7bd0395e8725a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "45a7bd0395e8725a",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-924b76b533cd1a84",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "924b76b533cd1a84",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-ff1b95a331b5bac3",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ff1b95a331b5bac3",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-dcb3d46676c9fa3e",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "dcb3d46676c9fa3e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-7791ec7e45b3db5f",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "7791ec7e45b3db5f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-d05ec56a7157998b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d05ec56a7157998b",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-3f7a0420d4f773c8",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "3f7a0420d4f773c8",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-efb86bc6351042c7",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "efb86bc6351042c7",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-b3d88b3f8a8797ad",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "b3d88b3f8a8797ad",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+SPACE",
+      "command": [],
+      "id": "upstream-96fc853d79ecf7bc",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "96fc853d79ecf7bc",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+N",
+      "command": [],
+      "id": "upstream-0f4382d70f39d283",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0f4382d70f39d283",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+P",
+      "command": [],
+      "id": "upstream-9a5a50564ad8b4bb",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "9a5a50564ad8b4bb",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+M",
+      "command": [],
+      "id": "upstream-cb2c8a4db050122d",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "cb2c8a4db050122d",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+P",
+      "command": [],
+      "id": "upstream-ef5e9e9376b6274a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ef5e9e9376b6274a",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+N",
+      "command": [],
+      "id": "upstream-8908ad45879e8ab6",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "8908ad45879e8ab6",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+B",
+      "command": [],
+      "id": "upstream-04e0f3e9ed4c5e18",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "04e0f3e9ed4c5e18",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+TAB",
+      "command": [],
+      "id": "upstream-bb7cc350b3f176d5",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "bb7cc350b3f176d5",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+SHIFT+TAB",
+      "command": [],
+      "id": "upstream-0145ca339206eea4",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0145ca339206eea4",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-259a7227cd88226b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "259a7227cd88226b",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-df55a93f40c46986",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "df55a93f40c46986",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-9b43d19222b35d54",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "9b43d19222b35d54",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-2feab4411502c32f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "2feab4411502c32f",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-f51b30d995b492cd",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "f51b30d995b492cd",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-aabbc4a141e71fa5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "aabbc4a141e71fa5",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-5970d3cf60042e22",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "5970d3cf60042e22",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-3fb50c67a9aabedd",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "3fb50c67a9aabedd",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-5918911c39f8ca62",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "5918911c39f8ca62",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+F",
+      "command": [],
+      "id": "upstream-8916037c729d47a4",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "8916037c729d47a4",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-ede24d5fdcd841fe",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ede24d5fdcd841fe",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-faff9a5f26149e4c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "faff9a5f26149e4c",
+      "status": "excluded"
+    },
+    {
+      "chord": "LEFT",
+      "command": [],
+      "id": "upstream-10cf764719a9a92b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "10cf764719a9a92b",
+      "status": "excluded"
+    },
+    {
+      "chord": "RIGHT",
+      "command": [],
+      "id": "upstream-062dd7c1c383803a",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "062dd7c1c383803a",
+      "status": "excluded"
+    },
+    {
+      "chord": "UP",
+      "command": [],
+      "id": "upstream-214b3ad029a426f7",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "214b3ad029a426f7",
+      "status": "excluded"
+    },
+    {
+      "chord": "DOWN",
+      "command": [],
+      "id": "upstream-e1f710e72835f5d4",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "e1f710e72835f5d4",
+      "status": "excluded"
+    },
+    {
+      "chord": "SHIFT+LEFT",
+      "command": [],
+      "id": "upstream-e8ae7d7ea163e847",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "e8ae7d7ea163e847",
+      "status": "excluded"
+    },
+    {
+      "chord": "SHIFT+RIGHT",
+      "command": [],
+      "id": "upstream-a439264ea1a4b3cf",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a439264ea1a4b3cf",
+      "status": "excluded"
+    },
+    {
+      "chord": "SHIFT+UP",
+      "command": [],
+      "id": "upstream-a2870e029d1e5016",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a2870e029d1e5016",
+      "status": "excluded"
+    },
+    {
+      "chord": "SHIFT+DOWN",
+      "command": [],
+      "id": "upstream-85c1236ba241c82e",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "85c1236ba241c82e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-6547e55ffdddfef1",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "6547e55ffdddfef1",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-d07fd33de4bd40da",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d07fd33de4bd40da",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-51b93554d15ce49d",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "51b93554d15ce49d",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-6dbf6991efd2f44d",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "6dbf6991efd2f44d",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-def7fdbd42f02153",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "def7fdbd42f02153",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-de8dc5c5b7822116",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "de8dc5c5b7822116",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+F",
+      "command": [],
+      "id": "upstream-20ff035d879e02da",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "20ff035d879e02da",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+DOWN",
+      "command": [],
+      "id": "upstream-fc046130197f7cf0",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "fc046130197f7cf0",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+UP",
+      "command": [],
+      "id": "upstream-0d577675e1676731",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0d577675e1676731",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+LEFT",
+      "command": [],
+      "id": "upstream-0fb4f7c89721336e",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0fb4f7c89721336e",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+RIGHT",
+      "command": [],
+      "id": "upstream-21c853ec6e6dded2",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "21c853ec6e6dded2",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-b2c4abc0c0e70204",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "b2c4abc0c0e70204",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-c5f1bc3eb1886a56",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c5f1bc3eb1886a56",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+E",
+      "command": [],
+      "id": "upstream-d95d160089d1393d",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d95d160089d1393d",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-0deb36a90aa3ba66",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0deb36a90aa3ba66",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-28531d9af9bd215a",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "28531d9af9bd215a",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-2c3364fc5d335ce8",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "2c3364fc5d335ce8",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-c06931d474f74568",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c06931d474f74568",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+Z",
+      "command": [],
+      "id": "upstream-40c71eca8b16c5b0",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "40c71eca8b16c5b0",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+F",
+      "command": [],
+      "id": "upstream-642cae7af9b0117b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "642cae7af9b0117b",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-ed1712c188af634e",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ed1712c188af634e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-0ab1cb5a5af9e7ff",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0ab1cb5a5af9e7ff",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-6c7db7f947c852c1",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "6c7db7f947c852c1",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+LEFT",
+      "command": [],
+      "id": "upstream-f8d991d9153ac386",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "f8d991d9153ac386",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+RIGHT",
+      "command": [],
+      "id": "upstream-634f7015a7d56001",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "634f7015a7d56001",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+UP",
+      "command": [],
+      "id": "upstream-d387f126a81eff07",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d387f126a81eff07",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-bd3cdfd9d0c436b7",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "bd3cdfd9d0c436b7",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "brightness",
+        "increment"
+      ],
+      "id": "upstream-0eac6bc6964ba186",
+      "reason": "The loaded component exposes brightness.increment() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "0eac6bc6964ba186",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "brightness",
+        "decrement"
+      ],
+      "id": "upstream-ef6fa716c26b7222",
+      "reason": "The loaded component exposes brightness.decrement() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "ef6fa716c26b7222",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mpris",
+        "playPause"
+      ],
+      "id": "local-2b163cd768d629fe",
+      "reason": "IPC target `mpris` (pauseAll, playPause, previous, next, select), live while a Shima part that shows media is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "2b163cd768d629fe",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "iris",
+        "toggle"
+      ],
+      "id": "local-2030edad9c3c0170",
+      "reason": "IPC target `iris` (open, page, close, toggle, card, theme, settings, wallpaper, bubble), live while the iRiS bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "2030edad9c3c0170",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "region",
+        "screenshot"
+      ],
+      "id": "local-132f5fa545e02f7f",
+      "reason": "IPC target `region` (screenshot, search, googleLens, ocr, record, recordWithSound, menu, dismiss, current), live while Shima's full panels are loaded; every verb opens ryoshot with the matching tool. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "132f5fa545e02f7f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-b803ef8c313ea2d8",
+      "reason": "Hyprland global shortcut for iNiR's in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku's provider catalogue owns; the port keeps only the `region` IPC router and registers no global shortcut.",
+      "sourceId": "b803ef8c313ea2d8",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-d33e52b32bd0999e",
+      "reason": "Hyprland global shortcut for iNiR's in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku's provider catalogue owns; the port keeps only the `region` IPC router and registers no global shortcut.",
+      "sourceId": "d33e52b32bd0999e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-ef00031ea74aaf25",
+      "reason": "Hyprland global shortcut for iNiR's in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku's provider catalogue owns; the port keeps only the `region` IPC router and registers no global shortcut.",
+      "sourceId": "ef00031ea74aaf25",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-5113e76e48175efb",
+      "reason": "Hyprland global shortcut for iNiR's in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku's provider catalogue owns; the port keeps only the `region` IPC router and registers no global shortcut.",
+      "sourceId": "5113e76e48175efb",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-bfe9e6b6d8689c35",
+      "reason": "Hyprland global shortcut for iNiR's in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku's provider catalogue owns; the port keeps only the `region` IPC router and registers no global shortcut.",
+      "sourceId": "bfe9e6b6d8689c35",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-3a0d11cf415af040",
+      "reason": "Hyprland global shortcut for iNiR's in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku's provider catalogue owns; the port keeps only the `region` IPC router and registers no global shortcut.",
+      "sourceId": "3a0d11cf415af040",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "region",
+        "screenshot"
+      ],
+      "id": "local-74f8fd44b14413f3",
+      "reason": "IPC target `region` (screenshot, search, googleLens, ocr, record, recordWithSound, menu, dismiss, current), live while Shima's full panels are loaded; every verb opens ryoshot with the matching tool. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "74f8fd44b14413f3",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-0dda5385f9225e8c",
+      "reason": "The local zoom handler is reviewed separately. The original upstream shell is not launched alongside it.",
+      "sourceId": "0dda5385f9225e8c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-3c2ebfad873921d0",
+      "reason": "The local background handler is reviewed separately. The original upstream shell is not launched alongside it.",
+      "sourceId": "3c2ebfad873921d0",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-54acd7ed65eb2d3a",
+      "reason": "The local iris handler is reviewed separately. The original upstream shell is not launched alongside it.",
+      "sourceId": "54acd7ed65eb2d3a",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-6a482c7a10e62f49",
+      "reason": "The local bluetooth handler is reviewed separately. The original upstream shell is not launched alongside it.",
+      "sourceId": "6a482c7a10e62f49",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-06f64b9a525db150",
+      "reason": "The local brightness handler is reviewed separately. The original upstream shell is not launched alongside it.",
+      "sourceId": "06f64b9a525db150",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-e0d61c437a8ddf28",
+      "reason": "The local widgetStacks handler is reviewed separately. The original upstream shell is not launched alongside it.",
+      "sourceId": "e0d61c437a8ddf28",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-87d92a13eced93a1",
+      "reason": "The local gamemode handler is reviewed separately. The original upstream shell is not launched alongside it.",
+      "sourceId": "87d92a13eced93a1",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-2cd7e07ce87a5ab6",
+      "reason": "The local globalActions handler is reviewed separately. The original upstream shell is not launched alongside it.",
+      "sourceId": "2cd7e07ce87a5ab6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-1858c03d62277fd8",
+      "reason": "The local mpris handler is reviewed separately. The original upstream shell is not launched alongside it.",
+      "sourceId": "1858c03d62277fd8",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-c1dfd6f597c334ea",
+      "reason": "The upstream notifications IPC service is not a standalone keyboard action in this port.",
+      "sourceId": "c1dfd6f597c334ea",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-077f65ba3b0732fd",
+      "reason": "The local widgetpower handler is reviewed separately. The original upstream shell is not launched alongside it.",
+      "sourceId": "077f65ba3b0732fd",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-f8309af97d5419af",
+      "reason": "The local packageSearch handler is reviewed separately. The original upstream shell is not launched alongside it.",
+      "sourceId": "f8309af97d5419af",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-f043d0bda1f3d476",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "f043d0bda1f3d476",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-46fdc37b55e905f0",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "46fdc37b55e905f0",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-87099719a355960c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "87099719a355960c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-a4f108ef3c2ef403",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a4f108ef3c2ef403",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-7ca5ed63ce637444",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "7ca5ed63ce637444",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-9ed9094ff65f2699",
+      "reason": "clipboard IPC. Ryoku routes clipboard requests to the selected provider with Super+V.",
+      "sourceId": "9ed9094ff65f2699",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ec79026ad1b00ce1",
+      "reason": "cheatsheet IPC. Ryoku routes its shortcuts panel to the selected component with Super+K.",
+      "sourceId": "ec79026ad1b00ce1",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "overlay",
+        "toggle"
+      ],
+      "id": "local-6b1dfda1c91dd7e0",
+      "reason": "The loaded component exposes overlay.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "6b1dfda1c91dd7e0",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "zoom",
+        "zoomIn"
+      ],
+      "id": "local-cc768d4f936a7553",
+      "reason": "The loaded component exposes zoom.zoomIn() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "cc768d4f936a7553",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "background",
+        "toggleEditMode"
+      ],
+      "id": "local-66a1c5c95cf670aa",
+      "reason": "The loaded component exposes background.toggleEditMode() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "66a1c5c95cf670aa",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-0d1b7d451e9ac9ef",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0d1b7d451e9ac9ef",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-db28d2ef2216da1c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "db28d2ef2216da1c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-2d23d89cb53b25f1",
+      "reason": "closeConfirm IPC. Closing a particular client needs the focus and confirmation context from the UI.",
+      "sourceId": "2d23d89cb53b25f1",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-e5cac783813207c9",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "e5cac783813207c9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-5e28f28fe5d53236",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "5e28f28fe5d53236",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-46091f0053c84e0f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "46091f0053c84e0f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-10c0d20dbc02a4b3",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "10c0d20dbc02a4b3",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-1e975f97c7585b29",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1e975f97c7585b29",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-9b9bd633f0ad8f3f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "9b9bd633f0ad8f3f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-5c6d48ce7e5a1cf3",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "5c6d48ce7e5a1cf3",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-83e9e1e475f60562",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "83e9e1e475f60562",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-5ff8226bcff0f80b",
+      "reason": "irisDev IPC. Developer simulations and test calls stay out of the keyboard shortcuts list.",
+      "sourceId": "5ff8226bcff0f80b",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-cc6d6907a95455cd",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "cc6d6907a95455cd",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+F",
+      "command": [],
+      "id": "local-d1c221bc104c2a60",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d1c221bc104c2a60",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-13bc04550cad36ef",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "13bc04550cad36ef",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-45c88a63022ab2ce",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "45c88a63022ab2ce",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ef851ed77266c9ec",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ef851ed77266c9ec",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+Y",
+      "command": [],
+      "id": "local-d8b3694ab733f2a2",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d8b3694ab733f2a2",
+      "status": "excluded"
+    },
+    {
+      "chord": "LEFT",
+      "command": [],
+      "id": "local-28d7f459a1d196b5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "28d7f459a1d196b5",
+      "status": "excluded"
+    },
+    {
+      "chord": "RIGHT",
+      "command": [],
+      "id": "local-5d9af60e39f89a74",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "5d9af60e39f89a74",
+      "status": "excluded"
+    },
+    {
+      "chord": "UP",
+      "command": [],
+      "id": "local-ac38d5da39cadc2c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ac38d5da39cadc2c",
+      "status": "excluded"
+    },
+    {
+      "chord": "DOWN",
+      "command": [],
+      "id": "local-abb182f2815990bf",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "abb182f2815990bf",
+      "status": "excluded"
+    },
+    {
+      "chord": "SHIFT+LEFT",
+      "command": [],
+      "id": "local-371889a482f6d35b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "371889a482f6d35b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SHIFT+RIGHT",
+      "command": [],
+      "id": "local-cc353e5ee030ac2c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "cc353e5ee030ac2c",
+      "status": "excluded"
+    },
+    {
+      "chord": "SHIFT+UP",
+      "command": [],
+      "id": "local-41d9522ac8888542",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "41d9522ac8888542",
+      "status": "excluded"
+    },
+    {
+      "chord": "SHIFT+DOWN",
+      "command": [],
+      "id": "local-eb76d4a1a9d60967",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "eb76d4a1a9d60967",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-753a8c736cb3220b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "753a8c736cb3220b",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-de562dfb7b3a29e0",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "de562dfb7b3a29e0",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-816ece73b85796f3",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "816ece73b85796f3",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-657c801b4035ca66",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "657c801b4035ca66",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-2f4b3e53784f4d36",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "2f4b3e53784f4d36",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-c7056d58f94e8b65",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c7056d58f94e8b65",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-b8328fb2bf6b9f54",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "b8328fb2bf6b9f54",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-1d6a3f778784a177",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1d6a3f778784a177",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-acbbf3bff08fbca4",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "acbbf3bff08fbca4",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+Z",
+      "command": [],
+      "id": "local-4f41d0b4f0f57e55",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "4f41d0b4f0f57e55",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+Z",
+      "command": [],
+      "id": "local-cfa21b39bc181050",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "cfa21b39bc181050",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-36cef806055845ac",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "36cef806055845ac",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-f0d6fa3c6efedefb",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "f0d6fa3c6efedefb",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-0f18e7af43f1abe2",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0f18e7af43f1abe2",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-94293e7e01bcbe78",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "94293e7e01bcbe78",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+F",
+      "command": [],
+      "id": "local-1ea66530a561e863",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1ea66530a561e863",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+Z",
+      "command": [],
+      "id": "local-c35d9b69c9c22c57",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c35d9b69c9c22c57",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+Z",
+      "command": [],
+      "id": "local-40983ad3e0548c18",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "40983ad3e0548c18",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+DOWN",
+      "command": [],
+      "id": "local-54b1b8e836945818",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "54b1b8e836945818",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+UP",
+      "command": [],
+      "id": "local-4bb6eb6a81a3b1a9",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "4bb6eb6a81a3b1a9",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+LEFT",
+      "command": [],
+      "id": "local-51e313500ca617bc",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "51e313500ca617bc",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+RIGHT",
+      "command": [],
+      "id": "local-95cb0613606046f9",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "95cb0613606046f9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-8217c1b5314d2d1e",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "8217c1b5314d2d1e",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-d4dc6fa465cc94d3",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d4dc6fa465cc94d3",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+E",
+      "command": [],
+      "id": "local-dbb8f9ac2ded577d",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "dbb8f9ac2ded577d",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-1f7bd1491f374e8c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1f7bd1491f374e8c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-54f62b76dc3a6733",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "54f62b76dc3a6733",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-773577b9994abc14",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "773577b9994abc14",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-311c26392719165c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "311c26392719165c",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+Z",
+      "command": [],
+      "id": "local-c249492a2c31f6dd",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c249492a2c31f6dd",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+F",
+      "command": [],
+      "id": "local-eb2d67a713ed426e",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "eb2d67a713ed426e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-50cab1605d96ec4a",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "50cab1605d96ec4a",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-9dcd578fd9cfd820",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "9dcd578fd9cfd820",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+LEFT",
+      "command": [],
+      "id": "local-96e5075f2ad8a166",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "96e5075f2ad8a166",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+RIGHT",
+      "command": [],
+      "id": "local-3681acf017fe7d9b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "3681acf017fe7d9b",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+UP",
+      "command": [],
+      "id": "local-b14273ab208ec7c5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "b14273ab208ec7c5",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-665702de48b9ddaf",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "665702de48b9ddaf",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-548cf167bce3db66",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "548cf167bce3db66",
+      "status": "excluded"
+    },
+    {
+      "chord": "RETURN",
+      "command": [],
+      "id": "local-65cff00c54190d2a",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "65cff00c54190d2a",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "audio",
+        "mute"
+      ],
+      "id": "local-d98b87e3eaf6a1ae",
+      "reason": "The loaded component exposes audio.mute() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "d98b87e3eaf6a1ae",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-775e191005e897ba",
+      "reason": "autostart IPC. This service publishes state and contextual controls. A status query has no visible keyboard action.",
+      "sourceId": "775e191005e897ba",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-255152fe322af8a6",
+      "reason": "battery IPC. This service publishes state and contextual controls. A status query has no visible keyboard action.",
+      "sourceId": "255152fe322af8a6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-0e4af366f96d3e35",
+      "reason": "bluetooth IPC. This service publishes state and contextual controls. A status query has no visible keyboard action.",
+      "sourceId": "0e4af366f96d3e35",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-bea1dba9649b43b5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "bea1dba9649b43b5",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "brightness",
+        "increment"
+      ],
+      "id": "local-2bfa4257f07eda2e",
+      "reason": "The loaded component exposes brightness.increment() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "2bfa4257f07eda2e",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-dd88cec9aae1bc0b",
+      "reason": "widgetStacks IPC. This service publishes state and contextual controls. A status query has no visible keyboard action.",
+      "sourceId": "dd88cec9aae1bc0b",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-2717c3bea9d36dbd",
+      "reason": "connections IPC. Connection monitoring exposes sampling and state controls, with no new default key.",
+      "sourceId": "2717c3bea9d36dbd",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "gamemode",
+        "toggle"
+      ],
+      "id": "local-9da3b4808763c275",
+      "reason": "The loaded component exposes gamemode.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "9da3b4808763c275",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-271e4146e5340de0",
+      "reason": "globalActions IPC. The action name and arguments are chosen by the caller at runtime.",
+      "sourceId": "271e4146e5340de0",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-292ffa186e7258a3",
+      "reason": "iris-hub IPC. This service publishes state and contextual controls. A status query has no visible keyboard action.",
+      "sourceId": "292ffa186e7258a3",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-584417ec29290ec3",
+      "reason": "iris-livepins IPC. Pinning and moving a surface depend on the selected window.",
+      "sourceId": "584417ec29290ec3",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minimize",
+        "minimize"
+      ],
+      "id": "local-015cbffb2e5f4fac",
+      "reason": "The loaded component exposes minimize.minimize() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "015cbffb2e5f4fac",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-d4505ec08f9d0873",
+      "reason": "network IPC. This service publishes state and contextual controls. A status query has no visible keyboard action.",
+      "sourceId": "d4505ec08f9d0873",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-9c712e497abbcf96",
+      "reason": "privacy IPC. This service publishes state and contextual controls. A status query has no visible keyboard action.",
+      "sourceId": "9c712e497abbcf96",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "iris-undo",
+        "undo"
+      ],
+      "id": "local-30c6910123b9fc8b",
+      "reason": "The loaded component exposes iris-undo.undo() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "30c6910123b9fc8b",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-9d72bf6e5d7610e7",
+      "reason": "vpn IPC. Users select a VPN profile in network settings before changing its state.",
+      "sourceId": "9d72bf6e5d7610e7",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-21ad65d02103d7c6",
+      "reason": "widgetpower IPC. This service publishes state and contextual controls. A status query has no visible keyboard action.",
+      "sourceId": "21ad65d02103d7c6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "ytmusic",
+        "playPause"
+      ],
+      "id": "local-6618d3ce9fe34136",
+      "reason": "The loaded component exposes ytmusic.playPause() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "6618d3ce9fe34136",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-68ab05ba53204dce",
+      "reason": "packageSearch IPC. The search provider needs a query and returns data to the launcher.",
+      "sourceId": "68ab05ba53204dce",
+      "status": "excluded"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "sourceComponent: GlobalShortcut {",
+          "id": "5cf7585dd72ff7a8",
+          "line": 791,
+          "name": "workspaceNumber",
+          "source": "GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "0dda5385f9225e8c",
+          "line": 804,
+          "source": "GlobalStates.qml",
+          "target": "zoom"
+        }
+      ],
+      "path": "GlobalStates.qml",
+      "sha256": "d605499aa83fa49264f394bbd30f4412c7bb78af94a329a5d1e92e75d5f12e9e"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+TAB",
+          "definition": "Mod+Tab repeat=false { toggle-overview; }",
+          "id": "77a69547c38a6e25",
+          "line": 21,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+E",
+          "definition": "Mod+Shift+E { quit; }",
+          "id": "8c74bfc1ae41348d",
+          "line": 24,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+ESCAPE",
+          "definition": "Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }",
+          "id": "42ef61c09fa4dc95",
+          "line": 27,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+O",
+          "definition": "Mod+Shift+O { power-off-monitors; }",
+          "id": "92d1688fa2220828",
+          "line": 30,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+G",
+          "definition": "Super+G { spawn \"inir\" \"overlay\" \"toggle\"; }",
+          "id": "b9438399798510b5",
+          "line": 37,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SPACE",
+          "definition": "Mod+Space repeat=false { spawn \"inir\" \"overview\" \"toggle\"; }",
+          "id": "433cddea9dc6e5a1",
+          "line": 40,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+V",
+          "definition": "Mod+V { spawn \"inir\" \"clipboard\" \"toggle\"; }",
+          "id": "1c5d906c28317634",
+          "line": 43,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+ALT+L",
+          "definition": "Mod+Alt+L allow-when-locked=true { spawn \"inir\" \"lock\" \"activate\"; }",
+          "id": "1998eae8a98ab439",
+          "line": 46,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+L",
+          "definition": "Mod+Ctrl+Shift+L allow-when-locked=true { spawn \"inir\" \"lock\" \"focus\"; }",
+          "id": "c5ef5d7b552d582a",
+          "line": 48,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+S",
+          "definition": "Mod+Shift+S { spawn \"inir\" \"region\" \"menu\"; }",
+          "id": "8db5300b23e5a22e",
+          "line": 51,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+X",
+          "definition": "Mod+Shift+X { spawn \"inir\" \"region\" \"ocr\"; }",
+          "id": "edafd0c6be34def7",
+          "line": 52,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+A",
+          "definition": "Mod+Shift+A { spawn \"inir\" \"region\" \"search\"; }",
+          "id": "5062dd4b82ed0d19",
+          "line": 53,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "CTRL+SHIFT+S",
+          "definition": "Ctrl+Shift+S { spawn \"inir\" \"region\" \"menu\"; }",
+          "id": "95e7008d002d395f",
+          "line": 55,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "CTRL+ALT+T",
+          "definition": "Ctrl+Alt+T { spawn \"inir\" \"wallpaperSelector\" \"toggle\"; }",
+          "id": "de1c71608caf0b35",
+          "line": 58,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+COMMA",
+          "definition": "Mod+Comma { spawn \"inir\" \"settings\"; }",
+          "id": "e5789927f30ac078",
+          "line": 59,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SLASH",
+          "definition": "Mod+Slash { spawn \"inir\" \"cheatsheet\" \"toggle\"; }",
+          "id": "0c015f018a26ba5a",
+          "line": 60,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+W",
+          "definition": "Mod+Shift+W { spawn \"inir\" \"panelFamily\" \"cycle\"; }",
+          "id": "f8993a42a5bd769b",
+          "line": 61,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+Q",
+          "definition": "Mod+Shift+Q { spawn \"inir\" \"session\" \"toggle\"; }",
+          "id": "9afc9809a706ddb1",
+          "line": 64,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "CTRL+ALT+F",
+          "definition": "Ctrl+Alt+F { spawn \"inir\" \"equalizer\" \"toggle\"; }",
+          "id": "279500427d7ce0bb",
+          "line": 68,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+T",
+          "definition": "Mod+T { spawn \"inir\" \"terminal\"; }",
+          "id": "e1b453c9c0c05548",
+          "line": 74,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+RETURN",
+          "definition": "Mod+Return { spawn \"inir\" \"terminal\"; }",
+          "id": "8a5d4370aa6f37f8",
+          "line": 75,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+E",
+          "definition": "Super+E { spawn \"nautilus\"; }",
+          "id": "0860c87369d97a4a",
+          "line": 76,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+W",
+          "definition": "Super+W { spawn \"inir\" \"browser\"; }",
+          "id": "485c3ab133ea68f3",
+          "line": 77,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+Q",
+          "definition": "Mod+Q repeat=false allow-inhibiting=false { spawn \"inir\" \"close-window\"; }",
+          "id": "7c1daf317ca65a5f",
+          "line": 84,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+D",
+          "definition": "Mod+D { maximize-column; }",
+          "id": "1b5c9b86c0d0ee39",
+          "line": 87,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+F",
+          "definition": "Mod+F { fullscreen-window; }",
+          "id": "471acb7858f00589",
+          "line": 93,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+A",
+          "definition": "Mod+A { toggle-window-floating; }",
+          "id": "ed80b5d137ecbcbf",
+          "line": 96,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+V",
+          "definition": "Mod+Shift+V { switch-focus-between-floating-and-tiling; }",
+          "id": "6ac2848502e6fbd3",
+          "line": 99,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+R",
+          "definition": "Mod+R { switch-preset-column-width; }",
+          "id": "389700e4ce58a318",
+          "line": 106,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+R",
+          "definition": "Mod+Shift+R { spawn \"inir\" \"region\" \"recordWithSound\"; }",
+          "id": "ed80ae005138950d",
+          "line": 109,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+R",
+          "definition": "Mod+Ctrl+R { reset-window-height; }",
+          "id": "c684c78053fe1277",
+          "line": 112,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+C",
+          "definition": "Mod+C { center-column; }",
+          "id": "2c760b2214246f01",
+          "line": 115,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+MINUS",
+          "definition": "Mod+Minus { set-column-width \"-10%\"; }",
+          "id": "0cb057c3e5844f67",
+          "line": 124,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+EQUAL",
+          "definition": "Mod+Equal { set-column-width \"+10%\"; }",
+          "id": "f1cd02d24bfd0e06",
+          "line": 125,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+MINUS",
+          "definition": "Mod+Shift+Minus { set-window-height \"-10%\"; }",
+          "id": "5fd7f4da6fd3bed2",
+          "line": 126,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+EQUAL",
+          "definition": "Mod+Shift+Equal { set-window-height \"+10%\"; }",
+          "id": "ec6218d4edc9cf78",
+          "line": 127,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+BRACKETLEFT",
+          "definition": "Mod+BracketLeft  { consume-or-expel-window-left; }",
+          "id": "14b5bdb8cf8e9267",
+          "line": 131,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+BRACKETRIGHT",
+          "definition": "Mod+BracketRight { consume-or-expel-window-right; }",
+          "id": "4cd43b0872911da2",
+          "line": 132,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+LEFT",
+          "definition": "Mod+Left  { focus-column-left; }",
+          "id": "ea54c4fc584d3083",
+          "line": 143,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+RIGHT",
+          "definition": "Mod+Right { focus-column-right; }",
+          "id": "a0a4ed69dc9a31b5",
+          "line": 144,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+UP",
+          "definition": "Mod+Up    { focus-window-up; }",
+          "id": "3a1f291b1f3fb111",
+          "line": 145,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+DOWN",
+          "definition": "Mod+Down  { focus-window-down; }",
+          "id": "60821d54ca683999",
+          "line": 146,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+H",
+          "definition": "Mod+H     { focus-column-left; }",
+          "id": "a95b58f80d397ad1",
+          "line": 147,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+J",
+          "definition": "Mod+J     { focus-window-down; }",
+          "id": "dce6456157871afa",
+          "line": 148,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+K",
+          "definition": "Mod+K     { focus-window-up; }",
+          "id": "44cb7ceacea43f65",
+          "line": 149,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+L",
+          "definition": "Mod+L     { focus-column-right; }",
+          "id": "b05cec4336f6c696",
+          "line": 150,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+HOME",
+          "definition": "Mod+Home { focus-column-first; }",
+          "id": "a80622daeac4a068",
+          "line": 153,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+END",
+          "definition": "Mod+End  { focus-column-last; }",
+          "id": "9c13282f6edfd8c6",
+          "line": 154,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+LEFT",
+          "definition": "Mod+Shift+Left  { move-column-left; }",
+          "id": "34eb0e86bd01533b",
+          "line": 160,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+RIGHT",
+          "definition": "Mod+Shift+Right { move-column-right; }",
+          "id": "6791890fc08a99cd",
+          "line": 161,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+UP",
+          "definition": "Mod+Shift+Up    { move-window-up; }",
+          "id": "e1d7d7020b99ef5e",
+          "line": 162,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+DOWN",
+          "definition": "Mod+Shift+Down  { move-window-down; }",
+          "id": "0bba2a327c39e48a",
+          "line": 163,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+H",
+          "definition": "Mod+Shift+H     { move-column-left; }",
+          "id": "d73581662d30d8b4",
+          "line": 164,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+J",
+          "definition": "Mod+Shift+J     { move-window-down; }",
+          "id": "331b52e6a0d268f3",
+          "line": 165,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+K",
+          "definition": "Mod+Shift+K     { move-window-up; }",
+          "id": "20050417ad34dd6a",
+          "line": 166,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+L",
+          "definition": "Mod+Shift+L     { move-column-right; }",
+          "id": "dff87ad490030b41",
+          "line": 167,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+HOME",
+          "definition": "Mod+Ctrl+Home { move-column-to-first; }",
+          "id": "e8554735b55fb892",
+          "line": 170,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+END",
+          "definition": "Mod+Ctrl+End  { move-column-to-last; }",
+          "id": "eb80a32b9ac569e0",
+          "line": 171,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+LEFT",
+          "definition": "Mod+Ctrl+Left  { focus-monitor-left; }",
+          "id": "284730c6c15906ba",
+          "line": 177,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+RIGHT",
+          "definition": "Mod+Ctrl+Right { focus-monitor-right; }",
+          "id": "e095813fb3cf02e5",
+          "line": 178,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+UP",
+          "definition": "Mod+Ctrl+Up    { focus-monitor-up; }",
+          "id": "09512d40fdad7a32",
+          "line": 179,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+DOWN",
+          "definition": "Mod+Ctrl+Down  { focus-monitor-down; }",
+          "id": "b54c58cc31e617a3",
+          "line": 180,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+LEFT",
+          "definition": "Mod+Ctrl+Shift+Left  { move-column-to-monitor-left; }",
+          "id": "1736bc2e1a731e64",
+          "line": 183,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+RIGHT",
+          "definition": "Mod+Ctrl+Shift+Right { move-column-to-monitor-right; }",
+          "id": "394b427ca062d845",
+          "line": 184,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+UP",
+          "definition": "Mod+Ctrl+Shift+Up    { move-column-to-monitor-up; }",
+          "id": "90ac2b451994f1fb",
+          "line": 185,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+DOWN",
+          "definition": "Mod+Ctrl+Shift+Down  { move-column-to-monitor-down; }",
+          "id": "3de43ba38c6cb759",
+          "line": 186,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+1",
+          "definition": "Mod+1 { focus-workspace 1; }",
+          "id": "b3677848a1faf930",
+          "line": 196,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+2",
+          "definition": "Mod+2 { focus-workspace 2; }",
+          "id": "8227a45ba246331b",
+          "line": 197,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+3",
+          "definition": "Mod+3 { focus-workspace 3; }",
+          "id": "cb44ae3f44b46534",
+          "line": 198,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+4",
+          "definition": "Mod+4 { focus-workspace 4; }",
+          "id": "d56058ea8b9714ef",
+          "line": 199,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+5",
+          "definition": "Mod+5 { focus-workspace 5; }",
+          "id": "3a6f8175df1fbfbf",
+          "line": 200,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+6",
+          "definition": "Mod+6 { focus-workspace 6; }",
+          "id": "3e404618c1482393",
+          "line": 201,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+7",
+          "definition": "Mod+7 { focus-workspace 7; }",
+          "id": "c9fdf883b57b31cd",
+          "line": 202,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+8",
+          "definition": "Mod+8 { focus-workspace 8; }",
+          "id": "a41659cc69032214",
+          "line": 203,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+9",
+          "definition": "Mod+9 { focus-workspace 9; }",
+          "id": "1ca5d00cc5e139c6",
+          "line": 204,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+1",
+          "definition": "Mod+Ctrl+1 { move-column-to-workspace 1; }",
+          "id": "dcb8e3e317b167cf",
+          "line": 207,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+2",
+          "definition": "Mod+Ctrl+2 { move-column-to-workspace 2; }",
+          "id": "2b671a0b2e27fec4",
+          "line": 208,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+3",
+          "definition": "Mod+Ctrl+3 { move-column-to-workspace 3; }",
+          "id": "2da052c870248a0c",
+          "line": 209,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+4",
+          "definition": "Mod+Ctrl+4 { move-column-to-workspace 4; }",
+          "id": "341f32d02c3581d1",
+          "line": 210,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+5",
+          "definition": "Mod+Ctrl+5 { move-column-to-workspace 5; }",
+          "id": "f508059c85e02887",
+          "line": 211,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+6",
+          "definition": "Mod+Ctrl+6 { move-column-to-workspace 6; }",
+          "id": "1d569e81c9fba3dc",
+          "line": 212,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+7",
+          "definition": "Mod+Ctrl+7 { move-column-to-workspace 7; }",
+          "id": "306b70990b08287b",
+          "line": 213,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+8",
+          "definition": "Mod+Ctrl+8 { move-column-to-workspace 8; }",
+          "id": "06c8cda714036e94",
+          "line": 214,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+9",
+          "definition": "Mod+Ctrl+9 { move-column-to-workspace 9; }",
+          "id": "f075dc9844b1fbd3",
+          "line": 215,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+PAGE_DOWN",
+          "definition": "Mod+Page_Down { focus-workspace-down; }",
+          "id": "142bdc8b088df4dd",
+          "line": 218,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+PAGE_UP",
+          "definition": "Mod+Page_Up   { focus-workspace-up; }",
+          "id": "a29207dd911c6436",
+          "line": 219,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+PAGE_DOWN",
+          "definition": "Mod+Ctrl+Page_Down { move-column-to-workspace-down; }",
+          "id": "0721f383e88da22d",
+          "line": 220,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+PAGE_UP",
+          "definition": "Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }",
+          "id": "bde72ca0402cdbe7",
+          "line": 221,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+WHEELSCROLLDOWN",
+          "definition": "Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }",
+          "id": "350c01586c587586",
+          "line": 228,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+WHEELSCROLLUP",
+          "definition": "Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }",
+          "id": "9a3485cc3b876557",
+          "line": 229,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+WHEELSCROLLDOWN",
+          "definition": "Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }",
+          "id": "de94e5391886c500",
+          "line": 230,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+WHEELSCROLLUP",
+          "definition": "Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }",
+          "id": "11655fbad57aaa6b",
+          "line": 231,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+WHEELSCROLLRIGHT",
+          "definition": "Mod+WheelScrollRight { focus-column-right; }",
+          "id": "10f4e527944a5ae0",
+          "line": 234,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+WHEELSCROLLLEFT",
+          "definition": "Mod+WheelScrollLeft  { focus-column-left; }",
+          "id": "d80c191e8fbf8928",
+          "line": 235,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "Print      { screenshot; }",
+          "id": "3e2d11b5ed05c354",
+          "line": 241,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "CTRL+PRINT",
+          "definition": "Ctrl+Print { screenshot-screen; }",
+          "id": "5ea701de01cab134",
+          "line": 242,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+PRINT",
+          "definition": "Mod+Print  { screenshot-screen; }",
+          "id": "28cbfed7ddd0e27c",
+          "line": 243,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "ALT+PRINT",
+          "definition": "Alt+Print  { screenshot-window; }",
+          "id": "ed0396573c43faa2",
+          "line": 244,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioRaiseVolume allow-when-locked=true { spawn \"inir\" \"audio\" \"volumeUp\"; }",
+          "id": "3fd72f768d387db2",
+          "line": 251,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioLowerVolume allow-when-locked=true { spawn \"inir\" \"audio\" \"volumeDown\"; }",
+          "id": "45a7bd0395e8725a",
+          "line": 252,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioMute        allow-when-locked=true { spawn \"inir\" \"audio\" \"mute\"; }",
+          "id": "924b76b533cd1a84",
+          "line": 253,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioMicMute     allow-when-locked=true { spawn \"inir\" \"audio\" \"micMute\"; }",
+          "id": "ff1b95a331b5bac3",
+          "line": 254,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86MonBrightnessUp   allow-when-locked=true { spawn \"inir\" \"brightness\" \"increment\"; }",
+          "id": "dcb3d46676c9fa3e",
+          "line": 257,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86MonBrightnessDown allow-when-locked=true { spawn \"inir\" \"brightness\" \"decrement\"; }",
+          "id": "7791ec7e45b3db5f",
+          "line": 258,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioPlay  { spawn \"inir\" \"mpris\" \"playPause\"; }",
+          "id": "d05ec56a7157998b",
+          "line": 261,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioPause { spawn \"inir\" \"mpris\" \"playPause\"; }",
+          "id": "3f7a0420d4f773c8",
+          "line": 262,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioNext  { spawn \"inir\" \"mpris\" \"next\"; }",
+          "id": "efb86bc6351042c7",
+          "line": 263,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioPrev  { spawn \"inir\" \"mpris\" \"previous\"; }",
+          "id": "b3d88b3f8a8797ad",
+          "line": 264,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+SPACE",
+          "definition": "Ctrl+Mod+Space { spawn \"inir\" \"mpris\" \"playPause\"; }",
+          "id": "96fc853d79ecf7bc",
+          "line": 267,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+ALT+N",
+          "definition": "Mod+Alt+N      { spawn \"inir\" \"mpris\" \"next\"; }",
+          "id": "0f4382d70f39d283",
+          "line": 268,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+ALT+P",
+          "definition": "Mod+Alt+P      { spawn \"inir\" \"mpris\" \"previous\"; }",
+          "id": "9a5a50564ad8b4bb",
+          "line": 269,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+M",
+          "definition": "Mod+Shift+M    { spawn \"inir\" \"audio\" \"mute\"; }",
+          "id": "cb2c8a4db050122d",
+          "line": 270,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+P",
+          "definition": "Mod+Shift+P    { spawn \"inir\" \"mpris\" \"playPause\"; }",
+          "id": "ef5e9e9376b6274a",
+          "line": 271,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+N",
+          "definition": "Mod+Shift+N    { spawn \"inir\" \"mpris\" \"next\"; }",
+          "id": "8908ad45879e8ab6",
+          "line": 272,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+B",
+          "definition": "Mod+Shift+B    { spawn \"inir\" \"mpris\" \"previous\"; }",
+          "id": "04e0f3e9ed4c5e18",
+          "line": 273,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "ALT+TAB",
+          "definition": "Alt+Tab { next-window; }",
+          "id": "bb7cc350b3f176d5",
+          "line": 278,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "ALT+SHIFT+TAB",
+          "definition": "Alt+Shift+Tab { previous-window; }",
+          "id": "0145ca339206eea4",
+          "line": 279,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        }
+      ],
+      "path": "defaults/niri/config.d/70-binds.kdl",
+      "sha256": "648035bdbafbad9fc7a3fa449f674e8c177f7ff2490503c8c1497b7d20574d03"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "3c2ebfad873921d0",
+          "line": 97,
+          "source": "modules/background/Background.qml",
+          "target": "background"
+        }
+      ],
+      "path": "modules/background/Background.qml",
+      "sha256": "6ce54a5bf38c2ea28ad9a5475a46d4f36669b9508626e5bbcbd302a112a6fa42"
+    },
+    {
+      "inventory": [],
+      "path": "modules/background/widgets/AbstractBackgroundWidget.qml",
+      "sha256": "8a9859e66845c6eab8e6bde8656afaa4859e6b4a90251d345587da9bf3a05fbc"
+    },
+    {
+      "inventory": [],
+      "path": "modules/background/widgets/CustomImageWidget.qml",
+      "sha256": "5aaf628902917408331d8e46fdf2068ca24d01982e3dd7b1545a712c70da041e"
+    },
+    {
+      "inventory": [],
+      "path": "modules/background/widgets/WidgetManagerPanel.qml",
+      "sha256": "56a270242ad092b540b1a4ed59a69d44fa68fe7457927dc29af144e84f57c331"
+    },
+    {
+      "inventory": [],
+      "path": "modules/background/widgets/calendar/CalendarUpcomingWidget.qml",
+      "sha256": "0fd26ae237cf7e8af510ba934a1fab67ca7929dedc0ae53e81e365d82ca084ec"
+    },
+    {
+      "inventory": [],
+      "path": "modules/background/widgets/calendar/MonthCalendarWidget.qml",
+      "sha256": "d0bc906650204d9e66f0e076535d033888afe1d20207bc06aa0938d48669fc50"
+    },
+    {
+      "inventory": [],
+      "path": "modules/background/widgets/clock/ClockWidget.qml",
+      "sha256": "27c5bab8ffd238737b0d7a97226bc61653acd6160216135a1b06a44d481e7e37"
+    },
+    {
+      "inventory": [],
+      "path": "modules/background/widgets/clock/CookieClock.qml",
+      "sha256": "f882b7d867c7ce0fdfedecef9405d25a55e9b20b52894e9975c3ee4769460d5a"
+    },
+    {
+      "inventory": [],
+      "path": "modules/background/widgets/imageConverter/ImageConverterWidget.qml",
+      "sha256": "a61a2678220bf3afec7c666ba34bda8b6a7779aee299bde08f83c619fc565124"
+    },
+    {
+      "inventory": [],
+      "path": "modules/background/widgets/japaneseTypography/VerticalJapaneseText.qml",
+      "sha256": "426c1ffe0b3008437f4e6dbd32284d320c84b6adb5c62fc87ecd3366b0247575"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "259a7227cd88226b",
+          "line": 80,
+          "source": "modules/cheatsheet/CheatsheetKeybinds.qml"
+        },
+        {
+          "chord": "",
+          "definition": "sequences: [StandardKey.Find]",
+          "id": "df55a93f40c46986",
+          "line": 81,
+          "source": "modules/cheatsheet/CheatsheetKeybinds.qml"
+        }
+      ],
+      "path": "modules/cheatsheet/CheatsheetKeybinds.qml",
+      "sha256": "eeffd670b69bc4a64f721e08363c83bf7f16b89d66124d5e3091f60d00335375"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/Config.qml",
+      "sha256": "d914fb7f3910ecc242ce0c3925d377c03ddc5314a2367339672dd450e2a0ffc3"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/Directories.qml",
+      "sha256": "a93994b656ec158f4261bb5a501653f42ad923cb6832f13d57470ed26d7f2b06"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/functions/ColorUtils.qml",
+      "sha256": "3f76472ae6352dbe86d0ca4ed86a583afc89c04c8d77e5aff5843e79673c5fb4"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/functions/StringUtils.qml",
+      "sha256": "35b858a4ab066ca0e151c398f7ddd3c8a76e188f764cfabde5b879721f37e407"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/widgets/CavaSpectrum.qml",
+      "sha256": "3f464074a03f3456220f129af3686780aa58c884a046ec832afe232dcce293ca"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/widgets/CavaWavyLine.qml",
+      "sha256": "37e387b98845188a89a88db04836e2903b4545655fa4992ca8715e53712509f7"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/widgets/DotGridCanvas.qml",
+      "sha256": "e8fc106782ef51d0a180f7a1448b89195aea883c50a12f59718f4653fd1dd6c2"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/widgets/Graph.qml",
+      "sha256": "c880e28fe0b530fd80dd9f6e7656e30cd551573680ebfda5fe0fb1d5b979963e"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/widgets/OrganicAudioMotion.qml",
+      "sha256": "05398a837eed818c9c1e09c88f13075ca8a0ed6df1fa17372f3de6da59432330"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/widgets/SettingsSearchRegistry.qml",
+      "sha256": "f250dbbc803e12f439f3f1cde85821c24930385088999f8b8ca1356fa9148f11"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/widgets/SineCookie.qml",
+      "sha256": "2e7231748a7bf6bf64cbf56c0bff36a338afebe52f5352ab6f35b8f1304a6a55"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/widgets/ToolbarTabBar.qml",
+      "sha256": "88fc0ca1acce0999e7f4c9f8037c40e64e51bce6d6390da989d12765cb19f73c"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/widgets/VerticalButtonGroup.qml",
+      "sha256": "222f470f35421d542a99f114cc65106bb3679dbeca883f9af83d3d6184cabb2f"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/widgets/WallpaperCrossfader.qml",
+      "sha256": "973facf1942f000ce0494e9f9123bc5e008b6168ca1077b45d0e8ca0b4e758b9"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/widgets/WaveVisualizer.qml",
+      "sha256": "37a6587998b9dd8ac54db663689625afdff75bc1cebc83187cc13ad20e9f935d"
+    },
+    {
+      "inventory": [],
+      "path": "modules/common/widgets/WavyLine.qml",
+      "sha256": "038eed3446848b047ca7c639ec8b7997c0d9392f2e6cdf48c1f1edfe4d2f0ace"
+    },
+    {
+      "inventory": [],
+      "path": "modules/ii/overlay/Overlay.qml",
+      "sha256": "868f3db1b82910264fafd28dbb649ee95808a1a7b51f9111e6b0774c593ab012"
+    },
+    {
+      "inventory": [],
+      "path": "modules/ii/overlay/crosshair/CrosshairContent.qml",
+      "sha256": "0fc4d954ed01492ff93f66a79adccc5c463475948e6c20916e1bd9db901da336"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "54acd7ed65eb2d3a",
+          "line": 65,
+          "source": "modules/iris/bar/IrisBar.qml",
+          "target": "iris"
+        },
+        {
+          "chord": "",
+          "definition": "+ AnimeWatch.subtitles.map((t, i) => `${t.id}\\t${AnimeWatch.subtitleLabel(t, i)}`).join(\"\\n\")",
+          "id": "9b43d19222b35d54",
+          "line": 569,
+          "source": "modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "2feab4411502c32f",
+          "line": 959,
+          "source": "modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "f51b30d995b492cd",
+          "line": 960,
+          "source": "modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "aabbc4a141e71fa5",
+          "line": 965,
+          "source": "modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "5970d3cf60042e22",
+          "line": 966,
+          "source": "modules/iris/bar/IrisBar.qml"
+        }
+      ],
+      "path": "modules/iris/bar/IrisBar.qml",
+      "sha256": "b7fd0bd65f392f21fa81b688db23d5e9165c4a9ee6ec67522df9ea5b99c3e3a0"
+    },
+    {
+      "inventory": [],
+      "path": "modules/iris/bar/IrisIsland.qml",
+      "sha256": "ae26d865c1b66ba732c4b9573b8fc6693b7fbcfbc749a35593f4703ed7a11d52"
+    },
+    {
+      "inventory": [],
+      "path": "modules/iris/bar/IrisTools.qml",
+      "sha256": "58d33cdb00ae64b9336ad0e8cc059075d5f70cd98d7a7c9d0e8e638566c3d88e"
+    },
+    {
+      "inventory": [],
+      "path": "modules/iris/components/IrisMotionMeter.qml",
+      "sha256": "68a6e9cc7247f618e2533135d32553bea3f0a99ec9249fd671bea5ab5aee2565"
+    },
+    {
+      "inventory": [],
+      "path": "modules/iris/components/IrisVisualizer.qml",
+      "sha256": "a21b37b58eda5d2e2169188e928fa4528fb86e695a4cf0982801b8bbbe7af176"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "ESCAPE",
+          "definition": "Shortcut { sequence: \"Escape\"; onActivated: GlobalStates.controlPanelOpen = false }",
+          "id": "3fb50c67a9aabedd",
+          "line": 90,
+          "source": "modules/iris/control/IrisControlCenter.qml"
+        }
+      ],
+      "path": "modules/iris/control/IrisControlCenter.qml",
+      "sha256": "344a24f007fd32567a071e025b39e80ea5537e4d7f9601dc0a9ba288f2c54150"
+    },
+    {
+      "inventory": [],
+      "path": "modules/iris/control/IrisControlGrid.qml",
+      "sha256": "6e5a685f590a627536b61c2e67625df48a6f15e5935b02b5907b00ce87018820"
+    },
+    {
+      "inventory": [],
+      "path": "modules/iris/control/IrisControlOptions.qml",
+      "sha256": "a64e68ebf487cce5a2db904a51b2a411aaabe11318aeb50486f273ec4dbeddc6"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "ESCAPE",
+          "definition": "Shortcut { sequence: \"Escape\"; enabled: window.menuOpen; onActivated: window.menuApp = null }",
+          "id": "5918911c39f8ca62",
+          "line": 378,
+          "source": "modules/iris/dock/IrisDock.qml"
+        }
+      ],
+      "path": "modules/iris/dock/IrisDock.qml",
+      "sha256": "e4cb44c5d111a225181ff7cba10d2337fe8afee1544860dd2c6c5227b0a7996d"
+    },
+    {
+      "inventory": [],
+      "path": "modules/iris/dock/IrisDockOrder.qml",
+      "sha256": "19e0a46db301a9f2d48b60c2f1d7046a8bbcb080bfaecb81bbcff26e7cbf4b78"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "CTRL+F",
+          "definition": "Shortcut { sequence: \"Ctrl+F\"; enabled: root.holdsKeyboard && !toolbar.searching; onActivated: toolbar.openSearch() }",
+          "id": "8916037c729d47a4",
+          "line": 30,
+          "source": "modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "ede24d5fdcd841fe",
+          "line": 31,
+          "source": "modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "faff9a5f26149e4c",
+          "line": 32,
+          "source": "modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "LEFT",
+          "definition": "Shortcut { sequence: \"Left\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(-1, 0) }",
+          "id": "10cf764719a9a92b",
+          "line": 41,
+          "source": "modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "RIGHT",
+          "definition": "Shortcut { sequence: \"Right\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(1, 0) }",
+          "id": "062dd7c1c383803a",
+          "line": 42,
+          "source": "modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "UP",
+          "definition": "Shortcut { sequence: \"Up\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, -1) }",
+          "id": "214b3ad029a426f7",
+          "line": 43,
+          "source": "modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "DOWN",
+          "definition": "Shortcut { sequence: \"Down\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, 1) }",
+          "id": "e1f710e72835f5d4",
+          "line": 44,
+          "source": "modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "SHIFT+LEFT",
+          "definition": "Shortcut { sequence: \"Shift+Left\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(-10, 0) }",
+          "id": "e8ae7d7ea163e847",
+          "line": 45,
+          "source": "modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "SHIFT+RIGHT",
+          "definition": "Shortcut { sequence: \"Shift+Right\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(10, 0) }",
+          "id": "a439264ea1a4b3cf",
+          "line": 46,
+          "source": "modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "SHIFT+UP",
+          "definition": "Shortcut { sequence: \"Shift+Up\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, -10) }",
+          "id": "a2870e029d1e5016",
+          "line": 47,
+          "source": "modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "SHIFT+DOWN",
+          "definition": "Shortcut { sequence: \"Shift+Down\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, 10) }",
+          "id": "85c1236ba241c82e",
+          "line": 48,
+          "source": "modules/iris/edit/IrisWidgetBar.qml"
+        }
+      ],
+      "path": "modules/iris/edit/IrisWidgetBar.qml",
+      "sha256": "cea54b6c8e100397c3cb44156a0d78be890b4c77b1c71419f40f03161029c405"
+    },
+    {
+      "inventory": [],
+      "path": "modules/iris/field/IrisBlurRegion.qml",
+      "sha256": "c880e968377af10126dc41508aeac18a0d361707c46a31ce87b9ccca3521eede"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "6547e55ffdddfef1",
+          "line": 283,
+          "source": "modules/iris/palette/IrisPalette.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "d07fd33de4bd40da",
+          "line": 284,
+          "source": "modules/iris/palette/IrisPalette.qml"
+        }
+      ],
+      "path": "modules/iris/palette/IrisPalette.qml",
+      "sha256": "228c61776b75d010f68f89915684eaa2aa7b8874d94c2cf612576e5416990143"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "51b93554d15ce49d",
+          "line": 71,
+          "source": "modules/iris/session/IrisSessionScreen.qml"
+        },
+        {
+          "chord": "",
+          "definition": "sequences: [StandardKey.Cancel]",
+          "id": "6dbf6991efd2f44d",
+          "line": 73,
+          "source": "modules/iris/session/IrisSessionScreen.qml"
+        }
+      ],
+      "path": "modules/iris/session/IrisSessionScreen.qml",
+      "sha256": "8498e5e8127c5cfadfd179929411aebf9506fe553c53e36c73e66a8cd8bf0826"
+    },
+    {
+      "inventory": [],
+      "path": "modules/iris/settings/IrisOptions.qml",
+      "sha256": "6107bf02b8083aa887128e240a57fff25dd8998dee08daacb803a04dab3ac913"
+    },
+    {
+      "inventory": [],
+      "path": "modules/iris/settings/IrisSearch.qml",
+      "sha256": "a84c8bab350980b7dd122794d3e1b1b49b667e29ac16a88cdbe18a34d33e72a7"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "def7fdbd42f02153",
+          "line": 355,
+          "source": "modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "de8dc5c5b7822116",
+          "line": 356,
+          "source": "modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "CTRL+F",
+          "definition": "Shortcut { sequence: \"Ctrl+F\"; enabled: GlobalStates.settingsOverlayOpen; onActivated: searchField.forceActiveFocus() }",
+          "id": "20ff035d879e02da",
+          "line": 365,
+          "source": "modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "CTRL+DOWN",
+          "definition": "Shortcut { sequence: \"Ctrl+Down\"; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(1) }",
+          "id": "fc046130197f7cf0",
+          "line": 381,
+          "source": "modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "CTRL+UP",
+          "definition": "Shortcut { sequence: \"Ctrl+Up\"; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(-1) }",
+          "id": "0d577675e1676731",
+          "line": 382,
+          "source": "modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "ALT+LEFT",
+          "chords": [
+            "ALT+LEFT",
+            "CTRL+["
+          ],
+          "definition": "Shortcut { sequences: [\"Alt+Left\", \"Ctrl+[\"]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goBack() }",
+          "id": "0fb4f7c89721336e",
+          "line": 383,
+          "source": "modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "ALT+RIGHT",
+          "definition": "Shortcut { sequences: [\"Alt+Right\", \"Ctrl+]\"]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goForward() }",
+          "id": "21c853ec6e6dded2",
+          "line": 384,
+          "source": "modules/iris/settings/IrisSettings.qml"
+        }
+      ],
+      "path": "modules/iris/settings/IrisSettings.qml",
+      "sha256": "8a3930afb012c193f4621aedd9d084686d88b22ea26914632c7a1c47a91ae1b0"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "b2c4abc0c0e70204",
+          "line": 151,
+          "source": "modules/iris/sidebar/IrisSidebar.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "c5f1bc3eb1886a56",
+          "line": 152,
+          "source": "modules/iris/sidebar/IrisSidebar.qml"
+        },
+        {
+          "chord": "CTRL+E",
+          "definition": "Shortcut { sequence: \"Ctrl+E\"; enabled: root.open; onActivated: root.editing = !root.editing }",
+          "id": "d95d160089d1393d",
+          "line": 156,
+          "source": "modules/iris/sidebar/IrisSidebar.qml"
+        }
+      ],
+      "path": "modules/iris/sidebar/IrisSidebar.qml",
+      "sha256": "15b6057d419ffa9271645dfb47dd0375b78edca09b5511d44b229f881bb77165"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "ESCAPE",
+          "definition": "Shortcut { sequence: \"Escape\"; enabled: root.cardOpen; onActivated: root.closeCard() }",
+          "id": "0deb36a90aa3ba66",
+          "line": 1403,
+          "source": "modules/iris/stage/IrisStage.qml"
+        }
+      ],
+      "path": "modules/iris/stage/IrisStage.qml",
+      "sha256": "cc68c71919d2b278c5022cd9e5aad63ec92755f5d166326bfad8625ea1d6ee61"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "28531d9af9bd215a",
+          "line": 116,
+          "source": "modules/iris/studio/IrisStudio.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "2c3364fc5d335ce8",
+          "line": 117,
+          "source": "modules/iris/studio/IrisStudio.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut { sequences: [StandardKey.Undo]; enabled: GlobalStates.irisStudioOpen; onActivated: IrisEditHistory.undo() }",
+          "id": "c06931d474f74568",
+          "line": 124,
+          "source": "modules/iris/studio/IrisStudio.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+Z",
+          "definition": "Shortcut { sequences: [StandardKey.Redo, \"Ctrl+Shift+Z\"]; enabled: GlobalStates.irisStudioOpen; onActivated: IrisEditHistory.redo() }",
+          "id": "40c71eca8b16c5b0",
+          "line": 125,
+          "source": "modules/iris/studio/IrisStudio.qml"
+        },
+        {
+          "chord": "CTRL+F",
+          "definition": "Shortcut { sequence: \"Ctrl+F\"; enabled: GlobalStates.irisStudioOpen; onActivated: searchField.forceActiveFocus() }",
+          "id": "642cae7af9b0117b",
+          "line": 126,
+          "source": "modules/iris/studio/IrisStudio.qml"
+        }
+      ],
+      "path": "modules/iris/studio/IrisStudio.qml",
+      "sha256": "108e013638321b8fb54d6470c5174c4fb81907af0f79d713ea988e4ac6e90d36"
+    },
+    {
+      "inventory": [],
+      "path": "modules/iris/style/IrisStyle.qml",
+      "sha256": "622151eeacfd5c17a249c0fcf5dca94f838a1d8fa1206f5ac937874f67acd961"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ 'echo \"total $(curl -sIL -A \"$4\" \"$3\" | tr -d \"\\\\r\" | awk \\'tolower($1)==\"content-length:\" { n = $2 } END { print n + 0 }\\')\"; '",
+          "id": "ed1712c188af634e",
+          "line": 629,
+          "source": "modules/iris/wallpaper/IrisWallpaperPicker.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "0ab1cb5a5af9e7ff",
+          "line": 682,
+          "source": "modules/iris/wallpaper/IrisWallpaperPicker.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "6c7db7f947c852c1",
+          "line": 683,
+          "source": "modules/iris/wallpaper/IrisWallpaperPicker.qml"
+        },
+        {
+          "chord": "ALT+LEFT",
+          "definition": "Shortcut { sequence: \"Alt+Left\"; enabled: root.morphOpen && !root.online && root.canGoBack; onActivated: Wallpapers.navigateBack() }",
+          "id": "f8d991d9153ac386",
+          "line": 690,
+          "source": "modules/iris/wallpaper/IrisWallpaperPicker.qml"
+        },
+        {
+          "chord": "ALT+RIGHT",
+          "definition": "Shortcut { sequence: \"Alt+Right\"; enabled: root.morphOpen && !root.online && root.canGoForward; onActivated: Wallpapers.navigateForward() }",
+          "id": "634f7015a7d56001",
+          "line": 691,
+          "source": "modules/iris/wallpaper/IrisWallpaperPicker.qml"
+        },
+        {
+          "chord": "ALT+UP",
+          "definition": "Shortcut { sequence: \"Alt+Up\"; enabled: root.morphOpen && !root.online; onActivated: Wallpapers.navigateUp() }",
+          "id": "d387f126a81eff07",
+          "line": 692,
+          "source": "modules/iris/wallpaper/IrisWallpaperPicker.qml"
+        }
+      ],
+      "path": "modules/iris/wallpaper/IrisWallpaperPicker.qml",
+      "sha256": "5203de6134fb3b39f1ea9aa674386ec276c237b0ff64a495b8811ac76ac35d00"
+    },
+    {
+      "inventory": [],
+      "path": "modules/iris/widgets/IrisAgendaFace.qml",
+      "sha256": "e291035ddb2c45f3a1880c8e3223b83001898840256cef6078ea5d692406756f"
+    },
+    {
+      "inventory": [],
+      "path": "modules/mediaControls/BarMediaPopup.qml",
+      "sha256": "deea9102567694b3d5e8523fec2cb9957ad4f05269170210740d63c2e974ee92"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "2b163cd768d629fe",
+          "line": 1579,
+          "source": "qml/inir/services/MprisController.qml",
+          "target": "mpris"
+        }
+      ],
+      "path": "qml/inir/services/MprisController.qml",
+      "sha256": "adfef3cc7d6bc80b5b084c7e3ef27a70d234e8a07511b8aab2624b07a73ec4ce"
+    },
+    {
+      "inventory": [],
+      "path": "services/AppSearch.qml",
+      "sha256": "f8face8ad2d71fd35c3c288698eba01b9490f0bc825fba22555680694cffd73b"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "6a482c7a10e62f49",
+          "line": 28,
+          "source": "services/BluetoothStatus.qml",
+          "target": "bluetooth"
+        }
+      ],
+      "path": "services/BluetoothStatus.qml",
+      "sha256": "4c32e50371ef091de3e792f29092085be44c2feb15001fb17542a7177bce5f01"
+    },
+    {
+      "inventory": [],
+      "path": "services/Booru.qml",
+      "sha256": "9bbb99fea14f701c9c2445be65694269d39d12b4fea44498b5987f54903d72a9"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ ` && /usr/bin/grim -o '${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}' -`",
+          "id": "bd3cdfd9d0c436b7",
+          "line": 704,
+          "source": "services/Brightness.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "06f64b9a525db150",
+          "line": 722,
+          "source": "services/Brightness.qml",
+          "target": "brightness"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "0eac6bc6964ba186",
+          "line": 762,
+          "name": "brightnessIncrease",
+          "source": "services/Brightness.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "ef6fa716c26b7222",
+          "line": 768,
+          "name": "brightnessDecrease",
+          "source": "services/Brightness.qml"
+        }
+      ],
+      "path": "services/Brightness.qml",
+      "sha256": "2398b9003e9c98bae77df7e06496972ee574d0753a724c1b6cf359c7c0dd3fd9"
+    },
+    {
+      "inventory": [],
+      "path": "services/CavaTheme.qml",
+      "sha256": "14a230ad8cc322dfb0978abc297f1f6329ae62577691530356417aa78f6f213c"
+    },
+    {
+      "inventory": [],
+      "path": "services/CompositorService.qml",
+      "sha256": "f1fcbc3f1576de59212fa373b1480c4dea20b4f7ce47387b2b84f7badba7f630"
+    },
+    {
+      "inventory": [],
+      "path": "services/CustomWidgets.qml",
+      "sha256": "047090d8302dbc81692408ca488c26a19feabeb99a6f556783d62070a9f2a6eb"
+    },
+    {
+      "inventory": [],
+      "path": "services/DateTime.qml",
+      "sha256": "e3811e8583f31b8e944a7b2f6fc00275cf23e412d9fee6d2c0df921961fcb798"
+    },
+    {
+      "inventory": [],
+      "path": "services/DesktopWidgetLayout.qml",
+      "sha256": "d3f17aa151f2642d32f0767f7df290d158b0ca830743d7b21e0af360c2f36c42"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "e0d61c437a8ddf28",
+          "line": 527,
+          "source": "services/DesktopWidgetStacks.qml",
+          "target": "widgetStacks"
+        }
+      ],
+      "path": "services/DesktopWidgetStacks.qml",
+      "sha256": "cf26c5d1ad6a57c3c9634a5f6f4543d3cc3e8ee06abd8d2f2653a1ed2b51d4cb"
+    },
+    {
+      "inventory": [],
+      "path": "services/Events.qml",
+      "sha256": "2b457e6ab33008ba482fc6bcec915b9f93704ddc0de482c82cf009e309d49e9e"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "87d92a13eced93a1",
+          "line": 133,
+          "source": "services/GameMode.qml",
+          "target": "gamemode"
+        }
+      ],
+      "path": "services/GameMode.qml",
+      "sha256": "11ee2400d6c5d5f11771aefec33e27a6a0ad41e181c362200d17a9347b9017b5"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "2cd7e07ce87a5ab6",
+          "line": 113,
+          "source": "services/GlobalActions.qml",
+          "target": "globalActions"
+        }
+      ],
+      "path": "services/GlobalActions.qml",
+      "sha256": "e7a91ee136aa0f6596be26974ba065029384541b94b451917b7cfe82f4116db2"
+    },
+    {
+      "inventory": [],
+      "path": "services/Lume.qml",
+      "sha256": "ddaae492fdba4123ffb393183a118ef33ce2b3d943e568efcf9773405a319ea6"
+    },
+    {
+      "inventory": [],
+      "path": "services/LyricsService.qml",
+      "sha256": "005b6119232420b992aad70398b1837a1f4add24a06b7ef58a49d56b7ce4ddb0"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "1858c03d62277fd8",
+          "line": 1530,
+          "source": "services/MprisController.qml",
+          "target": "mpris"
+        }
+      ],
+      "path": "services/MprisController.qml",
+      "sha256": "1648d64aeccacc9ad89b8cd477ddf41bf74a8318d1caca5e85a142e34ee9f036"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "c1dfd6f597c334ea",
+          "line": 738,
+          "source": "services/Notifications.qml",
+          "target": "notifications"
+        }
+      ],
+      "path": "services/Notifications.qml",
+      "sha256": "ff8d2db7954fe9cb32f936c016dc8f1b180ebebf323e019e0fcb16ac0353a8de"
+    },
+    {
+      "inventory": [],
+      "path": "services/ScreenTime.qml",
+      "sha256": "490b0d2a8c5ed894f32110fd5a0c79279a6c38b143869cbc7eb9e939daf255a2"
+    },
+    {
+      "inventory": [],
+      "path": "services/TimerService.qml",
+      "sha256": "8418eabbe612d8f3f0d2c5a9f8ea8302f853702bd6e5c2d1f8f9e76cd697c6c9"
+    },
+    {
+      "inventory": [],
+      "path": "services/Todo.qml",
+      "sha256": "e314c15e048bfc84a6fdf6e5fc70c7e8309ae49a7a4173371f59bc8a41bd48db"
+    },
+    {
+      "inventory": [],
+      "path": "services/Wallhaven.qml",
+      "sha256": "dd03e83d6541126553ba5ece96fbfff7f2d180407f2eeb92bd15edf069f4faab"
+    },
+    {
+      "inventory": [],
+      "path": "services/WallpaperLuma.qml",
+      "sha256": "bbf0aae23d2a5322802596a33c319330f27161fa482d28fc486e0884d1d54c99"
+    },
+    {
+      "inventory": [],
+      "path": "services/Wallpapers.qml",
+      "sha256": "f8667665765dce1f217d79223801a4ecfec65445afc8bb8fdd19165e77cf4025"
+    },
+    {
+      "inventory": [],
+      "path": "services/Weather.qml",
+      "sha256": "a14470738296b7b980b1734ff577ae04ec6ada5f7f22520278ba0dd0049da200"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "077f65ba3b0732fd",
+          "line": 112,
+          "source": "services/WidgetPowerManager.qml",
+          "target": "widgetpower"
+        }
+      ],
+      "path": "services/WidgetPowerManager.qml",
+      "sha256": "613d85722e5324b0ea4ff3b324409f32f2f83ac87f3a48beb1c1f2a3d19e9900"
+    },
+    {
+      "inventory": [],
+      "path": "services/WorldClock.qml",
+      "sha256": "1daf72555e60dee13e6e7bc97d57954e07eac2210874d6da730234ce5d72c73c"
+    },
+    {
+      "inventory": [],
+      "path": "services/deferred/AnimeWatch.qml",
+      "sha256": "cc831b5749c44b71db28035fde15f5dfcfac3dbb31b59fa7e9d7763c042a9525"
+    },
+    {
+      "inventory": [],
+      "path": "services/deferred/CavaService.qml",
+      "sha256": "557679601bf806c2f993f0f26158b346f3ec4333874e8a843991012a7afe0424"
+    },
+    {
+      "inventory": [],
+      "path": "services/deferred/EasyEffects.qml",
+      "sha256": "e0f31c90ed6915e8f6f0cc2c9ebfb43ab936215ddf1c8815d2594ac8468749b1"
+    },
+    {
+      "inventory": [],
+      "path": "services/deferred/LauncherSearch.qml",
+      "sha256": "eaa2fb4165c585a560e4920d8e2a45b20af5cf8d137c1277e3b538281a44f240"
+    },
+    {
+      "inventory": [],
+      "path": "services/deferred/NewsService.qml",
+      "sha256": "51da3bb6c54133702698b052ab795fddcca221a3a8075dd69199cd0aca8cc613"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "f8309af97d5419af",
+          "line": 312,
+          "source": "services/deferred/PackageSearch.qml",
+          "target": "packageSearch"
+        }
+      ],
+      "path": "services/deferred/PackageSearch.qml",
+      "sha256": "bcb15073d6f9d84488e73b19d06012e16e150fabf3735af92df66174d639ce4f"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "2030edad9c3c0170",
+          "line": 79,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml",
+          "target": "iris"
+        },
+        {
+          "chord": "",
+          "definition": "+ AnimeWatch.subtitles.map((t, i) => `${t.id}\\t${AnimeWatch.subtitleLabel(t, i)}`).join(\"\\n\")",
+          "id": "f043d0bda1f3d476",
+          "line": 803,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "46fdc37b55e905f0",
+          "line": 1233,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "87099719a355960c",
+          "line": 1234,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "a4f108ef3c2ef403",
+          "line": 1239,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "7ca5ed63ce637444",
+          "line": 1240,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/bar/IrisBar.qml",
+      "sha256": "77488d13289820cfd80b04ba9159fd3458684847bdd2d30efec679eeadb970bb"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "132f5fa545e02f7f",
+          "line": 41,
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml",
+          "target": "region"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut { name: \"regionScreenshot\"; description: \"Takes a screenshot of the selected region\"; onPressed: root.screenshot() }",
+          "id": "b803ef8c313ea2d8",
+          "line": 74,
+          "name": "regionScreenshot",
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut { name: \"regionSearch\"; description: \"Searches the selected region\"; onPressed: root.search() }",
+          "id": "d33e52b32bd0999e",
+          "line": 75,
+          "name": "regionSearch",
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut { name: \"regionOcr\"; description: \"Recognizes text in the selected region\"; onPressed: root.ocr() }",
+          "id": "ef00031ea74aaf25",
+          "line": 76,
+          "name": "regionOcr",
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut { name: \"regionRecord\"; description: \"Records the selected region\"; onPressed: root.record() }",
+          "id": "5113e76e48175efb",
+          "line": 77,
+          "name": "regionRecord",
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut { name: \"regionRecordWithSound\"; description: \"Records the selected region with the configured audio profile\"; onPressed: root.recordWithSound() }",
+          "id": "bfe9e6b6d8689c35",
+          "line": 78,
+          "name": "regionRecordWithSound",
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut { name: \"regionMenu\"; description: \"Opens the unified snip menu\"; onPressed: root.menu() }",
+          "id": "3a0d11cf415af040",
+          "line": 79,
+          "name": "regionMenu",
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml"
+        }
+      ],
+      "path": "modules/shared/regionSelector/RegionSelectorRouter.qml",
+      "sha256": "0120a41df9c25d5be98bc6522d018d796cc94d3e061c1789d83d69123a56efbc"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "74f8fd44b14413f3",
+          "line": 33,
+          "source": "qml/inir/modules/regionSelector/RegionSelectorRouter.qml",
+          "target": "region"
+        }
+      ],
+      "path": "qml/inir/modules/regionSelector/RegionSelectorRouter.qml",
+      "sha256": "a94c6b33be1c122c5111be6efff1f96dd1bdd5515e63f7df857b70883757a106"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "9ed9094ff65f2699",
+          "line": 47,
+          "source": "qml/components/launcher/spotlight/Main.qml",
+          "target": "clipboard"
+        }
+      ],
+      "path": "qml/components/launcher/spotlight/Main.qml",
+      "sha256": "2834f635338fe3fb7511468bb14f7a4806d82c2d7a4680f7941bd48854a4eccd"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "ec79026ad1b00ce1",
+          "line": 22,
+          "source": "qml/inir/FullPanels.qml",
+          "target": "cheatsheet"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "6b1dfda1c91dd7e0",
+          "line": 28,
+          "source": "qml/inir/FullPanels.qml",
+          "target": "overlay"
+        }
+      ],
+      "path": "qml/inir/FullPanels.qml",
+      "sha256": "da14790186b0eaf758459db6762bb63948c86e7da87a3744d849b96890f7379d"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "cc768d4f936a7553",
+          "line": 633,
+          "source": "qml/inir/GlobalStates.qml",
+          "target": "zoom"
+        }
+      ],
+      "path": "qml/inir/GlobalStates.qml",
+      "sha256": "97022757dc06da2e70273f0fd8f0ecefccc674af5991187536888cfca267024c"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "66a1c5c95cf670aa",
+          "line": 88,
+          "source": "qml/inir/modules/background/Background.qml",
+          "target": "background"
+        }
+      ],
+      "path": "qml/inir/modules/background/Background.qml",
+      "sha256": "c86900c2b9c4082e089c6ac80f819262708aa6611fff4a0b94161bce25e36917"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "0d1b7d451e9ac9ef",
+          "line": 33,
+          "source": "qml/inir/modules/cheatsheet/Cheatsheet.qml"
+        },
+        {
+          "chord": "",
+          "definition": "sequence: StandardKey.Cancel",
+          "id": "db28d2ef2216da1c",
+          "line": 34,
+          "source": "qml/inir/modules/cheatsheet/Cheatsheet.qml"
+        }
+      ],
+      "path": "qml/inir/modules/cheatsheet/Cheatsheet.qml",
+      "sha256": "a0e2ee286bd356643b3b11d6e2d3bb55bb8d1cdbd7cddb8cb36e78b21d0bcc95"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "2d23d89cb53b25f1",
+          "line": 52,
+          "source": "qml/inir/modules/closeConfirm/CloseConfirm.qml",
+          "target": "closeConfirm"
+        }
+      ],
+      "path": "qml/inir/modules/closeConfirm/CloseConfirm.qml",
+      "sha256": "5e635b3aa11af0efc8f2de07f8bb99dbfef3ea42d84004b37540e2146f40b7fd"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ `M ${w - k} 0 L ${w - r} 0 Q ${w} 0 ${w} ${r} L ${w} ${k} `",
+          "id": "e5cac783813207c9",
+          "line": 33,
+          "source": "qml/inir/modules/iris/bar/island/FaceMark.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `M ${w} ${w - k} L ${w} ${w - r} Q ${w} ${w} ${w - r} ${w} L ${w - k} ${w} `",
+          "id": "5e28f28fe5d53236",
+          "line": 34,
+          "source": "qml/inir/modules/iris/bar/island/FaceMark.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `M ${k} ${w} L ${r} ${w} Q 0 ${w} 0 ${w - r} L 0 ${w - k} `",
+          "id": "46091f0053c84e0f",
+          "line": 35,
+          "source": "qml/inir/modules/iris/bar/island/FaceMark.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `M ${w * 0.36} ${w * 0.34} L ${w * 0.36} ${w * 0.44} `",
+          "id": "10c0d20dbc02a4b3",
+          "line": 36,
+          "source": "qml/inir/modules/iris/bar/island/FaceMark.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `M ${w * 0.64} ${w * 0.34} L ${w * 0.64} ${w * 0.44} `",
+          "id": "1e975f97c7585b29",
+          "line": 37,
+          "source": "qml/inir/modules/iris/bar/island/FaceMark.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `M ${w * 0.5} ${w * 0.36} L ${w * 0.5} ${w * 0.56} L ${w * 0.45} ${w * 0.56} `",
+          "id": "9b9bd633f0ad8f3f",
+          "line": 38,
+          "source": "qml/inir/modules/iris/bar/island/FaceMark.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `M ${w * 0.34} ${w * 0.68} Q ${w * 0.5} ${w * 0.8} ${w * 0.66} ${w * 0.68}`",
+          "id": "5c6d48ce7e5a1cf3",
+          "line": 39,
+          "source": "qml/inir/modules/iris/bar/island/FaceMark.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/bar/island/FaceMark.qml",
+      "sha256": "34f9a3e48aaa1f8eb723fae7da66c545d3feb91fb482fd344bbccb2e53c82958"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "ESCAPE",
+          "definition": "Shortcut { sequence: \"Escape\"; onActivated: GlobalStates.controlPanelOpen = false }",
+          "id": "83e9e1e475f60562",
+          "line": 81,
+          "source": "qml/inir/modules/iris/control/IrisControlCenter.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/control/IrisControlCenter.qml",
+      "sha256": "49fe9038218d71c6180977dcff796cde6c66810a7bc01e5e331054531ba7bf22"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "5ff8226bcff0f80b",
+          "line": 36,
+          "source": "qml/inir/modules/iris/critical/IrisDevSims.qml",
+          "target": "irisDev"
+        }
+      ],
+      "path": "qml/inir/modules/iris/critical/IrisDevSims.qml",
+      "sha256": "474605acddd3a96391181029cd2742d3f27580f573897ae21d2e0666e6dee664"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "ESCAPE",
+          "definition": "Shortcut { sequence: \"Escape\"; enabled: window.menuOpen; onActivated: window.menuApp = null }",
+          "id": "cc6d6907a95455cd",
+          "line": 427,
+          "source": "qml/inir/modules/iris/dock/IrisDock.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/dock/IrisDock.qml",
+      "sha256": "56ed0ddb92140bf5a6ec93ceaf00718e1cba20aa0cb40a5332a2390cfc6014d4"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "CTRL+F",
+          "definition": "Shortcut { sequence: \"Ctrl+F\"; enabled: root.holdsKeyboard && !shelf.searching; onActivated: shelf.openSearch() }",
+          "id": "d1c221bc104c2a60",
+          "line": 32,
+          "source": "qml/inir/modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "13bc04550cad36ef",
+          "line": 33,
+          "source": "qml/inir/modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "45c88a63022ab2ce",
+          "line": 34,
+          "source": "qml/inir/modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut { sequences: [StandardKey.Undo]; enabled: root.holdsKeyboard && !shelf.searching; onActivated: DesktopEditHistory.undo() }",
+          "id": "ef851ed77266c9ec",
+          "line": 42,
+          "source": "qml/inir/modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "CTRL+Y",
+          "definition": "Shortcut { sequences: [StandardKey.Redo, \"Ctrl+Y\"]; enabled: root.holdsKeyboard && !shelf.searching; onActivated: DesktopEditHistory.redo() }",
+          "id": "d8b3694ab733f2a2",
+          "line": 43,
+          "source": "qml/inir/modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "LEFT",
+          "definition": "Shortcut { sequence: \"Left\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(-1, 0) }",
+          "id": "28d7f459a1d196b5",
+          "line": 45,
+          "source": "qml/inir/modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "RIGHT",
+          "definition": "Shortcut { sequence: \"Right\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(1, 0) }",
+          "id": "5d9af60e39f89a74",
+          "line": 46,
+          "source": "qml/inir/modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "UP",
+          "definition": "Shortcut { sequence: \"Up\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, -1) }",
+          "id": "ac38d5da39cadc2c",
+          "line": 47,
+          "source": "qml/inir/modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "DOWN",
+          "definition": "Shortcut { sequence: \"Down\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, 1) }",
+          "id": "abb182f2815990bf",
+          "line": 48,
+          "source": "qml/inir/modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "SHIFT+LEFT",
+          "definition": "Shortcut { sequence: \"Shift+Left\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(-10, 0) }",
+          "id": "371889a482f6d35b",
+          "line": 49,
+          "source": "qml/inir/modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "SHIFT+RIGHT",
+          "definition": "Shortcut { sequence: \"Shift+Right\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(10, 0) }",
+          "id": "cc353e5ee030ac2c",
+          "line": 50,
+          "source": "qml/inir/modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "SHIFT+UP",
+          "definition": "Shortcut { sequence: \"Shift+Up\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, -10) }",
+          "id": "41d9522ac8888542",
+          "line": 51,
+          "source": "qml/inir/modules/iris/edit/IrisWidgetBar.qml"
+        },
+        {
+          "chord": "SHIFT+DOWN",
+          "definition": "Shortcut { sequence: \"Shift+Down\"; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, 10) }",
+          "id": "eb76d4a1a9d60967",
+          "line": 52,
+          "source": "qml/inir/modules/iris/edit/IrisWidgetBar.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/edit/IrisWidgetBar.qml",
+      "sha256": "c616f2f1081967d1e41069b8c4dd3537ec11511940b38d62dbcff9ed5cd6996c"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "753a8c736cb3220b",
+          "line": 56,
+          "source": "qml/inir/modules/iris/equalizer/IrisEqualizerPanel.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "de562dfb7b3a29e0",
+          "line": 57,
+          "source": "qml/inir/modules/iris/equalizer/IrisEqualizerPanel.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/equalizer/IrisEqualizerPanel.qml",
+      "sha256": "db3bd8c1e70bdfdfc631ec5f75178fe54baef5bc61beefe813ef9e071d30be5e"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "816ece73b85796f3",
+          "line": 50,
+          "source": "qml/inir/modules/iris/lock/IrisLockRehearsal.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "657c801b4035ca66",
+          "line": 51,
+          "source": "qml/inir/modules/iris/lock/IrisLockRehearsal.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/lock/IrisLockRehearsal.qml",
+      "sha256": "3fa6bf585cb79174e348f51f09d09b540113bd2be467b7edd6f1193625b41d8a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "2f4b3e53784f4d36",
+          "line": 285,
+          "source": "qml/inir/modules/iris/orbit/IrisOrbit.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "c7056d58f94e8b65",
+          "line": 286,
+          "source": "qml/inir/modules/iris/orbit/IrisOrbit.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/orbit/IrisOrbit.qml",
+      "sha256": "d403c21288ff3916b7845233eabcc4b969acb16993029475a6b60426825e3f85"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "b8328fb2bf6b9f54",
+          "line": 324,
+          "source": "qml/inir/modules/iris/palette/IrisPalette.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "1d6a3f778784a177",
+          "line": 325,
+          "source": "qml/inir/modules/iris/palette/IrisPalette.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/palette/IrisPalette.qml",
+      "sha256": "ca713cbd1b9a30c72a76d7fb5b64f548c721c8853c73bcbdcadfb8924f7449b6"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \" · \" + Translation.tr(({ lens: \"Lens\", burn: \"Burn\", orbs: \"Orbs\", beam: \"Beam\" })[IrisStyle.leakShapeName] ?? \"Lens\")",
+          "id": "acbbf3bff08fbca4",
+          "line": 31,
+          "source": "qml/inir/modules/iris/preview/scenes/TextureScene.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/preview/scenes/TextureScene.qml",
+      "sha256": "0ec3cbb0572dc3b985df8b8edfbf8b8cd67327ccab134a1659c494cf92521924"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "CTRL+Z",
+          "definition": "Shortcut { sequences: [\"Ctrl+Z\"]; enabled: root.active && IrisOptions.canUndo; onActivated: IrisOptions.undo() }",
+          "id": "4f41d0b4f0f57e55",
+          "line": 52,
+          "source": "qml/inir/modules/iris/prism/PrismPanel.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+Z",
+          "chords": [
+            "CTRL+SHIFT+Z",
+            "CTRL+Y"
+          ],
+          "definition": "Shortcut { sequences: [\"Ctrl+Shift+Z\", \"Ctrl+Y\"]; enabled: root.active && IrisOptions.canRedo; onActivated: IrisOptions.redo() }",
+          "id": "cfa21b39bc181050",
+          "line": 53,
+          "source": "qml/inir/modules/iris/prism/PrismPanel.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/prism/PrismPanel.qml",
+      "sha256": "16e6782e1e4074737d721219936764669bd0ce3450552dfc792e541e808789bf"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "36cef806055845ac",
+          "line": 72,
+          "source": "qml/inir/modules/iris/session/IrisSessionScreen.qml"
+        },
+        {
+          "chord": "",
+          "definition": "sequences: [StandardKey.Cancel]",
+          "id": "f0d6fa3c6efedefb",
+          "line": 74,
+          "source": "qml/inir/modules/iris/session/IrisSessionScreen.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/session/IrisSessionScreen.qml",
+      "sha256": "b2a3750751f7f4f48817d4c8b82a9fb844f04d8091969030e3f2182b00a8b6fc"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "0f18e7af43f1abe2",
+          "line": 699,
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "94293e7e01bcbe78",
+          "line": 700,
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "CTRL+F",
+          "definition": "Shortcut { sequence: \"Ctrl+F\"; enabled: GlobalStates.settingsOverlayOpen; onActivated: searchField.forceActiveFocus() }",
+          "id": "1ea66530a561e863",
+          "line": 713,
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "CTRL+Z",
+          "definition": "Shortcut { sequences: [\"Ctrl+Z\"]; enabled: GlobalStates.settingsOverlayOpen && IrisOptions.canUndo; onActivated: IrisOptions.undo() }",
+          "id": "c35d9b69c9c22c57",
+          "line": 715,
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+Z",
+          "chords": [
+            "CTRL+SHIFT+Z",
+            "CTRL+Y"
+          ],
+          "definition": "Shortcut { sequences: [\"Ctrl+Shift+Z\", \"Ctrl+Y\"]; enabled: GlobalStates.settingsOverlayOpen && IrisOptions.canRedo; onActivated: IrisOptions.redo() }",
+          "id": "40983ad3e0548c18",
+          "line": 716,
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "CTRL+DOWN",
+          "definition": "Shortcut { sequence: \"Ctrl+Down\"; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(1) }",
+          "id": "54b1b8e836945818",
+          "line": 770,
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "CTRL+UP",
+          "definition": "Shortcut { sequence: \"Ctrl+Up\"; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(-1) }",
+          "id": "4bb6eb6a81a3b1a9",
+          "line": 771,
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "ALT+LEFT",
+          "chords": [
+            "ALT+LEFT",
+            "CTRL+["
+          ],
+          "definition": "Shortcut { sequences: [\"Alt+Left\", \"Ctrl+[\"]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goBack() }",
+          "id": "51e313500ca617bc",
+          "line": 772,
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+        },
+        {
+          "chord": "ALT+RIGHT",
+          "definition": "Shortcut { sequences: [\"Alt+Right\", \"Ctrl+]\"]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goForward() }",
+          "id": "95cb0613606046f9",
+          "line": 773,
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/settings/IrisSettings.qml",
+      "sha256": "9fe6e980beb6a9a119b142c2b15e0bbe0d665661179f584e76bd0abe0b553f6e"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "8217c1b5314d2d1e",
+          "line": 151,
+          "source": "qml/inir/modules/iris/sidebar/IrisSidebar.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "d4dc6fa465cc94d3",
+          "line": 152,
+          "source": "qml/inir/modules/iris/sidebar/IrisSidebar.qml"
+        },
+        {
+          "chord": "CTRL+E",
+          "definition": "Shortcut { sequence: \"Ctrl+E\"; enabled: root.open; onActivated: root.editing = !root.editing }",
+          "id": "dbb8f9ac2ded577d",
+          "line": 156,
+          "source": "qml/inir/modules/iris/sidebar/IrisSidebar.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/sidebar/IrisSidebar.qml",
+      "sha256": "84599d8128329d8898b77451fb2a6a76975fc7fb2f40a762a1c3efb96e09c894"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "ESCAPE",
+          "definition": "Shortcut { sequence: \"Escape\"; enabled: root.cardOpen; onActivated: root.closeCard() }",
+          "id": "1f7bd1491f374e8c",
+          "line": 1879,
+          "source": "qml/inir/modules/iris/stage/IrisStage.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/stage/IrisStage.qml",
+      "sha256": "07a43dc2ac1be2123e6eaea841011ce718d22fef8f47aad6d9dbeae90dfc7e87"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "54f62b76dc3a6733",
+          "line": 118,
+          "source": "qml/inir/modules/iris/studio/IrisStudio.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "773577b9994abc14",
+          "line": 119,
+          "source": "qml/inir/modules/iris/studio/IrisStudio.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut { sequences: [StandardKey.Undo]; enabled: IrisState.studioOpen; onActivated: IrisEditHistory.undo() }",
+          "id": "311c26392719165c",
+          "line": 126,
+          "source": "qml/inir/modules/iris/studio/IrisStudio.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+Z",
+          "definition": "Shortcut { sequences: [StandardKey.Redo, \"Ctrl+Shift+Z\"]; enabled: IrisState.studioOpen; onActivated: IrisEditHistory.redo() }",
+          "id": "c249492a2c31f6dd",
+          "line": 127,
+          "source": "qml/inir/modules/iris/studio/IrisStudio.qml"
+        },
+        {
+          "chord": "CTRL+F",
+          "definition": "Shortcut { sequence: \"Ctrl+F\"; enabled: IrisState.studioOpen; onActivated: searchField.forceActiveFocus() }",
+          "id": "eb2d67a713ed426e",
+          "line": 128,
+          "source": "qml/inir/modules/iris/studio/IrisStudio.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/studio/IrisStudio.qml",
+      "sha256": "57c76cf400b51a0eb617755769370fee42ff784ace12dd04999f31794c5a1803"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "50cab1605d96ec4a",
+          "line": 86,
+          "source": "qml/inir/modules/iris/wallpaper/IrisWallpaperPicker.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "9dcd578fd9cfd820",
+          "line": 87,
+          "source": "qml/inir/modules/iris/wallpaper/IrisWallpaperPicker.qml"
+        },
+        {
+          "chord": "ALT+LEFT",
+          "definition": "Shortcut { sequence: \"Alt+Left\"; enabled: root.morphOpen && engine.source === \"library\" && engine.canGoBack; onActivated: engine.goBack() }",
+          "id": "96e5075f2ad8a166",
+          "line": 91,
+          "source": "qml/inir/modules/iris/wallpaper/IrisWallpaperPicker.qml"
+        },
+        {
+          "chord": "ALT+RIGHT",
+          "definition": "Shortcut { sequence: \"Alt+Right\"; enabled: root.morphOpen && engine.source === \"library\" && engine.canGoForward; onActivated: engine.goForward() }",
+          "id": "3681acf017fe7d9b",
+          "line": 92,
+          "source": "qml/inir/modules/iris/wallpaper/IrisWallpaperPicker.qml"
+        },
+        {
+          "chord": "ALT+UP",
+          "definition": "Shortcut { sequence: \"Alt+Up\"; enabled: root.morphOpen && engine.source === \"library\"; onActivated: engine.goUp() }",
+          "id": "b14273ab208ec7c5",
+          "line": 93,
+          "source": "qml/inir/modules/iris/wallpaper/IrisWallpaperPicker.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/wallpaper/IrisWallpaperPicker.qml",
+      "sha256": "cfc9965e5704c3096d94d705dac27efbf91c7633fcc6d3cc3bfd4ec6b0ac2e93"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ 'echo \"total $(curl -sIL -A \"$4\" \"$3\" | tr -d \"\\\\r\" | awk \\'tolower($1)==\"content-length:\" { n = $2 } END { print n + 0 }\\')\"; '",
+          "id": "665702de48b9ddaf",
+          "line": 817,
+          "source": "qml/inir/modules/iris/wallpaper/WallpaperEngine.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/wallpaper/WallpaperEngine.qml",
+      "sha256": "5220c845502301d5a3a3af74f275cd2989c72b8b0146b12988b7d767b13423c0"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "ESCAPE",
+          "definition": "Shortcut { sequence: \"Escape\"; onActivated: framer.close() }",
+          "id": "548cf167bce3db66",
+          "line": 66,
+          "source": "qml/inir/modules/livePins/LivePinFramer.qml"
+        },
+        {
+          "chord": "RETURN",
+          "chords": [
+            "RETURN",
+            "ENTER"
+          ],
+          "definition": "Shortcut { sequences: [\"Return\", \"Enter\"]; onActivated: framer.pin() }",
+          "id": "65cff00c54190d2a",
+          "line": 67,
+          "source": "qml/inir/modules/livePins/LivePinFramer.qml"
+        }
+      ],
+      "path": "qml/inir/modules/livePins/LivePinFramer.qml",
+      "sha256": "7d0f50da535749f5e0e0bec3748df2450f043cd2b09f04d8ee26eddfe48999cc"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "d98b87e3eaf6a1ae",
+          "line": 493,
+          "source": "qml/inir/services/Audio.qml",
+          "target": "audio"
+        }
+      ],
+      "path": "qml/inir/services/Audio.qml",
+      "sha256": "f5b30ff30613e0e7c8e0405cb629843cdc6bd9984e38c591ed37d21d2b3b8a78"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "775e191005e897ba",
+          "line": 178,
+          "source": "qml/inir/services/Autostart.qml",
+          "target": "autostart"
+        }
+      ],
+      "path": "qml/inir/services/Autostart.qml",
+      "sha256": "51ec73d34a1fffdad20016c695c71203b19b90401bd259b13c1d9db9a0d2fa97"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "255152fe322af8a6",
+          "line": 53,
+          "source": "qml/inir/services/Battery.qml",
+          "target": "battery"
+        }
+      ],
+      "path": "qml/inir/services/Battery.qml",
+      "sha256": "edf6a1d8b3f2336dd6fd9c67334a08fad008a34fa077f26282fcd1dfb77fe2bc"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "0e4af366f96d3e35",
+          "line": 33,
+          "source": "qml/inir/services/BluetoothStatus.qml",
+          "target": "bluetooth"
+        }
+      ],
+      "path": "qml/inir/services/BluetoothStatus.qml",
+      "sha256": "e1fb3280bc17ffbc1b515a373909e05d403a331cb89b3d26f3e4dfde213d873a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ ` && grim -o '${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}' -`",
+          "id": "bea1dba9649b43b5",
+          "line": 703,
+          "source": "qml/inir/services/Brightness.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "2bfa4257f07eda2e",
+          "line": 721,
+          "source": "qml/inir/services/Brightness.qml",
+          "target": "brightness"
+        }
+      ],
+      "path": "qml/inir/services/Brightness.qml",
+      "sha256": "1f28ce2ff147ff5a2628fc50e497319efa7b7788069dcb2b796285fa99a1d3bc"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "dd88cec9aae1bc0b",
+          "line": 527,
+          "source": "qml/inir/services/DesktopWidgetStacks.qml",
+          "target": "widgetStacks"
+        }
+      ],
+      "path": "qml/inir/services/DesktopWidgetStacks.qml",
+      "sha256": "a33550a6fcb9e3f62ad6b8b2d109e12063b003f61c98c36485d43d90b3d13f8c"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "2717c3bea9d36dbd",
+          "line": 349,
+          "source": "qml/inir/services/DeviceEvents.qml",
+          "target": "connections"
+        }
+      ],
+      "path": "qml/inir/services/DeviceEvents.qml",
+      "sha256": "f0a9ed178bc13e84f7651759ce13831df340a1450008b480b4227d0bd2f6c3f8"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "9da3b4808763c275",
+          "line": 117,
+          "source": "qml/inir/services/GameMode.qml",
+          "target": "gamemode"
+        }
+      ],
+      "path": "qml/inir/services/GameMode.qml",
+      "sha256": "61647e5d3e2079285bd472099bb5f0f2dec848f471809c256274e1824229c179"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "271e4146e5340de0",
+          "line": 114,
+          "source": "qml/inir/services/GlobalActions.qml",
+          "target": "globalActions"
+        }
+      ],
+      "path": "qml/inir/services/GlobalActions.qml",
+      "sha256": "37f6cf789cc9aeb6d5c790a300d6c6b878341cd4a47b4c9b21f307d0528df95b"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "292ffa186e7258a3",
+          "line": 489,
+          "source": "qml/inir/services/Hub.qml",
+          "target": "iris-hub"
+        }
+      ],
+      "path": "qml/inir/services/Hub.qml",
+      "sha256": "4edf1eca3a2ce2f5ee57b00a0c6634a1f681346ebffbf4a2a49b96395d00d824"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "584417ec29290ec3",
+          "line": 150,
+          "source": "qml/inir/services/LivePins.qml",
+          "target": "iris-livepins"
+        }
+      ],
+      "path": "qml/inir/services/LivePins.qml",
+      "sha256": "d2f0db2db299cc60252ba3f6a16256b217244589c2984ea41b1c76b1a5526ffb"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "015cbffb2e5f4fac",
+          "line": 294,
+          "source": "qml/inir/services/MinimizedWindows.qml",
+          "target": "minimize"
+        }
+      ],
+      "path": "qml/inir/services/MinimizedWindows.qml",
+      "sha256": "4cdf449d5006f175f854813b2b9756017c402d0f7a926f595710b5f5d3a9b218"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "d4505ec08f9d0873",
+          "line": 321,
+          "source": "qml/inir/services/Network.qml",
+          "target": "network"
+        }
+      ],
+      "path": "qml/inir/services/Network.qml",
+      "sha256": "88cce06f89390afb0308afe3c246e7b6ad12d0a8517f5dc4ec9996ef47b52bd3"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "9c712e497abbcf96",
+          "line": 104,
+          "source": "qml/inir/services/Privacy.qml",
+          "target": "privacy"
+        }
+      ],
+      "path": "qml/inir/services/Privacy.qml",
+      "sha256": "30e7bd2657a236bab7779f0c516f9cce04867407e4ee1b0264af69776b80c019"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "30c6910123b9fc8b",
+          "line": 77,
+          "source": "qml/inir/services/Undo.qml",
+          "target": "iris-undo"
+        }
+      ],
+      "path": "qml/inir/services/Undo.qml",
+      "sha256": "a44bfa2783f5fec4b06a97bfdb0bd64f58391cfe83bd710aba30b1a66efa095d"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "9d72bf6e5d7610e7",
+          "line": 371,
+          "source": "qml/inir/services/Vpn.qml",
+          "target": "vpn"
+        }
+      ],
+      "path": "qml/inir/services/Vpn.qml",
+      "sha256": "556bdc250b6d0cdf220f50bd2af4aebce6aa86420e6ed54c7bdce0e40928724f"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "21ad65d02103d7c6",
+          "line": 112,
+          "source": "qml/inir/services/WidgetPowerManager.qml",
+          "target": "widgetpower"
+        }
+      ],
+      "path": "qml/inir/services/WidgetPowerManager.qml",
+      "sha256": "41b21a5e8aff89fc59106ddfeb4e84d2b04e92f3fa4280909841381a1c385334"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "6618d3ce9fe34136",
+          "line": 2262,
+          "source": "qml/inir/services/YtMusic.qml",
+          "target": "ytmusic"
+        }
+      ],
+      "path": "qml/inir/services/YtMusic.qml",
+      "sha256": "d4a1ff09f044e8819d4368603a2bd4d946d629ec6c3eee39eedf9914abfb2cd2"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "68ab05ba53204dce",
+          "line": 359,
+          "source": "qml/inir/services/deferred/PackageSearch.qml",
+          "target": "packageSearch"
+        }
+      ],
+      "path": "qml/inir/services/deferred/PackageSearch.qml",
+      "sha256": "d28e9dff50f1055feffb9f511b7f5faf08c2602de5bf7969d4e1ae85b1d0e3cf"
+    }
+  ]
+}

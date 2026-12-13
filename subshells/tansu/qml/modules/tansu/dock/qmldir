@@ -1,0 +1,26 @@
+module tansu.modules.tansu.dock
+Dock 1.0 Dock.qml
+DockArtFrame 1.0 DockArtFrame.qml
+DockBadge 1.0 DockBadge.qml
+DockButton 1.0 DockButton.qml
+DockCard 1.0 DockCard.qml
+DockClipboardCard 1.0 DockClipboardCard.qml
+DockDivider 1.0 DockDivider.qml
+DockDurationInput 1.0 DockDurationInput.qml
+DockFilesCard 1.0 DockFilesCard.qml
+DockFilesIcon 1.0 DockFilesIcon.qml
+DockFolderCard 1.0 DockFolderCard.qml
+DockMediaCard 1.0 DockMediaCard.qml
+DockMenu 1.0 DockMenu.qml
+DockPreviewTile 1.0 DockPreviewTile.qml
+DockRunDot 1.0 DockRunDot.qml
+DockShelfCard 1.0 DockShelfCard.qml
+DockTimerCard 1.0 DockTimerCard.qml
+FilesFilterModel 1.0 FilesFilterModel.qml
+ShelfBook 1.0 ShelfBook.qml
+ShelfBox 1.0 ShelfBox.qml
+ShelfFolder 1.0 ShelfFolder.qml
+ShelfNote 1.0 ShelfNote.qml
+ShelfPolaroid 1.0 ShelfPolaroid.qml
+ShelfTape 1.0 ShelfTape.qml
+ShelfVinyl 1.0 ShelfVinyl.qml

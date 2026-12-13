@@ -1,0 +1,15 @@
+TypingFingerHands 1.0 TypingFingerHands.qml
+singleton TypingFingerPalette 1.0 TypingFingerPalette.qml
+singleton TypingHistory 1.0 TypingHistory.qml
+TypingHistoryPage 1.0 TypingHistoryPage.qml
+singleton TypingKeyboardLayouts 1.0 TypingKeyboardLayouts.qml
+TypingKeyboardPreview 1.0 TypingKeyboardPreview.qml
+TypingResults 1.0 TypingResults.qml
+TypingSettingsPage 1.0 TypingSettingsPage.qml
+TypingSounds 1.0 TypingSounds.qml
+TypingStageFade 1.0 TypingStageFade.qml
+TypingStatsPage 1.0 TypingStatsPage.qml
+TypingTestEngine 1.0 TypingTestEngine.qml
+TypingTestSurface 1.0 TypingTestSurface.qml
+TypingTestToolbar 1.0 TypingTestToolbar.qml
+TypingWordViewport 1.0 TypingWordViewport.qml

@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "appearance",
+      "title": "Appearance",
+      "icon": "palette",
+      "sections": [
+        {"id": "clock", "title": "Clock and glyphs"},
+        {"id": "pill", "title": "Pill"},
+        {"id": "motion", "title": "Size and motion"}
+      ],
+      "rows": [
+        {
+          "id": "time12h",
+          "section": "clock",
+          "label": "Clock format",
+          "control": "segmented",
+          "key": "time12h",
+          "options": [{"value": false, "label": "24H"}, {"value": true, "label": "12H"}],
+          "default": false
+        },
+        {
+          "id": "clockSeconds",
+          "section": "clock",
+          "label": "Seconds on the clock",
+          "control": "toggle",
+          "key": "clockSeconds",
+          "default": false
+        },
+        {
+          "id": "dateStyle",
+          "section": "clock",
+          "label": "Date style",
+          "control": "segmented",
+          "key": "dateStyle",
+          "options": [
+            {"value": "ddd d", "label": "Day"},
+            {"value": "d MMM", "label": "Date"},
+            {"value": "ddd d MMM", "label": "Day and date"},
+            {"value": "dd.MM.", "label": "Numeric"}
+          ],
+          "default": "ddd d MMM"
+        },
+        {
+          "id": "dateLang",
+          "section": "clock",
+          "label": "Date language",
+          "control": "segmented",
+          "key": "dateLang",
+          "options": [{"value": "en", "label": "English"}, {"value": "de", "label": "Deutsch"}],
+          "default": "en"
+        },
+        {
+          "id": "weekStart",
+          "section": "clock",
+          "label": "Week starts",
+          "control": "segmented",
+          "key": "weekStart",
+          "options": [{"value": "mon", "label": "Monday"}, {"value": "sun", "label": "Sunday"}],
+          "default": "mon"
+        },
+        {
+          "id": "showGlyphs",
+          "section": "clock",
+          "label": "Kanji glyphs",
+          "detail": "The small kanji beside each surface's title.",
+          "control": "toggle",
+          "key": "showGlyphs",
+          "default": true
+        },
+        {
+          "id": "musicViz",
+          "section": "clock",
+          "label": "Music visualizer",
+          "detail": "The bars that dance in the pill while something plays.",
+          "control": "toggle",
+          "key": "musicViz",
+          "default": true
+        },
+        {
+          "id": "uiFont",
+          "section": "clock",
+          "label": "Font",
+          "detail": "An installed font family. Empty uses Inter.",
+          "control": "text",
+          "key": "uiFont",
+          "placeholder": "Inter",
+          "default": ""
+        },
+        {
+          "id": "pillHeight",
+          "section": "pill",
+          "label": "Pill height",
+          "control": "slider",
+          "key": "pillHeight",
+          "min": 24,
+          "max": 64,
+          "step": 1,
+          "default": 38
+        },
+        {
+          "id": "pillRounding",
+          "section": "pill",
+          "label": "Pill corners",
+          "detail": "Limited to half the pill height.",
+          "control": "slider",
+          "key": "pillRounding",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "default": 18
+        },
+        {
+          "id": "idleWidth",
+          "section": "pill",
+          "label": "Idle width",
+          "detail": "Minimum width when the pill is at rest.",
+          "control": "slider",
+          "key": "idleWidth",
+          "min": 100,
+          "max": 400,
+          "step": 5,
+          "default": 160
+        },
+        {
+          "id": "topGap",
+          "section": "pill",
+          "label": "Pill gap",
+          "detail": "Space above the pill, as a share of the shipped 8 px. Lower pulls windows up with it.",
+          "control": "slider",
+          "key": "topGap",
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "default": 1.0
+        },
+        {
+          "id": "appGap",
+          "section": "pill",
+          "label": "App gap",
+          "detail": "Space under the pill, as a share of the shipped 12 px. Lower pulls windows up.",
+          "control": "slider",
+          "key": "appGap",
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "default": 1.0
+        },
+        {
+          "id": "pillOpacity",
+          "section": "pill",
+          "label": "Pill opacity",
+          "detail": "How see-through the pill sits.",
+          "control": "slider",
+          "key": "pillOpacity",
+          "min": 0.55,
+          "max": 1.0,
+          "step": 0.05,
+          "pct": true,
+          "default": 1.0
+        },
+        {
+          "id": "uiScale",
+          "section": "motion",
+          "label": "Pill size",
+          "control": "segmented",
+          "key": "uiScale",
+          "options": [
+            {"value": 0.9, "label": "90%"},
+            {"value": 1.0, "label": "100%"},
+            {"value": 1.1, "label": "110%"},
+            {"value": 1.25, "label": "125%"}
+          ],
+          "default": 1.0
+        },
+        {
+          "id": "reduceMotion",
+          "section": "motion",
+          "label": "Reduce motion",
+          "detail": "Surfaces land at once instead of morphing out of the pill.",
+          "control": "toggle",
+          "key": "reduceMotion",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "title": "Notifications",
+      "icon": "notifications",
+      "rows": [
+        {
+          "id": "flashVolume",
+          "label": "Volume flash in the pill",
+          "control": "toggle",
+          "key": "flashVolume",
+          "default": true
+        },
+        {
+          "id": "flashBrightness",
+          "label": "Brightness flash in the pill",
+          "control": "toggle",
+          "key": "flashBrightness",
+          "default": true
+        },
+        {
+          "id": "flashWorkspace",
+          "label": "Workspace flash in the pill",
+          "control": "toggle",
+          "key": "flashWorkspace",
+          "default": true
+        },
+        {
+          "id": "flashBattery",
+          "label": "Charging flash in the pill",
+          "control": "toggle",
+          "key": "flashBattery",
+          "default": true
+        },
+        {
+          "id": "flashRecord",
+          "label": "Recording flash in the pill",
+          "control": "toggle",
+          "key": "flashRecord",
+          "default": true
+        },
+        {
+          "id": "osdTime",
+          "label": "Pill flash duration",
+          "control": "segmented",
+          "key": "osdTime",
+          "options": [
+            {"value": 0.5, "label": "0.5×"},
+            {"value": 0.75, "label": "0.75×"},
+            {"value": 1.0, "label": "1×"},
+            {"value": 1.5, "label": "1.5×"},
+            {"value": 2.0, "label": "2×"}
+          ],
+          "default": 1.0
+        },
+        {
+          "id": "notifSecs",
+          "label": "Pill notification duration",
+          "detail": "When the Ricelin bar displays notifications in the pill.",
+          "control": "segmented",
+          "key": "notifSecs",
+          "options": [
+            {"value": 3, "label": "3s"},
+            {"value": 4, "label": "4s"},
+            {"value": 6, "label": "6s"},
+            {"value": 8, "label": "8s"},
+            {"value": 12, "label": "12s"}
+          ],
+          "default": 4
+        }
+      ]
+    },
+    {
+      "id": "wallpaper",
+      "title": "Wallpaper strip",
+      "icon": "wallpaper",
+      "rows": [
+        {
+          "id": "wallpaperDir",
+          "label": "Wallpaper folder",
+          "detail": "Empty follows Ryogami's wallpaper folder, then ~/Pictures/Wallpapers.",
+          "control": "path",
+          "key": "wallpaperDir",
+          "kind": "folder",
+          "default": ""
+        },
+        {
+          "id": "randomScope",
+          "label": "Random wallpaper",
+          "detail": "Which monitors a random pick repaints.",
+          "control": "segmented",
+          "key": "randomScope",
+          "options": [{"value": "all", "label": "Every monitor"}, {"value": "cursor", "label": "Under the pointer"}],
+          "default": "all"
+        }
+      ]
+    },
+    {
+      "id": "recorder",
+      "title": "Recorder",
+      "icon": "videocam",
+      "rows": [
+        {
+          "id": "recordCountdown",
+          "label": "Countdown",
+          "control": "segmented",
+          "key": "recordCountdown",
+          "options": [
+            {"value": 0, "label": "Off"},
+            {"value": 3, "label": "3s"},
+            {"value": 5, "label": "5s"},
+            {"value": 10, "label": "10s"}
+          ],
+          "default": 5
+        },
+        {
+          "id": "recordDesktop",
+          "label": "Record desktop audio",
+          "control": "toggle",
+          "key": "recordDesktop",
+          "default": true
+        },
+        {
+          "id": "recordMic",
+          "label": "Record the microphone",
+          "control": "toggle",
+          "key": "recordMic",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,917 @@
+{
+  "files": {
+    "qml/maclock/ClockGlyph.qml": {
+      "blob": "88730ff228bd2f09f233b3f47ae08451e47394c0",
+      "path": "MacLock/ClockGlyph.qml",
+      "sha256": "c6d5aee900e241a088f94447a8db850d29999548d09f637a31186bcc6655ffad",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "c6d5aee900e241a088f94447a8db850d29999548d09f637a31186bcc6655ffad",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/ContourGlow.qml": {
+      "blob": "14c33b3e989d56eb453f42fcbc9372dc731e4ef2",
+      "path": "MacLock/ContourGlow.qml",
+      "sha256": "cee641011698c21d089d9937457d3e03c2dc698af7b73d586bde624d214c9e87",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "cee641011698c21d089d9937457d3e03c2dc698af7b73d586bde624d214c9e87",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/Glass.qml": {
+      "blob": "a91665195726bdacca048bc2a505b8d8089889db",
+      "path": "MacLock/Glass.qml",
+      "sha256": "ab3df4cb73b2acea141abef259309c59b45c529bc3b2749961c8eb869373671a",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "ab3df4cb73b2acea141abef259309c59b45c529bc3b2749961c8eb869373671a",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/Glyph.qml": {
+      "blob": "60b5422efaab4e625c597c6195316205850e9ce2",
+      "path": "MacLock/Glyph.qml",
+      "sha256": "e12373fe51ccef66380673fbf6145df8d1275caa925adffeea0f1efec880cfc7",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "e12373fe51ccef66380673fbf6145df8d1275caa925adffeea0f1efec880cfc7",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/I18n.js": {
+      "blob": "11a0325881611ae24b092067db836be3d70c7d27",
+      "path": "MacLock/I18n.js",
+      "sha256": "86caa100d7a4b6e0680a733aa20eb582465437d75552af58719c9c1a4874419b",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "86caa100d7a4b6e0680a733aa20eb582465437d75552af58719c9c1a4874419b",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/LockScreen.qml": {
+      "blob": "b2b952a9b0d565c42096f69a8b3da529da4e1064",
+      "path": "MacLock/LockScreen.qml",
+      "sha256": "b7eedef45418996cb36ffe8b58261ca19aa98e1d6b3e6236ca5e1f2791ccb006",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "b7eedef45418996cb36ffe8b58261ca19aa98e1d6b3e6236ca5e1f2791ccb006",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/MorphGlyph.qml": {
+      "blob": "66075b74102a8fffdfa9e1c937a6d32677c172a1",
+      "path": "MacLock/MorphGlyph.qml",
+      "sha256": "e77b8eca1525ef4887c77a5bb29ba18d306cf46d2492d49555147189eec8cde0",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "e77b8eca1525ef4887c77a5bb29ba18d306cf46d2492d49555147189eec8cde0",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/MorphText.qml": {
+      "blob": "867e0c3a6c51b3433ba37e7bdbbea462148c7e82",
+      "path": "MacLock/MorphText.qml",
+      "sha256": "97acb9c29bec3dec066c1ded186e18827337436b8c32826b07beb3624fa8f096",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "97acb9c29bec3dec066c1ded186e18827337436b8c32826b07beb3624fa8f096",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/burn.frag": {
+      "blob": "7ddaab761bd08c98951764f190efee4d611d3da7",
+      "path": "MacLock/burn.frag",
+      "sha256": "cb398e32c09db79e52e1bd7c08a140762f5b17f5f8b859b79272de0dbab08fe2",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "cb398e32c09db79e52e1bd7c08a140762f5b17f5f8b859b79272de0dbab08fe2",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/burn.frag.qsb": {
+      "blob": "0022c57dce84896c4fd10576ed45b4b3abd64d48",
+      "path": "MacLock/burn.frag.qsb",
+      "sha256": "f7057c1e8af670f60070a7b2635d06c84276cf69c13c7d7f9470949833b20a69",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "f7057c1e8af670f60070a7b2635d06c84276cf69c13c7d7f9470949833b20a69",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/contourglow.frag": {
+      "blob": "7e2515a2040b12b6c264e9c316526e08b0428db3",
+      "path": "MacLock/contourglow.frag",
+      "sha256": "4677f7224000a835d0251e491fd8790048de51878bddb0c8d635c7b8b679e579",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "4677f7224000a835d0251e491fd8790048de51878bddb0c8d635c7b8b679e579",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/contourglow.frag.qsb": {
+      "blob": "2672b18e6c4131926d492f68dee7b65c5b8ed083",
+      "path": "MacLock/contourglow.frag.qsb",
+      "sha256": "5fd314b9c433fd7890e810129d9d07cd0b9146bb7464cc26122393a44f06f5f8",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "5fd314b9c433fd7890e810129d9d07cd0b9146bb7464cc26122393a44f06f5f8",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/fade.frag": {
+      "blob": "eadc1845c6eb6e9a95b51fd56a2d27a56d5e5861",
+      "path": "MacLock/fade.frag",
+      "sha256": "c613824a8e60f06b7e1361b8e4ddf56b05cd2e8bf6ec8469f3a9481e46e97ed5",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "c613824a8e60f06b7e1361b8e4ddf56b05cd2e8bf6ec8469f3a9481e46e97ed5",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/fade.frag.qsb": {
+      "blob": "3ba26bb42ca01eaa9cf9d29875e1861557bd8882",
+      "path": "MacLock/fade.frag.qsb",
+      "sha256": "4750978bad3058392990b3caff9498b54e03d8d72a7ebeb3c476e6294890601a",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "4750978bad3058392990b3caff9498b54e03d8d72a7ebeb3c476e6294890601a",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/fonts/OpenRunde-Regular.otf": {
+      "blob": "988186afa5b537ffb240656def58df2dde0afe72",
+      "path": "MacLock/fonts/OpenRunde-Regular.otf",
+      "sha256": "8398c8adfc2b41a21cd1c0e00dbbd81c2ce3877cc5c9843bebd3e0b7b43cfbcc",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "8398c8adfc2b41a21cd1c0e00dbbd81c2ce3877cc5c9843bebd3e0b7b43cfbcc",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/fonts/OpenRunde-Semibold.otf": {
+      "blob": "d048c74ff9decadde6f9222ee4eca0c300529e8d",
+      "path": "MacLock/fonts/OpenRunde-Semibold.otf",
+      "sha256": "39d6c706cfbb9cad2a7ea2bfdbe12c4384185d8625a21208a39cbdfe1ea1790c",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "39d6c706cfbb9cad2a7ea2bfdbe12c4384185d8625a21208a39cbdfe1ea1790c",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/glasstext.frag": {
+      "blob": "24d14c0e541cef5f413b8b5299952f5cfe0c466e",
+      "path": "MacLock/glasstext.frag",
+      "sha256": "2f4feef2797fefaef9eae8cf6822ceb060257d6f8f13a26b55a76e0e26fa9dd8",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "2f4feef2797fefaef9eae8cf6822ceb060257d6f8f13a26b55a76e0e26fa9dd8",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/glasstext.frag.qsb": {
+      "blob": "432a8f0d11e7505828a54438ea7fe793529bc347",
+      "path": "MacLock/glasstext.frag.qsb",
+      "sha256": "e58211227bf1a395a687169b6cdb8f05ae54332de891150a5614c1e3dbdf660e",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "e58211227bf1a395a687169b6cdb8f05ae54332de891150a5614c1e3dbdf660e",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/liquidglass.frag": {
+      "blob": "01e748e0da5b41fdfa31a0218821d5bf8ac84ec9",
+      "path": "MacLock/liquidglass.frag",
+      "sha256": "2d271780c560d4eab742b4906f503d524d2a00c7f4f2570d0c1e2b96a7888f35",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "2d271780c560d4eab742b4906f503d524d2a00c7f4f2570d0c1e2b96a7888f35",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/liquidglass.frag.qsb": {
+      "blob": "6af833c1130d6aab354a1020a79dfb73ecf19639",
+      "path": "MacLock/liquidglass.frag.qsb",
+      "sha256": "d0b03039be856592b1bcbc54f1ff694e2dbb1ea91187e5aadcb4a67f401f6155",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "d0b03039be856592b1bcbc54f1ff694e2dbb1ea91187e5aadcb4a67f401f6155",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/maclock/ripple.frag": {
+      "blob": "db66e04ae2b60370fffca707a16404c485b74477",
+      "path": "MacLock/ripple.frag",
+      "sha256": "cd0121c3c770a3494538270d1ad485eabfc3d8c5dbc4a98c08c145ccbf912fe6",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "cd0121c3c770a3494538270d1ad485eabfc3d8c5dbc4a98c08c145ccbf912fe6",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/AboutApp.qml": {
+      "blob": "e0022a7d57c1fed368544d49747dc060cb986e17",
+      "path": "MacShell/AboutApp.qml",
+      "sha256": "2233db977ab65fbf8047abfd15af93d2344b61fb97016947e5307b1116c6b816",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "2233db977ab65fbf8047abfd15af93d2344b61fb97016947e5307b1116c6b816",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/CCHaloLayer.qml": {
+      "blob": "7cce6ad287f1b4db50b2a94de06b771ed3bdc754",
+      "path": "MacShell/CCHaloLayer.qml",
+      "sha256": "785a9ea40f726913bdb1f359aeda8a62afbcd0ccf5b101c7039b5328f020d6a7",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "785a9ea40f726913bdb1f359aeda8a62afbcd0ccf5b101c7039b5328f020d6a7",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/CalendarWidget.qml": {
+      "blob": "0c3d2ea6fa106cdb1c91bdb626b7b06760618a2c",
+      "path": "MacShell/CalendarWidget.qml",
+      "sha256": "c7d127620ebe2c217a664a8f7f4ab8e884671b3ed969434e58fc3e368838b916",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "c7d127620ebe2c217a664a8f7f4ab8e884671b3ed969434e58fc3e368838b916",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/CaptureGate.js": {
+      "blob": "be1d24031b88daad9250c52d6c4da3e8a4f325d0",
+      "path": "MacShell/CaptureGate.js",
+      "sha256": "dd809f02e70f5b1920747a153674a9c5e192f6ee249f69d0977c288ed790965b",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "dd809f02e70f5b1920747a153674a9c5e192f6ee249f69d0977c288ed790965b",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/CardWidget.qml": {
+      "blob": "ece08ef6437d22b67048f514c09a5c753bd539c0",
+      "path": "MacShell/CardWidget.qml",
+      "sha256": "c5d341a220a8b936788ce67e3bb5cbdfe924368278c7340730f9d8350ccc68bc",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "c5d341a220a8b936788ce67e3bb5cbdfe924368278c7340730f9d8350ccc68bc",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/ClockApp.qml": {
+      "blob": "b27e1e975ed0493c4cba0749730af879b9c37a62",
+      "path": "MacShell/ClockApp.qml",
+      "sha256": "ca6a2fbe63a68428b2798730edb9d63ab704dac2369171e202108aeb6b1a3317",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "ca6a2fbe63a68428b2798730edb9d63ab704dac2369171e202108aeb6b1a3317",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/ClockGlyph.qml": {
+      "blob": "88730ff228bd2f09f233b3f47ae08451e47394c0",
+      "path": "MacShell/ClockGlyph.qml",
+      "sha256": "c6d5aee900e241a088f94447a8db850d29999548d09f637a31186bcc6655ffad",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "c6d5aee900e241a088f94447a8db850d29999548d09f637a31186bcc6655ffad",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/ClockWidget.qml": {
+      "blob": "c863af7c2d2441a40e79f625095e0110b2e31e88",
+      "path": "MacShell/ClockWidget.qml",
+      "sha256": "aaa9e68f761b8bf49d65e5268b9fac08d38633510e701b3e5d4c23f2a35b3c83",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "aaa9e68f761b8bf49d65e5268b9fac08d38633510e701b3e5d4c23f2a35b3c83",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/CornerBorder.qml": {
+      "blob": "90517c2296f96e58906d02c0c2b100d30f6fe634",
+      "path": "MacShell/CornerBorder.qml",
+      "sha256": "9dea2f400dbc1700cfad57eeb93af84b34c843b05cbd7c4b0189f3d3882728fd",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "9dea2f400dbc1700cfad57eeb93af84b34c843b05cbd7c4b0189f3d3882728fd",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/Desktop.qml": {
+      "blob": "56ae74d784496f8d42969515f6cf02a63a4b51b6",
+      "path": "MacShell/Desktop.qml",
+      "sha256": "32a039936e792a2324f0f875b07cf339e549bf8ffb0f2df66f1a8835ca17a1eb",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "32a039936e792a2324f0f875b07cf339e549bf8ffb0f2df66f1a8835ca17a1eb",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/DesktopIcon.qml": {
+      "blob": "30c8a43d5592dbab080759a6aae9689e9d5d3147",
+      "path": "MacShell/DesktopIcon.qml",
+      "sha256": "74b64ba0ba7fed1f661963a7015741cc472e363ac32678c656851c8926010b9f",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "74b64ba0ba7fed1f661963a7015741cc472e363ac32678c656851c8926010b9f",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/DesktopSheet.qml": {
+      "blob": "78fc98966a30a182c61f17a46d7f846073a2d666",
+      "path": "MacShell/DesktopSheet.qml",
+      "sha256": "8eb37d84fbfcdcd181e9d722790c2eecb54d94fcfdd5cc9c2b9842fc6bc96fbe",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "8eb37d84fbfcdcd181e9d722790c2eecb54d94fcfdd5cc9c2b9842fc6bc96fbe",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/Dissolve.qml": {
+      "blob": "21836a78d620906987051ad76f7abc77b97e3489",
+      "path": "MacShell/Dissolve.qml",
+      "sha256": "1ba63950619e50df1bf710bcff87a37eb04cdb9b238bcb405742b6eb65447770",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "1ba63950619e50df1bf710bcff87a37eb04cdb9b238bcb405742b6eb65447770",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/DockGlassPanel.qml": {
+      "blob": "a6de2f2081148922ef77215edcdbfdb8baf87d24",
+      "path": "MacShell/DockGlassPanel.qml",
+      "sha256": "1fe9c165ce30910e5810810e3cf19be9d18e3bed6f082000c981e72c3c2507da",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "1fe9c165ce30910e5810810e3cf19be9d18e3bed6f082000c981e72c3c2507da",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/EdgeBlur.qml": {
+      "blob": "4527938e881f89a19088ec6169ea65793c9a9711",
+      "path": "MacShell/EdgeBlur.qml",
+      "sha256": "2b92a4e68383060560b455efb3f2d14a0e017da0cf66a46e527ecdf2f9f8f418",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "2b92a4e68383060560b455efb3f2d14a0e017da0cf66a46e527ecdf2f9f8f418",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/EmojiData.js": {
+      "blob": "9ec12f175f6cead8d4d7f647b52bcd330104b89e",
+      "path": "MacShell/EmojiData.js",
+      "sha256": "756d20c194929668ba505129a4d502567045572c3786e4d3bf59318726738fc1",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "756d20c194929668ba505129a4d502567045572c3786e4d3bf59318726738fc1",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/ExtraWidgets.qml": {
+      "blob": "f62d982a0e8def81e2a42cf163323bc8bcce9e61",
+      "path": "MacShell/ExtraWidgets.qml",
+      "sha256": "002eea8b25d37c6a84ce5a61bd7d3c9228e7736bae3cf7ea1eb145d41f72cc3d",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "002eea8b25d37c6a84ce5a61bd7d3c9228e7736bae3cf7ea1eb145d41f72cc3d",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/FeatherBlur.qml": {
+      "blob": "6bfb3b800b2c17624f60a9c5d4f53c2e907e3b1d",
+      "path": "MacShell/FeatherBlur.qml",
+      "sha256": "a90258c0a3b02394e78ebda1ab535d39ab4b38b7e626841cf8c4b5b37c874deb",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "a90258c0a3b02394e78ebda1ab535d39ab4b38b7e626841cf8c4b5b37c874deb",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/Fonts.js": {
+      "blob": "9052602561a2ef4bac4bb2c79374c00b18e5fec9",
+      "path": "MacShell/Fonts.js",
+      "sha256": "51a7ae8e1cd5c522b6014bc1a4bb57416f8fe1e2d969e5405512710fe165eb6b",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "51a7ae8e1cd5c522b6014bc1a4bb57416f8fe1e2d969e5405512710fe165eb6b",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/GlassCapture.qml": {
+      "blob": "b15d31857c047288bf4faf5f4b9cb90dea0a98c1",
+      "path": "MacShell/GlassCapture.qml",
+      "sha256": "1d34a6b7c3d822fc6b9b75dab0bba1d186df0530612d407291ba459183de214f",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "1d34a6b7c3d822fc6b9b75dab0bba1d186df0530612d407291ba459183de214f",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/GlassSegmented.qml": {
+      "blob": "92150137bb2c367d26e7fcad30bebc43a95db626",
+      "path": "MacShell/GlassSegmented.qml",
+      "sha256": "a33a30f0de87d421cd033e93fd715c10d15f9edcfa69e203d5dff08d91f3a2a8",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "a33a30f0de87d421cd033e93fd715c10d15f9edcfa69e203d5dff08d91f3a2a8",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/GlassShape.js": {
+      "blob": "2fb0aa5b4d590c3fc3269f2238611f03e674d3d6",
+      "path": "MacShell/GlassShape.js",
+      "sha256": "73d098b9b200ad6075a558c9a0b91734a78e284f922dcb2602121f7a6076e9a0",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "73d098b9b200ad6075a558c9a0b91734a78e284f922dcb2602121f7a6076e9a0",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/GlassSlab.qml": {
+      "blob": "915010dcf4803b16dd2722d6125bbc1646106bb6",
+      "path": "MacShell/GlassSlab.qml",
+      "sha256": "91365c979a7ae5c0d712f7161d198e32245ea99f1a579094d57a434449eb55ca",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "91365c979a7ae5c0d712f7161d198e32245ea99f1a579094d57a434449eb55ca",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/GlassSlider.qml": {
+      "blob": "5699ef29e5ce11b01fdcc761f5fe18045bc1db1b",
+      "path": "MacShell/GlassSlider.qml",
+      "sha256": "4e414a0bcff5f8ea778de3acf5ee0657647f38b0c27828463b2c53eb0d3f6344",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "4e414a0bcff5f8ea778de3acf5ee0657647f38b0c27828463b2c53eb0d3f6344",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/GlassSwitch.qml": {
+      "blob": "ed8f98da5658ffd70cd56e0f57996cbaa74b8017",
+      "path": "MacShell/GlassSwitch.qml",
+      "sha256": "fbfdf14c264ee30eb16f37f899eeaa40edaaa920b5302323090fe2370577d9ca",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "fbfdf14c264ee30eb16f37f899eeaa40edaaa920b5302323090fe2370577d9ca",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/I18n.js": {
+      "blob": "d5296fbb2fbe6020dae7475620d641a74fcc19f0",
+      "path": "MacShell/I18n.js",
+      "sha256": "bbf7b31f981418a6826752d3a15f63179ddc3641705833949a9d8eb72494e046",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "bbf7b31f981418a6826752d3a15f63179ddc3641705833949a9d8eb72494e046",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/ImageWidget.qml": {
+      "blob": "ab2942ab97a48f23bd593d863a851c0cdddac160",
+      "path": "MacShell/ImageWidget.qml",
+      "sha256": "aeea6af41f8c5ad95dface4f5d1b76e28d9cc1b182384ffb47e6b2a345af5c5e",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "aeea6af41f8c5ad95dface4f5d1b76e28d9cc1b182384ffb47e6b2a345af5c5e",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/LiquidKnob.qml": {
+      "blob": "4305b5e1ad03b202dc2631b08519892c360c2bda",
+      "path": "MacShell/LiquidKnob.qml",
+      "sha256": "4f0706643b8afe970a32fddc2b3796d18155a9e5ca89c9b0053b8eeaea8de5c8",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "4f0706643b8afe970a32fddc2b3796d18155a9e5ca89c9b0053b8eeaea8de5c8",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/LiquidScrollBar.qml": {
+      "blob": "bbbec6124cac0f3a21b7443ebc1f8306503d1e4e",
+      "path": "MacShell/LiquidScrollBar.qml",
+      "sha256": "de4ad3a8d505dba5d58cd76f236e2af2852c26b65b607655800022938237ab3e",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "de4ad3a8d505dba5d58cd76f236e2af2852c26b65b607655800022938237ab3e",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/LiquidSlider.qml": {
+      "blob": "d18c3b297109c092690a2d77f12157cdbe4537cc",
+      "path": "MacShell/LiquidSlider.qml",
+      "sha256": "4bd489e6e03deab610939c47d5b7a441776fd95ce6137987484c0074cfbb98a0",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "4bd489e6e03deab610939c47d5b7a441776fd95ce6137987484c0074cfbb98a0",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/LiquidSwitch.qml": {
+      "blob": "d4b7e4e280bd1ec32890e77ba36afe89899b9dbf",
+      "path": "MacShell/LiquidSwitch.qml",
+      "sha256": "8ec89e8e5915ef0982bd58f1ebd9b89ed6f60281129f7e3c6675f14dc22fdb86",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "8ec89e8e5915ef0982bd58f1ebd9b89ed6f60281129f7e3c6675f14dc22fdb86",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/LiveWall.qml": {
+      "blob": "4369b1e7cbf1dd98c42aac4261438f5225286842",
+      "path": "MacShell/LiveWall.qml",
+      "sha256": "a10afb2fd44e58fa3ac51e01c73ae0a9e3c6c6f9ce7052ec63aef56f4d706887",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "a10afb2fd44e58fa3ac51e01c73ae0a9e3c6c6f9ce7052ec63aef56f4d706887",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/MacBar.qml": {
+      "blob": "576c331dd31f795812d035e0d5ccc47b187c7fe8",
+      "path": "MacShell/MacBar.qml",
+      "sha256": "b0f0e6b242deb8ef6a64e7280c9da511b49431ed0dff3f21d3326a5f7e4f1c7f",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "b0f0e6b242deb8ef6a64e7280c9da511b49431ed0dff3f21d3326a5f7e4f1c7f",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/MacDock.qml": {
+      "blob": "7c9454c0e6b41513183c83433daf386944b5bcd3",
+      "path": "MacShell/MacDock.qml",
+      "sha256": "9d1857952b01b6dc93b508e8b6cc04fcb3192264d9f9f4ccaf8d0da33cc390d4",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "9d1857952b01b6dc93b508e8b6cc04fcb3192264d9f9f4ccaf8d0da33cc390d4",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/MacWidgets.qml": {
+      "blob": "d535f3c0f1799983626b2eaa38917c7af6b8635b",
+      "path": "MacShell/MacWidgets.qml",
+      "sha256": "1206dcf1273f611bff99ab7e2790c29514ee07ccb33e65cd3c1e76a913990387",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "1206dcf1273f611bff99ab7e2790c29514ee07ccb33e65cd3c1e76a913990387",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/MarqueeText.qml": {
+      "blob": "397ee4e8f294aa7fe58fe6bcfd41cfd7bcffd9ab",
+      "path": "MacShell/MarqueeText.qml",
+      "sha256": "7e48fc3d4ad74878a4a7fde71b9e2f1e1361b6756c6c4c027c9523910521095d",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "7e48fc3d4ad74878a4a7fde71b9e2f1e1361b6756c6c4c027c9523910521095d",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/MenuBorder.qml": {
+      "blob": "e286cde1cb5d690e2b4f011907a398820e3c45b4",
+      "path": "MacShell/MenuBorder.qml",
+      "sha256": "d91fdd3487e358c8649f62f609202c6e6ad3259d6860f0c393454954dbf227ad",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "d91fdd3487e358c8649f62f609202c6e6ad3259d6860f0c393454954dbf227ad",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/MorphGlyph.qml": {
+      "blob": "99986e5d1cc84aa0660c05ae9ece6c3a77749113",
+      "path": "MacShell/MorphGlyph.qml",
+      "sha256": "6a7c0fd34d5712fd65558beee481d722976068fec7c026ba215c1a57bddd02f4",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "6a7c0fd34d5712fd65558beee481d722976068fec7c026ba215c1a57bddd02f4",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/MorphText.qml": {
+      "blob": "867e0c3a6c51b3433ba37e7bdbbea462148c7e82",
+      "path": "MacShell/MorphText.qml",
+      "sha256": "97acb9c29bec3dec066c1ded186e18827337436b8c32826b07beb3624fa8f096",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "97acb9c29bec3dec066c1ded186e18827337436b8c32826b07beb3624fa8f096",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/PictureSheet.qml": {
+      "blob": "d95cf37715af1424553ea3fe17884036b3a64bc0",
+      "path": "MacShell/PictureSheet.qml",
+      "sha256": "a218f790c2f5cb41f5e09829b28b1d2de17a0158a07d95664926fe36cde84755",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "a218f790c2f5cb41f5e09829b28b1d2de17a0158a07d95664926fe36cde84755",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/PlayerArt.qml": {
+      "blob": "b45013d18c4a6e0605c9e42f55b7bc6f8b65fe5b",
+      "path": "MacShell/PlayerArt.qml",
+      "sha256": "7550f300d043fb476b7b655dbffdfcd6c00a5c6a858276c1072f38375cc3121e",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "7550f300d043fb476b7b655dbffdfcd6c00a5c6a858276c1072f38375cc3121e",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/PlayerBtn.qml": {
+      "blob": "49cd6402362083fb1b373a12d35af1a7b7d90a74",
+      "path": "MacShell/PlayerBtn.qml",
+      "sha256": "663af0369292f6faa811418f4fe324a79aa22d875c778d4179fe1ecf57c87fa6",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "663af0369292f6faa811418f4fe324a79aa22d875c778d4179fe1ecf57c87fa6",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/PlayerGlyph.qml": {
+      "blob": "f439eddce0cad4f80879d4d419b66e25194256f3",
+      "path": "MacShell/PlayerGlyph.qml",
+      "sha256": "9072d438b29a5b4328de8820869059997a4eb350998dac2a875358fcc764ca00",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "9072d438b29a5b4328de8820869059997a4eb350998dac2a875358fcc764ca00",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/PlayerWidget.qml": {
+      "blob": "f400ea0087b38464f48832e539fb24ba87d93ce7",
+      "path": "MacShell/PlayerWidget.qml",
+      "sha256": "6974915424a65d79184363e252750aa2ea7cda89e05a16baa866d369424d838b",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "6974915424a65d79184363e252750aa2ea7cda89e05a16baa866d369424d838b",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/ResizeKnob.qml": {
+      "blob": "cb51865ad99860450c314a3e91b822ef2ab7ee12",
+      "path": "MacShell/ResizeKnob.qml",
+      "sha256": "6c7a766ad2fdaf1facfc7d49ea7bda82955a4ebed6a3992f5d79ab5d9026d044",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "6c7a766ad2fdaf1facfc7d49ea7bda82955a4ebed6a3992f5d79ab5d9026d044",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/SPopUp.qml": {
+      "blob": "1cc68d303b63da1f03e82567f2db9fba54ceb8f5",
+      "path": "MacShell/SPopUp.qml",
+      "sha256": "29a7cb2354e9ca074840bac9cef195e819450ca2d69bcf9aa4f6e3cf07236971",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "29a7cb2354e9ca074840bac9cef195e819450ca2d69bcf9aa4f6e3cf07236971",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/SafeCapture.qml": {
+      "blob": "4b19c6358c60239df70bb28d22d7d181b550bc8b",
+      "path": "MacShell/SafeCapture.qml",
+      "sha256": "2c73edc03df4323ecd71d2b0c715f905834b310b228be9291e1e5d24fb9f8e20",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "2c73edc03df4323ecd71d2b0c715f905834b310b228be9291e1e5d24fb9f8e20",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/Spring.qml": {
+      "blob": "a9773a5706f7541020af8a3e0ba9f6b7634bd72f",
+      "path": "MacShell/Spring.qml",
+      "sha256": "10cb444d65ac6a51628e525d9287d656146aba479d52105bcb9eb707b10789ae",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "10cb444d65ac6a51628e525d9287d656146aba479d52105bcb9eb707b10789ae",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/TLGlyph.qml": {
+      "blob": "62a6da31c995622f910839feaf1671af15053856",
+      "path": "MacShell/TLGlyph.qml",
+      "sha256": "c9180fd8f207fff3de21bbfbf19c1f642dcd0707838d786f64f757e409048e7a",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "c9180fd8f207fff3de21bbfbf19c1f642dcd0707838d786f64f757e409048e7a",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/VERSION": {
+      "blob": "be14282b7fffb9ba95d51c6546ed9816dc8f3ff8",
+      "path": "MacShell/VERSION",
+      "sha256": "27ecff1fcdaf65ab46c1bb99c1072d6d134a0e8dd97dd95cfa88696b9ed453b2",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "27ecff1fcdaf65ab46c1bb99c1072d6d134a0e8dd97dd95cfa88696b9ed453b2",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/WGlyph.qml": {
+      "blob": "6764348dc3cd7b117db97082ba9f9fb12823eea2",
+      "path": "MacShell/WGlyph.qml",
+      "sha256": "f3c5df0b55f425ba36fa9293aec3ceeb032fb8742bd2823f73bf21ea9a1c8ba7",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "f3c5df0b55f425ba36fa9293aec3ceeb032fb8742bd2823f73bf21ea9a1c8ba7",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/WeatherHourCol.qml": {
+      "blob": "ef3166e097c5c4c433e5a64ca0c32d4a22239b48",
+      "path": "MacShell/WeatherHourCol.qml",
+      "sha256": "b89dc69d88b34560b72c18548857016cfe74e58e96eaac874837ff901a12f42e",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "b89dc69d88b34560b72c18548857016cfe74e58e96eaac874837ff901a12f42e",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/WeatherIcon.qml": {
+      "blob": "f869a966289d8c283a5c38eb78f3e15dba02b590",
+      "path": "MacShell/WeatherIcon.qml",
+      "sha256": "d291c095abca784c7a26147ca0053b3e10eb34baa510c15d4a683b8cc6478d7f",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "d291c095abca784c7a26147ca0053b3e10eb34baa510c15d4a683b8cc6478d7f",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/WeatherWidget.qml": {
+      "blob": "85ebcdd6cc3bf874e1f8ed523a717bee3c2f9aa7",
+      "path": "MacShell/WeatherWidget.qml",
+      "sha256": "3cf767c8631fa22879248f00a41872f3f393c8f1aab3a31c58755e3cb97bb201",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "3cf767c8631fa22879248f00a41872f3f393c8f1aab3a31c58755e3cb97bb201",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/Wheel.qml": {
+      "blob": "b87a027b5dc2491a688b87e88cd5b1749e436d3e",
+      "path": "MacShell/Wheel.qml",
+      "sha256": "2f832fc93600265c61bde55982326b976b4a7619565f4f2229dcee12b11fcce8",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "2f832fc93600265c61bde55982326b976b4a7619565f4f2229dcee12b11fcce8",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/WidgetVisual.qml": {
+      "blob": "a1ddfac1585b7993a724e9ef0b3016fd4f3112fd",
+      "path": "MacShell/WidgetVisual.qml",
+      "sha256": "7d819e686470ba0ad1fec573a4ba4669bb2d09308931f09eeb0e524330bd14d8",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "7d819e686470ba0ad1fec573a4ba4669bb2d09308931f09eeb0e524330bd14d8",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/about-info.sh": {
+      "blob": "16e0f12dde6eec2ec9aff7dc222cfcf399d064a0",
+      "path": "MacShell/assets/about-info.sh",
+      "sha256": "1cdc824712160d0b6a7d29578d15d53c79f33a15e9441e38ab96f46d311b607c",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "1cdc824712160d0b6a7d29578d15d53c79f33a15e9441e38ab96f46d311b607c",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/apps-dock.svg": {
+      "blob": "e0db5a93c61fb6ca7e5db90ce245ad582579eb41",
+      "path": "MacShell/assets/apps-dock.svg",
+      "sha256": "671a090af1c223c71e50377d18d04eaf449ebd9a9a3db8177972a883b46d19a0",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "671a090af1c223c71e50377d18d04eaf449ebd9a9a3db8177972a883b46d19a0",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/brightness.sh": {
+      "blob": "b3f3b687aa4f297b3011a5f75fcf4ea7ff95e14b",
+      "path": "MacShell/assets/brightness.sh",
+      "sha256": "03c8c407099621dd58cf4d0fca9af6c3547f6ca7edb731accfd68b9ff5f97514",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "03c8c407099621dd58cf4d0fca9af6c3547f6ca7edb731accfd68b9ff5f97514",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/credits/0-ss.jpg": {
+      "blob": "1ae49eb0a871dd214a51a84259309bd029c48403",
+      "path": "MacShell/assets/credits/0-ss.jpg",
+      "sha256": "cf4e03e99f180faef8fa3369a3fae40ae22e2bf7fdff46c93c4e0cdd99527e6b",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "cf4e03e99f180faef8fa3369a3fae40ae22e2bf7fdff46c93c4e0cdd99527e6b",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/credits/vsoultann.png": {
+      "blob": "a078a7fac3c98fe538a6365c3b2708394ceb0cbc",
+      "path": "MacShell/assets/credits/vsoultann.png",
+      "sha256": "2bf85eb42b8bf603af9b56af4c6d81937f7273d6acbba5411e824adbf9bca552",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "2bf85eb42b8bf603af9b56af4c6d81937f7273d6acbba5411e824adbf9bca552",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/fonts/OpenRunde-Regular.otf": {
+      "blob": "988186afa5b537ffb240656def58df2dde0afe72",
+      "path": "MacShell/assets/fonts/OpenRunde-Regular.otf",
+      "sha256": "8398c8adfc2b41a21cd1c0e00dbbd81c2ce3877cc5c9843bebd3e0b7b43cfbcc",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "8398c8adfc2b41a21cd1c0e00dbbd81c2ce3877cc5c9843bebd3e0b7b43cfbcc",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/fonts/OpenRunde-Semibold.otf": {
+      "blob": "d048c74ff9decadde6f9222ee4eca0c300529e8d",
+      "path": "MacShell/assets/fonts/OpenRunde-Semibold.otf",
+      "sha256": "39d6c706cfbb9cad2a7ea2bfdbe12c4384185d8625a21208a39cbdfe1ea1790c",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "39d6c706cfbb9cad2a7ea2bfdbe12c4384185d8625a21208a39cbdfe1ea1790c",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/idle-music-note.png": {
+      "blob": "8e80957b02934a3821e4ecba9f2f8bbc07921a50",
+      "path": "MacShell/assets/idle-music-note.png",
+      "sha256": "30270ddde51d71d9df5053eb0683d6a29f198b3f5f0c6c6d9350ddb9b1733391",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "30270ddde51d71d9df5053eb0683d6a29f198b3f5f0c6c6d9350ddb9b1733391",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/macshell-logo.png": {
+      "blob": "badd4f080ef2346696a60afa95f6f119b4cf644a",
+      "path": "MacShell/assets/macshell-logo.png",
+      "sha256": "a8a9ca69c42b0356276dccca6c207c15d9912b6e4c9ea2cecf270a7e9a7c9d04",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "a8a9ca69c42b0356276dccca6c207c15d9912b6e4c9ea2cecf270a7e9a7c9d04",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/music-app.svg": {
+      "blob": "e67ef4bf747185f01f990db77ea16b4e4dafb52f",
+      "path": "MacShell/assets/music-app.svg",
+      "sha256": "dc8f1e4942cf4d3adb155b2dcd9c9a600448cd629d961cef26d96462b0e118fd",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "dc8f1e4942cf4d3adb155b2dcd9c9a600448cd629d961cef26d96462b0e118fd",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/music-note.svg": {
+      "blob": "0a7a32d0d25274c97bb702e8bbc9d68c4bdfd720",
+      "path": "MacShell/assets/music-note.svg",
+      "sha256": "14d6cdfdaa6ddbfdb85326973b1a8748d561232adc0db7aa4cbae965258f9217",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "14d6cdfdaa6ddbfdb85326973b1a8748d561232adc0db7aa4cbae965258f9217",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/open-folder.sh": {
+      "blob": "c6f97ba3aedd8f17c94af73211da11a487d78fbf",
+      "path": "MacShell/assets/open-folder.sh",
+      "sha256": "dcb867df5564a01027a2b3e3d9fc3d5b1e5e146a8bb162d89b5832ebcbd4e818",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "dcb867df5564a01027a2b3e3d9fc3d5b1e5e146a8bb162d89b5832ebcbd4e818",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/open-path.sh": {
+      "blob": "3ec6dcfe7dbf009673a2f45c4cc02bda1b0802f2",
+      "path": "MacShell/assets/open-path.sh",
+      "sha256": "2723a61478855181ecf123021a78c9189109c091e4a58eb5b5687f0c48fe0a9e",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "2723a61478855181ecf123021a78c9189109c091e4a58eb5b5687f0c48fe0a9e",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/recent-files.sh": {
+      "blob": "fe417deca54b7aafe9a67b98a6b6229923ea55ab",
+      "path": "MacShell/assets/recent-files.sh",
+      "sha256": "afe1226cc54b24012463065b2a64b27013c1ff463a3bc70b52a01dde91a94fbf",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "afe1226cc54b24012463065b2a64b27013c1ff463a3bc70b52a01dde91a94fbf",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/assets/tone.sh": {
+      "blob": "b1d4c62cf23038049839455af7062d1271637ac6",
+      "path": "MacShell/assets/tone.sh",
+      "sha256": "55aa758b0164c2e929f7eede0411caa7ffa44a7f840f9d09f70c0bc989a13a43",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "55aa758b0164c2e929f7eede0411caa7ffa44a7f840f9d09f70c0bc989a13a43",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/burn.frag": {
+      "blob": "7ddaab761bd08c98951764f190efee4d611d3da7",
+      "path": "MacShell/burn.frag",
+      "sha256": "cb398e32c09db79e52e1bd7c08a140762f5b17f5f8b859b79272de0dbab08fe2",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "cb398e32c09db79e52e1bd7c08a140762f5b17f5f8b859b79272de0dbab08fe2",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/burn.frag.qsb": {
+      "blob": "0022c57dce84896c4fd10576ed45b4b3abd64d48",
+      "path": "MacShell/burn.frag.qsb",
+      "sha256": "f7057c1e8af670f60070a7b2635d06c84276cf69c13c7d7f9470949833b20a69",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "f7057c1e8af670f60070a7b2635d06c84276cf69c13c7d7f9470949833b20a69",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/contourglow.frag": {
+      "blob": "7e2515a2040b12b6c264e9c316526e08b0428db3",
+      "path": "MacShell/contourglow.frag",
+      "sha256": "4677f7224000a835d0251e491fd8790048de51878bddb0c8d635c7b8b679e579",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "4677f7224000a835d0251e491fd8790048de51878bddb0c8d635c7b8b679e579",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/contourglow.frag.qsb": {
+      "blob": "2672b18e6c4131926d492f68dee7b65c5b8ed083",
+      "path": "MacShell/contourglow.frag.qsb",
+      "sha256": "5fd314b9c433fd7890e810129d9d07cd0b9146bb7464cc26122393a44f06f5f8",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "5fd314b9c433fd7890e810129d9d07cd0b9146bb7464cc26122393a44f06f5f8",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/dockglass.frag": {
+      "blob": "4850a3ac8b3466d991c7390ff05568e4e1540d44",
+      "path": "MacShell/dockglass.frag",
+      "sha256": "ef1de12cee0207e75602ceccca154310d49f8958a03064c805f168b538c365e8",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "ef1de12cee0207e75602ceccca154310d49f8958a03064c805f168b538c365e8",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/dockglass.frag.qsb": {
+      "blob": "f335d58f0a2462236da91206cb23fe9b53f052bf",
+      "path": "MacShell/dockglass.frag.qsb",
+      "sha256": "9b943756bbade5dc541d8025994fe3b2b05aac0056dde07dd68cc6be4f1047fc",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "9b943756bbade5dc541d8025994fe3b2b05aac0056dde07dd68cc6be4f1047fc",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/dust.frag": {
+      "blob": "970c865fffdc3ca946c72a3dc9d2c1101373c4ec",
+      "path": "MacShell/dust.frag",
+      "sha256": "df220fb441294153943d3aff37aeeb56bced5763b94a9bdd6068981fdd891a3d",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "df220fb441294153943d3aff37aeeb56bced5763b94a9bdd6068981fdd891a3d",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/dust.frag.qsb": {
+      "blob": "38b13de87d86753cb211f69ea4716caecdb8ea3a",
+      "path": "MacShell/dust.frag.qsb",
+      "sha256": "b486a2a264e49fb89c99c70176cdb08a2f529287ef435c5662631843a52a7c66",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "b486a2a264e49fb89c99c70176cdb08a2f529287ef435c5662631843a52a7c66",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/fade.frag": {
+      "blob": "eadc1845c6eb6e9a95b51fd56a2d27a56d5e5861",
+      "path": "MacShell/fade.frag",
+      "sha256": "c613824a8e60f06b7e1361b8e4ddf56b05cd2e8bf6ec8469f3a9481e46e97ed5",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "c613824a8e60f06b7e1361b8e4ddf56b05cd2e8bf6ec8469f3a9481e46e97ed5",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/fade.frag.qsb": {
+      "blob": "3ba26bb42ca01eaa9cf9d29875e1861557bd8882",
+      "path": "MacShell/fade.frag.qsb",
+      "sha256": "4750978bad3058392990b3caff9498b54e03d8d72a7ebeb3c476e6294890601a",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "4750978bad3058392990b3caff9498b54e03d8d72a7ebeb3c476e6294890601a",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/folder.svg": {
+      "blob": "f261be43eca6be706d7de5f2ec40e4ff68766157",
+      "path": "MacShell/folder.svg",
+      "sha256": "cb015a281fcb60505f1c1d7b0d2cbd8e8d698dd2c6c21f23088252643dc58932",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "cb015a281fcb60505f1c1d7b0d2cbd8e8d698dd2c6c21f23088252643dc58932",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/genie.frag": {
+      "blob": "ed01ba7c1d11c1abfc7d1d861218ba5ceae91153",
+      "path": "MacShell/genie.frag",
+      "sha256": "1c3420c589a04d6d80001e02b52970830cc160cb32dd2719a1cb6e1cf7b9f3a3",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "1c3420c589a04d6d80001e02b52970830cc160cb32dd2719a1cb6e1cf7b9f3a3",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/genie.frag.qsb": {
+      "blob": "7d4685228c337995beb2c1dbeb6f2355b6484287",
+      "path": "MacShell/genie.frag.qsb",
+      "sha256": "5deec8dc6863280c0afd51620f5450a1c18ed2a42af63e27fc8563465a00f7ee",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "5deec8dc6863280c0afd51620f5450a1c18ed2a42af63e27fc8563465a00f7ee",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/genie.vert": {
+      "blob": "963ac9abf597dfb1734c248402e42aa528453020",
+      "path": "MacShell/genie.vert",
+      "sha256": "8d849b55b4364507b789a4f47feaf9874363ef92aa1bdd0ca4a966838007efef",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "8d849b55b4364507b789a4f47feaf9874363ef92aa1bdd0ca4a966838007efef",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/genie.vert.qsb": {
+      "blob": "2964814cdb8c88b6826eab26044697aa91aaf8d9",
+      "path": "MacShell/genie.vert.qsb",
+      "sha256": "a6e9fac09d8079d718b017d8ac8cb298dba1166bec3941773d838d0ea8aa3268",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "a6e9fac09d8079d718b017d8ac8cb298dba1166bec3941773d838d0ea8aa3268",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/lang/es.js": {
+      "blob": "fdb3324a9243472db0955e3f847b5d4edb6f8f3a",
+      "path": "MacShell/lang/es.js",
+      "sha256": "d6c16b712ffddd2657b6ac57a43a8cda1f1ef0716291282cdf5b0c8d2d2e809c",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "d6c16b712ffddd2657b6ac57a43a8cda1f1ef0716291282cdf5b0c8d2d2e809c",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/lang/ru.js": {
+      "blob": "5a0fe8d9acb3dbe5430a0d29dd1d4bd5f7ff7d13",
+      "path": "MacShell/lang/ru.js",
+      "sha256": "f77e2deaab297cfcba0553655ab0bf546d8f8b0552b5b39a42ffe06b80173f46",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "f77e2deaab297cfcba0553655ab0bf546d8f8b0552b5b39a42ffe06b80173f46",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/liquidglass-fixed.frag.qsb": {
+      "blob": "1a9c35af964291a039f62febca15026d6d51dc6f",
+      "path": "MacShell/liquidglass-fixed.frag.qsb",
+      "sha256": "198f55bfc0dadbc1a31785f54eb54d65b57129cd321cfbf5f2a68da5144588fb",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "198f55bfc0dadbc1a31785f54eb54d65b57129cd321cfbf5f2a68da5144588fb",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/liquidglass.frag": {
+      "blob": "c0e9a36ee9a2e3cb004ed7719ddb688b2b05ac8c",
+      "path": "MacShell/liquidglass.frag",
+      "sha256": "22084cbdeb80690649992fd504ba49f1954ad90e3622590abef8143678a5b6a1",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "22084cbdeb80690649992fd504ba49f1954ad90e3622590abef8143678a5b6a1",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/liquidglass.frag.qsb": {
+      "blob": "39a88b4cae872c03a5e27cc68ef93d3f13946fe0",
+      "path": "MacShell/liquidglass.frag.qsb",
+      "sha256": "8d9292ca1891f9a40587f3034092c6f71ecfc9180c039995bee257156490884e",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "8d9292ca1891f9a40587f3034092c6f71ecfc9180c039995bee257156490884e",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/tintcard.frag": {
+      "blob": "dffd3e85cab25cd3bd474940997b275ff1b35210",
+      "path": "MacShell/tintcard.frag",
+      "sha256": "fcb5040b7dee6bd3bace55ce8f5295b6d1fd3903772b2d357ea5d712da5f53c5",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "fcb5040b7dee6bd3bace55ce8f5295b6d1fd3903772b2d357ea5d712da5f53c5",
+      "upstream": "0-ss/MacShell"
+    },
+    "qml/macshell/tintcard.frag.qsb": {
+      "blob": "0cd065fb2dfa2eccd04d6c44a72558fbf32f59ae",
+      "path": "MacShell/tintcard.frag.qsb",
+      "sha256": "7b5e5c627cd42c9acbec0ba2cb1c48860a4c9dd84313ec7d343034d545dd212c",
+      "since": "a4144b3db29f9c075545524efc268e6f66e77ba5",
+      "transformed": "7b5e5c627cd42c9acbec0ba2cb1c48860a4c9dd84313ec7d343034d545dd212c",
+      "upstream": "0-ss/MacShell"
+    }
+  },
+  "schema": 1
+}

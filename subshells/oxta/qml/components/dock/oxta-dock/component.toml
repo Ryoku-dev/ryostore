@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "0xta Dock"
+description = "0xta's dock: pinned and running apps with running indicators, a pin button and an overview button, in its default or floating theme, revealed on hover."

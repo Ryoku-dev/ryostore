@@ -1,0 +1,16 @@
+{
+  "components": {
+    "bar": "imi",
+    "dock": "ii",
+    "notification": "imi-notification",
+    "osd": "imi-osd",
+    "polkit": "imi-polkit",
+    "powerMenu": "imi-session",
+    "recording": "imi-recording"
+  },
+  "settings": {},
+  "system": {
+    "mode": "dark",
+    "colorscheme": "imi-orng"
+  }
+}

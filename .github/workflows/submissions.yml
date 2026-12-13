@@ -1,0 +1,86 @@
+name: Submission standards
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      number:
+        description: Pull request number to recheck
+        required: true
+        type: number
+
+permissions:
+  contents: read
+
+concurrency:
+  group: submission-${{ github.event.pull_request.number || inputs.number }}
+  cancel-in-progress: false
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+      statuses: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Mark the head pending before checkout or setup
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+          from urllib.request import Request, urlopen
+
+          repository = os.environ['GITHUB_REPOSITORY']
+          if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository):
+              raise ValueError('Invalid repository')
+          event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+
+          def request(method, path, value=None):
+              call = Request('https://api.github.com' + path,
+                  data=json.dumps(value).encode() if value is not None else None,
+                  method=method, headers={
+                      'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                      'Accept': 'application/vnd.github+json',
+                      'Content-Type': 'application/json',
+                  })
+              with urlopen(call, timeout=30) as response:
+                  return json.loads(response.read())
+
+          pr = event.get('pull_request')
+          if not pr:
+              number = int(event.get('inputs', {}).get('number', 0))
+              if number <= 0:
+                  raise ValueError('A positive PR number is required')
+              pr = request('GET', f'/repos/{repository}/pulls/{number}')
+          head = pr['head']['sha']
+          if not re.fullmatch(r'[a-f0-9]{40}', head):
+              raise ValueError('Invalid PR head')
+          request('POST', f'/repos/{repository}/statuses/{head}', {
+              'context': 'Ryostore submission standards', 'state': 'pending',
+              'description': 'Checking contribution evidence and origin',
+              'target_url': f"https://github.com/{repository}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+          })
+          PY
+      - name: Check out trusted base tools only
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Check evidence and origin without running PR code
+        run: python3 tools/submissions.py github
+      - name: Refresh classification and moderation label definitions
+        if: always()
+        continue-on-error: true
+        run: python3 tools/submissions.py labels

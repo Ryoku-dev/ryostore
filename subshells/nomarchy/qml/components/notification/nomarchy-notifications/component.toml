@@ -1,0 +1,8 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Nomarchy"
+description = "Omarchy's notification toast card."
+# Runtime loads the app library by path; it and the card's actions run commands through
+# bin/run-local. Host and the bar settings load only with the bar, the OSD plugin only
+# with the OSD part.
+include = ["qml/services/AppLibrary.qml", "bin/run-local", "bin/omarchy-shell", "bin/omarchy-notification-send"]
+exclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml", "qml/plugins/osd/Osd.qml"]

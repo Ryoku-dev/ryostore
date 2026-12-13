@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Glasspane",
+      "icon": "dock_to_bottom",
+      "sections": [
+        {
+          "id": "look",
+          "title": "Appearance"
+        },
+        {
+          "id": "buttons",
+          "title": "Taskbar and Start"
+        }
+      ],
+      "rows": [
+        {
+          "id": "appearance",
+          "section": "look",
+          "label": "Appearance",
+          "control": "segmented",
+          "key": "appearance",
+          "default": "light",
+          "options": [
+            {
+              "value": "light",
+              "label": "Light"
+            },
+            {
+              "value": "dark",
+              "label": "Dark"
+            },
+            {
+              "value": "system",
+              "label": "System"
+            }
+          ]
+        },
+        {
+          "id": "accentChoice",
+          "section": "look",
+          "label": "Accent colour",
+          "control": "segmented",
+          "key": "accentChoice",
+          "default": "blue",
+          "options": [
+            {
+              "value": "blue",
+              "label": "Blue"
+            },
+            {
+              "value": "system",
+              "label": "System"
+            }
+          ]
+        },
+        {
+          "id": "taskbarHeight",
+          "section": "look",
+          "label": "Taskbar height",
+          "control": "slider",
+          "key": "taskbarHeight",
+          "default": 48,
+          "min": 40,
+          "max": 64
+        },
+        {
+          "id": "translucent",
+          "section": "look",
+          "label": "Translucent taskbar",
+          "control": "toggle",
+          "key": "translucent",
+          "default": true
+        },
+        {
+          "id": "centered",
+          "section": "buttons",
+          "label": "Centre taskbar icons",
+          "control": "toggle",
+          "key": "centered",
+          "default": true
+        },
+        {
+          "id": "showSearch",
+          "section": "buttons",
+          "label": "Search button",
+          "control": "toggle",
+          "key": "showSearch",
+          "default": true
+        },
+        {
+          "id": "showWorkspaces",
+          "section": "buttons",
+          "label": "Workspace button",
+          "control": "toggle",
+          "key": "showWorkspaces",
+          "default": true
+        },
+        {
+          "id": "showRecommended",
+          "section": "buttons",
+          "label": "Recommended apps",
+          "control": "toggle",
+          "key": "showRecommended",
+          "default": true
+        },
+        {
+          "id": "animations",
+          "section": "look",
+          "label": "Animations",
+          "control": "toggle",
+          "key": "animations",
+          "default": true
+        },
+        {
+          "id": "showTray",
+          "section": "buttons",
+          "label": "Hidden tray icons",
+          "control": "toggle",
+          "key": "showTray",
+          "default": true
+        },
+        {
+          "id": "showCounter",
+          "section": "buttons",
+          "label": "Workspace counter",
+          "control": "toggle",
+          "key": "showCounter",
+          "default": true
+        },
+        {
+          "id": "hoverPreviews",
+          "section": "buttons",
+          "label": "Window hover previews",
+          "control": "toggle",
+          "key": "hoverPreviews",
+          "default": true
+        },
+        {
+          "id": "iconSize",
+          "section": "look",
+          "label": "Application icon size",
+          "control": "slider",
+          "key": "iconSize",
+          "default": 26,
+          "min": 20,
+          "max": 32
+        },
+        {
+          "id": "frosted",
+          "section": "look",
+          "label": "Frosted appearance",
+          "control": "toggle",
+          "key": "frosted",
+          "default": true
+        },
+        {
+          "id": "showKeyboard",
+          "section": "buttons",
+          "label": "Keyboard guide",
+          "control": "toggle",
+          "key": "showKeyboard",
+          "default": true
+        },
+        {
+          "id": "showConnectivity",
+          "section": "buttons",
+          "label": "Connectivity and sound",
+          "control": "toggle",
+          "key": "showConnectivity",
+          "default": true
+        },
+        {
+          "id": "showClock",
+          "section": "buttons",
+          "label": "Clock and date",
+          "control": "toggle",
+          "key": "showClock",
+          "default": true
+        },
+        {
+          "id": "tintStrength",
+          "section": "look",
+          "label": "Tint intensity",
+          "control": "slider",
+          "key": "tintStrength",
+          "default": 0.65,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        },
+        {
+          "id": "floating",
+          "section": "buttons",
+          "label": "Floating taskbar",
+          "control": "toggle",
+          "key": "floating",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

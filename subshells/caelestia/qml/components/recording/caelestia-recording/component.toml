@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Caelestia Recorder Card"
+description = "Caelestia's screen recorder card in the bottom-right corner while a capture runs: the blinking REC pill, the recording time, pause and stop."

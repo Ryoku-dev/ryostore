@@ -1,0 +1,90 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "id": "glasspane.panel",
+      "sourceId": "edf94f04c9c0bd7c",
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "glasspane-<output>",
+        "openPanel",
+        "<panel>"
+      ],
+      "status": "ported",
+      "reason": "Monitor-specific panel control and runtime testing; no global key registration."
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "path": "qml/components/bar/glasspane/Main.qml",
+      "sha256": "11cbb2a46d572503c3c8a1ac90b9f312f8888910e8c977729e0b933f6215fde7",
+      "inventory": [
+        {
+          "id": "edf94f04c9c0bd7c",
+          "source": "qml/components/bar/glasspane/Main.qml",
+          "line": 99,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "glasspane-"
+        }
+      ]
+    }
+  ]
+}

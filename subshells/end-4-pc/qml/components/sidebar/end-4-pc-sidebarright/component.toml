@@ -1,0 +1,10 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "end-4-PC sidebar"
+description = "end-4-PC's right sidebar: quick toggles, sliders, notifications, calendar, to-do and media."
+screenshots = []
+
+# Computed path: the custom icon folder (CustomIcon.qml).
+include = ["qml/end4pc/assets/icons"]
+
+# Only the overview's search reads the icon-name index (MaterialSymbolsSearch.qml).
+exclude = ["qml/end4pc/assets/material_symbols_rounded.json"]

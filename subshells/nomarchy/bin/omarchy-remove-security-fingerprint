@@ -1,0 +1,60 @@
+#!/bin/bash
+
+# omarchy:summary=Remove fingerprint authentication from sudo, polkit, and lock screen
+# omarchy:requires-sudo=false
+
+# Ryoku: upstream edits /etc/pam.d, removes its resume hook and fprintd drop-in,
+# deletes /var/lib/fprint and drops the fingerprint packages, all through sudo.
+# Here the prints are deleted through fprintd as the user (it asks for the
+# password itself), and sudo and polkit sign-in are turned off through
+# `ryoku-host auth fingerprint set`. Ryoku installs no resume hook or drop-in,
+# and keeps fprintd: Ryoku's lock and login screens and Ryoku Settings use it.
+
+set -e
+
+fingerprint_user=$(/usr/bin/id -un) || exit 1
+
+if [[ -z $fingerprint_user || $fingerprint_user == "." || $fingerprint_user == ".." || $fingerprint_user == */* ]]; then
+  echo "Unsafe fingerprint user name" >&2
+  exit 1
+fi
+
+pam_enabled() {
+  ryoku-host auth fingerprint status 2>/dev/null | jq -e --arg t "$1" '.targets[$t] == true' >/dev/null 2>&1
+}
+
+remove_pam_config() {
+  # Remove from sudo
+  if pam_enabled sudo; then
+    echo "Removing fingerprint authentication from sudo..."
+    ryoku-host auth fingerprint set sudo off >/dev/null
+  fi
+
+  # Remove from polkit
+  if pam_enabled polkit-1; then
+    echo "Removing fingerprint authentication from polkit..."
+    ryoku-host auth fingerprint set polkit-1 off >/dev/null
+  fi
+}
+
+
+echo -e "\e[32mRemoving fingerprint scanner from authentication.\n\e[0m"
+
+# A match-on-chip reader (Touch ID among them) keeps the prints in the device as
+# well, so fprintd deletes them there first, while it still runs. A reader with
+# no prints, or no fprintd, leaves nothing to delete.
+# fprintd finds no reader when it is off or unplugged: then nothing could be
+# deleted from it, which is said plainly rather than as a failure.
+if omarchy-cmd-present fprintd-delete && ! delete_output=$(fprintd-delete "$fingerprint_user" 2>&1); then
+  if [[ $delete_output == *"No devices available"* ]]; then
+    echo -e "\e[33mNo fingerprint reader is available now, so any fingerprints stored on the reader itself stay there.\e[0m"
+  else
+    echo -e "\e[33mThe reader's own copy of $fingerprint_user's fingerprints may not have been deleted: $(tail -n 1 <<<"$delete_output")\e[0m"
+  fi
+fi
+
+remove_pam_config
+
+echo "The lock screen's fingerprint unlock follows Ryoku Settings › Sign-in & security; with no fingerprints left it asks for the password."
+
+echo -e "\e[32mFingerprint authentication and $fingerprint_user's saved fingerprints have been removed.\e[0m"

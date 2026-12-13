@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "colorscheme": [
+    {
+      "id": "hakuspace-slate-blue",
+      "name": "HakuSpace Slate Blue",
+      "file": "data/colorschemes/hakuspace-slate-blue.json"
+    },
+    {
+      "id": "hakuspace-green",
+      "name": "HakuSpace Green",
+      "file": "data/colorschemes/hakuspace-green.json"
+    },
+    {
+      "id": "hakuspace-peach",
+      "name": "HakuSpace Peach",
+      "file": "data/colorschemes/hakuspace-peach.json"
+    },
+    {
+      "id": "hakuspace-yellow",
+      "name": "HakuSpace Yellow",
+      "file": "data/colorschemes/hakuspace-yellow.json"
+    },
+    {
+      "id": "hakuspace-pink",
+      "name": "HakuSpace Pink",
+      "file": "data/colorschemes/hakuspace-pink.json"
+    },
+    {
+      "id": "hakuspace-white",
+      "name": "HakuSpace White",
+      "file": "data/colorschemes/hakuspace-white.json"
+    },
+    {
+      "id": "hakuspace-grey",
+      "name": "HakuSpace Grey",
+      "file": "data/colorschemes/hakuspace-grey.json"
+    }
+  ],
+  "preset": [
+    {
+      "id": "hakuspace-slate-blue",
+      "name": "HakuSpace Slate Blue",
+      "file": "data/presets/hakuspace-slate-blue.json",
+      "description": "The HakuSpace Slate Blue theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-slate-blue-light",
+      "name": "HakuSpace Slate Blue Light",
+      "file": "data/presets/hakuspace-slate-blue-light.json",
+      "description": "The HakuSpace Slate Blue theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-green",
+      "name": "HakuSpace Green",
+      "file": "data/presets/hakuspace-green.json",
+      "description": "The HakuSpace Green theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-green-light",
+      "name": "HakuSpace Green Light",
+      "file": "data/presets/hakuspace-green-light.json",
+      "description": "The HakuSpace Green theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-peach",
+      "name": "HakuSpace Peach",
+      "file": "data/presets/hakuspace-peach.json",
+      "description": "The HakuSpace Peach theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-peach-light",
+      "name": "HakuSpace Peach Light",
+      "file": "data/presets/hakuspace-peach-light.json",
+      "description": "The HakuSpace Peach theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-yellow",
+      "name": "HakuSpace Yellow",
+      "file": "data/presets/hakuspace-yellow.json",
+      "description": "The HakuSpace Yellow theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-yellow-light",
+      "name": "HakuSpace Yellow Light",
+      "file": "data/presets/hakuspace-yellow-light.json",
+      "description": "The HakuSpace Yellow theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-pink",
+      "name": "HakuSpace Pink",
+      "file": "data/presets/hakuspace-pink.json",
+      "description": "The HakuSpace Pink theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-pink-light",
+      "name": "HakuSpace Pink Light",
+      "file": "data/presets/hakuspace-pink-light.json",
+      "description": "The HakuSpace Pink theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-white",
+      "name": "HakuSpace White",
+      "file": "data/presets/hakuspace-white.json",
+      "description": "The HakuSpace White theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-white-light",
+      "name": "HakuSpace White Light",
+      "file": "data/presets/hakuspace-white-light.json",
+      "description": "The HakuSpace White theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-grey",
+      "name": "HakuSpace Grey",
+      "file": "data/presets/hakuspace-grey.json",
+      "description": "The HakuSpace Grey theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-grey-light",
+      "name": "HakuSpace Grey Light",
+      "file": "data/presets/hakuspace-grey-light.json",
+      "description": "The HakuSpace Grey theme in light mode: its colours across the desktop."
+    }
+  ],
+  "settings": [],
+  "upstreamComponents": []
+}

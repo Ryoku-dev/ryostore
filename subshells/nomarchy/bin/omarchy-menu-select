@@ -1,0 +1,49 @@
+#!/bin/bash
+# Omarchy menu selection, adapted to the Nomarchy host.
+set -euo pipefail
+(($#)) || { echo 'Usage: omarchy-menu-select <prompt> [option...] [-- menu args...]' >&2; exit 1; }
+prompt=$1; shift
+options=() selected=() width= maxheight= multiple=false on_change='[]' change_key=
+while (($#)) && [[ $1 != -- ]]; do options+=("$1"); shift; done
+if (($#)); then
+  shift
+  while (($#)); do
+    case $1 in
+      --multiple) multiple=true; shift ;;
+      --selected|--on-change|--change-key|--width|--height|--maxheight)
+        arg=$1; shift
+        (($#)) || { printf 'omarchy-menu-select: %s requires a value\n' "$arg" >&2; exit 1; }
+        case $arg in
+          --selected) selected+=("$1") ;;
+          --on-change) on_change=$1 ;;
+          --change-key) change_key=$1 ;;
+          --width) width=$1 ;;
+          *) maxheight=$1 ;;
+        esac
+        shift ;;
+      *) printf 'omarchy-menu-select: unknown option %s\n' "$1" >&2; exit 1 ;;
+    esac
+  done
+fi
+if ((${#options[@]} == 0)) && [[ ! -t 0 ]]; then mapfile -t options; fi
+((${#options[@]})) || exit 1
+work_dir=$(mktemp -d)
+trap 'rm -rf -- "$work_dir"' EXIT
+selection_file=$work_dir/selection done_file=$work_dir/done
+: > "$selection_file"
+payload=$(
+  { if ((${#selected[@]})); then printf '%s\0' "${selected[@]}"; fi; } | jq -Rsc \
+    --arg prompt "$prompt" --arg selectionFile "$selection_file" --arg doneFile "$done_file" \
+    --arg width "$width" --arg maxHeight "$maxheight" --argjson multiple "$multiple" \
+    --argjson onChange "$on_change" --arg changeKey "$change_key" \
+    '{mode:"select", prompt:$prompt, options:$ARGS.positional, multiple:$multiple,
+      selected:(if length == 0 then [] else split("\u0000")[:-1] end), onChange:$onChange,
+      changeKey:$changeKey, selectionFile:$selectionFile, doneFile:$doneFile}
+      + (if $width != "" then {width:($width|tonumber? // 0|trunc)} else {} end)
+      + (if $maxHeight != "" then {maxHeight:($maxHeight|tonumber? // 0|trunc)} else {} end)' \
+    --args -- "${options[@]}"
+)
+"$(dirname -- "${BASH_SOURCE[0]}")/omarchy-shell" nomarchy summon omarchy.menu "$payload" >/dev/null || exit 2
+while [[ ! -e $done_file ]]; do sleep 0.05; done
+[[ -s $selection_file ]] || exit 1
+cat -- "$selection_file"

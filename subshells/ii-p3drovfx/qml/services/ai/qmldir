@@ -1,0 +1,32 @@
+singleton AiAccessibilityAnnouncer 1.0 AiAccessibilityAnnouncer.qml
+singleton AiActionRegistry 1.0 AiActionRegistry.qml
+AiConversationRepository 1.0 AiConversationRepository.qml
+singleton AiDiagnosticsService 1.0 AiDiagnosticsService.qml
+AiDraftStore 1.0 AiDraftStore.qml
+singleton AiMemory 1.0 AiMemory.qml
+AiMessageData 1.0 AiMessageData.qml
+AiModel 1.0 AiModel.qml
+singleton AiOutputController 1.0 AiOutputController.qml
+AiPersonas 1.0 AiPersonas.qml
+AiProvider 1.0 AiProvider.qml
+singleton AiRagService 1.0 AiRagService.qml
+AiRequest 1.0 AiRequest.qml
+singleton AiResponseProfiles 1.0 AiResponseProfiles.qml
+AiRunCoordinator 1.0 AiRunCoordinator.qml
+AiSearchNavigator 1.0 AiSearchNavigator.qml
+AiSearchPage 1.0 AiSearchPage.qml
+AiSearchSurface 1.0 AiSearchSurface.qml
+AiSessions 1.0 AiSessions.qml
+AiSurfaceRouter 1.0 AiSurfaceRouter.qml
+AiTextTask 1.0 AiTextTask.qml
+AiToolBroker 1.0 AiToolBroker.qml
+singleton AiToolRegistry 1.0 AiToolRegistry.qml
+AiTools 1.0 AiTools.qml
+singleton AiTranscriptRegistry 1.0 AiTranscriptRegistry.qml
+AiVoiceService 1.0 AiVoiceService.qml
+AnthropicApiStrategy 1.0 AnthropicApiStrategy.qml
+ApiStrategy 1.0 ApiStrategy.qml
+GeminiApiStrategy 1.0 GeminiApiStrategy.qml
+ModelCatalog 1.0 ModelCatalog.qml
+singleton OllamaCatalog 1.0 OllamaCatalog.qml
+OpenAiCompatStrategy 1.0 OpenAiCompatStrategy.qml

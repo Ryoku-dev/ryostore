@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ryoku-dev/ryostore/main/schema/preset.schema.json",
+  "title": "Ryostore preset (data/presets/<id>.json)",
+  "description": "Component selections and shell.json settings Hub applies together, plus the optional system block a theme apply changes outside the subshell. The build also checks that selections, the colour scheme and the wallpaper belong to the same item.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "components": {
+      "type": "object",
+      "description": "kind -> contribution id of this item, this item's id for bar, or \"\" for Ryoku's own",
+      "additionalProperties": {"type": "string"}
+    },
+    "settings": {
+      "type": "object",
+      "description": "dotted shell.json key -> value; palette, light/dark, design and selection keys are refused",
+      "propertyNames": {"pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)*$"}
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What applying the preset changes system-wide. Ryoku snapshots the values it touches first, so Hub can restore the previous look.",
+      "properties": {
+        "windows": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Window appearance through Ryoku's window settings; keys a compositor cannot express are skipped.",
+          "properties": {
+            "gapsIn": {"$ref": "#/$defs/count"},
+            "gapsOut": {"$ref": "#/$defs/count"},
+            "rounding": {"$ref": "#/$defs/count"},
+            "borderSize": {"$ref": "#/$defs/count"},
+            "activeBorder": {"$ref": "#/$defs/windowColour"},
+            "inactiveBorder": {"$ref": "#/$defs/windowColour"},
+            "shadow": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {"type": "boolean"},
+                "range": {"$ref": "#/$defs/count"},
+                "opacity": {"type": "number", "minimum": 0, "maximum": 1},
+                "color": {"$ref": "#/$defs/windowColour"}
+              }
+            },
+            "blur": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {"type": "boolean"},
+                "size": {"$ref": "#/$defs/count"},
+                "passes": {"$ref": "#/$defs/count"}
+              }
+            }
+          }
+        },
+        "fonts": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Font family names, applied only when installed (exact fontconfig family); sizes in points.",
+          "properties": {
+            "ui": {"type": "string", "minLength": 1},
+            "uiSize": {"type": "number", "exclusiveMinimum": 0},
+            "mono": {"type": "string", "minLength": 1},
+            "monoSize": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "mode": {
+          "enum": ["dark", "light", "oled"],
+          "description": "oled is dark plus Ryoku's true-black option where Ryoku has one."
+        },
+        "colorscheme": {
+          "type": "string",
+          "minLength": 1,
+          "description": "id of a colorscheme contribution of the same item"
+        },
+        "wallpaper": {
+          "type": "string",
+          "pattern": "^data/wallpapers/(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)[^\\\\\\u0000\\r\\n]+$",
+          "description": "an item file under data/wallpapers/"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "windowColour": {
+      "description": "a Ryoku palette role, resolved from the live palette, or #rrggbb",
+      "anyOf": [
+        {"enum": ["primary", "secondary", "tertiary", "surface", "surfaceVariant", "outline", "shadow", "error"]},
+        {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+      ]
+    }
+  }
+}

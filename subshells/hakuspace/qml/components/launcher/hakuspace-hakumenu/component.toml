@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "HakuMenu"
+description = "HakuSpace's flared app menu: apps, a performance tab and the general menu, sliding from the top edge."

@@ -1,0 +1,303 @@
+{
+  "schema": 1,
+  "colorscheme": [
+    {
+      "id": "nomarchy-catppuccin",
+      "name": "Catppuccin",
+      "file": "data/colorschemes/nomarchy-catppuccin.json"
+    },
+    {
+      "id": "nomarchy-catppuccin-latte",
+      "name": "Catppuccin Latte",
+      "file": "data/colorschemes/nomarchy-catppuccin-latte.json"
+    },
+    {
+      "id": "nomarchy-ethereal",
+      "name": "Ethereal",
+      "file": "data/colorschemes/nomarchy-ethereal.json"
+    },
+    {
+      "id": "nomarchy-everforest",
+      "name": "Everforest",
+      "file": "data/colorschemes/nomarchy-everforest.json"
+    },
+    {
+      "id": "nomarchy-flexoki-light",
+      "name": "Flexoki Light",
+      "file": "data/colorschemes/nomarchy-flexoki-light.json"
+    },
+    {
+      "id": "nomarchy-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/colorschemes/nomarchy-gruvbox.json"
+    },
+    {
+      "id": "nomarchy-hackerman",
+      "name": "Hackerman",
+      "file": "data/colorschemes/nomarchy-hackerman.json"
+    },
+    {
+      "id": "nomarchy-jade-horse",
+      "name": "Jade Horse",
+      "file": "data/colorschemes/nomarchy-jade-horse.json"
+    },
+    {
+      "id": "nomarchy-kanagawa",
+      "name": "Kanagawa",
+      "file": "data/colorschemes/nomarchy-kanagawa.json"
+    },
+    {
+      "id": "nomarchy-last-horizon",
+      "name": "Last Horizon",
+      "file": "data/colorschemes/nomarchy-last-horizon.json"
+    },
+    {
+      "id": "nomarchy-lumon",
+      "name": "Lumon",
+      "file": "data/colorschemes/nomarchy-lumon.json"
+    },
+    {
+      "id": "nomarchy-lupine",
+      "name": "Lupine",
+      "file": "data/colorschemes/nomarchy-lupine.json"
+    },
+    {
+      "id": "nomarchy-matte-black",
+      "name": "Matte Black",
+      "file": "data/colorschemes/nomarchy-matte-black.json"
+    },
+    {
+      "id": "nomarchy-miasma",
+      "name": "Miasma",
+      "file": "data/colorschemes/nomarchy-miasma.json"
+    },
+    {
+      "id": "nomarchy-nord",
+      "name": "Nord",
+      "file": "data/colorschemes/nomarchy-nord.json"
+    },
+    {
+      "id": "nomarchy-retro-82",
+      "name": "Retro 82",
+      "file": "data/colorschemes/nomarchy-retro-82.json"
+    },
+    {
+      "id": "nomarchy-ristretto",
+      "name": "Ristretto",
+      "file": "data/colorschemes/nomarchy-ristretto.json"
+    },
+    {
+      "id": "nomarchy-rose-pine",
+      "name": "Rose Pine",
+      "file": "data/colorschemes/nomarchy-rose-pine.json"
+    },
+    {
+      "id": "nomarchy-solitude",
+      "name": "Solitude",
+      "file": "data/colorschemes/nomarchy-solitude.json"
+    },
+    {
+      "id": "nomarchy-starship",
+      "name": "Starship",
+      "file": "data/colorschemes/nomarchy-starship.json"
+    },
+    {
+      "id": "nomarchy-tokyo-night",
+      "name": "Tokyo Night",
+      "file": "data/colorschemes/nomarchy-tokyo-night.json"
+    },
+    {
+      "id": "nomarchy-vantablack",
+      "name": "Vantablack",
+      "file": "data/colorschemes/nomarchy-vantablack.json"
+    },
+    {
+      "id": "nomarchy-white",
+      "name": "White",
+      "file": "data/colorschemes/nomarchy-white.json"
+    }
+  ],
+  "preset": [
+    {
+      "id": "nomarchy-catppuccin",
+      "name": "Catppuccin",
+      "file": "data/presets/nomarchy-catppuccin.json",
+      "description": "Omarchy's Catppuccin theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-catppuccin-latte",
+      "name": "Catppuccin Latte",
+      "file": "data/presets/nomarchy-catppuccin-latte.json",
+      "description": "Omarchy's Catppuccin Latte theme: its colours in light mode and its window borders."
+    },
+    {
+      "id": "nomarchy-ethereal",
+      "name": "Ethereal",
+      "file": "data/presets/nomarchy-ethereal.json",
+      "description": "Omarchy's Ethereal theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-everforest",
+      "name": "Everforest",
+      "file": "data/presets/nomarchy-everforest.json",
+      "description": "Omarchy's Everforest theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-flexoki-light",
+      "name": "Flexoki Light",
+      "file": "data/presets/nomarchy-flexoki-light.json",
+      "description": "Omarchy's Flexoki Light theme: its colours in light mode and its window borders."
+    },
+    {
+      "id": "nomarchy-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/presets/nomarchy-gruvbox.json",
+      "description": "Omarchy's Gruvbox theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-hackerman",
+      "name": "Hackerman",
+      "file": "data/presets/nomarchy-hackerman.json",
+      "description": "Omarchy's Hackerman theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-jade-horse",
+      "name": "Jade Horse",
+      "file": "data/presets/nomarchy-jade-horse.json",
+      "description": "Omarchy's Jade Horse theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-kanagawa",
+      "name": "Kanagawa",
+      "file": "data/presets/nomarchy-kanagawa.json",
+      "description": "Omarchy's Kanagawa theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-last-horizon",
+      "name": "Last Horizon",
+      "file": "data/presets/nomarchy-last-horizon.json",
+      "description": "Omarchy's Last Horizon theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-lumon",
+      "name": "Lumon",
+      "file": "data/presets/nomarchy-lumon.json",
+      "description": "Omarchy's Lumon theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-lupine",
+      "name": "Lupine",
+      "file": "data/presets/nomarchy-lupine.json",
+      "description": "Omarchy's Lupine theme: its colours in light mode and its window borders."
+    },
+    {
+      "id": "nomarchy-matte-black",
+      "name": "Matte Black",
+      "file": "data/presets/nomarchy-matte-black.json",
+      "description": "Omarchy's Matte Black theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-miasma",
+      "name": "Miasma",
+      "file": "data/presets/nomarchy-miasma.json",
+      "description": "Omarchy's Miasma theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-nord",
+      "name": "Nord",
+      "file": "data/presets/nomarchy-nord.json",
+      "description": "Omarchy's Nord theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-retro-82",
+      "name": "Retro 82",
+      "file": "data/presets/nomarchy-retro-82.json",
+      "description": "Omarchy's Retro 82 theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-ristretto",
+      "name": "Ristretto",
+      "file": "data/presets/nomarchy-ristretto.json",
+      "description": "Omarchy's Ristretto theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-rose-pine",
+      "name": "Rose Pine",
+      "file": "data/presets/nomarchy-rose-pine.json",
+      "description": "Omarchy's Rose Pine theme: its colours in light mode and its window borders."
+    },
+    {
+      "id": "nomarchy-solitude",
+      "name": "Solitude",
+      "file": "data/presets/nomarchy-solitude.json",
+      "description": "Omarchy's Solitude theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-starship",
+      "name": "Starship",
+      "file": "data/presets/nomarchy-starship.json",
+      "description": "Omarchy's Starship theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-tokyo-night",
+      "name": "Tokyo Night",
+      "file": "data/presets/nomarchy-tokyo-night.json",
+      "description": "Omarchy's Tokyo Night theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-vantablack",
+      "name": "Vantablack",
+      "file": "data/presets/nomarchy-vantablack.json",
+      "description": "Omarchy's Vantablack theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-white",
+      "name": "White",
+      "file": "data/presets/nomarchy-white.json",
+      "description": "Omarchy's White theme: its colours in light mode and its window borders."
+    }
+  ],
+  "settings": [],
+  "upstreamComponents": [
+    {
+      "kind": "clipboard",
+      "id": "nomarchy-clipboard",
+      "name": "Clipboard",
+      "description": "",
+      "folder": "shell/plugins/clipboard",
+      "entry": "qml/components/clipboard/nomarchy-clipboard/Main.qml"
+    },
+    {
+      "kind": "dock",
+      "id": "nomarchy-dock",
+      "name": "Dock",
+      "description": "",
+      "folder": "shell/plugins/dock",
+      "entry": "qml/components/dock/nomarchy-dock/Main.qml"
+    },
+    {
+      "kind": "wallpaperPicker",
+      "id": "nomarchy-image-picker",
+      "name": "Image picker",
+      "description": "Image-grid selector overlay used for wallpapers, themes, and any other directory of images",
+      "folder": "shell/plugins/image-picker",
+      "entry": null
+    },
+    {
+      "kind": "notification",
+      "id": "nomarchy-notifications",
+      "name": "Notifications",
+      "description": "Notification daemon: grouped stacks, inline actions, Do Not Disturb, and history",
+      "folder": "shell/plugins/notifications",
+      "entry": "qml/components/notification/nomarchy-notifications/Main.qml"
+    },
+    {
+      "kind": "osd",
+      "id": "nomarchy-osd",
+      "name": "On-screen display",
+      "description": "Quickshell volume, brightness, and status overlays.",
+      "folder": "shell/plugins/osd",
+      "entry": "qml/components/osd/nomarchy-osd/Main.qml"
+    }
+  ]
+}

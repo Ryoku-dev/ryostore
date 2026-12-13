@@ -1,0 +1,7 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Tansu Wallpapers"
+description = "Tansu's wallpaper wheel and gallery on the landscape phone, with Wallhaven search; applies through Ryogami."
+
+# Computed loads: the icon SVGs (MaterialIcon.qml) and the phone textures (Directories.asset).
+include = ["qml/assets/icons", "qml/assets/images/lcd-mesh.png", "qml/assets/images/phone-shadow.png"]

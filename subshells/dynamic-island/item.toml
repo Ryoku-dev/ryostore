@@ -1,0 +1,48 @@
+#:schema ../../schema/item.schema.json
+
+id = "dynamic-island"
+name = "Dynamic Island"
+version = "1.3.0"
+summary = "Liquid-glass dynamic island"
+description = "The quickshell-DynamicIsland shell ported to Ryoku: a glass island that grows for live activities (music, timer, recording) and draws the notification banners and Notification Center over the shell's daemon. Its glass banner card, level OSD and Spotlight-style app launcher are also selectable on their own. Full settings window included."
+license = "MIT"
+authors = ["Alan-Betty", "eduardoaugustolb"]
+tags = ["top", "island", "glass", "notifications", "launcher", "media"]
+upstream = "https://github.com/Alan-Betty/quickshell-DynamicIsland"
+origin = "upstream"
+accent = "#0a84ff"
+surface = "#0d0d10"
+preview = "preview.webp"
+official = false
+
+
+screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/controls.webp", "screenshots/timer.webp", "screenshots/settings.webp"]
+
+[shell]
+standaloneBar = true
+barScreenshots = ["screenshots/bar.webp", "screenshots/controls.webp", "screenshots/timer.webp", "screenshots/settings.webp"]
+entry = "qml/components/bar/dynamic-island/Main.qml"
+frameHost = "each"
+owns = ["recording"]
+modules = []
+settingsWindow = "qml/settings/Main.qml"
+
+[shell.settings]
+ipc = "island"
+call = "settings"
+args = []
+
+[[provides.launcher]]
+screenshots = ["screenshots/launcher.webp", "screenshots/launcher-search.webp"]
+id = "dynamic-island"
+name = "Island Search"
+entry = "qml/components/launcher/dynamic-island/Main.qml"
+preview = "qml/components/launcher/dynamic-island/Preview.qml"
+
+# qml/components/notification/dynamic-island-banner/ is found without a row.
+
+[[provides.preset]]
+id = "dynamic-island-default"
+name = "Dynamic Island"
+description = "The island bar, its glass notification banners, level OSD and Island Search together."
+file = "data/presets/dynamic-island-default.json"

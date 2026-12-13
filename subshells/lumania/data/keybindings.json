@@ -1,0 +1,104 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "lumania",
+        "settings"
+      ],
+      "id": "local-ac4b29210e1aef99",
+      "reason": "IPC target `lumania` (settings, controls and search), live while the Lumania bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "ac4b29210e1aef99",
+      "status": "ported"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [],
+      "path": "qml/settings/SettingsPanel.qml",
+      "sha256": "98fbfa4e1a49f31ccb67f32fdf9594f0b3e62d382657394c04b6c4762c755773"
+    },
+    {
+      "inventory": [],
+      "path": "qml/search/BottomSearchNotch.qml",
+      "sha256": "046f9d0fb063c507ebdb2d38b7a916ba6b0fc6c28f72e41dfc32687f567a5bce"
+    },
+    {
+      "inventory": [],
+      "path": "qml/components/launcher/lumania-search/Main.qml",
+      "sha256": "3b3503850e03248cdebaae9d92bd8ebb7b90edde10b99abfefaa55035a3c4c67"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "sourceComponent: IpcHandler {",
+          "id": "ac4b29210e1aef99",
+          "line": 54,
+          "source": "qml/components/bar/lumania/Main.qml",
+          "target": "lumania"
+        }
+      ],
+      "path": "qml/components/bar/lumania/Main.qml",
+      "sha256": "05400701a44a932cad099a90453fc728c32a2fea18b9b7223f78cdbee657a2b8"
+    }
+  ]
+}

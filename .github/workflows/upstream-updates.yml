@@ -1,0 +1,91 @@
+name: Upstream subshell updates
+
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+    inputs:
+      item:
+        description: Subshell to inspect (an id from tools/upstream.py list, or all)
+        type: string
+        default: all
+      base:
+        description: Target branch (blank uses repository default)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-updates-${{ inputs.base || github.event.repository.default_branch }}
+  cancel-in-progress: false
+
+jobs:
+  items:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.list.outputs.items }}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      ONLY: ${{ inputs.item || 'all' }}
+      BASE: ${{ inputs.base || github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          persist-credentials: false
+          path: trusted
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: List items with an upstream integration
+        id: list
+        run: echo "items=$(python3 trusted/tools/upstream.py list --json --only "$ONLY")" >> "$GITHUB_OUTPUT"
+
+  update:
+    needs: items
+    if: needs.items.outputs.matrix != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        item: ${{ fromJSON(needs.items.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      ITEM: ${{ matrix.item }}
+      BASE: ${{ inputs.base || github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: trusted
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: candidate
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare per-file update, derived contributions and analysis
+        id: prepare
+        run: |
+          git -C candidate config user.name 'github-actions[bot]'
+          git -C candidate config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 trusted/tools/upstream.py prepare "$ITEM" --root "$GITHUB_WORKSPACE/candidate" --base "$BASE" --cache "$RUNNER_TEMP/upstream-cache"
+      - name: Publish rolling draft PR and dispatch read-only checks
+        if: steps.prepare.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.UPSTREAM_BOT_TOKEN || github.token }}
+        run: python3 trusted/tools/upstream.py publish "$ITEM" --root "$GITHUB_WORKSPACE/candidate" --base "$BASE"

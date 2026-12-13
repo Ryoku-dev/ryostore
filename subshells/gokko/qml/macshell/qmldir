@@ -1,0 +1,4 @@
+singleton Hyprland 1.0 ryoku/Hyprland.qml
+singleton MacHost 1.0 ryoku/MacHost.qml
+ScreenGeom 1.0 ryoku/ScreenGeom.qml
+DesktopWatch 1.0 ryoku/DesktopWatch.qml
