@@ -1,0 +1,164 @@
+pragma Singleton
+pragma ComponentBehavior: Bound
+
+import ".."
+import "../modules/common"
+import "../modules/common/functions"
+import Quickshell;
+import Quickshell.Io;
+import QtQuick;
+
+/**
+ * For storing sensitive data in the keyring.
+ * Use this for small data only, since it stores a JSON of the contents directly and doesn't use a database.
+ */
+Singleton {
+    id: root
+
+    signal dataChanged()
+
+    property bool loaded: false
+    property var keyringData: ({})
+    
+    property var properties: {
+        "application": "illogical-impulse",
+        "explanation": Translation.tr("For storing API keys and other sensitive information"),
+    }
+    property var propertiesAsArgs: Object.keys(root.properties).reduce(
+        function(arr, key) {
+            return arr.concat([key, root.properties[key]]);
+        }, []
+    )
+    property string keyringLabel: Translation.tr("%1 Safe Storage").arg("illogical-impulse")
+
+    property bool _pendingSave: false
+
+    function setNestedField(path, value) {
+        setNestedFields([{ path: path, value: value }]);
+    }
+
+    function setNestedFields(entries) {
+        if (!entries || entries.length === 0) return;
+        if (!root.keyringData) root.keyringData = {};
+
+        for (let j = 0; j < entries.length; ++j) {
+            let item = entries[j];
+            if (!item || !item.path) continue;
+            let keys = item.path;
+            let value = item.value;
+            let obj = root.keyringData;
+            let parents = [obj];
+
+            // Traverse and collect parent objects
+            for (let i = 0; i < keys.length - 1; ++i) {
+                if (!obj[keys[i]] || typeof obj[keys[i]] !== "object") {
+                    obj[keys[i]] = {};
+                }
+                obj = obj[keys[i]];
+                parents.push(obj);
+            }
+
+            // Set the value at the innermost key
+            obj[keys[keys.length - 1]] = value;
+
+            // Reassign each parent object from the bottom up to trigger change notifications
+            for (let i = keys.length - 2; i >= 0; --i) {
+                let parent = parents[i];
+                let key = keys[i];
+                parent[key] = Object.assign({}, parent[key]);
+            }
+        }
+
+        // Finally, reassign root.keyringData to trigger top-level change
+        root.keyringData = Object.assign({}, root.keyringData);
+
+        saveKeyringData();
+    }
+
+    function fetchKeyringData() {
+        // console.log("[KeyringStorage] Fetching keyring data...");
+        // console.log("[KeyringStorage] getData command:'" + getData.command.join("' '") + "'");
+        getData.running = true;
+    }
+
+    function saveKeyringData() {
+        if (saveData.running) {
+            root._pendingSave = true;
+            return;
+        }
+        root._pendingSave = false;
+        saveData.stdinEnabled = true;
+        saveData.running = true;
+    }
+
+    Process {
+        id: saveData
+        command: [
+            "secret-tool", "store", "--label=" + keyringLabel,
+            ...propertiesAsArgs,
+        ]
+        onRunningChanged: {
+            if (saveData.running) {
+                console.log("[KeyringStorage] Saving keyring data to secret-tool...");
+                saveData.write(JSON.stringify(root.keyringData) + "\n");
+                root.dataChanged()
+                stdinEnabled = false // End input stream
+            }
+        }
+        onExited: (exitCode, exitStatus) => {
+            if (root._pendingSave) {
+                root._pendingSave = false;
+                Qt.callLater(function() {
+                    root.saveKeyringData();
+                });
+            }
+        }
+    }
+
+    Component.onCompleted: {
+        root.fetchKeyringData();
+    }
+
+    Timer {
+        id: retryTimer
+        interval: 3000
+        repeat: false
+        onTriggered: root.fetchKeyringData()
+    }
+
+    Process {
+        id: getData
+        command: [ // We need to use echo for a newline so splitparser does parse
+            "bash", "-c", `${Directories.scriptPath}/keyring/try_lookup.sh 2> /dev/null`,
+        ]
+        stdout: StdioCollector {
+            id: keyringDataOutputCollector
+            onStreamFinished: {
+                const data = keyringDataOutputCollector.text;
+                if (data.length === 0 || !data.startsWith("{")) return;
+                try {
+                    root.keyringData = JSON.parse(data);
+                    // console.log("[KeyringStorage] Keyring data fetched:", JSON.stringify(root.keyringData));
+                } catch (e) {
+                    console.error("[KeyringStorage] Failed to get keyring data, reinitializing.");
+                    root.keyringData = {};
+                    saveKeyringData()
+                }
+            }
+        }
+        onExited: (exitCode, exitStatus) => {
+            // console.log("[KeyringStorage] Keyring data fetch process exited with code:", exitCode);
+            if (exitCode === 1) {
+                console.error("[KeyringStorage] Entry not found, initializing.");
+                root.keyringData = {};
+            }
+            if (exitCode === 2) {
+                // Keyring is locked, retry in a few seconds
+                retryTimer.start();
+                return;
+            }
+            root.loaded = true;
+        }
+    }
+    
+}

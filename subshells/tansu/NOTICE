@@ -1,0 +1,67 @@
+Tansu, a Ryoku store subshell
+
+Based on SekaiPop by Blapples (https://github.com/Blapples/SekaiPop)
+Upstream commit: 5234432ba51d054a8505fe3516b316bdecf2494e (main, VERSION 1.0.0)
+Licence: GNU General Public License version 3; see LICENSE (upstream's, unchanged)
+Port: dodo986 (Tansu 1 and 2, from upstream da96f04b96ef698bc69b5c3acac9f8252caf6303),
+Ryoku Team (Tansu 3 re-adoption)
+
+What upstream credits, kept as upstream wrote it
+- end-4's dots-hyprland (Illogical Impulse, GPL-3.0): the foundation of SekaiPop;
+  the cheatsheet, overview and settings layout take after it.
+- pCtrade (end4-pC): the aurora, dots, mirror and ring audio visualizers.
+- p3dro's Illogical Impulse fork: the Discord voice service behind the bar pill.
+- ilyamiro's Serpantinum: the equalizer engine behind the equalizer pad.
+- emojibase (MIT): the launcher's emoji data (modules/tansu/launcher/Emoji.js).
+- Solar Icon Set by 480 Design (CC BY 4.0): qml/assets/icons/*.
+- Lyrics providers used by LyricsService: LRCLIB, LyricsPlus, NetEase Cloud Music,
+  QQ Music and Kugou. Wallhaven (wallhaven.cc) for the wallpaper search.
+
+Tansu 3 (2026-11-30)
+The item is re-adopted onto SekaiPop's current release with integration schema 2
+(data/upstream/integration.json): upstream files are copied by rule and kept
+byte-identical where Ryoku allows; the import transforms rewrite `qs.*` to the
+item's own folders and point Quickshell.Hyprland at qml/compat/wm, a facade over
+Ryoku's Wm, so the same files run on Hyprland, niri and Wayfire. Files Ryoku has
+to own are adapters listed in the integration with a reason each: system-facing
+services read Ryoku's services and daemon topics instead of probing the system,
+the palette comes from Ryoku's Theme through ThemeService, settings live in
+~/.config/ryoku/subshells/tansu/settings.json, and every part is offered on its own:
+bar, phone launcher, dock, lock screen, OSD, notification card, password prompt,
+overview, cheatsheet, recording pill, power rail, wallpaper phone and desktop
+widgets. The equalizer pad and the visualizers have no Ryoku component kind; they
+stay inside the bar (and the visualizer widget among the desktop widgets).
+
+Left out, with the reason recorded per path in the integration
+- Project SEKAI COLORFUL STAGE! marks: SekaiPop's character-unit themes and names
+  and the SEKAI name are not shown; Tansu draws Ryoku's palette. Internal type and
+  file names keep upstream's spelling so the files stay upstream's.
+- Upstream's bundled default wallpaper (third-party artwork).
+- The compositor keymaps and Hyprland configuration, the installers and updater,
+  the plugin system (store items never download or run plugin code), the
+  first-run tour, the on-screen keyboard, the keymap editor, the palette tool,
+  the region screenshot tool, the wallpaper layer, the desktop menu, Edit Desktop
+  (Ryoku's Stage Editor), the session lock, logind watcher and PAM files (Ryoku's
+  lock process), and the system, app, cursor, font, idle and Discord theming.
+- The YouTube Music lyrics source: it ships a web API key, and the store carries
+  no key material. The other lyrics sources stay.
+
+Previous Tansu notes
+The original 1.x bar style contained the ported top bar and its phone-shaped
+Quick Panel, adapted for native Ryoku integration. Its settings screen stored
+private preferences in ~/.config/ryoku/barstyle-tansu.json; Tansu 2 moved them to
+~/.config/ryoku/subshells/tansu/config.json and Tansu 3 to settings.json beside it.
+bin/migrate-settings copies each older file (and a SekaiPop install's settings,
+state, presets and pictures) once, atomically, without replacing a newer file or
+changing the old one.
+
+Showcase images under screenshots/ were captured natively for Tansu 2 on a
+private Hyprland output; screenshots/capture.json records them. They are
+historical and are replaced by new captures after acceptance.
+
+Optional authored design typography
+Google Sans Flex is included unmodified for standalone original-design use.
+Copyright 2015 Google LLC. All Rights Reserved.
+Version 3.007;[58cd9cb9b]; designer: Google Sans Authors.
+Licence: SIL Open Font License 1.1, alongside the font under qml/assets/fonts/.
+SHA-256: 2510a8b7a24beb1fe8163e9a49813ccfe96b5453444b9443d42665ca4fa320c9

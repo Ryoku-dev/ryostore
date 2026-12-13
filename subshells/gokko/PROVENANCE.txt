@@ -1,0 +1,15 @@
+Ryoku Gokko integration: Ryoku Team (aethctl, earlier releases)
+Based on: https://github.com/0-ss/MacShell by Rickky (0-ss)
+Pinned revision: a4144b3db29f9c075545524efc268e6f66e77ba5 (tracked by the upstream bot through data/upstream/integration.json)
+0.5.0: re-adopts MacShell file for file at a4144b3 (54 upstream commits since d4f8500). Each part is its own component:
+bar, dock, Spotlight launcher, clipboard, Control Center (control menu), window switcher (overview), wallpaper picker,
+volume/brightness popup, MacLock lock screen and five desktop widgets. Compositor access goes through a Hyprland-named
+facade over Ryoku's Wm; session, wallpaper, Night Shift, Keep Awake, Do Not Disturb and updates go to their Ryoku owners.
+Kept from 0.4.x (Ryoku-dev/ryostore#222 and #224 by zSnowww), as patches on MacShell's files: the BlueZ 5.87+ Bluetooth
+detection fix (MacBar.qml); Forget Network and Forget Device with inline confirmation in Settings > Wi-Fi and Bluetooth
+(MacDock.qml), now through Ryoku's network service and BlueZ instead of nmcli/bluetoothctl; and hotplug-safe per-screen
+geometry (ScreenGeom, used by MacBar's glass backdrop and MacDock's windows) so unplugging a monitor never resizes a
+window that is being torn down. MacShell itself now gives each window its own glass backdrop, which covers the rest of
+that crash fix. The Control Center's Wi-Fi and Bluetooth tiles open their lists, which keep their own on/off
+switches (MacBar.qml), as 0.4.2 did.
+0.4.2 and earlier: see git history; screenshots/ are 0.4.1 captures.

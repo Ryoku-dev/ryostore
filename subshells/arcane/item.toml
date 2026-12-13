@@ -1,0 +1,42 @@
+#:schema ../../schema/item.schema.json
+id = "arcane"
+name = "Arcane"
+version = "1.0.2"
+summary = "An antique tarot deck brought to life as a desktop bar."
+description = "An antique instrument rail, a compact rotating tarot deck and the Grimoire application launcher. Reliquary and Nocturne palettes."
+license = "GPL-3.0-or-later"
+authors = ["aethctl"]
+tags = ["tarot", "antique", "parchment", "bar", "animated"]
+origin = "ryoku-original"
+accent = "#783f43"
+surface = "#e3d4b4"
+preview = "preview.webp"
+listed = true
+
+[shell]
+entry = "qml/components/bar/arcane/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = []
+modules = []
+barInclude = ["qml/components/bar/arcane/art"]
+
+[[provides.preset]]
+id = "arcane-default"
+name = "Arcane"
+description = "The Arcane bar, Grimoire launcher, Letters notifications and Arcane Wallpapers together."
+file = "data/presets/arcane-default.json"
+
+[[provides.settings]]
+id = "arcane-settings"
+name = "Arcane"
+file = "data/settings/arcane-settings.json"
+
+[[provides.desktopWidgets]]
+id = "arcane-widgets"
+name = "Arcane Instruments"
+description = "Celestial instruments, a quick tarot rail, decorative cards and weather."
+roster = "qml/components/desktopWidgets/arcane-widgets/roster.json"
+widget = "qml/components/desktopWidgets/arcane-widgets/Widget.qml"
+options = "qml/components/desktopWidgets/arcane-widgets/options"
+include = ["qml/shared/art", "qml/components/bar/arcane/art", "qml/components/bar/arcane/Cards.js"]

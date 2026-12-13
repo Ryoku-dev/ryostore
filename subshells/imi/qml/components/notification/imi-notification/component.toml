@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Imi Card"
+description = "Imi's notification card, with the app header, expandable text, actions and swipe to dismiss, in Ryoku's notification column."
+screenshots = ["screenshots/bar/notification.webp"]

@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "HakuSpace Clipboard"
+description = "HakuSpace's clipboard page in its action layer, reading Ryoku's clipboard history."

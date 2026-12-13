@@ -1,0 +1,3143 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "background",
+        "toggleCenteredWallpaper"
+      ],
+      "id": "end-4-pc.ipc.background",
+      "reason": "Target background (toggleCenteredWallpaper) flips end-4-PC's centered wallpaper option. Ryogami draws the desktop wallpaper, so it only shows on the item's lock surface. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "5bba2c583763845e",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "ryoku-shell",
+        "lock"
+      ],
+      "id": "end-4-pc.ipc.lock",
+      "reason": "Locking is Ryoku's lock route. Upstream's LockScreen panel that holds the lock target is never loaded, the item's lock surface draws inside Ryoku's lock process instead.",
+      "sourceId": "db23cb7a0a88e39d",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.bar",
+      "reason": "Target bar (toggle, open, close) is live while the end-4-PC bar is selected. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "ddf4b3ad268ec6aa",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaControls",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.mediaControls",
+      "reason": "Target mediaControls (toggle, open, close) is live while the complete end-4-PC subshell is selected. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "f8c79da426d4d4a9",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.ipc.osdVolume",
+      "reason": "Upstream's OSD panel that holds the osdVolume target is not loaded. Ryoku's OSD feed shows end-4-PC's indicator when volume or brightness changes.",
+      "sourceId": "17132788a4c2c6c9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osk",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.osk",
+      "reason": "Target osk (toggle, open, close) is live while the complete end-4-PC subshell is selected. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "8e9bda152300cb55",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "overlay",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.overlay",
+      "reason": "Target overlay (toggle) is live while the complete end-4-PC subshell is selected. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "e682826e59676f1a",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "search",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.search",
+      "reason": "Target search (toggle, open, close, workspacesToggle, clipboardToggle) is live while an end-4-PC launcher, overview or clipboard part is selected. Ryoku's launcher route opens the same overview. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "8b85c72bd737bb0a",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "session",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.session",
+      "reason": "Target session (toggle, open, close) is live while the end-4-PC session screen is the power menu. Ryoku's power route opens it too. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "bcfca9baf64b134f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "settings",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.settings",
+      "reason": "Target settings (toggle, open, close) opens end-4-PC's settings window while the complete subshell is selected. Hub calls settings open for the item's settings entry. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "f1baf964455db1b4",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarLeft",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.sidebarLeft",
+      "reason": "Target sidebarLeft (toggle, open, close) is live while the complete end-4-PC subshell is selected. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "294b4b531aa7367a",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "end-4-pc.ipc.sidebarRight",
+      "reason": "Ryoku's control menu window hosts end-4-PC's right sidebar content, so upstream's SidebarRight panel and its sidebarRight target are not loaded. The control menu route opens it.",
+      "sourceId": "b035b809d2160610",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.bar-vertical",
+      "reason": "Target bar (toggle, open, close) from the vertical bar, live while the end-4-PC bar is selected in vertical mode. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "2adcc957a09d7ef8",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "wallpaperSelector",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.wallpaperSelector",
+      "reason": "Target wallpaperSelector (toggle, random) is live while the end-4-PC wallpaper selector is the wallpaper picker. random applies through Ryogami. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "048acc9d30176d80",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.global-shortcut",
+      "reason": "Upstream's GlobalShortcut wrapper only activates on Hyprland and the port's WM never reports it, so it registers nothing. Each upstream shortcut name has its own row.",
+      "sourceId": "f3ec81d0f41f8a22",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mpris",
+        "playPause"
+      ],
+      "id": "end-4-pc.ipc.mpris",
+      "reason": "Target mpris (playPause, previous, next, pauseAll) is live while an end-4-PC part that shows media is loaded. Ryoku's media keys already drive MPRIS. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "769abf8abb06b87d",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.workspaceNumber",
+      "reason": "Upstream shortcut workspaceNumber. Upstream's Hyprland global shortcut does not register under Ryoku. Hold-Super workspace numbers need key press and release events from the compositor and have no IPC equivalent.",
+      "sourceId": "f1c2a930c5f0f8aa",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "background",
+        "toggleCenteredWallpaper"
+      ],
+      "id": "end-4-pc.shortcut.centeredWallpaperToggle",
+      "reason": "Upstream shortcut centeredWallpaperToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is background toggleCenteredWallpaper over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "41e124a271b0f81c",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "ryoku-shell",
+        "lock"
+      ],
+      "id": "end-4-pc.shortcut.lock",
+      "reason": "Upstream shortcut lock. Locking is Ryoku's lock route, upstream's LockScreen panel is never loaded.",
+      "sourceId": "8512efc5917d2b10",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.lockFocus",
+      "reason": "Upstream shortcut lockFocus. Hyprland refocus workaround for the lock screen. Ryoku's lock process owns lock focus.",
+      "sourceId": "ba305e7d17a8b84e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.bar.barToggle",
+      "reason": "Upstream shortcut barToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is bar toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "b39e9c2dc85ac6a2",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "open"
+      ],
+      "id": "end-4-pc.shortcut.bar.barOpen",
+      "reason": "Upstream shortcut barOpen. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is bar open over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "e0068e0a95c2c5dc",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.bar.barClose",
+      "reason": "Upstream shortcut barClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is bar close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "c02c9f3ff905fd78",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaControls",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.mediaControlsToggle",
+      "reason": "Upstream shortcut mediaControlsToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is mediaControls toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "f762b9419ed188a4",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaControls",
+        "open"
+      ],
+      "id": "end-4-pc.shortcut.mediaControlsOpen",
+      "reason": "Upstream shortcut mediaControlsOpen. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is mediaControls open over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "2f211378b5cb37e7",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaControls",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.mediaControlsClose",
+      "reason": "Upstream shortcut mediaControlsClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is mediaControls close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "fc51efdc81133002",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.osdVolumeTrigger",
+      "reason": "Upstream shortcut osdVolumeTrigger. Upstream's OSD panel is not loaded. Ryoku's OSD feed shows end-4-PC's indicator on volume changes.",
+      "sourceId": "58a9c5bf5cc2c5b4",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.osdVolumeHide",
+      "reason": "Upstream shortcut osdVolumeHide. Upstream's OSD panel is not loaded. Ryoku's OSD hides the indicator on its own timeout.",
+      "sourceId": "1b263725a5ed22a6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osk",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.oskToggle",
+      "reason": "Upstream shortcut oskToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is osk toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "27460ea55fb81639",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osk",
+        "open"
+      ],
+      "id": "end-4-pc.shortcut.oskOpen",
+      "reason": "Upstream shortcut oskOpen. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is osk open over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "7dd08cb4ad09f890",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osk",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.oskClose",
+      "reason": "Upstream shortcut oskClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is osk close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "855a3a505752e3df",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "overlay",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.overlayToggle",
+      "reason": "Upstream shortcut overlayToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is overlay toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "81156a703d057a15",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "search",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.searchToggle",
+      "reason": "Upstream shortcut searchToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is search toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "bf6ac7e258374aeb",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "search",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.overviewWorkspacesClose",
+      "reason": "Upstream shortcut overviewWorkspacesClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is search close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "92866cd5a7fa0886",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "search",
+        "workspacesToggle"
+      ],
+      "id": "end-4-pc.shortcut.overviewWorkspacesToggle",
+      "reason": "Upstream shortcut overviewWorkspacesToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is search workspacesToggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "497c51144536591b",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.searchToggleRelease",
+      "reason": "Upstream shortcut searchToggleRelease. Upstream's Hyprland global shortcut does not register under Ryoku. Opening search on Super release needs press and release events and a catch-all submap. Ryoku's launcher route opens the overview.",
+      "sourceId": "6bb02134a5a47f11",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.searchToggleReleaseInterrupt",
+      "reason": "Upstream shortcut searchToggleReleaseInterrupt. Only pairs with searchToggleRelease, which is not ported.",
+      "sourceId": "2b97d6ec4e23954f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "search",
+        "clipboardToggle"
+      ],
+      "id": "end-4-pc.shortcut.overviewClipboardToggle",
+      "reason": "Upstream shortcut overviewClipboardToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is search clipboardToggle over IPC, and Ryoku's clipboard route opens it when the end-4-PC clipboard is selected. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "246a4f1cd02c5973",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.overviewEmojiToggle",
+      "reason": "Upstream shortcut overviewEmojiToggle. Upstream's Hyprland global shortcut does not register under Ryoku. Upstream has no IPC call for it. Typing the emoji prefix in the overview search does the same.",
+      "sourceId": "270b01073105901f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.overviewSymbolsToggle",
+      "reason": "Upstream shortcut overviewSymbolsToggle. Upstream's Hyprland global shortcut does not register under Ryoku. Upstream has no IPC call for it. Typing the symbols prefix in the overview search does the same.",
+      "sourceId": "5a106b40965866f3",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "session",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.sessionToggle",
+      "reason": "Upstream shortcut sessionToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is session toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "2bfa15e5f9333600",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "session",
+        "open"
+      ],
+      "id": "end-4-pc.shortcut.sessionOpen",
+      "reason": "Upstream shortcut sessionOpen. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is session open over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "0f47228cf610ba67",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "session",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.sessionClose",
+      "reason": "Upstream shortcut sessionClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is session close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "04bfd20f19786f32",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "settings",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.settingsToggle",
+      "reason": "Upstream shortcut settingsToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is settings toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "1b5a47d3c9027354",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarLeft",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.sidebarLeftToggle",
+      "reason": "Upstream shortcut sidebarLeftToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is sidebarLeft toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "8131184fbe20467f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarLeft",
+        "open"
+      ],
+      "id": "end-4-pc.shortcut.sidebarLeftOpen",
+      "reason": "Upstream shortcut sidebarLeftOpen. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is sidebarLeft open over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "a0e09a003b7a94b6",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarLeft",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.sidebarLeftClose",
+      "reason": "Upstream shortcut sidebarLeftClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is sidebarLeft close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "3668e0d489b21929",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.sidebarLeftToggleDetach",
+      "reason": "Upstream shortcut sidebarLeftToggleDetach. Upstream's Hyprland global shortcut does not register under Ryoku. Ctrl+D inside the left sidebar detaches it, upstream has no IPC call for it.",
+      "sourceId": "cfa6fa849189e82f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "end-4-pc.shortcut.sidebarRightToggle",
+      "reason": "Upstream shortcut sidebarRightToggle. Ryoku's control menu window hosts end-4-PC's right sidebar and its route opens and closes it.",
+      "sourceId": "4adc5201c4de2b90",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "end-4-pc.shortcut.sidebarRightOpen",
+      "reason": "Upstream shortcut sidebarRightOpen. Ryoku's control menu route opens end-4-PC's right sidebar.",
+      "sourceId": "9db931031b5c96f2",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.sidebarRightClose",
+      "reason": "Upstream shortcut sidebarRightClose. Escape or the control menu route closes end-4-PC's right sidebar, Ryoku has no separate close route.",
+      "sourceId": "a8bfb4c224c4ac5d",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.verticalBar.barToggle",
+      "reason": "Upstream shortcut barToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is bar toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "02d70d2e12a1cab8",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "open"
+      ],
+      "id": "end-4-pc.shortcut.verticalBar.barOpen",
+      "reason": "Upstream shortcut barOpen. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is bar open over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "cc639442f480276d",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.verticalBar.barClose",
+      "reason": "Upstream shortcut barClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is bar close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "378393e74c9c0b26",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "wallpaperSelector",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.wallpaperSelectorToggle",
+      "reason": "Upstream shortcut wallpaperSelectorToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is wallpaperSelector toggle over IPC, and Ryoku's wallpaper route opens it when it is the selected picker. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "a20d76060fbf4360",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "wallpaperSelector",
+        "random"
+      ],
+      "id": "end-4-pc.shortcut.wallpaperSelectorRandom",
+      "reason": "Upstream shortcut wallpaperSelectorRandom. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is wallpaperSelector random over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "93483a3798cb559d",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "background",
+        "toggleCenteredWallpaper"
+      ],
+      "id": "end-4-pc.ipc.background.upstream",
+      "reason": "Target background (toggleCenteredWallpaper) flips end-4-PC's centered wallpaper option. Ryogami draws the desktop wallpaper, so it only shows on the item's lock surface. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "0dda5385f9225e8c",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "ryoku-shell",
+        "lock"
+      ],
+      "id": "end-4-pc.ipc.lock.upstream",
+      "reason": "Locking is Ryoku's lock route. Upstream's LockScreen panel that holds the lock target is never loaded, the item's lock surface draws inside Ryoku's lock process instead.",
+      "sourceId": "df4d6d87c65df9fa",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.bar.upstream",
+      "reason": "Target bar (toggle, open, close) is live while the end-4-PC bar is selected. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "b8a0a98814fa4d7b",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaControls",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.mediaControls.upstream",
+      "reason": "Target mediaControls (toggle, open, close) is live while the complete end-4-PC subshell is selected. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "c58904b2cf281ea3",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.ipc.osdVolume.upstream",
+      "reason": "Upstream's OSD panel that holds the osdVolume target is not loaded. Ryoku's OSD feed shows end-4-PC's indicator when volume or brightness changes.",
+      "sourceId": "bb342b63d3fb8620",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osk",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.osk.upstream",
+      "reason": "Target osk (toggle, open, close) is live while the complete end-4-PC subshell is selected. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "37acd45b1129717c",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "overlay",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.overlay.upstream",
+      "reason": "Target overlay (toggle) is live while the complete end-4-PC subshell is selected. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "f5bec2782de89b4f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "search",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.search.upstream",
+      "reason": "Target search (toggle, open, close, workspacesToggle, clipboardToggle) is live while an end-4-PC launcher, overview or clipboard part is selected. Ryoku's launcher route opens the same overview. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "97ea3c2cb0498b97",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "session",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.session.upstream",
+      "reason": "Target session (toggle, open, close) is live while the end-4-PC session screen is the power menu. Ryoku's power route opens it too. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "0bd9fcd0c44bca30",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "settings",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.settings.upstream",
+      "reason": "Target settings (toggle, open, close) opens end-4-PC's settings window while the complete subshell is selected. Hub calls settings open for the item's settings entry. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "c1cb26167cd444c5",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarLeft",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.sidebarLeft.upstream",
+      "reason": "Target sidebarLeft (toggle, open, close) is live while the complete end-4-PC subshell is selected. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "f5e28cfd997350d6",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "end-4-pc.ipc.sidebarRight.upstream",
+      "reason": "Ryoku's control menu window hosts end-4-PC's right sidebar content, so upstream's SidebarRight panel and its sidebarRight target are not loaded. The control menu route opens it.",
+      "sourceId": "ebc64cec83f44e30",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.bar-vertical.upstream",
+      "reason": "Target bar (toggle, open, close) from the vertical bar, live while the end-4-PC bar is selected in vertical mode. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "f75b947c16a23a5e",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "wallpaperSelector",
+        "toggle"
+      ],
+      "id": "end-4-pc.ipc.wallpaperSelector.upstream",
+      "reason": "Target wallpaperSelector (toggle, random) is live while the end-4-PC wallpaper selector is the wallpaper picker. random applies through Ryogami. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "00ca6ec71b07aad5",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.global-shortcut.upstream",
+      "reason": "Upstream's GlobalShortcut wrapper only activates on Hyprland and the port's WM never reports it, so it registers nothing. Each upstream shortcut name has its own row.",
+      "sourceId": "9c12c00a0a5e6c23",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mpris",
+        "playPause"
+      ],
+      "id": "end-4-pc.ipc.mpris.upstream",
+      "reason": "Target mpris (playPause, previous, next, pauseAll) is live while an end-4-PC part that shows media is loaded. Ryoku's media keys already drive MPRIS. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "1858c03d62277fd8",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.workspaceNumber.upstream",
+      "reason": "Upstream shortcut workspaceNumber. Upstream's Hyprland global shortcut does not register under Ryoku. Hold-Super workspace numbers need key press and release events from the compositor and have no IPC equivalent.",
+      "sourceId": "ebaeb5da180b662f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "background",
+        "toggleCenteredWallpaper"
+      ],
+      "id": "end-4-pc.shortcut.centeredWallpaperToggle.upstream",
+      "reason": "Upstream shortcut centeredWallpaperToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is background toggleCenteredWallpaper over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "43ff8ef818f1461c",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "ryoku-shell",
+        "lock"
+      ],
+      "id": "end-4-pc.shortcut.lock.upstream",
+      "reason": "Upstream shortcut lock. Locking is Ryoku's lock route, upstream's LockScreen panel is never loaded.",
+      "sourceId": "b7bdbc2ad3fcd18f",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.lockFocus.upstream",
+      "reason": "Upstream shortcut lockFocus. Hyprland refocus workaround for the lock screen. Ryoku's lock process owns lock focus.",
+      "sourceId": "0126bace721c5bec",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.bar.barToggle.upstream",
+      "reason": "Upstream shortcut barToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is bar toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "bf2b3e5177696e41",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "open"
+      ],
+      "id": "end-4-pc.shortcut.bar.barOpen.upstream",
+      "reason": "Upstream shortcut barOpen. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is bar open over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "ef489c5883634488",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.bar.barClose.upstream",
+      "reason": "Upstream shortcut barClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is bar close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "616d5a3d98392af1",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaControls",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.mediaControlsToggle.upstream",
+      "reason": "Upstream shortcut mediaControlsToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is mediaControls toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "67fd10ab57d70ad4",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaControls",
+        "open"
+      ],
+      "id": "end-4-pc.shortcut.mediaControlsOpen.upstream",
+      "reason": "Upstream shortcut mediaControlsOpen. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is mediaControls open over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "ab34b0d270fbe6a9",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mediaControls",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.mediaControlsClose.upstream",
+      "reason": "Upstream shortcut mediaControlsClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is mediaControls close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "8c5e9ea8541de0f7",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.osdVolumeTrigger.upstream",
+      "reason": "Upstream shortcut osdVolumeTrigger. Upstream's OSD panel is not loaded. Ryoku's OSD feed shows end-4-PC's indicator on volume changes.",
+      "sourceId": "d76afbde33074702",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.osdVolumeHide.upstream",
+      "reason": "Upstream shortcut osdVolumeHide. Upstream's OSD panel is not loaded. Ryoku's OSD hides the indicator on its own timeout.",
+      "sourceId": "62c933cb55c38336",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osk",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.oskToggle.upstream",
+      "reason": "Upstream shortcut oskToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is osk toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "3cda7fb969604c42",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osk",
+        "open"
+      ],
+      "id": "end-4-pc.shortcut.oskOpen.upstream",
+      "reason": "Upstream shortcut oskOpen. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is osk open over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "f627ca34d753923b",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "osk",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.oskClose.upstream",
+      "reason": "Upstream shortcut oskClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is osk close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "644638c1e244ef55",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "overlay",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.overlayToggle.upstream",
+      "reason": "Upstream shortcut overlayToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is overlay toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "84c14b3f793283c3",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "search",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.searchToggle.upstream",
+      "reason": "Upstream shortcut searchToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is search toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "8a53b51e0138b71e",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "search",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.overviewWorkspacesClose.upstream",
+      "reason": "Upstream shortcut overviewWorkspacesClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is search close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "eaec651e8f1d7311",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "search",
+        "workspacesToggle"
+      ],
+      "id": "end-4-pc.shortcut.overviewWorkspacesToggle.upstream",
+      "reason": "Upstream shortcut overviewWorkspacesToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is search workspacesToggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "28d615c4020f79ca",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.searchToggleRelease.upstream",
+      "reason": "Upstream shortcut searchToggleRelease. Upstream's Hyprland global shortcut does not register under Ryoku. Opening search on Super release needs press and release events and a catch-all submap. Ryoku's launcher route opens the overview.",
+      "sourceId": "8e868d7e86a214bb",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.searchToggleReleaseInterrupt.upstream",
+      "reason": "Upstream shortcut searchToggleReleaseInterrupt. Only pairs with searchToggleRelease, which is not ported.",
+      "sourceId": "1d4453ef573977ea",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "search",
+        "clipboardToggle"
+      ],
+      "id": "end-4-pc.shortcut.overviewClipboardToggle.upstream",
+      "reason": "Upstream shortcut overviewClipboardToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is search clipboardToggle over IPC, and Ryoku's clipboard route opens it when the end-4-PC clipboard is selected. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "5bce57ef29a9eb74",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.overviewEmojiToggle.upstream",
+      "reason": "Upstream shortcut overviewEmojiToggle. Upstream's Hyprland global shortcut does not register under Ryoku. Upstream has no IPC call for it. Typing the emoji prefix in the overview search does the same.",
+      "sourceId": "b182041c8a35d311",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.overviewSymbolsToggle.upstream",
+      "reason": "Upstream shortcut overviewSymbolsToggle. Upstream's Hyprland global shortcut does not register under Ryoku. Upstream has no IPC call for it. Typing the symbols prefix in the overview search does the same.",
+      "sourceId": "2512286a088907bd",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "session",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.sessionToggle.upstream",
+      "reason": "Upstream shortcut sessionToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is session toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "a71dc07eee20ae6b",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "session",
+        "open"
+      ],
+      "id": "end-4-pc.shortcut.sessionOpen.upstream",
+      "reason": "Upstream shortcut sessionOpen. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is session open over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "d6e9e7ab85b5cf80",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "session",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.sessionClose.upstream",
+      "reason": "Upstream shortcut sessionClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is session close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "f3885b9ada11a74b",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "settings",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.settingsToggle.upstream",
+      "reason": "Upstream shortcut settingsToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is settings toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "93c022c4619a53e0",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarLeft",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.sidebarLeftToggle.upstream",
+      "reason": "Upstream shortcut sidebarLeftToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is sidebarLeft toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "8cd418333565e8de",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarLeft",
+        "open"
+      ],
+      "id": "end-4-pc.shortcut.sidebarLeftOpen.upstream",
+      "reason": "Upstream shortcut sidebarLeftOpen. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is sidebarLeft open over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "d2001a330fade4e0",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "sidebarLeft",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.sidebarLeftClose.upstream",
+      "reason": "Upstream shortcut sidebarLeftClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is sidebarLeft close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "8bc91e12f1be371f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.sidebarLeftToggleDetach.upstream",
+      "reason": "Upstream shortcut sidebarLeftToggleDetach. Upstream's Hyprland global shortcut does not register under Ryoku. Ctrl+D inside the left sidebar detaches it, upstream has no IPC call for it.",
+      "sourceId": "85ada39dc6bde6c6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "end-4-pc.shortcut.sidebarRightToggle.upstream",
+      "reason": "Upstream shortcut sidebarRightToggle. Ryoku's control menu window hosts end-4-PC's right sidebar and its route opens and closes it.",
+      "sourceId": "00fae48332e1f964",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "end-4-pc.shortcut.sidebarRightOpen.upstream",
+      "reason": "Upstream shortcut sidebarRightOpen. Ryoku's control menu route opens end-4-PC's right sidebar.",
+      "sourceId": "ff8063b452e72374",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "end-4-pc.shortcut.sidebarRightClose.upstream",
+      "reason": "Upstream shortcut sidebarRightClose. Escape or the control menu route closes end-4-PC's right sidebar, Ryoku has no separate close route.",
+      "sourceId": "ab5fc54d6870d878",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.verticalBar.barToggle.upstream",
+      "reason": "Upstream shortcut barToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is bar toggle over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "aa3e2be7b9f8e986",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "open"
+      ],
+      "id": "end-4-pc.shortcut.verticalBar.barOpen.upstream",
+      "reason": "Upstream shortcut barOpen. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is bar open over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "8af1933e268d95c4",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "bar",
+        "close"
+      ],
+      "id": "end-4-pc.shortcut.verticalBar.barClose.upstream",
+      "reason": "Upstream shortcut barClose. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is bar close over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "d5f12d1478b2fdea",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "wallpaperSelector",
+        "toggle"
+      ],
+      "id": "end-4-pc.shortcut.wallpaperSelectorToggle.upstream",
+      "reason": "Upstream shortcut wallpaperSelectorToggle. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is wallpaperSelector toggle over IPC, and Ryoku's wallpaper route opens it when it is the selected picker. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "4f6af4150d9981da",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "wallpaperSelector",
+        "random"
+      ],
+      "id": "end-4-pc.shortcut.wallpaperSelectorRandom.upstream",
+      "reason": "Upstream shortcut wallpaperSelectorRandom. Upstream's Hyprland global shortcut does not register under Ryoku. The same action is wallpaperSelector random over IPC. Add a chord for it in Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "d22438461bed377a",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-368228f6bfac6270",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "368228f6bfac6270",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ed9f629c70d4dd55",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ed9f629c70d4dd55",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-9c498c86a985a464",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "9c498c86a985a464",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-cedccb90609d1c00",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "cedccb90609d1c00",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-4b3910bceb463864",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "4b3910bceb463864",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-6a87ff32b987917e",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "6a87ff32b987917e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-054d3a0278252f3c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "054d3a0278252f3c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-a81a923fc893eb08",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a81a923fc893eb08",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-1f2c3771ec194137",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1f2c3771ec194137",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-27b468cb327c70f5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "27b468cb327c70f5",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-39ac2e34eb11c8bc",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "39ac2e34eb11c8bc",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-180a5f5e46760bab",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "180a5f5e46760bab",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-34340513225decba",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "34340513225decba",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-c3be4227f61f060c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c3be4227f61f060c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-5d8e1672730d1cef",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "5d8e1672730d1cef",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-d3f93b6c5cf65e8d",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d3f93b6c5cf65e8d",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-83d6e6eddabab555",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "83d6e6eddabab555",
+      "status": "excluded"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "f1c2a930c5f0f8aa",
+          "line": 142,
+          "name": "workspaceNumber",
+          "source": "qml/end4pc/GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "5bba2c583763845e",
+          "line": 149,
+          "source": "qml/end4pc/GlobalStates.qml",
+          "target": "background"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "41e124a271b0f81c",
+          "line": 156,
+          "name": "centeredWallpaperToggle",
+          "source": "qml/end4pc/GlobalStates.qml"
+        }
+      ],
+      "path": "qml/end4pc/GlobalStates.qml",
+      "sha256": "d9835d9e79cc3bc22aa389f0a71a165864686c1f483e3a73a6cf7e9a07a8cc86"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ (BluetoothStatus.activeDeviceCount > 1 ? ` +${BluetoothStatus.activeDeviceCount - 1}` : \"\")",
+          "id": "368228f6bfac6270",
+          "line": 13,
+          "source": "qml/end4pc/modules/common/models/quickToggles/BluetoothToggle.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/common/models/quickToggles/BluetoothToggle.qml",
+      "sha256": "121394e7cc7db26eaefa39b2846f2a6b1be8c4a431cfbcb90010c36e48781218"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "db23cb7a0a88e39d",
+          "line": 106,
+          "source": "qml/end4pc/modules/common/panels/lock/LockScreen.qml",
+          "target": "lock"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "8512efc5917d2b10",
+          "line": 117,
+          "name": "lock",
+          "source": "qml/end4pc/modules/common/panels/lock/LockScreen.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "ba305e7d17a8b84e",
+          "line": 126,
+          "name": "lockFocus",
+          "source": "qml/end4pc/modules/common/panels/lock/LockScreen.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/common/panels/lock/LockScreen.qml",
+      "sha256": "b2b825c5e23f8530e19a52bdd8b733018cb7211eb5c15b053f9e2ef0bd119090"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ `-crop ${rw}x${rh}+${rx}+${ry} +repage`",
+          "id": "ed9f629c70d4dd55",
+          "line": 36,
+          "source": "qml/end4pc/modules/common/utils/ScreenshotAction.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/common/utils/ScreenshotAction.qml",
+      "sha256": "dc19a5aa47abb381b5df1513b7d2e1a1c162448fd6abaa7f8a8abcfab2c95bb9"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "ddf4b3ad268ec6aa",
+          "line": 297,
+          "source": "qml/end4pc/modules/ii/bar/Bar.qml",
+          "target": "bar"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "b39e9c2dc85ac6a2",
+          "line": 313,
+          "name": "barToggle",
+          "source": "qml/end4pc/modules/ii/bar/Bar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "e0068e0a95c2c5dc",
+          "line": 322,
+          "name": "barOpen",
+          "source": "qml/end4pc/modules/ii/bar/Bar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "c02c9f3ff905fd78",
+          "line": 331,
+          "name": "barClose",
+          "source": "qml/end4pc/modules/ii/bar/Bar.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/ii/bar/Bar.qml",
+      "sha256": "72fa8f249b50ceba5a4094c6f2ca727b74d4fe86f41669e84e9bc367f9003f1a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "f8c79da426d4d4a9",
+          "line": 264,
+          "source": "qml/end4pc/modules/ii/mediaControls/MediaControls.qml",
+          "target": "mediaControls"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "f762b9419ed188a4",
+          "line": 283,
+          "name": "mediaControlsToggle",
+          "source": "qml/end4pc/modules/ii/mediaControls/MediaControls.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "2f211378b5cb37e7",
+          "line": 291,
+          "name": "mediaControlsOpen",
+          "source": "qml/end4pc/modules/ii/mediaControls/MediaControls.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "fc51efdc81133002",
+          "line": 299,
+          "name": "mediaControlsClose",
+          "source": "qml/end4pc/modules/ii/mediaControls/MediaControls.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/ii/mediaControls/MediaControls.qml",
+      "sha256": "8dcdfb1a3b4fae28ab4a56c256bc68ae054b4835d8e7b47d50d709022f2e6ca0"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "17132788a4c2c6c9",
+          "line": 207,
+          "source": "qml/end4pc/modules/ii/onScreenDisplay/OnScreenDisplay.qml",
+          "target": "osdVolume"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "58a9c5bf5cc2c5b4",
+          "line": 222,
+          "name": "osdVolumeTrigger",
+          "source": "qml/end4pc/modules/ii/onScreenDisplay/OnScreenDisplay.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "1b263725a5ed22a6",
+          "line": 230,
+          "name": "osdVolumeHide",
+          "source": "qml/end4pc/modules/ii/onScreenDisplay/OnScreenDisplay.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/ii/onScreenDisplay/OnScreenDisplay.qml",
+      "sha256": "974ef4744af7835714329d27a2d00fcddd728e90e98fa729029fff3bbb1642e1"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "8e9bda152300cb55",
+          "line": 136,
+          "source": "qml/end4pc/modules/ii/onScreenKeyboard/OnScreenKeyboard.qml",
+          "target": "osk"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "27460ea55fb81639",
+          "line": 152,
+          "name": "oskToggle",
+          "source": "qml/end4pc/modules/ii/onScreenKeyboard/OnScreenKeyboard.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "7dd08cb4ad09f890",
+          "line": 161,
+          "name": "oskOpen",
+          "source": "qml/end4pc/modules/ii/onScreenKeyboard/OnScreenKeyboard.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "855a3a505752e3df",
+          "line": 170,
+          "name": "oskClose",
+          "source": "qml/end4pc/modules/ii/onScreenKeyboard/OnScreenKeyboard.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/ii/onScreenKeyboard/OnScreenKeyboard.qml",
+      "sha256": "ecbab2878b3df14e4a55bce323f8a10a1461ebff415eebffa4436f8b78dac1ce"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "e682826e59676f1a",
+          "line": 78,
+          "source": "qml/end4pc/modules/ii/overlay/Overlay.qml",
+          "target": "overlay"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "81156a703d057a15",
+          "line": 86,
+          "name": "overlayToggle",
+          "source": "qml/end4pc/modules/ii/overlay/Overlay.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/ii/overlay/Overlay.qml",
+      "sha256": "34a40a49b3269d3daa2af446ca12812cf8888e80000913f5db1d5903bbf2ce62"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "8b85c72bd737bb0a",
+          "line": 197,
+          "source": "qml/end4pc/modules/ii/overview/Overview.qml",
+          "target": "search"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "bf6ac7e258374aeb",
+          "line": 220,
+          "name": "searchToggle",
+          "source": "qml/end4pc/modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "92866cd5a7fa0886",
+          "line": 228,
+          "name": "overviewWorkspacesClose",
+          "source": "qml/end4pc/modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "497c51144536591b",
+          "line": 236,
+          "name": "overviewWorkspacesToggle",
+          "source": "qml/end4pc/modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "6bb02134a5a47f11",
+          "line": 244,
+          "name": "searchToggleRelease",
+          "source": "qml/end4pc/modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "2b97d6ec4e23954f",
+          "line": 260,
+          "name": "searchToggleReleaseInterrupt",
+          "source": "qml/end4pc/modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "246a4f1cd02c5973",
+          "line": 268,
+          "name": "overviewClipboardToggle",
+          "source": "qml/end4pc/modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "270b01073105901f",
+          "line": 277,
+          "name": "overviewEmojiToggle",
+          "source": "qml/end4pc/modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "5a106b40965866f3",
+          "line": 286,
+          "name": "overviewSymbolsToggle",
+          "source": "qml/end4pc/modules/ii/overview/Overview.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/ii/overview/Overview.qml",
+      "sha256": "255bbe6c61f5227341476dff6156648e0b033adcc389e532d805591ca501f466"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "bcfca9baf64b134f",
+          "line": 303,
+          "source": "qml/end4pc/modules/ii/sessionScreen/SessionScreen.qml",
+          "target": "session"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "2bfa15e5f9333600",
+          "line": 319,
+          "name": "sessionToggle",
+          "source": "qml/end4pc/modules/ii/sessionScreen/SessionScreen.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "0f47228cf610ba67",
+          "line": 332,
+          "name": "sessionOpen",
+          "source": "qml/end4pc/modules/ii/sessionScreen/SessionScreen.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "04bfd20f19786f32",
+          "line": 341,
+          "name": "sessionClose",
+          "source": "qml/end4pc/modules/ii/sessionScreen/SessionScreen.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/ii/sessionScreen/SessionScreen.qml",
+      "sha256": "347c916ec9c809c2dfc9afb1f9829b020f4faedca959d7ec40c1eb69d116bc49"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "f1baf964455db1b4",
+          "line": 167,
+          "source": "qml/end4pc/modules/ii/settings/Settings.qml",
+          "target": "settings"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "1b5a47d3c9027354",
+          "line": 174,
+          "name": "settingsToggle",
+          "source": "qml/end4pc/modules/ii/settings/Settings.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/ii/settings/Settings.qml",
+      "sha256": "d5eb9067018fb7b51a8835028278c124bda5d4a90e5040c4ddf68c9e0df65616"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "294b4b531aa7367a",
+          "line": 321,
+          "source": "qml/end4pc/modules/ii/sidebarLeft/SidebarLeft.qml",
+          "target": "sidebarLeft"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "8131184fbe20467f",
+          "line": 337,
+          "name": "sidebarLeftToggle",
+          "source": "qml/end4pc/modules/ii/sidebarLeft/SidebarLeft.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "a0e09a003b7a94b6",
+          "line": 346,
+          "name": "sidebarLeftOpen",
+          "source": "qml/end4pc/modules/ii/sidebarLeft/SidebarLeft.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "3668e0d489b21929",
+          "line": 355,
+          "name": "sidebarLeftClose",
+          "source": "qml/end4pc/modules/ii/sidebarLeft/SidebarLeft.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "cfa6fa849189e82f",
+          "line": 364,
+          "name": "sidebarLeftToggleDetach",
+          "source": "qml/end4pc/modules/ii/sidebarLeft/SidebarLeft.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/ii/sidebarLeft/SidebarLeft.qml",
+      "sha256": "164efc2fc2b5b4c55fcd05da42347d581162786118da736d141a9698db3f4a94"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "b035b809d2160610",
+          "line": 185,
+          "source": "qml/end4pc/modules/ii/sidebarRight/SidebarRight.qml",
+          "target": "sidebarRight"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "4adc5201c4de2b90",
+          "line": 201,
+          "name": "sidebarRightToggle",
+          "source": "qml/end4pc/modules/ii/sidebarRight/SidebarRight.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "9db931031b5c96f2",
+          "line": 209,
+          "name": "sidebarRightOpen",
+          "source": "qml/end4pc/modules/ii/sidebarRight/SidebarRight.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "a8bfb4c224c4ac5d",
+          "line": 217,
+          "name": "sidebarRightClose",
+          "source": "qml/end4pc/modules/ii/sidebarRight/SidebarRight.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/ii/sidebarRight/SidebarRight.qml",
+      "sha256": "c249acd09af9e93d79e043d8d619d8d9f8d2fc72c86f46302c5f1bf048f6e620"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ (BluetoothStatus.activeDeviceCount > 1 ? ` +${BluetoothStatus.activeDeviceCount - 1}` : \"\")",
+          "id": "9c498c86a985a464",
+          "line": 26,
+          "source": "qml/end4pc/modules/ii/sidebarRight/quickToggles/classicStyle/BluetoothToggle.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/ii/sidebarRight/quickToggles/classicStyle/BluetoothToggle.qml",
+      "sha256": "effcee4d86687cf74153263d380a5b03acbba4dfec952dfe611be315220ff45d"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "2adcc957a09d7ef8",
+          "line": 288,
+          "source": "qml/end4pc/modules/ii/verticalBar/VerticalBar.qml",
+          "target": "bar"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "02d70d2e12a1cab8",
+          "line": 295,
+          "name": "barToggle",
+          "source": "qml/end4pc/modules/ii/verticalBar/VerticalBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "cc639442f480276d",
+          "line": 300,
+          "name": "barOpen",
+          "source": "qml/end4pc/modules/ii/verticalBar/VerticalBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "378393e74c9c0b26",
+          "line": 305,
+          "name": "barClose",
+          "source": "qml/end4pc/modules/ii/verticalBar/VerticalBar.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/ii/verticalBar/VerticalBar.qml",
+      "sha256": "1060975fb80fbae799f96d6aaf7efff205946a647b9c937b7cfc489ca5d9394c"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "048acc9d30176d80",
+          "line": 129,
+          "source": "qml/end4pc/modules/ii/wallpaperSelector/WallpaperSelector.qml",
+          "target": "wallpaperSelector"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "a20d76060fbf4360",
+          "line": 141,
+          "name": "wallpaperSelectorToggle",
+          "source": "qml/end4pc/modules/ii/wallpaperSelector/WallpaperSelector.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "93483a3798cb559d",
+          "line": 149,
+          "name": "wallpaperSelectorRandom",
+          "source": "qml/end4pc/modules/ii/wallpaperSelector/WallpaperSelector.qml"
+        }
+      ],
+      "path": "qml/end4pc/modules/ii/wallpaperSelector/WallpaperSelector.qml",
+      "sha256": "1a26a961ac2128e105f4ec643f5961ff9793e61a8c457ef7affecb7f49534f04"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ ` ${headerString}`",
+          "id": "cedccb90609d1c00",
+          "line": 731,
+          "source": "qml/end4pc/services/Ai.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ (authHeader ? ` ${authHeader}` : \"\")",
+          "id": "4b3910bceb463864",
+          "line": 732,
+          "source": "qml/end4pc/services/Ai.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ` --data '${CF.StringUtils.shellSingleQuoteEscape(JSON.stringify(data))}'`",
+          "id": "6a87ff32b987917e",
+          "line": 733,
+          "source": "qml/end4pc/services/Ai.qml"
+        }
+      ],
+      "path": "qml/end4pc/services/Ai.qml",
+      "sha256": "057e410c4dbb7ceec69a66e781ba2721420de0b2867d421efb19bc24e839fab0"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "sourceComponent: GlobalShortcut {",
+          "id": "f3ec81d0f41f8a22",
+          "line": 15,
+          "name": "root.name",
+          "source": "qml/end4pc/services/CompositorGlobalShortcut.qml"
+        }
+      ],
+      "path": "qml/end4pc/services/CompositorGlobalShortcut.qml",
+      "sha256": "35fdda9d73f02b41a43fa90adc7712849c94872db6543f14f5e0ac785fc031b4"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \"'-output=${imagePath}' \"",
+          "id": "054d3a0278252f3c",
+          "line": 61,
+          "source": "qml/end4pc/services/LatexRenderer.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"'-textsize=${Appearance.font.pixelSize.normal}' \"",
+          "id": "a81a923fc893eb08",
+          "line": 62,
+          "source": "qml/end4pc/services/LatexRenderer.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"'-padding=${renderPadding}' \"",
+          "id": "1f2c3771ec194137",
+          "line": 63,
+          "source": "qml/end4pc/services/LatexRenderer.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"'-foreground=${Appearance.colors.colOnLayer1}' \"",
+          "id": "27b468cb327c70f5",
+          "line": 65,
+          "source": "qml/end4pc/services/LatexRenderer.qml"
+        }
+      ],
+      "path": "qml/end4pc/services/LatexRenderer.qml",
+      "sha256": "84b9361bcfee2047c2c984f6d792076aea1156278070865a5795282a73a4657d"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "769abf8abb06b87d",
+          "line": 181,
+          "source": "qml/end4pc/services/MprisController.qml",
+          "target": "mpris"
+        }
+      ],
+      "path": "qml/end4pc/services/MprisController.qml",
+      "sha256": "d062e7984d911aad597d890331b126d2e8b4bda417882a4e02ac1b7bc0ae226e"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ ` -H \"x-goog-api-key: \\$${apiKeyEnvVarName}\"`",
+          "id": "39ac2e34eb11c8bc",
+          "line": 216,
+          "source": "qml/end4pc/services/ai/GeminiApiStrategy.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ' -H \"X-Goog-Upload-Header-Content-Length: ${NUM_BYTES}\"'",
+          "id": "180a5f5e46760bab",
+          "line": 220,
+          "source": "qml/end4pc/services/ai/GeminiApiStrategy.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ` -H \"X-Goog-Upload-Header-Content-Type: \\${${fileMimeTypeVarName}}\"`",
+          "id": "34340513225decba",
+          "line": 221,
+          "source": "qml/end4pc/services/ai/GeminiApiStrategy.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ` -d \"{'file': {'display_name': 'Image'}}\" 2> /dev/null`",
+          "id": "c3be4227f61f060c",
+          "line": 223,
+          "source": "qml/end4pc/services/ai/GeminiApiStrategy.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ` -H \"x-goog-api-key: \\$${apiKeyEnvVarName}\"`",
+          "id": "5d8e1672730d1cef",
+          "line": 232,
+          "source": "qml/end4pc/services/ai/GeminiApiStrategy.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ' -H \"Content-Length: ${NUM_BYTES}\"'",
+          "id": "d3f93b6c5cf65e8d",
+          "line": 233,
+          "source": "qml/end4pc/services/ai/GeminiApiStrategy.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ' --data-binary \"@${IMAGE_PATH}\" 2> /dev/null > \"${tmp_file_info_file}\"'",
+          "id": "83d6e6eddabab555",
+          "line": 236,
+          "source": "qml/end4pc/services/ai/GeminiApiStrategy.qml"
+        }
+      ],
+      "path": "qml/end4pc/services/ai/GeminiApiStrategy.qml",
+      "sha256": "0c2f2f420403d625f84ae69b324d2b701ff563f0f5bf2ff3b8474bd04a8ff567"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "ebaeb5da180b662f",
+          "line": 142,
+          "name": "workspaceNumber",
+          "source": "GlobalStates.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "0dda5385f9225e8c",
+          "line": 149,
+          "source": "GlobalStates.qml",
+          "target": "background"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "43ff8ef818f1461c",
+          "line": 156,
+          "name": "centeredWallpaperToggle",
+          "source": "GlobalStates.qml"
+        }
+      ],
+      "path": "GlobalStates.qml",
+      "sha256": "b71ea155fa0c891441b72ad591d5af8127c27fe2b4a50030908399fbfa4feff4"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ (BluetoothStatus.activeDeviceCount > 1 ? ` +${BluetoothStatus.activeDeviceCount - 1}` : \"\")",
+          "id": "7dc38550795650ed",
+          "line": 13,
+          "source": "modules/common/models/quickToggles/BluetoothToggle.qml"
+        }
+      ],
+      "path": "modules/common/models/quickToggles/BluetoothToggle.qml",
+      "sha256": "09e633cdbf501f6860bca87312a787dc8e71c896791af29d9c708a4c3af88896"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "df4d6d87c65df9fa",
+          "line": 106,
+          "source": "modules/common/panels/lock/LockScreen.qml",
+          "target": "lock"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "b7bdbc2ad3fcd18f",
+          "line": 117,
+          "name": "lock",
+          "source": "modules/common/panels/lock/LockScreen.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "0126bace721c5bec",
+          "line": 126,
+          "name": "lockFocus",
+          "source": "modules/common/panels/lock/LockScreen.qml"
+        }
+      ],
+      "path": "modules/common/panels/lock/LockScreen.qml",
+      "sha256": "a49e773dcf67d270274686657033237c61d7e9743398552c9b517007a3750d53"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ `-crop ${rw}x${rh}+${rx}+${ry} +repage`",
+          "id": "fcf8a419f9fc7340",
+          "line": 36,
+          "source": "modules/common/utils/ScreenshotAction.qml"
+        }
+      ],
+      "path": "modules/common/utils/ScreenshotAction.qml",
+      "sha256": "823220074f8c09099b54e8562cf7b1d9a852d92b1e09320f5178aebea17db6ef"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "b8a0a98814fa4d7b",
+          "line": 297,
+          "source": "modules/ii/bar/Bar.qml",
+          "target": "bar"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "bf2b3e5177696e41",
+          "line": 313,
+          "name": "barToggle",
+          "source": "modules/ii/bar/Bar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "ef489c5883634488",
+          "line": 322,
+          "name": "barOpen",
+          "source": "modules/ii/bar/Bar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "616d5a3d98392af1",
+          "line": 331,
+          "name": "barClose",
+          "source": "modules/ii/bar/Bar.qml"
+        }
+      ],
+      "path": "modules/ii/bar/Bar.qml",
+      "sha256": "e96a35eb427bd26f209af4357a2538bde9d24738b34b8abdfb043ceab6460da1"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "c58904b2cf281ea3",
+          "line": 264,
+          "source": "modules/ii/mediaControls/MediaControls.qml",
+          "target": "mediaControls"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "67fd10ab57d70ad4",
+          "line": 283,
+          "name": "mediaControlsToggle",
+          "source": "modules/ii/mediaControls/MediaControls.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "ab34b0d270fbe6a9",
+          "line": 291,
+          "name": "mediaControlsOpen",
+          "source": "modules/ii/mediaControls/MediaControls.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "8c5e9ea8541de0f7",
+          "line": 299,
+          "name": "mediaControlsClose",
+          "source": "modules/ii/mediaControls/MediaControls.qml"
+        }
+      ],
+      "path": "modules/ii/mediaControls/MediaControls.qml",
+      "sha256": "c5278fceb10dc04b0f2464abf3dda77440aa60e348174963644d166b343090ed"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "bb342b63d3fb8620",
+          "line": 207,
+          "source": "modules/ii/onScreenDisplay/OnScreenDisplay.qml",
+          "target": "osdVolume"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "d76afbde33074702",
+          "line": 222,
+          "name": "osdVolumeTrigger",
+          "source": "modules/ii/onScreenDisplay/OnScreenDisplay.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "62c933cb55c38336",
+          "line": 230,
+          "name": "osdVolumeHide",
+          "source": "modules/ii/onScreenDisplay/OnScreenDisplay.qml"
+        }
+      ],
+      "path": "modules/ii/onScreenDisplay/OnScreenDisplay.qml",
+      "sha256": "00b13e04ac5e392fd8b56ab22228fa0a67d273e002aca08df8b717e12624c51a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "37acd45b1129717c",
+          "line": 136,
+          "source": "modules/ii/onScreenKeyboard/OnScreenKeyboard.qml",
+          "target": "osk"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "3cda7fb969604c42",
+          "line": 152,
+          "name": "oskToggle",
+          "source": "modules/ii/onScreenKeyboard/OnScreenKeyboard.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "f627ca34d753923b",
+          "line": 161,
+          "name": "oskOpen",
+          "source": "modules/ii/onScreenKeyboard/OnScreenKeyboard.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "644638c1e244ef55",
+          "line": 170,
+          "name": "oskClose",
+          "source": "modules/ii/onScreenKeyboard/OnScreenKeyboard.qml"
+        }
+      ],
+      "path": "modules/ii/onScreenKeyboard/OnScreenKeyboard.qml",
+      "sha256": "5c0a8b128e7106465a80795d419f5e8a8275e78b2b9aaff5ddbff991f34c26c7"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "f5bec2782de89b4f",
+          "line": 78,
+          "source": "modules/ii/overlay/Overlay.qml",
+          "target": "overlay"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "84c14b3f793283c3",
+          "line": 86,
+          "name": "overlayToggle",
+          "source": "modules/ii/overlay/Overlay.qml"
+        }
+      ],
+      "path": "modules/ii/overlay/Overlay.qml",
+      "sha256": "c6de401adcdf95b31ec9eae512bf4d1273ccece5777c2a5cb419e53bf3199b34"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "97ea3c2cb0498b97",
+          "line": 197,
+          "source": "modules/ii/overview/Overview.qml",
+          "target": "search"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "8a53b51e0138b71e",
+          "line": 220,
+          "name": "searchToggle",
+          "source": "modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "eaec651e8f1d7311",
+          "line": 228,
+          "name": "overviewWorkspacesClose",
+          "source": "modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "28d615c4020f79ca",
+          "line": 236,
+          "name": "overviewWorkspacesToggle",
+          "source": "modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "8e868d7e86a214bb",
+          "line": 244,
+          "name": "searchToggleRelease",
+          "source": "modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "1d4453ef573977ea",
+          "line": 260,
+          "name": "searchToggleReleaseInterrupt",
+          "source": "modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "5bce57ef29a9eb74",
+          "line": 268,
+          "name": "overviewClipboardToggle",
+          "source": "modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "b182041c8a35d311",
+          "line": 277,
+          "name": "overviewEmojiToggle",
+          "source": "modules/ii/overview/Overview.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "2512286a088907bd",
+          "line": 286,
+          "name": "overviewSymbolsToggle",
+          "source": "modules/ii/overview/Overview.qml"
+        }
+      ],
+      "path": "modules/ii/overview/Overview.qml",
+      "sha256": "fc8c792cc39fd7b3fae7e547861e62517e9be020ed74ffba9a78dae7ba28ae35"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "0bd9fcd0c44bca30",
+          "line": 303,
+          "source": "modules/ii/sessionScreen/SessionScreen.qml",
+          "target": "session"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "a71dc07eee20ae6b",
+          "line": 319,
+          "name": "sessionToggle",
+          "source": "modules/ii/sessionScreen/SessionScreen.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "d6e9e7ab85b5cf80",
+          "line": 332,
+          "name": "sessionOpen",
+          "source": "modules/ii/sessionScreen/SessionScreen.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "f3885b9ada11a74b",
+          "line": 341,
+          "name": "sessionClose",
+          "source": "modules/ii/sessionScreen/SessionScreen.qml"
+        }
+      ],
+      "path": "modules/ii/sessionScreen/SessionScreen.qml",
+      "sha256": "3c88017d8de92100facf529ac05491934739e3bdd00b7e39a0c14243951c1bb9"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "c1cb26167cd444c5",
+          "line": 170,
+          "source": "modules/ii/settings/Settings.qml",
+          "target": "settings"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "93c022c4619a53e0",
+          "line": 177,
+          "name": "settingsToggle",
+          "source": "modules/ii/settings/Settings.qml"
+        }
+      ],
+      "path": "modules/ii/settings/Settings.qml",
+      "sha256": "edd96bebbbf4e271f1c36f9eb51976168c759515414d29140267e8b055f84f99"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "f5e28cfd997350d6",
+          "line": 356,
+          "source": "modules/ii/sidebarLeft/SidebarLeft.qml",
+          "target": "sidebarLeft"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "8cd418333565e8de",
+          "line": 372,
+          "name": "sidebarLeftToggle",
+          "source": "modules/ii/sidebarLeft/SidebarLeft.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "d2001a330fade4e0",
+          "line": 381,
+          "name": "sidebarLeftOpen",
+          "source": "modules/ii/sidebarLeft/SidebarLeft.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "8bc91e12f1be371f",
+          "line": 390,
+          "name": "sidebarLeftClose",
+          "source": "modules/ii/sidebarLeft/SidebarLeft.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "85ada39dc6bde6c6",
+          "line": 399,
+          "name": "sidebarLeftToggleDetach",
+          "source": "modules/ii/sidebarLeft/SidebarLeft.qml"
+        }
+      ],
+      "path": "modules/ii/sidebarLeft/SidebarLeft.qml",
+      "sha256": "6e32f90573f55952e5c0664a104e67b03c0edea68fb12f5a7dda29a9770a5fcb"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "ebc64cec83f44e30",
+          "line": 185,
+          "source": "modules/ii/sidebarRight/SidebarRight.qml",
+          "target": "sidebarRight"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "00fae48332e1f964",
+          "line": 201,
+          "name": "sidebarRightToggle",
+          "source": "modules/ii/sidebarRight/SidebarRight.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "ff8063b452e72374",
+          "line": 209,
+          "name": "sidebarRightOpen",
+          "source": "modules/ii/sidebarRight/SidebarRight.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "ab5fc54d6870d878",
+          "line": 217,
+          "name": "sidebarRightClose",
+          "source": "modules/ii/sidebarRight/SidebarRight.qml"
+        }
+      ],
+      "path": "modules/ii/sidebarRight/SidebarRight.qml",
+      "sha256": "e5febdc1d697e92eaa98a509d1bf41421bd49bcab79ac8d2ae30dc4955e64bc0"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ (BluetoothStatus.activeDeviceCount > 1 ? ` +${BluetoothStatus.activeDeviceCount - 1}` : \"\")",
+          "id": "4bd560e1e6fe088a",
+          "line": 26,
+          "source": "modules/ii/sidebarRight/quickToggles/classicStyle/BluetoothToggle.qml"
+        }
+      ],
+      "path": "modules/ii/sidebarRight/quickToggles/classicStyle/BluetoothToggle.qml",
+      "sha256": "b58bc2476b07115d0feba1313f0b1af03634e70d0cde79fb8b176025e6844428"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "f75b947c16a23a5e",
+          "line": 288,
+          "source": "modules/ii/verticalBar/VerticalBar.qml",
+          "target": "bar"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "aa3e2be7b9f8e986",
+          "line": 295,
+          "name": "barToggle",
+          "source": "modules/ii/verticalBar/VerticalBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "8af1933e268d95c4",
+          "line": 300,
+          "name": "barOpen",
+          "source": "modules/ii/verticalBar/VerticalBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "d5f12d1478b2fdea",
+          "line": 305,
+          "name": "barClose",
+          "source": "modules/ii/verticalBar/VerticalBar.qml"
+        }
+      ],
+      "path": "modules/ii/verticalBar/VerticalBar.qml",
+      "sha256": "be744ab20e53734f41494dab15c2502aa941b64a7f0136bea12126c6ae21a28b"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "00ca6ec71b07aad5",
+          "line": 129,
+          "source": "modules/ii/wallpaperSelector/WallpaperSelector.qml",
+          "target": "wallpaperSelector"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "4f6af4150d9981da",
+          "line": 141,
+          "name": "wallpaperSelectorToggle",
+          "source": "modules/ii/wallpaperSelector/WallpaperSelector.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CompositorGlobalShortcut {",
+          "id": "d22438461bed377a",
+          "line": 149,
+          "name": "wallpaperSelectorRandom",
+          "source": "modules/ii/wallpaperSelector/WallpaperSelector.qml"
+        }
+      ],
+      "path": "modules/ii/wallpaperSelector/WallpaperSelector.qml",
+      "sha256": "8d89492cc8364f869b70a9650e5ae225015b232e755164ebec6a0992c638a46b"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ ` ${headerString}`",
+          "id": "bff2749e0d0cf7a5",
+          "line": 731,
+          "source": "services/Ai.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ (authHeader ? ` ${authHeader}` : \"\")",
+          "id": "1421a3031e23a199",
+          "line": 732,
+          "source": "services/Ai.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ` --data '${CF.StringUtils.shellSingleQuoteEscape(JSON.stringify(data))}'`",
+          "id": "0c8243cd74555229",
+          "line": 733,
+          "source": "services/Ai.qml"
+        }
+      ],
+      "path": "services/Ai.qml",
+      "sha256": "788371d35b7f02c6d66a7fa1a8811c4f2cc01282f990240645e61cfef37c2e46"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "sourceComponent: GlobalShortcut {",
+          "id": "9c12c00a0a5e6c23",
+          "line": 15,
+          "name": "root.name",
+          "source": "services/CompositorGlobalShortcut.qml"
+        }
+      ],
+      "path": "services/CompositorGlobalShortcut.qml",
+      "sha256": "ac1194892c2bda29be0cc321dd5b235dd440925afe67fd1295f4cf4d88056980"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \"'-output=${imagePath}' \"",
+          "id": "b9c258b7d8a0ca68",
+          "line": 61,
+          "source": "services/LatexRenderer.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"'-textsize=${Appearance.font.pixelSize.normal}' \"",
+          "id": "f9e64825973203a4",
+          "line": 62,
+          "source": "services/LatexRenderer.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"'-padding=${renderPadding}' \"",
+          "id": "2408df9d5a7c3fe0",
+          "line": 63,
+          "source": "services/LatexRenderer.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"'-foreground=${Appearance.colors.colOnLayer1}' \"",
+          "id": "3026877a159e6185",
+          "line": 65,
+          "source": "services/LatexRenderer.qml"
+        }
+      ],
+      "path": "services/LatexRenderer.qml",
+      "sha256": "60fd8eb7245bb7eaa51e423dfc25326eed0508cbcc3ca02d1705d89bb8f6b3d3"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "1858c03d62277fd8",
+          "line": 181,
+          "source": "services/MprisController.qml",
+          "target": "mpris"
+        }
+      ],
+      "path": "services/MprisController.qml",
+      "sha256": "f469102cd258c70c521b510503f7626ee2fe5c92c3658333f50378737ef589a4"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ ` -H \"x-goog-api-key: \\$${apiKeyEnvVarName}\"`",
+          "id": "30aa02ffbd435a1f",
+          "line": 216,
+          "source": "services/ai/GeminiApiStrategy.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ' -H \"X-Goog-Upload-Header-Content-Length: ${NUM_BYTES}\"'",
+          "id": "e15c20cfe0c4d564",
+          "line": 220,
+          "source": "services/ai/GeminiApiStrategy.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ` -H \"X-Goog-Upload-Header-Content-Type: \\${${fileMimeTypeVarName}}\"`",
+          "id": "8b85133ece81467d",
+          "line": 221,
+          "source": "services/ai/GeminiApiStrategy.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ` -d \"{'file': {'display_name': 'Image'}}\" 2> /dev/null`",
+          "id": "97d5de3a84559edc",
+          "line": 223,
+          "source": "services/ai/GeminiApiStrategy.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ` -H \"x-goog-api-key: \\$${apiKeyEnvVarName}\"`",
+          "id": "b64bc16fa950dcea",
+          "line": 232,
+          "source": "services/ai/GeminiApiStrategy.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ' -H \"Content-Length: ${NUM_BYTES}\"'",
+          "id": "f900f2d307b01d6c",
+          "line": 233,
+          "source": "services/ai/GeminiApiStrategy.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ ' --data-binary \"@${IMAGE_PATH}\" 2> /dev/null > \"${tmp_file_info_file}\"'",
+          "id": "ccf3bb15a7e5eb92",
+          "line": 236,
+          "source": "services/ai/GeminiApiStrategy.qml"
+        }
+      ],
+      "path": "services/ai/GeminiApiStrategy.qml",
+      "sha256": "16725f0d7711298b2980f2eea7f3ef8c710edffce14bc3263d20dfc6783e43d7"
+    }
+  ]
+}

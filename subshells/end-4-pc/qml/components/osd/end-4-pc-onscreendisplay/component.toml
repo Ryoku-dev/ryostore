@@ -1,0 +1,7 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "end-4-PC OSD"
+description = "end-4-PC's on-screen display: a rounded pill with the icon, a slider and the value."
+screenshots = []
+
+# Only the overview's search reads the icon-name index (MaterialSymbolsSearch.qml).
+exclude = ["qml/end4pc/assets/material_symbols_rounded.json"]

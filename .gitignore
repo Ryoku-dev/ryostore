@@ -1,11 +1,4 @@
-# Local design and planning scratch from the superpowers workflow.
-# These are working notes, not part of the catalogue, and must never be committed.
-superpowers/
-plans/
-docs/superpowers/
-docs/plans/
-
-# Local code-intelligence index and Python bytecode: machine state, never catalogue.
+__pycache__/
+*.py[cod]
 /.prowl/
 .prowl-setup.lock
-__pycache__/

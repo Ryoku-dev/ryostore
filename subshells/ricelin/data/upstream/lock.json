@@ -1,0 +1,29 @@
+{
+  "files": {
+    "qml/MinimizedTray.qml": {
+      "blob": "03a3253f09ef943f1bc5cac08e5531c9bc19ab17",
+      "path": "configs/quickshell/pill/MinimizedTray.qml",
+      "sha256": "a0c1901d21b570e8697a8655040ca45c5c88b0ccf9730fd354c1e1431114c574",
+      "since": "ba89f41c139a81a83e250fd24a4a4657e020b72e",
+      "transformed": "a0c1901d21b570e8697a8655040ca45c5c88b0ccf9730fd354c1e1431114c574",
+      "upstream": "Gakuseei/Ricelin"
+    },
+    "qml/Tooltip.qml": {
+      "blob": "10f12ef640ce98329731f4d2c3895bd4df8b1e70",
+      "path": "configs/quickshell/pill/Tooltip.qml",
+      "sha256": "69ea3984150997019bc7b06c6fb38602b4c0a3d9dea3cdb0d30afd1d488426cb",
+      "since": "28b228a13be0577b9841c75a70b2cfba3a705c25",
+      "transformed": "69ea3984150997019bc7b06c6fb38602b4c0a3d9dea3cdb0d30afd1d488426cb",
+      "upstream": "Gakuseei/Ricelin"
+    },
+    "qml/lib/tips.js": {
+      "blob": "4a0448f787dbbf442893adae1982432a7e920b12",
+      "path": "configs/quickshell/pill/lib/tips.js",
+      "sha256": "3b0cc68d3396bf267fc67c9c78eb9947ad4bf56529c41b3cf64429e88742aabd",
+      "since": "d2ac40c52da868d7774660f131cd14f12f2e482d",
+      "transformed": "3b0cc68d3396bf267fc67c9c78eb9947ad4bf56529c41b3cf64429e88742aabd",
+      "upstream": "Gakuseei/Ricelin"
+    }
+  },
+  "schema": 1
+}

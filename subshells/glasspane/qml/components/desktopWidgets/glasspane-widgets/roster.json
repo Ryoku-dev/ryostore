@@ -1,0 +1,50 @@
+[
+  {
+    "id": "weather",
+    "prefix": "glasspaneWeather",
+    "label": "Glasspane Weather",
+    "kind": "canvas",
+    "sizes": [
+      "medium",
+      "compact"
+    ],
+    "style": "original",
+    "icon": "cloud"
+  },
+  {
+    "id": "media",
+    "prefix": "glasspaneMedia",
+    "label": "Glasspane Media",
+    "kind": "canvas",
+    "sizes": [
+      "medium",
+      "compact"
+    ],
+    "style": "original",
+    "icon": "music_note"
+  },
+  {
+    "id": "quick",
+    "prefix": "glasspaneQuickActions",
+    "label": "Glasspane Quick Actions",
+    "kind": "canvas",
+    "sizes": [
+      "medium",
+      "compact"
+    ],
+    "style": "original",
+    "icon": "tune"
+  },
+  {
+    "id": "system",
+    "prefix": "glasspaneSystem",
+    "label": "Glasspane System",
+    "kind": "canvas",
+    "sizes": [
+      "medium",
+      "compact"
+    ],
+    "style": "original",
+    "icon": "memory"
+  }
+]

@@ -1,0 +1,237 @@
+#!/bin/bash
+
+# omarchy:summary=Configure the app dock
+# omarchy:group=dock
+# omarchy:subcommand=position [top|bottom|left|right] — Set the dock position, or print it when given none
+# omarchy:subcommand=visibility [always|first-app|hidden|off] — Keep the dock out always, until the workspace has a window, or only while the pointer is at its edge, or turn it off; prints the setting when given none
+# omarchy:subcommand=backdrop [on|off] — Stand the dock's icons on a shelf that blurs what is behind it, or leave them bare; prints the setting when given none
+# omarchy:subcommand=pinned [<desktop-id>...] — Set the pinned apps in dock order, or print them
+# omarchy:subcommand=pin <desktop-id> — Keep an app in the dock
+# omarchy:subcommand=unpin <desktop-id> — Remove an app from the dock
+# omarchy:subcommand=defaults — Restore the default dock settings and pinned apps
+# omarchy:examples=omarchy dock position left | omarchy dock visibility always | omarchy dock pin folio
+
+# Ryoku: Nomarchy's own copy. It edits only the item's private shell.json, which
+# the Nomarchy dock and bar watch, so there is no shell to reload, and it brings
+# minimized windows back through Ryoku's window-manager actions.
+
+set -euo pipefail
+
+item_dir=$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." && pwd)
+CONFIG_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/ryoku/subshells/nomarchy/shell.json"
+DEFAULTS_FILE="$item_dir/data/config/omarchy/shell.json"
+MINIMIZED_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/subshells/nomarchy/dock-minimized"
+
+fail() {
+  echo "${0##*/}: $*" >&2
+  exit 1
+}
+
+source_file() {
+  if [[ -s $CONFIG_FILE ]]; then
+    printf '%s\n' "$CONFIG_FILE"
+  else
+    printf '%s\n' "$DEFAULTS_FILE"
+  fi
+}
+
+# jq pipeline that normalizes shell.json into a well-shaped object with
+# version=1, bar.layout.{left,centerBegin,center,centerEnd,right} arrays, and
+# plugins array. Every mutation pipes through this so downstream jq can assume
+# structure.
+NORMALIZE='
+  def object_or_empty: if type == "object" then . else {} end;
+  def array_or_empty: if type == "array" then . else [] end;
+  object_or_empty
+  | .version = 1
+  | .bar = (.bar | object_or_empty)
+  | .bar.layout = (.bar.layout | object_or_empty)
+  | .bar.layout.left = (.bar.layout.left | array_or_empty)
+  | .bar.layout.centerBegin = (.bar.layout.centerBegin | array_or_empty)
+  | .bar.layout.center = (.bar.layout.center | array_or_empty)
+  | .bar.layout.centerEnd = (.bar.layout.centerEnd | array_or_empty)
+  | .bar.layout.right = (.bar.layout.right | array_or_empty)
+  | .plugins = (.plugins | array_or_empty)
+'
+
+# Apply a jq program to the source file and atomically write the result to the
+# private config. Extra args after the program are forwarded to jq (e.g.
+# --arg/--argjson).
+_SHELL_CONFIG_TMP=""
+cleanup_shell_config_tmp() {
+  if [[ -n $_SHELL_CONFIG_TMP ]]; then rm -f "$_SHELL_CONFIG_TMP"; fi
+}
+trap cleanup_shell_config_tmp EXIT
+
+commit() {
+  local program="$1" target
+  shift
+  mkdir -p "$(dirname "$CONFIG_FILE")"
+  # A shell.json linked from dotfiles is written where it points, so it stays a link,
+  # unless the link is dangling or read-only, when it is replaced as before.
+  target=$(readlink -f "$CONFIG_FILE" 2>/dev/null) || target=""
+  [[ -n $target && -w $(dirname "$target") ]] || target="$CONFIG_FILE"
+  _SHELL_CONFIG_TMP=$(mktemp "$target.XXXXXX")
+  jq -S -e "$@" "$program" "$(source_file)" >"$_SHELL_CONFIG_TMP" || fail "could not update shell config"
+  mv "$_SHELL_CONFIG_TMP" "$target"
+  _SHELL_CONFIG_TMP=""
+}
+
+usage() {
+  cat <<USAGE
+Usage: omarchy dock <command> [args...]
+
+  position [top|bottom|left|right]     Dock position; prints the current one
+                                       when given none
+  visibility [always|first-app|hidden|off]
+                                       When the dock is out: always, until the
+                                       workspace has a window, only while the
+                                       pointer is at its edge, or never; prints
+                                       the setting when given none
+  backdrop [on|off]                    Stand the icons on a shelf that blurs
+                                       what is behind the dock, or leave them
+                                       bare; prints the setting when given
+                                       none
+  pinned [<desktop-id>...]             Pinned desktop ids in dock order; prints
+                                       them one per line when given none
+  pin <desktop-id>                     Keep an app in the dock
+  unpin <desktop-id>                   Remove an app from the dock
+  defaults                             Restore the default dock settings and
+                                       pinned apps
+USAGE
+}
+
+# A shell.json without pins of its own uses the default pins, so pinning or
+# unpinning starts from those rather than from an empty dock.
+PINNED='(.dock.pinned // $defaults[0].dock.pinned // [])'
+
+cmd_position() {
+  if (( $# == 0 )); then
+    jq -r '.dock.position // "bottom"' "$(source_file)"
+    return
+  fi
+
+  local position="$1"
+  (( $# == 1 )) || fail "position takes a single value"
+  [[ $position =~ ^(top|bottom|left|right)$ ]] || fail "position must be top, bottom, left, or right"
+  commit "$NORMALIZE | .dock.position = \$position" --arg position "$position"
+  echo "Dock position set to $position"
+}
+
+# Minimized windows wait for the dock to bring them back, so with it turned off
+# they return to the workspaces they left. Ryoku: the window manager reports
+# them on the special:minimized workspace, and omarchy-hyprland-window-minimize
+# noted where each came from; one it did not note comes back to the workspace
+# in front of the user.
+restore_minimized() {
+  local state id workspace from
+  command -v ryoku >/dev/null 2>&1 || return 0
+  state=$(ryoku wm state 2>/dev/null) || return 0
+  while read -r id workspace; do
+    [[ -n $id ]] || continue
+    from=""
+    [[ -f $MINIMIZED_FILE ]] && from=$(awk -v id="$id" '$1 == id { print $2 }' "$MINIMIZED_FILE" | tail -n 1)
+    [[ -n $from ]] || from=$workspace
+    [[ -n $from ]] || continue
+    ryoku wm act window.moveToWorkspace "$id" "$from" >/dev/null 2>&1 || true
+  done < <(jq -r '
+    ([.workspaces[]? | select(.name == "special:minimized" or (.special == true and .name == "minimized")) | .id]) as $minimized
+    | (.focusedOutput // "") as $output
+    | (first(.outputs[]? | select(.name == $output) | .activeWorkspace) // "") as $current
+    | .windows[]? | select(.workspace as $w | $minimized | index([$w])) | "\(.id) \($current)"' <<<"$state")
+  rm -f "$MINIMIZED_FILE"
+}
+
+# A shell.json from before this setting said autohide, which hid the dock
+# always; without either, the dock hides once its workspace has a window.
+cmd_visibility() {
+  if (( $# == 0 )); then
+    jq -r '.dock.visibility // (if .dock.autohide == true then "hidden" else "first-app" end)' "$(source_file)"
+    return
+  fi
+
+  local visibility="$1"
+  (( $# == 1 )) || fail "visibility takes a single value"
+  [[ $visibility =~ ^(always|first-app|hidden|off)$ ]] || fail "visibility must be always, first-app, hidden, or off"
+  commit "$NORMALIZE | .dock.visibility = \$visibility | del(.dock.autohide)" --arg visibility "$visibility"
+  [[ $visibility != "off" ]] || restore_minimized
+  echo "Dock visibility set to $visibility"
+}
+
+cmd_pinned() {
+  if (( $# == 0 )); then
+    jq -r --slurpfile defaults "$DEFAULTS_FILE" "$PINNED | .[]" "$(source_file)"
+    return
+  fi
+
+  local ids=() id
+  for id in "$@"; do
+    ids+=("$(desktop_id "$id")")
+  done
+  commit "$NORMALIZE | .dock.pinned = (\$ids | reduce .[] as \$id ([]; if index([\$id]) then . else . + [\$id] end))" \
+    --argjson ids "$(printf '%s\n' "${ids[@]}" | jq -R . | jq -s .)"
+  echo "Set the apps pinned to the dock"
+}
+
+desktop_id() {
+  (( $# == 1 )) || fail "takes a single desktop id"
+  local id="${1%.desktop}"
+  [[ -n $id ]] || fail "desktop id must not be empty"
+  printf '%s\n' "$id"
+}
+
+cmd_pin() {
+  local id
+  id=$(desktop_id "$@")
+  commit "$NORMALIZE | .dock.pinned = ($PINNED | if index([\$id]) then . else . + [\$id] end)" \
+    --arg id "$id" --slurpfile defaults "$DEFAULTS_FILE"
+  echo "Pinned $id to the dock"
+}
+
+cmd_unpin() {
+  local id
+  id=$(desktop_id "$@")
+  commit "$NORMALIZE | .dock.pinned = ($PINNED | map(select(. != \$id)))" \
+    --arg id "$id" --slurpfile defaults "$DEFAULTS_FILE"
+  echo "Unpinned $id from the dock"
+}
+
+# Ryoku: Omarchy turns on its dock-glassy Hyprland toggle here so Hyprland
+# blurs behind the shelf. An item may not write compositor rules, so the shelf
+# is blurred where the user's own Ryoku layer rules blur omarchy-dock.
+cmd_backdrop() {
+  if (( $# == 0 )); then
+    jq -r 'if .dock.backdrop == true then "on" else "off" end' "$(source_file)"
+    return
+  fi
+
+  local backdrop="$1"
+  (( $# == 1 )) || fail "backdrop takes a single value"
+  [[ $backdrop =~ ^(on|off)$ ]] || fail "backdrop must be on or off"
+  commit "$NORMALIZE | .dock.backdrop = (\$backdrop == \"on\")" --arg backdrop "$backdrop"
+  echo "Dock backdrop turned $backdrop"
+}
+
+cmd_defaults() {
+  (( $# == 0 )) || fail "defaults does not take arguments"
+  commit "$NORMALIZE | .dock = (\$defaults[0].dock // {})" --slurpfile defaults "$DEFAULTS_FILE"
+  echo "Dock restored to defaults"
+}
+
+command="${1:-}"
+(( $# > 0 )) && shift
+
+case "$command" in
+  position) cmd_position "$@" ;;
+  visibility) cmd_visibility "$@" ;;
+  backdrop) cmd_backdrop "$@" ;;
+  pinned) cmd_pinned "$@" ;;
+  pin) cmd_pin "$@" ;;
+  unpin) cmd_unpin "$@" ;;
+  defaults) cmd_defaults "$@" ;;
+  -h | --help | help) usage ;;
+  *)
+    usage >&2
+    exit 1
+    ;;
+esac

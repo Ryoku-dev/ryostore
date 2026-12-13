@@ -1,0 +1,909 @@
+{
+  "schema": 1,
+  "roster": {
+    "file": "qml/components/desktopWidgets/ii-p3drovfx-widgets/roster.json",
+    "widgets": [
+      "clock_cookie",
+      "clock_digital",
+      "clock_nagasaki",
+      "clock_flex",
+      "clock_hori",
+      "clock_ios",
+      "clock_ios_tile",
+      "clock_ios_analog",
+      "clock_california",
+      "clock_nothing",
+      "nothing_wheel_clock",
+      "nagasaki_text",
+      "clock_word",
+      "clock_dial",
+      "clock_wearos",
+      "wearos_arc_clock",
+      "concentric_clock",
+      "month_clock",
+      "scallop_dot_clock",
+      "scallop_number_clock",
+      "circle_pointer_clock",
+      "triple_ring_clock",
+      "clock_hour_shape",
+      "clock_bloom",
+      "clock_capsule",
+      "clock_dome",
+      "clock_totem",
+      "clock_type_weight",
+      "clock_type_width",
+      "clock_type_stack",
+      "clock_numeral",
+      "clock_duo",
+      "grid_card_clock",
+      "clock_expressive_card",
+      "circular_media",
+      "media_circular",
+      "media_expressive",
+      "media_android",
+      "media_cd",
+      "nothing_ring_media",
+      "weather_default",
+      "weather_expressive",
+      "weather_forecast",
+      "weather_card",
+      "weather_icon",
+      "weather_pill",
+      "weather_circle",
+      "nothing_weather_circle",
+      "volume_mute_pill",
+      "wifi_pill",
+      "bluetooth_pill",
+      "mic_pill",
+      "dark_mode_pill",
+      "screen_record_pill",
+      "easy_effects_pill",
+      "easyeffects_preset_portrait",
+      "easyeffects_preset_landscape",
+      "weather_typography",
+      "weather_hourly",
+      "weather_monolith",
+      "weather_daylight",
+      "weather_ranges",
+      "weather_ribbon",
+      "weather_collage",
+      "weather_pattern",
+      "weather_silhouette",
+      "weather_strip",
+      "weather_dial",
+      "date_default",
+      "calendar_minimal",
+      "calendar_grid",
+      "calendar_agenda",
+      "calendar_next_event",
+      "calendar_pill",
+      "calendar_date_stack",
+      "calendar_date_banner",
+      "calendar_week_strip",
+      "calendar_week_agenda",
+      "calendar_month_tall",
+      "calendar_date_type",
+      "calendar_date_shapes",
+      "calendar_upcoming_3days",
+      "photo",
+      "photo_plain_1x1",
+      "photo_plain_2x1",
+      "photo_plain_1x2",
+      "photo_1x1",
+      "photo_weather_2x1",
+      "photo_pill_2x1",
+      "photo_minimal_temp_2x1",
+      "bluetooth_battery",
+      "bluetooth_headphone",
+      "mobile_battery",
+      "bluetooth_headphone_cookie",
+      "bluetooth_fill_cards",
+      "pc_battery_bars",
+      "pc_battery_cable",
+      "devices_battery_list",
+      "devices_battery_list_1x1",
+      "bluetooth_earbuds_stem",
+      "email_inbox",
+      "email_inbox_2x1",
+      "ai_chat",
+      "notes_widget",
+      "notes_widget_2x1",
+      "media_poster",
+      "media_deck",
+      "media_halo",
+      "media_cover",
+      "compact_media",
+      "quick_actions",
+      "android_search_bar",
+      "search_pill",
+      "converter_2x1",
+      "shelf_1x1",
+      "shelf_2x1",
+      "shelf_1x2",
+      "favorites_1x1",
+      "favorites_row",
+      "search_pixel",
+      "search_shortcuts",
+      "quote",
+      "todo_focus",
+      "todo_board",
+      "todo_column",
+      "timer_pomodoro",
+      "timer_stopwatch",
+      "timer_countdown",
+      "translator_widget",
+      "water_glass",
+      "phone_key",
+      "phone_deck",
+      "phone_tower",
+      "send_drop",
+      "session_grid",
+      "water_reminder",
+      "at_a_glance",
+      "resource_cpu_pill",
+      "resource_ram_pill",
+      "resource_disk_pill",
+      "resource_columns",
+      "resource_tiles",
+      "resource_fill_cards",
+      "resource_nothing_disk",
+      "resource_nothing_cpu",
+      "resource_nothing_ram",
+      "wellbeing_screen_ring",
+      "wellbeing_limits",
+      "wellbeing_bedtime",
+      "wellbeing_vitals",
+      "wellbeing_break",
+      "wellbeing_day",
+      "people_birthday",
+      "people_birthdays",
+      "people_holiday",
+      "people_countdowns",
+      "people_favorites",
+      "home_devices"
+    ]
+  },
+  "colorscheme": [
+    {
+      "id": "ii-p3drovfx-amber-crt",
+      "name": "Amber Crt",
+      "file": "data/colorschemes/ii-p3drovfx-amber-crt.json"
+    },
+    {
+      "id": "ii-p3drovfx-angel",
+      "name": "Angel",
+      "file": "data/colorschemes/ii-p3drovfx-angel.json"
+    },
+    {
+      "id": "ii-p3drovfx-angel-light",
+      "name": "Angel Light",
+      "file": "data/colorschemes/ii-p3drovfx-angel-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-ayu",
+      "name": "Ayu",
+      "file": "data/colorschemes/ii-p3drovfx-ayu.json"
+    },
+    {
+      "id": "ii-p3drovfx-bauhaus",
+      "name": "Bauhaus",
+      "file": "data/colorschemes/ii-p3drovfx-bauhaus.json"
+    },
+    {
+      "id": "ii-p3drovfx-bauhaus-light",
+      "name": "Bauhaus Light",
+      "file": "data/colorschemes/ii-p3drovfx-bauhaus-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-blueprint",
+      "name": "Blueprint",
+      "file": "data/colorschemes/ii-p3drovfx-blueprint.json"
+    },
+    {
+      "id": "ii-p3drovfx-braun",
+      "name": "Braun",
+      "file": "data/colorschemes/ii-p3drovfx-braun.json"
+    },
+    {
+      "id": "ii-p3drovfx-braun-light",
+      "name": "Braun Light",
+      "file": "data/colorschemes/ii-p3drovfx-braun-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-cobalt2",
+      "name": "Cobalt2",
+      "file": "data/colorschemes/ii-p3drovfx-cobalt2.json"
+    },
+    {
+      "id": "ii-p3drovfx-cursor",
+      "name": "Cursor",
+      "file": "data/colorschemes/ii-p3drovfx-cursor.json"
+    },
+    {
+      "id": "ii-p3drovfx-dracula",
+      "name": "Dracula",
+      "file": "data/colorschemes/ii-p3drovfx-dracula.json"
+    },
+    {
+      "id": "ii-p3drovfx-everforest",
+      "name": "Everforest",
+      "file": "data/colorschemes/ii-p3drovfx-everforest.json"
+    },
+    {
+      "id": "ii-p3drovfx-everforest-light",
+      "name": "Everforest Light",
+      "file": "data/colorschemes/ii-p3drovfx-everforest-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-flexoki",
+      "name": "Flexoki",
+      "file": "data/colorschemes/ii-p3drovfx-flexoki.json"
+    },
+    {
+      "id": "ii-p3drovfx-frappe",
+      "name": "Frappe",
+      "file": "data/colorschemes/ii-p3drovfx-frappe.json"
+    },
+    {
+      "id": "ii-p3drovfx-game-boy",
+      "name": "Game Boy",
+      "file": "data/colorschemes/ii-p3drovfx-game-boy.json"
+    },
+    {
+      "id": "ii-p3drovfx-github",
+      "name": "Github",
+      "file": "data/colorschemes/ii-p3drovfx-github.json"
+    },
+    {
+      "id": "ii-p3drovfx-gruber-darker",
+      "name": "Gruber Darker",
+      "file": "data/colorschemes/ii-p3drovfx-gruber-darker.json"
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/colorschemes/ii-p3drovfx-gruvbox.json"
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-hard",
+      "name": "Gruvbox Hard",
+      "file": "data/colorschemes/ii-p3drovfx-gruvbox-hard.json"
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-hard-light",
+      "name": "Gruvbox Hard Light",
+      "file": "data/colorschemes/ii-p3drovfx-gruvbox-hard-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-light",
+      "name": "Gruvbox Light",
+      "file": "data/colorschemes/ii-p3drovfx-gruvbox-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-material",
+      "name": "Gruvbox Material",
+      "file": "data/colorschemes/ii-p3drovfx-gruvbox-material.json"
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-materi-99ad",
+      "name": "Gruvbox Material Light",
+      "file": "data/colorschemes/ii-p3drovfx-gruvbox-materi-99ad.json"
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-soft",
+      "name": "Gruvbox Soft",
+      "file": "data/colorschemes/ii-p3drovfx-gruvbox-soft.json"
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-soft-light",
+      "name": "Gruvbox Soft Light",
+      "file": "data/colorschemes/ii-p3drovfx-gruvbox-soft-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-hazard",
+      "name": "Hazard",
+      "file": "data/colorschemes/ii-p3drovfx-hazard.json"
+    },
+    {
+      "id": "ii-p3drovfx-kanagawa",
+      "name": "Kanagawa",
+      "file": "data/colorschemes/ii-p3drovfx-kanagawa.json"
+    },
+    {
+      "id": "ii-p3drovfx-kodak",
+      "name": "Kodak",
+      "file": "data/colorschemes/ii-p3drovfx-kodak.json"
+    },
+    {
+      "id": "ii-p3drovfx-latte",
+      "name": "Latte",
+      "file": "data/colorschemes/ii-p3drovfx-latte.json"
+    },
+    {
+      "id": "ii-p3drovfx-legal-pad",
+      "name": "Legal Pad",
+      "file": "data/colorschemes/ii-p3drovfx-legal-pad.json"
+    },
+    {
+      "id": "ii-p3drovfx-legal-pad-light",
+      "name": "Legal Pad Light",
+      "file": "data/colorschemes/ii-p3drovfx-legal-pad-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-macchiato",
+      "name": "Macchiato",
+      "file": "data/colorschemes/ii-p3drovfx-macchiato.json"
+    },
+    {
+      "id": "ii-p3drovfx-material-ocean",
+      "name": "Material Ocean",
+      "file": "data/colorschemes/ii-p3drovfx-material-ocean.json"
+    },
+    {
+      "id": "ii-p3drovfx-matrix",
+      "name": "Matrix",
+      "file": "data/colorschemes/ii-p3drovfx-matrix.json"
+    },
+    {
+      "id": "ii-p3drovfx-melange",
+      "name": "Melange",
+      "file": "data/colorschemes/ii-p3drovfx-melange.json"
+    },
+    {
+      "id": "ii-p3drovfx-melange-light",
+      "name": "Melange Light",
+      "file": "data/colorschemes/ii-p3drovfx-melange-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-mercury",
+      "name": "Mercury",
+      "file": "data/colorschemes/ii-p3drovfx-mercury.json"
+    },
+    {
+      "id": "ii-p3drovfx-mocha",
+      "name": "Mocha",
+      "file": "data/colorschemes/ii-p3drovfx-mocha.json"
+    },
+    {
+      "id": "ii-p3drovfx-monokai-pro",
+      "name": "Monokai Pro",
+      "file": "data/colorschemes/ii-p3drovfx-monokai-pro.json"
+    },
+    {
+      "id": "ii-p3drovfx-monokai-pro-light",
+      "name": "Monokai Pro Light",
+      "file": "data/colorschemes/ii-p3drovfx-monokai-pro-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-nord",
+      "name": "Nord",
+      "file": "data/colorschemes/ii-p3drovfx-nord.json"
+    },
+    {
+      "id": "ii-p3drovfx-nothing-os",
+      "name": "Nothing Os",
+      "file": "data/colorschemes/ii-p3drovfx-nothing-os.json"
+    },
+    {
+      "id": "ii-p3drovfx-one-dark",
+      "name": "One Dark",
+      "file": "data/colorschemes/ii-p3drovfx-one-dark.json"
+    },
+    {
+      "id": "ii-p3drovfx-one-dark-light",
+      "name": "One Dark Light",
+      "file": "data/colorschemes/ii-p3drovfx-one-dark-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-open-code",
+      "name": "Open Code",
+      "file": "data/colorschemes/ii-p3drovfx-open-code.json"
+    },
+    {
+      "id": "ii-p3drovfx-orng",
+      "name": "Orng",
+      "file": "data/colorschemes/ii-p3drovfx-orng.json"
+    },
+    {
+      "id": "ii-p3drovfx-osaka-jade",
+      "name": "Osaka Jade",
+      "file": "data/colorschemes/ii-p3drovfx-osaka-jade.json"
+    },
+    {
+      "id": "ii-p3drovfx-oxocarbon",
+      "name": "Oxocarbon",
+      "file": "data/colorschemes/ii-p3drovfx-oxocarbon.json"
+    },
+    {
+      "id": "ii-p3drovfx-oxocarbon-light",
+      "name": "Oxocarbon Light",
+      "file": "data/colorschemes/ii-p3drovfx-oxocarbon-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-poimandres",
+      "name": "Poimandres",
+      "file": "data/colorschemes/ii-p3drovfx-poimandres.json"
+    },
+    {
+      "id": "ii-p3drovfx-rose-pine",
+      "name": "Rose Pine",
+      "file": "data/colorschemes/ii-p3drovfx-rose-pine.json"
+    },
+    {
+      "id": "ii-p3drovfx-sakura",
+      "name": "Sakura",
+      "file": "data/colorschemes/ii-p3drovfx-sakura.json"
+    },
+    {
+      "id": "ii-p3drovfx-samurai",
+      "name": "Samurai",
+      "file": "data/colorschemes/ii-p3drovfx-samurai.json"
+    },
+    {
+      "id": "ii-p3drovfx-solarized",
+      "name": "Solarized",
+      "file": "data/colorschemes/ii-p3drovfx-solarized.json"
+    },
+    {
+      "id": "ii-p3drovfx-solarized-light",
+      "name": "Solarized Light",
+      "file": "data/colorschemes/ii-p3drovfx-solarized-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-synthwave84",
+      "name": "Synthwave84",
+      "file": "data/colorschemes/ii-p3drovfx-synthwave84.json"
+    },
+    {
+      "id": "ii-p3drovfx-teenage-engineering",
+      "name": "Teenage Engineering",
+      "file": "data/colorschemes/ii-p3drovfx-teenage-engineering.json"
+    },
+    {
+      "id": "ii-p3drovfx-teenage-engine-d391",
+      "name": "Teenage Engineering Light",
+      "file": "data/colorschemes/ii-p3drovfx-teenage-engine-d391.json"
+    },
+    {
+      "id": "ii-p3drovfx-thinkpad",
+      "name": "Thinkpad",
+      "file": "data/colorschemes/ii-p3drovfx-thinkpad.json"
+    },
+    {
+      "id": "ii-p3drovfx-tokyo-night",
+      "name": "Tokyo Night",
+      "file": "data/colorschemes/ii-p3drovfx-tokyo-night.json"
+    },
+    {
+      "id": "ii-p3drovfx-tokyo-night-light",
+      "name": "Tokyo Night Light",
+      "file": "data/colorschemes/ii-p3drovfx-tokyo-night-light.json"
+    },
+    {
+      "id": "ii-p3drovfx-vercel",
+      "name": "Vercel",
+      "file": "data/colorschemes/ii-p3drovfx-vercel.json"
+    },
+    {
+      "id": "ii-p3drovfx-vesper",
+      "name": "Vesper",
+      "file": "data/colorschemes/ii-p3drovfx-vesper.json"
+    },
+    {
+      "id": "ii-p3drovfx-zen-burn",
+      "name": "Zen Burn",
+      "file": "data/colorschemes/ii-p3drovfx-zen-burn.json"
+    },
+    {
+      "id": "ii-p3drovfx-zen-garden",
+      "name": "Zen Garden",
+      "file": "data/colorschemes/ii-p3drovfx-zen-garden.json"
+    }
+  ],
+  "preset": [
+    {
+      "id": "ii-p3drovfx-amber-crt",
+      "name": "Amber Crt",
+      "file": "data/presets/ii-p3drovfx-amber-crt.json",
+      "description": "The Amber Crt theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-angel",
+      "name": "Angel",
+      "file": "data/presets/ii-p3drovfx-angel.json",
+      "description": "The Angel theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-angel-light",
+      "name": "Angel Light",
+      "file": "data/presets/ii-p3drovfx-angel-light.json",
+      "description": "The Angel Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-ayu",
+      "name": "Ayu",
+      "file": "data/presets/ii-p3drovfx-ayu.json",
+      "description": "The Ayu theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-bauhaus",
+      "name": "Bauhaus",
+      "file": "data/presets/ii-p3drovfx-bauhaus.json",
+      "description": "The Bauhaus theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-bauhaus-light",
+      "name": "Bauhaus Light",
+      "file": "data/presets/ii-p3drovfx-bauhaus-light.json",
+      "description": "The Bauhaus Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-blueprint",
+      "name": "Blueprint",
+      "file": "data/presets/ii-p3drovfx-blueprint.json",
+      "description": "The Blueprint theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-braun",
+      "name": "Braun",
+      "file": "data/presets/ii-p3drovfx-braun.json",
+      "description": "The Braun theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-braun-light",
+      "name": "Braun Light",
+      "file": "data/presets/ii-p3drovfx-braun-light.json",
+      "description": "The Braun Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-cobalt2",
+      "name": "Cobalt2",
+      "file": "data/presets/ii-p3drovfx-cobalt2.json",
+      "description": "The Cobalt2 theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-cursor",
+      "name": "Cursor",
+      "file": "data/presets/ii-p3drovfx-cursor.json",
+      "description": "The Cursor theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-dracula",
+      "name": "Dracula",
+      "file": "data/presets/ii-p3drovfx-dracula.json",
+      "description": "The Dracula theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-everforest",
+      "name": "Everforest",
+      "file": "data/presets/ii-p3drovfx-everforest.json",
+      "description": "The Everforest theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-everforest-light",
+      "name": "Everforest Light",
+      "file": "data/presets/ii-p3drovfx-everforest-light.json",
+      "description": "The Everforest Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-flexoki",
+      "name": "Flexoki",
+      "file": "data/presets/ii-p3drovfx-flexoki.json",
+      "description": "The Flexoki theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-frappe",
+      "name": "Frappe",
+      "file": "data/presets/ii-p3drovfx-frappe.json",
+      "description": "The Frappe theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-game-boy",
+      "name": "Game Boy",
+      "file": "data/presets/ii-p3drovfx-game-boy.json",
+      "description": "The Game Boy theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-github",
+      "name": "Github",
+      "file": "data/presets/ii-p3drovfx-github.json",
+      "description": "The Github theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-gruber-darker",
+      "name": "Gruber Darker",
+      "file": "data/presets/ii-p3drovfx-gruber-darker.json",
+      "description": "The Gruber Darker theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/presets/ii-p3drovfx-gruvbox.json",
+      "description": "The Gruvbox theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-hard",
+      "name": "Gruvbox Hard",
+      "file": "data/presets/ii-p3drovfx-gruvbox-hard.json",
+      "description": "The Gruvbox Hard theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-hard-light",
+      "name": "Gruvbox Hard Light",
+      "file": "data/presets/ii-p3drovfx-gruvbox-hard-light.json",
+      "description": "The Gruvbox Hard Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-light",
+      "name": "Gruvbox Light",
+      "file": "data/presets/ii-p3drovfx-gruvbox-light.json",
+      "description": "The Gruvbox Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-material",
+      "name": "Gruvbox Material",
+      "file": "data/presets/ii-p3drovfx-gruvbox-material.json",
+      "description": "The Gruvbox Material theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-materi-99ad",
+      "name": "Gruvbox Material Light",
+      "file": "data/presets/ii-p3drovfx-gruvbox-materi-99ad.json",
+      "description": "The Gruvbox Material Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-soft",
+      "name": "Gruvbox Soft",
+      "file": "data/presets/ii-p3drovfx-gruvbox-soft.json",
+      "description": "The Gruvbox Soft theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-gruvbox-soft-light",
+      "name": "Gruvbox Soft Light",
+      "file": "data/presets/ii-p3drovfx-gruvbox-soft-light.json",
+      "description": "The Gruvbox Soft Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-hazard",
+      "name": "Hazard",
+      "file": "data/presets/ii-p3drovfx-hazard.json",
+      "description": "The Hazard theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-kanagawa",
+      "name": "Kanagawa",
+      "file": "data/presets/ii-p3drovfx-kanagawa.json",
+      "description": "The Kanagawa theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-kodak",
+      "name": "Kodak",
+      "file": "data/presets/ii-p3drovfx-kodak.json",
+      "description": "The Kodak theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-latte",
+      "name": "Latte",
+      "file": "data/presets/ii-p3drovfx-latte.json",
+      "description": "The Latte theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-legal-pad",
+      "name": "Legal Pad",
+      "file": "data/presets/ii-p3drovfx-legal-pad.json",
+      "description": "The Legal Pad theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-legal-pad-light",
+      "name": "Legal Pad Light",
+      "file": "data/presets/ii-p3drovfx-legal-pad-light.json",
+      "description": "The Legal Pad Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-macchiato",
+      "name": "Macchiato",
+      "file": "data/presets/ii-p3drovfx-macchiato.json",
+      "description": "The Macchiato theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-material-ocean",
+      "name": "Material Ocean",
+      "file": "data/presets/ii-p3drovfx-material-ocean.json",
+      "description": "The Material Ocean theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-matrix",
+      "name": "Matrix",
+      "file": "data/presets/ii-p3drovfx-matrix.json",
+      "description": "The Matrix theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-melange",
+      "name": "Melange",
+      "file": "data/presets/ii-p3drovfx-melange.json",
+      "description": "The Melange theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-melange-light",
+      "name": "Melange Light",
+      "file": "data/presets/ii-p3drovfx-melange-light.json",
+      "description": "The Melange Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-mercury",
+      "name": "Mercury",
+      "file": "data/presets/ii-p3drovfx-mercury.json",
+      "description": "The Mercury theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-mocha",
+      "name": "Mocha",
+      "file": "data/presets/ii-p3drovfx-mocha.json",
+      "description": "The Mocha theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-monokai-pro",
+      "name": "Monokai Pro",
+      "file": "data/presets/ii-p3drovfx-monokai-pro.json",
+      "description": "The Monokai Pro theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-monokai-pro-light",
+      "name": "Monokai Pro Light",
+      "file": "data/presets/ii-p3drovfx-monokai-pro-light.json",
+      "description": "The Monokai Pro Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-nord",
+      "name": "Nord",
+      "file": "data/presets/ii-p3drovfx-nord.json",
+      "description": "The Nord theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-nothing-os",
+      "name": "Nothing Os",
+      "file": "data/presets/ii-p3drovfx-nothing-os.json",
+      "description": "The Nothing Os theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-one-dark",
+      "name": "One Dark",
+      "file": "data/presets/ii-p3drovfx-one-dark.json",
+      "description": "The One Dark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-one-dark-light",
+      "name": "One Dark Light",
+      "file": "data/presets/ii-p3drovfx-one-dark-light.json",
+      "description": "The One Dark Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-open-code",
+      "name": "Open Code",
+      "file": "data/presets/ii-p3drovfx-open-code.json",
+      "description": "The Open Code theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-orng",
+      "name": "Orng",
+      "file": "data/presets/ii-p3drovfx-orng.json",
+      "description": "The Orng theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-osaka-jade",
+      "name": "Osaka Jade",
+      "file": "data/presets/ii-p3drovfx-osaka-jade.json",
+      "description": "The Osaka Jade theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-oxocarbon",
+      "name": "Oxocarbon",
+      "file": "data/presets/ii-p3drovfx-oxocarbon.json",
+      "description": "The Oxocarbon theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-oxocarbon-light",
+      "name": "Oxocarbon Light",
+      "file": "data/presets/ii-p3drovfx-oxocarbon-light.json",
+      "description": "The Oxocarbon Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-poimandres",
+      "name": "Poimandres",
+      "file": "data/presets/ii-p3drovfx-poimandres.json",
+      "description": "The Poimandres theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-rose-pine",
+      "name": "Rose Pine",
+      "file": "data/presets/ii-p3drovfx-rose-pine.json",
+      "description": "The Rose Pine theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-sakura",
+      "name": "Sakura",
+      "file": "data/presets/ii-p3drovfx-sakura.json",
+      "description": "The Sakura theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-samurai",
+      "name": "Samurai",
+      "file": "data/presets/ii-p3drovfx-samurai.json",
+      "description": "The Samurai theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-solarized",
+      "name": "Solarized",
+      "file": "data/presets/ii-p3drovfx-solarized.json",
+      "description": "The Solarized theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-solarized-light",
+      "name": "Solarized Light",
+      "file": "data/presets/ii-p3drovfx-solarized-light.json",
+      "description": "The Solarized Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-synthwave84",
+      "name": "Synthwave84",
+      "file": "data/presets/ii-p3drovfx-synthwave84.json",
+      "description": "The Synthwave84 theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-teenage-engineering",
+      "name": "Teenage Engineering",
+      "file": "data/presets/ii-p3drovfx-teenage-engineering.json",
+      "description": "The Teenage Engineering theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-teenage-engine-d391",
+      "name": "Teenage Engineering Light",
+      "file": "data/presets/ii-p3drovfx-teenage-engine-d391.json",
+      "description": "The Teenage Engineering Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-thinkpad",
+      "name": "Thinkpad",
+      "file": "data/presets/ii-p3drovfx-thinkpad.json",
+      "description": "The Thinkpad theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-tokyo-night",
+      "name": "Tokyo Night",
+      "file": "data/presets/ii-p3drovfx-tokyo-night.json",
+      "description": "The Tokyo Night theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-tokyo-night-light",
+      "name": "Tokyo Night Light",
+      "file": "data/presets/ii-p3drovfx-tokyo-night-light.json",
+      "description": "The Tokyo Night Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-vercel",
+      "name": "Vercel",
+      "file": "data/presets/ii-p3drovfx-vercel.json",
+      "description": "The Vercel theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-vesper",
+      "name": "Vesper",
+      "file": "data/presets/ii-p3drovfx-vesper.json",
+      "description": "The Vesper theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-zen-burn",
+      "name": "Zen Burn",
+      "file": "data/presets/ii-p3drovfx-zen-burn.json",
+      "description": "The Zen Burn theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "ii-p3drovfx-zen-garden",
+      "name": "Zen Garden",
+      "file": "data/presets/ii-p3drovfx-zen-garden.json",
+      "description": "The Zen Garden theme in dark mode: its colours across the desktop."
+    }
+  ],
+  "settings": [],
+  "upstreamComponents": []
+}

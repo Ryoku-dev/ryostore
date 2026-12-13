@@ -1,0 +1,4 @@
+singleton ColorUtils 1.0 ColorUtils.qml
+singleton MathEval 1.0 MathEval.qml
+singleton NotificationUtils 1.0 NotificationUtils.qml
+singleton TimeUtils 1.0 TimeUtils.qml

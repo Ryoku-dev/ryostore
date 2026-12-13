@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+const context = vm.createContext({});
+vm.runInContext(fs.readFileSync(fileURLToPath(new URL('../qml/lib/weather-migration.js', import.meta.url)), 'utf8'), context);
+const migrate = context.locationFor;
+assert.equal(migrate({}, '  Kyoto  ', false), 'Kyoto');
+assert.equal(migrate({ unrelated: true }, 'Kyoto', false), 'Kyoto');
+assert.equal(migrate({ weatherLocation: 'Tokyo' }, 'Kyoto', false), null);
+assert.equal(migrate({ weatherLocation: '' }, 'Kyoto', false), null);
+assert.equal(migrate({}, 'Kyoto', true), null);
+assert.equal(migrate({}, ' ', false), null);

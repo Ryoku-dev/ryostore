@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "0xta Lock Screen"
+description = "Ambxst's lock screen: the frozen screen zooming behind the blurred wallpaper, the split League Gothic clock, the music player sliding in from the side and the avatar password pill that shakes on a wrong password. Signs in through Ryoku's lock."

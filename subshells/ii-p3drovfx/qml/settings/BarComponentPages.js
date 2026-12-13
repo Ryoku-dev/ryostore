@@ -1,0 +1,31 @@
+.pragma library
+
+// Bar widget configuration pages are used only by Settings.
+var byId = {
+    'active_window': 'ActiveWindowConfig.qml',
+    'search': 'SearchBarWidgetConfig.qml',
+    'music_player': 'MediaPlayerConfig.qml',
+    'workspaces': '../WorkspacesConfig.qml',
+    'system_monitor': 'SystemMonitorConfig.qml',
+    'ai_plan_usage': 'AiPlanUsageConfig.qml',
+    'privacy_pill': 'PrivacyPillConfig.qml',
+    'password_manager': 'PasswordManagerConfig.qml',
+    'port_watcher': 'PortWatcherConfig.qml',
+    'network_speed': 'NetworkSpeedConfig.qml',
+    'clock': 'ClockBarWidgetConfig.qml',
+    'system_tray': 'SystemTrayConfig.qml',
+    'dashboard_panel_button': 'DashboardButtonConfig.qml',
+    'record_indicator': 'RecordIndicatorConfig.qml',
+    'screen_share_indicator': 'IndicatorsConfig.qml',
+    'mode_indicator': 'IndicatorsConfig.qml',
+    'easyeffects_indicator': 'IndicatorsConfig.qml',
+    'date': 'DateBarWidgetConfig.qml',
+    'battery': 'BatteryConfig.qml',
+    'timer': 'IndicatorsConfig.qml',
+    'weather': 'WeatherBarWidgetConfig.qml',
+    'utility_buttons': 'UtilButtonsConfig.qml',
+    'bluetooth_devices': 'BluetoothConfig.qml',
+    'keyboard_layout': 'KeyboardLayoutConfig.qml',
+    'sports': '../apis/SportsApiConfig.qml',
+    'dock_to_panel': 'DockToPanelConfig.qml',
+};

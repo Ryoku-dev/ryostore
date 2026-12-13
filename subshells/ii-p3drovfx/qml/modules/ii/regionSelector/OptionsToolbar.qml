@@ -1,0 +1,64 @@
+pragma ComponentBehavior: Bound
+import "../../.."
+import "../../common"
+import "../../common/functions"
+import "../../common/widgets"
+import "../../../services"
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import Qt5Compat.GraphicalEffects
+import Quickshell
+import Quickshell.Io
+import Quickshell.Wayland
+import Quickshell.Hyprland
+
+// Options toolbar
+Toolbar {
+    id: root
+
+    // Use a synchronizer on these
+    property var action
+    property var selectionMode
+    // Signals
+    signal dismiss()
+
+    scale: root.visible ? 1.0 : 0.9
+    opacity: root.visible ? 1.0 : 0.0
+
+    Behavior on scale {
+        enabled: !Appearance.reducedMotion
+        animation: Appearance.animation.elementMove.numberAnimation.createObject(this)
+    }
+    Behavior on opacity {
+        animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
+    }
+
+    ToolbarTabBar {
+        id: tabBar
+        tabButtonList: [
+            {"icon": "activity_zone", "name": Translation.tr("Rect")},
+            {"icon": "gesture", "name": Translation.tr("Circle")}
+        ]
+        Component.onCompleted: {
+            currentIndex = root.selectionMode === RegionSelection.SelectionMode.RectCorners ? 0 : 1;
+        }
+        onCurrentIndexChanged: {
+            const targetMode = currentIndex === 0 ? RegionSelection.SelectionMode.RectCorners : RegionSelection.SelectionMode.Circle;
+            if (root.selectionMode !== targetMode) {
+                root.selectionMode = targetMode;
+            }
+        }
+    }
+
+    Connections {
+        target: root
+        ignoreUnknownSignals: true
+        function onSelectionModeChanged() {
+            const targetIndex = root.selectionMode === RegionSelection.SelectionMode.RectCorners ? 0 : 1;
+            if (tabBar.currentIndex !== targetIndex) {
+                tabBar.currentIndex = targetIndex;
+            }
+        }
+    }
+}

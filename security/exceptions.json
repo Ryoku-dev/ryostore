@@ -1,4 +1,572 @@
 {
   "schema": 1,
-  "exceptions": []
+  "exceptions": [
+    {
+      "rule": "config.sensitive_write",
+      "path": "subshells/qsbar/tests/size-probe.sh",
+      "sha256": "c1f63763f42343137ec80001e004444f24284645f785eb8f1ef3d24c654ced69",
+      "reason": "The geometry test writes a shell.json fixture under its private temporary configuration directory.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/end-4-pc/qml/end4pc/modules/ii/settings/pages/Profile.qml",
+      "sha256": "ed6e64cb3b1924405b03dc9ce1cd7a6a40641cc0ed6ca3ec0ccd17d83180d6e8",
+      "reason": "A deliberate hostname edit passes a restricted name as a separate argument to hostnamectl. No command string or package transaction is constructed.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/glasspane/qml/shared/Learn.js",
+      "sha256": "817dea5c896d99f915299d433555012d3ca1a909dc9a30ec1205fddbfaccb8bc",
+      "reason": "The lesson displays copyable package examples for the selected distribution. It does not execute the examples.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/glasspane/qml/shared/SettingsPanel.qml",
+      "sha256": "029fdb3d8088053a9f4e8164725a520cbb294a3e3e7a71f054a4f13b215e6038",
+      "reason": "These package manager names are search keywords for the installation lesson.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/glasspane/tests/learn.test.mjs",
+      "sha256": "9e85aed839eb0618e032896fd7e44cd30673c10d0e171eb8572ef3180f00fdac",
+      "reason": "The tests compare literal example commands in the Fedora and Void lessons.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/gokko/qml/macshell/MacBar.qml",
+      "sha256": "0adf784bb923d043d8a71ed1d3c02deb8ce49f01b446d770e627bb37563ab1af",
+      "reason": "The bar compares tray identifier keywords to classify update indicators.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/data/scripts/deps/deps.py",
+      "sha256": "b443c0141ac37de7dbe126ded88d179d5227516ece991ab2f45ede1b0664cbbb",
+      "reason": "The dependency probe checks helper availability and queries installed packages on the detected host.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/data/scripts/filemanager/build_helper.sh",
+      "sha256": "aec31b611c797863eb7250541385334a8fd99a72dd6f0686929b10e888dc1e86",
+      "reason": "The compiler setup instructions print distribution-specific suggestions only.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/data/scripts/notes/notes_export.py",
+      "sha256": "560d558719ad3247d6d0efeb560d9ec4dd48aff45360d7f064838123f7e3bc24",
+      "reason": "PDF export errors display instructions for installing an optional converter.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/data/scripts/perfOverlay/perf_monitor.py",
+      "sha256": "5712e7785e2f27a18958f6cfcfac4232266b3dfc4351465c4f52579ff7c0666e",
+      "reason": "Missing optional tools are described by a distribution-specific install hint.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/modules/common/DevToolsRegistry.qml",
+      "sha256": "32170b76ab997a75abd69bed326048b22a3dbee12823bd596f625cad7401b2e7",
+      "reason": "The journal tool name is a search keyword for the log viewer.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/modules/common/SettingsPageRegistry.qml",
+      "sha256": "c0dc15549151ee622675a9a89ced8cd5113ee4d1ccf6e552c112649195f35e00",
+      "reason": "The journal tool name is a search keyword for the services page.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/modules/ii/health/components/FindingSheet.qml",
+      "sha256": "583b03b49cf86e80d72c216aab6a2edea78f1bef1c1cfc01c9c10d710cd2de62",
+      "reason": "The health finding checks the package backend for pacnew. NTP is user-initiated and shown for the timedate service reporting disabled synchronization.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/modules/ii/health/tabs/CleanupSheet.qml",
+      "sha256": "3a38879b9904b62e99562d06de8772114a2050ce37737b50ae1effca58d19d41",
+      "reason": "Package cache cleanup is available only for the pacman backend and is chosen in the cleanup dialog.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/modules/ii/health/tabs/StorageTab.qml",
+      "sha256": "f8e6c15fc1e231cda24dd439afa5951f60621f852f155a192a27556028020947",
+      "reason": "Orphan package inspection is an explicit read-only pacman query under the pacman backend.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/modules/ii/health/tabs/SystemTab.qml",
+      "sha256": "b2c210ae3ec554c64ef709843b7ec4d9149ed4e2c6ded77afe5281a8e1c6d74e",
+      "reason": "The package backend selects update and configuration-file labels for the health view.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/modules/settings/configs/DictationConfig.qml",
+      "sha256": "6d6d71539d72bde54b8231f09b03c7d2778c43e166e4d8bc3371b96ed7cdf925",
+      "reason": "Missing dictation tools show installation guidance for the chosen distribution.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/modules/settings/configs/TasksAccountsConfig.qml",
+      "sha256": "a89a86db7895a5cecf7310661432528544a69fb60e215fc6eeef1d9766bcb08e",
+      "reason": "Cloud tasks display host-specific rclone instructions. The downloaded installer was removed.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/modules/settings/configs/ai/AdvancedAiConfig.qml",
+      "sha256": "faeb507ebd1d2d431bbef6639a09c680fc4f76e1813d1eaeeaf0b6397bfd78d4",
+      "reason": "The AI settings page offers host-specific build and OCR dependency instructions.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/modules/settings/configs/network/HotspotTab.qml",
+      "sha256": "17779f100bf6a9ea11790dcc878ba10ea29b9c800f7ffd129353463949666c57",
+      "reason": "A missing dnsmasq dependency displays the installation hint appropriate to the host.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/modules/settings/configs/widgets/OpenRGBConfig.qml",
+      "sha256": "4b0f187e1826b3c45fa3832fc8d1603875ae605a8b74d4d54b07bfd5bf6c4018",
+      "reason": "The lighting setup page offers host-specific optional OpenRGB and Python dependency instructions.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/modules/welcome/tutorials/WelcomeCalendarTutorial.qml",
+      "sha256": "40ba6cafd09a2035d727c95254586099e2e8297fa3c18a7087ec270e78f3703d",
+      "reason": "Calendar setup presents distribution-specific instructions for khal and vdirsyncer.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/modules/welcome/tutorials/WelcomeDriveTutorial.qml",
+      "sha256": "692a2079c5a773c214838c7ed4ac303dc801e5331df91ab5fcb4138c2424791c",
+      "reason": "Drive setup presents distribution-specific instructions for rclone.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/services/DnsOverTls.qml",
+      "sha256": "ef7b2775a7e1b065964125aad6591eb4b47f0d9f277ef705d02058b03bcc93a2",
+      "reason": "The DNS control checks the resolver and uses quoted positional values for the selected link and servers. It installs no privilege rules.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/services/HealthService.qml",
+      "sha256": "c7529999b6202fda2106281cbe064a930a73600e30c6ff38cde2b3775ed559e2",
+      "reason": "Health checks gate cache and orphan actions on the detected package manager. AUR helpers are restricted to the supported pair.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/services/IiCameraService.qml",
+      "sha256": "68fc9c7d6456e2dd2bca7e28f23259338fd47f6c3dc7d11cef28ecd47e53fd6c",
+      "reason": "Per-distribution camera dependency instructions are displayed or copied from the setup guide.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/services/IiMicService.qml",
+      "sha256": "c43ff823abc67a8159d346bd8b359fb6276541168759ddc74c1099b61542ccc5",
+      "reason": "The setup guide displays PipeWire package suggestions for the selected host.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/services/KdeConnectService.qml",
+      "sha256": "dc7f9f119f682c6591b5ec4c04336c0380020e4a905284936afa62735f61882c",
+      "reason": "The device guide displays installation suggestions for screen mirroring, ADB and Python D-Bus.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/services/PhoneCameraService.qml",
+      "sha256": "d71841e0e40786fa93c163c62d2b8299e837d770e9a5d8a8eb450ca3f5eeadb1",
+      "reason": "The phone camera guide presents user-selected package and loopback module instructions.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/services/PhoneMicService.qml",
+      "sha256": "2a1e5cda3c3325bafdb6db1d76b603fae15a02d938e5993e0622a75fbe5b16d9",
+      "reason": "The phone microphone guide displays audio utility installation instructions.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/services/SessionWarnings.qml",
+      "sha256": "494f5abe1c6d8c13a1ff9c04cdacff68c35a4748f65246eb9721fa9846994def",
+      "reason": "The logout warning checks running process names and a package lock path without starting package tools.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/imi/qml/dock/services/RemindersService.qml",
+      "sha256": "ee4e78ce42e98e33602592bb5c563b856ad3be3eecdeb937fba23a9177c7eeb9",
+      "reason": "The optional wake timer is gated on a systemd session and systemd-run. Its unit is fixed and its calendar argument is a formatted date.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/imi/qml/scripts/notes/notes_export.py",
+      "sha256": "560d558719ad3247d6d0efeb560d9ec4dd48aff45360d7f064838123f7e3bc24",
+      "reason": "PDF export errors display instructions for installing an optional converter.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/modules/common/functions/Session.qml",
+      "sha256": "cde1b92f9d46788d164dbdc9dcfa76b74664ae98c9da7c3669ac0f700dc1d17f",
+      "reason": "The explicit session action uses systemctl on a systemd host and falls back to loginctl otherwise.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/modules/common/functions/ShellExec.qml",
+      "sha256": "ee53b8a16185acc04004ef844d63642776169c8ba7f1ffc6e8bdb032e3c448a1",
+      "reason": "This constant supplies the optional systemd-run tool name to the launch adapter.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/modules/iris/settings/IrisOptions.qml",
+      "sha256": "35ce24a2d26f95c6aedc5deb8d4214163c00027e7d8ba887c977658ecd17aca0",
+      "reason": "This example update command is placeholder text in a settings field.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/scripts/capture-windows.sh",
+      "sha256": "c4358cc5e46c74d9d6b0c42f3936119170ce02c7d39ec3a3a312458d29bfe7ea",
+      "reason": "A bounded user-manager availability probe selects the supported capture path.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/scripts/clipboard-copy.sh",
+      "sha256": "f07322c56b3ee1fb3653b8cd74f67a89bd4cd0ceb27363d905211e3b7675f850",
+      "reason": "The clipboard owner uses a transient user service only after availability checks and falls back to wl-copy.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/services/GameMode.qml",
+      "sha256": "61647e5d3e2079285bd472099bb5f0f2dec848f471809c256274e1824229c179",
+      "reason": "The game switch records whether an active user overlay was stopped, and restores only that user service.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/services/Updates.qml",
+      "sha256": "ac3229a31e0024d9d4630ac2a258d4fb119664562bfc2553aaadd0d85143dd14",
+      "reason": "The package check probes the available backend and runs its query or dry-run operation.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/services/deferred/PackageSearch.qml",
+      "sha256": "d28e9dff50f1055feffb9f511b7f5faf08c2602de5bf7969d4e1ae85b1d0e3cf",
+      "reason": "The user chooses a package operation. The detected backend selects the command and package names are positional arguments.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/minflair/qml/Modules/Launcher/Components/LauncherCommands.qml",
+      "sha256": "9e9f97d0470d4891c348c1807a42b23e449699c26744284e603aab365f7883cc",
+      "reason": "Package tool names are multilingual search tags for the launcher.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/python/qml/bar/BarModuleRegistry.qml",
+      "sha256": "f4815ba749eda7efa5f2b83290d979550b93c2214ae7b1e19a10bfee08d5b8d9",
+      "reason": "Pacman is the identifier for a visual bar style.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/python/qml/guide/bar/modules/BarWorkspacesCard.qml",
+      "sha256": "e7d1bcae61707939f93634f5900389f2a48e070074e5cd15704fb3dd43b4cfc2",
+      "reason": "The style picker compares a workspace marker name.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/python/qml/singletons/system/AppMatcher.qml",
+      "sha256": "2be0e868cfffe4b5365172ea3f1608f8528bc2a04c84fd9ed7881ff7af43702b",
+      "reason": "The process matcher removes known launcher prefixes from identifiers for display.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/qsbar/qml/Theme.qml",
+      "sha256": "f117d00b7d315422a9a55bd7620b4873c746aa8da379c453a4a71c1349383f7a",
+      "reason": "Pacman is a workspace marker option in the visual theme.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/qsbar/qml/controlcenter/ControlCenter.qml",
+      "sha256": "a8cb49cd26f78ca872a4ef7176ec595af669c8d98a3a390d268e074c59c60a2b",
+      "reason": "The workspace style search tags include the Pacman marker.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/qsbar/qml/controlcenter/kit/CcWorkspacePreview.qml",
+      "sha256": "f737c256afd60a07a5b9af4347b4bff674533ddf7f16da38746d8be9c8ca3a6f",
+      "reason": "This is a visual preview of the selected workspace marker.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/qsbar/qml/modules/ParticleStream.qml",
+      "sha256": "06fda85fc6221fe8b62fbd56d474ae6a1732515e24734d21005b9fb94cc24582",
+      "reason": "The particle renderer selects artwork using a package activity category.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/qsbar/qml/modules/WorkspaceWidget.qml",
+      "sha256": "ec8524b2ea1eb980bc069fb0a0e921e59691d5cfb74215ede376c98983a02569",
+      "reason": "The bar draws and animates a named workspace marker.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/tansu/qml/services/PowerBusyService.qml",
+      "sha256": "241446922aa1a8866205f236e568dad74021d9982446b22f7078f2dc838e959c",
+      "reason": "These package tool names are matched against running processes to warn before a power operation.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/tansu/tests/test_components.py",
+      "sha256": "4761ff97ac62c2d917a0979c588eb6f31107955e42e4a5b5fc0e862e9debd2e5",
+      "reason": "The component regression test rejects direct calls to edition-specific commands.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "exec.download_run",
+      "path": "subshells/python/qml/quickactions/actions/Calculator.qml",
+      "sha256": "4edfbbbb46975fd2cc0fa8d46f8380beefd141fc2604a79f60ccf8be91ec5cca",
+      "reason": "The currency helper reads JSON from fixed data providers and prints it as data. The result is never interpreted as a command.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "exec.eval_exec",
+      "path": "tests/test_submission_bootstrap.py",
+      "sha256": "37e53a605e925ef5fdd11747fb84d018c4c5f73faf04d3917732e413dffa1f2d",
+      "reason": "The test executes the repository workflow bootstrap with a controlled fixture to check the review boundary.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "exec.os_system",
+      "path": "subshells/ii-p3drovfx/data/scripts/clipboard/copy_file_to_clipboard.py",
+      "sha256": "e5093b85f2df8f7640ed7cf038c6dfeecb56b1480cbdc31acda8fc1a5147880a",
+      "reason": "The clipboard helper replaces itself with wl-copy and passes the encoded URI as a separate argument.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "exec.os_system",
+      "path": "subshells/ii-p3drovfx/data/scripts/colors/boost_surface_chroma.py",
+      "sha256": "d15f58f6feec6bc7fa54b7213a2c3db4f4d98818a01312b15f50dfe7b1bf5109",
+      "reason": "Missing colour dependencies cause an argv-based restart with the local virtual environment Python interpreter.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "exec.os_system",
+      "path": "subshells/ii-p3drovfx/data/scripts/translator/translator.py",
+      "sha256": "d138f055212dffd965af25e8e2a242f8c9a2c5b52bfba959c2a01e07872ca5b8",
+      "reason": "Speech playback replaces the helper with an installed audio player selected from a fixed list using argv.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "exec.os_system",
+      "path": "subshells/ii-p3drovfx/qml/services/localsend_bridge.py",
+      "sha256": "835a81c20b3c87435ee56682886cd5d3ec253ec401db3625a58eef83171d2967",
+      "reason": "The LocalSend CLI runs under a local PTY with file paths supplied as individual arguments to execvpe.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "exec.os_system",
+      "path": "subshells/imi/qml/scripts/translator/translator.py",
+      "sha256": "d138f055212dffd965af25e8e2a242f8c9a2c5b52bfba959c2a01e07872ca5b8",
+      "reason": "Speech playback replaces the helper with an installed audio player selected from a fixed list using argv.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "manifest.privileged_destination",
+      "path": "subshells/nomarchy/manifest.json",
+      "sha256": "efbbc267ec4750f0dd43dedd65879890056101707c89084f8d80cdc4db44fd5b",
+      "reason": "All flagged shell.json paths are relative Omarchy defaults and translations under the Nomarchy item data directory. None targets the live desktop configuration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/agents/Panel.qml",
+      "sha256": "a3c82def77ca7f3d2a26b316fa9224e5231eb5a5b9e7960aa212e2c9a5b65d95",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons, shell.barkit in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/bar/Bar.qml",
+      "sha256": "f6859cd2ed45aea3a4bada62bf9685d4d054784e4c4affc93572546952db3f66",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons, shell.modules.stage.frame in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/bar/indicators/NightLight.qml",
+      "sha256": "b9e641e4ac2d0a4cd9dded58593eb45d1b357247e48a1aed1619c5978f6d3cab",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules shell.services in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/bar/indicators/ScreenRecording.qml",
+      "sha256": "cfa379fc608ceb1c3732e8c543908f996002453e658c2e44f0b134bd4ccec98e",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons, shell.services in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/bar/indicators/StayAwake.qml",
+      "sha256": "fd63d097fa0bea9ad7690dbb6579fc2ff53c62b422d151620fa0d6ae30924bcd",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules shell.services in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/bar/widgets/ActiveWindow.qml",
+      "sha256": "9ab6f784769f09612d6cb8f10f51ec949bd68e7c53d16b87f79393d3d180e3b1",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/bar/widgets/KeyboardLayout.qml",
+      "sha256": "9a182491e6ebc87d6c7961ccf53ce59c8ab84cc4deea2149a1662efc2b5f7bc2",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/bar/widgets/Microphone.qml",
+      "sha256": "d1e75189b372ceeea455d6482e1fea8a3cba959a1a57b0d42b315757677bc3ff",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules shell.services in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/bar/widgets/SystemUpdate.qml",
+      "sha256": "3b7924f76d1460bd53193e75e334482487e91d2fb197a9d79b3ca0803510a5cd",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/bar/widgets/Tray.qml",
+      "sha256": "d3c49566cdd952855e8be0427c8bebe772eab64f2e15f7ebf8ee432c6a140032",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules shell.barkit in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/bar/widgets/Workspaces.qml",
+      "sha256": "e1f85b672e2c5306fb84588aa0903705b529356c5944f6302e3b0dcc2cb20673",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/emojis/Emojis.qml",
+      "sha256": "834e99d9a853aec674cc5e125bca191c4b967f525a379d1ce25d15ba41e875ff",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules shell.barkit in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/image-picker/ImagePicker.qml",
+      "sha256": "1df230cbec3a81c0d6be6fdbf362b1df983c011e4a1b10da326a3f0b9096a62c",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/menu/BarWidget.qml",
+      "sha256": "cf6e06dd25fb4775baf0596ecd3e98575ca06b3acf176e133638d835f0bb9b14",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules shell.services in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/menu/Menu.qml",
+      "sha256": "5d7138cb7e7393a2eba02334db80cf4856d1cbb6883c83fa7f5396efb02cf187",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules shell.barkit, shell.services in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/notifications/Service.qml",
+      "sha256": "e2e55871d75ef81f787cbee97c9c1fad82db3b5146fd284db64cbb83d542859d",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons, shell.services in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.import_escape",
+      "path": "subshells/nomarchy/qml/plugins/agents/Panel.qml",
+      "sha256": "a3c82def77ca7f3d2a26b316fa9224e5231eb5a5b9e7960aa212e2c9a5b65d95",
+      "reason": "The two sibling imports resolve to panels/elsewhen and panels/tailscale inside the same Nomarchy subshell.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "shell.privilege_escalation",
+      "path": "subshells/nomarchy/bin/omarchy-remove-security-fingerprint",
+      "sha256": "f5ca7ebe1a48efbda9d8cb3d8e2fec5ab9de4f2e138eea9cea6edc460af639d8",
+      "reason": "The word sudo is the fingerprint sign-in policy target passed to the Ryoku authentication helper, or part of its status text.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "shell.privilege_escalation",
+      "path": "subshells/nomarchy/bin/omarchy-setup-security-fingerprint",
+      "sha256": "ad51928db155107f7ca378a8f2e01cf8c81bfe7b719c3cd0edf3130341873223",
+      "reason": "The enrolment flow delegates the sign-in target to ryoku-host auth and explains the choice to the user.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "shell.privilege_escalation",
+      "path": "subshells/nomarchy/bin/omarchy-setup-security-fingerprint-enroll",
+      "sha256": "ae8e7986a808b74bf2142c692fc2c539fa526ab316b999b9561a921a48672d4a",
+      "reason": "The enrolment flow iterates sign-in targets for host authentication checks. The target name is data.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "shell.privilege_escalation",
+      "path": "subshells/nomarchy/tests/host-seam.sh",
+      "sha256": "8f7767c391035bf527d947c701aa469a9464ec5d6643ac7abcdb613a0bd16b50",
+      "reason": "The isolated test replaces privilege and power tools with logging stubs in a temporary PATH.",
+      "expires": "2027-06-13"
+    }
+  ]
 }

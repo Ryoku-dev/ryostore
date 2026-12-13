@@ -76,8 +76,8 @@ jobs:
         run: |
           test -f tools/security-screen.py \
             || { echo "::error::trusted scanner tools/security-screen.py is missing from the base tree"; exit 1; }
-          test -f tests/validate-store.py \
-            || { echo "::error::trusted validator tests/validate-store.py is missing from the base tree"; exit 1; }
+          test -f tools/build.py \
+            || { echo "::error::trusted validator tools/build.py is missing from the base tree"; exit 1; }
 
       - name: Install pinned, checksum-verified binary scanners (fail closed)
         run: |
@@ -99,18 +99,11 @@ jobs:
         # so a malicious link/gitlink is refused before the export below could
         # materialise it on disk.
         run: |
-          policy="$PWD"
-          # The v2 policy is also trusted base data. Mixing policies would
-          # trigger the scanner's unused-exception gate on the v1 tree.
-          if git -C candidate cat-file -e "$HEAD_SHA:subshells/registry.json" 2>/dev/null; then
-            policy="$PWD/migration"
-            test -s "$policy/security/exceptions.json"
-          fi
           set +e
           python3 tools/security-screen.py \
             --root candidate \
             --revision "$HEAD_SHA" \
-            --policy-root "$policy" \
+            --policy-root "$PWD" \
             --format text
           rc=$?
           set -e
@@ -130,7 +123,7 @@ jobs:
           # .gitattributes) neutralises candidate export-ignore / export-subst so
           # the export is byte-exact — it can neither hide files from the scanners
           # nor substitute $Format:$ content. We delete NO tracked file: the tree
-          # must stay exact for validate-store's per-file sha256 / undeclared-
+          # must stay exact for the catalogue's per-file sha256 / undeclared-
           # payload checks. Trusted tool configs are passed explicitly to each
           # scanner instead of stripping candidate ones.
           mkdir -p candidate/.git/info candidate-tree
@@ -140,18 +133,7 @@ jobs:
       - name: Trusted catalogue integrity on the tip tree (BLOCKING)
         # Trusted validator run against the candidate as data. No --require-media,
         # so ImageMagick is never invoked on untrusted images.
-        run: |
-          set -euo pipefail
-          if [[ -d candidate-tree/subshells ]]; then
-            # A mixed catalogue must never leave a legacy registry unchecked.
-            for registry in candidate-tree/*/registry.json; do
-              [[ "$registry" == candidate-tree/subshells/registry.json ]] || exit 1
-            done
-            test -s candidate-tree/subshells/registry.json
-            python3 tools/build.py --root candidate-tree --check
-          else
-            python3 tests/validate-store.py --root candidate-tree
-          fi
+        run: python3 tools/build.py --root candidate-tree --check
 
       - name: Secret scan across the introduced history (BLOCKING, redacted)
         run: |

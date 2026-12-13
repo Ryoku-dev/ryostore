@@ -1,3 +1,0 @@
-Plain Column is the "config 1" entry (configs/1.jsonc) from the community awesome-fastfetch-collection (https://github.com/Chintanpatel24/awesome-fastfetch-collection), MIT licensed. Ported for Ryoku: Logo changed from kitty-direct PNG glob to builtin Arch logo. Added logo.padding.right 2 so the column clears the logo. Added display.color.keys #7aa2f7 (blue accent) routed through the keys slot; upstream left keys uncoloured. It ships as a single config file using only built-in Fastfetch modules, with no external runtime assets.
-
-Ported for every Ryoku edition: the built-in logo now follows the running distribution instead of always drawing Arch's.

@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "HakuSpace Power"
+description = "HakuSpace's power page in its action layer: suspend, reboot, power off, lock and log out."

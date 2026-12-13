@@ -1,0 +1,258 @@
+{
+  "recordedAt": "2026-11-29T08:12:41.845671+00:00",
+  "version": "2.0.0",
+  "scope": "Store subshells/tansu/** only",
+  "components": {
+    "subshell": "qml/Scene.qml",
+    "bar": "qml/components/bar/tansu/Main.qml",
+    "launcher": {
+      "id": "tansu-phone",
+      "entry": "qml/components/launcher/tansu-phone/Main.qml",
+      "preview": "qml/components/launcher/tansu-phone/Preview.qml"
+    },
+    "dock": null,
+    "desktopWidgets": null
+  },
+  "sourceGroups": [
+    "qml/components/bar/tansu",
+    "qml/components/launcher/tansu-phone",
+    "qml/extras",
+    "qml/shared",
+    "qml/scripts (only used lyrics and Discord bridges)",
+    "bin/migrate-settings",
+    "item.toml",
+    "README.md",
+    "PROVENANCE.txt",
+    "tests",
+    "screenshots",
+    "preview.webp"
+  ],
+  "settings": {
+    "canonical": "~/.config/ryoku/subshells/tansu/config.json",
+    "legacy": "~/.config/ryoku/barstyle-tansu.json",
+    "contract": "Atomic byte-preserving one-time copy, no replacement or legacy mutation; unknown keys retained on writes"
+  },
+  "environment": {
+    "TMPDIR": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu",
+    "windowManagerData": "Explicit fixture; surfaces are native Quickshell windows on private Hyprland nested in private niri",
+    "providerForPackage": "RYOKU_WM=hyprland in private environment",
+    "liveConfigChanges": false
+  },
+  "focused": {
+    "command": [
+      "python3",
+      "tools/test.py",
+      "subshells/tansu"
+    ],
+    "passed": 9,
+    "log": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu/focused-final.log"
+  },
+  "runtime": {
+    "matrix": {
+      "command": [
+        "python3",
+        "subshells/tansu/tests/runtime_check.py",
+        "--ryoku-root",
+        "/home/nero/Work/hyperion"
+      ],
+      "result": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu/tansu-runtime-rfh03or_/result.json",
+      "completedAt": "2026-11-29T08:03:48.798440+00:00",
+      "passed": [
+        "bar",
+        "launcher",
+        "extras",
+        "full",
+        "mixed",
+        "switch",
+        "settings",
+        "bar-routing",
+        "bar-popups",
+        "multi-bar",
+        "file-picker",
+        "wallpaper-routing",
+        "launcher-handoff"
+      ],
+      "design": "lithic"
+    },
+    "material": {
+      "command": [
+        "python3",
+        "subshells/tansu/tests/runtime_check.py",
+        "--ryoku-root",
+        "/home/nero/Work/hyperion",
+        "--design",
+        "material",
+        "full"
+      ],
+      "result": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu/tansu-runtime-fub966z6/result.json",
+      "completedAt": "2026-11-29T08:00:31.882503+00:00",
+      "passed": [
+        "full"
+      ],
+      "design": "material"
+    },
+    "adwaita": {
+      "command": [
+        "python3",
+        "subshells/tansu/tests/runtime_check.py",
+        "--ryoku-root",
+        "/home/nero/Work/hyperion",
+        "--design",
+        "adwaita",
+        "full"
+      ],
+      "result": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu/tansu-runtime-h3838t69/result.json",
+      "completedAt": "2026-11-29T08:01:01.703459+00:00",
+      "passed": [
+        "full"
+      ],
+      "design": "adwaita"
+    },
+    "fluent": {
+      "command": [
+        "python3",
+        "subshells/tansu/tests/runtime_check.py",
+        "--ryoku-root",
+        "/home/nero/Work/hyperion",
+        "--design",
+        "fluent",
+        "full"
+      ],
+      "result": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu/tansu-runtime-9wn5796z/result.json",
+      "completedAt": "2026-11-29T08:01:27.725450+00:00",
+      "passed": [
+        "full"
+      ],
+      "design": "fluent"
+    },
+    "sharedBaseAliasSmoke": {
+      "command": [
+        "python3",
+        "subshells/tansu/tests/runtime_check.py",
+        "--ryoku-root",
+        "/home/nero/Work/hyperion",
+        "full",
+        "file-picker",
+        "launcher-handoff"
+      ],
+      "result": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu/tansu-runtime-1dmwq409/result.json",
+      "completedAt": "2026-11-29T08:06:09.571738+00:00",
+      "passed": [
+        "full",
+        "file-picker",
+        "launcher-handoff"
+      ],
+      "design": "lithic"
+    },
+    "sharedNestedAliasSmoke": {
+      "command": [
+        "python3",
+        "subshells/tansu/tests/runtime_check.py",
+        "--ryoku-root",
+        "/home/nero/Work/hyperion",
+        "full",
+        "file-picker",
+        "launcher-handoff"
+      ],
+      "result": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu/tansu-runtime-y7uaigaa/result.json",
+      "completedAt": "2026-11-29T08:11:22.604269+00:00",
+      "passed": [
+        "full",
+        "file-picker",
+        "launcher-handoff"
+      ],
+      "design": "lithic"
+    }
+  },
+  "package": {
+    "command": [
+      "python3",
+      "subshells/tansu/tests/install_check.py",
+      "--ryostore",
+      "/home/nero/.cache/ryoku-hyperion-catalogue/bin/ryostore",
+      "--ryoku-root",
+      "/home/nero/Work/hyperion"
+    ],
+    "result": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu/tansu-install-7fhuftw7/result.json",
+    "completedAt": "2026-11-29T08:04:24.354631+00:00",
+    "logsDirectory": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu/tansu-install-7fhuftw7",
+    "outcome": "Paused gate, install, packed inactivity, launcher-only preparation, bar ownership, full preset, mixing and removal pass; dock and unrelated keys preserved",
+    "timing": "Package behavior validated before later helper-only and native-media refreshes; result file preserved unchanged"
+  },
+  "media": {
+    "command": [
+      "python3",
+      "subshells/tansu/tests/capture_check.py",
+      "--ryoku-root",
+      "/home/nero/Work/hyperion",
+      "--wallpaper",
+      "/home/nero/Work/hyperion/ryoku/assets/wallpapers/wallhaven-yqg6r7.jpg",
+      "--output",
+      "/home/nero/Work/ryostore-revamped/subshells/tansu/screenshots"
+    ],
+    "provenance": "../screenshots/capture.json",
+    "capturedAt": "2026-11-29T08:06:51.465804+00:00",
+    "images": 20,
+    "directNativeRegions": 9,
+    "allImagesVisuallyInspected": true,
+    "verificationLog": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu/media-final.log",
+    "preview": "../preview.webp",
+    "previewSha256": "a9d86b154d2e9acf1dccfbc2d4d6e796d8e74a8f1523276bebf73aee5b214bfe"
+  },
+  "fixedNativeRegressions": [
+    {
+      "issue": "Native file dialog could outlive its phone parent and crash during unload",
+      "earlierFailure": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu/tansu-desktop-qkd_u7gz/file-picker/home/.cache/quickshell/crashes/dkdv1hk69pt/report.txt",
+      "coverage": "file-picker"
+    },
+    {
+      "issue": "Landscape phone stayed mapped behind selected launcher during frame-driven exit",
+      "earlierFailure": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu/tansu-desktop-y5qt4d9b/launcher-handoff/qs.log",
+      "coverage": "launcher-handoff"
+    },
+    {
+      "issue": "Lockscreen action incorrectly applied desktop wallpaper",
+      "coverage": "wallpaper-routing; captured command invokes only Hub lock-screen settings"
+    }
+  ],
+  "harnessRevisions": "The 13-mode matrix and four-style checks precede runtime-alias deduplication. Separate smoke records validate the shared base and nested aliases. Gallery timestamp and helper hashes remain those actually captured; exact old helpers are archived under sourceSnapshots. Tansu now reuses Imi without its own runtime aliases or monkeypatches. Earlier results are unchanged.",
+  "limitations": [
+    "Downloads remain paused pending fresh resource measurements and owner testing.",
+    "No resource benchmarks were performed; resource values in screenshots reflect concurrent host load.",
+    "Hardware Bluetooth/audio/network/weather, notification delivery, wallpaper application, power actions and AI provider acceptance were not certified in the isolated session.",
+    "The bundle remains Hyprland-only because supplied focus grabs and media/voice actions use Hyprland interfaces.",
+    "No independent lockscreen wallpaper setter is supplied; the accurately labelled action opens canonical Lock Screen settings.",
+    "Stock Quickshell warns about build Qt6.12.0 versus runtime Qt6.12.1; no packages were installed or rebuilt."
+  ],
+  "generatedFiles": "Public manifest, registry and measurements remain for coordinator regeneration; private catalogue built without allowlist exceptions.",
+  "delivery": {
+    "committed": false,
+    "pushed": false,
+    "deployed": false
+  },
+  "coordinatorFollowup": {
+    "recordedAt": "2026-11-29T08:52:15.924895+00:00",
+    "change": "Settings IPC is owned by full phone extras. Optional shell.settings.requiresSubshell metadata now gates the Hub action by selected full subshell; QML and captured media unchanged.",
+    "regressionLogs": {
+      "nativeRed": "/tmp/hyperion-settings-action-red.log",
+      "nativeGreen": "/tmp/hyperion-settings-action-green.log",
+      "transportRed": "/tmp/hyperion-settings-transport-red.log",
+      "transportGreen": "/tmp/hyperion-catalogue-backend-final.log",
+      "tooling": "/tmp/hyperion-tooling-final.log"
+    },
+    "package": {
+      "command": [
+        "python3",
+        "subshells/tansu/tests/install_check.py",
+        "--ryostore",
+        "/home/nero/.cache/ryoku-hyperion-catalogue/bin/ryostore",
+        "--ryoku-root",
+        "/home/nero/Work/hyperion"
+      ],
+      "result": "/home/nero/.cache/ryoku-hyperion-catalogue/tansu/tansu-install-nvoigxww/result.json",
+      "log": "/tmp/hyperion-tansu-scoped-settings-package.log",
+      "passed": true
+    },
+    "limitations": "No runtime styling or rendering change; prior capture timestamps and exact source hashes are preserved. No new resource or owner/hardware acceptance."
+  }
+}

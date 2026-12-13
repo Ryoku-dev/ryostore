@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "HakuSpace Window Navigator"
+description = "HakuSpace's window overview with live previews, on every compositor Ryoku supports."

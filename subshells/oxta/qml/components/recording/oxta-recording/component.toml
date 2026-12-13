@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "0xta recording"
+description = "Ambxst's recording controls: the record tool from 0xta's tools menu (region, window, screen or picker, with desktop audio and mic toggles) and, while recording, the tools menu's red stop button with the running time and a pause, in the corner away from 0xta's island and dock."
+screenshots = []

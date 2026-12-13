@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Minflair Notification"
+description = "Minflair's notification banner: app icon, sender and message on the island pill, with its countdown bar."

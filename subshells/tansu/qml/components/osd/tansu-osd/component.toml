@@ -1,0 +1,7 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Tansu OSD"
+description = "Tansu's volume, microphone and brightness plate under the bar."
+
+# Material icons are drawn from the bundled SVG set by a computed name (MaterialIcon.qml).
+include = ["qml/assets/icons"]

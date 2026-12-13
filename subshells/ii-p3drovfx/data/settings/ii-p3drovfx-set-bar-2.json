@@ -1,0 +1,1364 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Bar (2)",
+      "icon": "toolbar",
+      "sections": [
+        {
+          "id": "bar-resources",
+          "title": "Resources"
+        },
+        {
+          "id": "bar-aiPlanUsage",
+          "title": "AI plan usage"
+        },
+        {
+          "id": "bar-networkSpeed",
+          "title": "Network speed"
+        },
+        {
+          "id": "bar-passwordManager",
+          "title": "Password manager"
+        },
+        {
+          "id": "bar-portWatcher",
+          "title": "Port watcher"
+        },
+        {
+          "id": "bar-privacyPill",
+          "title": "Privacy pill"
+        },
+        {
+          "id": "bar-searchWidget",
+          "title": "Search widget"
+        },
+        {
+          "id": "bar-dateWidget",
+          "title": "Date widget"
+        },
+        {
+          "id": "bar-clockWidget",
+          "title": "Clock widget"
+        },
+        {
+          "id": "bar-sports",
+          "title": "Sports"
+        },
+        {
+          "id": "bar",
+          "title": "Bar"
+        },
+        {
+          "id": "bar-timers",
+          "title": "Timers"
+        },
+        {
+          "id": "bar-utilButtons",
+          "title": "Util buttons"
+        },
+        {
+          "id": "bar-workspaces",
+          "title": "Workspaces"
+        },
+        {
+          "id": "bar-weather",
+          "title": "Weather"
+        },
+        {
+          "id": "bar-indicators",
+          "title": "Indicators"
+        },
+        {
+          "id": "bar-dashboardButton",
+          "title": "Dashboard button"
+        }
+      ],
+      "rows": [
+        {
+          "id": "bar-resources-alwaysShowSwap",
+          "label": "Always show swap",
+          "key": "bar.resources.alwaysShowSwap",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-resources"
+        },
+        {
+          "id": "bar-resources-memoryWarningThreshold",
+          "label": "Memory warning threshold",
+          "key": "bar.resources.memoryWarningThreshold",
+          "control": "stepper",
+          "min": 0,
+          "max": 380,
+          "step": 1,
+          "default": 95,
+          "section": "bar-resources"
+        },
+        {
+          "id": "bar-resources-swapWarningThreshold",
+          "label": "Swap warning threshold",
+          "key": "bar.resources.swapWarningThreshold",
+          "control": "stepper",
+          "min": 0,
+          "max": 340,
+          "step": 1,
+          "default": 85,
+          "section": "bar-resources"
+        },
+        {
+          "id": "bar-resources-cpuWarningThreshold",
+          "label": "Cpu warning threshold",
+          "key": "bar.resources.cpuWarningThreshold",
+          "control": "stepper",
+          "min": 0,
+          "max": 360,
+          "step": 1,
+          "default": 90,
+          "section": "bar-resources"
+        },
+        {
+          "id": "bar-resources-expressivePopup",
+          "label": "Expressive popup",
+          "key": "bar.resources.expressivePopup",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-resources"
+        },
+        {
+          "id": "bar-resources-showDocker",
+          "label": "Show docker",
+          "key": "bar.resources.showDocker",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-resources"
+        },
+        {
+          "id": "bar-aiPlanUsage-enabled",
+          "label": "Enabled",
+          "key": "bar.aiPlanUsage.enabled",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-aiPlanUsage"
+        },
+        {
+          "id": "bar-aiPlanUsage-autoRefresh",
+          "label": "Auto refresh",
+          "key": "bar.aiPlanUsage.autoRefresh",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-aiPlanUsage"
+        },
+        {
+          "id": "bar-aiPlanUsage-refreshInterval",
+          "label": "Refresh interval",
+          "key": "bar.aiPlanUsage.refreshInterval",
+          "control": "stepper",
+          "min": 0,
+          "max": 1200000,
+          "step": 1,
+          "default": 300000,
+          "section": "bar-aiPlanUsage"
+        },
+        {
+          "id": "bar-aiPlanUsage-claudeNetworkEnabled",
+          "label": "Claude network enabled",
+          "key": "bar.aiPlanUsage.claudeNetworkEnabled",
+          "control": "toggle",
+          "default": true,
+          "detail": "Enabling a remote provider authorizes read-only quota requests with credentials discovered from its client.",
+          "section": "bar-aiPlanUsage"
+        },
+        {
+          "id": "bar-aiPlanUsage-visualization",
+          "label": "Visualization",
+          "key": "bar.aiPlanUsage.visualization",
+          "control": "text",
+          "default": "resource",
+          "section": "bar-aiPlanUsage"
+        },
+        {
+          "id": "bar-aiPlanUsage-percentMode",
+          "label": "Percent mode",
+          "key": "bar.aiPlanUsage.percentMode",
+          "control": "text",
+          "default": "remaining",
+          "section": "bar-aiPlanUsage"
+        },
+        {
+          "id": "bar-aiPlanUsage-showWindowLabel",
+          "label": "Show window label",
+          "key": "bar.aiPlanUsage.showWindowLabel",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-aiPlanUsage"
+        },
+        {
+          "id": "bar-aiPlanUsage-hideWhenUnavailable",
+          "label": "Hide when unavailable",
+          "key": "bar.aiPlanUsage.hideWhenUnavailable",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-aiPlanUsage"
+        },
+        {
+          "id": "bar-aiPlanUsage-lowRemainingThreshold",
+          "label": "Low remaining threshold",
+          "key": "bar.aiPlanUsage.lowRemainingThreshold",
+          "control": "stepper",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 20,
+          "section": "bar-aiPlanUsage"
+        },
+        {
+          "id": "bar-networkSpeed-mode",
+          "label": "Mode",
+          "key": "bar.networkSpeed.mode",
+          "control": "text",
+          "default": "both",
+          "section": "bar-networkSpeed"
+        },
+        {
+          "id": "bar-networkSpeed-unit",
+          "label": "Unit",
+          "key": "bar.networkSpeed.unit",
+          "control": "text",
+          "default": "bytes",
+          "section": "bar-networkSpeed"
+        },
+        {
+          "id": "bar-networkSpeed-expressiveVariant",
+          "label": "Expressive variant",
+          "key": "bar.networkSpeed.expressiveVariant",
+          "control": "text",
+          "default": "capsule",
+          "section": "bar-networkSpeed"
+        },
+        {
+          "id": "bar-networkSpeed-showUnit",
+          "label": "Show unit",
+          "key": "bar.networkSpeed.showUnit",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-networkSpeed"
+        },
+        {
+          "id": "bar-networkSpeed-compact",
+          "label": "Compact",
+          "key": "bar.networkSpeed.compact",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-networkSpeed"
+        },
+        {
+          "id": "bar-networkSpeed-hideWhenOffline",
+          "label": "Hide when offline",
+          "key": "bar.networkSpeed.hideWhenOffline",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-networkSpeed"
+        },
+        {
+          "id": "bar-passwordManager-provider",
+          "label": "Provider",
+          "key": "bar.passwordManager.provider",
+          "control": "text",
+          "default": "auto",
+          "detail": "auto | bitwarden | rbw | pass — auto takes the first CLI found.",
+          "section": "bar-passwordManager"
+        },
+        {
+          "id": "bar-passwordManager-clipboardClear",
+          "label": "Clipboard clear",
+          "key": "bar.passwordManager.clipboardClear",
+          "control": "stepper",
+          "min": 0,
+          "max": 120,
+          "step": 1,
+          "default": 30,
+          "detail": "Seconds before a copied secret leaves the clipboard (0 = never).",
+          "section": "bar-passwordManager"
+        },
+        {
+          "id": "bar-passwordManager-autoLock",
+          "label": "Auto lock",
+          "key": "bar.passwordManager.autoLock",
+          "control": "stepper",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 15,
+          "detail": "Minutes without use before the vault locks again (0 = never).",
+          "section": "bar-passwordManager"
+        },
+        {
+          "id": "bar-passwordManager-lockWithScreen",
+          "label": "Lock with screen",
+          "key": "bar.passwordManager.lockWithScreen",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-passwordManager"
+        },
+        {
+          "id": "bar-passwordManager-suggestForWindow",
+          "label": "Suggest for window",
+          "key": "bar.passwordManager.suggestForWindow",
+          "control": "toggle",
+          "default": true,
+          "detail": "Put the login matching the focused window first.",
+          "section": "bar-passwordManager"
+        },
+        {
+          "id": "bar-passwordManager-quickUnlock",
+          "label": "Quick unlock",
+          "key": "bar.passwordManager.quickUnlock",
+          "control": "toggle",
+          "default": false,
+          "detail": "Keep the backend session alive for this boot and gate re-opening behind PAM (fingerprint / system password) or an optional PIN.",
+          "section": "bar-passwordManager"
+        },
+        {
+          "id": "bar-portWatcher-enabled",
+          "label": "Enabled",
+          "key": "bar.portWatcher.enabled",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-autoRefresh",
+          "label": "Auto refresh",
+          "key": "bar.portWatcher.autoRefresh",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-refreshInterval",
+          "label": "Refresh interval",
+          "key": "bar.portWatcher.refreshInterval",
+          "control": "stepper",
+          "min": 0,
+          "max": 20000,
+          "step": 1,
+          "default": 5000,
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-showTcp",
+          "label": "Show tcp",
+          "key": "bar.portWatcher.showTcp",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-showUdp",
+          "label": "Show udp",
+          "key": "bar.portWatcher.showUdp",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-showLoopback",
+          "label": "Show loopback",
+          "key": "bar.portWatcher.showLoopback",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-showSystem",
+          "label": "Show system",
+          "key": "bar.portWatcher.showSystem",
+          "control": "toggle",
+          "default": false,
+          "detail": "Ports without an owning user process (system daemons, other users) are noise for the widget's purpose, so they are off.",
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-exposedOnly",
+          "label": "Exposed only",
+          "key": "bar.portWatcher.exposedOnly",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-notifyNewExposed",
+          "label": "Notify new exposed",
+          "key": "bar.portWatcher.notifyNewExposed",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-hideWhenEmpty",
+          "label": "Hide when empty",
+          "key": "bar.portWatcher.hideWhenEmpty",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-minPort",
+          "label": "Min port",
+          "key": "bar.portWatcher.minPort",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-maxPort",
+          "label": "Max port",
+          "key": "bar.portWatcher.maxPort",
+          "control": "stepper",
+          "min": 0,
+          "max": 131068,
+          "step": 1,
+          "default": 32767,
+          "detail": "Stop below the kernel's ephemeral range (32768+).",
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-watchPorts",
+          "label": "Watch ports",
+          "key": "bar.portWatcher.watchPorts",
+          "control": "text",
+          "default": "",
+          "detail": "Comma separated ports or ranges, e.g.",
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-ignorePorts",
+          "label": "Ignore ports",
+          "key": "bar.portWatcher.ignorePorts",
+          "control": "text",
+          "default": "",
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-ignoreProcesses",
+          "label": "Ignore processes",
+          "key": "bar.portWatcher.ignoreProcesses",
+          "control": "text",
+          "default": "",
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-portWatcher-sortMode",
+          "label": "Sort mode",
+          "key": "bar.portWatcher.sortMode",
+          "control": "text",
+          "default": "port",
+          "section": "bar-portWatcher"
+        },
+        {
+          "id": "bar-privacyPill-enabled",
+          "label": "Enabled",
+          "key": "bar.privacyPill.enabled",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-privacyPill"
+        },
+        {
+          "id": "bar-privacyPill-watchCamera",
+          "label": "Watch camera",
+          "key": "bar.privacyPill.watchCamera",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-privacyPill"
+        },
+        {
+          "id": "bar-privacyPill-watchMicrophone",
+          "label": "Watch microphone",
+          "key": "bar.privacyPill.watchMicrophone",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-privacyPill"
+        },
+        {
+          "id": "bar-privacyPill-watchScreen",
+          "label": "Watch screen",
+          "key": "bar.privacyPill.watchScreen",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-privacyPill"
+        },
+        {
+          "id": "bar-privacyPill-watchLocation",
+          "label": "Watch location",
+          "key": "bar.privacyPill.watchLocation",
+          "control": "toggle",
+          "default": false,
+          "detail": "GeoClue keeps its client latched while anything holds a position source — including this shell's own weather GPS — so watching it would pin the pill on.",
+          "section": "bar-privacyPill"
+        },
+        {
+          "id": "bar-privacyPill-pollInterval",
+          "label": "Poll interval",
+          "key": "bar.privacyPill.pollInterval",
+          "control": "stepper",
+          "min": 0,
+          "max": 4800,
+          "step": 1,
+          "default": 1200,
+          "section": "bar-privacyPill"
+        },
+        {
+          "id": "bar-privacyPill-expandDuration",
+          "label": "Expand duration",
+          "key": "bar.privacyPill.expandDuration",
+          "control": "stepper",
+          "min": 0,
+          "max": 16000,
+          "step": 1,
+          "default": 4000,
+          "detail": "How long the pill stays expanded before collapsing to the dot.",
+          "section": "bar-privacyPill"
+        },
+        {
+          "id": "bar-privacyPill-collapseToDot",
+          "label": "Collapse to dot",
+          "key": "bar.privacyPill.collapseToDot",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-privacyPill"
+        },
+        {
+          "id": "bar-privacyPill-showAppNames",
+          "label": "Show app names",
+          "key": "bar.privacyPill.showAppNames",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-privacyPill"
+        },
+        {
+          "id": "bar-privacyPill-ignoreApps",
+          "label": "Ignore apps",
+          "key": "bar.privacyPill.ignoreApps",
+          "control": "text",
+          "default": "",
+          "section": "bar-privacyPill"
+        },
+        {
+          "id": "bar-searchWidget-sizeMode",
+          "label": "Size mode",
+          "key": "bar.searchWidget.sizeMode",
+          "control": "text",
+          "default": "compact",
+          "section": "bar-searchWidget"
+        },
+        {
+          "id": "bar-searchWidget-sculptVariant",
+          "label": "Sculpt variant",
+          "key": "bar.searchWidget.sculptVariant",
+          "control": "text",
+          "default": "field",
+          "section": "bar-searchWidget"
+        },
+        {
+          "id": "bar-searchWidget-showShortcutHint",
+          "label": "Show shortcut hint",
+          "key": "bar.searchWidget.showShortcutHint",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-searchWidget"
+        },
+        {
+          "id": "bar-dateWidget-expressiveVariant",
+          "label": "Expressive variant",
+          "key": "bar.dateWidget.expressiveVariant",
+          "control": "text",
+          "default": "stack",
+          "section": "bar-dateWidget"
+        },
+        {
+          "id": "bar-dateWidget-neuralVariant",
+          "label": "Neural variant",
+          "key": "bar.dateWidget.neuralVariant",
+          "control": "text",
+          "default": "orbit",
+          "section": "bar-dateWidget"
+        },
+        {
+          "id": "bar-dateWidget-uppercase",
+          "label": "Uppercase",
+          "key": "bar.dateWidget.uppercase",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dateWidget"
+        },
+        {
+          "id": "bar-dateWidget-showYear",
+          "label": "Show year",
+          "key": "bar.dateWidget.showYear",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-dateWidget"
+        },
+        {
+          "id": "bar-clockWidget-neuralVariant",
+          "label": "Neural variant",
+          "key": "bar.clockWidget.neuralVariant",
+          "control": "text",
+          "default": "orbit",
+          "section": "bar-clockWidget"
+        },
+        {
+          "id": "bar-clockWidget-reliefVariant",
+          "label": "Relief variant",
+          "key": "bar.clockWidget.reliefVariant",
+          "control": "text",
+          "default": "split",
+          "section": "bar-clockWidget"
+        },
+        {
+          "id": "bar-clockWidget-showMeridiem",
+          "label": "Show meridiem",
+          "key": "bar.clockWidget.showMeridiem",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-clockWidget"
+        },
+        {
+          "id": "bar-sports-enable",
+          "label": "Enable",
+          "key": "bar.sports.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showBRA",
+          "label": "Show bra",
+          "key": "bar.sports.showBRA",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showBUND",
+          "label": "Show bund",
+          "key": "bar.sports.showBUND",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showCL",
+          "label": "Show cl",
+          "key": "bar.sports.showCL",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showCLA",
+          "label": "Show cla",
+          "key": "bar.sports.showCLA",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showEPL",
+          "label": "Show epl",
+          "key": "bar.sports.showEPL",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showLIGA",
+          "label": "Show liga",
+          "key": "bar.sports.showLIGA",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showLIG1",
+          "label": "Show lig1",
+          "key": "bar.sports.showLIG1",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showSERA",
+          "label": "Show sera",
+          "key": "bar.sports.showSERA",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showUECL",
+          "label": "Show uecl",
+          "key": "bar.sports.showUECL",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showUEL",
+          "label": "Show uel",
+          "key": "bar.sports.showUEL",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showWC",
+          "label": "Show wc",
+          "key": "bar.sports.showWC",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showWWC",
+          "label": "Show wwc",
+          "key": "bar.sports.showWWC",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-apiEnabled",
+          "label": "Api enabled",
+          "key": "bar.sports.apiEnabled",
+          "control": "toggle",
+          "default": true,
+          "detail": "Master switch for sports data: off stops every ESPN request (bar, dock, lock, island, timetable, search, AI, football page).",
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-teamFilter",
+          "label": "Team filter",
+          "key": "bar.sports.teamFilter",
+          "control": "text",
+          "default": "",
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-updateInterval",
+          "label": "Update interval",
+          "key": "bar.sports.updateInterval",
+          "control": "stepper",
+          "min": 0,
+          "max": 240,
+          "step": 1,
+          "default": 60,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-maxCardsPopup",
+          "label": "Max cards popup",
+          "key": "bar.sports.maxCardsPopup",
+          "control": "stepper",
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "default": 4,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showBeforeHours",
+          "label": "Show before hours",
+          "key": "bar.sports.showBeforeHours",
+          "control": "stepper",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 12,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-showAfterMinutes",
+          "label": "Show after minutes",
+          "key": "bar.sports.showAfterMinutes",
+          "control": "stepper",
+          "min": 0,
+          "max": 720,
+          "step": 1,
+          "default": 180,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-activeGameId",
+          "label": "Active game ID",
+          "key": "bar.sports.activeGameId",
+          "control": "text",
+          "default": "",
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-goalAnimation",
+          "label": "Goal animation",
+          "key": "bar.sports.goalAnimation",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-sports-cardAnimation",
+          "label": "Card animation",
+          "key": "bar.sports.cardAnimation",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-sports"
+        },
+        {
+          "id": "bar-onlyShowOnSingleMonitor",
+          "label": "Only show on single monitor",
+          "key": "bar.onlyShowOnSingleMonitor",
+          "control": "toggle",
+          "default": true,
+          "section": "bar"
+        },
+        {
+          "id": "bar-singleMonitorName",
+          "label": "Single monitor name",
+          "key": "bar.singleMonitorName",
+          "control": "text",
+          "default": "",
+          "section": "bar"
+        },
+        {
+          "id": "bar-timers-sculptVariant",
+          "label": "Sculpt variant",
+          "key": "bar.timers.sculptVariant",
+          "control": "text",
+          "default": "squeeze",
+          "section": "bar-timers"
+        },
+        {
+          "id": "bar-timers-showPomodoro",
+          "label": "Show pomodoro",
+          "key": "bar.timers.showPomodoro",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-timers"
+        },
+        {
+          "id": "bar-timers-showStopwatch",
+          "label": "Show stopwatch",
+          "key": "bar.timers.showStopwatch",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-timers"
+        },
+        {
+          "id": "bar-timers-showCountdowns",
+          "label": "Show countdowns",
+          "key": "bar.timers.showCountdowns",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-timers"
+        },
+        {
+          "id": "bar-utilButtons-sculptVariant",
+          "label": "Sculpt variant",
+          "key": "bar.utilButtons.sculptVariant",
+          "control": "text",
+          "default": "toolbar",
+          "section": "bar-utilButtons"
+        },
+        {
+          "id": "bar-utilButtons-showScreenSnip",
+          "label": "Show screen snip",
+          "key": "bar.utilButtons.showScreenSnip",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-utilButtons"
+        },
+        {
+          "id": "bar-utilButtons-showColorPicker",
+          "label": "Show color picker",
+          "key": "bar.utilButtons.showColorPicker",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-utilButtons"
+        },
+        {
+          "id": "bar-utilButtons-showMicToggle",
+          "label": "Show mic toggle",
+          "key": "bar.utilButtons.showMicToggle",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-utilButtons"
+        },
+        {
+          "id": "bar-utilButtons-showKeyboardToggle",
+          "label": "Show keyboard toggle",
+          "key": "bar.utilButtons.showKeyboardToggle",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-utilButtons"
+        },
+        {
+          "id": "bar-utilButtons-showDarkModeToggle",
+          "label": "Show dark mode toggle",
+          "key": "bar.utilButtons.showDarkModeToggle",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-utilButtons"
+        },
+        {
+          "id": "bar-utilButtons-showPerformanceProfileToggle",
+          "label": "Show performance profile toggle",
+          "key": "bar.utilButtons.showPerformanceProfileToggle",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-utilButtons"
+        },
+        {
+          "id": "bar-utilButtons-showScreenRecord",
+          "label": "Show screen record",
+          "key": "bar.utilButtons.showScreenRecord",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-utilButtons"
+        },
+        {
+          "id": "bar-utilButtons-isRecording",
+          "label": "Is recording",
+          "key": "bar.utilButtons.isRecording",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-utilButtons"
+        },
+        {
+          "id": "bar-utilButtons-showWallpaperToggle",
+          "label": "Show wallpaper toggle",
+          "key": "bar.utilButtons.showWallpaperToggle",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-utilButtons"
+        },
+        {
+          "id": "bar-utilButtons-showPhoneMirror",
+          "label": "Show phone mirror",
+          "key": "bar.utilButtons.showPhoneMirror",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-utilButtons"
+        },
+        {
+          "id": "bar-utilButtons-showLiveDraw",
+          "label": "Show live draw",
+          "key": "bar.utilButtons.showLiveDraw",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-utilButtons"
+        },
+        {
+          "id": "bar-workspaces-monochromeIcons",
+          "label": "Monochrome icons",
+          "key": "bar.workspaces.monochromeIcons",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-shown",
+          "label": "Shown",
+          "key": "bar.workspaces.shown",
+          "control": "stepper",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 5,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-showAppIcons",
+          "label": "Show app icons",
+          "key": "bar.workspaces.showAppIcons",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-alwaysShowNumbers",
+          "label": "Always show numbers",
+          "key": "bar.workspaces.alwaysShowNumbers",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-showNumberDelay",
+          "label": "Show number delay",
+          "key": "bar.workspaces.showNumberDelay",
+          "control": "stepper",
+          "min": 0,
+          "max": 1200,
+          "step": 1,
+          "default": 300,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-useWorkspaceMap",
+          "label": "Use workspace map",
+          "key": "bar.workspaces.useWorkspaceMap",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-maxWindowCount",
+          "label": "Max window count",
+          "key": "bar.workspaces.maxWindowCount",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 2,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-useNerdFont",
+          "label": "Use nerd font",
+          "key": "bar.workspaces.useNerdFont",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-activeIndicatorOpacity",
+          "label": "Active indicator opacity",
+          "key": "bar.workspaces.activeIndicatorOpacity",
+          "control": "stepper",
+          "min": 0,
+          "max": 400,
+          "step": 1,
+          "default": 100,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-dynamicWorkspaces",
+          "label": "Dynamic workspaces",
+          "key": "bar.workspaces.dynamicWorkspaces",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-useMaterialShapeForActiveIndicator",
+          "label": "Use material shape for active indicator",
+          "key": "bar.workspaces.useMaterialShapeForActiveIndicator",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-useRandomShapeForActiveIndicator",
+          "label": "Use random shape for active indicator",
+          "key": "bar.workspaces.useRandomShapeForActiveIndicator",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-useDirectionArrowForActiveIndicator",
+          "label": "Use direction arrow for active indicator",
+          "key": "bar.workspaces.useDirectionArrowForActiveIndicator",
+          "control": "toggle",
+          "default": false,
+          "detail": "The active indicator becomes a triangle pointing the way you just moved, then settles back into a circle.",
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-activeIndicatorShape",
+          "label": "Active indicator shape",
+          "key": "bar.workspaces.activeIndicatorShape",
+          "control": "text",
+          "default": "Pentagon",
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-dockShowActiveIndicator",
+          "label": "Dock show active indicator",
+          "key": "bar.workspaces.dockShowActiveIndicator",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-dockShowWindowDots",
+          "label": "Dock show window dots",
+          "key": "bar.workspaces.dockShowWindowDots",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-dockHoverEffect",
+          "label": "Dock hover effect",
+          "key": "bar.workspaces.dockHoverEffect",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-dockShowAppIcons",
+          "label": "Dock show app icons",
+          "key": "bar.workspaces.dockShowAppIcons",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-arranger-autoCloseGaps",
+          "label": "Auto close gaps",
+          "key": "bar.workspaces.arranger.autoCloseGaps",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-arranger-currentGap",
+          "label": "Current gap",
+          "key": "bar.workspaces.arranger.currentGap",
+          "control": "text",
+          "default": "onswitch",
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-workspaces-arranger-delay",
+          "label": "Delay",
+          "key": "bar.workspaces.arranger.delay",
+          "control": "stepper",
+          "min": 0,
+          "max": 2400,
+          "step": 1,
+          "default": 600,
+          "section": "bar-workspaces"
+        },
+        {
+          "id": "bar-weather-enable",
+          "label": "Enable",
+          "key": "bar.weather.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-weather"
+        },
+        {
+          "id": "bar-weather-enableGPS",
+          "label": "Enable gps",
+          "key": "bar.weather.enableGPS",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-weather"
+        },
+        {
+          "id": "bar-weather-city",
+          "label": "City",
+          "key": "bar.weather.city",
+          "control": "text",
+          "default": "",
+          "section": "bar-weather"
+        },
+        {
+          "id": "bar-weather-useUSCS",
+          "label": "Use uscs",
+          "key": "bar.weather.useUSCS",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-weather"
+        },
+        {
+          "id": "bar-weather-fetchInterval",
+          "label": "Fetch interval",
+          "key": "bar.weather.fetchInterval",
+          "control": "stepper",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 10,
+          "section": "bar-weather"
+        },
+        {
+          "id": "bar-indicators-notifications-showUnreadCount",
+          "label": "Show unread count",
+          "key": "bar.indicators.notifications.showUnreadCount",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-indicators"
+        },
+        {
+          "id": "bar-indicators-record-minimal",
+          "label": "Minimal",
+          "key": "bar.indicators.record.minimal",
+          "control": "toggle",
+          "default": false,
+          "detail": "Minimal drops the elapsed time and keeps the mark, in every design.",
+          "section": "bar-indicators"
+        },
+        {
+          "id": "bar-indicators-record-expressiveVariant",
+          "label": "Expressive variant",
+          "key": "bar.indicators.record.expressiveVariant",
+          "control": "text",
+          "default": "capsule",
+          "section": "bar-indicators"
+        },
+        {
+          "id": "bar-indicators-record-neuralVariant",
+          "label": "Neural variant",
+          "key": "bar.indicators.record.neuralVariant",
+          "control": "text",
+          "default": "duo",
+          "section": "bar-indicators"
+        },
+        {
+          "id": "bar-indicators-record-showLabel",
+          "label": "Show label",
+          "key": "bar.indicators.record.showLabel",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-indicators"
+        },
+        {
+          "id": "bar-indicators-record-animateDigits",
+          "label": "Animate digits",
+          "key": "bar.indicators.record.animateDigits",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-indicators"
+        },
+        {
+          "id": "bar-dashboardButton-orbVariant",
+          "label": "Orb variant",
+          "key": "bar.dashboardButton.orbVariant",
+          "control": "text",
+          "default": "filled",
+          "detail": "Orbs style: a solid disc per indicator, or a ring with the bar showing through it.",
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-sculptVariant",
+          "label": "Sculpt variant",
+          "key": "bar.dashboardButton.sculptVariant",
+          "control": "text",
+          "default": "tile",
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showCaffeine",
+          "label": "Show caffeine",
+          "key": "bar.dashboardButton.showCaffeine",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showVolume",
+          "label": "Show volume",
+          "key": "bar.dashboardButton.showVolume",
+          "control": "toggle",
+          "default": false,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showMic",
+          "label": "Show mic",
+          "key": "bar.dashboardButton.showMic",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showNetwork",
+          "label": "Show network",
+          "key": "bar.dashboardButton.showNetwork",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showBluetooth",
+          "label": "Show bluetooth",
+          "key": "bar.dashboardButton.showBluetooth",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showVpn",
+          "label": "Show vpn",
+          "key": "bar.dashboardButton.showVpn",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showTailscale",
+          "label": "Show tailscale",
+          "key": "bar.dashboardButton.showTailscale",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showNotifications",
+          "label": "Show notifications",
+          "key": "bar.dashboardButton.showNotifications",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showPomodoro",
+          "label": "Show pomodoro",
+          "key": "bar.dashboardButton.showPomodoro",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showStopwatch",
+          "label": "Show stopwatch",
+          "key": "bar.dashboardButton.showStopwatch",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showCountdowns",
+          "label": "Show countdowns",
+          "key": "bar.dashboardButton.showCountdowns",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showEasyEffects",
+          "label": "Show easy effects",
+          "key": "bar.dashboardButton.showEasyEffects",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        },
+        {
+          "id": "bar-dashboardButton-showDns",
+          "label": "Show dns",
+          "key": "bar.dashboardButton.showDns",
+          "control": "toggle",
+          "default": true,
+          "section": "bar-dashboardButton"
+        }
+      ]
+    }
+  ]
+}

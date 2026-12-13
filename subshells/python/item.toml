@@ -1,0 +1,212 @@
+id = "python"
+name = "Python"
+version = "1.5.0"
+summary = "Serpantinum's complete shell look, adapted for Ryoku"
+description = "Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop faces to Ryoku while using Ryoku's compositor and system services. Its OSD, notification card, system panel and password prompt can each be chosen on their own."
+license = "AGPL-3.0-or-later"
+authors = ["ilyamiro", "Ryoku Team"]
+tags = ["subshell", "panels", "launcher", "dock", "desktop-widgets"]
+origin = "upstream"
+upstream = "https://github.com/ilyamiro/serpantinum"
+accent = "#cba6f7"
+surface = "#1e1e2e"
+official = true
+
+screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/quick-actions.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png"]
+
+
+[shell]
+entry = "qml/Scene.qml"
+barEntry = "qml/components/bar/python/Main.qml"
+barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/calendar.png", "screenshots/bar/volume.png"]
+subshellOwns = ["polkit"]
+standaloneBar = true
+frameHost = "primary"
+owns = ["notifications", "notificationSound", "osd", "recording"]
+modules = []
+# Every part: I18n reads the chosen language, reusables play their sounds and draw
+# their shaders, MprisController fetches cover art; the festive GIFs and the
+# pixel logo stand in for the empty-state images.
+shared = [
+    "qml/assets/languages",
+    "qml/assets/shaders/**/*.qsb",
+    "qml/assets/sounds/reusables",
+    "qml/assets/sounds/quickactions",
+    "qml/assets/pushy-christmas.gif",
+    "qml/assets/pushy2-christmas.gif",
+    "qml/assets/logo-pixel.png",
+    "qml/media/art_fetch.sh",
+    "qml/assets/community",
+    "qml/assets/sounds/start",
+    "qml/scripts/ocr_langs.sh",
+    "qml/scripts/screenshot.sh",
+]
+# Runtime holds the panels host (popups loaded by name from panels/layouts.js) and
+# the settings window; their scripts and sounds load through Caching's payload paths.
+barInclude = [
+    "qml/network/NetworkPopup.qml",
+    "qml/volume/VolumePopup.qml",
+    "qml/agents/AgentsPopup.qml",
+    "qml/calendar/CalendarPopup.qml",
+    "qml/media/MusicPopup.qml",
+    "qml/notifications/NotificationCenter.qml",
+    "qml/syspanel/SystemPanel.qml",
+    "qml/notifications/types",
+    "qml/notifications/styles",
+    "qml/notifications/weather",
+    "qml/notifications/battery",
+    "qml/popouts/TrayBase.qml",
+    "qml/popouts/SideMusicPopout.qml",
+    "qml/quickactions/Floating.qml",
+    "qml/network/*.sh",
+    "qml/media/equalizer.sh",
+    "qml/calendar/Dashboard.qml",
+    "qml/scripts/system/can_hibernate.sh",
+    "qml/watchers/kb_locks.sh",
+    "qml/assets/logo.svg",
+    "qml/assets/tutorial.json",
+    "qml/assets/pushy.gif",
+    "qml/assets/pushy2.gif",
+    "qml/assets/sounds/guide",
+    "qml/assets/sounds/notifications",
+    "qml/assets/sounds/network",
+    "qml/assets/sounds/system",
+    "qml/assets/sounds/musicpopup",
+]
+
+[shell.ownsSetting]
+notifications = "python.general.notifications"
+notificationSound = "python.general.notifications"
+osd = "python.general.osd"
+
+[shell.preset]
+dock = "python"
+launcher = "python"
+
+[shell.settings]
+ipc = "python"
+call = "settings"
+args = []
+
+[[provides.dock]]
+id = "python"
+name = "Python"
+screenshots = ["screenshots/dock/desktop.png", "screenshots/dock/app-menu.png", "screenshots/dock/compact.png"]
+entry = "qml/components/dock/python/Main.qml"
+# Runtime holds the panels host (popups loaded by name from panels/layouts.js) and
+# the settings window; their scripts and sounds load through Caching's payload paths.
+include = [
+    "qml/network/NetworkPopup.qml",
+    "qml/volume/VolumePopup.qml",
+    "qml/agents/AgentsPopup.qml",
+    "qml/calendar/CalendarPopup.qml",
+    "qml/media/MusicPopup.qml",
+    "qml/notifications/NotificationCenter.qml",
+    "qml/syspanel/SystemPanel.qml",
+    "qml/notifications/types",
+    "qml/notifications/styles",
+    "qml/notifications/weather",
+    "qml/notifications/battery",
+    "qml/popouts/TrayBase.qml",
+    "qml/popouts/SideMusicPopout.qml",
+    "qml/quickactions/Floating.qml",
+    "qml/network/*.sh",
+    "qml/media/equalizer.sh",
+    "qml/calendar/Dashboard.qml",
+    "qml/scripts/system/can_hibernate.sh",
+    "qml/watchers/kb_locks.sh",
+    "qml/assets/logo.svg",
+    "qml/assets/tutorial.json",
+    "qml/assets/pushy.gif",
+    "qml/assets/pushy2.gif",
+    "qml/assets/sounds/guide",
+    "qml/assets/sounds/notifications",
+    "qml/assets/sounds/network",
+    "qml/assets/sounds/system",
+    "qml/assets/sounds/musicpopup",
+]
+
+[[provides.launcher]]
+id = "python"
+name = "Python"
+screenshots = ["screenshots/launcher/applications.png", "screenshots/launcher/search.png", "screenshots/launcher/calculator.png"]
+description = "The Python launcher: serpantinum's bar-attached search pill with usage ranking and a Files tab."
+entry = "qml/components/launcher/python/Main.qml"
+preview = "qml/components/launcher/python/Preview.qml"
+# Runtime holds the panels host (popups loaded by name from panels/layouts.js) and
+# the settings window; their scripts and sounds load through Caching's payload paths.
+include = [
+    "qml/network/NetworkPopup.qml",
+    "qml/volume/VolumePopup.qml",
+    "qml/agents/AgentsPopup.qml",
+    "qml/calendar/CalendarPopup.qml",
+    "qml/media/MusicPopup.qml",
+    "qml/notifications/NotificationCenter.qml",
+    "qml/syspanel/SystemPanel.qml",
+    "qml/notifications/types",
+    "qml/notifications/styles",
+    "qml/notifications/weather",
+    "qml/notifications/battery",
+    "qml/popouts/TrayBase.qml",
+    "qml/popouts/SideMusicPopout.qml",
+    "qml/quickactions/Floating.qml",
+    "qml/network/*.sh",
+    "qml/media/equalizer.sh",
+    "qml/calendar/Dashboard.qml",
+    "qml/scripts/system/can_hibernate.sh",
+    "qml/watchers/kb_locks.sh",
+    "qml/assets/logo.svg",
+    "qml/assets/tutorial.json",
+    "qml/assets/pushy.gif",
+    "qml/assets/pushy2.gif",
+    "qml/assets/sounds/guide",
+    "qml/assets/sounds/notifications",
+    "qml/assets/sounds/network",
+    "qml/assets/sounds/system",
+    "qml/assets/sounds/musicpopup",
+]
+
+[[provides.desktopWidgets]]
+id = "python"
+roster = "qml/components/desktopWidgets/python/roster.json"
+widget = "qml/components/desktopWidgets/python/Widget.qml"
+options = "qml/components/desktopWidgets/python/options"
+# Every qmldir singleton comes with the widgets too, Runtime among them.
+# Runtime holds the panels host (popups loaded by name from panels/layouts.js) and
+# the settings window; their scripts and sounds load through Caching's payload paths.
+include = [
+    "qml/network/NetworkPopup.qml",
+    "qml/volume/VolumePopup.qml",
+    "qml/agents/AgentsPopup.qml",
+    "qml/calendar/CalendarPopup.qml",
+    "qml/media/MusicPopup.qml",
+    "qml/notifications/NotificationCenter.qml",
+    "qml/syspanel/SystemPanel.qml",
+    "qml/notifications/types",
+    "qml/notifications/styles",
+    "qml/notifications/weather",
+    "qml/notifications/battery",
+    "qml/popouts/TrayBase.qml",
+    "qml/popouts/SideMusicPopout.qml",
+    "qml/quickactions/Floating.qml",
+    "qml/network/*.sh",
+    "qml/media/equalizer.sh",
+    "qml/calendar/Dashboard.qml",
+    "qml/scripts/system/can_hibernate.sh",
+    "qml/watchers/kb_locks.sh",
+    "qml/assets/logo.svg",
+    "qml/assets/tutorial.json",
+    "qml/assets/pushy.gif",
+    "qml/assets/pushy2.gif",
+    "qml/assets/sounds/guide",
+    "qml/assets/sounds/notifications",
+    "qml/assets/sounds/network",
+    "qml/assets/sounds/system",
+    "qml/assets/sounds/musicpopup",
+]
+
+[[provides.preset]]
+id = "python-default"
+name = "Python"
+description = "The complete Python desktop: its bar, dock, launcher, OSD, notification card, system panel and password prompt."
+file = "data/presets/python-default.json"

@@ -1,0 +1,383 @@
+# Upstream maintenance
+
+A port stays as close to its upstream as Ryoku allows. The update bot carries
+upstream changes into the port, file by file, and opens a draft PR for review.
+Nothing installs or switches the running desktop, and no upstream code runs.
+
+Python tracks Serpantinum `master`, Shima/iris tracks iNiR `main`, and Nomarchy
+tracks Omarchy **`quattro`**. Caelestia tracks Caelestia shell `main`, and the
+Caelestia CLI `main` for its colour schemes, with updates disabled until its port
+is repaired and accepted. Imi has no upstream to track; its integration file only
+derives its colour schemes and theme presets from its own theme files.
+
+```sh
+python3 -B tools/upstream.py list                 # items the bot tracks
+python3 -B tools/upstream.py status python        # offline divergence report
+python3 -B tools/upstream.py inspect python --out /tmp/python-upstream
+```
+
+## The integration file
+
+Each port has `data/upstream/integration.json` (schema 2):
+
+```json
+{
+  "schema": 2,
+  "enabled": true,
+  "reason": "",
+  "origin": "upstream",
+  "upstreams": [{"repo": "snowarch/iNiR", "branch": "main", "revision": "<40-character commit>"}],
+  "transform": ["imports:qs->inir"],
+  "rules": [{"from": "modules/iris/**", "to": "qml/inir/modules/iris/**"}],
+  "exceptions": {"modules/ii/overlay/Overlay.qml": "qml/inir/modules/ii/overlay/Overlay.qml"},
+  "excluded": {"assets/wallpapers/**": "Ryoku's wallpaper library is separate."},
+  "adapters": [{"target": "qml/inir/GlobalStates.qml", "reason": "Routes panels through Ryoku's bus."}],
+  "identityExclusions": {"mascot": "Kira is not licensed for redistribution."},
+  "bindingSources": ["defaults/niri/config.d/70-binds.kdl"],
+  "budget": {"maxPatchedLines": 4000},
+  "derive": []
+}
+```
+
+- `upstreams` lists one or more repositories, each with a tracked branch, a full
+  pinned commit and an optional `subdir`. Paths of the first upstream are
+  written plainly; paths of the others are written `owner/repo:path`.
+- `rules` map upstream globs to port paths. `**` matches any path and `*` one
+  path segment; the `to` template takes the same wildcards in the same order.
+  The first matching rule wins. A new upstream file that matches a rule is
+  adopted automatically, and so is a mapped file the port does not carry yet.
+- `exceptions` map single files that no rule places correctly. They win over
+  rules.
+- `excluded` and `identityExclusions` are globs with a reason. Excluded files
+  are never adopted. Identity exclusions also keep names, logos and mascots out
+  of derived contributions, as an upstream licence or notice requires.
+- `transform` lists the rewrites applied to every mapped upstream file; a rule
+  with its own `transform` replaces it. They run in order on `.qml`, `.js` and
+  `.mjs` files:
+  - `imports:qs->inir` renames a module prefix, because `qs` is reserved.
+  - `imports:qs->relative:qml` turns `import qs.a.b` into the quoted directory
+    import of `qml/a/b`, relative to the file.
+  - `imports:QtQuick@6.11` adds a version to a bare `import QtQuick`.
+  - `imports:drop-same-folder-qml` removes a quoted import of one `.qml` file in
+    the same folder, such as `import "./Card.qml"`. Same-folder types resolve
+    on their own, and such an import fails when Ryoku loads the file.
+- `adapters` are port files that Ryoku owns, such as entry points, service
+  bridges and `qmldir` files. `target` is a glob. An upstream change to an
+  adapter's source is a PR warning; the adapter is never merged. An adapter may
+  live under the item's `adapters/` folder, and the bot then copies it over its
+  target.
+- `bindingSources` names upstream shortcut files that the keybinding ledger
+  tracks.
+- `budget.maxPatchedLines` caps the lines the port changes after transforms;
+  `status --fetch` exits non-zero above it.
+- `origin` is `ryoku-original` for an item with no upstream. It then lists no
+  upstreams and the bot skips it.
+
+Schema-1 files still load: their mappings become exceptions and their protected
+globs become adapters. `tools/new.py subshell <id> --upstream owner/repo
+--revision <commit>` writes a schema-2 file with no rules yet.
+
+## Lock, divergence and conflicts
+
+`data/upstream/lock.json` records, for each port file, the upstream path, its git
+blob id and sha256, the sha256 after transforms, and `since`: the upstream
+commit the file was last merged with. The bot merges each file against its own
+`since`, so a file backported from a newer commit, or one left behind by a
+conflict, still gets the right base.
+
+`tools/upstream.py status <id>` writes `data/upstream/divergence.json`. It classes
+every port file as `identical`, `transformed-only`, `patched` (with lines
+changed), `adapter`, `ryoku-only`, `dropped` (mapped but absent) or `unverified`
+(no lock entry yet). Offline it compares the lock's digests. With `--fetch` it
+reads upstream, counts patched lines and fills missing lock entries. These files
+ship with the item, so run `python3 tools/build.py` before committing them.
+
+`data/upstream/conflicts.json` lists the files an update could not merge.
+`build.py --check` fails while it lists anything. Resolve each file by hand,
+then record it:
+
+```sh
+python3 -B tools/upstream.py resolve python qml/bar/TopBar.qml
+```
+
+That drops the entry and moves the file's `since` to the current pin. Rebuild
+the manifest with `python3 tools/build.py` before committing.
+
+## Per-file updates
+
+For every upstream commit range the bot:
+
+1. applies the transforms to the merge base and to upstream, then three-way
+   merges them with the port file, so a renamed import is not a conflict;
+2. writes each clean file and moves its `since` forward;
+3. keeps the previous port file when the merge conflicts, and lists it in the PR
+   and in `conflicts.json`;
+4. follows upstream renames, moving the port file when a rule places it
+   elsewhere. A file deleted in one place but present at another path, in the
+   same upstream or another one, that maps onto the same port file is a move: the
+   port file stays and is merged against its old content;
+5. adopts new upstream files that match a rule;
+6. warns when the source of an adapter changes;
+7. advances the pin, even when files conflict.
+
+A pin stays where it is only when upstream history was rewritten. A changed
+upstream licence or notice, a new global shortcut without a ledger decision, a
+file that would register a platform chord, or a removed file that an adapter
+`qmldir` still lists is a conflict. Static
+catalogue validation still rolls back the whole update on failure, including the
+generated manifests and registry. Symlinked output files or parents are refused
+before any file is written. Policy changes to `integration.json` must be
+reviewed on the base branch first; only the pins move on the rolling branch.
+
+Clean updates bump the port's patch version and pause downloads until the owner
+accepts them. Shima's separately assembled optional runtime keeps its own
+`data/runtime/upstream.json` pin, patches and integrity checks; this tool does
+not advance it.
+
+## Bootstrapping a port
+
+`adopt` writes a candidate integration for a port that has none:
+
+```sh
+python3 -B tools/upstream.py adopt gokko --upstream 0-ss/MacShell --branch main
+```
+
+It matches each port file to an upstream file by git blob id, then by line
+similarity with a bonus for the same file name. It writes
+`data/upstream/integration.candidate.json` (disabled, exceptions only) and prints
+every match with its score. It never overwrites an existing integration or a
+port file. Review the matches, turn repeated shapes into rules, add exclusions
+and adapters, rename the file to `integration.json` and enable it.
+
+`discover-pin` finds the upstream commit a port really matches. It walks the
+upstream history of every mapped file and reports the commit that matches the
+most files. With `--write` it records each matching file's `since` in
+`lock.json`. Transformed files are compared after transforms, against the 40
+newest versions of each file.
+
+```sh
+python3 -B tools/upstream.py discover-pin iris --write
+```
+
+## Automatic update PRs
+
+`upstream-updates.yml` runs daily at 07:23 UTC, or manually for one item and
+base branch. Its matrix is `tools/upstream.py list --json`, every item with an
+integration that tracks an upstream, so a new port joins without a workflow
+edit. Items run one at a time. Each item has one rolling `upstream/<id>` draft
+PR; the bot never merges it.
+
+The workflow reads trusted tools from the base branch and works in a separate
+candidate checkout. Existing contributor commits are kept. It merges a newer
+base normally, regenerating only generated manifest/registry conflicts. Source
+conflicts require review. No reset or force push is used; a remote advance
+rejects the push. Existing maintainer PR notes remain outside the generated block.
+
+No upstream installer, executable, test or extractor input runs in the
+write-token job. Upstream bytes are only read: archive bytes are checked against
+git blob ids and read without extraction, and transforms and extractors are
+static text readers. The publishing step alone receives credentials. An existing
+ready PR returns to draft before another update is pushed. Publication refuses
+to reuse a head that already has a PR targeting another base branch.
+
+PR creation and read-only CI dispatch recover on the next run even when the
+source pin has already advanced. A PR-body marker records the commit for which
+GitHub accepted the dispatch; it does not claim tests passed. Unchanged runs
+preserve ready status and do not dispatch again. If dispatch succeeds but its
+marker cannot be saved, retry may dispatch that commit twice.
+
+The PR body lists new upstream contributions ("New: ..."), conflicts to
+resolve, warnings, adopted files, changed files, old and new shortcut
+inventories, and upstream authors with commit links. `data/upstream/credits.json`
+keeps full commit lists across batches; `acceptedRevision` identifies what was
+actually imported. Existing licences, NOTICE and original git authors remain.
+Maintenance commits do not add co-authorship trailers. `inspect` writes the same
+report to a folder without touching the repository, and also runs on a
+disabled integration.
+
+After resolving a PR, run independent/full/mixed/unload checks, both desktop
+design sources and palette modes, new native images for changed UI and current
+resource measurements. Previous images and measurements are historical, never
+relabelled.
+
+## Shortcut ownership and contribution gates
+
+| Default | Owner | Public command |
+| --- | --- | --- |
+| Super+W | Ryogami | `ryogami wallpaper ui` |
+| Super+V | Ryoku clipboard | `ryoku-shell clipboard` |
+| Super+Escape | Ryoku control menu | `ryoku-shell quicksettings` |
+| Super+, | Ryoku Hub | `ryoku-shell hub open` |
+| Super+. | Active subshell's settings | `ryoku-shell subshell-settings` |
+| Super+Space | Launcher | `ryoku-shell launcher` |
+| Super+K | Kit | `ryoku-shell cheatsheet` |
+| Super+Tab | Overview | `ryoku-shell overview` |
+| Super+L | Lock screen | `ryoku-shell lock` |
+
+These are platform chords. An item never binds them; Ryoku routes them to the
+component the user selected. The first five must appear in every ledger as
+`platform` rows. Follow any user remap in Settings. Never install upstream
+compositor keymaps. Window-management defaults stay in Ryoku's provider
+catalogue. Optional commands use public services/IPC; custom chords are
+registered through Ryoku Settings > Windows > Keyboard shortcuts, preserving
+user overrides.
+
+Every new shell/bar includes `data/keybindings.json` and generated
+`data/KEYBINDINGS.md`; the templates include the five documented platform
+actions. Inventory all upstream definitions and local global-shortcut objects,
+including dynamic ones.
+
+Definitions are classed by where they come from:
+
+- A compositor keymap (any source that is not `.qml`, `.js` or `.mjs`) is
+  excluded automatically, because Ryoku never installs it. The bot refreshes its
+  digest and inventory on its own.
+- An in-window `Shortcut` or other script line registers no global chord and
+  ships with its file; it is excluded automatically too.
+- A QML `GlobalShortcut`, `CustomShortcut` or `IpcHandler` definition needs a
+  decision: record a working command or remap, or explain a deliberate
+  exclusion. `unported` blocks acceptance, and a new one in an upstream update
+  is a conflict. Wrapper and qualified types count too: any type whose name
+  ends in `GlobalShortcut`, `CustomShortcut` or `IpcHandler`, such as ii's
+  `CompositorGlobalShortcut`, `BusIpcHandler` or `Hyprland.GlobalShortcut`.
+  Each row records the shortcut's `name` or the IPC `target`, in any
+  declaration form, including `property IpcHandler h: IpcHandler { ... }`.
+
+JSON alone is not proof that a command or registration works. Verify both with
+native provider tests.
+
+```sh
+python3 -B tools/keybindings.py inventory path/to/bindings.lua
+python3 -B tools/keybindings.py announce subshells/my-shell
+python3 -B tools/keybindings.py check --base origin/main
+```
+
+Keep relative source paths, exact digests and definition IDs (`sourceId`).
+Inventories cover Lua calls, KDL chords, QML shortcut objects, Sway
+`bindsym`/`bindcode` and Mango `bind` variants. Unresolved variables and keycodes
+retain their raw definitions for review rather than guessing a chord.
+
+## Activation and permissions
+
+Scheduled workflows run from the repository default branch. Publish and merge
+this workflow/tooling there to activate daily runs. A manual trial can choose the
+implementation branch as both workflow ref and base. Under repository Settings >
+Actions > General, allow Actions to create pull requests. The maintenance job
+uses contents, pull-request and workflow-dispatch write permissions, with no
+automatic approval or merge.
+
+The repository token needs no extra secret. Explicit read-only workflow dispatch
+avoids depending on PR-event runs that GitHub may hold for approval. See
+[GitHub token behavior](https://docs.github.com/en/actions/concepts/security/github_token)
+and [repository workflow settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository).
+
+An organization can supply an optional short-lived App token as
+`UPSTREAM_BOT_TOKEN` through its existing secret infrastructure. No account
+password or token belongs in git. Permission errors stop publication without
+switching accounts or force-pushing.
+
+## Derived contributions
+
+Widget rosters, colour schemes, presets and component candidates are generated
+from upstream sources, not written by hand. `integration.json` `derive` lists the
+extractors:
+
+```json
+"derive": [
+  {"extractor": "serpantinum-widget-registry", "from": "src/quickshell/widgets/WidgetRegistry.qml",
+   "translations": "src/assets/languages/en.json", "prefix": "python"},
+  {"extractor": "json-palettes", "from": "src/assets/themes/*.json"}
+]
+```
+
+`from` is an upstream path or glob. The extractor reads the item's own copy,
+found through the integration rules, or through `local` when an entry sets it.
+That keeps `build.py` offline and deterministic. When the bot runs on upstream
+head it reads the checkout instead, and writes nothing, to list what is new in
+the PR body. A source the item does not carry yet is a warning; its derived
+files stay as they are until the bot materialises it.
+
+| Extractor | Reads | Produces |
+| --- | --- | --- |
+| `ii-widgets-registry` | ii `WidgetsRegistry.qml` `builtinWidgets` (`widgetId`, `name`, `category`, `qmlPath`, `icon`, `configPage`) | roster |
+| `serpantinum-widget-registry` | `WidgetRegistry.qml` `types`; one size per variant; `translations` resolves `I18n.t` keys | roster |
+| `inir-widgets-list` | iNiR `widgets.list`, one widget folder per id | roster |
+| `macshell-widgets` | MacShell `MacWidgets.qml` `typeNames` and `sizeNames` | roster |
+| `macshell-accents` | MacShell `MacDock.qml` `accentChoices` and the System Settings tones (`contentSolid`, `card`, `text` as `dark ? ... : ...`); one scheme per accent with a dark and a light palette | `data/colorschemes/<id>.json` |
+| `json-palettes` | Serpantinum theme JSON, Omarchy `colors.toml` | `data/colorschemes/<id>.json` |
+| `json-presets` | style preset JSON; `settings` maps keys to Ryoku settings, `drop` names dropped keys with a reason | `data/presets/<id>.json` |
+| `caelestia-schemes` | Caelestia CLI `data/schemes/<name>/<flavour>/<mode>.txt`; one scheme per name and flavour, the base flavour (`default`, `medium`, `main`) or a single one left out of the id | `data/colorschemes/<id>.json` |
+| `scheme-presets` | the source of the colour scheme extractor `schemes` names; one preset per palette that wears that scheme in its mode (`system.mode`, `system.colorscheme`), a scheme's light palette under `<name>-light`. `windows` adds one `system.windows` block to every preset (an upstream whose themes put the accent on window borders); `schemeOptions` passes the scheme extractor its own entry keys | `data/presets/<id>.json` |
+| `omarchy-themes` | Omarchy `themes/<name>/colors.toml` (mode, colour scheme) and the window look picking the theme gives: the theme's `hyprland.lua`, else the borders `template` (`default/themed/hyprland.lua.tpl`) renders, over `looknfeel` (`default/hypr/looknfeel.lua`); every preset carries the borders and each window key some theme changes. Other Lua calls are left out with a warning | `data/presets/<id>.json` |
+| `iris-looks` | iNiR `IrisThemes.qml` `curated` with `extraPaths`, `excludedPaths`, `dockPaths` and the fallbacks of `IrisOptions.qml` (`options`) `studioRows`; `prefix` is the store prefix, `design` the dock design, `drop` names paths left out with a reason | `data/presets/<id>.json` |
+| `component-folders` | the folders under `from`; `folders` maps names to kinds, `ignore` gives reasons, `manifest` names a file holding `name` and `description` | component candidates |
+
+The roster goes to the file of the item's `[[provides.desktopWidgets]]` row
+(`widgets` picks the row when there are several). Widget prefixes are `prefix`
+plus the widget id in camel case. Colour schemes, presets and components get the
+id `<item>-<name>`. `data/upstream/contributions.json` records what was derived.
+The build turns its `colorscheme`, `preset` and `settings` rows into provides
+rows; a hand-written row with the same id wins.
+
+Extractors read source text; they never run it. QML registries are read as
+literals, and only `String.fromCodePoint`, `Translation.tr`, `I18n.t`,
+`Qt.resolvedUrl` and the `typeof I18n` guard are evaluated. Anything the
+extractor needs that is not one of these fails the run, and so do unknown keys
+and malformed files. Nothing is dropped silently. These are warnings instead:
+
+- a registry entry without its face file;
+- a face folder without a registry entry;
+- an upstream folder that is neither mapped nor ignored;
+- on a bot run only, a mapped folder that upstream no longer has (the item tree
+  carries just the folders it ports, so a build does not warn about the others);
+- an empty or wallpaper-generated palette.
+
+Names in `identityExclusions` are left out with a warning. Shima excludes the
+`mascot` widget this way, because iNiR does not license Kira.
+
+Palettes map onto the Noctalia roles by inverting each port's own bridge. A
+Serpantinum theme is light when its `base` colour is light. Preset settings never
+carry palette, light/dark or design keys; a mapped setting that Ryoku protects
+fails the run. What an upstream theme changes outside the shell goes to the
+preset's `system` block instead ([items.md](items.md#data-kinds)). The
+`ambxst-preset-dirs` entry's `system` list (`windows`, `fonts`, `mode`,
+`colorscheme`) derives it from each Ambxst preset the way Ambxst applies it:
+`compositor.json` with its `sync*` toggles for windows, `theme.json` for fonts
+and light, dark or OLED, and `wallpaper.json` `activeColorPreset` for the colour
+scheme, resolved to the scheme derived from `assets/colors/<Name>`. An Ambxst
+colour role with no Ryoku palette role fails the run. `fontFamilies` maps an
+upstream font family to the one the item ships under `[[fonts]]` when the names
+differ (0xta: `"Terminus"` to `"Terminus (TTF)"`), in the system fonts and the
+item's own `theme.font`/`theme.monoFont` settings alike. The font files are not
+derived; update them by hand with their checksums in `PROVENANCE.txt`.
+
+### Overrides
+
+Upstream does not carry Ryoku's labels, Material icon names, Japanese gloss or
+prefixes. `data/upstream/contrib-overrides.json` holds them, keyed by id, and
+wins over derived values:
+
+```json
+{
+  "schema": 1,
+  "desktopWidgets": {
+    "mediaControls": {"prefix": "irisMedia", "label": "Now Playing", "icon": "music_note", "gloss": "音楽", "sizes": ["small", "medium", "large"]},
+    "editorial": {"kind": "canvas", "sizes": []}
+  },
+  "colorscheme": {"python-ayu-dark": {"name": "Ayu Dark", "description": "..."}},
+  "preset": {"python-calm": {"name": "Calm"}}
+}
+```
+
+Widget overrides take `label`, `gloss`, `prefix`, `icon`, `kind` (`face` or
+`canvas`), `sizes` and `style` (`ryoku` or `original`, the look the widget starts
+in; see `docs/shells.md`). Colour scheme and preset overrides take `name` and
+`description`. Any other field fails the run, and an override that matches
+nothing is a warning.
+
+Without an override, a widget's label comes from upstream and its icon is
+`widgets`.
+
+```sh
+python3 -B tools/upstream.py derive python
+```

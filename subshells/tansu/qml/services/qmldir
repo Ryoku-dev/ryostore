@@ -1,0 +1,74 @@
+module tansu.services
+ActivationEntry 1.0 ActivationEntry.qml
+singleton AppFontService 1.0 AppFontService.qml
+AppSource 1.0 AppSource.qml
+singleton AppThemeService 1.0 AppThemeService.qml
+singleton BarLayoutService 1.0 BarLayoutService.qml
+singleton BarPositionService 1.0 BarPositionService.qml
+singleton BarStyleService 1.0 BarStyleService.qml
+BatterySource 1.0 BatterySource.qml
+singleton CalendarCardService 1.0 CalendarCardService.qml
+singleton ClipboardWatcher 1.0 ClipboardWatcher.qml
+singleton ClockService 1.0 ClockService.qml
+singleton ComponentActivation 1.0 ComponentActivation.qml
+singleton DesktopMonitors 1.0 DesktopMonitors.qml
+singleton DesktopPresetService 1.0 DesktopPresetService.qml
+singleton DiscordVoiceService 1.0 DiscordVoiceService.qml
+singleton DockService 1.0 DockService.qml
+singleton EditGrid 1.0 EditGrid.qml
+singleton EditMode 1.0 EditMode.qml
+singleton EqualizerService 1.0 EqualizerService.qml
+ExtrasSource 1.0 ExtrasSource.qml
+singleton FilesStackService 1.0 FilesStackService.qml
+singleton FocusService 1.0 FocusService.qml
+singleton GameModeService 1.0 GameModeService.qml
+singleton HookService 1.0 HookService.qml
+singleton HyprlandData 1.0 HyprlandData.qml
+singleton HyprlandSettings 1.0 HyprlandSettings.qml
+singleton IconCursorService 1.0 IconCursorService.qml
+singleton IdleService 1.0 IdleService.qml
+singleton ImageService 1.0 ImageService.qml
+singleton KeyboardLayoutService 1.0 KeyboardLayoutService.qml
+singleton KeyboardService 1.0 KeyboardService.qml
+singleton LockCropService 1.0 LockCropService.qml
+singleton LockState 1.0 LockState.qml
+singleton LyricsService 1.0 LyricsService.qml
+MediaSource 1.0 MediaSource.qml
+MediaTap 1.0 MediaTap.qml
+singleton NiriWorkspaces 1.0 NiriWorkspaces.qml
+singleton NotesService 1.0 NotesService.qml
+NotificationSource 1.0 NotificationSource.qml
+singleton OSDSource 1.0 OSDSource.qml
+singleton PackageUpdatesService 1.0 PackageUpdatesService.qml
+singleton PaletteService 1.0 PaletteService.qml
+singleton PcCavaService 1.0 PcCavaService.qml
+singleton PhoneLink 1.0 PhoneLink.qml
+singleton PinnedAppsService 1.0 PinnedAppsService.qml
+singleton PluginService 1.0 PluginService.qml
+singleton PolkitService 1.0 PolkitService.qml
+singleton PopupHandoff 1.0 PopupHandoff.qml
+singleton PowerBusyService 1.0 PowerBusyService.qml
+singleton PresetWidgets 1.0 PresetWidgets.qml
+singleton PrivacyService 1.0 PrivacyService.qml
+QuickSource 1.0 QuickSource.qml
+singleton RegionService 1.0 RegionService.qml
+ResourceSource 1.0 ResourceSource.qml
+RyokuRoutes 1.0 RyokuRoutes.qml
+singleton ScrollOverviewService 1.0 ScrollOverviewService.qml
+singleton SettingsService 1.0 SettingsService.qml
+singleton ShelfService 1.0 ShelfService.qml
+singleton ShellScale 1.0 ShellScale.qml
+singleton StatusIconsService 1.0 StatusIconsService.qml
+singleton ThemeService 1.0 ThemeService.qml
+singleton TimerService 1.0 TimerService.qml
+singleton TodoService 1.0 TodoService.qml
+TraySource 1.0 TraySource.qml
+singleton UpdateService 1.0 UpdateService.qml
+singleton UserCardService 1.0 UserCardService.qml
+singleton VisualizerService 1.0 VisualizerService.qml
+singleton WallhavenService 1.0 WallhavenService.qml
+singleton WallpaperService 1.0 WallpaperService.qml
+singleton WeatherCardService 1.0 WeatherCardService.qml
+WeatherSource 1.0 WeatherSource.qml
+singleton WelcomeService 1.0 WelcomeService.qml
+singleton WidgetClones 1.0 WidgetClones.qml

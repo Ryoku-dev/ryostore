@@ -1,0 +1,86 @@
+Python (subshells/python/)
+
+Python is a Ryoku subshell based on Serpantinum, created by ilyamiro and
+contributors (https://github.com/ilyamiro/serpantinum). It is a modified
+version: the QML surfaces are ported near-verbatim, while the data plane runs
+through Ryoku's window-manager seam, settings daemon, palette and services.
+
+This port tracks Serpantinum at commit 492ed93 (release 2.6.4 plus the
+clipboard and flake commits after it on master). It includes the upstream
+bars, faces, media surfaces, calendar dashboard, guide and standalone settings
+window, launcher, policy prompt presentation, quick actions, notification
+card styles, wellbeing views, widget-face library and the opt-in Christmas
+decorations. Ryoku supplies the application catalogue, clipboard history,
+policy agent, recorder, notifications, wallpaper, window-manager state,
+configuration storage, dock host and widget host.
+
+Python 1.4.0 moved the port from 3619689 (2.3.1) to 492ed93 with a per-file
+three-way merge. Upstream's new service singletons are Ryoku seams with
+upstream's members: Compositor over Ryoku's window-manager state, Spectrum
+over Ryoku's shared audio bars (replacing serpantinum-audio and the old Cava
+seam), Brightness over Ryoku's display devices (replacing serpantinum-core),
+Connectivity over Ryoku's network and Bluetooth services, and Gamma over
+Ryoku's night light (replacing serpantinum-gamma and the old BlueLight seam).
+CPU, RAM and temperature histories are sampled from Ryoku's system readings.
+Weather and location still come from Ryoku's daemon weather service and
+Ryoku's location and unit settings. Not taken: the serpantinum-core,
+serpantinum-audio and serpantinum-gamma binaries, app theming (Matugen
+templates for other applications), settings and community presets and their
+preset servers, the government weather-alert fetcher, the usage ping, the
+widget editor and picker, the wallpaper engine and picker, the lock screen and
+its intro effects, the colour picker and the release notes window.
+
+The port intentionally leaves out Ski and its file picker and pins, the lock
+editor, fingerprint and PAM code, Serpantinum's screenshot and OCR stack,
+Tesseract integration, installers and AUR or Nix packaging, telemetry, updater
+and first-run flow, plus the unused private launcher and clipboard hosts.
+Wallpaper, capture, qylock, idle, updates, Super+Escape,
+desktop widgets and the universal dock remain Ryoku surfaces.
+
+Serpantinum is released under the GNU Affero General Public License, version 3
+or later (https://www.gnu.org/licenses/agpl-3.0.html); LICENSE beside this file
+is its text. The ported portions of this directory stay under that license.
+
+qml/components/desktopWidgets/python/components/ and the option pages in qml/components/desktopWidgets/python/options/ come from
+Ryoku (https://github.com/Ryoku-dev/ryoku, ryoku/shell/quickshell/shell/modules/
+desktop/) and stay under Ryoku's GPL-3.0-or-later.
+
+Ryoku itself is GPL-3.0-or-later, and the two licenses combine: AGPL-3.0
+section 13 grants permission to "link or combine any covered work with a work
+licensed under version 3 of the GNU General Public License into a single
+combined work, and to convey the resulting work", with the AGPL continuing to
+apply to the ported part and GPL-3.0 governing the rest. Python is distributed
+through the Ryoku catalogue on that basis. The section's remote-network clause
+asks nothing of a desktop shell because no component here is served to remote
+users over a network. The complete source of every shipped part is available
+from the Ryostore Revamped repository
+(https://github.com/Ryoku-dev/ryostore).
+
+The names "Serpantinum" and its logo belong to ilyamiro. Python is not
+Serpantinum and does not carry its identity; saying truthfully that Python is
+"based on Serpantinum by ilyamiro" is the attribution this port keeps, shown
+here, in the subshell's About page and in the Ryoku catalogue.
+
+Ryoku 1.1.0 organization: full-subshell extras, bar, dock and launcher have
+separate public entrypoints. Shared runtime owns lifecycles, lazy panels and
+settings. The dock owns its app menu. The previous Main.qml panel host is now
+qml/panels/Host.qml; panel geometry and launcher action metadata are separated.
+No upstream version change is implied. Existing attribution and licenses apply.
+
+Python 1.3.0 offers its OSD, notification card, system panel and password
+prompt as separate parts. The wrappers in qml/components/ are Ryoku adapters
+that host the ported files unchanged. It also carries Serpantinum's theme files
+(src/assets/themes, unchanged from 3619689 through 492ed93, in qml/assets/themes/), which
+Ryoku turns into colour schemes.
+
+IPC targets Ryoku answers itself carry the item's prefix: the OSD controller's
+`osd` target (qml/singletons/widgetcontrols/OsdController.qml) is
+`python-osd`, and the guide's OSD preview button calls it there.
+
+The agent marks in qml/assets/agents/ (claude.svg, codex.svg,
+opencode-mark.svg) are unchanged copies of the ones the QS Bar item in this
+store ships in subshells/qsbar/qml/assets/. They identify the tools whose usage
+the Agents popup and bar pill show. The Claude, Codex and OpenCode names and
+marks belong to their owners (Anthropic, OpenAI and the OpenCode project); no
+licence to them is granted by this item, and Python is not affiliated with or
+endorsed by them.

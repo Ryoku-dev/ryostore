@@ -1,0 +1,1282 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "island",
+      "title": "Dynamic island",
+      "icon": "capsule",
+      "sections": [
+        {
+          "id": "dynamicIsland",
+          "title": "Dynamic island"
+        },
+        {
+          "id": "dynamicIsland-monitor",
+          "title": "Monitor"
+        },
+        {
+          "id": "dynamicIsland-behavior",
+          "title": "Behavior"
+        },
+        {
+          "id": "dynamicIsland-appearance",
+          "title": "Appearance"
+        },
+        {
+          "id": "dynamicIsland-notch",
+          "title": "Notch"
+        },
+        {
+          "id": "dynamicIsland-pills",
+          "title": "Pills"
+        },
+        {
+          "id": "dynamicIsland-dashboard",
+          "title": "Dashboard"
+        },
+        {
+          "id": "dynamicIsland-widgets",
+          "title": "Widgets"
+        }
+      ],
+      "rows": [
+        {
+          "id": "dynamicIsland-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "dynamicIsland"
+        },
+        {
+          "id": "dynamicIsland-style",
+          "label": "Style",
+          "key": "dynamicIsland.style",
+          "control": "text",
+          "default": "pills",
+          "detail": "\"notch\" hangs from the top edge (the legacy look); \"pills\" is the floating cluster of up to three islands.",
+          "section": "dynamicIsland"
+        },
+        {
+          "id": "dynamicIsland-monitor-followFocus",
+          "label": "Follow focus",
+          "key": "dynamicIsland.monitor.followFocus",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-monitor"
+        },
+        {
+          "id": "dynamicIsland-monitor-name",
+          "label": "Name",
+          "key": "dynamicIsland.monitor.name",
+          "control": "text",
+          "default": "",
+          "section": "dynamicIsland-monitor"
+        },
+        {
+          "id": "dynamicIsland-behavior-autoHide",
+          "label": "Auto hide",
+          "key": "dynamicIsland.behavior.autoHide",
+          "control": "toggle",
+          "default": false,
+          "section": "dynamicIsland-behavior"
+        },
+        {
+          "id": "dynamicIsland-behavior-hideOnFullscreen",
+          "label": "Hide on fullscreen",
+          "key": "dynamicIsland.behavior.hideOnFullscreen",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-behavior"
+        },
+        {
+          "id": "dynamicIsland-behavior-sideExpandDwellMs",
+          "label": "Side expand dwell ms",
+          "key": "dynamicIsland.behavior.sideExpandDwellMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 640,
+          "step": 1,
+          "default": 160,
+          "detail": "Hover is an intent, not a hit: see IslandHoverIntent.",
+          "section": "dynamicIsland-behavior"
+        },
+        {
+          "id": "dynamicIsland-behavior-dashboardDwellMs",
+          "label": "Dashboard dwell ms",
+          "key": "dynamicIsland.behavior.dashboardDwellMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 1280,
+          "step": 1,
+          "default": 320,
+          "section": "dynamicIsland-behavior"
+        },
+        {
+          "id": "dynamicIsland-behavior-collapseGraceMs",
+          "label": "Collapse grace ms",
+          "key": "dynamicIsland.behavior.collapseGraceMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 1800,
+          "step": 1,
+          "default": 450,
+          "detail": "One grace for the island and for its bubbles; see IslandPolicy.collapseGraceMs.",
+          "section": "dynamicIsland-behavior"
+        },
+        {
+          "id": "dynamicIsland-behavior-quietWindowMs",
+          "label": "Quiet window ms",
+          "key": "dynamicIsland.behavior.quietWindowMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 4800,
+          "step": 1,
+          "default": 1200,
+          "detail": "How long state-derived triggers stay muted after a boot, a reload or an unlock, when the system restores state in bulk.",
+          "section": "dynamicIsland-behavior"
+        },
+        {
+          "id": "dynamicIsland-behavior-holdToReveal",
+          "label": "Hold to reveal",
+          "key": "dynamicIsland.behavior.holdToReveal",
+          "control": "toggle",
+          "default": false,
+          "detail": "Hold to reveal: the dashboard only opens once the pointer has rested on the island for this long, and the island swells while it waits so the hold is visible.",
+          "section": "dynamicIsland-behavior"
+        },
+        {
+          "id": "dynamicIsland-behavior-holdToRevealMs",
+          "label": "Hold to reveal ms",
+          "key": "dynamicIsland.behavior.holdToRevealMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 2800,
+          "step": 1,
+          "default": 700,
+          "section": "dynamicIsland-behavior"
+        },
+        {
+          "id": "dynamicIsland-behavior-clickToOpenDashboard",
+          "label": "Click to open dashboard",
+          "key": "dynamicIsland.behavior.clickToOpenDashboard",
+          "control": "toggle",
+          "default": false,
+          "detail": "Click to open the dashboard: hovering still opens an activity's expanded card, but the dashboard only opens on a left click and stays until a click lands outside it.",
+          "section": "dynamicIsland-behavior"
+        },
+        {
+          "id": "dynamicIsland-behavior-keepDashboardLoaded",
+          "label": "Keep dashboard loaded",
+          "key": "dynamicIsland.behavior.keepDashboardLoaded",
+          "control": "toggle",
+          "default": true,
+          "detail": "Keep the dashboard's quick-toggle grid resident.",
+          "section": "dynamicIsland-behavior"
+        },
+        {
+          "id": "dynamicIsland-appearance-height",
+          "label": "Height",
+          "key": "dynamicIsland.appearance.height",
+          "control": "stepper",
+          "min": 0,
+          "max": 168,
+          "step": 1,
+          "default": 42,
+          "detail": "The island's base height.",
+          "section": "dynamicIsland-appearance"
+        },
+        {
+          "id": "dynamicIsland-appearance-dropShadow",
+          "label": "Drop shadow",
+          "key": "dynamicIsland.appearance.dropShadow",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-appearance"
+        },
+        {
+          "id": "dynamicIsland-appearance-surface",
+          "label": "Surface",
+          "key": "dynamicIsland.appearance.surface",
+          "control": "text",
+          "default": "layer",
+          "detail": "\"layer\" follows the shell's surfaces; \"deep\" is the darker, iOS-like ground.",
+          "section": "dynamicIsland-appearance"
+        },
+        {
+          "id": "dynamicIsland-notch-centerInBar",
+          "label": "Center in bar",
+          "key": "dynamicIsland.notch.centerInBar",
+          "control": "toggle",
+          "default": false,
+          "section": "dynamicIsland-notch"
+        },
+        {
+          "id": "dynamicIsland-notch-clickToExpand",
+          "label": "Click to expand",
+          "key": "dynamicIsland.notch.clickToExpand",
+          "control": "toggle",
+          "default": false,
+          "section": "dynamicIsland-notch"
+        },
+        {
+          "id": "dynamicIsland-notch-singleWidgetExpanded",
+          "label": "Single widget expanded",
+          "key": "dynamicIsland.notch.singleWidgetExpanded",
+          "control": "toggle",
+          "default": false,
+          "section": "dynamicIsland-notch"
+        },
+        {
+          "id": "dynamicIsland-pills-height",
+          "label": "Height",
+          "key": "dynamicIsland.pills.height",
+          "control": "stepper",
+          "min": 0,
+          "max": 152,
+          "step": 1,
+          "default": 38,
+          "section": "dynamicIsland-pills"
+        },
+        {
+          "id": "dynamicIsland-pills-gap",
+          "label": "Gap",
+          "key": "dynamicIsland.pills.gap",
+          "control": "stepper",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "default": 8,
+          "section": "dynamicIsland-pills"
+        },
+        {
+          "id": "dynamicIsland-pills-maxIslands",
+          "label": "Max islands",
+          "key": "dynamicIsland.pills.maxIslands",
+          "control": "stepper",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": 3,
+          "section": "dynamicIsland-pills"
+        },
+        {
+          "id": "dynamicIsland-pills-gooeyMorph",
+          "label": "Gooey morph",
+          "key": "dynamicIsland.pills.gooeyMorph",
+          "control": "toggle",
+          "default": true,
+          "detail": "The liquid neck between two islands as one detaches.",
+          "section": "dynamicIsland-pills"
+        },
+        {
+          "id": "dynamicIsland-dashboard-showActivityHero",
+          "label": "Show activity hero",
+          "key": "dynamicIsland.dashboard.showActivityHero",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-dashboard"
+        },
+        {
+          "id": "dynamicIsland-dashboard-photoWidgetPath",
+          "label": "Photo widget path",
+          "key": "dynamicIsland.dashboard.photoWidgetPath",
+          "control": "text",
+          "default": "",
+          "section": "dynamicIsland-dashboard"
+        },
+        {
+          "id": "dynamicIsland-dashboard-quickToggles-columns",
+          "label": "Columns",
+          "key": "dynamicIsland.dashboard.quickToggles.columns",
+          "control": "stepper",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "default": 6,
+          "section": "dynamicIsland-dashboard"
+        },
+        {
+          "id": "dynamicIsland-dashboard-quickToggles-rows",
+          "label": "Rows",
+          "key": "dynamicIsland.dashboard.quickToggles.rows",
+          "control": "stepper",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "default": 6,
+          "section": "dynamicIsland-dashboard"
+        },
+        {
+          "id": "dynamicIsland-dashboard-quickToggles-layoutVersion",
+          "label": "Layout version",
+          "key": "dynamicIsland.dashboard.quickToggles.layoutVersion",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 2,
+          "section": "dynamicIsland-dashboard"
+        },
+        {
+          "id": "dynamicIsland-widgets-clock-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.clock.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-clock-showDate",
+          "label": "Show date",
+          "key": "dynamicIsland.widgets.clock.showDate",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-clock-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.clock.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-media-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.media.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-media-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.media.side",
+          "control": "text",
+          "default": "right",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-media-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.media.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 208,
+          "step": 1,
+          "default": 52,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-workspaces-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.workspaces.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-workspaces-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.workspaces.side",
+          "control": "text",
+          "default": "left",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-workspaces-ttlMs",
+          "label": "Ttl ms",
+          "key": "dynamicIsland.widgets.workspaces.ttlMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 8000,
+          "step": 1,
+          "default": 2000,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-workspaces-ignoreSpecial",
+          "label": "Ignore special",
+          "key": "dynamicIsland.widgets.workspaces.ignoreSpecial",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-workspaces-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.workspaces.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-notification-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.notification.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-notification-ttlMs",
+          "label": "Ttl ms",
+          "key": "dynamicIsland.widgets.notification.ttlMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 18000,
+          "step": 1,
+          "default": 4500,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-notification-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.notification.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 240,
+          "step": 1,
+          "default": 60,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-notification-oneLine",
+          "label": "One line",
+          "key": "dynamicIsland.widgets.notification.oneLine",
+          "control": "toggle",
+          "default": false,
+          "detail": "The contracted face as one slim line (title, then the body) instead of the title over the body.",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-osd-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.osd.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-osd-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.osd.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 288,
+          "step": 1,
+          "default": 72,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-ai-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.ai.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-ai-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.ai.side",
+          "control": "text",
+          "default": "right",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-ai-processFallback",
+          "label": "Process fallback",
+          "key": "dynamicIsland.widgets.ai.processFallback",
+          "control": "toggle",
+          "default": false,
+          "detail": "CPU-based detection cannot see a turn that is purely \"thinking\"; hooks report the real state.",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-ai-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.ai.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-clipboard-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.clipboard.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-clipboard-ttlMs",
+          "label": "Ttl ms",
+          "key": "dynamicIsland.widgets.clipboard.ttlMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 10000,
+          "step": 1,
+          "default": 2500,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-clipboard-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.clipboard.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-timer-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.timer.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-timer-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.timer.side",
+          "control": "text",
+          "default": "left",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-timer-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.timer.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-recording-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.recording.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-recording-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.recording.side",
+          "control": "text",
+          "default": "left",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-recording-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.recording.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-dictation-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.dictation.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-dictation-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.dictation.side",
+          "control": "text",
+          "default": "left",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-dictation-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.dictation.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 176,
+          "step": 1,
+          "default": 44,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-battery-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.battery.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-battery-ttlMs",
+          "label": "Ttl ms",
+          "key": "dynamicIsland.widgets.battery.ttlMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 20000,
+          "step": 1,
+          "default": 5000,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-battery-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.battery.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-wifi-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.wifi.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-wifi-ttlMs",
+          "label": "Ttl ms",
+          "key": "dynamicIsland.widgets.wifi.ttlMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 12000,
+          "step": 1,
+          "default": 3000,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-wifi-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.wifi.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-bluetooth-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.bluetooth.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-bluetooth-ttlMs",
+          "label": "Ttl ms",
+          "key": "dynamicIsland.widgets.bluetooth.ttlMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 12000,
+          "step": 1,
+          "default": 3000,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-bluetooth-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.bluetooth.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 352,
+          "step": 1,
+          "default": 88,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-keyboard-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.keyboard.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-keyboard-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.keyboard.side",
+          "control": "text",
+          "default": "left",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-keyboard-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.keyboard.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-localSend-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.localSend.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-localSend-kdeConnectColumn",
+          "label": "Kde connect column",
+          "key": "dynamicIsland.widgets.localSend.kdeConnectColumn",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-localSend-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.localSend.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 168,
+          "step": 1,
+          "default": 42,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-progress-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.progress.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-progress-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.progress.side",
+          "control": "text",
+          "default": "left",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-progress-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.progress.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 192,
+          "step": 1,
+          "default": 48,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-mode-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.mode.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-mode-ttlMs",
+          "label": "Ttl ms",
+          "key": "dynamicIsland.widgets.mode.ttlMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 12000,
+          "step": 1,
+          "default": 3000,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-mode-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.mode.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-update-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.update.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-search-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.search.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-wallpaper-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.wallpaper.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-session-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.session.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-colorPicker-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.colorPicker.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-privacy-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.privacy.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-phoneCall-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.phoneCall.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-fingerprint-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.fingerprint.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-askpass-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.askpass.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-alarm-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.alarm.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-windowSwitcher-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.windowSwitcher.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-reminder-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.reminder.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-reminderSoon-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.reminderSoon.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-songRec-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.songRec.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-sports-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.sports.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-vpn-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.vpn.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-discordVoice-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.discordVoice.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-phoneLink-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.phoneLink.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-phoneMirror-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.phoneMirror.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-earbuds-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.earbuds.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-earbuds-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.earbuds.side",
+          "control": "text",
+          "default": "right",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-earbuds-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.earbuds.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-btPhone-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.btPhone.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-weather-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.weather.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-weather-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.weather.side",
+          "control": "text",
+          "default": "right",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-weather-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.weather.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-batteryGlance-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.batteryGlance.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-batteryGlance-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.batteryGlance.side",
+          "control": "text",
+          "default": "right",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-batteryGlance-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.batteryGlance.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-date-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.date.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-date-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.date.side",
+          "control": "text",
+          "default": "right",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-date-notchHeight",
+          "label": "Notch height",
+          "key": "dynamicIsland.widgets.date.notchHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 144,
+          "step": 1,
+          "default": 36,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-systemTray-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.systemTray.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-systemTray-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.systemTray.side",
+          "control": "text",
+          "default": "right",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-easyEffects-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.easyEffects.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-easyEffects-side",
+          "label": "Side",
+          "key": "dynamicIsland.widgets.easyEffects.side",
+          "control": "text",
+          "default": "right",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-health-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.health.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-enable",
+          "label": "Enable",
+          "key": "dynamicIsland.widgets.teleprompter.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-lines",
+          "label": "Lines",
+          "key": "dynamicIsland.widgets.teleprompter.lines",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 2,
+          "detail": "Lines shown in the contracted face (1..4); the island's height follows it live.",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-expandedLines",
+          "label": "Expanded lines",
+          "key": "dynamicIsland.widgets.teleprompter.expandedLines",
+          "control": "stepper",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 5,
+          "detail": "Lines shown in the card the hover grows the island into.",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-width",
+          "label": "Width",
+          "key": "dynamicIsland.widgets.teleprompter.width",
+          "control": "stepper",
+          "min": 0,
+          "max": 2080,
+          "step": 1,
+          "default": 520,
+          "detail": "Width of the island's face while prompting.",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-fontSize",
+          "label": "Font size",
+          "key": "dynamicIsland.widgets.teleprompter.fontSize",
+          "control": "stepper",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 22,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-bold",
+          "label": "Bold",
+          "key": "dynamicIsland.widgets.teleprompter.bold",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-speed",
+          "label": "Speed",
+          "key": "dynamicIsland.widgets.teleprompter.speed",
+          "control": "stepper",
+          "min": 0,
+          "max": 180,
+          "step": 1,
+          "default": 45,
+          "detail": "Scroll speed, in pixels per second.",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-loop",
+          "label": "Loop",
+          "key": "dynamicIsland.widgets.teleprompter.loop",
+          "control": "toggle",
+          "default": false,
+          "detail": "Restart from the top when the script ends.",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-countdownSeconds",
+          "label": "Countdown seconds",
+          "key": "dynamicIsland.widgets.teleprompter.countdownSeconds",
+          "control": "stepper",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": 3,
+          "detail": "3..2..1 overlay before the scroll starts; 0 disables it.",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-mirror",
+          "label": "Mirror",
+          "key": "dynamicIsland.widgets.teleprompter.mirror",
+          "control": "toggle",
+          "default": false,
+          "detail": "Flip the text horizontally, for teleprompter glass rigs.",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-showProgress",
+          "label": "Show progress",
+          "key": "dynamicIsland.widgets.teleprompter.showProgress",
+          "control": "toggle",
+          "default": true,
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-holdVisible",
+          "label": "Hold visible",
+          "key": "dynamicIsland.widgets.teleprompter.holdVisible",
+          "control": "toggle",
+          "default": true,
+          "detail": "Keep the island on screen while prompting: it overrides auto-hide and the fullscreen hide, because a prompter being read is the point of the screen.",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-text",
+          "label": "Text",
+          "key": "dynamicIsland.widgets.teleprompter.text",
+          "control": "text",
+          "default": "",
+          "detail": "The script itself, edited in Settings → Features → Teleprompter.",
+          "section": "dynamicIsland-widgets"
+        },
+        {
+          "id": "dynamicIsland-widgets-teleprompter-finishHoldSeconds",
+          "label": "Finish hold seconds",
+          "key": "dynamicIsland.widgets.teleprompter.finishHoldSeconds",
+          "control": "stepper",
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "default": 4,
+          "detail": "How long a finished script holds the island before it gives the surface back; 0 keeps it until stopped by hand.",
+          "section": "dynamicIsland-widgets"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "0xta notifications"
+description = "0xta's notification popups: the app icon, summary, app name and time over the body, with action buttons, a striped plate for critical ones and middle-click or swipe to dismiss."
+screenshots = []

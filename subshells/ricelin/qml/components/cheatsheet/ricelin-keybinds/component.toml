@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Ricelin Keybinds"
+description = "A searchable list of the desktop's shortcuts in the pill. Editing a shortcut opens Ryoku Settings > Keybinds."

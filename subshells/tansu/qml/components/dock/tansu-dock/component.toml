@@ -1,0 +1,7 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Tansu Dock"
+description = "Tansu's keycap dock with folders, the files stack, the shelf, media and timer cards, magnification and auto-hide."
+
+# Material icons are drawn from the bundled SVG set by a computed name (MaterialIcon.qml).
+include = ["qml/assets/icons"]

@@ -1,0 +1,24 @@
+{
+  "components": {
+    "bar": "tansu",
+    "launcher": "tansu-phone",
+    "dock": "tansu-dock",
+    "osd": "tansu-osd",
+    "notification": "tansu-notification",
+    "polkit": "tansu-polkit",
+    "lockscreen": "tansu-lock",
+    "overview": "tansu-overview",
+    "cheatsheet": "tansu-cheatsheet",
+    "recording": "tansu-recording",
+    "powerMenu": "tansu-power",
+    "wallpaperPicker": "tansu-wallpapers"
+  },
+  "settings": {},
+  "system": {
+    "colorscheme": "tansu-monochrome",
+    "windows": {
+      "activeBorder": "primary",
+      "inactiveBorder": "surfaceVariant"
+    }
+  }
+}

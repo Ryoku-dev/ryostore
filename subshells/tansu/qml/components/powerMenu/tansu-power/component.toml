@@ -1,0 +1,7 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Tansu Power Rail"
+description = "Tansu's rail of power keys: lock, sleep, log out, restart and power off."
+
+# Material icons are drawn from the bundled SVG set by a computed name (MaterialIcon.qml).
+include = ["qml/assets/icons"]

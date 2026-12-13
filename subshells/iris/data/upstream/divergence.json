@@ -1,0 +1,4662 @@
+{
+  "files": {
+    "bin/migrate-settings": {
+      "class": "adapter"
+    },
+    "bin/runtime-install": {
+      "class": "adapter"
+    },
+    "bin/runtime-start": {
+      "class": "adapter"
+    },
+    "bin/runtime-wanted": {
+      "class": "adapter"
+    },
+    "bin/ryoku-shima-wallpaper": {
+      "class": "adapter"
+    },
+    "data/colorschemes/iris-angel-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-angel.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-ayu.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-catppuccin-frappe.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-catppuccin-latte.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-catppuccin-macchiato.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-catppuccin-mocha.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-cobalt2.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-crush-charm.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-cursor.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-dracula.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-fields-of-the-shire-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-fields-of-the-shire.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-flexoki.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-github-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-gruvbox-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-gruvbox-material.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-iris-ink.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-kanagawa-dragon.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-kanagawa.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-lucent-orng.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-material-black.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-material-ocean.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-matrix.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-mercury.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-monokai-pro.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-monokai.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-nightowl.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-one-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-orng.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-osaka-jade.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-palenight.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-regalia-ivory.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-regalia.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-rose-pine.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-sakura.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-samurai.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-solarized-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-synthwave84.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-tokyo-night.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-vercel.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-vesper.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-vitesse-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-vitesse-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-zen-garden.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/iris-zenburn.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-adaptive.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-afterglow.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-angel-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-angel.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-aurora.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-ayu.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-catppuccin-frappe.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-catppuccin-latte.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-catppuccin-macchiato.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-catppuccin-mocha.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-cobalt2.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-crush-charm.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-cursor.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-daybreak.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-dracula.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-faded-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-fields-of-the-shire-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-fields-of-the-shire.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-film-burn.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-flexoki.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-frost.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-github-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-grain-orb.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-gruvbox-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-gruvbox-material.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-horizon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-inir.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-ink.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-kanagawa-dragon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-kanagawa.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-liquid-glass.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-lucent-orng.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-lume.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-magical-girl.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-material-black.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-material-ocean.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-matrix.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-meadow.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-mercury.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-monokai-pro.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-monokai.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-monolith.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-neo-tokyo.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-nightowl.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-obsidian.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-one-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-orng.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-osaka-jade.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-palenight.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-polaroid.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-regalia-ivory.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-regalia.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-rose-pine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-sakura-look.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-sakura.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-samurai.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-shima.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-signal.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-solarized-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-spirit-forest.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-synthwave84.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-terminal.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-tokyo-night.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-twilight.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-unit-01.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-vercel.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-vesper.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-vitesse-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-vitesse-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-y2k.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-zen-garden.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-zenburn.json": {
+      "class": "ryoku-only"
+    },
+    "data/runtime/runtime-files.txt": {
+      "class": "adapter"
+    },
+    "data/runtime/runtime.patch": {
+      "class": "adapter"
+    },
+    "data/runtime/shima-overview-terminal.patch": {
+      "class": "adapter"
+    },
+    "data/runtime/upstream.json": {
+      "class": "adapter"
+    },
+    "qml/Scene.qml": {
+      "class": "adapter"
+    },
+    "qml/components/bar/iris/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/cheatsheet/iris-cheatsheet/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/cheatsheet/iris-cheatsheet/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/IrisCanvasProvider.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/IrisFaceProvider.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/Widget.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/MenuInkPicker.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/MenuRow.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/MenuSection.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/MenuSlider.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/MenuTextField.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/Theme.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisAgendaOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisBatteryOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisClockOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisControlsOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisConverterOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisCustomImageOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisDateOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisEditorialOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisJpOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisMediaOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisMonthOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisNewsOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisNotesOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisProfileOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisScreenOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisTimersOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisTodoOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisUptimeOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisVisualizerOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisVitalsOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisWeatherOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisWorldOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/roster.json": {
+      "class": "adapter"
+    },
+    "qml/components/dock/shima/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/spotlight/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/spotlight/Preview.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/spotlight/StandaloneSurface.qml": {
+      "class": "adapter"
+    },
+    "qml/components/osd/iris-onscreendisplay/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/osd/iris-onscreendisplay/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/polkit/iris-polkit/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/polkit/iris-polkit/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/powerMenu/iris-session/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/powerMenu/iris-session/component.toml": {
+      "class": "adapter"
+    },
+    "qml/inir/FullPanels.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/GlobalStates.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/LICENSE": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/NOTICE": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/RyokuRuntime.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/ShellIrisPanels.qml": {
+      "class": "transformed-only",
+      "upstream": "ShellIrisPanels.qml"
+    },
+    "qml/inir/VERSION": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/assets/fonts/inter/Inter-Bold.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/inter/Inter-Bold.ttf"
+    },
+    "qml/inir/assets/fonts/inter/Inter-Light.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/inter/Inter-Light.ttf"
+    },
+    "qml/inir/assets/fonts/inter/Inter-Medium.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/inter/Inter-Medium.ttf"
+    },
+    "qml/inir/assets/fonts/inter/Inter-Regular.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/inter/Inter-Regular.ttf"
+    },
+    "qml/inir/assets/fonts/inter/Inter-SemiBold.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/inter/Inter-SemiBold.ttf"
+    },
+    "qml/inir/assets/fonts/inter/InterDisplay-Bold.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/inter/InterDisplay-Bold.ttf"
+    },
+    "qml/inir/assets/fonts/inter/InterDisplay-Light.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/inter/InterDisplay-Light.ttf"
+    },
+    "qml/inir/assets/fonts/inter/InterDisplay-Medium.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/inter/InterDisplay-Medium.ttf"
+    },
+    "qml/inir/assets/fonts/inter/InterDisplay-Regular.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/inter/InterDisplay-Regular.ttf"
+    },
+    "qml/inir/assets/fonts/inter/InterDisplay-SemiBold.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/inter/InterDisplay-SemiBold.ttf"
+    },
+    "qml/inir/assets/fonts/inter/OFL.txt": {
+      "class": "identical",
+      "upstream": "assets/fonts/inter/OFL.txt"
+    },
+    "qml/inir/assets/fonts/montserrat/Montserrat-Bold.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/montserrat/Montserrat-Bold.ttf"
+    },
+    "qml/inir/assets/fonts/montserrat/Montserrat-Light.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/montserrat/Montserrat-Light.ttf"
+    },
+    "qml/inir/assets/fonts/montserrat/Montserrat-Medium.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/montserrat/Montserrat-Medium.ttf"
+    },
+    "qml/inir/assets/fonts/montserrat/Montserrat-Regular.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/montserrat/Montserrat-Regular.ttf"
+    },
+    "qml/inir/assets/fonts/montserrat/Montserrat-SemiBold.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/montserrat/Montserrat-SemiBold.ttf"
+    },
+    "qml/inir/assets/fonts/montserrat/OFL.txt": {
+      "class": "identical",
+      "upstream": "assets/fonts/montserrat/OFL.txt"
+    },
+    "qml/inir/assets/fonts/rubik/OFL.txt": {
+      "class": "identical",
+      "upstream": "assets/fonts/rubik/OFL.txt"
+    },
+    "qml/inir/assets/fonts/rubik/Rubik-Black.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/rubik/Rubik-Black.ttf"
+    },
+    "qml/inir/assets/fonts/rubik/Rubik-Bold.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/rubik/Rubik-Bold.ttf"
+    },
+    "qml/inir/assets/fonts/rubik/Rubik-ExtraBold.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/rubik/Rubik-ExtraBold.ttf"
+    },
+    "qml/inir/assets/fonts/rubik/Rubik-Light.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/rubik/Rubik-Light.ttf"
+    },
+    "qml/inir/assets/fonts/rubik/Rubik-Medium.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/rubik/Rubik-Medium.ttf"
+    },
+    "qml/inir/assets/fonts/rubik/Rubik-Regular.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/rubik/Rubik-Regular.ttf"
+    },
+    "qml/inir/assets/fonts/rubik/Rubik-SemiBold.ttf": {
+      "class": "identical",
+      "upstream": "assets/fonts/rubik/Rubik-SemiBold.ttf"
+    },
+    "qml/inir/assets/icons/ai-openai-symbolic.svg": {
+      "class": "unverified",
+      "upstream": "assets/icons/ai-openai-symbolic.svg"
+    },
+    "qml/inir/assets/icons/arch-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/arch-symbolic.svg"
+    },
+    "qml/inir/assets/icons/cachyos-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/cachyos-symbolic.svg"
+    },
+    "qml/inir/assets/icons/cloudflare-dns-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/cloudflare-dns-symbolic.svg"
+    },
+    "qml/inir/assets/icons/crosshair-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/crosshair-symbolic.svg"
+    },
+    "qml/inir/assets/icons/debian-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/debian-symbolic.svg"
+    },
+    "qml/inir/assets/icons/deepseek-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/deepseek-symbolic.svg"
+    },
+    "qml/inir/assets/icons/desktop-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/desktop-symbolic.svg"
+    },
+    "qml/inir/assets/icons/endeavouros-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/endeavouros-symbolic.svg"
+    },
+    "qml/inir/assets/icons/fedora-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/fedora-symbolic.svg"
+    },
+    "qml/inir/assets/icons/flatpak-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/flatpak-symbolic.svg"
+    },
+    "qml/inir/assets/icons/fluent/README.md": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/README.md"
+    },
+    "qml/inir/assets/icons/fluent/add-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/add-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/add.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/add.svg"
+    },
+    "qml/inir/assets/icons/fluent/alert-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/alert-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/alert-off-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/alert-off-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/alert-off.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/alert-off.svg"
+    },
+    "qml/inir/assets/icons/fluent/alert-snooze-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/alert-snooze-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/alert-snooze.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/alert-snooze.svg"
+    },
+    "qml/inir/assets/icons/fluent/alert.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/alert.svg"
+    },
+    "qml/inir/assets/icons/fluent/app-generic-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/app-generic-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/app-generic.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/app-generic.svg"
+    },
+    "qml/inir/assets/icons/fluent/apps-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/apps-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/apps.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/apps.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-clockwise-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-clockwise-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-clockwise.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-clockwise.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-counterclockwise-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-counterclockwise-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-counterclockwise.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-counterclockwise.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-enter-left-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-enter-left-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-enter-left.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-enter-left.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-left-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-left-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-left.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-left.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-reset.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-reset.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-right-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-right-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-right.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-right.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-sync.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-sync.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-up-left-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-up-left-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/arrow-up-left.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/arrow-up-left.svg"
+    },
+    "qml/inir/assets/icons/fluent/auto-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/auto-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/auto.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/auto.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-0.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-0.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-1.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-1.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-2.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-2.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-3.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-3.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-4.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-4.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-5.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-5.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-6.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-6.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-7.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-7.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-8.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-8.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-9.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-9.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-charge.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-charge.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-full.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-full.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-saver.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-saver.svg"
+    },
+    "qml/inir/assets/icons/fluent/battery-warning.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/battery-warning.svg"
+    },
+    "qml/inir/assets/icons/fluent/bluetooth-connected-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/bluetooth-connected-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/bluetooth-connected.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/bluetooth-connected.svg"
+    },
+    "qml/inir/assets/icons/fluent/bluetooth-disabled-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/bluetooth-disabled-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/bluetooth-disabled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/bluetooth-disabled.svg"
+    },
+    "qml/inir/assets/icons/fluent/bluetooth-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/bluetooth-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/bluetooth-searching.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/bluetooth-searching.svg"
+    },
+    "qml/inir/assets/icons/fluent/bluetooth.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/bluetooth.svg"
+    },
+    "qml/inir/assets/icons/fluent/border-none.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/border-none.svg"
+    },
+    "qml/inir/assets/icons/fluent/border-outside.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/border-outside.svg"
+    },
+    "qml/inir/assets/icons/fluent/brightness-high.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/brightness-high.svg"
+    },
+    "qml/inir/assets/icons/fluent/calculator-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/calculator-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/calculator.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/calculator.svg"
+    },
+    "qml/inir/assets/icons/fluent/caret-down-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/caret-down-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/caret-down.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/caret-down.svg"
+    },
+    "qml/inir/assets/icons/fluent/caret-up-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/caret-up-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/caret-up.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/caret-up.svg"
+    },
+    "qml/inir/assets/icons/fluent/checkmark-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/checkmark-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/checkmark.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/checkmark.svg"
+    },
+    "qml/inir/assets/icons/fluent/chevron-down-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/chevron-down-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/chevron-down.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/chevron-down.svg"
+    },
+    "qml/inir/assets/icons/fluent/chevron-left-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/chevron-left-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/chevron-left.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/chevron-left.svg"
+    },
+    "qml/inir/assets/icons/fluent/chevron-right-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/chevron-right-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/chevron-right.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/chevron-right.svg"
+    },
+    "qml/inir/assets/icons/fluent/chevron-up-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/chevron-up-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/chevron-up.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/chevron-up.svg"
+    },
+    "qml/inir/assets/icons/fluent/cloudflare-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/cloudflare-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/cloudflare.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/cloudflare.svg"
+    },
+    "qml/inir/assets/icons/fluent/color.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/color.svg"
+    },
+    "qml/inir/assets/icons/fluent/copy-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/copy-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/copy.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/copy.svg"
+    },
+    "qml/inir/assets/icons/fluent/corporation.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/corporation.svg"
+    },
+    "qml/inir/assets/icons/fluent/cut-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/cut-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/cut.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/cut.svg"
+    },
+    "qml/inir/assets/icons/fluent/dark-theme-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/dark-theme-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/dark-theme.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/dark-theme.svg"
+    },
+    "qml/inir/assets/icons/fluent/delete-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/delete-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/delete.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/delete.svg"
+    },
+    "qml/inir/assets/icons/fluent/desktop-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/desktop-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/desktop-speaker-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/desktop-speaker-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/desktop-speaker.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/desktop-speaker.svg"
+    },
+    "qml/inir/assets/icons/fluent/desktop.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/desktop.svg"
+    },
+    "qml/inir/assets/icons/fluent/device-eq-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/device-eq-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/device-eq.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/device-eq.svg"
+    },
+    "qml/inir/assets/icons/fluent/dismiss.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/dismiss.svg"
+    },
+    "qml/inir/assets/icons/fluent/drag_pan.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/drag_pan.svg"
+    },
+    "qml/inir/assets/icons/fluent/drink-coffee-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/drink-coffee-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/drink-coffee.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/drink-coffee.svg"
+    },
+    "qml/inir/assets/icons/fluent/ethernet-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/ethernet-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/ethernet.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/ethernet.svg"
+    },
+    "qml/inir/assets/icons/fluent/eye-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/eye-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/eye-off-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/eye-off-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/eye-off.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/eye-off.svg"
+    },
+    "qml/inir/assets/icons/fluent/eye.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/eye.svg"
+    },
+    "qml/inir/assets/icons/fluent/eyedropper-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/eyedropper-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/eyedropper.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/eyedropper.svg"
+    },
+    "qml/inir/assets/icons/fluent/fingerprint-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/fingerprint-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/fingerprint.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/fingerprint.svg"
+    },
+    "qml/inir/assets/icons/fluent/fire-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/fire-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/fire.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/fire.svg"
+    },
+    "qml/inir/assets/icons/fluent/flash-off-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/flash-off-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/flash-off.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/flash-off.svg"
+    },
+    "qml/inir/assets/icons/fluent/flash-on-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/flash-on-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/flash-on.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/flash-on.svg"
+    },
+    "qml/inir/assets/icons/fluent/folder-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/folder-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/folder.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/folder.svg"
+    },
+    "qml/inir/assets/icons/fluent/gamepad.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/gamepad.svg"
+    },
+    "qml/inir/assets/icons/fluent/games-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/games-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/games.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/games.svg"
+    },
+    "qml/inir/assets/icons/fluent/globe-search-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/globe-search-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/globe-search.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/globe-search.svg"
+    },
+    "qml/inir/assets/icons/fluent/globe-shield-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/globe-shield-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/globe-shield.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/globe-shield.svg"
+    },
+    "qml/inir/assets/icons/fluent/headphones-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/headphones-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/headphones.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/headphones.svg"
+    },
+    "qml/inir/assets/icons/fluent/image-copy-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/image-copy-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/image-copy.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/image-copy.svg"
+    },
+    "qml/inir/assets/icons/fluent/image-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/image-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/image.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/image.svg"
+    },
+    "qml/inir/assets/icons/fluent/info-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/info-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/info.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/info.svg"
+    },
+    "qml/inir/assets/icons/fluent/key.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/key.svg"
+    },
+    "qml/inir/assets/icons/fluent/keyboard-dock-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/keyboard-dock-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/keyboard-dock.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/keyboard-dock.svg"
+    },
+    "qml/inir/assets/icons/fluent/keyboard-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/keyboard-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/keyboard.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/keyboard.svg"
+    },
+    "qml/inir/assets/icons/fluent/leaf-two-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/leaf-two-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/leaf-two.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/leaf-two.svg"
+    },
+    "qml/inir/assets/icons/fluent/library-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/library-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/library.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/library.svg"
+    },
+    "qml/inir/assets/icons/fluent/link.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/link.svg"
+    },
+    "qml/inir/assets/icons/fluent/list.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/list.svg"
+    },
+    "qml/inir/assets/icons/fluent/lock-closed-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/lock-closed-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/lock-closed.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/lock-closed.svg"
+    },
+    "qml/inir/assets/icons/fluent/lock-open-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/lock-open-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/lock-open.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/lock-open.svg"
+    },
+    "qml/inir/assets/icons/fluent/mic-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/mic-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/mic-off-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/mic-off-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/mic-off.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/mic-off.svg"
+    },
+    "qml/inir/assets/icons/fluent/mic-on.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/mic-on.svg"
+    },
+    "qml/inir/assets/icons/fluent/mic.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/mic.svg"
+    },
+    "qml/inir/assets/icons/fluent/more-horizontal-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/more-horizontal-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/more-horizontal.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/more-horizontal.svg"
+    },
+    "qml/inir/assets/icons/fluent/music-note-2-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/music-note-2-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/music-note-2.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/music-note-2.svg"
+    },
+    "qml/inir/assets/icons/fluent/news-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/news-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/news.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/news.svg"
+    },
+    "qml/inir/assets/icons/fluent/next-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/next-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/next.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/next.svg"
+    },
+    "qml/inir/assets/icons/fluent/open-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/open-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/open.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/open.svg"
+    },
+    "qml/inir/assets/icons/fluent/options-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/options-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/options.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/options.svg"
+    },
+    "qml/inir/assets/icons/fluent/paint-bucket.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/paint-bucket.svg"
+    },
+    "qml/inir/assets/icons/fluent/panel-left-contract.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/panel-left-contract.svg"
+    },
+    "qml/inir/assets/icons/fluent/panel-left-expand.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/panel-left-expand.svg"
+    },
+    "qml/inir/assets/icons/fluent/pause-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/pause-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/pause.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/pause.svg"
+    },
+    "qml/inir/assets/icons/fluent/people-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/people-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/people-settings-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/people-settings-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/people-settings.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/people-settings.svg"
+    },
+    "qml/inir/assets/icons/fluent/people-team-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/people-team-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/people-team.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/people-team.svg"
+    },
+    "qml/inir/assets/icons/fluent/people.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/people.svg"
+    },
+    "qml/inir/assets/icons/fluent/phone-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/phone-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/phone.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/phone.svg"
+    },
+    "qml/inir/assets/icons/fluent/pin-off.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/pin-off.svg"
+    },
+    "qml/inir/assets/icons/fluent/pin.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/pin.svg"
+    },
+    "qml/inir/assets/icons/fluent/play-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/play-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/play.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/play.svg"
+    },
+    "qml/inir/assets/icons/fluent/power-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/power-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/power.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/power.svg"
+    },
+    "qml/inir/assets/icons/fluent/previous-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/previous-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/previous.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/previous.svg"
+    },
+    "qml/inir/assets/icons/fluent/pulse-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/pulse-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/pulse.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/pulse.svg"
+    },
+    "qml/inir/assets/icons/fluent/record-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/record-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/record.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/record.svg"
+    },
+    "qml/inir/assets/icons/fluent/schedule.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/schedule.svg"
+    },
+    "qml/inir/assets/icons/fluent/screenshot-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/screenshot-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/screenshot.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/screenshot.svg"
+    },
+    "qml/inir/assets/icons/fluent/search-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/search-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/search.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/search.svg"
+    },
+    "qml/inir/assets/icons/fluent/server-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/server-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/server.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/server.svg"
+    },
+    "qml/inir/assets/icons/fluent/settings-cog-multiple-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/settings-cog-multiple-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/settings-cog-multiple.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/settings-cog-multiple.svg"
+    },
+    "qml/inir/assets/icons/fluent/settings.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/settings.svg"
+    },
+    "qml/inir/assets/icons/fluent/shield.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/shield.svg"
+    },
+    "qml/inir/assets/icons/fluent/speaker-0.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/speaker-0.svg"
+    },
+    "qml/inir/assets/icons/fluent/speaker-1-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/speaker-1-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/speaker-1.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/speaker-1.svg"
+    },
+    "qml/inir/assets/icons/fluent/speaker-2-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/speaker-2-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/speaker-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/speaker-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/speaker-mute-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/speaker-mute-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/speaker-mute.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/speaker-mute.svg"
+    },
+    "qml/inir/assets/icons/fluent/speaker-none-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/speaker-none-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/speaker-none.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/speaker-none.svg"
+    },
+    "qml/inir/assets/icons/fluent/speaker-off.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/speaker-off.svg"
+    },
+    "qml/inir/assets/icons/fluent/speaker-settings.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/speaker-settings.svg"
+    },
+    "qml/inir/assets/icons/fluent/speaker.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/speaker.svg"
+    },
+    "qml/inir/assets/icons/fluent/star-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/star-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/start-here-pressed.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/start-here-pressed.svg"
+    },
+    "qml/inir/assets/icons/fluent/start-here.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/start-here.svg"
+    },
+    "qml/inir/assets/icons/fluent/stop-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/stop-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/stop.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/stop.svg"
+    },
+    "qml/inir/assets/icons/fluent/store-microsoft-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/store-microsoft-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/store-microsoft.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/store-microsoft.svg"
+    },
+    "qml/inir/assets/icons/fluent/subtract-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/subtract-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/subtract.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/subtract.svg"
+    },
+    "qml/inir/assets/icons/fluent/system-search-checked-dark.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/system-search-checked-dark.svg"
+    },
+    "qml/inir/assets/icons/fluent/system-search-checked-light.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/system-search-checked-light.svg"
+    },
+    "qml/inir/assets/icons/fluent/system-search-dark.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/system-search-dark.svg"
+    },
+    "qml/inir/assets/icons/fluent/system-search-light.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/system-search-light.svg"
+    },
+    "qml/inir/assets/icons/fluent/task-view-dark.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/task-view-dark.svg"
+    },
+    "qml/inir/assets/icons/fluent/task-view-light.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/task-view-light.svg"
+    },
+    "qml/inir/assets/icons/fluent/task-view-pressed-dark.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/task-view-pressed-dark.svg"
+    },
+    "qml/inir/assets/icons/fluent/task-view-pressed-light.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/task-view-pressed-light.svg"
+    },
+    "qml/inir/assets/icons/fluent/temperature-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/temperature-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/temperature.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/temperature.svg"
+    },
+    "qml/inir/assets/icons/fluent/terminal-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/terminal-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/terminal.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/terminal.svg"
+    },
+    "qml/inir/assets/icons/fluent/text-font.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/text-font.svg"
+    },
+    "qml/inir/assets/icons/fluent/timer.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/timer.svg"
+    },
+    "qml/inir/assets/icons/fluent/video.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/video.svg"
+    },
+    "qml/inir/assets/icons/fluent/wand-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wand-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/wand.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wand.svg"
+    },
+    "qml/inir/assets/icons/fluent/weather-moon-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/weather-moon-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/weather-moon-off-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/weather-moon-off-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/weather-moon-off.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/weather-moon-off.svg"
+    },
+    "qml/inir/assets/icons/fluent/weather-moon.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/weather-moon.svg"
+    },
+    "qml/inir/assets/icons/fluent/weather-sunny-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/weather-sunny-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/weather-sunny.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/weather-sunny.svg"
+    },
+    "qml/inir/assets/icons/fluent/widgets.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/widgets.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-1-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-1-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-1.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-1.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-2-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-2-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-2.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-2.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-3-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-3-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-3.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-3.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-4-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-4-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-4.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-4.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-lock-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-lock-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-lock.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-lock.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-off-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-off-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-off.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-off.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-tethering-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-tethering-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-tethering.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-tethering.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-warning-filled.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-warning-filled.svg"
+    },
+    "qml/inir/assets/icons/fluent/wifi-warning.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/wifi-warning.svg"
+    },
+    "qml/inir/assets/icons/fluent/window-console.svg": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/assets/icons/fluent/window-console.svg"
+    },
+    "qml/inir/assets/icons/gentoo-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/gentoo-symbolic.svg"
+    },
+    "qml/inir/assets/icons/github-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/github-symbolic.svg"
+    },
+    "qml/inir/assets/icons/google-gemini-symbolic.svg": {
+      "class": "unverified",
+      "upstream": "assets/icons/google-gemini-symbolic.svg"
+    },
+    "qml/inir/assets/icons/illogical-impulse.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/illogical-impulse.svg"
+    },
+    "qml/inir/assets/icons/linux-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/linux-symbolic.svg"
+    },
+    "qml/inir/assets/icons/microsoft-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/microsoft-symbolic.svg"
+    },
+    "qml/inir/assets/icons/mistral-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/mistral-symbolic.svg"
+    },
+    "qml/inir/assets/icons/nixos-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/nixos-symbolic.svg"
+    },
+    "qml/inir/assets/icons/nyarch-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/nyarch-symbolic.svg"
+    },
+    "qml/inir/assets/icons/openai-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/openai-symbolic.svg"
+    },
+    "qml/inir/assets/icons/openrouter-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/openrouter-symbolic.svg"
+    },
+    "qml/inir/assets/icons/sf.jpg": {
+      "class": "identical",
+      "upstream": "assets/icons/sf.jpg"
+    },
+    "qml/inir/assets/icons/spark-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/spark-symbolic.svg"
+    },
+    "qml/inir/assets/icons/ubuntu-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/ubuntu-symbolic.svg"
+    },
+    "qml/inir/assets/icons/void-symbolic.svg": {
+      "class": "identical",
+      "upstream": "assets/icons/void-symbolic.svg"
+    },
+    "qml/inir/defaults/widgets/IRIS-SDK.md": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/WIDGET-SDK.md": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/AiUsageTile.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/IrisCompact.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/README.md": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/UsageModel.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/bin/claude-quota.py": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/bin/claude-sessions.py": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/bin/claude-spending.py": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/bin/claude-usage": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/bin/codex-usage": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/bin/collect-usage": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/bin/model-prices.json": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/bin/model-pricing.py": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/bin/opencode-usage": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/bin/rolling-history.py": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AgentAvailability.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageActivityCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageEmptyCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageFoldHeader.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageGlassCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageGlassPane.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageLimitsCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageMenu.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageModelRow.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageModelsCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageNowCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageSpendBody.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageSpendCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageTrendCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/components/AiUsageWindowRow.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/refresh/UsageRefresh.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/ai-usage/refresh/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/defaults/widgets/ai-usage/widget.json": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/example-widget/ExampleWidget.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/defaults/widgets/example-widget/widget.json": {
+      "class": "ryoku-only"
+    },
+    "qml/inir/modules/background/Background.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/Background.qml"
+    },
+    "qml/inir/modules/background/desktopItems/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/AbstractBackgroundWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/AbstractBackgroundWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/CustomImageWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/CustomImageWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/DesktopEditToolbar.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/DesktopEditToolbar.qml"
+    },
+    "qml/inir/modules/background/widgets/DesktopWidgetDesign.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/DesktopWidgetDesign.qml"
+    },
+    "qml/inir/modules/background/widgets/DesktopWidgetIdentity.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/DesktopWidgetIdentity.qml"
+    },
+    "qml/inir/modules/background/widgets/DesktopWidgetShapes.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/DesktopWidgetShapes.qml"
+    },
+    "qml/inir/modules/background/widgets/EditorialWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/EditorialWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/ManifestPopover.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/ManifestPopover.qml"
+    },
+    "qml/inir/modules/background/widgets/OrganicEdgeConfig.js": {
+      "class": "identical",
+      "upstream": "modules/background/widgets/OrganicEdgeConfig.js"
+    },
+    "qml/inir/modules/background/widgets/OrganicEdgeWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/OrganicEdgeWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetChoiceButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/WidgetChoiceButton.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetEditAction.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/WidgetEditAction.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetIdentityMark.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/WidgetIdentityMark.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetInputMask.qml": {
+      "class": "identical",
+      "upstream": "modules/background/widgets/WidgetInputMask.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetLibraryCard.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/WidgetLibraryCard.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetManagerPanel.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/WidgetManagerPanel.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetPlacementControls.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/WidgetPlacementControls.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetQuickChoice.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/WidgetQuickChoice.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetQuickChoices.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/WidgetQuickChoices.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetQuickControlsLayout.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/WidgetQuickControlsLayout.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetQuickSection.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/WidgetQuickSection.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetQuickSlider.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/WidgetQuickSlider.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetQuickToggle.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/WidgetQuickToggle.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetShapePicker.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/WidgetShapePicker.qml"
+    },
+    "qml/inir/modules/background/widgets/WidgetSurface.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/WidgetSurface.qml"
+    },
+    "qml/inir/modules/background/widgets/battery/BatteryWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/battery/BatteryWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/battery/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/calendar/CalendarUpcomingWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/calendar/CalendarUpcomingWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/calendar/MonthCalendarWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/calendar/MonthCalendarWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/calendar/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/clock/AndroidStackedClock.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/clock/AndroidStackedClock.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/ClockWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/clock/ClockWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/CookieClock.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/clock/CookieClock.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/CookieQuote.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/clock/CookieQuote.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/HourHand.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/clock/HourHand.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/HourMarks.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/clock/HourMarks.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/MinuteHand.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/clock/MinuteHand.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/PixelClock.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/clock/PixelClock.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/SecondHand.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/clock/SecondHand.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/TimeColumn.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/clock/TimeColumn.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/dateIndicator/BubbleDate.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/clock/dateIndicator/BubbleDate.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/dateIndicator/DateIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/clock/dateIndicator/DateIndicator.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/dateIndicator/RectangleDate.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/clock/dateIndicator/RectangleDate.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/dateIndicator/RotatingDate.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/clock/dateIndicator/RotatingDate.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/dateIndicator/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/clock/minuteMarks/BigHourNumbers.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/clock/minuteMarks/BigHourNumbers.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/minuteMarks/Dots.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/clock/minuteMarks/Dots.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/minuteMarks/Lines.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/clock/minuteMarks/Lines.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/minuteMarks/MinuteMarks.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/clock/minuteMarks/MinuteMarks.qml"
+    },
+    "qml/inir/modules/background/widgets/clock/minuteMarks/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/clock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/controls/ControlsInstrument.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/controls/ControlsInstrument.qml"
+    },
+    "qml/inir/modules/background/widgets/controls/ControlsWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/controls/ControlsWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/controls/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/dateBadge/DateBadgeWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/dateBadge/DateBadgeWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/dateBadge/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/dayProgress/DayProgressWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/dayProgress/DayProgressWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/dayProgress/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/imageConverter/ImageConverterWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/imageConverter/ImageConverterWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/imageConverter/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/instrument/InstrumentBrackets.qml": {
+      "class": "identical",
+      "upstream": "modules/background/widgets/instrument/InstrumentBrackets.qml"
+    },
+    "qml/inir/modules/background/widgets/instrument/InstrumentField.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/instrument/InstrumentField.qml"
+    },
+    "qml/inir/modules/background/widgets/instrument/InstrumentLabel.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/instrument/InstrumentLabel.qml"
+    },
+    "qml/inir/modules/background/widgets/instrument/InstrumentRing.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/instrument/InstrumentRing.qml"
+    },
+    "qml/inir/modules/background/widgets/instrument/InstrumentScale.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/instrument/InstrumentScale.qml"
+    },
+    "qml/inir/modules/background/widgets/instrument/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/japaneseTypography/JapaneseTypographyPresets.js": {
+      "class": "identical",
+      "upstream": "modules/background/widgets/japaneseTypography/JapaneseTypographyPresets.js"
+    },
+    "qml/inir/modules/background/widgets/japaneseTypography/JapaneseTypographyWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/japaneseTypography/JapaneseTypographyWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/japaneseTypography/VerticalJapaneseText.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/japaneseTypography/VerticalJapaneseText.qml"
+    },
+    "qml/inir/modules/background/widgets/japaneseTypography/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/mediaControls/InstrumentPlayer.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/mediaControls/InstrumentPlayer.qml"
+    },
+    "qml/inir/modules/background/widgets/mediaControls/MediaControlsWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/mediaControls/MediaControlsWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/mediaControls/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/newsTicker/NewsTickerWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/newsTicker/NewsTickerWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/newsTicker/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/notes/NotesWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/notes/NotesWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/notes/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/screenTime/ScreenTimeInstrument.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/screenTime/ScreenTimeInstrument.qml"
+    },
+    "qml/inir/modules/background/widgets/screenTime/ScreenTimeWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/screenTime/ScreenTimeWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/screenTime/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/shape/ShapeWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/background/widgets/shape/ShapeWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/shape/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/systemMonitor/SystemMonitorWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/systemMonitor/SystemMonitorWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/systemMonitor/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/timers/TimerWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/timers/TimerWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/timers/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/todo/TodoWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/todo/TodoWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/todo/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/uptime/UptimeWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/uptime/UptimeWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/uptime/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/userCard/UserCardWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/userCard/UserCardWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/userCard/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/visualizer/VisualizerWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/visualizer/VisualizerWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/visualizer/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/weather/WeatherWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/weather/WeatherWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/weather/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/background/widgets/worldClock/WorldClockWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/background/widgets/worldClock/WorldClockWidget.qml"
+    },
+    "qml/inir/modules/background/widgets/worldClock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/cheatsheet/Cheatsheet.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/cheatsheet/Cheatsheet.qml"
+    },
+    "qml/inir/modules/cheatsheet/CheatsheetElementLegend.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/cheatsheet/CheatsheetElementLegend.qml"
+    },
+    "qml/inir/modules/cheatsheet/CheatsheetKeybindRow.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/cheatsheet/CheatsheetKeybindRow.qml"
+    },
+    "qml/inir/modules/cheatsheet/CheatsheetKeybinds.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/cheatsheet/CheatsheetKeybinds.qml"
+    },
+    "qml/inir/modules/cheatsheet/CheatsheetNoResults.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/cheatsheet/CheatsheetNoResults.qml"
+    },
+    "qml/inir/modules/cheatsheet/CheatsheetPeriodicTable.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/cheatsheet/CheatsheetPeriodicTable.qml"
+    },
+    "qml/inir/modules/cheatsheet/ElementTile.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/cheatsheet/ElementTile.qml"
+    },
+    "qml/inir/modules/cheatsheet/ElementTooltip.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/cheatsheet/ElementTooltip.qml"
+    },
+    "qml/inir/modules/cheatsheet/periodic_table.js": {
+      "class": "identical",
+      "upstream": "modules/cheatsheet/periodic_table.js"
+    },
+    "qml/inir/modules/cheatsheet/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/closeConfirm/CloseConfirm.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/closeConfirm/CloseConfirm.qml"
+    },
+    "qml/inir/modules/closeConfirm/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/Appearance.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/Config.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/Directories.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/Directories.qml"
+    },
+    "qml/inir/modules/common/Icons.qml": {
+      "class": "identical",
+      "upstream": "modules/common/Icons.qml"
+    },
+    "qml/inir/modules/common/Images.qml": {
+      "class": "identical",
+      "upstream": "modules/common/Images.qml"
+    },
+    "qml/inir/modules/common/IrisDefaults.js": {
+      "class": "unverified",
+      "upstream": "modules/common/IrisDefaults.js"
+    },
+    "qml/inir/modules/common/MediaArtworkCache.qml": {
+      "class": "identical",
+      "upstream": "modules/common/MediaArtworkCache.qml"
+    },
+    "qml/inir/modules/common/Persistent.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/ThemePresets.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/ThemePresets.qml"
+    },
+    "qml/inir/modules/common/functions/ColorUtils.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/ColorUtils.qml"
+    },
+    "qml/inir/modules/common/functions/DateUtils.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/DateUtils.qml"
+    },
+    "qml/inir/modules/common/functions/FileUtils.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/FileUtils.qml"
+    },
+    "qml/inir/modules/common/functions/Fuzzy.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/Fuzzy.qml"
+    },
+    "qml/inir/modules/common/functions/Levendist.qml": {
+      "class": "identical",
+      "upstream": "modules/common/functions/Levendist.qml"
+    },
+    "qml/inir/modules/common/functions/NotificationUtils.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/functions/NotificationUtils.qml"
+    },
+    "qml/inir/modules/common/functions/Session.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/functions/Session.qml"
+    },
+    "qml/inir/modules/common/functions/ShellExec.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/functions/ShellExec.qml"
+    },
+    "qml/inir/modules/common/functions/StringUtils.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/functions/StringUtils.qml"
+    },
+    "qml/inir/modules/common/functions/fuzzysort.js": {
+      "class": "identical",
+      "upstream": "modules/common/functions/fuzzysort.js"
+    },
+    "qml/inir/modules/common/functions/levendist.js": {
+      "class": "identical",
+      "upstream": "modules/common/functions/levendist.js"
+    },
+    "qml/inir/modules/common/functions/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/models/AdaptedMaterialScheme.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/AdaptedMaterialScheme.qml"
+    },
+    "qml/inir/modules/common/models/AnimatedTabIndexPair.qml": {
+      "class": "identical",
+      "upstream": "modules/common/models/AnimatedTabIndexPair.qml"
+    },
+    "qml/inir/modules/common/models/FolderListModelWithHistory.qml": {
+      "class": "identical",
+      "upstream": "modules/common/models/FolderListModelWithHistory.qml"
+    },
+    "qml/inir/modules/common/models/LauncherSearchResult.qml": {
+      "class": "identical",
+      "upstream": "modules/common/models/LauncherSearchResult.qml"
+    },
+    "qml/inir/modules/common/models/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/models/quickToggles/AntiFlashbangToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/AntiFlashbangToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/AudioToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/AudioToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/BluetoothToggle.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/models/quickToggles/BluetoothToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/CloudflareWarpToggle.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/models/quickToggles/CloudflareWarpToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/ColorPickerToggle.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/models/quickToggles/ColorPickerToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/DarkModeToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/DarkModeToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/EasyEffectsToggle.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/models/quickToggles/EasyEffectsToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/GameModeToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/GameModeToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/HotspotToggle.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/models/quickToggles/HotspotToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/IdleInhibitorToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/IdleInhibitorToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/MicToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/MicToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/MusicRecognitionToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/MusicRecognitionToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/NetworkToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/NetworkToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/NightLightToggle.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/models/quickToggles/NightLightToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/NotificationToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/NotificationToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/OnScreenKeyboardToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/OnScreenKeyboardToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/PowerProfilesToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/PowerProfilesToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/QuickToggleModel.qml": {
+      "class": "identical",
+      "upstream": "modules/common/models/quickToggles/QuickToggleModel.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/ScreenSnipToggle.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/models/quickToggles/ScreenSnipToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/VpnToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/models/quickToggles/VpnToggle.qml"
+    },
+    "qml/inir/modules/common/models/quickToggles/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/utils/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/widgets/AngelPartialBorder.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/AngelPartialBorder.qml"
+    },
+    "qml/inir/modules/common/widgets/AudioVisualizerLayer.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/AudioVisualizerLayer.qml"
+    },
+    "qml/inir/modules/common/widgets/CavaProcess.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/CavaProcess.qml"
+    },
+    "qml/inir/modules/common/widgets/CavaSpectrum.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/CavaSpectrum.qml"
+    },
+    "qml/inir/modules/common/widgets/CavaWavyLine.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/CavaWavyLine.qml"
+    },
+    "qml/inir/modules/common/widgets/Circle.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/Circle.qml"
+    },
+    "qml/inir/modules/common/widgets/CircularProgress.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/CircularProgress.qml"
+    },
+    "qml/inir/modules/common/widgets/CompositorFocusGrab.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/CompositorFocusGrab.qml"
+    },
+    "qml/inir/modules/common/widgets/ContextMenu.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/ContextMenu.qml"
+    },
+    "qml/inir/modules/common/widgets/CookieFace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/CookieFace.qml"
+    },
+    "qml/inir/modules/common/widgets/CookiePlate.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/CookiePlate.qml"
+    },
+    "qml/inir/modules/common/widgets/DotGridCanvas.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/ii/kit/DotGridCanvas.qml"
+    },
+    "qml/inir/modules/common/widgets/EditorialPaperStack.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/EditorialPaperStack.qml"
+    },
+    "qml/inir/modules/common/widgets/FadeLoader.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/FadeLoader.qml"
+    },
+    "qml/inir/modules/common/widgets/FloatingActionButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/FloatingActionButton.qml"
+    },
+    "qml/inir/modules/common/widgets/FluidRipple.frag": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/FluidRipple.frag"
+    },
+    "qml/inir/modules/common/widgets/FluidRipple.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/FluidRipple.qsb"
+    },
+    "qml/inir/modules/common/widgets/GlassBackground.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/GlassBackground.qml"
+    },
+    "qml/inir/modules/common/widgets/Graph.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/Graph.qml"
+    },
+    "qml/inir/modules/common/widgets/GroupButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/GroupButton.qml"
+    },
+    "qml/inir/modules/common/widgets/IconToolbarButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/IconToolbarButton.qml"
+    },
+    "qml/inir/modules/common/widgets/LiveLayer.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/LiveLayer.qml"
+    },
+    "qml/inir/modules/common/widgets/MaterialCookie.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialCookie.qml"
+    },
+    "qml/inir/modules/common/widgets/MaterialLoadingIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialLoadingIndicator.qml"
+    },
+    "qml/inir/modules/common/widgets/MaterialShape.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialShape.qml"
+    },
+    "qml/inir/modules/common/widgets/MaterialShapeWrappedMaterialSymbol.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialShapeWrappedMaterialSymbol.qml"
+    },
+    "qml/inir/modules/common/widgets/MaterialSymbol.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialSymbol.qml"
+    },
+    "qml/inir/modules/common/widgets/MaterialTextField.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MaterialTextField.qml"
+    },
+    "qml/inir/modules/common/widgets/MediaArtwork.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MediaArtwork.qml"
+    },
+    "qml/inir/modules/common/widgets/MediaArtworkResolver.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/MediaArtworkResolver.qml"
+    },
+    "qml/inir/modules/common/widgets/MediaCrossSlideImage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/MediaCrossSlideImage.qml"
+    },
+    "qml/inir/modules/common/widgets/NavigationRail.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NavigationRail.qml"
+    },
+    "qml/inir/modules/common/widgets/NavigationRailButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NavigationRailButton.qml"
+    },
+    "qml/inir/modules/common/widgets/NavigationRailExpandButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NavigationRailExpandButton.qml"
+    },
+    "qml/inir/modules/common/widgets/NavigationRailTabArray.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/NavigationRailTabArray.qml"
+    },
+    "qml/inir/modules/common/widgets/NotificationAppIcon.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/NotificationAppIcon.qml"
+    },
+    "qml/inir/modules/common/widgets/OrganicAudioBlob.frag": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/OrganicAudioBlob.frag"
+    },
+    "qml/inir/modules/common/widgets/OrganicAudioBlob.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/OrganicAudioBlob.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/OrganicAudioBlob.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/OrganicAudioBlob.qml"
+    },
+    "qml/inir/modules/common/widgets/OrganicAudioMotion.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/OrganicAudioMotion.qml"
+    },
+    "qml/inir/modules/common/widgets/OrganicIdleClock.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/OrganicIdleClock.qml"
+    },
+    "qml/inir/modules/common/widgets/OrganicScreenEdge.frag": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/OrganicScreenEdge.frag"
+    },
+    "qml/inir/modules/common/widgets/OrganicScreenEdge.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/OrganicScreenEdge.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/OrganicScreenEdge.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/OrganicScreenEdge.qml"
+    },
+    "qml/inir/modules/common/widgets/PanelSurface.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/PanelSurface.qml"
+    },
+    "qml/inir/modules/common/widgets/PointingHandInteraction.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/PointingHandInteraction.qml"
+    },
+    "qml/inir/modules/common/widgets/PopupToolTip.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/PopupToolTip.qml"
+    },
+    "qml/inir/modules/common/widgets/RegaliaControlFace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/RegaliaControlFace.qml"
+    },
+    "qml/inir/modules/common/widgets/RegaliaPlate.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/RegaliaPlate.qml"
+    },
+    "qml/inir/modules/common/widgets/ResourceUsageMonitor.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ResourceUsageMonitor.qml"
+    },
+    "qml/inir/modules/common/widgets/Revealer.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/Revealer.qml"
+    },
+    "qml/inir/modules/common/widgets/RicelinSurface.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/RicelinSurface.qml"
+    },
+    "qml/inir/modules/common/widgets/RippleButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/RippleButton.qml"
+    },
+    "qml/inir/modules/common/widgets/RippleButtonWithIcon.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/RippleButtonWithIcon.qml"
+    },
+    "qml/inir/modules/common/widgets/RoundCorner.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/RoundCorner.qml"
+    },
+    "qml/inir/modules/common/widgets/SelectionGroupButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/SelectionGroupButton.qml"
+    },
+    "qml/inir/modules/common/widgets/SettingsMaterialPreset.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/SettingsMaterialPreset.qml"
+    },
+    "qml/inir/modules/common/widgets/SettingsSearchRegistry.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/SettingsSearchRegistry.qml"
+    },
+    "qml/inir/modules/common/widgets/ShellEditSizeBadge.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ShellEditSizeBadge.qml"
+    },
+    "qml/inir/modules/common/widgets/SineCookie.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/SineCookie.qml"
+    },
+    "qml/inir/modules/common/widgets/SmartAppIcon.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/SmartAppIcon.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledComboBox.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "snowarch/inir-hub:families/ii/kit/StyledComboBox.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledDropShadow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledDropShadow.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledFlickable.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledFlickable.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledImage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledImage.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledIndeterminateProgressBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledIndeterminateProgressBar.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledListView.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/StyledListView.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledRectangularShadow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledRectangularShadow.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledScrollBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledScrollBar.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledSlider.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledSlider.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledSpinBox.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledSpinBox.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledSwitch.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledSwitch.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledText.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledText.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledTextInput.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledTextInput.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledToolTip.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledToolTip.qml"
+    },
+    "qml/inir/modules/common/widgets/StyledToolTipContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/StyledToolTipContent.qml"
+    },
+    "qml/inir/modules/common/widgets/TextInputContextMenu.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/TextInputContextMenu.qml"
+    },
+    "qml/inir/modules/common/widgets/ThumbnailImage.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/ThumbnailImage.qml"
+    },
+    "qml/inir/modules/common/widgets/Toolbar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/Toolbar.qml"
+    },
+    "qml/inir/modules/common/widgets/ToolbarButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ToolbarButton.qml"
+    },
+    "qml/inir/modules/common/widgets/ToolbarTabBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ToolbarTabBar.qml"
+    },
+    "qml/inir/modules/common/widgets/ToolbarTabButton.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/ToolbarTabButton.qml"
+    },
+    "qml/inir/modules/common/widgets/VerticalButtonGroup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/VerticalButtonGroup.qml"
+    },
+    "qml/inir/modules/common/widgets/VideoCrossfader.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/VideoCrossfader.qml"
+    },
+    "qml/inir/modules/common/widgets/WallpaperCrossfader.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WallpaperCrossfader.qml"
+    },
+    "qml/inir/modules/common/widgets/WaveVisualizer.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WaveVisualizer.qml"
+    },
+    "qml/inir/modules/common/widgets/WavyLine.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/WavyLine.qml"
+    },
+    "qml/inir/modules/common/widgets/ZzzDiagonalPattern.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ZzzDiagonalPattern.qml"
+    },
+    "qml/inir/modules/common/widgets/ZzzGraphicPlate.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ZzzGraphicPlate.qml"
+    },
+    "qml/inir/modules/common/widgets/ZzzPlate.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ZzzPlate.qml"
+    },
+    "qml/inir/modules/common/widgets/ZzzSurfaceAccent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ZzzSurfaceAccent.qml"
+    },
+    "qml/inir/modules/common/widgets/ZzzTechFrame.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/ZzzTechFrame.qml"
+    },
+    "qml/inir/modules/common/widgets/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/widgets/shapes/LICENSE": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/LICENSE"
+    },
+    "qml/inir/modules/common/widgets/shapes/ShapeCanvas.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/shapes/ShapeCanvas.qml"
+    },
+    "qml/inir/modules/common/widgets/shapes/geometry/offset.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/geometry/offset.js"
+    },
+    "qml/inir/modules/common/widgets/shapes/geometry/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/widgets/shapes/graphics/matrix.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/graphics/matrix.js"
+    },
+    "qml/inir/modules/common/widgets/shapes/graphics/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/widgets/shapes/material-shapes.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/material-shapes.js"
+    },
+    "qml/inir/modules/common/widgets/shapes/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/widgets/shapes/shapes/corner-rounding.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/corner-rounding.js"
+    },
+    "qml/inir/modules/common/widgets/shapes/shapes/cubic.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/cubic.js"
+    },
+    "qml/inir/modules/common/widgets/shapes/shapes/feature-mapping.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/feature-mapping.js"
+    },
+    "qml/inir/modules/common/widgets/shapes/shapes/feature.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/feature.js"
+    },
+    "qml/inir/modules/common/widgets/shapes/shapes/float-mapping.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/float-mapping.js"
+    },
+    "qml/inir/modules/common/widgets/shapes/shapes/morph.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/morph.js"
+    },
+    "qml/inir/modules/common/widgets/shapes/shapes/point.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/point.js"
+    },
+    "qml/inir/modules/common/widgets/shapes/shapes/polygon-measure.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/polygon-measure.js"
+    },
+    "qml/inir/modules/common/widgets/shapes/shapes/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/common/widgets/shapes/shapes/rounded-corner.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/rounded-corner.js"
+    },
+    "qml/inir/modules/common/widgets/shapes/shapes/rounded-polygon.js": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/common/widgets/shapes/shapes/rounded-polygon.js"
+    },
+    "qml/inir/modules/common/widgets/shapes/shapes/utils.js": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/shapes/shapes/utils.js"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/Doom.frag": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/Doom.frag"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/Doom.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/Doom.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/Peel.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/Peel.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/circlePit.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/circlePit.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/circleSelect.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/circleSelect.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/crt.frag": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/crt.frag"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/crt.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/crt.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/dissolve.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/dissolve.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/glitch.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/glitch.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/inirFracture.frag": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/inirFracture.frag"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/inirFracture.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/inirFracture.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/inirInk.frag": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/inirInk.frag"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/inirInk.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/inirInk.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/inirMelt.frag": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/inirMelt.frag"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/inirMelt.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/inirMelt.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/inirPrism.frag": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/inirPrism.frag"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/inirPrism.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/inirPrism.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/inirVeil.frag": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/inirVeil.frag"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/inirVeil.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/inirVeil.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/magic.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/magic.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/pixelate.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/pixelate.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/ripple.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/ripple.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/shatter.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/shatter.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/stripes.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/stripes.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/wallpaperTransitions/transition.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/wallpaperTransitions/transition.frag.qsb"
+    },
+    "qml/inir/modules/common/widgets/widgetCanvas/AbstractWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/common/widgets/widgetCanvas/AbstractWidget.qml"
+    },
+    "qml/inir/modules/common/widgets/widgetCanvas/WidgetCanvas.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/widgetCanvas/WidgetCanvas.qml"
+    },
+    "qml/inir/modules/common/widgets/widgetCanvas/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/ii/overlay/Overlay.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/Overlay.qml"
+    },
+    "qml/inir/modules/ii/overlay/OverlayBackground.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/OverlayBackground.qml"
+    },
+    "qml/inir/modules/ii/overlay/OverlayContent.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/OverlayContent.qml"
+    },
+    "qml/inir/modules/ii/overlay/OverlayContext.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/OverlayContext.qml"
+    },
+    "qml/inir/modules/ii/overlay/OverlayLook.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/OverlayLook.qml"
+    },
+    "qml/inir/modules/ii/overlay/OverlayPanel.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/OverlayPanel.qml"
+    },
+    "qml/inir/modules/ii/overlay/OverlaySegments.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/OverlaySegments.qml"
+    },
+    "qml/inir/modules/ii/overlay/OverlayTaskbar.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/OverlayTaskbar.qml"
+    },
+    "qml/inir/modules/ii/overlay/OverlayWidgetDelegateChooser.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/OverlayWidgetDelegateChooser.qml"
+    },
+    "qml/inir/modules/ii/overlay/StyledOverlayWidget.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/StyledOverlayWidget.qml"
+    },
+    "qml/inir/modules/ii/overlay/crosshair/Crosshair.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/crosshair/Crosshair.qml"
+    },
+    "qml/inir/modules/ii/overlay/crosshair/CrosshairContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/crosshair/CrosshairContent.qml"
+    },
+    "qml/inir/modules/ii/overlay/crosshair/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/ii/overlay/discord/Discord.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/discord/Discord.qml"
+    },
+    "qml/inir/modules/ii/overlay/discord/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/ii/overlay/floatingImage/FloatingImage.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/floatingImage/FloatingImage.qml"
+    },
+    "qml/inir/modules/ii/overlay/floatingImage/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/ii/overlay/fpsLimiter/FpsLimiter.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/ii/overlay/fpsLimiter/FpsLimiter.qml"
+    },
+    "qml/inir/modules/ii/overlay/fpsLimiter/FpsLimiterContent.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/fpsLimiter/FpsLimiterContent.qml"
+    },
+    "qml/inir/modules/ii/overlay/fpsLimiter/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/ii/overlay/gamePerformance/GamePerformance.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/gamePerformance/GamePerformance.qml"
+    },
+    "qml/inir/modules/ii/overlay/gamePerformance/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/ii/overlay/notes/Notes.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/notes/Notes.qml"
+    },
+    "qml/inir/modules/ii/overlay/notes/NotesContent.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/notes/NotesContent.qml"
+    },
+    "qml/inir/modules/ii/overlay/notes/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/ii/overlay/notifications/Notifications.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/notifications/Notifications.qml"
+    },
+    "qml/inir/modules/ii/overlay/notifications/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/ii/overlay/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/ii/overlay/resources/Resources.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/resources/Resources.qml"
+    },
+    "qml/inir/modules/ii/overlay/resources/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/ii/overlay/volumeMixer/VolumeMixer.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/ii/overlay/volumeMixer/VolumeMixer.qml"
+    },
+    "qml/inir/modules/ii/overlay/volumeMixer/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/ShellIrisPanelsImpl.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/ShellIrisPanelsImpl.qml"
+    },
+    "qml/inir/modules/iris/background/IrisDesktopActions.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/background/IrisDesktopActions.qml"
+    },
+    "qml/inir/modules/iris/background/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/bar/IrisBar.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/bar/IrisBar.qml"
+    },
+    "qml/inir/modules/iris/bar/IrisCustomModule.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/bar/IrisCustomModule.qml"
+    },
+    "qml/inir/modules/iris/bar/IrisIsland.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/bar/IrisIsland.qml"
+    },
+    "qml/inir/modules/iris/bar/IrisTools.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/bar/IrisTools.qml"
+    },
+    "qml/inir/modules/iris/bar/IrisTray.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/bar/IrisTray.qml"
+    },
+    "qml/inir/modules/iris/bar/island/DateMark.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/bar/island/DateMark.qml"
+    },
+    "qml/inir/modules/iris/bar/island/Glyph.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/bar/island/Glyph.qml"
+    },
+    "qml/inir/modules/iris/bar/island/GlyphButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/bar/island/GlyphButton.qml"
+    },
+    "qml/inir/modules/iris/bar/island/IslandActivityPage.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/bar/island/IslandActivityPage.qml"
+    },
+    "qml/inir/modules/iris/bar/island/IslandBarZones.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/bar/island/IslandBarZones.qml"
+    },
+    "qml/inir/modules/iris/bar/island/IslandCompactColumn.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/bar/island/IslandCompactColumn.qml"
+    },
+    "qml/inir/modules/iris/bar/island/IslandDesktopPage.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/bar/island/IslandDesktopPage.qml"
+    },
+    "qml/inir/modules/iris/bar/island/IslandMediaPage.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/bar/island/IslandMediaPage.qml"
+    },
+    "qml/inir/modules/iris/bar/island/IslandStackedClock.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/bar/island/IslandStackedClock.qml"
+    },
+    "qml/inir/modules/iris/bar/island/LevelFace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/bar/island/LevelFace.qml"
+    },
+    "qml/inir/modules/iris/bar/island/Metric.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/bar/island/Metric.qml"
+    },
+    "qml/inir/modules/iris/bar/island/ProgressRing.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/bar/island/ProgressRing.qml"
+    },
+    "qml/inir/modules/iris/bar/island/RecordDot.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/bar/island/RecordDot.qml"
+    },
+    "qml/inir/modules/iris/bar/island/Tabular.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/bar/island/Tabular.qml"
+    },
+    "qml/inir/modules/iris/bar/island/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/bar/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/closeConfirm/IrisCloseConfirmContent.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/closeConfirm/IrisCloseConfirmContent.qml"
+    },
+    "qml/inir/modules/iris/closeConfirm/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/components/IrisActionRow.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisActionRow.qml"
+    },
+    "qml/inir/modules/iris/components/IrisArtwork.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisArtwork.qml"
+    },
+    "qml/inir/modules/iris/components/IrisBadge.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisBadge.qml"
+    },
+    "qml/inir/modules/iris/components/IrisBatteryMark.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisBatteryMark.qml"
+    },
+    "qml/inir/modules/iris/components/IrisBluetoothList.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisBluetoothList.qml"
+    },
+    "qml/inir/modules/iris/components/IrisBubbleFace.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisBubbleFace.qml"
+    },
+    "qml/inir/modules/iris/components/IrisBubbleGrip.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisBubbleGrip.qml"
+    },
+    "qml/inir/modules/iris/components/IrisButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisButton.qml"
+    },
+    "qml/inir/modules/iris/components/IrisCapsuleSlider.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisCapsuleSlider.qml"
+    },
+    "qml/inir/modules/iris/components/IrisChip.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisChip.qml"
+    },
+    "qml/inir/modules/iris/components/IrisClock.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisClock.qml"
+    },
+    "qml/inir/modules/iris/components/IrisColumnStrip.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisColumnStrip.qml"
+    },
+    "qml/inir/modules/iris/components/IrisConfigDrag.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisConfigDrag.qml"
+    },
+    "qml/inir/modules/iris/components/IrisControlPlate.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisControlPlate.qml"
+    },
+    "qml/inir/modules/iris/components/IrisControlRow.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisControlRow.qml"
+    },
+    "qml/inir/modules/iris/components/IrisDesktopMenu.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisDesktopMenu.qml"
+    },
+    "qml/inir/modules/iris/components/IrisDeviceList.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisDeviceList.qml"
+    },
+    "qml/inir/modules/iris/components/IrisDisplayList.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisDisplayList.qml"
+    },
+    "qml/inir/modules/iris/components/IrisField.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisField.qml"
+    },
+    "qml/inir/modules/iris/components/IrisGlassEdge.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisGlassEdge.qml"
+    },
+    "qml/inir/modules/iris/components/IrisGlassPane.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisGlassPane.qml"
+    },
+    "qml/inir/modules/iris/components/IrisHeaderFade.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisHeaderFade.qml"
+    },
+    "qml/inir/modules/iris/components/IrisHeaderScrim.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisHeaderScrim.qml"
+    },
+    "qml/inir/modules/iris/components/IrisIconButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisIconButton.qml"
+    },
+    "qml/inir/modules/iris/components/IrisImage.qml": {
+      "class": "identical",
+      "upstream": "modules/iris/components/IrisImage.qml"
+    },
+    "qml/inir/modules/iris/components/IrisLightWash.frag": {
+      "class": "identical",
+      "upstream": "modules/iris/components/IrisLightWash.frag"
+    },
+    "qml/inir/modules/iris/components/IrisLightWash.frag.qsb": {
+      "class": "identical",
+      "upstream": "modules/iris/components/IrisLightWash.frag.qsb"
+    },
+    "qml/inir/modules/iris/components/IrisLightWash.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisLightWash.qml"
+    },
+    "qml/inir/modules/iris/components/IrisMark.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisMark.qml"
+    },
+    "qml/inir/modules/iris/components/IrisMediaBackdrop.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisMediaBackdrop.qml"
+    },
+    "qml/inir/modules/iris/components/IrisMediaCard.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisMediaCard.qml"
+    },
+    "qml/inir/modules/iris/components/IrisMorphSurface.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisMorphSurface.qml"
+    },
+    "qml/inir/modules/iris/components/IrisMotionMeter.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisMotionMeter.qml"
+    },
+    "qml/inir/modules/iris/components/IrisNetworkList.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisNetworkList.qml"
+    },
+    "qml/inir/modules/iris/components/IrisNotificationIcon.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisNotificationIcon.qml"
+    },
+    "qml/inir/modules/iris/components/IrisNumber.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisNumber.qml"
+    },
+    "qml/inir/modules/iris/components/IrisOutputHold.qml": {
+      "class": "identical",
+      "upstream": "modules/iris/components/IrisOutputHold.qml"
+    },
+    "qml/inir/modules/iris/components/IrisPlacePicker.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisPlacePicker.qml"
+    },
+    "qml/inir/modules/iris/components/IrisPlayerChips.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisPlayerChips.qml"
+    },
+    "qml/inir/modules/iris/components/IrisPulse.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisPulse.qml"
+    },
+    "qml/inir/modules/iris/components/IrisScrollBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisScrollBar.qml"
+    },
+    "qml/inir/modules/iris/components/IrisScrubber.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisScrubber.qml"
+    },
+    "qml/inir/modules/iris/components/IrisSegmented.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisSegmented.qml"
+    },
+    "qml/inir/modules/iris/components/IrisSlider.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisSlider.qml"
+    },
+    "qml/inir/modules/iris/components/IrisSpring.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisSpring.qml"
+    },
+    "qml/inir/modules/iris/components/IrisSurface.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisSurface.qml"
+    },
+    "qml/inir/modules/iris/components/IrisSwitch.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisSwitch.qml"
+    },
+    "qml/inir/modules/iris/components/IrisSystemList.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisSystemList.qml"
+    },
+    "qml/inir/modules/iris/components/IrisText.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisText.qml"
+    },
+    "qml/inir/modules/iris/components/IrisTrayIcon.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisTrayIcon.qml"
+    },
+    "qml/inir/modules/iris/components/IrisTrayMenu.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisTrayMenu.qml"
+    },
+    "qml/inir/modules/iris/components/IrisTrayStrip.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisTrayStrip.qml"
+    },
+    "qml/inir/modules/iris/components/IrisVisualizer.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/components/IrisVisualizer.qml"
+    },
+    "qml/inir/modules/iris/components/IrisWallpaperView.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisWallpaperView.qml"
+    },
+    "qml/inir/modules/iris/components/IrisWheelIntent.qml": {
+      "class": "identical",
+      "upstream": "modules/iris/components/IrisWheelIntent.qml"
+    },
+    "qml/inir/modules/iris/components/IrisWheelPicker.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/components/IrisWheelPicker.qml"
+    },
+    "qml/inir/modules/iris/components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/control/IrisControlCenter.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/control/IrisControlCenter.qml"
+    },
+    "qml/inir/modules/iris/control/IrisControlGrid.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/control/IrisControlGrid.qml"
+    },
+    "qml/inir/modules/iris/control/IrisControlMark.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/control/IrisControlMark.qml"
+    },
+    "qml/inir/modules/iris/control/IrisControlOptions.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/control/IrisControlOptions.qml"
+    },
+    "qml/inir/modules/iris/control/IrisQuickPanel.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/control/IrisQuickPanel.qml"
+    },
+    "qml/inir/modules/iris/control/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/critical/ShellIrisCriticalPanels.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/critical/ShellIrisCriticalPanels.qml"
+    },
+    "qml/inir/modules/iris/critical/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/dock/IrisDock.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/dock/IrisDock.qml"
+    },
+    "qml/inir/modules/iris/dock/IrisDockOrder.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/dock/IrisDockOrder.qml"
+    },
+    "qml/inir/modules/iris/dock/IrisDockSurface.qml": {
+      "class": "unverified",
+      "upstream": "modules/iris/dock/IrisDockSurface.qml"
+    },
+    "qml/inir/modules/iris/dock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/edit/IrisEditBar.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/edit/IrisEditBar.qml"
+    },
+    "qml/inir/modules/iris/edit/IrisEditHistory.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/edit/IrisEditHistory.qml"
+    },
+    "qml/inir/modules/iris/edit/IrisEditRows.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/edit/IrisEditRows.qml"
+    },
+    "qml/inir/modules/iris/edit/IrisPieceLibrary.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/edit/IrisPieceLibrary.qml"
+    },
+    "qml/inir/modules/iris/edit/IrisPresetTile.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/edit/IrisPresetTile.qml"
+    },
+    "qml/inir/modules/iris/edit/IrisThemeCard.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/edit/IrisThemeCard.qml"
+    },
+    "qml/inir/modules/iris/edit/IrisWidgetBar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/edit/IrisWidgetBar.qml"
+    },
+    "qml/inir/modules/iris/edit/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/equalizer/IrisEqBands.qml": {
+      "class": "unverified",
+      "upstream": "modules/iris/equalizer/IrisEqBands.qml"
+    },
+    "qml/inir/modules/iris/equalizer/IrisEqPresets.qml": {
+      "class": "unverified",
+      "upstream": "modules/iris/equalizer/IrisEqPresets.qml"
+    },
+    "qml/inir/modules/iris/equalizer/IrisEqualizerPanel.qml": {
+      "class": "unverified",
+      "upstream": "modules/iris/equalizer/IrisEqualizerPanel.qml"
+    },
+    "qml/inir/modules/iris/equalizer/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/field/IrisBlurRegion.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/field/IrisBlurRegion.qml"
+    },
+    "qml/inir/modules/iris/field/IrisField.frag": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/field/IrisField.frag"
+    },
+    "qml/inir/modules/iris/field/IrisField.frag.qsb": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/field/IrisField.frag.qsb"
+    },
+    "qml/inir/modules/iris/field/IrisField.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/field/IrisField.qml"
+    },
+    "qml/inir/modules/iris/field/IrisGlassBackdrops.qml": {
+      "class": "identical",
+      "upstream": "modules/iris/field/IrisGlassBackdrops.qml"
+    },
+    "qml/inir/modules/iris/field/IrisGlassSource.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/field/IrisGlassSource.qml"
+    },
+    "qml/inir/modules/iris/field/IrisLeakPlate.frag": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "snowarch/inir-hub:families/iris/field/IrisLeakPlate.frag"
+    },
+    "qml/inir/modules/iris/field/IrisLeakPlate.frag.qsb": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/iris/field/IrisLeakPlate.frag.qsb"
+    },
+    "qml/inir/modules/iris/field/IrisLeakPlate.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/iris/field/IrisLeakPlate.qml"
+    },
+    "qml/inir/modules/iris/field/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/frame/IrisFrame.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/frame/IrisFrame.qml"
+    },
+    "qml/inir/modules/iris/frame/IrisFramePulse.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/frame/IrisFramePulse.qml"
+    },
+    "qml/inir/modules/iris/frame/IrisReservations.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/frame/IrisReservations.qml"
+    },
+    "qml/inir/modules/iris/frame/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/notificationPopup/IrisBanners.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/notificationPopup/IrisBanners.qml"
+    },
+    "qml/inir/modules/iris/notificationPopup/IrisNotificationPopup.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/notificationPopup/IrisNotificationPopup.qml"
+    },
+    "qml/inir/modules/iris/notificationPopup/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/onScreenDisplay/IrisOSD.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/onScreenDisplay/IrisOSD.qml"
+    },
+    "qml/inir/modules/iris/onScreenDisplay/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/palette/IrisPalette.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/palette/IrisPalette.qml"
+    },
+    "qml/inir/modules/iris/palette/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/pieces/IrisPieces.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/pieces/IrisPieces.qml"
+    },
+    "qml/inir/modules/iris/pieces/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/polkit/IrisPolkit.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/polkit/IrisPolkit.qml"
+    },
+    "qml/inir/modules/iris/polkit/IrisPolkitContent.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/polkit/IrisPolkitContent.qml"
+    },
+    "qml/inir/modules/iris/polkit/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/preview/IrisGroupPreview.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/preview/IrisGroupPreview.qml"
+    },
+    "qml/inir/modules/iris/preview/IrisMotionLab.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/preview/IrisMotionLab.qml"
+    },
+    "qml/inir/modules/iris/preview/IrisPreviewStage.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/preview/IrisPreviewStage.qml"
+    },
+    "qml/inir/modules/iris/preview/IrisScreenPreview.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/preview/IrisScreenPreview.qml"
+    },
+    "qml/inir/modules/iris/preview/IrisTargetPreview.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/preview/IrisTargetPreview.qml"
+    },
+    "qml/inir/modules/iris/preview/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/session/IrisSessionScreen.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/session/IrisSessionScreen.qml"
+    },
+    "qml/inir/modules/iris/session/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/settings/IrisAboutPage.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/settings/IrisAboutPage.qml"
+    },
+    "qml/inir/modules/iris/settings/IrisGameModeCard.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/settings/IrisGameModeCard.qml"
+    },
+    "qml/inir/modules/iris/settings/IrisLinkCard.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/settings/IrisLinkCard.qml"
+    },
+    "qml/inir/modules/iris/settings/IrisLinkRow.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/settings/IrisLinkRow.qml"
+    },
+    "qml/inir/modules/iris/settings/IrisOptions.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/settings/IrisOptions.qml"
+    },
+    "qml/inir/modules/iris/settings/IrisSearch.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/settings/IrisSearch.qml"
+    },
+    "qml/inir/modules/iris/settings/IrisSetting.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/settings/IrisSetting.qml"
+    },
+    "qml/inir/modules/iris/settings/IrisSettings.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/settings/IrisSettings.qml"
+    },
+    "qml/inir/modules/iris/settings/IrisSettingsOverlay.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/settings/IrisSettingsOverlay.qml"
+    },
+    "qml/inir/modules/iris/settings/IrisSettingsWindow.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/settings/IrisSettingsWindow.qml"
+    },
+    "qml/inir/modules/iris/settings/IrisShortcutsPage.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/settings/IrisShortcutsPage.qml"
+    },
+    "qml/inir/modules/iris/settings/IrisSquircle.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "snowarch/inir-hub:families/iris/components/IrisSquircle.qml"
+    },
+    "qml/inir/modules/iris/settings/IrisThemes.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/settings/IrisThemes.qml"
+    },
+    "qml/inir/modules/iris/settings/IrisWallpaperCard.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/settings/IrisWallpaperCard.qml"
+    },
+    "qml/inir/modules/iris/settings/SettingsNativeDialogGuard.qml": {
+      "class": "unverified",
+      "upstream": "modules/iris/settings/SettingsNativeDialogGuard.qml"
+    },
+    "qml/inir/modules/iris/settings/SettingsPageHost.qml": {
+      "class": "unverified",
+      "upstream": "modules/iris/settings/SettingsPageHost.qml"
+    },
+    "qml/inir/modules/iris/settings/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/sidebar/IrisSidebar.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/sidebar/IrisSidebar.qml"
+    },
+    "qml/inir/modules/iris/sidebar/IrisSidebarEdge.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/sidebar/IrisSidebarEdge.qml"
+    },
+    "qml/inir/modules/iris/sidebar/IrisSidebarEditor.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/sidebar/IrisSidebarEditor.qml"
+    },
+    "qml/inir/modules/iris/sidebar/IrisSidebarSection.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/sidebar/IrisSidebarSection.qml"
+    },
+    "qml/inir/modules/iris/sidebar/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/stage/CardHeader.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/stage/CardHeader.qml"
+    },
+    "qml/inir/modules/iris/stage/IrisCardContent.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/stage/IrisCardContent.qml"
+    },
+    "qml/inir/modules/iris/stage/IrisStage.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/stage/IrisStage.qml"
+    },
+    "qml/inir/modules/iris/stage/IrisWatchingCard.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/stage/IrisWatchingCard.qml"
+    },
+    "qml/inir/modules/iris/stage/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/studio/IrisStudio.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/studio/IrisStudio.qml"
+    },
+    "qml/inir/modules/iris/studio/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/style/IrisCompositorBlur.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/style/IrisMood.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/style/IrisStyle.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/style/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/wallpaper/IrisWallpaperPicker.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/wallpaper/IrisWallpaperPicker.qml"
+    },
+    "qml/inir/modules/iris/wallpaper/WallpaperDiscovery.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/wallpaper/WallpaperDiscovery.qml"
+    },
+    "qml/inir/modules/iris/wallpaper/WallpaperEmpty.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/wallpaper/WallpaperEmpty.qml"
+    },
+    "qml/inir/modules/iris/wallpaper/WallpaperFolders.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/wallpaper/WallpaperFolders.qml"
+    },
+    "qml/inir/modules/iris/wallpaper/WallpaperGlyphButton.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/wallpaper/WallpaperGlyphButton.qml"
+    },
+    "qml/inir/modules/iris/wallpaper/WallpaperKinds.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/wallpaper/WallpaperKinds.qml"
+    },
+    "qml/inir/modules/iris/wallpaper/WallpaperShowcase.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/wallpaper/WallpaperShowcase.qml"
+    },
+    "qml/inir/modules/iris/wallpaper/WallpaperTile.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/wallpaper/WallpaperTile.qml"
+    },
+    "qml/inir/modules/iris/wallpaper/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/iris/widgets/FaceAction.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/FaceAction.qml"
+    },
+    "qml/inir/modules/iris/widgets/FaceAvatar.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/FaceAvatar.qml"
+    },
+    "qml/inir/modules/iris/widgets/FaceChoice.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/FaceChoice.qml"
+    },
+    "qml/inir/modules/iris/widgets/FaceDial.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/FaceDial.qml"
+    },
+    "qml/inir/modules/iris/widgets/FaceFigure.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/FaceFigure.qml"
+    },
+    "qml/inir/modules/iris/widgets/FaceHeader.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/FaceHeader.qml"
+    },
+    "qml/inir/modules/iris/widgets/FaceText.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/FaceText.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisAgendaFace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/IrisAgendaFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisBatteryFace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/IrisBatteryFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisCalendarFace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/IrisCalendarFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisClockFace.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/IrisClockFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisControlsFace.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/IrisControlsFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisDateFace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/IrisDateFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisDayFace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/IrisDayFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisFaceData.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/IrisFaceData.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisNewsFace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/IrisNewsFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisNotesFace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/IrisNotesFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisNowPlayingFace.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/IrisNowPlayingFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisProfileFace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/IrisProfileFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisScreenTimeFace.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/IrisScreenTimeFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisSizeGrip.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/IrisSizeGrip.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisStackControls.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/IrisStackControls.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisStackDots.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/IrisStackDots.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisTimerFace.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/IrisTimerFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisTodoFace.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/IrisTodoFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisUptimeFace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/IrisUptimeFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisVitalsFace.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/IrisVitalsFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisWeatherFace.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/IrisWeatherFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisWidgetControls.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/IrisWidgetControls.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisWidgetFace.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/IrisWidgetFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisWidgetGallery.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/iris/widgets/IrisWidgetGallery.qml"
+    },
+    "qml/inir/modules/iris/widgets/IrisWorldClockFace.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/iris/widgets/IrisWorldClockFace.qml"
+    },
+    "qml/inir/modules/iris/widgets/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/mediaControls/BarMediaPlayerItem.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/mediaControls/BarMediaPlayerItem.qml"
+    },
+    "qml/inir/modules/mediaControls/BarMediaPopup.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/mediaControls/BarMediaPopup.qml"
+    },
+    "qml/inir/modules/mediaControls/MediaControls.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/mediaControls/MediaControls.qml"
+    },
+    "qml/inir/modules/mediaControls/PlayerControl.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/mediaControls/PlayerControl.qml"
+    },
+    "qml/inir/modules/mediaControls/components/MediaOrganicEdgeAura.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/mediaControls/components/MediaOrganicEdgeAura.qml"
+    },
+    "qml/inir/modules/mediaControls/components/MediaVisualizerOverlay.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/mediaControls/components/MediaVisualizerOverlay.qml"
+    },
+    "qml/inir/modules/mediaControls/components/PlayerArtwork.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/mediaControls/components/PlayerArtwork.qml"
+    },
+    "qml/inir/modules/mediaControls/components/PlayerBase.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/mediaControls/components/PlayerBase.qml"
+    },
+    "qml/inir/modules/mediaControls/components/PlayerControls.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/mediaControls/components/PlayerControls.qml"
+    },
+    "qml/inir/modules/mediaControls/components/PlayerInfo.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/mediaControls/components/PlayerInfo.qml"
+    },
+    "qml/inir/modules/mediaControls/components/PlayerLyrics.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/mediaControls/components/PlayerLyrics.qml"
+    },
+    "qml/inir/modules/mediaControls/components/PlayerProgress.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/mediaControls/components/PlayerProgress.qml"
+    },
+    "qml/inir/modules/mediaControls/components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/mediaControls/presets/AlbumArtPlayer.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/mediaControls/presets/AlbumArtPlayer.qml"
+    },
+    "qml/inir/modules/mediaControls/presets/ClassicPlayer.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/mediaControls/presets/ClassicPlayer.qml"
+    },
+    "qml/inir/modules/mediaControls/presets/CompactPlayer.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/mediaControls/presets/CompactPlayer.qml"
+    },
+    "qml/inir/modules/mediaControls/presets/ExpandingLyricsPlayer.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/mediaControls/presets/ExpandingLyricsPlayer.qml"
+    },
+    "qml/inir/modules/mediaControls/presets/FullPlayer.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/mediaControls/presets/FullPlayer.qml"
+    },
+    "qml/inir/modules/mediaControls/presets/LyricsPlayer.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/mediaControls/presets/LyricsPlayer.qml"
+    },
+    "qml/inir/modules/mediaControls/presets/LyricsSplitPlayer.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/mediaControls/presets/LyricsSplitPlayer.qml"
+    },
+    "qml/inir/modules/mediaControls/presets/MinimalPlayer.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/mediaControls/presets/MinimalPlayer.qml"
+    },
+    "qml/inir/modules/mediaControls/presets/VisualizerPlayer.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/mediaControls/presets/VisualizerPlayer.qml"
+    },
+    "qml/inir/modules/mediaControls/presets/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/mediaControls/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/modules/regionSelector/RegionSelectorRouter.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/regionSelector/RegionSelectorRouter.qml"
+    },
+    "qml/inir/modules/regionSelector/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/accounts/set-avatar.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/audio/easyeffects-eq.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/capture-windows.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/clipboard-copy.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/colors/sync-system-fonts.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/daemon/keyboard_lock_state_daemon.py": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/emoji/emoji-data.txt": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/images/least-busy-region-venv.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/images/least_busy_region.py": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/innertube-runtime.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/innertube.py": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/install-japanese-dictionary.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/japanese-dictionary.py": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/launch-privileged-gui.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/lyrics/lyrics.py": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/musicRecognition/recognize-music.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/niri-config.py": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/ocr-runner.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/restart-shell.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/scan-widgets.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/study-decks.py": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/translate-ocr.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/videos/video-playback-copy.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/yt-dlp-runtime.sh": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/ytmusic_auth.py": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/ytmusic_rate.py": {
+      "class": "adapter"
+    },
+    "qml/inir/services/AppLauncher.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/AppSearch.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Audio.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Battery.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/BluetoothStatus.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Booru.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/BooruResponseData.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Brightness.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/CalendarSync.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/CavaTheme.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/CompositorService.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/CustomWidgets.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/DankSocket.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/DateTime.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/DesktopWidgetLayout.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/DesktopWidgetStacks.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/DeviceEvents.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Events.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/GameMode.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/GlobalActions.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/IconThemeService.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Idle.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/KeybindCatalogue.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/KeyboardIndicators.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/LiveActivities.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Lume.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/LyricsService.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/MaterialThemeLoader.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/MinimizedWindows.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/MprisController.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Network.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Nightlight.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Notepad.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Notifications.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/RecorderStatus.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/ResourceUsage.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/ScreenTime.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/ShellLayoutController.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Status.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/SystemInfo.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/SystemTray.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/TaskbarApps.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/TimerService.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Todo.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Translation.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/TrayService.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Updates.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Vpn.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Wallhaven.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/WallpaperListener.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/WallpaperLuma.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Wallpapers.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/Weather.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/WidgetPowerManager.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/WorkspaceService.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/WorldClock.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/YtMusic.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/ai/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/services/brightnessPolicy.js": {
+      "class": "adapter"
+    },
+    "qml/inir/services/calendar_ics.js": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/AnimeService.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/AnimeWatch.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/CavaService.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/Cliphist.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/EasyEffects.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/Emojis.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/InnerTube.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/LauncherSearch.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/MpvIpc.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/NewsService.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/PackageSearch.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/SongRec.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/XkbLayout.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/deferred/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/services/idlePolicy.js": {
+      "class": "adapter"
+    },
+    "qml/inir/services/network/WifiAccessPoint.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/network/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/services/qmldir": {
+      "class": "adapter"
+    },
+    "qml/inir/services/windowPresence.js": {
+      "class": "adapter"
+    },
+    "qml/inir/services/windowPresence.test.mjs": {
+      "class": "adapter"
+    }
+  },
+  "linesCounted": false,
+  "patchedLines": 0,
+  "revisions": {
+    "snowarch/iNiR": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
+    "snowarch/inir-hub": "295acfaca01cc44e3bd1994f3e9f4a5001424e1f"
+  },
+  "schema": 1,
+  "summary": {
+    "adapter": 254,
+    "identical": 383,
+    "patched": 206,
+    "ryoku-only": 161,
+    "transformed-only": 200,
+    "unverified": 9
+  }
+}

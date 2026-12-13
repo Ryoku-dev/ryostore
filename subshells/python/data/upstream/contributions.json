@@ -1,0 +1,1113 @@
+{
+  "schema": 1,
+  "roster": {
+    "file": "qml/components/desktopWidgets/python/roster.json",
+    "widgets": [
+      "visualizer",
+      "snake",
+      "time",
+      "music",
+      "weather",
+      "image",
+      "user",
+      "cpu",
+      "ram",
+      "temp",
+      "disk",
+      "battery",
+      "github",
+      "notes",
+      "timer",
+      "text"
+    ]
+  },
+  "colorscheme": [
+    {
+      "id": "python-alexandrite",
+      "name": "Alexandrite",
+      "file": "data/colorschemes/python-alexandrite.json"
+    },
+    {
+      "id": "python-amber",
+      "name": "Amber",
+      "file": "data/colorschemes/python-amber.json"
+    },
+    {
+      "id": "python-amethyst",
+      "name": "Amethyst",
+      "file": "data/colorschemes/python-amethyst.json"
+    },
+    {
+      "id": "python-ametrine",
+      "name": "Ametrine",
+      "file": "data/colorschemes/python-ametrine.json"
+    },
+    {
+      "id": "python-andromeda",
+      "name": "Andromeda",
+      "file": "data/colorschemes/python-andromeda.json"
+    },
+    {
+      "id": "python-aquamarine",
+      "name": "Aquamarine",
+      "file": "data/colorschemes/python-aquamarine.json"
+    },
+    {
+      "id": "python-aventurine",
+      "name": "Aventurine",
+      "file": "data/colorschemes/python-aventurine.json"
+    },
+    {
+      "id": "python-ayu-dark",
+      "name": "Ayu Dark",
+      "file": "data/colorschemes/python-ayu-dark.json"
+    },
+    {
+      "id": "python-ayu-mirage",
+      "name": "Ayu Mirage",
+      "file": "data/colorschemes/python-ayu-mirage.json"
+    },
+    {
+      "id": "python-benitoite",
+      "name": "Benitoite",
+      "file": "data/colorschemes/python-benitoite.json"
+    },
+    {
+      "id": "python-beryl",
+      "name": "Beryl",
+      "file": "data/colorschemes/python-beryl.json"
+    },
+    {
+      "id": "python-bloodstone",
+      "name": "Bloodstone",
+      "file": "data/colorschemes/python-bloodstone.json"
+    },
+    {
+      "id": "python-bronze",
+      "name": "Bronze",
+      "file": "data/colorschemes/python-bronze.json"
+    },
+    {
+      "id": "python-carbonfox",
+      "name": "Carbonfox",
+      "file": "data/colorschemes/python-carbonfox.json"
+    },
+    {
+      "id": "python-carnelian",
+      "name": "Carnelian",
+      "file": "data/colorschemes/python-carnelian.json"
+    },
+    {
+      "id": "python-charoite",
+      "name": "Charoite",
+      "file": "data/colorschemes/python-charoite.json"
+    },
+    {
+      "id": "python-chrysocolla",
+      "name": "Chrysocolla",
+      "file": "data/colorschemes/python-chrysocolla.json"
+    },
+    {
+      "id": "python-citrine",
+      "name": "Citrine",
+      "file": "data/colorschemes/python-citrine.json"
+    },
+    {
+      "id": "python-cobalt2",
+      "name": "Cobalt2",
+      "file": "data/colorschemes/python-cobalt2.json"
+    },
+    {
+      "id": "python-copper",
+      "name": "Copper",
+      "file": "data/colorschemes/python-copper.json"
+    },
+    {
+      "id": "python-coral",
+      "name": "Coral",
+      "file": "data/colorschemes/python-coral.json"
+    },
+    {
+      "id": "python-cyberpunk",
+      "name": "Cyberpunk",
+      "file": "data/colorschemes/python-cyberpunk.json"
+    },
+    {
+      "id": "python-dracula",
+      "name": "Dracula",
+      "file": "data/colorschemes/python-dracula.json"
+    },
+    {
+      "id": "python-duskfox",
+      "name": "Duskfox",
+      "file": "data/colorschemes/python-duskfox.json"
+    },
+    {
+      "id": "python-emerald",
+      "name": "Emerald",
+      "file": "data/colorschemes/python-emerald.json"
+    },
+    {
+      "id": "python-espresso",
+      "name": "Espresso",
+      "file": "data/colorschemes/python-espresso.json"
+    },
+    {
+      "id": "python-everforest",
+      "name": "Everforest",
+      "file": "data/colorschemes/python-everforest.json"
+    },
+    {
+      "id": "python-flexoki-dark",
+      "name": "Flexoki Dark",
+      "file": "data/colorschemes/python-flexoki-dark.json"
+    },
+    {
+      "id": "python-flexoki-light",
+      "name": "Flexoki Light",
+      "file": "data/colorschemes/python-flexoki-light.json"
+    },
+    {
+      "id": "python-frappe",
+      "name": "Frappe",
+      "file": "data/colorschemes/python-frappe.json"
+    },
+    {
+      "id": "python-garnet",
+      "name": "Garnet",
+      "file": "data/colorschemes/python-garnet.json"
+    },
+    {
+      "id": "python-github-dark",
+      "name": "GitHub Dark",
+      "file": "data/colorschemes/python-github-dark.json"
+    },
+    {
+      "id": "python-github-light",
+      "name": "GitHub Light",
+      "file": "data/colorschemes/python-github-light.json"
+    },
+    {
+      "id": "python-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/colorschemes/python-gruvbox.json"
+    },
+    {
+      "id": "python-heliodor",
+      "name": "Heliodor",
+      "file": "data/colorschemes/python-heliodor.json"
+    },
+    {
+      "id": "python-hematite",
+      "name": "Hematite",
+      "file": "data/colorschemes/python-hematite.json"
+    },
+    {
+      "id": "python-horizon",
+      "name": "Horizon",
+      "file": "data/colorschemes/python-horizon.json"
+    },
+    {
+      "id": "python-iolite",
+      "name": "Iolite",
+      "file": "data/colorschemes/python-iolite.json"
+    },
+    {
+      "id": "python-jade",
+      "name": "Jade",
+      "file": "data/colorschemes/python-jade.json"
+    },
+    {
+      "id": "python-jasper",
+      "name": "Jasper",
+      "file": "data/colorschemes/python-jasper.json"
+    },
+    {
+      "id": "python-kanagawa-dragon",
+      "name": "Kanagawa Dragon",
+      "file": "data/colorschemes/python-kanagawa-dragon.json"
+    },
+    {
+      "id": "python-kanagawa",
+      "name": "Kanagawa",
+      "file": "data/colorschemes/python-kanagawa.json"
+    },
+    {
+      "id": "python-kunzite",
+      "name": "Kunzite",
+      "file": "data/colorschemes/python-kunzite.json"
+    },
+    {
+      "id": "python-lapis",
+      "name": "Lapis",
+      "file": "data/colorschemes/python-lapis.json"
+    },
+    {
+      "id": "python-larimar",
+      "name": "Larimar",
+      "file": "data/colorschemes/python-larimar.json"
+    },
+    {
+      "id": "python-latte",
+      "name": "Latte",
+      "file": "data/colorschemes/python-latte.json"
+    },
+    {
+      "id": "python-macchiato",
+      "name": "Macchiato",
+      "file": "data/colorschemes/python-macchiato.json"
+    },
+    {
+      "id": "python-malachite",
+      "name": "Malachite",
+      "file": "data/colorschemes/python-malachite.json"
+    },
+    {
+      "id": "python-mariana",
+      "name": "Mariana",
+      "file": "data/colorschemes/python-mariana.json"
+    },
+    {
+      "id": "python-material-darker",
+      "name": "Material Darker",
+      "file": "data/colorschemes/python-material-darker.json"
+    },
+    {
+      "id": "python-material-ocean",
+      "name": "Material Ocean",
+      "file": "data/colorschemes/python-material-ocean.json"
+    },
+    {
+      "id": "python-mocha",
+      "name": "Mocha",
+      "file": "data/colorschemes/python-mocha.json"
+    },
+    {
+      "id": "python-monokai",
+      "name": "Monokai",
+      "file": "data/colorschemes/python-monokai.json"
+    },
+    {
+      "id": "python-moonstone",
+      "name": "Moonstone",
+      "file": "data/colorschemes/python-moonstone.json"
+    },
+    {
+      "id": "python-morganite",
+      "name": "Morganite",
+      "file": "data/colorschemes/python-morganite.json"
+    },
+    {
+      "id": "python-night-owl",
+      "name": "Night Owl",
+      "file": "data/colorschemes/python-night-owl.json"
+    },
+    {
+      "id": "python-nord",
+      "name": "Nord",
+      "file": "data/colorschemes/python-nord.json"
+    },
+    {
+      "id": "python-obsidian",
+      "name": "Obsidian",
+      "file": "data/colorschemes/python-obsidian.json"
+    },
+    {
+      "id": "python-one-dark",
+      "name": "One Dark",
+      "file": "data/colorschemes/python-one-dark.json"
+    },
+    {
+      "id": "python-onyx",
+      "name": "Onyx",
+      "file": "data/colorschemes/python-onyx.json"
+    },
+    {
+      "id": "python-opal",
+      "name": "Opal",
+      "file": "data/colorschemes/python-opal.json"
+    },
+    {
+      "id": "python-palenight",
+      "name": "Palenight",
+      "file": "data/colorschemes/python-palenight.json"
+    },
+    {
+      "id": "python-panda",
+      "name": "Panda",
+      "file": "data/colorschemes/python-panda.json"
+    },
+    {
+      "id": "python-papercolor-light",
+      "name": "PaperColor Light",
+      "file": "data/colorschemes/python-papercolor-light.json"
+    },
+    {
+      "id": "python-pearl",
+      "name": "Pearl",
+      "file": "data/colorschemes/python-pearl.json"
+    },
+    {
+      "id": "python-peridot",
+      "name": "Peridot",
+      "file": "data/colorschemes/python-peridot.json"
+    },
+    {
+      "id": "python-platinum",
+      "name": "Platinum",
+      "file": "data/colorschemes/python-platinum.json"
+    },
+    {
+      "id": "python-poimandres",
+      "name": "Poimandres",
+      "file": "data/colorschemes/python-poimandres.json"
+    },
+    {
+      "id": "python-pyrite",
+      "name": "Pyrite",
+      "file": "data/colorschemes/python-pyrite.json"
+    },
+    {
+      "id": "python-quartz",
+      "name": "Quartz",
+      "file": "data/colorschemes/python-quartz.json"
+    },
+    {
+      "id": "python-rhodochrosite",
+      "name": "Rhodochrosite",
+      "file": "data/colorschemes/python-rhodochrosite.json"
+    },
+    {
+      "id": "python-rhodonite",
+      "name": "Rhodonite",
+      "file": "data/colorschemes/python-rhodonite.json"
+    },
+    {
+      "id": "python-rose-pine-dawn",
+      "name": "Rose Pine Dawn",
+      "file": "data/colorschemes/python-rose-pine-dawn.json"
+    },
+    {
+      "id": "python-rose-pine-moon",
+      "name": "Rose Pine Moon",
+      "file": "data/colorschemes/python-rose-pine-moon.json"
+    },
+    {
+      "id": "python-rose-pine",
+      "name": "Rose Pine",
+      "file": "data/colorschemes/python-rose-pine.json"
+    },
+    {
+      "id": "python-ruby",
+      "name": "Ruby",
+      "file": "data/colorschemes/python-ruby.json"
+    },
+    {
+      "id": "python-sapphire",
+      "name": "Sapphire",
+      "file": "data/colorschemes/python-sapphire.json"
+    },
+    {
+      "id": "python-shades-of-purple",
+      "name": "Shades of Purple",
+      "file": "data/colorschemes/python-shades-of-purple.json"
+    },
+    {
+      "id": "python-solarized",
+      "name": "Solarized",
+      "file": "data/colorschemes/python-solarized.json"
+    },
+    {
+      "id": "python-sphene",
+      "name": "Sphene",
+      "file": "data/colorschemes/python-sphene.json"
+    },
+    {
+      "id": "python-spinel",
+      "name": "Spinel",
+      "file": "data/colorschemes/python-spinel.json"
+    },
+    {
+      "id": "python-sugilite",
+      "name": "Sugilite",
+      "file": "data/colorschemes/python-sugilite.json"
+    },
+    {
+      "id": "python-sunburst",
+      "name": "Sunburst",
+      "file": "data/colorschemes/python-sunburst.json"
+    },
+    {
+      "id": "python-sunstone",
+      "name": "Sunstone",
+      "file": "data/colorschemes/python-sunstone.json"
+    },
+    {
+      "id": "python-synthwave-84",
+      "name": "SynthWave '84",
+      "file": "data/colorschemes/python-synthwave-84.json"
+    },
+    {
+      "id": "python-tanzanite",
+      "name": "Tanzanite",
+      "file": "data/colorschemes/python-tanzanite.json"
+    },
+    {
+      "id": "python-titanium",
+      "name": "Titanium",
+      "file": "data/colorschemes/python-titanium.json"
+    },
+    {
+      "id": "python-tokyo-storm",
+      "name": "Tokyo Storm",
+      "file": "data/colorschemes/python-tokyo-storm.json"
+    },
+    {
+      "id": "python-tokyo",
+      "name": "Tokyo",
+      "file": "data/colorschemes/python-tokyo.json"
+    },
+    {
+      "id": "python-topaz",
+      "name": "Topaz",
+      "file": "data/colorschemes/python-topaz.json"
+    },
+    {
+      "id": "python-tourmaline",
+      "name": "Tourmaline",
+      "file": "data/colorschemes/python-tourmaline.json"
+    },
+    {
+      "id": "python-turquoise",
+      "name": "Turquoise",
+      "file": "data/colorschemes/python-turquoise.json"
+    },
+    {
+      "id": "python-vesper",
+      "name": "Vesper",
+      "file": "data/colorschemes/python-vesper.json"
+    },
+    {
+      "id": "python-zircon",
+      "name": "Zircon",
+      "file": "data/colorschemes/python-zircon.json"
+    }
+  ],
+  "preset": [
+    {
+      "id": "python-alexandrite",
+      "name": "Alexandrite",
+      "file": "data/presets/python-alexandrite.json",
+      "description": "The Alexandrite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-amber",
+      "name": "Amber",
+      "file": "data/presets/python-amber.json",
+      "description": "The Amber theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-amethyst",
+      "name": "Amethyst",
+      "file": "data/presets/python-amethyst.json",
+      "description": "The Amethyst theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-ametrine",
+      "name": "Ametrine",
+      "file": "data/presets/python-ametrine.json",
+      "description": "The Ametrine theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-andromeda",
+      "name": "Andromeda",
+      "file": "data/presets/python-andromeda.json",
+      "description": "The Andromeda theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-aquamarine",
+      "name": "Aquamarine",
+      "file": "data/presets/python-aquamarine.json",
+      "description": "The Aquamarine theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-aventurine",
+      "name": "Aventurine",
+      "file": "data/presets/python-aventurine.json",
+      "description": "The Aventurine theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-ayu-dark",
+      "name": "Ayu Dark",
+      "file": "data/presets/python-ayu-dark.json",
+      "description": "The Ayu Dark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-ayu-mirage",
+      "name": "Ayu Mirage",
+      "file": "data/presets/python-ayu-mirage.json",
+      "description": "The Ayu Mirage theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-benitoite",
+      "name": "Benitoite",
+      "file": "data/presets/python-benitoite.json",
+      "description": "The Benitoite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-beryl",
+      "name": "Beryl",
+      "file": "data/presets/python-beryl.json",
+      "description": "The Beryl theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-bloodstone",
+      "name": "Bloodstone",
+      "file": "data/presets/python-bloodstone.json",
+      "description": "The Bloodstone theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-bronze",
+      "name": "Bronze",
+      "file": "data/presets/python-bronze.json",
+      "description": "The Bronze theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-carbonfox",
+      "name": "Carbonfox",
+      "file": "data/presets/python-carbonfox.json",
+      "description": "The Carbonfox theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-carnelian",
+      "name": "Carnelian",
+      "file": "data/presets/python-carnelian.json",
+      "description": "The Carnelian theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-charoite",
+      "name": "Charoite",
+      "file": "data/presets/python-charoite.json",
+      "description": "The Charoite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-chrysocolla",
+      "name": "Chrysocolla",
+      "file": "data/presets/python-chrysocolla.json",
+      "description": "The Chrysocolla theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-citrine",
+      "name": "Citrine",
+      "file": "data/presets/python-citrine.json",
+      "description": "The Citrine theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-cobalt2",
+      "name": "Cobalt2",
+      "file": "data/presets/python-cobalt2.json",
+      "description": "The Cobalt2 theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-copper",
+      "name": "Copper",
+      "file": "data/presets/python-copper.json",
+      "description": "The Copper theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-coral",
+      "name": "Coral",
+      "file": "data/presets/python-coral.json",
+      "description": "The Coral theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-cyberpunk",
+      "name": "Cyberpunk",
+      "file": "data/presets/python-cyberpunk.json",
+      "description": "The Cyberpunk theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-dracula",
+      "name": "Dracula",
+      "file": "data/presets/python-dracula.json",
+      "description": "The Dracula theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-duskfox",
+      "name": "Duskfox",
+      "file": "data/presets/python-duskfox.json",
+      "description": "The Duskfox theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-emerald",
+      "name": "Emerald",
+      "file": "data/presets/python-emerald.json",
+      "description": "The Emerald theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-espresso",
+      "name": "Espresso",
+      "file": "data/presets/python-espresso.json",
+      "description": "The Espresso theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-everforest",
+      "name": "Everforest",
+      "file": "data/presets/python-everforest.json",
+      "description": "The Everforest theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-flexoki-dark",
+      "name": "Flexoki Dark",
+      "file": "data/presets/python-flexoki-dark.json",
+      "description": "The Flexoki Dark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-flexoki-light",
+      "name": "Flexoki Light",
+      "file": "data/presets/python-flexoki-light.json",
+      "description": "The Flexoki Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "python-frappe",
+      "name": "Frappe",
+      "file": "data/presets/python-frappe.json",
+      "description": "The Frappe theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-garnet",
+      "name": "Garnet",
+      "file": "data/presets/python-garnet.json",
+      "description": "The Garnet theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-github-dark",
+      "name": "GitHub Dark",
+      "file": "data/presets/python-github-dark.json",
+      "description": "The GitHub Dark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-github-light",
+      "name": "GitHub Light",
+      "file": "data/presets/python-github-light.json",
+      "description": "The GitHub Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "python-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/presets/python-gruvbox.json",
+      "description": "The Gruvbox theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-heliodor",
+      "name": "Heliodor",
+      "file": "data/presets/python-heliodor.json",
+      "description": "The Heliodor theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-hematite",
+      "name": "Hematite",
+      "file": "data/presets/python-hematite.json",
+      "description": "The Hematite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-horizon",
+      "name": "Horizon",
+      "file": "data/presets/python-horizon.json",
+      "description": "The Horizon theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-iolite",
+      "name": "Iolite",
+      "file": "data/presets/python-iolite.json",
+      "description": "The Iolite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-jade",
+      "name": "Jade",
+      "file": "data/presets/python-jade.json",
+      "description": "The Jade theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-jasper",
+      "name": "Jasper",
+      "file": "data/presets/python-jasper.json",
+      "description": "The Jasper theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-kanagawa-dragon",
+      "name": "Kanagawa Dragon",
+      "file": "data/presets/python-kanagawa-dragon.json",
+      "description": "The Kanagawa Dragon theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-kanagawa",
+      "name": "Kanagawa",
+      "file": "data/presets/python-kanagawa.json",
+      "description": "The Kanagawa theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-kunzite",
+      "name": "Kunzite",
+      "file": "data/presets/python-kunzite.json",
+      "description": "The Kunzite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-lapis",
+      "name": "Lapis",
+      "file": "data/presets/python-lapis.json",
+      "description": "The Lapis theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-larimar",
+      "name": "Larimar",
+      "file": "data/presets/python-larimar.json",
+      "description": "The Larimar theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-latte",
+      "name": "Latte",
+      "file": "data/presets/python-latte.json",
+      "description": "The Latte theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "python-macchiato",
+      "name": "Macchiato",
+      "file": "data/presets/python-macchiato.json",
+      "description": "The Macchiato theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-malachite",
+      "name": "Malachite",
+      "file": "data/presets/python-malachite.json",
+      "description": "The Malachite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-mariana",
+      "name": "Mariana",
+      "file": "data/presets/python-mariana.json",
+      "description": "The Mariana theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-material-darker",
+      "name": "Material Darker",
+      "file": "data/presets/python-material-darker.json",
+      "description": "The Material Darker theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-material-ocean",
+      "name": "Material Ocean",
+      "file": "data/presets/python-material-ocean.json",
+      "description": "The Material Ocean theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-mocha",
+      "name": "Mocha",
+      "file": "data/presets/python-mocha.json",
+      "description": "The Mocha theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-monokai",
+      "name": "Monokai",
+      "file": "data/presets/python-monokai.json",
+      "description": "The Monokai theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-moonstone",
+      "name": "Moonstone",
+      "file": "data/presets/python-moonstone.json",
+      "description": "The Moonstone theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-morganite",
+      "name": "Morganite",
+      "file": "data/presets/python-morganite.json",
+      "description": "The Morganite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-night-owl",
+      "name": "Night Owl",
+      "file": "data/presets/python-night-owl.json",
+      "description": "The Night Owl theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-nord",
+      "name": "Nord",
+      "file": "data/presets/python-nord.json",
+      "description": "The Nord theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-obsidian",
+      "name": "Obsidian",
+      "file": "data/presets/python-obsidian.json",
+      "description": "The Obsidian theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-one-dark",
+      "name": "One Dark",
+      "file": "data/presets/python-one-dark.json",
+      "description": "The One Dark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-onyx",
+      "name": "Onyx",
+      "file": "data/presets/python-onyx.json",
+      "description": "The Onyx theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-opal",
+      "name": "Opal",
+      "file": "data/presets/python-opal.json",
+      "description": "The Opal theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-palenight",
+      "name": "Palenight",
+      "file": "data/presets/python-palenight.json",
+      "description": "The Palenight theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-panda",
+      "name": "Panda",
+      "file": "data/presets/python-panda.json",
+      "description": "The Panda theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-papercolor-light",
+      "name": "PaperColor Light",
+      "file": "data/presets/python-papercolor-light.json",
+      "description": "The PaperColor Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "python-pearl",
+      "name": "Pearl",
+      "file": "data/presets/python-pearl.json",
+      "description": "The Pearl theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "python-peridot",
+      "name": "Peridot",
+      "file": "data/presets/python-peridot.json",
+      "description": "The Peridot theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-platinum",
+      "name": "Platinum",
+      "file": "data/presets/python-platinum.json",
+      "description": "The Platinum theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-poimandres",
+      "name": "Poimandres",
+      "file": "data/presets/python-poimandres.json",
+      "description": "The Poimandres theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-pyrite",
+      "name": "Pyrite",
+      "file": "data/presets/python-pyrite.json",
+      "description": "The Pyrite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-quartz",
+      "name": "Quartz",
+      "file": "data/presets/python-quartz.json",
+      "description": "The Quartz theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-rhodochrosite",
+      "name": "Rhodochrosite",
+      "file": "data/presets/python-rhodochrosite.json",
+      "description": "The Rhodochrosite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-rhodonite",
+      "name": "Rhodonite",
+      "file": "data/presets/python-rhodonite.json",
+      "description": "The Rhodonite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-rose-pine-dawn",
+      "name": "Rose Pine Dawn",
+      "file": "data/presets/python-rose-pine-dawn.json",
+      "description": "The Rose Pine Dawn theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "python-rose-pine-moon",
+      "name": "Rose Pine Moon",
+      "file": "data/presets/python-rose-pine-moon.json",
+      "description": "The Rose Pine Moon theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-rose-pine",
+      "name": "Rose Pine",
+      "file": "data/presets/python-rose-pine.json",
+      "description": "The Rose Pine theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-ruby",
+      "name": "Ruby",
+      "file": "data/presets/python-ruby.json",
+      "description": "The Ruby theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-sapphire",
+      "name": "Sapphire",
+      "file": "data/presets/python-sapphire.json",
+      "description": "The Sapphire theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-shades-of-purple",
+      "name": "Shades of Purple",
+      "file": "data/presets/python-shades-of-purple.json",
+      "description": "The Shades of Purple theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-solarized",
+      "name": "Solarized",
+      "file": "data/presets/python-solarized.json",
+      "description": "The Solarized theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-sphene",
+      "name": "Sphene",
+      "file": "data/presets/python-sphene.json",
+      "description": "The Sphene theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-spinel",
+      "name": "Spinel",
+      "file": "data/presets/python-spinel.json",
+      "description": "The Spinel theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-sugilite",
+      "name": "Sugilite",
+      "file": "data/presets/python-sugilite.json",
+      "description": "The Sugilite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-sunburst",
+      "name": "Sunburst",
+      "file": "data/presets/python-sunburst.json",
+      "description": "The Sunburst theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-sunstone",
+      "name": "Sunstone",
+      "file": "data/presets/python-sunstone.json",
+      "description": "The Sunstone theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-synthwave-84",
+      "name": "SynthWave '84",
+      "file": "data/presets/python-synthwave-84.json",
+      "description": "The SynthWave '84 theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-tanzanite",
+      "name": "Tanzanite",
+      "file": "data/presets/python-tanzanite.json",
+      "description": "The Tanzanite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-titanium",
+      "name": "Titanium",
+      "file": "data/presets/python-titanium.json",
+      "description": "The Titanium theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-tokyo-storm",
+      "name": "Tokyo Storm",
+      "file": "data/presets/python-tokyo-storm.json",
+      "description": "The Tokyo Storm theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-tokyo",
+      "name": "Tokyo",
+      "file": "data/presets/python-tokyo.json",
+      "description": "The Tokyo theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-topaz",
+      "name": "Topaz",
+      "file": "data/presets/python-topaz.json",
+      "description": "The Topaz theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-tourmaline",
+      "name": "Tourmaline",
+      "file": "data/presets/python-tourmaline.json",
+      "description": "The Tourmaline theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-turquoise",
+      "name": "Turquoise",
+      "file": "data/presets/python-turquoise.json",
+      "description": "The Turquoise theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-vesper",
+      "name": "Vesper",
+      "file": "data/presets/python-vesper.json",
+      "description": "The Vesper theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-zircon",
+      "name": "Zircon",
+      "file": "data/presets/python-zircon.json",
+      "description": "The Zircon theme in dark mode: its colours across the desktop."
+    }
+  ],
+  "settings": [],
+  "upstreamComponents": [
+    {
+      "kind": "clipboard",
+      "id": "python-clipboard",
+      "name": "Clipboard",
+      "description": "",
+      "folder": "src/quickshell/clipboard",
+      "entry": "qml/components/clipboard/python-clipboard/Main.qml"
+    },
+    {
+      "kind": "lockscreen",
+      "id": "python-lock",
+      "name": "Lock",
+      "description": "",
+      "folder": "src/quickshell/lock",
+      "entry": null
+    },
+    {
+      "kind": "notification",
+      "id": "python-notifications",
+      "name": "Notifications",
+      "description": "",
+      "folder": "src/quickshell/notifications",
+      "entry": "qml/components/notification/python-notifications/Main.qml"
+    },
+    {
+      "kind": "polkit",
+      "id": "python-polkit",
+      "name": "Polkit",
+      "description": "",
+      "folder": "src/quickshell/polkit",
+      "entry": "qml/components/polkit/python-polkit/Main.qml"
+    },
+    {
+      "kind": "sidebar",
+      "id": "python-syspanel",
+      "name": "Syspanel",
+      "description": "",
+      "folder": "src/quickshell/syspanel",
+      "entry": "qml/components/sidebar/python-syspanel/Main.qml"
+    },
+    {
+      "kind": "wallpaperPicker",
+      "id": "python-wallpaper",
+      "name": "Wallpaper",
+      "description": "",
+      "folder": "src/quickshell/wallpaper",
+      "entry": null
+    }
+  ]
+}

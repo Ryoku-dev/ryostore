@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "CHROMA Clipboard"
+description = "CHROMA's clipboard manager over Ryoku's clipboard history: search, text and picture preview, restore, delete, clear and private mode."

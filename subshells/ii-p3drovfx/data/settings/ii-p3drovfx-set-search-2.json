@@ -1,0 +1,1056 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "search",
+      "title": "Search and overview (2)",
+      "icon": "search",
+      "sections": [
+        {
+          "id": "search-modules",
+          "title": "Modules"
+        },
+        {
+          "id": "search-frecencyData",
+          "title": "Frecency data"
+        },
+        {
+          "id": "search-favorites",
+          "title": "Favorites"
+        },
+        {
+          "id": "search-resultKeybinds",
+          "title": "Result keybinds"
+        },
+        {
+          "id": "search-fallbacks",
+          "title": "Fallbacks"
+        },
+        {
+          "id": "search-history",
+          "title": "History"
+        },
+        {
+          "id": "search-appearance",
+          "title": "Appearance"
+        },
+        {
+          "id": "search-imageSearch",
+          "title": "Image search"
+        },
+        {
+          "id": "search-clipboard",
+          "title": "Clipboard"
+        },
+        {
+          "id": "search-nowPlaying",
+          "title": "Now playing"
+        },
+        {
+          "id": "search",
+          "title": "Search"
+        },
+        {
+          "id": "search-suggestions",
+          "title": "Suggestions"
+        }
+      ],
+      "rows": [
+        {
+          "id": "search-modules-fileContent",
+          "label": "File content",
+          "key": "search.modules.fileContent",
+          "control": "toggle",
+          "default": true,
+          "detail": "`'` searches inside files with ripgrep.",
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-phoneShare-enable",
+          "label": "Enable",
+          "key": "search.modules.phoneShare.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-gifs-enable",
+          "label": "Enable",
+          "key": "search.modules.gifs.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-gifs-contentFilter",
+          "label": "Content filter",
+          "key": "search.modules.gifs.contentFilter",
+          "control": "text",
+          "default": "medium",
+          "detail": "KLIPY content rating: \"off\", \"low\", \"medium\" or \"high\".",
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-gifs-columns",
+          "label": "Columns",
+          "key": "search.modules.gifs.columns",
+          "control": "stepper",
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "default": 4,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-gifs-perPage",
+          "label": "Per page",
+          "key": "search.modules.gifs.perPage",
+          "control": "stepper",
+          "min": 0,
+          "max": 120,
+          "step": 1,
+          "default": 30,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-grammar-enable",
+          "label": "Enable",
+          "key": "search.modules.grammar.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-fonts-enable",
+          "label": "Enable",
+          "key": "search.modules.fonts.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-fonts-sampleText",
+          "label": "Sample text",
+          "key": "search.modules.fonts.sampleText",
+          "control": "text",
+          "default": "The quick brown fox jumps over the lazy dog 0123456789",
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-dictionary-enable",
+          "label": "Enable",
+          "key": "search.modules.dictionary.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-dictionary-language",
+          "label": "Language",
+          "key": "search.modules.dictionary.language",
+          "control": "text",
+          "default": "auto",
+          "detail": "ISO 639 code of the dictionary to search, or \"auto\" to follow the shell's language.",
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-math",
+          "label": "Math",
+          "key": "search.modules.math",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-webSearch",
+          "label": "Web search",
+          "key": "search.modules.webSearch",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-shellCommand",
+          "label": "Shell command",
+          "key": "search.modules.shellCommand",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-systemControls",
+          "label": "System controls",
+          "key": "search.modules.systemControls",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-shellActions",
+          "label": "Shell actions",
+          "key": "search.modules.shellActions",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-calendar-enable",
+          "label": "Enable",
+          "key": "search.modules.calendar.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-calendar-source",
+          "label": "Source",
+          "key": "search.modules.calendar.source",
+          "control": "text",
+          "default": "khal",
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-calendar-lookaheadDays",
+          "label": "Lookahead days",
+          "key": "search.modules.calendar.lookaheadDays",
+          "control": "stepper",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 14,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-calendar-showDeclined",
+          "label": "Show declined",
+          "key": "search.modules.calendar.showDeclined",
+          "control": "toggle",
+          "default": false,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-calendar-allowCreate",
+          "label": "Allow create",
+          "key": "search.modules.calendar.allowCreate",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-calendar-defaultCalendarId",
+          "label": "Default calendar ID",
+          "key": "search.modules.calendar.defaultCalendarId",
+          "control": "text",
+          "default": "",
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-calendar-defaultDurationMin",
+          "label": "Default duration min",
+          "key": "search.modules.calendar.defaultDurationMin",
+          "control": "stepper",
+          "min": 0,
+          "max": 120,
+          "step": 1,
+          "default": 30,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-tasks-enable",
+          "label": "Enable",
+          "key": "search.modules.tasks.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-tasks-showCompleted",
+          "label": "Show completed",
+          "key": "search.modules.tasks.showCompleted",
+          "control": "toggle",
+          "default": false,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-tasks-allowCreate",
+          "label": "Allow create",
+          "key": "search.modules.tasks.allowCreate",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-tasks-defaultList",
+          "label": "Default list",
+          "key": "search.modules.tasks.defaultList",
+          "control": "text",
+          "default": "",
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-tasks-lookaheadDays",
+          "label": "Lookahead days",
+          "key": "search.modules.tasks.lookaheadDays",
+          "control": "stepper",
+          "min": 0,
+          "max": 28,
+          "step": 1,
+          "default": 7,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-timers-enable",
+          "label": "Enable",
+          "key": "search.modules.timers.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-timers-showPomodoro",
+          "label": "Show pomodoro",
+          "key": "search.modules.timers.showPomodoro",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-timers-showStopwatch",
+          "label": "Show stopwatch",
+          "key": "search.modules.timers.showStopwatch",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-timers-showAlarms",
+          "label": "Show alarms",
+          "key": "search.modules.timers.showAlarms",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-quicklinks-enable",
+          "label": "Enable",
+          "key": "search.modules.quicklinks.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-quicklinks-copyOnEnter",
+          "label": "Copy on enter",
+          "key": "search.modules.quicklinks.copyOnEnter",
+          "control": "toggle",
+          "default": false,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-quicklinks-fetchFavicons",
+          "label": "Fetch favicons",
+          "key": "search.modules.quicklinks.fetchFavicons",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-windowManagement-enable",
+          "label": "Enable",
+          "key": "search.modules.windowManagement.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-windowManagement-showTilingPresets",
+          "label": "Show tiling presets",
+          "key": "search.modules.windowManagement.showTilingPresets",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-windowManagement-showWorkspaceMoves",
+          "label": "Show workspace moves",
+          "key": "search.modules.windowManagement.showWorkspaceMoves",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-windowManagement-showMonitorMoves",
+          "label": "Show monitor moves",
+          "key": "search.modules.windowManagement.showMonitorMoves",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-windowManagement-columns",
+          "label": "Columns",
+          "key": "search.modules.windowManagement.columns",
+          "control": "stepper",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": 3,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-screenshots-enable",
+          "label": "Enable",
+          "key": "search.modules.screenshots.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-screenshots-maxItems",
+          "label": "Max items",
+          "key": "search.modules.screenshots.maxItems",
+          "control": "stepper",
+          "min": 0,
+          "max": 240,
+          "step": 1,
+          "default": 60,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-screenshots-blurPreviews",
+          "label": "Blur previews",
+          "key": "search.modules.screenshots.blurPreviews",
+          "control": "toggle",
+          "default": false,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-settingsToggles-enable",
+          "label": "Enable",
+          "key": "search.modules.settingsToggles.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-settingsToggles-showPages",
+          "label": "Show pages",
+          "key": "search.modules.settingsToggles.showPages",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-settingsToggles-maxInlineResults",
+          "label": "Max inline results",
+          "key": "search.modules.settingsToggles.maxInlineResults",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 0,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-quickToggles-enable",
+          "label": "Enable",
+          "key": "search.modules.quickToggles.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-keybinds-enable",
+          "label": "Enable",
+          "key": "search.modules.keybinds.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-keybinds-includeUserBinds",
+          "label": "Include user binds",
+          "key": "search.modules.keybinds.includeUserBinds",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-keybinds-includeDefaultBinds",
+          "label": "Include default binds",
+          "key": "search.modules.keybinds.includeDefaultBinds",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-cheatsheet-enable",
+          "label": "Enable",
+          "key": "search.modules.cheatsheet.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-cheatsheet-commandsPanel",
+          "label": "Commands panel",
+          "key": "search.modules.cheatsheet.commandsPanel",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-cheatsheet-gmailPanel",
+          "label": "Gmail panel",
+          "key": "search.modules.cheatsheet.gmailPanel",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-sports-enable",
+          "label": "Enable",
+          "key": "search.modules.sports.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-sports-lookaheadHours",
+          "label": "Lookahead hours",
+          "key": "search.modules.sports.lookaheadHours",
+          "control": "stepper",
+          "min": 0,
+          "max": 288,
+          "step": 1,
+          "default": 72,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-snippets-enable",
+          "label": "Enable",
+          "key": "search.modules.snippets.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-notes-enable",
+          "label": "Enable",
+          "key": "search.modules.notes.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-processes-enable",
+          "label": "Enable",
+          "key": "search.modules.processes.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-converter-enable",
+          "label": "Enable",
+          "key": "search.modules.converter.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-converter-baseCurrency",
+          "label": "Base currency",
+          "key": "search.modules.converter.baseCurrency",
+          "control": "text",
+          "default": "BRL",
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-tools-enable",
+          "label": "Enable",
+          "key": "search.modules.tools.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-generators-enable",
+          "label": "Enable",
+          "key": "search.modules.generators.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-frecencyData-trackApps",
+          "label": "Track apps",
+          "key": "search.frecencyData.trackApps",
+          "control": "toggle",
+          "default": true,
+          "section": "search-frecencyData"
+        },
+        {
+          "id": "search-frecencyData-trackPanels",
+          "label": "Track panels",
+          "key": "search.frecencyData.trackPanels",
+          "control": "toggle",
+          "default": true,
+          "section": "search-frecencyData"
+        },
+        {
+          "id": "search-frecencyData-trackActions",
+          "label": "Track actions",
+          "key": "search.frecencyData.trackActions",
+          "control": "toggle",
+          "default": true,
+          "section": "search-frecencyData"
+        },
+        {
+          "id": "search-favorites-enable",
+          "label": "Enable",
+          "key": "search.favorites.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-favorites"
+        },
+        {
+          "id": "search-resultKeybinds-enable",
+          "label": "Enable",
+          "key": "search.resultKeybinds.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-resultKeybinds"
+        },
+        {
+          "id": "search-fallbacks-enable",
+          "label": "Enable",
+          "key": "search.fallbacks.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-fallbacks"
+        },
+        {
+          "id": "search-history-enable",
+          "label": "Enable",
+          "key": "search.history.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-history"
+        },
+        {
+          "id": "search-history-maxItems",
+          "label": "Max items",
+          "key": "search.history.maxItems",
+          "control": "stepper",
+          "min": 0,
+          "max": 200,
+          "step": 1,
+          "default": 50,
+          "section": "search-history"
+        },
+        {
+          "id": "search-appearance-accentPanels",
+          "label": "Accent panels",
+          "key": "search.appearance.accentPanels",
+          "control": "toggle",
+          "default": true,
+          "section": "search-appearance"
+        },
+        {
+          "id": "search-appearance-accentStrength",
+          "label": "Accent strength",
+          "key": "search.appearance.accentStrength",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.12,
+          "section": "search-appearance"
+        },
+        {
+          "id": "search-appearance-showKeyHints",
+          "label": "Show key hints",
+          "key": "search.appearance.showKeyHints",
+          "control": "toggle",
+          "default": true,
+          "section": "search-appearance"
+        },
+        {
+          "id": "search-appearance-showKeyHintBar",
+          "label": "Show key hint bar",
+          "key": "search.appearance.showKeyHintBar",
+          "control": "toggle",
+          "default": true,
+          "section": "search-appearance"
+        },
+        {
+          "id": "search-appearance-resultsStyle",
+          "label": "Results style",
+          "key": "search.appearance.resultsStyle",
+          "control": "picker",
+          "options": [
+            {
+              "value": "classic",
+              "label": "Classic"
+            },
+            {
+              "value": "expressive",
+              "label": "Expressive"
+            }
+          ],
+          "default": "classic",
+          "detail": "\"classic\": the original rows.",
+          "section": "search-appearance"
+        },
+        {
+          "id": "search-appearance-panelWidth",
+          "label": "Panel width",
+          "key": "search.appearance.panelWidth",
+          "control": "stepper",
+          "min": 0,
+          "max": 3440,
+          "step": 1,
+          "default": 860,
+          "section": "search-appearance"
+        },
+        {
+          "id": "search-appearance-panelBodyHeight",
+          "label": "Panel body height",
+          "key": "search.appearance.panelBodyHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 1680,
+          "step": 1,
+          "default": 420,
+          "section": "search-appearance"
+        },
+        {
+          "id": "search-imageSearch-useCircleSelection",
+          "label": "Use circle selection",
+          "key": "search.imageSearch.useCircleSelection",
+          "control": "toggle",
+          "default": true,
+          "section": "search-imageSearch"
+        },
+        {
+          "id": "search-clipboard-panelWidth",
+          "label": "Panel width",
+          "key": "search.clipboard.panelWidth",
+          "control": "stepper",
+          "min": 0,
+          "max": 3440,
+          "step": 1,
+          "default": 860,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-listColumnRatio",
+          "label": "List column ratio",
+          "key": "search.clipboard.listColumnRatio",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.4,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-showMetadata",
+          "label": "Show metadata",
+          "key": "search.clipboard.showMetadata",
+          "control": "toggle",
+          "default": true,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-imageHeight",
+          "label": "Image height",
+          "key": "search.clipboard.imageHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 800,
+          "step": 1,
+          "default": 200,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-previewFontSize",
+          "label": "Preview font size",
+          "key": "search.clipboard.previewFontSize",
+          "control": "stepper",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 12,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-enableSloppySearch",
+          "label": "Enable sloppy search",
+          "key": "search.clipboard.enableSloppySearch",
+          "control": "toggle",
+          "default": false,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-autoDelete-enable",
+          "label": "Enable",
+          "key": "search.clipboard.autoDelete.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-autoDelete-retentionDays",
+          "label": "Retention days",
+          "key": "search.clipboard.autoDelete.retentionDays",
+          "control": "stepper",
+          "min": 0,
+          "max": 120,
+          "step": 1,
+          "default": 30,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-autoDelete-wipeOnShutdown",
+          "label": "Wipe on shutdown",
+          "key": "search.clipboard.autoDelete.wipeOnShutdown",
+          "control": "toggle",
+          "default": false,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-detectors-hexColor",
+          "label": "Hex color",
+          "key": "search.clipboard.detectors.hexColor",
+          "control": "toggle",
+          "default": true,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-detectors-url",
+          "label": "URL",
+          "key": "search.clipboard.detectors.url",
+          "control": "toggle",
+          "default": true,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-detectors-email",
+          "label": "Email",
+          "key": "search.clipboard.detectors.email",
+          "control": "toggle",
+          "default": true,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-detectors-phone",
+          "label": "Phone",
+          "key": "search.clipboard.detectors.phone",
+          "control": "toggle",
+          "default": true,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-detectors-json",
+          "label": "Json",
+          "key": "search.clipboard.detectors.json",
+          "control": "toggle",
+          "default": true,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-detectors-filePath",
+          "label": "File path",
+          "key": "search.clipboard.detectors.filePath",
+          "control": "toggle",
+          "default": true,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-detectors-markdown",
+          "label": "Markdown",
+          "key": "search.clipboard.detectors.markdown",
+          "control": "toggle",
+          "default": true,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-detectors-number",
+          "label": "Number",
+          "key": "search.clipboard.detectors.number",
+          "control": "toggle",
+          "default": true,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-clipboard-detectors-multiline",
+          "label": "Multiline",
+          "key": "search.clipboard.detectors.multiline",
+          "control": "toggle",
+          "default": true,
+          "section": "search-clipboard"
+        },
+        {
+          "id": "search-nowPlaying-enable",
+          "label": "Enable",
+          "key": "search.nowPlaying.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "search-nowPlaying"
+        },
+        {
+          "id": "search-nowPlaying-showInlineControls",
+          "label": "Show inline controls",
+          "key": "search.nowPlaying.showInlineControls",
+          "control": "toggle",
+          "default": true,
+          "section": "search-nowPlaying"
+        },
+        {
+          "id": "search-nowPlaying-tintFromArtwork",
+          "label": "Tint from artwork",
+          "key": "search.nowPlaying.tintFromArtwork",
+          "control": "toggle",
+          "default": false,
+          "section": "search-nowPlaying"
+        },
+        {
+          "id": "search-nowPlaying-showPlayerName",
+          "label": "Show player name",
+          "key": "search.nowPlaying.showPlayerName",
+          "control": "toggle",
+          "default": true,
+          "section": "search-nowPlaying"
+        },
+        {
+          "id": "search-connectStyle",
+          "label": "Connect style",
+          "key": "search.connectStyle",
+          "control": "text",
+          "default": "connect",
+          "section": "search"
+        },
+        {
+          "id": "search-baseWidth",
+          "label": "Base width",
+          "key": "search.baseWidth",
+          "control": "stepper",
+          "min": 0,
+          "max": 2320,
+          "step": 1,
+          "default": 580,
+          "section": "search"
+        },
+        {
+          "id": "search-baseHeight",
+          "label": "Base height",
+          "key": "search.baseHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 2000,
+          "step": 1,
+          "default": 500,
+          "section": "search"
+        },
+        {
+          "id": "search-positionStyle",
+          "label": "Position style",
+          "key": "search.positionStyle",
+          "control": "text",
+          "default": "default",
+          "section": "search"
+        },
+        {
+          "id": "search-centerVerticalRatio",
+          "label": "Center vertical ratio",
+          "key": "search.centerVerticalRatio",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.3,
+          "section": "search"
+        },
+        {
+          "id": "search-suggestions-enable",
+          "label": "Enable",
+          "key": "search.suggestions.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "search-suggestions"
+        },
+        {
+          "id": "search-suggestions-maxSuggestionsPerSection",
+          "label": "Max suggestions per section",
+          "key": "search.suggestions.maxSuggestionsPerSection",
+          "control": "stepper",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 5,
+          "detail": "Applies only to the \"Suggestions\" strip below — every other idle category shows in full, the same way its real-search counterpart does.",
+          "section": "search-suggestions"
+        },
+        {
+          "id": "search-suggestions-showFrecency",
+          "label": "Show frecency",
+          "key": "search.suggestions.showFrecency",
+          "control": "toggle",
+          "default": true,
+          "section": "search-suggestions"
+        },
+        {
+          "id": "search-suggestions-showCommands",
+          "label": "Show commands",
+          "key": "search.suggestions.showCommands",
+          "control": "toggle",
+          "default": false,
+          "section": "search-suggestions"
+        },
+        {
+          "id": "search-suggestions-showApps",
+          "label": "Show apps",
+          "key": "search.suggestions.showApps",
+          "control": "toggle",
+          "default": true,
+          "section": "search-suggestions"
+        },
+        {
+          "id": "search-suggestions-showAliases",
+          "label": "Show aliases",
+          "key": "search.suggestions.showAliases",
+          "control": "toggle",
+          "default": true,
+          "section": "search-suggestions"
+        },
+        {
+          "id": "search-suggestions-showToggles",
+          "label": "Show toggles",
+          "key": "search.suggestions.showToggles",
+          "control": "toggle",
+          "default": true,
+          "section": "search-suggestions"
+        },
+        {
+          "id": "search-suggestions-showPanels",
+          "label": "Show panels",
+          "key": "search.suggestions.showPanels",
+          "control": "toggle",
+          "default": true,
+          "section": "search-suggestions"
+        },
+        {
+          "id": "search-suggestions-showQuicklinks",
+          "label": "Show quicklinks",
+          "key": "search.suggestions.showQuicklinks",
+          "control": "toggle",
+          "default": true,
+          "section": "search-suggestions"
+        }
+      ]
+    }
+  ]
+}

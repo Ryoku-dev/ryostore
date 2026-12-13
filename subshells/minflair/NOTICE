@@ -1,0 +1,54 @@
+Minflair for Ryoku
+==================
+
+This item is a port of Minflair by t4lentles5 (Omar Obregon),
+https://github.com/t4lentles5/minflair, pinned at commit
+0410b148eb8dc314ae428e2906251966839e0fb9 (v2.4.0, 2026-11-29).
+Minflair is licensed under the GNU General Public License v3.0; LICENSE in
+this folder is upstream's licence text, unchanged. The port is distributed
+under the same licence.
+
+Ported by the Ryoku Team. Upstream files are copied as they are, with their
+`qs.` module imports rewritten to relative imports; every other change is a
+Ryoku adapter or a small patch listed in data/upstream/integration.json and
+measured in data/upstream/divergence.json.
+
+Third-party material carried from upstream
+------------------------------------------
+- qml/assets/*.svg: Tabler Icons (https://tabler.io/icons), MIT License,
+  Copyright (c) 2020-2024 Paweł Kuna. github.svg and neovim.svg come from
+  Simple Icons (https://simpleicons.org), CC0 1.0; the GitHub and Neovim
+  names and marks belong to their owners and are used only to label those
+  integrations.
+- screenshots/ are frames and captures from upstream's assets/ folder
+  (convex, island, gaming, osd, settings, keybinds, lockscreen and
+  pomodoro), resized for the Store. preview.webp is a Ryoku lab capture of
+  this port with its default preset, over
+  subshells/python/tests/capture-wallpaper.png.
+
+Replaced identity
+-----------------
+- qml/assets/hyprland.svg: upstream shows the Hyprland logo (Simple Icons) on
+  its effects settings page. A compositor's mark does not belong in a
+  compositor-neutral Ryoku item, so the file holds the current Ryoku logo
+  mark instead, at the same path, size and tint: a copy of
+  ryoku/shell/quickshell/welcome/art/logo-mark.svg from the Ryoku repository
+  (https://github.com/Ryoku-dev/ryoku).
+
+Not ported
+----------
+- The installer, the Rust `minflair` CLI, bootstrap/update scripts, AUR
+  packaging and every dotfile outside config/quickshell (Hyprland, kitty,
+  Neovim, zsh, Starship, GTK/Qt, SDDM, cava, fastfetch, lazygit): Ryoku
+  installs nothing from an item and owns compositor and app configuration.
+- Scripts/ and every scripts/ folder (python theme pipeline, compositor
+  preference readers and writers, system probes, PAM helper, socket openers):
+  colours come from Ryoku's palette, system data from Ryoku's services, and
+  authentication from Ryoku's lock process.
+- Modules/PackageManager: a pacman/AUR store with privileged installs; Ryoku
+  installs software through Hub and RyoStore.
+- Modules/LockScreen/LockScreen.qml and LockScreenIpcController.qml: the
+  session lock and PAM stay Ryoku's; the lock design is the
+  minflair-lockscreen contribution.
+- Core/Windows/ShellModules.qml: its loaders became Ryoku contributions.
+- Modules/Music/cava.conf: Ryoku's shared spectrum feeds the visualizer.

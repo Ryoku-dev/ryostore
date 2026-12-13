@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "HakuSpace Dockbar"
+description = "HakuSpace's flared bottom dock: pinned and running apps, the HakuMenu pin and Trash, revealed on hover."

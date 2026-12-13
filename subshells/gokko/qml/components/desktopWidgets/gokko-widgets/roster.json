@@ -1,0 +1,7 @@
+[
+  {"id":"weather","prefix":"gokkoWeather","label":"Gokko Weather","icon":"partly_cloudy_day","gloss":"天気","kind":"face","sizes":["small","medium","large"]},
+  {"id":"calendar","prefix":"gokkoCalendar","label":"Gokko Calendar","icon":"calendar_month","gloss":"暦","kind":"face","sizes":["small","medium","large"]},
+  {"id":"clock","prefix":"gokkoClock","label":"Gokko Clock","icon":"schedule","gloss":"時計","kind":"face","sizes":["small","medium","large"]},
+  {"id":"player","prefix":"gokkoPlayer","label":"Gokko Player","icon":"music_note","gloss":"音楽","kind":"face","sizes":["small","medium","large"]},
+  {"id":"image","prefix":"gokkoImage","label":"Gokko Image","icon":"image","gloss":"画像","kind":"face","sizes":["small","medium","large"]}
+]

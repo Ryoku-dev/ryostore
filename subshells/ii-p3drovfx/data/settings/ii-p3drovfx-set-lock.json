@@ -1,0 +1,483 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "lock",
+      "title": "Lock screen",
+      "icon": "lock",
+      "sections": [
+        {
+          "id": "lock",
+          "title": "Lock"
+        },
+        {
+          "id": "lock-blur",
+          "title": "Blur"
+        },
+        {
+          "id": "lock-desaturate",
+          "title": "Desaturate"
+        },
+        {
+          "id": "lock-colorWash",
+          "title": "Color wash"
+        },
+        {
+          "id": "lock-vignette",
+          "title": "Vignette"
+        },
+        {
+          "id": "lock-security",
+          "title": "Security"
+        },
+        {
+          "id": "lock-touchKeyboard",
+          "title": "Touch keyboard"
+        },
+        {
+          "id": "lock-zoomAnimation",
+          "title": "Zoom animation"
+        },
+        {
+          "id": "lock-notifications",
+          "title": "Notifications"
+        }
+      ],
+      "rows": [
+        {
+          "id": "lock-useHyprlock",
+          "label": "Use hyprlock",
+          "key": "lock.useHyprlock",
+          "control": "toggle",
+          "default": false,
+          "section": "lock"
+        },
+        {
+          "id": "lock-launchOnStartup",
+          "label": "Launch on startup",
+          "key": "lock.launchOnStartup",
+          "control": "toggle",
+          "default": false,
+          "section": "lock"
+        },
+        {
+          "id": "lock-blur-enable",
+          "label": "Enable",
+          "key": "lock.blur.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "lock-blur"
+        },
+        {
+          "id": "lock-blur-radius",
+          "label": "Radius",
+          "key": "lock.blur.radius",
+          "control": "stepper",
+          "min": 0,
+          "max": 180.0,
+          "step": 0.1,
+          "default": 45.0,
+          "section": "lock-blur"
+        },
+        {
+          "id": "lock-blur-extraZoom",
+          "label": "Extra zoom",
+          "key": "lock.blur.extraZoom",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 1.0,
+          "section": "lock-blur"
+        },
+        {
+          "id": "lock-desaturate-enable",
+          "label": "Enable",
+          "key": "lock.desaturate.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "lock-desaturate"
+        },
+        {
+          "id": "lock-desaturate-amount",
+          "label": "Amount",
+          "key": "lock.desaturate.amount",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.25,
+          "section": "lock-desaturate"
+        },
+        {
+          "id": "lock-colorWash-enable",
+          "label": "Enable",
+          "key": "lock.colorWash.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "lock-colorWash"
+        },
+        {
+          "id": "lock-colorWash-amount",
+          "label": "Amount",
+          "key": "lock.colorWash.amount",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.5,
+          "section": "lock-colorWash"
+        },
+        {
+          "id": "lock-vignette-enable",
+          "label": "Enable",
+          "key": "lock.vignette.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "lock-vignette"
+        },
+        {
+          "id": "lock-vignette-amount",
+          "label": "Amount",
+          "key": "lock.vignette.amount",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.3,
+          "section": "lock-vignette"
+        },
+        {
+          "id": "lock-centerSpacing",
+          "label": "Center spacing",
+          "key": "lock.centerSpacing",
+          "control": "stepper",
+          "min": 0,
+          "max": 80.0,
+          "step": 0.1,
+          "default": 20.0,
+          "section": "lock"
+        },
+        {
+          "id": "lock-centerAlignment",
+          "label": "Center alignment",
+          "key": "lock.centerAlignment",
+          "control": "picker",
+          "options": [
+            {
+              "value": "vertical",
+              "label": "Vertical"
+            },
+            {
+              "value": "horizontal",
+              "label": "Horizontal"
+            }
+          ],
+          "default": "horizontal",
+          "section": "lock"
+        },
+        {
+          "id": "lock-showLockedText",
+          "label": "Show locked text",
+          "key": "lock.showLockedText",
+          "control": "toggle",
+          "default": true,
+          "section": "lock"
+        },
+        {
+          "id": "lock-security-unlockKeyring",
+          "label": "Unlock keyring",
+          "key": "lock.security.unlockKeyring",
+          "control": "toggle",
+          "default": true,
+          "section": "lock-security"
+        },
+        {
+          "id": "lock-security-requirePasswordToPower",
+          "label": "Require password to power",
+          "key": "lock.security.requirePasswordToPower",
+          "control": "toggle",
+          "default": false,
+          "section": "lock-security"
+        },
+        {
+          "id": "lock-security-fingerprint-enable",
+          "label": "Enable",
+          "key": "lock.security.fingerprint.enable",
+          "control": "toggle",
+          "default": true,
+          "detail": "Default on so an existing setup with enrolled prints keeps unlocking by finger exactly as it did before the toggle existed.",
+          "section": "lock-security"
+        },
+        {
+          "id": "lock-security-fingerprint-showIndicator",
+          "label": "Show indicator",
+          "key": "lock.security.fingerprint.showIndicator",
+          "control": "toggle",
+          "default": true,
+          "section": "lock-security"
+        },
+        {
+          "id": "lock-touchKeyboard-show",
+          "label": "Show",
+          "key": "lock.touchKeyboard.show",
+          "control": "picker",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "always",
+              "label": "Always"
+            },
+            {
+              "value": "never",
+              "label": "Never"
+            }
+          ],
+          "default": "auto",
+          "detail": "\"auto\" | \"always\" | \"never\".",
+          "section": "lock-touchKeyboard"
+        },
+        {
+          "id": "lock-touchKeyboard-mode",
+          "label": "Mode",
+          "key": "lock.touchKeyboard.mode",
+          "control": "picker",
+          "options": [
+            {
+              "value": "text",
+              "label": "Text"
+            },
+            {
+              "value": "pin",
+              "label": "Pin"
+            }
+          ],
+          "default": "text",
+          "detail": "\"text\" (qwerty) or \"pin\" (numeric pad), for a numeric password.",
+          "section": "lock-touchKeyboard"
+        },
+        {
+          "id": "lock-materialShapeChars",
+          "label": "Material shape chars",
+          "key": "lock.materialShapeChars",
+          "control": "toggle",
+          "default": true,
+          "section": "lock"
+        },
+        {
+          "id": "lock-rippleEffect",
+          "label": "Ripple effect",
+          "key": "lock.rippleEffect",
+          "control": "toggle",
+          "default": true,
+          "section": "lock"
+        },
+        {
+          "id": "lock-nowPlaying",
+          "label": "Now playing",
+          "key": "lock.nowPlaying",
+          "control": "toggle",
+          "default": true,
+          "section": "lock"
+        },
+        {
+          "id": "lock-sports",
+          "label": "Sports",
+          "key": "lock.sports",
+          "control": "toggle",
+          "default": true,
+          "section": "lock"
+        },
+        {
+          "id": "lock-showAlarm",
+          "label": "Show alarm",
+          "key": "lock.showAlarm",
+          "control": "toggle",
+          "default": true,
+          "section": "lock"
+        },
+        {
+          "id": "lock-showWeather",
+          "label": "Show weather",
+          "key": "lock.showWeather",
+          "control": "toggle",
+          "default": true,
+          "section": "lock"
+        },
+        {
+          "id": "lock-zoomAnimation-enabled",
+          "label": "Enabled",
+          "key": "lock.zoomAnimation.enabled",
+          "control": "toggle",
+          "default": true,
+          "section": "lock-zoomAnimation"
+        },
+        {
+          "id": "lock-zoomAnimation-style",
+          "label": "Style",
+          "key": "lock.zoomAnimation.style",
+          "control": "picker",
+          "options": [
+            {
+              "value": "default",
+              "label": "Default"
+            },
+            {
+              "value": "gnome",
+              "label": "Gnome"
+            },
+            {
+              "value": "material-shape",
+              "label": "Material-shape"
+            }
+          ],
+          "default": "default",
+          "detail": "\"default\" | \"gnome\" | \"material-shape\".",
+          "section": "lock-zoomAnimation"
+        },
+        {
+          "id": "lock-notifications-enable",
+          "label": "Enable",
+          "key": "lock.notifications.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "lock-notifications"
+        },
+        {
+          "id": "lock-notifications-position",
+          "label": "Position",
+          "key": "lock.notifications.position",
+          "control": "picker",
+          "options": [
+            {
+              "value": "top_left",
+              "label": "Top left"
+            },
+            {
+              "value": "top_right",
+              "label": "Top right"
+            },
+            {
+              "value": "bottom_left",
+              "label": "Bottom left"
+            },
+            {
+              "value": "bottom_right",
+              "label": "Bottom right"
+            }
+          ],
+          "default": "top_right",
+          "section": "lock-notifications"
+        },
+        {
+          "id": "lock-notifications-privacy",
+          "label": "Privacy",
+          "key": "lock.notifications.privacy",
+          "control": "picker",
+          "options": [
+            {
+              "value": "full",
+              "label": "Full"
+            },
+            {
+              "value": "redacted",
+              "label": "Redacted"
+            },
+            {
+              "value": "countOnly",
+              "label": "Count only"
+            }
+          ],
+          "default": "redacted",
+          "section": "lock-notifications"
+        },
+        {
+          "id": "lock-notifications-onlySinceLock",
+          "label": "Only since lock",
+          "key": "lock.notifications.onlySinceLock",
+          "control": "toggle",
+          "default": true,
+          "section": "lock-notifications"
+        },
+        {
+          "id": "lock-notifications-maxShown",
+          "label": "Max shown",
+          "key": "lock.notifications.maxShown",
+          "control": "stepper",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 5,
+          "section": "lock-notifications"
+        },
+        {
+          "id": "lock-notifications-zoomPercent",
+          "label": "Zoom percent",
+          "key": "lock.notifications.zoomPercent",
+          "control": "stepper",
+          "min": 0,
+          "max": 400,
+          "step": 1,
+          "default": 100,
+          "section": "lock-notifications"
+        },
+        {
+          "id": "lock-notifications-defaultPolicy",
+          "label": "Default policy",
+          "key": "lock.notifications.defaultPolicy",
+          "control": "picker",
+          "options": [
+            {
+              "value": "show",
+              "label": "Show"
+            },
+            {
+              "value": "hide",
+              "label": "Hide"
+            }
+          ],
+          "default": "show",
+          "section": "lock-notifications"
+        },
+        {
+          "id": "lock-notifications-filters-skipTransient",
+          "label": "Skip transient",
+          "key": "lock.notifications.filters.skipTransient",
+          "control": "toggle",
+          "default": true,
+          "section": "lock-notifications"
+        },
+        {
+          "id": "lock-notifications-filters-skipLowUrgency",
+          "label": "Skip low urgency",
+          "key": "lock.notifications.filters.skipLowUrgency",
+          "control": "toggle",
+          "default": false,
+          "section": "lock-notifications"
+        },
+        {
+          "id": "lock-notifications-filters-criticalOverride",
+          "label": "Critical override",
+          "key": "lock.notifications.filters.criticalOverride",
+          "control": "picker",
+          "options": [
+            {
+              "value": "full",
+              "label": "Full"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "full",
+          "section": "lock-notifications"
+        }
+      ]
+    }
+  ]
+}

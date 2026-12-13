@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "0xta Launcher"
+description = "0xta's launcher: fuzzy app search ranked by how often you open each app, per-app actions, and clipboard and emoji tabs behind their prefixes. It unfolds from 0xta's island when the whole 0xta desktop is selected, otherwise it opens in an island-shaped panel of its own."

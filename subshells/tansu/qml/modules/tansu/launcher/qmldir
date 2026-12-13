@@ -1,0 +1,15 @@
+module tansu.modules.tansu.launcher
+AppPlaceholder 1.0 AppPlaceholder.qml
+AppResultRow 1.0 AppResultRow.qml
+CalculatorCard 1.0 CalculatorCard.qml
+ClipboardCard 1.0 ClipboardCard.qml
+ColorCard 1.0 ColorCard.qml
+EmojiCard 1.0 EmojiCard.qml
+ExtraFrame 1.0 ExtraFrame.qml
+ExtraKey 1.0 ExtraKey.qml
+GallerySortCard 1.0 GallerySortCard.qml
+LauncherExtras 1.0 LauncherExtras.qml
+LauncherFace 1.0 LauncherFace.qml
+LauncherLcd 1.0 LauncherLcd.qml
+LauncherPhone 1.0 LauncherPhone.qml
+WebCard 1.0 WebCard.qml

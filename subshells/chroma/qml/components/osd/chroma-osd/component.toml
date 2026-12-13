@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "CHROMA OSD"
+description = "CHROMA's accent capsule for volume, microphone and brightness: glyph block, mode label, percentage and notched level track, at the top or bottom as CHROMA's settings choose."

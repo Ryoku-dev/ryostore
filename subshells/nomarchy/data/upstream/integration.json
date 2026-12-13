@@ -1,0 +1,384 @@
+{
+  "adapters": [
+    {
+      "reason": "Ryoku per-kind wrappers: each hosts one Omarchy plugin unchanged through Ryoku's component contract for its kind.",
+      "target": "qml/components/**"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/Scene.qml"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/Host.qml"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/components/bar/nomarchy/**"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/components/launcher/nomarchy/**"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/nomarchy/Runtime.qml"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/services/**"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/nomarchy/Commons/Color.qml"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/nomarchy/Commons/Style.qml"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/nomarchy/Commons/Wm.qml"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "bin/**"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "data/config/**"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "data/default/hypr/**"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "data/default/omarchy/**"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "data/default/themed/**"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/**/qmldir"
+    }
+  ],
+  "bindingSources": [
+    "config/hypr/bindings.lua",
+    "default/hypr/bindings/applications.lua",
+    "default/hypr/bindings/clipboard.lua",
+    "default/hypr/bindings/media.lua",
+    "default/hypr/bindings/tiling.lua",
+    "default/hypr/bindings/utilities.lua",
+    "default/hypr/bindings/voxtype.lua",
+    "default/omarchy/shortcuts",
+    "shell/Commons/Border.qml",
+    "shell/Commons/Color.qml",
+    "shell/Commons/IpcRegistry.qml",
+    "shell/Commons/Util.qml",
+    "shell/Ui/BarWidget.qml",
+    "shell/Ui/Dropdown.qml",
+    "shell/Ui/MultiSelect.qml",
+    "shell/Ui/OverlayWindow.qml",
+    "shell/Ui/SearchableDropdown.qml",
+    "shell/Ui/SpeedTestOverlay.qml",
+    "shell/plugins/agents/Main.qml",
+    "shell/plugins/agents/Panel.qml",
+    "shell/plugins/bar/Bar.qml",
+    "shell/plugins/bar/widgets/Indicators.qml",
+    "shell/plugins/bar/widgets/Microphone.qml",
+    "shell/plugins/bar/widgets/Tray.qml",
+    "shell/plugins/bar/widgets/Workspaces.qml",
+    "shell/plugins/emojis/Emojis.qml",
+    "shell/plugins/image-picker/ImagePicker.qml",
+    "shell/plugins/menu/Menu.qml",
+    "shell/plugins/notifications/Service.qml",
+    "shell/plugins/panels/audio/Panel.qml",
+    "shell/plugins/panels/bluetooth/Panel.qml",
+    "shell/plugins/panels/elsewhen/Globe.qml",
+    "shell/plugins/panels/elsewhen/MiniGlobe.qml",
+    "shell/plugins/panels/elsewhen/Panel.qml",
+    "shell/plugins/panels/monitor/Panel.qml",
+    "shell/plugins/panels/network/Panel.qml",
+    "shell/plugins/panels/tailscale/Panel.qml",
+    "shell/plugins/services/media/Service.qml",
+    "shell/services/AppLibrary.qml",
+    "shell/services/PluginRegistry.qml",
+    "shell/shell.qml"
+  ],
+  "derive": [
+    {
+      "extractor": "json-palettes",
+      "from": "themes/*/colors.toml"
+    },
+    {
+      "components": {
+        "launcher": "nomarchy",
+        "notification": "nomarchy-notifications",
+        "osd": "nomarchy-osd",
+        "powerMenu": "nomarchy-system"
+      },
+      "extractor": "omarchy-themes",
+      "from": "themes/*/colors.toml",
+      "looknfeel": "default/hypr/looknfeel.lua",
+      "template": "default/themed/hyprland.lua.tpl"
+    },
+    {
+      "extractor": "component-folders",
+      "folders": {
+        "clipboard": "clipboard",
+        "dock": "dock",
+        "image-picker": "wallpaperPicker",
+        "lock": "lockscreen",
+        "notifications": "notification",
+        "osd": "osd",
+        "polkit": "polkit"
+      },
+      "from": "shell/plugins",
+      "ignore": {
+        "agents": "A bar widget panel (AI usage), part of the bar.",
+        "background": "Ryogami owns the wallpaper surface.",
+        "bar": "The bar itself, selected by the item id.",
+        "dev-gallery": "A developer reference panel, not a desktop part.",
+        "emojis": "An emoji overlay summoned from the menu; Ryoku has no emoji kind.",
+        "local-models": "A bar widget panel (local AI models), part of the bar.",
+        "menu": "The launcher contribution nomarchy, and at its System route the power menu nomarchy-system.",
+        "panels": "The bar's widget panels (audio, network, power, clock and the rest), part of the bar.",
+        "reminders": "A reminder overlay summoned from the menu; Ryoku has no reminder kind.",
+        "services": "Battery and media services the bar and OSD read."
+      },
+      "manifest": "manifest.json"
+    }
+  ],
+  "enabled": true,
+  "exceptions": {
+    "bin/omarchy": "bin/omarchy",
+    "bin/omarchy-agent": "bin/omarchy-agent",
+    "bin/omarchy-agent-account-add": "bin/omarchy-agent-account-add",
+    "bin/omarchy-agent-account-exec": "bin/omarchy-agent-account-exec",
+    "bin/omarchy-agent-account-home": "bin/omarchy-agent-account-home",
+    "bin/omarchy-agent-account-list": "bin/omarchy-agent-account-list",
+    "bin/omarchy-agent-account-mode": "bin/omarchy-agent-account-mode",
+    "bin/omarchy-agent-account-remove": "bin/omarchy-agent-account-remove",
+    "bin/omarchy-agent-account-rename": "bin/omarchy-agent-account-rename",
+    "bin/omarchy-agent-account-state": "bin/omarchy-agent-account-state",
+    "bin/omarchy-agent-account-use": "bin/omarchy-agent-account-use",
+    "bin/omarchy-agent-instructions": "bin/omarchy-agent-instructions",
+    "bin/omarchy-agent-launcher": "bin/omarchy-agent-launcher",
+    "bin/omarchy-agent-make": "bin/omarchy-agent-make",
+    "bin/omarchy-agent-prompt": "bin/omarchy-agent-prompt",
+    "bin/omarchy-agent-usage-claude": "bin/omarchy-agent-usage-claude",
+    "bin/omarchy-agent-usage-codex": "bin/omarchy-agent-usage-codex",
+    "bin/omarchy-agent-usage-update": "bin/omarchy-agent-usage-update",
+    "bin/omarchy-audio-input-mute": "bin/omarchy-audio-input-mute",
+    "bin/omarchy-audio-input-set-default": "bin/omarchy-audio-input-set-default",
+    "bin/omarchy-audio-mv7plus": "bin/omarchy-audio-mv7plus",
+    "bin/omarchy-audio-output-set-default": "bin/omarchy-audio-output-set-default",
+    "bin/omarchy-audio-output-sink": "bin/omarchy-audio-output-sink",
+    "bin/omarchy-audio-output-switch": "bin/omarchy-audio-output-switch",
+    "bin/omarchy-audio-output-volume": "bin/omarchy-audio-output-volume",
+    "bin/omarchy-audio-sink-availability": "bin/omarchy-audio-sink-availability",
+    "bin/omarchy-audio-source-switch": "bin/omarchy-audio-source-switch",
+    "bin/omarchy-bar": "bin/omarchy-bar",
+    "bin/omarchy-bar-text-color": "bin/omarchy-bar-text-color",
+    "bin/omarchy-battery-low": "bin/omarchy-battery-low",
+    "bin/omarchy-battery-status": "bin/omarchy-battery-status",
+    "bin/omarchy-bluetooth-device": "bin/omarchy-bluetooth-device",
+    "bin/omarchy-bluetooth-power": "bin/omarchy-bluetooth-power",
+    "bin/omarchy-brightness-display": "bin/omarchy-brightness-display",
+    "bin/omarchy-brightness-keyboard": "bin/omarchy-brightness-keyboard",
+    "bin/omarchy-camera": "bin/omarchy-camera",
+    "bin/omarchy-camera-tuning": "bin/omarchy-camera-tuning",
+    "bin/omarchy-capture-screenrecording": "bin/omarchy-capture-screenrecording",
+    "bin/omarchy-capture-screenshot": "bin/omarchy-capture-screenshot",
+    "bin/omarchy-clipboard-open": "bin/omarchy-clipboard-open",
+    "bin/omarchy-clipboard-paste-file": "bin/omarchy-clipboard-paste-file",
+    "bin/omarchy-clipboard-paste-text": "bin/omarchy-clipboard-paste-text",
+    "bin/omarchy-cmd-missing": "bin/omarchy-cmd-missing",
+    "bin/omarchy-cmd-present": "bin/omarchy-cmd-present",
+    "bin/omarchy-default-agent": "bin/omarchy-default-agent",
+    "bin/omarchy-default-browser": "bin/omarchy-default-browser",
+    "bin/omarchy-default-editor": "bin/omarchy-default-editor",
+    "bin/omarchy-default-terminal": "bin/omarchy-default-terminal",
+    "bin/omarchy-dock": "bin/omarchy-dock",
+    "bin/omarchy-disk-speedtest": "bin/omarchy-disk-speedtest",
+    "bin/omarchy-display-text-size": "bin/omarchy-display-text-size",
+    "bin/omarchy-dns": "bin/omarchy-dns",
+    "bin/omarchy-file-select": "bin/omarchy-file-select",
+    "bin/omarchy-font-current": "bin/omarchy-font-current",
+    "bin/omarchy-font-list": "bin/omarchy-font-list",
+    "bin/omarchy-font-set": "bin/omarchy-font-set",
+    "bin/omarchy-hw-display": "bin/omarchy-hw-display",
+    "bin/omarchy-hw-fingerprint": "bin/omarchy-hw-fingerprint",
+    "bin/omarchy-hw-laptop-closed": "bin/omarchy-hw-laptop-closed",
+    "bin/omarchy-hyprland-window-minimize": "bin/omarchy-hyprland-window-minimize",
+    "bin/omarchy-hyprland-workspace-layout-current": "bin/omarchy-hyprland-workspace-layout-current",
+    "bin/omarchy-hyprland-workspace-layout-toggle": "bin/omarchy-hyprland-workspace-layout-toggle",
+    "bin/omarchy-input-method": "bin/omarchy-input-method",
+    "bin/omarchy-install-ai-cli": "bin/omarchy-install-ai-cli",
+    "bin/omarchy-launch-browser": "bin/omarchy-launch-browser",
+    "bin/omarchy-launch-config-editor": "bin/omarchy-launch-config-editor",
+    "bin/omarchy-launch-editor": "bin/omarchy-launch-editor",
+    "bin/omarchy-launch-floating-terminal-with-presentation": "bin/omarchy-launch-floating-terminal-with-presentation",
+    "bin/omarchy-launch-or-focus": "bin/omarchy-launch-or-focus",
+    "bin/omarchy-launch-or-focus-tui": "bin/omarchy-launch-or-focus-tui",
+    "bin/omarchy-launch-or-focus-webapp": "bin/omarchy-launch-or-focus-webapp",
+    "bin/omarchy-launch-terminal": "bin/omarchy-launch-terminal",
+    "bin/omarchy-launch-tui": "bin/omarchy-launch-tui",
+    "bin/omarchy-launch-versions": "bin/omarchy-launch-versions",
+    "bin/omarchy-launch-webapp": "bin/omarchy-launch-webapp",
+    "bin/omarchy-menu": "bin/omarchy-menu",
+    "bin/omarchy-menu-emoji": "bin/omarchy-menu-emoji",
+    "bin/omarchy-menu-emoji-insert": "bin/omarchy-menu-emoji-insert",
+    "bin/omarchy-menu-file": "bin/omarchy-menu-file",
+    "bin/omarchy-menu-images": "bin/omarchy-menu-images",
+    "bin/omarchy-menu-keybindings": "bin/omarchy-menu-keybindings",
+    "bin/omarchy-menu-plugin": "bin/omarchy-menu-plugin",
+    "bin/omarchy-menu-select": "bin/omarchy-menu-select",
+    "bin/omarchy-menu-timezone": "bin/omarchy-menu-timezone",
+    "bin/omarchy-models": "bin/omarchy-models",
+    "bin/omarchy-models-launchers": "bin/omarchy-models-launchers",
+    "bin/omarchy-monitor-state": "bin/omarchy-monitor-state",
+    "bin/omarchy-network-band": "bin/omarchy-network-band",
+    "bin/omarchy-network-password": "bin/omarchy-network-password",
+    "bin/omarchy-network-qr": "bin/omarchy-network-qr",
+    "bin/omarchy-network-speedtest": "bin/omarchy-network-speedtest",
+    "bin/omarchy-network-status": "bin/omarchy-network-status",
+    "bin/omarchy-notification-send": "bin/omarchy-notification-send",
+    "bin/omarchy-osd": "bin/omarchy-osd",
+    "bin/omarchy-pkg-missing": "bin/omarchy-pkg-missing",
+    "bin/omarchy-pkg-present": "bin/omarchy-pkg-present",
+    "bin/omarchy-plugin-add": "bin/omarchy-plugin-add",
+    "bin/omarchy-plugin-catalog": "bin/omarchy-plugin-catalog",
+    "bin/omarchy-plugin-disable": "bin/omarchy-plugin-disable",
+    "bin/omarchy-plugin-enable": "bin/omarchy-plugin-enable",
+    "bin/omarchy-plugin-list": "bin/omarchy-plugin-list",
+    "bin/omarchy-plugin-remove": "bin/omarchy-plugin-remove",
+    "bin/omarchy-plugin-update": "bin/omarchy-plugin-update",
+    "bin/omarchy-plugin-validate": "bin/omarchy-plugin-validate",
+    "bin/omarchy-powerprofiles-list": "bin/omarchy-powerprofiles-list",
+    "bin/omarchy-powerprofiles-set": "bin/omarchy-powerprofiles-set",
+    "bin/omarchy-refresh-shell": "bin/omarchy-refresh-shell",
+    "bin/omarchy-reminder": "bin/omarchy-reminder",
+    "bin/omarchy-remove-launcher-entry": "bin/omarchy-remove-launcher-entry",
+    "bin/omarchy-remove-security-fingerprint": "bin/omarchy-remove-security-fingerprint",
+    "bin/omarchy-restart-shell": "bin/omarchy-restart-shell",
+    "bin/omarchy-setup-security-fingerprint": "bin/omarchy-setup-security-fingerprint",
+    "bin/omarchy-setup-security-fingerprint-enroll": "bin/omarchy-setup-security-fingerprint-enroll",
+    "bin/omarchy-shell": "bin/omarchy-shell",
+    "bin/omarchy-sudo-passwordless": "bin/omarchy-sudo-passwordless",
+    "bin/omarchy-system-lock": "bin/omarchy-system-lock",
+    "bin/omarchy-system-logout": "bin/omarchy-system-logout",
+    "bin/omarchy-system-reboot": "bin/omarchy-system-reboot",
+    "bin/omarchy-system-shutdown": "bin/omarchy-system-shutdown",
+    "bin/omarchy-system-sleep-lock": "bin/omarchy-system-sleep-lock",
+    "bin/omarchy-system-stats": "bin/omarchy-system-stats",
+    "bin/omarchy-system-wake": "bin/omarchy-system-wake",
+    "bin/omarchy-tailscale-send": "bin/omarchy-tailscale-send",
+    "bin/omarchy-theme-color": "bin/omarchy-theme-color",
+    "bin/omarchy-theme-current": "bin/omarchy-theme-current",
+    "bin/omarchy-theme-list": "bin/omarchy-theme-list",
+    "bin/omarchy-theme-remove": "bin/omarchy-theme-remove",
+    "bin/omarchy-theme-set": "bin/omarchy-theme-set",
+    "bin/omarchy-theme-set-templates": "bin/omarchy-theme-set-templates",
+    "bin/omarchy-theme-switcher": "bin/omarchy-theme-switcher",
+    "bin/omarchy-toggle-bar": "bin/omarchy-toggle-bar",
+    "bin/omarchy-toggle-idle": "bin/omarchy-toggle-idle",
+    "bin/omarchy-toggle-nightlight": "bin/omarchy-toggle-nightlight",
+    "bin/omarchy-toggle-notification-silencing": "bin/omarchy-toggle-notification-silencing",
+    "bin/omarchy-toggle-screensaver": "bin/omarchy-toggle-screensaver",
+    "bin/omarchy-toggle-touchpad": "bin/omarchy-toggle-touchpad",
+    "bin/omarchy-tray-context-menu": "bin/omarchy-tray-context-menu",
+    "bin/omarchy-update": "bin/omarchy-update",
+    "bin/omarchy-update-available": "bin/omarchy-update-available",
+    "bin/omarchy-voxtype-config": "bin/omarchy-voxtype-config",
+    "bin/omarchy-voxtype-status": "bin/omarchy-voxtype-status",
+    "bin/omarchy-weather-icon": "bin/omarchy-weather-icon",
+    "bin/omarchy-weather-location": "bin/omarchy-weather-location",
+    "bin/omarchy-weather-status": "bin/omarchy-weather-status",
+    "config/omarchy/shell.json": "data/config/omarchy/shell.json",
+    "default/camera/tunings/anduril-bluechip/tuning.conf": "data/default/camera/tunings/anduril-bluechip/tuning.conf",
+    "default/hypr/looknfeel.lua": "data/default/hypr/looknfeel.lua",
+    "default/i18n/locales.json": "data/default/i18n/locales.json",
+    "default/input-methods/indicator.py": "data/default/input-methods/indicator.py",
+    "default/omarchy/omarchy-menu.jsonc": "data/default/omarchy/omarchy-menu.jsonc",
+    "default/omarchy/shortcuts": "data/default/omarchy/shortcuts",
+    "default/themed/hyprland.lua.tpl": "data/default/themed/hyprland.lua.tpl",
+    "default/themed/shell.toml.tpl": "data/default/themed/shell.toml.tpl",
+    "shell/restart-cover.qml": "qml/covers/restart-cover/shell.qml",
+    "shell/services/ShutdownCover.qml": "qml/covers/ShutdownCover.qml",
+    "shell/shell.qml": "qml/Host.qml",
+    "shell/startup-cover.qml": "qml/covers/StartupCover.qml",
+    "themes/tokyo-night/shell.lock.toml": "data/themes/tokyo-night/shell.lock.toml"
+  },
+  "excluded": {
+    "shell/.qmllint.ini": "Upstream's developer qmllint settings, not part of the shell.",
+    "shell/README.md": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "shell/plugins/agents/collectors.py": "Imported only by Omarchy's per-provider usage collectors in bin/; Ryoku's usage adapters are self-contained.",
+    "shell/plugins/background/**": "Ryogami owns the wallpaper surface.",
+    "shell/plugins/clipboard/capture.sh": "Ryoku's daemon collects clipboard history.",
+    "shell/plugins/clipboard/persist.sh": "Ryoku's daemon owns clipboard persistence.",
+    "shell/plugins/clipboard/sweep.sh": "Ryoku's daemon owns clipboard storage and cleanup.",
+    "shell/plugins/clipboard/manifest.json": "Ryoku selects this presentation as a clipboard part.",
+    "shell/plugins/lock/**": "Ryoku's lock screen owns locking.",
+    "shell/plugins/polkit/**": "Ryoku owns authentication; a separate presentation is not enabled without authentication proof.",
+    "shell/plugins/services/idle/**": "Ryoku owns idle and the screensaver.",
+    "shell/plugins/services/nightlight/**": "Ryoku owns night light; the bar's indicator reads Ryoku's service.",
+    "shell/services/BackgroundIntro.qml": "Ryogami owns the wallpaper and its transitions.",
+    "shell/services/BackgroundSwitch.qml": "Ryogami owns the wallpaper and its transitions.",
+    "themes/*/backgrounds/**": "Third-party artwork without a licence per image; theme presets set no wallpaper (see NOTICE).",
+    "themes/anduril-bluechip/**": "Omarchy offers this theme only on Anduril BlueChip hardware (its hardware file); Ryoku presets have no hardware gate.",
+    "default/camera/tunings/*/ipa/**": "Configures Omarchy's tuned-camera relay, which Ryoku does not install; the camera panel stays hidden without it."
+  },
+  "identityExclusions": {},
+  "origin": "upstream",
+  "reason": "",
+  "rules": [
+    {
+      "from": "default/i18n/*/shell.json",
+      "to": "data/default/i18n/*/shell.json"
+    },
+    {
+      "from": "default/i18n/*/menu.json",
+      "to": "data/default/i18n/*/menu.json"
+    },
+    {
+      "from": "shell/Commons/**",
+      "to": "qml/nomarchy/Commons/**"
+    },
+    {
+      "from": "shell/Ui/**",
+      "to": "qml/nomarchy/Ui/**"
+    },
+    {
+      "from": "shell/**",
+      "to": "qml/**"
+    },
+    {
+      "from": "themes/*/colors.toml",
+      "to": "data/themes/*/colors.toml"
+    },
+    {
+      "from": "themes/*/preview.png",
+      "to": "data/themes/*/preview.png"
+    },
+    {
+      "from": "themes/*/hyprland.lua",
+      "to": "data/themes/*/hyprland.lua"
+    }
+  ],
+  "schema": 2,
+  "transform": [
+    "imports:qs->nomarchy",
+    "imports:QtQuick@6.11"
+  ],
+  "upstreams": [
+    {
+      "branch": "quattro",
+      "repo": "basecamp/omarchy",
+      "revision": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b"
+    }
+  ]
+}

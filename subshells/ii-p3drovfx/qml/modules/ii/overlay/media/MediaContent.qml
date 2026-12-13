@@ -1,0 +1,164 @@
+pragma ComponentBehavior: Bound
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+import Quickshell.Io
+import Quickshell.Services.Mpris
+import "../../../.."
+import "../../../../services"
+import "../../../common"
+import "../../../common/utils"
+import "../../../common/widgets"
+import "../../../common/functions"
+
+import "../../mediaControls"
+import ".."
+
+import Qt5Compat.GraphicalEffects
+
+StyledOverlayWidget {
+    id: root
+    minimumWidth: 350
+    minimumHeight: 150
+    
+    readonly property MprisPlayer currentPlayer: MprisController.activePlayer
+    
+    readonly property string displayedArtFilePath: CoverArt.source(root.artUrl)
+    readonly property bool downloaded: root.displayedArtFilePath !== ""
+
+    property var artUrl: MprisController.artUrl
+
+
+    readonly property bool showSlider: Config.options.overlay.media.showSlider
+
+    contentItem: OverlayBackground {
+        id: contentItem
+        radius: root.contentRadius
+        property real padding: 8
+        color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainer, 1 - Config.options.overlay.media.backgroundOpacityPercentage / 100)
+
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: 8
+            spacing: 0
+
+            // Top region for lyricss
+            Item {
+                id: lyricsItem
+                Layout.fillWidth: true
+                Layout.preferredHeight: parent.height - mediaControlsRow.height - contentItem.padding * 2 - 20
+
+                LyricScroller {
+                    id: lyricScroller
+                    anchors.fill: parent
+                    defaultLyricsSize: Config.options.overlay.media.lyricSize
+                    halfVisibleLines: 2
+                    rowHeight: 20
+                }
+            }
+
+            Loader {
+                Layout.bottomMargin: -6
+                Layout.fillWidth: true
+
+                active: root.showSlider
+                visible: active
+                sourceComponent: StyledSlider { 
+                    anchors.fill: parent
+
+                    configuration: StyledSlider.Configuration.X0
+                    highlightColor: Appearance.colors.colPrimary
+                    trackColor: Appearance.colors.colSecondaryContainer
+                    handleColor: Appearance.colors.colPrimary
+                    value: MprisController.trackProgressOf(root.currentPlayer)
+                    // Nothing to seek to while the player publishes no length.
+                    enabled: MprisController.hasTrackLength(root.currentPlayer)
+                    onMoved: MprisController.seekFraction(root.currentPlayer, value)
+                    // QQuickSlider writes `value` itself while the user drags, which destroys
+                    // the binding below it. Without this the bar froze where the drag left it
+                    // and never followed the track again.
+                    onPressedChanged: if (!pressed)
+                        value = Qt.binding(() => MprisController.trackProgressOf(root.currentPlayer))
+                }
+            }
+            
+
+            RowLayout {
+                id: mediaControlsRow
+                Layout.fillWidth: true
+                Layout.preferredHeight: 30
+                spacing: 10
+
+                Rectangle { // Art background
+                    id: artBackground
+                    Layout.preferredWidth: parent.height
+                    Layout.preferredHeight: parent.height
+                    radius: Appearance.rounding.full
+                    color: Appearance.colors.colPrimaryContainer
+                    
+                    layer.enabled: true
+                    layer.effect: OpacityMask {
+                        maskSource: Rectangle {
+                            width: artBackground.width
+                            height: artBackground.height
+                            radius: artBackground.radius
+                        }
+                    }
+
+                    MouseArea {
+                        cursorShape: Qt.PointingHandCursor
+                        anchors.fill: parent
+                        onClicked: CoverArt.retry(root.artUrl)
+                    }
+
+                    StyledImage { // Art image
+                        id: mediaArt
+                        property int size: parent.height
+                        anchors.fill: parent
+
+                        source: root.displayedArtFilePath
+                        fillMode: Image.PreserveAspectCrop
+                        cache: false
+                        antialiasing: true
+
+                        width: size
+                        height: size
+                        sourceSize.width: size
+                        sourceSize.height: size
+                    }
+                }
+
+                ColumnLayout {
+                    id: textColumn
+                    Layout.fillWidth: true
+
+                    StyledText {
+                        id: mediaActor
+                        Layout.fillWidth: true
+                        text: root.currentPlayer?.trackArtist || Translation.tr("Unknown Artist")
+                        color: Appearance.colors.colSubtext
+                        font.pixelSize: Appearance.font.pixelSize.smaller
+                        elide: Text.ElideRight
+                    }
+
+                    StyledText {
+                        id: mediaTitle
+                        Layout.fillWidth: true
+                        text: root.currentPlayer?.trackTitle || Translation.tr("Unknown Title")
+                        font.pixelSize: Appearance.font.pixelSize.large
+                        elide: Text.ElideRight
+                    }
+                }
+
+                MaterialMusicControls {
+                    id: musicControls
+                    Layout.alignment: Qt.AlignVCenter
+                    player: root.currentPlayer
+                    baseButtonWidth: 30
+                    baseButtonHeight: 35
+                    playPauseButtonWidthScale: 1.75
+                }
+            }   
+        }
+    }
+}

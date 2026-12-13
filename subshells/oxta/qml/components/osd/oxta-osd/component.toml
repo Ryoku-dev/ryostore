@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "0xta OSD"
+description = "0xta's on-screen display: a compact pill near the bottom with the icon, the readout's name, its value and a thin slider; the brightness sun turns as it rises."
+screenshots = []

@@ -1,0 +1,31 @@
+HANCORE-linux, Quickshell Rise / quickshell-dots (MIT); Ryoku integration by Ryoku Team.
+
+2026-11-29 Hyperion v2 migration
+`qml/components/bar/qsbar/Main.qml` owns the bar host. `VariantRoot.qml`, `BarSlot.qml`, `core/`, `modules/`, `panels/` and `controlcenter/` implement its layouts, widgets and popouts. The form called Dock is a bar form; the universal app dock remains a separate platform selection.
+Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
+route to the platform selection. Existing source licences and credits are kept.
+Native media and runtime provenance: screenshots/capture.json.
+Captured on a private niri/Xvfb output against the existing Python forest
+wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d6235014)
+with a matugen dry-run palette; no fake UI, compositing or retouching. Original
+raw PNGs, real layer snapshots and logs remain at the artifact paths in those
+JSON files. New downloads stay paused pending actual measurements and owner test.
+
+2026-11-30 Component decomposition (1.2.0)
+The image picker panels (panels/ImageCarousel{Panel,Hearthstone,Carousel}.qml)
+left VariantRoot.qml and became the wallpaperPicker contribution
+`qsbar-picker` (qml/components/wallpaperPicker/qsbar-picker/Main.qml), in the
+style `qsbar.pickerStyle` selects. panels/PickerRoot.qml supplies the fields the
+panels read from Theme (palette, seal colour, paths, picker state) from the
+same qsbar settings and Ryoku palette. Theme.openImagePicker now asks Ryoku's
+wallpaper-picker route, carrying the requested mode in core/PickerRequest.qml.
+`componentsOnly` is dropped and `qsbar-default` selects the bar and the picker.
+
+The bar's `theme` IPC target (core/IpcRouter.qml), which Ryoku answers itself,
+is `qsbar-theme`.
+
+1.3.0 (2026-12-01) recording: the screen-record indicator reads Ryoku's
+recorder (shell.services Recorder) for its state and clock and stops through
+it, instead of probing gsr-cli and reading recorder-status.json itself. The bar
+draws the recording state, so it owns `recording` and Ryoku's island stays
+closed.

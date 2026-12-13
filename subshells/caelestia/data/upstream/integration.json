@@ -1,0 +1,187 @@
+{
+  "adapters": [
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/Scene.qml"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/port/**"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/config/**"
+    },
+    {
+      "reason": "Ryoku adapter (protected in schema 1).",
+      "target": "qml/**/qmldir"
+    },
+    {
+      "target": "qml/services/Recorder.qml",
+      "replaces": "services/Recorder.qml",
+      "reason": "Ryoku's Recorder keeps the capture and its state: the service forwards to it instead of polling pidof gpu-screen-recorder and calling caelestia record."
+    },
+    {
+      "target": "qml/services/Weather.qml",
+      "replaces": "services/Weather.qml",
+      "reason": "Ryoku's daemon owns weather: upstream located the user through ip-api.com (the IP sent to a third party) and polled open-meteo itself. The service keeps upstream's API over the item's Ryoku Weather adapter; the location is set in Ryoku Settings > Time & language."
+    },
+    {
+      "target": "qml/components/misc/CustomShortcut.qml",
+      "replaces": "components/misc/CustomShortcut.qml",
+      "reason": "Upstream registers Hyprland GlobalShortcuts (caelestia:<name>). Ryoku binds chords on every compositor; the shortcut fires on the surface bus route caelestia#<name>."
+    },
+    {
+      "target": "qml/modules/nexus/pages/wallandstyle/ColourSelect.qml",
+      "replaces": "modules/nexus/pages/wallandstyle/ColourSelect.qml",
+      "reason": "Upstream ships this page as 'Page under construction'. Ryoku fills it with the schemes and M3 variants the launcher's >scheme and >variant apply (ryoku-shell shells apply caelestia <preset>, Ryoku's matugen writer) and a row to Ryoku's Style page for the colour source."
+    },
+    {
+      "target": "qml/modules/lock/Pam.qml",
+      "replaces": "modules/lock/Pam.qml",
+      "reason": "Ryoku's lock process owns PAM, fingerprint and face sign-in; the adapter keeps upstream's Pam API over the `lock` object Ryoku hands a lock screen."
+    },
+    {
+      "target": "qml/daemons/Shortcuts.qml",
+      "replaces": "daemons/Shortcuts.qml",
+      "reason": "Upstream's shortcuts and IPC targets (drawers, nexus, toaster, idleInhibitor), with the area picker's shortcuts and `picker` IPC opening Ryoshot (ryoku-shell screenshot); global shortcuts fire on the surface bus."
+    },
+    {
+      "target": "qml/daemons/GameMode.qml",
+      "replaces": "daemons/GameMode.qml",
+      "reason": "Ryoku's Flags.gameMode applies game mode through the wm seam on every compositor instead of hyprctl keyword writes and a config reload; the daemon keeps its toasts and `gameMode` IPC."
+    },
+    {
+      "target": "qml/daemons/BatteryMonitor.qml",
+      "replaces": "daemons/BatteryMonitor.qml",
+      "reason": "Upstream's charger and warning-level toasts. The hibernate at general.battery.criticalLevel waits for a Ryoku session hibernate verb (Ryoku's session API has none)."
+    }
+  ],
+  "bindingSources": [
+    "components/filedialog/FolderContents.qml",
+    "components/misc/CustomShortcut.qml",
+    "components/widgets/ExtraIndicator.qml",
+    "components/widgets/WavyTopRect.qml",
+    "daemons/Shortcuts.qml",
+    "modules/areapicker/AreaPicker.qml",
+    "modules/bar/Bar.qml",
+    "modules/bar/popouts/kblayout/KbLayoutModel.qml",
+    "modules/dashboard/media/BackgroundShapes.qml",
+    "modules/lock/Lock.qml",
+    "modules/nexus/pages/panels/UtilitiesPanel.qml",
+    "modules/notifications/Content.qml",
+    "modules/utilities/toasts/Toasts.qml",
+    "services/Brightness.qml",
+    "services/Hypr.qml",
+    "services/Nmcli.qml",
+    "services/NotifData.qml",
+    "services/Notifs.qml",
+    "services/Players.qml",
+    "services/VPN.qml",
+    "services/Weather.qml"
+  ],
+  "derive": [
+    {
+      "extractor": "caelestia-schemes",
+      "from": "caelestia-dots/cli:src/caelestia/data/schemes/*/*/*.txt",
+      "local": "data/source/schemes/*/*/*.txt",
+      "rename": {
+        "caelestia": "signature"
+      }
+    },
+    {
+      "extractor": "scheme-presets",
+      "schemes": "caelestia-schemes",
+      "from": "caelestia-dots/cli:src/caelestia/data/schemes/*/*/*.txt",
+      "local": "data/source/schemes/*/*/*.txt",
+      "rename": {
+        "Caelestia": "signature",
+        "Caelestia Light": "signature-light"
+      }
+    },
+    {
+      "extractor": "component-folders",
+      "from": "modules",
+      "local": "qml/modules",
+      "folders": {
+        "launcher": "launcher",
+        "lock": "lockscreen",
+        "notifications": "notification",
+        "osd": "osd",
+        "session": "powerMenu",
+        "sidebar": "sidebar"
+      },
+      "ignore": {
+        "areapicker": "Ryoshot owns region and screen capture; the picker's shortcuts and IPC open it.",
+        "background": "Ported as the caelestia-widgets desktop widget set (clock and visualiser); Ryogami owns the wallpaper surface.",
+        "bar": "The frame's bar, part of the Scene.",
+        "dashboard": "A drawer of the frame opened from the bar; Ryoku has no dashboard kind.",
+        "drawers": "The frame window that holds every panel.",
+        "nexus": "The settings app.",
+        "utilities": "Quick toggles, recorder and keep-awake cards: a drawer of the frame.",
+        "windowinfo": "The window information popup of the bar."
+      }
+    }
+  ],
+  "enabled": false,
+  "exceptions": {},
+  "excluded": {
+    "modules/areapicker/AreaPicker.qml": "Ryoshot is Ryoku's region and screen capture (with freeze and copy-only): the picker's shortcuts and `picker` IPC open it through `ryoku-shell screenshot` (qml/daemons/Shortcuts.qml).",
+    "modules/areapicker/Picker.qml": "The area picker's selection surface; Ryoshot draws Ryoku's (see AreaPicker.qml).",
+    "modules/background/Background.qml": "Upstream's background layer window per screen. Ryogami owns the wallpaper surface and Ryoku's desktop widget host places the desktop clock and visualiser, ported as the caelestia-widgets set.",
+    "modules/background/Wallpaper.qml": "Ryogami draws the wallpaper (static and live); Nexus's wallpaper pages and the launcher apply through `ryogami wallpaper`, and the utilities' wallpaper playing switch holds Ryogami's pause.",
+    "modules/lock/Lock.qml": "Ryoku's lock process holds the session lock (WlSessionLock), the lock/unlock IPC and shortcuts on every compositor; the lock screen itself is the caelestia-lock part.",
+    "daemons/IdleInhibit.qml": "Keep awake is Ryoku's Flags.keepAwake, which Ryoku's idle inhibitor honours; its `idleInhibitor` IPC is in qml/daemons/Shortcuts.qml.",
+    "daemons/IdleMonitors.qml": "Idle timeouts run lock, DPMS and suspend system actions: Ryoku's idle daemon owns them on every compositor, set in Ryoku Settings > Power (the lock-before-sleep behaviour included)."
+  },
+  "identityExclusions": {},
+  "origin": "upstream",
+  "reason": "Repair and native owner acceptance required before enabling updates.",
+  "rules": [
+    {
+      "from": "caelestia-dots/cli:src/caelestia/data/schemes/**",
+      "to": "data/source/schemes/**"
+    },
+    {
+      "from": "modules/**",
+      "to": "qml/modules/**"
+    },
+    {
+      "from": "services/**",
+      "to": "qml/services/**"
+    },
+    {
+      "from": "components/**",
+      "to": "qml/components/**"
+    },
+    {
+      "from": "utils/**",
+      "to": "qml/utils/**"
+    },
+    {
+      "from": "daemons/**",
+      "to": "qml/daemons/**"
+    }
+  ],
+  "schema": 2,
+  "transform": [
+    "imports:qs->relative:qml",
+    "imports:Caelestia.Config->relative:qml/config",
+    "imports:Caelestia.I18n->relative:qml/port/i18n",
+    "imports:Caelestia.Components->relative:qml/port/components",
+    "imports:Caelestia.Services->relative:qml/port/services",
+    "imports:Caelestia->relative:qml/port/core"
+  ],
+  "upstreams": [
+    {
+      "branch": "main",
+      "repo": "caelestia-dots/shell",
+      "revision": "b51fdb35ca7a14ac5a49e0d94fc5de2d79756aed"
+    },
+    {
+      "branch": "main",
+      "repo": "caelestia-dots/cli",
+      "revision": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "components": {
+    "bar": "ii-p3drovfx",
+    "launcher": "ii-p3drovfx-wstart",
+    "overview": "ii-p3drovfx-wtaskview",
+    "clipboard": "ii-p3drovfx-clipboard",
+    "sidebar": "ii-p3drovfx-waction",
+    "osd": "ii-p3drovfx-wosd",
+    "notification": "ii-p3drovfx-wnotification",
+    "cheatsheet": "ii-p3drovfx-cheatsheet",
+    "powerMenu": "ii-p3drovfx-wsession",
+    "wallpaperPicker": "ii-p3drovfx-wallpapers",
+    "polkit": "ii-p3drovfx-wpolkit",
+    "lockscreen": "ii-p3drovfx-wlock",
+    "recording": "ii-p3drovfx-recording"
+  },
+  "settings": {
+    "dock.enabled": false
+  }
+}

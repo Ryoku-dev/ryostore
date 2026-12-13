@@ -1,0 +1,730 @@
+{
+  "schema": 1,
+  "roster": {
+    "file": "qml/components/desktopWidgets/inir/roster.json",
+    "widgets": [
+      "weather",
+      "clock",
+      "worldClock",
+      "dayProgress",
+      "uptime",
+      "mediaControls",
+      "visualizer",
+      "systemMonitor",
+      "battery",
+      "notes",
+      "calendarUpcoming",
+      "monthCalendar",
+      "dateBadge",
+      "todo",
+      "timers",
+      "newsTicker",
+      "userCard",
+      "customImage",
+      "imageConverter",
+      "japaneseTypography",
+      "editorial",
+      "shape",
+      "controls",
+      "screenTime",
+      "palette",
+      "lyrics"
+    ]
+  },
+  "colorscheme": [
+    {
+      "id": "iris-angel",
+      "name": "Angel",
+      "file": "data/colorschemes/iris-angel.json"
+    },
+    {
+      "id": "iris-angel-light",
+      "name": "Angel Light",
+      "file": "data/colorschemes/iris-angel-light.json"
+    },
+    {
+      "id": "iris-regalia",
+      "name": "Regalia",
+      "file": "data/colorschemes/iris-regalia.json"
+    },
+    {
+      "id": "iris-regalia-ivory",
+      "name": "Regalia Ivory",
+      "file": "data/colorschemes/iris-regalia-ivory.json"
+    },
+    {
+      "id": "iris-catppuccin-mocha",
+      "name": "Catppuccin Mocha",
+      "file": "data/colorschemes/iris-catppuccin-mocha.json"
+    },
+    {
+      "id": "iris-catppuccin-latte",
+      "name": "Catppuccin Latte",
+      "file": "data/colorschemes/iris-catppuccin-latte.json"
+    },
+    {
+      "id": "iris-iris-ink",
+      "name": "iRiS Ink",
+      "file": "data/colorschemes/iris-iris-ink.json"
+    },
+    {
+      "id": "iris-material-black",
+      "name": "Material Black",
+      "file": "data/colorschemes/iris-material-black.json"
+    },
+    {
+      "id": "iris-gruvbox-material",
+      "name": "Gruvbox Material",
+      "file": "data/colorschemes/iris-gruvbox-material.json"
+    },
+    {
+      "id": "iris-nord",
+      "name": "Nord",
+      "file": "data/colorschemes/iris-nord.json"
+    },
+    {
+      "id": "iris-kanagawa",
+      "name": "Kanagawa",
+      "file": "data/colorschemes/iris-kanagawa.json"
+    },
+    {
+      "id": "iris-kanagawa-dragon",
+      "name": "Kanagawa Dragon",
+      "file": "data/colorschemes/iris-kanagawa-dragon.json"
+    },
+    {
+      "id": "iris-samurai",
+      "name": "Samurai",
+      "file": "data/colorschemes/iris-samurai.json"
+    },
+    {
+      "id": "iris-tokyo-night",
+      "name": "Tokyo Night",
+      "file": "data/colorschemes/iris-tokyo-night.json"
+    },
+    {
+      "id": "iris-sakura",
+      "name": "Sakura",
+      "file": "data/colorschemes/iris-sakura.json"
+    },
+    {
+      "id": "iris-zen-garden",
+      "name": "Zen Garden",
+      "file": "data/colorschemes/iris-zen-garden.json"
+    },
+    {
+      "id": "iris-everforest",
+      "name": "Everforest",
+      "file": "data/colorschemes/iris-everforest.json"
+    },
+    {
+      "id": "iris-ayu",
+      "name": "Ayu",
+      "file": "data/colorschemes/iris-ayu.json"
+    },
+    {
+      "id": "iris-catppuccin-macchiato",
+      "name": "Catppuccin Macchiato",
+      "file": "data/colorschemes/iris-catppuccin-macchiato.json"
+    },
+    {
+      "id": "iris-matrix",
+      "name": "Matrix",
+      "file": "data/colorschemes/iris-matrix.json"
+    },
+    {
+      "id": "iris-one-dark",
+      "name": "One Dark",
+      "file": "data/colorschemes/iris-one-dark.json"
+    },
+    {
+      "id": "iris-gruvbox-dark",
+      "name": "Gruvbox Dark",
+      "file": "data/colorschemes/iris-gruvbox-dark.json"
+    },
+    {
+      "id": "iris-crush-charm",
+      "name": "Crush Charm",
+      "file": "data/colorschemes/iris-crush-charm.json"
+    },
+    {
+      "id": "iris-catppuccin-frappe",
+      "name": "Catppuccin Frappe",
+      "file": "data/colorschemes/iris-catppuccin-frappe.json"
+    },
+    {
+      "id": "iris-dracula",
+      "name": "Dracula",
+      "file": "data/colorschemes/iris-dracula.json"
+    },
+    {
+      "id": "iris-solarized-dark",
+      "name": "Solarized Dark",
+      "file": "data/colorschemes/iris-solarized-dark.json"
+    },
+    {
+      "id": "iris-monokai-pro",
+      "name": "Monokai Pro",
+      "file": "data/colorschemes/iris-monokai-pro.json"
+    },
+    {
+      "id": "iris-rose-pine",
+      "name": "Rosé Pine",
+      "file": "data/colorschemes/iris-rose-pine.json"
+    },
+    {
+      "id": "iris-synthwave84",
+      "name": "Synthwave '84",
+      "file": "data/colorschemes/iris-synthwave84.json"
+    },
+    {
+      "id": "iris-nightowl",
+      "name": "Night Owl",
+      "file": "data/colorschemes/iris-nightowl.json"
+    },
+    {
+      "id": "iris-cobalt2",
+      "name": "Cobalt2",
+      "file": "data/colorschemes/iris-cobalt2.json"
+    },
+    {
+      "id": "iris-github-dark",
+      "name": "GitHub Dark",
+      "file": "data/colorschemes/iris-github-dark.json"
+    },
+    {
+      "id": "iris-vercel",
+      "name": "Vercel",
+      "file": "data/colorschemes/iris-vercel.json"
+    },
+    {
+      "id": "iris-zenburn",
+      "name": "Zenburn",
+      "file": "data/colorschemes/iris-zenburn.json"
+    },
+    {
+      "id": "iris-mercury",
+      "name": "Mercury",
+      "file": "data/colorschemes/iris-mercury.json"
+    },
+    {
+      "id": "iris-flexoki",
+      "name": "Flexoki",
+      "file": "data/colorschemes/iris-flexoki.json"
+    },
+    {
+      "id": "iris-cursor",
+      "name": "Cursor",
+      "file": "data/colorschemes/iris-cursor.json"
+    },
+    {
+      "id": "iris-material-ocean",
+      "name": "Material Ocean",
+      "file": "data/colorschemes/iris-material-ocean.json"
+    },
+    {
+      "id": "iris-palenight",
+      "name": "Palenight",
+      "file": "data/colorschemes/iris-palenight.json"
+    },
+    {
+      "id": "iris-osaka-jade",
+      "name": "Osaka Jade",
+      "file": "data/colorschemes/iris-osaka-jade.json"
+    },
+    {
+      "id": "iris-monokai",
+      "name": "Monokai",
+      "file": "data/colorschemes/iris-monokai.json"
+    },
+    {
+      "id": "iris-vesper",
+      "name": "Vesper",
+      "file": "data/colorschemes/iris-vesper.json"
+    },
+    {
+      "id": "iris-orng",
+      "name": "Orng",
+      "file": "data/colorschemes/iris-orng.json"
+    },
+    {
+      "id": "iris-lucent-orng",
+      "name": "Lucent Orng",
+      "file": "data/colorschemes/iris-lucent-orng.json"
+    },
+    {
+      "id": "iris-fields-of-the-shire",
+      "name": "Fields of the Shire",
+      "file": "data/colorschemes/iris-fields-of-the-shire.json"
+    },
+    {
+      "id": "iris-fields-of-the-shire-light",
+      "name": "Fields of the Shire Light",
+      "file": "data/colorschemes/iris-fields-of-the-shire-light.json"
+    },
+    {
+      "id": "iris-vitesse-dark",
+      "name": "Vitesse Dark",
+      "file": "data/colorschemes/iris-vitesse-dark.json"
+    },
+    {
+      "id": "iris-vitesse-light",
+      "name": "Vitesse Light",
+      "file": "data/colorschemes/iris-vitesse-light.json"
+    }
+  ],
+  "preset": [
+    {
+      "id": "iris-angel",
+      "name": "Angel",
+      "file": "data/presets/iris-angel.json",
+      "description": "The Angel theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-angel-light",
+      "name": "Angel Light",
+      "file": "data/presets/iris-angel-light.json",
+      "description": "The Angel Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-regalia",
+      "name": "Regalia",
+      "file": "data/presets/iris-regalia.json",
+      "description": "The Regalia theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-regalia-ivory",
+      "name": "Regalia Ivory",
+      "file": "data/presets/iris-regalia-ivory.json",
+      "description": "The Regalia Ivory theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-catppuccin-mocha",
+      "name": "Catppuccin Mocha",
+      "file": "data/presets/iris-catppuccin-mocha.json",
+      "description": "The Catppuccin Mocha theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-catppuccin-latte",
+      "name": "Catppuccin Latte",
+      "file": "data/presets/iris-catppuccin-latte.json",
+      "description": "The Catppuccin Latte theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-ink",
+      "name": "iRiS Ink",
+      "file": "data/presets/iris-ink.json",
+      "description": "The iRiS Ink theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-material-black",
+      "name": "Material Black",
+      "file": "data/presets/iris-material-black.json",
+      "description": "The Material Black theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-gruvbox-material",
+      "name": "Gruvbox Material",
+      "file": "data/presets/iris-gruvbox-material.json",
+      "description": "The Gruvbox Material theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-nord",
+      "name": "Nord",
+      "file": "data/presets/iris-nord.json",
+      "description": "The Nord theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-kanagawa",
+      "name": "Kanagawa",
+      "file": "data/presets/iris-kanagawa.json",
+      "description": "The Kanagawa theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-kanagawa-dragon",
+      "name": "Kanagawa Dragon",
+      "file": "data/presets/iris-kanagawa-dragon.json",
+      "description": "The Kanagawa Dragon theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-samurai",
+      "name": "Samurai",
+      "file": "data/presets/iris-samurai.json",
+      "description": "The Samurai theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-tokyo-night",
+      "name": "Tokyo Night",
+      "file": "data/presets/iris-tokyo-night.json",
+      "description": "The Tokyo Night theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-sakura",
+      "name": "Sakura",
+      "file": "data/presets/iris-sakura.json",
+      "description": "The Sakura theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-zen-garden",
+      "name": "Zen Garden",
+      "file": "data/presets/iris-zen-garden.json",
+      "description": "The Zen Garden theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-everforest",
+      "name": "Everforest",
+      "file": "data/presets/iris-everforest.json",
+      "description": "The Everforest theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-ayu",
+      "name": "Ayu",
+      "file": "data/presets/iris-ayu.json",
+      "description": "The Ayu theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-catppuccin-macchiato",
+      "name": "Catppuccin Macchiato",
+      "file": "data/presets/iris-catppuccin-macchiato.json",
+      "description": "The Catppuccin Macchiato theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-matrix",
+      "name": "Matrix",
+      "file": "data/presets/iris-matrix.json",
+      "description": "The Matrix theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-one-dark",
+      "name": "One Dark",
+      "file": "data/presets/iris-one-dark.json",
+      "description": "The One Dark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-gruvbox-dark",
+      "name": "Gruvbox Dark",
+      "file": "data/presets/iris-gruvbox-dark.json",
+      "description": "The Gruvbox Dark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-crush-charm",
+      "name": "Crush Charm",
+      "file": "data/presets/iris-crush-charm.json",
+      "description": "The Crush Charm theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-catppuccin-frappe",
+      "name": "Catppuccin Frappe",
+      "file": "data/presets/iris-catppuccin-frappe.json",
+      "description": "The Catppuccin Frappe theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-dracula",
+      "name": "Dracula",
+      "file": "data/presets/iris-dracula.json",
+      "description": "The Dracula theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-solarized-dark",
+      "name": "Solarized Dark",
+      "file": "data/presets/iris-solarized-dark.json",
+      "description": "The Solarized Dark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-monokai-pro",
+      "name": "Monokai Pro",
+      "file": "data/presets/iris-monokai-pro.json",
+      "description": "The Monokai Pro theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-rose-pine",
+      "name": "Rosé Pine",
+      "file": "data/presets/iris-rose-pine.json",
+      "description": "The Rosé Pine theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-synthwave84",
+      "name": "Synthwave '84",
+      "file": "data/presets/iris-synthwave84.json",
+      "description": "The Synthwave '84 theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-nightowl",
+      "name": "Night Owl",
+      "file": "data/presets/iris-nightowl.json",
+      "description": "The Night Owl theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-cobalt2",
+      "name": "Cobalt2",
+      "file": "data/presets/iris-cobalt2.json",
+      "description": "The Cobalt2 theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-github-dark",
+      "name": "GitHub Dark",
+      "file": "data/presets/iris-github-dark.json",
+      "description": "The GitHub Dark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-vercel",
+      "name": "Vercel",
+      "file": "data/presets/iris-vercel.json",
+      "description": "The Vercel theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-zenburn",
+      "name": "Zenburn",
+      "file": "data/presets/iris-zenburn.json",
+      "description": "The Zenburn theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-mercury",
+      "name": "Mercury",
+      "file": "data/presets/iris-mercury.json",
+      "description": "The Mercury theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-flexoki",
+      "name": "Flexoki",
+      "file": "data/presets/iris-flexoki.json",
+      "description": "The Flexoki theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-cursor",
+      "name": "Cursor",
+      "file": "data/presets/iris-cursor.json",
+      "description": "The Cursor theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-material-ocean",
+      "name": "Material Ocean",
+      "file": "data/presets/iris-material-ocean.json",
+      "description": "The Material Ocean theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-palenight",
+      "name": "Palenight",
+      "file": "data/presets/iris-palenight.json",
+      "description": "The Palenight theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-osaka-jade",
+      "name": "Osaka Jade",
+      "file": "data/presets/iris-osaka-jade.json",
+      "description": "The Osaka Jade theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-monokai",
+      "name": "Monokai",
+      "file": "data/presets/iris-monokai.json",
+      "description": "The Monokai theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-vesper",
+      "name": "Vesper",
+      "file": "data/presets/iris-vesper.json",
+      "description": "The Vesper theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-orng",
+      "name": "Orng",
+      "file": "data/presets/iris-orng.json",
+      "description": "The Orng theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-lucent-orng",
+      "name": "Lucent Orng",
+      "file": "data/presets/iris-lucent-orng.json",
+      "description": "The Lucent Orng theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-fields-of-the-shire",
+      "name": "Fields of the Shire",
+      "file": "data/presets/iris-fields-of-the-shire.json",
+      "description": "The Fields of the Shire theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-fields-of-the-shire-light",
+      "name": "Fields of the Shire Light",
+      "file": "data/presets/iris-fields-of-the-shire-light.json",
+      "description": "The Fields of the Shire Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-vitesse-dark",
+      "name": "Vitesse Dark",
+      "file": "data/presets/iris-vitesse-dark.json",
+      "description": "The Vitesse Dark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-vitesse-light",
+      "name": "Vitesse Light",
+      "file": "data/presets/iris-vitesse-light.json",
+      "description": "The Vitesse Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "iris-shima",
+      "name": "Shima",
+      "file": "data/presets/iris-shima.json",
+      "description": "The signature: black objects that melt into the frame they grow from, direct motion, lit by what things are. By snowarch."
+    },
+    {
+      "id": "iris-liquid-glass",
+      "name": "Liquid Glass",
+      "file": "data/presets/iris-liquid-glass.json",
+      "description": "Glass, round, springy. By snowarch."
+    },
+    {
+      "id": "iris-frost",
+      "name": "Frost",
+      "file": "data/presets/iris-frost.json",
+      "description": "Glass, bar, calm. By snowarch."
+    },
+    {
+      "id": "iris-obsidian",
+      "name": "Obsidian",
+      "file": "data/presets/iris-obsidian.json",
+      "description": "Sharp, technical. By snowarch."
+    },
+    {
+      "id": "iris-aurora",
+      "name": "Aurora",
+      "file": "data/presets/iris-aurora.json",
+      "description": "Wallpaper, vivid, soft. By snowarch."
+    },
+    {
+      "id": "iris-terminal",
+      "name": "Terminal",
+      "file": "data/presets/iris-terminal.json",
+      "description": "Mono, brutalist, bar. By snowarch."
+    },
+    {
+      "id": "iris-neo-tokyo",
+      "name": "Neo Tokyo",
+      "file": "data/presets/iris-neo-tokyo.json",
+      "description": "Anime, neon, glass, sci-fi. By snowarch."
+    },
+    {
+      "id": "iris-afterglow",
+      "name": "Afterglow",
+      "file": "data/presets/iris-afterglow.json",
+      "description": "Retro, amber, chrome, bloom, crt. By snowarch."
+    },
+    {
+      "id": "iris-y2k",
+      "name": "Y2K",
+      "file": "data/presets/iris-y2k.json",
+      "description": "Retro, ice, lime, chrome, glass. By snowarch."
+    },
+    {
+      "id": "iris-faded-light",
+      "name": "Faded Light",
+      "file": "data/presets/iris-faded-light.json",
+      "description": "Analog, film, prism, grain, mono. By snowarch."
+    },
+    {
+      "id": "iris-film-burn",
+      "name": "Film Burn",
+      "file": "data/presets/iris-film-burn.json",
+      "description": "Analog, film, ember, streaks, warm. By snowarch."
+    },
+    {
+      "id": "iris-grain-orb",
+      "name": "Grain Orb",
+      "file": "data/presets/iris-grain-orb.json",
+      "description": "Analog, grain, gradient, pink, soft. By snowarch."
+    },
+    {
+      "id": "iris-polaroid",
+      "name": "Polaroid",
+      "file": "data/presets/iris-polaroid.json",
+      "description": "Analog, film, flash, beam, mono. By snowarch."
+    },
+    {
+      "id": "iris-twilight",
+      "name": "Twilight",
+      "file": "data/presets/iris-twilight.json",
+      "description": "Anime, dusk, glass, menu bar. By snowarch."
+    },
+    {
+      "id": "iris-daybreak",
+      "name": "Daybreak",
+      "file": "data/presets/iris-daybreak.json",
+      "description": "Glass, calm, menu bar. By snowarch."
+    },
+    {
+      "id": "iris-horizon",
+      "name": "Horizon",
+      "file": "data/presets/iris-horizon.json",
+      "description": "Dark, bar, direct. By snowarch."
+    },
+    {
+      "id": "iris-monolith",
+      "name": "Monolith",
+      "file": "data/presets/iris-monolith.json",
+      "description": "Minimal, quiet. By snowarch."
+    },
+    {
+      "id": "iris-sakura-look",
+      "name": "Sakura",
+      "file": "data/presets/iris-sakura-look.json",
+      "description": "Anime, pink, round, playful. By snowarch."
+    },
+    {
+      "id": "iris-meadow",
+      "name": "Meadow",
+      "file": "data/presets/iris-meadow.json",
+      "description": "Warm, soft, organic. By snowarch."
+    },
+    {
+      "id": "iris-airisu",
+      "name": "AIRISU",
+      "file": "data/presets/iris-airisu.json",
+      "description": "Japanese, sticker, sharp, vermilion. By snowarch."
+    },
+    {
+      "id": "iris-unit-01",
+      "name": "Unit-01",
+      "file": "data/presets/iris-unit-01.json",
+      "description": "Anime, mecha, hard, violet. By snowarch."
+    },
+    {
+      "id": "iris-magical-girl",
+      "name": "Magical Girl",
+      "file": "data/presets/iris-magical-girl.json",
+      "description": "Anime, rose, gold, playful. By snowarch."
+    },
+    {
+      "id": "iris-spirit-forest",
+      "name": "Spirit Forest",
+      "file": "data/presets/iris-spirit-forest.json",
+      "description": "Anime, green, amber, organic. By snowarch."
+    },
+    {
+      "id": "iris-signal",
+      "name": "Signal",
+      "file": "data/presets/iris-signal.json",
+      "description": "Contrast, legible. By snowarch."
+    },
+    {
+      "id": "iris-inir",
+      "name": "Material Theme",
+      "file": "data/presets/iris-inir.json",
+      "description": "System. By snowarch."
+    },
+    {
+      "id": "iris-lume",
+      "name": "Lume",
+      "file": "data/presets/iris-lume.json",
+      "description": "Wallpaper, clear, instrument, menu bar. By snowarch."
+    },
+    {
+      "id": "iris-adaptive",
+      "name": "Adaptive",
+      "file": "data/presets/iris-adaptive.json",
+      "description": "Wallpaper, automatic. By snowarch."
+    }
+  ],
+  "settings": [],
+  "upstreamComponents": []
+}

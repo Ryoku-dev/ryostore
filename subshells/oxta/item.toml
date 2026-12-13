@@ -1,0 +1,68 @@
+#:schema ../../schema/item.schema.json
+id = "oxta"
+name = "0xta"
+version = "0.3.0"
+summary = "Ambxst's unified bar, island and dock, in Ryoku colours"
+description = """Based on Ambxst by Axenide (https://github.com/Axenide/Ambxst). One unified panel per screen: the bar with its workspaces, tray, clock and pomodoro, the island that morphs into the launcher, dashboard and tools, and the dock, in Ambxst's gradient and halftone styles over Ryoku's palette. Its bar works on its own beside other designs, and its parts can be picked one by one."""
+license = "AGPL-3.0-only"
+authors = ["Axenide"]
+tags = ["subshell", "top", "island", "notch", "dock", "unified", "halftone", "customizable"]
+upstream = "https://github.com/Axenide/Ambxst"
+accent = "#ffb3ae"
+surface = "#1a1111"
+preview = "preview.webp"
+official = true
+screenshots = ["screenshots/desktop.webp", "screenshots/caelestiax.webp", "screenshots/gnome.webp", "screenshots/retro.webp", "screenshots/dotsquared.webp", "screenshots/frutiger-aqua.webp", "screenshots/manga.webp"]
+
+[requires]
+qmlModules = ["org.kde.syntaxhighlighting"]
+
+[shell]
+entry = "qml/components/bar/oxta/Main.qml"
+# Ambxst's own settings window; Super+. and the dashboard's gear open it.
+settingsWindow = "qml/modules/widgets/config/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = []
+modules = []
+# I18n loads qml/translations/<language>.json by name; PresetsService (a services
+# singleton every part compiles) reads each preset's author from its info.json.
+shared = ["qml/translations/*.json", "data/source/presets/*/info.json"]
+
+[[provides.lockscreen]]
+id = "oxta-lockscreen"
+name = "0xta lock screen"
+description = "Ambxst's lock screen: the zoomed, blurred wallpaper, the split League Gothic clock, the music player and the avatar password pill that shakes on a wrong password. Signs in through Ryoku's lock."
+entry = "qml/components/lockscreen/oxta-lockscreen/Main.qml"
+
+[[provides.wallpaperPicker]]
+id = "oxta-wallpapers"
+name = "0xta wallpapers"
+description = "Ambxst's wallpaper grid with type and folder filters, per-screen mode, palette tint and the Material scheme selector, over Ryogami's library. Ryogami applies the choice."
+entry = "qml/components/wallpaperPicker/oxta-wallpapers/Main.qml"
+
+# The families the Ambxst presets name; Ryoku installs them for the user so a preset's
+# fonts apply. Sources and checksums: PROVENANCE.txt.
+[[fonts]]
+family = "Roboto Condensed"
+files = ["data/fonts/RobotoCondensed-wght.ttf"]
+license = "OFL-1.1"
+licenseFile = "data/fonts/OFL-RobotoCondensed.txt"
+
+[[fonts]]
+family = "Roboto Mono"
+files = ["data/fonts/RobotoMono-wght.ttf"]
+license = "OFL-1.1"
+licenseFile = "data/fonts/OFL-RobotoMono.txt"
+
+[[fonts]]
+family = "Terminus (TTF)"
+files = ["data/fonts/TerminusTTF-4.49.3.ttf", "data/fonts/TerminusTTF-Bold-4.49.3.ttf"]
+license = "OFL-1.1"
+licenseFile = "data/fonts/OFL-Terminus.txt"
+
+[[fonts]]
+family = "Iosevka Nerd Font Mono"
+files = ["data/fonts/IosevkaNerdFontMono-Regular.ttf"]
+license = "OFL-1.1"
+licenseFile = "data/fonts/OFL-Iosevka.txt"

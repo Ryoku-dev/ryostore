@@ -1,0 +1,2047 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+RETURN",
+      "command": [],
+      "id": "upstream-6d1d40ae344735bc",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "6d1d40ae344735bc",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+RETURN",
+      "command": [],
+      "id": "upstream-5865e1615fb057ea",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "5865e1615fb057ea",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+E",
+      "command": [],
+      "id": "upstream-f0550d30465f2fa9",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f0550d30465f2fa9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-d006d88baaab206d",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d006d88baaab206d",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+Q",
+      "command": [],
+      "id": "upstream-c4ec4f1ddf9859fb",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "c4ec4f1ddf9859fb",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+M",
+      "command": [],
+      "id": "upstream-e747d5959a4017bb",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e747d5959a4017bb",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+L",
+      "command": [],
+      "id": "upstream-f9c41c87df703bde",
+      "reason": "Ryoku's lock route (Super+L, ryoku-shell lock) shows it while minflair-lockscreen is selected.",
+      "sourceId": "f9c41c87df703bde",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "upstream-38996411374a3c64",
+      "reason": "Upstream bound a window action on this chord; it is Ryoku's shell.wallpaper route, which reaches the selected component.",
+      "sourceId": "38996411374a3c64",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+F",
+      "command": [],
+      "id": "upstream-174e4e7634de0944",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "174e4e7634de0944",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+F",
+      "command": [],
+      "id": "upstream-ecc6438dd6866499",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ecc6438dd6866499",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+P",
+      "command": [],
+      "id": "upstream-cfc62a457c088466",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "cfc62a457c088466",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+J",
+      "command": [],
+      "id": "upstream-156035b538602889",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "156035b538602889",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+C",
+      "command": [],
+      "id": "upstream-8490ccc7ac253586",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "8490ccc7ac253586",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+P",
+      "command": [],
+      "id": "upstream-9cca48c557636fe0",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "9cca48c557636fe0",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+N",
+      "command": [],
+      "id": "upstream-55a56563916df4e9",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "55a56563916df4e9",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+N",
+      "command": [],
+      "id": "upstream-e54cf684abb231c3",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e54cf684abb231c3",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+C",
+      "command": [],
+      "id": "upstream-6a09a12c81a84eda",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "6a09a12c81a84eda",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SPACE",
+      "command": [],
+      "id": "upstream-aa4878f07e5c95ca",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "aa4878f07e5c95ca",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+R",
+      "command": [],
+      "id": "upstream-7ae2b9316c7be066",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "7ae2b9316c7be066",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-a7fdf75dfa8e6a43",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "a7fdf75dfa8e6a43",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-1bb62a8e9dfbb849",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "1bb62a8e9dfbb849",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86TOUCHPADTOGGLE",
+      "command": [],
+      "id": "upstream-4b8d8cac2323a41f",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "4b8d8cac2323a41f",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86TOUCHPADON",
+      "command": [],
+      "id": "upstream-257d620f39ea1ef4",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "257d620f39ea1ef4",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86TOUCHPADOFF",
+      "command": [],
+      "id": "upstream-ffbee77f26845d1b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ffbee77f26845d1b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+T",
+      "command": [],
+      "id": "upstream-fe386798b7bbd23a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "fe386798b7bbd23a",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-47066ff60e2b4b86",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "47066ff60e2b4b86",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-761d39c15972c51f",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "761d39c15972c51f",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIOMUTE",
+      "command": [],
+      "id": "upstream-ff747fcc0972a536",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ff747fcc0972a536",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIOMICMUTE",
+      "command": [],
+      "id": "upstream-e722282ac163c1fe",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e722282ac163c1fe",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-52180fbade96b288",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "52180fbade96b288",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-80c5a9bfdd126450",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "80c5a9bfdd126450",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIOPLAY",
+      "command": [],
+      "id": "upstream-fa01540349bbbf4c",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "fa01540349bbbf4c",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIONEXT",
+      "command": [],
+      "id": "upstream-6f8978f0c1eb36a7",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "6f8978f0c1eb36a7",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIOPREV",
+      "command": [],
+      "id": "upstream-4f321d83ea1da813",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "4f321d83ea1da813",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIOSTOP",
+      "command": [],
+      "id": "upstream-4e7968264767af9d",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "4e7968264767af9d",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+A",
+      "command": [],
+      "id": "upstream-f1a71b8b79431773",
+      "reason": "Ryoku's launcher route (Super+Space, ryoku-shell launcher) opens it while minflair-launcher is selected.",
+      "sourceId": "f1a71b8b79431773",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+ALT+S",
+      "command": [],
+      "id": "upstream-466afab7e58d2ddc",
+      "reason": "Ryoku's control menu route (Super+Escape, ryoku-shell quicksettings) opens it while minflair-controlcenter is selected.",
+      "sourceId": "466afab7e58d2ddc",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+ALT+X",
+      "command": [],
+      "id": "upstream-f288ec2a6f7f900d",
+      "reason": "Ryoku's power route (ryoku-shell power) opens it while minflair-powermenu is selected.",
+      "sourceId": "f288ec2a6f7f900d",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "upstream-79fe0aba3bb30a79",
+      "reason": "Upstream opened its clipboard on this chord; it is Ryoku's shell.clipboard route, which reaches the selected component.",
+      "sourceId": "79fe0aba3bb30a79",
+      "status": "platform"
+    },
+    {
+      "chord": "CTRL+ALT+W",
+      "command": [],
+      "id": "upstream-ae0363b0d84256c8",
+      "reason": "Ryoku's wallpaper route (Super+W, ryogami wallpaper ui) opens it while minflair-wallpaperselector is selected.",
+      "sourceId": "ae0363b0d84256c8",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+S",
+      "command": [],
+      "id": "upstream-7f69de0cf4cdfdea",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue. The action is the ported command minflair.screenshot.",
+      "sourceId": "7f69de0cf4cdfdea",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "screenshot"
+      ],
+      "id": "minflair.screenshot",
+      "reason": "Opens minflair's screenshot through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "CTRL+ALT+D",
+      "command": [],
+      "id": "upstream-b2ba70351631714f",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue. The action is the ported command minflair.dashboard.",
+      "sourceId": "b2ba70351631714f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "dashboard"
+      ],
+      "id": "minflair.dashboard",
+      "reason": "Opens minflair's dashboard through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "CTRL+ALT+M",
+      "command": [],
+      "id": "upstream-f097a47b91746654",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue. The action is the ported command minflair.music.",
+      "sourceId": "f097a47b91746654",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "music"
+      ],
+      "id": "minflair.music",
+      "reason": "Opens minflair's music through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "CTRL+ALT+N",
+      "command": [],
+      "id": "upstream-3dae25e21235b854",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue. The action is the ported command minflair.notificationsCenter.",
+      "sourceId": "3dae25e21235b854",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "notificationsCenter"
+      ],
+      "id": "minflair.notificationsCenter",
+      "reason": "Opens minflair's notificationsCenter through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "CTRL+ALT+F",
+      "command": [],
+      "id": "upstream-ac4f6e4e3f78b6e1",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue. The action is the ported command minflair.systemUsage.",
+      "sourceId": "ac4f6e4e3f78b6e1",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "systemUsage"
+      ],
+      "id": "minflair.systemUsage",
+      "reason": "Opens minflair's systemUsage through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "CTRL+ALT+C",
+      "command": [],
+      "id": "upstream-c811782322f995a1",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue. The action is the ported command minflair.calendar.",
+      "sourceId": "c811782322f995a1",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "calendar"
+      ],
+      "id": "minflair.calendar",
+      "reason": "Opens minflair's calendar through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "SUPER+S",
+      "command": [],
+      "id": "upstream-870026f9d4b13631",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue. The action is the ported command minflair.minflair_settings.",
+      "sourceId": "870026f9d4b13631",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "minflair_settings"
+      ],
+      "id": "minflair.minflair_settings",
+      "reason": "Opens minflair's minflair_settings through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "CTRL+ALT+P",
+      "command": [],
+      "id": "upstream-1d5b337747f2d704",
+      "reason": "The package manager module is not ported: Ryoku installs and updates software through Hub and RyoStore.",
+      "sourceId": "1d5b337747f2d704",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+K",
+      "command": [],
+      "id": "upstream-e17fa006411ac08f",
+      "reason": "Ryoku's cheatsheet route (Super+K, ryoku-shell cheatsheet) opens it while minflair-keybindscheatsheet is selected.",
+      "sourceId": "e17fa006411ac08f",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+ALT+T",
+      "command": [],
+      "id": "upstream-8bfa26ba4695cc99",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue. The action is the ported command minflair.pomodoro.",
+      "sourceId": "8bfa26ba4695cc99",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "pomodoro"
+      ],
+      "id": "minflair.pomodoro",
+      "reason": "Opens minflair's pomodoro through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "SUPER+G",
+      "command": [],
+      "id": "upstream-e061a232ab03c41f",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e061a232ab03c41f",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+TAB",
+      "command": [],
+      "id": "upstream-5869d277ad540ad0",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "5869d277ad540ad0",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+G",
+      "command": [],
+      "id": "upstream-7255776fbac41efb",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "7255776fbac41efb",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+LEFT",
+      "command": [],
+      "id": "upstream-d57e6b70846470c7",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d57e6b70846470c7",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+RIGHT",
+      "command": [],
+      "id": "upstream-580ea062732c5b72",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "580ea062732c5b72",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+UP",
+      "command": [],
+      "id": "upstream-e9b2535a26a6475b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e9b2535a26a6475b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+DOWN",
+      "command": [],
+      "id": "upstream-d5e96ca4a15f3645",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d5e96ca4a15f3645",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+LEFT",
+      "command": [],
+      "id": "upstream-dbb05cc72dad2465",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "dbb05cc72dad2465",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+RIGHT",
+      "command": [],
+      "id": "upstream-de1062eb77b1827d",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "de1062eb77b1827d",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+UP",
+      "command": [],
+      "id": "upstream-bf292ff31c98ab4a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "bf292ff31c98ab4a",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+DOWN",
+      "command": [],
+      "id": "upstream-25740041b5322f36",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "25740041b5322f36",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+RIGHT",
+      "command": [],
+      "id": "upstream-96d1a7e50f49c530",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "96d1a7e50f49c530",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+LEFT",
+      "command": [],
+      "id": "upstream-161315463d1e1dbd",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "161315463d1e1dbd",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+UP",
+      "command": [],
+      "id": "upstream-b90ca33a8a90d863",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "b90ca33a8a90d863",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+DOWN",
+      "command": [],
+      "id": "upstream-2cd4f0e3984e7198",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2cd4f0e3984e7198",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SHIFT+LEFT",
+      "command": [],
+      "id": "upstream-1377f3e6947c367a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "1377f3e6947c367a",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SHIFT+RIGHT",
+      "command": [],
+      "id": "upstream-cf5502afc7895773",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "cf5502afc7895773",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SHIFT+UP",
+      "command": [],
+      "id": "upstream-f1d34b9aa72b6083",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f1d34b9aa72b6083",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SHIFT+DOWN",
+      "command": [],
+      "id": "upstream-23bd4c3d706946dc",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "23bd4c3d706946dc",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+1",
+      "command": [],
+      "id": "upstream-ea533bc554de3c32",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ea533bc554de3c32",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+2",
+      "command": [],
+      "id": "upstream-acb1bc99ab8393a1",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "acb1bc99ab8393a1",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+3",
+      "command": [],
+      "id": "upstream-422be5daf817db4f",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "422be5daf817db4f",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+4",
+      "command": [],
+      "id": "upstream-0e9c65a1fc83ecc1",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0e9c65a1fc83ecc1",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+5",
+      "command": [],
+      "id": "upstream-a576da447d3fc5bd",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "a576da447d3fc5bd",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+6",
+      "command": [],
+      "id": "upstream-2ff764a6d0b41996",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2ff764a6d0b41996",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+7",
+      "command": [],
+      "id": "upstream-2e85c03e7ba84d03",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2e85c03e7ba84d03",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+8",
+      "command": [],
+      "id": "upstream-a7e6d95d5c2559ba",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "a7e6d95d5c2559ba",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+9",
+      "command": [],
+      "id": "upstream-0487cd724740cd41",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0487cd724740cd41",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+0",
+      "command": [],
+      "id": "upstream-e5fef336c3aa18fe",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e5fef336c3aa18fe",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+1",
+      "command": [],
+      "id": "upstream-0a21eec72f976754",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0a21eec72f976754",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+2",
+      "command": [],
+      "id": "upstream-f26e172eee0ff777",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f26e172eee0ff777",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+3",
+      "command": [],
+      "id": "upstream-5ca1f9ae7cb83902",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "5ca1f9ae7cb83902",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+4",
+      "command": [],
+      "id": "upstream-0907818c16274d0e",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0907818c16274d0e",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+5",
+      "command": [],
+      "id": "upstream-f4739220ed0de2c7",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f4739220ed0de2c7",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+6",
+      "command": [],
+      "id": "upstream-cceb593de4b4bcb2",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "cceb593de4b4bcb2",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+7",
+      "command": [],
+      "id": "upstream-f6e10aba5d41daab",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f6e10aba5d41daab",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+8",
+      "command": [],
+      "id": "upstream-dde8461b588cf5f0",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "dde8461b588cf5f0",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+9",
+      "command": [],
+      "id": "upstream-9dd5b80e712a7300",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "9dd5b80e712a7300",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+0",
+      "command": [],
+      "id": "upstream-966784e5b203e22f",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "966784e5b203e22f",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+LEFT",
+      "command": [],
+      "id": "upstream-c56891ac5719575c",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "c56891ac5719575c",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+RIGHT",
+      "command": [],
+      "id": "upstream-b895a570402f2190",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "b895a570402f2190",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+MOUSE_DOWN",
+      "command": [],
+      "id": "upstream-f7acf42af51c4327",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f7acf42af51c4327",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+MOUSE_UP",
+      "command": [],
+      "id": "upstream-2ffd80d072e1493b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2ffd80d072e1493b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+MOUSE:272",
+      "command": [],
+      "id": "upstream-47ef90ba0a57f47b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "47ef90ba0a57f47b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+MOUSE:273",
+      "command": [],
+      "id": "upstream-c921854d040b96c7",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "c921854d040b96c7",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-0fca8e204bab97e4",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0fca8e204bab97e4",
+      "status": "excluded"
+    },
+    {
+      "chord": "/",
+      "command": [],
+      "id": "local-62cf04b84e7465ee",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "62cf04b84e7465ee",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-12a2c333f4b4ca2b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "12a2c333f4b4ca2b",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+TAB",
+      "command": [],
+      "id": "local-4d038f9cb16a1433",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "4d038f9cb16a1433",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-9ece6487d9d21a5a",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "9ece6487d9d21a5a",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+TAB",
+      "command": [],
+      "id": "local-3fc0c8499ab55146",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "3fc0c8499ab55146",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-295b9c61bd63586d",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "295b9c61bd63586d",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+TAB",
+      "command": [],
+      "id": "local-4d059dddafc8b963",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "4d059dddafc8b963",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ded26dc9a3e35891",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ded26dc9a3e35891",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+TAB",
+      "command": [],
+      "id": "local-39060fb3f759db7c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "39060fb3f759db7c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "<widget>"
+      ],
+      "id": "ipc.minflair.toggle",
+      "reason": "Upstream's `widgets` IPC target, renamed `minflair` (item-prefixed); toggles any minflair widget while the minflair bar is loaded.",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "open",
+        "<widget>"
+      ],
+      "id": "ipc.minflair.open",
+      "reason": "Upstream's `widgets.open`, renamed `minflair.open`; Hub's Settings button calls `minflair open minflair_settings`.",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "close",
+        "<widget>"
+      ],
+      "id": "ipc.minflair.close",
+      "reason": "Upstream's `widgets.close`, renamed `minflair.close`.",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "ipc.osd",
+      "reason": "Upstream's `osd` IPC target (showVolume, showMic, showBrightness, showMessage) was fed by its keybind scripts; Ryoku's OSD feed drives minflair's OSD instead, and `osd` is Ryoku's own target.",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "ipc.lockScreen",
+      "reason": "Upstream's `lockScreen` IPC controller ran its own PAM helper; the lock screen is the minflair-lockscreen contribution inside Ryoku's lock process.",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-c77c8cdd89db2368",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c77c8cdd89db2368",
+      "status": "excluded"
+    },
+    {
+      "chord": "/",
+      "command": [],
+      "id": "local-bd217b8a30469889",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "bd217b8a30469889",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-8bb612588bc36af4",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "8bb612588bc36af4",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+TAB",
+      "command": [],
+      "id": "local-bb4d761564bb4ba5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "bb4d761564bb4ba5",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-8040dd623c0a1e6b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "8040dd623c0a1e6b",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+TAB",
+      "command": [],
+      "id": "local-549eb932e329906f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "549eb932e329906f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ead761618864827b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ead761618864827b",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+TAB",
+      "command": [],
+      "id": "local-633ea19e41db7487",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "633ea19e41db7487",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-af18e07190daecd6",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "af18e07190daecd6",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+TAB",
+      "command": [],
+      "id": "local-555edaab2060e4f9",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "555edaab2060e4f9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "<widgetId>"
+      ],
+      "id": "local-fc9a5e4833f41aae",
+      "reason": "IPC target `minflair` (toggle, open, close), live while the minflair bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "fc9a5e4833f41aae",
+      "status": "ported"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+RETURN",
+          "definition": "hl.bind(mainMod .. \" + Return\", hl.dsp.exec_cmd(terminal))",
+          "id": "6d1d40ae344735bc",
+          "line": 8,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+RETURN",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + Return\", hl.dsp.exec_cmd(\"kitty --class kitty-floating\"))",
+          "id": "5865e1615fb057ea",
+          "line": 10,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+E",
+          "definition": "hl.bind(mainMod .. \" + E\", hl.dsp.exec_cmd(fileManager))",
+          "id": "f0550d30465f2fa9",
+          "line": 12,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "",
+          "definition": "hl.bind(",
+          "id": "d006d88baaab206d",
+          "line": 14,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+Q",
+          "definition": "hl.bind(mainMod .. \" + Q\", hl.dsp.window.close())",
+          "id": "c4ec4f1ddf9859fb",
+          "line": 24,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+M",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + M\", hl.dsp.exit())",
+          "id": "e747d5959a4017bb",
+          "line": 26,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+L",
+          "definition": "hl.bind(mainMod .. \" + L\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_lockScreen\"))",
+          "id": "f9c41c87df703bde",
+          "line": 28,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+W",
+          "definition": "hl.bind(mainMod .. \" + W\", hl.dsp.window.float({ action = \"toggle\" }))",
+          "id": "38996411374a3c64",
+          "line": 30,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+F",
+          "definition": "hl.bind(mainMod .. \" + F\", hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"toggle\" }))",
+          "id": "174e4e7634de0944",
+          "line": 32,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+F",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + F\", hl.dsp.window.fullscreen({ mode = \"fullscreen\", action = \"toggle\" }))",
+          "id": "ecc6438dd6866499",
+          "line": 34,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+P",
+          "definition": "hl.bind(mainMod .. \" + P\", hl.dsp.window.pseudo())",
+          "id": "cfc62a457c088466",
+          "line": 36,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+J",
+          "definition": "hl.bind(mainMod .. \" + J\", hl.dsp.layout(\"togglesplit\"))",
+          "id": "156035b538602889",
+          "line": 38,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+C",
+          "definition": "hl.bind(mainMod .. \" + C\", hl.dsp.window.center())",
+          "id": "8490ccc7ac253586",
+          "line": 40,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+P",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + P\", hl.dsp.window.pin())",
+          "id": "9cca48c557636fe0",
+          "line": 42,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+N",
+          "definition": "hl.bind(mainMod .. \" + N\", hl.dsp.window.move({ workspace = \"special:minimized\", silent = true }))",
+          "id": "55a56563916df4e9",
+          "line": 44,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+N",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + N\", hl.dsp.workspace.toggle_special(\"minimized\"))",
+          "id": "e54cf684abb231c3",
+          "line": 46,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+C",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + C\", hl.dsp.exec_cmd(\"hyprpicker -a\"))",
+          "id": "6a09a12c81a84eda",
+          "line": 51,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SPACE",
+          "definition": "hl.bind(mainMod .. \" + SPACE\", hl.dsp.exec_cmd(\"$HOME/.config/quickshell/Scripts/system/toggle_kb_layout.sh\"))",
+          "id": "aa4878f07e5c95ca",
+          "line": 53,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+R",
+          "definition": "hl.bind(mainMod .. \" + R\", hl.dsp.exec_cmd(\"killall qs; qs\"))",
+          "id": "7ae2b9316c7be066",
+          "line": 55,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "",
+          "definition": "hl.bind(",
+          "id": "a7fdf75dfa8e6a43",
+          "line": 61,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "",
+          "definition": "hl.bind(",
+          "id": "1bb62a8e9dfbb849",
+          "line": 66,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "XF86TOUCHPADTOGGLE",
+          "definition": "hl.bind(\"XF86TouchpadToggle\", hl.dsp.exec_cmd(\"$HOME/.config/hypr/scripts/touchpad.sh toggle\"), { locked = true })",
+          "id": "4b8d8cac2323a41f",
+          "line": 73,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "XF86TOUCHPADON",
+          "definition": "hl.bind(\"XF86TouchpadOn\", hl.dsp.exec_cmd(\"$HOME/.config/hypr/scripts/touchpad.sh on\"), { locked = true })",
+          "id": "257d620f39ea1ef4",
+          "line": 74,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "XF86TOUCHPADOFF",
+          "definition": "hl.bind(\"XF86TouchpadOff\", hl.dsp.exec_cmd(\"$HOME/.config/hypr/scripts/touchpad.sh off\"), { locked = true })",
+          "id": "ffbee77f26845d1b",
+          "line": 75,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+T",
+          "definition": "hl.bind(mainMod .. \" + CTRL + T\", hl.dsp.exec_cmd(\"$HOME/.config/hypr/scripts/touchpad.sh toggle\"), { locked = true })",
+          "id": "fe386798b7bbd23a",
+          "line": 76,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "",
+          "definition": "hl.bind(",
+          "id": "47066ff60e2b4b86",
+          "line": 81,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "",
+          "definition": "hl.bind(",
+          "id": "761d39c15972c51f",
+          "line": 87,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIOMUTE",
+          "definition": "hl.bind(\"XF86AudioMute\", hl.dsp.exec_cmd(\"$HOME/.config/hypr/scripts/volume.sh mute\"), { locked = true })",
+          "id": "ff747fcc0972a536",
+          "line": 93,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIOMICMUTE",
+          "definition": "hl.bind(\"XF86AudioMicMute\", hl.dsp.exec_cmd(\"$HOME/.config/hypr/scripts/volume.sh mic-mute\"), { locked = true })",
+          "id": "e722282ac163c1fe",
+          "line": 95,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "",
+          "definition": "hl.bind(",
+          "id": "52180fbade96b288",
+          "line": 100,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "",
+          "definition": "hl.bind(",
+          "id": "80c5a9bfdd126450",
+          "line": 106,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIOPLAY",
+          "definition": "hl.bind(\"XF86AudioPlay\", hl.dsp.exec_cmd(\"$HOME/.config/hypr/scripts/media_player.sh play-pause\"), { locked = true })",
+          "id": "fa01540349bbbf4c",
+          "line": 115,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIONEXT",
+          "definition": "hl.bind(\"XF86AudioNext\", hl.dsp.exec_cmd(\"$HOME/.config/hypr/scripts/media_player.sh next\"), { locked = true })",
+          "id": "6f8978f0c1eb36a7",
+          "line": 117,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIOPREV",
+          "definition": "hl.bind(\"XF86AudioPrev\", hl.dsp.exec_cmd(\"$HOME/.config/hypr/scripts/media_player.sh prev\"), { locked = true })",
+          "id": "4f321d83ea1da813",
+          "line": 119,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIOSTOP",
+          "definition": "hl.bind(\"XF86AudioStop\", hl.dsp.exec_cmd(\"$HOME/.config/hypr/scripts/media_player.sh stop\"), { locked = true })",
+          "id": "4e7968264767af9d",
+          "line": 121,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+A",
+          "definition": "hl.bind(mainMod .. \" + A\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_launcher\"))",
+          "id": "f1a71b8b79431773",
+          "line": 126,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "CTRL+ALT+S",
+          "definition": "hl.bind(\"CTRL + ALT + S\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_controlCenter\"))",
+          "id": "466afab7e58d2ddc",
+          "line": 128,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "CTRL+ALT+X",
+          "definition": "hl.bind(\"CTRL + ALT + X\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_powerMenu\"))",
+          "id": "f288ec2a6f7f900d",
+          "line": 130,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+V",
+          "definition": "hl.bind(mainMod .. \" + V\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_clipboard\"))",
+          "id": "79fe0aba3bb30a79",
+          "line": 132,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "CTRL+ALT+W",
+          "definition": "hl.bind(\"CTRL + ALT + W\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_wallpaper\"))",
+          "id": "ae0363b0d84256c8",
+          "line": 134,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+S",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + S\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_screenshot\"))",
+          "id": "7f69de0cf4cdfdea",
+          "line": 136,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "CTRL+ALT+D",
+          "definition": "hl.bind(\"CTRL + ALT + D\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_dashboard\"))",
+          "id": "b2ba70351631714f",
+          "line": 138,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "CTRL+ALT+M",
+          "definition": "hl.bind(\"CTRL + ALT + M\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_music\"))",
+          "id": "f097a47b91746654",
+          "line": 140,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "CTRL+ALT+N",
+          "definition": "hl.bind(\"CTRL + ALT + N\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_notificationsCenter\"))",
+          "id": "3dae25e21235b854",
+          "line": 142,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "CTRL+ALT+F",
+          "definition": "hl.bind(\"CTRL + ALT + F\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_systemUsage\"))",
+          "id": "ac4f6e4e3f78b6e1",
+          "line": 144,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "CTRL+ALT+C",
+          "definition": "hl.bind(\"CTRL + ALT + C\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_calendar\"))",
+          "id": "c811782322f995a1",
+          "line": 146,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+S",
+          "definition": "hl.bind(mainMod .. \" + S\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_minflair_settings\"))",
+          "id": "870026f9d4b13631",
+          "line": 151,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "CTRL+ALT+P",
+          "definition": "hl.bind(\"CTRL + ALT + P\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_packagemanager\"))",
+          "id": "1d5b337747f2d704",
+          "line": 153,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+K",
+          "definition": "hl.bind(mainMod .. \" + K\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_minflair_keybinds\"))",
+          "id": "e17fa006411ac08f",
+          "line": 155,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "CTRL+ALT+T",
+          "definition": "hl.bind(\"CTRL + ALT + T\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_pomodoro\"))",
+          "id": "8bfa26ba4695cc99",
+          "line": 157,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+G",
+          "definition": "hl.bind(mainMod .. \" + G\", hl.dsp.group.toggle())",
+          "id": "e061a232ab03c41f",
+          "line": 162,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+TAB",
+          "definition": "hl.bind(mainMod .. \" + Tab\", hl.dsp.group.next())",
+          "id": "5869d277ad540ad0",
+          "line": 164,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+G",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + G\", hl.dsp.group.lock({ action = \"toggle\" }))",
+          "id": "7255776fbac41efb",
+          "line": 166,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+LEFT",
+          "definition": "hl.bind(mainMod .. \" + left\", hl.dsp.focus({ direction = \"l\" }))",
+          "id": "d57e6b70846470c7",
+          "line": 171,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+RIGHT",
+          "definition": "hl.bind(mainMod .. \" + right\", hl.dsp.focus({ direction = \"r\" }))",
+          "id": "580ea062732c5b72",
+          "line": 172,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+UP",
+          "definition": "hl.bind(mainMod .. \" + up\", hl.dsp.focus({ direction = \"u\" }))",
+          "id": "e9b2535a26a6475b",
+          "line": 173,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+DOWN",
+          "definition": "hl.bind(mainMod .. \" + down\", hl.dsp.focus({ direction = \"d\" }))",
+          "id": "d5e96ca4a15f3645",
+          "line": 174,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+LEFT",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + left\", hl.dsp.window.move({ direction = \"l\" }))",
+          "id": "dbb05cc72dad2465",
+          "line": 177,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+RIGHT",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + right\", hl.dsp.window.move({ direction = \"r\" }))",
+          "id": "de1062eb77b1827d",
+          "line": 178,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+UP",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + up\", hl.dsp.window.move({ direction = \"u\" }))",
+          "id": "bf292ff31c98ab4a",
+          "line": 179,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+DOWN",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + down\", hl.dsp.window.move({ direction = \"d\" }))",
+          "id": "25740041b5322f36",
+          "line": 180,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+RIGHT",
+          "definition": "hl.bind(mainMod .. \" + ALT + right\", hl.dsp.window.resize({ x = 10, y = 0 }), { repeating = true })",
+          "id": "96d1a7e50f49c530",
+          "line": 183,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+LEFT",
+          "definition": "hl.bind(mainMod .. \" + ALT + left\", hl.dsp.window.resize({ x = -10, y = 0 }), { repeating = true })",
+          "id": "161315463d1e1dbd",
+          "line": 184,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+UP",
+          "definition": "hl.bind(mainMod .. \" + ALT + up\", hl.dsp.window.resize({ x = 0, y = -10 }), { repeating = true })",
+          "id": "b90ca33a8a90d863",
+          "line": 185,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+DOWN",
+          "definition": "hl.bind(mainMod .. \" + ALT + down\", hl.dsp.window.resize({ x = 0, y = 10 }), { repeating = true })",
+          "id": "2cd4f0e3984e7198",
+          "line": 186,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+LEFT",
+          "definition": "hl.bind(mainMod .. \" + ALT + SHIFT + left\", hl.dsp.window.swap({ direction = \"l\" }))",
+          "id": "1377f3e6947c367a",
+          "line": 189,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+RIGHT",
+          "definition": "hl.bind(mainMod .. \" + ALT + SHIFT + right\", hl.dsp.window.swap({ direction = \"r\" }))",
+          "id": "cf5502afc7895773",
+          "line": 190,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+UP",
+          "definition": "hl.bind(mainMod .. \" + ALT + SHIFT + up\", hl.dsp.window.swap({ direction = \"u\" }))",
+          "id": "f1d34b9aa72b6083",
+          "line": 191,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+DOWN",
+          "definition": "hl.bind(mainMod .. \" + ALT + SHIFT + down\", hl.dsp.window.swap({ direction = \"d\" }))",
+          "id": "23bd4c3d706946dc",
+          "line": 192,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+1",
+          "definition": "hl.bind(mainMod .. \" + 1\", hl.dsp.focus({ workspace = 1 }))",
+          "id": "ea533bc554de3c32",
+          "line": 197,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+2",
+          "definition": "hl.bind(mainMod .. \" + 2\", hl.dsp.focus({ workspace = 2 }))",
+          "id": "acb1bc99ab8393a1",
+          "line": 198,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+3",
+          "definition": "hl.bind(mainMod .. \" + 3\", hl.dsp.focus({ workspace = 3 }))",
+          "id": "422be5daf817db4f",
+          "line": 199,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+4",
+          "definition": "hl.bind(mainMod .. \" + 4\", hl.dsp.focus({ workspace = 4 }))",
+          "id": "0e9c65a1fc83ecc1",
+          "line": 200,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+5",
+          "definition": "hl.bind(mainMod .. \" + 5\", hl.dsp.focus({ workspace = 5 }))",
+          "id": "a576da447d3fc5bd",
+          "line": 201,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+6",
+          "definition": "hl.bind(mainMod .. \" + 6\", hl.dsp.focus({ workspace = 6 }))",
+          "id": "2ff764a6d0b41996",
+          "line": 202,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+7",
+          "definition": "hl.bind(mainMod .. \" + 7\", hl.dsp.focus({ workspace = 7 }))",
+          "id": "2e85c03e7ba84d03",
+          "line": 203,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+8",
+          "definition": "hl.bind(mainMod .. \" + 8\", hl.dsp.focus({ workspace = 8 }))",
+          "id": "a7e6d95d5c2559ba",
+          "line": 204,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+9",
+          "definition": "hl.bind(mainMod .. \" + 9\", hl.dsp.focus({ workspace = 9 }))",
+          "id": "0487cd724740cd41",
+          "line": 205,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+0",
+          "definition": "hl.bind(mainMod .. \" + 0\", hl.dsp.focus({ workspace = 10 }))",
+          "id": "e5fef336c3aa18fe",
+          "line": 206,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+1",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + 1\", hl.dsp.window.move({ workspace = 1 }))",
+          "id": "0a21eec72f976754",
+          "line": 209,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+2",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + 2\", hl.dsp.window.move({ workspace = 2 }))",
+          "id": "f26e172eee0ff777",
+          "line": 210,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+3",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + 3\", hl.dsp.window.move({ workspace = 3 }))",
+          "id": "5ca1f9ae7cb83902",
+          "line": 211,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+4",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + 4\", hl.dsp.window.move({ workspace = 4 }))",
+          "id": "0907818c16274d0e",
+          "line": 212,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+5",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + 5\", hl.dsp.window.move({ workspace = 5 }))",
+          "id": "f4739220ed0de2c7",
+          "line": 213,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+6",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + 6\", hl.dsp.window.move({ workspace = 6 }))",
+          "id": "cceb593de4b4bcb2",
+          "line": 214,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+7",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + 7\", hl.dsp.window.move({ workspace = 7 }))",
+          "id": "f6e10aba5d41daab",
+          "line": 215,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+8",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + 8\", hl.dsp.window.move({ workspace = 8 }))",
+          "id": "dde8461b588cf5f0",
+          "line": 216,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+9",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + 9\", hl.dsp.window.move({ workspace = 9 }))",
+          "id": "9dd5b80e712a7300",
+          "line": 217,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+0",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + 0\", hl.dsp.window.move({ workspace = 10 }))",
+          "id": "966784e5b203e22f",
+          "line": 218,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+LEFT",
+          "definition": "hl.bind(mainMod .. \" + CTRL + left\", hl.dsp.focus({ workspace = \"-1\" }))",
+          "id": "c56891ac5719575c",
+          "line": 221,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+RIGHT",
+          "definition": "hl.bind(mainMod .. \" + CTRL + right\", hl.dsp.focus({ workspace = \"+1\" }))",
+          "id": "b895a570402f2190",
+          "line": 222,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE_DOWN",
+          "definition": "hl.bind(mainMod .. \" + mouse_down\", hl.dsp.focus({ workspace = \"e+1\" }))",
+          "id": "f7acf42af51c4327",
+          "line": 225,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE_UP",
+          "definition": "hl.bind(mainMod .. \" + mouse_up\", hl.dsp.focus({ workspace = \"e-1\" }))",
+          "id": "2ffd80d072e1493b",
+          "line": 226,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE:272",
+          "definition": "hl.bind(mainMod .. \" + mouse:272\", hl.dsp.window.drag(), { mouse = true })",
+          "id": "47ef90ba0a57f47b",
+          "line": 236,
+          "source": "config/hypr/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE:273",
+          "definition": "hl.bind(mainMod .. \" + mouse:273\", hl.dsp.window.resize(), { mouse = true })",
+          "id": "c921854d040b96c7",
+          "line": 238,
+          "source": "config/hypr/keybinds.lua"
+        }
+      ],
+      "path": "config/hypr/keybinds.lua",
+      "sha256": "85a8bbca5ca133eb4116aeb79b3eee044799ad467787ab005d8008a28cd6ae8a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "0fca8e204bab97e4",
+          "line": 243,
+          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "/",
+          "definition": "sequence: \"/\"",
+          "id": "62cf04b84e7465ee",
+          "line": 244,
+          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "12a2c333f4b4ca2b",
+          "line": 253,
+          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "definition": "sequence: \"Ctrl+Tab\"",
+          "id": "4d038f9cb16a1433",
+          "line": 254,
+          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "9ece6487d9d21a5a",
+          "line": 269,
+          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "definition": "sequence: \"Ctrl+Shift+Tab\"",
+          "id": "3fc0c8499ab55146",
+          "line": 270,
+          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        }
+      ],
+      "path": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+      "sha256": "e965a339b68ba59985344de713390d3363777bd720f07c378b83dc69c6158dd0"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "295b9c61bd63586d",
+          "line": 145,
+          "source": "config/quickshell/Modules/Settings/Settings.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "definition": "sequence: \"Ctrl+Tab\"",
+          "id": "4d059dddafc8b963",
+          "line": 146,
+          "source": "config/quickshell/Modules/Settings/Settings.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "ded26dc9a3e35891",
+          "line": 158,
+          "source": "config/quickshell/Modules/Settings/Settings.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "definition": "sequence: \"Ctrl+Shift+Tab\"",
+          "id": "39060fb3f759db7c",
+          "line": 159,
+          "source": "config/quickshell/Modules/Settings/Settings.qml"
+        }
+      ],
+      "path": "config/quickshell/Modules/Settings/Settings.qml",
+      "sha256": "26292f2c0acc60eefedfc97002f1ac55570468ac7ebffcbc3e27562bd816cda7"
+    },
+    {
+      "inventory": [],
+      "path": "config/quickshell/shell.qml",
+      "sha256": "5a8516fc9a9203d159466ec890d2237445dfcf1e81bc12e30e5a3520b4efa803"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "c77c8cdd89db2368",
+          "line": 243,
+          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "/",
+          "definition": "sequence: \"/\"",
+          "id": "bd217b8a30469889",
+          "line": 244,
+          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "8bb612588bc36af4",
+          "line": 253,
+          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "definition": "sequence: \"Ctrl+Tab\"",
+          "id": "bb4d761564bb4ba5",
+          "line": 254,
+          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "8040dd623c0a1e6b",
+          "line": 269,
+          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "definition": "sequence: \"Ctrl+Shift+Tab\"",
+          "id": "549eb932e329906f",
+          "line": 270,
+          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        }
+      ],
+      "path": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+      "sha256": "55c96040069d31d0aa3e3401b56e7bb43ce55b7d0a6d9b0425923b2389ab5f50"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "ead761618864827b",
+          "line": 145,
+          "source": "qml/Modules/Settings/Settings.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "definition": "sequence: \"Ctrl+Tab\"",
+          "id": "633ea19e41db7487",
+          "line": 146,
+          "source": "qml/Modules/Settings/Settings.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "af18e07190daecd6",
+          "line": 158,
+          "source": "qml/Modules/Settings/Settings.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "definition": "sequence: \"Ctrl+Shift+Tab\"",
+          "id": "555edaab2060e4f9",
+          "line": 159,
+          "source": "qml/Modules/Settings/Settings.qml"
+        }
+      ],
+      "path": "qml/Modules/Settings/Settings.qml",
+      "sha256": "d1640dec1329724a14484a5c95faee98020083b1c950da618624ddc15cbb87f6"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "fc9a5e4833f41aae",
+          "line": 43,
+          "source": "qml/components/bar/minflair/Main.qml",
+          "target": "minflair"
+        }
+      ],
+      "path": "qml/components/bar/minflair/Main.qml",
+      "sha256": "282d735378a023431a77fda60a7281ea37dcb2598b5190e55a97b45de4a76422"
+    }
+  ]
+}

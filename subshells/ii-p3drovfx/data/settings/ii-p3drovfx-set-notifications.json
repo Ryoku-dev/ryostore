@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "notifications",
+      "title": "Notifications",
+      "icon": "notifications",
+      "sections": [
+        {
+          "id": "notifications",
+          "title": "Notifications"
+        },
+        {
+          "id": "notifications-monitor",
+          "title": "Monitor"
+        }
+      ],
+      "rows": [
+        {
+          "id": "notifications-timeout",
+          "label": "Timeout",
+          "key": "notifications.timeout",
+          "control": "stepper",
+          "min": 0,
+          "max": 28000,
+          "step": 1,
+          "default": 7000,
+          "section": "notifications"
+        },
+        {
+          "id": "notifications-position",
+          "label": "Position",
+          "key": "notifications.position",
+          "control": "text",
+          "default": "top_right",
+          "section": "notifications"
+        },
+        {
+          "id": "notifications-zoomPercent",
+          "label": "Zoom percent",
+          "key": "notifications.zoomPercent",
+          "control": "stepper",
+          "min": 0,
+          "max": 400,
+          "step": 1,
+          "default": 100,
+          "section": "notifications"
+        },
+        {
+          "id": "notifications-autoDndFullscreen",
+          "label": "Auto DND fullscreen",
+          "key": "notifications.autoDndFullscreen",
+          "control": "toggle",
+          "default": true,
+          "section": "notifications"
+        },
+        {
+          "id": "notifications-monitor-enable",
+          "label": "Enable",
+          "key": "notifications.monitor.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "notifications-monitor"
+        },
+        {
+          "id": "notifications-monitor-name",
+          "label": "Name",
+          "key": "notifications.monitor.name",
+          "control": "text",
+          "default": "",
+          "section": "notifications-monitor"
+        }
+      ]
+    }
+  ]
+}

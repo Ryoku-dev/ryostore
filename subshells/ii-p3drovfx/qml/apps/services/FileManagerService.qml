@@ -1,0 +1,1441 @@
+pragma Singleton
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import "../modules/common"
+import "../../modules/common/functions"
+
+/**
+ * Slim filesystem backend service for the standalone File Manager app.
+ *
+ * Prefers the native C++17 binary (`scripts/filemanager/fs_helper`) for <2ms
+ * latency and minimal RAM, and transparently falls back to `fs_helper.py`
+ * whenever the C++ binary is missing, ABI-incompatible, or fails.
+ * Exposes `rebuildHelper()` so an in-app UI button can recompile the C++ binary
+ * on Arch, Fedora, and derivatives.
+ *
+ * Zero background daemons stay alive when idle (`pgrep -P <pid> == 0`).
+ */
+Singleton {
+    id: root
+
+    readonly property string helperBinPath: `${Directories.scriptPath}/filemanager/fs_helper`
+    readonly property string helperPyPath: `${Directories.scriptPath}/filemanager/fs_helper.py`
+    readonly property string buildScriptPath: `${Directories.scriptPath}/filemanager/build_helper.sh`
+    readonly property string thumbScriptPath: `${Directories.scriptPath}/filemanager/thumb_helper.py`
+    readonly property string homeMediaScriptPath: `${Directories.scriptPath}/filemanager/home_media_helper.py`
+    readonly property string homeInsightsScriptPath: `${Directories.scriptPath}/filemanager/home_insights_helper.py`
+    readonly property string contribScriptPath: `${Directories.scriptPath}/filemanager/contrib_helper.py`
+    readonly property string netMountScriptPath: `${Directories.scriptPath}/filemanager/net_mount_helper.py`
+    property var _listCb: null
+    property int _listSeq: 0
+    property var _pendingList: null
+    property var iiLinkPhones: []
+    property bool _iiLinkPhonesActive: false
+    property var _iiLinkMountCb: null
+    property string _iiLinkMountDev: ""
+    property int _iiLinkMountTries: 0
+    property var _storageProbeRetries: ({})
+    property var _duCache: ({})
+    property var _duCb: null
+    property int _duSeq: 0
+    property var _pendingDu: null
+    property var _mountCb: null
+    property bool _mountActive: false
+    property var _netMountCb: null
+    property bool _netMountActive: false
+
+    // ── Phase 8C: real home storage / system insights (lazy, 0 idle children) ─
+    property var homeInsights: null
+    property bool homeInsightsLoading: false
+    property var _homeInsightsCbs: []
+    property bool _homeInsightsActive: false
+    property bool _insightsCleanActive: false
+    property var _insightsCleanCb: null
+    property var utilityInfo: null
+    // Live/last Google Drive backup state from the running shell service
+    // (scripts/gdrive via rclone). Read through its IPC "status" method — the
+    // standalone app must never import the shell's services/ tree.
+    property var googleDriveStatus: null
+    property var contributions: null
+    property bool _contribActive: false
+    property var _contribCbs: []
+    property bool _driveStatusActive: false
+    property var _driveStatusCbs: []
+    property var _utilityCbs: []
+    property bool _utilityActive: false
+    property bool _cloudToggleActive: false
+    property var _cloudToggleCb: null
+    property var _scannerCb: null
+    property bool _scannerActive: false
+    property var _serverCb: null
+    property bool _serverActive: false
+
+    function loadContributions(repos, cb): void {
+        if (cb)
+            root._contribCbs.push(cb);
+        if (root._contribActive || contribProc.running)
+            return;
+        root._contribActive = true;
+        contribProc.command = ["python3", root.contribScriptPath, "--repos-json", JSON.stringify(repos ?? [])];
+        contribProc.running = true;
+    }
+
+    function loadGoogleDriveStatus(cb): void {
+        if (cb)
+            root._driveStatusCbs.push(cb);
+        if (root._driveStatusActive || driveStatusProc.running)
+            return;
+        root._driveStatusActive = true;
+        driveStatusProc.command = ["ryoku-shell", "ipc", "call", "googleDriveBackup", "status"];
+        driveStatusProc.running = true;
+    }
+
+    function openGoogleDriveSettings(): void {
+        Quickshell.execDetached([
+            "ryoku-shell", "ipc", "call", "settings", "openSubPage",
+            "tasksAccounts", "widgets/GoogleDriveBackupConfig.qml"
+        ]);
+    }
+
+    function loadUtilityInfo(tagsJson, cb): void {
+        if (cb)
+            root._utilityCbs.push(cb);
+        if (root._utilityActive || utilityProc.running)
+            return;
+        root._utilityActive = true;
+        utilityProc.command = ["python3", root.homeInsightsScriptPath, "--action", "utility", "--tags-json", String(tagsJson ?? "{}")];
+        utilityProc.running = true;
+    }
+
+    function cloudToggle(cb): void {
+        if (root._cloudToggleActive || cloudToggleProc.running)
+            return;
+        root._cloudToggleActive = true;
+        root._cloudToggleCb = cb || null;
+        cloudToggleProc.command = ["python3", root.homeInsightsScriptPath, "--action", "cloud-toggle"];
+        cloudToggleProc.running = true;
+    }
+
+    function launchScanner(cb): void {
+        if (root._scannerActive || scannerProc.running)
+            return;
+        root._scannerActive = true;
+        root._scannerCb = cb || null;
+        scannerProc.command = ["simple-scan"];
+        scannerProc.running = true;
+    }
+
+    function openServerDialog(cb): void {
+        if (root._serverActive || serverProc.running)
+            return;
+        root._serverActive = true;
+        root._serverCb = cb || null;
+        serverProc.command = ["xdg-open", "smb://"];
+        serverProc.running = true;
+    }
+
+    function loadHomeInsights(cb, force): void {
+        if (cb)
+            root._homeInsightsCbs.push(cb);
+        if (root._homeInsightsActive || insightsProc.running)
+            return;
+        root._homeInsightsActive = true;
+        root.homeInsightsLoading = true;
+        insightsProc.command = ["python3", root.homeInsightsScriptPath, "--action", "overview"]
+            .concat(force ? ["--force"] : []);
+        insightsProc.running = true;
+    }
+
+    function cleanHomeInsights(targets, cb): void {
+        if (root._insightsCleanActive || insightsCleanProc.running)
+            return;
+        root._insightsCleanActive = true;
+        root._insightsCleanCb = cb || null;
+        insightsCleanProc.command = ["python3", root.homeInsightsScriptPath, "--action", "clean", "--targets-json", JSON.stringify(targets ?? [])];
+        insightsCleanProc.running = true;
+    }
+
+    // ── Cached disk thumbnail map (path -> cached 320px jpg path) ───────
+    property var thumbMap: ({})
+    property int thumbRev: 0
+    property var _thumbPending: []
+    property var _thumbInFlight: ({})
+    property bool _thumbActive: false
+    property var _homeMediaCbs: []
+    property bool _homeMediaActive: false
+    property var _sftpMountCb: null
+    property bool _sftpMountActive: false
+    property var _phoneOnlyCb: null
+    property bool _phoneOnlyActive: false
+    property var _phoneSaveCb: null
+    property bool _phoneSaveActive: false
+
+    function loadHomeMedia(cb): void {
+        if (cb)
+            root._homeMediaCbs.push(cb);
+        if (root._homeMediaActive || homeMediaProc.running)
+            return;
+        root._homeMediaActive = true;
+        homeMediaProc.command = ["python3", root.homeMediaScriptPath];
+        homeMediaProc.running = true;
+    }
+
+    function mountPhoneSftp(deviceId: string, cb): void {
+        if (root._sftpMountActive || sftpMountProc.running)
+            return;
+        root._sftpMountActive = true;
+        root._sftpMountCb = cb || null;
+        sftpMountProc.command = ["python3", root.homeMediaScriptPath, "--action", "mount-sftp", "--device-id", String(deviceId ?? "")];
+        sftpMountProc.running = true;
+    }
+    function loadPhoneOnly(cb): void {
+        if (root._phoneOnlyActive || phoneOnlyProc.running)
+            return;
+        root._phoneOnlyActive = true;
+        root._phoneOnlyCb = cb || null;
+        phoneOnlyProc.command = ["python3", root.homeMediaScriptPath, "--action", "phone-only"];
+        phoneOnlyProc.running = true;
+    }
+
+    function mountIiLinkFiles(cb): void {
+        if (root._sftpMountActive || sftpMountProc.running)
+            return;
+        root._sftpMountActive = true;
+        root._sftpMountCb = cb || null;
+        sftpMountProc.command = ["python3", root.homeMediaScriptPath, "--action", "mount-iilink"];
+        sftpMountProc.running = true;
+    }
+
+    function savePhoneMedia(itemId: string, cb): void {
+        if (root._phoneSaveActive || phoneSaveProc.running)
+            return;
+        root._phoneSaveActive = true;
+        root._phoneSaveCb = cb || null;
+        phoneSaveProc.command = ["python3", root.homeMediaScriptPath, "--action", "save-phone-item", "--item-id", String(itemId ?? "")];
+        phoneSaveProc.running = true;
+    }
+
+    function releasePhoneGallery(): void {
+        Quickshell.execDetached(["ryoku-shell", "ipc", "call", "phoneGallery", "watchRecents", "false"]);
+    }
+    function thumbFor(path: string): string {
+        return String(root.thumbMap[String(path ?? "")] ?? "");
+    }
+
+    function requestThumbs(items): void {
+        if (!Array.isArray(items) || items.length === 0)
+            return;
+        const batch = [];
+        for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            if (!it || !it.path)
+                continue;
+            const k = String(it.kind ?? "");
+            if (k !== "image" && k !== "video")
+                continue;
+            if (root.thumbMap[it.path] || root._thumbInFlight[it.path])
+                continue;
+            root._thumbInFlight[it.path] = true;
+            batch.push({ path: String(it.path), kind: k });
+        }
+        if (batch.length === 0)
+            return;
+        // Chunk in groups of 32 so first screen appears almost immediately.
+        for (let i = 0; i < batch.length; i += 32)
+            root._thumbPending.push(batch.slice(i, i + 32));
+        root._pumpThumbs();
+    }
+
+    function cancelPendingThumbs(): void {
+        root._thumbPending = [];
+        root._thumbInFlight = ({});
+    }
+
+    function _pumpThumbs(): void {
+        if (root._thumbActive || thumbProc.running || root._thumbPending.length === 0)
+            return;
+        root._thumbActive = true;
+        const chunk = root._thumbPending.shift();
+        thumbProc.command = ["python3", root.thumbScriptPath, "--items-json", JSON.stringify(chunk), "--size", "320"];
+        thumbProc.running = true;
+    }
+
+    // ── Native C++ accelerator state (UI rebuild button hooks into these) ─
+    property bool helperReady: false
+    property bool helperChecked: false
+    property bool helperCanBuild: false
+    property bool helperBuilding: false
+    property string helperBuildError: ""
+    property string helperCompiler: ""
+    property string helperDistro: ""
+    readonly property string activeBackend: helperReady ? "cpp" : "python"
+
+    // ── Cached live roots (shared by Sidebar, Home, Details) ────────────
+    property var roots: []
+    property var _rawRoots: []
+    property bool loadingRoots: false
+
+    // ── Internal FIFO queue (bounded: 1 active worker, 0 idle children) ─
+    property var _queue: []
+    property var _activeJob: null
+    property var _rebuildCallback: null
+
+    signal helperStatusChanged()
+    signal rootsUpdated()
+    signal directoryMutated(string dirPath)
+
+    function checkHelper(): void {
+        if (checkProc.running)
+            return;
+        checkProc.command = ["bash", root.buildScriptPath, "check"];
+        checkProc.running = true;
+    }
+
+    function rebuildHelper(callback): void {
+        if (buildProc.running)
+            return;
+        root.helperBuilding = true;
+        root.helperBuildError = "";
+        root._rebuildCallback = callback || null;
+        buildProc.command = ["bash", root.buildScriptPath, "rebuild"];
+        buildProc.running = true;
+    }
+
+    function _enqueue(args, cb, allowFallback): void {
+        root._queue.push({
+            args: args,
+            cb: cb || null,
+            usedCpp: false,
+            allowFallback: allowFallback !== false
+        });
+        root._pumpQueue();
+    }
+
+    function _pumpQueue(): void {
+        if (root._activeJob !== null || workerProc.running || root._queue.length === 0)
+            return;
+        const job = root._queue.shift();
+        job.usedCpp = job.allowFallback && root.helperReady;
+        root._activeJob = job;
+        const cmd = job.usedCpp
+            ? [root.helperBinPath].concat(job.args)
+            : ["python3", root.helperPyPath].concat(job.args);
+        workerProc.command = cmd;
+        workerProc.running = true;
+    }
+
+    function _finishActiveJob(exitCode: int, stdoutText: string): void {
+        const job = root._activeJob;
+        root._activeJob = null;
+        if (!job) {
+            root._pumpQueue();
+            return;
+        }
+
+        let parsed = null;
+        const trimmed = String(stdoutText ?? "").trim();
+        if (trimmed.length > 0) {
+            try {
+                parsed = JSON.parse(trimmed);
+            } catch (e) {
+                parsed = null;
+            }
+        }
+
+        // If native C++ binary failed to exec or produced non-JSON, seamlessly fall back to Python.
+        if (job.usedCpp && job.allowFallback && (parsed === null || (exitCode !== 0 && !parsed.error))) {
+            root.helperReady = false;
+            root.helperStatusChanged();
+            root._queue.unshift({
+                args: job.args,
+                cb: job.cb,
+                usedCpp: false,
+                allowFallback: false
+            });
+            root._pumpQueue();
+            return;
+        }
+
+        if (!parsed) {
+            parsed = { ok: false, error: `Helper exited with code ${exitCode}` };
+        }
+        if (job.cb) {
+            try {
+                job.cb(parsed);
+            } catch (e) {
+                console.warn("[FileManagerService] callback error:", e);
+            }
+        }
+        root._pumpQueue();
+    }
+
+    // ── High-level filesystem API ───────────────────────────────────────
+    function listDir(path: string, showHidden: bool, cb): void {
+        const seq = ++root._listSeq;
+        const req = {
+            seq: seq,
+            cb: cb || null,
+            args: ["list", "--path", String(path ?? ""), "--hidden", showHidden ? "1" : "0"]
+        };
+        if (listProc.running) {
+            root._pendingList = req;
+            listProc.running = false;
+            return;
+        }
+        root._startList(req);
+    }
+
+    function _startList(req): void {
+        root._pendingList = null;
+        root._listCb = req.cb;
+        listProc._seq = req.seq;
+        listProc._buf = "";
+        listProc.command = root.helperReady
+            ? [root.helperBinPath].concat(req.args)
+            : ["python3", root.helperPyPath].concat(req.args);
+        listProc.running = true;
+    }
+
+    function searchDir(rootPath: string, query: string, showHidden: bool, limit: int, cb): void {
+        const lim = limit > 0 ? limit : 200;
+        root._enqueue([
+            "search",
+            "--root", String(rootPath ?? ""),
+            "--query", String(query ?? ""),
+            "--hidden", showHidden ? "1" : "0",
+            "--limit", String(lim)
+        ], cb, true);
+    }
+
+    function _formatMakerModel(maker, model, fallbackName): string {
+        const mk = String(maker ?? "").trim();
+        const md = String(model ?? "").trim();
+        if (mk.length > 0 && md.length > 0) {
+            const mkCap = mk.charAt(0).toUpperCase() + mk.slice(1);
+            if (md.toLowerCase().startsWith(mk.toLowerCase()))
+                return md;
+            return `${mkCap} ${md}`;
+        }
+        return md || String(fallbackName ?? "");
+    }
+
+    function _formatPhoneLink(net, addr): string {
+        const parts = ["ii-tools"];
+        const netType = String(net?.type ?? "").toLowerCase();
+        if (netType === "wifi")
+            parts.push("Wi-Fi");
+        else if (netType === "cellular" || netType === "mobile")
+            parts.push("Mobile");
+        else if (netType.length > 0 && netType !== "none")
+            parts.push(netType);
+        const ip = String(addr ?? "").trim();
+        if (ip.length > 0)
+            parts.push(ip);
+        return parts.join(" · ");
+    }
+
+    function _mergeRoots(): void {
+        const raw = Array.isArray(root._rawRoots) ? root._rawRoots : [];
+        const phones = Array.isArray(root.iiLinkPhones) ? root.iiLinkPhones : [];
+        const matchedPhones = {};
+        const out = [];
+
+        for (let i = 0; i < raw.length; i++) {
+            const r = raw[i];
+            if (!r)
+                continue;
+            let merged = r;
+            if (r.type === "phone" || r.fs === "SFTP" || r.fs === "fuse.sshfs" || String(r.id ?? "").indexOf("/ii-tools/") >= 0) {
+                for (let j = 0; j < phones.length; j++) {
+                    const p = phones[j];
+                    if (!p || !p.dev)
+                        continue;
+                    const mBase = String(p.mountPath ?? "");
+                    const mOpen = String(p.openPath ?? "");
+                    const rId = String(r.id ?? "");
+                    const rMnt = String(r.mount ?? "");
+                    const hit = (mBase.length > 0 && (rId === mBase || rMnt === mOpen || rMnt.startsWith(mBase + "/")))
+                        || (String(r.label ?? "").toLowerCase() === String(p.name ?? "").toLowerCase() && rId.indexOf("/ii-tools/") >= 0);
+                    if (hit) {
+                        matchedPhones[p.dev] = true;
+                        const stTotal = Number(p.storage?.total ?? 0);
+                        const stFree = Number(p.storage?.free ?? 0);
+                        const total = stTotal > 0 ? stTotal : Number(r.total ?? 0);
+                        const free = stTotal > 0 ? stFree : Number(r.free ?? 0);
+                        const used = total > 0 ? Math.max(0, total - free) : 0;
+                        merged = Object.assign({}, r, {
+                            type: "phone",
+                            icon: "smartphone",
+                            fs: "SFTP",
+                            label: String(p.name || r.label || p.dev),
+                            model: root._formatMakerModel(p.maker, p.model, p.name || r.label),
+                            android: String(p.android ?? ""),
+                            iiLinkDev: String(p.dev),
+                            mountBase: mBase || rId,
+                            mount: mOpen || rMnt,
+                            mounted: true,
+                            mounting: false,
+                            removable: true,
+                            ejectable: true,
+                            total: total,
+                            used: used,
+                            free: free,
+                            battery: (p.battery && p.battery.level !== undefined && p.battery.level !== null) ? Number(p.battery.level) : -1,
+                            charging: Boolean(p.battery?.charging),
+                            batteryTemp: (p.battery && p.battery.temp !== undefined && p.battery.temp !== null) ? Number(p.battery.temp) : null,
+                            link: root._formatPhoneLink(p.net, p.addr),
+                            shellStorage: p.shellStorage ?? null
+                        });
+                        break;
+                    }
+                }
+            }
+            out.push(merged);
+        }
+
+        for (let j = 0; j < phones.length; j++) {
+            const p = phones[j];
+            if (!p || !p.dev || matchedPhones[p.dev])
+                continue;
+            if (!p.canFiles && !p.mounted)
+                continue;
+            const stTotal = Number(p.storage?.total ?? 0);
+            const stFree = Number(p.storage?.free ?? 0);
+            const used = stTotal > 0 ? Math.max(0, stTotal - stFree) : 0;
+            const mBase = String(p.mountPath ?? "");
+            const mOpen = String(p.openPath ?? "");
+            out.push({
+                id: "iilink:" + String(p.dev),
+                type: "phone",
+                label: String(p.name || p.dev),
+                model: root._formatMakerModel(p.maker, p.model, p.name),
+                android: String(p.android ?? ""),
+                device: "ii-tools",
+                icon: "smartphone",
+                total: stTotal,
+                used: used,
+                free: stFree,
+                fs: "SFTP",
+                mount: p.mounted ? (mOpen || mBase) : "",
+                mountBase: mBase,
+                uri: "",
+                mounted: Boolean(p.mounted && (mOpen.length > 0 || mBase.length > 0)),
+                mounting: Boolean(p.mounting),
+                removable: true,
+                ejectable: Boolean(p.mounted),
+                iiLinkDev: String(p.dev),
+                battery: (p.battery && p.battery.level !== undefined && p.battery.level !== null) ? Number(p.battery.level) : -1,
+                charging: Boolean(p.battery?.charging),
+                batteryTemp: (p.battery && p.battery.temp !== undefined && p.battery.temp !== null) ? Number(p.battery.temp) : null,
+                link: root._formatPhoneLink(p.net, p.addr),
+                shellStorage: p.shellStorage ?? null
+            });
+        }
+
+        root.roots = out;
+        root.rootsUpdated();
+    }
+
+    function loadRoots(cb): void {
+        root.loadingRoots = true;
+        root._enqueue(["roots"], res => {
+            root.loadingRoots = false;
+            if (res && res.ok && Array.isArray(res.roots)) {
+                root._rawRoots = res.roots;
+                root._mergeRoots();
+            }
+            if (cb)
+                cb(res);
+        }, true);
+    }
+
+    function loadTrash(cb): void {
+        root._enqueue(["trash-list"], cb, true);
+    }
+
+    function loadRecent(limit: int, cb): void {
+        const lim = limit > 0 ? limit : 36;
+        root._enqueue(["recent", "--limit", String(lim)], cb, true);
+    }
+
+    function loadMeta(path: string, cb): void {
+        root._enqueue(["meta", "--path", String(path ?? "")], cb, true);
+    }
+
+    function _startDu(req): void {
+        root._pendingDu = null;
+        duProc._seq = req.seq;
+        duProc._path = req.path;
+        duProc._buf = "";
+        const args = ["du", "--path", req.path, "--limit", String(req.limit)];
+        duProc.command = root.helperReady
+            ? [root.helperBinPath].concat(args)
+            : ["python3", root.helperPyPath].concat(args);
+        duProc.running = true;
+    }
+
+    function loadDu(path: string, limit: int, cb, force): void {
+        const key = String(path ?? "");
+        const lim = limit > 0 ? limit : 6;
+        if (!force && key.length > 0) {
+            const hit = root._duCache[key];
+            if (hit && (Date.now() - hit.at) < 120000) {
+                if (cb)
+                    cb({ ok: true, items: hit.items });
+                return;
+            }
+        }
+        const seq = ++root._duSeq;
+        root._duCb = cb || null;
+        const req = { path: key, limit: lim, seq: seq };
+        if (duProc.running) {
+            root._pendingDu = req;
+            duProc.running = false;
+            return;
+        }
+        root._startDu(req);
+    }
+
+    function mountDevice(device: string, cb): void {
+        if (!device || root._mountActive || mountProc.running) {
+            if (cb) cb({ ok: false, error: "Mount already in progress" });
+            return;
+        }
+        root._mountActive = true;
+        root._mountCb = cb || null;
+        mountProc._buf = "";
+        const args = ["mount-device", "--device", String(device)];
+        mountProc.command = root.helperReady
+            ? [root.helperBinPath].concat(args)
+            : ["python3", root.helperPyPath].concat(args);
+        mountProc.running = true;
+    }
+
+    function mountNetwork(uri: string, username: string, domain: string, password: string, anonymous: bool, cb): void {
+        if (!uri || root._netMountActive || netMountProc.running) {
+            if (cb) cb({ ok: false, error: "Network mount already in progress" });
+            return;
+        }
+        root._netMountActive = true;
+        root._netMountCb = cb || null;
+        netMountProc._buf = "";
+        const cmd = ["python3", root.netMountScriptPath, "--action", "mount", "--uri", String(uri)];
+        if (username && username.length > 0) { cmd.push("--username"); cmd.push(String(username)); }
+        if (domain && domain.length > 0) { cmd.push("--domain"); cmd.push(String(domain)); }
+        if (password && password.length > 0) { cmd.push("--password"); cmd.push(String(password)); }
+        if (anonymous) cmd.push("--anonymous");
+        netMountProc.command = cmd;
+        netMountProc.running = true;
+    }
+
+    function unmountNetwork(target: string, cb): void {
+        if (!target || root._netMountActive || netMountProc.running) {
+            if (cb) cb({ ok: false, error: "Network operation already in progress" });
+            return;
+        }
+        root._netMountActive = true;
+        root._netMountCb = cb || null;
+        netMountProc._buf = "";
+        netMountProc.command = ["python3", root.netMountScriptPath, "--action", "unmount", "--uri", String(target)];
+        netMountProc.running = true;
+    }
+
+    function createFolder(parentPath: string, name: string, cb): void {
+        root._enqueue(["mkdir", "--parent", String(parentPath ?? ""), "--name", String(name ?? "")], cb, true);
+    }
+
+    function createFile(parentPath: string, name: string, cb): void {
+        root._enqueue(["touch", "--parent", String(parentPath ?? ""), "--name", String(name ?? "New document.txt")], cb, true);
+    }
+
+    function renameItem(path: string, newName: string, cb): void {
+        root._enqueue(["rename", "--path", String(path ?? ""), "--name", String(newName ?? "")], cb, true);
+    }
+
+    function trashItems(paths, cb): void {
+        root._enqueue(["trash", "--paths-json", JSON.stringify(paths ?? [])], cb, true);
+    }
+
+    function restoreTrash(trashNames, cb): void {
+        root._enqueue(["trash-restore", "--names-json", JSON.stringify(trashNames ?? [])], cb, true);
+    }
+
+    function deleteTrash(trashNames, cb): void {
+        root._enqueue(["trash-delete", "--names-json", JSON.stringify(trashNames ?? [])], cb, true);
+    }
+
+    function emptyTrash(cb): void {
+        root._enqueue(["trash-empty"], cb, true);
+    }
+
+    function ejectMount(mountPoint: string, cb): void {
+        const target = String(mountPoint ?? "");
+        const list = root.roots ?? [];
+        for (let i = 0; i < list.length; i++) {
+            const r = list[i];
+            if (r && r.iiLinkDev && (r.mount === target || r.mountBase === target || r.id === target)) {
+                root.ejectIiLinkPhone(String(r.iiLinkDev), cb);
+                return;
+            }
+        }
+        root._enqueue(["eject", "--mount", target], cb, true);
+    }
+
+    function ejectIiLinkPhone(dev: string, cb): void {
+        if (!dev) {
+            if (cb) cb({ ok: false, error: "No phone device specified" });
+            return;
+        }
+        Quickshell.execDetached(["ryoku-shell", "ipc", "call", "iiLink", "unmountPhone", String(dev)]);
+        rootsRefreshDebounce.restart();
+        if (cb)
+            cb({ ok: true });
+    }
+
+    function refreshPhoneStorage(dev: string): void {
+        if (!dev)
+            return;
+        Quickshell.execDetached(["ryoku-shell", "ipc", "call", "iiLink", "refreshPhoneStorage", String(dev)]);
+        iiLinkStorageRefreshTimer.restart();
+    }
+
+    function compressItems(paths, destArchive: string, cb): void {
+        root._enqueue(["compress", "--paths-json", JSON.stringify(paths ?? []), "--dest", String(destArchive ?? "")], cb, true);
+    }
+
+    function extractArchive(archivePath: string, destDir: string, cb): void {
+        root._enqueue(["extract", "--path", String(archivePath ?? ""), "--dest", String(destDir ?? "")], cb, true);
+    }
+
+    function moveItems(paths, destDir: string, cb): void {
+        const list = Array.isArray(paths) ? paths.slice() : [];
+        const dest = String(destDir ?? "");
+        root._enqueue(["move", "--paths-json", JSON.stringify(list), "--dest", dest], res => {
+            if (res && res.ok) {
+                root.directoryMutated(dest);
+                const parents = {};
+                for (let i = 0; i < list.length; i++) {
+                    const p = String(list[i] ?? "");
+                    const slash = p.lastIndexOf("/");
+                    const par = slash <= 0 ? "/" : p.slice(0, slash);
+                    if (!parents[par]) {
+                        parents[par] = true;
+                        root.directoryMutated(par);
+                    }
+                }
+            }
+            if (cb)
+                cb(res);
+        }, true);
+    }
+
+    function copyItems(paths, destDir: string, cb): void {
+        const list = Array.isArray(paths) ? paths.slice() : [];
+        const dest = String(destDir ?? "");
+        root._enqueue(["copy", "--paths-json", JSON.stringify(list), "--dest", dest], res => {
+            if (res && res.ok)
+                root.directoryMutated(dest);
+            if (cb)
+                cb(res);
+        }, true);
+    }
+
+    function rootMountOf(path: string): string {
+        const p = String(path ?? "");
+        const list = root.roots ?? [];
+        let best = "/";
+        for (let i = 0; i < list.length; i++) {
+            const m = String(list[i]?.mount ?? "");
+            if (!m)
+                continue;
+            if ((p === m || p.startsWith(m === "/" ? "/" : (m + "/"))) && m.length >= best.length)
+                best = m;
+        }
+        return best;
+    }
+
+    function openWithDefault(path: string): void {
+        const p = String(path ?? "").trim();
+        if (p.length === 0)
+            return;
+        Quickshell.execDetached(["xdg-open", p]);
+    }
+
+    function openInTerminal(dirPath: string): void {
+        const dir = String(dirPath ?? "").trim() || FileUtils.trimFileProtocol(Directories.home);
+        const term = String(Config.options?.apps?.terminal ?? "foot").trim() || "foot";
+        Quickshell.execDetached(["sh", "-c", 'cd "$1" && exec "$2"', "sh", dir, term]);
+    }
+
+    function openTerminalWithCommand(command: string): void {
+        const term = String(Config.options?.apps?.terminal ?? "foot").trim() || "foot";
+        Quickshell.execDetached(["sh", "-c", 'exec "$1" sh -c "$2"', "sh", term, String(command ?? "")]);
+    }
+
+    // ── Processes (one-shot only, 0 idle children) ──────────────────────
+    Process {
+        id: checkProc
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let parsed = null;
+                try {
+                    parsed = JSON.parse(text.trim());
+                } catch (e) {
+                    parsed = null;
+                }
+                root.helperChecked = true;
+                if (parsed && parsed.ok) {
+                    root.helperReady = !!parsed.ready;
+                    root.helperCanBuild = !!parsed.canBuild;
+                    root.helperCompiler = String(parsed.compiler ?? "");
+                    root.helperDistro = String(parsed.distro ?? "");
+                } else {
+                    root.helperReady = false;
+                }
+                root.helperStatusChanged();
+            }
+        }
+    }
+
+    Process {
+        id: buildProc
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let parsed = null;
+                try {
+                    parsed = JSON.parse(text.trim());
+                } catch (e) {
+                    parsed = null;
+                }
+                root.helperBuilding = false;
+                if (parsed && parsed.ok && parsed.ready) {
+                    root.helperReady = true;
+                    root.helperBuildError = "";
+                    root.helperCompiler = String(parsed.compiler ?? root.helperCompiler);
+                    root.helperDistro = String(parsed.distro ?? root.helperDistro);
+                } else {
+                    root.helperReady = false;
+                    root.helperBuildError = String(parsed?.error ?? "Build failed");
+                }
+                root.helperStatusChanged();
+                const cb = root._rebuildCallback;
+                root._rebuildCallback = null;
+                if (cb)
+                    cb(root.helperReady, root.helperBuildError);
+            }
+        }
+    }
+
+    Process {
+        id: workerProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: workerProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            const out = workerProc._buf;
+            workerProc._buf = "";
+            root._finishActiveJob(exitCode, out);
+        }
+    }
+
+    Process {
+        id: thumbProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: thumbProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._thumbActive = false;
+            const raw = thumbProc._buf.trim();
+            thumbProc._buf = "";
+            if (exitCode === 0 && raw.length > 0) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.ok && parsed.thumbs) {
+                        const next = Object.assign({}, root.thumbMap, parsed.thumbs);
+                        root.thumbMap = next;
+                        root.thumbRev += 1;
+                    }
+                } catch (e) {}
+            }
+            root._pumpThumbs();
+        }
+    }
+
+    Process {
+        id: homeMediaProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: homeMediaProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._homeMediaActive = false;
+            const raw = homeMediaProc._buf.trim();
+            homeMediaProc._buf = "";
+            let parsed = null;
+            if (exitCode === 0 && raw.length > 0) {
+                try {
+                    parsed = JSON.parse(raw);
+                } catch (e) {
+                    parsed = null;
+                }
+            }
+            if (!parsed)
+                parsed = { ok: false, error: "Home media helper failed" };
+            const cbs = root._homeMediaCbs.slice();
+            root._homeMediaCbs = [];
+            for (let i = 0; i < cbs.length; i++) {
+                try {
+                    cbs[i](parsed);
+                } catch (e) {
+                    console.warn("[FileManagerService] homeMedia callback error:", e);
+                }
+            }
+        }
+    }
+
+    Process {
+        id: insightsProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: insightsProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._homeInsightsActive = false;
+            root.homeInsightsLoading = false;
+            const raw = insightsProc._buf.trim();
+            insightsProc._buf = "";
+            let parsed = null;
+            if (exitCode === 0 && raw.length > 0) {
+                try {
+                    parsed = JSON.parse(raw);
+                } catch (e) {
+                    parsed = null;
+                }
+            }
+            if (parsed && parsed.ok)
+                root.homeInsights = parsed;
+            const cbs = root._homeInsightsCbs.slice();
+            root._homeInsightsCbs = [];
+            for (let i = 0; i < cbs.length; i++) {
+                try {
+                    cbs[i](parsed || { ok: false, error: "Home insights helper failed" });
+                } catch (e) {
+                    console.warn("[FileManagerService] homeInsights callback error:", e);
+                }
+            }
+        }
+    }
+
+    Process {
+        id: insightsCleanProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: insightsCleanProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._insightsCleanActive = false;
+            const raw = insightsCleanProc._buf.trim();
+            insightsCleanProc._buf = "";
+            let parsed = null;
+            if (raw.length > 0) {
+                try {
+                    parsed = JSON.parse(raw);
+                } catch (e) {
+                    parsed = null;
+                }
+            }
+            if (!parsed)
+                parsed = { ok: false, error: `Cleanup exited with code ${exitCode}` };
+            const cb = root._insightsCleanCb;
+            root._insightsCleanCb = null;
+            if (cb) {
+                try {
+                    cb(parsed);
+                } catch (e) {
+                    console.warn("[FileManagerService] cleanHomeInsights callback error:", e);
+                }
+            }
+        }
+    }
+
+    Process {
+        id: contribProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: contribProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._contribActive = false;
+            const raw = contribProc._buf.trim();
+            contribProc._buf = "";
+            let parsed = null;
+            if (raw.length > 0) {
+                try {
+                    parsed = JSON.parse(raw);
+                } catch (e) {
+                    parsed = null;
+                }
+            }
+            if (parsed && parsed.ok)
+                root.contributions = parsed;
+            const cbs = root._contribCbs.slice();
+            root._contribCbs = [];
+            for (let i = 0; i < cbs.length; i++) {
+                try {
+                    cbs[i](parsed);
+                } catch (e) {}
+            }
+        }
+    }
+
+    Process {
+        id: driveStatusProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: driveStatusProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._driveStatusActive = false;
+            const raw = driveStatusProc._buf.trim();
+            driveStatusProc._buf = "";
+            let parsed = null;
+            if (raw.length > 0) {
+                try {
+                    parsed = JSON.parse(raw);
+                } catch (e) {
+                    parsed = null;
+                }
+            }
+            if (parsed && typeof parsed === "object")
+                root.googleDriveStatus = parsed;
+            const cbs = root._driveStatusCbs.slice();
+            root._driveStatusCbs = [];
+            for (let i = 0; i < cbs.length; i++) {
+                try {
+                    cbs[i](parsed);
+                } catch (e) {}
+            }
+        }
+    }
+
+    Process {
+        id: utilityProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: utilityProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._utilityActive = false;
+            const raw = utilityProc._buf.trim();
+            utilityProc._buf = "";
+            let parsed = null;
+            if (raw.length > 0) {
+                try {
+                    parsed = JSON.parse(raw);
+                } catch (e) {
+                    parsed = null;
+                }
+            }
+            if (parsed && parsed.ok)
+                root.utilityInfo = parsed;
+            const cbs = root._utilityCbs.slice();
+            root._utilityCbs = [];
+            for (let i = 0; i < cbs.length; i++) {
+                try {
+                    cbs[i](parsed || { ok: false });
+                } catch (e) {}
+            }
+        }
+    }
+
+    Process {
+        id: cloudToggleProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: cloudToggleProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._cloudToggleActive = false;
+            const raw = cloudToggleProc._buf.trim();
+            cloudToggleProc._buf = "";
+            let parsed = null;
+            if (raw.length > 0) {
+                try {
+                    parsed = JSON.parse(raw);
+                } catch (e) {
+                    parsed = null;
+                }
+            }
+            const cb = root._cloudToggleCb;
+            root._cloudToggleCb = null;
+            if (cb)
+                cb(parsed || { ok: false, error: `Cloud toggle exited with code ${exitCode}` });
+        }
+    }
+
+    Process {
+        id: scannerProc
+        onExited: (exitCode, exitStatus) => {
+            root._scannerActive = false;
+            const cb = root._scannerCb;
+            root._scannerCb = null;
+            if (cb)
+                cb({ ok: exitCode === 0, error: exitCode === 0 ? "" : `Scanner exited with code ${exitCode}` });
+        }
+    }
+
+    Process {
+        id: serverProc
+        onExited: (exitCode, exitStatus) => {
+            root._serverActive = false;
+            const cb = root._serverCb;
+            root._serverCb = null;
+            if (cb)
+                cb({ ok: exitCode === 0, error: exitCode === 0 ? "" : `Server dialog exited with code ${exitCode}` });
+        }
+    }
+
+    Process {
+        id: sftpMountProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: sftpMountProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._sftpMountActive = false;
+            const raw = sftpMountProc._buf.trim();
+            sftpMountProc._buf = "";
+            let parsed = null;
+            if (raw.length > 0) {
+                try {
+                    parsed = JSON.parse(raw);
+                } catch (e) {
+                    parsed = null;
+                }
+            }
+            if (!parsed)
+                parsed = { ok: false, error: `SFTP mount exited with code ${exitCode}` };
+            const cb = root._sftpMountCb;
+            root._sftpMountCb = null;
+            if (cb) {
+                try {
+                    cb(parsed);
+                } catch (e) {
+                    console.warn("[FileManagerService] sftpMount callback error:", e);
+                }
+            }
+        }
+    }
+
+    Process {
+        id: phoneOnlyProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: phoneOnlyProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._phoneOnlyActive = false;
+            const raw = phoneOnlyProc._buf.trim();
+            phoneOnlyProc._buf = "";
+            let parsed = null;
+            if (exitCode === 0 && raw.length > 0) {
+                try {
+                    parsed = JSON.parse(raw);
+                } catch (e) {
+                    parsed = null;
+                }
+            }
+            const cb = root._phoneOnlyCb;
+            root._phoneOnlyCb = null;
+            if (cb) {
+                try {
+                    cb(parsed || { ok: false });
+                } catch (e) {}
+            }
+        }
+    }
+
+    Process {
+        id: phoneSaveProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: phoneSaveProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._phoneSaveActive = false;
+            const raw = phoneSaveProc._buf.trim();
+            phoneSaveProc._buf = "";
+            let parsed = null;
+            if (raw.length > 0) {
+                try {
+                    parsed = JSON.parse(raw);
+                } catch (e) {
+                    parsed = null;
+                }
+            }
+            const cb = root._phoneSaveCb;
+            root._phoneSaveCb = null;
+            if (cb) {
+                try {
+                    cb(parsed || { ok: false, error: `Save exited with code ${exitCode}` });
+                } catch (e) {}
+            }
+        }
+    }
+
+
+    Process {
+        id: listProc
+        property string _buf: ""
+        property int _seq: 0
+        stdout: StdioCollector {
+            onStreamFinished: listProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            const seq = listProc._seq;
+            const raw = listProc._buf.trim();
+            listProc._buf = "";
+            if (root._pendingList !== null) {
+                const nextReq = root._pendingList;
+                root._startList(nextReq);
+                return;
+            }
+            if (seq !== root._listSeq)
+                return;
+            let parsed = null;
+            if (raw.length > 0) {
+                try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+            }
+            const cb = root._listCb;
+            root._listCb = null;
+            if (cb) {
+                try { cb(parsed || { ok: false, error: `List exited with code ${exitCode}` }); } catch (e) {}
+            }
+        }
+    }
+    Process {
+        id: duProc
+        property string _buf: ""
+        property string _path: ""
+        property int _seq: 0
+        stdout: StdioCollector {
+            id: duStdout
+            onStreamFinished: duProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            const seq = duProc._seq;
+            const pth = duProc._path;
+            const raw = (duProc._buf || duStdout.text || "").trim();
+            duProc._buf = "";
+            if (root._pendingDu !== null) {
+                const nextReq = root._pendingDu;
+                root._startDu(nextReq);
+                return;
+            }
+            if (seq !== root._duSeq)
+                return;
+            let parsed = null;
+            if (raw.length > 0) {
+                try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+            }
+            if (parsed && parsed.ok && Array.isArray(parsed.items) && parsed.items.length > 0 && pth.length > 0) {
+                const nextCache = Object.assign({}, root._duCache);
+                nextCache[pth] = { items: parsed.items, at: Date.now() };
+                root._duCache = nextCache;
+            }
+            const cb = root._duCb;
+            root._duCb = null;
+            if (cb) {
+                try { cb(parsed || { ok: false, items: [] }); } catch (e) {}
+            }
+        }
+    }
+
+    Process {
+        id: mountProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: mountProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._mountActive = false;
+            const raw = mountProc._buf.trim();
+            mountProc._buf = "";
+            let parsed = null;
+            if (raw.length > 0) {
+                try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+            }
+            if (!parsed)
+                parsed = { ok: false, error: `Mount exited with code ${exitCode}` };
+            if (parsed.ok)
+                root.loadRoots(null);
+            const cb = root._mountCb;
+            root._mountCb = null;
+            if (cb) {
+                try { cb(parsed); } catch (e) {}
+            }
+        }
+    }
+
+    Process {
+        id: netMountProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: netMountProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._netMountActive = false;
+            const raw = netMountProc._buf.trim();
+            netMountProc._buf = "";
+            let parsed = null;
+            if (raw.length > 0) {
+                try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+            }
+            if (!parsed)
+                parsed = { ok: false, error: `Network mount exited with code ${exitCode}` };
+            if (parsed.ok)
+                root.loadRoots(null);
+            const cb = root._netMountCb;
+            root._netMountCb = null;
+            if (cb) {
+                try { cb(parsed); } catch (e) {}
+            }
+        }
+    }
+
+    // ── Real-time volume/mount watcher (USB, partitions, MTP, SMB, SFTP) ──
+    Timer {
+        id: rootsRefreshDebounce
+        interval: 250
+        repeat: false
+        onTriggered: {
+            root.loadRoots(null);
+            root.loadIiLinkPhones();
+        }
+    }
+
+    Process {
+        id: mountMonitorProc
+        command: ["gio", "mount", "-o"]
+        running: true
+        stdout: SplitParser {
+            onRead: line => {
+                if (line && line.trim().length > 0)
+                    rootsRefreshDebounce.restart();
+            }
+        }
+    }
+
+    function loadIiLinkPhones(): void {
+        if (root._iiLinkPhonesActive || iiLinkPhonesProc.running)
+            return;
+        root._iiLinkPhonesActive = true;
+        iiLinkPhonesProc._buf = "";
+        iiLinkPhonesProc.command = ["ryoku-shell", "ipc", "call", "iiLink", "phoneFilesStatus"];
+        iiLinkPhonesProc.running = true;
+    }
+
+    function mountIiLinkPhone(dev: string, cb): void {
+        if (!dev) {
+            if (cb) cb({ ok: false, error: "No phone device specified" });
+            return;
+        }
+        root._iiLinkMountDev = String(dev);
+        root._iiLinkMountCb = cb || null;
+        root._iiLinkMountTries = 0;
+        Quickshell.execDetached(["ryoku-shell", "ipc", "call", "iiLink", "mountPhone", String(dev)]);
+        iiLinkMountPoll.restart();
+    }
+
+    Process {
+        id: iiLinkPhonesProc
+        property string _buf: ""
+        stdout: StdioCollector {
+            onStreamFinished: iiLinkPhonesProc._buf = text
+        }
+        onExited: (exitCode, exitStatus) => {
+            root._iiLinkPhonesActive = false;
+            const raw = iiLinkPhonesProc._buf.trim();
+            iiLinkPhonesProc._buf = "";
+            if (exitCode === 0 && raw.length > 0) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        root.iiLinkPhones = parsed;
+                        root._mergeRoots();
+                        for (let i = 0; i < parsed.length; i++) {
+                            const p = parsed[i];
+                            if (p && p.dev && p.canPerf && !(p.storage && Number(p.storage.total) > 0)) {
+                                const tries = Number(root._storageProbeRetries[p.dev] ?? 0);
+                                if (tries < 2) {
+                                    const nextR = Object.assign({}, root._storageProbeRetries);
+                                    nextR[p.dev] = tries + 1;
+                                    root._storageProbeRetries = nextR;
+                                    root.refreshPhoneStorage(String(p.dev));
+                                }
+                            }
+                        }
+                    }
+                } catch (e) {}
+            }
+            if (root._iiLinkMountDev.length > 0) {
+                const list = root.iiLinkPhones ?? [];
+                for (let i = 0; i < list.length; i++) {
+                    if (list[i].dev === root._iiLinkMountDev && list[i].mounted && list[i].mountPath) {
+                        const target = String(list[i].openPath || list[i].mountPath);
+                        const cb = root._iiLinkMountCb;
+                        root._iiLinkMountDev = "";
+                        root._iiLinkMountCb = null;
+                        iiLinkMountPoll.stop();
+                        root.loadRoots(null);
+                        if (cb) {
+                            try { cb({ ok: true, mount: target }); } catch (e) {}
+                        }
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    Timer {
+        id: iiLinkStorageRefreshTimer
+        interval: 2600
+        repeat: false
+        onTriggered: root.loadIiLinkPhones()
+    }
+
+    Timer {
+        id: iiLinkMountPoll
+        interval: 450
+        repeat: true
+        onTriggered: {
+            root._iiLinkMountTries += 1;
+            if (root._iiLinkMountTries > 18) {
+                iiLinkMountPoll.stop();
+                const cb = root._iiLinkMountCb;
+                root._iiLinkMountDev = "";
+                root._iiLinkMountCb = null;
+                if (cb) {
+                    try { cb({ ok: false, error: "Timed out waiting for phone SFTP mount" }); } catch (e) {}
+                }
+                return;
+            }
+            root.loadIiLinkPhones();
+        }
+    }
+
+    Component.onCompleted: {
+        root.checkHelper();
+        root.loadIiLinkPhones();
+    }
+
+    Component.onDestruction: {
+        mountMonitorProc.running = false;
+    }
+}

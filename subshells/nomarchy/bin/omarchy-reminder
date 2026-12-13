@@ -1,0 +1,48 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+runtime=${XDG_RUNTIME_DIR:-/tmp}/omarchy-reminders
+mkdir -p "$runtime"
+active() {
+  local file unit at
+  shopt -s nullglob
+  for file in "$runtime"/omarchy-reminder-*.json; do
+    unit=${file##*/}; unit=${unit%.json}
+    ryoku-host transient is-active "$unit" >/dev/null 2>&1 || continue
+    at=$(jq -r '.at' "$file")
+    printf '%s\t%s\n' "$unit" "$at"
+  done
+}
+refresh() { omarchy-shell -q omarchy.indicators refresh >/dev/null 2>&1 || true; }
+show_json() {
+  now=$(date +%s); items='[]'
+  while IFS=$'\t' read -r unit at; do
+    [[ -n $unit ]] || continue
+    timer=$unit
+    message=$(jq -r '.message // ""' "$runtime/$unit.json")
+    remaining=$((at-now)); label=${message:-Reminder}
+    item=$(jq -cn --arg unit "$unit" --arg timer "$timer" --arg label "$label" --arg message "$message" --argjson at "$at" --argjson remaining "$remaining" '{unit:$unit,timer:$timer,label:$label,message:$message,at:$at,remainingSeconds:$remaining}')
+    items=$(jq -cn --argjson items "$items" --argjson item "$item" '$items+[$item]')
+  done < <(active)
+  count=$(jq 'length' <<<"$items")
+  jq -cn --argjson count "$count" --argjson reminders "$items" '{count:$count,active:($count>0),tooltip:(if $count==1 then "1 reminder" else "\($count) reminders" end),reminders:$reminders}'
+}
+case ${1:-} in
+  show|list)
+    if [[ ${2:-} == -j || ${2:-} == --json ]]; then show_json; else
+      rows=$(active); if [[ -z $rows ]]; then omarchy-notification-send 'Upcoming reminders' 'No outstanding reminders'; else omarchy-notification-send 'Upcoming reminders' "$(cut -f1 <<<"$rows")"; fi
+    fi
+    ;;
+  clear)
+    mapfile -t units < <(active | cut -f1)
+    for unit in "${units[@]}"; do
+      ryoku-host transient stop "$unit"
+      rm -f -- "$runtime/$unit.json"
+    done
+    refresh; omarchy-notification-send 'All reminders have been cleared'
+    ;;
+  *)
+    echo 'Reminders are not available on Ryoku yet.' >&2
+    exit 1
+    ;;
+esac

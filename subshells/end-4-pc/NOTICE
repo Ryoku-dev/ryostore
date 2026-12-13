@@ -1,0 +1,29 @@
+end-4-PC for Ryoku: licensing and provenance
+============================================
+
+SPDX-License-Identifier: GPL-3.0-only
+
+qml/end4pc/ is vendored from end-4-PC by pc trade (https://github.com/pctrade/end4-pC),
+pinned at fdbcc083bc524ee8ec14251916740892ec7676c5 (data/upstream/integration.json).
+end-4-PC is a fork of illogical-impulse in end-4/dots-hyprland
+(https://github.com/end-4/dots-hyprland). Both are GNU GPL v3; the upstream LICENSE ships
+unchanged beside this file. Upstream credits gh0stzk (weather API), StarS2112 and
+simeulinuxkaliaiwr (shaders); the handwriting fonts in qml/end4pc/assets/fonts/handwriting
+keep their licences (LICENSES.txt there). data/end4pc/schemes/ holds upstream's named
+colour schemes.
+
+It is a modified version. Files are copied with two import rewrites (qs.* and
+Quickshell.Hyprland become relative imports; the latter of a Ryoku facade over its
+window-manager service, qml/end4pc/compat/hyprland). Ryoku adapters, listed in
+data/upstream/integration.json and kept under adapters/, replace upstream's config paths,
+system services (network, VPN, resources, weather, brightness, updates, idle, night light,
+clipboard, notifications, polkit), compositor services, theming and wallpaper services,
+the session actions and the lock context; a few files carry small patches counted in
+data/upstream/divergence.json. Left out: the wallpaper layer, region selector, screen
+translator, equalizer, compositor configuration pages and scripts, theming and preset
+scripts, the welcome, reload and conflict-killer dialogs (see the integration's
+"excluded" reasons). The preview image is a Ryoku lab capture of this port with its
+default preset, over subshells/python/tests/capture-wallpaper.png.
+
+The MJW desktop-widget port Ryoku shipped earlier (end-4-PC 0ff392b) informed the widget
+host and the inert placement members of AbstractBackgroundWidget.

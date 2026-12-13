@@ -1,0 +1,76 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import inir
+import inir.services
+import inir.modules.iris.style
+
+// The page dots of a widget stack, in the gutter of the plate (outside it when the face has none). The lit one is a single mark that travels to the
+// page shown on the widget's own move curve; a dot turns to its page.
+Item {
+    id: root
+
+    required property var face
+    readonly property var stack: root.face.widget.stack
+    readonly property int count: root.stack ? root.stack.count : 0
+    readonly property int current: root.stack ? root.stack.shownIndex : 0
+    readonly property real dot: root.face.dp(6)
+    readonly property real gap: root.face.dp(6)
+    readonly property real pitch: root.dot + root.gap
+    // Outside the plate the dots stand on the wallpaper: its ink, not the glass's.
+    readonly property bool outside: root.face.padding <= 0
+    readonly property color lit: !root.outside ? root.face.ink
+        : root.face.widget.inkOnLight ? IrisStyle.inkOnLight : IrisStyle.inkOnDark
+    readonly property color unlit: !root.outside ? root.face.inkTertiary : Qt.rgba(root.lit.r, root.lit.g, root.lit.b, 0.45)
+
+    width: root.face.padding > 0 ? root.face.padding : root.face.dp(18)
+    height: root.count * root.dot + Math.max(0, root.count - 1) * root.gap + root.face.dp(16)
+
+    Item {
+        id: track
+        anchors.centerIn: parent
+        width: root.dot
+        height: root.count * root.dot + Math.max(0, root.count - 1) * root.gap
+
+        Repeater {
+            model: root.count
+
+            Rectangle {
+                id: mark
+                required property int index
+                x: 0
+                y: mark.index * root.pitch
+                width: root.dot
+                height: root.dot
+                radius: root.dot / 2
+                color: root.unlit
+
+                TapHandler {
+                    margin: root.gap / 2
+                    gesturePolicy: TapHandler.ReleaseWithinBounds
+                    onTapped: DesktopWidgetStacks.show(root.face.widget.outputName, root.stack.id, root.stack.keys[mark.index])
+                }
+                HoverHandler { cursorShape: Qt.PointingHandCursor }
+            }
+        }
+
+        Rectangle {
+            y: root.current * root.pitch
+            width: root.dot
+            height: root.dot
+            radius: root.dot / 2
+            color: root.lit
+            Behavior on y {
+                enabled: IrisStyle.motionEnabled
+                NumberAnimation {
+                    duration: IrisStyle.moveDuration
+                    easing.type: Easing.BezierSpline
+                    easing.bezierCurve: IrisStyle.moveCurve
+                }
+            }
+        }
+    }
+
+    Accessible.role: Accessible.PageTabList
+    Accessible.name: root.count > 0 ? Translation.tr("Page %1 of %2").arg(root.current + 1).arg(root.count) : ""
+}

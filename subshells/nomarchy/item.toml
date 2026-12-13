@@ -1,0 +1,87 @@
+id = "nomarchy"
+name = "Nomarchy"
+version = "1.4.0"
+summary = "Omarchy's plugin-driven bar and panels adapted to Ryoku"
+description = "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own."
+license = "MIT"
+authors = ["37signals LLC and Omarchy contributors", "Noctalia contributors", "Ryoku Team"]
+tags = ["bar", "panels", "plugins", "notifications"]
+upstream = "https://github.com/basecamp/omarchy"
+origin = "upstream"
+accent = "#c75a2b"
+surface = "#000000"
+preview = "preview.webp"
+screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png", "screenshots/extras/notification.png", "screenshots/extras/osd.png"]
+official = true
+
+[shell]
+entry = "qml/Scene.qml"
+barEntry = "qml/components/bar/nomarchy/Main.qml"
+barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/audio.png", "screenshots/bar/calendar.png"]
+standaloneBar = true
+subshellOwns = ["notifications", "osd"]
+frameHost = "primary"
+owns = ["recording"]
+modules = ["nomarchy"]
+# bin/activate (core) prepares every part: it runs migrate-settings and seeds shell.json.
+# Commons/Color.qml, in every qml part, reads the active theme's colors.toml by name, and
+# Commons/I18n.qml (and the menu) its strings from the language catalogs.
+shared = ["bin/migrate-settings", "data/config/omarchy/shell.json", "data/themes/*/colors.toml", "data/default/i18n", "data/default/input-methods/indicator.py"]
+# Runtime (in every qml part) loads Host, the bar settings, the app library and the OSD
+# plugin by path; Host reads every plugin manifest, and its plugins run the bin helpers.
+barInclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml", "qml/services/AppLibrary.qml", "qml/plugins", "bin"]
+
+[shell.preset]
+launcher = "nomarchy"
+
+[[provides.dock]]
+id = "nomarchy-dock"
+name = "Nomarchy Dock"
+description = "Omarchy's dock with pinned and running apps and an app grid."
+entry = "qml/components/dock/nomarchy-dock/Main.qml"
+include = ["qml/services/AppLibrary.qml", "qml/services/desktop-entries.sh", "qml/plugins/dock", "bin"]
+exclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml", "qml/plugins/osd/Osd.qml"]
+
+[[provides.launcher]]
+id = "nomarchy"
+name = "Nomarchy"
+description = "Omarchy's searchable application and command menu, on its own."
+entry = "qml/components/launcher/nomarchy/Main.qml"
+preview = "qml/components/launcher/nomarchy/Preview.qml"
+screenshots = ["screenshots/launcher/launcher.png", "screenshots/launcher/apps.png", "screenshots/launcher/search.png"]
+# Runtime loads the app library by path; menu entries run the bin helpers through
+# bin/run-local. Host and the bar settings load only with the bar, the OSD plugin only
+# with the OSD part.
+include = ["qml/services/AppLibrary.qml", "qml/services/desktop-entries.sh", "bin"]
+exclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml", "qml/plugins/osd/Osd.qml"]
+
+[[provides.clipboard]]
+id = "nomarchy-clipboard"
+name = "Nomarchy clipboard"
+description = "Omarchy's clipboard picker using Ryoku's clipboard history."
+entry = "qml/components/clipboard/nomarchy-clipboard/Main.qml"
+include = ["qml/plugins/clipboard", "qml/services/AppLibrary.qml", "qml/services/desktop-entries.sh", "bin/run-local"]
+exclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml", "qml/plugins/osd/Osd.qml"]
+
+[[provides.preset]]
+id = "nomarchy-default"
+name = "Nomarchy"
+description = "The complete Nomarchy desktop: its bar, menu, System power menu, notification card and OSD."
+file = "data/presets/nomarchy-default.json"
+
+[shell.ownsSetting]
+notifications = "nomarchy.notifications"
+osd = "nomarchy.osd"
+
+[shell.env]
+OMARCHY_PATH = "$XDG_DATA_HOME/ryoku/nomarchy"
+
+[shell.settings]
+ipc = "nomarchy"
+call = "settings"
+args = []
+
+[lifecycle]
+activate = "bin/activate"
+deactivate = "bin/deactivate"
+palette = "bin/palette"

@@ -1,0 +1,34 @@
+#:schema ../../schema/item.schema.json
+
+id = "example-subshell"
+name = "Example Subshell"
+version = "0.1.0"
+summary = "A modular desktop starting point"
+description = "A bar, dock and searchable app launcher with independent entries and a complete preset."
+license = "GPL-3.0-or-later"
+authors = ["Your Name"]
+tags = ["subshell", "bar", "dock", "launcher"]
+origin = "ryoku-original"
+preview = "preview.webp"
+screenshots = []
+listed = false
+
+[shell]
+entry = "qml/components/bar/example-subshell/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = []
+modules = []
+barScreenshots = []
+
+# The dock and launcher are found from their folders under qml/components/.
+
+[[provides.settings]]
+id = "example-subshell-settings"
+name = "Example Subshell"
+file = "data/settings/example-subshell-settings.json"
+
+[[provides.preset]]
+id = "example-subshell-default"
+name = "Example Subshell"
+file = "data/presets/example-subshell-default.json"

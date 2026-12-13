@@ -1,0 +1,11 @@
+{
+  "states": {
+    "bar": "850,0 220x80",
+    "controls": "520,0 880x470",
+    "timer": "770,0 330x85",
+    "settings": "0,40 975x1040",
+    "launcher": "620,0 680x500",
+    "launcher-search": "620,0 680x500"
+  },
+  "initial": "bar"
+}

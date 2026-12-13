@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "0xta Power Menu"
+description = "0xta's row of session keys from the island: lock, suspend, log out, reboot and power off. Opens in the island with the whole 0xta desktop, else in its own island-shaped panel."

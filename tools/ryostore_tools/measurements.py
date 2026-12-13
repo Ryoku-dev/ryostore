@@ -11,6 +11,7 @@ from __future__ import annotations
 from datetime import datetime
 import json
 from pathlib import Path
+import math
 import re
 from typing import Any
 
@@ -82,7 +83,7 @@ def write_record(directory: Path, value: dict[str, Any]) -> Path:
 
 
 def _number(value: object) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    return type(value) is int or (isinstance(value, float) and math.isfinite(value))
 
 
 def validate(value: object, label: str) -> dict[str, Any]:

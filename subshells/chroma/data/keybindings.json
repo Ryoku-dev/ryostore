@@ -1,0 +1,487 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-b237f4c841b9bb71",
+      "reason": "The upstream osd IPC service is not a standalone keyboard action in this port.",
+      "sourceId": "b237f4c841b9bb71",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-654791b2db64f609",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "654791b2db64f609",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "shell",
+        "openSurface",
+        "active",
+        "chroma#launcher"
+      ],
+      "id": "upstream-c2416ada5e98fcf0",
+      "reason": "The chroma shortcut adapter listens for chroma#launcher on the Ryoku surface bus while its component is loaded. No global chord is installed.",
+      "sourceId": "c2416ada5e98fcf0",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "shell",
+        "openSurface",
+        "active",
+        "chroma#clipboard"
+      ],
+      "id": "upstream-765a26388ef2e39b",
+      "reason": "The chroma shortcut adapter listens for chroma#clipboard on the Ryoku surface bus while its component is loaded. No global chord is installed.",
+      "sourceId": "765a26388ef2e39b",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "shell",
+        "openSurface",
+        "active",
+        "chroma#control-center"
+      ],
+      "id": "upstream-a1d41cbf2b5491bb",
+      "reason": "The chroma shortcut adapter listens for chroma#control-center on the Ryoku surface bus while its component is loaded. No global chord is installed.",
+      "sourceId": "a1d41cbf2b5491bb",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "shell",
+        "openSurface",
+        "active",
+        "chroma#notifications"
+      ],
+      "id": "upstream-9cb4aa1f2502320a",
+      "reason": "The chroma shortcut adapter listens for chroma#notifications on the Ryoku surface bus while its component is loaded. No global chord is installed.",
+      "sourceId": "9cb4aa1f2502320a",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "shell",
+        "openSurface",
+        "active",
+        "chroma#themes"
+      ],
+      "id": "upstream-30739c662a6112c2",
+      "reason": "The chroma shortcut adapter listens for chroma#themes on the Ryoku surface bus while its component is loaded. No global chord is installed.",
+      "sourceId": "30739c662a6112c2",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "shell",
+        "openSurface",
+        "active",
+        "chroma#settings"
+      ],
+      "id": "upstream-3839ec17d3bcd8fb",
+      "reason": "The chroma shortcut adapter listens for chroma#settings on the Ryoku surface bus while its component is loaded. No global chord is installed.",
+      "sourceId": "3839ec17d3bcd8fb",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-7a14605bba08ce63",
+      "reason": "The local chroma handler is reviewed separately. The original upstream shell is not launched alongside it.",
+      "sourceId": "7a14605bba08ce63",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-778b491dfe6565e1",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "778b491dfe6565e1",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "shell",
+        "openSurface",
+        "active",
+        "chroma#launcher"
+      ],
+      "id": "local-3b739312a5a85b3f",
+      "reason": "The chroma shortcut adapter listens for chroma#launcher on the Ryoku surface bus while its component is loaded. No global chord is installed.",
+      "sourceId": "3b739312a5a85b3f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "shell",
+        "openSurface",
+        "active",
+        "chroma#clipboard"
+      ],
+      "id": "local-b40c7e1907485578",
+      "reason": "The chroma shortcut adapter listens for chroma#clipboard on the Ryoku surface bus while its component is loaded. No global chord is installed.",
+      "sourceId": "b40c7e1907485578",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "shell",
+        "openSurface",
+        "active",
+        "chroma#control-center"
+      ],
+      "id": "local-8865cda5fb84a570",
+      "reason": "The chroma shortcut adapter listens for chroma#control-center on the Ryoku surface bus while its component is loaded. No global chord is installed.",
+      "sourceId": "8865cda5fb84a570",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "shell",
+        "openSurface",
+        "active",
+        "chroma#notifications"
+      ],
+      "id": "local-eb8d644087b30078",
+      "reason": "The chroma shortcut adapter listens for chroma#notifications on the Ryoku surface bus while its component is loaded. No global chord is installed.",
+      "sourceId": "eb8d644087b30078",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "shell",
+        "openSurface",
+        "active",
+        "chroma#themes"
+      ],
+      "id": "local-1d5c33297b87846f",
+      "reason": "The chroma shortcut adapter listens for chroma#themes on the Ryoku surface bus while its component is loaded. No global chord is installed.",
+      "sourceId": "1d5c33297b87846f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "shell",
+        "openSurface",
+        "active",
+        "chroma#settings"
+      ],
+      "id": "local-17ca3431dc1dca15",
+      "reason": "The chroma shortcut adapter listens for chroma#settings on the Ryoku surface bus while its component is loaded. No global chord is installed.",
+      "sourceId": "17ca3431dc1dca15",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "chroma",
+        "toggleSettings"
+      ],
+      "id": "local-5178514d053cba11",
+      "reason": "The loaded component exposes chroma.toggleSettings() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "5178514d053cba11",
+      "status": "ported"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "b237f4c841b9bb71",
+          "line": 90,
+          "source": "ChromaOsd.qml",
+          "target": "osd"
+        }
+      ],
+      "path": "ChromaOsd.qml",
+      "sha256": "d20d73a0bc6ea5a75ca6c2b2548ddbff5262492e03ce2656587968751044980b"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "hl.bind(",
+          "id": "654791b2db64f609",
+          "line": 7,
+          "source": "integration/hypr/chroma-desktop-tools.lua"
+        }
+      ],
+      "path": "integration/hypr/chroma-desktop-tools.lua",
+      "sha256": "6ba25f73c04362a09686a8dbbf3f8252fdf1a1d0fd66a342472be5ea1415d9ad"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "c2416ada5e98fcf0",
+          "line": 567,
+          "name": "launcher",
+          "source": "shell.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "765a26388ef2e39b",
+          "line": 576,
+          "name": "clipboard",
+          "source": "shell.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "a1d41cbf2b5491bb",
+          "line": 585,
+          "name": "control-center",
+          "source": "shell.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "9cb4aa1f2502320a",
+          "line": 594,
+          "name": "notifications",
+          "source": "shell.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "30739c662a6112c2",
+          "line": 603,
+          "name": "themes",
+          "source": "shell.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "3839ec17d3bcd8fb",
+          "line": 612,
+          "name": "settings",
+          "source": "shell.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "7a14605bba08ce63",
+          "line": 621,
+          "source": "shell.qml",
+          "target": "chroma"
+        }
+      ],
+      "path": "shell.qml",
+      "sha256": "f125bf7bad8129a875f9db3518beff21a50b30c11319d864fe8ae49d597553a4"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \"dirs=\\\"${XDG_DATA_HOME:-$HOME/.local/share}:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}\\\"; \"",
+          "id": "778b491dfe6565e1",
+          "line": 1201,
+          "source": "qml/chroma/settings/pages/ApplicationsPage.qml"
+        }
+      ],
+      "path": "qml/chroma/settings/pages/ApplicationsPage.qml",
+      "sha256": "5e6c8336b8ab2426404f9c546d78a464a54a9866cddbcf34531d6b208e143829"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "CustomShortcut {",
+          "id": "3b739312a5a85b3f",
+          "line": 135,
+          "name": "launcher",
+          "source": "qml/components/bar/chroma/Main.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CustomShortcut {",
+          "id": "b40c7e1907485578",
+          "line": 141,
+          "name": "clipboard",
+          "source": "qml/components/bar/chroma/Main.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CustomShortcut {",
+          "id": "8865cda5fb84a570",
+          "line": 147,
+          "name": "control-center",
+          "source": "qml/components/bar/chroma/Main.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CustomShortcut {",
+          "id": "eb8d644087b30078",
+          "line": 153,
+          "name": "notifications",
+          "source": "qml/components/bar/chroma/Main.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CustomShortcut {",
+          "id": "1d5c33297b87846f",
+          "line": 159,
+          "name": "themes",
+          "source": "qml/components/bar/chroma/Main.qml"
+        },
+        {
+          "chord": "",
+          "definition": "CustomShortcut {",
+          "id": "17ca3431dc1dca15",
+          "line": 165,
+          "name": "settings",
+          "source": "qml/components/bar/chroma/Main.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "5178514d053cba11",
+          "line": 171,
+          "source": "qml/components/bar/chroma/Main.qml",
+          "target": "chroma"
+        }
+      ],
+      "path": "qml/components/bar/chroma/Main.qml",
+      "sha256": "30953b2edf93ec332834d2d9c51cf234588047aa3c43ad2b4e3d39d437efd6b8"
+    }
+  ]
+}

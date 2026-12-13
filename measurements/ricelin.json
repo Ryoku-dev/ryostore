@@ -1,0 +1,48 @@
+{
+  "absolute": {
+    "baseline": {
+      "cpuPct": 0.233,
+      "gpuMB": 145.9,
+      "launchesPerMin": 2.0,
+      "processes": 1,
+      "pssMB": 164.3,
+      "unseenPidsPerMin": 0.0,
+      "wakeupsPerSec": 16.6
+    },
+    "item": {
+      "cpuPct": 0.183,
+      "gpuMB": 184.0,
+      "launchesPerMin": 2.0,
+      "processes": 1,
+      "pssMB": 180.8,
+      "unseenPidsPerMin": 0.0,
+      "wakeupsPerSec": 15.7
+    }
+  },
+  "baseline": "orpheus",
+  "delta": {
+    "cpuPct": -0.05,
+    "gpuMB": 38.1,
+    "launchesPerMin": 0.0,
+    "pssMB": 16.5,
+    "wakeupsPerSec": -0.9
+  },
+  "id": "ricelin",
+  "leftoverProcesses": [],
+  "machine": {
+    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 (rev c1)",
+    "outputs": [
+      "winit 1920x1080"
+    ],
+    "scale": 1.0
+  },
+  "measuredAt": "2026-12-13T05:43:06+00:00",
+  "ryoku": "hub-design/tree-sidebar-v1-871-gef818772f-dirty",
+  "tier": "light",
+  "version": "1.6.0",
+  "window": {
+    "lingerSeconds": 10,
+    "sampleSeconds": 60,
+    "settleSeconds": 90
+  }
+}

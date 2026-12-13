@@ -1,0 +1,248 @@
+{
+  "resolution": [
+    1920,
+    1080
+  ],
+  "capture": "real native output or direct grim region; no compositing",
+  "wallpaper": "/home/nero/Work/ryostore-revamped/subshells/gokko/tests/capture-wallpaper.svg",
+  "style": "lithic",
+  "colours": "ryoku",
+  "contrast": "standard",
+  "tint": "off",
+  "mode": "dark",
+  "quickshell": "/tmp/ryoku-gokko-quickshell-build/src/quickshell",
+  "artifacts": {
+    "subshell": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-vq1zpitj",
+    "bar": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-on0tnlsx",
+    "dock": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-4nwqugl4",
+    "launcher": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-un4byzxx"
+  },
+  "schema": 2,
+  "item": "gokko",
+  "version": "0.4.1",
+  "appearance": {
+    "design": "lithic",
+    "colours": "ryoku",
+    "contrast": "standard",
+    "tint": "off",
+    "mode": "dark"
+  },
+  "wallpaperSha256": "ed42484cf987501d463f76c77052e1bc4c8852cf1d49bf9e4cb7d885abdeebab",
+  "wallpaperProvenance": "Original neutral SVG test artwork",
+  "runtimeSourceSha256": "9198eabca8b6936fe0972513d69677cfcb3b2f4ab092d430c4c10e18d3b99af6",
+  "runtimeSourceFiles": 101,
+  "platformSha256": {
+    "ryoku/shell/quickshell/shell/services/Theme.qml": "5bf6058ed2fd25c9b24c832c5f16b4c34da00889a29debb783f3e2914368e326",
+    "ryoku/shell/quickshell/shell/barkit/StyleRect.qml": "d8154a04fc6cba3e87c853dc7706aa1e61f6722cd6dc417dbc17a78c38d7df4e",
+    "ryoku/ui/Singletons/StylePalette.qml": "813087fc755142463b2508216b4bcf4212f160503f81cba6d5d4a9d6cb31aa4f",
+    "ryoku/ui/Singletons/Tokens.qml": "2882ca17c3ea9d28a55badc904849148821e3e47cc2c495c27ef7ac3dc2a5428",
+    "docs/lithic/library/qml/Lithic/Lithic.qml": "efcff2a80096a5fdccf6e9387f164f27bbf722bef0da391b7a37e22e5f3d3791"
+  },
+  "platformArchive": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/source-final/platform",
+  "nativeSceneOnly": true,
+  "processing": "direct grim output/regions; lossless WebP encoding only where metadata uses WebP; no compositing or retouching",
+  "images": {
+    "screenshots/subshell/desktop.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/gokko/screenshots/subshell/desktop.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-captures/subshell/desktop.png",
+      "nativeOutputSha256": "320c0040847a5a0007ecf43b16a79942607a950b1a2e12ac97a45c1b392a2fc1",
+      "sha256": "320c0040847a5a0007ecf43b16a79942607a950b1a2e12ac97a45c1b392a2fc1",
+      "bytes": 573180,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capturedAt": "2026-11-29T08:58:54.999512+00:00",
+      "region": "full native1920x1080 output",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-vq1zpitj/subshell/shell.qml",
+      "sceneSha256": "d8c79dc3b06890455bd8b111767452d0be4851e5f8d2e312801b0804addb07e2",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-vq1zpitj/subshell/qs.log"
+    },
+    "screenshots/subshell/control-center.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/gokko/screenshots/subshell/control-center.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-captures/subshell/control-center.png",
+      "nativeOutputSha256": "c348846e815e8075bab48de964b8d454e3c0330223180b54b4c93d03094afaca",
+      "sha256": "c348846e815e8075bab48de964b8d454e3c0330223180b54b4c93d03094afaca",
+      "bytes": 599784,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capturedAt": "2026-11-29T08:58:57.072456+00:00",
+      "region": "full native1920x1080 output",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-vq1zpitj/subshell/shell.qml",
+      "sceneSha256": "d8c79dc3b06890455bd8b111767452d0be4851e5f8d2e312801b0804addb07e2",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-vq1zpitj/subshell/qs.log"
+    },
+    "screenshots/subshell/widgets.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/gokko/screenshots/subshell/widgets.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-captures/subshell/widgets.png",
+      "nativeOutputSha256": "e5fc35589f76cf23960c014d79b8f2e02c63c3088f3afc7149dcea0cd24f5046",
+      "sha256": "e5fc35589f76cf23960c014d79b8f2e02c63c3088f3afc7149dcea0cd24f5046",
+      "bytes": 540956,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "capturedAt": "2026-11-29T08:58:59.289397+00:00",
+      "region": "full native1920x1080 output",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-vq1zpitj/subshell/shell.qml",
+      "sceneSha256": "d8c79dc3b06890455bd8b111767452d0be4851e5f8d2e312801b0804addb07e2",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-vq1zpitj/subshell/qs.log"
+    },
+    "screenshots/bar/desktop.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/gokko/screenshots/bar/desktop.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-captures/bar/desktop.png",
+      "nativeOutputSha256": "ef1deac6b08817ef16ac9009ce9f5ded247cb540ea76930ac8b9a6287ff4f7b4",
+      "sha256": "ef1deac6b08817ef16ac9009ce9f5ded247cb540ea76930ac8b9a6287ff4f7b4",
+      "bytes": 39346,
+      "dimensions": [
+        1920,
+        72
+      ],
+      "capturedAt": "2026-11-29T08:59:06.917193+00:00",
+      "region": "0,0 1920x72",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-on0tnlsx/bar/shell.qml",
+      "sceneSha256": "5cbd8623ff44c3fb90b2025689d7f456955ac1751ea8ddd738caef2c925f053c",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-on0tnlsx/bar/qs.log"
+    },
+    "screenshots/bar/control-center.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/gokko/screenshots/bar/control-center.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-captures/bar/control-center.png",
+      "nativeOutputSha256": "052f1cbf52a8775ac7340854762eea0dc910fd34f0a3ad04cb3be95395da8594",
+      "sha256": "052f1cbf52a8775ac7340854762eea0dc910fd34f0a3ad04cb3be95395da8594",
+      "bytes": 167205,
+      "dimensions": [
+        440,
+        640
+      ],
+      "capturedAt": "2026-11-29T08:59:08.609148+00:00",
+      "region": "1480,0 440x640",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-on0tnlsx/bar/shell.qml",
+      "sceneSha256": "5cbd8623ff44c3fb90b2025689d7f456955ac1751ea8ddd738caef2c925f053c",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-on0tnlsx/bar/qs.log"
+    },
+    "screenshots/bar/calendar.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/gokko/screenshots/bar/calendar.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-captures/bar/calendar.png",
+      "nativeOutputSha256": "cad0dee83ea3789531dbcd9f107536e62d94abf98ade301f76cedf35806f384d",
+      "sha256": "cad0dee83ea3789531dbcd9f107536e62d94abf98ade301f76cedf35806f384d",
+      "bytes": 159299,
+      "dimensions": [
+        500,
+        430
+      ],
+      "capturedAt": "2026-11-29T08:59:12.558042+00:00",
+      "region": "1420,0 500x430",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-on0tnlsx/bar/shell.qml",
+      "sceneSha256": "5cbd8623ff44c3fb90b2025689d7f456955ac1751ea8ddd738caef2c925f053c",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-on0tnlsx/bar/qs.log"
+    },
+    "screenshots/dock/desktop.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/gokko/screenshots/dock/desktop.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-captures/dock/desktop.png",
+      "nativeOutputSha256": "5bb3e71b838dd60f8ff70a4853d7664a204db7804f55b8244fbbdde53ce6d9eb",
+      "sha256": "5bb3e71b838dd60f8ff70a4853d7664a204db7804f55b8244fbbdde53ce6d9eb",
+      "bytes": 69712,
+      "dimensions": [
+        800,
+        230
+      ],
+      "capturedAt": "2026-11-29T08:59:20.152738+00:00",
+      "region": "560,850 800x230",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-4nwqugl4/dock/shell.qml",
+      "sceneSha256": "0ea839dd4fba7ae67207770966e8f3e8741ba553e952ac17f13353273671679e",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-4nwqugl4/dock/qs.log"
+    },
+    "screenshots/dock/hover.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/gokko/screenshots/dock/hover.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-captures/dock/hover.png",
+      "nativeOutputSha256": "8025606cdb5327f3a49520f7d739a154447f3a4c4decaaa365233f141a879b09",
+      "sha256": "8025606cdb5327f3a49520f7d739a154447f3a4c4decaaa365233f141a879b09",
+      "bytes": 79048,
+      "dimensions": [
+        800,
+        230
+      ],
+      "capturedAt": "2026-11-29T08:59:21.793795+00:00",
+      "region": "560,850 800x230",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-4nwqugl4/dock/shell.qml",
+      "sceneSha256": "0ea839dd4fba7ae67207770966e8f3e8741ba553e952ac17f13353273671679e",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-4nwqugl4/dock/qs.log"
+    },
+    "screenshots/dock/compact.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/gokko/screenshots/dock/compact.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-captures/dock/compact.png",
+      "nativeOutputSha256": "f4c6d4ba742fb95be67ec15edc5013ba9b3689610706f4302dc9868991435a41",
+      "sha256": "f4c6d4ba742fb95be67ec15edc5013ba9b3689610706f4302dc9868991435a41",
+      "bytes": 60472,
+      "dimensions": [
+        800,
+        230
+      ],
+      "capturedAt": "2026-11-29T08:59:23.527748+00:00",
+      "region": "560,850 800x230",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-4nwqugl4/dock/shell.qml",
+      "sceneSha256": "0ea839dd4fba7ae67207770966e8f3e8741ba553e952ac17f13353273671679e",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-4nwqugl4/dock/qs.log"
+    },
+    "screenshots/launcher/home.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/gokko/screenshots/launcher/home.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-captures/launcher/home.png",
+      "nativeOutputSha256": "1bacb3751bb938a5e79ade0f8c4ab0a66da2013aca5bdd5ab7c51625e92db7be",
+      "sha256": "1bacb3751bb938a5e79ade0f8c4ab0a66da2013aca5bdd5ab7c51625e92db7be",
+      "bytes": 87457,
+      "dimensions": [
+        720,
+        255
+      ],
+      "capturedAt": "2026-11-29T08:59:32.419510+00:00",
+      "region": "600,365 720x255",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-un4byzxx/launcher/shell.qml",
+      "sceneSha256": "ef5fd71c93c75aabb0a6471c6020caeff1ea73a5243636c05b66afc04d899536",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-un4byzxx/launcher/qs.log"
+    },
+    "screenshots/launcher/apps.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/gokko/screenshots/launcher/apps.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-captures/launcher/apps.png",
+      "nativeOutputSha256": "d7dcf714cf6ec414e32550897603dd48bb47b7b8f976f2313e0f0fe8c1cc06d0",
+      "sha256": "d7dcf714cf6ec414e32550897603dd48bb47b7b8f976f2313e0f0fe8c1cc06d0",
+      "bytes": 274846,
+      "dimensions": [
+        720,
+        610
+      ],
+      "capturedAt": "2026-11-29T08:59:34.379458+00:00",
+      "region": "600,110 720x610",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-un4byzxx/launcher/shell.qml",
+      "sceneSha256": "ef5fd71c93c75aabb0a6471c6020caeff1ea73a5243636c05b66afc04d899536",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-un4byzxx/launcher/qs.log"
+    },
+    "screenshots/launcher/emoji.png": {
+      "output": "/home/nero/Work/ryostore-revamped/subshells/gokko/screenshots/launcher/emoji.png",
+      "nativeOutput": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-captures/launcher/emoji.png",
+      "nativeOutputSha256": "11c0fb61971d7bd32dfbddd73bb3548448b5396322be66bddc92e5fb09e84aea",
+      "sha256": "11c0fb61971d7bd32dfbddd73bb3548448b5396322be66bddc92e5fb09e84aea",
+      "bytes": 314643,
+      "dimensions": [
+        720,
+        515
+      ],
+      "capturedAt": "2026-11-29T08:59:36.283744+00:00",
+      "region": "600,175 720x515",
+      "scene": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-un4byzxx/launcher/shell.qml",
+      "sceneSha256": "ef5fd71c93c75aabb0a6471c6020caeff1ea73a5243636c05b66afc04d899536",
+      "log": "/home/nero/.cache/ryoku-hyperion-catalogue/retained/gokko-desktop-un4byzxx/launcher/qs.log"
+    }
+  },
+  "preview": {
+    "output": "/home/nero/Work/ryostore-revamped/subshells/gokko/preview.webp",
+    "sha256": "ed3b4fec1b4eda5c9f6331876fb4b79e66a1252b4740679f11a78bc8b5086aee",
+    "source": "screenshots/subshell/desktop.png"
+  },
+  "limitations": [
+    "Private hardware/system buses and audio disconnected; empty/off readings are actual fixture state",
+    "Wm output/workspace data is a fixture",
+    "Not resource measurements or owner acceptance"
+  ]
+}

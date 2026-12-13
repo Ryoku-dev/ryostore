@@ -1,0 +1,907 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/dynamic-island",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "055aeb4d33b97b531d78a1f8d67515fa53fdea00a904048cf06b46eeba4ca987",
+      "size": 1067,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "PROVENANCE.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7aea691d59100cdb55987e10204a26bad9e938917f87c05e3e973b864d341d9f",
+      "size": 5622,
+      "source": "PROVENANCE.txt"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "14ea09344c748a246937bf412c31cb438f26ada23f40f59b15fce7ed430f6295",
+      "size": 9778,
+      "source": "README.md"
+    },
+    {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f74fbe9f2e7aaa2f314b25e8da39ba31c475e50fdaa67df332bb58fb7088c023",
+      "size": 2665,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7e1842d9e89cc8812c4480ea19a7b8c84289464ee45e1f825fa604894adb2dd0",
+      "size": 5037,
+      "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/dynamic-island-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "845598066bd83e5593b375c0d9a0d357115cf8a1fbabce4ac2a95ba1e61b79c7",
+      "size": 180,
+      "source": "data/presets/dynamic-island-default.json"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0ecfa90e1b3e21d6578e725bcfc90905bd9908796072cb70d29c6194f1bfa8fc",
+      "size": 1892,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1a6a1a3d056bf14725e651cb06a90b72236a3697ec494018175b171446d8e792",
+      "size": 1438376,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/AppIcon.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b886fa20e5ec41d93efbe33d3bc1e1eb5c31d7cc6165630d2f1d65907e14cdfb",
+      "size": 1397,
+      "source": "qml/AppIcon.qml"
+    },
+    {
+      "destination": "qml/ArtImage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ac530757057e21a3a168900b65ec1eb7625a412b5ca78c7869d337c89c6bbd34",
+      "size": 809,
+      "source": "qml/ArtImage.qml"
+    },
+    {
+      "destination": "qml/BannerStack.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2d5b2f4a0df418c682591277671e146172b4c6be43796a647607952c1f2c9a84",
+      "size": 6356,
+      "source": "qml/BannerStack.qml"
+    },
+    {
+      "destination": "qml/BluetoothPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3fb67982432d8b4683ef10590f8d4c325ebedecb2fe879fade0a6006357c25ef",
+      "size": 6416,
+      "source": "qml/BluetoothPage.qml"
+    },
+    {
+      "destination": "qml/CCButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fd17b7dd848a82e93fa21b56418dde34d44e698cbf4f87b231aa8a1f6df8d8f6",
+      "size": 1860,
+      "source": "qml/CCButton.qml"
+    },
+    {
+      "destination": "qml/CCPill.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a05b4a3ff407f87d68189bd451ea5855611ef4f208f05a1536f8ddd8acdbdc63",
+      "size": 2560,
+      "source": "qml/CCPill.qml"
+    },
+    {
+      "destination": "qml/Config.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b2b0f8cfd2b1478cef7e8381382169cb1741d25f11a6803ca3cf40b9b7b0aeba",
+      "size": 6956,
+      "source": "qml/Config.qml"
+    },
+    {
+      "destination": "qml/ControlsTab.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f4c3c4c848c1ff02617be8a2ae1c17718df0dd0bab086d525b23abf22a675c69",
+      "size": 10224,
+      "source": "qml/ControlsTab.qml"
+    },
+    {
+      "destination": "qml/Glass.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6999555b554305b40f25a4f0d636dde5333535fb56f4386e633de64262bff6ba",
+      "size": 1262,
+      "source": "qml/Glass.qml"
+    },
+    {
+      "destination": "qml/GlassControl.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aaa5b8a28ee3119c88dc6c9941727304578e8f77cd6a6acbcb6314a55a10bd45",
+      "size": 5642,
+      "source": "qml/GlassControl.qml"
+    },
+    {
+      "destination": "qml/HomeTab.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5ccf487a4a5e6293d985ede1bbd9cba3a1dffab569c8016aab1d5a9303e2d3e3",
+      "size": 15445,
+      "source": "qml/HomeTab.qml"
+    },
+    {
+      "destination": "qml/Hub.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f3fd6e9a00c6a226c430a30f1bb4a24e715bf72513ad5f8c94dc199bd6a64d1d",
+      "size": 53614,
+      "source": "qml/Hub.qml"
+    },
+    {
+      "destination": "qml/Icon.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "993d3eb2d51da1fe476b00dcfbddc2949d87a3eb7823061ea73dc9eb2f941c46",
+      "size": 638,
+      "source": "qml/Icon.qml"
+    },
+    {
+      "destination": "qml/IconButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bc0b6a937920471777fc4a1f9410102a6ad3cd85c96841ad99fb0567ace37d3c",
+      "size": 1538,
+      "source": "qml/IconButton.qml"
+    },
+    {
+      "destination": "qml/IosSwitch.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "263cf18fc663bb4aa6d3b757101dc836ae74933c08f1b93038e0e230b6ed3ae6",
+      "size": 1155,
+      "source": "qml/IosSwitch.qml"
+    },
+    {
+      "destination": "qml/Island.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d32defc37d4b6d6be0382066008fea1c6efe7498825e8ba49e4a304eb1b880ea",
+      "size": 41263,
+      "source": "qml/Island.qml"
+    },
+    {
+      "destination": "qml/IslandWindow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "da9240a5f4f2f7ca56eb5e0e7bdd90b78819877c2ae8117f6e4819ea99791152",
+      "size": 5208,
+      "source": "qml/IslandWindow.qml"
+    },
+    {
+      "destination": "qml/Lens.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "30bf6e01018ab8204b09b28a79387c05a42b3026a0174999d8df0eba18614d18",
+      "size": 125,
+      "source": "qml/Lens.qml"
+    },
+    {
+      "destination": "qml/Marquee.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b521689bc29f21bfb9322b84e590e2952423dd73c38fd9db1705b8cef2624975",
+      "size": 1250,
+      "source": "qml/Marquee.qml"
+    },
+    {
+      "destination": "qml/MediaTab.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a85f800ad763de5cd78b58ed42fe147bb3984020c6c1e6b34d33a4dec5768fd1",
+      "size": 7227,
+      "source": "qml/MediaTab.qml"
+    },
+    {
+      "destination": "qml/MenuRow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "237965da7e1118568199d0f5be589aff3ad46abfbb812f10c9b08e9a0e229813",
+      "size": 3509,
+      "source": "qml/MenuRow.qml"
+    },
+    {
+      "destination": "qml/NotifCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ceafa39954f769deffe9da1fd5ebce2d081d92039e438484439ffb8683f9edd",
+      "size": 21530,
+      "source": "qml/NotifCard.qml"
+    },
+    {
+      "destination": "qml/NotificationCenter.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bfc3ddd2fe2f73cb52905444cbc64e736eeff8ab55d71d231e8fd23bb1221cd3",
+      "size": 10345,
+      "source": "qml/NotificationCenter.qml"
+    },
+    {
+      "destination": "qml/Notifs.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ed6b19598c277097f21f2a55579ff25dd8491992df548a533d26e3395989a8de",
+      "size": 12688,
+      "source": "qml/Notifs.qml"
+    },
+    {
+      "destination": "qml/Ring.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4c8aeec82b549391a5e85aca3232b6b8cab9866a1784d977eccf9a16b0cb093f",
+      "size": 1324,
+      "source": "qml/Ring.qml"
+    },
+    {
+      "destination": "qml/Runtime.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f3e54488d5a52485fb361b6042294a23ffe37adf286cfa07838a5ed4c728b73a",
+      "size": 94,
+      "source": "qml/Runtime.qml"
+    },
+    {
+      "destination": "qml/Segmented.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b511e87052380ba7eddae133679f29550d8935954266aed48b95a3a23119d402",
+      "size": 2419,
+      "source": "qml/Segmented.qml"
+    },
+    {
+      "destination": "qml/SettingsWindow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d9414d149c1b7b9368652f0f05225ac6ee15f75dd35395aa385f42e4ac85e9ef",
+      "size": 34541,
+      "source": "qml/SettingsWindow.qml"
+    },
+    {
+      "destination": "qml/ShellShortcut.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6dab038f02379efa51688717649c0ffe0e79d89d0f956fde1045e565ff86b081",
+      "size": 363,
+      "source": "qml/ShellShortcut.qml"
+    },
+    {
+      "destination": "qml/SliderBar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "be530e618c529be140f79529e40137b7e4ec0b574556843a93ca3e3c79523e23",
+      "size": 2936,
+      "source": "qml/SliderBar.qml"
+    },
+    {
+      "destination": "qml/Theme.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b9f8e7f2d855d1a1c397628fa68538d166c6b0d497a144b7a10375dea7e62ad4",
+      "size": 3520,
+      "source": "qml/Theme.qml"
+    },
+    {
+      "destination": "qml/TimerTab.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0ca4adfb1924038e0568ff15ac05bf2a70663fc09f82db5e5f15f2497e7fd019",
+      "size": 7094,
+      "source": "qml/TimerTab.qml"
+    },
+    {
+      "destination": "qml/TrayPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "79f0c5313b21fa11e4e0e279bb319ec88ffa23d98fd983ba9e7c171f2faaba02",
+      "size": 6215,
+      "source": "qml/TrayPanel.qml"
+    },
+    {
+      "destination": "qml/TrayStrip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e7a8ecdcf8718e15e3396cc1c07477c90f3ccfebd84eb1909afeba0cecdf2e6",
+      "size": 3571,
+      "source": "qml/TrayStrip.qml"
+    },
+    {
+      "destination": "qml/Txt.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0943ebdbc06f1dab30072009a57febb7d9f0c54af6ae1dbf4e44edbb09096d4b",
+      "size": 452,
+      "source": "qml/Txt.qml"
+    },
+    {
+      "destination": "qml/Visualizer.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f4cbadf54bf0446c34948d2d3954635538e2d77e1dbd2ad97c4dcea47df2cbd4",
+      "size": 1231,
+      "source": "qml/Visualizer.qml"
+    },
+    {
+      "destination": "qml/Widget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dd717d5410bf64d68cb447a8f5928de2e5055fa9cb92ecc911d55b4fe8b6bcce",
+      "size": 972,
+      "source": "qml/Widget.qml"
+    },
+    {
+      "destination": "qml/WifiPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "06d222edf020cf7cc1095003bd1b778df0b14074e639b208d8115100d073730e",
+      "size": 8607,
+      "source": "qml/WifiPage.qml"
+    },
+    {
+      "destination": "qml/components/bar/dynamic-island/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d856563ad7e65c40731d6cd746a450f5caf59927189da62c614d91fc5dffc8c8",
+      "size": 1105,
+      "source": "qml/components/bar/dynamic-island/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/dynamic-island/Content.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "54282ba35860c21109bc017b46510af4e6d6d8bf055a88c909ce7d9c920e4463",
+      "size": 13048,
+      "source": "qml/components/launcher/dynamic-island/Content.qml"
+    },
+    {
+      "destination": "qml/components/launcher/dynamic-island/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8520848b05d1c04d2e3f1243a65aea1574393af5ecbaf4524e12950703b43235",
+      "size": 1598,
+      "source": "qml/components/launcher/dynamic-island/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/dynamic-island/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5415cee9c54225867c3061ec5841f425bd163729d2ae0ea48f07f3adb2ef092a",
+      "size": 759,
+      "source": "qml/components/launcher/dynamic-island/Preview.qml"
+    },
+    {
+      "destination": "qml/components/notification/dynamic-island-banner/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "41c73b49ecc1c1485bebb109a0715c48fd4d2d61d77ce0ba8ac86ab99e291cb2",
+      "size": 1968,
+      "source": "qml/components/notification/dynamic-island-banner/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/dynamic-island-banner/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3d8a2f0f3b480a5b3d7ecb49eb56e9b5c1e1da08208307760103b492e71fbd49",
+      "size": 256,
+      "source": "qml/components/notification/dynamic-island-banner/component.toml"
+    },
+    {
+      "destination": "qml/components/notification/dynamic-island-card/GlassControl.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aaa5b8a28ee3119c88dc6c9941727304578e8f77cd6a6acbcb6314a55a10bd45",
+      "size": 5642,
+      "source": "qml/components/notification/dynamic-island-card/GlassControl.qml"
+    },
+    {
+      "destination": "qml/components/notification/dynamic-island-card/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a7b77cbd9ee3730accb3ad5a53b3f947bc0a5a87030f37ed37df9a6828eb59c0",
+      "size": 9950,
+      "source": "qml/components/notification/dynamic-island-card/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/dynamic-island-card/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0005a30cb4afce093a0351618988129170a694a1ef3b90c5d9aeb8408510d3b1",
+      "size": 166,
+      "source": "qml/components/notification/dynamic-island-card/component.toml"
+    },
+    {
+      "destination": "qml/components/notification/dynamic-island-card/shaders/liquidglass.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2671e7950f1d0c4c7629b69528021609fb98041ee1ec44c2438979278300cc0f",
+      "size": 6278,
+      "source": "qml/components/notification/dynamic-island-card/shaders/liquidglass.frag"
+    },
+    {
+      "destination": "qml/components/notification/dynamic-island-card/shaders/liquidglass.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "767e7431b2e5749e826079d82530f948602f928e754774e85b01b55bffad08d3",
+      "size": 9698,
+      "source": "qml/components/notification/dynamic-island-card/shaders/liquidglass.frag.qsb"
+    },
+    {
+      "destination": "qml/components/osd/dynamic-island/GlassControl.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aaa5b8a28ee3119c88dc6c9941727304578e8f77cd6a6acbcb6314a55a10bd45",
+      "size": 5642,
+      "source": "qml/components/osd/dynamic-island/GlassControl.qml"
+    },
+    {
+      "destination": "qml/components/osd/dynamic-island/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3b84e42e58e243ffab8da17c2768932a69fc569a2924166893ad361dcbd1f0a3",
+      "size": 6095,
+      "source": "qml/components/osd/dynamic-island/Main.qml"
+    },
+    {
+      "destination": "qml/components/osd/dynamic-island/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ade3f6032b07647f142c63c826a5d11c5bb52187e51478494f690f33f4534fc2",
+      "size": 172,
+      "source": "qml/components/osd/dynamic-island/component.toml"
+    },
+    {
+      "destination": "qml/components/osd/dynamic-island/shaders/liquidglass.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2671e7950f1d0c4c7629b69528021609fb98041ee1ec44c2438979278300cc0f",
+      "size": 6278,
+      "source": "qml/components/osd/dynamic-island/shaders/liquidglass.frag"
+    },
+    {
+      "destination": "qml/components/osd/dynamic-island/shaders/liquidglass.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "767e7431b2e5749e826079d82530f948602f928e754774e85b01b55bffad08d3",
+      "size": 9698,
+      "source": "qml/components/osd/dynamic-island/shaders/liquidglass.frag.qsb"
+    },
+    {
+      "destination": "qml/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "20a7c1ea13430a0e9b44ff1035adff520e48bbba0122824aeaa30cc907beea7f",
+      "size": 1052,
+      "source": "qml/qmldir"
+    },
+    {
+      "destination": "qml/settings/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e9dd224148251fe9bd4f567fbabe809064b3e7f455febdc23eeeaa1c53b3d739",
+      "size": 751,
+      "source": "qml/settings/Main.qml"
+    },
+    {
+      "destination": "qml/shaders/liquidglass.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2671e7950f1d0c4c7629b69528021609fb98041ee1ec44c2438979278300cc0f",
+      "size": 6278,
+      "source": "qml/shaders/liquidglass.frag"
+    },
+    {
+      "destination": "qml/shaders/liquidglass.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "767e7431b2e5749e826079d82530f948602f928e754774e85b01b55bffad08d3",
+      "size": 9698,
+      "source": "qml/shaders/liquidglass.frag.qsb"
+    },
+    {
+      "destination": "screenshots/bar.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "43394aac82f8795c43878c7df76c2163ce5d0812d36ec48f4387644bd72261ad",
+      "size": 4810,
+      "source": "screenshots/bar.webp"
+    },
+    {
+      "destination": "screenshots/capture.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a23a23429ba615bad16f879aac3c7564180039d3ad6a56ccf82076a231db9294",
+      "size": 13081,
+      "source": "screenshots/capture.json"
+    },
+    {
+      "destination": "screenshots/controls.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c10801c10a0abde3db4e0b36571dc14b750051331376a24a4402e5764d41d005",
+      "size": 122746,
+      "source": "screenshots/controls.webp"
+    },
+    {
+      "destination": "screenshots/desktop.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1a6a1a3d056bf14725e651cb06a90b72236a3697ec494018175b171446d8e792",
+      "size": 1438376,
+      "source": "screenshots/desktop.webp"
+    },
+    {
+      "destination": "screenshots/launcher-capture.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "718852f7e97cb3cfd14076083cfc4ab1198b383cc98fe84358fd76e02ae10e3d",
+      "size": 9554,
+      "source": "screenshots/launcher-capture.json"
+    },
+    {
+      "destination": "screenshots/launcher-search.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5e31792d1084d4cd3a545e973ead49997fd40c4d5fe1533ecb102b8d317d2dd6",
+      "size": 100730,
+      "source": "screenshots/launcher-search.webp"
+    },
+    {
+      "destination": "screenshots/launcher.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "134561991af5376cdc79713b4f19624c5dae3d35514f568f934bb8897d1e2e9b",
+      "size": 89212,
+      "source": "screenshots/launcher.webp"
+    },
+    {
+      "destination": "screenshots/settings.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0455a2ad3d0ebfc00071a68bb2ac1a9883659aecfcaafb82e93c15f2aab7869d",
+      "size": 151156,
+      "source": "screenshots/settings.webp"
+    },
+    {
+      "destination": "screenshots/timer.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cbf09d69910f31e6eec49b6714d2e7a45350a0cd6e763ed32c21f8b01f5edf5c",
+      "size": 10066,
+      "source": "screenshots/timer.webp"
+    },
+    {
+      "destination": "tests/native.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "841fd86a216feab3d14bbf524bdc76dfbb4d448e24f9327070a419613b6db6d0",
+      "size": 236,
+      "source": "tests/native.json"
+    },
+    {
+      "destination": "tests/native.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1e7ff2bc63ee9d403bc597b9d1f813088b4d5e1b7bea8c7bd59922f0e5987f65",
+      "size": 4760,
+      "source": "tests/native.qml"
+    },
+    {
+      "destination": "tests/test_components.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "436efac5f971c4e023c1415cc0131c69fbb37999225ca2da9bbb234a87652f88",
+      "size": 3312,
+      "source": "tests/test_components.py"
+    }
+  ],
+  "id": "dynamic-island",
+  "parts": {
+    "bar": {
+      "bytes": 336369,
+      "files": [
+        "qml/AppIcon.qml",
+        "qml/ArtImage.qml",
+        "qml/BannerStack.qml",
+        "qml/BluetoothPage.qml",
+        "qml/CCButton.qml",
+        "qml/CCPill.qml",
+        "qml/Config.qml",
+        "qml/ControlsTab.qml",
+        "qml/Glass.qml",
+        "qml/GlassControl.qml",
+        "qml/HomeTab.qml",
+        "qml/Hub.qml",
+        "qml/Icon.qml",
+        "qml/IconButton.qml",
+        "qml/IosSwitch.qml",
+        "qml/Island.qml",
+        "qml/IslandWindow.qml",
+        "qml/Lens.qml",
+        "qml/Marquee.qml",
+        "qml/MediaTab.qml",
+        "qml/MenuRow.qml",
+        "qml/NotifCard.qml",
+        "qml/NotificationCenter.qml",
+        "qml/Notifs.qml",
+        "qml/Ring.qml",
+        "qml/Runtime.qml",
+        "qml/Segmented.qml",
+        "qml/SettingsWindow.qml",
+        "qml/ShellShortcut.qml",
+        "qml/SliderBar.qml",
+        "qml/Theme.qml",
+        "qml/TimerTab.qml",
+        "qml/TrayPanel.qml",
+        "qml/TrayStrip.qml",
+        "qml/Txt.qml",
+        "qml/Visualizer.qml",
+        "qml/Widget.qml",
+        "qml/WifiPage.qml",
+        "qml/components/bar/dynamic-island/Main.qml",
+        "qml/components/launcher/dynamic-island/Content.qml",
+        "qml/qmldir",
+        "qml/settings/Main.qml",
+        "qml/shaders/liquidglass.frag.qsb"
+      ]
+    },
+    "core": {
+      "bytes": 18359,
+      "files": [
+        "LICENSE",
+        "PROVENANCE.txt",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 3801144,
+      "files": [
+        "data/KEYBINDINGS.md",
+        "data/keybindings.json",
+        "data/presets/dynamic-island-default.json",
+        "preview.webp",
+        "qml/AppIcon.qml",
+        "qml/ArtImage.qml",
+        "qml/BannerStack.qml",
+        "qml/BluetoothPage.qml",
+        "qml/CCButton.qml",
+        "qml/CCPill.qml",
+        "qml/Config.qml",
+        "qml/ControlsTab.qml",
+        "qml/Glass.qml",
+        "qml/GlassControl.qml",
+        "qml/HomeTab.qml",
+        "qml/Hub.qml",
+        "qml/Icon.qml",
+        "qml/IconButton.qml",
+        "qml/IosSwitch.qml",
+        "qml/Island.qml",
+        "qml/IslandWindow.qml",
+        "qml/Lens.qml",
+        "qml/Marquee.qml",
+        "qml/MediaTab.qml",
+        "qml/MenuRow.qml",
+        "qml/NotifCard.qml",
+        "qml/NotificationCenter.qml",
+        "qml/Notifs.qml",
+        "qml/Ring.qml",
+        "qml/Runtime.qml",
+        "qml/Segmented.qml",
+        "qml/SettingsWindow.qml",
+        "qml/ShellShortcut.qml",
+        "qml/SliderBar.qml",
+        "qml/Theme.qml",
+        "qml/TimerTab.qml",
+        "qml/TrayPanel.qml",
+        "qml/TrayStrip.qml",
+        "qml/Txt.qml",
+        "qml/Visualizer.qml",
+        "qml/Widget.qml",
+        "qml/WifiPage.qml",
+        "qml/components/bar/dynamic-island/Main.qml",
+        "qml/components/launcher/dynamic-island/Content.qml",
+        "qml/components/launcher/dynamic-island/Main.qml",
+        "qml/components/launcher/dynamic-island/Preview.qml",
+        "qml/components/notification/dynamic-island-banner/Main.qml",
+        "qml/components/notification/dynamic-island-banner/component.toml",
+        "qml/components/notification/dynamic-island-card/GlassControl.qml",
+        "qml/components/notification/dynamic-island-card/Main.qml",
+        "qml/components/notification/dynamic-island-card/component.toml",
+        "qml/components/notification/dynamic-island-card/shaders/liquidglass.frag",
+        "qml/components/notification/dynamic-island-card/shaders/liquidglass.frag.qsb",
+        "qml/components/osd/dynamic-island/GlassControl.qml",
+        "qml/components/osd/dynamic-island/Main.qml",
+        "qml/components/osd/dynamic-island/component.toml",
+        "qml/components/osd/dynamic-island/shaders/liquidglass.frag",
+        "qml/components/osd/dynamic-island/shaders/liquidglass.frag.qsb",
+        "qml/qmldir",
+        "qml/settings/Main.qml",
+        "qml/shaders/liquidglass.frag",
+        "qml/shaders/liquidglass.frag.qsb",
+        "screenshots/bar.webp",
+        "screenshots/capture.json",
+        "screenshots/controls.webp",
+        "screenshots/desktop.webp",
+        "screenshots/launcher-capture.json",
+        "screenshots/launcher-search.webp",
+        "screenshots/launcher.webp",
+        "screenshots/settings.webp",
+        "screenshots/timer.webp",
+        "tests/native.json",
+        "tests/native.qml",
+        "tests/test_components.py"
+      ]
+    },
+    "launcher/dynamic-island": {
+      "bytes": 113141,
+      "files": [
+        "qml/Config.qml",
+        "qml/Hub.qml",
+        "qml/Icon.qml",
+        "qml/Notifs.qml",
+        "qml/Runtime.qml",
+        "qml/ShellShortcut.qml",
+        "qml/Theme.qml",
+        "qml/Txt.qml",
+        "qml/components/launcher/dynamic-island/Content.qml",
+        "qml/components/launcher/dynamic-island/Main.qml",
+        "qml/components/launcher/dynamic-island/Preview.qml",
+        "qml/qmldir"
+      ]
+    },
+    "notification/dynamic-island-banner": {
+      "bytes": 123893,
+      "files": [
+        "qml/AppIcon.qml",
+        "qml/Config.qml",
+        "qml/Glass.qml",
+        "qml/Hub.qml",
+        "qml/Icon.qml",
+        "qml/NotifCard.qml",
+        "qml/Notifs.qml",
+        "qml/Runtime.qml",
+        "qml/ShellShortcut.qml",
+        "qml/Theme.qml",
+        "qml/Txt.qml",
+        "qml/components/notification/dynamic-island-banner/Main.qml",
+        "qml/qmldir"
+      ]
+    },
+    "notification/dynamic-island-card": {
+      "bytes": 43649,
+      "files": [
+        "qml/components/notification/dynamic-island-card/GlassControl.qml",
+        "qml/components/notification/dynamic-island-card/Main.qml",
+        "qml/components/notification/dynamic-island-card/shaders/liquidglass.frag.qsb"
+      ]
+    },
+    "osd/dynamic-island": {
+      "bytes": 39794,
+      "files": [
+        "qml/components/osd/dynamic-island/GlassControl.qml",
+        "qml/components/osd/dynamic-island/Main.qml",
+        "qml/components/osd/dynamic-island/shaders/liquidglass.frag.qsb"
+      ]
+    },
+    "preset/dynamic-island-default": {
+      "bytes": 18539,
+      "files": [
+        "data/presets/dynamic-island-default.json"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "barScreenshots": [
+      "screenshots/bar.webp",
+      "screenshots/controls.webp",
+      "screenshots/timer.webp",
+      "screenshots/settings.webp"
+    ],
+    "entry": "qml/components/bar/dynamic-island/Main.qml",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [
+      "recording"
+    ],
+    "ownsSetting": {},
+    "provides": {
+      "launcher": [
+        {
+          "entry": "qml/components/launcher/dynamic-island/Main.qml",
+          "id": "dynamic-island",
+          "name": "Island Search",
+          "preview": "qml/components/launcher/dynamic-island/Preview.qml",
+          "screenshots": [
+            "screenshots/launcher.webp",
+            "screenshots/launcher-search.webp"
+          ]
+        }
+      ],
+      "notification": [
+        {
+          "description": "The Dynamic Island glass banner, one card per notification in Ryoku's notification column. Swipe up or sideways to put it away, pull down to expand its actions.",
+          "entry": "qml/components/notification/dynamic-island-banner/Main.qml",
+          "id": "dynamic-island-banner",
+          "name": "Island Banner"
+        },
+        {
+          "description": "A black notification card with liquid-glass actions and an urgent halo.",
+          "entry": "qml/components/notification/dynamic-island-card/Main.qml",
+          "id": "dynamic-island-card",
+          "name": "Island Card"
+        }
+      ],
+      "osd": [
+        {
+          "description": "A liquid-glass island for volume, microphone, brightness and keyboard changes.",
+          "entry": "qml/components/osd/dynamic-island/Main.qml",
+          "id": "dynamic-island",
+          "name": "Island OSD"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "dynamic-island",
+              "launcher": "dynamic-island",
+              "notification": "dynamic-island-banner",
+              "osd": "dynamic-island"
+            },
+            "settings": {}
+          },
+          "description": "The island bar, its glass notification banners, level OSD and Island Search together.",
+          "file": "data/presets/dynamic-island-default.json",
+          "id": "dynamic-island-default",
+          "name": "Dynamic Island"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "settings",
+      "hubEditor": "",
+      "ipc": "island"
+    },
+    "settingsWindow": "qml/settings/Main.qml",
+    "standaloneBar": true
+  },
+  "version": "1.3.0"
+}

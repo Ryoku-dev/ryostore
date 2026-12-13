@@ -1,0 +1,123 @@
+pragma Singleton
+import QtQuick
+import shell.services as Ryoku
+import "../../"
+
+Item {
+    id: root
+
+    // Serpantinum writes its glyphs into ordinary text, so the style's face must be a Nerd Font. The global
+    // font is used when it is one; otherwise the bar falls back to JetBrainsMono Nerd Font, which
+    // ryoku-desktop ships on every edition, rather than drawing other fonts' private-use glyphs.
+    readonly property string shippedNerdFont: "JetBrainsMono Nerd Font"
+    readonly property string globalFont: Config.globalFontFamily || ""
+    property string fontFamily: /Nerd Font|\bNF[MP]?\b/.test(root.globalFont) ? root.globalFont : root.shippedNerdFont
+    readonly property string iconFont: "JetBrainsMono Nerd Font Mono"
+    readonly property bool iconFontReady: true
+    // Upstream lists the fonts it bundles; Ryoku's Fonts page owns fonts, so
+    // pickers start from the system families.
+    readonly property var bundledNames: []
+
+    property var overrides: Config.getSetting("theme", {})
+    // The python-<theme> preset Ryoku applied last (the shells index's lookApplied), or "".
+    readonly property string appliedPreset: {
+        const applied = Ryoku.Shells.index ? Ryoku.Shells.index.lookApplied : null;
+        return applied && applied.item === "python" ? String(applied.preset || "") : "";
+    }
+    // Python's own radius applies with Ryoku's Subshell design (Settings › Style).
+    readonly property bool authoredShapes: Ryoku.Theme.useSubshellDesign
+    readonly property int borderRadius: Ryoku.Theme.designRadius(overrides.borderRadius !== undefined ? Number(overrides.borderRadius) : 8, Ryoku.Theme.cuts.mid)
+    readonly property int clampedBorderRadius: {
+        if (!Ryoku.Theme.useSubshellDesign) return borderRadius;
+        return Math.floor(borderRadius <= 24 ? borderRadius : 24 + Math.pow(borderRadius - 24, 0.55));
+    }
+
+    readonly property real configuredOpacity: {
+        const value = overrides.elementOpacity !== undefined ? Number(overrides.elementOpacity) : 100;
+        return isNaN(value) ? 1.0 : Math.max(0.2, Math.min(1.0, value / 100.0));
+    }
+    readonly property bool blurBackground: overrides.blurBackground === true
+    readonly property string blurStyle: overrides.blurStyle === "liquid" ? "liquid" : "blur"
+    readonly property real liquidGlassOpacity: 0.1
+    readonly property bool liquidGlass: blurBackground && blurStyle === "liquid"
+    readonly property real elementOpacity: liquidGlass ? liquidGlassOpacity : configuredOpacity
+    readonly property bool glassActive: blurBackground && elementOpacity < 0.999
+
+    readonly property color dockLauncherBase: Ryoku.Theme.surfaceContainerLowest
+    readonly property color dockLauncherText: Ryoku.Theme.onSurface
+    readonly property color dockLauncherSubtext0: Ryoku.Theme.onSurfaceVariant
+    readonly property color dockLauncherSurface0: Ryoku.Theme.surfaceContainer
+    readonly property color dockLauncherSurface1: Ryoku.Theme.surfaceContainerHigh
+    readonly property color dockLauncherSurface2: Ryoku.Theme.surfaceContainerHighest
+    readonly property color dockLauncherAccent: Ryoku.Theme.primary
+    readonly property color dockLauncherOnAccent: Ryoku.Theme.onPrimary
+
+    function mix(a, b, t) {
+        return Qt.rgba(a.r + (b.r - a.r) * t,
+                       a.g + (b.g - a.g) * t,
+                       a.b + (b.b - a.b) * t,
+                       a.a + (b.a - a.a) * t);
+    }
+
+    readonly property color base: Ryoku.Theme.surfaceContainerLowest
+    readonly property color mantle: Ryoku.Theme.surfaceContainerLow
+    readonly property color crust: Ryoku.Theme.surface
+    readonly property color text: Ryoku.Theme.onSurface
+    readonly property color subtext0: Ryoku.Theme.onSurfaceVariant
+    readonly property color subtext1: Ryoku.Theme.onSurfaceVariant
+    readonly property color surface0: Ryoku.Theme.surfaceContainer
+    readonly property color surface1: Ryoku.Theme.surfaceContainerHigh
+    readonly property color surface2: Ryoku.Theme.surfaceContainerHighest
+    readonly property color overlay0: Ryoku.Theme.onSurfaceVariant
+    readonly property color overlay1: Ryoku.Theme.onSurfaceVariant
+    readonly property color overlay2: Ryoku.Theme.onSurfaceVariant
+    readonly property color blue: Ryoku.Theme.primary
+    readonly property color sapphire: Ryoku.Theme.secondary
+    readonly property color peach: Ryoku.Theme.tertiary
+    readonly property color green: Ryoku.Theme.secondary
+    readonly property color red: Ryoku.Theme.error
+    readonly property color mauve: Ryoku.Theme.primary
+    readonly property color pink: Ryoku.Theme.tertiary
+    readonly property color yellow: Ryoku.Theme.tertiary
+    readonly property color maroon: Ryoku.Theme.error
+    readonly property color teal: Ryoku.Theme.secondary
+
+    readonly property color primary: Ryoku.Theme.primary
+    readonly property color surfaceVariant: root.surface0
+    readonly property color primaryContainer: Ryoku.Theme.primaryContainer
+    readonly property color secondaryContainer: Ryoku.Theme.secondaryContainer
+    readonly property color onSurface: root.text
+    readonly property color onSecondaryContainer: Ryoku.Theme.onSecondaryContainer
+    readonly property color lavender: mix(root.blue, root.mauve, 0.45)
+    readonly property color flamingo: mix(root.peach, root.pink, 0.5)
+
+    readonly property var accentNames: ["mauve", "blue", "sapphire", "teal", "green", "yellow", "peach", "red", "maroon", "pink"]
+
+    readonly property var matugenColors: ({
+        "primary": root.mauve.toString(),
+        "primary_container": root.surface0.toString(),
+        "on_primary_container": root.text.toString(),
+        "secondary": root.peach.toString(),
+        "tertiary": root.teal.toString()
+    })
+
+    function faded(color) {
+        return Qt.alpha(color, root.elementOpacity);
+    }
+
+    function reloadColors() {
+        root.updateColors();
+    }
+
+    function updateColors() {
+        root.overrides = Config.getSetting("theme", {});
+    }
+
+    Connections {
+        target: Config
+        function onSettingsLoaded() { root.updateColors(); }
+        function onRawSettingsChanged() { root.updateColors(); }
+    }
+
+    Component.onCompleted: updateColors()
+}

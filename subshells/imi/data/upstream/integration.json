@@ -1,0 +1,35 @@
+{
+  "adapters": [],
+  "bindingSources": [],
+  "derive": [
+    {
+      "extractor": "ii-m3-themes",
+      "from": "qml/assets/themes/*.json",
+      "local": "qml/assets/themes/*.json"
+    },
+    {
+      "extractor": "scheme-presets",
+      "schemes": "ii-m3-themes",
+      "from": "qml/assets/themes/*.json",
+      "local": "qml/assets/themes/*.json",
+      "components": {
+        "bar": "imi",
+        "dock": "ii",
+        "notification": "imi-notification",
+        "osd": "imi-osd",
+        "polkit": "imi-polkit",
+        "powerMenu": "imi-session",
+        "recording": "imi-recording"
+      }
+    }
+  ],
+  "enabled": true,
+  "exceptions": {},
+  "excluded": {},
+  "identityExclusions": {},
+  "origin": "ryoku-original",
+  "reason": "",
+  "rules": [],
+  "schema": 2,
+  "upstreams": []
+}

@@ -1,0 +1,46 @@
+0xta provenance
+===============
+
+Code: Ambxst by Axenide, https://github.com/Axenide/Ambxst, pinned in
+data/upstream/integration.json; per-file digests in data/upstream/lock.json.
+
+Fonts (data/fonts, declared under [[fonts]] in item.toml)
+---------------------------------------------------------
+The Ambxst presets name these families; Ryoku installs them for the user so a
+preset's fonts apply. Every file is unmodified upstream bytes, renamed only.
+Fetched 2026-12-01. The upstream derive step does not fetch them; bump them by
+hand and update this file.
+
+Roboto Condensed (variable, every weight)
+  source  https://github.com/google/fonts/blob/3be84ecb1cb6f259e6766badc72d86fcb28f5232/ofl/robotocondensed/RobotoCondensed%5Bwght%5D.ttf
+  file    data/fonts/RobotoCondensed-wght.ttf
+  sha256  dace262afcee68a5276f200d8026c57221735c0118ab5fda8c2c0d3dc409a8d0
+  licence data/fonts/OFL-RobotoCondensed.txt (ofl/robotocondensed/OFL.txt at the same commit)
+  sha256  0e4cc6ece88573545be2ed25835363662a6182ba4a4c1b5c8feda52add30e8a6
+
+Roboto Mono (variable, every weight)
+  source  https://github.com/google/fonts/blob/3be84ecb1cb6f259e6766badc72d86fcb28f5232/ofl/robotomono/RobotoMono%5Bwght%5D.ttf
+  file    data/fonts/RobotoMono-wght.ttf
+  sha256  66a80e79d17e4c7cabd162e2916578a4cc08fd19eef6e2a643305eae9c567b2b
+  licence data/fonts/OFL-RobotoMono.txt (ofl/robotomono/OFL.txt at the same commit)
+  sha256  50ab8dd54680d3473f649c9db86fece88434d097c7834475c1c72d2f8c429215
+
+Terminus (TTF) 4.49.3, Regular and Bold
+  source  https://files.ax86.net/terminus-ttf/files/latest.zip (terminus-ttf-4.49.3)
+  archive sha256 0ead921d98d99a4590ffe6cd66dc037fc0a2ceea1c735d866ba73fe058257577
+  file    data/fonts/TerminusTTF-4.49.3.ttf
+  sha256  f668ad7884635e112bcfa2ced6ccb9550128f643bf539cb049bd90bd8afbf4b3
+  file    data/fonts/TerminusTTF-Bold-4.49.3.ttf
+  sha256  6be22b2f690c54a848da85cbbb2461843105214ef74f4a71ba139fbeecb25ef5
+  licence data/fonts/OFL-Terminus.txt (the archive's COPYING)
+  sha256  bad278e9c6ac3cfcf8230e279be8b339901c6c64cc9c5c19414c047bf55fc02c
+  Its family name is "Terminus (TTF)", so the preset derive maps Ambxst's
+  "Terminus" onto it (fontFamilies in data/upstream/integration.json).
+
+Iosevka Nerd Font Mono, Regular only (fontconfig synthesises bold)
+  source  https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/Iosevka.tar.xz
+  archive sha256 3b94ea1dc3955756762f977b7677bca671947dd56bc755a6f8465a8e83b5f257
+  file    data/fonts/IosevkaNerdFontMono-Regular.ttf
+  sha256  f803b8eac0897b94eef776c54dd0468cd1780ec065b6877ad839cf79fcc6f162
+  licence data/fonts/OFL-Iosevka.txt (the archive's LICENSE.md)
+  sha256  7484961b97b41985d54c21700e53f7142a7007d72401acbd32c0b9c6a5a0b558

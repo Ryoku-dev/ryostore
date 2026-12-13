@@ -1,0 +1,18 @@
+[
+  {"id":"visualizer","prefix":"pythonVisualizer","label":"Python Visualizer","icon":"graphic_eq","gloss":"音波","kind":"face","sizes":["bars","continuous"]},
+  {"id":"snake","prefix":"pythonSnake","label":"Snake","icon":"widgets","kind":"face","sizes":["default"]},
+  {"id":"time","prefix":"pythonTime","label":"Python Clock","icon":"schedule","gloss":"時計","kind":"face","sizes":["digital","analog","minimal","material","materialAnalog","lumen","lockscreen","stretched"]},
+  {"id":"music","prefix":"pythonMusic","label":"Python Music","icon":"music_note","gloss":"音楽","kind":"face","sizes":["full","round","lyrics","simpleLyrics"]},
+  {"id":"weather","prefix":"pythonWeather","label":"Python Weather","icon":"partly_cloudy_day","gloss":"天気","kind":"face","sizes":["compact","full","round"]},
+  {"id":"image","prefix":"pythonImage","label":"Python Image","icon":"image","gloss":"画像","kind":"face","sizes":["rect","rounded","round"]},
+  {"id":"user","prefix":"pythonUser","label":"Python User","icon":"account_circle","gloss":"人物","kind":"face","sizes":["default","material"]},
+  {"id":"cpu","prefix":"pythonCpu","label":"Python CPU","icon":"developer_board","gloss":"演算","kind":"face","sizes":["default","circle","graph"]},
+  {"id":"ram","prefix":"pythonRam","label":"Python RAM","icon":"memory","gloss":"主存","kind":"face","sizes":["default","circle","graph"]},
+  {"id":"temp","prefix":"pythonTemp","label":"Python Temperature","icon":"device_thermostat","gloss":"温度","kind":"face","sizes":["default","circle","graph"]},
+  {"id":"disk","prefix":"pythonDisk","label":"Python Disk","icon":"hard_drive","gloss":"磁盤","kind":"face","sizes":["default","circle"]},
+  {"id":"battery","prefix":"pythonBattery","label":"Python Battery","icon":"battery_full","gloss":"電池","kind":"face","sizes":["default","circle"]},
+  {"id":"github","prefix":"pythonGithub","label":"Python GitHub","icon":"code","gloss":"貢献","kind":"face","sizes":["default"]},
+  {"id":"notes","prefix":"pythonNotes","label":"Python Notes","icon":"notes","gloss":"付箋","kind":"face","sizes":["default"]},
+  {"id":"timer","prefix":"pythonTimer","label":"Python Timer","icon":"timer","gloss":"計時","kind":"face","sizes":["timer","stopwatch","pomodoro"]},
+  {"id":"text","prefix":"pythonText","label":"Python Text","icon":"title","gloss":"文字","kind":"face","sizes":["default"]}
+]

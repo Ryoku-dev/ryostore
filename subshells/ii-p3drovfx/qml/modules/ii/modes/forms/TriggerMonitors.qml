@@ -1,0 +1,52 @@
+pragma ComponentBehavior: Bound
+import "../../../../services"
+import "../../../common"
+import "../../../common/widgets"
+import "../../../common/functions"
+import ".."
+import "../../clock/components"
+import QtQuick
+import QtQuick.Layouts
+import Quickshell.Hyprland
+
+/**
+ * Parameters of the `monitors` condition. `row` is the TriggerRow this form
+ * unfolds from; every change goes back through it.
+ */
+ColumnLayout {
+    required property var row
+
+    spacing: 10
+
+    RowLayout {
+        spacing: 10
+
+        FormLabel {
+            text: Translation.tr("At least")
+        }
+
+        ClockStepper {
+            from: 1
+            to: 16
+            value: row.trigger.count
+            onMoved: v => row.set({ count: v })
+        }
+
+        FormLabel {
+            text: Translation.tr("monitors connected")
+        }
+    }
+
+    ChipInput {
+        Layout.fillWidth: true
+        values: row.trigger.names
+        placeholder: Translation.tr("Or a specific monitor name")
+        suggestions: Array.from(Hyprland.monitors.values).map(m => ({ label: m.name, value: m.name }))
+        onChanged: list => row.set({ names: list })
+    }
+
+    FormHint {
+        visible: row.trigger.names.length > 0
+        text: Translation.tr("With names set, the count is ignored.")
+    }
+}

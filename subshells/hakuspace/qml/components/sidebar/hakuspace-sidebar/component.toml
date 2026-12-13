@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "HakuSpace Control Center"
+description = "HakuSpace's Control Center grid: quick toggles, brightness and volume sliders, power profile and power actions."

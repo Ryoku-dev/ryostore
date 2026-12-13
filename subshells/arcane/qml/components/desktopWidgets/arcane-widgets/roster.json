@@ -1,0 +1,168 @@
+[
+  {
+    "id": "astrarium",
+    "prefix": "arcaneAstrarium",
+    "label": "Arcane Astrarium",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "schedule"
+  },
+  {
+    "id": "muse",
+    "prefix": "arcaneMuse",
+    "label": "Arcane Muse",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "music_note"
+  },
+  {
+    "id": "wheel",
+    "prefix": "arcaneWheel",
+    "label": "Arcane Wheel",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "memory"
+  },
+  {
+    "id": "quickdeck",
+    "prefix": "arcaneQuickDeck",
+    "label": "Arcane Deck Quick Access",
+    "kind": "canvas",
+    "sizes": [
+      "vertical",
+      "horizontal"
+    ],
+    "style": "original",
+    "icon": "style"
+  },
+  {
+    "id": "visualiser",
+    "prefix": "arcaneVisualiser",
+    "label": "Arcane Celestial Visualiser",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "graphic_eq"
+  },
+  {
+    "id": "weather",
+    "prefix": "arcaneWeather",
+    "label": "Arcane Weather Almanac",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "cloud"
+  },
+  {
+    "id": "decor-magician",
+    "prefix": "arcaneDecorMagician",
+    "label": "Arcane The Magician (Decorative)",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "style"
+  },
+  {
+    "id": "decor-priestess",
+    "prefix": "arcaneDecorPriestess",
+    "label": "Arcane The High Priestess (Decorative)",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "style"
+  },
+  {
+    "id": "decor-hermit",
+    "prefix": "arcaneDecorHermit",
+    "label": "Arcane The Hermit (Decorative)",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "style"
+  },
+  {
+    "id": "decor-wheel",
+    "prefix": "arcaneDecorWheel",
+    "label": "Arcane Wheel of Fortune (Decorative)",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "style"
+  },
+  {
+    "id": "decor-temperance",
+    "prefix": "arcaneDecorTemperance",
+    "label": "Arcane Temperance (Decorative)",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "style"
+  },
+  {
+    "id": "decor-star",
+    "prefix": "arcaneDecorStar",
+    "label": "Arcane The Star (Decorative)",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "style"
+  },
+  {
+    "id": "decor-moon",
+    "prefix": "arcaneDecorMoon",
+    "label": "Arcane The Moon (Decorative)",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "style"
+  },
+  {
+    "id": "decor-sun",
+    "prefix": "arcaneDecorSun",
+    "label": "Arcane The Sun (Decorative)",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "style"
+  },
+  {
+    "id": "decor-chariot",
+    "prefix": "arcaneDecorChariot",
+    "label": "Arcane The Chariot (Decorative)",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "style"
+  }
+]

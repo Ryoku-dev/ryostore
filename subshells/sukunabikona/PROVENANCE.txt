@@ -1,0 +1,87 @@
+Sukunabikona was designed and authored by aethctl in 2026 for the Ryoku
+showcase/ricing competition.
+
+The Ryostore edition is derived from the author's standalone v19 prototype. The
+store port keeps that approved visual composition while replacing its prototype
+Hyprland, MPRIS, PipeWire and palette polling seams with Ryoku's public Wm,
+Media, Audio, AudioBars, Sysinfo, StatsFeed, Network, Session and Theme services.
+
+No third-party artwork, code, or remote assets are bundled. The store preview is
+made from a real capture of the author's running Ryoku desktop.
+
+2026-11-29 Hyperion v2 migration
+`qml/components/bar/sukunabikona/Main.qml` owns both modes of the same adaptive bar. `qml/components/RyokuRail.qml` is its expanded view, driven by the bar controller. The rail and compact pills are mutually exclusive layouts, not separate launcher or dock products.
+Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
+route to the platform selection. Existing source licences and credits are kept.
+Native media and runtime provenance: screenshots/capture.json.
+Captured on a private niri/Xvfb output against the existing Python forest
+wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d6235014)
+with a matugen dry-run palette; no fake UI, compositing or retouching. Original
+raw PNGs, real layer snapshots and logs remain at the artifact paths in those
+JSON files. New downloads stay paused pending actual measurements and owner test.
+
+1.2.0 (2026-11-30): sukunabikona-default preset added; it selects this bar, the item's only part.
+
+2.0.0 development: added six adaptive layouts, saved style picker and native
+state tests. New gallery is direct Quickshell output on a neutral generated
+gradient, with no image compositing. The historical 1.2.0 measurement is not
+carried forward to this version.
+
+2.0.1 development: visibility-aware geometry, native typography, refined rail
+and distinct material treatments. Gallery recaptured directly from the private
+compositor, with no compositing or retouching.
+
+2.0.2 development: exact-sized rail layer surface, stronger translucency,
+new native rail capture and successful repeat of adaptive state checks.
+
+2.0.3 development: compact ribbon redesign, content-driven media width,
+workspace occupancy, direct playback controls and new native compact capture.
+
+2.0.5 development: dedicated Kairo command deck, native 96px/44px surface
+checks, compact telemetry, vector transport, and fresh native gallery captures.
+
+2.0.7 development: simplified Kairo typography, geometry and segmented
+readouts; removed decorative section headings and recaptured both states.
+
+2.0.8 development: dedicated solid-tonal Shinkai composition, expressive
+geometry and animated control shapes. Expanded and compact gallery recaptured.
+
+2.0.9 development: compact Shinkai media, circular artwork mask, aligned
+workspace rail, reduced geometry and fresh native gallery captures.
+
+2.0.10 development: live Matugen role bindings, connected workspace
+segments, refined transport icons and new native gallery captures.
+
+2.0.11 development: dedicated minimal Tsukiyo rail and fresh native
+expanded and compact captures.
+
+2.0.12 development: refined Tsukiyo compact rail with masked circular
+artwork, outlined transport, typography and updated native captures.
+
+2.0.13 development: dedicated Kintsugi instrument sheet, shared Lithic
+roles, cut geometry and finite plaque motion. Native gallery recaptured.
+
+2.0.14 development: printed-sheet Kintsugi refinement, workspace folio,
+registration crosses, quiet controls and neutral hairline divisions.
+
+2.0.15 development: flagship Lithic hero sheet, monumental clock, rolling
+folio, registered media plate and common ruler. Fresh native captures.
+
+2.0.16 development: local live Matugen roles, compact editorial sheet,
+miniature folio and ruler. Dark and light palette reload tests passed.
+
+2.0.17 development: three anchored compact Kintsugi sheets, independent
+registration and rulers, input region masking and native module checks.
+
+2.0.18 development: slim tiled Kintsugi plates and compact typography,
+registered artwork, controls and rulers. Expanded composition preserved.
+
+2.0.19 development: five dedicated styles, retired generic layouts removed,
+legacy selection migration and updated picker capture.
+
+2.0.20 development: interruptible two-phase adaptive motion for all five
+styles. Native intermediate frames and reduced-motion checks passed.
+
+2.1.0: renamed product to Morph and styles to Default, Terminal, Material 3,
+Minimal and Lithic. Stable install and preference identities preserved.
+Storefront listing moved to Subshells. Final native captures and checks.

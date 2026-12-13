@@ -1,0 +1,1213 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/karuma",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "da314ddcceb60a2dedefda45dfd879561eca9a3dea2789b5920a4a7be3d1ff9b",
+      "size": 1071,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "PROVENANCE.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4231862ce5d567329311c5c7df2ded835a20b1370621071a01b838fe6ef530a3",
+      "size": 1980,
+      "source": "PROVENANCE.txt"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "651f751d8bd36491c06a654a5ca76c3ea283c4814c1e672d415f587f7d750a31",
+      "size": 6936,
+      "source": "README.md"
+    },
+    {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "27fa5247fc5a1a6f849b7a20c00fde477e7250fd9d797998fd2c77d36aa22da8",
+      "size": 2313,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7973a8f9d2394293d02e546c3833a4c81932de5bafed3c3e1f774e714ddaaf90",
+      "size": 3918,
+      "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/karuma-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ef0afb8e37c654ed71f6cdf4347c2dd1fb1412f4cfad5571d87a2c86d1dac499",
+      "size": 95,
+      "source": "data/presets/karuma-default.json"
+    },
+    {
+      "destination": "data/settings/karuma-settings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e7e164570b89e72b063eb9367f82ac26bc43eef43edeb8e658bff78331e0429c",
+      "size": 11430,
+      "source": "data/settings/karuma-settings.json"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7dff0a3832b4d05e3292149e5b1909ba04e4b5ec34a0697020feeb519acf0ab1",
+      "size": 1227,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bb8f47b090119d44bc31242a3e1ea9c9bdf0a68c2a63a8a184728a9ec59e4455",
+      "size": 1438524,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/ActionButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b03ea86f342ab143df312ea378e78dda2bcf1db4cc5b5aa8c4ca4cfa0fb262f6",
+      "size": 2235,
+      "source": "qml/ActionButton.qml"
+    },
+    {
+      "destination": "qml/BarSurface.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0f86a5f20bd43bf96524b2f7f831ffdd7ae2d3372d97dc815b7a0f3e691aa796",
+      "size": 74317,
+      "source": "qml/BarSurface.qml"
+    },
+    {
+      "destination": "qml/Calendar.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aa6c3ebe4aa54a641811fa18e03f9a4d326ec36fab13de929887d4c7fc804058",
+      "size": 1841,
+      "source": "qml/Calendar.js"
+    },
+    {
+      "destination": "qml/Eyebrow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7e29675c6466804144d8c899572eeacafd8f31159e880ae4eb7c763638a65f73",
+      "size": 389,
+      "source": "qml/Eyebrow.qml"
+    },
+    {
+      "destination": "qml/InkMath.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2fc1184bb0491dba59e05add49a040ba728167c590234c6a095c873c80f539df",
+      "size": 2860,
+      "source": "qml/InkMath.js"
+    },
+    {
+      "destination": "qml/KarumaConfig.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de4d0ddade2fe10b255daac9bb2478c5fb18248e016169f700edca685e69177b",
+      "size": 5737,
+      "source": "qml/KarumaConfig.qml"
+    },
+    {
+      "destination": "qml/KarumaData.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "735b66152903b02c40895c08c48ddc3a69dbae9a3e166d509cec527746fc7ca2",
+      "size": 2895,
+      "source": "qml/KarumaData.js"
+    },
+    {
+      "destination": "qml/KarumaHub.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4e80706835e5e1e2cd7cf52f3a5b05cb7e1d8f9f3b32644dfc1319403860c9b8",
+      "size": 106961,
+      "source": "qml/KarumaHub.qml"
+    },
+    {
+      "destination": "qml/KarumaNowPlaying.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4035ba6ddd0dfc391b8ff3d82559af743dae4f631c15465f9f03e3410574d099",
+      "size": 16686,
+      "source": "qml/KarumaNowPlaying.qml"
+    },
+    {
+      "destination": "qml/KarumaPalette.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2ec05ed13e7d92aacb081bde69426a30e81f54713b08624c106b7792bbfc96e0",
+      "size": 12036,
+      "source": "qml/KarumaPalette.qml"
+    },
+    {
+      "destination": "qml/KarumaPlugins.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7115a3eaafed5c37f46ad8eea9c22d2c1b6d933dbccbd740b8bb039ef0ecea33",
+      "size": 4112,
+      "source": "qml/KarumaPlugins.qml"
+    },
+    {
+      "destination": "qml/KarumaProfiles.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "564e73e35ba23ceed700bfde7f7689d553533a236988f6daaddad0c5281ecf59",
+      "size": 2993,
+      "source": "qml/KarumaProfiles.qml"
+    },
+    {
+      "destination": "qml/KarumaSchema.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "62e3ff9733a758183e444572016613229e2d09daaf85c19eb41df405202d6d55",
+      "size": 31053,
+      "source": "qml/KarumaSchema.js"
+    },
+    {
+      "destination": "qml/KarumaTray.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5b56fcdd5cff0ada157315159f694a103ef7b5f383a8e3837b4fd7c681a7167f",
+      "size": 8626,
+      "source": "qml/KarumaTray.qml"
+    },
+    {
+      "destination": "qml/KarumaTrayMenu.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "82f9b2e83dee84ef4c78a1ef736b04c9c941a19bdb8b1e0d06f5b07d3dc52228",
+      "size": 10433,
+      "source": "qml/KarumaTrayMenu.qml"
+    },
+    {
+      "destination": "qml/LevelRow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3a9c5a654fc62d2934a8f560ba15fa6f7323282e6e7dd58a72374baabe6e26cf",
+      "size": 4521,
+      "source": "qml/LevelRow.qml"
+    },
+    {
+      "destination": "qml/PaperButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2952a9dc511c0ddef8f2adf3c42163e22b43e24987b68bbc011b4228b9680d9e",
+      "size": 3910,
+      "source": "qml/PaperButton.qml"
+    },
+    {
+      "destination": "qml/PopupFrame.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0a792aa9a3519a6e3de17b5594aa86203bee628035e2fd609f300b25ff773816",
+      "size": 1340,
+      "source": "qml/PopupFrame.qml"
+    },
+    {
+      "destination": "qml/PopupHeader.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0350f2ea8f1b9278c3d7e6bf569d7620d36e50198531761d8a22c5f46d2c55e4",
+      "size": 2622,
+      "source": "qml/PopupHeader.qml"
+    },
+    {
+      "destination": "qml/QuickSettings.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f40be4460daf371eef7bc931ca59f84763fdd5acf2e7644e44da3ed9de6dde6a",
+      "size": 6919,
+      "source": "qml/QuickSettings.qml"
+    },
+    {
+      "destination": "qml/RailSurface.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7392e5cbf384fc2cd2fcee367c1543b3d4f1a4d348cce84d9c11738d7dc85fad",
+      "size": 35780,
+      "source": "qml/RailSurface.qml"
+    },
+    {
+      "destination": "qml/RollText.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c232f0c31e18eb3542cd6816067fc35a60cbbfe46b561a8c9f4b47d13c5634a6",
+      "size": 1533,
+      "source": "qml/RollText.qml"
+    },
+    {
+      "destination": "qml/SpaceTile.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7d90eefb4a7c561a806039798661106f9d240932448845e6057bf9f267698f15",
+      "size": 2058,
+      "source": "qml/SpaceTile.qml"
+    },
+    {
+      "destination": "qml/Title.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "02611cc1ee7b4d2e9569ba1c0075d315f2e536490895ab828d17c1744c773f3a",
+      "size": 2462,
+      "source": "qml/Title.js"
+    },
+    {
+      "destination": "qml/TrayMenuGroup.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4981eb20e7d81f4154f59a96e656adc099f7f49b235f31b1c5223441ba8fd6d6",
+      "size": 680,
+      "source": "qml/TrayMenuGroup.js"
+    },
+    {
+      "destination": "qml/assets/fonts/Fraunces-Italic.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b24448c43702fac4ee856781d461a0dfba8d8e594b6e8e190234b75fed2c0e01",
+      "size": 414904,
+      "source": "qml/assets/fonts/Fraunces-Italic.ttf"
+    },
+    {
+      "destination": "qml/assets/fonts/Fraunces-OFL.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+      "size": 4391,
+      "source": "qml/assets/fonts/Fraunces-OFL.txt"
+    },
+    {
+      "destination": "qml/assets/fonts/Fraunces.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+      "size": 360440,
+      "source": "qml/assets/fonts/Fraunces.ttf"
+    },
+    {
+      "destination": "qml/assets/fonts/SpaceGrotesk-OFL.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
+      "size": 4495,
+      "source": "qml/assets/fonts/SpaceGrotesk-OFL.txt"
+    },
+    {
+      "destination": "qml/assets/fonts/SpaceGrotesk.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72",
+      "size": 136676,
+      "source": "qml/assets/fonts/SpaceGrotesk.ttf"
+    },
+    {
+      "destination": "qml/assets/fonts/YujiBoku-OFL.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ef7c85c72ae94381c8bc4832ae4e6fbabdeafa2bb8a31313cd75dce95a690256",
+      "size": 4386,
+      "source": "qml/assets/fonts/YujiBoku-OFL.txt"
+    },
+    {
+      "destination": "qml/assets/fonts/YujiBoku.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1a7ce6c7b2a5de5792ce6e84d960ad0df9eb4116f574ce6c152e4056387c97ad",
+      "size": 659404,
+      "source": "qml/assets/fonts/YujiBoku.ttf"
+    },
+    {
+      "destination": "qml/assets/ink/ash.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ebb215bd336bf90b4b7fb75a3530030cdaef87a1db64dbe725c6c44ecb8fdfe2",
+      "size": 6328,
+      "source": "qml/assets/ink/ash.png"
+    },
+    {
+      "destination": "qml/assets/ink/charcoal.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9ad1391a0c42723b846c2f1d4ef038b96e75a773abd593b348b6bb7a2b6d07a6",
+      "size": 6224,
+      "source": "qml/assets/ink/charcoal.png"
+    },
+    {
+      "destination": "qml/assets/ink/cinnabar.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6be39c2386c84dba9d2851b66df91e119c0197c881367044e5ecade110486f6f",
+      "size": 6137,
+      "source": "qml/assets/ink/cinnabar.png"
+    },
+    {
+      "destination": "qml/assets/ink/ivory.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "565c69f502a3156c7b4f7fc88e7f4488998ae2e7385405dbdda59ef40882f201",
+      "size": 6114,
+      "source": "qml/assets/ink/ivory.png"
+    },
+    {
+      "destination": "qml/components/bar/karuma/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0b9895955b49486fa5705ad15950d71a13a25f17fead852fdb7ae69e4b9a15af",
+      "size": 89699,
+      "source": "qml/components/bar/karuma/Main.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/karuma-quick/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f7a37ce2e8b34eb6b0c0d2684d15b3963fb4c2150d6c74bcc9ceb65f791ed60a",
+      "size": 3605,
+      "source": "qml/components/sidebar/karuma-quick/Main.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/karuma-quick/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ea3bac54062965743f41ae23bf718bb15005b4c0c6347d921b9966e1bc7b5b15",
+      "size": 312,
+      "source": "qml/components/sidebar/karuma-quick/component.toml"
+    },
+    {
+      "destination": "qml/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "18000137fd0c58bf840fd172c2bfe3d1d333d555f4d04d1c3a298c7faea2d679",
+      "size": 578,
+      "source": "qml/qmldir"
+    },
+    {
+      "destination": "screenshots/bar.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ca11856cbcab49d54ef621315ef9b988de3451bbc5d136e6556dc38eaa2ad095",
+      "size": 42392,
+      "source": "screenshots/bar.webp"
+    },
+    {
+      "destination": "screenshots/capture.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f02d73ae7e65c9f2e7662b81c3c21d712e04096be8f3ca6494ac69156801885b",
+      "size": 12115,
+      "source": "screenshots/capture.json"
+    },
+    {
+      "destination": "screenshots/desktop.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bb8f47b090119d44bc31242a3e1ea9c9bdf0a68c2a63a8a184728a9ec59e4455",
+      "size": 1438524,
+      "source": "screenshots/desktop.webp"
+    },
+    {
+      "destination": "screenshots/quick.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "185bb5ab7a6d37ffb9dd7b48d918f8abfde4fa4667f45f5f36b07ec33f64a229",
+      "size": 32820,
+      "source": "screenshots/quick.webp"
+    },
+    {
+      "destination": "screenshots/settings.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3cdcebc788c825556c22549461bfa18df6852c61f02c516ebd5a8417038d8d93",
+      "size": 161468,
+      "source": "screenshots/settings.webp"
+    },
+    {
+      "destination": "tests/Calendar.test.mjs",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3c5f12fc660317358fe976cb96d926cfa69d96584c329ebd66058c2a1fafcf68",
+      "size": 1624,
+      "source": "tests/Calendar.test.mjs"
+    },
+    {
+      "destination": "tests/KarumaSchema.test.mjs",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fe242854f2dc95d46c89474fb72545f0a34a1f921138e55e81b6e942f99804b0",
+      "size": 12301,
+      "source": "tests/KarumaSchema.test.mjs"
+    },
+    {
+      "destination": "tests/native.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "803b61b47e90e12c9445198019eed7743a6da8971c05e62734a05020b2426313",
+      "size": 135,
+      "source": "tests/native.json"
+    },
+    {
+      "destination": "tests/native.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e3fe1b6533e622370507ce20191942c1a9fcab679ac3f1afad2612240d2ca539",
+      "size": 4627,
+      "source": "tests/native.qml"
+    },
+    {
+      "destination": "tests/test_components.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5c9c19ae8f5fbba3de2014a411f966010416f5f3b704345e80410a3d942f4836",
+      "size": 3188,
+      "source": "tests/test_components.py"
+    },
+    {
+      "destination": "tests/test_settings.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f983b00bb0f4270773bb078cdb18dd5109655fc1e54ce824b6156dfeef3386a1",
+      "size": 2491,
+      "source": "tests/test_settings.py"
+    }
+  ],
+  "id": "karuma",
+  "parts": {
+    "bar": {
+      "bytes": 2006801,
+      "files": [
+        "qml/ActionButton.qml",
+        "qml/BarSurface.qml",
+        "qml/Calendar.js",
+        "qml/Eyebrow.qml",
+        "qml/InkMath.js",
+        "qml/KarumaConfig.qml",
+        "qml/KarumaData.js",
+        "qml/KarumaHub.qml",
+        "qml/KarumaNowPlaying.qml",
+        "qml/KarumaPalette.qml",
+        "qml/KarumaPlugins.qml",
+        "qml/KarumaProfiles.qml",
+        "qml/KarumaSchema.js",
+        "qml/KarumaTray.qml",
+        "qml/LevelRow.qml",
+        "qml/PaperButton.qml",
+        "qml/PopupFrame.qml",
+        "qml/PopupHeader.qml",
+        "qml/QuickSettings.qml",
+        "qml/RailSurface.qml",
+        "qml/RollText.qml",
+        "qml/SpaceTile.qml",
+        "qml/Title.js",
+        "qml/assets/fonts/Fraunces-Italic.ttf",
+        "qml/assets/fonts/Fraunces.ttf",
+        "qml/assets/fonts/SpaceGrotesk.ttf",
+        "qml/assets/fonts/YujiBoku.ttf",
+        "qml/components/bar/karuma/Main.qml",
+        "qml/qmldir"
+      ]
+    },
+    "core": {
+      "bytes": 11214,
+      "files": [
+        "LICENSE",
+        "PROVENANCE.txt",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 5227871,
+      "files": [
+        "data/KEYBINDINGS.md",
+        "data/keybindings.json",
+        "data/presets/karuma-default.json",
+        "data/settings/karuma-settings.json",
+        "preview.webp",
+        "qml/ActionButton.qml",
+        "qml/BarSurface.qml",
+        "qml/Calendar.js",
+        "qml/Eyebrow.qml",
+        "qml/InkMath.js",
+        "qml/KarumaConfig.qml",
+        "qml/KarumaData.js",
+        "qml/KarumaHub.qml",
+        "qml/KarumaNowPlaying.qml",
+        "qml/KarumaPalette.qml",
+        "qml/KarumaPlugins.qml",
+        "qml/KarumaProfiles.qml",
+        "qml/KarumaSchema.js",
+        "qml/KarumaTray.qml",
+        "qml/KarumaTrayMenu.qml",
+        "qml/LevelRow.qml",
+        "qml/PaperButton.qml",
+        "qml/PopupFrame.qml",
+        "qml/PopupHeader.qml",
+        "qml/QuickSettings.qml",
+        "qml/RailSurface.qml",
+        "qml/RollText.qml",
+        "qml/SpaceTile.qml",
+        "qml/Title.js",
+        "qml/TrayMenuGroup.js",
+        "qml/assets/fonts/Fraunces-Italic.ttf",
+        "qml/assets/fonts/Fraunces-OFL.txt",
+        "qml/assets/fonts/Fraunces.ttf",
+        "qml/assets/fonts/SpaceGrotesk-OFL.txt",
+        "qml/assets/fonts/SpaceGrotesk.ttf",
+        "qml/assets/fonts/YujiBoku-OFL.txt",
+        "qml/assets/fonts/YujiBoku.ttf",
+        "qml/assets/ink/ash.png",
+        "qml/assets/ink/charcoal.png",
+        "qml/assets/ink/cinnabar.png",
+        "qml/assets/ink/ivory.png",
+        "qml/components/bar/karuma/Main.qml",
+        "qml/components/sidebar/karuma-quick/Main.qml",
+        "qml/components/sidebar/karuma-quick/component.toml",
+        "qml/qmldir",
+        "screenshots/bar.webp",
+        "screenshots/capture.json",
+        "screenshots/desktop.webp",
+        "screenshots/quick.webp",
+        "screenshots/settings.webp",
+        "tests/Calendar.test.mjs",
+        "tests/KarumaSchema.test.mjs",
+        "tests/native.json",
+        "tests/native.qml",
+        "tests/test_components.py",
+        "tests/test_settings.py"
+      ]
+    },
+    "preset/karuma-default": {
+      "bytes": 11309,
+      "files": [
+        "data/presets/karuma-default.json"
+      ]
+    },
+    "settings/karuma-settings": {
+      "bytes": 22644,
+      "files": [
+        "data/settings/karuma-settings.json"
+      ]
+    },
+    "sidebar/karuma-quick": {
+      "bytes": 1658208,
+      "files": [
+        "qml/Eyebrow.qml",
+        "qml/InkMath.js",
+        "qml/KarumaConfig.qml",
+        "qml/KarumaPalette.qml",
+        "qml/KarumaSchema.js",
+        "qml/LevelRow.qml",
+        "qml/PaperButton.qml",
+        "qml/PopupFrame.qml",
+        "qml/PopupHeader.qml",
+        "qml/QuickSettings.qml",
+        "qml/assets/fonts/Fraunces-Italic.ttf",
+        "qml/assets/fonts/Fraunces.ttf",
+        "qml/assets/fonts/SpaceGrotesk.ttf",
+        "qml/assets/fonts/YujiBoku.ttf",
+        "qml/components/sidebar/karuma-quick/Main.qml",
+        "qml/qmldir"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "barScreenshots": [
+      "screenshots/bar.webp",
+      "screenshots/quick.webp",
+      "screenshots/settings.webp"
+    ],
+    "entry": "qml/components/bar/karuma/Main.qml",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [
+      "recording"
+    ],
+    "ownsSetting": {},
+    "provides": {
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "karuma",
+              "sidebar": "karuma-quick"
+            },
+            "settings": {}
+          },
+          "file": "data/presets/karuma-default.json",
+          "id": "karuma-default",
+          "name": "Karuma"
+        }
+      ],
+      "settings": [
+        {
+          "data": {
+            "pages": [
+              {
+                "icon": "palette",
+                "id": "appearance",
+                "rows": [
+                  {
+                    "control": "segmented",
+                    "default": "strip",
+                    "detail": "One continuous strip, or each lane on its own island.",
+                    "id": "layout",
+                    "key": "layout",
+                    "label": "Layout",
+                    "options": [
+                      {
+                        "label": "Strip",
+                        "value": "strip"
+                      },
+                      {
+                        "label": "Islands",
+                        "value": "islands"
+                      }
+                    ],
+                    "section": "strip"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 38,
+                    "detail": "Logical height of a top or bottom Karuma. Side rails use Rail width.",
+                    "id": "height",
+                    "key": "height",
+                    "label": "Thickness",
+                    "max": 80,
+                    "min": 28,
+                    "section": "strip",
+                    "step": 1,
+                    "unit": "px"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 0.95,
+                    "detail": "Scales the whole strip together: its height, icons, text and spacing.",
+                    "id": "scale",
+                    "key": "scale",
+                    "label": "Bar size",
+                    "max": 1.8,
+                    "min": 0.65,
+                    "pct": true,
+                    "section": "strip",
+                    "step": 0.05
+                  },
+                  {
+                    "control": "picker",
+                    "default": "kanji",
+                    "id": "workspaceStyle",
+                    "key": "workspaceStyle",
+                    "label": "Workspace style",
+                    "options": [
+                      {
+                        "label": "Kanji",
+                        "value": "kanji"
+                      },
+                      {
+                        "label": "Numbers",
+                        "value": "numbers"
+                      },
+                      {
+                        "label": "Roman",
+                        "value": "roman"
+                      },
+                      {
+                        "label": "Dashes",
+                        "value": "dashes"
+                      },
+                      {
+                        "label": "Dots",
+                        "value": "dots"
+                      }
+                    ],
+                    "section": "strip"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 0.77,
+                    "detail": "How solid the strip's paper is. The ink on it stays fully drawn.",
+                    "id": "opacity",
+                    "key": "opacity",
+                    "label": "Background opacity",
+                    "max": 1,
+                    "min": 0.05,
+                    "pct": true,
+                    "section": "surface",
+                    "step": 0.01
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "detail": "Gaps and rounded shapes apply only while the bar floats; a full-width bar is edge to edge and square.",
+                    "id": "floating",
+                    "key": "floating",
+                    "label": "Floating",
+                    "section": "surface"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "rounded",
+                    "id": "shape",
+                    "key": "shape",
+                    "label": "Shape",
+                    "options": [
+                      {
+                        "label": "Square",
+                        "value": "square"
+                      },
+                      {
+                        "label": "Rounded",
+                        "value": "rounded"
+                      },
+                      {
+                        "label": "Pill",
+                        "value": "pill"
+                      }
+                    ],
+                    "section": "surface"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 12,
+                    "detail": "Rounded surfaces use this radius. Pill still follows half the surface thickness.",
+                    "id": "cornerRadius",
+                    "key": "cornerRadius",
+                    "label": "Outer radius",
+                    "max": 48,
+                    "min": 0,
+                    "section": "surface",
+                    "step": 1,
+                    "unit": "px"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 1,
+                    "id": "borderWidth",
+                    "key": "borderWidth",
+                    "label": "Border width",
+                    "max": 4,
+                    "min": 0,
+                    "section": "surface",
+                    "step": 0.5,
+                    "unit": "px"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 1,
+                    "id": "borderOpacity",
+                    "key": "borderOpacity",
+                    "label": "Border opacity",
+                    "max": 1,
+                    "min": 0,
+                    "pct": true,
+                    "section": "surface",
+                    "step": 0.01
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "paper",
+                    "detail": "Fades, slides and transitions on the strip, its pop-ups and menus. Off makes every change immediate.",
+                    "id": "motion",
+                    "key": "motion",
+                    "label": "Animations",
+                    "options": [
+                      {
+                        "label": "On",
+                        "value": "paper"
+                      },
+                      {
+                        "label": "Off",
+                        "value": "still"
+                      }
+                    ],
+                    "section": "ink"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 1,
+                    "id": "textScale",
+                    "key": "textScale",
+                    "label": "Text scale",
+                    "max": 1.8,
+                    "min": 0.65,
+                    "pct": true,
+                    "section": "ink",
+                    "step": 0.05
+                  },
+                  {
+                    "control": "slider",
+                    "default": 1,
+                    "id": "iconScale",
+                    "key": "iconScale",
+                    "label": "Icon scale",
+                    "max": 1.8,
+                    "min": 0.65,
+                    "pct": true,
+                    "section": "ink",
+                    "step": 0.05
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "strip",
+                    "title": "Strip"
+                  },
+                  {
+                    "id": "surface",
+                    "title": "Surface"
+                  },
+                  {
+                    "id": "ink",
+                    "title": "Ink"
+                  }
+                ],
+                "title": "Appearance"
+              },
+              {
+                "icon": "straighten",
+                "id": "geometry",
+                "rows": [
+                  {
+                    "control": "segmented",
+                    "default": "top",
+                    "detail": "Left and right draw Karuma as a native side rail.",
+                    "id": "edge",
+                    "key": "edge",
+                    "label": "Screen edge",
+                    "options": [
+                      {
+                        "label": "Top",
+                        "value": "top"
+                      },
+                      {
+                        "label": "Bottom",
+                        "value": "bottom"
+                      },
+                      {
+                        "label": "Left",
+                        "value": "left"
+                      },
+                      {
+                        "label": "Right",
+                        "value": "right"
+                      }
+                    ],
+                    "section": "placement"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "center",
+                    "detail": "Where a shortened bar sits along its edge.",
+                    "id": "align",
+                    "key": "align",
+                    "label": "Alignment",
+                    "options": [
+                      {
+                        "label": "Start",
+                        "value": "start"
+                      },
+                      {
+                        "label": "Centre",
+                        "value": "center"
+                      },
+                      {
+                        "label": "End",
+                        "value": "end"
+                      }
+                    ],
+                    "section": "placement"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 100,
+                    "detail": "Percentage of the usable screen edge occupied by Karuma.",
+                    "id": "length",
+                    "key": "length",
+                    "label": "Length",
+                    "max": 100,
+                    "min": 28,
+                    "section": "placement",
+                    "step": 1,
+                    "unit": "%"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 64,
+                    "detail": "Thickness of the left or right rail. Kept while Karuma is horizontal.",
+                    "id": "railWidth",
+                    "key": "railWidth",
+                    "label": "Rail width",
+                    "max": 128,
+                    "min": 44,
+                    "section": "placement",
+                    "step": 1,
+                    "unit": "px"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 4,
+                    "id": "gapTop",
+                    "key": "gap.top",
+                    "label": "Top gap",
+                    "max": 64,
+                    "min": 0,
+                    "section": "spacing",
+                    "step": 1,
+                    "unit": "px"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 0,
+                    "id": "gapBottom",
+                    "key": "gap.bottom",
+                    "label": "Bottom gap",
+                    "max": 64,
+                    "min": 0,
+                    "section": "spacing",
+                    "step": 1,
+                    "unit": "px"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 24,
+                    "id": "gapLeft",
+                    "key": "gap.left",
+                    "label": "Left gap",
+                    "max": 64,
+                    "min": 0,
+                    "section": "spacing",
+                    "step": 1,
+                    "unit": "px"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 24,
+                    "id": "gapRight",
+                    "key": "gap.right",
+                    "label": "Right gap",
+                    "max": 64,
+                    "min": 0,
+                    "section": "spacing",
+                    "step": 1,
+                    "unit": "px"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 14,
+                    "id": "moduleGap",
+                    "key": "moduleGap",
+                    "label": "Module gap",
+                    "max": 40,
+                    "min": 0,
+                    "section": "spacing",
+                    "step": 1,
+                    "unit": "px"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "placement",
+                    "title": "Placement"
+                  },
+                  {
+                    "id": "spacing",
+                    "title": "Spacing"
+                  }
+                ],
+                "title": "Geometry"
+              },
+              {
+                "icon": "schedule",
+                "id": "clock",
+                "rows": [
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "showClock",
+                    "key": "showClock",
+                    "label": "Show time"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "12h",
+                    "id": "hours",
+                    "key": "hours",
+                    "label": "Time format",
+                    "options": [
+                      {
+                        "label": "12-hour",
+                        "value": "12h"
+                      },
+                      {
+                        "label": "24-hour",
+                        "value": "24h"
+                      }
+                    ]
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "detail": "Beside the time, or alone when the time is off. On a very crowded strip the date steps aside first.",
+                    "id": "showDate",
+                    "key": "showDate",
+                    "label": "Show date"
+                  },
+                  {
+                    "control": "text",
+                    "default": "ddd|dd MMM",
+                    "detail": "A Qt date pattern such as ddd dd MMM; a | splits it into two stacked lines.",
+                    "id": "dateFormat",
+                    "key": "dateFormat",
+                    "label": "Date format",
+                    "mono": true,
+                    "placeholder": "ddd|dd MMM"
+                  }
+                ],
+                "title": "Clock"
+              },
+              {
+                "icon": "tune",
+                "id": "behaviour",
+                "rows": [
+                  {
+                    "control": "segmented",
+                    "default": "daily",
+                    "detail": "The line under the strip: the day's progress, the song's, or none.",
+                    "id": "indicator",
+                    "key": "indicator",
+                    "label": "Progress source",
+                    "options": [
+                      {
+                        "label": "Off",
+                        "value": "disabled"
+                      },
+                      {
+                        "label": "Day",
+                        "value": "daily"
+                      },
+                      {
+                        "label": "Music",
+                        "value": "music"
+                      }
+                    ],
+                    "section": "indicator"
+                  },
+                  {
+                    "control": "picker",
+                    "default": "track",
+                    "detail": "How progress is drawn. Accent uses the live Ryoku primary colour.",
+                    "id": "progressStyle",
+                    "key": "progressStyle",
+                    "label": "Progress style",
+                    "options": [
+                      {
+                        "label": "None",
+                        "value": "none"
+                      },
+                      {
+                        "label": "Hairline",
+                        "value": "hairline"
+                      },
+                      {
+                        "label": "Track",
+                        "value": "track"
+                      },
+                      {
+                        "label": "Fill",
+                        "value": "fill"
+                      },
+                      {
+                        "label": "Accent",
+                        "value": "accent"
+                      }
+                    ],
+                    "section": "indicator"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "hide",
+                    "detail": "Whether Karuma steps aside while a window is fullscreen.",
+                    "id": "fullscreenMode",
+                    "key": "fullscreenMode",
+                    "label": "Fullscreen",
+                    "options": [
+                      {
+                        "label": "Hide",
+                        "value": "hide"
+                      },
+                      {
+                        "label": "Keep visible",
+                        "value": "show"
+                      }
+                    ],
+                    "section": "windows"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "detail": "On, windows tile beside Karuma; off, Karuma overlays them.",
+                    "id": "reserveSpace",
+                    "key": "reserveSpace",
+                    "label": "Reserve window space",
+                    "section": "windows"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "indicator",
+                    "title": "Indicator"
+                  },
+                  {
+                    "id": "windows",
+                    "title": "Windows"
+                  }
+                ],
+                "title": "Behaviour"
+              }
+            ],
+            "schema": 1,
+            "store": "item"
+          },
+          "file": "data/settings/karuma-settings.json",
+          "id": "karuma-settings",
+          "name": "Karuma"
+        }
+      ],
+      "sidebar": [
+        {
+          "description": "Karuma's paper quick settings sheet: volume and brightness levels, Wi-Fi, Bluetooth, microphone and stay-awake tiles, showing the controls switched on in Karuma's hub.",
+          "entry": "qml/components/sidebar/karuma-quick/Main.qml",
+          "id": "karuma-quick",
+          "name": "Karuma Quick Settings",
+          "screenshots": [
+            "screenshots/quick.webp"
+          ]
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "openSettings",
+      "hubEditor": "",
+      "ipc": "karuma"
+    },
+    "standaloneBar": true
+  },
+  "version": "1.3.0"
+}

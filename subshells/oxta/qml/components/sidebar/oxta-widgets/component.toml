@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "0xta widgets"
+description = "0xta's dashboard widgets as the control menu: the media player, quick controls with Wi-Fi, Bluetooth and audio panels, the calendar, notification history and the brightness, volume and microphone dials. In the whole 0xta desktop it opens in the island."
+screenshots = []

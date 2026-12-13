@@ -1,0 +1,891 @@
+{
+  "adapters": [
+    {
+      "reason": "Relative imports need qmldir files on disk (Quickshell writes them only for qs.* imports); each lists its folder's types and marks the singletons.",
+      "target": "qml/**/qmldir"
+    },
+    {
+      "reason": "Payload paths resolve inside the item instead of Quickshell.shellPath(); settings live in ~/.config/ryoku/subshells/ii-p3drovfx/settings.json and state/cache in the matching ryoku/subshells folders.",
+      "replaces": "modules/common/Directories.qml",
+      "target": "qml/modules/common/Directories.qml"
+    },
+    {
+      "reason": "Appearance.m3colors follows Ryoku's Theme (Ryoku colours or the wallpaper, light or dark) instead of matugen's colors.json and switchwall.sh.",
+      "replaces": "services/MaterialThemeLoader.qml",
+      "target": "qml/services/MaterialThemeLoader.qml"
+    },
+    {
+      "reason": "Ryoku's shell keeps the one notification server; upstream's arrival handling runs on Ryoku's tracked notifications, and do-not-disturb is Ryoku's.",
+      "replaces": "services/Notifications.qml",
+      "target": "qml/services/Notifications.qml"
+    },
+    {
+      "reason": "Ryoku's daemon is the polkit agent; the prompt draws its state and answers through it.",
+      "replaces": "services/PolkitService.qml",
+      "target": "qml/services/PolkitService.qml"
+    },
+    {
+      "reason": "Upstream kills other notification daemons and trays; Ryoku owns both, so nothing is killed.",
+      "replaces": "services/ConflictKiller.qml",
+      "target": "qml/services/ConflictKiller.qml"
+    },
+    {
+      "reason": "Session actions go through Ryoku's SessionActions instead of systemctl, loginctl, hyprlock and pkill.",
+      "replaces": "modules/common/functions/Session.qml",
+      "target": "qml/modules/common/functions/Session.qml"
+    },
+    {
+      "reason": "No 2 s poll: connect/disconnect sounds follow Ryoku's BtLink connected edges, and the sorted device lists follow device add/remove, connected, paired and name changes.",
+      "replaces": "services/BluetoothStatus.qml",
+      "target": "qml/services/BluetoothStatus.qml"
+    },
+    {
+      "reason": "Ryoku's Recorder keeps the capture: upstream's record.sh command line (toggle, --pause, --fullscreen/--region/--window, --sound, --mic) becomes ryoku-shell record calls; pause or resume follows the Recorder's own state (ryoku-shell record status).",
+      "replaces": "scripts/videos/record.sh",
+      "target": "data/scripts/videos/record.sh"
+    },
+    {
+      "reason": "Ryoku stand-in for upstream's colour switcher, which every light/dark toggle, the colour picker and Edit Mode's style history call: --mode applies the applied theme preset of this item in that mode (`ryoku-shell shells apply`), or sets Ryoku's palette mode when there is none; --type sets the variant Ryoku's wallpaper palette is generated with; --color hands off to Settings > Style. The wallpaper is Ryogami's, so an image argument changes nothing.",
+      "replaces": "scripts/colors/switchwall.sh",
+      "target": "data/scripts/colors/switchwall.sh"
+    },
+    {
+      "reason": "Ryoku stand-in for upstream's preset script: the item's presets are its store presets, one per ii theme. `list` prints them from Ryoku's shells index, `load` applies one whole with `ryoku-shell shells apply` (colours and light or dark across the desktop), `revert` is Ryoku's Restore my previous look; saving, updating, deleting, importing and exporting have no Ryoku apply path and fail with a message.",
+      "replaces": "scripts/presets.sh",
+      "target": "data/scripts/presets.sh"
+    },
+    {
+      "reason": "Ryoku seam: the preset in use is the theme Ryoku applied last (its shells index's lookApplied) and reverting is there while Ryoku keeps the user's own look, instead of presets.sh's marker file in ~/.config/illogical-impulse.",
+      "replaces": "services/PresetStore.qml",
+      "target": "qml/services/PresetStore.qml"
+    }
+  ],
+  "bindingSources": [],
+  "budget": {
+    "maxPatchedLines": 438
+  },
+  "derive": [
+    {
+      "extractor": "ii-widgets-registry",
+      "from": "modules/ii/background/widgets/WidgetsRegistry.qml",
+      "prefix": "ii",
+      "widgets": "ii-p3drovfx-widgets"
+    },
+    {
+      "extractor": "ii-m3-themes",
+      "from": "defaults/themes/*.json",
+      "local": "data/defaults/themes/*.json"
+    },
+    {
+      "components": {
+        "bar": "ii-p3drovfx",
+        "cheatsheet": "ii-p3drovfx-cheatsheet",
+        "clipboard": "ii-p3drovfx-clipboard",
+        "dock": "ii-p3drovfx-dock",
+        "launcher": "ii-p3drovfx-search",
+        "lockscreen": "ii-p3drovfx-lock",
+        "notification": "ii-p3drovfx-notification",
+        "osd": "ii-p3drovfx-osd",
+        "overview": "ii-p3drovfx-overview",
+        "polkit": "ii-p3drovfx-polkit",
+        "powerMenu": "ii-p3drovfx-session",
+        "recording": "ii-p3drovfx-recording",
+        "sidebar": "ii-p3drovfx-dashboard",
+        "wallpaperPicker": "ii-p3drovfx-wallpapers"
+      },
+      "extractor": "scheme-presets",
+      "from": "defaults/themes/*.json",
+      "local": "data/defaults/themes/*.json",
+      "schemes": "ii-m3-themes"
+    }
+  ],
+  "enabled": true,
+  "exceptions": {
+    "CONTRIBUTORS.json": "qml/CONTRIBUTORS.json",
+    "GlobalStates.qml": "qml/GlobalStates.qml",
+    "SettingsWindow.qml": "qml/SettingsWindow.qml"
+  },
+  "excluded": {
+    "**/.env.example": "Template for upstream's API-key file; the item ships no secrets template.",
+    "**/.gitignore": "Repository housekeeping.",
+    "**/.qmlformat.ini": "Formatter settings for upstream development.",
+    "**/README.md": "Upstream documentation, not part of the payload.",
+    "**/qmldir": "Upstream's qmldir files name qs.* modules; the item writes its own (adapters qml/**/qmldir).",
+    ".github/**": "Repository housekeeping.",
+    "CONNECT.md": "Upstream documentation, not part of the payload.",
+    "RAM_ARCHITECTURE_PLAN.md": "Upstream documentation, not part of the payload.",
+    "ReloadPopup.qml": "Quickshell reload popup; Ryoku's reload cover handles reloads.",
+    "SOUNDCORE_README.md": "Upstream documentation, not part of the payload.",
+    "apps/assets": "Symlink into the main tree (the store refuses symlinks); the apps' Directories adapter reads the item's qml/assets.",
+    "apps/gallery/edgeFadeMask.frag.qsb": "Symlink to a gallery shader; the item carries a copy as an adapter.",
+    "apps/modules/common/WeatherIcons.qml": "Symlink to modules/common/WeatherIcons.qml; the item carries a copy as an adapter.",
+    "apps/modules/common/animations": "Symlink into the main tree (the store refuses symlinks); the apps' imports point at qml/modules/common/animations.",
+    "apps/modules/common/functions": "Symlink into the main tree (the store refuses symlinks); the apps' imports point at qml/modules/common/functions.",
+    "apps/modules/common/models": "Symlink into the main tree (the store refuses symlinks); the apps' imports point at qml/modules/common/models.",
+    "apps/modules/common/widgets": "Symlink into the main tree (the store refuses symlinks); the apps' imports point at qml/modules/common/widgets.",
+    "apps/scripts": "Symlink into the main tree (the store refuses symlinks); the apps' Directories adapter reads the item's data/scripts.",
+    "apps/translations": "Symlink into the main tree (the store refuses symlinks); the apps read the item's qml/translations.",
+    "assets/fonts/sf-pro-display/**": "Apple's SF Pro Display; its licence allows use only on Apple platforms, so it is not redistributed. The iOS-style clock toggle falls back to the system font.",
+    "docs/**": "Upstream design notes and audits, not part of the payload.",
+    "end-4/rounded-polygon-qmljs:README.md": "Upstream documentation, not part of the payload.",
+    "end-4/rounded-polygon-qmljs:example*.qml": "Examples for the shape library, not used by the shell.",
+    "gameMode.qml": "Separate game-mode process that rewrites Hyprland and the wallpaper.",
+    "killDialog.qml": "Asks to kill other notification daemons and trays; Ryoku owns both.",
+    "memoryShell.qml": "Memory-test shell for upstream development.",
+    "modules/common/panels/lock/pam/**": "PAM files for /etc/pam.d; Ryoku's lock keeps PAM and the system's fingerprint setup.",
+    "modules/ii/background/Background.qml": "Draws the wallpaper and its own widget canvas; Ryogami owns the wallpaper and Ryoku's Desktop hosts the widget faces.",
+    "modules/ii/background/wallpaper/**": "ii's image/video (mpv) wallpaper surfaces; Ryogami owns the wallpaper, including video wallpapers, and ii's wallpaper choices apply through it.",
+    "modules/settings/configs/widgets/WidgetExtensionsContent.qml": "The item ships no remote-code loader (git-installed third-party widgets).",
+    "panelFamilies/**": "ii's panel families; Ryoku's component host loads each panel on its own.",
+    "plugins/**": "mpv wallpaper plugin; Ryogami owns the wallpaper, and the wallpaper selector applies through it.",
+    "scripts/**/tests/**": "Upstream's test suite for its own development; Ryoku's lab proves the port.",
+    "scripts/bluetooth/agent": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
+    "scripts/dev/**": "Upstream developer previews and profilers, not part of the shell.",
+    "scripts/discordVoice/discord_voice_bridge": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
+    "scripts/filemanager/fs_helper": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
+    "scripts/hyprland/drag_monitor": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
+    "scripts/kdeconnect/contacts_monitor": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
+    "scripts/kdeconnect/monitor": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
+    "scripts/phone/install_droidcam.sh": "Installer or helper that escalates privileges (sudo/pkexec); the store refuses privilege escalation in item scripts.",
+    "scripts/preset_store_signin.sh": "Installer or helper that escalates privileges (sudo/pkexec); the store refuses privilege escalation in item scripts.",
+    "scripts/privacy_probe": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
+    "scripts/quickshell-build/**": "Builds Quickshell from source and installs it system-wide with sudo (contract rule 3); Ryoku ships and updates Quickshell, so ii's rebuild control opens Ryoku's Updates.",
+    "scripts/quickshell-guard/**": "Installs a pacman hook into /etc and rebuilds Quickshell (contract rule 3); Ryoku ships and updates Quickshell, so ii's rebuild control opens Ryoku's Updates.",
+    "scripts/startup/**": "Startup-services manager built on systemd user units; not init-agnostic.",
+    "scripts/tablet/tablet_scroll": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
+    "scripts/tests/**": "Upstream's test suite for its own development; Ryoku's lab proves the port.",
+    "scripts/thermal/**": "Fan-control daemon installed as a systemd unit through pkexec; not init-agnostic, and the store refuses privilege escalation in item scripts.",
+    "scripts/videos/keypress_monitor": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
+    "services/WidgetExtensionManager.qml": "The item ships no remote-code loader (git-installed third-party widgets).",
+    "services/jobview_monitor": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
+    "shell.qml": "ii's entry point and startup services; Ryoku's entries (qml/components/bar/ii-p3drovfx, qml/extras, qml/components) load each panel instead.",
+    "tests/**": "Upstream's test suite for its own development; Ryoku's lab proves the port.",
+    "welcome.qml": "First-run welcome; Ryoku's welcome is the only one."
+  },
+  "identityExclusions": {},
+  "origin": "upstream",
+  "reason": "Budget 438 (from 420): +18 lines for full-system theme pickers routed through Ryoku's shells apply (ColorPreviewButton, EditStylePresets, EditStylePage call qml/ryoku/RyokuPresets.qml).",
+  "rules": [
+    {
+      "from": "assets/**",
+      "to": "qml/assets/**"
+    },
+    {
+      "from": "defaults/ai/**",
+      "to": "data/defaults/ai/**"
+    },
+    {
+      "from": "defaults/keybinds/**",
+      "to": "data/defaults/keybinds/**"
+    },
+    {
+      "from": "defaults/themes/**",
+      "to": "data/defaults/themes/**"
+    },
+    {
+      "from": "scripts/anki/**",
+      "to": "data/scripts/anki/**"
+    },
+    {
+      "from": "scripts/audio/**",
+      "to": "data/scripts/audio/**"
+    },
+    {
+      "from": "scripts/budslink/**",
+      "to": "data/scripts/budslink/**"
+    },
+    {
+      "from": "scripts/email/**",
+      "to": "data/scripts/email/**"
+    },
+    {
+      "from": "scripts/gameMode/**",
+      "to": "data/scripts/gameMode/**"
+    },
+    {
+      "from": "scripts/images/**",
+      "to": "data/scripts/images/**"
+    },
+    {
+      "from": "scripts/keyring/**",
+      "to": "data/scripts/keyring/**"
+    },
+    {
+      "from": "scripts/modes/**",
+      "to": "data/scripts/modes/**"
+    },
+    {
+      "from": "scripts/network/**",
+      "to": "data/scripts/network/**"
+    },
+    {
+      "from": "scripts/services/**",
+      "to": "data/scripts/services/**"
+    },
+    {
+      "from": "scripts/smartDevices/**",
+      "to": "data/scripts/smartDevices/**"
+    },
+    {
+      "from": "scripts/soundcore/**",
+      "to": "data/scripts/soundcore/**"
+    },
+    {
+      "from": "scripts/tablet/**",
+      "to": "data/scripts/tablet/**"
+    },
+    {
+      "from": "services/ai/**",
+      "to": "qml/services/ai/**"
+    },
+    {
+      "from": "services/budslink/**",
+      "to": "qml/services/budslink/**"
+    },
+    {
+      "from": "services/closedWindows/**",
+      "to": "qml/services/closedWindows/**"
+    },
+    {
+      "from": "services/displayCalibration/**",
+      "to": "qml/services/displayCalibration/**"
+    },
+    {
+      "from": "services/displayColorFilter/**",
+      "to": "qml/services/displayColorFilter/**"
+    },
+    {
+      "from": "services/easyEffects/**",
+      "to": "qml/services/easyEffects/**"
+    },
+    {
+      "from": "services/network/**",
+      "to": "qml/services/network/**"
+    },
+    {
+      "from": "services/notes/**",
+      "to": "qml/services/notes/**"
+    },
+    {
+      "from": "services/reminders/**",
+      "to": "qml/services/reminders/**"
+    },
+    {
+      "from": "services/themePreview/**",
+      "to": "qml/services/themePreview/**"
+    },
+    {
+      "from": "services/vitals/**",
+      "to": "qml/services/vitals/**"
+    },
+    {
+      "from": "services/windowSwitcher/**",
+      "to": "qml/services/windowSwitcher/**"
+    },
+    {
+      "from": "modules/common/animations/**",
+      "to": "qml/modules/common/animations/**"
+    },
+    {
+      "from": "modules/common/dashboardWidgets/**",
+      "to": "qml/modules/common/dashboardWidgets/**"
+    },
+    {
+      "from": "modules/common/dock/**",
+      "to": "qml/modules/common/dock/**"
+    },
+    {
+      "from": "modules/common/draw/**",
+      "to": "qml/modules/common/draw/**"
+    },
+    {
+      "from": "modules/common/functions/**",
+      "to": "qml/modules/common/functions/**"
+    },
+    {
+      "from": "modules/common/media/**",
+      "to": "qml/modules/common/media/**"
+    },
+    {
+      "from": "modules/common/notifications/**",
+      "to": "qml/modules/common/notifications/**"
+    },
+    {
+      "from": "modules/common/quickToggleDialogs/**",
+      "to": "qml/modules/common/quickToggleDialogs/**"
+    },
+    {
+      "from": "modules/common/tray/**",
+      "to": "qml/modules/common/tray/**"
+    },
+    {
+      "from": "modules/common/utils/**",
+      "to": "qml/modules/common/utils/**"
+    },
+    {
+      "from": "modules/ii/colorPickerPopup/**",
+      "to": "qml/modules/ii/colorPickerPopup/**"
+    },
+    {
+      "from": "modules/ii/contextMenu/**",
+      "to": "qml/modules/ii/contextMenu/**"
+    },
+    {
+      "from": "modules/ii/displayModesPopup/**",
+      "to": "qml/modules/ii/displayModesPopup/**"
+    },
+    {
+      "from": "modules/ii/dock/**",
+      "to": "qml/modules/ii/dock/**"
+    },
+    {
+      "from": "modules/ii/dynamicIsland/**",
+      "to": "qml/modules/ii/dynamicIsland/**"
+    },
+    {
+      "from": "modules/ii/easyEffects/**",
+      "to": "qml/modules/ii/easyEffects/**"
+    },
+    {
+      "from": "modules/ii/editMode/**",
+      "to": "qml/modules/ii/editMode/**"
+    },
+    {
+      "from": "modules/ii/localSendPopup/**",
+      "to": "qml/modules/ii/localSendPopup/**"
+    },
+    {
+      "from": "modules/ii/lock/**",
+      "to": "qml/modules/ii/lock/**"
+    },
+    {
+      "from": "modules/ii/mediaControls/**",
+      "to": "qml/modules/ii/mediaControls/**"
+    },
+    {
+      "from": "modules/ii/notificationPopup/**",
+      "to": "qml/modules/ii/notificationPopup/**"
+    },
+    {
+      "from": "modules/ii/oledSaver/**",
+      "to": "qml/modules/ii/oledSaver/**"
+    },
+    {
+      "from": "modules/ii/onScreenDisplay/**",
+      "to": "qml/modules/ii/onScreenDisplay/**"
+    },
+    {
+      "from": "modules/ii/overview/**",
+      "to": "qml/modules/ii/overview/**"
+    },
+    {
+      "from": "modules/ii/polkit/**",
+      "to": "qml/modules/ii/polkit/**"
+    },
+    {
+      "from": "modules/ii/recordingToolbar/**",
+      "to": "qml/modules/ii/recordingToolbar/**"
+    },
+    {
+      "from": "modules/ii/screenCorners/**",
+      "to": "qml/modules/ii/screenCorners/**"
+    },
+    {
+      "from": "modules/ii/sessionScreen/**",
+      "to": "qml/modules/ii/sessionScreen/**"
+    },
+    {
+      "from": "modules/ii/sidebarDashboard/**",
+      "to": "qml/modules/ii/sidebarDashboard/**"
+    },
+    {
+      "from": "modules/ii/sidebarPolicies/**",
+      "to": "qml/modules/ii/sidebarPolicies/**"
+    },
+    {
+      "from": "modules/ii/usage/**",
+      "to": "qml/modules/ii/usage/**"
+    },
+    {
+      "from": "modules/ii/verticalBar/**",
+      "to": "qml/modules/ii/verticalBar/**"
+    },
+    {
+      "from": "modules/ii/wallpaperSelector/**",
+      "to": "qml/modules/ii/wallpaperSelector/**"
+    },
+    {
+      "from": "modules/ii/wrappedFrame/**",
+      "to": "qml/modules/ii/wrappedFrame/**"
+    },
+    {
+      "from": "modules/tablet/appDrawer/**",
+      "to": "qml/modules/tablet/appDrawer/**"
+    },
+    {
+      "from": "modules/tablet/appWindow/**",
+      "to": "qml/modules/tablet/appWindow/**"
+    },
+    {
+      "from": "modules/tablet/menu/**",
+      "to": "qml/modules/tablet/menu/**"
+    },
+    {
+      "from": "modules/tablet/navigation/**",
+      "to": "qml/modules/tablet/navigation/**"
+    },
+    {
+      "from": "modules/tablet/setup/**",
+      "to": "qml/modules/tablet/setup/**"
+    },
+    {
+      "from": "modules/tablet/sidebarDashboard/**",
+      "to": "qml/modules/tablet/sidebarDashboard/**"
+    },
+    {
+      "from": "modules/tablet/windows/**",
+      "to": "qml/modules/tablet/windows/**"
+    },
+    {
+      "from": "modules/waffle/bar/**",
+      "to": "qml/modules/waffle/bar/**"
+    },
+    {
+      "from": "modules/waffle/looks/**",
+      "to": "qml/modules/waffle/looks/**"
+    },
+    {
+      "from": "scripts/colors/random/**",
+      "to": "data/scripts/colors/random/**"
+    },
+    {
+      "from": "modules/common/models/hyprland/**",
+      "to": "qml/modules/common/models/hyprland/**"
+    },
+    {
+      "from": "modules/common/models/quickToggles/**",
+      "to": "qml/modules/common/models/quickToggles/**"
+    },
+    {
+      "from": "modules/common/panels/windowSwitcher/**",
+      "to": "qml/modules/common/panels/windowSwitcher/**"
+    },
+    {
+      "from": "modules/common/quickToggles/classicStyle/**",
+      "to": "qml/modules/common/quickToggles/classicStyle/**"
+    },
+    {
+      "from": "modules/common/widgets/cards/**",
+      "to": "qml/modules/common/widgets/cards/**"
+    },
+    {
+      "from": "modules/common/widgets/widgetCanvas/**",
+      "to": "qml/modules/common/widgets/widgetCanvas/**"
+    },
+    {
+      "from": "modules/ii/background/overview/**",
+      "to": "qml/modules/ii/background/overview/**"
+    },
+    {
+      "from": "modules/ii/background/shaders/**",
+      "to": "qml/modules/ii/background/shaders/**"
+    },
+    {
+      "from": "modules/ii/background/shortcuts/**",
+      "to": "qml/modules/ii/background/shortcuts/**"
+    },
+    {
+      "from": "modules/ii/background/widgets/**",
+      "to": "qml/modules/ii/background/widgets/**"
+    },
+    {
+      "from": "modules/ii/bar/core/**",
+      "to": "qml/modules/ii/bar/core/**"
+    },
+    {
+      "from": "modules/ii/bar/groups/**",
+      "to": "qml/modules/ii/bar/groups/**"
+    },
+    {
+      "from": "modules/ii/bar/registry/**",
+      "to": "qml/modules/ii/bar/registry/**"
+    },
+    {
+      "from": "modules/ii/bar/shared/**",
+      "to": "qml/modules/ii/bar/shared/**"
+    },
+    {
+      "from": "modules/ii/bar/styles/**",
+      "to": "qml/modules/ii/bar/styles/**"
+    },
+    {
+      "from": "modules/ii/bar/widgets/**",
+      "to": "qml/modules/ii/bar/widgets/**"
+    },
+    {
+      "from": "modules/ii/cheatsheet/aminoacids/**",
+      "to": "qml/modules/ii/cheatsheet/aminoacids/**"
+    },
+    {
+      "from": "modules/ii/cheatsheet/email/**",
+      "to": "qml/modules/ii/cheatsheet/email/**"
+    },
+    {
+      "from": "modules/ii/cheatsheet/football/**",
+      "to": "qml/modules/ii/cheatsheet/football/**"
+    },
+    {
+      "from": "modules/ii/cheatsheet/settings/**",
+      "to": "qml/modules/ii/cheatsheet/settings/**"
+    },
+    {
+      "from": "modules/ii/cheatsheet/timetable/**",
+      "to": "qml/modules/ii/cheatsheet/timetable/**"
+    },
+    {
+      "from": "modules/ii/cheatsheet/workspaces/**",
+      "to": "qml/modules/ii/cheatsheet/workspaces/**"
+    },
+    {
+      "from": "modules/ii/clock/components/**",
+      "to": "qml/modules/ii/clock/components/**"
+    },
+    {
+      "from": "modules/ii/health/components/**",
+      "to": "qml/modules/ii/health/components/**"
+    },
+    {
+      "from": "modules/ii/modes/tabs/**",
+      "to": "qml/modules/ii/modes/tabs/**"
+    },
+    {
+      "from": "modules/ii/overlay/crosshair/**",
+      "to": "qml/modules/ii/overlay/crosshair/**"
+    },
+    {
+      "from": "modules/ii/overlay/floatingImage/**",
+      "to": "qml/modules/ii/overlay/floatingImage/**"
+    },
+    {
+      "from": "modules/ii/overlay/fpsLimiter/**",
+      "to": "qml/modules/ii/overlay/fpsLimiter/**"
+    },
+    {
+      "from": "modules/ii/overlay/media/**",
+      "to": "qml/modules/ii/overlay/media/**"
+    },
+    {
+      "from": "modules/ii/overlay/notes/**",
+      "to": "qml/modules/ii/overlay/notes/**"
+    },
+    {
+      "from": "modules/ii/overlay/perfMonitor/**",
+      "to": "qml/modules/ii/overlay/perfMonitor/**"
+    },
+    {
+      "from": "modules/ii/overlay/recorder/**",
+      "to": "qml/modules/ii/overlay/recorder/**"
+    },
+    {
+      "from": "modules/ii/overlay/resources/**",
+      "to": "qml/modules/ii/overlay/resources/**"
+    },
+    {
+      "from": "modules/ii/overlay/volumeMixer/**",
+      "to": "qml/modules/ii/overlay/volumeMixer/**"
+    },
+    {
+      "from": "modules/ii/topLayer/osd/**",
+      "to": "qml/modules/ii/topLayer/osd/**"
+    },
+    {
+      "from": "modules/settings/configs/ai/**",
+      "to": "qml/modules/settings/configs/ai/**"
+    },
+    {
+      "from": "modules/settings/configs/apis/**",
+      "to": "qml/modules/settings/configs/apis/**"
+    },
+    {
+      "from": "modules/settings/configs/background/**",
+      "to": "qml/modules/settings/configs/background/**"
+    },
+    {
+      "from": "modules/settings/configs/bar/**",
+      "to": "qml/modules/settings/configs/bar/**"
+    },
+    {
+      "from": "modules/settings/configs/cheatsheet/**",
+      "to": "qml/modules/settings/configs/cheatsheet/**"
+    },
+    {
+      "from": "modules/settings/configs/colors/**",
+      "to": "qml/modules/settings/configs/colors/**"
+    },
+    {
+      "from": "modules/settings/configs/contextMenus/**",
+      "to": "qml/modules/settings/configs/contextMenus/**"
+    },
+    {
+      "from": "modules/settings/configs/devices/**",
+      "to": "qml/modules/settings/configs/devices/**"
+    },
+    {
+      "from": "modules/settings/configs/dock/**",
+      "to": "qml/modules/settings/configs/dock/**"
+    },
+    {
+      "from": "modules/settings/configs/dockUtilities/**",
+      "to": "qml/modules/settings/configs/dockUtilities/**"
+    },
+    {
+      "from": "modules/settings/configs/features/**",
+      "to": "qml/modules/settings/configs/features/**"
+    },
+    {
+      "from": "modules/settings/configs/hyprland/**",
+      "to": "qml/modules/settings/configs/hyprland/**"
+    },
+    {
+      "from": "modules/settings/configs/interface/**",
+      "to": "qml/modules/settings/configs/interface/**"
+    },
+    {
+      "from": "modules/settings/configs/island/**",
+      "to": "qml/modules/settings/configs/island/**"
+    },
+    {
+      "from": "modules/settings/configs/language/**",
+      "to": "qml/modules/settings/configs/language/**"
+    },
+    {
+      "from": "modules/settings/configs/lockscreen/**",
+      "to": "qml/modules/settings/configs/lockscreen/**"
+    },
+    {
+      "from": "modules/settings/configs/overlays/**",
+      "to": "qml/modules/settings/configs/overlays/**"
+    },
+    {
+      "from": "modules/settings/configs/power/**",
+      "to": "qml/modules/settings/configs/power/**"
+    },
+    {
+      "from": "modules/settings/configs/presets/**",
+      "to": "qml/modules/settings/configs/presets/**"
+    },
+    {
+      "from": "modules/settings/configs/sections/**",
+      "to": "qml/modules/settings/configs/sections/**"
+    },
+    {
+      "from": "modules/settings/configs/sidebars/**",
+      "to": "qml/modules/settings/configs/sidebars/**"
+    },
+    {
+      "from": "modules/settings/configs/startup/**",
+      "to": "qml/modules/settings/configs/startup/**"
+    },
+    {
+      "from": "modules/settings/configs/widgets/**",
+      "to": "qml/modules/settings/configs/widgets/**"
+    },
+    {
+      "from": "modules/settings/configs/windows/**",
+      "to": "qml/modules/settings/configs/windows/**"
+    },
+    {
+      "from": "modules/settings/configs/workspaces/**",
+      "to": "qml/modules/settings/configs/workspaces/**"
+    },
+    {
+      "from": "modules/ii/bar/popups/activeWindow/**",
+      "to": "qml/modules/ii/bar/popups/activeWindow/**"
+    },
+    {
+      "from": "modules/ii/bar/popups/aiPlanUsage/**",
+      "to": "qml/modules/ii/bar/popups/aiPlanUsage/**"
+    },
+    {
+      "from": "modules/ii/bar/popups/battery/**",
+      "to": "qml/modules/ii/bar/popups/battery/**"
+    },
+    {
+      "from": "modules/ii/bar/popups/bluetooth/**",
+      "to": "qml/modules/ii/bar/popups/bluetooth/**"
+    },
+    {
+      "from": "modules/ii/bar/popups/clock/**",
+      "to": "qml/modules/ii/bar/popups/clock/**"
+    },
+    {
+      "from": "modules/ii/bar/popups/keyboard/**",
+      "to": "qml/modules/ii/bar/popups/keyboard/**"
+    },
+    {
+      "from": "modules/ii/bar/popups/notifications/**",
+      "to": "qml/modules/ii/bar/popups/notifications/**"
+    },
+    {
+      "from": "modules/ii/bar/popups/passwordManager/**",
+      "to": "qml/modules/ii/bar/popups/passwordManager/**"
+    },
+    {
+      "from": "modules/ii/bar/popups/portWatcher/**",
+      "to": "qml/modules/ii/bar/popups/portWatcher/**"
+    },
+    {
+      "from": "modules/ii/bar/popups/privacy/**",
+      "to": "qml/modules/ii/bar/popups/privacy/**"
+    },
+    {
+      "from": "modules/ii/bar/popups/resources/**",
+      "to": "qml/modules/ii/bar/popups/resources/**"
+    },
+    {
+      "from": "modules/ii/bar/popups/sports/**",
+      "to": "qml/modules/ii/bar/popups/sports/**"
+    },
+    {
+      "from": "modules/ii/bar/popups/weather/**",
+      "to": "qml/modules/ii/bar/popups/weather/**"
+    },
+    {
+      "from": "modules/common/*",
+      "to": "qml/modules/common/*"
+    },
+    {
+      "from": "modules/common/models/*",
+      "to": "qml/modules/common/models/*"
+    },
+    {
+      "from": "modules/common/panels/lock/*",
+      "to": "qml/modules/common/panels/lock/*"
+    },
+    {
+      "from": "modules/common/quickToggles/*",
+      "to": "qml/modules/common/quickToggles/*"
+    },
+    {
+      "from": "modules/common/quickToggles/androidStyle/*",
+      "to": "qml/modules/common/quickToggles/androidStyle/*"
+    },
+    {
+      "from": "modules/common/widgets/*",
+      "to": "qml/modules/common/widgets/*"
+    },
+    {
+      "from": "modules/common/widgets/bluetooth/*",
+      "to": "qml/modules/common/widgets/bluetooth/*"
+    },
+    {
+      "from": "modules/ii/bar/*",
+      "to": "qml/modules/ii/bar/*"
+    },
+    {
+      "from": "modules/ii/cheatsheet/*",
+      "to": "qml/modules/ii/cheatsheet/*"
+    },
+    {
+      "from": "modules/ii/modes/*",
+      "to": "qml/modules/ii/modes/*"
+    },
+    {
+      "from": "modules/ii/overlay/*",
+      "to": "qml/modules/ii/overlay/*"
+    },
+    {
+      "from": "modules/ii/overlay/discordVoice/*",
+      "to": "qml/modules/ii/overlay/discordVoice/*"
+    },
+    {
+      "from": "modules/settings/configs/*",
+      "to": "qml/modules/settings/configs/*"
+    },
+    {
+      "from": "scripts/*",
+      "to": "data/scripts/*"
+    },
+    {
+      "from": "scripts/buds/*",
+      "to": "data/scripts/buds/*"
+    },
+    {
+      "from": "scripts/hyprland/*",
+      "to": "data/scripts/hyprland/*"
+    },
+    {
+      "from": "scripts/kdeconnect/*",
+      "to": "data/scripts/kdeconnect/*"
+    },
+    {
+      "from": "scripts/phone/*",
+      "to": "data/scripts/phone/*"
+    },
+    {
+      "from": "scripts/ticktick/*",
+      "to": "data/scripts/ticktick/*"
+    },
+    {
+      "from": "services/*",
+      "to": "qml/services/*"
+    },
+    {
+      "from": "services/modes/**",
+      "to": "qml/services/modes/**"
+    },
+    {
+      "from": "end-4/rounded-polygon-qmljs:**",
+      "to": "qml/modules/common/widgets/shapes/**",
+      "transform": []
+    },
+    {
+      "from": "apps/**",
+      "to": "qml/apps/**",
+      "transform": [
+        "imports:qs.modules.common.widgets->relative:qml/modules/common/widgets",
+        "imports:qs.modules.common.models->relative:qml/modules/common/models",
+        "imports:qs.modules.common.functions->relative:qml/modules/common/functions",
+        "imports:qs.modules.common.animations->relative:qml/modules/common/animations",
+        "imports:qs->relative:qml/apps"
+      ]
+    },
+    {
+      "from": "modules/**",
+      "to": "qml/modules/**"
+    },
+    {
+      "from": "services/**",
+      "to": "qml/services/**"
+    },
+    {
+      "from": "scripts/**",
+      "to": "data/scripts/**"
+    },
+    {
+      "from": "translations/**",
+      "to": "qml/translations/**"
+    },
+    {
+      "from": "defaults/**",
+      "to": "data/defaults/**"
+    }
+  ],
+  "schema": 2,
+  "transform": [
+    "imports:qs->relative:qml"
+  ],
+  "upstreams": [
+    {
+      "branch": "dev",
+      "repo": "P3DROVFX/ii-p3drovfx",
+      "revision": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
+      "subdir": "dots/.config/quickshell/ii"
+    },
+    {
+      "branch": "main",
+      "repo": "end-4/rounded-polygon-qmljs",
+      "revision": "e31ec4cb4ebf6a46b267f5c42eabf6874916fa16"
+    }
+  ]
+}

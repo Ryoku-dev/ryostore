@@ -1,0 +1,244 @@
+#:schema ../../schema/item.schema.json
+id = "ii-p3drovfx"
+name = "ii-p3drovfx"
+version = "1.2.1"
+summary = "P3DROVFX's illogical-impulse desktop, part by part"
+description = """P3DROVFX's fork of end-4's illogical-impulse (ii), on Ryoku: the Material 3 bar and vertical bar, dynamic island, dock, Overview and search, both sidebars, cheatsheet, session screen, wallpaper selector, OSD, notifications, polkit prompt, lock screen and the ii desktop widget library. Each part can be chosen on its own; the default preset brings the whole desktop. Colours follow Ryoku's palette."""
+license = "GPL-3.0-only AND Apache-2.0 AND MIT"
+authors = ["P3DROVFX", "Scrimas", "vaguesyntax", "end-4"]
+tags = ["subshell", "material3", "illogical-impulse", "ii", "island", "dock", "sidebar", "customizable", "widgets"]
+upstream = "https://github.com/P3DROVFX/ii-p3drovfx"
+accent = "#cbc4cb"
+surface = "#141313"
+preview = "preview.webp"
+official = true
+screenshots = []
+
+[requires]
+qmlModules = ["org.kde.kirigami", "org.kde.syntaxhighlighting"]
+
+[shell]
+entry = "qml/extras/Main.qml"
+barEntry = "qml/components/bar/ii-p3drovfx/Main.qml"
+settingsWindow = "qml/settings/Main.qml"
+standaloneBar = true
+frameHost = "primary"
+# The bar's record indicator (and the island, when it is on) draws the recording
+# itself, so Ryoku's recording island stays closed while ii's bar is active.
+owns = ["recording"]
+subshellOwns = []
+modules = []
+# ii's bar and its full-desktop extras call Hyprland directly; the widgets,
+# session screen, polkit prompt and notification card do not.
+barWindowManager = "hyprland"
+sharedCompositorPaths = ["qml/GlobalStates.qml", "qml/services/**", "qml/modules/common/**", "qml/modules/settings/configs/**", "qml/modules/tablet/**", "qml/modules/waffle/**", "qml/modules/ii/background/shortcuts/**", "qml/modules/ii/colorPickerPopup/**", "qml/modules/ii/displayModesPopup/**", "qml/modules/ii/easyEffects/**", "qml/modules/ii/localSendPopup/**", "qml/modules/ii/modes/**", "qml/modules/ii/notificationPopup/**", "qml/modules/ii/oledSaver/**", "qml/modules/ii/recordingToolbar/**", "qml/modules/ii/usage/**"]
+barPaths = ["qml/modules/ii/bar/**", "qml/modules/ii/verticalBar/**", "qml/modules/ii/dynamicIsland/**", "qml/modules/ii/sidebarPolicies/**", "qml/modules/ii/overlay/**", "qml/modules/ii/mediaControls/**", "qml/modules/ii/screenCorners/**", "qml/modules/ii/topLayer/**", "qml/modules/ii/wrappedFrame/**", "qml/modules/ii/alarmRingingPopup/**", "qml/modules/ii/background/**", "qml/modules/ii/bedtimeOverlay/**", "qml/modules/ii/bluetoothConnectionPopup/**", "qml/modules/ii/bluetoothPairing/**", "qml/modules/ii/clock/**", "qml/modules/ii/health/**", "qml/modules/ii/keyboardLayoutTransitionPopup/**", "qml/modules/ii/keypressDisplay/**", "qml/modules/ii/liveDraw/**", "qml/modules/ii/modeFlashPopup/**", "qml/modules/ii/notes/**", "qml/modules/ii/phoneCallPopup/**", "qml/modules/ii/phoneControls/**", "qml/modules/ii/phoneFilePopup/**", "qml/modules/ii/presenter/**", "qml/modules/ii/regionSelector/**", "qml/modules/ii/reminderAlertPopup/**", "qml/modules/ii/scratchpadOverlay/**", "qml/modules/ii/screenTimeOverlay/**", "qml/modules/ii/screenTranslator/**", "qml/modules/ii/screenshotOverlay/**", "qml/modules/ii/tilingAssistant/**", "qml/modules/ii/timerAlertPopup/**", "qml/modules/ii/touchGestures/**", "qml/modules/ii/upscaylPopup/**", "qml/modules/ii/videoEditor/**", "qml/modules/ii/vitals/**", "qml/SettingsWindow.qml", "qml/modules/welcome/**", "qml/ryoku/StandaloneApps.qml"]
+# The island's activity faces belong to the full desktop; the settings window
+# and its pages are also available with the standalone bar.
+desktopOnly = ["qml/modules/ii/dynamicIsland/widgets", "qml/modules/ii/dynamicIsland/activities"]
+# Shared weather services use the bundled icons; Google Cloud's helper runs
+# its key script by computed path from a service every part loads.
+shared = ["qml/services/gCloud", "qml/assets/icons/google-weather"]
+barInclude = ["qml/ryoku/PhoneAiBridge.qml", "qml/ryoku/StandaloneApps.qml", "qml/apps/clock.qml", "qml/apps/email.qml", "qml/apps/calendar.qml", "qml/apps/gallery.qml", "qml/apps/filemanager.qml", "qml/modules/ii/bar/Bar.qml", "qml/modules/ii/bar/widgets", "qml/modules/ii/verticalBar", "qml/modules/ii/topLayer/osd/indicators", "qml/modules/ii/overview/*Panel.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets", "qml/modules/ii/modes/forms", "qml/modules/settings/configs", "qml/CONTRIBUTORS.json", "qml/modules/ii/overlay/discordVoice/assets", "qml/modules/waffle/bar", "qml/components/bar/ii-p3drovfx/TabletBar.qml", "qml/modules/ii/notes", "qml/modules/ii/easyEffects", "qml/modules/ii/usage", "qml/modules/ii/modes", "qml/modules/ii/health", "qml/modules/ii/vitals", "qml/modules/ii/recordingToolbar", "qml/modules/ii/regionSelector", "qml/modules/ii/screenshotOverlay", "qml/modules/ii/screenTranslator", "qml/modules/ii/background/desktopMenu", "qml/modules/common/panels/shellSwitcher", "qml/modules/ii/colorPickerPopup", "qml/modules/ii/displayModesPopup", "qml/modules/ii/localSendPopup", "qml/modules/ii/phoneFilePopup", "qml/modules/ii/videoEditor", "qml/translations/*.json"]
+
+[[provides.dock]]
+id = "ii-p3drovfx-dock"
+windowManager = "hyprland"
+paths = ["qml/modules/ii/dock/**"]
+name = "ii dock"
+description = "ii's dock: pinned and running apps, magnification, media, weather and utility tiles, edit mode."
+entry = "qml/components/dock/ii-p3drovfx-dock/Main.qml"
+include = ["qml/modules/ii/dock/Dock.qml", "qml/modules/ii/dock/utilities", "qml/modules/settings/configs/dockUtilities", "qml/modules/settings/configs/widgets/DockLivePreviewConfig.qml", "qml/modules/settings/configs/widgets/DockOverviewButtonConfig.qml", "qml/modules/settings/configs/widgets/DockUtilitiesConfig.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets"]
+
+[[provides.launcher]]
+id = "ii-p3drovfx-search"
+windowManager = "hyprland"
+paths = ["qml/modules/ii/overview/**"]
+name = "ii search"
+description = "ii's search in search-only mode: apps, commands, math, web and the prefixed panels."
+entry = "qml/components/launcher/ii-p3drovfx-search/Main.qml"
+include = ["qml/modules/ii/overview/Overview.qml", "qml/modules/ii/overview/*Panel.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets", "qml/translations/*.json"]
+
+[[provides.overview]]
+id = "ii-p3drovfx-overview"
+windowManager = "hyprland"
+paths = ["qml/modules/ii/overview/**"]
+name = "ii overview"
+description = "ii's Overview: workspaces and windows with the search field."
+entry = "qml/components/overview/ii-p3drovfx-overview/Main.qml"
+include = ["qml/modules/ii/overview/Overview.qml", "qml/modules/ii/overview/*Panel.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets", "qml/translations/*.json"]
+
+[[provides.clipboard]]
+id = "ii-p3drovfx-clipboard"
+windowManager = "hyprland"
+paths = ["qml/modules/ii/overview/**"]
+name = "ii clipboard"
+description = "The Overview's clipboard search, opened with its prefix."
+entry = "qml/components/clipboard/ii-p3drovfx-clipboard/Main.qml"
+include = ["qml/modules/ii/overview/Overview.qml", "qml/modules/ii/overview/*Panel.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets", "qml/translations/*.json"]
+
+[[provides.sidebar]]
+id = "ii-p3drovfx-dashboard"
+windowManager = "hyprland"
+paths = ["qml/modules/ii/sidebarDashboard/**"]
+name = "ii dashboard"
+description = "ii's right sidebar: quick toggles, sliders, notifications, calendar and widgets."
+entry = "qml/components/sidebar/ii-p3drovfx-dashboard/Main.qml"
+include = ["qml/modules/ii/modes/forms", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets"]
+
+[[provides.osd]]
+id = "ii-p3drovfx-osd"
+windowManager = "hyprland"
+paths = ["qml/modules/ii/onScreenDisplay/**"]
+name = "ii OSD"
+description = "ii's volume, microphone and brightness indicator."
+entry = "qml/components/osd/ii-p3drovfx-osd/Main.qml"
+include = ["qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets"]
+
+[[provides.notification]]
+id = "ii-p3drovfx-notification"
+name = "ii notification"
+description = "ii's notification card with its actions and swipe to dismiss."
+entry = "qml/components/notification/ii-p3drovfx-notification/Main.qml"
+include = ["qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets"]
+
+[[provides.cheatsheet]]
+id = "ii-p3drovfx-cheatsheet"
+windowManager = "hyprland"
+paths = ["qml/modules/ii/cheatsheet/**"]
+name = "ii cheatsheet"
+description = "ii's cheatsheet: keybinds, periodic table, timetable and more."
+entry = "qml/components/cheatsheet/ii-p3drovfx-cheatsheet/Main.qml"
+include = ["qml/modules/ii/cheatsheet/Cheatsheet.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets"]
+
+[[provides.powerMenu]]
+id = "ii-p3drovfx-session"
+windowManager = "hyprland"
+paths = ["qml/modules/ii/sessionScreen/**"]
+name = "ii session screen"
+description = "ii's full-screen session menu, through Ryoku's session actions."
+entry = "qml/components/powerMenu/ii-p3drovfx-session/Main.qml"
+include = ["qml/modules/ii/sessionScreen/SessionScreen.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets"]
+
+[[provides.wallpaperPicker]]
+id = "ii-p3drovfx-wallpapers"
+windowManager = "hyprland"
+paths = ["qml/modules/ii/wallpaperSelector/**"]
+name = "ii wallpaper selector"
+description = "ii's wallpaper selector; Ryogami applies the choice."
+entry = "qml/components/wallpaperPicker/ii-p3drovfx-wallpapers/Main.qml"
+include = ["qml/modules/ii/wallpaperSelector/WallpaperSelector.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets"]
+
+[[provides.polkit]]
+id = "ii-p3drovfx-polkit"
+name = "ii authentication"
+description = "ii's polkit prompt on Ryoku's polkit agent."
+entry = "qml/components/polkit/ii-p3drovfx-polkit/Main.qml"
+include = ["qml/modules/ii/polkit/Polkit.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets"]
+
+[[provides.recording]]
+id = "ii-p3drovfx-recording"
+name = "ii recording card"
+description = "The Dynamic Island's recording card under the top edge while a capture runs: the dot, the clock, draw, pause and Stop."
+entry = "qml/components/recording/ii-p3drovfx-recording/Main.qml"
+include = ["qml/modules/ii/dynamicIsland/activities/recording", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets"]
+
+[[provides.lockscreen]]
+id = "ii-p3drovfx-lock"
+windowManager = "hyprland"
+paths = ["qml/modules/ii/lock/**", "qml/modules/common/panels/lock/**"]
+name = "ii lock screen"
+description = "ii's lock screen inside Ryoku's lock; Ryoku keeps PAM."
+entry = "qml/components/lockscreen/ii-p3drovfx-lock/Main.qml"
+include = ["qml/modules/ii/modes/forms", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets"]
+
+[[provides.desktopWidgets]]
+id = "ii-p3drovfx-widgets"
+name = "ii widgets"
+description = "The ii-p3drovfx desktop widget library: Material You clocks, media, weather, device, resource and utility faces."
+roster = "qml/components/desktopWidgets/ii-p3drovfx-widgets/roster.json"
+widget = "qml/components/desktopWidgets/ii-p3drovfx-widgets/Widget.qml"
+options = "qml/components/desktopWidgets/ii-p3drovfx-widgets/options"
+# The options inspector opens each roster entry's configPage from settings/configs.
+include = ["qml/modules/ii/overlay/discordVoice/assets", "qml/modules/settings/configs/widgets/Desktop*Config.qml", "qml/modules/settings/configs/widgets/DateDesktopWidgetConfig.qml", "qml/modules/settings/configs/widgets/DockUtilitiesConfig.qml", "qml/modules/settings/configs/dockUtilities", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets"]
+
+[[provides.preset]]
+id = "ii-p3drovfx-default"
+name = "ii-p3drovfx"
+description = "The whole ii desktop: bar, island, dock, search, Overview, sidebars, cheatsheet, session screen, wallpaper selector, OSD, notifications, polkit prompt and lock screen."
+file = "data/presets/ii-p3drovfx-default.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-bar-1"
+name = "ii · Bar (1)"
+file = "data/settings/ii-p3drovfx-set-bar-1.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-bar-2"
+name = "ii · Bar (2)"
+file = "data/settings/ii-p3drovfx-set-bar-2.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-bar-3"
+name = "ii · Bar (3)"
+file = "data/settings/ii-p3drovfx-set-bar-3.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-dock"
+name = "ii · Dock"
+file = "data/settings/ii-p3drovfx-set-dock.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-search-1"
+name = "ii · Search and overview (1)"
+file = "data/settings/ii-p3drovfx-set-search-1.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-search-2"
+name = "ii · Search and overview (2)"
+file = "data/settings/ii-p3drovfx-set-search-2.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-sidebar"
+name = "ii · Sidebars"
+file = "data/settings/ii-p3drovfx-set-sidebar.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-island"
+name = "ii · Dynamic island"
+file = "data/settings/ii-p3drovfx-set-island.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-osd"
+name = "ii · On-screen display"
+file = "data/settings/ii-p3drovfx-set-osd.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-notifications"
+name = "ii · Notifications"
+file = "data/settings/ii-p3drovfx-set-notifications.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-lock"
+name = "ii · Lock screen"
+file = "data/settings/ii-p3drovfx-set-lock.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-cheatsheet"
+name = "ii · Cheatsheet"
+file = "data/settings/ii-p3drovfx-set-cheatsheet.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-appearance"
+name = "ii · Appearance"
+file = "data/settings/ii-p3drovfx-set-appearance.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-wallpapers"
+name = "ii · Wallpaper selector"
+file = "data/settings/ii-p3drovfx-set-wallpapers.json"
+
+[[provides.settings]]
+id = "ii-p3drovfx-set-time"
+name = "ii · Time and calendar"
+file = "data/settings/ii-p3drovfx-set-time.json"

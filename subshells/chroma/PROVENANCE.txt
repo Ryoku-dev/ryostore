@@ -1,0 +1,45 @@
+Chroma bar for Ryoku.
+
+Author: aethctl
+Upstream design: https://github.com/aethctl/chroma-shell
+License: MIT
+
+This Ryoku-native port uses Ryoku services, Matugen theming, workspace controls,
+media integration, and playback-only spectrum visualisation.
+
+2026-11-29 Hyperion v2 migration
+`qml/components/bar/chroma/Main.qml` owns the signal strip. `qml/components/` contains its palette mapping, workspace strip, media module, status cluster, clock and utility buttons. It has no separate launcher, dock, full-desktop extras or settings window.
+Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
+route to the platform selection. Existing source licences and credits are kept.
+Native media and runtime provenance: screenshots/capture.json.
+Captured on a private niri/Xvfb output against the existing Python forest
+wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d6235014)
+with a matugen dry-run palette; no fake UI, compositing or retouching. Original
+raw PNGs, real layer snapshots and logs remain at the artifact paths in those
+JSON files. New downloads stay paused pending actual measurements and owner test.
+
+1.2.0 (2026-11-30): chroma-default preset added; it selects this bar, the item's only part.
+
+2026-12-01 CHROMA themes
+data/colorschemes/chroma-<theme>.json and data/presets/chroma-<theme>.json are
+the 25 themes of CHROMA's theme browser (`themes` in StateStore.qml at
+aethctl/chroma-shell ac23177b), read as data and written once: background,
+surfaceAlt, text, muted, border, error and ink become surface, surface variant,
+on-surface, on-surface variant, outline, error and shadow; colours[4], the
+accent the bar uses most, is primary, colours[5] secondary and colours[0]
+tertiary, with the ink or surface on each, whichever contrasts more. A theme is
+light when its background is (the CHROMA LIGHT family and Mono Light). Each
+preset selects the Chroma bar and wears its scheme in that mode. CHROMA's
+themes recolour only the bar upstream: no window borders, fonts or wallpaper,
+so the presets set none. Its six wallpapers (assets/wallpapers, MIT) belong to
+no theme and are not shipped. Chroma has no upstream integration file, so new
+upstream themes are added by hand from StateStore.qml.
+
+1.3.1 (2026-12-01): CHROMA's theme browser (ThemeButton.qml and ThemePanel.qml at
+ac23177b) is ported onto the bar's palette button, where upstream's theme button
+sits: a click opens the 5-column grid of the 25 themes (qml/components/ThemePanel.qml,
+loaded only while open), a right-click cycles to the next theme. A theme card
+applies its preset through `ryoku-shell shells apply chroma chroma-<theme>`, so
+the whole desktop wears it and Hub keeps "Restore my previous look". The rows
+(qml/components/ThemeCatalog.js) are StateStore.qml's themes in upstream order;
+the wallpaper picker stays on Ryoku's own key.

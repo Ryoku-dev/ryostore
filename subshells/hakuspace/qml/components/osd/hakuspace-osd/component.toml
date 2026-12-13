@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "HakuSpace OSD"
+description = "HakuSpace's level capsule under the top edge: glyph, level track and percentage for volume, microphone and brightness."

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "bar",
+      "title": "Desktop Bar",
+      "icon": "dock_to_top",
+      "sections": [
+        {"id": "style", "title": "Style"},
+        {"id": "island", "title": "Island"},
+        {"id": "clock", "title": "Clock Format"},
+        {"id": "workspaces", "title": "Workspaces"}
+      ],
+      "rows": [
+        {"id": "barStyle", "section": "style", "label": "Bar style", "control": "segmented", "key": "barStyle", "default": "convex",
+         "options": [{"value": "convex", "label": "Convex"}, {"value": "island", "label": "Island"}]},
+        {"id": "islandSinglePill", "section": "island", "label": "Single Island", "control": "toggle", "key": "islandSinglePill", "default": false},
+        {"id": "islandRightMode", "section": "island", "label": "Right Circular Island", "control": "segmented", "key": "islandRightMode", "default": "auto",
+         "options": [{"value": "auto", "label": "Auto"}, {"value": "music", "label": "Music"}, {"value": "control_center", "label": "Control Center"}]},
+        {"id": "islandShowWorkspaces", "section": "island", "label": "Show Workspaces", "control": "toggle", "key": "islandShowWorkspaces", "default": false},
+        {"id": "islandShowTray", "section": "island", "label": "Show System Tray", "control": "toggle", "key": "islandShowTray", "default": false},
+        {"id": "clock24h", "section": "clock", "label": "24-Hour Time", "control": "toggle", "key": "clock24h", "default": true},
+        {"id": "clockSeconds", "section": "clock", "label": "Show Seconds", "control": "toggle", "key": "clockSeconds", "default": false},
+        {"id": "clockShowDate", "section": "clock", "label": "Show Date", "control": "toggle", "key": "clockShowDate", "default": true},
+        {"id": "numberOfWorkspaces", "section": "workspaces", "label": "Number of Workspaces", "control": "stepper", "key": "numberOfWorkspaces", "default": 10, "min": 1, "max": 20}
+      ]
+    },
+    {
+      "id": "effects",
+      "title": "Visual Effects",
+      "icon": "auto_awesome",
+      "sections": [
+        {"id": "animations", "title": "Animations"},
+        {"id": "shadows", "title": "Shadows"}
+      ],
+      "rows": [
+        {"id": "enableAnimations", "section": "animations", "label": "Animations", "control": "toggle", "key": "enableAnimations", "default": true},
+        {"id": "animationSpeedFactor", "section": "animations", "label": "Global Animation Speed", "control": "slider", "key": "animationSpeedFactor", "default": 1, "min": 0.1, "max": 2},
+        {"id": "hyprShadow", "section": "shadows", "label": "Shell shadows", "control": "toggle", "key": "hyprShadow", "default": true},
+        {"id": "hyprShadowRange", "section": "shadows", "label": "Shadow Range", "control": "stepper", "key": "hyprShadowRange", "default": 8, "min": 1, "max": 60},
+        {"id": "hyprShadowRenderPower", "section": "shadows", "label": "Shadow Render Power", "control": "stepper", "key": "hyprShadowRenderPower", "default": 3, "min": 1, "max": 4}
+      ]
+    },
+    {
+      "id": "apps",
+      "title": "Integrations & Apps",
+      "icon": "extension",
+      "sections": [
+        {"id": "music", "title": "Music"},
+        {"id": "github", "title": "GitHub"},
+        {"id": "quotes", "title": "Quotes"},
+        {"id": "clipboard", "title": "Clipboard"}
+      ],
+      "rows": [
+        {"id": "musicPlayer", "section": "music", "label": "Preferred music player", "control": "text", "key": "musicPlayer", "default": "none"},
+        {"id": "musicPlayerCommand", "section": "music", "label": "Custom player command", "control": "text", "key": "musicPlayerCommand", "default": ""},
+        {"id": "githubUsername", "section": "github", "label": "GitHub username", "control": "text", "key": "githubUsername", "default": ""},
+        {"id": "quoteCategory", "section": "quotes", "label": "Quote category", "control": "text", "key": "quoteCategory", "default": "All"},
+        {"id": "clipboardMaxItems", "section": "clipboard", "label": "Clipboard history size", "control": "picker", "key": "clipboardMaxItems", "default": 100,
+         "options": [{"value": 25, "label": "25 items"}, {"value": 50, "label": "50 items"}, {"value": 100, "label": "100 items"}, {"value": 200, "label": "200 items"}, {"value": 500, "label": "500 items"}]}
+      ]
+    },
+    {
+      "id": "lock",
+      "title": "Lock Screen",
+      "icon": "lock",
+      "sections": [
+        {"id": "wallpaper", "title": "Wallpaper"}
+      ],
+      "rows": [
+        {"id": "wpResizeMode", "section": "wallpaper", "label": "Scaling mode", "control": "segmented", "key": "wpResizeMode", "default": "crop",
+         "options": [{"value": "crop", "label": "Crop (Fill)"}, {"value": "fit", "label": "Fit"}, {"value": "stretch", "label": "Stretch"}]},
+        {"id": "wpCropGravity", "section": "wallpaper", "label": "Crop position", "control": "picker", "key": "wpCropGravity", "default": "center",
+         "options": ["top-left", "top", "top-right", "left", "center", "right", "bottom-left", "bottom", "bottom-right"]}
+      ]
+    }
+  ]
+}

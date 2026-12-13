@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "colorscheme": [
+    {
+      "id": "minflair-default",
+      "name": "Default",
+      "file": "data/colorschemes/minflair-default.json"
+    },
+    {
+      "id": "minflair-default-light",
+      "name": "Default Light",
+      "file": "data/colorschemes/minflair-default-light.json"
+    }
+  ],
+  "preset": [
+    {
+      "id": "minflair-dark",
+      "name": "Default",
+      "file": "data/presets/minflair-dark.json",
+      "description": "The Default theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "minflair-light",
+      "name": "Default Light",
+      "file": "data/presets/minflair-light.json",
+      "description": "The Default Light theme in light mode: its colours across the desktop."
+    }
+  ],
+  "settings": [],
+  "upstreamComponents": [
+    {
+      "kind": "clipboard",
+      "id": "minflair-clipboard",
+      "name": "Clipboard",
+      "description": "",
+      "folder": "config/quickshell/Modules/Clipboard",
+      "entry": "qml/components/clipboard/minflair-clipboard/Main.qml"
+    },
+    {
+      "kind": "sidebar",
+      "id": "minflair-controlcenter",
+      "name": "Control center",
+      "description": "",
+      "folder": "config/quickshell/Modules/ControlCenter",
+      "entry": "qml/components/sidebar/minflair-controlcenter/Main.qml"
+    },
+    {
+      "kind": "cheatsheet",
+      "id": "minflair-keybindscheatsheet",
+      "name": "Keybinds cheat sheet",
+      "description": "",
+      "folder": "config/quickshell/Modules/KeybindsCheatSheet",
+      "entry": "qml/components/cheatsheet/minflair-keybindscheatsheet/Main.qml"
+    },
+    {
+      "kind": "launcher",
+      "id": "minflair-launcher",
+      "name": "Launcher",
+      "description": "",
+      "folder": "config/quickshell/Modules/Launcher",
+      "entry": "qml/components/launcher/minflair-launcher/Main.qml"
+    },
+    {
+      "kind": "lockscreen",
+      "id": "minflair-lockscreen",
+      "name": "Lock screen",
+      "description": "",
+      "folder": "config/quickshell/Modules/LockScreen",
+      "entry": "qml/components/lockscreen/minflair-lockscreen/Main.qml"
+    },
+    {
+      "kind": "notification",
+      "id": "minflair-notifications",
+      "name": "Notifications",
+      "description": "",
+      "folder": "config/quickshell/Modules/Notifications",
+      "entry": "qml/components/notification/minflair-notifications/Main.qml"
+    },
+    {
+      "kind": "powerMenu",
+      "id": "minflair-powermenu",
+      "name": "Power menu",
+      "description": "",
+      "folder": "config/quickshell/Modules/PowerMenu",
+      "entry": "qml/components/powerMenu/minflair-powermenu/Main.qml"
+    },
+    {
+      "kind": "wallpaperPicker",
+      "id": "minflair-wallpaperselector",
+      "name": "Wallpaper selector",
+      "description": "",
+      "folder": "config/quickshell/Modules/WallpaperSelector",
+      "entry": "qml/components/wallpaperPicker/minflair-wallpaperselector/Main.qml"
+    }
+  ]
+}

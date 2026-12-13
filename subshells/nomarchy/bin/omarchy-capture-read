@@ -1,0 +1,24 @@
+#!/bin/bash
+set -euo pipefail
+
+mode=${1:-}
+case $mode in
+  text|qr) ;;
+  *) printf 'Usage: omarchy-capture-read <text|qr>\n' >&2; exit 2 ;;
+esac
+
+selection=$(slurp 2>/dev/null) || exit 0
+[[ -n $selection ]] || exit 0
+if [[ $mode == qr ]]; then
+  result=$(grim -g "$selection" - | zbarimg -q --raw -Sdisable -Sqrcode.enable - 2>/dev/null) || result=
+  label='QR code'
+else
+  result=$(grim -g "$selection" - | tesseract stdin stdout 2>/dev/null) || result=
+  label='Text'
+fi
+if [[ -z $result ]]; then
+  notify-send -u normal 'Capture' "No $label found in the selected region."
+  exit 1
+fi
+printf '%s' "$result" | wl-copy --sensitive
+notify-send 'Capture' "$label copied to clipboard."

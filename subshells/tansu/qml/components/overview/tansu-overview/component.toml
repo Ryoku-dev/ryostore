@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Tansu Overview"
+description = "Tansu's overview board: one card per workspace with a live picture of every window."

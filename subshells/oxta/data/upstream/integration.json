@@ -1,0 +1,529 @@
+{
+  "schema": 2,
+  "enabled": false,
+  "reason": "Phase 0 seams landed; component wrappers and owner acceptance are pending.",
+  "origin": "upstream",
+  "upstreams": [
+    {
+      "repo": "Axenide/Ambxst",
+      "branch": "main",
+      "revision": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2"
+    }
+  ],
+  "rules": [
+    {
+      "from": "modules/**",
+      "to": "qml/modules/**",
+      "transform": [
+        "imports:qs->relative:qml",
+        "imports:drop-same-folder-qml"
+      ]
+    },
+    {
+      "from": "config/**",
+      "to": "qml/config/**",
+      "transform": [
+        "imports:qs->relative:qml"
+      ]
+    },
+    {
+      "from": "assets/emojis.json",
+      "to": "qml/assets/emojis.json"
+    },
+    {
+      "from": "assets/linux-logos.json",
+      "to": "qml/assets/linux-logos.json"
+    },
+    {
+      "from": "assets/icons/**",
+      "to": "qml/assets/icons/**"
+    },
+    {
+      "from": "assets/sound/**",
+      "to": "qml/assets/sound/**"
+    },
+    {
+      "from": "assets/colors/**",
+      "to": "data/source/colors/**"
+    },
+    {
+      "from": "assets/presets/**",
+      "to": "data/source/presets/**"
+    },
+    {
+      "from": "translations/**",
+      "to": "qml/translations/**"
+    }
+  ],
+  "exceptions": {
+    "version": "qml/version"
+  },
+  "excluded": {
+    "backend/**": "Go daemon, CLI and Quickshell supervisor; Ryoku's daemon and shell.services replace it.",
+    "install.sh": "Installer with sudo, AUR bootstrapping, git reset --hard and service enabling; Ryoku never installs from an item.",
+    "Makefile": "Go build of the daemon.",
+    "flake.nix": "Nix packaging.",
+    "flake.lock": "Nix pins.",
+    "nix/**": "Nix packaging.",
+    ".github/**": "Upstream CI and release workflow.",
+    ".gitignore": "Upstream repository housekeeping.",
+    "README.md": "Upstream README; its credits are carried in the item README and NOTICE.",
+    "LICENSE": "Kept unchanged at the item root, not under qml/.",
+    "docs/**": "Mods documentation; Ryoku has no mods engine.",
+    "examples/**": "Mod examples; Ryoku has no mods engine.",
+    "scripts/**": "google_lens.sh uploads screenshots to uguu.se (a third party); Lens runs Ryoku's ryoku-cmd-google-lens.",
+    "AGENTS.md": "Upstream agent notes, partly stale.",
+    "**/AGENTS.md": "Upstream agent notes.",
+    "shell.qml": "Ambxst's ShellRoot; Ryoku's hosts load the bar entry and each component wrapper instead.",
+    "assets/matugen/**": "Ryoku's theme daemon owns matugen and the palette.",
+    "config/Config.qml": "Replaced by the generated Config bridge (tests/oxta_gen.py) over config/defaults/*.js.",
+    "config/ConfigValidator.js": "Only the replaced Config.qml used it; the bridge merges defaults itself.",
+    "config/defaults/desktop.js": "Desktop icon grid settings; Ryoku's desktop draws the icons for every design, and ShellPanel's Desktop section opens its Desktop icons editor.",
+    "config/pam/**": "PAM config; Ryoku's lock process owns authentication.",
+    "modules/services/Mods*.qml": "The mods manager composes downloaded source patches onto the installed tree through the Go daemon; an item's files are package-managed and Ryoku has no engine that patches them, so the Mods section (ModsPanel adapter) opens Ryoku's Desktop add-ons and Parts pages instead.",
+    "modules/services/UpdateService.qml": "Self-update polling the GitHub tags API; Ryoku owns updates (ShellPanel's update row opens Ryoku's Updates page).",
+    "modules/services/Idle*.qml": "Idle daemon commands; Ryoku owns idle (SystemPanel's Idle section opens Ryoku's Power page).",
+    "modules/services/LockscreenService.qml": "loginctl lock handling; Ryoku owns locking.",
+    "modules/theme/*Generator.qml": "App theme writers into the user's home; Ryoku's theme daemon themes apps.",
+    "modules/widgets/dashboard/wallpapers/Wallpaper.qml": "Wallpaper renderer and matugen runner; Ryogami draws wallpapers.",
+    "modules/widgets/dashboard/wallpapers/VideoWallpaper.qml": "Video wallpaper renderer; Ryogami draws wallpapers.",
+    "modules/services/KeyStore.qml": "AI key vault; provider keys are Rashin's (the AI panel adds and removes them through rashind).",
+    "modules/desktop/**": "Desktop icon grid that listed ~/Desktop with ls, find and gio from QML; Ryoku's desktop draws the icons for every design (ShellPanel's Desktop section opens its editor).",
+    "modules/services/DesktopService.qml": "Desktop icon grid service (see modules/desktop/**).",
+    "modules/tools/MirrorWindow.qml": "Webcam mirror window; the tools menu's mirror opens Ryoku Camera's bubble (GlobalStates.mirrorWindowVisible).",
+    "modules/services/PresetCommandService.qml": "ambxst CLI preset subscriber; `ryoku-shell shells apply oxta <id>` applies presets.",
+    "modules/services/WallpaperCommandService.qml": "ambxst CLI wallpaper subscriber; Ryogami's CLI sets wallpapers.",
+    "modules/lockscreen/ambxst-auth": "PAM helper binary; Ryoku's lock process authenticates.",
+    "modules/bar/clock/Weather.qml": "Unused upstream file that geolocates over the network; WeatherService feeds the clock.",
+    "modules/services/ai/strategies/**": "Provider strategies that built HTTP requests sent with curl; Rashin's router sends every request (services/Ai.qml).",
+    "modules/services/CompositorTomlWriter.qml": "Writes axctl.toml, a compositor config file; Ryoku's providers build the compositor config from the desktop store that CompositorConfig and CompositorKeybinds write.",
+    "modules/widgets/dashboard/controls/ModActions.qml": "Mods manager UI (see modules/services/Mods*.qml).",
+    "modules/widgets/dashboard/controls/ModUpdateDialog.qml": "Mods manager UI (see modules/services/Mods*.qml).",
+    "modules/widgets/dashboard/controls/ModsUpdates.qml": "Mods manager UI (see modules/services/Mods*.qml)."
+  },
+  "adapters": [
+    {
+      "target": "qml/modules/services/BackendService.qml",
+      "replaces": "modules/services/BackendService.qml",
+      "reason": "Ambxst's daemon RPC; one method table routes every method to a Ryoku service and fails loudly on anything else."
+    },
+    {
+      "target": "qml/modules/services/AxctlService.qml",
+      "replaces": "modules/services/AxctlService.qml",
+      "reason": "Compositor state and dispatch through Ryoku's Wm facade; raw `system execute` is refused."
+    },
+    {
+      "target": "qml/modules/services/AxctlBackend.qml",
+      "replaces": "modules/services/AxctlBackend.qml",
+      "reason": "axctl applications, icons and notifications through DesktopEntries, Ryoku Notifs and Flags."
+    },
+    {
+      "target": "qml/modules/services/AxctlSystemTray.qml",
+      "replaces": "modules/services/AxctlSystemTray.qml",
+      "reason": "axctl tray through Ryoku Tray."
+    },
+    {
+      "target": "qml/config/Config.qml",
+      "replaces": "config/Config.qml",
+      "reason": "Generated by tests/oxta_gen.py from config/defaults/*.js; values live in shell.json under oxta.*."
+    },
+    {
+      "target": "qml/modules/theme/Colors.qml",
+      "replaces": "modules/theme/Colors.qml",
+      "reason": "The 98 Ambxst colour roles from Ryoku Theme and Scheme; no app theme writers."
+    },
+    {
+      "target": "qml/modules/globals/GlobalStates.qml",
+      "replaces": "modules/globals/GlobalStates.qml",
+      "reason": "Public state kept; layouts and avatar hand off to Ryoku; the screenshot tool opens on 0xta's bar, else Ryoku Capture; the record tool opens with 0xta's recording part, else Ryoku Recorder; the mirror starts Ryoku Camera; the assistant sidebar is upstream's over Rashin; compositor snapshots cover Ryoku's desktop store."
+    },
+    {
+      "target": "qml/modules/services/Visibilities.qml",
+      "replaces": "modules/services/Visibilities.qml",
+      "reason": "setActiveModule goes through Ryoku's routes; the notch opens a module only when 0xta's own part is selected."
+    },
+    {
+      "target": "qml/modules/services/PresetsService.qml",
+      "replaces": "modules/services/PresetsService.qml",
+      "reason": "Official presets from Ryoku's shells index, applied with `ryoku-shell shells apply oxta <id>` (parts, settings and the look, as Hub does); the user's own presets (save, update, rename, delete) keep the chosen config domains in 0xta's state file and load by writing them back through Config."
+    },
+    {
+      "target": "qml/modules/services/StateService.qml",
+      "replaces": "modules/services/StateService.qml",
+      "reason": "Item-private state file instead of the daemon's states.json."
+    },
+    {
+      "target": "qml/modules/services/SuspendManager.qml",
+      "replaces": "modules/services/SuspendManager.qml",
+      "reason": "Ryoku's daemon owns suspend; no IPC target, services never pause for it."
+    },
+    {
+      "target": "qml/modules/services/Brightness.qml",
+      "replaces": "modules/services/Brightness.qml",
+      "reason": "Backlight and DDC through Ryoku Devices and OsdFeed instead of brightnessctl and ddcutil in QML."
+    },
+    {
+      "target": "qml/modules/services/Screenshot.qml",
+      "replaces": "modules/services/Screenshot.qml",
+      "reason": "Each tool window freezes its own output (ScreencopyView); captures are Ryoku's ryoku-cmd-grim into Ryoku Capture's folder, copied through Ryoku's clipboard daemon; OCR/QR/Lens run Ryoku's commands on the grabbed region; window and monitor lists come from Ryoku's Wm facade; with no 0xta bar the request goes to Ryoku Capture."
+    },
+    {
+      "target": "qml/modules/services/ScreenRecorder.qml",
+      "replaces": "modules/services/ScreenRecorder.qml",
+      "reason": "Recording hands off to Ryoku Recorder: the record tool starts captures through it, and the tools menu and 0xta's recording part read its state and stop or pause it."
+    },
+    {
+      "target": "qml/modules/sidebar/AssistantSidebar.qml",
+      "replaces": "modules/sidebar/AssistantSidebar.qml",
+      "reason": "Upstream's assistant sidebar, loaded only while shown, over the Ai adapter (Rashin); Rashin missing, off or failing shows why with a button that opens it or Ryoku's Add-ons."
+    },
+    {
+      "target": "qml/modules/services/OxtaDesktop.qml",
+      "reason": "Which 0xta parts are selected, and whether the whole 0xta desktop is."
+    },
+    {
+      "target": "qml/modules/services/OxtaRpc.qml",
+      "reason": "Ryoku sources behind the BackendService method table."
+    },
+    {
+      "target": "qml/**/qmldir",
+      "reason": "Generated by tests/oxta_gen.py from the tree and its pragma Singleton files."
+    },
+    {
+      "target": "qml/components/bar/oxta/**",
+      "reason": "Bar entry hosting the faithful unified panel, the presets switcher and the screenshot and record tools; it creates the `oxta` IPC target."
+    },
+    {
+      "target": "qml/components/**",
+      "reason": "Per-kind entry wrappers."
+    },
+    {
+      "target": "qml/assets/ryoku/**",
+      "reason": "Current Ryoku logo standing in for the Ambxst marks (CC BY-NC, trademarked)."
+    },
+    {
+      "target": "qml/assets/fonts/**",
+      "reason": "Phosphor Bold icon font (MIT) the whole UI draws its icons with."
+    },
+    {
+      "target": "qml/modules/lockscreen/LockScreen.qml",
+      "replaces": "modules/lockscreen/LockScreen.qml",
+      "reason": "An Item inside Ryoku's lock surface: signs in through lock.authenticate, takes the user, message and state from lock and the wallpaper from Session; no PAM, whoami, hostname or faillock."
+    },
+    {
+      "target": "qml/modules/services/OxtaWallpapers.qml",
+      "reason": "Ambxst's wallpaper manager API over Ryogami's catalogue, thumbnails and outputs; applies through WallpaperApply, schemes through Ryogami's matugen knobs and Ryoku themes."
+    },
+    {
+      "target": "qml/modules/services/BluetoothService.qml",
+      "replaces": "modules/services/BluetoothService.qml",
+      "reason": "Radio, devices and scans from Ryoku BluetoothPower and BluetoothDiscovery; connect and pair go through Ryoku's link helper (BtLink.linkCommand) instead of bluetoothctl."
+    },
+    {
+      "target": "qml/modules/services/BluetoothDevice.qml",
+      "replaces": "modules/services/BluetoothDevice.qml",
+      "reason": "Upstream's device API over one of Quickshell's BlueZ devices; no bluetoothctl."
+    },
+    {
+      "target": "qml/modules/widgets/dashboard/notes/NotesTab.qml",
+      "replaces": "modules/widgets/dashboard/notes/NotesTab.qml",
+      "reason": "Upstream's notes tab with its sh -c/cat/rm processes replaced by NotesStore calls; notes live in $XDG_DATA_HOME/ryoku/oxta-notes."
+    },
+    {
+      "target": "qml/modules/widgets/dashboard/clipboard/ClipboardGaps.qml",
+      "reason": "Asks the backend once which clipboard features it serves (alias, reorder, data URLs, link previews) so the clipboard tab hides the ones OxtaRpc answers with its gap error."
+    },
+    {
+      "target": "qml/modules/services/GlobalShortcuts.qml",
+      "replaces": "modules/services/GlobalShortcuts.qml",
+      "reason": "Upstream's run table answers 0xta's IPC target `oxta` (`qs -c shell ipc call oxta run <cmd>`) instead of the mkfifo and `ambxst run` subscriber; toggleSettings and the settings window stay."
+    },
+    {
+      "target": "qml/modules/widgets/config/Main.qml",
+      "reason": "The `[shell] settingsWindow` controller (shown, show, hide, toggle) Super+. drives; it flips the same flag as the dashboard's gear."
+    },
+    {
+      "target": "qml/modules/widgets/config/SettingsWindow.qml",
+      "replaces": "modules/widgets/config/SettingsWindow.qml",
+      "reason": "Upstream's window under 0xta's title."
+    },
+    {
+      "target": "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+      "replaces": "modules/widgets/dashboard/controls/SettingsTab.qml",
+      "reason": "Upstream's sections in upstream's order (ModsService no longer reorders them): Network, Bluetooth, Mixer, AI (Rashin), Effects (Ryoku Equalizer), Theme, Binds and Compositor (Ryoku's shortcut and desktop stores), System, 0xta and Mods (opens RyoStore)."
+    },
+    {
+      "target": "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+      "replaces": "modules/widgets/dashboard/controls/SettingsIndex.qml",
+      "reason": "Upstream's search entries, numbered as SettingsTab numbers them (upstream's ran one behind from Effects on), with an AI entry and 0xta's name and mark for Ambxst's."
+    },
+    {
+      "target": "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+      "replaces": "modules/widgets/dashboard/controls/SystemPanel.qml",
+      "reason": "Upstream's panel; the weather location writes Ryoku's weatherLocation, and the Ryoku-owned sections (idle, terminal, clipboard storage) say so and open Ryoku's Power, Default apps and Clipboard pages; the disks list is a note (Ryoku's system monitor reports the root disk only)."
+    },
+    {
+      "target": "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+      "replaces": "modules/widgets/dashboard/controls/ShellPanel.qml",
+      "reason": "Upstream's panel; the Desktop section opens Ryoku's Desktop icons editor, the update row Ryoku's Updates page and the OCR languages row Ryoku's Screen capture page."
+    },
+    {
+      "target": "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+      "replaces": "modules/widgets/dashboard/controls/ThemePanel.qml",
+      "reason": "The wallpaper folder is Ryogami's paths.wallpaper through OxtaWallpapers instead of ~/.cache/ambxst/wallpapers.json."
+    },
+    {
+      "target": "qml/modules/services/TerminalService.qml",
+      "replaces": "modules/services/TerminalService.qml",
+      "reason": "Runs commands in the terminal Ryoku's Default apps sets (ryoku-app terminal --) instead of Ambxst's own terminal setting."
+    },
+    {
+      "target": "qml/modules/services/NotesStore.qml",
+      "reason": "File access for the notes tab: FileView reads/writes and a per-delete rm, in Ryoku's data space."
+    },
+    {
+      "target": "qml/modules/services/Ai.qml",
+      "replaces": "modules/services/Ai.qml",
+      "reason": "Upstream's Ai API over rashind's socket (models.list, Ask sessions, streamed session events, approvals); connects only while the sidebar or AI panel shows. No provider HTTP, curl or key vault in the item."
+    },
+    {
+      "target": "qml/modules/widgets/config/AiPanel.qml",
+      "replaces": "modules/widgets/config/AiPanel.qml",
+      "reason": "Upstream's AI panel; provider keys go to Rashin, with a status card when Rashin is missing or off. MiniMax, the custom provider endpoint and the cURL template are Rashin app settings."
+    },
+    {
+      "target": "qml/modules/services/EasyEffectsService.qml",
+      "replaces": "modules/services/EasyEffectsService.qml",
+      "reason": "The Effects panel drives Ryoku Equalizer: on/off is bypass, its presets are the output presets, open shows Ryoku's Sounds page; no microphone chain, so no input presets."
+    },
+    {
+      "target": "qml/modules/widgets/dashboard/controls/ModsPanel.qml",
+      "replaces": "modules/widgets/dashboard/controls/ModsPanel.qml",
+      "reason": "Mods section in upstream's look; opens Ryoku's Desktop add-ons and Parts pages (no mods engine)."
+    },
+    {
+      "target": "qml/modules/services/CompositorConfig.qml",
+      "replaces": "modules/services/CompositorConfig.qml",
+      "reason": "Loads Config.compositor from Ryoku's desktop store (ryoku-hub desktop defaults/get) while the Compositor panel shows and saves edited fields with `ryoku-hub desktop save`; rows the running compositor does not read are hidden."
+    },
+    {
+      "target": "qml/modules/services/CompositorKeybinds.qml",
+      "replaces": "modules/services/CompositorKeybinds.qml",
+      "reason": "Binds panel model over Ryoku's shortcut catalogue (ryoku-hub keybinds): rebinds with `ryoku-hub desktop set-rebind`, custom binds as desktop.keybinds entries."
+    },
+    {
+      "target": "qml/config/KeybindActions.js",
+      "replaces": "config/KeybindActions.js",
+      "reason": "Upstream's dispatcher table narrowed to the actions Ryoku's desktop.keybinds store honours (close, fullscreen, togglefloating and exec-based entries), with store conversions."
+    }
+  ],
+  "identityExclusions": {
+    "assets/ambxst/**": "CC BY-NC 4.0 logos and the Ambxst trademark; the Ryoku logo stands in.",
+    "assets/screenshots/**": "Upstream marketing images.",
+    "assets/wallpapers_example/**": "Third-party art with unknown terms.",
+    "assets/aiproviders/**": "Third-party brand logos.",
+    "assets/compositors/**": "Third-party brand logos."
+  },
+  "bindingSources": [
+    "config/Config.qml",
+    "config/KeybindActions.js",
+    "modules/services/GlobalShortcuts.qml",
+    "modules/services/PomodoroIpc.qml"
+  ],
+  "budget": {
+    "maxPatchedLines": 147
+  },
+  "derive": [
+    {
+      "extractor": "component-folders",
+      "from": "modules",
+      "folders": {
+        "dock": "dock",
+        "lockscreen": "lockscreen",
+        "notifications": "notification"
+      },
+      "ignore": {
+        "bar": "The bar is the item's bar entry, not a contribution.",
+        "components": "Shared UI.",
+        "config": "Settings data.",
+        "corners": "Part of the bar entry.",
+        "desktop": "Excluded.",
+        "frame": "Part of the bar entry.",
+        "globals": "Adapter.",
+        "notch": "The island, part of the bar entry.",
+        "services": "Shared services.",
+        "shell": "Unified panel and OSD, hosted by the bar entry and the osd wrapper.",
+        "sidebar": "AI assistant sidebar inside the unified panel, part of the bar entry.",
+        "theme": "Adapters and icons.",
+        "tools": "Screenshot and record tools hosted by the bar entry.",
+        "widgets": "Mapped by the next entry."
+      },
+      "local": "qml/modules"
+    },
+    {
+      "extractor": "component-folders",
+      "from": "modules/widgets",
+      "folders": {
+        "launcher": "launcher",
+        "overview": "overview",
+        "powermenu": "powerMenu"
+      },
+      "ignore": {
+        "config": "The settings window (`[shell] settingsWindow`).",
+        "dashboard": "Mapped by the next entry.",
+        "defaultview": "The island's resting view, part of the bar entry.",
+        "presets": "The bar's presets switcher, part of the bar entry; it applies the item's preset contributions.",
+        "tools": "Tools menu in the island; hands off to Ryoku Capture."
+      },
+      "local": "qml/modules/widgets"
+    },
+    {
+      "extractor": "component-folders",
+      "from": "modules/widgets/dashboard",
+      "folders": {
+        "clipboard": "clipboard",
+        "wallpapers": "wallpaperPicker",
+        "widgets": "sidebar"
+      },
+      "ignore": {
+        "controls": "Wifi, Bluetooth and audio panels inside the sidebar.",
+        "emoji": "Launcher mode.",
+        "metrics": "Dashboard tab with no Ryoku kind.",
+        "notes": "Launcher mode.",
+        "tmux": "Launcher mode."
+      },
+      "local": "qml/modules/widgets/dashboard"
+    },
+    {
+      "extractor": "ambxst-colour-schemes",
+      "from": "assets/colors/*/*.json"
+    },
+    {
+      "extractor": "ambxst-preset-dirs",
+      "from": "assets/presets/*/*.json",
+      "prefix": "oxta",
+      "rename": {
+        "Ambxst Default": "default"
+      },
+      "drop": {
+        "compositor": "Gaps, rounding, borders, shadow and blur go to the preset's system block; layout, border angles, shadow offset, power and sharpness and the blur fine-tuning have no Ryoku window setting.",
+        "system": "Idle, OCR, disks and language are Ryoku-owned.",
+        "desktop": "Ryoku's desktop draws the desktop icons.",
+        "theme.lightMode": "Carried as the preset's system mode.",
+        "theme.oledMode": "Carried as the preset's system mode."
+      },
+      "system": [
+        "windows",
+        "fonts",
+        "mode",
+        "colorscheme"
+      ],
+      "fontFamilies": {
+        "Terminus": "Terminus (TTF)"
+      },
+      "components": {
+        "bar": "oxta",
+        "dock": "oxta-dock",
+        "launcher": "oxta-launcher",
+        "clipboard": "oxta-clipboard",
+        "overview": "oxta-overview",
+        "powerMenu": "oxta-powermenu",
+        "notification": "oxta-notification",
+        "osd": "oxta-osd",
+        "sidebar": "oxta-widgets",
+        "lockscreen": "oxta-lockscreen",
+        "wallpaperPicker": "oxta-wallpapers",
+        "recording": "oxta-recording"
+      }
+    },
+    {
+      "extractor": "ambxst-config-settings",
+      "from": "config/defaults/*.js",
+      "prefix": "oxta",
+      "name": "0xta",
+      "skip": {
+        "ai": "The assistant's settings are in 0xta's settings window (AI, and 0xta › Sidebar) and in Rashin.",
+        "compositor": "Compositor values are Ryoku's desktop store, written only from 0xta's Compositor panel (CompositorConfig); Hub's window pages edit the same store.",
+        "desktop": "Ryoku's desktop draws the desktop icons."
+      },
+      "hide": {
+        "system.idle": "Ryoku owns idle.",
+        "system.ocr": "Ryoku's OCR command has no language choice.",
+        "system.updateServiceEnabled": "Ryoku owns updates.",
+        "system.disks": "Ryoku's system monitor reports the root disk only.",
+        "system.clipboard": "Ryoku's clipboard daemon owns storage.",
+        "general": "Ryoku's Default apps page picks the terminal; the Terminal section routes there.",
+        "bar.screenList": "Per-output lists are edited in Ryoku's display settings.",
+        "dock.screenList": "Per-output lists are edited in Ryoku's display settings.",
+        "dock.ignoredAppRegexes": "A list, not a single control.",
+        "bar.barColor": "Colour roles come from Ryoku's palette.",
+        "theme.lightMode": "Light or dark belongs to Settings.",
+        "theme.oledMode": "Light or dark belongs to Settings.",
+        "theme.sr*": "Style variants are colour roles and gradients; presets carry them, Ryoku's palette colours them.",
+        "theme.shadowColor": "Colour roles come from Ryoku's palette.",
+        "weather.location": "Ryoku's weather service sets the location."
+      },
+      "options": {
+        "bar.position": [
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ],
+        "bar.pillStyle": [
+          "default",
+          "squished"
+        ],
+        "dock.theme": [
+          "default",
+          "floating",
+          "integrated"
+        ],
+        "dock.position": [
+          "bottom",
+          "left",
+          "right"
+        ],
+        "lockscreen.position": [
+          "top",
+          "bottom"
+        ],
+        "notch.theme": [
+          "default",
+          "island"
+        ],
+        "notch.position": [
+          "top",
+          "bottom"
+        ],
+        "notch.noMediaDisplay": [
+          "userHost",
+          "compositor",
+          "custom"
+        ],
+        "weather.unit": [
+          "C",
+          "F"
+        ]
+      },
+      "defaults": {
+        "notch.customText": "0xta"
+      },
+      "extra": [
+        {
+          "id": "wallpaper",
+          "title": "Wallpaper",
+          "rows": [
+            {
+              "id": "wallpaper-tintEnabled",
+              "label": "Tint wallpaper with the palette",
+              "key": "wallpaper.tintEnabled",
+              "control": "toggle",
+              "default": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

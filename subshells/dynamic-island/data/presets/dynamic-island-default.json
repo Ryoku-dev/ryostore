@@ -1,0 +1,9 @@
+{
+  "components": {
+    "bar": "dynamic-island",
+    "launcher": "dynamic-island",
+    "notification": "dynamic-island-banner",
+    "osd": "dynamic-island"
+  },
+  "settings": {}
+}

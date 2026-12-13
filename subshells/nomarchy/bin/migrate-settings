@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Copy legacy private files without replacing a canonical file or deleting a source."""
+import os
+from pathlib import Path
+import shutil
+import tempfile
+
+
+def copy_missing(source, target):
+    if not source.is_dir():
+        target.mkdir(parents=True, exist_ok=True)
+        return
+    target.mkdir(parents=True, exist_ok=True)
+    for original in source.iterdir():
+        destination = target / original.name
+        if original.is_dir() and not original.is_symlink():
+            if not destination.is_symlink() and (not destination.exists() or destination.is_dir()):
+                copy_missing(original, destination)
+            continue
+        if destination.exists() or destination.is_symlink():
+            continue
+        if original.is_symlink():
+            try: destination.symlink_to(os.readlink(original))
+            except FileExistsError: pass
+        elif original.is_file():
+            copy_file(original, destination)
+
+
+def copy_file(source, target):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, name = tempfile.mkstemp(prefix=".migrate-", dir=target.parent)
+    staging = Path(name)
+    try:
+        with os.fdopen(descriptor, "wb") as output, source.open("rb") as original:
+            shutil.copyfileobj(original, output)
+        shutil.copymode(source, staging)
+        try: os.link(staging, target)
+        except FileExistsError: pass
+    finally:
+        staging.unlink(missing_ok=True)
+
+
+def main():
+    config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    state = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state")
+    target = config / "ryoku/subshells/nomarchy"
+    copy_missing(config / "omarchy", target)
+    copy_missing(state / "omarchy", state / "ryoku/subshells/nomarchy")
+    defaults = Path(__file__).resolve().parents[1] / "data/config/omarchy/shell.json"
+    copy_file(defaults, target / "shell.json")
+
+if __name__ == "__main__": main()

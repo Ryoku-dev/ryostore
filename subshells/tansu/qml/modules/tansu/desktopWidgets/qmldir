@@ -1,0 +1,22 @@
+module tansu.modules.tansu.desktopWidgets
+CalendarCardWidget 1.0 CalendarCardWidget.qml
+CalendarChip 1.0 CalendarChip.qml
+CalendarEventCard 1.0 CalendarEventCard.qml
+CalendarField 1.0 CalendarField.qml
+CalendarNavKey 1.0 CalendarNavKey.qml
+ClockWidget 1.0 ClockWidget.qml
+FocusGate 1.0 FocusGate.qml
+ImageInspector 1.0 ImageInspector.qml
+ImageWidget 1.0 ImageWidget.qml
+KeysOnPoint 1.0 KeysOnPoint.qml
+LyricsKey 1.0 LyricsKey.qml
+LyricsLine 1.0 LyricsLine.qml
+LyricsSources 1.0 LyricsSources.qml
+LyricsWidget 1.0 LyricsWidget.qml
+LyricsWord 1.0 LyricsWord.qml
+PaletteWidget 1.0 PaletteWidget.qml
+StickyNote 1.0 StickyNote.qml
+StickyNotesWidget 1.0 StickyNotesWidget.qml
+TodoWidget 1.0 TodoWidget.qml
+UserCardWidget 1.0 UserCardWidget.qml
+WeatherCardWidget 1.0 WeatherCardWidget.qml

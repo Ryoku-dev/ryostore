@@ -1,0 +1,40 @@
+#!/bin/bash
+
+# omarchy:summary=Display the desktop's keybindings in an interactive search menu.
+
+# Ryoku: the bindings are Ryoku's effective legend (`ryoku-hub keybinds`, the
+# window-manager seam's list of every shipped, rebound and custom chord), not
+# Hyprland's own `hyprctl binds`, so the list is the same on every compositor.
+# A record is "<chord> → <action>\t<kind>\t<id>", the layout upstream's
+# --records prints, padded so the arrows line up.
+
+set -euo pipefail
+
+records() {
+  ryoku-hub keybinds 2>/dev/null | jq -r '
+    [.categories[]?.binds[]?
+      | select((.disabled // false) | not)
+      | select((.chord // "") != "")
+      | {chord: .chord, action: ((.label // .desc // .id) + (if (.unhonored // "") != "" then " (" + .unhonored + ")" else "" end)), kind: (.kind // ""), id: (.id // "")}]
+    | (map(.chord | length) | max // 0) as $w
+    | .[] | "\(.chord + (" " * ($w - (.chord | length)))) → \(.action)\t\(.kind)\t\(.id)"'
+}
+
+case ${1:-} in
+  --records)
+    records
+    ;;
+  --dispatch)
+    # Ryoku: the seam lists binds but has no verb to run one by id, so a picked
+    # binding opens Ryoku's Keyboard shortcuts page, where it can be read and
+    # rebound.
+    exec ryoku-shell hub open shortcuts
+    ;;
+  '')
+    exec omarchy-shell nomarchy summon omarchy.menu '{"mode":"keybindings"}'
+    ;;
+  *)
+    echo 'Usage: omarchy-menu-keybindings [--records|--dispatch <kind> <id>]' >&2
+    exit 2
+    ;;
+esac

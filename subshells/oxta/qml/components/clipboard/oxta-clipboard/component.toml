@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "0xta Clipboard"
+description = "0xta's clipboard history, opened on the launcher's clipboard tab: search, pins, picture and file previews, open, delete and clear. It unfolds from 0xta's island when the whole 0xta desktop is selected, otherwise it opens in an island-shaped panel of its own."

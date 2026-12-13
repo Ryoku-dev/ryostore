@@ -1,0 +1,61 @@
+Imi 2.1.0 for Ryoku.
+
+The Imi 2.x desktop is derived from P3DROVFX's fork of end-4's
+illogical-impulse/dots-hyprland, GPL-3.0. Original Store adaptation and
+maintenance: dodo98 (https://github.com/dodo98).
+
+The dock is moved from Ryoku's ii dock implementation at core commit
+06bea4e74. Its upstream is ii-p3drovfx by P3DROVFX, Scrimas and contributors
+(https://github.com/P3DROVFX/ii-p3drovfx), itself descended from end-4's
+illogical-impulse (https://github.com/end-4/dots-hyprland). Ryoku's modified
+version reads the shared dock store and platform configuration, and uses
+the platform's theme, window-manager interface, phone and media services.
+The moved dock, settings controls and Imi port retain GPL-3.0-only.
+
+The 2.1 migration separates bar, dock and full-bundle extras. Shared helper
+implementations are reused through local QML aliases. Generic platform
+phone/device images, calendar sync and LocalSend helpers remain in Ryoku;
+they are not installed from this optional item.
+
+Imi 1.x was derived from immaterial impulse. The 2.x line is a fresh
+derivation and shares no code with that version.
+
+Fonts and other asset-specific licences remain beside the assets. Preview
+images are actual isolated native captures; screenshots/README.md records
+the test background and capture method. They are not upstream screenshots.
+
+Imi 2.2.0 component decomposition (2026-11-30).
+The upstream is recorded as ii-p3drovfx by P3DROVFX
+(https://github.com/P3DROVFX/ii-p3drovfx), GPL-3.0. The session screen
+(extras/sessionScreen) and the password prompt (extras/polkit) left Scene.qml
+and became the powerMenu part `imi-session` and the polkit part `imi-polkit`.
+The OSD value pill (bar/feedback/osd OsdValueIndicator and
+OsdMaterialValueIndicator) and the notification group card
+(shared/common/widgets/NotificationGroup.qml) are also offered as the osd part
+`imi-osd` and the notification part `imi-notification`, drawn in Ryoku's OSD
+window and notification column. The bar keeps its full OSD and popups while
+nothing or Imi's own design is selected for those kinds (shared/Runtime.qml
+barDraws), and Imi's Notifications service releases host toasts only then.
+Each part lives in qml/components/<kind>/<id>/Main.qml; imi-default selects
+them all with the bar, the dock and the extras Scene.
+
+IPC targets Ryoku answers itself carry the item's prefix: `osd`
+(GlobalStates.qml) is `imi-osd` and `desktopIcons`
+(shared/shortcuts/DesktopShortcuts.qml) is `imi-desktopIcons`; the OSD settings
+preview and the documented pill calls use the renamed target.
+
+Restored files (2026-12-01). Files the port had lost were restored from
+ii-p3drovfx at commit 0604be5e0 (2026-11-04), the commit imi's ModeUi.qml and
+ModeSchema.js match: the Modes editor forms (extras/modes/forms), the
+Bluetooth device and phone images (assets/images/devices, assets/icons/phone),
+BluetoothDeviceImages, and the notes, calendar, translator, screen share,
+image picker, privacy and desktop shortcut scripts under qml/scripts, with
+the item's import rewrite applied. The Directories paths the port had dropped
+point at those files or at the Ryoku-owned equivalent (ryogami wallpapers,
+Ryoku's recorder and palette). Features that need ii's keyring, its Python
+venv, node packages, a hyprctl helper or system icon theme rewriting (AI
+translation generation, Genius and YouTube Music lyrics, the Rust workspace
+arranger, the on-screen keyboard auto-show, DroidCam install, icon recolour,
+Imi's own preset store) were removed rather than left reading undefined
+paths. Light/dark, scheme and accent controls open Ryoku Settings ›
+Appearance › Style.

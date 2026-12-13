@@ -1,0 +1,53 @@
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+import "../../../.."
+import "../../../../services"
+import "../../../common"
+import "../../../common/functions"
+import "../../looks"
+import ".."
+
+FooterRectangle {
+
+    // Battery button
+    WBorderlessButton {
+        visible: Battery.available
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        anchors.leftMargin: 12
+
+        contentItem: Row {
+            spacing: 4
+
+            FluentIcon {
+                anchors.verticalCenter: parent.verticalCenter
+                icon: WIcons.batteryLevelIcon
+                FluentIcon {
+                    anchors.fill: parent
+                    icon: WIcons.batteryIcon
+                }
+            }
+            WText {
+                anchors.verticalCenter: parent.verticalCenter
+                text: `${Math.round(Battery.percentage * 100) || 0}%`
+            }
+        }
+    }
+
+    // Settings button
+    WBorderlessButton {
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.right: parent.right
+        anchors.rightMargin: 12
+
+        onClicked: {
+            GlobalStates.sidebarLeftOpen = false;
+            GlobalStates.toggleSettings();
+        }
+
+        contentItem: FluentIcon {
+            icon: "settings"
+        }
+    }
+}

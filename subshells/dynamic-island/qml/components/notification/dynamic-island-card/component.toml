@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Island Card"
+description = "A black notification card with liquid-glass actions and an urgent halo."

@@ -1,0 +1,40 @@
+id = "glasspane"
+name = "Glasspane"
+version = "0.5.1"
+summary = "A familiar taskbar and Start menu for newcomers to Ryoku."
+description = "A Windows 11-inspired bottom taskbar and application launcher using genuine Linux applications and Ryoku services."
+license = "GPL-3.0-or-later"
+authors = ["aethctl"]
+tags = ["bar", "launcher", "familiar", "windows-inspired"]
+origin = "ryoku-original"
+accent = "#0067c0"
+surface = "#edf3fa"
+preview = "preview.webp"
+listed = true
+
+[shell]
+entry = "qml/components/bar/glasspane/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = []
+modules = []
+shared = ["qml/shared/icons"]
+
+[[provides.preset]]
+id = "glasspane-default"
+name = "Glasspane"
+description = "The Glasspane taskbar, Start launcher and Glasspane notifications together."
+file = "data/presets/glasspane-default.json"
+
+[[provides.settings]]
+id = "glasspane-settings"
+name = "Glasspane"
+file = "data/settings/glasspane-settings.json"
+
+[[provides.desktopWidgets]]
+id = "glasspane-widgets"
+name = "Glasspane Widgets"
+description = "A cohesive Fluent-inspired weather, media, quick actions and system widget suite."
+roster = "qml/components/desktopWidgets/glasspane-widgets/roster.json"
+widget = "qml/components/desktopWidgets/glasspane-widgets/Widget.qml"
+include = ["qml/shared/icons"]

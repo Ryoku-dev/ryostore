@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "look",
+      "title": "Look",
+      "icon": "palette",
+      "sections": [
+        {"id": "theme", "title": "Theme"},
+        {"id": "shape", "title": "Shape"},
+        {"id": "screen", "title": "Rounded Screen"},
+        {"id": "font", "title": "Font"}
+      ],
+      "rows": [
+        {"id": "surfaceTone", "section": "theme", "label": "Surface tone", "control": "segmented", "key": "appearance.surfaceTone", "default": "dark",
+         "detail": "Choose the background tone used by shell panels. Colours and light or dark follow Settings › Appearance › Style.",
+         "options": [{"value": "ink", "label": "Ink"}, {"value": "dark", "label": "Dark"}, {"value": "soft", "label": "Soft"}]},
+        {"id": "baseRadius", "section": "shape", "label": "Shell radius", "control": "slider", "key": "appearance.baseRadius", "default": 12, "min": 0, "max": 24, "step": 1, "unit": "px",
+         "detail": "Round the corners of shell panels and controls. Used with the Subshell design style; Ryoku style uses Lithic's corners."},
+        {"id": "screenRadius", "section": "screen", "label": "Screen corner radius", "control": "slider", "key": "roundedScreen.radius", "default": 20, "min": 0, "max": 24, "step": 1, "unit": "px",
+         "detail": "Round the outer corners of the desktop frame."},
+        {"id": "screenBorder", "section": "screen", "label": "Screen border", "control": "stepper", "key": "roundedScreen.borderThickness", "default": 4, "min": 0, "max": 6, "step": 1, "unit": "px",
+         "detail": "Set the width of the border around the desktop."},
+        {"id": "fontFamily", "section": "font", "label": "Font family", "control": "text", "key": "font.family", "default": "monospace", "placeholder": "monospace",
+         "detail": "The monospace font HakuSpace uses with the Subshell design style."},
+        {"id": "fontSize", "section": "font", "label": "Font size", "control": "stepper", "key": "font.size", "default": 14, "min": 8, "max": 32, "step": 1, "unit": "px",
+         "detail": "The text size HakuSpace uses with the Subshell design style."}
+      ]
+    },
+    {
+      "id": "bar",
+      "title": "Status Bar",
+      "icon": "dock_to_top",
+      "sections": [
+        {"id": "layout", "title": "Layout"},
+        {"id": "modules", "title": "Top Bar"},
+        {"id": "center", "title": "Center Module"},
+        {"id": "navigation", "title": "Navigation"}
+      ],
+      "rows": [
+        {"id": "statusEdge", "section": "layout", "label": "Status bar edge", "control": "segmented", "key": "chrome.statusEdge", "default": "top",
+         "detail": "Put the status bar along the top or the left edge.",
+         "options": [{"value": "top", "label": "Top Bar"}, {"value": "left", "label": "Left Bar"}]},
+        {"id": "taskbar", "section": "layout", "label": "Taskbar", "control": "toggle", "key": "desktop.taskbar", "default": false,
+         "detail": "Replace the status bar with a bottom Taskbar holding the apps and the status modules. The HakuSpace dock steps aside while it is on."},
+        {"id": "workspaces", "section": "modules", "label": "Workspaces", "control": "toggle", "key": "topbar.workspaces", "default": true,
+         "detail": "Show workspace indicators on the status bar."},
+        {"id": "windowTitle", "section": "modules", "label": "Window title", "control": "toggle", "key": "topbar.windowTitle", "default": true,
+         "detail": "Show the title of the focused window on the status bar."},
+        {"id": "cava", "section": "modules", "label": "Audio wave", "control": "toggle", "key": "topbar.cava", "default": true,
+         "detail": "Show the audio visualizer beside the center module."},
+        {"id": "cavaStyle", "section": "modules", "label": "Audio wave style", "control": "segmented", "key": "topbar.cavaStyle", "default": "box",
+         "options": [{"value": "box", "label": "Box"}, {"value": "pill", "label": "Pill"}, {"value": "fluid", "label": "Fluid"}]},
+        {"id": "tray", "section": "modules", "label": "System tray", "control": "toggle", "key": "topbar.tray", "default": true,
+         "detail": "Show application tray icons on the status bar."},
+        {"id": "quickControls", "section": "modules", "label": "Quick controls", "control": "toggle", "key": "topbar.quickControls", "default": true,
+         "detail": "Show shortcuts for appearance, audio and battery controls."},
+        {"id": "drawerOptions", "section": "modules", "label": "Drawer options", "control": "toggle", "key": "topbar.drawerOptions", "default": true,
+         "detail": "Show the expandable drawer for power profile, wallpaper workspace and screen recorder."},
+        {"id": "clock", "section": "modules", "label": "Clock", "control": "toggle", "key": "topbar.clock", "default": true,
+         "detail": "Show the date and time on the status bar."},
+        {"id": "notifications", "section": "modules", "label": "Notifications", "control": "toggle", "key": "topbar.notifications", "default": true,
+         "detail": "Show the notification indicator and notification center button."},
+        {"id": "center", "section": "center", "label": "Center module", "control": "toggle", "key": "topbar.center", "default": true,
+         "detail": "Show media and system information in the center of the Top Bar."},
+        {"id": "centerPromptEnabled", "section": "center", "label": "Periodic messages", "control": "toggle", "key": "topbar.centerPromptEnabled", "default": true,
+         "detail": "Now and then show a greeting, encouragement or sarcastic remark in the center module."},
+        {"id": "centerPromptInterval", "section": "center", "label": "Message every", "control": "stepper", "key": "topbar.centerPromptInterval", "default": 300, "min": 10, "max": 86400, "step": 10, "unit": "s"},
+        {"id": "centerPromptDuration", "section": "center", "label": "Show message for", "control": "stepper", "key": "topbar.centerPromptDuration", "default": 10, "min": 3, "max": 120, "step": 1, "unit": "s"},
+        {"id": "navigationOpenTrigger", "section": "navigation", "label": "Logo trigger", "control": "segmented", "key": "chrome.navigationOpenTrigger", "default": "hover",
+         "detail": "Open Navigation when the logo is hovered, or enlarge it on hover and open on click.",
+         "options": [{"value": "hover", "label": "Hover"}, {"value": "click", "label": "Hover + Click"}]}
+      ]
+    },
+    {
+      "id": "menus",
+      "title": "Menus",
+      "icon": "menu",
+      "sections": [
+        {"id": "hakumenu", "title": "HakuMenu"},
+        {"id": "action", "title": "Action Layer"}
+      ],
+      "rows": [
+        {"id": "hakuMenuOpenTrigger", "section": "hakumenu", "label": "Top edge trigger", "control": "segmented", "key": "chrome.hakuMenuOpenTrigger", "default": "hover",
+         "detail": "Open HakuMenu when the top edge is hovered, or require a click while hovering.",
+         "options": [{"value": "hover", "label": "Hover"}, {"value": "click", "label": "Hover + Click"}]},
+        {"id": "hakuMenuHoverScale", "section": "hakumenu", "label": "Hover scale", "control": "segmented", "key": "chrome.hakuMenuHoverScale", "default": "1.05",
+         "detail": "How much rows and controls enlarge when hovered in HakuMenu.",
+         "options": [{"value": "1.00", "label": "1.00"}, {"value": "1.05", "label": "1.05"}, {"value": "1.10", "label": "1.10"}]},
+        {"id": "hakuMenuTabStyle", "section": "hakumenu", "label": "Tab style", "control": "segmented", "key": "chrome.hakuMenuTabStyle", "default": "underline",
+         "options": [{"value": "underline", "label": "Underline"}, {"value": "pill", "label": "Pill"}]},
+        {"id": "actionLayerAnimation", "section": "action", "label": "Open and close animation", "control": "picker", "key": "chrome.actionLayerAnimation", "default": "scale",
+         "detail": "The transition used when the action, clipboard and power layers open and close.",
+         "options": [{"value": "scale", "label": "Scale"}, {"value": "fade", "label": "Fade"}, {"value": "unfold", "label": "Rounded Clip Unfold"}, {"value": "blur", "label": "Blur"}, {"value": "slide", "label": "Slide"}]}
+      ]
+    },
+    {
+      "id": "dock",
+      "title": "Dock",
+      "icon": "dock_to_bottom",
+      "sections": [
+        {"id": "apps", "title": "App Bar"},
+        {"id": "dockbar", "title": "Dockbar"}
+      ],
+      "rows": [
+        {"id": "iconSize", "section": "apps", "label": "Icon size", "control": "stepper", "key": "dock.iconSize", "default": 36, "min": 24, "max": 72, "step": 4, "unit": "px",
+         "detail": "The app icon size in the Taskbar and the Dockbar."},
+        {"id": "hoverLift", "section": "apps", "label": "Hover lift", "control": "slider", "key": "dock.hoverLift", "default": 14, "min": 0, "max": 48, "step": 1, "unit": "px",
+         "detail": "Raise app icons by this distance when hovered."},
+        {"id": "hoverScale", "section": "apps", "label": "Hover scale", "control": "slider", "key": "dock.hoverScale", "default": 0, "min": 0, "max": 100, "step": 1, "unit": "%",
+         "detail": "Enlarge app icons by this percentage when hovered."},
+        {"id": "showTrash", "section": "apps", "label": "Show Trash", "control": "toggle", "key": "dock.showTrash", "default": true,
+         "detail": "Show the Trash shortcut beside app icons."},
+        {"id": "menuPinIndex", "section": "apps", "label": "Launcher pin position", "control": "stepper", "key": "desktop.menuPinIndex", "default": 0, "min": -1, "max": 30, "step": 1,
+         "detail": "Where the HakuMenu button sits among the pinned apps; -1 hides it."},
+        {"id": "visibilityMode", "section": "dockbar", "label": "Dockbar visibility", "control": "segmented", "key": "dock.visibilityMode", "default": "autohide",
+         "detail": "Keep the Dockbar visible or reveal it when the pointer approaches. Pick HakuSpace's dock under Settings › Dock to use it.",
+         "options": [{"value": "autohide", "label": "Auto hide"}, {"value": "always", "label": "Always visible"}]},
+        {"id": "exclusiveSpace", "section": "dockbar", "label": "Reserve screen space", "control": "toggle", "key": "dock.exclusiveSpace", "default": false,
+         "detail": "Reserve space for the Dockbar so windows do not cover it."}
+      ]
+    }
+  ]
+}

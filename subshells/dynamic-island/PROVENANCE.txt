@@ -1,0 +1,85 @@
+Dynamic Island Ryoku Bar Style
+
+Upstream: quickshell-DynamicIsland, https://github.com/Alan-Betty/quickshell-DynamicIsland
+Landed from RyoStore issue #207 ("[Submit]: Dynamic Island Rich with Features").
+Upstream license: MIT; see LICENSE (Alan Betty).
+
+All upstream QML is carried (36 files: shell surfaces, island, banner stack,
+notification center and cards, launcher, settings window, widgets) with the
+following Ryoku rewrites:
+
+- shell.qml is replaced by Scene.qml, the Ryoku bar product entry: one island
+  overlay per screen, singletons armed on the primary.
+- IslandWindow.qml: Hyprland monitor/fullscreen state moves to the neutral Wm
+  facade (Wm.focusedOutput, Wm.outputHasFullscreen). The hyprctl gaps_out
+  probe becomes an "Outer gaps" setting. HyprlandFocusGrab is replaced by a
+  neutral full-window input mask plus a click-away underlay.
+- Island.qml: focusedMonitor lookup replaced by Wm.focusedOutput.
+- Hub.qml: focusedScreen uses Wm; workspace ids/dots come from Wm.workspaces;
+  session actions delegate to shell.services SessionActions; screen
+  recording delegates to shell.services Recorder; screenshots delegate to
+  shell.services Capture; Night Shift delegates to shell.services Nightlight
+  (the hyprsunset process and the hyprctl session fallback are gone).
+- Notifs.qml: rewritten as a wrapper over the shell's notification server
+  (shell.services Notifs). The upstream daemon takeover (pkill of mako,
+  dunst, swaync, fnott plus the bus-owner watcher) is removed; arrivals,
+  grouping, banners, expiry and the Notification Center bookkeeping stay.
+- Theme.qml: the hyprctl border accent source is replaced by a "ryoku"
+  source reading shell.services Theme.primary; the hyprpaper wallpaper probe
+  is replaced by a ryogami probe. Matugen, pywal, GTK and wallpaper sources
+  stay as upstream.
+- Config.qml: settings move to ~/.config/ryoku/dynamic-island/settings.json;
+  reset applies mirrored defaults in place instead of reloading the shell.
+  notification takeover and island-notifications-by-default sound knobs are
+  re-defaulted as documented in the README.
+- SettingsWindow.qml: daemon status/overwrite rows replaced by the shared
+  daemon wording, the Hyprland binds page becomes the global-shortcut list,
+  "Reload Island" (a whole-shell reload) is dropped.
+
+Honest degradations are listed in README.md. Everything else — the glass
+surface, springs, tabs, media, timer, launcher, weather and Bluetooth
+pages — is carried unchanged from the pinned upstream main branch.
+
+Ryoku Store layout (Hyperion): the item folder follows the store layout, with
+every QML file and qmldir under qml/, metadata in item.toml and the preview as
+preview.webp. Two behaviour changes on top of the public port:
+
+- Scene.qml no longer answers the shell's `launcher` and `settings` surface
+  requests. Ryoku's launcher and Settings keep those keys under every bar
+  style, so answering them opened a second launcher or a second Settings next
+  to Ryoku's; the island's launcher and settings window are reached through
+  the `island` IPC target and the island's own shortcuts.
+- Theme.qml probes the wallpaper (a shell process every 15 s) only while the
+  accent source can use it: the wallpaper source is chosen, nothing else
+  provides an accent, or the island's settings window is open. With Ryoku's
+  palette as the source, the default, nothing runs.
+- Island.qml: the recording pulse dot only animates while it is visible. It ran
+  from the moment the island loaded, which kept the shell's main thread waking
+  about 70 times a second with nothing on screen.
+- Theme.qml: the long-lived `gsettings monitor` is started under
+  `setpriv --pdeathsig TERM`, so it ends with the shell instead of outliving a
+  switch to another bar style.
+- SettingsWindow.qml and README.md: the global-shortcut names read `ryoku:island...`,
+  the app id Ryoku's shortcut bridge registers them under, instead of
+  `quickshell:island...`.
+
+2026-11-29 Hyperion v2 migration
+`qml/components/bar/dynamic-island/Main.qml` owns the per-screen island, banners and settings host. Root components contain its popouts; `Runtime.qml` gates bar-only work. `qml/components/launcher/dynamic-island/Main.qml` hosts the independent Spotlight search in `Content.qml`; it does not load Hub, the island, notifications or the settings window.
+Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
+route to the platform selection. Existing source licences and credits are kept.
+Native media and runtime provenance: screenshots/capture.json and screenshots/launcher-capture.json.
+Captured on a private niri/Xvfb output against the existing Python forest
+wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d6235014)
+with a matugen dry-run palette; no fake UI, compositing or retouching. Original
+raw PNGs, real layer snapshots and logs remain at the artifact paths in those
+JSON files. New downloads stay paused pending actual measurements and owner test.
+
+2026-11-30 Component decomposition (1.2.0)
+The glass banner (upstream NotifCard, banner variant) is also offered as the
+notification contribution `dynamic-island-banner`, one card in Ryoku's
+notification column (qml/components/notification/dynamic-island-banner/Main.qml).
+Notifs.qml lifts toasts into the island's own stacked banners only while this
+item's bar is loaded and no other notification design is selected; the
+notification sound and banner takeover no longer run while only the card is
+loaded. `componentsOnly` is dropped and the `dynamic-island-default` preset
+selects the bar, the banner card and the launcher together.

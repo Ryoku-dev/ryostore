@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Minflair Launcher"
+description = "Minflair's app launcher with its inline calculator, web-search prefixes and quick commands. It unfolds from the minflair bar when that bar is on screen, otherwise it floats."

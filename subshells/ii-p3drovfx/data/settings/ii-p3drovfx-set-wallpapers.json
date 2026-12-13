@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "wallpapers",
+      "title": "Wallpaper selector",
+      "icon": "wallpaper",
+      "sections": [
+        {
+          "id": "wallpaperSelector",
+          "title": "Wallpaper selector"
+        }
+      ],
+      "rows": [
+        {
+          "id": "wallpaperSelector-useSystemFileDialog",
+          "label": "Use system file dialog",
+          "key": "wallpaperSelector.useSystemFileDialog",
+          "control": "toggle",
+          "default": false,
+          "section": "wallpaperSelector"
+        },
+        {
+          "id": "wallpaperSelector-useCustomDefaultPath",
+          "label": "Use custom default path",
+          "key": "wallpaperSelector.useCustomDefaultPath",
+          "control": "toggle",
+          "default": false,
+          "section": "wallpaperSelector"
+        },
+        {
+          "id": "wallpaperSelector-sortField",
+          "label": "Sort field",
+          "key": "wallpaperSelector.sortField",
+          "control": "text",
+          "default": "modified",
+          "section": "wallpaperSelector"
+        },
+        {
+          "id": "wallpaperSelector-sortReversed",
+          "label": "Sort reversed",
+          "key": "wallpaperSelector.sortReversed",
+          "control": "toggle",
+          "default": false,
+          "section": "wallpaperSelector"
+        }
+      ]
+    }
+  ]
+}

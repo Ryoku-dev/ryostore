@@ -1,0 +1,2199 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+SPACE",
+      "command": [
+        "ryoku-shell",
+        "launcher"
+      ],
+      "id": "shell.launcher",
+      "reason": "Ryoku's route; it reaches the Tansu part selected for this kind.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+K",
+      "command": [
+        "ryoku-shell",
+        "cheatsheet"
+      ],
+      "id": "shell.cheatsheet",
+      "reason": "Ryoku's route; it reaches the Tansu part selected for this kind.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+TAB",
+      "command": [
+        "ryoku-shell",
+        "overview"
+      ],
+      "id": "workspace.overview",
+      "reason": "Ryoku's route; it reaches the Tansu part selected for this kind.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+L",
+      "command": [
+        "ryoku-shell",
+        "lock"
+      ],
+      "id": "shell.lock",
+      "reason": "Ryoku's route; it reaches the Tansu part selected for this kind.",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-ab97d7b97528e1cc",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ab97d7b97528e1cc",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SUPER_L",
+      "command": [],
+      "id": "upstream-454c03c00a45a450",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "454c03c00a45a450",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SUPER_R",
+      "command": [],
+      "id": "upstream-3ca63fbbdbbe24d2",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "3ca63fbbdbbe24d2",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+R",
+      "command": [],
+      "id": "upstream-c47457d9db3e65cf",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "c47457d9db3e65cf",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86MONBRIGHTNESSUP",
+      "command": [],
+      "id": "upstream-d5c17dcf0d18949e",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d5c17dcf0d18949e",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86MONBRIGHTNESSDOWN",
+      "command": [],
+      "id": "upstream-c33aeeeaece023ec",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "c33aeeeaece023ec",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIORAISEVOLUME",
+      "command": [],
+      "id": "upstream-632e780888439b1d",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "632e780888439b1d",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIOLOWERVOLUME",
+      "command": [],
+      "id": "upstream-f3599321a9222c01",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f3599321a9222c01",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+S",
+      "command": [],
+      "id": "upstream-e6063a3ea953809d",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e6063a3ea953809d",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+SHIFT+S",
+      "command": [],
+      "id": "upstream-890fdadd3ad7f75a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "890fdadd3ad7f75a",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+X",
+      "command": [],
+      "id": "upstream-0399a3d215372544",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0399a3d215372544",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+A",
+      "command": [],
+      "id": "upstream-caf6dfd9abf6bd23",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "caf6dfd9abf6bd23",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+R",
+      "command": [],
+      "id": "upstream-9152312361e3be4e",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "9152312361e3be4e",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SHIFT+R",
+      "command": [],
+      "id": "upstream-63a4d55ed2865388",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "63a4d55ed2865388",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+C",
+      "command": [],
+      "id": "upstream-faf41e91cd2f33d8",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "faf41e91cd2f33d8",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "upstream-3a7fede9283e6835",
+      "reason": "Ryoku-owned chord keeps its canonical action; the upstream definition is retained.",
+      "sourceId": "3a7fede9283e6835",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "upstream-7b0ec24014f2c468",
+      "reason": "Ryoku-owned chord keeps its canonical action (the active subshell's settings); Ryoku never installs the upstream compositor keymap that bound it.",
+      "sourceId": "7b0ec24014f2c468",
+      "status": "platform"
+    },
+    {
+      "chord": "PRINT",
+      "command": [],
+      "id": "upstream-56c3ee0a446bb96d",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "56c3ee0a446bb96d",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+PRINT",
+      "command": [],
+      "id": "upstream-41128364025e79e8",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "41128364025e79e8",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+MINUS",
+      "command": [],
+      "id": "upstream-2696dd3b1085c00b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2696dd3b1085c00b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+EQUAL",
+      "command": [],
+      "id": "upstream-a00a921af87b7d20",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "a00a921af87b7d20",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+N",
+      "command": [],
+      "id": "upstream-425b43cf318130ff",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "425b43cf318130ff",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIONEXT",
+      "command": [],
+      "id": "upstream-5462716984b39f86",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "5462716984b39f86",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIOPREV",
+      "command": [],
+      "id": "upstream-08c0fc64ba448448",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "08c0fc64ba448448",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SHIFT+MOUSE:275",
+      "command": [],
+      "id": "upstream-3cdbd2b179adb0b9",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "3cdbd2b179adb0b9",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SHIFT+MOUSE:276",
+      "command": [],
+      "id": "upstream-b679acd172bbb5ef",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "b679acd172bbb5ef",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+B",
+      "command": [],
+      "id": "upstream-2ebc0813bb9fe371",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2ebc0813bb9fe371",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+P",
+      "command": [],
+      "id": "upstream-bbcf1a1814f65ec8",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "bbcf1a1814f65ec8",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIOPLAY",
+      "command": [],
+      "id": "upstream-b2a1c2d575836875",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "b2a1c2d575836875",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIOPAUSE",
+      "command": [],
+      "id": "upstream-db95487038489fff",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "db95487038489fff",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIOMUTE",
+      "command": [],
+      "id": "upstream-a57305df74af6356",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "a57305df74af6356",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+M",
+      "command": [],
+      "id": "upstream-435074f8eb6b2f46",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "435074f8eb6b2f46",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86AUDIOMICMUTE",
+      "command": [],
+      "id": "upstream-fd1b340a897d3f07",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "fd1b340a897d3f07",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+XF86AUDIOMUTE",
+      "command": [],
+      "id": "upstream-0f3bceded467516b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0f3bceded467516b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+M",
+      "command": [],
+      "id": "upstream-f708dbbd841f7b35",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f708dbbd841f7b35",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+MOUSE:272",
+      "command": [],
+      "id": "upstream-6970853ccf81402e",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "6970853ccf81402e",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+MOUSE:274",
+      "command": [],
+      "id": "upstream-d6ce3bd691adcebd",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d6ce3bd691adcebd",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+MOUSE:273",
+      "command": [],
+      "id": "upstream-cb76e1b5430f2bf7",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "cb76e1b5430f2bf7",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER",
+      "command": [],
+      "id": "upstream-2d3e27b49dd5711a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2d3e27b49dd5711a",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER",
+      "command": [],
+      "id": "upstream-d9c4ad477f226878",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d9c4ad477f226878",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT",
+      "command": [],
+      "id": "upstream-4973bbd97c905b92",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "4973bbd97c905b92",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+F4",
+      "command": [],
+      "id": "upstream-a1a30791a7199a58",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "a1a30791a7199a58",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+Q",
+      "command": [],
+      "id": "upstream-37c6da3ffdc807f2",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "37c6da3ffdc807f2",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SHIFT+Q",
+      "command": [],
+      "id": "upstream-f7414988dcd0e70c",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f7414988dcd0e70c",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SEMICOLON",
+      "command": [],
+      "id": "upstream-8a581cdf3690b1bc",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "8a581cdf3690b1bc",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+APOSTROPHE",
+      "command": [],
+      "id": "upstream-e77fef109a5e6320",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e77fef109a5e6320",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SPACE",
+      "command": [],
+      "id": "upstream-b4073fab3197964b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "b4073fab3197964b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+D",
+      "command": [],
+      "id": "upstream-8c81839b2154b70f",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "8c81839b2154b70f",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+F",
+      "command": [],
+      "id": "upstream-8feb3ae6f0f30e86",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "8feb3ae6f0f30e86",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+F",
+      "command": [],
+      "id": "upstream-7febac04cbed1092",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "7febac04cbed1092",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+P",
+      "command": [],
+      "id": "upstream-c19d6e9cb6a9aa60",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "c19d6e9cb6a9aa60",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT",
+      "command": [],
+      "id": "upstream-03d00300463f1519",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "03d00300463f1519",
+      "status": "excluded"
+    },
+    {
+      "chord": "1",
+      "command": [],
+      "id": "upstream-23cb637f66e28971",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "23cb637f66e28971",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+PAGE_",
+      "command": [],
+      "id": "upstream-b830cc003e9ab892",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "b830cc003e9ab892",
+      "status": "excluded"
+    },
+    {
+      "chord": "1",
+      "command": [],
+      "id": "upstream-60cbf5dde44f3977",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "60cbf5dde44f3977",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+S",
+      "command": [],
+      "id": "upstream-41debda445792df0",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "41debda445792df0",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+S",
+      "command": [],
+      "id": "upstream-eb7f9354511ae3e4",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "eb7f9354511ae3e4",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER",
+      "command": [],
+      "id": "upstream-0058f8359f2691bb",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0058f8359f2691bb",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL",
+      "command": [],
+      "id": "upstream-d0724efcf109aaff",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d0724efcf109aaff",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+ALT",
+      "command": [],
+      "id": "upstream-fa02304386daa6e3",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "fa02304386daa6e3",
+      "status": "excluded"
+    },
+    {
+      "chord": "1",
+      "command": [],
+      "id": "upstream-d2b643c10a303f82",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d2b643c10a303f82",
+      "status": "excluded"
+    },
+    {
+      "chord": "1",
+      "command": [],
+      "id": "upstream-bf840af27004e3e9",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "bf840af27004e3e9",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+S",
+      "command": [],
+      "id": "upstream-2f4419ad932c3094",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2f4419ad932c3094",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+MOUSE:275",
+      "command": [],
+      "id": "upstream-cc258ed98192c2c3",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "cc258ed98192c2c3",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL",
+      "command": [],
+      "id": "upstream-912dd3e104bdd219",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "912dd3e104bdd219",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+F1",
+      "command": [],
+      "id": "upstream-fe45aea8bb55b053",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "fe45aea8bb55b053",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+L",
+      "command": [],
+      "id": "upstream-63e7914d4cce67cf",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "63e7914d4cce67cf",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+L",
+      "command": [],
+      "id": "upstream-b3051d68531fea54",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "b3051d68531fea54",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+ALT+SHIFT+DELETE",
+      "command": [],
+      "id": "upstream-d6dafe82826b0148",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d6dafe82826b0148",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+RETURN",
+      "command": [],
+      "id": "upstream-07d6ce022b3cec0f",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "07d6ce022b3cec0f",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+T",
+      "command": [],
+      "id": "upstream-0ec0077db1d6297f",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0ec0077db1d6297f",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+ALT+T",
+      "command": [],
+      "id": "upstream-9e91cc57788d0fbf",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "9e91cc57788d0fbf",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+E",
+      "command": [],
+      "id": "upstream-2adea560d45342f7",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2adea560d45342f7",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "upstream-fff048600303190a",
+      "reason": "Ryoku-owned chord keeps its canonical action; the upstream definition is retained.",
+      "sourceId": "fff048600303190a",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+C",
+      "command": [],
+      "id": "upstream-c6a1e0d6b81214ac",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "c6a1e0d6b81214ac",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+ALT+SHIFT+W",
+      "command": [],
+      "id": "upstream-ebe3dbc31f037d15",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ebe3dbc31f037d15",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+X",
+      "command": [],
+      "id": "upstream-99c0b5aaebccfa08",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "99c0b5aaebccfa08",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+V",
+      "command": [],
+      "id": "upstream-51d011c0c4948e2f",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "51d011c0c4948e2f",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+ESCAPE",
+      "command": [],
+      "id": "upstream-7dac0d1ecb7fa54c",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "7dac0d1ecb7fa54c",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+ALT+SLASH",
+      "command": [],
+      "id": "upstream-2711db74046d0254",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2711db74046d0254",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-b5490f876e33f5d8",
+      "reason": "Bare-Super search shortcut under Quickshell's appid; Ryoku installs no upstream keymap and opens Tansu Phone through its launcher route (Super+Space). The compat GlobalShortcut is inert.",
+      "sourceId": "b5490f876e33f5d8",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-7a05af402deec6dc",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "7a05af402deec6dc",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-5d093ca04d33a8a6",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "5d093ca04d33a8a6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-c414ff52b6f3c2af",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c414ff52b6f3c2af",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu",
+        "toggle"
+      ],
+      "id": "local-c0237aaaf81f6e15",
+      "reason": "Tansu's own target `tansu` (settings, toggle, show, hide). The name is computed so only the primary scene registers it and a second Tansu instance never collides; it is always `tansu` while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "c0237aaaf81f6e15",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-wallpaperphone",
+        "toggle"
+      ],
+      "id": "local-5c629498943ae311",
+      "reason": "IPC target `tansu-wallpaperphone` (toggle, show, hide), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "5c629498943ae311",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-quickpanel",
+        "toggle"
+      ],
+      "id": "local-96ddac224501e78f",
+      "reason": "IPC target `tansu-quickpanel` (toggle, show, hide, keepAwake), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "96ddac224501e78f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-phone",
+        "toggle"
+      ],
+      "id": "local-9d94f62c19552892",
+      "reason": "IPC target `tansu-phone` (toggle, show, hide, go, back, home), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "9d94f62c19552892",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-launcherphone",
+        "toggle"
+      ],
+      "id": "local-f50d5f8044c94ba3",
+      "reason": "IPC target `tansu-launcherphone` (toggle, show, hide, mode, toggleMode), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "f50d5f8044c94ba3",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-applauncher",
+        "toggle"
+      ],
+      "id": "local-7020b451d6716bf0",
+      "reason": "IPC target `tansu-applauncher` (toggle, show, hide), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "7020b451d6716bf0",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-fc24f8f938b6dda6",
+      "reason": "Bare-Super search shortcut under Quickshell's appid; Ryoku installs no upstream keymap and opens Tansu Phone through its launcher route (Super+Space). The compat GlobalShortcut is inert.",
+      "sourceId": "fc24f8f938b6dda6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-wallpaperpicker",
+        "toggle"
+      ],
+      "id": "local-e3aed9bf2ca06a67",
+      "reason": "IPC target `tansu-wallpaperpicker` (toggle, show, hide, togglelock, wallhaven, showlock), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "e3aed9bf2ca06a67",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-settings",
+        "toggle"
+      ],
+      "id": "local-3e832adfbe2f5bfe",
+      "reason": "IPC target `tansu-settings` (toggle, show, hide, page), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "3e832adfbe2f5bfe",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-barlayout",
+        "get"
+      ],
+      "id": "local-208e2351f89079e4",
+      "reason": "IPC target `tansu-barlayout` (get, move, reset, clearall, movescreen, resetscreen), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "208e2351f89079e4",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-barposition",
+        "set",
+        "<name>"
+      ],
+      "id": "local-17690c5f5efce3d5",
+      "reason": "IPC target `tansu-barposition` (set, cycle, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "17690c5f5efce3d5",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-barstyle",
+        "set",
+        "<name>"
+      ],
+      "id": "local-eaecd03f679e2141",
+      "reason": "IPC target `tansu-barstyle` (set, cycle, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "eaecd03f679e2141",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-presets",
+        "toggle"
+      ],
+      "id": "local-ec3a58a6517d6b2c",
+      "reason": "IPC target `tansu-presets` (list, save, apply, remove, undo, undelete, rename, favorite, toggle, open), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "ec3a58a6517d6b2c",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-discord",
+        "mute"
+      ],
+      "id": "local-6fab3a8ae069084d",
+      "reason": "IPC target `tansu-discord` (mute, deafen, authorize, reconnect, focus, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "6fab3a8ae069084d",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-desktopedit",
+        "toggle"
+      ],
+      "id": "local-1938add6f5073435",
+      "reason": "IPC target `tansu-desktopedit` (compactwindows, toggle, open, close), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "1938add6f5073435",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-eq",
+        "open"
+      ],
+      "id": "local-fd5c0a9bc1eb5b12",
+      "reason": "IPC target `tansu-eq` (open, preset, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "fd5c0a9bc1eb5b12",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-focus",
+        "toggle"
+      ],
+      "id": "local-ebe353accd5a9435",
+      "reason": "IPC target `tansu-focus` (toggle, enable, disable, status), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "ebe353accd5a9435",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-gamemode",
+        "toggle"
+      ],
+      "id": "local-6a9a85f53b4f711f",
+      "reason": "IPC target `tansu-gamemode` (toggle, enable, disable, status), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "6a9a85f53b4f711f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-osd",
+        "volumeUp"
+      ],
+      "id": "local-4b0768b6a8f3b482",
+      "reason": "IPC target `tansu-osd` (volumeUp, volumeDown, toggleMute, toggleMicMute, brightnessUp, brightnessDown, hide), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "4b0768b6a8f3b482",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-updates",
+        "refresh"
+      ],
+      "id": "local-15df33627e6882ca",
+      "reason": "IPC target `tansu-updates` (refresh, run, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "15df33627e6882ca",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-privacy",
+        "dump"
+      ],
+      "id": "local-56a5bde87d14f25f",
+      "reason": "IPC target `tansu-privacy` (dump, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "56a5bde87d14f25f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-region",
+        "screenshot"
+      ],
+      "id": "local-494dfaa73434cfe4",
+      "reason": "IPC target `tansu-region` (screenshot, save, record, recordSound, toggleRecord, stop, cancel), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "494dfaa73434cfe4",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-options",
+        "get",
+        "<key>"
+      ],
+      "id": "local-fba149ab5db9a17f",
+      "reason": "IPC target `tansu-options` (get, set, reset), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "fba149ab5db9a17f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-scale",
+        "set",
+        "<monitor>",
+        "<value>"
+      ],
+      "id": "local-85225ba9b1756cb8",
+      "reason": "IPC target `tansu-scale` (set, bump, reset, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "85225ba9b1756cb8",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-statusicons",
+        "refresh"
+      ],
+      "id": "local-83f96c5521eb9a0d",
+      "reason": "IPC target `tansu-statusicons` (get, refresh), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "83f96c5521eb9a0d",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-wallpaper",
+        "random"
+      ],
+      "id": "local-b01c5dd852d56c65",
+      "reason": "IPC target `tansu-wallpaper` (random, set, get, setmonitor, getmonitor, randommonitor, monitors, getfolder, setlock, getlock, setlockmonitor, getlockmonitor), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "b01c5dd852d56c65",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-keyboard",
+        "toggle"
+      ],
+      "id": "local-26b27c7399aa3e1a",
+      "reason": "Tansu's on-screen keyboard exposes toggle, show and hide through its own IPC target without registering a global chord. Super+K remains Ryoku's Kit shortcut.",
+      "sourceId": "26b27c7399aa3e1a",
+      "status": "ported"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [],
+      "path": "qml/services/QuickSource.qml",
+      "sha256": "8ccc31fad62360fc2275f4388ab6b0d63c9d1b019a7795ccff1ee388c9234375"
+    },
+    {
+      "inventory": [],
+      "path": "qml/modules/tansu/bar/UtilKeys.qml",
+      "sha256": "4035052b1ae032404bf0d87fcd813562445a3081290a4ba6dcac1235234b0cfb"
+    },
+    {
+      "inventory": [],
+      "path": "qml/modules/tansu/keyboard/OnScreenKeyboard.qml",
+      "sha256": "5d4729294cee4948ca03a671833f16eaf4184733913d1681feba26ad5eaa2739"
+    },
+    {
+      "inventory": [],
+      "path": "qml/modules/tansu/keyboard/KeyboardKey.qml",
+      "sha256": "7f92eb5a4d4f29e50217a766658efe4b4368f9111d31c0a7f1968c5549e11f51"
+    },
+    {
+      "inventory": [],
+      "path": "qml/modules/tansu/quickPanel/QuickPanelFace.qml",
+      "sha256": "78c6c175a3f29113dd3562f7969a348b02232b41861f083b04ebb3f339c3f3ec"
+    },
+    {
+      "inventory": [],
+      "path": "qml/modules/tansu/equalizer/EqualizerPopup.qml",
+      "sha256": "f2c81731263aade78e27469f915892ffde27a64e1186c921768e0782d83457ca"
+    },
+    {
+      "inventory": [],
+      "path": "qml/modules/tansu/equalizer/PadScreen.qml",
+      "sha256": "f0be93c8f75623de5cefa26ba8623a6f53fa6181b5414ad9251274a54b0dba69"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+CTRL+ALT+SLASH",
+          "definition": "hl.bind(\"CTRL+SUPER+ALT+Slash\", hl.dsp.exec_cmd(\"xdg-open ~/.config/hypr/custom/keybinds.lua\"), {description = \"Shell (more): Edit user keybinds\"} )",
+          "id": "2711db74046d0254",
+          "line": 1,
+          "source": "hypr/custom/keybinds.lua"
+        }
+      ],
+      "path": "hypr/custom/keybinds.lua",
+      "sha256": "403a37bacf49035eca01e2855e98eb42aca4649a228819a35d67a8a3f31ac2c8"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "hl.bind(keys, hl.dsp.exec_cmd(ipcCall .. call),",
+          "id": "ab97d7b97528e1cc",
+          "line": 18,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SUPER_L",
+          "definition": "hl.bind(\"SUPER + SUPER_L\", hl.dsp.global(\"quickshell:searchToggleRelease\"), { release = true, description = \"Shell: Apps\" })",
+          "id": "454c03c00a45a450",
+          "line": 27,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SUPER_R",
+          "definition": "hl.bind(\"SUPER + SUPER_R\", hl.dsp.global(\"quickshell:searchToggleRelease\"), { release = true, description = \"Shell (more): Apps\" })",
+          "id": "3ca63fbbdbbe24d2",
+          "line": 28,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+R",
+          "definition": "hl.bind(\"CTRL + SUPER + R\",",
+          "id": "c47457d9db3e65cf",
+          "line": 51,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "XF86MONBRIGHTNESSUP",
+          "definition": "hl.bind(\"XF86MonBrightnessUp\", hl.dsp.exec_cmd(ipcCall .. \"osd brightnessUp || brightnessctl s 5%+\"),",
+          "id": "d5c17dcf0d18949e",
+          "line": 57,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "XF86MONBRIGHTNESSDOWN",
+          "definition": "hl.bind(\"XF86MonBrightnessDown\", hl.dsp.exec_cmd(ipcCall .. \"osd brightnessDown || brightnessctl s 5%-\"),",
+          "id": "c33aeeeaece023ec",
+          "line": 59,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIORAISEVOLUME",
+          "definition": "hl.bind(\"XF86AudioRaiseVolume\", hl.dsp.exec_cmd(ipcCall .. \"osd volumeUp || wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+ -l 1.5\"),",
+          "id": "632e780888439b1d",
+          "line": 61,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIOLOWERVOLUME",
+          "definition": "hl.bind(\"XF86AudioLowerVolume\", hl.dsp.exec_cmd(ipcCall .. \"osd volumeDown || wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-\"),",
+          "id": "f3599321a9222c01",
+          "line": 63,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+S",
+          "definition": "hl.bind(\"SUPER + SHIFT + S\", hl.dsp.exec_cmd(ipcCall .. \"region screenshot || grim -g \\\"$(slurp)\\\" - | wl-copy\"),",
+          "id": "e6063a3ea953809d",
+          "line": 68,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+S",
+          "definition": "hl.bind(\"CTRL + SUPER + SHIFT + S\", hl.dsp.exec_cmd(ipcCall .. \"region save\"),",
+          "id": "890fdadd3ad7f75a",
+          "line": 70,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+X",
+          "definition": "hl.bind(\"SUPER + SHIFT + X\", hl.dsp.exec_cmd(ipcCall .. \"region ocr\"),",
+          "id": "0399a3d215372544",
+          "line": 72,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+A",
+          "definition": "hl.bind(\"SUPER + SHIFT + A\", hl.dsp.exec_cmd(ipcCall .. \"region search\"),",
+          "id": "caf6dfd9abf6bd23",
+          "line": 74,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+R",
+          "definition": "hl.bind(\"SUPER + SHIFT + R\", hl.dsp.exec_cmd(ipcCall .. \"region toggleRecord\"),",
+          "id": "9152312361e3be4e",
+          "line": 76,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+R",
+          "definition": "hl.bind(\"SUPER + SHIFT + ALT + R\", hl.dsp.exec_cmd(ipcCall .. \"region recordSound\"),",
+          "id": "63a4d55ed2865388",
+          "line": 78,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+C",
+          "definition": "hl.bind(\"SUPER + SHIFT + C\", hl.dsp.exec_cmd(\"hyprpicker -a\"),",
+          "id": "faf41e91cd2f33d8",
+          "line": 81,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+V",
+          "definition": "hl.bind(\"SUPER + V\", hl.dsp.exec_cmd(ipcCall .. \"launcherphone toggleMode clip\"),",
+          "id": "3a7fede9283e6835",
+          "line": 87,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+PERIOD",
+          "definition": "hl.bind(\"SUPER + Period\", hl.dsp.exec_cmd(ipcCall .. \"launcherphone toggleMode emoji\"),",
+          "id": "7b0ec24014f2c468",
+          "line": 89,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "PRINT",
+          "definition": "hl.bind(\"Print\", hl.dsp.exec_cmd(grimhyprctl .. \" - | wl-copy\"),",
+          "id": "56c3ee0a446bb96d",
+          "line": 93,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "CTRL+PRINT",
+          "definition": "hl.bind(\"CTRL + Print\", hl.dsp.exec_cmd(",
+          "id": "41128364025e79e8",
+          "line": 96,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+MINUS",
+          "definition": "hl.bind(\"SUPER + Minus\", function() zoomfunction(-0.3) end, { repeating = true, description = \"Screen: Zoom out\" })",
+          "id": "2696dd3b1085c00b",
+          "line": 115,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+EQUAL",
+          "definition": "hl.bind(\"SUPER + Equal\", function() zoomfunction(0.3) end, { repeating = true, description = \"Screen: Zoom in\" })",
+          "id": "a00a921af87b7d20",
+          "line": 116,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+N",
+          "definition": "hl.bind(\"SUPER + SHIFT + N\", hl.dsp.exec_cmd(mediaNextCommand), { locked = true, description = \"Media: Next track\" })",
+          "id": "425b43cf318130ff",
+          "line": 121,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIONEXT",
+          "definition": "hl.bind(\"XF86AudioNext\", hl.dsp.exec_cmd(mediaNextCommand), { locked = true })",
+          "id": "5462716984b39f86",
+          "line": 122,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIOPREV",
+          "definition": "hl.bind(\"XF86AudioPrev\", hl.dsp.exec_cmd(\"playerctl previous\"), { locked = true })",
+          "id": "08c0fc64ba448448",
+          "line": 123,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+MOUSE:275",
+          "definition": "hl.bind(\"SUPER + SHIFT + ALT + mouse:275\", hl.dsp.exec_cmd(\"playerctl previous\"),",
+          "id": "3cdbd2b179adb0b9",
+          "line": 124,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+MOUSE:276",
+          "definition": "hl.bind(\"SUPER + SHIFT + ALT + mouse:276\", hl.dsp.exec_cmd(mediaNextCommand),",
+          "id": "b679acd172bbb5ef",
+          "line": 126,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+B",
+          "definition": "hl.bind(\"SUPER + SHIFT + B\", hl.dsp.exec_cmd(\"playerctl previous\"),",
+          "id": "2ebc0813bb9fe371",
+          "line": 128,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+P",
+          "definition": "hl.bind(\"SUPER + SHIFT + P\", hl.dsp.exec_cmd(\"playerctl play-pause\"),",
+          "id": "bbcf1a1814f65ec8",
+          "line": 130,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIOPLAY",
+          "definition": "hl.bind(\"XF86AudioPlay\", hl.dsp.exec_cmd(\"playerctl play-pause\"), { locked = true })",
+          "id": "b2a1c2d575836875",
+          "line": 132,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIOPAUSE",
+          "definition": "hl.bind(\"XF86AudioPause\", hl.dsp.exec_cmd(\"playerctl play-pause\"), { locked = true })",
+          "id": "db95487038489fff",
+          "line": 133,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIOMUTE",
+          "definition": "hl.bind(\"XF86AudioMute\", hl.dsp.exec_cmd(ipcCall .. \"osd toggleMute || wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle\"),",
+          "id": "a57305df74af6356",
+          "line": 134,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+M",
+          "definition": "hl.bind(\"SUPER + SHIFT + M\", hl.dsp.exec_cmd(ipcCall .. \"osd toggleMute || wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle\"),",
+          "id": "435074f8eb6b2f46",
+          "line": 136,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "XF86AUDIOMICMUTE",
+          "definition": "hl.bind(\"XF86AudioMicMute\", hl.dsp.exec_cmd(ipcCall .. \"osd toggleMicMute || wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle\"),",
+          "id": "fd1b340a897d3f07",
+          "line": 138,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "ALT+XF86AUDIOMUTE",
+          "definition": "hl.bind(\"ALT + XF86AudioMute\", hl.dsp.exec_cmd(ipcCall .. \"osd toggleMicMute || wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle\"),",
+          "id": "0f3bceded467516b",
+          "line": 140,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+M",
+          "definition": "hl.bind(\"SUPER + ALT + M\", hl.dsp.exec_cmd(ipcCall .. \"osd toggleMicMute || wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle\"),",
+          "id": "f708dbbd841f7b35",
+          "line": 142,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE:272",
+          "definition": "hl.bind(\"SUPER + mouse:272\", hl.dsp.window.drag(), { mouse = true, description = \"Windows: Move window\" })",
+          "id": "6970853ccf81402e",
+          "line": 147,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE:274",
+          "definition": "hl.bind(\"SUPER + mouse:274\", hl.dsp.window.drag(), { mouse = true, description = \"Windows (more): Move window\" })",
+          "id": "d6ce3bd691adcebd",
+          "line": 148,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE:273",
+          "definition": "hl.bind(\"SUPER + mouse:273\", hl.dsp.window.resize(), { mouse = true, description = \"Windows: Resize window\" })",
+          "id": "cb76e1b5430f2bf7",
+          "line": 149,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER",
+          "definition": "hl.bind(\"SUPER + \" .. arrowkey[i], hl.dsp.focus({ direction = focusdir[i] }),",
+          "id": "2d3e27b49dd5711a",
+          "line": 154,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER",
+          "definition": "hl.bind(\"SUPER + \" .. arrowkey[i], hl.dsp.focus({ direction = focusdir[i] }),",
+          "id": "d9c4ad477f226878",
+          "line": 160,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT",
+          "definition": "hl.bind(\"SUPER + SHIFT + \" .. arrowkey[i], hl.dsp.window.move({ direction = focusdir[i] }),",
+          "id": "4973bbd97c905b92",
+          "line": 167,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "ALT+F4",
+          "definition": "hl.bind(\"ALT + F4\",",
+          "id": "a1a30791a7199a58",
+          "line": 171,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+Q",
+          "definition": "hl.bind(\"SUPER + Q\", hl.dsp.window.close(), { description = \"Windows: Close window\" })",
+          "id": "37c6da3ffdc807f2",
+          "line": 177,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+Q",
+          "definition": "hl.bind(\"SUPER + SHIFT + ALT + Q\", hl.dsp.exec_cmd(\"hyprctl kill\"), { description = \"Windows: Forcefully zap a window\" })",
+          "id": "f7414988dcd0e70c",
+          "line": 178,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SEMICOLON",
+          "definition": "hl.bind(\"SUPER + Semicolon\", hl.dsp.layout(\"splitratio -0.1\"),",
+          "id": "8a581cdf3690b1bc",
+          "line": 181,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+APOSTROPHE",
+          "definition": "hl.bind(\"SUPER + Apostrophe\", hl.dsp.layout(\"splitratio +0.1\"),",
+          "id": "e77fef109a5e6320",
+          "line": 183,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SPACE",
+          "definition": "hl.bind(\"SUPER + ALT + Space\", hl.dsp.window.float({ action = \"toggle\" }), { description = \"Windows: Float/Tile\" })",
+          "id": "b4073fab3197964b",
+          "line": 186,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+D",
+          "definition": "hl.bind(\"SUPER + D\", hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"toggle\" }),",
+          "id": "8c81839b2154b70f",
+          "line": 187,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+F",
+          "definition": "hl.bind(\"SUPER + F\", hl.dsp.window.fullscreen({ mode = \"fullscreen\", action = \"toggle\" }),",
+          "id": "8feb3ae6f0f30e86",
+          "line": 189,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+F",
+          "definition": "hl.bind(\"SUPER + ALT + F\", hl.dsp.window.fullscreen_state({ internal = 0, client = 3, action = \"toggle\" }),",
+          "id": "7febac04cbed1092",
+          "line": 191,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+P",
+          "definition": "hl.bind(\"SUPER + P\", hl.dsp.window.pin(), { description = \"Windows: Pin window\" })",
+          "id": "c19d6e9cb6a9aa60",
+          "line": 193,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT",
+          "definition": "hl.bind(\"SUPER + ALT + \" .. (i % 10), function()",
+          "id": "03d00300463f1519",
+          "line": 198,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "1",
+          "definition": "hl.bind(keycombos[i], hl.dsp.window.move({ workspace = prefix[i] .. \"1\" }),",
+          "id": "23cb637f66e28971",
+          "line": 208,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+PAGE_",
+          "definition": "hl.bind(\"SUPER + SHIFT + Page_\" .. keydirs[i], hl.dsp.window.move({ workspace = prefix[i] .. \"1\" }),",
+          "id": "b830cc003e9ab892",
+          "line": 214,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "1",
+          "definition": "hl.bind(keycombos[i], hl.dsp.window.move({ workspace = prefix[i] .. \"1\" }),",
+          "id": "60cbf5dde44f3977",
+          "line": 221,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+S",
+          "definition": "hl.bind(\"SUPER + ALT + S\",",
+          "id": "41debda445792df0",
+          "line": 225,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+S",
+          "definition": "hl.bind(\"CTRL + SUPER + S\", hl.dsp.workspace.toggle_special(\"special\"),",
+          "id": "eb7f9354511ae3e4",
+          "line": 228,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER",
+          "definition": "hl.bind(\"SUPER + \" .. (i % 10), function()",
+          "id": "0058f8359f2691bb",
+          "line": 234,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+CTRL",
+          "definition": "hl.bind(\"CTRL + SUPER + \" .. keys[i], hl.dsp.focus({ workspace = prefix[i] .. \"1\" }),",
+          "id": "d0724efcf109aaff",
+          "line": 242,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT",
+          "definition": "hl.bind(\"CTRL + SUPER + ALT + \" .. keys[i], hl.dsp.focus({ workspace = prefix[i] .. \"1\" }),",
+          "id": "fa02304386daa6e3",
+          "line": 248,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "1",
+          "definition": "hl.bind(keycombos[i], hl.dsp.focus({ workspace = prefix[i] .. \"1\" }),",
+          "id": "d2b643c10a303f82",
+          "line": 255,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "1",
+          "definition": "hl.bind(keycombos[i], hl.dsp.focus({ workspace = prefix[i] .. \"1\" }),",
+          "id": "bf840af27004e3e9",
+          "line": 263,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+S",
+          "definition": "hl.bind(\"SUPER + S\", hl.dsp.workspace.toggle_special(\"special\"), { description = \"Workspaces: Toggle scratchpad\" })",
+          "id": "2f4419ad932c3094",
+          "line": 268,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE:275",
+          "definition": "hl.bind(\"SUPER + mouse:275\", hl.dsp.workspace.toggle_special(\"special\"),",
+          "id": "cc258ed98192c2c3",
+          "line": 269,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+CTRL",
+          "definition": "hl.bind(\"CTRL + SUPER + \" .. key[i], hl.dsp.focus({ workspace = prefix[i] }),",
+          "id": "912dd3e104bdd219",
+          "line": 274,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+ALT+F1",
+          "definition": "hl.bind(\"SUPER + ALT + F1\", function()",
+          "id": "fe45aea8bb55b053",
+          "line": 281,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+L",
+          "definition": "hl.bind(\"SUPER + L\", hl.dsp.exec_cmd(ipcCall .. \"lock lock || loginctl lock-session\"),",
+          "id": "63e7914d4cce67cf",
+          "line": 298,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+L",
+          "definition": "hl.bind(\"SUPER + SHIFT + L\", hl.dsp.exec_cmd(\"systemctl suspend || loginctl suspend\"),",
+          "id": "b3051d68531fea54",
+          "line": 300,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+SHIFT+DELETE",
+          "definition": "hl.bind(\"CTRL + SHIFT + ALT + SUPER + Delete\", hl.dsp.exec_cmd(\"systemctl poweroff || loginctl poweroff\"),",
+          "id": "d6dafe82826b0148",
+          "line": 302,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+RETURN",
+          "definition": "hl.bind(\"SUPER + Return\", hl.dsp.exec_cmd(terminal), { description = \"Apps: Terminal\" })",
+          "id": "07d6ce022b3cec0f",
+          "line": 306,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+T",
+          "definition": "hl.bind(\"SUPER + T\", hl.dsp.exec_cmd(terminal), { description = \"Apps (more): Terminal\" })",
+          "id": "0ec0077db1d6297f",
+          "line": 307,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "CTRL+ALT+T",
+          "definition": "hl.bind(\"CTRL + ALT + T\", hl.dsp.exec_cmd(terminal), { description = \"Apps (more): Terminal\" })",
+          "id": "9e91cc57788d0fbf",
+          "line": 308,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+E",
+          "definition": "hl.bind(\"SUPER + E\", hl.dsp.exec_cmd(fileManager), { description = \"Apps: File manager\" })",
+          "id": "2adea560d45342f7",
+          "line": 309,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+W",
+          "definition": "hl.bind(\"SUPER + W\", hl.dsp.exec_cmd(browser), { description = \"Apps: Browser\" })",
+          "id": "fff048600303190a",
+          "line": 310,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+C",
+          "definition": "hl.bind(\"SUPER + C\", hl.dsp.exec_cmd(codeEditor), { description = \"Apps: Code editor\" })",
+          "id": "c6a1e0d6b81214ac",
+          "line": 311,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+SHIFT+W",
+          "definition": "hl.bind(\"CTRL + SUPER + SHIFT + ALT + W\", hl.dsp.exec_cmd(officeSoftware), { description = \"Apps: Office software\" })",
+          "id": "ebe3dbc31f037d15",
+          "line": 312,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+X",
+          "definition": "hl.bind(\"SUPER + X\", hl.dsp.exec_cmd(textEditor), { description = \"Apps: Text editor\" })",
+          "id": "99c0b5aaebccfa08",
+          "line": 313,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+V",
+          "definition": "hl.bind(\"CTRL + SUPER + V\", hl.dsp.exec_cmd(volumeMixer), { description = \"Apps: Volume mixer\" })",
+          "id": "51d011c0c4948e2f",
+          "line": 314,
+          "source": "hypr/hyprland/keybinds.lua"
+        },
+        {
+          "chord": "CTRL+SHIFT+ESCAPE",
+          "definition": "hl.bind(\"CTRL + SHIFT + Escape\", hl.dsp.exec_cmd(taskManager), { description = \"Apps: Task manager\" })",
+          "id": "7dac0d1ecb7fa54c",
+          "line": 315,
+          "source": "hypr/hyprland/keybinds.lua"
+        }
+      ],
+      "path": "hypr/hyprland/keybinds.lua",
+      "sha256": "d3554a89b2f099cdf48054b135ff5525c783d7f858d4dacfcc9b472b38818f22"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "c0237aaaf81f6e15",
+          "line": 86,
+          "source": "qml/Scene.qml",
+          "target": "root.primary ? \"tansu\" : \"\""
+        }
+      ],
+      "path": "qml/Scene.qml",
+      "sha256": "ce6cd9cad8a0a7a818f6c3da99c1305f0b9d19d21e84d3116ef0aae76420d86c"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "5c629498943ae311",
+          "line": 529,
+          "source": "qml/modules/tansu/launcher/LauncherPhone.qml",
+          "target": "tansu-wallpaperphone"
+        }
+      ],
+      "path": "qml/modules/tansu/launcher/LauncherPhone.qml",
+      "sha256": "437b95db09c9a0fc48fe9d1567a7766892170b5bf87fdcb01cfae422c6067348"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "96ddac224501e78f",
+          "line": 1116,
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+          "target": "tansu-quickpanel"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "9d94f62c19552892",
+          "line": 1136,
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+          "target": "tansu-phone"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "f50d5f8044c94ba3",
+          "line": 1167,
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+          "target": "tansu-launcherphone"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "7020b451d6716bf0",
+          "line": 1199,
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+          "target": "tansu-applauncher"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "fc24f8f938b6dda6",
+          "line": 1223,
+          "name": "searchToggleRelease",
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "e3aed9bf2ca06a67",
+          "line": 1233,
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+          "target": "tansu-wallpaperpicker"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "3e832adfbe2f5bfe",
+          "line": 1264,
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+          "target": "tansu-settings"
+        }
+      ],
+      "path": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+      "sha256": "ebe2e035743dd0115bd23d926443dc16743b3a61a2ceef6249cc8298f6662c03"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "208e2351f89079e4",
+          "line": 496,
+          "source": "qml/services/BarLayoutService.qml",
+          "target": "tansu-barlayout"
+        }
+      ],
+      "path": "qml/services/BarLayoutService.qml",
+      "sha256": "d078db7028980fb729906f66633e51c863e0fcb2b60ab034bb074e1a96041b6d"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "17690c5f5efce3d5",
+          "line": 121,
+          "source": "qml/services/BarPositionService.qml",
+          "target": "tansu-barposition"
+        }
+      ],
+      "path": "qml/services/BarPositionService.qml",
+      "sha256": "f6b92adaaadb416dc162a3f425a91ad7eb04fdb9a6c7055fb692777cd94943d1"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "eaecd03f679e2141",
+          "line": 95,
+          "source": "qml/services/BarStyleService.qml",
+          "target": "tansu-barstyle"
+        }
+      ],
+      "path": "qml/services/BarStyleService.qml",
+      "sha256": "3d729eb982964847ceeaff99d8eee8fd1529d10d80c7864e0cebd5e7dd16a597"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "ec3a58a6517d6b2c",
+          "line": 1262,
+          "source": "qml/services/DesktopPresetService.qml",
+          "target": "tansu-presets"
+        }
+      ],
+      "path": "qml/services/DesktopPresetService.qml",
+      "sha256": "2b586f70c6ec0f14d180dec773f46bc28d25fa01bf408434286275e8ad0a5bb3"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "6fab3a8ae069084d",
+          "line": 246,
+          "source": "qml/services/DiscordVoiceService.qml",
+          "target": "tansu-discord"
+        }
+      ],
+      "path": "qml/services/DiscordVoiceService.qml",
+      "sha256": "320fc0fe41bd14bae2e7b5c64c1f5009ee5ef58b19971740dcad6529f13fb169"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "1938add6f5073435",
+          "line": 270,
+          "source": "qml/services/EditMode.qml",
+          "target": "tansu-desktopedit"
+        }
+      ],
+      "path": "qml/services/EditMode.qml",
+      "sha256": "6c5cbc60157f7e23b07c0cf2c8c37949f085864d1ad8a33705831225282ed527"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "fd5c0a9bc1eb5b12",
+          "line": 186,
+          "source": "qml/services/EqualizerService.qml",
+          "target": "tansu-eq"
+        }
+      ],
+      "path": "qml/services/EqualizerService.qml",
+      "sha256": "faec90003e68be195aa02d2ce5d6734911af9335f621929ad9bf8b4a54b668ff"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \"n=${f##*/}\\n\"",
+          "id": "7a05af402deec6dc",
+          "line": 474,
+          "source": "qml/services/FilesStackService.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"t=${f%/files/*}\\n\"",
+          "id": "5d093ca04d33a8a6",
+          "line": 475,
+          "source": "qml/services/FilesStackService.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"dir=${p%/*}\\n\"",
+          "id": "c414ff52b6f3c2af",
+          "line": 482,
+          "source": "qml/services/FilesStackService.qml"
+        }
+      ],
+      "path": "qml/services/FilesStackService.qml",
+      "sha256": "42b5d372b519af256ddcacb0e535e317a2e2eb1453aeaddd5cd63b5e8d12d04c"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "ebe353accd5a9435",
+          "line": 179,
+          "source": "qml/services/FocusService.qml",
+          "target": "tansu-focus"
+        }
+      ],
+      "path": "qml/services/FocusService.qml",
+      "sha256": "8dad8a8a4bcf5721382e962b6cdc9cc1cfe3330cb3027cc76c982796d06b2ae4"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "6a9a85f53b4f711f",
+          "line": 34,
+          "source": "qml/services/GameModeService.qml",
+          "target": "tansu-gamemode"
+        }
+      ],
+      "path": "qml/services/GameModeService.qml",
+      "sha256": "299ab9fd14cd64351f076bb59d0686ca11eb1068a917ca4d1e218741663fbba1"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "4b0768b6a8f3b482",
+          "line": 133,
+          "source": "qml/services/OSDSource.qml",
+          "target": "tansu-osd"
+        }
+      ],
+      "path": "qml/services/OSDSource.qml",
+      "sha256": "99cb58b74e14ec95bde6cb5e272210e5de1bb998a95b1e54463c1a6e5c7ee02e"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "15df33627e6882ca",
+          "line": 94,
+          "source": "qml/services/PackageUpdatesService.qml",
+          "target": "tansu-updates"
+        }
+      ],
+      "path": "qml/services/PackageUpdatesService.qml",
+      "sha256": "8aafa32667ad21bf0abc31ec6d207b41430ae4da4258b2c437a518babce59da5"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "56a5bde87d14f25f",
+          "line": 185,
+          "source": "qml/services/PrivacyService.qml",
+          "target": "tansu-privacy"
+        }
+      ],
+      "path": "qml/services/PrivacyService.qml",
+      "sha256": "d76d23ba95ce1a51f9c2f801b4fae83c834ce9c54f6f15ba3c430bbbeb1284f0"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "494dfaa73434cfe4",
+          "line": 92,
+          "source": "qml/services/RegionService.qml",
+          "target": "tansu-region"
+        }
+      ],
+      "path": "qml/services/RegionService.qml",
+      "sha256": "0ad278f0728b599fccde40dd9f69f9f82f3df6ee9515f925cc6dc6db828c8f02"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "fba149ab5db9a17f",
+          "line": 555,
+          "source": "qml/services/SettingsService.qml",
+          "target": "tansu-options"
+        }
+      ],
+      "path": "qml/services/SettingsService.qml",
+      "sha256": "8d19058620fd910933014da9b808f4ff113b7869c5fd2bdc1d7430786ed6c8fd"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "85225ba9b1756cb8",
+          "line": 193,
+          "source": "qml/services/ShellScale.qml",
+          "target": "tansu-scale"
+        }
+      ],
+      "path": "qml/services/ShellScale.qml",
+      "sha256": "8055ede7cbe88d9b63945b138d46680b672f7b197170d96f697f1f2007b030bc"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "83f96c5521eb9a0d",
+          "line": 111,
+          "source": "qml/services/StatusIconsService.qml",
+          "target": "tansu-statusicons"
+        }
+      ],
+      "path": "qml/services/StatusIconsService.qml",
+      "sha256": "49c6dbf071573a5d081adb57cfbbab10c4d9bc3af1a517cbe091804e76639d93"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "b01c5dd852d56c65",
+          "line": 654,
+          "source": "qml/services/WallpaperService.qml",
+          "target": "tansu-wallpaper"
+        }
+      ],
+      "path": "qml/services/WallpaperService.qml",
+      "sha256": "abf8c114b787ce68fc1c901fa1312b8f9ad7c8a9ae98283dbe4678b3420a15f8"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "b5490f876e33f5d8",
+          "line": 1224,
+          "source": "sekaipop/modules/sekai/quickPanel/QuickPanel.qml"
+        }
+      ],
+      "path": "sekaipop/modules/sekai/quickPanel/QuickPanel.qml",
+      "sha256": "5e28000d0cb3ab28357d5e813293a4acd80362dcb93647729b6eb1346669a229"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "26b27c7399aa3e1a",
+          "line": 72,
+          "source": "qml/services/KeyboardService.qml",
+          "target": "tansu-keyboard"
+        }
+      ],
+      "path": "qml/services/KeyboardService.qml",
+      "sha256": "0061e949e83c1e1de4871570f267d4a0c4e6ed6041acc58bb220e114606fd786"
+    }
+  ]
+}

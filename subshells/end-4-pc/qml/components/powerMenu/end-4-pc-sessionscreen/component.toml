@@ -1,0 +1,7 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "end-4-PC session"
+description = "end-4-PC's full-screen session menu with large lock, sleep, log out, shut down and reboot buttons."
+screenshots = []
+
+# Only the overview's search reads the icon-name index (MaterialSymbolsSearch.qml).
+exclude = ["qml/end4pc/assets/material_symbols_rounded.json"]

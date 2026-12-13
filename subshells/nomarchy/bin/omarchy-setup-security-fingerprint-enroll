@@ -1,0 +1,388 @@
+#!/bin/bash
+
+# omarchy:summary=Enroll one finger and set up fingerprint authentication, reporting progress as events
+# omarchy:args=status | enroll <finger> | demo <finger> | demo-fail <finger>
+# omarchy:hidden=true
+
+# What the fingerprint panel runs. It prints one event per line for the panel
+# to draw, and never asks anything on a terminal.
+#
+#   status             As the user: the reader and the enrolled fingers.
+#   enroll <finger>    As the user: everything
+#                      omarchy-setup-security-fingerprint --terminal does, for
+#                      one finger: packages, enrollment, a verifying touch, then
+#                      fingerprint sign-in for sudo and polkit.
+#   demo <finger>      As the user: the same events on a timer, touching
+#                      nothing, to look at the panel.
+#   demo-fail <finger> The same, failing at the package install.
+#
+# Events: step <name>, scan <type>, stages <n>, stage <n>, retry <reason>,
+# enrolled, matched, done, fail <code>, and for status: finger <name>, ready.
+#
+# Ryoku: upstream runs `enroll` as root through pkexec and edits /etc/pam.d
+# and installs packages itself. Here it stays the user's: packages go through
+# `pkexec ryoku-host pkg install`, PAM through `ryoku-host auth fingerprint set`
+# (which asks polkit itself), and the prints through fprintd as the user, whose
+# own polkit check asks once. Before each of those asks it prints `auth`, so
+# the panel steps aside for the authorization prompt; the next event brings it
+# back. A prompt dismissed before anything was shown ends the run with 126,
+# as a dismissed pkexec does upstream.
+#
+# A line on stdin (or its end) cancels.
+
+set -uo pipefail
+
+fingers=(left-thumb left-index-finger left-middle-finger left-ring-finger left-little-finger
+  right-thumb right-index-finger right-middle-finger right-ring-finger right-little-finger)
+
+# Steps are also noted on stderr, which the panel keeps as the log it opens
+# when a failure takes more than a line to explain.
+emit() {
+  printf '%s\n' "$*"
+  [[ $1 == "step "* ]] && echo "== ${1#step } ==" >&2
+  return 0
+}
+
+fail() {
+  echo "Fingerprint setup stopped: $1" >&2
+  emit "fail $1"
+  exit 1
+}
+
+valid_finger() {
+  local candidate
+  for candidate in "${fingers[@]}"; do
+    [[ $candidate == "$1" ]] && return 0
+  done
+  return 1
+}
+
+default_device() {
+  local device
+  device=$(busctl --system call net.reactivated.Fprint /net/reactivated/Fprint/Manager \
+    net.reactivated.Fprint.Manager GetDefaultDevice 2>/dev/null) || return 0
+  device=${device#o \"}
+  echo "${device%\"}"
+}
+
+device_property() {
+  [[ -n $1 ]] || return 0
+  busctl --system get-property net.reactivated.Fprint "$1" net.reactivated.Fprint.Device "$2" 2>/dev/null
+}
+
+device_string() {
+  device_property "$1" "$2" | sed -n 's/^s "\(.*\)"$/\1/p'
+}
+
+# Ryoku: every process this run started, children first, so a cancel reaches
+# the reader's tools and a pkexec still waiting for its prompt, however deep.
+descendants() {
+  local child
+  for child in $(pgrep -P "$1" 2>/dev/null); do
+    descendants "$child"
+    printf '%s\n' "$child"
+  done
+}
+
+# Stop on a line from the panel, or when the panel goes away. The reader's own
+# commands are ended at once; anything else (a package install, the PAM edits)
+# finishes its step first, and the TERM trap ends the run after it.
+watch_cancel() {
+  local pid
+  read -r _
+  kill -TERM $$ 2>/dev/null
+  # Ryoku: a pkexec that has been authorized is root by now, and stays out of
+  # reach of this kill; one still asking is ended with its prompt.
+  for pid in $(descendants $$); do
+    case $(ps -o comm= -p "$pid" 2>/dev/null) in
+      fprintd-enroll | fprintd-verify | sleep | pkexec) kill -TERM "$pid" 2>/dev/null ;;
+    esac
+  done
+}
+
+retry_reason() {
+  case $1 in
+    *-swipe-too-short) echo short ;;
+    *-finger-not-centered) echo center ;;
+    *-remove-and-retry) echo lift ;;
+    *-too-fast) echo fast ;;
+    *) echo again ;;
+  esac
+}
+
+# fprintd-enroll's results as events. With a duplicate check the first stage is
+# fprintd looking for the finger among those enrolled, not a step of this one.
+# Ryoku: with an authorization prompt pending, fprintd-enroll saying it is
+# enrolling means the prompt was answered, so the panel comes back then.
+enroll_events() {
+  local duplicate_check=$1 authorizing=${2:-0} line stages=0
+  while IFS= read -r line; do
+    if [[ $line == "Enrolling "*" finger." ]]; then
+      (( authorizing )) && emit "step enroll"
+      authorizing=0
+      continue
+    fi
+    [[ $line == "Enroll result: "* ]] || continue
+    case ${line#Enroll result: } in
+      enroll-stage-passed) (( ++stages > duplicate_check )) && emit "stage $(( stages - duplicate_check ))" ;;
+      enroll-completed) emit "enrolled" ;;
+      enroll-duplicate) emit "fail duplicate" ;;
+      enroll-data-full) emit "fail full" ;;
+      enroll-disconnected) emit "fail disconnected" ;;
+      enroll-failed | enroll-unknown-error) ;;
+      *) emit "retry $(retry_reason "${line#Enroll result: }")" ;;
+    esac
+  done
+}
+
+# fprintd-verify marks each result " (done)" or " (not done)"; one that isn't
+# done is a retry, whatever its name. The final result is the caller's to read.
+verify_events() {
+  local line
+  while IFS= read -r line; do
+    [[ $line == "Verify result: "* ]] || continue
+    line=${line#Verify result: }
+    if [[ $line == *" (not done)" ]]; then
+      emit "retry $(retry_reason "${line% (*}")"
+    fi
+  done
+}
+
+# Ends whatever a run left behind, however it ended.
+cleanup() {
+  [[ -z $watcher ]] || kill "$watcher" 2>/dev/null
+  stop_stages_watcher
+  [[ -z $tool_output ]] || rm -f "$tool_output"
+}
+
+stop_stages_watcher() {
+  [[ -n $stages_watcher ]] || return 0
+  pkill -P "$stages_watcher" 2>/dev/null
+  kill "$stages_watcher" 2>/dev/null
+  stages_watcher=""
+}
+
+status() {
+  local device
+  device=$(default_device)
+  emit "scan $(device_string "$device" scan-type)"
+  # fprintd isn't installed before the first setup. Where it is, a list that
+  # fails (the daemon still starting) is not an empty one: ask again before
+  # letting the panel pick a finger the reader may already hold.
+  local listed attempt
+  if omarchy-cmd-present fprintd-list; then
+    for attempt in 1 2 3; do
+      if listed=$(fprintd-list "$(id -un)" 2>/dev/null); then
+        sed -n 's/^ - #[0-9]*: \([a-z-]*\)$/finger \1/p' <<<"$listed"
+        break
+      fi
+      sleep 0.5
+    done
+  fi
+  emit "ready"
+}
+
+demo-fail() {
+  emit "step packages"; sleep 1.2
+  echo "error: failed to synchronize all databases (unable to lock database)" >&2
+  echo "error: this is the demo's stand-in for a package install that failed" >&2
+  fail packages
+}
+
+demo() {
+  local stage
+  emit "step packages"; sleep 0.9
+  emit "step sensor"; sleep 0.7
+  emit "scan press"
+  emit "step enroll"
+  emit "stages 12"
+  for stage in {1..11}; do
+    sleep 0.55
+    if (( stage == 5 )); then
+      emit "retry center"
+      sleep 1.4
+    fi
+    emit "stage $stage"
+  done
+  sleep 0.55
+  emit "enrolled"
+  emit "step verify"; sleep 1.6
+  emit "matched"
+  emit "step secure"; sleep 1.2
+  emit "done"
+}
+
+# Ryoku: whether Ryoku's fingerprint sign-in module is installed, from
+# `ryoku-host auth fingerprint status` (JSON).
+pam_supported() {
+  ryoku-host auth fingerprint status 2>/dev/null | jq -e '.supported == true' >/dev/null 2>&1
+}
+
+pam_enabled() {
+  ryoku-host auth fingerprint status 2>/dev/null | jq -e --arg t "$1" '.targets[$t] == true' >/dev/null 2>&1
+}
+
+enroll() {
+  local finger=$1 user device
+  local duplicate_check=0 attempt status authorizing=0 manager
+  local -a packages=() pending=()
+
+  (( EUID != 0 )) || fail not-root
+  user=$(id -un) || fail not-root
+
+  # Only events go to stdout: anything a command prints there would be read as one.
+  omarchy-hw-fingerprint >&2 || fail no-reader
+
+  # Ryoku: fprintd from the distribution, and Ryoku's fingerprint sign-in
+  # module, through the host's package seam. Upstream's libfprint-git and
+  # usbutils are Omarchy's: fprintd brings the distribution's libfprint.
+  manager=$(ryoku-host pkgmgr 2>/dev/null || true)
+  ryoku-host pkg installed fprintd >/dev/null 2>&1 || packages+=(fprintd)
+  if ! pam_supported; then
+    if [[ $manager == pacman ]]; then
+      # The module is AUR-only on Arch, and an AUR build can't run under
+      # pkexec: the terminal setup builds it where it can ask.
+      echo "pam-fprint-grosshack (AUR) is needed for fingerprint sign-in; the terminal setup installs it." >&2
+      fail aur
+    elif ryoku-host pkg available pam-fprint-grosshack >/dev/null 2>&1; then
+      packages+=(pam-fprint-grosshack)
+    fi
+  fi
+  if (( ${#packages[@]} )); then
+    emit "auth"
+    pkexec ryoku-host pkg install "${packages[@]}" </dev/null >&2
+    status=$?
+    # pkexec: 126 is a dismissed prompt, 127 a refused one.
+    (( status == 126 )) && exit 126
+    (( status == 127 )) && fail denied
+    (( status == 0 )) || fail packages
+  fi
+  emit "step packages"
+
+  emit "step sensor"
+  # A just-installed fprintd starts on the first call and can take a moment.
+  for attempt in {1..10}; do
+    device=$(default_device)
+    [[ -n $device ]] && break
+    sleep 0.5
+  done
+  # Ryoku: no platform hook turns a reader on here (upstream's Touch ID path).
+  [[ -n $device ]] || fail no-reader
+  emit "scan $(device_string "$device" scan-type)"
+  # Touch ID runs a duplicate check that needs no touch, as an extra first stage.
+  if [[ $(device_string "$device" name) == "Apple secure enclave fingerprint sensor" ]]; then
+    duplicate_check=1
+  fi
+
+  # Ryoku: fprintd asks polkit before it enrolls for the user; when that takes
+  # a prompt, the panel steps aside until fprintd-enroll says it is enrolling.
+  if pkcheck --action-id net.reactivated.fprint.device.enroll --process $$ >/dev/null 2>&1; then
+    emit "step enroll"
+  else
+    authorizing=1
+    emit "auth"
+  fi
+  # The stage count is only known while a device is claimed, so ask alongside.
+  (
+    for attempt in {1..80}; do
+      stages=$(device_property "$device" num-enroll-stages | sed -n 's/^i \([0-9]*\)$/\1/p')
+      if (( ${stages:-0} > duplicate_check )); then
+        emit "stages $(( stages - duplicate_check ))"
+        break
+      fi
+      sleep 0.25
+    done
+  ) </dev/null &
+  stages_watcher=$!
+  # The authorization may itself have been a fingerprint touch, and
+  # pam_fprintd can still hold the reader for a moment after it. A claim
+  # refused for that is tried again, not reported as a failed scan.
+  tool_output=$(mktemp)
+  for attempt in {1..15}; do
+    fprintd-enroll -f "$finger" "$user" </dev/null 2>&1 | tee "$tool_output" | enroll_events "$duplicate_check" "$authorizing"
+    status=${PIPESTATUS[0]}
+    grep -v '^Enroll result: ' "$tool_output" >&2
+    if grep -q '^Enrolling .* finger\.$' "$tool_output"; then
+      authorizing=0
+    fi
+    if (( status == 0 )) || ! grep -qi 'already claimed' "$tool_output"; then
+      break
+    fi
+    sleep 1
+  done
+  stop_stages_watcher
+  if (( status != 0 )) && grep -qi 'not authorized\|PermissionDenied' "$tool_output"; then
+    # Ryoku: polkit says the same for a dismissed and a refused prompt. Before
+    # anything was scanned that is the dismissal upstream's pkexec reports.
+    (( authorizing )) && exit 126
+    fail denied
+  fi
+  (( status == 0 )) || fail enroll
+
+  # Only a touch that didn't match is worth another try; a reader that went
+  # away, or any other error, ends it there.
+  emit "step verify"
+  for attempt in 1 2 3; do
+    fprintd-verify -f "$finger" "$user" </dev/null 2>&1 | tee "$tool_output" | verify_events
+    status=${PIPESTATUS[0]}
+    grep -v '^Verify result: ' "$tool_output" >&2
+    if (( status == 0 )); then
+      emit "matched"
+      break
+    fi
+    grep -q '^Verify result: verify-disconnected' "$tool_output" && fail disconnected
+    grep -q '^Verify result: verify-no-match' "$tool_output" || fail verify
+    (( attempt < 3 )) || fail no-match
+    emit "retry nomatch"
+  done
+
+  # PAM comes last, once a print is enrolled and verified, so a reader libfprint
+  # can't drive never leaves the stacks pointing at the fingerprint module.
+  # Ryoku: sudo and polkit through `ryoku-host auth fingerprint set`; the lock
+  # screen is Ryoku's, whose fingerprint unlock follows Ryoku Settings
+  # (Sign-in & security), on unless turned off there.
+  if ! pam_supported; then
+    echo "Fingerprint authentication integration is not installed on this edition, so sudo and polkit keep asking for the password." >&2
+    fail secure
+  fi
+  for target in sudo polkit-1; do
+    pam_enabled "$target" || pending+=("$target")
+  done
+  if (( ${#pending[@]} )); then
+    emit "auth"
+    for target in "${pending[@]}"; do
+      # pkexec here rather than the seam's own, so a dismissed prompt (126)
+      # and a refused one (127) stay apart.
+      pkexec ryoku-host auth fingerprint set "$target" on </dev/null >&2
+      status=$?
+      (( status == 126 || status == 127 )) && fail denied
+      (( status == 0 )) || fail secure
+    done
+  fi
+  emit "step secure"
+  for target in sudo polkit-1; do
+    pam_enabled "$target" || fail secure
+  done
+  emit "done"
+}
+
+mode=${1:-}
+finger=${2:-}
+
+if [[ $mode == "status" ]]; then
+  status
+  exit 0
+fi
+
+if [[ $mode != "enroll" && $mode != "demo" && $mode != "demo-fail" ]] || ! valid_finger "$finger"; then
+  echo "Usage: omarchy-setup-security-fingerprint-enroll status | enroll <finger> | demo <finger> | demo-fail <finger>" >&2
+  exit 2
+fi
+
+watcher="" stages_watcher="" tool_output=""
+trap 'exit 130' TERM
+trap cleanup EXIT
+watch_cancel <&0 &
+watcher=$!
+
+"$mode" "$finger"

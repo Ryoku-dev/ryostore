@@ -1,0 +1,13 @@
+{
+  "components": {
+    "bar": "ricelin",
+    "launcher": "ricelin",
+    "clipboard": "ricelin-clipboard",
+    "wallpaperPicker": "ricelin-wallpaper",
+    "powerMenu": "ricelin-power",
+    "cheatsheet": "ricelin-keybinds",
+    "osd": "ricelin-osd",
+    "notification": "ricelin-toast"
+  },
+  "settings": {}
+}

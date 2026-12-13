@@ -1,0 +1,11 @@
+{
+  "states": {
+    "bar": "830,0 260x85",
+    "expanded": "710,0 500x110",
+    "calendar": "740,0 440x290",
+    "settings": "710,0 500x160",
+    "launcher": "670,0 580x530",
+    "launcher-search": "670,0 580x530"
+  },
+  "initial": "bar"
+}

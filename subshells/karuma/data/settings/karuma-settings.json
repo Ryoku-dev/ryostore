@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "appearance",
+      "title": "Appearance",
+      "icon": "palette",
+      "sections": [
+        {"id": "strip", "title": "Strip"},
+        {"id": "surface", "title": "Surface"},
+        {"id": "ink", "title": "Ink"}
+      ],
+      "rows": [
+        {
+          "id": "layout",
+          "section": "strip",
+          "label": "Layout",
+          "detail": "One continuous strip, or each lane on its own island.",
+          "control": "segmented",
+          "key": "layout",
+          "options": [{"value": "strip", "label": "Strip"}, {"value": "islands", "label": "Islands"}],
+          "default": "strip"
+        },
+        {
+          "id": "height",
+          "section": "strip",
+          "label": "Thickness",
+          "detail": "Logical height of a top or bottom Karuma. Side rails use Rail width.",
+          "control": "slider",
+          "key": "height",
+          "min": 28,
+          "max": 80,
+          "step": 1,
+          "unit": "px",
+          "default": 38
+        },
+        {
+          "id": "scale",
+          "section": "strip",
+          "label": "Bar size",
+          "detail": "Scales the whole strip together: its height, icons, text and spacing.",
+          "control": "slider",
+          "key": "scale",
+          "min": 0.65,
+          "max": 1.8,
+          "step": 0.05,
+          "pct": true,
+          "default": 0.95
+        },
+        {
+          "id": "workspaceStyle",
+          "section": "strip",
+          "label": "Workspace style",
+          "control": "picker",
+          "key": "workspaceStyle",
+          "options": [
+            {"value": "kanji", "label": "Kanji"},
+            {"value": "numbers", "label": "Numbers"},
+            {"value": "roman", "label": "Roman"},
+            {"value": "dashes", "label": "Dashes"},
+            {"value": "dots", "label": "Dots"}
+          ],
+          "default": "kanji"
+        },
+        {
+          "id": "opacity",
+          "section": "surface",
+          "label": "Background opacity",
+          "detail": "How solid the strip's paper is. The ink on it stays fully drawn.",
+          "control": "slider",
+          "key": "opacity",
+          "min": 0.05,
+          "max": 1,
+          "step": 0.01,
+          "pct": true,
+          "default": 0.77
+        },
+        {
+          "id": "floating",
+          "section": "surface",
+          "label": "Floating",
+          "detail": "Gaps and rounded shapes apply only while the bar floats; a full-width bar is edge to edge and square.",
+          "control": "toggle",
+          "key": "floating",
+          "default": true
+        },
+        {
+          "id": "shape",
+          "section": "surface",
+          "label": "Shape",
+          "control": "segmented",
+          "key": "shape",
+          "options": [{"value": "square", "label": "Square"}, {"value": "rounded", "label": "Rounded"}, {"value": "pill", "label": "Pill"}],
+          "default": "rounded"
+        },
+        {
+          "id": "cornerRadius",
+          "section": "surface",
+          "label": "Outer radius",
+          "detail": "Rounded surfaces use this radius. Pill still follows half the surface thickness.",
+          "control": "slider",
+          "key": "cornerRadius",
+          "min": 0,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "id": "borderWidth",
+          "section": "surface",
+          "label": "Border width",
+          "control": "slider",
+          "key": "borderWidth",
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "unit": "px",
+          "default": 1
+        },
+        {
+          "id": "borderOpacity",
+          "section": "surface",
+          "label": "Border opacity",
+          "control": "slider",
+          "key": "borderOpacity",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "pct": true,
+          "default": 1
+        },
+        {
+          "id": "motion",
+          "section": "ink",
+          "label": "Animations",
+          "detail": "Fades, slides and transitions on the strip, its pop-ups and menus. Off makes every change immediate.",
+          "control": "segmented",
+          "key": "motion",
+          "options": [{"value": "paper", "label": "On"}, {"value": "still", "label": "Off"}],
+          "default": "paper"
+        },
+        {
+          "id": "textScale",
+          "section": "ink",
+          "label": "Text scale",
+          "control": "slider",
+          "key": "textScale",
+          "min": 0.65,
+          "max": 1.8,
+          "step": 0.05,
+          "pct": true,
+          "default": 1
+        },
+        {
+          "id": "iconScale",
+          "section": "ink",
+          "label": "Icon scale",
+          "control": "slider",
+          "key": "iconScale",
+          "min": 0.65,
+          "max": 1.8,
+          "step": 0.05,
+          "pct": true,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "title": "Geometry",
+      "icon": "straighten",
+      "sections": [
+        {"id": "placement", "title": "Placement"},
+        {"id": "spacing", "title": "Spacing"}
+      ],
+      "rows": [
+        {
+          "id": "edge",
+          "section": "placement",
+          "label": "Screen edge",
+          "detail": "Left and right draw Karuma as a native side rail.",
+          "control": "segmented",
+          "key": "edge",
+          "options": [
+            {"value": "top", "label": "Top"},
+            {"value": "bottom", "label": "Bottom"},
+            {"value": "left", "label": "Left"},
+            {"value": "right", "label": "Right"}
+          ],
+          "default": "top"
+        },
+        {
+          "id": "align",
+          "section": "placement",
+          "label": "Alignment",
+          "detail": "Where a shortened bar sits along its edge.",
+          "control": "segmented",
+          "key": "align",
+          "options": [{"value": "start", "label": "Start"}, {"value": "center", "label": "Centre"}, {"value": "end", "label": "End"}],
+          "default": "center"
+        },
+        {
+          "id": "length",
+          "section": "placement",
+          "label": "Length",
+          "detail": "Percentage of the usable screen edge occupied by Karuma.",
+          "control": "slider",
+          "key": "length",
+          "min": 28,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 100
+        },
+        {
+          "id": "railWidth",
+          "section": "placement",
+          "label": "Rail width",
+          "detail": "Thickness of the left or right rail. Kept while Karuma is horizontal.",
+          "control": "slider",
+          "key": "railWidth",
+          "min": 44,
+          "max": 128,
+          "step": 1,
+          "unit": "px",
+          "default": 64
+        },
+        {
+          "id": "gapTop",
+          "section": "spacing",
+          "label": "Top gap",
+          "control": "slider",
+          "key": "gap.top",
+          "min": 0,
+          "max": 64,
+          "step": 1,
+          "unit": "px",
+          "default": 4
+        },
+        {
+          "id": "gapBottom",
+          "section": "spacing",
+          "label": "Bottom gap",
+          "control": "slider",
+          "key": "gap.bottom",
+          "min": 0,
+          "max": 64,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "id": "gapLeft",
+          "section": "spacing",
+          "label": "Left gap",
+          "control": "slider",
+          "key": "gap.left",
+          "min": 0,
+          "max": 64,
+          "step": 1,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "id": "gapRight",
+          "section": "spacing",
+          "label": "Right gap",
+          "control": "slider",
+          "key": "gap.right",
+          "min": 0,
+          "max": 64,
+          "step": 1,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "id": "moduleGap",
+          "section": "spacing",
+          "label": "Module gap",
+          "control": "slider",
+          "key": "moduleGap",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 14
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "title": "Clock",
+      "icon": "schedule",
+      "rows": [
+        {
+          "id": "showClock",
+          "label": "Show time",
+          "control": "toggle",
+          "key": "showClock",
+          "default": true
+        },
+        {
+          "id": "hours",
+          "label": "Time format",
+          "control": "segmented",
+          "key": "hours",
+          "options": [{"value": "12h", "label": "12-hour"}, {"value": "24h", "label": "24-hour"}],
+          "default": "12h"
+        },
+        {
+          "id": "showDate",
+          "label": "Show date",
+          "detail": "Beside the time, or alone when the time is off. On a very crowded strip the date steps aside first.",
+          "control": "toggle",
+          "key": "showDate",
+          "default": true
+        },
+        {
+          "id": "dateFormat",
+          "label": "Date format",
+          "detail": "A Qt date pattern such as ddd dd MMM; a | splits it into two stacked lines.",
+          "control": "text",
+          "key": "dateFormat",
+          "placeholder": "ddd|dd MMM",
+          "mono": true,
+          "default": "ddd|dd MMM"
+        }
+      ]
+    },
+    {
+      "id": "behaviour",
+      "title": "Behaviour",
+      "icon": "tune",
+      "sections": [
+        {"id": "indicator", "title": "Indicator"},
+        {"id": "windows", "title": "Windows"}
+      ],
+      "rows": [
+        {
+          "id": "indicator",
+          "section": "indicator",
+          "label": "Progress source",
+          "detail": "The line under the strip: the day's progress, the song's, or none.",
+          "control": "segmented",
+          "key": "indicator",
+          "options": [{"value": "disabled", "label": "Off"}, {"value": "daily", "label": "Day"}, {"value": "music", "label": "Music"}],
+          "default": "daily"
+        },
+        {
+          "id": "progressStyle",
+          "section": "indicator",
+          "label": "Progress style",
+          "detail": "How progress is drawn. Accent uses the live Ryoku primary colour.",
+          "control": "picker",
+          "key": "progressStyle",
+          "options": [
+            {"value": "none", "label": "None"},
+            {"value": "hairline", "label": "Hairline"},
+            {"value": "track", "label": "Track"},
+            {"value": "fill", "label": "Fill"},
+            {"value": "accent", "label": "Accent"}
+          ],
+          "default": "track"
+        },
+        {
+          "id": "fullscreenMode",
+          "section": "windows",
+          "label": "Fullscreen",
+          "detail": "Whether Karuma steps aside while a window is fullscreen.",
+          "control": "segmented",
+          "key": "fullscreenMode",
+          "options": [{"value": "hide", "label": "Hide"}, {"value": "show", "label": "Keep visible"}],
+          "default": "hide"
+        },
+        {
+          "id": "reserveSpace",
+          "section": "windows",
+          "label": "Reserve window space",
+          "detail": "On, windows tile beside Karuma; off, Karuma overlays them.",
+          "control": "toggle",
+          "key": "reserveSpace",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

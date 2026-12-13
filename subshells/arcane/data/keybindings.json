@@ -1,0 +1,90 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "id": "arcane.quickAccess",
+      "sourceId": "36db1217cbd1f563",
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "arcane-<output>",
+        "openCard",
+        "<card-id>"
+      ],
+      "status": "ported",
+      "reason": "Output-specific IPC action invoked by Deck Quick Access; no global key registration."
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "path": "qml/components/bar/arcane/Main.qml",
+      "sha256": "4cf025e2c11a0442db0f4bc191d87b9f0fb8d928e6d076c7907f33eaca41093c",
+      "inventory": [
+        {
+          "id": "36db1217cbd1f563",
+          "source": "qml/components/bar/arcane/Main.qml",
+          "line": 40,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "arcane-"
+        }
+      ]
+    }
+  ]
+}

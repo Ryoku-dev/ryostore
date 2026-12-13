@@ -1,0 +1,35 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Python"
+description = "Serpantinum's administrator password prompt over a dimmed screen."
+# Runtime holds the panels host (popups loaded by name from panels/layouts.js) and
+# the settings window; their scripts and sounds load through Caching's payload paths.
+include = [
+    "qml/network/NetworkPopup.qml",
+    "qml/volume/VolumePopup.qml",
+    "qml/agents/AgentsPopup.qml",
+    "qml/calendar/CalendarPopup.qml",
+    "qml/media/MusicPopup.qml",
+    "qml/notifications/NotificationCenter.qml",
+    "qml/syspanel/SystemPanel.qml",
+    "qml/notifications/types",
+    "qml/notifications/styles",
+    "qml/notifications/weather",
+    "qml/notifications/battery",
+    "qml/popouts/TrayBase.qml",
+    "qml/popouts/SideMusicPopout.qml",
+    "qml/quickactions/Floating.qml",
+    "qml/network/*.sh",
+    "qml/media/equalizer.sh",
+    "qml/calendar/Dashboard.qml",
+    "qml/scripts/system/can_hibernate.sh",
+    "qml/watchers/kb_locks.sh",
+    "qml/assets/logo.svg",
+    "qml/assets/tutorial.json",
+    "qml/assets/pushy.gif",
+    "qml/assets/pushy2.gif",
+    "qml/assets/sounds/guide",
+    "qml/assets/sounds/notifications",
+    "qml/assets/sounds/network",
+    "qml/assets/sounds/system",
+    "qml/assets/sounds/musicpopup",
+]

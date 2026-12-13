@@ -1,0 +1,134 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-b71172795e85daac",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "b71172795e85daac",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-a535b4745075e156",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a535b4745075e156",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-f5f6af57ed98f60a",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "f5f6af57ed98f60a",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "karuma",
+        "openSettings"
+      ],
+      "id": "local-5e3270921f5c1c08",
+      "reason": "IPC target `karuma` (openSettings), live while the Karuma bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "5e3270921f5c1c08",
+      "status": "ported"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "5e3270921f5c1c08",
+          "line": 96,
+          "source": "qml/components/bar/karuma/Main.qml",
+          "target": "karuma"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"awk -F: '$1==\\\"yes\\\"{s=$0; sub(/^yes:[0-9]+:/,\\\"\\\",s); printf \\\"wifi\\\\t%s\\\\t%s\\\\n\\\", s, $2; f=1; exit} END{exit f?0:1}' \"",
+          "id": "b71172795e85daac",
+          "line": 735,
+          "source": "qml/components/bar/karuma/Main.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"|| { nmcli -t -f TYPE,STATE dev 2>/dev/null | grep -q '^ethernet:connected' && printf 'ethernet\\\\tWired\\\\t100\\\\n'; }\"]",
+          "id": "a535b4745075e156",
+          "line": 736,
+          "source": "qml/components/bar/karuma/Main.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"p=$(bt show | awk -F': ' '/Powered:/{print $2; exit}'); [ -n \\\"$p\\\" ] || exit 0; \"",
+          "id": "f5f6af57ed98f60a",
+          "line": 759,
+          "source": "qml/components/bar/karuma/Main.qml"
+        }
+      ],
+      "path": "qml/components/bar/karuma/Main.qml",
+      "sha256": "0b9895955b49486fa5705ad15950d71a13a25f17fead852fdb7ae69e4b9a15af"
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "components": {
+    "bar": "oxta",
+    "dock": "oxta-dock",
+    "launcher": "oxta-launcher",
+    "clipboard": "oxta-clipboard",
+    "overview": "oxta-overview",
+    "powerMenu": "oxta-powermenu",
+    "notification": "oxta-notification",
+    "osd": "oxta-osd",
+    "sidebar": "oxta-widgets",
+    "lockscreen": "oxta-lockscreen",
+    "wallpaperPicker": "oxta-wallpapers",
+    "recording": "oxta-recording"
+  },
+  "settings": {
+    "oxta.bar.availableOnFullscreen": false,
+    "oxta.bar.barColor": [
+      [
+        "surface",
+        0
+      ]
+    ],
+    "oxta.bar.containBar": true,
+    "oxta.bar.enableFirefoxPlayer": false,
+    "oxta.bar.frameEnabled": true,
+    "oxta.bar.frameThickness": 0,
+    "oxta.bar.hoverRegionHeight": 8,
+    "oxta.bar.hoverToReveal": true,
+    "oxta.bar.keepBarBorder": false,
+    "oxta.bar.keepBarShadow": false,
+    "oxta.bar.launcherIcon": "",
+    "oxta.bar.launcherIconFullTint": true,
+    "oxta.bar.launcherIconSize": 18,
+    "oxta.bar.launcherIconTint": true,
+    "oxta.bar.pillStyle": "default",
+    "oxta.bar.pinnedOnStartup": true,
+    "oxta.bar.position": "top",
+    "oxta.bar.screenList": [],
+    "oxta.bar.showPinButton": true,
+    "oxta.bar.use12hFormat": false,
+    "oxta.dock.availableOnFullscreen": false,
+    "oxta.dock.enabled": true,
+    "oxta.dock.height": 48,
+    "oxta.dock.hoverRegionHeight": 2,
+    "oxta.dock.hoverToReveal": true,
+    "oxta.dock.iconSize": 24,
+    "oxta.dock.ignoredAppRegexes": [
+      "quickshell.*",
+      "xdg-desktop-portal.*"
+    ],
+    "oxta.dock.keepHidden": false,
+    "oxta.dock.margin": 4,
+    "oxta.dock.pinnedOnStartup": false,
+    "oxta.dock.position": "bottom",
+    "oxta.dock.screenList": [],
+    "oxta.dock.showOverviewButton": true,
+    "oxta.dock.showPinButton": true,
+    "oxta.dock.showRunningIndicators": true,
+    "oxta.dock.spacing": 4,
+    "oxta.dock.theme": "floating",
+    "oxta.lockscreen.position": "bottom",
+    "oxta.notch.customText": "Ambxst",
+    "oxta.notch.disableHoverExpansion": true,
+    "oxta.notch.hoverRegionHeight": 2,
+    "oxta.notch.hoverToReveal": true,
+    "oxta.notch.keepHidden": false,
+    "oxta.notch.noMediaDisplay": "userHost",
+    "oxta.notch.position": "top",
+    "oxta.notch.theme": "default",
+    "oxta.overview.columns": 5,
+    "oxta.overview.rows": 2,
+    "oxta.overview.scale": 0.15,
+    "oxta.overview.workspaceSpacing": 8,
+    "oxta.performance.blurTransition": true,
+    "oxta.performance.windowPreview": true,
+    "oxta.performance.wavyLine": true,
+    "oxta.performance.rotateCoverArt": true,
+    "oxta.performance.dashboardPersistTabs": false,
+    "oxta.performance.dashboardMaxPersistentTabs": 2,
+    "oxta.theme.animDuration": 300,
+    "oxta.theme.enableCorners": true,
+    "oxta.theme.font": "Roboto Condensed",
+    "oxta.theme.fontSize": 14,
+    "oxta.theme.monoFont": "Iosevka Nerd Font Mono",
+    "oxta.theme.monoFontSize": 14,
+    "oxta.theme.roundness": 16,
+    "oxta.theme.shadowBlur": 1,
+    "oxta.theme.shadowColor": "shadow",
+    "oxta.theme.shadowOpacity": 0.5,
+    "oxta.theme.shadowXOffset": 0,
+    "oxta.theme.shadowYOffset": 0,
+    "oxta.theme.srBarBg.border": [
+      "surfaceBright",
+      0
+    ],
+    "oxta.theme.srBarBg.gradient": [
+      [
+        "background",
+        0
+      ]
+    ],
+    "oxta.theme.srBarBg.gradientAngle": 0,
+    "oxta.theme.srBarBg.gradientCenterX": 0.5,
+    "oxta.theme.srBarBg.gradientCenterY": 0.5,
+    "oxta.theme.srBarBg.gradientType": "linear",
+    "oxta.theme.srBarBg.halftoneBackgroundColor": "surfaceDim",
+    "oxta.theme.srBarBg.halftoneDotColor": "surface",
+    "oxta.theme.srBarBg.halftoneDotMax": 2,
+    "oxta.theme.srBarBg.halftoneDotMin": 0,
+    "oxta.theme.srBarBg.halftoneEnd": 1,
+    "oxta.theme.srBarBg.halftoneStart": 0,
+    "oxta.theme.srBarBg.itemColor": "overBackground",
+    "oxta.theme.srBarBg.label": "Bar BG",
+    "oxta.theme.srBarBg.opacity": 1,
+    "oxta.theme.srBg.border": [
+      "surfaceBright",
+      0
+    ],
+    "oxta.theme.srBg.gradient": [
+      [
+        "background",
+        0
+      ]
+    ],
+    "oxta.theme.srBg.gradientAngle": 0,
+    "oxta.theme.srBg.gradientCenterX": 0.5,
+    "oxta.theme.srBg.gradientCenterY": 0,
+    "oxta.theme.srBg.gradientType": "linear",
+    "oxta.theme.srBg.halftoneBackgroundColor": "background",
+    "oxta.theme.srBg.halftoneDotColor": "surface",
+    "oxta.theme.srBg.halftoneDotMax": 2,
+    "oxta.theme.srBg.halftoneDotMin": 0,
+    "oxta.theme.srBg.halftoneEnd": 1,
+    "oxta.theme.srBg.halftoneStart": 0,
+    "oxta.theme.srBg.itemColor": "overBackground",
+    "oxta.theme.srBg.label": "Background",
+    "oxta.theme.srBg.opacity": 1,
+    "oxta.theme.srCommon.border": [
+      "surfaceBright",
+      0
+    ],
+    "oxta.theme.srCommon.gradient": [
+      [
+        "surface",
+        0
+      ]
+    ],
+    "oxta.theme.srCommon.gradientAngle": 0,
+    "oxta.theme.srCommon.gradientCenterX": 0.5,
+    "oxta.theme.srCommon.gradientCenterY": 0.5,
+    "oxta.theme.srCommon.gradientType": "linear",
+    "oxta.theme.srCommon.halftoneBackgroundColor": "surface",
+    "oxta.theme.srCommon.halftoneDotColor": "background",
+    "oxta.theme.srCommon.halftoneDotMax": 2,
+    "oxta.theme.srCommon.halftoneDotMin": 0,
+    "oxta.theme.srCommon.halftoneEnd": 1,
+    "oxta.theme.srCommon.halftoneStart": 0,
+    "oxta.theme.srCommon.itemColor": "overBackground",
+    "oxta.theme.srCommon.label": "Common",
+    "oxta.theme.srCommon.opacity": 1,
+    "oxta.theme.srError.border": [
+      "error",
+      0
+    ],
+    "oxta.theme.srError.gradient": [
+      [
+        "error",
+        0
+      ]
+    ],
+    "oxta.theme.srError.gradientAngle": 0,
+    "oxta.theme.srError.gradientCenterX": 0.5,
+    "oxta.theme.srError.gradientCenterY": 0.5,
+    "oxta.theme.srError.gradientType": "linear",
+    "oxta.theme.srError.halftoneBackgroundColor": "error",
+    "oxta.theme.srError.halftoneDotColor": "overErrorContainer",
+    "oxta.theme.srError.halftoneDotMax": 2,
+    "oxta.theme.srError.halftoneDotMin": 0,
+    "oxta.theme.srError.halftoneEnd": 1,
+    "oxta.theme.srError.halftoneStart": 0,
+    "oxta.theme.srError.itemColor": "overError",
+    "oxta.theme.srError.label": "Error",
+    "oxta.theme.srError.opacity": 1,
+    "oxta.theme.srErrorFocus.border": [
+      "overBackground",
+      0
+    ],
+    "oxta.theme.srErrorFocus.gradient": [
+      [
+        "overBackground",
+        0
+      ]
+    ],
+    "oxta.theme.srErrorFocus.gradientAngle": 0,
+    "oxta.theme.srErrorFocus.gradientCenterX": 0.5,
+    "oxta.theme.srErrorFocus.gradientCenterY": 0.5,
+    "oxta.theme.srErrorFocus.gradientType": "linear",
+    "oxta.theme.srErrorFocus.halftoneBackgroundColor": "overErrorContainer",
+    "oxta.theme.srErrorFocus.halftoneDotColor": "error",
+    "oxta.theme.srErrorFocus.halftoneDotMax": 2,
+    "oxta.theme.srErrorFocus.halftoneDotMin": 0,
+    "oxta.theme.srErrorFocus.halftoneEnd": 1,
+    "oxta.theme.srErrorFocus.halftoneStart": 0,
+    "oxta.theme.srErrorFocus.itemColor": "overError",
+    "oxta.theme.srErrorFocus.label": "Error Focus",
+    "oxta.theme.srErrorFocus.opacity": 1,
+    "oxta.theme.srFocus.border": [
+      "surfaceBright",
+      0
+    ],
+    "oxta.theme.srFocus.gradient": [
+      [
+        "surfaceBright",
+        0
+      ]
+    ],
+    "oxta.theme.srFocus.gradientAngle": 0,
+    "oxta.theme.srFocus.gradientCenterX": 0.5,
+    "oxta.theme.srFocus.gradientCenterY": 0.5,
+    "oxta.theme.srFocus.gradientType": "linear",
+    "oxta.theme.srFocus.halftoneBackgroundColor": "surfaceBright",
+    "oxta.theme.srFocus.halftoneDotColor": "surfaceVariant",
+    "oxta.theme.srFocus.halftoneDotMax": 2,
+    "oxta.theme.srFocus.halftoneDotMin": 0,
+    "oxta.theme.srFocus.halftoneEnd": 1,
+    "oxta.theme.srFocus.halftoneStart": 0,
+    "oxta.theme.srFocus.itemColor": "overBackground",
+    "oxta.theme.srFocus.label": "Focus",
+    "oxta.theme.srFocus.opacity": 1,
+    "oxta.theme.srInternalBg.border": [
+      "surfaceBright",
+      0
+    ],
+    "oxta.theme.srInternalBg.gradient": [
+      [
+        "background",
+        0
+      ]
+    ],
+    "oxta.theme.srInternalBg.gradientAngle": 0,
+    "oxta.theme.srInternalBg.gradientCenterX": 0.5,
+    "oxta.theme.srInternalBg.gradientCenterY": 0.5,
+    "oxta.theme.srInternalBg.gradientType": "linear",
+    "oxta.theme.srInternalBg.halftoneBackgroundColor": "background",
+    "oxta.theme.srInternalBg.halftoneDotColor": "surface",
+    "oxta.theme.srInternalBg.halftoneDotMax": 2,
+    "oxta.theme.srInternalBg.halftoneDotMin": 0,
+    "oxta.theme.srInternalBg.halftoneEnd": 1,
+    "oxta.theme.srInternalBg.halftoneStart": 0,
+    "oxta.theme.srInternalBg.itemColor": "overBackground",
+    "oxta.theme.srInternalBg.label": "Internal BG",
+    "oxta.theme.srInternalBg.opacity": 1,
+    "oxta.theme.srOverError.border": [
+      "overError",
+      0
+    ],
+    "oxta.theme.srOverError.gradient": [
+      [
+        "overError",
+        0
+      ]
+    ],
+    "oxta.theme.srOverError.gradientAngle": 0,
+    "oxta.theme.srOverError.gradientCenterX": 0.5,
+    "oxta.theme.srOverError.gradientCenterY": 0.5,
+    "oxta.theme.srOverError.gradientType": "linear",
+    "oxta.theme.srOverError.halftoneBackgroundColor": "overError",
+    "oxta.theme.srOverError.halftoneDotColor": "errorContainer",
+    "oxta.theme.srOverError.halftoneDotMax": 2,
+    "oxta.theme.srOverError.halftoneDotMin": 0,
+    "oxta.theme.srOverError.halftoneEnd": 1,
+    "oxta.theme.srOverError.halftoneStart": 0,
+    "oxta.theme.srOverError.itemColor": "error",
+    "oxta.theme.srOverError.label": "Over Error",
+    "oxta.theme.srOverError.opacity": 1,
+    "oxta.theme.srOverPrimary.border": [
+      "overPrimary",
+      0
+    ],
+    "oxta.theme.srOverPrimary.gradient": [
+      [
+        "overPrimary",
+        0
+      ]
+    ],
+    "oxta.theme.srOverPrimary.gradientAngle": 0,
+    "oxta.theme.srOverPrimary.gradientCenterX": 0.5,
+    "oxta.theme.srOverPrimary.gradientCenterY": 0.5,
+    "oxta.theme.srOverPrimary.gradientType": "linear",
+    "oxta.theme.srOverPrimary.halftoneBackgroundColor": "overPrimary",
+    "oxta.theme.srOverPrimary.halftoneDotColor": "primaryContainer",
+    "oxta.theme.srOverPrimary.halftoneDotMax": 2,
+    "oxta.theme.srOverPrimary.halftoneDotMin": 0,
+    "oxta.theme.srOverPrimary.halftoneEnd": 1,
+    "oxta.theme.srOverPrimary.halftoneStart": 0,
+    "oxta.theme.srOverPrimary.itemColor": "primary",
+    "oxta.theme.srOverPrimary.label": "Over Primary",
+    "oxta.theme.srOverPrimary.opacity": 1,
+    "oxta.theme.srOverSecondary.border": [
+      "overSecondary",
+      0
+    ],
+    "oxta.theme.srOverSecondary.gradient": [
+      [
+        "overSecondary",
+        0
+      ]
+    ],
+    "oxta.theme.srOverSecondary.gradientAngle": 0,
+    "oxta.theme.srOverSecondary.gradientCenterX": 0.5,
+    "oxta.theme.srOverSecondary.gradientCenterY": 0.5,
+    "oxta.theme.srOverSecondary.gradientType": "linear",
+    "oxta.theme.srOverSecondary.halftoneBackgroundColor": "overSecondary",
+    "oxta.theme.srOverSecondary.halftoneDotColor": "secondaryContainer",
+    "oxta.theme.srOverSecondary.halftoneDotMax": 2,
+    "oxta.theme.srOverSecondary.halftoneDotMin": 0,
+    "oxta.theme.srOverSecondary.halftoneEnd": 1,
+    "oxta.theme.srOverSecondary.halftoneStart": 0,
+    "oxta.theme.srOverSecondary.itemColor": "secondary",
+    "oxta.theme.srOverSecondary.label": "Over Secondary",
+    "oxta.theme.srOverSecondary.opacity": 1,
+    "oxta.theme.srOverTertiary.border": [
+      "overTertiary",
+      0
+    ],
+    "oxta.theme.srOverTertiary.gradient": [
+      [
+        "overTertiary",
+        0
+      ]
+    ],
+    "oxta.theme.srOverTertiary.gradientAngle": 0,
+    "oxta.theme.srOverTertiary.gradientCenterX": 0.5,
+    "oxta.theme.srOverTertiary.gradientCenterY": 0.5,
+    "oxta.theme.srOverTertiary.gradientType": "linear",
+    "oxta.theme.srOverTertiary.halftoneBackgroundColor": "overTertiary",
+    "oxta.theme.srOverTertiary.halftoneDotColor": "tertiaryContainer",
+    "oxta.theme.srOverTertiary.halftoneDotMax": 2,
+    "oxta.theme.srOverTertiary.halftoneDotMin": 0,
+    "oxta.theme.srOverTertiary.halftoneEnd": 1,
+    "oxta.theme.srOverTertiary.halftoneStart": 0,
+    "oxta.theme.srOverTertiary.itemColor": "tertiary",
+    "oxta.theme.srOverTertiary.label": "Over Tertiary",
+    "oxta.theme.srOverTertiary.opacity": 1,
+    "oxta.theme.srPane.border": [
+      "surfaceBright",
+      0
+    ],
+    "oxta.theme.srPane.gradient": [
+      [
+        "surface",
+        0
+      ]
+    ],
+    "oxta.theme.srPane.gradientAngle": 0,
+    "oxta.theme.srPane.gradientCenterX": 0.5,
+    "oxta.theme.srPane.gradientCenterY": 0.5,
+    "oxta.theme.srPane.gradientType": "linear",
+    "oxta.theme.srPane.halftoneBackgroundColor": "surface",
+    "oxta.theme.srPane.halftoneDotColor": "surfaceBright",
+    "oxta.theme.srPane.halftoneDotMax": 2,
+    "oxta.theme.srPane.halftoneDotMin": 0,
+    "oxta.theme.srPane.halftoneEnd": 1,
+    "oxta.theme.srPane.halftoneStart": 0,
+    "oxta.theme.srPane.itemColor": "overBackground",
+    "oxta.theme.srPane.label": "Pane",
+    "oxta.theme.srPane.opacity": 1,
+    "oxta.theme.srPopup.border": [
+      "surfaceBright",
+      2
+    ],
+    "oxta.theme.srPopup.gradient": [
+      [
+        "background",
+        0
+      ]
+    ],
+    "oxta.theme.srPopup.gradientAngle": 0,
+    "oxta.theme.srPopup.gradientCenterX": 0.5,
+    "oxta.theme.srPopup.gradientCenterY": 0.5,
+    "oxta.theme.srPopup.gradientType": "linear",
+    "oxta.theme.srPopup.halftoneBackgroundColor": "background",
+    "oxta.theme.srPopup.halftoneDotColor": "surface",
+    "oxta.theme.srPopup.halftoneDotMax": 2,
+    "oxta.theme.srPopup.halftoneDotMin": 0,
+    "oxta.theme.srPopup.halftoneEnd": 1,
+    "oxta.theme.srPopup.halftoneStart": 0,
+    "oxta.theme.srPopup.itemColor": "overBackground",
+    "oxta.theme.srPopup.label": "Popup",
+    "oxta.theme.srPopup.opacity": 1,
+    "oxta.theme.srPrimary.border": [
+      "primary",
+      0
+    ],
+    "oxta.theme.srPrimary.gradient": [
+      [
+        "primary",
+        0
+      ]
+    ],
+    "oxta.theme.srPrimary.gradientAngle": 0,
+    "oxta.theme.srPrimary.gradientCenterX": 0.5,
+    "oxta.theme.srPrimary.gradientCenterY": 0.5,
+    "oxta.theme.srPrimary.gradientType": "linear",
+    "oxta.theme.srPrimary.halftoneBackgroundColor": "primary",
+    "oxta.theme.srPrimary.halftoneDotColor": "overPrimaryContainer",
+    "oxta.theme.srPrimary.halftoneDotMax": 2,
+    "oxta.theme.srPrimary.halftoneDotMin": 0,
+    "oxta.theme.srPrimary.halftoneEnd": 1,
+    "oxta.theme.srPrimary.halftoneStart": 0,
+    "oxta.theme.srPrimary.itemColor": "overPrimary",
+    "oxta.theme.srPrimary.label": "Primary",
+    "oxta.theme.srPrimary.opacity": 1,
+    "oxta.theme.srPrimaryFocus.border": [
+      "overBackground",
+      0
+    ],
+    "oxta.theme.srPrimaryFocus.gradient": [
+      [
+        "overPrimaryContainer",
+        0
+      ]
+    ],
+    "oxta.theme.srPrimaryFocus.gradientAngle": 0,
+    "oxta.theme.srPrimaryFocus.gradientCenterX": 0.5,
+    "oxta.theme.srPrimaryFocus.gradientCenterY": 0.5,
+    "oxta.theme.srPrimaryFocus.gradientType": "linear",
+    "oxta.theme.srPrimaryFocus.halftoneBackgroundColor": "overPrimaryContainer",
+    "oxta.theme.srPrimaryFocus.halftoneDotColor": "primary",
+    "oxta.theme.srPrimaryFocus.halftoneDotMax": 2,
+    "oxta.theme.srPrimaryFocus.halftoneDotMin": 0,
+    "oxta.theme.srPrimaryFocus.halftoneEnd": 1,
+    "oxta.theme.srPrimaryFocus.halftoneStart": 0,
+    "oxta.theme.srPrimaryFocus.itemColor": "overPrimary",
+    "oxta.theme.srPrimaryFocus.label": "Primary Focus",
+    "oxta.theme.srPrimaryFocus.opacity": 1,
+    "oxta.theme.srSecondary.border": [
+      "secondary",
+      0
+    ],
+    "oxta.theme.srSecondary.gradient": [
+      [
+        "secondary",
+        0
+      ]
+    ],
+    "oxta.theme.srSecondary.gradientAngle": 0,
+    "oxta.theme.srSecondary.gradientCenterX": 0.5,
+    "oxta.theme.srSecondary.gradientCenterY": 0.5,
+    "oxta.theme.srSecondary.gradientType": "linear",
+    "oxta.theme.srSecondary.halftoneBackgroundColor": "secondary",
+    "oxta.theme.srSecondary.halftoneDotColor": "overSecondaryContainer",
+    "oxta.theme.srSecondary.halftoneDotMax": 2,
+    "oxta.theme.srSecondary.halftoneDotMin": 0,
+    "oxta.theme.srSecondary.halftoneEnd": 1,
+    "oxta.theme.srSecondary.halftoneStart": 0,
+    "oxta.theme.srSecondary.itemColor": "overSecondary",
+    "oxta.theme.srSecondary.label": "Secondary",
+    "oxta.theme.srSecondary.opacity": 1,
+    "oxta.theme.srSecondaryFocus.border": [
+      "overBackground",
+      0
+    ],
+    "oxta.theme.srSecondaryFocus.gradient": [
+      [
+        "overSecondaryContainer",
+        0
+      ]
+    ],
+    "oxta.theme.srSecondaryFocus.gradientAngle": 0,
+    "oxta.theme.srSecondaryFocus.gradientCenterX": 0.5,
+    "oxta.theme.srSecondaryFocus.gradientCenterY": 0.5,
+    "oxta.theme.srSecondaryFocus.gradientType": "linear",
+    "oxta.theme.srSecondaryFocus.halftoneBackgroundColor": "overSecondaryContainer",
+    "oxta.theme.srSecondaryFocus.halftoneDotColor": "secondary",
+    "oxta.theme.srSecondaryFocus.halftoneDotMax": 2,
+    "oxta.theme.srSecondaryFocus.halftoneDotMin": 0,
+    "oxta.theme.srSecondaryFocus.halftoneEnd": 1,
+    "oxta.theme.srSecondaryFocus.halftoneStart": 0,
+    "oxta.theme.srSecondaryFocus.itemColor": "overSecondary",
+    "oxta.theme.srSecondaryFocus.label": "Secondary Focus",
+    "oxta.theme.srSecondaryFocus.opacity": 1,
+    "oxta.theme.srTertiary.border": [
+      "tertiary",
+      0
+    ],
+    "oxta.theme.srTertiary.gradient": [
+      [
+        "tertiary",
+        0
+      ]
+    ],
+    "oxta.theme.srTertiary.gradientAngle": 0,
+    "oxta.theme.srTertiary.gradientCenterX": 0.5,
+    "oxta.theme.srTertiary.gradientCenterY": 0.5,
+    "oxta.theme.srTertiary.gradientType": "linear",
+    "oxta.theme.srTertiary.halftoneBackgroundColor": "tertiary",
+    "oxta.theme.srTertiary.halftoneDotColor": "overTertiaryContainer",
+    "oxta.theme.srTertiary.halftoneDotMax": 2,
+    "oxta.theme.srTertiary.halftoneDotMin": 0,
+    "oxta.theme.srTertiary.halftoneEnd": 1,
+    "oxta.theme.srTertiary.halftoneStart": 0,
+    "oxta.theme.srTertiary.itemColor": "overTertiary",
+    "oxta.theme.srTertiary.label": "Tertiary",
+    "oxta.theme.srTertiary.opacity": 1,
+    "oxta.theme.srTertiaryFocus.border": [
+      "overBackground",
+      0
+    ],
+    "oxta.theme.srTertiaryFocus.gradient": [
+      [
+        "overTertiaryContainer",
+        0
+      ]
+    ],
+    "oxta.theme.srTertiaryFocus.gradientAngle": 0,
+    "oxta.theme.srTertiaryFocus.gradientCenterX": 0.5,
+    "oxta.theme.srTertiaryFocus.gradientCenterY": 0.5,
+    "oxta.theme.srTertiaryFocus.gradientType": "linear",
+    "oxta.theme.srTertiaryFocus.halftoneBackgroundColor": "overTertiaryContainer",
+    "oxta.theme.srTertiaryFocus.halftoneDotColor": "tertiary",
+    "oxta.theme.srTertiaryFocus.halftoneDotMax": 2,
+    "oxta.theme.srTertiaryFocus.halftoneDotMin": 0,
+    "oxta.theme.srTertiaryFocus.halftoneEnd": 1,
+    "oxta.theme.srTertiaryFocus.halftoneStart": 0,
+    "oxta.theme.srTertiaryFocus.itemColor": "overTertiary",
+    "oxta.theme.srTertiaryFocus.label": "Tertiary Focus",
+    "oxta.theme.srTertiaryFocus.opacity": 1,
+    "oxta.theme.tintIcons": false,
+    "oxta.workspaces.alwaysShowNumbers": false,
+    "oxta.workspaces.dynamic": false,
+    "oxta.workspaces.showAppIcons": true,
+    "oxta.workspaces.showNumbers": false,
+    "oxta.workspaces.shown": 10
+  },
+  "system": {
+    "windows": {
+      "gapsIn": 2,
+      "gapsOut": 4,
+      "rounding": 16,
+      "borderSize": 2,
+      "activeBorder": "primary",
+      "inactiveBorder": "surface",
+      "shadow": {
+        "enabled": true,
+        "range": 8,
+        "opacity": 0.5,
+        "color": "shadow"
+      },
+      "blur": {
+        "enabled": true,
+        "size": 4,
+        "passes": 2
+      }
+    },
+    "fonts": {
+      "ui": "Roboto Condensed",
+      "uiSize": 14,
+      "mono": "Iosevka Nerd Font Mono",
+      "monoSize": 14
+    },
+    "mode": "oled"
+  }
+}

@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Karuma Quick Settings"
+description = "Karuma's paper quick settings sheet: volume and brightness levels, Wi-Fi, Bluetooth, microphone and stay-awake tiles, showing the controls switched on in Karuma's hub."
+screenshots = ["screenshots/quick.webp"]

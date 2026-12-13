@@ -1,0 +1,6 @@
+[
+  {"id":"clock","prefix":"chromaClock","label":"Chroma Clock","icon":"schedule","gloss":"時計","kind":"face","sizes":["default"],"style":"original"},
+  {"id":"music","prefix":"chromaMusic","label":"Chroma Music","icon":"music_note","gloss":"音楽","kind":"face","sizes":["default"],"style":"original"},
+  {"id":"system","prefix":"chromaSystem","label":"Chroma System","icon":"monitor_heart","gloss":"計器","kind":"face","sizes":["default"],"style":"original"},
+  {"id":"cava","prefix":"chromaCava","label":"Chroma CAVA","icon":"graphic_eq","gloss":"音波","kind":"face","sizes":["default"],"style":"original"}
+]

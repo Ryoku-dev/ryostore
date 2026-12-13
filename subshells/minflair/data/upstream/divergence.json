@@ -1,0 +1,1459 @@
+{
+  "budget": {
+    "maxPatchedLines": 1000,
+    "over": false
+  },
+  "files": {
+    "data/colorschemes/minflair-default-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/minflair-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/minflair-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/minflair-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/minflair-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/settings/minflair-settings.json": {
+      "class": "ryoku-only"
+    },
+    "qml/Core/Components/ActionMenu.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/ActionMenu.qml"
+    },
+    "qml/Core/Components/AnimatedMinflair.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/AnimatedMinflair.qml"
+    },
+    "qml/Core/Components/AppContainer.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/AppContainer.qml"
+    },
+    "qml/Core/Components/AppGroup.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/AppGroup.qml"
+    },
+    "qml/Core/Components/AppHeader.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/AppHeader.qml"
+    },
+    "qml/Core/Components/AppSidebar.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/AppSidebar.qml"
+    },
+    "qml/Core/Components/Card.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/Card.qml"
+    },
+    "qml/Core/Components/Divider.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/Divider.qml"
+    },
+    "qml/Core/Components/GhostEmptyState.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/GhostEmptyState.qml"
+    },
+    "qml/Core/Components/InfoRow.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/InfoRow.qml"
+    },
+    "qml/Core/Components/PageTransitionView.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/PageTransitionView.qml"
+    },
+    "qml/Core/Components/SettingRowTemplate.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/SettingRowTemplate.qml"
+    },
+    "qml/Core/Components/SidebarNavItem.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/SidebarNavItem.qml"
+    },
+    "qml/Core/Components/SidebarNavRow.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/SidebarNavRow.qml"
+    },
+    "qml/Core/Components/SidebarSectionLabel.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/SidebarSectionLabel.qml"
+    },
+    "qml/Core/Components/SvgIcon.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "config/quickshell/Core/Components/SvgIcon.qml"
+    },
+    "qml/Core/Components/SvgIconButton.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "config/quickshell/Core/Components/SvgIconButton.qml"
+    },
+    "qml/Core/Components/ThemedButton.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/ThemedButton.qml"
+    },
+    "qml/Core/Components/ThemedSearchBar.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/ThemedSearchBar.qml"
+    },
+    "qml/Core/Components/ThemedSelect.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/ThemedSelect.qml"
+    },
+    "qml/Core/Components/ThemedShadow.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/ThemedShadow.qml"
+    },
+    "qml/Core/Components/ThemedSlider.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/ThemedSlider.qml"
+    },
+    "qml/Core/Components/ThemedText.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/ThemedText.qml"
+    },
+    "qml/Core/Components/ThemedTextField.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/ThemedTextField.qml"
+    },
+    "qml/Core/Components/ThemedTooltip.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/ThemedTooltip.qml"
+    },
+    "qml/Core/Components/TypewriterText.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Components/TypewriterText.qml"
+    },
+    "qml/Core/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Core/Constants.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Constants.qml"
+    },
+    "qml/Core/Services/AppState.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Services/AppState.qml"
+    },
+    "qml/Core/Services/AudioService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/CavaService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/ClipboardService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/ComponentService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/DisplayProfileService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/GithubService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/HyprlandService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/MprisService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/NotificationData.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Services/NotificationData.qml"
+    },
+    "qml/Core/Services/NotificationService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/OsdService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/PomodoroService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/QuoteService.qml": {
+      "class": "identical",
+      "upstream": "config/quickshell/Core/Services/QuoteService.qml"
+    },
+    "qml/Core/Services/RecorderService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/SettingsService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/SystemInfoService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/SystemStats.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/UpdateService.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/WallpaperManager.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Services/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Core/Theme.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Utils/ColorUtils.qml": {
+      "class": "identical",
+      "upstream": "config/quickshell/Core/Utils/ColorUtils.qml"
+    },
+    "qml/Core/Utils/MathEval.qml": {
+      "class": "identical",
+      "upstream": "config/quickshell/Core/Utils/MathEval.qml"
+    },
+    "qml/Core/Utils/NotificationUtils.qml": {
+      "class": "identical",
+      "upstream": "config/quickshell/Core/Utils/NotificationUtils.qml"
+    },
+    "qml/Core/Utils/TimeUtils.qml": {
+      "class": "identical",
+      "upstream": "config/quickshell/Core/Utils/TimeUtils.qml"
+    },
+    "qml/Core/Utils/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Core/Windows/AppWindow.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Windows/AppWindow.qml"
+    },
+    "qml/Core/Windows/OverlayStyles/FloatingOverlayStyle.qml": {
+      "class": "adapter"
+    },
+    "qml/Core/Windows/OverlayStyles/IslandOverlayStyle.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Windows/OverlayStyles/IslandOverlayStyle.qml"
+    },
+    "qml/Core/Windows/OverlayStyles/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Core/Windows/OverlayWindow.qml": {
+      "class": "patched",
+      "lines": 9,
+      "upstream": "config/quickshell/Core/Windows/OverlayWindow.qml"
+    },
+    "qml/Core/Windows/SidebarWindow.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Core/Windows/SidebarWindow.qml"
+    },
+    "qml/Core/Windows/WidgetLoader.qml": {
+      "class": "patched",
+      "lines": 44,
+      "upstream": "config/quickshell/Core/Windows/WidgetLoader.qml"
+    },
+    "qml/Core/Windows/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Core/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Bar/Bar.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Bar.qml"
+    },
+    "qml/Modules/Bar/BarOverlayWindow.qml": {
+      "class": "patched",
+      "lines": 20,
+      "upstream": "config/quickshell/Modules/Bar/BarOverlayWindow.qml"
+    },
+    "qml/Modules/Bar/BarStyleConfig.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/BarStyleConfig.qml"
+    },
+    "qml/Modules/Bar/Components/BarButton.qml": {
+      "class": "patched",
+      "lines": 5,
+      "upstream": "config/quickshell/Modules/Bar/Components/BarButton.qml"
+    },
+    "qml/Modules/Bar/Components/BarCenterSection.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/BarCenterSection.qml"
+    },
+    "qml/Modules/Bar/Components/BarLeftSection.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/BarLeftSection.qml"
+    },
+    "qml/Modules/Bar/Components/BarRightSection.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/BarRightSection.qml"
+    },
+    "qml/Modules/Bar/Components/BarWidgetLoader.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/BarWidgetLoader.qml"
+    },
+    "qml/Modules/Bar/Components/BaseNotifLayer.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/BaseNotifLayer.qml"
+    },
+    "qml/Modules/Bar/Components/ClockButton.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/ClockButton.qml"
+    },
+    "qml/Modules/Bar/Components/ControlCenterButton.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/ControlCenterButton.qml"
+    },
+    "qml/Modules/Bar/Components/MediaButton.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/MediaButton.qml"
+    },
+    "qml/Modules/Bar/Components/MinflairButton.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/MinflairButton.qml"
+    },
+    "qml/Modules/Bar/Components/MiniCavaBars.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/MiniCavaBars.qml"
+    },
+    "qml/Modules/Bar/Components/NotificationsButton.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/NotificationsButton.qml"
+    },
+    "qml/Modules/Bar/Components/NotificationsIcon.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/NotificationsIcon.qml"
+    },
+    "qml/Modules/Bar/Components/PowerButton.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/PowerButton.qml"
+    },
+    "qml/Modules/Bar/Components/RecordingIndicator.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/RecordingIndicator.qml"
+    },
+    "qml/Modules/Bar/Components/SystemTrayGroup.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Components/SystemTrayGroup.qml"
+    },
+    "qml/Modules/Bar/Components/Workspaces.qml": {
+      "class": "patched",
+      "lines": 95,
+      "upstream": "config/quickshell/Modules/Bar/Components/Workspaces.qml"
+    },
+    "qml/Modules/Bar/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Bar/Styles/Convex/ConvexBar.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Convex/ConvexBar.qml"
+    },
+    "qml/Modules/Bar/Styles/Convex/ConvexBottomHost.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Convex/ConvexBottomHost.qml"
+    },
+    "qml/Modules/Bar/Styles/Convex/ConvexCenter.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Convex/ConvexCenter.qml"
+    },
+    "qml/Modules/Bar/Styles/Convex/ConvexCenterPanel.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Convex/ConvexCenterPanel.qml"
+    },
+    "qml/Modules/Bar/Styles/Convex/ConvexDesktop.qml": {
+      "class": "patched",
+      "lines": 24,
+      "upstream": "config/quickshell/Modules/Bar/Styles/Convex/ConvexDesktop.qml"
+    },
+    "qml/Modules/Bar/Styles/Convex/ConvexDrawerShape.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Convex/ConvexDrawerShape.qml"
+    },
+    "qml/Modules/Bar/Styles/Convex/ConvexExclusions.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Convex/ConvexExclusions.qml"
+    },
+    "qml/Modules/Bar/Styles/Convex/ConvexFrameBezel.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Convex/ConvexFrameBezel.qml"
+    },
+    "qml/Modules/Bar/Styles/Convex/ConvexNotifLayer.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Convex/ConvexNotifLayer.qml"
+    },
+    "qml/Modules/Bar/Styles/Convex/ConvexPanels.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Convex/ConvexPanels.qml"
+    },
+    "qml/Modules/Bar/Styles/Convex/ConvexRightHost.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Convex/ConvexRightHost.qml"
+    },
+    "qml/Modules/Bar/Styles/Convex/ConvexShape.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Convex/ConvexShape.qml"
+    },
+    "qml/Modules/Bar/Styles/Convex/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Bar/Styles/Gaming/GamingBar.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Gaming/GamingBar.qml"
+    },
+    "qml/Modules/Bar/Styles/Gaming/GamingOverlay.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Gaming/GamingOverlay.qml"
+    },
+    "qml/Modules/Bar/Styles/Gaming/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Bar/Styles/Island/IslandBackground.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Island/IslandBackground.qml"
+    },
+    "qml/Modules/Bar/Styles/Island/IslandBar.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Island/IslandBar.qml"
+    },
+    "qml/Modules/Bar/Styles/Island/IslandCenterPill.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Island/IslandCenterPill.qml"
+    },
+    "qml/Modules/Bar/Styles/Island/IslandClock.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Island/IslandClock.qml"
+    },
+    "qml/Modules/Bar/Styles/Island/IslandComponents.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Island/IslandComponents.qml"
+    },
+    "qml/Modules/Bar/Styles/Island/IslandLeftPill.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Island/IslandLeftPill.qml"
+    },
+    "qml/Modules/Bar/Styles/Island/IslandMediaArt.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Island/IslandMediaArt.qml"
+    },
+    "qml/Modules/Bar/Styles/Island/IslandNotifLayer.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Island/IslandNotifLayer.qml"
+    },
+    "qml/Modules/Bar/Styles/Island/IslandRightPill.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Styles/Island/IslandRightPill.qml"
+    },
+    "qml/Modules/Bar/Styles/Island/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Bar/Widgets/SystemTray/SystemTray.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Widgets/SystemTray/SystemTray.qml"
+    },
+    "qml/Modules/Bar/Widgets/SystemTray/TrayItem.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Widgets/SystemTray/TrayItem.qml"
+    },
+    "qml/Modules/Bar/Widgets/SystemTray/TrayMenu.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Widgets/SystemTray/TrayMenu.qml"
+    },
+    "qml/Modules/Bar/Widgets/SystemTray/TrayMenuItemDelegate.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Bar/Widgets/SystemTray/TrayMenuItemDelegate.qml"
+    },
+    "qml/Modules/Bar/Widgets/SystemTray/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Bar/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Calendar/CalendarWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Calendar/CalendarWidget.qml"
+    },
+    "qml/Modules/Calendar/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Clipboard/Clipboard.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Clipboard/Clipboard.qml"
+    },
+    "qml/Modules/Clipboard/ClipboardContent.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Clipboard/ClipboardContent.qml"
+    },
+    "qml/Modules/Clipboard/Components/ClipboardItemDelegate.qml": {
+      "class": "patched",
+      "lines": 3,
+      "upstream": "config/quickshell/Modules/Clipboard/Components/ClipboardItemDelegate.qml"
+    },
+    "qml/Modules/Clipboard/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Clipboard/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/ControlCenter/ControlCenter.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/ControlCenter/ControlCenter.qml"
+    },
+    "qml/Modules/ControlCenter/ControlCenterContent.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/ControlCenter/ControlCenterContent.qml"
+    },
+    "qml/Modules/ControlCenter/Widgets/PerformanceWidget/PerformanceWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/ControlCenter/Widgets/PerformanceWidget/PerformanceWidget.qml"
+    },
+    "qml/Modules/ControlCenter/Widgets/PerformanceWidget/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/BatteryLimitControl.qml": {
+      "class": "adapter"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/BluetoothControl.qml": {
+      "class": "adapter"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/BluetoothList.qml": {
+      "class": "patched",
+      "lines": 45,
+      "upstream": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/BluetoothList.qml"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/BrightnessSlider.qml": {
+      "class": "adapter"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/CaffeineControl.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/CaffeineControl.qml"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/ControlCenterListDelegate.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/ControlCenterListDelegate.qml"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/GameModeControl.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/GameModeControl.qml"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/NightLightControl.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/NightLightControl.qml"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/QuickSettingsTile.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/QuickSettingsTile.qml"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/VolumeSlider.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/VolumeSlider.qml"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/WifiControl.qml": {
+      "class": "adapter"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/WifiList.qml": {
+      "class": "patched",
+      "lines": 36,
+      "upstream": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/WifiList.qml"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/QuickSettings.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/QuickSettings.qml"
+    },
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/ControlCenter/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Dashboard/Dashboard.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Dashboard/Dashboard.qml"
+    },
+    "qml/Modules/Dashboard/DashboardContent.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Dashboard/DashboardContent.qml"
+    },
+    "qml/Modules/Dashboard/GithubContributionsWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Dashboard/GithubContributionsWidget.qml"
+    },
+    "qml/Modules/Dashboard/GithubWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Dashboard/GithubWidget.qml"
+    },
+    "qml/Modules/Dashboard/QuoteWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Dashboard/QuoteWidget.qml"
+    },
+    "qml/Modules/Dashboard/UpdatesCard.qml": {
+      "class": "patched",
+      "lines": 5,
+      "upstream": "config/quickshell/Modules/Dashboard/UpdatesCard.qml"
+    },
+    "qml/Modules/Dashboard/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/KeybindsCheatSheet/Components/KeybindItem.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/KeybindsCheatSheet/Components/KeybindItem.qml"
+    },
+    "qml/Modules/KeybindsCheatSheet/Components/KeybindsHeader.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "config/quickshell/Modules/KeybindsCheatSheet/Components/KeybindsHeader.qml"
+    },
+    "qml/Modules/KeybindsCheatSheet/Components/KeybindsList.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/KeybindsCheatSheet/Components/KeybindsList.qml"
+    },
+    "qml/Modules/KeybindsCheatSheet/Components/KeybindsSidebar.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "config/quickshell/Modules/KeybindsCheatSheet/Components/KeybindsSidebar.qml"
+    },
+    "qml/Modules/KeybindsCheatSheet/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml": {
+      "class": "patched",
+      "lines": 6,
+      "upstream": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+    },
+    "qml/Modules/KeybindsCheatSheet/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Launcher/Components/LauncherCommands.qml": {
+      "class": "patched",
+      "lines": 9,
+      "upstream": "config/quickshell/Modules/Launcher/Components/LauncherCommands.qml"
+    },
+    "qml/Modules/Launcher/Components/LauncherItemDelegate.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Launcher/Components/LauncherItemDelegate.qml"
+    },
+    "qml/Modules/Launcher/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Launcher/Launcher.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Launcher/Launcher.qml"
+    },
+    "qml/Modules/Launcher/LauncherContent.qml": {
+      "class": "patched",
+      "lines": 112,
+      "upstream": "config/quickshell/Modules/Launcher/LauncherContent.qml"
+    },
+    "qml/Modules/Launcher/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/LockScreen/Components/AuthBox.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/LockScreen/Components/AuthBox.qml"
+    },
+    "qml/Modules/LockScreen/Components/Background.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/LockScreen/Components/Background.qml"
+    },
+    "qml/Modules/LockScreen/Components/ClockGroup.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "config/quickshell/Modules/LockScreen/Components/ClockGroup.qml"
+    },
+    "qml/Modules/LockScreen/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Music/Components/MusicCavaBars.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Music/Components/MusicCavaBars.qml"
+    },
+    "qml/Modules/Music/Components/MusicPlayerControls.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Music/Components/MusicPlayerControls.qml"
+    },
+    "qml/Modules/Music/Components/MusicProgressBar.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Music/Components/MusicProgressBar.qml"
+    },
+    "qml/Modules/Music/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Music/MiniMusicWidget.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Music/MiniMusicWidget.qml"
+    },
+    "qml/Modules/Music/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/NotificationCenter/Components/NotificationGroupDelegate.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/NotificationCenter/Components/NotificationGroupDelegate.qml"
+    },
+    "qml/Modules/NotificationCenter/Components/NotificationItemDelegate.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/NotificationCenter/Components/NotificationItemDelegate.qml"
+    },
+    "qml/Modules/NotificationCenter/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/NotificationCenter/NotificationCenter.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/NotificationCenter/NotificationCenter.qml"
+    },
+    "qml/Modules/NotificationCenter/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Notifications/Components/NotificationIcon.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Notifications/Components/NotificationIcon.qml"
+    },
+    "qml/Modules/Notifications/Components/NotificationProgressBar.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Notifications/Components/NotificationProgressBar.qml"
+    },
+    "qml/Modules/Notifications/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Notifications/NotificationDelegateContent.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Notifications/NotificationDelegateContent.qml"
+    },
+    "qml/Modules/Notifications/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Pomodoro/Components/PomodoroConfig.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Pomodoro/Components/PomodoroConfig.qml"
+    },
+    "qml/Modules/Pomodoro/Components/PomodoroPhaseChips.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Pomodoro/Components/PomodoroPhaseChips.qml"
+    },
+    "qml/Modules/Pomodoro/Components/PomodoroRing.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Pomodoro/Components/PomodoroRing.qml"
+    },
+    "qml/Modules/Pomodoro/Components/PomodoroTimer.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Pomodoro/Components/PomodoroTimer.qml"
+    },
+    "qml/Modules/Pomodoro/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Pomodoro/Pomodoro.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Pomodoro/Pomodoro.qml"
+    },
+    "qml/Modules/Pomodoro/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/PowerMenu/PowerMenuContent.qml": {
+      "class": "patched",
+      "lines": 17,
+      "upstream": "config/quickshell/Modules/PowerMenu/PowerMenuContent.qml"
+    },
+    "qml/Modules/PowerMenu/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/ScreenCapture/ScreenCaptureContent.qml": {
+      "class": "patched",
+      "lines": 16,
+      "upstream": "config/quickshell/Modules/ScreenCapture/ScreenCaptureContent.qml"
+    },
+    "qml/Modules/ScreenCapture/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Settings/BarSettings/BarSettings.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Settings/BarSettings/BarSettings.qml"
+    },
+    "qml/Modules/Settings/BarSettings/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Settings/Components/ColorVariantPicker.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Settings/Components/ColorVariantPicker.qml"
+    },
+    "qml/Modules/Settings/Components/SettingSegmented.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Settings/Components/SettingSegmented.qml"
+    },
+    "qml/Modules/Settings/Components/SettingSpinBox.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Settings/Components/SettingSpinBox.qml"
+    },
+    "qml/Modules/Settings/Components/SettingToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Settings/Components/SettingToggle.qml"
+    },
+    "qml/Modules/Settings/Components/SettingsSidebar.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Settings/Components/SettingsSidebar.qml"
+    },
+    "qml/Modules/Settings/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Settings/EffectsSettings/EffectsSettings.qml": {
+      "class": "patched",
+      "lines": 28,
+      "upstream": "config/quickshell/Modules/Settings/EffectsSettings/EffectsSettings.qml"
+    },
+    "qml/Modules/Settings/EffectsSettings/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Settings/InputAndClipboardSettings/InputAndClipboardSettings.qml": {
+      "class": "patched",
+      "lines": 38,
+      "upstream": "config/quickshell/Modules/Settings/InputAndClipboardSettings/InputAndClipboardSettings.qml"
+    },
+    "qml/Modules/Settings/InputAndClipboardSettings/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Settings/IntegrationsSettings/IntegrationsSettings.qml": {
+      "class": "patched",
+      "lines": 36,
+      "upstream": "config/quickshell/Modules/Settings/IntegrationsSettings/IntegrationsSettings.qml"
+    },
+    "qml/Modules/Settings/IntegrationsSettings/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Settings/MouseSettings/MouseSettings.qml": {
+      "class": "patched",
+      "lines": 76,
+      "upstream": "config/quickshell/Modules/Settings/MouseSettings/MouseSettings.qml"
+    },
+    "qml/Modules/Settings/MouseSettings/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Settings/PersonalizationSettings/PersonalizationSettings.qml": {
+      "class": "patched",
+      "lines": 102,
+      "upstream": "config/quickshell/Modules/Settings/PersonalizationSettings/PersonalizationSettings.qml"
+    },
+    "qml/Modules/Settings/PersonalizationSettings/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Settings/Settings.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Settings/Settings.qml"
+    },
+    "qml/Modules/Settings/SystemInfo/SystemInfo.qml": {
+      "class": "patched",
+      "lines": 38,
+      "upstream": "config/quickshell/Modules/Settings/SystemInfo/SystemInfo.qml"
+    },
+    "qml/Modules/Settings/SystemInfo/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Settings/WallpaperSettings/Components/WallpaperCropFrame.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Settings/WallpaperSettings/Components/WallpaperCropFrame.qml"
+    },
+    "qml/Modules/Settings/WallpaperSettings/Components/WallpaperCropPositionBar.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Settings/WallpaperSettings/Components/WallpaperCropPositionBar.qml"
+    },
+    "qml/Modules/Settings/WallpaperSettings/Components/WallpaperCropPreview.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/Settings/WallpaperSettings/Components/WallpaperCropPreview.qml"
+    },
+    "qml/Modules/Settings/WallpaperSettings/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Settings/WallpaperSettings/WallpaperSettings.qml": {
+      "class": "patched",
+      "lines": 20,
+      "upstream": "config/quickshell/Modules/Settings/WallpaperSettings/WallpaperSettings.qml"
+    },
+    "qml/Modules/Settings/WallpaperSettings/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Settings/WindowSettings/WindowSettings.qml": {
+      "class": "patched",
+      "lines": 142,
+      "upstream": "config/quickshell/Modules/Settings/WindowSettings/WindowSettings.qml"
+    },
+    "qml/Modules/Settings/WindowSettings/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/Settings/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/SystemUsage/CpuCard.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/SystemUsage/CpuCard.qml"
+    },
+    "qml/Modules/SystemUsage/GpuCard.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/SystemUsage/GpuCard.qml"
+    },
+    "qml/Modules/SystemUsage/MemoryCard.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/SystemUsage/MemoryCard.qml"
+    },
+    "qml/Modules/SystemUsage/StorageCard.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/SystemUsage/StorageCard.qml"
+    },
+    "qml/Modules/SystemUsage/SystemUsageCard.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/SystemUsage/SystemUsageCard.qml"
+    },
+    "qml/Modules/SystemUsage/SystemUsageContent.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/SystemUsage/SystemUsageContent.qml"
+    },
+    "qml/Modules/SystemUsage/SystemUsageMetric.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/SystemUsage/SystemUsageMetric.qml"
+    },
+    "qml/Modules/SystemUsage/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/WallpaperSelector/Components/WallpaperCardDelegate.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/WallpaperSelector/Components/WallpaperCardDelegate.qml"
+    },
+    "qml/Modules/WallpaperSelector/Components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/Modules/WallpaperSelector/WallpaperSelector.qml": {
+      "class": "transformed-only",
+      "upstream": "config/quickshell/Modules/WallpaperSelector/WallpaperSelector.qml"
+    },
+    "qml/Modules/WallpaperSelector/WallpaperSelectorContent.qml": {
+      "class": "patched",
+      "lines": 60,
+      "upstream": "config/quickshell/Modules/WallpaperSelector/WallpaperSelectorContent.qml"
+    },
+    "qml/Modules/WallpaperSelector/qmldir": {
+      "class": "adapter"
+    },
+    "qml/assets/3s.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/3s.svg"
+    },
+    "qml/assets/alarm.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/alarm.svg"
+    },
+    "qml/assets/apps-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/apps-filled.svg"
+    },
+    "qml/assets/apps.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/apps.svg"
+    },
+    "qml/assets/bar-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/bar-filled.svg"
+    },
+    "qml/assets/bar.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/bar.svg"
+    },
+    "qml/assets/bell-dot.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/bell-dot.svg"
+    },
+    "qml/assets/bell-off.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/bell-off.svg"
+    },
+    "qml/assets/bell.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/bell.svg"
+    },
+    "qml/assets/bluetooth-off.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/bluetooth-off.svg"
+    },
+    "qml/assets/bluetooth.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/bluetooth.svg"
+    },
+    "qml/assets/box.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/box.svg"
+    },
+    "qml/assets/calendar.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/calendar.svg"
+    },
+    "qml/assets/caps-lock-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/caps-lock-filled.svg"
+    },
+    "qml/assets/caps-lock.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/caps-lock.svg"
+    },
+    "qml/assets/capture-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/capture-filled.svg"
+    },
+    "qml/assets/capture.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/capture.svg"
+    },
+    "qml/assets/charger-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/charger-filled.svg"
+    },
+    "qml/assets/charger.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/charger.svg"
+    },
+    "qml/assets/check.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/check.svg"
+    },
+    "qml/assets/chevron-down.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/chevron-down.svg"
+    },
+    "qml/assets/chevron-left.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/chevron-left.svg"
+    },
+    "qml/assets/chevron-right.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/chevron-right.svg"
+    },
+    "qml/assets/chevron-up.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/chevron-up.svg"
+    },
+    "qml/assets/circle-medium.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/circle-medium.svg"
+    },
+    "qml/assets/clipboard.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/clipboard.svg"
+    },
+    "qml/assets/clock.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/clock.svg"
+    },
+    "qml/assets/code.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/code.svg"
+    },
+    "qml/assets/coffee-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/coffee-filled.svg"
+    },
+    "qml/assets/coffee.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/coffee.svg"
+    },
+    "qml/assets/color-palette-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/color-palette-filled.svg"
+    },
+    "qml/assets/color-palette.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/color-palette.svg"
+    },
+    "qml/assets/commit.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/commit.svg"
+    },
+    "qml/assets/cpu.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/cpu.svg"
+    },
+    "qml/assets/cursor-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/cursor-filled.svg"
+    },
+    "qml/assets/cursor.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/cursor.svg"
+    },
+    "qml/assets/disk.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/disk.svg"
+    },
+    "qml/assets/download.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/download.svg"
+    },
+    "qml/assets/eye-off.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/eye-off.svg"
+    },
+    "qml/assets/eye.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/eye.svg"
+    },
+    "qml/assets/font.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/font.svg"
+    },
+    "qml/assets/fork.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/fork.svg"
+    },
+    "qml/assets/gamepad-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/gamepad-filled.svg"
+    },
+    "qml/assets/gamepad.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/gamepad.svg"
+    },
+    "qml/assets/ghost.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/ghost.svg"
+    },
+    "qml/assets/github.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/github.svg"
+    },
+    "qml/assets/gpu.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/gpu.svg"
+    },
+    "qml/assets/hyprland.svg": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/info-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/info-filled.svg"
+    },
+    "qml/assets/info.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/info.svg"
+    },
+    "qml/assets/keyboard-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/keyboard-filled.svg"
+    },
+    "qml/assets/keyboard.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/keyboard.svg"
+    },
+    "qml/assets/layout-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/layout-filled.svg"
+    },
+    "qml/assets/lock.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/lock.svg"
+    },
+    "qml/assets/logout.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/logout.svg"
+    },
+    "qml/assets/memory.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/memory.svg"
+    },
+    "qml/assets/microphone-off.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/microphone-off.svg"
+    },
+    "qml/assets/microphone.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/microphone.svg"
+    },
+    "qml/assets/minus.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/minus.svg"
+    },
+    "qml/assets/monitor-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/monitor-filled.svg"
+    },
+    "qml/assets/monitor.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/monitor.svg"
+    },
+    "qml/assets/moon-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/moon-filled.svg"
+    },
+    "qml/assets/moon.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/moon.svg"
+    },
+    "qml/assets/music.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/music.svg"
+    },
+    "qml/assets/neovim.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/neovim.svg"
+    },
+    "qml/assets/ocr.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/ocr.svg"
+    },
+    "qml/assets/picture-spark.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/picture-spark.svg"
+    },
+    "qml/assets/picture.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/picture.svg"
+    },
+    "qml/assets/player-loop-once.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/player-loop-once.svg"
+    },
+    "qml/assets/player-loop.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/player-loop.svg"
+    },
+    "qml/assets/player-next.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/player-next.svg"
+    },
+    "qml/assets/player-pause.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/player-pause.svg"
+    },
+    "qml/assets/player-play.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/player-play.svg"
+    },
+    "qml/assets/player-previous.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/player-previous.svg"
+    },
+    "qml/assets/player-shuffle.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/player-shuffle.svg"
+    },
+    "qml/assets/player-stop.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/player-stop.svg"
+    },
+    "qml/assets/plus.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/plus.svg"
+    },
+    "qml/assets/power.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/power.svg"
+    },
+    "qml/assets/quote.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/quote.svg"
+    },
+    "qml/assets/record-area.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/record-area.svg"
+    },
+    "qml/assets/record-icon.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/record-icon.svg"
+    },
+    "qml/assets/refresh.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/refresh.svg"
+    },
+    "qml/assets/reload.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/reload.svg"
+    },
+    "qml/assets/rocket.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/rocket.svg"
+    },
+    "qml/assets/screenshot-area.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/screenshot-area.svg"
+    },
+    "qml/assets/search.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/search.svg"
+    },
+    "qml/assets/slider.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/slider.svg"
+    },
+    "qml/assets/sparkles-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/sparkles-filled.svg"
+    },
+    "qml/assets/sparkles.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/sparkles.svg"
+    },
+    "qml/assets/square-rounded-check-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/square-rounded-check-filled.svg"
+    },
+    "qml/assets/square-rounded-check.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/square-rounded-check.svg"
+    },
+    "qml/assets/star-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/star-filled.svg"
+    },
+    "qml/assets/star.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/star.svg"
+    },
+    "qml/assets/sun.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/sun.svg"
+    },
+    "qml/assets/touchpad.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/touchpad.svg"
+    },
+    "qml/assets/trash.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/trash.svg"
+    },
+    "qml/assets/tune.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/tune.svg"
+    },
+    "qml/assets/update-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/update-filled.svg"
+    },
+    "qml/assets/update.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/update.svg"
+    },
+    "qml/assets/volume-off.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/volume-off.svg"
+    },
+    "qml/assets/volume.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/volume.svg"
+    },
+    "qml/assets/warning.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/warning.svg"
+    },
+    "qml/assets/widgets.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/widgets.svg"
+    },
+    "qml/assets/wifi-0.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/wifi-0.svg"
+    },
+    "qml/assets/wifi-1.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/wifi-1.svg"
+    },
+    "qml/assets/wifi-2.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/wifi-2.svg"
+    },
+    "qml/assets/wifi-off.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/wifi-off.svg"
+    },
+    "qml/assets/wifi.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/wifi.svg"
+    },
+    "qml/assets/window-filled.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/window-filled.svg"
+    },
+    "qml/assets/window.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/window.svg"
+    },
+    "qml/assets/x.svg": {
+      "class": "identical",
+      "upstream": "config/quickshell/assets/x.svg"
+    },
+    "qml/components/bar/minflair/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/cheatsheet/minflair-keybindscheatsheet/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/cheatsheet/minflair-keybindscheatsheet/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/clipboard/minflair-clipboard/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/clipboard/minflair-clipboard/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/launcher/minflair-launcher/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/launcher/minflair-launcher/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/lockscreen/minflair-lockscreen/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/lockscreen/minflair-lockscreen/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/notification/minflair-notifications/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/notification/minflair-notifications/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/osd/minflair-osd/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/osd/minflair-osd/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/powerMenu/minflair-powermenu/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/powerMenu/minflair-powermenu/PowerMenuWindow.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/powerMenu/minflair-powermenu/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/recording/minflair-recording/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/recording/minflair-recording/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/sidebar/minflair-controlcenter/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/sidebar/minflair-controlcenter/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/wallpaperPicker/minflair-wallpaperselector/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/wallpaperPicker/minflair-wallpaperselector/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/extras/Main.qml": {
+      "class": "ryoku-only"
+    }
+  },
+  "linesCounted": true,
+  "patchedLines": 996,
+  "revisions": {
+    "t4lentles5/minflair": "0410b148eb8dc314ae428e2906251966839e0fb9"
+  },
+  "schema": 1,
+  "summary": {
+    "adapter": 74,
+    "identical": 115,
+    "patched": 29,
+    "ryoku-only": 29,
+    "transformed-only": 131
+  }
+}

@@ -1,0 +1,4 @@
+name = "Glasspane notifications"
+description = "Compact, familiar notification banners using Ryoku's native notification service."
+preview = "qml/components/notification/glasspane-toast/Preview.qml"
+screenshots = []

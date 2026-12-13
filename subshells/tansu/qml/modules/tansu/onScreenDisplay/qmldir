@@ -1,0 +1,4 @@
+module tansu.modules.tansu.onScreenDisplay
+OSDIndicator 1.0 OSDIndicator.qml
+OSDPopup 1.0 OSDPopup.qml
+RecordingIndicator 1.0 RecordingIndicator.qml

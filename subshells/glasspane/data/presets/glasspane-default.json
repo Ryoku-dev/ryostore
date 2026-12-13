@@ -1,0 +1,8 @@
+{
+  "components": {
+    "bar": "glasspane",
+    "launcher": "glasspane-start",
+    "notification": "glasspane-toast"
+  },
+  "settings": {}
+}

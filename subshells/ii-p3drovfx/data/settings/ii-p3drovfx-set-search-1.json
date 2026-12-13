@@ -1,0 +1,1587 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "search",
+      "title": "Search and overview (1)",
+      "icon": "search",
+      "sections": [
+        {
+          "id": "windowSwitcher",
+          "title": "Window switcher"
+        },
+        {
+          "id": "overview",
+          "title": "Overview"
+        },
+        {
+          "id": "overview-scrollingStyle",
+          "title": "Scrolling style"
+        },
+        {
+          "id": "search",
+          "title": "Search"
+        },
+        {
+          "id": "search-engineShortcuts",
+          "title": "Engine shortcuts"
+        },
+        {
+          "id": "search-bestMatch",
+          "title": "Best match"
+        },
+        {
+          "id": "search-typoTolerance",
+          "title": "Typo tolerance"
+        },
+        {
+          "id": "search-phoneApps",
+          "title": "Phone apps"
+        },
+        {
+          "id": "search-browserSites",
+          "title": "Browser sites"
+        },
+        {
+          "id": "search-webSuggestions",
+          "title": "Web suggestions"
+        },
+        {
+          "id": "search-fileSearch",
+          "title": "File search"
+        },
+        {
+          "id": "search-fileContent",
+          "title": "File content"
+        },
+        {
+          "id": "search-calculator",
+          "title": "Calculator"
+        },
+        {
+          "id": "search-fileBrowser",
+          "title": "File browser"
+        },
+        {
+          "id": "search-prefix",
+          "title": "Prefix"
+        },
+        {
+          "id": "search-typingTest",
+          "title": "Typing test"
+        },
+        {
+          "id": "search-ai",
+          "title": "AI"
+        },
+        {
+          "id": "search-speedTest",
+          "title": "Speed test"
+        },
+        {
+          "id": "search-modules",
+          "title": "Modules"
+        }
+      ],
+      "rows": [
+        {
+          "id": "windowSwitcher-enable",
+          "label": "Enable",
+          "key": "windowSwitcher.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "windowSwitcher"
+        },
+        {
+          "id": "windowSwitcher-includeOtherWorkspaces",
+          "label": "Include other workspaces",
+          "key": "windowSwitcher.includeOtherWorkspaces",
+          "control": "toggle",
+          "default": true,
+          "detail": "Windows on every workspace (special ones included), or only those on screen.",
+          "section": "windowSwitcher"
+        },
+        {
+          "id": "windowSwitcher-currentMonitorOnly",
+          "label": "Current monitor only",
+          "key": "windowSwitcher.currentMonitorOnly",
+          "control": "toggle",
+          "default": false,
+          "detail": "Only the windows on the monitor Alt+Tab is pressed on.",
+          "section": "windowSwitcher"
+        },
+        {
+          "id": "windowSwitcher-showThumbnails",
+          "label": "Show thumbnails",
+          "key": "windowSwitcher.showThumbnails",
+          "control": "toggle",
+          "default": true,
+          "detail": "Live window previews on the island's cover flow and the floating panel.",
+          "section": "windowSwitcher"
+        },
+        {
+          "id": "windowSwitcher-peekDelayMs",
+          "label": "Peek delay ms",
+          "key": "windowSwitcher.peekDelayMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 2400,
+          "step": 1,
+          "default": 600,
+          "detail": "Holding one selection this long peeks at the window where it is; 0 never peeks.",
+          "section": "windowSwitcher"
+        },
+        {
+          "id": "windowSwitcher-peekWholeWorkspace",
+          "label": "Peek whole workspace",
+          "key": "windowSwitcher.peekWholeWorkspace",
+          "control": "toggle",
+          "default": false,
+          "detail": "The peek shows the window's whole workspace (its other windows, the bar kept), not the window alone over the wallpaper.",
+          "section": "windowSwitcher"
+        },
+        {
+          "id": "windowSwitcher-showKeyHints",
+          "label": "Show key hints",
+          "key": "windowSwitcher.showKeyHints",
+          "control": "toggle",
+          "default": true,
+          "detail": "A one-line key reminder under the switcher.",
+          "section": "windowSwitcher"
+        },
+        {
+          "id": "windowSwitcher-searchAnywhere",
+          "label": "Search anywhere",
+          "key": "windowSwitcher.searchAnywhere",
+          "control": "toggle",
+          "default": false,
+          "detail": "Alt+letter on the desktop opens the switcher already searching.",
+          "section": "windowSwitcher"
+        },
+        {
+          "id": "windowSwitcher-snappySwitch",
+          "label": "Snappy switch",
+          "key": "windowSwitcher.snappySwitch",
+          "control": "toggle",
+          "default": true,
+          "detail": "Switches immediately on a quick Alt+Tab tap without UI delay.",
+          "section": "windowSwitcher"
+        },
+        {
+          "id": "overview-enable",
+          "label": "Enable",
+          "key": "overview.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "overview"
+        },
+        {
+          "id": "overview-useAppDrawer",
+          "label": "Use app drawer",
+          "key": "overview.useAppDrawer",
+          "control": "toggle",
+          "default": false,
+          "detail": "Reuse the Tablet Family's app drawer as the ii family's primary Overview surface.",
+          "section": "overview"
+        },
+        {
+          "id": "overview-showWorkspacesOverview",
+          "label": "Show workspaces overview",
+          "key": "overview.showWorkspacesOverview",
+          "control": "toggle",
+          "default": false,
+          "detail": "Shows a GNOME-style workspace overview strip with live screencopies between the search bar and the app grid.",
+          "section": "overview"
+        },
+        {
+          "id": "overview-showWindowPreviews",
+          "label": "Show window previews",
+          "key": "overview.showWindowPreviews",
+          "control": "toggle",
+          "default": true,
+          "section": "overview"
+        },
+        {
+          "id": "overview-enableManualScale",
+          "label": "Enable manual scale",
+          "key": "overview.enableManualScale",
+          "control": "toggle",
+          "default": false,
+          "section": "overview"
+        },
+        {
+          "id": "overview-autoScaleFactor",
+          "label": "Auto scale factor",
+          "key": "overview.autoScaleFactor",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 1.0,
+          "section": "overview"
+        },
+        {
+          "id": "overview-scale",
+          "label": "Scale",
+          "key": "overview.scale",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.18,
+          "section": "overview"
+        },
+        {
+          "id": "overview-animationStyle",
+          "label": "Animation style",
+          "key": "overview.animationStyle",
+          "control": "text",
+          "default": "zoom",
+          "section": "overview"
+        },
+        {
+          "id": "overview-enableCascadeAnimation",
+          "label": "Enable cascade animation",
+          "key": "overview.enableCascadeAnimation",
+          "control": "toggle",
+          "default": true,
+          "section": "overview"
+        },
+        {
+          "id": "overview-rows",
+          "label": "Rows",
+          "key": "overview.rows",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "default": 2.0,
+          "section": "overview"
+        },
+        {
+          "id": "overview-columns",
+          "label": "Columns",
+          "key": "overview.columns",
+          "control": "stepper",
+          "min": 0,
+          "max": 20.0,
+          "step": 0.1,
+          "default": 5.0,
+          "section": "overview"
+        },
+        {
+          "id": "overview-orderRightLeft",
+          "label": "Order right left",
+          "key": "overview.orderRightLeft",
+          "control": "toggle",
+          "default": false,
+          "section": "overview"
+        },
+        {
+          "id": "overview-orderBottomUp",
+          "label": "Order bottom up",
+          "key": "overview.orderBottomUp",
+          "control": "toggle",
+          "default": false,
+          "section": "overview"
+        },
+        {
+          "id": "overview-showIcons",
+          "label": "Show icons",
+          "key": "overview.showIcons",
+          "control": "toggle",
+          "default": true,
+          "section": "overview"
+        },
+        {
+          "id": "overview-centerIcons",
+          "label": "Center icons",
+          "key": "overview.centerIcons",
+          "control": "toggle",
+          "default": true,
+          "section": "overview"
+        },
+        {
+          "id": "overview-cardDesign",
+          "label": "Card design",
+          "key": "overview.cardDesign",
+          "control": "text",
+          "default": "classic",
+          "detail": "Window cards of the workspace grid: \"classic\" (centred icons, outlined current workspace) or \"recents\" (app chips with a window menu).",
+          "section": "overview"
+        },
+        {
+          "id": "overview-showOpeningAnimation",
+          "label": "Show opening animation",
+          "key": "overview.showOpeningAnimation",
+          "control": "toggle",
+          "default": true,
+          "section": "overview"
+        },
+        {
+          "id": "overview-useWorkspaceMap",
+          "label": "Use workspace map",
+          "key": "overview.useWorkspaceMap",
+          "control": "toggle",
+          "default": false,
+          "section": "overview"
+        },
+        {
+          "id": "overview-scrollingStyle-zoomStyle",
+          "label": "Zoom style",
+          "key": "overview.scrollingStyle.zoomStyle",
+          "control": "text",
+          "default": "out",
+          "section": "overview-scrollingStyle"
+        },
+        {
+          "id": "search-enableSystemControls",
+          "label": "Enable system controls",
+          "key": "search.enableSystemControls",
+          "control": "toggle",
+          "default": true,
+          "section": "search"
+        },
+        {
+          "id": "search-enableMathPreview",
+          "label": "Enable math preview",
+          "key": "search.enableMathPreview",
+          "control": "toggle",
+          "default": true,
+          "section": "search"
+        },
+        {
+          "id": "search-showSettings",
+          "label": "Show settings",
+          "key": "search.showSettings",
+          "control": "toggle",
+          "default": false,
+          "section": "search"
+        },
+        {
+          "id": "search-alwaysListApps",
+          "label": "Always list apps",
+          "key": "search.alwaysListApps",
+          "control": "toggle",
+          "default": false,
+          "section": "search"
+        },
+        {
+          "id": "search-nonAppResultDelay",
+          "label": "Non app result delay",
+          "key": "search.nonAppResultDelay",
+          "control": "stepper",
+          "min": 0,
+          "max": 120,
+          "step": 1,
+          "default": 30,
+          "section": "search"
+        },
+        {
+          "id": "search-openAddress",
+          "label": "Open address",
+          "key": "search.openAddress",
+          "control": "toggle",
+          "default": true,
+          "detail": "Text that looks like an address (github.com/foo, localhost:3000) gets an \"Open address\" row first instead of a web search.",
+          "section": "search"
+        },
+        {
+          "id": "search-engineShortcuts-enable",
+          "label": "Enable",
+          "key": "search.engineShortcuts.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-engineShortcuts"
+        },
+        {
+          "id": "search-sloppy",
+          "label": "Sloppy",
+          "key": "search.sloppy",
+          "control": "toggle",
+          "default": false,
+          "section": "search"
+        },
+        {
+          "id": "search-levenshtein",
+          "label": "Levenshtein",
+          "key": "search.levenshtein",
+          "control": "toggle",
+          "default": false,
+          "section": "search"
+        },
+        {
+          "id": "search-frecency",
+          "label": "Frecency",
+          "key": "search.frecency",
+          "control": "toggle",
+          "default": true,
+          "section": "search"
+        },
+        {
+          "id": "search-fuzzyThreshold",
+          "label": "Fuzzy threshold",
+          "key": "search.fuzzyThreshold",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.35,
+          "detail": "fuzzysort matches any subsequence, so with no floor \"file\" reaches \"OpenJDK 25 for x86_64 Monitoring & Management Console\".",
+          "section": "search"
+        },
+        {
+          "id": "search-fuzzyRelativeCutoff",
+          "label": "Fuzzy relative cutoff",
+          "key": "search.fuzzyRelativeCutoff",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.35,
+          "detail": "And anything below this fraction of the best hit is noise *next to that hit*, whatever its absolute score.",
+          "section": "search"
+        },
+        {
+          "id": "search-bestMatch-enable",
+          "label": "Enable",
+          "key": "search.bestMatch.enable",
+          "control": "toggle",
+          "default": false,
+          "detail": "Render the top result as one prominent row with its own actions on it, and the rest as a single uniform list.",
+          "section": "search-bestMatch"
+        },
+        {
+          "id": "search-bestMatch-secondaryActions",
+          "label": "Secondary actions",
+          "key": "search.bestMatch.secondaryActions",
+          "control": "stepper",
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "default": 4,
+          "detail": "Actions shown inline on the row.",
+          "section": "search-bestMatch"
+        },
+        {
+          "id": "search-bestMatch-uniformList",
+          "label": "Uniform list",
+          "key": "search.bestMatch.uniformList",
+          "control": "toggle",
+          "default": true,
+          "detail": "Group captions are what the prominent row replaces: with one answer at the top, the rest reads better as one list.",
+          "section": "search-bestMatch"
+        },
+        {
+          "id": "search-typoTolerance-enable",
+          "label": "Enable",
+          "key": "search.typoTolerance.enable",
+          "control": "toggle",
+          "default": true,
+          "detail": "Myers bit-parallel edit distance as a last tier: it runs only when the exact and layout-corrected passes found nothing, so a typo returns the app instead of an empty list.",
+          "section": "search-typoTolerance"
+        },
+        {
+          "id": "search-typoTolerance-threshold",
+          "label": "Threshold",
+          "key": "search.typoTolerance.threshold",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.3,
+          "detail": "0.30 lands every case from the upstream PR's table on its target while still rejecting a query that is simply not a typo of anything.",
+          "section": "search-typoTolerance"
+        },
+        {
+          "id": "search-typoTolerance-maxResults",
+          "label": "Max results",
+          "key": "search.typoTolerance.maxResults",
+          "control": "stepper",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "default": 8,
+          "section": "search-typoTolerance"
+        },
+        {
+          "id": "search-typoTolerance-keyboardLayouts",
+          "label": "Keyboard layouts",
+          "key": "search.typoTolerance.keyboardLayouts",
+          "control": "toggle",
+          "default": true,
+          "detail": "Query typed with the wrong keyboard layout active, mapped back through the physical layout — and Cyrillic queries transliterated to Latin.",
+          "section": "search-typoTolerance"
+        },
+        {
+          "id": "search-phoneApps-enable",
+          "label": "Enable",
+          "key": "search.phoneApps.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-phoneApps"
+        },
+        {
+          "id": "search-phoneApps-maxResults",
+          "label": "Max results",
+          "key": "search.phoneApps.maxResults",
+          "control": "stepper",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 5,
+          "section": "search-phoneApps"
+        },
+        {
+          "id": "search-browserSites-enable",
+          "label": "Enable",
+          "key": "search.browserSites.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-browserSites"
+        },
+        {
+          "id": "search-browserSites-profilePath",
+          "label": "Profile path",
+          "key": "search.browserSites.profilePath",
+          "control": "text",
+          "default": "",
+          "section": "search-browserSites"
+        },
+        {
+          "id": "search-browserSites-maxIndexedSites",
+          "label": "Max indexed sites",
+          "key": "search.browserSites.maxIndexedSites",
+          "control": "stepper",
+          "min": 0,
+          "max": 1200,
+          "step": 1,
+          "default": 300,
+          "section": "search-browserSites"
+        },
+        {
+          "id": "search-browserSites-maxResults",
+          "label": "Max results",
+          "key": "search.browserSites.maxResults",
+          "control": "stepper",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "default": 6,
+          "section": "search-browserSites"
+        },
+        {
+          "id": "search-browserSites-includeHistory",
+          "label": "Include history",
+          "key": "search.browserSites.includeHistory",
+          "control": "toggle",
+          "default": true,
+          "section": "search-browserSites"
+        },
+        {
+          "id": "search-browserSites-focusOpenTabs",
+          "label": "Focus open tabs",
+          "key": "search.browserSites.focusOpenTabs",
+          "control": "toggle",
+          "default": true,
+          "detail": "Enter on an \"Open tab\" row focuses the browser window already showing it (only the selected tab of a window can be found).",
+          "section": "search-browserSites"
+        },
+        {
+          "id": "search-browserSites-useLocalFavicons",
+          "label": "Use local favicons",
+          "key": "search.browserSites.useLocalFavicons",
+          "control": "toggle",
+          "default": true,
+          "section": "search-browserSites"
+        },
+        {
+          "id": "search-browserSites-allowRemoteFavicons",
+          "label": "Allow remote favicons",
+          "key": "search.browserSites.allowRemoteFavicons",
+          "control": "toggle",
+          "default": false,
+          "section": "search-browserSites"
+        },
+        {
+          "id": "search-browserSites-refreshMinutes",
+          "label": "Refresh minutes",
+          "key": "search.browserSites.refreshMinutes",
+          "control": "stepper",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 10,
+          "section": "search-browserSites"
+        },
+        {
+          "id": "search-webSuggestions-enable",
+          "label": "Enable",
+          "key": "search.webSuggestions.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-webSuggestions"
+        },
+        {
+          "id": "search-webSuggestions-customUrl",
+          "label": "Custom URL",
+          "key": "search.webSuggestions.customUrl",
+          "control": "text",
+          "default": "",
+          "section": "search-webSuggestions"
+        },
+        {
+          "id": "search-webSuggestions-maxResults",
+          "label": "Max results",
+          "key": "search.webSuggestions.maxResults",
+          "control": "stepper",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 5,
+          "section": "search-webSuggestions"
+        },
+        {
+          "id": "search-webSuggestions-minChars",
+          "label": "Min chars",
+          "key": "search.webSuggestions.minChars",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 2,
+          "section": "search-webSuggestions"
+        },
+        {
+          "id": "search-webSuggestions-debounceMs",
+          "label": "Debounce ms",
+          "key": "search.webSuggestions.debounceMs",
+          "control": "stepper",
+          "min": 0,
+          "max": 880,
+          "step": 1,
+          "default": 220,
+          "section": "search-webSuggestions"
+        },
+        {
+          "id": "search-webSuggestions-onlyWithoutLocalMatch",
+          "label": "Only without local match",
+          "key": "search.webSuggestions.onlyWithoutLocalMatch",
+          "control": "toggle",
+          "default": true,
+          "detail": "Typed text leaves the machine: skip it when an installed app matches.",
+          "section": "search-webSuggestions"
+        },
+        {
+          "id": "search-fileSearchDirectory",
+          "label": "File search directory",
+          "key": "search.fileSearchDirectory",
+          "control": "text",
+          "default": "/home",
+          "section": "search"
+        },
+        {
+          "id": "search-blurFileSearchResultPreviews",
+          "label": "Blur file search result previews",
+          "key": "search.blurFileSearchResultPreviews",
+          "control": "toggle",
+          "default": false,
+          "detail": "Image and vector hits draw themselves in the row's icon slot.",
+          "section": "search"
+        },
+        {
+          "id": "search-fileSearch-inlineResults",
+          "label": "Inline results",
+          "key": "search.fileSearch.inlineResults",
+          "control": "toggle",
+          "default": true,
+          "detail": "Show files and folders from the indexed directory for a plain query, no prefix.",
+          "section": "search-fileSearch"
+        },
+        {
+          "id": "search-fileSearch-minimumQueryLength",
+          "label": "Minimum query length",
+          "key": "search.fileSearch.minimumQueryLength",
+          "control": "stepper",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": 3,
+          "detail": "One or two letters match a large share of a home directory.",
+          "section": "search-fileSearch"
+        },
+        {
+          "id": "search-fileSearch-maxResults",
+          "label": "Max results",
+          "key": "search.fileSearch.maxResults",
+          "control": "stepper",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "default": 8,
+          "detail": "This caps only Search's inline preview.",
+          "section": "search-fileSearch"
+        },
+        {
+          "id": "search-fileSearch-maxDepth",
+          "label": "Max depth",
+          "key": "search.fileSearch.maxDepth",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 0,
+          "detail": "Depth limits the complete traversal; 0 leaves it unbounded inside the configured search directory.",
+          "section": "search-fileSearch"
+        },
+        {
+          "id": "search-fileSearch-threads",
+          "label": "Threads",
+          "key": "search.fileSearch.threads",
+          "control": "stepper",
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "default": 4,
+          "detail": "fd saturates every core by default.",
+          "section": "search-fileSearch"
+        },
+        {
+          "id": "search-fileSearch-includeHidden",
+          "label": "Include hidden",
+          "key": "search.fileSearch.includeHidden",
+          "control": "toggle",
+          "default": false,
+          "detail": "fd skips dotfiles by default.",
+          "section": "search-fileSearch"
+        },
+        {
+          "id": "search-fileContent-maxResults",
+          "label": "Max results",
+          "key": "search.fileContent.maxResults",
+          "control": "stepper",
+          "min": 0,
+          "max": 160,
+          "step": 1,
+          "default": 40,
+          "detail": "ripgrep stops once this many files matched; the walk of a whole home directory never has to finish.",
+          "section": "search-fileContent"
+        },
+        {
+          "id": "search-fileContent-maxFileSizeMb",
+          "label": "Max file size mb",
+          "key": "search.fileContent.maxFileSizeMb",
+          "control": "stepper",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "default": 8,
+          "section": "search-fileContent"
+        },
+        {
+          "id": "search-fileContent-minimumQueryLength",
+          "label": "Minimum query length",
+          "key": "search.fileContent.minimumQueryLength",
+          "control": "stepper",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": 3,
+          "section": "search-fileContent"
+        },
+        {
+          "id": "search-calculator-updateExchangeRates",
+          "label": "Update exchange rates",
+          "key": "search.calculator.updateExchangeRates",
+          "control": "toggle",
+          "default": true,
+          "detail": "A currency conversion refreshes qalc's rates at most once a day; qalc otherwise answers from months-old ones.",
+          "section": "search-calculator"
+        },
+        {
+          "id": "search-calculator-historyMaxItems",
+          "label": "History max items",
+          "key": "search.calculator.historyMaxItems",
+          "control": "stepper",
+          "min": 0,
+          "max": 120,
+          "step": 1,
+          "default": 30,
+          "section": "search-calculator"
+        },
+        {
+          "id": "search-fileBrowser-panelWidth",
+          "label": "Panel width",
+          "key": "search.fileBrowser.panelWidth",
+          "control": "stepper",
+          "min": 0,
+          "max": 4480,
+          "step": 1,
+          "default": 1120,
+          "detail": "The explorer needs more room than the result-oriented panels: its file list, preview and metadata are visible at the same time.",
+          "section": "search-fileBrowser"
+        },
+        {
+          "id": "search-fileBrowser-panelBodyHeight",
+          "label": "Panel body height",
+          "key": "search.fileBrowser.panelBodyHeight",
+          "control": "stepper",
+          "min": 0,
+          "max": 2480,
+          "step": 1,
+          "default": 620,
+          "section": "search-fileBrowser"
+        },
+        {
+          "id": "search-prefix-showDefaultActionsWithoutPrefix",
+          "label": "Show default actions without prefix",
+          "key": "search.prefix.showDefaultActionsWithoutPrefix",
+          "control": "toggle",
+          "default": true,
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-action",
+          "label": "Action",
+          "key": "search.prefix.action",
+          "control": "text",
+          "default": "/",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-app",
+          "label": "App",
+          "key": "search.prefix.app",
+          "control": "text",
+          "default": ">",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-bluetooth",
+          "label": "Bluetooth",
+          "key": "search.prefix.bluetooth",
+          "control": "text",
+          "default": "<",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-clipboard",
+          "label": "Clipboard",
+          "key": "search.prefix.clipboard",
+          "control": "text",
+          "default": ";",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-fileSearch",
+          "label": "File search",
+          "key": "search.prefix.fileSearch",
+          "control": "text",
+          "default": ",",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-fileContent",
+          "label": "File content",
+          "key": "search.prefix.fileContent",
+          "control": "text",
+          "default": "'",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-emojis",
+          "label": "Emojis",
+          "key": "search.prefix.emojis",
+          "control": "text",
+          "default": ":",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-math",
+          "label": "Math",
+          "key": "search.prefix.math",
+          "control": "text",
+          "default": "=",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-shellCommand",
+          "label": "Shell command",
+          "key": "search.prefix.shellCommand",
+          "control": "text",
+          "default": "$",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-webSearch",
+          "label": "Web search",
+          "key": "search.prefix.webSearch",
+          "control": "text",
+          "default": "?",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-windowSearch",
+          "label": "Window search",
+          "key": "search.prefix.windowSearch",
+          "control": "text",
+          "default": "#",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-fileBrowser",
+          "label": "File browser",
+          "key": "search.prefix.fileBrowser",
+          "control": "text",
+          "default": "~",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-translator",
+          "label": "Translator",
+          "key": "search.prefix.translator",
+          "control": "text",
+          "default": "@",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-mediaDownloader",
+          "label": "Media downloader",
+          "key": "search.prefix.mediaDownloader",
+          "control": "text",
+          "default": "!",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-materialSymbols",
+          "label": "Material symbols",
+          "key": "search.prefix.materialSymbols",
+          "control": "text",
+          "default": "*",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-typingTest",
+          "label": "Typing test",
+          "key": "search.prefix.typingTest",
+          "control": "text",
+          "default": "^",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-speedTest",
+          "label": "Speed test",
+          "key": "search.prefix.speedTest",
+          "control": "text",
+          "default": "%",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-prefix-ai",
+          "label": "AI",
+          "key": "search.prefix.ai",
+          "control": "text",
+          "default": "&",
+          "section": "search-prefix"
+        },
+        {
+          "id": "search-typingTest-language",
+          "label": "Language",
+          "key": "search.typingTest.language",
+          "control": "text",
+          "default": "english_1k",
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-wordlistSize",
+          "label": "Wordlist size",
+          "key": "search.typingTest.wordlistSize",
+          "control": "picker",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "extended",
+              "label": "Extended"
+            }
+          ],
+          "default": "standard",
+          "detail": "\"standard\" uses the curated ~1k word lists; \"extended\" loads the full Monkeytype sets (5k–10k words) for variety.",
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-mode",
+          "label": "Mode",
+          "key": "search.typingTest.mode",
+          "control": "picker",
+          "options": [
+            {
+              "value": "time",
+              "label": "Time"
+            },
+            {
+              "value": "words",
+              "label": "Words"
+            },
+            {
+              "value": "zen",
+              "label": "Zen"
+            }
+          ],
+          "default": "time",
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-zenGuided",
+          "label": "Zen guided",
+          "key": "search.typingTest.zenGuided",
+          "control": "toggle",
+          "default": false,
+          "detail": "Zen without a target is free typing; guided zen keeps the generated words but drops both limits, so the test only ends when the user says so.",
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-time",
+          "label": "Time",
+          "key": "search.typingTest.time",
+          "control": "stepper",
+          "min": 0,
+          "max": 120,
+          "step": 1,
+          "default": 30,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-words",
+          "label": "Words",
+          "key": "search.typingTest.words",
+          "control": "stepper",
+          "min": 0,
+          "max": 200,
+          "step": 1,
+          "default": 50,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-punctuation",
+          "label": "Punctuation",
+          "key": "search.typingTest.punctuation",
+          "control": "toggle",
+          "default": false,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-numbers",
+          "label": "Numbers",
+          "key": "search.typingTest.numbers",
+          "control": "toggle",
+          "default": false,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-showLiveWpm",
+          "label": "Show live wpm",
+          "key": "search.typingTest.showLiveWpm",
+          "control": "toggle",
+          "default": false,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-showLiveAccuracy",
+          "label": "Show live accuracy",
+          "key": "search.typingTest.showLiveAccuracy",
+          "control": "toggle",
+          "default": false,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-smoothCaret",
+          "label": "Smooth caret",
+          "key": "search.typingTest.smoothCaret",
+          "control": "toggle",
+          "default": true,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-fontSize",
+          "label": "Font size",
+          "key": "search.typingTest.fontSize",
+          "control": "stepper",
+          "min": 0,
+          "max": 104,
+          "step": 1,
+          "default": 26,
+          "detail": "Typing surface.",
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-visibleLines",
+          "label": "Visible lines",
+          "key": "search.typingTest.visibleLines",
+          "control": "stepper",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": 3,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-caretStyle",
+          "label": "Caret style",
+          "key": "search.typingTest.caretStyle",
+          "control": "picker",
+          "options": [
+            {
+              "value": "line",
+              "label": "Line"
+            },
+            {
+              "value": "block",
+              "label": "Block"
+            },
+            {
+              "value": "underline",
+              "label": "Underline"
+            },
+            {
+              "value": "off",
+              "label": "Off"
+            }
+          ],
+          "default": "line",
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-highlightCurrentWord",
+          "label": "Highlight current word",
+          "key": "search.typingTest.highlightCurrentWord",
+          "control": "toggle",
+          "default": false,
+          "detail": "Highlight everything but the current word at reduced emphasis, the way Monkeytype's word highlight does.",
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-blindMode",
+          "label": "Blind mode",
+          "key": "search.typingTest.blindMode",
+          "control": "toggle",
+          "default": false,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-quickRestart",
+          "label": "Quick restart",
+          "key": "search.typingTest.quickRestart",
+          "control": "toggle",
+          "default": false,
+          "detail": "Tab restarts the test, as on Monkeytype.",
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-finishOnLastWord",
+          "label": "Finish on last word",
+          "key": "search.typingTest.finishOnLastWord",
+          "control": "toggle",
+          "default": true,
+          "detail": "Finish a words/quote test on the last word without needing a trailing space.",
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-keyboard-enable",
+          "label": "Enable",
+          "key": "search.typingTest.keyboard.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-keyboard-layout",
+          "label": "Layout",
+          "key": "search.typingTest.keyboard.layout",
+          "control": "picker",
+          "options": [
+            {
+              "value": "qwerty",
+              "label": "Qwerty"
+            },
+            {
+              "value": "qwertz",
+              "label": "Qwertz"
+            },
+            {
+              "value": "azerty",
+              "label": "Azerty"
+            },
+            {
+              "value": "dvorak",
+              "label": "Dvorak"
+            },
+            {
+              "value": "colemak",
+              "label": "Colemak"
+            },
+            {
+              "value": "jcuken",
+              "label": "Jcuken"
+            },
+            {
+              "value": "vial",
+              "label": "Vial"
+            }
+          ],
+          "default": "qwerty",
+          "detail": "qwerty, qwertz, azerty, dvorak, colemak, jcuken, or \"vial\" for the keyboard actually plugged in, read from its own firmware.",
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-keyboard-highlightNextKey",
+          "label": "Highlight next key",
+          "key": "search.typingTest.keyboard.highlightNextKey",
+          "control": "toggle",
+          "default": true,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-keyboard-fingerGuide",
+          "label": "Finger guide",
+          "key": "search.typingTest.keyboard.fingerGuide",
+          "control": "toggle",
+          "default": false,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-sounds-enable",
+          "label": "Enable",
+          "key": "search.typingTest.sounds.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-sounds-theme",
+          "label": "Theme",
+          "key": "search.typingTest.sounds.theme",
+          "control": "picker",
+          "options": [
+            {
+              "value": "click1",
+              "label": "Click1"
+            },
+            {
+              "value": "click2",
+              "label": "Click2"
+            },
+            {
+              "value": "click3",
+              "label": "Click3"
+            },
+            {
+              "value": "click4",
+              "label": "Click4"
+            },
+            {
+              "value": "click5",
+              "label": "Click5"
+            },
+            {
+              "value": "click6",
+              "label": "Click6"
+            },
+            {
+              "value": "click7",
+              "label": "Click7"
+            }
+          ],
+          "default": "click1",
+          "detail": "Monkeytype pack ids, catalogued in assets/typing/sounds-manifest.json.",
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-sounds-errorTheme",
+          "label": "Error theme",
+          "key": "search.typingTest.sounds.errorTheme",
+          "control": "picker",
+          "options": [
+            {
+              "value": "error1",
+              "label": "Error1"
+            },
+            {
+              "value": "error2",
+              "label": "Error2"
+            },
+            {
+              "value": "error3",
+              "label": "Error3"
+            },
+            {
+              "value": "error4",
+              "label": "Error4"
+            }
+          ],
+          "default": "error1",
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-sounds-volume",
+          "label": "Volume",
+          "key": "search.typingTest.sounds.volume",
+          "control": "stepper",
+          "min": 0,
+          "max": 220,
+          "step": 1,
+          "default": 55,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-sounds-errorSound",
+          "label": "Error sound",
+          "key": "search.typingTest.sounds.errorSound",
+          "control": "toggle",
+          "default": true,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-history-enable",
+          "label": "Enable",
+          "key": "search.typingTest.history.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-typingTest-history-maxEntries",
+          "label": "Max entries",
+          "key": "search.typingTest.history.maxEntries",
+          "control": "stepper",
+          "min": 0,
+          "max": 400,
+          "step": 1,
+          "default": 100,
+          "section": "search-typingTest"
+        },
+        {
+          "id": "search-ai-trigger",
+          "label": "Trigger",
+          "key": "search.ai.trigger",
+          "control": "text",
+          "default": "suggest",
+          "detail": "How the AI chat is triggered from the search: \"prefix\" — only via the configured prefix \"suggest\" — adds an \"Ask AI\" fallback row to the results \"auto\" — switches to the AI chat when the query matches",
+          "section": "search-ai"
+        },
+        {
+          "id": "search-speedTest-duration",
+          "label": "Duration",
+          "key": "search.speedTest.duration",
+          "control": "stepper",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 10,
+          "section": "search-speedTest"
+        },
+        {
+          "id": "search-speedTest-mode",
+          "label": "Mode",
+          "key": "search.speedTest.mode",
+          "control": "picker",
+          "options": [
+            {
+              "value": "both",
+              "label": "Both"
+            },
+            {
+              "value": "download",
+              "label": "Download"
+            },
+            {
+              "value": "upload",
+              "label": "Upload"
+            }
+          ],
+          "default": "both",
+          "section": "search-speedTest"
+        },
+        {
+          "id": "search-speedTest-unit",
+          "label": "Unit",
+          "key": "search.speedTest.unit",
+          "control": "picker",
+          "options": [
+            {
+              "value": "mbps",
+              "label": "Mbps"
+            },
+            {
+              "value": "mBps",
+              "label": "M bps"
+            }
+          ],
+          "default": "mbps",
+          "section": "search-speedTest"
+        },
+        {
+          "id": "search-modules-clipboard",
+          "label": "Clipboard",
+          "key": "search.modules.clipboard",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-bluetooth",
+          "label": "Bluetooth",
+          "key": "search.modules.bluetooth",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-translator",
+          "label": "Translator",
+          "key": "search.modules.translator",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-mediaDownloader",
+          "label": "Media downloader",
+          "key": "search.modules.mediaDownloader",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-materialSymbols",
+          "label": "Material symbols",
+          "key": "search.modules.materialSymbols",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-typingTest-enable",
+          "label": "Enable",
+          "key": "search.modules.typingTest.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-speedTest-enable",
+          "label": "Enable",
+          "key": "search.modules.speedTest.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-emojis-enable",
+          "label": "Enable",
+          "key": "search.modules.emojis.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-emojis-skinTone",
+          "label": "Skin tone",
+          "key": "search.modules.emojis.skinTone",
+          "control": "text",
+          "default": "none",
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-emojis-gridColumns",
+          "label": "Grid columns",
+          "key": "search.modules.emojis.gridColumns",
+          "control": "stepper",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "default": 8,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-emojis-showRecents",
+          "label": "Show recents",
+          "key": "search.modules.emojis.showRecents",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-emojis-defaultCategory",
+          "label": "Default category",
+          "key": "search.modules.emojis.defaultCategory",
+          "control": "text",
+          "default": "all",
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-symbols-enable",
+          "label": "Enable",
+          "key": "search.modules.symbols.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-symbols-gridColumns",
+          "label": "Grid columns",
+          "key": "search.modules.symbols.gridColumns",
+          "control": "stepper",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "default": 8,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-symbols-showRecents",
+          "label": "Show recents",
+          "key": "search.modules.symbols.showRecents",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-symbols-defaultCategory",
+          "label": "Default category",
+          "key": "search.modules.symbols.defaultCategory",
+          "control": "text",
+          "default": "all",
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-windowSearch",
+          "label": "Window search",
+          "key": "search.modules.windowSearch",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-fileBrowser",
+          "label": "File browser",
+          "key": "search.modules.fileBrowser",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        },
+        {
+          "id": "search-modules-fileSearch",
+          "label": "File search",
+          "key": "search.modules.fileSearch",
+          "control": "toggle",
+          "default": true,
+          "section": "search-modules"
+        }
+      ]
+    }
+  ]
+}

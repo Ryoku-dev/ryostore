@@ -1,0 +1,4 @@
+module inir
+ShellIrisPanels 1.0 ShellIrisPanels.qml
+singleton GlobalStates 1.0 GlobalStates.qml
+singleton RyokuRuntime 1.0 RyokuRuntime.qml

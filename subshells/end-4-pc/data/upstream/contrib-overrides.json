@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "desktopWidgets": {
+    "visualizer": {
+      "label": "Visualizer",
+      "icon": "graphic_eq",
+      "gloss": "視覚",
+      "kind": "canvas",
+      "sizes": [],
+      "style": "original"
+    },
+    "customImage": {
+      "label": "Custom image",
+      "icon": "image",
+      "gloss": "画像",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "imageCard": {
+      "label": "Image card",
+      "icon": "photo_library",
+      "gloss": "写真",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "sticker": {
+      "label": "Sticker",
+      "icon": "emoji_emotions",
+      "gloss": "貼紙",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "calendar": {
+      "label": "Calendar",
+      "icon": "calendar_month",
+      "gloss": "暦",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "weather": {
+      "label": "Weather",
+      "icon": "partly_cloudy_day",
+      "gloss": "天気",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "clock": {
+      "label": "Clock",
+      "icon": "schedule",
+      "gloss": "時計",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "notes": {
+      "label": "Notes",
+      "icon": "edit_note",
+      "gloss": "覚書",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "media": {
+      "label": "Media",
+      "icon": "music_note",
+      "gloss": "音楽",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "images": {
+      "label": "Image converter",
+      "icon": "transform",
+      "gloss": "変換",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "resources": {
+      "label": "Resources",
+      "icon": "monitor_heart",
+      "gloss": "計測",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "worldClock": {
+      "label": "World clock",
+      "icon": "public",
+      "gloss": "世界",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "userCard": {
+      "label": "User card",
+      "icon": "account_circle",
+      "gloss": "名刺",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "todo": {
+      "label": "To-do",
+      "icon": "checklist",
+      "gloss": "課題",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "timers": {
+      "label": "Timers",
+      "icon": "timer",
+      "gloss": "計時",
+      "kind": "canvas",
+      "sizes": []
+    },
+    "customText": {
+      "label": "Custom text",
+      "icon": "text_fields",
+      "gloss": "文字",
+      "kind": "canvas",
+      "sizes": []
+    }
+  }
+}

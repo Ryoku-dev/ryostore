@@ -1,0 +1,881 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "appearance",
+      "title": "Appearance",
+      "icon": "palette",
+      "sections": [
+        {
+          "id": "appearance",
+          "title": "Appearance"
+        },
+        {
+          "id": "appearance-fonts",
+          "title": "Fonts"
+        },
+        {
+          "id": "appearance-transparency",
+          "title": "Transparency"
+        },
+        {
+          "id": "appearance-blur",
+          "title": "Blur"
+        },
+        {
+          "id": "appearance-wallpaperTheming",
+          "title": "Wallpaper theming"
+        },
+        {
+          "id": "appearance-icons",
+          "title": "Icons"
+        },
+        {
+          "id": "appearance-palette",
+          "title": "Palette"
+        },
+        {
+          "id": "appearance-appLaunchAnimation",
+          "title": "App launch animation"
+        },
+        {
+          "id": "appearance-openrgb",
+          "title": "Openrgb"
+        }
+      ],
+      "rows": [
+        {
+          "id": "appearance-extraBackgroundTint",
+          "label": "Extra background tint",
+          "key": "appearance.extraBackgroundTint",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-fakeScreenRounding",
+          "label": "Fake screen rounding",
+          "key": "appearance.fakeScreenRounding",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-wrappedFrameThickness",
+          "label": "Wrapped frame thickness",
+          "key": "appearance.wrappedFrameThickness",
+          "control": "stepper",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "default": 6,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-sharpMode",
+          "label": "Sharp mode",
+          "key": "appearance.sharpMode",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-globalRounding",
+          "label": "Global rounding",
+          "key": "appearance.globalRounding",
+          "control": "text",
+          "default": "large",
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-roundingValue",
+          "label": "Rounding value",
+          "key": "appearance.roundingValue",
+          "control": "stepper",
+          "min": 0,
+          "max": 112,
+          "step": 1,
+          "default": 28,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-defaultBorderRadius",
+          "label": "Default border radius",
+          "key": "appearance.defaultBorderRadius",
+          "control": "stepper",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 18,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-toggleWindowRounding",
+          "label": "Toggle window rounding",
+          "key": "appearance.toggleWindowRounding",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-iconTintPercentage",
+          "label": "Icon tint percentage",
+          "key": "appearance.iconTintPercentage",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.6,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-fonts-enableCustom",
+          "label": "Enable custom",
+          "key": "appearance.fonts.enableCustom",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance-fonts"
+        },
+        {
+          "id": "appearance-fonts-main",
+          "label": "Main",
+          "key": "appearance.fonts.main",
+          "control": "text",
+          "default": "Google Sans Flex",
+          "section": "appearance-fonts"
+        },
+        {
+          "id": "appearance-fonts-numbers",
+          "label": "Numbers",
+          "key": "appearance.fonts.numbers",
+          "control": "text",
+          "default": "Google Sans Flex",
+          "section": "appearance-fonts"
+        },
+        {
+          "id": "appearance-fonts-title",
+          "label": "Title",
+          "key": "appearance.fonts.title",
+          "control": "text",
+          "default": "Google Sans Flex",
+          "section": "appearance-fonts"
+        },
+        {
+          "id": "appearance-fonts-iconNerd",
+          "label": "Icon nerd",
+          "key": "appearance.fonts.iconNerd",
+          "control": "text",
+          "default": "JetBrainsMono Nerd Font",
+          "section": "appearance-fonts"
+        },
+        {
+          "id": "appearance-fonts-monospace",
+          "label": "Monospace",
+          "key": "appearance.fonts.monospace",
+          "control": "text",
+          "default": "JetBrainsMono Nerd Font",
+          "section": "appearance-fonts"
+        },
+        {
+          "id": "appearance-fonts-reading",
+          "label": "Reading",
+          "key": "appearance.fonts.reading",
+          "control": "text",
+          "default": "Readex Pro",
+          "section": "appearance-fonts"
+        },
+        {
+          "id": "appearance-fonts-expressive",
+          "label": "Expressive",
+          "key": "appearance.fonts.expressive",
+          "control": "text",
+          "default": "Space Grotesk",
+          "section": "appearance-fonts"
+        },
+        {
+          "id": "appearance-fonts-roundnessFull",
+          "label": "Roundness full",
+          "key": "appearance.fonts.roundnessFull",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance-fonts"
+        },
+        {
+          "id": "appearance-transparency-enable",
+          "label": "Enable",
+          "key": "appearance.transparency.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance-transparency"
+        },
+        {
+          "id": "appearance-transparency-automatic",
+          "label": "Automatic",
+          "key": "appearance.transparency.automatic",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance-transparency"
+        },
+        {
+          "id": "appearance-transparency-popups",
+          "label": "Popups",
+          "key": "appearance.transparency.popups",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance-transparency"
+        },
+        {
+          "id": "appearance-transparency-backgroundTransparency",
+          "label": "Background transparency",
+          "key": "appearance.transparency.backgroundTransparency",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.48,
+          "section": "appearance-transparency"
+        },
+        {
+          "id": "appearance-transparency-contentTransparency",
+          "label": "Content transparency",
+          "key": "appearance.transparency.contentTransparency",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.38,
+          "section": "appearance-transparency"
+        },
+        {
+          "id": "appearance-blurSize",
+          "label": "Blur size",
+          "key": "appearance.blurSize",
+          "control": "stepper",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 10,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-blur-mode",
+          "label": "Mode",
+          "key": "appearance.blur.mode",
+          "control": "text",
+          "default": "live",
+          "detail": "Compositor blur for windows and shell surfaces: \"live\" blurs what is behind, \"xray\" only the cached wallpaper (cheap), \"off\" none.",
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-opaqueWindows",
+          "label": "Opaque windows",
+          "key": "appearance.blur.opaqueWindows",
+          "control": "toggle",
+          "default": false,
+          "detail": "Every app window opaque, over the per-app opacity rules.",
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-appWindows",
+          "label": "App windows",
+          "key": "appearance.blur.appWindows",
+          "control": "toggle",
+          "default": true,
+          "detail": "Blur behind translucent app windows and the scratchpad backdrop.",
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-advancedOptions",
+          "label": "Advanced options",
+          "key": "appearance.blur.advancedOptions",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-passes",
+          "label": "Passes",
+          "key": "appearance.blur.passes",
+          "control": "stepper",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": 3,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-noise",
+          "label": "Noise",
+          "key": "appearance.blur.noise",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.05,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-contrast",
+          "label": "Contrast",
+          "key": "appearance.blur.contrast",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.89,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-brightness",
+          "label": "Brightness",
+          "key": "appearance.blur.brightness",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 1.0,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-vibrancy",
+          "label": "Vibrancy",
+          "key": "appearance.blur.vibrancy",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.2,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-vibrancyDarkness",
+          "label": "Vibrancy darkness",
+          "key": "appearance.blur.vibrancyDarkness",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.2,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-ignoreOpacity",
+          "label": "Ignore opacity",
+          "key": "appearance.blur.ignoreOpacity",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-newOptimizations",
+          "label": "New optimizations",
+          "key": "appearance.blur.newOptimizations",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-xray",
+          "label": "Xray",
+          "key": "appearance.blur.xray",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-special",
+          "label": "Special",
+          "key": "appearance.blur.special",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-popups",
+          "label": "Popups",
+          "key": "appearance.blur.popups",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-popupsIgnoreAlpha",
+          "label": "Popups ignore alpha",
+          "key": "appearance.blur.popupsIgnoreAlpha",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.6,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-inputMethods",
+          "label": "Input methods",
+          "key": "appearance.blur.inputMethods",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-blur-inputMethodsIgnoreAlpha",
+          "label": "Input methods ignore alpha",
+          "key": "appearance.blur.inputMethodsIgnoreAlpha",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.8,
+          "section": "appearance-blur"
+        },
+        {
+          "id": "appearance-borderWidth",
+          "label": "Border width",
+          "key": "appearance.borderWidth",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 1,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-gapsIn",
+          "label": "Gaps in",
+          "key": "appearance.gapsIn",
+          "control": "stepper",
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "default": 4,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-gapsOut",
+          "label": "Gaps out",
+          "key": "appearance.gapsOut",
+          "control": "stepper",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 5,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-ignoreAlpha",
+          "label": "Ignore alpha",
+          "key": "appearance.ignoreAlpha",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.5,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-wallpaperTheming-enableAppsAndShell",
+          "label": "Enable apps and shell",
+          "key": "appearance.wallpaperTheming.enableAppsAndShell",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance-wallpaperTheming"
+        },
+        {
+          "id": "appearance-wallpaperTheming-enableQtApps",
+          "label": "Enable qt apps",
+          "key": "appearance.wallpaperTheming.enableQtApps",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance-wallpaperTheming"
+        },
+        {
+          "id": "appearance-wallpaperTheming-enableTerminal",
+          "label": "Enable terminal",
+          "key": "appearance.wallpaperTheming.enableTerminal",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance-wallpaperTheming"
+        },
+        {
+          "id": "appearance-wallpaperTheming-autoRestartQuickshell",
+          "label": "Auto restart quickshell",
+          "key": "appearance.wallpaperTheming.autoRestartQuickshell",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance-wallpaperTheming"
+        },
+        {
+          "id": "appearance-wallpaperTheming-terminalGenerationProps-harmony",
+          "label": "Harmony",
+          "key": "appearance.wallpaperTheming.terminalGenerationProps.harmony",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.6,
+          "section": "appearance-wallpaperTheming"
+        },
+        {
+          "id": "appearance-wallpaperTheming-terminalGenerationProps-harmonizeThreshold",
+          "label": "Harmonize threshold",
+          "key": "appearance.wallpaperTheming.terminalGenerationProps.harmonizeThreshold",
+          "control": "stepper",
+          "min": 0,
+          "max": 400.0,
+          "step": 0.1,
+          "default": 100.0,
+          "section": "appearance-wallpaperTheming"
+        },
+        {
+          "id": "appearance-wallpaperTheming-terminalGenerationProps-termFgBoost",
+          "label": "Term fg boost",
+          "key": "appearance.wallpaperTheming.terminalGenerationProps.termFgBoost",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.35,
+          "section": "appearance-wallpaperTheming"
+        },
+        {
+          "id": "appearance-wallpaperTheming-terminalGenerationProps-forceDarkMode",
+          "label": "Force dark mode",
+          "key": "appearance.wallpaperTheming.terminalGenerationProps.forceDarkMode",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance-wallpaperTheming"
+        },
+        {
+          "id": "appearance-icons-enableThemed",
+          "label": "Enable themed",
+          "key": "appearance.icons.enableThemed",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance-icons"
+        },
+        {
+          "id": "appearance-icons-enableShapeMask",
+          "label": "Enable shape mask",
+          "key": "appearance.icons.enableShapeMask",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance-icons"
+        },
+        {
+          "id": "appearance-icons-shapeMask",
+          "label": "Shape mask",
+          "key": "appearance.icons.shapeMask",
+          "control": "text",
+          "default": "Circle",
+          "section": "appearance-icons"
+        },
+        {
+          "id": "appearance-icons-iiPack-shape",
+          "label": "Shape",
+          "key": "appearance.icons.iiPack.shape",
+          "control": "text",
+          "default": "circle",
+          "section": "appearance-icons"
+        },
+        {
+          "id": "appearance-icons-iiPack-plateScale",
+          "label": "Plate scale",
+          "key": "appearance.icons.iiPack.plateScale",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 1.0,
+          "section": "appearance-icons"
+        },
+        {
+          "id": "appearance-icons-iiPack-glyphScale",
+          "label": "Glyph scale",
+          "key": "appearance.icons.iiPack.glyphScale",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 1.0,
+          "section": "appearance-icons"
+        },
+        {
+          "id": "appearance-icons-iiPack-source",
+          "label": "Source",
+          "key": "appearance.icons.iiPack.source",
+          "control": "text",
+          "default": "",
+          "section": "appearance-icons"
+        },
+        {
+          "id": "appearance-borderless",
+          "label": "Borderless",
+          "key": "appearance.borderless",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-iconTheme",
+          "label": "Icon theme",
+          "key": "appearance.iconTheme",
+          "control": "text",
+          "default": "Papirus",
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-palette-type",
+          "label": "Type",
+          "key": "appearance.palette.type",
+          "control": "text",
+          "default": "scheme-intense",
+          "section": "appearance-palette"
+        },
+        {
+          "id": "appearance-palette-overrides-dark-primary",
+          "label": "Primary",
+          "key": "appearance.palette.overrides.dark.primary",
+          "control": "text",
+          "default": "",
+          "section": "appearance-palette"
+        },
+        {
+          "id": "appearance-palette-overrides-dark-secondary",
+          "label": "Secondary",
+          "key": "appearance.palette.overrides.dark.secondary",
+          "control": "text",
+          "default": "",
+          "section": "appearance-palette"
+        },
+        {
+          "id": "appearance-palette-overrides-dark-tertiary",
+          "label": "Tertiary",
+          "key": "appearance.palette.overrides.dark.tertiary",
+          "control": "text",
+          "default": "",
+          "section": "appearance-palette"
+        },
+        {
+          "id": "appearance-palette-overrides-dark-surface",
+          "label": "Surface",
+          "key": "appearance.palette.overrides.dark.surface",
+          "control": "text",
+          "default": "",
+          "section": "appearance-palette"
+        },
+        {
+          "id": "appearance-palette-overrides-light-primary",
+          "label": "Primary",
+          "key": "appearance.palette.overrides.light.primary",
+          "control": "text",
+          "default": "",
+          "section": "appearance-palette"
+        },
+        {
+          "id": "appearance-palette-overrides-light-secondary",
+          "label": "Secondary",
+          "key": "appearance.palette.overrides.light.secondary",
+          "control": "text",
+          "default": "",
+          "section": "appearance-palette"
+        },
+        {
+          "id": "appearance-palette-overrides-light-tertiary",
+          "label": "Tertiary",
+          "key": "appearance.palette.overrides.light.tertiary",
+          "control": "text",
+          "default": "",
+          "section": "appearance-palette"
+        },
+        {
+          "id": "appearance-palette-overrides-light-surface",
+          "label": "Surface",
+          "key": "appearance.palette.overrides.light.surface",
+          "control": "text",
+          "default": "",
+          "section": "appearance-palette"
+        },
+        {
+          "id": "appearance-animationMultiplier",
+          "label": "Animation multiplier",
+          "key": "appearance.animationMultiplier",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.8000000000000002,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-colorfulScrollbar",
+          "label": "Colorful scrollbar",
+          "key": "appearance.colorfulScrollbar",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-scrollAnimations",
+          "label": "Scroll animations",
+          "key": "appearance.scrollAnimations",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-scrollFadeMask",
+          "label": "Scroll fade mask",
+          "key": "appearance.scrollFadeMask",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-settingsPerformanceMode",
+          "label": "Settings performance mode",
+          "key": "appearance.settingsPerformanceMode",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-settingsUnloadDelay",
+          "label": "Settings unload delay",
+          "key": "appearance.settingsUnloadDelay",
+          "control": "stepper",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "default": 0,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-qrStyle",
+          "label": "Qr style",
+          "key": "appearance.qrStyle",
+          "control": "picker",
+          "options": [
+            {
+              "value": "pixel",
+              "label": "Pixel"
+            },
+            {
+              "value": "blob",
+              "label": "Blob"
+            },
+            {
+              "value": "classic",
+              "label": "Classic"
+            }
+          ],
+          "default": "pixel",
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-qrDecoration",
+          "label": "Qr decoration",
+          "key": "appearance.qrDecoration",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance"
+        },
+        {
+          "id": "appearance-appLaunchAnimation-enable",
+          "label": "Enable",
+          "key": "appearance.appLaunchAnimation.enable",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance-appLaunchAnimation"
+        },
+        {
+          "id": "appearance-appLaunchAnimation-style",
+          "label": "Style",
+          "key": "appearance.appLaunchAnimation.style",
+          "control": "text",
+          "default": "scale",
+          "section": "appearance-appLaunchAnimation"
+        },
+        {
+          "id": "appearance-appLaunchAnimation-slideDirection",
+          "label": "Slide direction",
+          "key": "appearance.appLaunchAnimation.slideDirection",
+          "control": "text",
+          "default": "auto",
+          "section": "appearance-appLaunchAnimation"
+        },
+        {
+          "id": "appearance-appLaunchAnimation-startPercent",
+          "label": "Start percent",
+          "key": "appearance.appLaunchAnimation.startPercent",
+          "control": "stepper",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 20,
+          "section": "appearance-appLaunchAnimation"
+        },
+        {
+          "id": "appearance-appLaunchAnimation-speed",
+          "label": "Speed",
+          "key": "appearance.appLaunchAnimation.speed",
+          "control": "stepper",
+          "min": 0,
+          "max": 16.0,
+          "step": 0.1,
+          "default": 4.0,
+          "section": "appearance-appLaunchAnimation"
+        },
+        {
+          "id": "appearance-appLaunchAnimation-curve",
+          "label": "Curve",
+          "key": "appearance.appLaunchAnimation.curve",
+          "control": "text",
+          "default": "iiAppOpen",
+          "section": "appearance-appLaunchAnimation"
+        },
+        {
+          "id": "appearance-openrgb-enable",
+          "label": "Enable",
+          "key": "appearance.openrgb.enable",
+          "control": "toggle",
+          "default": false,
+          "section": "appearance-openrgb"
+        },
+        {
+          "id": "appearance-openrgb-applyOnStartup",
+          "label": "Apply on startup",
+          "key": "appearance.openrgb.applyOnStartup",
+          "control": "toggle",
+          "default": true,
+          "section": "appearance-openrgb"
+        },
+        {
+          "id": "appearance-openrgb-fadeDuration",
+          "label": "Fade duration",
+          "key": "appearance.openrgb.fadeDuration",
+          "control": "stepper",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0.5,
+          "section": "appearance-openrgb"
+        },
+        {
+          "id": "appearance-openrgb-interpolationSteps",
+          "label": "Interpolation steps",
+          "key": "appearance.openrgb.interpolationSteps",
+          "control": "stepper",
+          "min": 0,
+          "max": 400.0,
+          "step": 0.1,
+          "default": 100.0,
+          "section": "appearance-openrgb"
+        }
+      ]
+    }
+  ]
+}
