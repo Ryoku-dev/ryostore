@@ -99,11 +99,18 @@ jobs:
         # so a malicious link/gitlink is refused before the export below could
         # materialise it on disk.
         run: |
+          policy="$PWD"
+          # The v2 policy is also trusted base data. Mixing policies would
+          # trigger the scanner's unused-exception gate on the v1 tree.
+          if git -C candidate cat-file -e "$HEAD_SHA:subshells/registry.json" 2>/dev/null; then
+            policy="$PWD/migration"
+            test -s "$policy/security/exceptions.json"
+          fi
           set +e
           python3 tools/security-screen.py \
             --root candidate \
             --revision "$HEAD_SHA" \
-            --policy-root "$PWD" \
+            --policy-root "$policy" \
             --format text
           rc=$?
           set -e
@@ -133,7 +140,18 @@ jobs:
       - name: Trusted catalogue integrity on the tip tree (BLOCKING)
         # Trusted validator run against the candidate as data. No --require-media,
         # so ImageMagick is never invoked on untrusted images.
-        run: python3 tests/validate-store.py --root candidate-tree
+        run: |
+          set -euo pipefail
+          if [[ -d candidate-tree/subshells ]]; then
+            # A mixed catalogue must never leave a legacy registry unchecked.
+            for registry in candidate-tree/*/registry.json; do
+              [[ "$registry" == candidate-tree/subshells/registry.json ]] || exit 1
+            done
+            test -s candidate-tree/subshells/registry.json
+            python3 tools/build.py --root candidate-tree --check
+          else
+            python3 tests/validate-store.py --root candidate-tree
+          fi
 
       - name: Secret scan across the introduced history (BLOCKING, redacted)
         run: |
