@@ -6,6 +6,7 @@
       "author": "aethctl",
       "description": "An antique instrument rail, a compact rotating tarot deck and the Grimoire application launcher. Reliquary and Nocturne palettes.",
       "id": "arcane",
+      "license": "GPL-3.0-or-later",
       "manifest": "manifest.json",
       "manifestSha256": "f4f63f5f14b8b62252735e7714ba3d496507e7f7411523d7fe1c05ab266bfdc8",
       "metadata": {
@@ -183,6 +184,7 @@
       "author": "lhen",
       "description": "The Caelestia shell's framed bar, dashboard, launcher, utilities, session menu, sidebar and OSD, in plain QML, with its Nexus settings app, its lock screen and its desktop clock and visualiser.",
       "id": "caelestia",
+      "license": "GPL-3.0-only",
       "manifest": "manifest.json",
       "manifestSha256": "c92e59ac2d8b84a7c798b4894cbdac95d3f0ea7746cbf436c2634d19842b881f",
       "metadata": {
@@ -609,6 +611,7 @@
       "author": "aethctl",
       "description": "The CHROMA desktop ported to Ryoku: its signal bar with media drawer, notification rail and theme browser, the spotlight launcher, clipboard, control centre, OSD, notification toasts, desktop widgets and the full CHROMA settings application. Every part is selectable on its own.",
       "id": "chroma",
+      "license": "MIT",
       "manifest": "manifest.json",
       "manifestSha256": "f495fe8eaeacc08d0d124a925b28c73f0d118d2ec7b52f108258ad8994441f8a",
       "metadata": {
@@ -1045,6 +1048,7 @@
       "author": "Alan-Betty, eduardoaugustolb",
       "description": "The quickshell-DynamicIsland shell ported to Ryoku: a glass island that grows for live activities (music, timer, recording) and draws the notification banners and Notification Center over the shell's daemon. Its glass banner card, level OSD and Spotlight-style app launcher are also selectable on their own. Full settings window included.",
       "id": "dynamic-island",
+      "license": "MIT",
       "manifest": "manifest.json",
       "manifestSha256": "f915ac0a5895f0571fa9eb067806e64dbb1e0c1c41e28d433791be763c022aa1",
       "metadata": {
@@ -1140,6 +1144,7 @@
       "author": "pc trade and end4-pC contributors, end-4 and illogical-impulse contributors, Ryoku Team",
       "description": "A faithful port of end-4-PC by pc trade, the maintained fork of end-4's illogical-impulse. Its bar, dock, overview search, clipboard, session menu, wallpaper selector, sidebar, notifications, OSD, polkit prompt, lock screen and desktop widgets are each selectable on their own; the complete subshell adds the left sidebar, overlay widgets, media controls, on-screen keyboard and its settings window.",
       "id": "end-4-pc",
+      "license": "GPL-3.0-only",
       "manifest": "manifest.json",
       "manifestSha256": "ba997a8029e2927ae0cc166cfca63a5f267b1d6f35dbbec725580bc50b6e3f71",
       "metadata": {
@@ -1585,6 +1590,7 @@
       "author": "aethctl",
       "description": "A Windows 11-inspired bottom taskbar and application launcher using genuine Linux applications and Ryoku services.",
       "id": "glasspane",
+      "license": "GPL-3.0-or-later",
       "manifest": "manifest.json",
       "manifestSha256": "2ecc132b0ae2c34fa79c1ff9e99a22a2415e3876f7130a41b08bd6844822a2b8",
       "metadata": {
@@ -1698,6 +1704,7 @@
       "author": "Rickky (0-ss), aethctl, Ryoku Team",
       "description": "Based on MacShell by Rickky (0-ss). Menu bar, Control Center, Dock, Spotlight, clipboard, window switcher, wallpaper picker, volume popup, lock screen and desktop widgets, each selectable on its own; the complete desktop adds its desktop icons.",
       "id": "gokko",
+      "license": "MIT",
       "manifest": "manifest.json",
       "manifestSha256": "0a5394ac3adae367272eb01b7eeefb2838a5201fcb8593410aa852b61a9d5a99",
       "metadata": {
@@ -2009,6 +2016,7 @@
       "author": "Hakuimaku",
       "description": "The Quickshell (Hikai) side of HakuSpace: a monochrome, accent-led bar with flared panels, HakuMenu, a dock, navigation dashboard and lock screen, wearing Ryoku's colours. Every part is offered on its own, and its accent presets come as colour schemes.",
       "id": "hakuspace",
+      "license": "MIT",
       "manifest": "manifest.json",
       "manifestSha256": "c5a938c55897cfc1b578d753b87c6af95d10bb7935226dbd2a5b4c9d6c908d3b",
       "metadata": {
@@ -2287,6 +2295,7 @@
       "author": "P3DROVFX, Scrimas, vaguesyntax, end-4",
       "description": "P3DROVFX's fork of end-4's illogical-impulse (ii), on Ryoku: the Material 3 bar and vertical bar, dynamic island, dock, Overview and search, both sidebars, cheatsheet, session screen, wallpaper selector, OSD, notifications, polkit prompt, lock screen and the ii desktop widget library. Each part can be chosen on its own; the default preset brings the whole desktop. Colours follow Ryoku's palette.",
       "id": "ii-p3drovfx",
+      "license": "GPL-3.0-only AND Apache-2.0 AND MIT",
       "manifest": "manifest.json",
       "manifestSha256": "69db1988d794f8b54bddc1dd191d5ed664bc0d2515ac07d7e799fb8e58015d36",
       "metadata": {
@@ -4235,6 +4244,7 @@
       "author": "dodo986",
       "description": "A full-desktop Material 3 shell: island bar with edit mode, dynamic island, sidebars, on-screen display, notification banners, session screen and vertical bar. Its dock, notification card, volume and brightness pill, password prompt, session screen and recording card are each selectable on their own. Colors from the shell matugen palette, compositor state through the host facade.",
       "id": "imi",
+      "license": "GPL-3.0-only",
       "manifest": "manifest.json",
       "manifestSha256": "a207af663f9f0212296b804a908ebaa5497f2bf632e21bbf138dbb61c5ae84f8",
       "metadata": {
@@ -5159,6 +5169,7 @@
       "author": "snowarch and iNiR contributors, Ryoku Team",
       "description": "Shima adapts iNiR 3's iRiS family as a modular subshell: the Island bar with its designs, notice cards and widget shelf, Prism Settings and Studio, and independently selectable dock, Spotlight, Orbit overview, wallpaper picker, Control Center, desktop widgets, OSD, session screen, shortcuts sheet and password prompt.",
       "id": "iris",
+      "license": "GPL-3.0-only",
       "manifest": "manifest.json",
       "manifestSha256": "558d2bf270c6a7c36c2be874cae5abb8be71c827803daae00642db8248941ef3",
       "metadata": {
@@ -6188,6 +6199,7 @@
       "author": "feelyourwarmth",
       "description": "A configurable Ryoku bar with a paper-and-ink surface, movable modules, kanji workspaces, media and tray integration, quick settings, profiles, and an adaptive side rail.",
       "id": "karuma",
+      "license": "MIT",
       "manifest": "manifest.json",
       "manifestSha256": "0ba1aa84126e10bcba52b6a29017a4552dff607aaacb5bc4b3fec9ce920a562c",
       "metadata": {
@@ -6268,6 +6280,7 @@
       "author": "rover, dodo986",
       "description": "A thin desktop frame with dedicated notches for media, workspaces, tray, controls, wallpaper, search, and session actions. The power notch and the wallpaper filmstrip are also selectable on their own as a power menu and a wallpaper picker.",
       "id": "lumania",
+      "license": "MIT",
       "manifest": "manifest.json",
       "manifestSha256": "2c18380ee6dc0603f234ea8f6a4fe1e9a5f633d8b26fe411b4e96a642ae1f051",
       "metadata": {
@@ -6358,6 +6371,7 @@
       "author": "t4lentles5 (Omar Obregon), Ryoku Team",
       "description": "Based on Minflair by t4lentles5 (https://github.com/t4lentles5/minflair). Two bar styles: Convex, an organic curved frame, and Island, a floating pill that grows into its panels, plus a gaming bar for game mode. The dashboard, music, calendar, system usage, notification center, screen capture and control center unfold from the bar. Its launcher, clipboard, wallpaper carousel, power menu, control center, keybind sheet, lock screen, notification banner, OSD and recording pill are each offered on their own, and its settings window and Pomodoro come with the full subshell. Colours follow Ryoku's palette; compositor, wallpaper and system work goes through Ryoku.",
       "id": "minflair",
+      "license": "GPL-3.0-only",
       "manifest": "manifest.json",
       "manifestSha256": "3de9014159ba97013c9f9df056dde4d452c4570cbf77eeb07abeca296c12f630",
       "metadata": {
@@ -6541,6 +6555,7 @@
       "author": "37signals LLC and Omarchy contributors, Noctalia contributors, Ryoku Team",
       "description": "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own.",
       "id": "nomarchy",
+      "license": "MIT",
       "manifest": "manifest.json",
       "manifestSha256": "efbbc267ec4750f0dd43dedd65879890056101707c89084f8d80cdc4db44fd5b",
       "metadata": {
@@ -6931,6 +6946,7 @@
       "author": "aethctl",
       "description": "A motion-led top bar built around a live trajectory, adaptive media core, workspace satellites, native tray, and docked system popouts.",
       "id": "orbit",
+      "license": "GPL-3.0-only",
       "manifest": "manifest.json",
       "manifestSha256": "939124d6e0b9d016e85392e1e656afdf7df48020ff85647c31b648987a432df7",
       "metadata": {
@@ -6995,6 +7011,7 @@
       "author": "Axenide",
       "description": "Based on Ambxst by Axenide (https://github.com/Axenide/Ambxst). One unified panel per screen: the bar with its workspaces, tray, clock and pomodoro, the island that morphs into the launcher, dashboard and tools, and the dock, in Ambxst's gradient and halftone styles over Ryoku's palette. Its bar works on its own beside other designs, and its parts can be picked one by one.",
       "id": "oxta",
+      "license": "AGPL-3.0-only",
       "manifest": "manifest.json",
       "manifestSha256": "cbe05b8d19616dbc1ab3e5b4262740e6bd2d9096eae3897b83f5c01526265eb9",
       "metadata": {
@@ -7285,6 +7302,7 @@
       "author": "ilyamiro, Ryoku Team",
       "description": "Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop faces to Ryoku while using Ryoku's compositor and system services. Its OSD, notification card, system panel and password prompt can each be chosen on their own.",
       "id": "python",
+      "license": "AGPL-3.0-or-later",
       "manifest": "manifest.json",
       "manifestSha256": "62e80e035d9f37c9f06815210388c3e4998eaae64129ea9fb52c2a0728ad2b88",
       "metadata": {
@@ -8635,6 +8653,7 @@
       "author": "HANCORE-linux, Ryoku Team",
       "description": "Quickshell Rise's configurable horizontal bar, with five forms, draggable widgets, panels, plugin slots, and its own settings window on Ryoku's platform services. Its image picker is also selectable on its own as a wallpaper picker.",
       "id": "qsbar",
+      "license": "MIT",
       "manifest": "manifest.json",
       "manifestSha256": "7c2427047ded2e6583023c42d69c1f38ee4171b9126810682148d289d3d84c32",
       "metadata": {
@@ -8705,6 +8724,7 @@
       "author": "Gakuseei, feelyourwarmth",
       "description": "Ricelin is a modern pill-style bar focused on clean visuals, smooth animations, dynamic theming, and extensive customization. It integrates with Ryoku and supports dynamic colors.",
       "id": "ricelin",
+      "license": "MIT",
       "manifest": "manifest.json",
       "manifestSha256": "dd7156ccdcd8fa24c2fbd21453ce3d014065976e0c4753712a1fcdecbc2891f5",
       "metadata": {
@@ -8834,6 +8854,7 @@
       "author": "aethctl",
       "description": "An adaptive Ryoku subshell with five distinct designs, animated expanded and tiled layouts, live Matugen colours and shared desktop services.",
       "id": "sukunabikona",
+      "license": "GPL-3.0-only",
       "manifest": "manifest.json",
       "manifestSha256": "5342cc739696f3c7231f749cf0a66ae0eb1c41989f62be018dbc23fa02fc1441",
       "metadata": {
@@ -8906,6 +8927,7 @@
       "author": "Blapples, dodo986, Ryoku Team",
       "description": "Tansu brings SekaiPop's keycap desktop to Ryoku as separate parts: the bar with its equalizer pad and visualizers, the phone app drawer, the dock, the lock screen, notification cards, the volume plate, the password prompt, the overview board, the shortcut board, the recording pill, the power rail, the wallpaper phone and the desktop widgets. The complete subshell adds the phone itself: quick controls, notifications, media and lyrics, wallpapers and Tansu's settings.",
       "id": "tansu",
+      "license": "GPL-3.0-only",
       "manifest": "manifest.json",
       "manifestSha256": "e629aa3d725730fc9cd7d522985a7af7458e1e23df07a2c873dff993ac4648ae",
       "metadata": {

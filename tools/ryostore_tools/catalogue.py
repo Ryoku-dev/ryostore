@@ -841,6 +841,7 @@ class _Item:
             "version": version,
             "path": self.label,
             "author": ", ".join(authors),
+            "license": license_id,
             "summary": summary,
             # the Store shows this text, so people read what an item touches before they install it
             "description": "\n\n".join(filter(None, (description, access_text(access)))),

@@ -113,6 +113,10 @@ class RiceTests(unittest.TestCase):
         build(root, [], check=True)
         self.assertEqual([row["id"] for row in json.loads((root / "rices/registry.json").read_text())["rices"]], ["slate"])
 
+    def test_the_catalogue_names_the_licence(self):
+        entries = json.loads((ROOT / "subshells/registry.json").read_text())["subshells"]
+        self.assertEqual([entry["id"] for entry in entries if not entry.get("license")], [])
+
     def test_the_form_it_fills_in_passes_the_gate(self):
         item, _ = self.pack()
         built, head, fork = rices.build_rice(item), "a" * 40, "ana-l/ryostore"
