@@ -241,22 +241,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L236 `hl.bind(mainMod .. &quot; + mouse:272&quot;, hl.dsp.window.drag(), { mouse = true })`; keys: SUPER+MOUSE:272 (47ef90ba0a57f47b)
 - L238 `hl.bind(mainMod .. &quot; + mouse:273&quot;, hl.dsp.window.resize(), { mouse = true })`; keys: SUPER+MOUSE:273 (c921854d040b96c7)
 
-### config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml
-
-- L243 `Shortcut {`; keys: dynamic (0fca8e204bab97e4)
-- L244 `sequence: &quot;/&quot;`; keys: / (62cf04b84e7465ee)
-- L253 `Shortcut {`; keys: dynamic (12a2c333f4b4ca2b)
-- L254 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (4d038f9cb16a1433)
-- L269 `Shortcut {`; keys: dynamic (9ece6487d9d21a5a)
-- L270 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (3fc0c8499ab55146)
-
-### config/quickshell/Modules/Settings/Settings.qml
-
-- L145 `Shortcut {`; keys: dynamic (295b9c61bd63586d)
-- L146 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (4d059dddafc8b963)
-- L158 `Shortcut {`; keys: dynamic (ded26dc9a3e35891)
-- L159 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (39060fb3f759db7c)
-
 ### config/quickshell/shell.qml
 
 
@@ -279,3 +263,24 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/components/bar/minflair/Main.qml
 
 - L43 `IpcHandler {`; keys: dynamic (fc9a5e4833f41aae)
+
+### config/quickshell/Core/Windows/DeploymentNoticeContent.qml
+
+- L85 `Shortcut {`; keys: dynamic (9a85b4f1742ad723)
+- L87 `sequence: &quot;Escape&quot;`; keys: ESCAPE (60ec6500ce301324)
+
+### config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml
+
+- L246 `Shortcut {`; keys: dynamic (0fca8e204bab97e4)
+- L247 `sequence: &quot;/&quot;`; keys: / (62cf04b84e7465ee)
+- L256 `Shortcut {`; keys: dynamic (12a2c333f4b4ca2b)
+- L257 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (4d038f9cb16a1433)
+- L272 `Shortcut {`; keys: dynamic (9ece6487d9d21a5a)
+- L273 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (3fc0c8499ab55146)
+
+### config/quickshell/Modules/Settings/Settings.qml
+
+- L145 `Shortcut {`; keys: dynamic (295b9c61bd63586d)
+- L146 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (4d059dddafc8b963)
+- L158 `Shortcut {`; keys: dynamic (ded26dc9a3e35891)
+- L159 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (39060fb3f759db7c)
