@@ -44,19 +44,20 @@ Use the Wm facade instead of a compositor, gate the Timer on what makes it neede
 
 ## Measuring items
 
-A maintainer measures in the Hyperion lab after any version bump, from a host shell:
+A maintainer measures in the Hyperion lab after any version bump. The lab is a container with the released Ryoku desktop; [tools/lab/README.md](../tools/lab/README.md) covers building, using and removing it. From this checkout, on the host:
 
 ```sh
-/dev/shm/hyperion/lab/bin/lab-install-hyperion
-sudo -n /dev/shm/hyperion/lab/bin/lab-user tester -- python3 /srv/ryostore-revamped/tools/measure.py --install \
-  --ryoku "$(git -C /home/nero/Work/hyperion describe --always --dirty)" --out /mnt/hyperion-lab-captures/measurements
-cp /dev/shm/hyperion/lab/captures/measurements/*.json measurements/
+sudo tools/lab/lab build      # once, and to update Ryoku
+sudo tools/lab/lab boot       # serves this checkout, read-only
+sudo tools/lab/lab desktop
+sudo tools/lab/lab measure <id>...
+cp /var/lib/ryoku-lab/captures/measurements/*.json measurements/
 python3 tools/build.py && python3 tools/build.py --check
 ```
 
-The lab copies this catalogue to `/srv/ryostore-revamped` and runs the real desktop (`lab-desktop --real tester`) in nested niri. `--install` installs or updates every listed, downloadable item first; name item ids to measure only those. One item takes about three minutes (`--settle 90 --window 60 --linger 10`). The script refuses to run outside a container unless given `--allow-host`, and restores the bar style that was active.
+`lab measure` runs `tools/measure.py` once per item with no other Store item installed, because the shell's memory grows with everything that is installed. One item takes about six minutes with its Orpheus baseline (`--settle 90 --window 60 --linger 10`). `measure.py` refuses to run outside a container unless given `--allow-host`, and restores the bar style that was active.
 
-An item whose `requires.windowManager` names one compositor is measured in a session of that compositor, against Orpheus in the same session: the Store does not install it anywhere else, so a niri session would keep measuring an older version. In the Hyperion lab, `/mnt/hyperion-lab-captures/bench/hyprmeasure.sh "<ryoku describe>" <id>...` (run with `lab-shell tester`) starts a Hyprland with a headless output on a wlroots host inside the container, runs the desktop on it and calls `measure.py` with the given ids; the records land in `measurements-hypr/`.
+An item whose `requires.windowManager` names one compositor is measured in a session of that compositor, against Orpheus in the same session: the Store does not install it anywhere else, so a niri session would keep measuring an older version. The lab runs niri only, so an item that requires Hyprland as a whole (Imi today) still needs a Hyprland session of its own.
 
 PSS readings move by up to about 15 MB between identical runs, so an item measured near a tier boundary (30 or 80 MB) can change tier from one run to the next without changing.
 
