@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "id": "mini-alita",
+  "category": "plugins",
+  "version": "0.1.0",
+  "destination": "ryoku/plugins/mini-alita",
+  "files": [
+    {
+      "source": ".gitignore",
+      "destination": ".gitignore",
+      "sha256": "379dfa9273952c08fa44042de676ed4addc26a7c4d4c90235d6ff2c73dffb810",
+      "mode": "0644",
+      "size": 22,
+      "install": true
+    },
+    {
+      "source": "AGENTS.md",
+      "destination": "AGENTS.md",
+      "sha256": "1d9c2729f95c44388d11e307a02dcec33f795949712006e7c870ead47b32fbac",
+      "mode": "0644",
+      "size": 4631,
+      "install": true
+    },
+    {
+      "source": "ASSETS.md",
+      "destination": "ASSETS.md",
+      "sha256": "78c426f86edce0da82104e7ae21a1cb96dadcbd7640a7a09e045a564dc5c5ae3",
+      "mode": "0644",
+      "size": 325,
+      "install": true
+    },
+    {
+      "source": "CLAUDE.md",
+      "destination": "CLAUDE.md",
+      "sha256": "09ffb8ebdb8adf50bf4bde26dfe2109b4af3a4a8cc3f30cc536be42bb912c033",
+      "mode": "0644",
+      "size": 152,
+      "install": true
+    },
+    {
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "sha256": "3c5e2d708622744979f00f50bd99fca6c33ff851065e78b1ec20c8bc1cb29cd8",
+      "mode": "0644",
+      "size": 1066,
+      "install": false
+    },
+    {
+      "source": "README.md",
+      "destination": "README.md",
+      "sha256": "9ec97c95718f60cf510d3f9c710b6cd8c631796b7992eb02f057bc472821a98f",
+      "mode": "0644",
+      "size": 1077,
+      "install": false
+    },
+    {
+      "source": "assets/preview-widget.png",
+      "destination": "assets/preview-widget.png",
+      "sha256": "2d4834615f754c8a9256d126b774199755bc77aedfe32dbe7866e957182452a6",
+      "mode": "0644",
+      "size": 63677,
+      "install": false
+    },
+    {
+      "source": "content/PetSprite.qml",
+      "destination": "content/PetSprite.qml",
+      "sha256": "f2be38fef64f12b25ed1021bbe752d7a99a94d10a352c68721643923f57c16b8",
+      "mode": "0644",
+      "size": 2732,
+      "install": true
+    },
+    {
+      "source": "content/Widget.qml",
+      "destination": "content/Widget.qml",
+      "sha256": "b01a27495fba8e2605f1c4de76425ec80472fd0178c7a67f9fe328e2831a978a",
+      "mode": "0644",
+      "size": 1543,
+      "install": true
+    },
+    {
+      "source": "content/frames/idle-0.png",
+      "destination": "content/frames/idle-0.png",
+      "sha256": "7cf9d11084ae1dcd64fef2ed7eb00192c86bf357d6567af96f7668dccea2b2f5",
+      "mode": "0644",
+      "size": 34413,
+      "install": true
+    },
+    {
+      "source": "content/frames/idle-1.png",
+      "destination": "content/frames/idle-1.png",
+      "sha256": "6c9eac8ae2c17f38b0e7e35fa5159f9dfe540e0c99c70fed3c46fd5f03e7acef",
+      "mode": "0644",
+      "size": 34553,
+      "install": true
+    },
+    {
+      "source": "content/frames/idle-2.png",
+      "destination": "content/frames/idle-2.png",
+      "sha256": "48e121d608d7e2a549278f8923bc607c4a76ede4165d54225f17d8f568530df1",
+      "mode": "0644",
+      "size": 34423,
+      "install": true
+    },
+    {
+      "source": "content/frames/idle-3.png",
+      "destination": "content/frames/idle-3.png",
+      "sha256": "874587a3747829bc9e62daf4db3741454990ff1978b6afeed91c5403e0e4e75e",
+      "mode": "0644",
+      "size": 33952,
+      "install": true
+    },
+    {
+      "source": "content/frames/idle-4.png",
+      "destination": "content/frames/idle-4.png",
+      "sha256": "1f2e25394f5010db7360ff578acef2f37ade45a7744e4c1552903f7ffdb18147",
+      "mode": "0644",
+      "size": 33973,
+      "install": true
+    },
+    {
+      "source": "content/frames/idle-5.png",
+      "destination": "content/frames/idle-5.png",
+      "sha256": "16ab733d008a17720905962ee4b2029c8345b47b8607ab3d2b7b410e3637c8b6",
+      "mode": "0644",
+      "size": 34190,
+      "install": true
+    },
+    {
+      "source": "content/frames/wave-0.png",
+      "destination": "content/frames/wave-0.png",
+      "sha256": "b790cfbff2e6a8cc883e587b79d102b9db4a089f0d7354a72fa2364658a2ac1e",
+      "mode": "0644",
+      "size": 33699,
+      "install": true
+    },
+    {
+      "source": "content/frames/wave-1.png",
+      "destination": "content/frames/wave-1.png",
+      "sha256": "3974cfb36c9e4545228df3e538fc7e954f8759caf07f298faab8e511ff6b2b9f",
+      "mode": "0644",
+      "size": 34090,
+      "install": true
+    },
+    {
+      "source": "content/frames/wave-2.png",
+      "destination": "content/frames/wave-2.png",
+      "sha256": "d449f0fdc8f4df29ce9f591745f807fb579f6c53c94d025516348607dfbd76a9",
+      "mode": "0644",
+      "size": 33514,
+      "install": true
+    },
+    {
+      "source": "content/frames/wave-3.png",
+      "destination": "content/frames/wave-3.png",
+      "sha256": "0f393da6ca99c5c756c751e1c986bd501b5ffd0d2c2e2d4ef294d6d0862ded2b",
+      "mode": "0644",
+      "size": 33700,
+      "install": true
+    },
+    {
+      "source": "manifest.json",
+      "destination": "manifest.json",
+      "sha256": "ef290168fd4345e9f4a7b9d812bc457235bb8da170ac6c78f0179c6d7a0ff5d7",
+      "mode": "0644",
+      "size": 1275,
+      "install": true
+    },
+    {
+      "source": "service/Main.qml",
+      "destination": "service/Main.qml",
+      "sha256": "70e6c50835365a71de02246264887501b393bc8b56b3a688056067f0d6d6b8f0",
+      "mode": "0644",
+      "size": 56,
+      "install": true
+    }
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "mini-alita",
+  "name": "Mini Alita",
+  "version": "0.1.0",
+  "author": "Apersant1 <44946280+Apersant1@users.noreply.github.com>",
+  "description": "An animated desktop companion that waves when clicked. Includes a reduced-motion setting and works offline.",
+  "license": "MIT",
+  "official": false,
+  "hosts": [
+    "desktopWidget"
+  ],
+  "entryPoints": {
+    "main": "service/Main.qml",
+    "content": "content/Widget.qml"
+  },
+  "files": [
+    "ASSETS.md",
+    "assets/preview-widget.png",
+    "content/PetSprite.qml",
+    "content/frames/idle-0.png",
+    "content/frames/idle-1.png",
+    "content/frames/idle-2.png",
+    "content/frames/idle-3.png",
+    "content/frames/idle-4.png",
+    "content/frames/idle-5.png",
+    "content/frames/wave-0.png",
+    "content/frames/wave-1.png",
+    "content/frames/wave-2.png",
+    "content/frames/wave-3.png"
+  ],
+  "capabilities": {
+    "densities": [
+      "compact",
+      "full"
+    ]
+  },
+  "defaults": {
+    "host": "desktopWidget",
+    "label": "Mini Alita"
+  },
+  "dependencies": {
+    "commands": []
+  },
+  "metadata": {
+    "settings": [
+      {
+        "key": "reduceMotion",
+        "type": "toggle",
+        "label": "Reduce motion",
+        "group": "Mini Alita",
+        "default": false
+      }
+    ]
+  }
+}

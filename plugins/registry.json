@@ -1561,6 +1561,35 @@
         "desktopWidget"
       ],
       "lastUpdated": "2026-11-24"
+    },
+    {
+      "id": "mini-alita",
+      "name": "Mini Alita",
+      "version": "0.1.0",
+      "path": "plugins/mini-alita",
+      "author": "Apersant1 <44946280+Apersant1@users.noreply.github.com>",
+      "summary": "An animated desktop companion that waves when clicked.",
+      "description": "An animated desktop companion that waves when clicked. Includes a reduced-motion setting and works offline.",
+      "tags": [
+        "desktop-widget"
+      ],
+      "accent": "#ff524d",
+      "surface": "#171519",
+      "preview": "assets/preview-widget.png",
+      "screenshots": [
+        "assets/preview-widget.png"
+      ],
+      "manifest": "product-manifest.json",
+      "manifestSha256": "83e8c22bede7baa81f22a8b49783dae38dec114722396f43b4feaeb572df3b67",
+      "official": false,
+      "tagline": "An animated desktop companion that waves when clicked.",
+      "icon": "",
+      "hosts": [
+        "desktopWidget"
+      ],
+      "lastUpdated": "2026-12-14",
+      "upstream": "https://github.com/Apersant1/mini-alita",
+      "license": "MIT"
     }
   ]
 }
