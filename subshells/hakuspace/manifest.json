@@ -475,28 +475,12 @@
       "source": "data/settings/hakuspace-settings.json"
     },
     {
-      "destination": "data/upstream/UPDATE.md",
-      "install": true,
-      "mode": "0644",
-      "sha256": "7697f31795ccc108eea7cb1f506e3c46ff4405f9fe5a503ad1760c1cddf9d428",
-      "size": 21952,
-      "source": "data/upstream/UPDATE.md"
-    },
-    {
       "destination": "data/upstream/contributions.json",
       "install": true,
       "mode": "0644",
       "sha256": "0e2217f646cfc050004d4875da75f1d902f8e0855719f9588de68196832a5580",
       "size": 4328,
       "source": "data/upstream/contributions.json"
-    },
-    {
-      "destination": "data/upstream/credits.json",
-      "install": true,
-      "mode": "0644",
-      "sha256": "6243cd67dc38c8599a7de759821c7531daa31412d1d4896908e343733bee6f38",
-      "size": 10641,
-      "source": "data/upstream/credits.json"
     },
     {
       "destination": "data/upstream/divergence.json",
@@ -521,14 +505,6 @@
       "sha256": "43f58dec6cfa9a20f7885986bc17ff44314bbf13a1d3414c348d6aca4cb537fd",
       "size": 98144,
       "source": "data/upstream/lock.json"
-    },
-    {
-      "destination": "data/upstream/report.json",
-      "install": true,
-      "mode": "0644",
-      "sha256": "c6c95cd5c0be0b0089d595adfb8e1a0418a464ca6b1707917b6abbc0b1f16354",
-      "size": 209800,
-      "source": "data/upstream/report.json"
     },
     {
       "destination": "item.toml",
@@ -2907,7 +2883,7 @@
       ]
     },
     "desktop": {
-      "bytes": 2957246,
+      "bytes": 2714853,
       "files": [
         "adapters/qml/hakuspace/services/AgendaStore.qml",
         "adapters/qml/hakuspace/services/AppState.qml",
@@ -2965,13 +2941,10 @@
         "data/presets/hakuspace-yellow-light.json",
         "data/presets/hakuspace-yellow.json",
         "data/settings/hakuspace-settings.json",
-        "data/upstream/UPDATE.md",
         "data/upstream/contributions.json",
-        "data/upstream/credits.json",
         "data/upstream/divergence.json",
         "data/upstream/integration.json",
         "data/upstream/lock.json",
-        "data/upstream/report.json",
         "preview.webp",
         "qml/components/bar/hakuspace/Main.qml",
         "qml/components/clipboard/hakuspace-clipboard/Main.qml",
