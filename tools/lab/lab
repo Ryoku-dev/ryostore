@@ -1,0 +1,192 @@
+#!/usr/bin/env bash
+# The Hyperion lab: a systemd-nspawn container on disk that runs the released
+# Ryoku desktop, headless, so an item can be measured away from a live desktop.
+# README.md beside this file explains each command.
+set -euo pipefail
+
+HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+CHECKOUT=$(cd -- "$HERE/../.." && pwd)
+LAB=/var/lib/ryoku-lab
+ROOT=$LAB/root
+CAPTURES=$LAB/captures
+MACHINE=ryoku-lab
+UNIT=ryoku-lab.service
+LAB_USER=tester
+LAB_UID=1000
+SHELL_LOG=/home/$LAB_USER/.local/state/ryoku/surfaces/shell.log
+RYOKU_KEYRING=${RYOKU_KEYRING:-/usr/share/pacman/keyrings/ryoku.gpg}
+RYOKU_FINGERPRINT=EB6D3C0F55A7B3CABA6B2838847B274F025DD6E3
+
+PACKAGES=(
+  ryoku-desktop ryoku-desktop-niri                 # the desktop users run
+  mesa vulkan-radeon pciutils                      # GPU rendering, and its name in a record
+  pipewire-pulse pipewire-jack wireplumber         # without Pulse the daemon's pactl watchers respawn
+  qt6-multimedia-ffmpeg noto-fonts
+)
+
+usage() {
+  cat <<'EOF'
+usage: lab COMMAND (as root)
+  build              create the container, or update its packages (stop it first)
+  boot [CHECKOUT]    boot it with a Store checkout read-only at /store (default: this one)
+  desktop [stop]     start (or restart) the desktop, or stop it
+  install ID...      install subshells from the booted checkout
+  select ID          switch the desktop to an installed subshell
+  measure ID...      install and measure each item alone; records land in captures/measurements
+  shot NAME          save captures/NAME.png
+  log                print the shell log
+  user COMMAND...    run a command in the desktop session
+  stop               power the container off
+  remove             delete the container and everything in it
+EOF
+  exit 2
+}
+
+die() { echo "lab: $*" >&2; exit 1; }
+
+running() { systemctl is-active --quiet "$UNIT"; }
+
+need_running() { running || die "the lab is not running; run: lab boot"; }
+
+# Run as the desktop user, with the variables the session exported to its user manager.
+as_user() {
+  need_running
+  systemd-run --machine="$MACHINE" --uid="$LAB_UID" --quiet --collect --wait --pipe \
+    --property=WorkingDirectory=/home/$LAB_USER -- /usr/local/bin/lab-session run "$@"
+}
+
+build() {
+  running && die "the lab is running; run: lab stop"
+  for tool in pacstrap systemd-nspawn gpg; do
+    command -v "$tool" >/dev/null || die "missing $tool (pacman -S arch-install-scripts)"
+  done
+  install -d -m 0755 "$LAB" "$ROOT"
+  install -d -m 0755 -o "${SUDO_UID:-0}" -g "${SUDO_GID:-0}" "$CAPTURES"
+
+  # A keyring and config of its own: the host's pacman state is never read or written.
+  local conf=$LAB/pacman.conf gpgdir=$ROOT/etc/pacman.d/gnupg
+  if [[ ! -e $ROOT/etc/ryoku-lab ]]; then
+    gpg --show-keys --with-colons "$RYOKU_KEYRING" | grep -q "^fpr:.*:$RYOKU_FINGERPRINT:" \
+      || die "$RYOKU_KEYRING is not the Ryoku release keyring"
+    cat >"$conf" <<'EOF'
+[options]
+Architecture = auto
+SigLevel = Required DatabaseOptional
+ParallelDownloads = 8
+[ryoku]
+SigLevel = Required
+Server = https://repo.ryoku.dev/stable/channels/testing/$arch
+[core]
+Server = https://fastly.mirror.pkgbuild.com/$repo/os/$arch
+Server = https://mirrors.kernel.org/archlinux/$repo/os/$arch
+[extra]
+Server = https://fastly.mirror.pkgbuild.com/$repo/os/$arch
+Server = https://mirrors.kernel.org/archlinux/$repo/os/$arch
+EOF
+    install -d -m 0755 "$ROOT/etc/pacman.d"
+    pacman-key --gpgdir "$gpgdir" --init
+    pacman-key --gpgdir "$gpgdir" --populate archlinux
+    pacman-key --gpgdir "$gpgdir" --add "$RYOKU_KEYRING"
+    pacman-key --gpgdir "$gpgdir" --lsign-key "$RYOKU_FINGERPRINT"
+    gpgconf --homedir "$gpgdir" --kill all
+    # pacstrap verifies with the config's GPGDir, which must name the new keyring from outside.
+    sed "/^\[options\]/a GPGDir = $gpgdir" "$conf" >"$conf.bootstrap"
+    pacstrap -C "$conf.bootstrap" -G -M "$ROOT" base
+    rm "$conf.bootstrap"
+    touch "$ROOT/etc/ryoku-lab"
+  fi
+  install -m 0644 "$conf" "$ROOT/etc/pacman.conf"
+  # These hooks hold off sleep during an update and abort it when systemd is not running.
+  install -d -m 0755 "$ROOT/etc/pacman.d/hooks"
+  ln -sfn /dev/null "$ROOT/etc/pacman.d/hooks/94-ryoku-power-cutover-prepare.hook"
+  ln -sfn /dev/null "$ROOT/etc/pacman.d/hooks/95-ryoku-power-cutover.hook"
+
+  # Everything else installs inside the container, so no package script ever sees the host.
+  systemd-nspawn --quiet --directory="$ROOT" --machine="$MACHINE-build" --settings=no \
+    --register=no --link-journal=no --resolv-conf=copy-host --pipe \
+    pacman -Syu --needed --noconfirm "${PACKAGES[@]}"
+  systemd-nspawn --quiet --directory="$ROOT" --machine="$MACHINE-build" --settings=no \
+    --register=no --link-journal=no --private-network --pipe /bin/bash -euc "
+      id $LAB_USER >/dev/null 2>&1 || useradd --create-home --uid $LAB_UID $LAB_USER
+      mkdir -p /var/lib/systemd/linger /store /captures
+      chown $LAB_USER /captures  # owneridmap maps this owner to the folder's owner outside
+      touch /var/lib/systemd/linger/$LAB_USER
+      # The lab has no login screen, hardware or network for these to manage.
+      for unit in sddm display-manager systemd-networkd systemd-networkd-wait-online \
+          systemd-resolved NetworkManager NetworkManager-wait-online bluetooth; do
+        ln -sfn /dev/null /etc/systemd/system/\$unit.service
+      done
+      pacman -Scc --noconfirm >/dev/null"
+  echo "lab: built $(du -sh "$ROOT" | cut -f1), $(ryoku_version)"
+}
+
+ryoku_version() {
+  pacman --root "$ROOT" --config "$ROOT/etc/pacman.conf" -Q ryoku-desktop | cut -d' ' -f2
+}
+
+# The GPU that renders: the first AMD or Intel render node, unless LAB_GPU names one.
+render_node() {
+  local node
+  if [[ -n ${LAB_GPU:-} ]]; then echo "$LAB_GPU"; return; fi
+  for node in /sys/class/drm/renderD*; do
+    case $(<"$node/device/vendor") in 0x1002 | 0x8086) echo "/dev/dri/${node##*/}"; return ;; esac
+  done
+  die "no AMD or Intel render node; name one with LAB_GPU=/dev/dri/renderDN"
+}
+
+boot() {
+  local store gpu
+  store=$(realpath -- "${1:-$CHECKOUT}")
+  [[ -f $store/subshells/registry.json ]] || die "$store is not a Store checkout"
+  [[ -e $ROOT/etc/ryoku-lab ]] || die "no container yet; run: lab build"
+  running && die "already running; run: lab stop"
+  gpu=$(render_node)
+  install -m 0755 "$HERE/session" "$ROOT/usr/local/bin/lab-session"
+  systemd-run --quiet --collect --unit="$UNIT" --property=Delegate=yes --property=Type=notify \
+    --property=KillMode=mixed -- \
+    systemd-nspawn --quiet --boot --directory="$ROOT" --machine="$MACHINE" --settings=no \
+    --keep-unit --notify-ready=yes --link-journal=no --private-network --private-users=pick \
+    --bind="$gpu" --bind-ro="$store:/store" --bind="$CAPTURES:/captures:owneridmap"
+  echo "lab: booted $(ryoku_version) with $store on $gpu"
+}
+
+stop() {
+  systemctl stop "$UNIT" 2>/dev/null || true
+  echo "lab: stopped"
+}
+
+main() {
+  local command=${1:-}
+  [[ -n $command ]] || usage
+  shift
+  case $command in
+    build | stop) (( $# == 0 )) || usage; "$command" ;;
+    boot) (( $# <= 1 )) || usage; boot "$@" ;;
+    desktop)
+      [[ $# -eq 0 || $* == stop ]] || usage
+      as_user lab-session "${1:-start}"
+      ;;
+    install)
+      (( $# )) || usage
+      for id in "$@"; do as_user ryostore install subshells "$id"; done
+      ;;
+    select) (( $# == 1 )) || usage; as_user ryoku-shell shells apply "$1" ;;
+    measure)
+      (( $# )) || usage
+      as_user lab-session measure "$(ryoku_version)" "$@"
+      ;;
+    shot)
+      [[ $# -eq 1 && $1 =~ ^[A-Za-z0-9._-]+$ ]] || usage
+      as_user grim "/captures/$1.png"
+      echo "$CAPTURES/$1.png"
+      ;;
+    log) as_user cat "$SHELL_LOG" ;;
+    user) (( $# )) || usage; as_user "$@" ;;
+    remove) (( $# == 0 )) || usage; stop; rm -rf --one-file-system -- "$LAB"; echo "lab: removed $LAB" ;;
+    *) usage ;;
+  esac
+}
+
+[[ ${1:-} && ${1:-} != -h && ${1:-} != --help ]] || usage
+[[ $EUID -eq 0 ]] || die "run it as root"
+main "$@"
