@@ -13441,11 +13441,11 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/common/ThemeSet.qml": {
-      "blob": "7b5b02cd380b9a1aa81ddb9953f1c5d1cf08331d",
+      "blob": "eba983dd4e81bb7c72a138f1b94a99fdb5713423",
       "path": "sekaipop/modules/common/ThemeSet.qml",
-      "sha256": "3855614831e31bd1e46668d2610f3b115fdeff404d95b8a74ed1448e3cad14de",
-      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
-      "transformed": "d9c20c07506e4e9658038888a22e1ec5d468107672dd948ba7dd7428d43ee7e1",
+      "sha256": "e727cf11c947d03bfe3ccf7208534ed3513a3428edbdfa138a7f2ba3982a4145",
+      "since": "da9f4f598d9b28cd3156513c1828feb65e48f1a3",
+      "transformed": "b80f53f77d46ce4d2253dab651092144ce3ca22b2be24b8b41e6bf12daf6879c",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/common/functions/AppUsage.js": {
@@ -13470,6 +13470,14 @@
       "sha256": "134f6b69d9c4dccf4ad7c87a03e19d406bb0d8e4225b51f7a30ced4157751283",
       "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
       "transformed": "134f6b69d9c4dccf4ad7c87a03e19d406bb0d8e4225b51f7a30ced4157751283",
+      "upstream": "Blapples/SekaiPop"
+    },
+    "qml/modules/common/functions/CustomPalettes.js": {
+      "blob": "0faa2e5666bdd9fcdeb08ffe3158953417eaca7b",
+      "path": "sekaipop/modules/common/functions/CustomPalettes.js",
+      "sha256": "dcc8b5255d35edf964bc2dbacf9edddb4145dca29c75c15167ab300763debe04",
+      "since": "da9f4f598d9b28cd3156513c1828feb65e48f1a3",
+      "transformed": "dcc8b5255d35edf964bc2dbacf9edddb4145dca29c75c15167ab300763debe04",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/common/functions/EditGridMath.js": {
@@ -13518,6 +13526,14 @@
       "sha256": "6875a611dfc26f092b7753b8ce57222b58b40d896cefbf4859ff89ef0a8754c9",
       "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
       "transformed": "6875a611dfc26f092b7753b8ce57222b58b40d896cefbf4859ff89ef0a8754c9",
+      "upstream": "Blapples/SekaiPop"
+    },
+    "qml/modules/common/functions/HyprmonMath.js": {
+      "blob": "6ea3f1eeac1209cd6a8d0a0445f235123c04ba0d",
+      "path": "sekaipop/modules/common/functions/HyprmonMath.js",
+      "sha256": "d2a218be9dfa390c8653eec195d7d3326acd937cbfc7a592df6f6bda8decc078",
+      "since": "da9f4f598d9b28cd3156513c1828feb65e48f1a3",
+      "transformed": "d2a218be9dfa390c8653eec195d7d3326acd937cbfc7a592df6f6bda8decc078",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/common/functions/IconMap.js": {
@@ -13654,6 +13670,14 @@
       "sha256": "90abc29b1a6fb622f6cd54fa478bed53e82592c54da20f566ce377646ba35dc4",
       "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
       "transformed": "90abc29b1a6fb622f6cd54fa478bed53e82592c54da20f566ce377646ba35dc4",
+      "upstream": "Blapples/SekaiPop"
+    },
+    "qml/modules/common/functions/ShellFont.js": {
+      "blob": "c79eb7eb8affec47ffff2e71358c2e455920d540",
+      "path": "sekaipop/modules/common/functions/ShellFont.js",
+      "sha256": "3eb97de6c2661f7198965bd5f0302a23faa4376703522a61ab690b49236d7d7b",
+      "since": "da9f4f598d9b28cd3156513c1828feb65e48f1a3",
+      "transformed": "3eb97de6c2661f7198965bd5f0302a23faa4376703522a61ab690b49236d7d7b",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/common/functions/WallhavenMath.js": {
@@ -14681,11 +14705,11 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/equalizer/PadScreen.qml": {
-      "blob": "8b5abd98a4d26555f3deb47cd562cb524f00ded5",
+      "blob": "685899d23cb7eb26a536972a7df9d04805cb9263",
       "path": "sekaipop/modules/sekai/equalizer/PadScreen.qml",
-      "sha256": "a3a8cbc7f7e43146f2ad7cbf1280c60e521b301128fe8f41cbe5252d98bdad5a",
-      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
-      "transformed": "6c1e9a5ce4d065d48556f8a7f501bbc286d76320f8f81e4933df70f763a94fdb",
+      "sha256": "5d3677ea371689309be78b768351021b193a94d62668d7e07eee92734110b9ba",
+      "since": "da9f4f598d9b28cd3156513c1828feb65e48f1a3",
+      "transformed": "4c07b1444f16982df5615e7197eda0ba13143f2e29ab01e43910df4e220710e6",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/equalizer/PadShoulder.qml": {
@@ -15328,6 +15352,14 @@
       "transformed": "b30f929805cba975b0bd764787c02c2aec463b1b22a98dc15d421736fdc54900",
       "upstream": "Blapples/SekaiPop"
     },
+    "qml/modules/tansu/settings/SettingsPageDesktop.qml": {
+      "blob": "d0e6ac141fb16bb6670982728c5d70ee424ed0ca",
+      "path": "sekaipop/modules/sekai/settings/SettingsPageDesktop.qml",
+      "sha256": "da0f63fa7d525dfad343dbe569700ac9cc3e76d683961d4e34aa7f0f05c4c274",
+      "since": "da9f4f598d9b28cd3156513c1828feb65e48f1a3",
+      "transformed": "d6b8faab4a2223b0f6c42f243c005400013719af7345fb520167bba159d8adc9",
+      "upstream": "Blapples/SekaiPop"
+    },
     "qml/modules/tansu/settings/SettingsPageQuick.qml": {
       "blob": "c82d780ccd2e05b9bbe68ca2d276b7188a8f6f46",
       "path": "sekaipop/modules/sekai/settings/SettingsPageQuick.qml",
@@ -15664,6 +15696,14 @@
       "transformed": "de33ebbc897fec4dc76c8ac5f7b78eec622801275717153f7142e46fa542a08f",
       "upstream": "Blapples/SekaiPop"
     },
+    "qml/services/DesktopPresetService.qml": {
+      "blob": "60f3e7848a92d1803c0280bd79d7fe20a2dcbe94",
+      "path": "sekaipop/services/DesktopPresetService.qml",
+      "sha256": "4ddc1ec586a69e4d86fc0eef350bee870adb9160dd6229bc1828b2d5c6c670c5",
+      "since": "da9f4f598d9b28cd3156513c1828feb65e48f1a3",
+      "transformed": "ee520e2358d481d6cf2040e6444d79066d55b5ba271abb299704cf38a0f6793c",
+      "upstream": "Blapples/SekaiPop"
+    },
     "qml/services/DiscordVoiceService.qml": {
       "blob": "975a58369480c089614c4d8c895a6868a3a5ec53",
       "path": "sekaipop/services/DiscordVoiceService.qml",
@@ -15737,11 +15777,11 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/services/PaletteService.qml": {
-      "blob": "b5a10a9f1643eb3a459a1a62ee1804abf56d8655",
+      "blob": "4e3f7f04ecc1b8bc7499d81e14a7b98023c7ce80",
       "path": "sekaipop/services/PaletteService.qml",
-      "sha256": "b699d15c70dddbfe178c21085d54780ec0a1796c69fb945c5155834aa1fa54d2",
-      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
-      "transformed": "de07f88d425a351757be8d67bda60fe61646ba1f67883fa2fe0db512dbf59b08",
+      "sha256": "924f7fe673aaba7d0c20d813d0f9b11021381208227ce135d859ac5dab357702",
+      "since": "da9f4f598d9b28cd3156513c1828feb65e48f1a3",
+      "transformed": "f011633ef48f1efe92f2ba8217a263e947df64437b369030727cd287c5cee61c",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/services/PinnedAppsService.qml": {
@@ -15776,6 +15816,14 @@
       "transformed": "8a3227dd5d8f181095b58593c7527610e5f2b50b96ae556ad3db297a72259957",
       "upstream": "Blapples/SekaiPop"
     },
+    "qml/services/SettingsService.qml": {
+      "blob": "75e25568688b343ed9f4730859c633a585ecb8e7",
+      "path": "sekaipop/services/SettingsService.qml",
+      "sha256": "dc00584b36debccb045a5dcd18ab023cba240e667b9a967879888ae7b91c0b71",
+      "since": "da9f4f598d9b28cd3156513c1828feb65e48f1a3",
+      "transformed": "845f917ed95b28fd75294a4c1aa25bee3b8152fb31d83418d6f18ad1d0a54d84",
+      "upstream": "Blapples/SekaiPop"
+    },
     "qml/services/ShelfService.qml": {
       "blob": "2c2650205e37d4172ae5aebd31a3d24ead934e91",
       "path": "sekaipop/services/ShelfService.qml",
@@ -15790,6 +15838,14 @@
       "sha256": "844412bf1a76310fb057a96d04bb91bb39206068c286d36b059c26cdf6bedcef",
       "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
       "transformed": "955cb30eb00b4ff16eaf4163546c64056c3aea464f300c87a18812d40e198a20",
+      "upstream": "Blapples/SekaiPop"
+    },
+    "qml/services/ThemeService.qml": {
+      "blob": "52cb0af4446d4cb7bb1a0e2efa2daf723b086c61",
+      "path": "sekaipop/services/ThemeService.qml",
+      "sha256": "ab2a0979dcaf9a69a015730d76f743d72a0e34aa6510c8c802984e497afc2b42",
+      "since": "da9f4f598d9b28cd3156513c1828feb65e48f1a3",
+      "transformed": "8b87b6aaa94a107cc585d90fa0f8bf955ec43ca33cd68be8c59f9d7d312463c6",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/services/TimerService.qml": {
