@@ -46,4 +46,3 @@ singleton DrunHistory 1.0 DrunHistory.qml
 singleton RyokuSession 1.0 RyokuSession.qml
 singleton RyokuBridge 1.0 RyokuBridge.qml
 singleton ClipboardHistory 1.0 ClipboardHistory.qml
-singleton HakuThemes 1.0 HakuThemes.qml

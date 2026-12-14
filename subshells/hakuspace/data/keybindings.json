@@ -2430,1662 +2430,6 @@
     {
       "inventory": [
         {
-          "chord": "SUPER+Q",
-          "definition": "hl.bind(mainMod .. \" + Q\", hl.dsp.exec_cmd(\"kitty\"))",
-          "id": "0b5820ff396816b8",
-          "line": 17,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+C",
-          "definition": "hl.bind(mainMod .. \" + C\", hl.dsp.window.close())",
-          "id": "746388d35d7d8d5c",
-          "line": 18,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+E",
-          "definition": "hl.bind(mainMod .. \" + E\", hl.dsp.exec_cmd(\"xdg-open $HOME\"))",
-          "id": "dd222aeecec9d237",
-          "line": 19,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SPACE",
-          "definition": "hl.bind(mainMod .. \" + Space\", hl.dsp.exec_cmd(\"$HOME/.local/bin/launcher.sh drun\"))",
-          "id": "54d98bc9f17e4506",
-          "line": 20,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+B",
-          "definition": "hl.bind(mainMod .. \" + B\", hl.dsp.exec_cmd(\"$HOME/.local/bin/open_browser.sh\"))",
-          "id": "40afb01d7ea98eef",
-          "line": 21,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SLASH",
-          "definition": "hl.bind(mainMod .. \" + SLASH\", hl.dsp.exec_cmd(\"$HOME/.local/bin/launcher.sh emoji\"))",
-          "id": "942fa597d23a770f",
-          "line": 22,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+R",
-          "definition": "hl.bind(mainMod .. \" + R\", hl.dsp.exec_cmd(\"$HOME/.local/bin/temp_note.sh\"))",
-          "id": "413e8ac7cb32f0af",
-          "line": 23,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+I",
-          "definition": "hl.bind(mainMod .. \" + I\", hl.dsp.exec_cmd(\"$HOME/.local/bin/settings_manager.sh\"))",
-          "id": "88222d1185d5d551",
-          "line": 24,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+N",
-          "definition": "hl.bind(mainMod .. \" + N\", hl.dsp.exec_cmd(\"$HOME/.local/bin/notif.sh toggle\"))",
-          "id": "89eb83008b93036b",
-          "line": 25,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+V",
-          "definition": "hl.bind(mainMod .. \" + V\",    hl.dsp.exec_cmd(\"$HOME/.local/bin/clipboard_menu.sh\"))",
-          "id": "d2f889f262ac35e3",
-          "line": 28,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+V",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + V\", hl.dsp.exec_cmd(\"$HOME/.local/bin/clipboard_menu.sh --wipe\"))",
-          "id": "5c1aeb3bd6fb950c",
-          "line": 29,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+K",
-          "definition": "hl.bind(mainMod .. \" + K\",         hl.dsp.exec_cmd(\"$HOME/.local/bin/record.sh\"))",
-          "id": "529f13ce6d37675e",
-          "line": 30,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+K",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + K\", hl.dsp.exec_cmd(\"$HOME/.local/bin/record.sh --select\"))",
-          "id": "446b004c4dff4b31",
-          "line": 31,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+TAB",
-          "definition": "hl.bind(mainMod .. \" + TAB\",   hl.dsp.exec_cmd(\"$HOME/.local/bin/hakumenu.sh\"))",
-          "id": "2b7a663bc8171a0f",
-          "line": 32,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+GRAVE",
-          "definition": "hl.bind(mainMod .. \" + GRAVE\", hl.dsp.exec_cmd(\"$HOME/.local/bin/navigation.sh toggle\"))",
-          "id": "cbbaaa3c1c8032bb",
-          "line": 33,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+Y",
-          "definition": "hl.bind(mainMod .. \" + Y\",     hl.dsp.exec_cmd(\"$HOME/.local/bin/wallpaper_select.sh --simple\"))",
-          "id": "3064021085b754c9",
-          "line": 34,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+Y",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + Y\", hl.dsp.exec_cmd(\"$HOME/.local/bin/wallpaper_select.sh --shell\"))",
-          "id": "56464e1889c6733e",
-          "line": 35,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+E",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + E\", hl.dsp.exec_cmd(\"$HOME/.local/bin/exit.sh\"))",
-          "id": "9459745ad4e2c83b",
-          "line": 36,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+Q",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + Q\", hl.dsp.exec_cmd(\"$HOME/.local/bin/shutdown.sh\"))",
-          "id": "b5ab024e914dc6d3",
-          "line": 37,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+T",
-          "definition": "hl.bind(mainMod .. \" + T\",     hl.dsp.exec_cmd(\"$HOME/.local/bin/cava_manager.sh\"))",
-          "id": "46d74d67426f1cd3",
-          "line": 39,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+T",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + T\", hl.dsp.exec_cmd(\"$HOME/.local/bin/cava_manager.sh --position\"))",
-          "id": "822a3ba56ce75b38",
-          "line": 40,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+P",
-          "definition": "hl.bind(mainMod .. \" + P\", hl.dsp.exec_cmd(\"$HOME/.local/bin/screenshot.sh\"))",
-          "id": "fe765120517704e8",
-          "line": 41,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+P",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + P\", hl.dsp.exec_cmd(\"$HOME/.local/bin/screenshot.sh --fullscreen\"))",
-          "id": "8a5978425121aefa",
-          "line": 42,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+Z",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + Z\", hl.dsp.exec_cmd(\"$HOME/.local/bin/statusbar_manager.sh --cycle\"))",
-          "id": "6a23f143d16a1e1d",
-          "line": 44,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+Z",
-          "definition": "hl.bind(mainMod .. \" + Z\", hl.dsp.exec_cmd(\"$HOME/.local/bin/taskbar_manager.sh --toggle\"))",
-          "id": "ac4d2642e6d0e634",
-          "line": 45,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+Z",
-          "definition": "hl.bind(mainMod .. \" + CTRL + Z\", hl.dsp.exec_cmd(\"$HOME/.local/bin/statusbar_manager.sh --toggle\"))",
-          "id": "42ecb49f7afeeeba",
-          "line": 46,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "ALT+TAB",
-          "definition": "hl.bind(\"ALT + TAB\", function() windowNavigator(\"next\") end)",
-          "id": "b2553839aee84a87",
-          "line": 59,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "ALT+SHIFT+TAB",
-          "definition": "hl.bind(\"ALT + SHIFT + TAB\", function() windowNavigator(\"previous\") end)",
-          "id": "20d3125fe27a5745",
-          "line": 60,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "ALT+ALT_L",
-          "definition": "hl.bind(\"ALT + ALT_L\", function() windowNavigator(\"commit\") end, { release = true, transparent = true, ignore_mods = true, non_consuming = true })",
-          "id": "d25dbe9ce67558be",
-          "line": 62,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "ALT+ALT_R",
-          "definition": "hl.bind(\"ALT + ALT_R\", function() windowNavigator(\"commit\") end, { release = true, transparent = true, ignore_mods = true, non_consuming = true })",
-          "id": "64588f1c4fdc6d32",
-          "line": 63,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+W",
-          "definition": "hl.bind(mainMod .. \" + W\", hl.dsp.window.float({ action = \"toggle\" }))",
-          "id": "59c49d20968f2f5e",
-          "line": 66,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+F",
-          "definition": "hl.bind(mainMod .. \" + F\", hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"toggle\" }))",
-          "id": "f543095ada9f61e8",
-          "line": 67,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+F",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + F\", hl.dsp.window.fullscreen({ mode = \"fullscreen\", action = \"toggle\" }))",
-          "id": "3d1b27541626b5e1",
-          "line": 68,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+D",
-          "definition": "hl.bind(mainMod .. \" + D\", hl.dsp.layout(\"colresize +0.1\"))",
-          "id": "40eef5e85669a79d",
-          "line": 71,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+D",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + D\", hl.dsp.layout(\"colresize -0.1\"))",
-          "id": "c5f9797d6214cec9",
-          "line": 72,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+A",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + A\", hl.dsp.layout(\"swapcol l\"))",
-          "id": "8ae5765ace5bf696",
-          "line": 74,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+LEFT",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + left\", hl.dsp.layout(\"swapcol l\"))",
-          "id": "9a06fa4c20b39777",
-          "line": 75,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+S",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + S\", hl.dsp.layout(\"swapcol r\"))",
-          "id": "f23b64ed7bbc7991",
-          "line": 76,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+RIGHT",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + right\", hl.dsp.layout(\"swapcol r\"))",
-          "id": "c2eb99a66b7c0c97",
-          "line": 77,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+Z",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + Z\", hl.dsp.layout(\"consume\"))",
-          "id": "4c8246dd434a4fc2",
-          "line": 78,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+LEFT",
-          "definition": "hl.bind(mainMod .. \" + left\",  hl.dsp.focus({ direction = \"left\" }))",
-          "id": "26ab518f1e145681",
-          "line": 81,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+RIGHT",
-          "definition": "hl.bind(mainMod .. \" + right\", hl.dsp.focus({ direction = \"right\" }))",
-          "id": "4b1a7c68764469a7",
-          "line": 82,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+UP",
-          "definition": "hl.bind(mainMod .. \" + up\",    hl.dsp.focus({ direction = \"up\" }))",
-          "id": "2fc618942c25901c",
-          "line": 83,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+DOWN",
-          "definition": "hl.bind(mainMod .. \" + down\",  hl.dsp.focus({ direction = \"down\" }))",
-          "id": "66b119004d0128f6",
-          "line": 84,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+A",
-          "definition": "hl.bind(mainMod .. \" + A\",     hl.dsp.focus({ direction = \"left\" }))",
-          "id": "ac5c47b5d78f5f33",
-          "line": 86,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+S",
-          "definition": "hl.bind(mainMod .. \" + S\",     hl.dsp.focus({ direction = \"right\" }))",
-          "id": "07d63466bba551cc",
-          "line": 87,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER",
-          "definition": "hl.bind(mainMod .. \" + \" .. key,             hl.dsp.focus({ workspace = i}))",
-          "id": "bad0ea48464dbc19",
-          "line": 93,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + \" .. key,     hl.dsp.window.move({ workspace = i }))",
-          "id": "f9699102e8e3ea47",
-          "line": 94,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+X",
-          "definition": "hl.bind(mainMod .. \" + X\",             hl.dsp.workspace.toggle_special(\"magic\"))",
-          "id": "a05d389e73f10397",
-          "line": 98,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+GRAVE",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + GRAVE\", hl.dsp.window.move({ workspace = \"special:magic\" }))",
-          "id": "822f346971faaebb",
-          "line": 99,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+MOUSE_DOWN",
-          "definition": "hl.bind(mainMod .. \" + mouse_down\", hl.dsp.focus({ workspace = \"r+1\" }))",
-          "id": "343228906246eae1",
-          "line": 102,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+MOUSE_UP",
-          "definition": "hl.bind(mainMod .. \" + mouse_up\",   hl.dsp.focus({ workspace = \"r-1\" }))",
-          "id": "b91456c2a5b0f024",
-          "line": 103,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+MOUSE:272",
-          "definition": "hl.bind(mainMod .. \" + mouse:272\", hl.dsp.window.drag(),   { mouse = true })",
-          "id": "a74d4875f5cf1498",
-          "line": 106,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+MOUSE:273",
-          "definition": "hl.bind(mainMod .. \" + mouse:273\", hl.dsp.window.resize(), { mouse = true })",
-          "id": "a03ac5abb02a984c",
-          "line": 107,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "XF86AUDIORAISEVOLUME",
-          "definition": "hl.bind(\"XF86AudioRaiseVolume\", hl.dsp.exec_cmd(\"$HOME/.local/bin/level_control.sh volume-up\"),       { locked = true, repeating = true })",
-          "id": "384302ef11bb5f2f",
-          "line": 110,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "XF86AUDIOLOWERVOLUME",
-          "definition": "hl.bind(\"XF86AudioLowerVolume\", hl.dsp.exec_cmd(\"$HOME/.local/bin/level_control.sh volume-down\"),     { locked = true, repeating = true })",
-          "id": "0e3b8928bdcaa38e",
-          "line": 111,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "XF86AUDIOMUTE",
-          "definition": "hl.bind(\"XF86AudioMute\",        hl.dsp.exec_cmd(\"$HOME/.local/bin/level_control.sh volume-mute\"),     { locked = true, repeating = true })",
-          "id": "49bbcb0db420debb",
-          "line": 112,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "XF86AUDIOMICMUTE",
-          "definition": "hl.bind(\"XF86AudioMicMute\",     hl.dsp.exec_cmd(\"$HOME/.local/bin/level_control.sh mic-mute\"),        { locked = true, repeating = true })",
-          "id": "a6a34945161e2694",
-          "line": 113,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "XF86MONBRIGHTNESSUP",
-          "definition": "hl.bind(\"XF86MonBrightnessUp\",  hl.dsp.exec_cmd(\"$HOME/.local/bin/level_control.sh brightness-up\"),   { locked = true, repeating = true })",
-          "id": "4d9cdff7201c885c",
-          "line": 114,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "XF86MONBRIGHTNESSDOWN",
-          "definition": "hl.bind(\"XF86MonBrightnessDown\",hl.dsp.exec_cmd(\"$HOME/.local/bin/level_control.sh brightness-down\"), { locked = true, repeating = true })",
-          "id": "f268118a9aa1bde9",
-          "line": 115,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "XF86AUDIONEXT",
-          "definition": "hl.bind(\"XF86AudioNext\",  hl.dsp.exec_cmd(\"playerctl next\"),       { locked = true })",
-          "id": "9a3e1741cf68bf27",
-          "line": 118,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "XF86AUDIOPAUSE",
-          "definition": "hl.bind(\"XF86AudioPause\", hl.dsp.exec_cmd(\"playerctl play-pause\"), { locked = true })",
-          "id": "dad782a29e3951bf",
-          "line": 119,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "XF86AUDIOPLAY",
-          "definition": "hl.bind(\"XF86AudioPlay\",  hl.dsp.exec_cmd(\"playerctl play-pause\"), { locked = true })",
-          "id": "114b970ed5fc2ba3",
-          "line": 120,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "XF86AUDIOPREV",
-          "definition": "hl.bind(\"XF86AudioPrev\",  hl.dsp.exec_cmd(\"playerctl previous\"),   { locked = true })",
-          "id": "8e8b810e90e87758",
-          "line": 121,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+F1",
-          "definition": "hl.bind(mainMod .. \" + F1\", function ()",
-          "id": "345e80706a2131b8",
-          "line": 125,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+L",
-          "definition": "hl.bind(mainMod .. \" + L\", function ()",
-          "id": "9ec65258814c06fc",
-          "line": 144,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+U",
-          "definition": "hl.bind(mainMod .. \" + U\", zoom)",
-          "id": "1698785701072407",
-          "line": 195,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+EQUAL",
-          "definition": "hl.bind(mainMod .. \" + equal\", function() zoom(0.5) end)",
-          "id": "8ae706bf9f8421e6",
-          "line": 196,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+MINUS",
-          "definition": "hl.bind(mainMod .. \" + minus\", function() zoom(-0.5) end)",
-          "id": "61031d96f728f776",
-          "line": 197,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+MOUSE:274",
-          "definition": "hl.bind(mainMod .. \" + mouse:274\", function() zoom(-0.5) end)",
-          "id": "998d2ef17a8e73bc",
-          "line": 198,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+MOUSE:274",
-          "definition": "hl.bind(mainMod .. \" + SHIFT + mouse:274\", function() zoom(0.5) end)",
-          "id": "96fe9144e9db5ca4",
-          "line": 199,
-          "source": "src/home/.config/hypr/config/keybinding.lua"
-        }
-      ],
-      "path": "src/home/.config/hypr/config/keybinding.lua",
-      "sha256": "f7b60cdddee4033a9c07968a6d1fa363be4c8fe95d5d01376b9ecf0b7ac89bad"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "SUPER+ALT+R",
-          "definition": "bind=SUPER+ALT,R,reload_config",
-          "id": "2c354dbe4d42e7f9",
-          "line": 11,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "CTRL+ALT+DELETE",
-          "definition": "bind=CTRL+ALT,Delete,quit",
-          "id": "05df2fb625de1646",
-          "line": 12,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+Q",
-          "definition": "bind=SUPER,Q,spawn,kitty",
-          "id": "1c3404152d63fca4",
-          "line": 15,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+C",
-          "definition": "bind=SUPER,C,killclient",
-          "id": "effb8e1a3bc1d0a1",
-          "line": 16,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+E",
-          "definition": "bind=SUPER,E,spawn,xdg-open $HOME",
-          "id": "9196a405b69c9c52",
-          "line": 17,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SPACE",
-          "definition": "bind=SUPER,Space,spawn,$HOME/.local/bin/launcher.sh drun",
-          "id": "c4151f015d9584bc",
-          "line": 18,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+B",
-          "definition": "bind=SUPER,B,spawn,$HOME/.local/bin/open_browser.sh",
-          "id": "0bab3a5c7f205216",
-          "line": 19,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SLASH",
-          "definition": "bind=SUPER,SLASH,spawn,$HOME/.local/bin/launcher.sh emoji",
-          "id": "34455957a494492b",
-          "line": 20,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+R",
-          "definition": "bind=SUPER,R,spawn,$HOME/.local/bin/temp_note.sh",
-          "id": "a156555c71008280",
-          "line": 21,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+I",
-          "definition": "bind=SUPER,I,spawn,$HOME/.local/bin/settings_manager.sh",
-          "id": "12b7bf9e3f04293f",
-          "line": 22,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+N",
-          "definition": "bind=SUPER,N,spawn,$HOME/.local/bin/notif.sh toggle",
-          "id": "8f980368fef94e40",
-          "line": 23,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+V",
-          "definition": "bind=SUPER,V,spawn,$HOME/.local/bin/clipboard_menu.sh",
-          "id": "210d44d8610fb716",
-          "line": 26,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+V",
-          "definition": "bind=SUPER+SHIFT,V,spawn,$HOME/.local/bin/clipboard_menu.sh --wipe",
-          "id": "b6d9f3f14ffaa3fa",
-          "line": 27,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+K",
-          "definition": "bind=SUPER,K,spawn,$HOME/.local/bin/record.sh",
-          "id": "c9d01e8d8622cfcf",
-          "line": 28,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+K",
-          "definition": "bind=SUPER+SHIFT,K,spawn,$HOME/.local/bin/record.sh --select",
-          "id": "0ddbb005df646ad4",
-          "line": 29,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+TAB",
-          "definition": "bind=SUPER,TAB,spawn,$HOME/.local/bin/hakumenu.sh",
-          "id": "5f9f5edd1a750d69",
-          "line": 30,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+GRAVE",
-          "definition": "bind=SUPER,GRAVE,spawn,$HOME/.local/bin/navigation.sh toggle",
-          "id": "80a67630d6387aca",
-          "line": 31,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+Y",
-          "definition": "bind=SUPER,Y,spawn,$HOME/.local/bin/wallpaper_select.sh --simple",
-          "id": "bb98fbe6de499a0f",
-          "line": 32,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+Y",
-          "definition": "bind=SUPER+SHIFT,Y,spawn,$HOME/.local/bin/wallpaper_select.sh --shell",
-          "id": "7b1a58fb621995d0",
-          "line": 33,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+E",
-          "definition": "bind=SUPER+SHIFT,E,spawn,$HOME/.local/bin/exit.sh",
-          "id": "cae75de81d775565",
-          "line": 34,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+Q",
-          "definition": "bind=SUPER+SHIFT,Q,spawn,$HOME/.local/bin/shutdown.sh",
-          "id": "01c19150fb029939",
-          "line": 35,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+T",
-          "definition": "bind=SUPER,T,spawn,$HOME/.local/bin/cava_manager.sh",
-          "id": "1f6917f27cb18d4a",
-          "line": 37,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+T",
-          "definition": "bind=SUPER+SHIFT,T,spawn,$HOME/.local/bin/cava_manager.sh --position",
-          "id": "f0b4a15043fb8b47",
-          "line": 38,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+P",
-          "definition": "bind=SUPER,P,spawn,$HOME/.local/bin/screenshot.sh",
-          "id": "187190c66995e7a8",
-          "line": 39,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+P",
-          "definition": "bind=SUPER+SHIFT,P,spawn,$HOME/.local/bin/screenshot.sh --fullscreen",
-          "id": "4084afbe59d3885b",
-          "line": 40,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+Z",
-          "definition": "bind=SUPER+SHIFT,Z,spawn,$HOME/.local/bin/statusbar_manager.sh --cycle",
-          "id": "f345006c6d11d2f1",
-          "line": 42,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+Z",
-          "definition": "bind=SUPER,Z,spawn,$HOME/.local/bin/taskbar_manager.sh --toggle",
-          "id": "e953d8d53642c740",
-          "line": 43,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+CTRL+Z",
-          "definition": "bind=SUPER+CTRL,Z,spawn,$HOME/.local/bin/statusbar_manager.sh --toggle",
-          "id": "91fc4f2d3f644a23",
-          "line": 44,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "ALT+TAB",
-          "definition": "bind=ALT,TAB,toggleoverview,0",
-          "id": "071f0442a363c235",
-          "line": 47,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+G",
-          "definition": "bind=SUPER,G,toggleoverview,1",
-          "id": "9540b0815660d0e9",
-          "line": 48,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+W",
-          "definition": "bind=SUPER,W,togglefloating",
-          "id": "16b4bbdcfcd8ace6",
-          "line": 50,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+D",
-          "definition": "bind=SUPER,D,switch_proportion_preset,",
-          "id": "f05e1f068d6ebbeb",
-          "line": 52,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+F",
-          "definition": "bind=SUPER,F,togglemaximizescreen,",
-          "id": "5cbad194be268ffe",
-          "line": 54,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+F",
-          "definition": "bind=SUPER+SHIFT,F,togglefullscreen,",
-          "id": "dbeb641d23d93f0c",
-          "line": 55,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "ALT+SHIFT+F",
-          "definition": "bind=ALT+SHIFT,F,togglefakefullscreen,",
-          "id": "99dfe14935021a9a",
-          "line": 56,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+LEFT",
-          "definition": "bind=SUPER,Left,focusdir,left",
-          "id": "319fafb8eaf57f67",
-          "line": 58,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+RIGHT",
-          "definition": "bind=SUPER,Right,focusdir,right",
-          "id": "4a020b7d510a7bf0",
-          "line": 59,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+UP",
-          "definition": "bind=SUPER,Up,focusdir,up",
-          "id": "7978be82706e7126",
-          "line": 60,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+DOWN",
-          "definition": "bind=SUPER,Down,focusdir,down",
-          "id": "ad72e587d813569c",
-          "line": 61,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+A",
-          "definition": "bind=SUPER,A,focusdir,left",
-          "id": "e71b6ce86f2a6677",
-          "line": 62,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+S",
-          "definition": "bind=SUPER,S,focusdir,right",
-          "id": "712f9461765f7ed1",
-          "line": 63,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+A",
-          "definition": "bind=SUPER+SHIFT,A,exchange_client,left",
-          "id": "d833140c91cfa3cb",
-          "line": 65,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+S",
-          "definition": "bind=SUPER+SHIFT,S,exchange_client,right",
-          "id": "107ece003230bb17",
-          "line": 66,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+1",
-          "definition": "bind=SUPER,1,view,1,0",
-          "id": "4e78d7656c0700c5",
-          "line": 68,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+2",
-          "definition": "bind=SUPER,2,view,2,0",
-          "id": "ad3a65ea03275ebd",
-          "line": 69,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+3",
-          "definition": "bind=SUPER,3,view,3,0",
-          "id": "1a9faee37198bdad",
-          "line": 70,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+4",
-          "definition": "bind=SUPER,4,view,4,0",
-          "id": "f6d0cb45bd7a3b09",
-          "line": 71,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+5",
-          "definition": "bind=SUPER,5,view,5,0",
-          "id": "11c771b52d821a8b",
-          "line": 72,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+6",
-          "definition": "bind=SUPER,6,view,6,0",
-          "id": "55112ee4de4a1674",
-          "line": 73,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+7",
-          "definition": "bind=SUPER,7,view,7,0",
-          "id": "5b4472260492439f",
-          "line": 74,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+8",
-          "definition": "bind=SUPER,8,view,8,0",
-          "id": "5c8018fd50741edb",
-          "line": 75,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+9",
-          "definition": "bind=SUPER,9,view,9,0",
-          "id": "2978b05eb6f21493",
-          "line": 76,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+1",
-          "definition": "bind=SUPER+SHIFT,1,tag,1,0",
-          "id": "759f7c69dba17d6e",
-          "line": 78,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+2",
-          "definition": "bind=SUPER+SHIFT,2,tag,2,0",
-          "id": "2a3bc9b557d99e47",
-          "line": 79,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+3",
-          "definition": "bind=SUPER+SHIFT,3,tag,3,0",
-          "id": "d6bcd8210bd8dc1e",
-          "line": 80,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+4",
-          "definition": "bind=SUPER+SHIFT,4,tag,4,0",
-          "id": "59d45027a950f67f",
-          "line": 81,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+5",
-          "definition": "bind=SUPER+SHIFT,5,tag,5,0",
-          "id": "c086e07ad3069a98",
-          "line": 82,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+6",
-          "definition": "bind=SUPER+SHIFT,6,tag,6,0",
-          "id": "63c05e038a5f8456",
-          "line": 83,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+7",
-          "definition": "bind=SUPER+SHIFT,7,tag,7,0",
-          "id": "5766b00509ecb567",
-          "line": 84,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+8",
-          "definition": "bind=SUPER+SHIFT,8,tag,8,0",
-          "id": "f059de9fccd0f346",
-          "line": 85,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+9",
-          "definition": "bind=SUPER+SHIFT,9,tag,9,0",
-          "id": "e004098427f30a2b",
-          "line": 86,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+LEFT",
-          "definition": "bind=SUPER+SHIFT,Left,focusmon,left",
-          "id": "d36ecafd5054be50",
-          "line": 89,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+RIGHT",
-          "definition": "bind=SUPER+SHIFT,Right,focusmon,right",
-          "id": "801ddde488b0558d",
-          "line": 90,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+UP",
-          "definition": "bind=SUPER+SHIFT,Up,focusmon,up",
-          "id": "d264cf294e5ba9c7",
-          "line": 91,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+DOWN",
-          "definition": "bind=SUPER+SHIFT,Down,focusmon,down",
-          "id": "b02b2550906307c3",
-          "line": 92,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+ALT+LEFT",
-          "definition": "bind=SUPER+ALT,Left,tagmon,left",
-          "id": "d349b6ccb1ff1959",
-          "line": 93,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+ALT+RIGHT",
-          "definition": "bind=SUPER+ALT,Right,tagmon,right",
-          "id": "2e2d2bd065820ded",
-          "line": 94,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+ALT+UP",
-          "definition": "bind=SUPER+ALT,Up,tagmon,up",
-          "id": "90e750270a28ba7e",
-          "line": 95,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+ALT+DOWN",
-          "definition": "bind=SUPER+ALT,Down,tagmon,down",
-          "id": "56edb460a8583415",
-          "line": 96,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "XF86AUDIORAISEVOLUME",
-          "definition": "bind=none,XF86AudioRaiseVolume,spawn,$HOME/.local/bin/level_control.sh volume-up",
-          "id": "ea23ae40d3ab7859",
-          "line": 122,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "XF86AUDIOLOWERVOLUME",
-          "definition": "bind=none,XF86AudioLowerVolume,spawn,$HOME/.local/bin/level_control.sh volume-down",
-          "id": "41a7152f82af7c24",
-          "line": 123,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "XF86AUDIOMUTE",
-          "definition": "bind=none,XF86AudioMute,spawn,$HOME/.local/bin/level_control.sh volume-mute",
-          "id": "f43767a454d2f7af",
-          "line": 124,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "XF86AUDIOMICMUTE",
-          "definition": "bind=none,XF86AudioMicMute,spawn,$HOME/.local/bin/level_control.sh mic-mute",
-          "id": "88266d738f143828",
-          "line": 125,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "XF86MONBRIGHTNESSUP",
-          "definition": "bind=none,XF86MonBrightnessUp,spawn,$HOME/.local/bin/level_control.sh brightness-up",
-          "id": "7601d2d6e86833bf",
-          "line": 126,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "XF86MONBRIGHTNESSDOWN",
-          "definition": "bind=none,XF86MonBrightnessDown,spawn,$HOME/.local/bin/level_control.sh brightness-down",
-          "id": "1707e3d0b5574af9",
-          "line": 127,
-          "source": "src/home/.config/mango/bind.conf"
-        }
-      ],
-      "path": "src/home/.config/mango/bind.conf",
-      "sha256": "bd64eac106c10ff3c3b3c83efd9a91574da699adb2c65f6246e18c2af21bd85c"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "SUPER+SHIFT+SLASH",
-          "definition": "Mod+Shift+Slash { show-hotkey-overlay; }",
-          "id": "7bbd7973e6f7e3ae",
-          "line": 11,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+Q",
-          "definition": "Mod+Q            hotkey-overlay-title=\"Open a Terminal: kitty\" { spawn \"kitty\"; }",
-          "id": "0ba2f5335ed0ff83",
-          "line": 14,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+C",
-          "definition": "Mod+C            repeat=false { close-window; }",
-          "id": "e5c6bd3f674d333e",
-          "line": 15,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+E",
-          "definition": "Mod+E            hotkey-overlay-title=\"Open File Manager\" { spawn \"sh\" \"-c\" \"xdg-open \\\"$HOME\\\"\"; }",
-          "id": "bbb01c5b620c59dd",
-          "line": 16,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SPACE",
-          "definition": "Mod+Space        hotkey-overlay-title=\"Run Application Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/launcher.sh drun\"; }",
-          "id": "4f51b6e63a3816da",
-          "line": 17,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+B",
-          "definition": "Mod+B            hotkey-overlay-title=\"Open Browser\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/open_browser.sh\"; }",
-          "id": "ee0c20c40adc3227",
-          "line": 18,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SLASH",
-          "definition": "Mod+Slash        hotkey-overlay-title=\"Open Emoji Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/launcher.sh emoji\"; }",
-          "id": "c7adec491a3301de",
-          "line": 19,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+R",
-          "definition": "Mod+R            repeat=false hotkey-overlay-title=\"Toggle Temp Note\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/temp_note.sh\"; }",
-          "id": "79f95f84c0d53d3f",
-          "line": 20,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+I",
-          "definition": "Mod+I            hotkey-overlay-title=\"Settings\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/settings_manager.sh\"; }",
-          "id": "cd100238dd4a94ed",
-          "line": 21,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+N",
-          "definition": "Mod+N            hotkey-overlay-title=\"Open Notification Center\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/notif.sh toggle\"; }",
-          "id": "ceba6d176ea82ecf",
-          "line": 22,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+V",
-          "definition": "Mod+V            hotkey-overlay-title=\"Clipboard Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/clipboard_menu.sh\"; }",
-          "id": "23b124bee82c6898",
-          "line": 25,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+V",
-          "definition": "Mod+Shift+V      hotkey-overlay-title=\"Wipe Clipboard\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/clipboard_menu.sh --wipe\"; }",
-          "id": "b4a3083819f64c28",
-          "line": 26,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+K",
-          "definition": "Mod+K            hotkey-overlay-title=\"Record Screen\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/record.sh\"; }",
-          "id": "1cbe98e04d1bb769",
-          "line": 27,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+K",
-          "definition": "Mod+Shift+K      hotkey-overlay-title=\"Record Screen (Select)\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/record.sh --select\"; }",
-          "id": "9622690a65445276",
-          "line": 28,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+TAB",
-          "definition": "Mod+Tab          hotkey-overlay-title=\"Haku Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/hakumenu.sh\"; }",
-          "id": "f3e9fb9cd380c24a",
-          "line": 29,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+GRAVE",
-          "definition": "Mod+Grave        hotkey-overlay-title=\"Hikai Navigation\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/navigation.sh toggle\"; }",
-          "id": "6d0d9d3d54de384a",
-          "line": 30,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+Y",
-          "definition": "Mod+Y            hotkey-overlay-title=\"Wallpaper Simple\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/wallpaper_select.sh --simple\"; }",
-          "id": "30dd198d1fe04ed8",
-          "line": 31,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+Y",
-          "definition": "Mod+Shift+Y      hotkey-overlay-title=\"Wallpaper Shell\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/wallpaper_select.sh --shell\"; }",
-          "id": "e37af55e83a1bdd2",
-          "line": 32,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+E",
-          "definition": "Mod+Shift+E      hotkey-overlay-title=\"Exit Session\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/exit.sh\"; }",
-          "id": "59612f0066a93b7a",
-          "line": 33,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+Q",
-          "definition": "Mod+Shift+Q      hotkey-overlay-title=\"Power Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/shutdown.sh\"; }",
-          "id": "909b668bcc2aeb4b",
-          "line": 34,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+T",
-          "definition": "Mod+T            hotkey-overlay-title=\"Cava Underbar\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/cava_manager.sh\"; }",
-          "id": "4d9c224f13a7cae1",
-          "line": 36,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+T",
-          "definition": "Mod+Shift+T      hotkey-overlay-title=\"Toggle Cava Position\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/cava_manager.sh --position\"; }",
-          "id": "ab66c8c1b7d537a5",
-          "line": 37,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+P",
-          "definition": "Mod+P            hotkey-overlay-title=\"Screenshot Region\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/screenshot.sh\"; }",
-          "id": "8020ddb809900e20",
-          "line": 38,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+P",
-          "definition": "Mod+Shift+P      hotkey-overlay-title=\"Screenshot Fullscreen\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/screenshot.sh --fullscreen\"; }",
-          "id": "36d597a6bbc6226d",
-          "line": 39,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+Z",
-          "definition": "Mod+Shift+Z      hotkey-overlay-title=\"Cycle Statusbar Mode\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/statusbar_manager.sh --cycle\"; }",
-          "id": "f6ead235b0e81366",
-          "line": 41,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+Z",
-          "definition": "Mod+Z            hotkey-overlay-title=\"Toggle Taskbar\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/taskbar_manager.sh --toggle\"; }",
-          "id": "7088a9ad1999b186",
-          "line": 42,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+CTRL+Z",
-          "definition": "Mod+Ctrl+Z       hotkey-overlay-title=\"Toggle Statusbar\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/statusbar_manager.sh --toggle\"; }",
-          "id": "5a9b27dcf2d6c224",
-          "line": 43,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+W",
-          "definition": "Mod+W            { toggle-window-floating; }",
-          "id": "d6f83ef89732c5f1",
-          "line": 46,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+G",
-          "definition": "Mod+G            repeat=false { toggle-overview; }",
-          "id": "3dd3c1134abf5a22",
-          "line": 47,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+D",
-          "definition": "Mod+D            { set-column-width \"+10%\"; }",
-          "id": "92607a48b54ba3cc",
-          "line": 49,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+D",
-          "definition": "Mod+Shift+D      { set-column-width \"-10%\"; }",
-          "id": "c44f9ebd332ea953",
-          "line": 50,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+F",
-          "definition": "Mod+F            { maximize-column; }",
-          "id": "66b042c7f879213a",
-          "line": 52,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+F",
-          "definition": "Mod+Shift+F      { fullscreen-window; }",
-          "id": "3a33830ce5e5912d",
-          "line": 53,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+ALT+F",
-          "definition": "Mod+Alt+F        { maximize-window-to-edges; }",
-          "id": "74dd6ac1db253ab9",
-          "line": 54,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+M",
-          "definition": "Mod+M            { maximize-window-to-edges; }",
-          "id": "e9ec4317f14afab8",
-          "line": 55,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+LEFT",
-          "definition": "Mod+Left  { focus-column-left; }",
-          "id": "19c081a4228943e6",
-          "line": 57,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+A",
-          "definition": "Mod+A     { focus-column-left; }",
-          "id": "56152821fe727446",
-          "line": 58,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+DOWN",
-          "definition": "Mod+Down  { focus-window-down; }",
-          "id": "04d033fb36a416d9",
-          "line": 59,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+UP",
-          "definition": "Mod+Up    { focus-window-up; }",
-          "id": "4be31f01961cc097",
-          "line": 60,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+RIGHT",
-          "definition": "Mod+Right { focus-column-right; }",
-          "id": "a97838b431e62e99",
-          "line": 61,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+S",
-          "definition": "Mod+S     { focus-column-right; }",
-          "id": "1d2192e501f1823a",
-          "line": 62,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+A",
-          "definition": "Mod+Shift+A     { move-column-left; }",
-          "id": "80a2d85043ee4d93",
-          "line": 64,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+S",
-          "definition": "Mod+Shift+S     { move-column-right; }",
-          "id": "8132cfd16f2ff994",
-          "line": 65,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+LEFT",
-          "definition": "Mod+Shift+Left  { move-column-left; }",
-          "id": "1389c835ef6599d4",
-          "line": 66,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+DOWN",
-          "definition": "Mod+Shift+Down  { move-window-down; }",
-          "id": "5ece292a3ce8d6a3",
-          "line": 67,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+UP",
-          "definition": "Mod+Shift+Up    { move-window-up; }",
-          "id": "3abc3fe9b5792c2f",
-          "line": 68,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+RIGHT",
-          "definition": "Mod+Shift+Right { move-column-right; }",
-          "id": "9f5b4ca898027865",
-          "line": 69,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+WHEELSCROLLDOWN",
-          "definition": "Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }",
-          "id": "ddba3532c176e85a",
-          "line": 72,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+WHEELSCROLLUP",
-          "definition": "Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }",
-          "id": "31a2af04b0613b81",
-          "line": 73,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+CTRL+WHEELSCROLLDOWN",
-          "definition": "Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }",
-          "id": "0751fefa3cf44fc8",
-          "line": 74,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+CTRL+WHEELSCROLLUP",
-          "definition": "Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }",
-          "id": "25a63ff3ad5bf80a",
-          "line": 75,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+WHEELSCROLLRIGHT",
-          "definition": "Mod+WheelScrollRight      { focus-column-right; }",
-          "id": "235284aad8361cc0",
-          "line": 77,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+WHEELSCROLLLEFT",
-          "definition": "Mod+WheelScrollLeft       { focus-column-left; }",
-          "id": "a1a8af0e1a30a404",
-          "line": 78,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+CTRL+WHEELSCROLLRIGHT",
-          "definition": "Mod+Ctrl+WheelScrollRight { move-column-right; }",
-          "id": "04361f8ed5def3c0",
-          "line": 79,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+CTRL+WHEELSCROLLLEFT",
-          "definition": "Mod+Ctrl+WheelScrollLeft  { move-column-left; }",
-          "id": "5c818cacd4ea08f1",
-          "line": 80,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+WHEELSCROLLDOWN",
-          "definition": "Mod+Shift+WheelScrollDown      { focus-column-right; }",
-          "id": "a38631ec49b25d06",
-          "line": 82,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+WHEELSCROLLUP",
-          "definition": "Mod+Shift+WheelScrollUp        { focus-column-left; }",
-          "id": "b3a9c5f647049530",
-          "line": 83,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+WHEELSCROLLDOWN",
-          "definition": "Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }",
-          "id": "2e8815a11b5dcf4a",
-          "line": 84,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+WHEELSCROLLUP",
-          "definition": "Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }",
-          "id": "160069d9ccdbc6bb",
-          "line": 85,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+1",
-          "definition": "Mod+1 { focus-workspace 1; }",
-          "id": "653e452f786bd058",
-          "line": 88,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+2",
-          "definition": "Mod+2 { focus-workspace 2; }",
-          "id": "d60b24e814f54d8d",
-          "line": 89,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+3",
-          "definition": "Mod+3 { focus-workspace 3; }",
-          "id": "192ef2e614d34e5e",
-          "line": 90,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+4",
-          "definition": "Mod+4 { focus-workspace 4; }",
-          "id": "d720e6561c431bff",
-          "line": 91,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+5",
-          "definition": "Mod+5 { focus-workspace 5; }",
-          "id": "f88f8f5e420bf9c5",
-          "line": 92,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+6",
-          "definition": "Mod+6 { focus-workspace 6; }",
-          "id": "3c88ac7dbefa2220",
-          "line": 93,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+7",
-          "definition": "Mod+7 { focus-workspace 7; }",
-          "id": "6241996f9f4f8ff5",
-          "line": 94,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+8",
-          "definition": "Mod+8 { focus-workspace 8; }",
-          "id": "b73402c35be1dd4b",
-          "line": 95,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+9",
-          "definition": "Mod+9 { focus-workspace 9; }",
-          "id": "74d20acece9fe095",
-          "line": 96,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+1",
-          "definition": "Mod+Shift+1 { move-column-to-workspace 1; }",
-          "id": "c5561d0c31be39b2",
-          "line": 97,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+2",
-          "definition": "Mod+Shift+2 { move-column-to-workspace 2; }",
-          "id": "73babc5c40635e1d",
-          "line": 98,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+3",
-          "definition": "Mod+Shift+3 { move-column-to-workspace 3; }",
-          "id": "78aa7d938657c19e",
-          "line": 99,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+4",
-          "definition": "Mod+Shift+4 { move-column-to-workspace 4; }",
-          "id": "acb172d146f6f360",
-          "line": 100,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+5",
-          "definition": "Mod+Shift+5 { move-column-to-workspace 5; }",
-          "id": "1c9c28b632ced23b",
-          "line": 101,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+6",
-          "definition": "Mod+Shift+6 { move-column-to-workspace 6; }",
-          "id": "3f704bc383fbfe48",
-          "line": 102,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+7",
-          "definition": "Mod+Shift+7 { move-column-to-workspace 7; }",
-          "id": "8c7491127883f50d",
-          "line": 103,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+8",
-          "definition": "Mod+Shift+8 { move-column-to-workspace 8; }",
-          "id": "76aad6fe091bd528",
-          "line": 104,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "SUPER+SHIFT+9",
-          "definition": "Mod+Shift+9 { move-column-to-workspace 9; }",
-          "id": "98f7ab0d6df6e16b",
-          "line": 105,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "",
-          "definition": "XF86AudioRaiseVolume allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh volume-up\"; }",
-          "id": "abfc143ea04e7e2c",
-          "line": 108,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "",
-          "definition": "XF86AudioLowerVolume allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh volume-down\"; }",
-          "id": "375b9827f7e615ec",
-          "line": 109,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "",
-          "definition": "XF86AudioMute        allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh volume-mute\"; }",
-          "id": "c8f7402aae80a552",
-          "line": 110,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "",
-          "definition": "XF86AudioMicMute     allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh mic-mute\"; }",
-          "id": "f09567a03506cc03",
-          "line": 111,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "",
-          "definition": "XF86AudioPlay        allow-when-locked=true { spawn-sh \"playerctl play-pause\"; }",
-          "id": "a0aba97985d3853a",
-          "line": 113,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "",
-          "definition": "XF86AudioPause       allow-when-locked=true { spawn-sh \"playerctl play-pause\"; }",
-          "id": "9ede19d72cceafee",
-          "line": 114,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "",
-          "definition": "XF86AudioStop        allow-when-locked=true { spawn-sh \"playerctl stop\"; }",
-          "id": "c5bea543810e61f6",
-          "line": 115,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "",
-          "definition": "XF86AudioPrev        allow-when-locked=true { spawn-sh \"playerctl previous\"; }",
-          "id": "5694351f981f57c8",
-          "line": 116,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "",
-          "definition": "XF86AudioNext        allow-when-locked=true { spawn-sh \"playerctl next\"; }",
-          "id": "dfaa029c1a6f59e6",
-          "line": 117,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "",
-          "definition": "XF86MonBrightnessUp allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh brightness-up\"; }",
-          "id": "f15ed3214d709a9d",
-          "line": 119,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        },
-        {
-          "chord": "",
-          "definition": "XF86MonBrightnessDown allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh brightness-down\"; }",
-          "id": "a859f96ed30476b2",
-          "line": 120,
-          "source": "src/home/.config/niri/keybinds.kdl"
-        }
-      ],
-      "path": "src/home/.config/niri/keybinds.kdl",
-      "sha256": "4635d098246ceb5900424029f4c13563731f5038c9ab90cadd49355c9b0dfc8a"
-    },
-    {
-      "inventory": [
-        {
           "chord": "",
           "definition": "IpcHandler {",
           "id": "4cded0008f2d8cb5",
@@ -4315,6 +2659,1738 @@
       ],
       "path": "src/home/hakucfg/wm/niri-custom.kdl",
       "sha256": "a98d0cba771684ea2038c78751bc54388b58a66792cc0958d44326bcbfab562e"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+Q",
+          "definition": "hl.bind(mainMod .. \" + Q\", hl.dsp.exec_cmd(\"kitty\"))",
+          "id": "0b5820ff396816b8",
+          "line": 17,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+C",
+          "definition": "hl.bind(mainMod .. \" + C\", hl.dsp.window.close())",
+          "id": "746388d35d7d8d5c",
+          "line": 18,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+E",
+          "definition": "hl.bind(mainMod .. \" + E\", hl.dsp.exec_cmd(\"xdg-open $HOME\"))",
+          "id": "dd222aeecec9d237",
+          "line": 19,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SPACE",
+          "definition": "hl.bind(mainMod .. \" + Space\", hl.dsp.exec_cmd(\"$HOME/.local/bin/launcher.sh drun\"))",
+          "id": "54d98bc9f17e4506",
+          "line": 20,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+B",
+          "definition": "hl.bind(mainMod .. \" + B\", hl.dsp.exec_cmd(\"$HOME/.local/bin/open_browser.sh\"))",
+          "id": "40afb01d7ea98eef",
+          "line": 21,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SLASH",
+          "definition": "hl.bind(mainMod .. \" + SLASH\", hl.dsp.exec_cmd(\"$HOME/.local/bin/launcher.sh emoji\"))",
+          "id": "942fa597d23a770f",
+          "line": 22,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+R",
+          "definition": "hl.bind(mainMod .. \" + R\", hl.dsp.exec_cmd(\"$HOME/.local/bin/temp_note.sh\"))",
+          "id": "413e8ac7cb32f0af",
+          "line": 23,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+I",
+          "definition": "hl.bind(mainMod .. \" + I\", hl.dsp.exec_cmd(\"$HOME/.local/bin/settings_manager.sh\"))",
+          "id": "88222d1185d5d551",
+          "line": 24,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+N",
+          "definition": "hl.bind(mainMod .. \" + N\", hl.dsp.exec_cmd(\"$HOME/.local/bin/notif.sh toggle\"))",
+          "id": "89eb83008b93036b",
+          "line": 25,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+ESCAPE",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + CTRL + ESCAPE\", hl.dsp.exec_cmd(\"$HOME/.local/bin/haku_backend.sh --recover-if-hikai\"),",
+          "id": "171fd61a4fcf5167",
+          "line": 26,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+V",
+          "definition": "hl.bind(mainMod .. \" + V\",    hl.dsp.exec_cmd(\"$HOME/.local/bin/clipboard_menu.sh\"))",
+          "id": "d2f889f262ac35e3",
+          "line": 29,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+V",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + V\", hl.dsp.exec_cmd(\"$HOME/.local/bin/clipboard_menu.sh --wipe\"))",
+          "id": "5c1aeb3bd6fb950c",
+          "line": 30,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+K",
+          "definition": "hl.bind(mainMod .. \" + K\",         hl.dsp.exec_cmd(\"$HOME/.local/bin/display_share.sh\"))",
+          "id": "a1d1f83ac4da4f4c",
+          "line": 31,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+O",
+          "definition": "hl.bind(mainMod .. \" + O\",         hl.dsp.exec_cmd(\"$HOME/.local/bin/record.sh\"))",
+          "id": "9a1d004810e5c299",
+          "line": 32,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+O",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + O\", hl.dsp.exec_cmd(\"$HOME/.local/bin/record.sh --select\"))",
+          "id": "496e1422aaeb8d68",
+          "line": 33,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+TAB",
+          "definition": "hl.bind(mainMod .. \" + TAB\",   hl.dsp.exec_cmd(\"$HOME/.local/bin/hakumenu.sh\"))",
+          "id": "2b7a663bc8171a0f",
+          "line": 34,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+GRAVE",
+          "definition": "hl.bind(mainMod .. \" + GRAVE\", hl.dsp.exec_cmd(\"$HOME/.local/bin/navigation.sh toggle\"))",
+          "id": "cbbaaa3c1c8032bb",
+          "line": 35,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+Y",
+          "definition": "hl.bind(mainMod .. \" + Y\",     hl.dsp.exec_cmd(\"$HOME/.local/bin/wallpaper_select.sh --simple\"))",
+          "id": "3064021085b754c9",
+          "line": 36,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+Y",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + Y\", hl.dsp.exec_cmd(\"$HOME/.local/bin/wallpaper_select.sh --shell\"))",
+          "id": "56464e1889c6733e",
+          "line": 37,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+E",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + E\", hl.dsp.exec_cmd(\"$HOME/.local/bin/exit.sh\"))",
+          "id": "9459745ad4e2c83b",
+          "line": 38,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+Q",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + Q\", hl.dsp.exec_cmd(\"$HOME/.local/bin/shutdown.sh\"))",
+          "id": "b5ab024e914dc6d3",
+          "line": 39,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+T",
+          "definition": "hl.bind(mainMod .. \" + T\",     hl.dsp.exec_cmd(\"$HOME/.local/bin/cava_manager.sh\"))",
+          "id": "46d74d67426f1cd3",
+          "line": 41,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+T",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + T\", hl.dsp.exec_cmd(\"$HOME/.local/bin/cava_manager.sh --position\"))",
+          "id": "822a3ba56ce75b38",
+          "line": 42,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+P",
+          "definition": "hl.bind(mainMod .. \" + P\", hl.dsp.exec_cmd(\"$HOME/.local/bin/screenshot.sh\"))",
+          "id": "fe765120517704e8",
+          "line": 43,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+P",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + P\", hl.dsp.exec_cmd(\"$HOME/.local/bin/screenshot.sh --fullscreen\"))",
+          "id": "8a5978425121aefa",
+          "line": 44,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+Z",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + Z\", hl.dsp.exec_cmd(\"$HOME/.local/bin/statusbar_manager.sh --cycle\"))",
+          "id": "6a23f143d16a1e1d",
+          "line": 46,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+Z",
+          "definition": "hl.bind(mainMod .. \" + Z\", hl.dsp.exec_cmd(\"$HOME/.local/bin/taskbar_manager.sh --toggle\"))",
+          "id": "ac4d2642e6d0e634",
+          "line": 47,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+Z",
+          "definition": "hl.bind(mainMod .. \" + CTRL + Z\", hl.dsp.exec_cmd(\"$HOME/.local/bin/statusbar_manager.sh --toggle\"))",
+          "id": "42ecb49f7afeeeba",
+          "line": 48,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "ALT+TAB",
+          "definition": "hl.bind(\"ALT + TAB\", function() windowNavigator(\"next\") end)",
+          "id": "b2553839aee84a87",
+          "line": 61,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "ALT+SHIFT+TAB",
+          "definition": "hl.bind(\"ALT + SHIFT + TAB\", function() windowNavigator(\"previous\") end)",
+          "id": "20d3125fe27a5745",
+          "line": 62,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "ALT+ALT_L",
+          "definition": "hl.bind(\"ALT + ALT_L\", function() windowNavigator(\"commit\") end, { release = true, transparent = true, ignore_mods = true, non_consuming = true })",
+          "id": "d25dbe9ce67558be",
+          "line": 64,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "ALT+ALT_R",
+          "definition": "hl.bind(\"ALT + ALT_R\", function() windowNavigator(\"commit\") end, { release = true, transparent = true, ignore_mods = true, non_consuming = true })",
+          "id": "64588f1c4fdc6d32",
+          "line": 65,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+W",
+          "definition": "hl.bind(mainMod .. \" + W\", hl.dsp.window.float({ action = \"toggle\" }))",
+          "id": "59c49d20968f2f5e",
+          "line": 68,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+F",
+          "definition": "hl.bind(mainMod .. \" + F\", hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"toggle\" }))",
+          "id": "f543095ada9f61e8",
+          "line": 69,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+F",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + F\", hl.dsp.window.fullscreen({ mode = \"fullscreen\", action = \"toggle\" }))",
+          "id": "3d1b27541626b5e1",
+          "line": 70,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+D",
+          "definition": "hl.bind(mainMod .. \" + D\", hl.dsp.layout(\"colresize +0.1\"))",
+          "id": "40eef5e85669a79d",
+          "line": 73,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+D",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + D\", hl.dsp.layout(\"colresize -0.1\"))",
+          "id": "c5f9797d6214cec9",
+          "line": 74,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+A",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + A\", hl.dsp.layout(\"swapcol l\"))",
+          "id": "8ae5765ace5bf696",
+          "line": 76,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+LEFT",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + left\", hl.dsp.layout(\"swapcol l\"))",
+          "id": "9a06fa4c20b39777",
+          "line": 77,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+S",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + S\", hl.dsp.layout(\"swapcol r\"))",
+          "id": "f23b64ed7bbc7991",
+          "line": 78,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+RIGHT",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + right\", hl.dsp.layout(\"swapcol r\"))",
+          "id": "c2eb99a66b7c0c97",
+          "line": 79,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+Z",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + Z\", hl.dsp.layout(\"consume\"))",
+          "id": "4c8246dd434a4fc2",
+          "line": 80,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+LEFT",
+          "definition": "hl.bind(mainMod .. \" + left\",  hl.dsp.focus({ direction = \"left\" }))",
+          "id": "26ab518f1e145681",
+          "line": 83,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+RIGHT",
+          "definition": "hl.bind(mainMod .. \" + right\", hl.dsp.focus({ direction = \"right\" }))",
+          "id": "4b1a7c68764469a7",
+          "line": 84,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+UP",
+          "definition": "hl.bind(mainMod .. \" + up\",    hl.dsp.focus({ direction = \"up\" }))",
+          "id": "2fc618942c25901c",
+          "line": 85,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+DOWN",
+          "definition": "hl.bind(mainMod .. \" + down\",  hl.dsp.focus({ direction = \"down\" }))",
+          "id": "66b119004d0128f6",
+          "line": 86,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+A",
+          "definition": "hl.bind(mainMod .. \" + A\",     hl.dsp.focus({ direction = \"left\" }))",
+          "id": "ac5c47b5d78f5f33",
+          "line": 88,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+S",
+          "definition": "hl.bind(mainMod .. \" + S\",     hl.dsp.focus({ direction = \"right\" }))",
+          "id": "07d63466bba551cc",
+          "line": 89,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER",
+          "definition": "hl.bind(mainMod .. \" + \" .. key,             hl.dsp.focus({ workspace = i}))",
+          "id": "bad0ea48464dbc19",
+          "line": 95,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + \" .. key,     hl.dsp.window.move({ workspace = i }))",
+          "id": "f9699102e8e3ea47",
+          "line": 96,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+X",
+          "definition": "hl.bind(mainMod .. \" + X\",             hl.dsp.workspace.toggle_special(\"magic\"))",
+          "id": "a05d389e73f10397",
+          "line": 100,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+GRAVE",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + GRAVE\", hl.dsp.window.move({ workspace = \"special:magic\" }))",
+          "id": "822f346971faaebb",
+          "line": 101,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE_DOWN",
+          "definition": "hl.bind(mainMod .. \" + mouse_down\", hl.dsp.focus({ workspace = \"r+1\" }))",
+          "id": "343228906246eae1",
+          "line": 104,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE_UP",
+          "definition": "hl.bind(mainMod .. \" + mouse_up\",   hl.dsp.focus({ workspace = \"r-1\" }))",
+          "id": "b91456c2a5b0f024",
+          "line": 105,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE:272",
+          "definition": "hl.bind(mainMod .. \" + mouse:272\", hl.dsp.window.drag(),   { mouse = true })",
+          "id": "a74d4875f5cf1498",
+          "line": 108,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE:273",
+          "definition": "hl.bind(mainMod .. \" + mouse:273\", hl.dsp.window.resize(), { mouse = true })",
+          "id": "a03ac5abb02a984c",
+          "line": 109,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "XF86AUDIORAISEVOLUME",
+          "definition": "hl.bind(\"XF86AudioRaiseVolume\", hl.dsp.exec_cmd(\"$HOME/.local/bin/level_control.sh volume-up\"),       { locked = true, repeating = true })",
+          "id": "384302ef11bb5f2f",
+          "line": 112,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "XF86AUDIOLOWERVOLUME",
+          "definition": "hl.bind(\"XF86AudioLowerVolume\", hl.dsp.exec_cmd(\"$HOME/.local/bin/level_control.sh volume-down\"),     { locked = true, repeating = true })",
+          "id": "0e3b8928bdcaa38e",
+          "line": 113,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "XF86AUDIOMUTE",
+          "definition": "hl.bind(\"XF86AudioMute\",        hl.dsp.exec_cmd(\"$HOME/.local/bin/level_control.sh volume-mute\"),     { locked = true, repeating = true })",
+          "id": "49bbcb0db420debb",
+          "line": 114,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "XF86AUDIOMICMUTE",
+          "definition": "hl.bind(\"XF86AudioMicMute\",     hl.dsp.exec_cmd(\"$HOME/.local/bin/level_control.sh mic-mute\"),        { locked = true, repeating = true })",
+          "id": "a6a34945161e2694",
+          "line": 115,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "XF86MONBRIGHTNESSUP",
+          "definition": "hl.bind(\"XF86MonBrightnessUp\",  hl.dsp.exec_cmd(\"$HOME/.local/bin/level_control.sh brightness-up\"),   { locked = true, repeating = true })",
+          "id": "4d9cdff7201c885c",
+          "line": 116,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "XF86MONBRIGHTNESSDOWN",
+          "definition": "hl.bind(\"XF86MonBrightnessDown\",hl.dsp.exec_cmd(\"$HOME/.local/bin/level_control.sh brightness-down\"), { locked = true, repeating = true })",
+          "id": "f268118a9aa1bde9",
+          "line": 117,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "XF86AUDIONEXT",
+          "definition": "hl.bind(\"XF86AudioNext\",  hl.dsp.exec_cmd(\"playerctl next\"),       { locked = true })",
+          "id": "9a3e1741cf68bf27",
+          "line": 120,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "XF86AUDIOPAUSE",
+          "definition": "hl.bind(\"XF86AudioPause\", hl.dsp.exec_cmd(\"playerctl play-pause\"), { locked = true })",
+          "id": "dad782a29e3951bf",
+          "line": 121,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "XF86AUDIOPLAY",
+          "definition": "hl.bind(\"XF86AudioPlay\",  hl.dsp.exec_cmd(\"playerctl play-pause\"), { locked = true })",
+          "id": "114b970ed5fc2ba3",
+          "line": 122,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "XF86AUDIOPREV",
+          "definition": "hl.bind(\"XF86AudioPrev\",  hl.dsp.exec_cmd(\"playerctl previous\"),   { locked = true })",
+          "id": "8e8b810e90e87758",
+          "line": 123,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+F1",
+          "definition": "hl.bind(mainMod .. \" + F1\", function ()",
+          "id": "345e80706a2131b8",
+          "line": 127,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+L",
+          "definition": "hl.bind(mainMod .. \" + L\", function ()",
+          "id": "9ec65258814c06fc",
+          "line": 146,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+U",
+          "definition": "hl.bind(mainMod .. \" + U\", zoom)",
+          "id": "1698785701072407",
+          "line": 197,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+EQUAL",
+          "definition": "hl.bind(mainMod .. \" + equal\", function() zoom(0.5) end)",
+          "id": "8ae706bf9f8421e6",
+          "line": 198,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+MINUS",
+          "definition": "hl.bind(mainMod .. \" + minus\", function() zoom(-0.5) end)",
+          "id": "61031d96f728f776",
+          "line": 199,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE:274",
+          "definition": "hl.bind(mainMod .. \" + mouse:274\", function() zoom(-0.5) end)",
+          "id": "998d2ef17a8e73bc",
+          "line": 200,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+MOUSE:274",
+          "definition": "hl.bind(mainMod .. \" + SHIFT + mouse:274\", function() zoom(0.5) end)",
+          "id": "96fe9144e9db5ca4",
+          "line": 201,
+          "source": "src/home/.config/hypr/config/keybinding.lua"
+        }
+      ],
+      "path": "src/home/.config/hypr/config/keybinding.lua",
+      "sha256": "9473094058041632c378698fbcc9dcf8b4cf4f5c789dc45d032ef05967782590"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+ALT+R",
+          "definition": "bind=SUPER+ALT,R,reload_config",
+          "id": "2c354dbe4d42e7f9",
+          "line": 11,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "CTRL+ALT+DELETE",
+          "definition": "bind=CTRL+ALT,Delete,quit",
+          "id": "05df2fb625de1646",
+          "line": 12,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+Q",
+          "definition": "bind=SUPER,Q,spawn,kitty",
+          "id": "1c3404152d63fca4",
+          "line": 15,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+C",
+          "definition": "bind=SUPER,C,killclient",
+          "id": "effb8e1a3bc1d0a1",
+          "line": 16,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+E",
+          "definition": "bind=SUPER,E,spawn,xdg-open $HOME",
+          "id": "9196a405b69c9c52",
+          "line": 17,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SPACE",
+          "definition": "bind=SUPER,Space,spawn,$HOME/.local/bin/launcher.sh drun",
+          "id": "c4151f015d9584bc",
+          "line": 18,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+B",
+          "definition": "bind=SUPER,B,spawn,$HOME/.local/bin/open_browser.sh",
+          "id": "0bab3a5c7f205216",
+          "line": 19,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SLASH",
+          "definition": "bind=SUPER,SLASH,spawn,$HOME/.local/bin/launcher.sh emoji",
+          "id": "34455957a494492b",
+          "line": 20,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+R",
+          "definition": "bind=SUPER,R,spawn,$HOME/.local/bin/temp_note.sh",
+          "id": "a156555c71008280",
+          "line": 21,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+I",
+          "definition": "bind=SUPER,I,spawn,$HOME/.local/bin/settings_manager.sh",
+          "id": "12b7bf9e3f04293f",
+          "line": 22,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+N",
+          "definition": "bind=SUPER,N,spawn,$HOME/.local/bin/notif.sh toggle",
+          "id": "8f980368fef94e40",
+          "line": 23,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+V",
+          "definition": "bind=SUPER,V,spawn,$HOME/.local/bin/clipboard_menu.sh",
+          "id": "210d44d8610fb716",
+          "line": 26,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+V",
+          "definition": "bind=SUPER+SHIFT,V,spawn,$HOME/.local/bin/clipboard_menu.sh --wipe",
+          "id": "b6d9f3f14ffaa3fa",
+          "line": 27,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+K",
+          "definition": "bind=SUPER,K,spawn,$HOME/.local/bin/display_share.sh",
+          "id": "428fcb79e93d3097",
+          "line": 28,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+O",
+          "definition": "bind=SUPER,O,spawn,$HOME/.local/bin/record.sh",
+          "id": "baf113f4dc71481a",
+          "line": 29,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+O",
+          "definition": "bind=SUPER+SHIFT,O,spawn,$HOME/.local/bin/record.sh --select",
+          "id": "6e6b1d855ec260b7",
+          "line": 30,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+TAB",
+          "definition": "bind=SUPER,TAB,spawn,$HOME/.local/bin/hakumenu.sh",
+          "id": "5f9f5edd1a750d69",
+          "line": 31,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+GRAVE",
+          "definition": "bind=SUPER,GRAVE,spawn,$HOME/.local/bin/navigation.sh toggle",
+          "id": "80a67630d6387aca",
+          "line": 32,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+Y",
+          "definition": "bind=SUPER,Y,spawn,$HOME/.local/bin/wallpaper_select.sh --simple",
+          "id": "bb98fbe6de499a0f",
+          "line": 33,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+Y",
+          "definition": "bind=SUPER+SHIFT,Y,spawn,$HOME/.local/bin/wallpaper_select.sh --shell",
+          "id": "7b1a58fb621995d0",
+          "line": 34,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+E",
+          "definition": "bind=SUPER+SHIFT,E,spawn,$HOME/.local/bin/exit.sh",
+          "id": "cae75de81d775565",
+          "line": 35,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+Q",
+          "definition": "bind=SUPER+SHIFT,Q,spawn,$HOME/.local/bin/shutdown.sh",
+          "id": "01c19150fb029939",
+          "line": 36,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+T",
+          "definition": "bind=SUPER,T,spawn,$HOME/.local/bin/cava_manager.sh",
+          "id": "1f6917f27cb18d4a",
+          "line": 38,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+T",
+          "definition": "bind=SUPER+SHIFT,T,spawn,$HOME/.local/bin/cava_manager.sh --position",
+          "id": "f0b4a15043fb8b47",
+          "line": 39,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+P",
+          "definition": "bind=SUPER,P,spawn,$HOME/.local/bin/screenshot.sh",
+          "id": "187190c66995e7a8",
+          "line": 40,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+P",
+          "definition": "bind=SUPER+SHIFT,P,spawn,$HOME/.local/bin/screenshot.sh --fullscreen",
+          "id": "4084afbe59d3885b",
+          "line": 41,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+Z",
+          "definition": "bind=SUPER+SHIFT,Z,spawn,$HOME/.local/bin/statusbar_manager.sh --cycle",
+          "id": "f345006c6d11d2f1",
+          "line": 43,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+Z",
+          "definition": "bind=SUPER,Z,spawn,$HOME/.local/bin/taskbar_manager.sh --toggle",
+          "id": "e953d8d53642c740",
+          "line": 44,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+CTRL+Z",
+          "definition": "bind=SUPER+CTRL,Z,spawn,$HOME/.local/bin/statusbar_manager.sh --toggle",
+          "id": "91fc4f2d3f644a23",
+          "line": 45,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "ALT+TAB",
+          "definition": "bind=ALT,TAB,switcher,all_next",
+          "id": "bd4e3341100a59e4",
+          "line": 48,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "ALT+SHIFT+TAB",
+          "definition": "bind=ALT+SHIFT,TAB,switcher,all_prev",
+          "id": "d5935f91548e5024",
+          "line": 49,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+G",
+          "definition": "bind=SUPER,G,toggleoverview,1",
+          "id": "9540b0815660d0e9",
+          "line": 50,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+W",
+          "definition": "bind=SUPER,W,togglefloating",
+          "id": "16b4bbdcfcd8ace6",
+          "line": 52,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+D",
+          "definition": "bind=SUPER,D,switch_proportion_preset,",
+          "id": "f05e1f068d6ebbeb",
+          "line": 54,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+F",
+          "definition": "bind=SUPER,F,togglemaximizescreen,",
+          "id": "5cbad194be268ffe",
+          "line": 56,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+F",
+          "definition": "bind=SUPER+SHIFT,F,togglefullscreen,",
+          "id": "dbeb641d23d93f0c",
+          "line": 57,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "ALT+SHIFT+F",
+          "definition": "bind=ALT+SHIFT,F,togglefakefullscreen,",
+          "id": "99dfe14935021a9a",
+          "line": 58,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+LEFT",
+          "definition": "bind=SUPER,Left,focusdir,left",
+          "id": "319fafb8eaf57f67",
+          "line": 60,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+RIGHT",
+          "definition": "bind=SUPER,Right,focusdir,right",
+          "id": "4a020b7d510a7bf0",
+          "line": 61,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+UP",
+          "definition": "bind=SUPER,Up,focusdir,up",
+          "id": "7978be82706e7126",
+          "line": 62,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+DOWN",
+          "definition": "bind=SUPER,Down,focusdir,down",
+          "id": "ad72e587d813569c",
+          "line": 63,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+A",
+          "definition": "bind=SUPER,A,focusdir,left",
+          "id": "e71b6ce86f2a6677",
+          "line": 64,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+S",
+          "definition": "bind=SUPER,S,focusdir,right",
+          "id": "712f9461765f7ed1",
+          "line": 65,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+A",
+          "definition": "bind=SUPER+SHIFT,A,exchange_client,left",
+          "id": "d833140c91cfa3cb",
+          "line": 67,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+S",
+          "definition": "bind=SUPER+SHIFT,S,exchange_client,right",
+          "id": "107ece003230bb17",
+          "line": 68,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+1",
+          "definition": "bind=SUPER,1,view,1,0",
+          "id": "4e78d7656c0700c5",
+          "line": 70,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+2",
+          "definition": "bind=SUPER,2,view,2,0",
+          "id": "ad3a65ea03275ebd",
+          "line": 71,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+3",
+          "definition": "bind=SUPER,3,view,3,0",
+          "id": "1a9faee37198bdad",
+          "line": 72,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+4",
+          "definition": "bind=SUPER,4,view,4,0",
+          "id": "f6d0cb45bd7a3b09",
+          "line": 73,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+5",
+          "definition": "bind=SUPER,5,view,5,0",
+          "id": "11c771b52d821a8b",
+          "line": 74,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+6",
+          "definition": "bind=SUPER,6,view,6,0",
+          "id": "55112ee4de4a1674",
+          "line": 75,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+7",
+          "definition": "bind=SUPER,7,view,7,0",
+          "id": "5b4472260492439f",
+          "line": 76,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+8",
+          "definition": "bind=SUPER,8,view,8,0",
+          "id": "5c8018fd50741edb",
+          "line": 77,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+9",
+          "definition": "bind=SUPER,9,view,9,0",
+          "id": "2978b05eb6f21493",
+          "line": 78,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+1",
+          "definition": "bind=SUPER+SHIFT,1,tag,1,0",
+          "id": "759f7c69dba17d6e",
+          "line": 80,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+2",
+          "definition": "bind=SUPER+SHIFT,2,tag,2,0",
+          "id": "2a3bc9b557d99e47",
+          "line": 81,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+3",
+          "definition": "bind=SUPER+SHIFT,3,tag,3,0",
+          "id": "d6bcd8210bd8dc1e",
+          "line": 82,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+4",
+          "definition": "bind=SUPER+SHIFT,4,tag,4,0",
+          "id": "59d45027a950f67f",
+          "line": 83,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+5",
+          "definition": "bind=SUPER+SHIFT,5,tag,5,0",
+          "id": "c086e07ad3069a98",
+          "line": 84,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+6",
+          "definition": "bind=SUPER+SHIFT,6,tag,6,0",
+          "id": "63c05e038a5f8456",
+          "line": 85,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+7",
+          "definition": "bind=SUPER+SHIFT,7,tag,7,0",
+          "id": "5766b00509ecb567",
+          "line": 86,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+8",
+          "definition": "bind=SUPER+SHIFT,8,tag,8,0",
+          "id": "f059de9fccd0f346",
+          "line": 87,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+9",
+          "definition": "bind=SUPER+SHIFT,9,tag,9,0",
+          "id": "e004098427f30a2b",
+          "line": 88,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+LEFT",
+          "definition": "bind=SUPER+SHIFT,Left,focusmon,left",
+          "id": "d36ecafd5054be50",
+          "line": 91,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+RIGHT",
+          "definition": "bind=SUPER+SHIFT,Right,focusmon,right",
+          "id": "801ddde488b0558d",
+          "line": 92,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+UP",
+          "definition": "bind=SUPER+SHIFT,Up,focusmon,up",
+          "id": "d264cf294e5ba9c7",
+          "line": 93,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+DOWN",
+          "definition": "bind=SUPER+SHIFT,Down,focusmon,down",
+          "id": "b02b2550906307c3",
+          "line": 94,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+ALT+LEFT",
+          "definition": "bind=SUPER+ALT,Left,tagmon,left",
+          "id": "d349b6ccb1ff1959",
+          "line": 95,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+ALT+RIGHT",
+          "definition": "bind=SUPER+ALT,Right,tagmon,right",
+          "id": "2e2d2bd065820ded",
+          "line": 96,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+ALT+UP",
+          "definition": "bind=SUPER+ALT,Up,tagmon,up",
+          "id": "90e750270a28ba7e",
+          "line": 97,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+ALT+DOWN",
+          "definition": "bind=SUPER+ALT,Down,tagmon,down",
+          "id": "56edb460a8583415",
+          "line": 98,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "XF86AUDIORAISEVOLUME",
+          "definition": "bind=none,XF86AudioRaiseVolume,spawn,$HOME/.local/bin/level_control.sh volume-up",
+          "id": "ea23ae40d3ab7859",
+          "line": 124,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "XF86AUDIOLOWERVOLUME",
+          "definition": "bind=none,XF86AudioLowerVolume,spawn,$HOME/.local/bin/level_control.sh volume-down",
+          "id": "41a7152f82af7c24",
+          "line": 125,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "XF86AUDIOMUTE",
+          "definition": "bind=none,XF86AudioMute,spawn,$HOME/.local/bin/level_control.sh volume-mute",
+          "id": "f43767a454d2f7af",
+          "line": 126,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "XF86AUDIOMICMUTE",
+          "definition": "bind=none,XF86AudioMicMute,spawn,$HOME/.local/bin/level_control.sh mic-mute",
+          "id": "88266d738f143828",
+          "line": 127,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "XF86MONBRIGHTNESSUP",
+          "definition": "bind=none,XF86MonBrightnessUp,spawn,$HOME/.local/bin/level_control.sh brightness-up",
+          "id": "7601d2d6e86833bf",
+          "line": 128,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "XF86MONBRIGHTNESSDOWN",
+          "definition": "bind=none,XF86MonBrightnessDown,spawn,$HOME/.local/bin/level_control.sh brightness-down",
+          "id": "1707e3d0b5574af9",
+          "line": 129,
+          "source": "src/home/.config/mango/bind.conf"
+        }
+      ],
+      "path": "src/home/.config/mango/bind.conf",
+      "sha256": "ecbb240ed49aac182773e2520abbc70de6222e21b5f309893c5cbc9bf5ed26a2"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+SHIFT+SLASH",
+          "definition": "Mod+Shift+Slash { show-hotkey-overlay; }",
+          "id": "7bbd7973e6f7e3ae",
+          "line": 11,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+Q",
+          "definition": "Mod+Q            hotkey-overlay-title=\"Open a Terminal: kitty\" { spawn \"kitty\"; }",
+          "id": "0ba2f5335ed0ff83",
+          "line": 14,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+C",
+          "definition": "Mod+C            repeat=false { close-window; }",
+          "id": "e5c6bd3f674d333e",
+          "line": 15,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+E",
+          "definition": "Mod+E            hotkey-overlay-title=\"Open File Manager\" { spawn \"sh\" \"-c\" \"xdg-open \\\"$HOME\\\"\"; }",
+          "id": "bbb01c5b620c59dd",
+          "line": 16,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SPACE",
+          "definition": "Mod+Space        hotkey-overlay-title=\"Run Application Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/launcher.sh drun\"; }",
+          "id": "4f51b6e63a3816da",
+          "line": 17,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+B",
+          "definition": "Mod+B            hotkey-overlay-title=\"Open Browser\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/open_browser.sh\"; }",
+          "id": "ee0c20c40adc3227",
+          "line": 18,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SLASH",
+          "definition": "Mod+Slash        hotkey-overlay-title=\"Open Emoji Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/launcher.sh emoji\"; }",
+          "id": "c7adec491a3301de",
+          "line": 19,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+R",
+          "definition": "Mod+R            repeat=false hotkey-overlay-title=\"Toggle Temp Note\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/temp_note.sh\"; }",
+          "id": "79f95f84c0d53d3f",
+          "line": 20,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+I",
+          "definition": "Mod+I            hotkey-overlay-title=\"Settings\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/settings_manager.sh\"; }",
+          "id": "cd100238dd4a94ed",
+          "line": 21,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+N",
+          "definition": "Mod+N            hotkey-overlay-title=\"Open Notification Center\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/notif.sh toggle\"; }",
+          "id": "ceba6d176ea82ecf",
+          "line": 22,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+ESCAPE",
+          "definition": "Super+Shift+Ctrl+Escape repeat=false allow-inhibiting=false hotkey-overlay-title=\"Emergency fallback to Classic\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/haku_backend.sh --recover-if-hikai\"; }",
+          "id": "7560e0ace632c3f2",
+          "line": 23,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+V",
+          "definition": "Mod+V            hotkey-overlay-title=\"Clipboard Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/clipboard_menu.sh\"; }",
+          "id": "23b124bee82c6898",
+          "line": 25,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+V",
+          "definition": "Mod+Shift+V      hotkey-overlay-title=\"Wipe Clipboard\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/clipboard_menu.sh --wipe\"; }",
+          "id": "b4a3083819f64c28",
+          "line": 26,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+K",
+          "definition": "Mod+K            hotkey-overlay-title=\"Screen Share\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/display_share.sh\"; }",
+          "id": "253d557e6895301c",
+          "line": 27,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+O",
+          "definition": "Mod+O            hotkey-overlay-title=\"Record Screen\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/record.sh\"; }",
+          "id": "e77f16c91c2683f3",
+          "line": 28,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+O",
+          "definition": "Mod+Shift+O      hotkey-overlay-title=\"Record Screen (Select)\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/record.sh --select\"; }",
+          "id": "9bccfb4050082ee5",
+          "line": 29,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+TAB",
+          "definition": "Mod+Tab          hotkey-overlay-title=\"Haku Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/hakumenu.sh\"; }",
+          "id": "f3e9fb9cd380c24a",
+          "line": 30,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+GRAVE",
+          "definition": "Mod+Grave        hotkey-overlay-title=\"Hikai Navigation\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/navigation.sh toggle\"; }",
+          "id": "6d0d9d3d54de384a",
+          "line": 31,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+Y",
+          "definition": "Mod+Y            hotkey-overlay-title=\"Wallpaper Simple\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/wallpaper_select.sh --simple\"; }",
+          "id": "30dd198d1fe04ed8",
+          "line": 32,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+Y",
+          "definition": "Mod+Shift+Y      hotkey-overlay-title=\"Wallpaper Shell\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/wallpaper_select.sh --shell\"; }",
+          "id": "e37af55e83a1bdd2",
+          "line": 33,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+E",
+          "definition": "Mod+Shift+E      hotkey-overlay-title=\"Exit Session\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/exit.sh\"; }",
+          "id": "59612f0066a93b7a",
+          "line": 34,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+Q",
+          "definition": "Mod+Shift+Q      hotkey-overlay-title=\"Power Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/shutdown.sh\"; }",
+          "id": "909b668bcc2aeb4b",
+          "line": 35,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+T",
+          "definition": "Mod+T            hotkey-overlay-title=\"Cava Underbar\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/cava_manager.sh\"; }",
+          "id": "4d9c224f13a7cae1",
+          "line": 37,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+T",
+          "definition": "Mod+Shift+T      hotkey-overlay-title=\"Toggle Cava Position\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/cava_manager.sh --position\"; }",
+          "id": "ab66c8c1b7d537a5",
+          "line": 38,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+P",
+          "definition": "Mod+P            hotkey-overlay-title=\"Screenshot Region\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/screenshot.sh\"; }",
+          "id": "8020ddb809900e20",
+          "line": 39,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+P",
+          "definition": "Mod+Shift+P      hotkey-overlay-title=\"Screenshot Fullscreen\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/screenshot.sh --fullscreen\"; }",
+          "id": "36d597a6bbc6226d",
+          "line": 40,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+Z",
+          "definition": "Mod+Shift+Z      hotkey-overlay-title=\"Cycle Statusbar Mode\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/statusbar_manager.sh --cycle\"; }",
+          "id": "f6ead235b0e81366",
+          "line": 42,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+Z",
+          "definition": "Mod+Z            hotkey-overlay-title=\"Toggle Taskbar\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/taskbar_manager.sh --toggle\"; }",
+          "id": "7088a9ad1999b186",
+          "line": 43,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+Z",
+          "definition": "Mod+Ctrl+Z       hotkey-overlay-title=\"Toggle Statusbar\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/statusbar_manager.sh --toggle\"; }",
+          "id": "5a9b27dcf2d6c224",
+          "line": 44,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+W",
+          "definition": "Mod+W            { toggle-window-floating; }",
+          "id": "d6f83ef89732c5f1",
+          "line": 47,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+G",
+          "definition": "Mod+G            repeat=false { toggle-overview; }",
+          "id": "3dd3c1134abf5a22",
+          "line": 48,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+D",
+          "definition": "Mod+D            { set-column-width \"+10%\"; }",
+          "id": "92607a48b54ba3cc",
+          "line": 50,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+D",
+          "definition": "Mod+Shift+D      { set-column-width \"-10%\"; }",
+          "id": "c44f9ebd332ea953",
+          "line": 51,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+F",
+          "definition": "Mod+F            { maximize-column; }",
+          "id": "66b042c7f879213a",
+          "line": 53,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+F",
+          "definition": "Mod+Shift+F      { fullscreen-window; }",
+          "id": "3a33830ce5e5912d",
+          "line": 54,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+ALT+F",
+          "definition": "Mod+Alt+F        { maximize-window-to-edges; }",
+          "id": "74dd6ac1db253ab9",
+          "line": 55,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+M",
+          "definition": "Mod+M            { maximize-window-to-edges; }",
+          "id": "e9ec4317f14afab8",
+          "line": 56,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+LEFT",
+          "definition": "Mod+Left  { focus-column-left; }",
+          "id": "19c081a4228943e6",
+          "line": 58,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+A",
+          "definition": "Mod+A     { focus-column-left; }",
+          "id": "56152821fe727446",
+          "line": 59,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+DOWN",
+          "definition": "Mod+Down  { focus-window-down; }",
+          "id": "04d033fb36a416d9",
+          "line": 60,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+UP",
+          "definition": "Mod+Up    { focus-window-up; }",
+          "id": "4be31f01961cc097",
+          "line": 61,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+RIGHT",
+          "definition": "Mod+Right { focus-column-right; }",
+          "id": "a97838b431e62e99",
+          "line": 62,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+S",
+          "definition": "Mod+S     { focus-column-right; }",
+          "id": "1d2192e501f1823a",
+          "line": 63,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+A",
+          "definition": "Mod+Shift+A     { move-column-left; }",
+          "id": "80a2d85043ee4d93",
+          "line": 65,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+S",
+          "definition": "Mod+Shift+S     { move-column-right; }",
+          "id": "8132cfd16f2ff994",
+          "line": 66,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+LEFT",
+          "definition": "Mod+Shift+Left  { move-column-left; }",
+          "id": "1389c835ef6599d4",
+          "line": 67,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+DOWN",
+          "definition": "Mod+Shift+Down  { move-window-down; }",
+          "id": "5ece292a3ce8d6a3",
+          "line": 68,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+UP",
+          "definition": "Mod+Shift+Up    { move-window-up; }",
+          "id": "3abc3fe9b5792c2f",
+          "line": 69,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+RIGHT",
+          "definition": "Mod+Shift+Right { move-column-right; }",
+          "id": "9f5b4ca898027865",
+          "line": 70,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+WHEELSCROLLDOWN",
+          "definition": "Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }",
+          "id": "ddba3532c176e85a",
+          "line": 73,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+WHEELSCROLLUP",
+          "definition": "Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }",
+          "id": "31a2af04b0613b81",
+          "line": 74,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+WHEELSCROLLDOWN",
+          "definition": "Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }",
+          "id": "0751fefa3cf44fc8",
+          "line": 75,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+WHEELSCROLLUP",
+          "definition": "Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }",
+          "id": "25a63ff3ad5bf80a",
+          "line": 76,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+WHEELSCROLLRIGHT",
+          "definition": "Mod+WheelScrollRight      { focus-column-right; }",
+          "id": "235284aad8361cc0",
+          "line": 78,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+WHEELSCROLLLEFT",
+          "definition": "Mod+WheelScrollLeft       { focus-column-left; }",
+          "id": "a1a8af0e1a30a404",
+          "line": 79,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+WHEELSCROLLRIGHT",
+          "definition": "Mod+Ctrl+WheelScrollRight { move-column-right; }",
+          "id": "04361f8ed5def3c0",
+          "line": 80,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+WHEELSCROLLLEFT",
+          "definition": "Mod+Ctrl+WheelScrollLeft  { move-column-left; }",
+          "id": "5c818cacd4ea08f1",
+          "line": 81,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+WHEELSCROLLDOWN",
+          "definition": "Mod+Shift+WheelScrollDown      { focus-column-right; }",
+          "id": "a38631ec49b25d06",
+          "line": 83,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+WHEELSCROLLUP",
+          "definition": "Mod+Shift+WheelScrollUp        { focus-column-left; }",
+          "id": "b3a9c5f647049530",
+          "line": 84,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+WHEELSCROLLDOWN",
+          "definition": "Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }",
+          "id": "2e8815a11b5dcf4a",
+          "line": 85,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+WHEELSCROLLUP",
+          "definition": "Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }",
+          "id": "160069d9ccdbc6bb",
+          "line": 86,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+1",
+          "definition": "Mod+1 { focus-workspace 1; }",
+          "id": "653e452f786bd058",
+          "line": 89,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+2",
+          "definition": "Mod+2 { focus-workspace 2; }",
+          "id": "d60b24e814f54d8d",
+          "line": 90,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+3",
+          "definition": "Mod+3 { focus-workspace 3; }",
+          "id": "192ef2e614d34e5e",
+          "line": 91,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+4",
+          "definition": "Mod+4 { focus-workspace 4; }",
+          "id": "d720e6561c431bff",
+          "line": 92,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+5",
+          "definition": "Mod+5 { focus-workspace 5; }",
+          "id": "f88f8f5e420bf9c5",
+          "line": 93,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+6",
+          "definition": "Mod+6 { focus-workspace 6; }",
+          "id": "3c88ac7dbefa2220",
+          "line": 94,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+7",
+          "definition": "Mod+7 { focus-workspace 7; }",
+          "id": "6241996f9f4f8ff5",
+          "line": 95,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+8",
+          "definition": "Mod+8 { focus-workspace 8; }",
+          "id": "b73402c35be1dd4b",
+          "line": 96,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+9",
+          "definition": "Mod+9 { focus-workspace 9; }",
+          "id": "74d20acece9fe095",
+          "line": 97,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+1",
+          "definition": "Mod+Shift+1 { move-column-to-workspace 1; }",
+          "id": "c5561d0c31be39b2",
+          "line": 98,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+2",
+          "definition": "Mod+Shift+2 { move-column-to-workspace 2; }",
+          "id": "73babc5c40635e1d",
+          "line": 99,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+3",
+          "definition": "Mod+Shift+3 { move-column-to-workspace 3; }",
+          "id": "78aa7d938657c19e",
+          "line": 100,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+4",
+          "definition": "Mod+Shift+4 { move-column-to-workspace 4; }",
+          "id": "acb172d146f6f360",
+          "line": 101,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+5",
+          "definition": "Mod+Shift+5 { move-column-to-workspace 5; }",
+          "id": "1c9c28b632ced23b",
+          "line": 102,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+6",
+          "definition": "Mod+Shift+6 { move-column-to-workspace 6; }",
+          "id": "3f704bc383fbfe48",
+          "line": 103,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+7",
+          "definition": "Mod+Shift+7 { move-column-to-workspace 7; }",
+          "id": "8c7491127883f50d",
+          "line": 104,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+8",
+          "definition": "Mod+Shift+8 { move-column-to-workspace 8; }",
+          "id": "76aad6fe091bd528",
+          "line": 105,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+9",
+          "definition": "Mod+Shift+9 { move-column-to-workspace 9; }",
+          "id": "98f7ab0d6df6e16b",
+          "line": 106,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioRaiseVolume allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh volume-up\"; }",
+          "id": "abfc143ea04e7e2c",
+          "line": 109,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioLowerVolume allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh volume-down\"; }",
+          "id": "375b9827f7e615ec",
+          "line": 110,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioMute        allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh volume-mute\"; }",
+          "id": "c8f7402aae80a552",
+          "line": 111,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioMicMute     allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh mic-mute\"; }",
+          "id": "f09567a03506cc03",
+          "line": 112,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioPlay        allow-when-locked=true { spawn-sh \"playerctl play-pause\"; }",
+          "id": "a0aba97985d3853a",
+          "line": 114,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioPause       allow-when-locked=true { spawn-sh \"playerctl play-pause\"; }",
+          "id": "9ede19d72cceafee",
+          "line": 115,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioStop        allow-when-locked=true { spawn-sh \"playerctl stop\"; }",
+          "id": "c5bea543810e61f6",
+          "line": 116,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioPrev        allow-when-locked=true { spawn-sh \"playerctl previous\"; }",
+          "id": "5694351f981f57c8",
+          "line": 117,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioNext        allow-when-locked=true { spawn-sh \"playerctl next\"; }",
+          "id": "dfaa029c1a6f59e6",
+          "line": 118,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86MonBrightnessUp allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh brightness-up\"; }",
+          "id": "f15ed3214d709a9d",
+          "line": 120,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86MonBrightnessDown allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh brightness-down\"; }",
+          "id": "a859f96ed30476b2",
+          "line": 121,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "ALT+TAB",
+          "definition": "Alt+Tab { next-window scope=\"all\"; }",
+          "id": "9632af1aa1a86530",
+          "line": 126,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "ALT+SHIFT+TAB",
+          "definition": "Alt+Shift+Tab { previous-window scope=\"all\"; }",
+          "id": "1e1ada7af6a89b8a",
+          "line": 127,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        }
+      ],
+      "path": "src/home/.config/niri/keybinds.kdl",
+      "sha256": "9ea4c0de5b1cd1fbd07673a4bc8732f20a9a83fa42486465554f29dac1bd1acb"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "f09d6ff1e7fc748c",
+          "line": 1389,
+          "source": "src/home/.config/quickshell/hakuspace/components/NavigationPanel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "sequence: StandardKey.Cancel",
+          "id": "de56a75620d71ed4",
+          "line": 1390,
+          "source": "src/home/.config/quickshell/hakuspace/components/NavigationPanel.qml"
+        }
+      ],
+      "path": "src/home/.config/quickshell/hakuspace/components/NavigationPanel.qml",
+      "sha256": "ad46ae8d4149e76e9ce1be9a0cd2e27331b793cbc1639fdbabf6f550229da052"
     }
   ]
 }
