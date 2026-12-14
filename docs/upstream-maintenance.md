@@ -6,8 +6,7 @@ Nothing installs or switches the running desktop, and no upstream code runs.
 
 Python tracks Serpantinum `master`, Shima/iris tracks iNiR `main`, and Nomarchy
 tracks Omarchy **`quattro`**. Caelestia tracks Caelestia shell `main`, and the
-Caelestia CLI `main` for its colour schemes, with updates disabled until its port
-is repaired and accepted. Imi has no upstream to track; its integration file only
+Caelestia CLI `main` for its colour schemes. Imi has no upstream to track; its integration file only
 derives its colour schemes and theme presets from its own theme files.
 
 ```sh
@@ -70,6 +69,10 @@ Each port has `data/upstream/integration.json` (schema 2):
   tracks.
 - `budget.maxPatchedLines` caps the lines the port changes after transforms;
   `status --fetch` exits non-zero above it.
+- `generate` names the generators that write whole port files from sources the
+  item carries. `caelestia-config` writes `qml/config` from the plugin headers in
+  `data/source/plugin/Config`. The bot runs them after merging. When one cannot
+  read a changed source, that source is held back as a conflict.
 - `origin` is `ryoku-original` for an item with no upstream. It then lists no
   upstreams and the bot skips it.
 

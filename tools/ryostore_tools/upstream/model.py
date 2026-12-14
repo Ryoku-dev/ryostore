@@ -24,7 +24,8 @@ TRANSFORM = re.compile(rf"imports:(?:(drop-same-folder-qml)|({MODULE})(?:->(?:({
 TARGET_ROOTS = ("qml/", "bin/", "data/")
 FIELDS = {"schema", "enabled", "reason", "origin", "upstreams", "rules", "exceptions", "excluded", "adapters",
           "identityExclusions", "bindingSources"}
-OPTIONAL = {"budget", "derive", "transform"}
+OPTIONAL = {"budget", "derive", "generate", "transform"}
+GENERATORS = ("caelestia-config",)
 
 
 class UpstreamError(ValueError):
@@ -232,6 +233,8 @@ class Integration:
         budget = value.get("budget", {"maxPatchedLines": 0})
         if not isinstance(budget, dict) or set(budget) != {"maxPatchedLines"} or type(budget["maxPatchedLines"]) is not int or budget["maxPatchedLines"] < 0:
             raise UpstreamError("budget needs a non-negative maxPatchedLines")
+        if not isinstance(value.get("generate", []), list) or any(name not in GENERATORS for name in value.get("generate", [])):
+            raise UpstreamError("generate must list known generators: " + ", ".join(GENERATORS))
         if not isinstance(value.get("derive", []), (list, dict)):
             raise UpstreamError("derive must be a list or an object")
         return cls(value, value["enabled"], value["origin"], tuple(upstreams))
