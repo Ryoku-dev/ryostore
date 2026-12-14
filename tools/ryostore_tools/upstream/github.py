@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -27,6 +28,12 @@ def update_body(existing: str, generated: str) -> str:
     return block + ("\n\n" + existing if existing else "")
 
 
+class GitHubError(UpstreamError):
+    def __init__(self, method: str, path: str, code: int, message: str):
+        super().__init__(f"GitHub refused {method} {path.split('?')[0]} ({code}): {message}")
+        self.code = code
+
+
 class GitHub:
     def __init__(self, repository: str, token: str):
         if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository) or not token:
@@ -37,9 +44,16 @@ class GitHub:
         data = json.dumps(value).encode() if value is not None else None
         url = "https://api.github.com" + path
         request = urllib.request.Request(url, data=data, method=method, headers={"Authorization": "Bearer " + self.token, "Accept": "application/vnd.github+json", "User-Agent": "Ryoku-upstream-maintenance", "Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=45) as response:
-            content = response.read()
-            return json.loads(content) if content else None
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                content = response.read()
+        except urllib.error.HTTPError as error:
+            try:
+                message = str(json.loads(error.read()).get("message", error.reason))
+            except (ValueError, AttributeError):
+                message = str(error.reason)
+            raise GitHubError(method, path, error.code, message) from error
+        return json.loads(content) if content else None
 
     def find_pull_request(self, branch: str, base: str) -> dict | None:
         owner = self.repository.split("/")[0]
@@ -57,6 +71,16 @@ class GitHub:
             if body == (existing.get("body") or ""):
                 return existing
             return self.request("PATCH", f"/repos/{self.repository}/pulls/{existing['number']}", {"body": body})
+        try:
+            return self._create(item_id, branch, base, body)
+        except GitHubError as error:
+            if error.code != 403:
+                raise
+            raise UpstreamError(f"{error}. The update is ready on {branch}, but this repository does not let workflows open pull requests: "
+                                "turn on Settings > Actions > General > Allow GitHub Actions to create and approve pull requests, "
+                                f"or open it by hand at https://github.com/{self.repository}/compare/{base}...{branch}") from error
+
+    def _create(self, item_id: str, branch: str, base: str, body: str) -> dict:
         return self.request("POST", f"/repos/{self.repository}/pulls", {"title": f"[upstream] Update {item_id}", "head": branch, "base": base, "body": body, "draft": True, "maintainer_can_modify": True})
 
     def pull_request(self, item_id: str, branch: str, base: str, body: str) -> dict:

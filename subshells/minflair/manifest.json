@@ -91,28 +91,12 @@
       "source": "data/settings/minflair-settings.json"
     },
     {
-      "destination": "data/upstream/UPDATE.md",
-      "install": true,
-      "mode": "0644",
-      "sha256": "6683f4c5365f11ddb4ab010afce902202e9bf0fd61c4f515e0260f814e138e18",
-      "size": 22808,
-      "source": "data/upstream/UPDATE.md"
-    },
-    {
       "destination": "data/upstream/contributions.json",
       "install": true,
       "mode": "0644",
       "sha256": "5deb4c8a65d78ff8baac819e2595a60510494ca55d475b15a8a6da072ca5283d",
       "size": 2928,
       "source": "data/upstream/contributions.json"
-    },
-    {
-      "destination": "data/upstream/credits.json",
-      "install": true,
-      "mode": "0644",
-      "sha256": "22ded88c2f2602a5e7dfc0ead0cd9994572b7e072b3f0818f99f35e65f634b5a",
-      "size": 16905,
-      "source": "data/upstream/credits.json"
     },
     {
       "destination": "data/upstream/divergence.json",
@@ -137,14 +121,6 @@
       "sha256": "82eb28e02463c1dac7ee37594a1b64f6730855fc8a03f66e1d7459497453780c",
       "size": 125018,
       "source": "data/upstream/lock.json"
-    },
-    {
-      "destination": "data/upstream/report.json",
-      "install": true,
-      "mode": "0644",
-      "sha256": "774b242dfd79843f7c249fa9229c64233efec08fffb26034f3e21deac3921066",
-      "size": 78985,
-      "source": "data/upstream/report.json"
     },
     {
       "destination": "item.toml",
@@ -3663,7 +3639,7 @@
       ]
     },
     "desktop": {
-      "bytes": 2386236,
+      "bytes": 2267538,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/minflair-default-light.json",
@@ -3673,13 +3649,10 @@
         "data/presets/minflair-default.json",
         "data/presets/minflair-light.json",
         "data/settings/minflair-settings.json",
-        "data/upstream/UPDATE.md",
         "data/upstream/contributions.json",
-        "data/upstream/credits.json",
         "data/upstream/divergence.json",
         "data/upstream/integration.json",
         "data/upstream/lock.json",
-        "data/upstream/report.json",
         "preview.webp",
         "qml/Core/Components/ActionMenu.qml",
         "qml/Core/Components/AnimatedMinflair.qml",

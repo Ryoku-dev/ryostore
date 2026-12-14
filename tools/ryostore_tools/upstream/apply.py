@@ -14,7 +14,10 @@ PAUSE_REASON = 'downloadPauseReason = "Upstream update awaits native, resource a
 
 
 def paused_metadata(metadata: str) -> str:
-    """Bump the port's patch version and keep downloads paused until the owner accepts the update."""
+    """Bump the port's patch version and keep downloads paused until the owner accepts the update. A version that
+    already waits for acceptance reached nobody, so a newer update reuses it."""
+    if PAUSE_REASON in metadata.splitlines() and "downloadPaused = true" in metadata.splitlines():
+        return metadata
     version = re.search(r'^version = "(\d+)\.(\d+)\.(\d+)"$', metadata, re.MULTILINE)
     if not version:
         raise UpstreamError("Cannot safely bump the port's patch version")
@@ -42,7 +45,8 @@ def apply_plan(root: Path, item: Path, integration: Integration, plan: UpdatePla
         return report
     writes = dict(plan.writes)
     if plan.advanced:
-        writes[CONFIG] = json_bytes(integration.with_revisions(plan.revisions))
+        # Derived files follow this file's key order, so it keeps the one its author wrote.
+        writes[CONFIG] = (json.dumps(integration.with_revisions(plan.revisions), indent=2, ensure_ascii=False) + "\n").encode()
         writes["item.toml"] = paused_metadata((item / "item.toml").read_text()).encode()
     previous_credits = json.loads((item / CREDITS).read_text()) if (item / CREDITS).exists() else {"schema": 1, "upstream": [], "local": []}
     for field, rows in (("upstream", plan.commits), ("local", contributors)):

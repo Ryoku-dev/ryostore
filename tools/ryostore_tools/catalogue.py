@@ -112,8 +112,9 @@ def _error(path: str, field: str, message: str) -> CatalogueError:
 class _Item:
     """Validation state for one item folder; every message names `<category>/<id>/<file>:<field>`."""
 
-    def __init__(self, repo_root: Path, category: str, directory: Path) -> None:
+    def __init__(self, repo_root: Path, category: str, directory: Path, draft: list[str] | None = None) -> None:
         self.repo_root = repo_root
+        self.draft = draft
         self.category = category
         self.directory = directory
         self.label = f"{category}/{directory.name}"
@@ -676,7 +677,8 @@ class _Item:
                 try:
                     # Bot-tracked even while the integration is disabled for repair.
                     self.upstream_tracked = Integration.load(self.directory).origin == "upstream"
-                    problems.extend(f"{self.label}/{p}" for p in conflict_problems(self.directory))
+                    if self.draft is None:
+                        problems.extend(f"{self.label}/{p}" for p in conflict_problems(self.directory))
                     stale, derive_warnings = self.derived_freshness()
                     problems.extend(stale)
                 except UpstreamError as error:
@@ -688,7 +690,9 @@ class _Item:
         problems.extend(more)
         if derive_warnings:
             built = replace(built, measurement_warnings=built.measurement_warnings + tuple(derive_warnings))
-        if problems:
+        if self.draft is not None:
+            self.draft.extend(problems)
+        elif problems:
             raise CatalogueError("\n".join(problems))
         return built
 
@@ -876,10 +880,12 @@ class _Item:
         return BuiltItem(self.category, item_id, self.directory, listed, manifest_raw, entry, tuple(notes), tuple(warnings)), problems
 
 
-def load_item(repo_root: Path, category: str, item_dir: Path) -> BuiltItem:
+def load_item(repo_root: Path, category: str, item_dir: Path, *, draft: list[str] | None = None) -> BuiltItem:
+    """`draft` is the upstream bot's: problems a maintainer can fix in its pull request are added to it and listed
+    conflicts are left out, instead of failing. Security problems and malformed metadata always fail."""
     if category not in CATEGORIES:
         raise CatalogueError(f"unsupported category {category!r}; shell content belongs in subshells/")
-    return _Item(repo_root, category, item_dir).build()
+    return _Item(repo_root, category, item_dir, draft).build()
 
 
 def item_plan(repo_root: Path, category: str, item_dir: Path) -> parts.Plan:
@@ -906,6 +912,7 @@ def item_directories(repo_root: Path, category: str) -> list[Path]:
 
 def generate_category(
     repo_root: Path, category: str, notes: list[str] | None = None, *, warnings: list[str] | None = None,
+    draft: str | None = None,
 ) -> dict[Path, bytes]:
     """Generated files for one category, with measurement problems and historical warnings."""
     if category not in CATEGORIES:
@@ -914,7 +921,7 @@ def generate_category(
     errors: list[str] = []
     for directory in item_directories(repo_root, category):
         try:
-            built.append(load_item(repo_root, category, directory))
+            built.append(load_item(repo_root, category, directory, draft=[] if directory.name == draft else None))
         except CatalogueError as error:
             errors.append(str(error))
     owners: dict[tuple[str, str], str] = {}

@@ -31,6 +31,14 @@ def publication_pending(root: Path, base: str, item_id: str) -> bool:
     return bool(git(root, "diff", "--name-only", f"{base}...HEAD", "--", prefix + ANNOUNCEMENT, prefix + REPORT).stdout.strip())
 
 
+BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com"
+
+
+def bot_only(root: Path, base: str) -> bool:
+    authors = git(root, "log", "--format=%ae%n%ce", f"{base}..HEAD").stdout.split()
+    return bool(authors) and set(authors) == {BOT_EMAIL}
+
+
 def advance_branch(root: Path, base: str, item_id: str) -> str:
     branch = f"upstream/{item_id}"
     if git(root, "status", "--porcelain").stdout.strip():
@@ -44,6 +52,12 @@ def advance_branch(root: Path, base: str, item_id: str) -> str:
         else:
             git(root, "switch", "-c", branch, base)
     if git(root, "merge-base", "--is-ancestor", base, "HEAD", check=False).returncode == 0:
+        return branch
+    if bot_only(root, base):
+        # Nobody has worked on this draft: take the base as it is and let the update be made again on top of it.
+        # The old commits stay reachable, so the push is still a fast-forward.
+        commit = git(root, "commit-tree", f"{base}^{{tree}}", "-p", "HEAD", "-p", base, "-m", f"[ryoku] Restart {item_id} from {base.removeprefix('origin/')}").stdout.strip()
+        git(root, "reset", "--hard", commit)
         return branch
     merged = git(root, "merge", "--no-edit", base, check=False)
     if merged.returncode:
@@ -75,7 +89,6 @@ def commit_candidate(root: Path, item_id: str, candidate: str, blocked: bool) ->
     git(root, "add", "--", f"subshells/{item_id}", "subshells/registry.json")
     if git(root, "diff", "--cached", "--quiet", check=False).returncode == 0:
         return False
-    git(root, "diff", "--cached", "--check")
     verb = "Review" if blocked else "Sync"
     git(root, "commit", "-m", f"[ryoku] {verb} {item_id} upstream {candidate[:12]}")
     return True

@@ -6359,7 +6359,7 @@
       "description": "Based on Minflair by t4lentles5 (https://github.com/t4lentles5/minflair). Two bar styles: Convex, an organic curved frame, and Island, a floating pill that grows into its panels, plus a gaming bar for game mode. The dashboard, music, calendar, system usage, notification center, screen capture and control center unfold from the bar. Its launcher, clipboard, wallpaper carousel, power menu, control center, keybind sheet, lock screen, notification banner, OSD and recording pill are each offered on their own, and its settings window and Pomodoro come with the full subshell. Colours follow Ryoku's palette; compositor, wallpaper and system work goes through Ryoku.",
       "id": "minflair",
       "manifest": "manifest.json",
-      "manifestSha256": "73b312f2c97bcb0a6195819f6bd8905cbec8fe73fb4ed8782c77c51ee2788f0e",
+      "manifestSha256": "3de9014159ba97013c9f9df056dde4d452c4570cbf77eeb07abeca296c12f630",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 1.67,
@@ -6401,8 +6401,8 @@
           "name": "Default Light"
         },
         "desktop": {
-          "bytes": 2386236,
-          "files": 400,
+          "bytes": 2267538,
+          "files": 397,
           "name": "Minflair"
         },
         "launcher/minflair-launcher": {
