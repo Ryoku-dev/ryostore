@@ -21,7 +21,7 @@ Item {
         id: blobGroup
 
         color: Colours.palette.m3surfaceContainerHighest
-        smoothing: Tokens.rounding.medium
+        smoothing: root.Tokens.rounding.medium
 
         Behavior on color {
             CAnim {}
@@ -59,8 +59,8 @@ Item {
             when: root.open
 
             PropertyChanges {
-                rect.anchors.rightMargin: root.width - Tokens.spacing.small
-                rect.anchors.topMargin: -Tokens.padding.medium
+                rect.anchors.rightMargin: root.width - root.Tokens.spacing.small
+                rect.anchors.topMargin: -root.Tokens.padding.medium
                 rect.implicitWidth: Math.max(layout.implicitWidth, placeholder.implicitWidth) + root.padding * 2
                 rect.implicitHeight: Math.max(layout.implicitHeight, placeholder.implicitHeight) + root.padding * 2
                 content.opacity: 1
@@ -73,7 +73,7 @@ Item {
             }
             Anim {
                 properties: "topMargin,implicitHeight"
-                easing: Tokens.anim.expressiveFastSpatial
+                easing: root.Tokens.anim.expressiveFastSpatial
             }
             Anim {
                 property: "opacity"

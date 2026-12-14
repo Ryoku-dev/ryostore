@@ -2,13 +2,13 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
+import "../../../port/hyprland"
 import Quickshell.Wayland
 import "../../../config"
 import "../../../components"
 import "../../../services"
 import "../../nexus"
 import "../../windowinfo"
-import "../../../components/misc"
 
 Item {
     id: root
@@ -35,13 +35,13 @@ Item {
     // Dummy object so Tokens attached prop resolves to global config
     // Anim configs are not per-monitor
     readonly property QtObject dummy: QtObject {}
-    property int animLength: Tokens.anim.durations.expressiveDefaultSpatial
-    property var animCurve: Tokens.anim.expressiveDefaultSpatial // The easingCurve type is Qt 6.11+ so we gotta use var for now
+    property int animLength: dummy.Tokens.anim.durations.expressiveDefaultSpatial
+    property var animCurve: dummy.Tokens.anim.expressiveDefaultSpatial // The easingCurve type is Qt 6.11+ so we gotta use var for now
 
     function setAnims(detach: bool): void {
         const type = `expressive${detach ? "Slow" : "Default"}Spatial`;
-        animLength = Tokens.anim.durations[type];
-        animCurve = Tokens.anim[type];
+        animLength = dummy.Tokens.anim.durations[type];
+        animCurve = dummy.Tokens.anim[type];
     }
 
     function detach(mode: string): void {
@@ -90,7 +90,7 @@ Item {
         onDetachRequested: mode => root.detach(mode)
     }
 
-    FocusGrab {
+    HyprlandFocusGrab {
         active: root.isDetached
         windows: [QsWindow.window]
         onCleared: root.close()

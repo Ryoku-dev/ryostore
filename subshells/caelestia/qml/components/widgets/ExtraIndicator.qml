@@ -1,7 +1,7 @@
-import "../effects"
 import QtQuick
 import "../../config"
 import ".."
+import "../effects"
 import "../../services"
 
 StyledRect {

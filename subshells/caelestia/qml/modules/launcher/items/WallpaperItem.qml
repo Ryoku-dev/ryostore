@@ -10,7 +10,7 @@ import "../../../services"
 Item {
     id: root
 
-    required property var modelData
+    required property FileSystemEntry modelData
     required property ScreenState screenState
 
     scale: 0.5

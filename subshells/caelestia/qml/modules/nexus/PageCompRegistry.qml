@@ -93,6 +93,22 @@ QtObject {
             }
         },
 
+        // System
+        Component {
+            StackPage {
+                Component {
+                    UpdatesPage {}
+                }
+            }
+        },
+        Component {
+            StackPage {
+                Component {
+                    PluginsPage {}
+                }
+            }
+        },
+
         // Shell
         Component {
             // Panels
@@ -114,6 +130,9 @@ QtObject {
                 }
                 Component {
                     UtilitiesPanel {}
+                }
+                Component {
+                    OsdPanel {}
                 }
 
                 // Taskbar component sub-pages
@@ -164,22 +183,6 @@ QtObject {
             StackPage {
                 Component {
                     LanguageAndRegion {}
-                }
-            }
-        },
-
-        // System
-        Component {
-            StackPage {
-                Component {
-                    UpdatesPage {}
-                }
-            }
-        },
-        Component {
-            StackPage {
-                Component {
-                    PluginsPage {}
                 }
             }
         },

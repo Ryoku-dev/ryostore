@@ -1,98 +1,116 @@
 pragma Singleton
 
 import QtQuick
+import Quickshell
 import Quickshell.Io
+import shell.services as Ryoku
 import "../../config"
 
-QtObject {
+// A local .lrc first, then the synced lyrics Ryoku's music service finds (LRCLIB, cached).
+// NetEase is left out: Ryoku's service owns every lyrics request and does not ask it.
+Singleton {
     id: root
 
-    property list<string> lyrics: []
-    property var times: []
-    property int backend: hasLyrics ? 1 : 0
-    property int preferredBackend: GlobalConfig.services.lyricsBackend
-    onPreferredBackendChanged: {
-        if (GlobalConfig.services.lyricsBackend !== preferredBackend)
-            GlobalConfig.services.lyricsBackend = preferredBackend;
-    }
-    property var lyricCandidates: hasLyrics ? [selectedCandidate] : []
-    property var selectedCandidate: ({ title: trackTitle, artist: trackArtist, album: trackAlbum, id: lyricFile.path })
-    property bool loading: false
-    readonly property bool hasLyrics: lyrics.length > 0
+    property string trackArtist
+    property string trackTitle
+    property string trackAlbum
+    property real trackDuration
     property real offset: 0
-    property string trackArtist: ""
-    property string trackTitle: ""
-    property string trackAlbum: ""
 
-    function safePart(value: string): string {
-        return value.replace(/[\\/:*?"<>|]/g, "_").trim();
+    property int preferredBackend: GlobalConfig.services.lyricsBackend
+    readonly property int backend: useLocal ? LyricsBackend.Local : LyricsBackend.LRCLIB
+    readonly property bool useLocal: preferredBackend === LyricsBackend.Local || (preferredBackend === LyricsBackend.Auto && localLines.length > 0)
+    readonly property bool online: !useLocal && Ryoku.Music.title.trim() === trackTitle && !!trackTitle
+
+    property var localLines: []
+    readonly property var lines: useLocal ? localLines : online && Ryoku.Music.synced ? Ryoku.Music.lines.map(l => ({
+                time: Number(l.t),
+                text: l.text
+            })) : []
+    readonly property list<string> lyrics: lines.map(l => l.text)
+    readonly property bool hasLyrics: lines.length > 0
+    readonly property bool loading: localFile.loading || (online && Ryoku.Music.searching)
+
+    readonly property LyricCandidate selectedCandidate: LyricCandidate {
+        backend: root.backend
+        key: root.hasLyrics ? (root.useLocal ? localFile.path : root.trackTitle) : ""
+        title: root.trackTitle
+        artist: root.trackArtist
+        album: root.trackAlbum
+        duration: root.trackDuration
+    }
+    readonly property list<LyricCandidate> lyricCandidates: hasLyrics ? [selectedCandidate] : []
+
+    // Upstream calls this from a binding: reading the track here would tie that binding to it.
+    function setTrack(artist: string, title: string, album = "", duration = 0): void {
+        Qt.callLater(applyTrack, artist, title, album, duration);
     }
 
-    function setTrack(artist: string, title: string, album = "", duration = 0): void {
-        if (artist === trackArtist && title === trackTitle && album === trackAlbum)
+    function applyTrack(artist: string, title: string, album: string, duration: real): void {
+        if (artist.trim() === trackArtist && title.trim() === trackTitle && album === trackAlbum && duration === trackDuration)
             return;
-        trackArtist = artist;
-        trackTitle = title;
+        trackArtist = artist.trim();
+        trackTitle = title.trim();
         trackAlbum = album;
-        lyrics = [];
-        times = [];
-        if (!artist && !title)
-            return;
-        loading = true;
-        lyricFile.path = `${GlobalConfig.paths.lyricsDir}/${safePart(artist)} - ${safePart(title)}.lrc`;
-        lyricFile.reload();
+        trackDuration = duration;
+        offset = 0;
+        localLines = [];
+        const part = s => s.replace(/[\\/:*?"<>|]/g, "_").trim();
+        localFile.loading = !!(artist || title);
+        localFile.path = artist || title ? `${GlobalConfig.paths.lyricsDir}/${part(artist)} - ${part(title)}.lrc` : "";
     }
 
     function clearTrack(): void {
-        trackArtist = "";
-        trackTitle = "";
-        trackAlbum = "";
-        lyrics = [];
-        times = [];
-        loading = false;
+        setTrack("", "");
     }
 
     function refresh(): void {
-        if (lyricFile.path)
-            lyricFile.reload();
+        localFile.reload();
     }
 
-    function parse(text: string): void {
-        const rows = [];
+    function parse(text: string): var {
+        const out = [];
+        const stamp = /\[(\d+):(\d+(?:\.\d+)?)\]/g;
         for (const line of text.split("\n")) {
-            const match = line.match(/\[(\d+):(\d+(?:\.\d+)?)\](.*)$/);
-            if (!match)
-                continue;
-            rows.push({ time: Number(match[1]) * 60 + Number(match[2]), text: match[3].trim() });
+            const text = line.replace(stamp, "").trim();
+            line.replace(stamp, (_, minutes, seconds) => out.push({
+                    time: Number(minutes) * 60 + Number(seconds),
+                    text
+                }));
         }
-        rows.sort((left, right) => left.time - right.time);
-        times = rows.map(row => row.time);
-        lyrics = rows.map(row => row.text);
-        loading = false;
+        return out.sort((a, b) => a.time - b.time);
     }
 
     function indexForTime(time: real): int {
-        const adjusted = time + offset / 1000;
-        let index = -1;
-        for (let current = 0; current < times.length; current++) {
-            if (times[current] > adjusted)
-                break;
-            index = current;
-        }
-        return Math.max(0, index);
+        const target = time - offset + 0.1;
+        const next = lines.findIndex(l => l.time > target);
+        return next < 0 ? lines.length - 1 : next - 1;
     }
 
     function timeForIndex(index: int): real {
-        return index >= 0 && index < times.length ? times[index] - offset / 1000 : 0;
+        return index >= 0 && index < lines.length ? lines[index].time + offset : -1;
     }
 
-    property FileView lyricFile: FileView {
-        printErrors: false
-        onLoaded: root.parse(text())
-        onLoadFailed: {
-            root.lyrics = [];
-            root.times = [];
-            root.loading = false;
+    onPreferredBackendChanged: GlobalConfig.services.lyricsBackend = preferredBackend
+
+    Connections {
+        function onLyricsBackendChanged(): void {
+            root.preferredBackend = GlobalConfig.services.lyricsBackend;
         }
+
+        target: GlobalConfig.services
+    }
+
+    FileView {
+        id: localFile
+
+        property bool loading: false
+
+        printErrors: false
+        onLoaded: {
+            root.localLines = root.parse(text());
+            loading = false;
+        }
+        onLoadFailed: loading = false
     }
 }

@@ -5,6 +5,8 @@ import Quickshell
 import shell.services as RyokuServices
 import "daemons" as Daemons
 import "modules/drawers" as Drawers
+import "config" as CaelestiaConfig
+import "port" as Port
 import "port/state" as CaelestiaState
 import "services" as CaelestiaServices
 
@@ -124,6 +126,8 @@ Item {
                 CaelestiaServices.Brightness.setActive(true);
                 CaelestiaState.PersistentState.setWallpaperControlActive(true);
                 CaelestiaServices.Weather.reload();
+                if (CaelestiaConfig.GlobalConfig.utilities.vpn.enabled)
+                    CaelestiaServices.VPN;
             }
 
             Component.onDestruction: {
@@ -133,11 +137,10 @@ Item {
 
             Drawers.Drawers {}
 
-            // upstream's daemons (shell.qml): Ryoku keeps idle, lock and the
-            // compositor writes; these carry the toasts and IPC targets
             Daemons.Shortcuts {}
             Daemons.BatteryMonitor {}
             Daemons.GameMode {}
+            Port.RyokuDaemon {}
         }
     }
 }

@@ -21,7 +21,7 @@ StyledRect {
         if (!activeWs)
             return;
 
-        const newStart = activeWs.layoutY;
+        const newStart = activeWs.lazy.layoutY;
         const goingUp = newStart < start;
         const leadingDuration = Tokens.anim.durations.expressiveDefaultSpatial;
         const trailingDuration = leadingDuration * (Config.bar.workspaces.activeTrail ? 1.5 : 1);
@@ -29,7 +29,7 @@ StyledRect {
         startAnim.stop();
         endAnim.stop();
         startAnim.to = newStart;
-        endAnim.to = newStart + activeWs.preferredHeight;
+        endAnim.to = newStart + activeWs.lazy.preferredHeight;
         startAnim.duration = goingUp ? leadingDuration : trailingDuration;
         endAnim.duration = goingUp ? trailingDuration : leadingDuration;
         startAnim.start();
@@ -62,7 +62,7 @@ StyledRect {
             root.runAnim();
         }
 
-        target: root.activeWs?.LazyListView ?? null
+        target: root.activeWs?.lazy ?? null
     }
 
     Colouriser {

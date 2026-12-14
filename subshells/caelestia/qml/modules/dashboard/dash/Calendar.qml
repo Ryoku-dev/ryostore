@@ -46,7 +46,7 @@ CustomMouseArea {
         running: false
         target: root
         property: "animTranslate"
-        to: Tokens.padding.extraLarge * root.animDirection
+        to: root.Tokens.padding.extraLarge * root.animDirection
         type: Anim.FastSpatial
     }
 
@@ -66,7 +66,7 @@ CustomMouseArea {
             ScriptAction {
                 script: {
                     trOutAnim.complete();
-                    root.animTranslate = Tokens.padding.extraLarge * -root.animDirection;
+                    root.animTranslate = root.Tokens.padding.extraLarge * -root.animDirection;
                 }
             }
             PropertyAction {}

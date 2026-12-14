@@ -44,7 +44,7 @@ Singleton {
                     image: String(n.image ?? ""),
                     appIcon: String(n.appIcon ?? ""),
                     urgency: Number(n.urgency ?? 1),
-                    time: Number(n.time ?? 0),
+                    time: new Date(n.time).getTime() || 0,
                     closed: false,
                     get timeStr() {
                         return root.age(this.time);
