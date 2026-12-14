@@ -222,9 +222,9 @@ catalogue. Optional commands use public services/IPC; custom chords are
 registered through Ryoku Settings > Windows > Keyboard shortcuts, preserving
 user overrides.
 
-Every new shell/bar includes `data/keybindings.json` and generated
-`data/KEYBINDINGS.md`; the templates include the five documented platform
-actions. Inventory all upstream definitions and local global-shortcut objects,
+Every port includes `data/keybindings.json` and generated
+`data/KEYBINDINGS.md`; the subshell template includes the five documented platform
+actions. An item with its own `repo` says it under `[access]` instead and needs no ledger. Inventory all upstream definitions and local global-shortcut objects,
 including dynamic ones.
 
 Definitions are classed by where they come from:

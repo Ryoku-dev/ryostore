@@ -60,6 +60,93 @@
       ],
       "description": "ryoku-original: written for Ryoku, with no upstream URL; upstream: requires upstream"
     },
+    "repo": {
+      "type": "string",
+      "pattern": "^https://github\\.com/[A-Za-z0-9-]+/ryoku-(?:subshell|widget|other)-[a-z][a-z0-9-]{1,30}$",
+      "description": "The item's own public repo. Its name says what the item is: ryoku-subshell-<id>, ryoku-widget-<id> or ryoku-other-<id>"
+    },
+    "ryoku": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "The Ryoku version you last tested it on, such as 2.0"
+    },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the item touches outside its own folder, one plain sentence each. The Store shows it before anyone installs",
+      "properties": {
+        "keybinds": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Keybinds"
+        },
+        "network": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Network"
+        },
+        "commands": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Runs other programs"
+        },
+        "browser": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Your browser"
+        },
+        "cache": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Cache"
+        },
+        "files": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Your files"
+        },
+        "settings": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Other settings"
+        },
+        "clipboard": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Clipboard"
+        },
+        "notifications": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Notifications"
+        },
+        "microphone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Microphone"
+        },
+        "camera": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Camera"
+        },
+        "screen": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Screen capture"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Location"
+        },
+        "passwords": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Passwords and keys"
+        }
+      }
+    },
     "accent": {
       "$ref": "#/$defs/colour"
     },
@@ -140,12 +227,6 @@
     "shell": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "entry",
-        "frameHost",
-        "owns",
-        "modules"
-      ],
       "properties": {
         "entry": {
           "$ref": "#/$defs/qmlPath"
@@ -332,7 +413,7 @@
         "componentsOnly": {
           "type": "boolean",
           "default": false,
-          "description": "The item supplies independent components only, without a full desktop preset."
+          "description": "The item supplies parts only, without a full desktop preset. Without standaloneBar it has no entry: its parts under provides are the item."
         }
       },
       "dependentRequired": {
@@ -395,14 +476,18 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/dataFile",
-            "required": ["file"]
+            "required": [
+              "file"
+            ]
           }
         },
         "colorscheme": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/dataFile",
-            "required": ["file"]
+            "required": [
+              "file"
+            ]
           }
         },
         "settings": {
@@ -410,8 +495,16 @@
           "items": {
             "$ref": "#/$defs/dataFile",
             "oneOf": [
-              {"required": ["file"]},
-              {"required": ["entry"]}
+              {
+                "required": [
+                  "file"
+                ]
+              },
+              {
+                "required": [
+                  "entry"
+                ]
+              }
             ]
           }
         }
@@ -453,7 +546,12 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["family", "files", "license", "licenseFile"],
+        "required": [
+          "family",
+          "files",
+          "license",
+          "licenseFile"
+        ],
         "properties": {
           "family": {
             "type": "string",
@@ -470,7 +568,11 @@
             }
           },
           "license": {
-            "enum": ["OFL-1.1", "Apache-2.0", "MIT"]
+            "enum": [
+              "OFL-1.1",
+              "Apache-2.0",
+              "MIT"
+            ]
           },
           "licenseFile": {
             "type": "string",

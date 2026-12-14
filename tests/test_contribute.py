@@ -1,0 +1,138 @@
+"""`ryostore new`, `test --check` and the pull request body, on every starter."""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import os
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+import contribute
+from ryostore_tools import standards
+from ryostore_tools.submissions import evaluate, repository_image, screenshot_references
+
+README = """# Clock
+
+## What it does
+Shows the time in two cities.
+
+## How you use it
+Place it on the desktop and pick the cities in its menu.
+
+## Why install it
+It reads well from across the room.
+"""
+
+
+class ContributeTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.folder = Path(temporary.name)
+        patches = mock.patch.object(contribute, "ryoku_version", return_value="2.0"), mock.patch.dict(os.environ, {"GIT_CONFIG_GLOBAL": "/dev/null"})
+        for patch in patches:
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def check(self, target: Path):
+        folder, metadata = contribute.folder_item(target)
+        return contribute.Checked(folder, metadata, Path(tempfile.mkdtemp(dir=self.folder)))
+
+    def finished(self, kind: str = "widget") -> Path:
+        """A starter with everything a person has to write themselves."""
+        target = contribute.new(kind, "City Clock", self.folder)
+        path = target / "item.toml"
+        text = path.read_text()
+        text = re.sub(r"your-github(?=/)", "someone", text).replace('"Your Name"', '"Someone"')
+        text = re.sub(r'(?m)^description = .*$', f'description = "{"Two cities side by side, with the hour hand of each in its own colour. " * 2}"', text)
+        text = text.replace("screenshots = []", "screenshots = [" + ", ".join(f'"screenshots/{n}.webp"' for n in range(4)) + "]")
+        path.write_text(text)
+        (target / "README.md").write_text(README)
+        (target / "screenshots").mkdir()
+        # real pictures with one byte of padding each, so they differ
+        picture = next(path for path in sorted((ROOT / "subshells").glob("*/screenshots/*.webp")) if min(standards.webp_dimensions(path)) >= 720).read_bytes()
+        for index, name in enumerate(["preview.webp", *(f"screenshots/{n}.webp" for n in range(4))]):
+            data = picture + b"JUNK" + (2).to_bytes(4, "little") + bytes([index, 0])
+            (target / name).write_bytes(data[:4] + (len(data) - 8).to_bytes(4, "little") + data[8:])
+        return target
+
+    def test_every_starter_works_before_it_is_changed(self):
+        for kind, named in contribute.STARTERS.items():
+            with self.subTest(kind=kind):
+                target = contribute.new(kind, f"my {kind}", self.folder)
+                self.assertEqual(target.name, f"ryoku-{named}-my-{kind}")
+                checked = self.check(target)
+                self.assertEqual(checked.broken, [])
+                self.assertEqual(checked.kind, named)
+                leftovers = [path.name for path in target.rglob("*") if path.suffix in {".toml", ".qml", ".json", ".md"} and "xample" in path.read_text()]
+                self.assertEqual(leftovers, [])
+                # and none of them may be submitted as they are
+                self.assertTrue(any("starter" in line for line in checked.todo), checked.todo)
+
+    def test_a_finished_addition_has_nothing_left_to_do(self):
+        self.assertEqual(self.check(self.finished()).todo, [])
+
+    def test_undeclared_access_is_named_with_its_line(self):
+        target = self.finished()
+        widget = next(target.rglob("Widget.qml"))
+        widget.write_text(widget.read_text().replace("    SystemClock {", "    property var request: new XMLHttpRequest()\n    SystemClock {", 1))
+        line = next(line for line in self.check(target).todo if "[access]" in line)
+        self.assertRegex(line, r"Widget\.qml:\d+: touches network; .*network = ")
+        item = target / "item.toml"
+        item.write_text(item.read_text().replace("# [access]\n# network", "[access]\nnetwork"))
+        checked = self.check(target)
+        self.assertEqual(checked.todo, [])
+        self.assertIn("What it touches\nNetwork: Gets the forecast", checked.row["description"])
+
+    def test_the_wrong_repo_name_is_caught(self):
+        target = self.finished("dock")
+        item = target / "item.toml"
+        item.write_text(item.read_text().replace("ryoku-other-", "ryoku-widget-"))
+        self.assertTrue(any("ryoku-other-city-clock" in line for line in self.check(target).todo))
+
+    def test_ignored_and_dot_files_stay_out_of_the_store(self):
+        target = self.finished()
+        (target / ".gitignore").write_text("secret.txt\n")
+        (target / "secret.txt").write_text("x")
+        (target / "notes.md").write_text("x")
+        names = {path.name for path in self.check(target).item.iterdir()}
+        self.assertIn("notes.md", names)
+        self.assertFalse({"secret.txt", ".gitignore", ".git"} & names)
+
+    def test_the_generated_pull_request_passes_the_form(self):
+        target = self.finished()
+        checked, head, fork = self.check(target), "a" * 40, "someone/ryostore"
+        record = {"ryoku": "v2.0.0", "machine": "niri", "minutes": 30}
+        body = contribute.pull_request_body(checked, "b" * 40, record, f"https://raw.githubusercontent.com/{fork}/{head}/subshells/{checked.id}")
+        pictures = {ref: repository_image(ref, fork, head) for ref in screenshot_references(body)}
+        result = evaluate(body, head, "someone", [f"subshells/{checked.id}/item.toml"], screenshot_ids=pictures,
+                          title="[ryoku-widget] City Clock 0.1.0", repos={f"subshells/{checked.id}": checked.metadata["repo"]})
+        self.assertEqual(result.problems, ())
+
+    def test_submit_refuses_work_that_was_not_used_here(self):
+        with mock.patch.dict(os.environ, {"XDG_STATE_HOME": str(self.folder / "state")}):
+            checked = self.check(self.finished())
+            with self.assertRaisesRegex(contribute.Stop, "has not been used"):
+                contribute.submit(checked)
+            contribute.write_json(contribute.record_path(checked.id), {"passed": True, "print": "another version"})
+            with self.assertRaisesRegex(contribute.Stop, "has not been used"):
+                contribute.submit(checked)
+
+    def test_messages_instead_of_tracebacks(self):
+        with contextlib.redirect_stderr(io.StringIO()) as errors:
+            self.assertEqual(contribute.main(["test", str(self.folder)]), 1)
+            self.assertEqual(contribute.main(["new", "rice", "x", "--in", str(self.folder)]), 1)
+        self.assertIn("ryostore new widget", errors.getvalue())
+        self.assertIn("ryoku-other-", errors.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -17,9 +17,11 @@ from .imports import reserved
 from .layout import layout_problems
 from . import measurements
 from .measurements import MeasurementError
+from . import rices
 from .platform import DATA_KINDS, KIND_FAMILIES, OWNED_SURFACES, OWNED_WIDGET_PREFIXES, RYOKU_WIDGET_PREFIXES
 from .security import SecurityError, payload_files, safe_relative, screen_item
 from . import parts
+from .standards import ACCESS, REPO_PATTERN, RYOKU_PATTERN, access_text
 from .parts import GLOB_ROOTS, glob_files
 from .keybindings import item_keybinding_problems
 from .settings_index import problems as settings_index_problems
@@ -37,6 +39,7 @@ TOP_LEVEL_KEYS = {
     "id", "name", "version", "summary", "description", "license", "authors", "tags",
     "upstream", "origin", "accent", "surface", "preview", "screenshots", "official", "listed", "requires",
     "downloadPaused", "downloadPauseReason", "shell", "provides", "lifecycle", "runtime", "fonts",
+    "repo", "ryoku", "access",
 }
 ORIGINS = {"upstream", "ryoku-original"}
 # [[fonts]]: font families Ryoku installs for the user (fontconfig) with the item, so a
@@ -547,8 +550,8 @@ class _Item:
         components_only = shell.get("componentsOnly", False)
         if not isinstance(components_only, bool):
             raise _error(self.toml, "shell.componentsOnly", "expected a boolean")
-        if components_only and (not standalone_bar or bar_entry or subshell_owns):
-            raise _error(self.toml, "shell.componentsOnly", "requires an independent bar and no full-desktop entry or ownership")
+        if components_only and (bar_entry or subshell_owns):
+            raise _error(self.toml, "shell.componentsOnly", "has no full-desktop entry or ownership")
         preset = self.table(shell, "preset", optional=True)
         self.known_keys(preset, {"launcher", "dock"}, "shell.preset")
         provided = self.contributions(metadata)
@@ -559,19 +562,27 @@ class _Item:
         default_preset = f"{self.directory.name}-default"
         if components_only and (preset or any(row["id"] == default_preset for row in provided.get("preset", []))):
             raise _error(self.toml, "shell.preset", "component-only packages do not declare a full preset")
-        entry = self.string(shell, "entry", label="shell")
-        self.path("shell.entry", entry, under="qml")
-        if bar_entry == entry:
+        # parts with no bar, such as a widget on its own, have nothing for `entry` to name
+        parts_only = components_only and not standalone_bar
+        if parts_only:
+            if "entry" in shell:
+                raise _error(self.toml, "shell.entry", "names the bar; set standaloneBar = true with it, or drop it")
+            if not any(KIND_FAMILIES[kind] != "data" for kind in provided):
+                raise _error(self.toml, "shell.componentsOnly", "needs a bar (standaloneBar = true) or at least one part")
+        entry = self.string(shell, "entry", optional=parts_only, label="shell")
+        if entry:
+            self.path("shell.entry", entry, under="qml")
+        if bar_entry and bar_entry == entry:
             raise _error(self.toml, "shell.barEntry", "must be separate from the full subshell entry")
         settings_window = self.string(shell, "settingsWindow", optional=True, label="shell")
         if settings_window:
             self.path("shell.settingsWindow", settings_window, under="qml")
             if settings_window in (entry, bar_entry):
                 raise _error(self.toml, "shell.settingsWindow", "must be its own window root, separate from entry and barEntry")
-        frame_host = self.string(shell, "frameHost", label="shell")
+        frame_host = self.string(shell, "frameHost", optional=True, default="each", label="shell")
         if frame_host not in {"each", "primary"}:
             raise _error(self.toml, "shell.frameHost", "expected 'each' or 'primary'")
-        owns = self.strings(shell, "owns", label="shell")
+        owns = self.strings(shell, "owns", optional=True, label="shell")
         unknown_owns = sorted(set(owns) - OWNED_SURFACES)
         if unknown_owns:
             raise _error(self.toml, "shell.owns", f"unsupported surface {unknown_owns[0]!r}; allowed: {', '.join(sorted(OWNED_SURFACES))}")
@@ -595,7 +606,7 @@ class _Item:
             for match in ENV_REFERENCE.finditer(env[key]):
                 if match.group(1) is None:
                     raise _error(self.toml, field, f"only ${', $'.join(ENV_EXPANDED)} are expanded; '$' at offset {match.start()} is not one of them")
-        modules = self.strings(shell, "modules", label="shell")
+        modules = self.strings(shell, "modules", optional=True, label="shell")
         for index, module in enumerate(modules):
             field = f"shell.modules[{index}]"
             if reserved(module):
@@ -734,6 +745,18 @@ class _Item:
             raise _error(self.toml, "upstream", "a ryoku-original item has no upstream")
         if origin == "upstream" and not upstream:
             raise _error(self.toml, "upstream", "required with origin = 'upstream'")
+        repo = self.string(metadata, "repo", optional=True)
+        if repo and not (match := REPO_PATTERN.fullmatch(repo)):
+            raise _error(self.toml, "repo", "expected https://github.com/<you>/ryoku-<subshell|widget|other>-<id>")
+        if repo and match["id"] != item_id:
+            raise _error(self.toml, "repo", f"must end in the id: ryoku-{match['kind']}-{item_id}")
+        ryoku = self.string(metadata, "ryoku", optional=True)
+        if ryoku and not RYOKU_PATTERN.fullmatch(ryoku):
+            raise _error(self.toml, "ryoku", "expected the Ryoku version you tested on, such as 2.0")
+        access = self.table(metadata, "access", optional=True)
+        self.known_keys(access, frozenset(ACCESS), "access")
+        for key in access:
+            self.string(access, key, label="access")
         official = metadata.get("official", False)
         listed = metadata.get("listed", True)
         paused = metadata.get("downloadPaused", False)
@@ -819,7 +842,8 @@ class _Item:
             "path": self.label,
             "author": ", ".join(authors),
             "summary": summary,
-            "description": description,
+            # the Store shows this text, so people read what an item touches before they install it
+            "description": "\n\n".join(filter(None, (description, access_text(access)))),
             "tags": tags,
             "screenshots": screenshots,
             "accent": accent,
@@ -827,7 +851,7 @@ class _Item:
             "preview": preview,
             "manifest": "manifest.json",
             "manifestSha256": hashlib.sha256(manifest_raw).hexdigest(),
-            "upstream": upstream,
+            "upstream": upstream or repo,
         }
         if origin:
             entry["origin"] = origin
@@ -866,7 +890,7 @@ class _Item:
         warnings: list[str] = []
         if shell_block is not None:
             measured = measurements.load(self.repo_root, item_id)
-            notes = measurements.problems(self.label, version, measured, required=listed and not paused, warnings=warnings)
+            notes = measurements.problems(self.label, version, measured, required=listed and not paused and not repo, warnings=warnings)
             if measured is not None and measured["version"] == version and listed:
                 entry["metadata"] = measurements.registry_metadata(measured)
             if shell_block.get("standaloneBar"):
@@ -975,6 +999,10 @@ def build(repo_root: Path, selectors: list[str], *, check: bool, notes: list[str
         except CatalogueError as error:
             errors.append(str(error))
     if not selectors:
+        try:
+            outputs.update(rices.generate(repo_root))
+        except rices.RiceError as error:
+            errors.append(str(error))
         labels = {f"{category}/{path.name}" for category in SHELL_CATEGORIES for path in item_directories(repo_root, category)}
         errors.extend(measurements.orphans(repo_root, {label.split("/", 1)[1] for label in labels}))
         try:

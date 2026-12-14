@@ -1,18 +1,13 @@
 # Review
 
-The [submission standard](submissions.md) is the acceptance checklist for every
-review. Contributors can follow [the first-item guide](first-item.md) to generate
-manifests and collect evidence. Product PRs require four or more screenshots and
-prior independent machine testing/review, including paused or unlisted items.
-The metadata workflow checks the declarations; only a CODEOWNER can approve the
-actual usefulness, quality, settings recovery and content. Stale approvals are
-dismissed after new commits. Green checks alone are not acceptance.
+What to look for in someone's work is in [submissions.md](submissions.md). This page is the technical side:
+what each check does, and how to run an item natively.
 
 ## What CI checks
 
 `.github/workflows/check.yml` runs on every push and pull request:
 
-1. `python3 tools/build.py --check`: validates every item and fails when a committed `manifest.json` or `registry.json` differs from what the build would write, or when a downloadable listed item's resource measurement is missing or stale ([items.md](items.md#resource-measurements)). Older records for paused or unlisted candidates produce warnings and no resource metadata.
+1. `python3 tools/build.py --check`: validates every item and every rice, and fails when a committed `manifest.json` or `registry.json` differs from what the build would write, or when a downloadable listed item's resource measurement is missing or stale ([items.md](items.md#resource-measurements)). Older records for paused or unlisted candidates produce warnings and no resource metadata.
 2. `python3 -m unittest discover -s tests -p 'test_*.py'`: the tooling tests.
 3. `python3 tools/test.py`: every item's own tests.
 4. `qmllint` on changed `.qml` files; only parser errors (`Expected token`, `Unexpected token`, `Syntax error`) fail, because items import modules the runner does not have.
@@ -28,6 +23,8 @@ dismissed after new commits. Green checks alone are not acceptance.
 - `measurements/<id>.json`: a valid record whose tier matches its delta, measured for the item's current version, with no leftover processes; required for every listed item whose downloads are not paused, and no record without an item.
 
 Every message names the file and the field or line.
+
+A rice has its own, shorter list in `tools/ryostore_tools/rices.py`: exact `item.toml` fields, only the look in `rice.json` (no keys, rules, startup programs, commands, places, accounts or folders), no file the look doesn't name, pictures at least 1280x720 and all different, and 30 MB in all.
 
 ## Behaviour checks
 

@@ -2,20 +2,23 @@
 
 The subshell catalogue for Ryoku v2 Hyperion. Every item is one folder with its source, metadata, licence, preview, tests and a generated manifest. Ryoku itself ships only the Orpheus and Kairos subshells; everything else lives here.
 
-The `main` branch carries the Ryoku v2 catalogue. The [old branch](https://github.com/Ryoku-dev/ryostore/tree/old)
-preserves the v1 catalogue for legacy installations. Submit new subshells and
-independent parts against `main`. See the [migration reviews](docs/upstream-reviews/README.md)
-for the open upstream proposals carried over with their original contributor credits.
+| Branch | What it is | Who gets it |
+|---|---|---|
+| `unstable-dev` | where every pull request goes, tried here first | Ryoku on the unstable channel |
+| `main` | what worked | everyone else |
+| [`old`](https://github.com/Ryoku-dev/ryostore/tree/old) | the v1 catalogue, for old installations | Ryoku v1 |
+
+How a batch moves from the first to the second is in [docs/submissions.md](docs/submissions.md#from-unstable-to-everyone).
+The [migration reviews](docs/upstream-reviews/README.md) hold the open upstream proposals carried over
+with their original contributor credits.
 
 Run `bash tools/install-hooks.sh` in a trusted checkout to install the local
 scanner. Each reviewed exception in `security/exceptions.json` names one rule
 and one file by path and SHA-256, and expires on its stated date. A changed file
 needs a fresh review. Reinstall the hooks after reviewing policy changes.
 
-New here? Start with [the first-item walkthrough](docs/first-item.md),
-[CONTRIBUTING.md](CONTRIBUTING.md) and [the acceptance requirements](docs/submissions.md).
-You write the code and `item.toml`; the build command generates manifests and the
-registry. For independent parts, see [docs/modular-subshells.md](docs/modular-subshells.md).
+**Made something for Ryoku?** [CONTRIBUTING.md](CONTRIBUTING.md) is the whole guide: the rules, the steps and the three commands (`ryostore new`, `ryostore test`, `ryostore submit`). It also says how to send a rice, which is one button.
+
 To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 
 ## Map
@@ -23,18 +26,20 @@ To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 | Path | What it is |
 |---|---|
 | `subshells/<id>/` | one folder per item, with its real bar, dock, launcher, widgets and extras |
-| `subshells/registry.json` | the single generated catalogue |
-| `customization/` | reserved categories for future customization content; empty apart from Git placeholders |
-| `templates/subshell/` | the one starter; `--bar-only` keeps only its independent bar |
+| `subshells/registry.json` | the generated list of subshells and parts |
+| `rices/<id>/`, `rices/registry.json` | saved looks people sent in, and their generated list ([items.md](docs/items.md#rices)) |
+| `templates/` | the starters: a subshell (or one part of it, with `--only bar`, `dock` or `launcher`) and a widget |
 | `schema/item.schema.json` | schema for item metadata |
 | `schema/preset.schema.json` | schema for preset files, including the `system` block |
 | `tools/build.py` | validates items, writes manifests and registries; `--check` requires current generated files and measurements for downloadable items |
 | `tools/parts.py` | prints each item part's files and bytes and the loads the build could not follow, so an owner knows what to declare with `include` ([items.md](docs/items.md#parts)) |
-| `tools/new.py` | scaffolds an item from a template |
+| `tools/contribute.py` | what `ryostore new`, `test` and `submit` run; Ryoku fetches it from here |
+| `tools/ryostore_tools/standards.py` | the rules in CONTRIBUTING.md a machine can check |
+| `tools/new.py` | makes an item from a starter inside this repo |
 | `tools/test.py` | runs every item's own tests |
 | `tools/upstream.py` | inspects and prepares protected upstream update PRs |
 | `tools/keybindings.py` | inventories shortcuts and checks porting announcements |
-| `tools/submissions.py` | checks PR evidence, classification and content declarations using trusted base tools |
+| `tools/submissions.py` | checks a pull request's form, its repo and its deadline, using the base branch's tools |
 | `tools/measure.py` | measures each installed item against Orpheus inside a Ryoku desktop and writes `measurements/<id>.json` |
 | `tools/behaviour-allowlist.json` | reviewed exceptions to the compositor, Timer and Process checks ([review.md](docs/review.md#behaviour-checks)) |
 | `tools/platform.json` | the QML modules and `shell.services` names Ryoku provides to items |
@@ -42,22 +47,9 @@ To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 | `tests/` | tests for the tooling |
 | `docs/` | [items.md](docs/items.md) (`item.toml` and folder layout), [shells.md](docs/shells.md) (component contracts), [paths.md](docs/paths.md), [review.md](docs/review.md), [host-a-store.md](docs/host-a-store.md) (hosting a store users can add) |
 | `.github/workflows/check.yml` | catalogue validation and read-only item tests; item-owned workflows are named `<id>-*.yml` |
-| `.github/workflows/submissions.yml` | PR evidence and tags; declared/confirmed adult content is closed without running PR code |
-
-The reserved customization categories share one parent:
-
-```text
-customization/
-├── clipboard/
-├── desktop-widgets/
-├── notifications/
-├── quick-settings/
-├── rices/
-└── ryogami/
-```
-
-`customization/desktop-widgets/` is for standalone desktop widgets. Widgets
-provided by a subshell stay inside that subshell's item folder.
+| `.github/workflows/submissions.yml` | the pull request form and labels, without running the contributor's code |
+| `.github/workflows/deadlines.yml` | closes a pull request whose checks failed for a week |
+| `.github/workflows/sync-unstable.yml` | gives `unstable-dev` everything that lands on `main` |
 
 ## One item, independent parts
 

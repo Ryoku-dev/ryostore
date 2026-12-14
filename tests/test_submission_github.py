@@ -6,20 +6,27 @@ from pathlib import Path
 import sys
 import unittest
 from urllib.error import HTTPError
+from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from ryostore_tools.submission_github import Gate
-from test_submissions import BODY, HEAD
+from datetime import datetime, timedelta, timezone
+
+from ryostore_tools.submission_github import FAILING_LABEL, Gate
+from test_submissions import BODY, COMMIT, HEAD, TITLE
+from test_submissions import REPO as AUTHOR_REPO
 
 
 REPO = "example/store"
 PREFIX = f"/repos/{REPO}"
 
 
+OWN = f'id = "clock"\nrepo = "{AUTHOR_REPO}"\n'
+
+
 class API:
     def __init__(self, body=BODY, files=None):
-        self.pr = {"number": 12, "state": "open", "body": body, "user": {"login": "contributor"},
+        self.pr = {"number": 12, "state": "open", "title": TITLE, "body": body, "user": {"login": "contributor"},
                    "head": {"sha": HEAD, "repo": {"full_name": "contributor/store"}},
                    "base": {"sha": "b" * 40, "repo": {"full_name": REPO}}, "labels": [],
                    "changed_files": len(files or [{"filename": "subshells/clock/qml/Main.qml", "status": "modified"}])}
@@ -28,13 +35,21 @@ class API:
         self.reviews = []
         self.events = []
         self.calls = []
-        self.head_toml = 'id = "clock"\n'
-        self.base_toml = 'id = "clock"\n'
+        self.head_toml = self.base_toml = OWN
+        self.author_tree = {"item.toml": "1", "qml/Main.qml": "2", ".github/workflows/ci.yml": "3"}
+        self.store_tree = {"item.toml": "1", "qml/Main.qml": "2", "manifest.json": "4"}
+        self.statuses = {HEAD: [{"context": "screen", "state": "success"}]}
+        self.runs = []
         self.changed_during_run = False
         self.pr_reads = 0
         self.last_edited = None
         self.other_prs = []
         self.dismissal_refused = False
+        self.now = "2026-12-13T06:00:00Z"
+
+    @staticmethod
+    def git_tree(files):
+        return {"truncated": False, "tree": [{"path": path, "mode": "100644", "type": "blob", "sha": sha} for path, sha in files.items()]}
 
     def request(self, method, path, value=None):
         self.calls.append((method, path, copy.deepcopy(value)))
@@ -55,6 +70,18 @@ class API:
                 return copy.deepcopy(self.events)
             if path.startswith(PREFIX + "/pulls?"):
                 return copy.deepcopy(self.other_prs)
+            if path == f"/repos/contributor/ryoku-widget-clock/git/trees/{COMMIT}?recursive=1":
+                if self.author_tree is None:
+                    raise HTTPError("https://api.github.com" + path, 404, "Not Found", {}, None)
+                return self.git_tree(self.author_tree)
+            if path.startswith("/repos/contributor/store/contents/subshells?"):
+                return [{"path": "subshells/clock", "sha": "f" * 40, "type": "dir"}]
+            if path == f"/repos/contributor/store/git/trees/{'f' * 40}?recursive=1":
+                return self.git_tree(self.store_tree)
+            if "/statuses?" in path:
+                return copy.deepcopy(self.statuses[path.split("/")[-2]])
+            if "/check-runs?" in path:
+                return {"check_runs": copy.deepcopy(self.runs)}
             if "/contents/subshells/clock/item.toml?" in path:
                 text = self.head_toml if path.startswith("/repos/contributor/store/") else self.base_toml
                 if text is None:
@@ -67,7 +94,9 @@ class API:
             for label in value["labels"]:
                 if not any(l["name"] == label for l in self.pr["labels"]):
                     self.pr["labels"].append({"name": label})
-                    self.events.append({"id": len(self.events) + 1, "event": "labeled", "label": {"name": label}, "actor": {"login": "github-actions[bot]"}})
+                    self.events.append({"id": len(self.events) + 1, "event": "labeled", "label": {"name": label}, "actor": {"login": "github-actions[bot]"}, "created_at": self.now})
+        if method == "DELETE" and path.startswith(PREFIX + "/issues/12/labels/"):
+            self.pr["labels"] = [label for label in self.pr["labels"] if label["name"] != unquote(path.rsplit("/", 1)[1])]
         if method == "PATCH" and path == PREFIX + "/pulls/12":
             self.pr.update(value)
         if method == "PUT" and "/reviews/" in path and path.endswith("/dismissals"):
@@ -96,9 +125,38 @@ class GateTests(unittest.TestCase):
         self.assertEqual(self.statuses(api)[-1]["state"], "success")
         self.assertTrue(any(path == PREFIX + "/statuses/" + HEAD for _, path, _ in api.calls))
 
+    def test_additions_are_tried_on_unstable_before_main(self):
+        api = API()
+        api.pr["base"]["ref"] = "unstable-dev"
+        self.assertEqual(self.run_gate(api).problems, ())
+        api = API()
+        api.pr["base"]["ref"] = "main"
+        self.assertTrue(any("unstable-dev first" in line for line in self.run_gate(api).problems))
+
+    def test_moving_unstable_to_main_needs_no_form(self):
+        api = API("## Classification\nofficial\n")
+        api.pr["base"]["ref"] = "main"
+        api.pr["head"] |= {"ref": "unstable-dev", "repo": {"full_name": REPO}}
+        self.assertEqual(self.run_gate(api).problems, ())
+        # the same branch name on a fork is a contribution like any other
+        api.pr["head"]["repo"] = {"full_name": "contributor/store"}
+        self.assertTrue(self.run_gate(api).problems)
+
+    def test_a_rice_is_its_authors_to_change(self):
+        gate = Gate(API(), REPO, "")
+        about = {"contributor/store": {"github": "Contributor"}, REPO: {"github": "someone"}}
+        gate.metadata = lambda repository, path, ref: about[repository]
+        check = lambda author="contributor": gate.rice_owner_problems("rices/slate", "contributor/store", HEAD, "b" * 40, author)
+        self.assertTrue(check())
+        self.assertEqual(check("maintainer"), [])
+        about[REPO] = None
+        self.assertEqual(check(), [])
+        about["contributor/store"] = {"github": "someone"}
+        self.assertTrue(check())
+
     def test_read_only_collaborator_cannot_claim_official(self):
         api = API(BODY.replace("\ncommunity\n", "\nofficial\n"))
-        api.head_toml = 'official = true\n'
+        api.head_toml = OWN + 'official = true\n'
         result = self.run_gate(api)
         self.assertTrue(result.problems)
         self.assertEqual(result.origin, "community")
@@ -106,7 +164,7 @@ class GateTests(unittest.TestCase):
 
     def test_current_maintainer_review_can_authorize_official_promotion(self):
         api = API(BODY.replace("\ncommunity\n", "\nofficial\n"))
-        api.head_toml = 'official = true\n'
+        api.head_toml = OWN + 'official = true\n'
         api.reviews = [{"id": 1, "state": "APPROVED", "commit_id": HEAD, "user": {"login": "maintainer"}}]
         result = self.run_gate(api, action="labeled", label={"name": "official"}, sender={"login": "maintainer"})
         self.assertEqual(result.problems, ())
@@ -162,7 +220,7 @@ class GateTests(unittest.TestCase):
 
     def test_community_can_fix_an_existing_official_item_without_self_promotion(self):
         api = API()
-        api.head_toml = api.base_toml = 'official = true\n'
+        api.head_toml = api.base_toml = OWN + 'official = true\n'
         self.assertEqual(self.run_gate(api).problems, ())
 
     def test_declared_adult_content_is_closed(self):
@@ -244,6 +302,62 @@ class GateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "file list"):
             self.run_gate(api)
         self.assertNotIn("success", [s["state"] for s in self.statuses(api)])
+
+    def test_the_stores_copy_has_to_match_the_authors_repo(self):
+        api = API()
+        self.assertEqual(self.run_gate(api).problems, ())  # dot files and the generated manifest may differ
+        api.store_tree["qml/Main.qml"] = "9"
+        self.assertTrue(any("qml/Main.qml" in p for p in self.run_gate(api).problems))
+        api = API()
+        api.author_tree = None
+        self.assertTrue(any("not public" in p for p in self.run_gate(api).problems))
+
+    def test_a_new_item_needs_its_own_repo(self):
+        api = API()
+        api.head_toml, api.base_toml = 'id = "clock"\n', None
+        self.assertTrue(any("own repo" in p for p in self.run_gate(api).problems))
+
+
+class DeadlineTests(unittest.TestCase):
+    START = datetime(2026, 12, 13, 6, tzinfo=timezone.utc)
+
+    def gate(self, api):
+        api.other_prs = [api.pr]
+        return Gate(api, REPO, "")
+
+    def after(self, gate, **passed):
+        return gate.deadlines(self.START + timedelta(**passed))
+
+    def test_a_failing_pr_is_warned_once_then_closed_after_a_week(self):
+        api = API()
+        api.statuses[HEAD] = [{"context": "screen", "state": "failure"}]
+        gate = self.gate(api)
+        self.assertEqual(self.after(gate), ["#12: failing, closes after 2026-12-20"])
+        self.assertIn("20 December", next(value["body"] for _, path, value in api.calls if path.endswith("/comments")))
+        self.assertEqual(self.after(gate, days=6, hours=23), [])
+        self.assertEqual(api.pr["state"], "open")
+        self.assertEqual(self.after(gate, days=7), ["#12: closed"])
+        self.assertEqual(api.pr["state"], "closed")
+
+    def test_a_fix_clears_the_deadline_and_a_running_check_does_not(self):
+        api = API()
+        api.runs = [{"status": "completed", "conclusion": "failure"}]
+        gate = self.gate(api)
+        self.after(gate)
+        api.runs = [{"status": "in_progress", "conclusion": None}]
+        self.assertEqual(self.after(gate, days=2), [])
+        self.assertTrue(any(label["name"] == FAILING_LABEL for label in api.pr["labels"]))
+        api.runs = [{"status": "completed", "conclusion": "success"}]
+        self.assertEqual(self.after(gate, days=3), ["#12: passes again"])
+        self.assertEqual(api.pr["labels"], [])
+
+    def test_the_newest_status_counts_and_maintainers_have_no_deadline(self):
+        api = API()
+        api.statuses[HEAD] = [{"context": "screen", "state": "success"}, {"context": "screen", "state": "failure"}]
+        self.assertEqual(self.after(self.gate(api)), [])
+        api.statuses[HEAD] = [{"context": "screen", "state": "failure"}]
+        api.permissions["contributor"] = "write"
+        self.assertEqual(self.after(self.gate(api)), [])
 
 
 if __name__ == "__main__":

@@ -4,18 +4,24 @@ from __future__ import annotations
 
 import base64
 from dataclasses import replace
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import re
 import tomllib
 from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 
-from .submissions import Decision, _uploaded_image, evaluate, repository_image, screenshot_references
+from .standards import REPO_PATTERN
+from .submissions import Decision, _uploaded_image, evaluate, repo_section, repository_image, screenshot_references
 
 
 CONTEXT = "Ryostore submission standards"
 ADULT_LABEL = "declined: adult-content"
 REVIEW_LABEL = "needs-content-review"
+FAILING_LABEL = "checks failing"
+FAILED = {"failure", "timed_out", "startup_failure"}
+DAYS_TO_FIX = 7
+# additions go to the first and are tried there; the second only takes what the first holds
+UNSTABLE, STABLE = "unstable-dev", "main"
 
 
 def ensure_labels(client, repository: str, definitions: list[dict]):
@@ -84,6 +90,44 @@ class Gate:
         if type(data.get("official", False)) is not bool:
             raise ValueError(f"{path}: official must be a boolean")
         return data
+
+    def tree(self, repository: str, sha: str) -> dict[str, tuple[str, str]]:
+        """Each file in a git tree as (mode, blob). Equal trees hold the same bytes."""
+        value = self.client.request("GET", f"/repos/{repository}/git/trees/{sha}?recursive=1")
+        if value.get("truncated"):
+            raise ValueError(f"{repository} is too large to compare")
+        return {
+            row["path"]: (row["mode"], row["sha"]) for row in value["tree"]
+            if row["type"] != "tree" and not row["path"].startswith(".") and row["path"] != "manifest.json"
+        }
+
+    def copy_problems(self, product: str, repo: str, body: str, head_repo: str, head: str) -> list[str]:
+        """What people read in the author's repo has to be what the Store installs."""
+        match, (_, commit) = REPO_PATTERN.fullmatch(repo), repo_section(body)
+        if match is None or not commit:
+            return []  # already reported by evaluate
+        author_repo = repo.removeprefix("https://github.com/")
+        try:
+            theirs = self.tree(author_repo, commit)
+        except HTTPError as error:
+            if error.code in {404, 409, 422}:
+                return [f"Repo: {author_repo} is not public, or has no commit {commit[:7]}"]
+            raise
+        folder = next(row["sha"] for row in self.content(head_repo, "subshells", head) if row["path"] == product)
+        ours = self.tree(head_repo, folder)
+        different = sorted(path for path in theirs.keys() | ours.keys() if theirs.get(path) != ours.get(path))
+        if not different:
+            return []
+        shown = ", ".join(different[:5]) + (f" and {len(different) - 5} more" if len(different) > 5 else "")
+        return [f"{product} is not the same as your repo at {commit[:7]}: {shown}. Run ryostore submit again"]
+
+    def rice_owner_problems(self, product: str, head_repo: str, head: str, base: str, author: str) -> list[str]:
+        """A rice is updated by the person who sent it."""
+        if self.maintainer(author):
+            return []
+        path = product + "/item.toml"
+        owners = [str(about.get("github", "")) for about in (self.metadata(head_repo, path, head), self.metadata(self.repository, path, base)) if about]
+        return [] if owners and all(owner.casefold() == author.casefold() for owner in owners) else [f"{path}: github must be {author}, who sent this; another person's rice is theirs to change"]
 
     def approved(self, number: int, head: str, author: str) -> bool:
         latest = {}
@@ -168,15 +212,23 @@ class Gate:
         head_repo = (pr["head"]["repo"] or {}).get("full_name")
         if not head_repo:
             raise ValueError("Cannot inspect an unavailable fork")
-        base = pr["base"]["sha"]
+        base, target = pr["base"]["sha"], pr["base"].get("ref")
+        if target == STABLE and pr["head"].get("ref") == UNSTABLE and head_repo.casefold() == self.repository.casefold():
+            # every addition in it went through this check on its own pull request
+            return self.finish(number, pr, Decision("official", (), (), False, False))
         files = self.pages(self.prefix + f"/pulls/{number}/files")
         if len(files) != pr["changed_files"] or len(files) >= 3000:
             raise ValueError("Cannot validate an incomplete PR file list")
         paths = [file["filename"] for file in files]
         paths += [file["previous_filename"] for file in files if file.get("previous_filename")]
+        title = pr.get("title") or ""
         preliminary = evaluate(body, head, author, paths)
-        promotions, missing = [], []
+        promotions, missing, repos = [], [], {}
+        if preliminary.products and target == STABLE and not self.maintainer(author):
+            missing.append(f"Additions go to {UNSTABLE} first; ryostore submit sends them there. Here: Edit, next to the title, then pick {UNSTABLE} as the base")
         for product in preliminary.products:
+            if product.startswith("rices/"):
+                missing.extend(self.rice_owner_problems(product, head_repo, head, base, author))
             if not product.startswith("subshells/"):
                 continue
             path = product + "/item.toml"
@@ -184,6 +236,9 @@ class Gate:
             old = self.metadata(self.repository, path, base)
             if new is None and any(f["filename"].startswith(product + "/") and f["status"] != "removed" for f in files):
                 missing.append(f"{path}: item metadata is missing")
+            repos[product] = str(new.get("repo", "")) or ("" if old is None else None) if new else None
+            if repos[product]:
+                missing.extend(self.copy_problems(product, repos[product], body, head_repo, head))
             if new and new.get("official", False) and not (old or {}).get("official", False):
                 promotions.append(product)
         allowed = self.maintainer(author) or self.approved(number, head, author)
@@ -198,7 +253,7 @@ class Gate:
             path = repository_image(ref, head_repo, head)
             value = self.content(head_repo, path, head) if path else None
             identities[ref] = value.get("sha") if value and value.get("type") == "file" and 0 < value.get("size", 0) <= 20 * 1024 * 1024 else None
-        decision = evaluate(body, head, author, paths, official_allowed=allowed, official_promotions=tuple(promotions), screenshot_ids=identities)
+        decision = evaluate(body, head, author, paths, official_allowed=allowed, official_promotions=tuple(promotions), screenshot_ids=identities, title=title, repos=repos)
         if missing:
             decision = replace(decision, problems=decision.problems + tuple(missing))
         return self.finish(number, pr, decision)
@@ -207,7 +262,7 @@ class Gate:
         head, body, base = pr["head"]["sha"], pr.get("body") or "", pr["base"]["sha"]
         labels = {label["name"] for label in pr["labels"]}
         fresh = self.client.request("GET", self.prefix + f"/pulls/{number}")
-        if (fresh["head"]["sha"], fresh.get("body") or "", fresh["base"]["sha"]) != (head, body, base) or (not decision.adult and self.edited_at(number) != self.last_edit):
+        if (fresh["head"]["sha"], fresh.get("body") or "", fresh["base"]["sha"], fresh.get("title")) != (head, body, base, pr.get("title")) or (not decision.adult and self.edited_at(number) != self.last_edit):
             decision = replace(decision, problems=decision.problems + ("PR changed during validation; the latest event must be checked",))
             self.status(head, "failure", "PR changed during validation; wait for its latest check")
             return decision
@@ -230,3 +285,52 @@ class Gate:
                 self.client.request("PATCH", self.prefix + f"/pulls/{number}", {"state": "closed"})
         self.status(head, "failure" if decision.problems else "success", "Submission requirements missing; see workflow summary" if decision.problems else "Evidence complete; CODEOWNER approval and catalogue checks are still required")
         return decision
+
+    def checks(self, head: str) -> str:
+        """failing, pending or passing, over every status and check run on a commit."""
+        states = {status["context"]: status["state"] for status in reversed(self.pages(self.prefix + f"/commits/{head}/statuses"))}
+        page = self.client.request("GET", self.prefix + f"/commits/{head}/check-runs?filter=latest&per_page=100")
+        runs = [(run["status"], run["conclusion"]) for run in page["check_runs"]]
+        if set(states.values()) & {"failure", "error"} or any(conclusion in FAILED for _, conclusion in runs):
+            return "failing"
+        if "pending" in states.values() or any(status != "completed" for status, _ in runs) or not (states or runs):
+            return "pending"
+        return "passing"
+
+    def failing_since(self, number: int) -> datetime | None:
+        dates = [
+            self.timestamp(event["created_at"]) for event in self.pages(self.prefix + f"/issues/{number}/events")
+            if event.get("event") == "labeled" and event.get("label", {}).get("name") == FAILING_LABEL
+        ]
+        return max(dates, default=None)
+
+    def deadlines(self, now: datetime | None = None) -> list[str]:
+        """People have a week to fix a failing check. Run daily."""
+        now = now or datetime.now(timezone.utc)
+        done = []
+        for pr in self.pages(self.prefix + "/pulls?state=open"):
+            number, author = pr["number"], pr["user"]
+            if author.get("type") == "Bot" or self.maintainer(author["login"]):
+                continue
+            issue = self.prefix + f"/issues/{number}"
+            marked = any(label["name"] == FAILING_LABEL for label in pr["labels"])
+            state = self.checks(pr["head"]["sha"])
+            if state == "passing" and marked:
+                self.client.request("DELETE", issue + "/labels/" + quote(FAILING_LABEL))
+                done.append(f"#{number}: passes again")
+            elif state == "failing" and not marked:
+                last = now + timedelta(days=DAYS_TO_FIX)
+                self.client.request("POST", issue + "/labels", {"labels": [FAILING_LABEL]})
+                self.client.request("POST", issue + "/comments", {"body": (
+                    f"A check failed. Please fix it by {last.day} {last:%B}, or this pull request closes. The failed check's log says what is wrong.\n\n"
+                    "Change your repo, run `ryostore test` on it again, then `ryostore submit`."
+                )})
+                done.append(f"#{number}: failing, closes after {last:%Y-%m-%d}")
+            elif state == "failing" and (since := self.failing_since(number)) and now - since >= timedelta(days=DAYS_TO_FIX):
+                self.client.request("POST", issue + "/comments", {"body": (
+                    "Closing this, because the checks have been failing for a week. Your work is safe in your own repo: "
+                    "once it is fixed, run `ryostore submit` again and it opens a new pull request."
+                )})
+                self.client.request("PATCH", self.prefix + f"/pulls/{number}", {"state": "closed"})
+                done.append(f"#{number}: closed")
+        return done

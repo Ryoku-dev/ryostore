@@ -25,6 +25,8 @@ jobs:
           python-version: "3.11"
       - name: Validate items and check generated files
         run: python3 tools/build.py --check
+      - name: Install ImageMagick
+        run: command -v convert magick > /dev/null || sudo apt-get install -qq -y imagemagick
       - name: Test catalogue tooling
         if: always()
         run: python3 -m unittest discover -s tests -p 'test_*.py'
@@ -40,13 +42,13 @@ jobs:
           shiboken6==6.12.1 --hash=sha256:d03e14ac31e1c14929ac3962120000165a14d87ffef518c6b06457786c1b6f03
           PySide6-Essentials==6.12.1 --hash=sha256:a00502f8690532b30eb5a40fc2b9268cb43448c668030812f29b542c09f5cec2
           PACKAGES
-      - name: Check changed QML syntax
+      - name: Check changed items
         if: always()
         env:
           EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
           BEFORE: ${{ github.event.before }}
-          DISPATCH_BASE: ${{ inputs.base || github.event.repository.default_branch }}
+          DISPATCH_BASE: ${{ inputs.base || 'unstable-dev' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -64,4 +66,5 @@ jobs:
             base="HEAD^"
           fi
           python3 tools/keybindings.py check --base "$base" || exit 1
+          python3 tools/submissions.py standards --base "$base" || exit 1
           git diff --name-only --diff-filter=ACMR -z "$range" -- '*.qml' | python3 tools/check_qml.py
