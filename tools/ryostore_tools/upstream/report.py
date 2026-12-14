@@ -22,15 +22,26 @@ def local_commits(root: Path, item: Path) -> list[dict]:
     return rows
 
 
+def _slim(row: dict) -> dict:
+    """A change without its shortcut inventories: the item ships this report, so it keeps only what changed."""
+    return {key: value for key, value in row.items() if key not in ("previousInventory", "incomingInventory")}
+
+
+def _binding_change(row: dict) -> dict:
+    old, new = row.get("previousInventory", []), row.get("incomingInventory", [])
+    before, after = {r["definition"] for r in old}, {r["definition"] for r in new}
+    return dict(_slim(row), removed=[r for r in old if r["definition"] not in after], added=[r for r in new if r["definition"] not in before])
+
+
 def record(plan: UpdatePlan, integration: Integration, contributors: list[dict]) -> dict:
     return {"schema": 2, "repository": integration.repository, "previous": plan.previous,
             "candidate": plan.candidate, "acceptedRevision": plan.revision,
             "upstreams": [{"repo": u.repo, "previous": u.revision, "candidate": plan.heads.get(u.repo, u.revision),
                            "accepted": plan.revisions.get(u.repo, u.revision)} for u in integration.upstreams],
-            "disabled": plan.disabled, "blockers": plan.blockers, "conflicts": plan.conflicts,
-            "warnings": plan.warnings, "adopted": plan.adopted, "new": plan.new, "changes": plan.changes,
+            "disabled": plan.disabled, "blockers": plan.blockers, "conflicts": plan.conflicts, "todo": plan.todo,
+            "warnings": plan.warnings, "adopted": plan.adopted, "new": plan.new, "changes": [_slim(row) for row in plan.changes],
             "upstreamCommits": plan.commits, "localCommits": contributors,
-            "keybindingChanges": plan.binding_changes, "automaticMerge": False,
+            "keybindingChanges": [_binding_change(row) for row in plan.binding_changes], "automaticMerge": False,
             "acceptance": {"native": "not run by updater", "measurements": "requires current record", "owner": "required"}}
 
 
@@ -62,6 +73,10 @@ def markdown(item_id: str, report: dict) -> str:
         lines += ["### Conflicts to resolve", "",
                   "Resolve each file by hand, then run `tools/upstream.py resolve " + item_id + " <file>`.", ""]
         _capped(lines, report["conflicts"], 60, lambda c: f"- [ ] {inline(c.get('target') or c['path'])} ({inline(c['path'])}): {inline(c['reason'])}", "conflicts")
+        lines.append("")
+    if report["todo"]:
+        lines += ["### To fix before this can merge", "", "`build.py --check` fails until these are gone.", ""]
+        _capped(lines, report["todo"], 60, lambda t: f"- [ ] {inline(t)}", "problems")
         lines.append("")
     if report["blockers"]:
         lines += ["### Blockers", ""]
@@ -95,9 +110,7 @@ def markdown(item_id: str, report: dict) -> str:
     if report["keybindingChanges"]:
         lines += ["", "### Changed shortcut definitions", ""]
         for row in report["keybindingChanges"][:60]:
-            old = {r["definition"] for r in row.get("previousInventory", [])}
-            new = {r["definition"] for r in row.get("incomingInventory", [])}
-            lines.append(f"- {inline(row['new'])}: {len(new - old)} added/changed, {len(old - new)} removed/changed definitions. Full old/new inventories are in the report.")
+            lines.append(f"- {inline(row['new'])}: {len({r['definition'] for r in row['added']})} added/changed, {len({r['definition'] for r in row['removed']})} removed/changed definitions, listed in the report.")
     lines += ["", "### Contributor credit", "", "Upstream commits (original authors and links):", ""]
     for commit in report["upstreamCommits"][:100]:
         lines.append(f"- [{commit['sha'][:12]}]({commit['url']}) — {inline(commit['author'])}: {inline(commit['subject'])}")

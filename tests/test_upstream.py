@@ -177,6 +177,37 @@ class UpstreamTests(unittest.TestCase):
         self.assertNotIn("qml/Clock.qml", result.writes)
         self.assertEqual(result.conflicts, [])
 
+    def gaps(self, adapter, user, before=b""):
+        self.config["adapters"] = [{"target": "qml/Config.qml", "reason": "Ryoku settings"}]
+        (self.item / "qml/Config.qml").write_bytes(adapter)
+        upstream = b"Singleton {\n  property bool old\n  property bool glow\n  signal faded()\n}\n"
+        result = self.plan(Source({"src/Clock.qml": before, "src/Config.qml": upstream}, {"src/Clock.qml": user, "src/Config.qml": upstream}), before)
+        return [c["reason"] for c in result.conflicts if c["target"] == "qml/Config.qml"]
+
+    def test_merged_file_using_what_the_adapter_lacks_is_a_conflict(self):
+        adapter = b"Singleton {\n  property bool old\n}\n"
+        found = self.gaps(adapter, b"Item { visible: Config.glow && Config.old }\n")
+        self.assertEqual(len(found), 1)
+        self.assertIn("glow (used by qml/Clock.qml)", found[0])
+        self.assertNotIn("old", found[0])
+        self.assertIn("faded", self.gaps(adapter, b"Config {\n  onFaded: go()\n}\n")[0])
+
+    def test_adapter_gap_ignores_old_uses_and_nested_objects(self):
+        adapter = b"Singleton {\n  property bool old\n}\n"
+        self.assertEqual(self.gaps(adapter, b"// new\nItem { visible: Config.glow }\n", b"Item { visible: Config.glow }\n"), [])
+        self.assertEqual(self.gaps(adapter, b"Config {\n  Other {\n    glow: true\n  }\n}\n"), [])
+        self.assertEqual(self.gaps(adapter + b"// done\nproperty bool glow\n", b"Item { visible: Config.glow }\n"), [])
+
+    def test_held_file_keeps_its_content_and_the_rest_moves_on(self):
+        (self.item / "qml/Clock.qml").write_bytes(b"a\n")
+        (self.item / "qml/Other.qml").write_bytes(b"a\n")
+        source = Source({"src/Clock.qml": b"a\n", "src/Other.qml": b"a\n"}, {"src/Clock.qml": b"b\n", "src/Other.qml": b"b\n"})
+        result = plan_update(self.item, Integration.parse(self.config), {REPO: source}, {"qml/Clock.qml": "refused"})
+        self.assertNotIn("qml/Clock.qml", result.writes)
+        self.assertEqual(result.writes["qml/Other.qml"], b"b\n")
+        self.assertEqual([c["reason"] for c in result.conflicts], ["refused"])
+        self.assertTrue(result.advanced)
+
     def test_adapter_overlay_overwrites_its_target(self):
         self.config["adapters"] = [{"target": "qml/Host.qml", "reason": "Ryoku entry point"}]
         (self.item / "adapters/qml").mkdir(parents=True)

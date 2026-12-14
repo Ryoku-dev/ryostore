@@ -10,9 +10,9 @@ from unittest import mock
 from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from ryostore_tools.upstream.github import GitHub, update_body
+from ryostore_tools.upstream.github import GitHub, GitHubError, update_body
 from ryostore_tools.upstream.model import Integration, UpstreamError
-from ryostore_tools.upstream.repository import advance_branch, git
+from ryostore_tools.upstream.repository import BOT_EMAIL, advance_branch, git
 from ryostore_tools.upstream.source import GitSource
 from ryostore_tools.upstream.apply import apply_plan
 from ryostore_tools.upstream.merge import UpdatePlan
@@ -82,6 +82,22 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual((self.root / "contributor").read_text(), "local enhancement\n")
         self.assertTrue((self.root / "new-base").is_file())
 
+    def test_untouched_bot_branch_restarts_from_a_conflicting_base_without_a_force_push(self):
+        bot = {f"GIT_{role}_{key}": value for role in ("AUTHOR", "COMMITTER") for key, value in (("NAME", "github-actions[bot]"), ("EMAIL", BOT_EMAIL))}
+        git(self.root, "update-ref", "refs/remotes/origin/main", "HEAD")
+        git(self.root, "switch", "-c", "upstream/python")
+        (self.root / "base").write_text("bot\n")
+        with mock.patch.dict("os.environ", bot):
+            self.commit("[ryoku] Sync python")
+        draft = git(self.root, "rev-parse", "HEAD").stdout.strip()
+        git(self.root, "switch", "main")
+        (self.root / "base").write_text("main\n")
+        self.commit("Base moves")
+        git(self.root, "update-ref", "refs/remotes/origin/main", "HEAD")
+        advance_branch(self.root, "origin/main", "python")
+        self.assertEqual((self.root / "base").read_text(), "main\n")
+        self.assertEqual(git(self.root, "merge-base", "--is-ancestor", draft, "HEAD", check=False).returncode, 0)
+
     def test_conflicting_base_does_not_destroy_contributor_source(self):
         advance_branch(self.root, "main", "python")
         (self.root / "base").write_text("contributor\n")
@@ -106,6 +122,22 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual(source.read(source.head, "base"), b"updated\n")
         self.assertEqual(source.commits(base, source.head)[0]["author"], "Local Contributor")
         self.assertEqual(source.changes(base, source.head)[0]["status"], "M")
+
+    def test_rename_detection_fetches_the_contents_a_blobless_clone_lacks(self):
+        body = "".join(f"line {n}\n" for n in range(40))
+        (self.root / "Old.qml").write_text(body)
+        self.commit("Add file")
+        base = git(self.root, "rev-parse", "HEAD").stdout.strip()
+        (self.root / "Old.qml").unlink()
+        (self.root / "New.qml").write_text(body + "one more\n")
+        self.commit("Move and edit")
+        for key in ("allowFilter", "allowAnySHA1InWant"):
+            git(self.root, "config", "uploadpack." + key, "true")
+        source = GitSource(Path(self.temp.name) / "cache", "example/shell", "main", [base], remote=f"file://{self.root}")
+        needed = source.moved_blobs(base, source.head)
+        self.assertEqual(len(source.absent(needed)), 2)
+        source.local = False
+        self.assertEqual([(c["status"][0], c["old"], c["new"]) for c in source.changes(base, source.head)], [("R", "Old.qml", "New.qml")])
 
     def test_archive_reader_handles_renamed_mapped_source(self):
         import io
@@ -223,6 +255,12 @@ class RepositoryTests(unittest.TestCase):
         self.assertFalse(client.pr["draft"])
         self.assertFalse(any("push" in call.args[0] for call in run.call_args_list))
         self.assertEqual(len([c for c in client.calls if c[1].endswith("/dispatches")]), before)
+
+    def test_refused_pr_creation_names_the_setting_and_the_branch(self):
+        client = GitHub("example/store", "test-token")
+        with mock.patch.object(client, "request", side_effect=GitHubError("POST", "/repos/example/store/pulls", 403, "not permitted")):
+            with self.assertRaisesRegex(UpstreamError, "Allow GitHub Actions to create.*compare/main...upstream/python"):
+                client._upsert("python", "upstream/python", "main", "analysis", None)
 
     @mock.patch("ryostore_tools.upstream.github.publish_scope")
     @mock.patch("ryostore_tools.upstream.github.subprocess.run")

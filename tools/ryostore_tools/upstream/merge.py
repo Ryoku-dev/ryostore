@@ -8,6 +8,7 @@ import re
 import subprocess
 import tempfile
 
+from .gaps import adapter_gaps
 from .model import ADAPTERS, CONFLICTS, LOCK, Integration, UpstreamError, json_bytes, load_conflicts, load_lock, local_path, lock_value
 from .transform import apply as transform
 
@@ -28,6 +29,7 @@ class UpdatePlan:
     writes: dict[str, bytes | None] = field(default_factory=dict)
     blockers: list[str] = field(default_factory=list)
     conflicts: list[dict] = field(default_factory=list)
+    todo: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     adopted: list[str] = field(default_factory=list)
     new: list[str] = field(default_factory=list)
@@ -77,7 +79,8 @@ def sha256(data: bytes) -> str:
 
 
 class _Planner:
-    def __init__(self, item: Path, integration: Integration, result: UpdatePlan, sources: dict):
+    def __init__(self, item: Path, integration: Integration, result: UpdatePlan, sources: dict, held: dict[str, str]):
+        self.held = held
         self.item, self.integration, self.result, self.sources = item, integration, result, sources
         self.lock = load_lock(item)
         self.original_lock = json.dumps(self.lock, sort_keys=True)
@@ -228,7 +231,7 @@ class _Planner:
         self.result.changes.append(row)
         transforms = self.integration.transforms(key)
         merged = transform(transforms, target, theirs)
-        problem = self.bindings(row, key, key, None, theirs, True)
+        problem = self.bindings(row, key, key, None, theirs, True) or self.held.get(target)
         if not problem and (chords := reserved_registrations(target, merged)):
             problem = "item must not register Ryoku platform chords " + ", ".join(chords)
         if problem:
@@ -267,6 +270,7 @@ class _Planner:
                 self.conflict(key_new, target, str(error))
             return
         binding_problem = self.bindings(row, key_old, key_new, base, theirs, mapped)
+        held = self.held.get(target or "") or self.held.get(target_old or "")
         if not mapped:
             reason = integration.excluded(key_new) or integration.excluded(key_old)
             if reason:
@@ -298,9 +302,9 @@ class _Planner:
             self.conflict(key_new, target, f"upstream file would replace the existing local file {target}")
             self.keep(target_old, ref, base)
             return
-        if binding_problem:
-            row["disposition"] = "shortcut review"
-            self.conflict(key_new, target_old or target, binding_problem)
+        if binding_problem or held:
+            row["disposition"] = "shortcut review" if binding_problem else "conflict"
+            self.conflict(key_new, target_old or target, binding_problem or held)
             self.keep(target_old, ref, base)
             return
         transforms = integration.transforms(key_new)
@@ -378,6 +382,35 @@ class _Planner:
             if not target.is_file() or target.read_bytes() != data:
                 self.result.writes[relative] = data
 
+    def adapter_gaps(self) -> None:
+        """Merged files that start using something upstream gave an adapter's source and the adapter lacks."""
+        def text(data: bytes | None) -> str:
+            return (data or b"").decode(errors="replace")
+
+        def local(target: str) -> bytes | None:
+            path = local_path(self.item, target)
+            return path.read_bytes() if path.is_file() else None
+
+        files = {target: (text(local(target)), text(data)) for target, data in self.result.writes.items()
+                 if data is not None and target.endswith((".qml", ".js", ".mjs"))}
+        owners = {target: owner for target, owner in self.after.items() if target.endswith(".qml") and self.integration.adapter(target)}
+        if not files or not owners:
+            return
+        for upstream in self.integration.upstreams:
+            self.sources[upstream.repo].prefetch(self.sources[upstream.repo].head, {upstream.repo_path(p) for r, p in owners.values() if r == upstream.repo})
+        adapters = {}
+        for target, (repo, path) in owners.items():
+            ours = self.result.writes.get(target) or local(target)
+            try:
+                theirs = self.sources[repo].read(self.sources[repo].head, self.integration.upstream(repo).repo_path(path))
+            except UpstreamError:
+                continue
+            if ours is not None and theirs is not None:
+                adapters[target] = (text(ours), text(theirs))
+        for target, members in sorted(adapter_gaps(adapters, files).items()):
+            lacking = "; ".join(f"{member} (used by {', '.join(sorted(paths)[:3])}{' and more' if len(paths) > 3 else ''})" for member, paths in sorted(members.items()))
+            self.conflict(self.integration.key(*self.after[target]), target, f"the Ryoku adapter lacks what merged files now use: {lacking}")
+
     def finish(self) -> None:
         result = self.result
         seen, conflicts = set(), []
@@ -397,9 +430,10 @@ class _Planner:
             result.writes[LEDGER_NOTES] = render_ledger(self.ledger).encode()
 
 
-def plan_update(item: Path, integration: Integration, sources: dict) -> UpdatePlan:
+def plan_update(item: Path, integration: Integration, sources: dict, held: dict[str, str] | None = None) -> UpdatePlan:
     """Per-file merge of every upstream into the port. Conflicts keep the old local file and are listed;
-    the pins advance regardless, unless an upstream's history was rewritten."""
+    the pins advance regardless, unless an upstream's history was rewritten. `held` maps port files that must not
+    change to the reason, which is listed as their conflict."""
     result = UpdatePlan(integration.revision, sources[integration.repository].head, integration.revision)
     result.pins = {u.repo: u.revision for u in integration.upstreams}
     result.revisions = dict(result.pins)
@@ -407,10 +441,11 @@ def plan_update(item: Path, integration: Integration, sources: dict) -> UpdatePl
         result.disabled = True
         result.blockers.append(integration.raw["reason"])
         return result
-    planner = _Planner(item, integration, result, sources)
+    planner = _Planner(item, integration, result, sources, held or {})
     for upstream in integration.upstreams:
         planner.upstream(upstream, sources[upstream.repo])
     planner.adapters()
+    planner.adapter_gaps()
     planner.finish()
     result.revision = result.revisions[integration.repository]
     return result
