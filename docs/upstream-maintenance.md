@@ -117,20 +117,31 @@ For every upstream commit range the bot:
    same upstream or another one, that maps onto the same port file is a move: the
    port file stays and is merged against its old content;
 5. adopts new upstream files that match a rule;
-6. warns when the source of an adapter changes;
+6. warns when the source of an adapter changes, and lists a conflict on the
+   adapter when a merged file starts using a property, function or signal that
+   upstream has and the adapter lacks. Such a file parses and then fails while
+   the shell runs, so add the member to the adapter before resolving it;
 7. advances the pin, even when files conflict.
+
+One bad file does not cost the rest. When the catalogue checks refuse a merged
+file (a security finding, an unknown module, a direct compositor call), or an
+extractor can no longer read its source, that file keeps its old content and
+becomes a conflict with the reason. Problems that no single file causes, such as
+a part's `include` or a generated index, are listed under "To fix before this
+can merge". `build.py --check` fails until the list is empty.
 
 A pin stays where it is only when upstream history was rewritten. A changed
 upstream licence or notice, a new global shortcut without a ledger decision, a
 file that would register a platform chord, or a removed file that an adapter
 `qmldir` still lists is a conflict. Static
 catalogue validation still rolls back the whole update on failure, including the
-generated manifests and registry. Symlinked output files or parents are refused
+generated manifests and registry, when a security finding or malformed metadata
+cannot be put down to one merged file. Symlinked output files or parents are refused
 before any file is written. Policy changes to `integration.json` must be
 reviewed on the base branch first; only the pins move on the rolling branch.
 
 Clean updates bump the port's patch version and pause downloads until the owner
-accepts them. Shima's separately assembled optional runtime keeps its own
+accepts them. A version that is already waiting for acceptance is reused. Shima's separately assembled optional runtime keeps its own
 `data/runtime/upstream.json` pin, patches and integrity checks; this tool does
 not advance it.
 
@@ -168,8 +179,10 @@ edit. Items run one at a time. Each item has one rolling `upstream/<id>` draft
 PR; the bot never merges it.
 
 The workflow reads trusted tools from the base branch and works in a separate
-candidate checkout. Existing contributor commits are kept. It merges a newer
-base normally, regenerating only generated manifest/registry conflicts. Source
+candidate checkout. A branch that only the bot has committed to restarts from the
+newest base, so version bumps on `main` never jam it; the old commits stay in its
+history. Once a contributor has committed, the branch is kept and a newer base is
+merged normally, regenerating only generated manifest/registry conflicts. Source
 conflicts require review. No reset or force push is used; a remote advance
 rejects the push. Existing maintainer PR notes remain outside the generated block.
 
@@ -262,7 +275,9 @@ retain their raw definitions for review rather than guessing a chord.
 Scheduled workflows run from the repository default branch. Publish and merge
 this workflow/tooling there to activate daily runs. A manual trial can choose the
 implementation branch as both workflow ref and base. Under repository Settings >
-Actions > General, allow Actions to create pull requests. The maintenance job
+Actions > General, turn on "Allow GitHub Actions to create and approve pull
+requests"; an organization can force it off. Without it the branch is still
+pushed and the run fails with a link that opens the PR by hand. The maintenance job
 uses contents, pull-request and workflow-dispatch write permissions, with no
 automatic approval or merge.
 

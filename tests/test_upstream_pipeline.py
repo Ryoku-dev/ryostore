@@ -89,6 +89,32 @@ class PipelineTest(unittest.TestCase):
             self.assertEqual(before, {path: path.read_bytes() for path in watched})
             self.assertFalse(git(root, "status", "--porcelain").stdout.strip())
 
+    def test_refused_and_conflicting_files_do_not_cost_the_rest_of_the_update(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root, upstream, item, args = make_port(Path(folder))
+            config = json.loads((item / CONFIG).read_text())
+            config["mappings"].update({"src/Good.qml": "qml/parts/Good.qml", "src/Bound.qml": "qml/parts/Bound.qml"})
+            (item / CONFIG).write_text(json.dumps(config))
+            main = item / "qml/components/bar/new-shell/Main.qml"
+            main.write_text("// local edit\n" + main.read_text())
+            build(root, [], check=False)
+            git(root, "add", "."); git(root, "commit", "-m", "Local edit")
+            git(root, "update-ref", "refs/remotes/origin/main", "HEAD")
+            (upstream / "src/Good.qml").write_text("import QtQuick\nItem {}\n \n")
+            (upstream / "src/Bound.qml").write_text("import QtQuick\nimport not.a.module\nItem {}\n")
+            git(upstream, "add", "."); git(upstream, "commit", "-m", "More parts")
+            with mock.patch.object(cli, "GitSource", side_effect=lambda cache, repo, branch, pins, fetch=True: GitSource(cache, repo, branch, pins, remote=str(upstream))):
+                self.assertEqual(cli.run(args), 0)
+            self.assertTrue((item / "qml/parts/Good.qml").is_file())
+            self.assertFalse((item / "qml/parts/Bound.qml").exists())
+            self.assertTrue(main.read_text().startswith("// local edit"))
+            self.assertEqual(json.loads((item / CONFIG).read_text())["upstreams"][0]["revision"], git(upstream, "rev-parse", "HEAD").stdout.strip())
+            reasons = {c["target"]: c["reason"] for c in json.loads((item / "data/upstream/conflicts.json").read_text())["conflicts"]}
+            self.assertEqual(set(reasons), {"qml/parts/Bound.qml", "qml/components/bar/new-shell/Main.qml"})
+            self.assertIn("not.a.module", reasons["qml/parts/Bound.qml"])
+            with self.assertRaises(ValueError):
+                build(root, [], check=True)
+
     def test_two_real_updates_keep_local_commit_credit_and_third_run_is_noop(self):
         spec = importlib.util.spec_from_file_location("pipeline_scaffold", REPO / "tools/new.py")
         scaffold = importlib.util.module_from_spec(spec)

@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import tarfile
+import time
 import urllib.request
 
 from .model import UpstreamError, safe_path
@@ -12,6 +13,8 @@ from .model import UpstreamError, safe_path
 
 MAX_ARCHIVE = 160 * 1024 * 1024
 MAX_BLOB = 4 * 1024 * 1024
+ATTEMPTS = 4
+BLOB_BATCH = 500
 
 
 def blob_id(data: bytes) -> str:
@@ -37,10 +40,10 @@ class GitSource:
                 raise UpstreamError(f"No cached copy of {repo}; run with network access first")
             self.run("init", "--bare", str(self.gitdir), outside=True)
         if fetch:
-            self.run("fetch", "--quiet", "--no-tags", "--filter=blob:none", self.remote, f"+refs/heads/{branch}:refs/remotes/upstream/tracked")
+            self.fetch("--filter=blob:none", self.remote, f"+refs/heads/{branch}:refs/remotes/upstream/tracked")
             for pin in pins:
                 if self.run("cat-file", "-e", pin + "^{commit}", check=False).returncode:
-                    self.run("fetch", "--quiet", "--no-tags", "--filter=blob:none", self.remote, pin)
+                    self.fetch("--filter=blob:none", self.remote, pin)
         self.head = self.run("rev-parse", "refs/remotes/upstream/tracked").stdout.decode().strip()
 
     def run(self, *args: str, check: bool = True, outside: bool = False, data: bytes | None = None):
@@ -52,6 +55,17 @@ class GitSource:
         if check and result.returncode:
             raise UpstreamError(f"Upstream git {args[0]} failed: {result.stderr.decode(errors='replace')[-1200:]}")
         return result
+
+    def fetch(self, *args: str, data: bytes | None = None) -> None:
+        for attempt in range(1, ATTEMPTS + 1):
+            result = self.run("fetch", "--quiet", "--no-tags", *args, check=False, data=data)
+            if result.returncode == 0:
+                return
+            if self.local:
+                break
+            if attempt < ATTEMPTS:
+                time.sleep(2 ** attempt)
+        raise UpstreamError(f"Could not fetch {self.repo}: {result.stderr.decode(errors='replace')[-1200:]}")
 
     def ancestor(self, old: str, new: str) -> bool:
         result = self.run("merge-base", "--is-ancestor", old, new, check=False)
@@ -76,8 +90,20 @@ class GitSource:
             self.trees[revision] = files
         return self.trees[revision]
 
+    def moved_blobs(self, old: str, new: str) -> set[str]:
+        """Blobs git compares to pair a deleted file with an added one; a blob-less fetch lacks them."""
+        tokens = self.run("diff", "--raw", "--no-abbrev", "--no-renames", "--diff-filter=AD", "-z", old, new).stdout.decode().split("\0")
+        rows = [token.split() for token in tokens[::2] if token.startswith(":")]
+        added = {row[3] for row in rows if row[4] == "A" and row[1] != "160000"}
+        deleted = {row[2] for row in rows if row[4] == "D" and row[0] != ":160000"}
+        return added | deleted if added and deleted else set()
+
     def changes(self, old: str, new: str) -> list[dict]:
-        tokens = self.run("diff", "--no-ext-diff", "--no-textconv", "--name-status", "-M", "-z", old, new).stdout.decode().split("\0")
+        needed = self.moved_blobs(old, new)
+        self.ensure(needed)
+        # Without the contents git can still pair files moved unchanged, by blob id.
+        renames = "-M100%" if self.absent(needed) else "-M"
+        tokens = self.run("diff", "--no-ext-diff", "--no-textconv", "--name-status", renames, "-z", old, new).stdout.decode().split("\0")
         result, index = [], 0
         while index < len(tokens) and tokens[index]:
             status, before = tokens[index:index + 2]
@@ -118,11 +144,26 @@ class GitSource:
             result.append((sha, touched))
         return result
 
+    def absent(self, oids: set[str]) -> list[str]:
+        if not oids:
+            return []
+        listing = self.run("cat-file", "--batch-check", data="".join(f"{oid}\n" for oid in sorted(oids)).encode()).stdout.decode()
+        return [line.split()[0] for line in listing.splitlines() if line.endswith(" missing")]
+
+    def ensure(self, oids: set[str]) -> None:
+        missing = self.absent(oids)
+        if self.local:
+            return
+        for start in range(0, len(missing), BLOB_BATCH):
+            batch = "".join(f"{oid}\n" for oid in missing[start:start + BLOB_BATCH]).encode()
+            try:
+                self.fetch("--no-write-fetch-head", "--stdin", self.remote, data=batch)
+            except UpstreamError:
+                continue
+
     def blobs(self, oids: set[str]) -> dict[str, bytes]:
         """Blob contents by id; missing blobs are fetched by id first. Unavailable blobs are omitted."""
-        missing = [oid for oid in oids if self.run("cat-file", "-e", oid, check=False).returncode]
-        if missing and not self.local:
-            self.run("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", self.remote, *missing, check=False)
+        self.ensure(oids)
         result = {}
         for oid in oids:
             done = self.run("cat-file", "blob", oid, check=False)
@@ -142,18 +183,28 @@ class GitSource:
         if not archive.exists():
             request = urllib.request.Request(f"https://codeload.github.com/{self.repo}/tar.gz/{revision}", headers={"User-Agent": "Ryoku-upstream-maintenance"})
             temporary = archive.with_suffix(".part")
-            try:
-                total = 0
-                with urllib.request.urlopen(request, timeout=90) as response, temporary.open("wb") as target:
-                    while block := response.read(1024 * 1024):
-                        total += len(block)
-                        if total > MAX_ARCHIVE:
-                            raise UpstreamError("Upstream archive exceeds the review limit")
-                        target.write(block)
-                temporary.replace(archive)
-            finally:
-                temporary.unlink(missing_ok=True)
+            for attempt in range(1, ATTEMPTS + 1):
+                try:
+                    self.download(request, temporary)
+                    temporary.replace(archive)
+                    break
+                except OSError as error:
+                    if attempt == ATTEMPTS or getattr(error, "code", 500) in (400, 401, 404, 410, 451):
+                        raise UpstreamError(f"Could not download {self.repo} at {revision[:12]}: {error}") from error
+                    time.sleep(2 ** attempt)
+                finally:
+                    temporary.unlink(missing_ok=True)
         return archive
+
+    @staticmethod
+    def download(request, target: Path) -> None:
+        total = 0
+        with urllib.request.urlopen(request, timeout=90) as response, target.open("wb") as file:
+            while block := response.read(1024 * 1024):
+                total += len(block)
+                if total > MAX_ARCHIVE:
+                    raise UpstreamError("Upstream archive exceeds the review limit")
+                file.write(block)
 
     def load_snapshot(self, revision: str) -> None:
         wanted = self.wanted.get(revision, set())
