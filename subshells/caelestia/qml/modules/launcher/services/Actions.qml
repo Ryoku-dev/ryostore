@@ -1,6 +1,5 @@
 pragma Singleton
 
-import ".."
 import QtQuick
 import Quickshell
 import "../../../config"
@@ -8,6 +7,7 @@ import "../../../port/i18n"
 import "../../../port/services"
 import "../../../services"
 import "../../../utils"
+import ".."
 
 Searcher {
     id: root
@@ -24,7 +24,7 @@ Searcher {
 
         model: {
             const enableDangerous = GlobalConfig.launcher.enableDangerousActions;
-            return GlobalConfig.launcher.actions.values.filter(a => (a.enabled ?? true) && (enableDangerous || !(a.dangerous ?? false)));
+            return GlobalConfig.launcher.actions.values.filter(a => a.enabled && (enableDangerous || !a.dangerous));
         }
 
         Action {}

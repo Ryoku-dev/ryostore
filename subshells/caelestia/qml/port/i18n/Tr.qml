@@ -2,9 +2,15 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import "../../config"
 
 Singleton {
+    // The carried files keep upstream's English text; its translations are not carried.
+    readonly property list<string> supportedLanguages: ["en"]
+    property string language: GlobalConfig.general.language
     readonly property var locale: Qt.locale()
+
+    onLanguageChanged: GlobalConfig.general.language = language
 
     function mark(text, args = []): string {
         return applyArgs(text, args);

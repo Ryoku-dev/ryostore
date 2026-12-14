@@ -48,7 +48,7 @@ PageBase {
         Repeater {
             id: schemes
 
-            model: LauncherServices.Schemes.presetSchemes
+            model: LauncherServices.Schemes.list
 
             RowButton {
                 id: row
@@ -64,7 +64,7 @@ PageBase {
                 subtext: modelData.flavour
                 trailingIcon: current ? "check" : ""
                 iconLabel.color: "transparent"
-                onClicked: Quickshell.execDetached(["ryoku-shell", "shells", "apply", "caelestia", modelData.id])
+                onClicked: modelData.apply()
 
                 // The scheme's surface, outline and primary, drawn where the row's icon sits.
                 StyledRect {
@@ -115,11 +115,7 @@ PageBase {
                 icon: modelData.icon
                 text: modelData.name
                 subtext: modelData.description
-                onClicked: {
-                    const variant = modelData.variant;
-                    const suffix = variant === "tonalspot" ? "tonal-spot" : variant === "fruitsalad" ? "fruit-salad" : variant;
-                    Quickshell.execDetached(["ryoku-hub", "desktop", "matugen", "set", JSON.stringify({ schemeType: `scheme-${suffix}` })]);
-                }
+                onClicked: modelData.apply()
             }
         }
     }

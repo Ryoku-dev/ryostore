@@ -55,22 +55,20 @@ LazyListView {
 
             readonly property bool closed: notifInner.notifCount === 0
             property int startY
-            property bool adding: false
-            property bool removing: false
-            property bool animationsEnabled: true
-            property bool trackViewport: !notifInner.expanded && notifInner.nonAnimHeight < notifInner.implicitHeight
-            property bool ready: true
-            property real preferredHeight: closed ? 0 : notifInner.nonAnimHeight
-            property real visibleHeight: notifInner.implicitHeight
 
             function closeAll(): void {
                 clearTimer.start();
             }
 
+            readonly property LazyItem lazy: LazyItem {
+                trackViewport: !notifInner.expanded && notifInner.nonAnimHeight < notifInner.implicitHeight
+                preferredHeight: notif.closed ? 0 : notifInner.nonAnimHeight
+                visibleHeight: notifInner.implicitHeight
+            }
             implicitHeight: notifInner.implicitHeight
 
-            opacity: removing || closed || adding ? 0 : 1
-            scale: removing || closed ? 0.6 : adding ? 0 : 1
+            opacity: lazy.removing || closed || lazy.adding ? 0 : 1
+            scale: lazy.removing || closed ? 0.6 : lazy.adding ? 0 : 1
 
             hoverEnabled: true
             cursorShape: pressed ? Qt.ClosedHandCursor : undefined
@@ -130,7 +128,7 @@ LazyListView {
             }
 
             Behavior on y {
-                enabled: notif.ready
+                enabled: notif.lazy.ready
 
                 Anim {}
             }

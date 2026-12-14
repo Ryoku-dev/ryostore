@@ -1,8 +1,8 @@
-import "weather"
 import QtQuick
 import "../../config"
 import "../../components"
 import "../../services"
+import "weather"
 
 StyledRect {
     id: root
@@ -18,9 +18,6 @@ StyledRect {
     }
     radius: Tokens.rounding.extraExtraLarge
     color: Colours.tPalette.m3surfaceContainer
-
-    // Ryoku: upstream refreshed the forecast here every 15 minutes; Ryoku's
-    // daemon keeps it current, so the lock only reads it.
 
     BriefInfo {
         id: brief
