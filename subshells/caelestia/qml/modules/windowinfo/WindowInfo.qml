@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import "../../port/hyprland"
 import "../../config"
 import "../../components"
 import "../../services"
@@ -9,7 +10,7 @@ Item {
     id: root
 
     required property ShellScreen screen
-    required property var client
+    required property HyprlandToplevel client
 
     implicitWidth: child.implicitWidth
     implicitHeight: screen.height * Tokens.sizes.winfo.heightMult

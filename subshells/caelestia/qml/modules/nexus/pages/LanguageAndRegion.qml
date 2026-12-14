@@ -112,16 +112,14 @@ PageBase {
             text: Tr.tr("Weather")
         }
 
-        // Upstream holds a "Location picker coming soon" card here. Ryoku's
-        // daemon owns the weather location: the row shows it and opens the
-        // Ryoku Settings page that sets it.
         NavRow {
+            Layout.fillWidth: true
             first: true
             last: true
             icon: "location_on"
             text: Tr.tr("Weather location")
             subtext: Weather.city || Tr.tr("Set in Ryoku Settings > Time & language")
-            onClicked: Quickshell.execDetached(["ryoku-shell", "hub", "open", "time-language"])
+            onClicked: Quickshell.execDetached(["ryoku-shell", "hub", "open", "time-language"]) // Ryoku owns the weather location
         }
 
         // Units

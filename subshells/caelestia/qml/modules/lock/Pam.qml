@@ -11,7 +11,7 @@ import "../../config"
 // (authenticate(password), state, message, fingerprintAvailable,
 // cancelFingerprint()). Ryoku's fingerprint reader draws its own prompt above
 // every lock screen, so `fprint` reports availability and never runs itself;
-// howdy has no Ryoku counterpart and reports unavailable.
+// face sign-in has no Ryoku counterpart and reports unavailable.
 QtObject {
     id: root
 
@@ -51,12 +51,14 @@ QtObject {
         }
     }
 
-    readonly property PamContextState howdy: PamContextState {
-        enabled: GlobalConfig.lock.enableHowdy
-        maxTries: GlobalConfig.lock.maxHowdyTries
+    readonly property PamContextState face: PamContextState {
+        enabled: GlobalConfig.lock.enableFaceAuth
+        maxTries: GlobalConfig.lock.maxFaceAuthTries
     }
+    readonly property string faceAuthProvider: GlobalConfig.lock.faceAuthProvider === FaceAuthProvider.Visage ? "visage" : "howdy"
 
     property string lockMessage
+    readonly property string passwordErrorMessage: passwd.errorMessage
     property int state
     property string buffer
 
@@ -128,6 +130,7 @@ QtObject {
         property int state
         property bool active
         property string message
+        property string errorMessage
         readonly property bool canAttempt: available && enabled && tries < maxTries
 
         function start(): void {

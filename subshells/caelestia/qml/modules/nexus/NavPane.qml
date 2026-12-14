@@ -1,4 +1,3 @@
-import "navpane"
 import QtQuick
 import QtQuick.Layouts
 import "../../config"
@@ -7,6 +6,7 @@ import "../../components"
 import "../../components/controls"
 import "../../services"
 import "."
+import "navpane"
 
 ColumnLayout {
     id: root

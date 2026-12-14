@@ -101,14 +101,14 @@ Switch {
                 asynchronous: true
 
                 ShapePath {
-                    strokeWidth: Tokens.font.body.large.pointSize * 0.15
+                    strokeWidth: root.Tokens.font.body.large.pointSize * 0.15
                     strokeColor: {
                         if (root.disabled)
                             return root.checked ? Colours.palette.m3outline : Colours.palette.m3surfaceContainer;
                         return root.checked ? Colours.palette.m3primary : Colours.palette.m3surfaceContainerHighest;
                     }
                     fillColor: "transparent"
-                    capStyle: Tokens.rounding.scale === 0 ? ShapePath.SquareCap : ShapePath.RoundCap
+                    capStyle: root.Tokens.rounding.scale === 0 ? ShapePath.SquareCap : ShapePath.RoundCap
 
                     startX: icon.start1.x
                     startY: icon.start1.y

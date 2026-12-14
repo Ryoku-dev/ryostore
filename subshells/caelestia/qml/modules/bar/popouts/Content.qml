@@ -1,12 +1,12 @@
 pragma ComponentBehavior: Bound
 
-import "./kblayout"
 import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray
 import "../../../config"
 import "../../../components"
 import "../../../services"
+import "kblayout"
 
 Item {
     id: root

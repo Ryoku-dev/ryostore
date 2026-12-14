@@ -55,15 +55,11 @@ ColumnLayout {
     StyledListView {
         id: list
 
-        // Ryoku: the port's FileSystemModel is a QML object with an `entries`
-        // list (upstream's is a C++ list model), so the view takes its entries.
-        readonly property FileSystemModel recordings: FileSystemModel {
+        model: FileSystemModel {
             path: Paths.recsdir
             nameFilters: ["recording_*.mp4"]
             sortReverse: true
         }
-
-        model: recordings.entries
 
         Layout.fillWidth: true
         Layout.rightMargin: -Tokens.spacing.small
@@ -77,7 +73,7 @@ ColumnLayout {
         delegate: RowLayout {
             id: recording
 
-            required property var modelData
+            required property FileSystemEntry modelData
             property string baseName
 
             anchors.left: list.contentItem.left

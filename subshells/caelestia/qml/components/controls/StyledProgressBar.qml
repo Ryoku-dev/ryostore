@@ -67,7 +67,7 @@ ProgressBar {
     LinearIndicatorManager {
         id: manager
 
-        gap: Tokens.spacing.extraSmall
+        gap: root.Tokens.spacing.extraSmall
 
         Anim on progress {
             running: root.indeterminateAnimState !== StyledProgressBar.Stopped

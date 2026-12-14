@@ -20,7 +20,6 @@ Item {
 
     ShaderEffectSource {
         id: source
-        anchors.fill: parent
 
         hideSource: true
         sourceItem: contentItem

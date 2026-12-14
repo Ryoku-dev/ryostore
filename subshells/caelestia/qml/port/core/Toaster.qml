@@ -9,19 +9,19 @@ Singleton {
 
     property list<Toast> toasts
 
-    function toast(title: string, message: string, icon: string, type: int, timeout: int): void {
+    function toast(title: string, message: string, icon = "", type = Toast.Info, timeout = 5000): void {
         const t = toastComponent.createObject(root, {
-            title: title,
-            message: message,
-            icon: icon ?? "",
-            type: type ?? Toast.Info,
-            timeout: timeout ?? 0
+            title,
+            message,
+            icon,
+            type,
+            timeout
         });
         t.finishedClose.connect(() => {
             root.toasts = Array.from(root.toasts).filter(x => x !== t);
             t.destroy();
         });
-        root.toasts = [t].concat(Array.from(root.toasts));
+        root.toasts = [t, ...root.toasts];
     }
 
     Component {

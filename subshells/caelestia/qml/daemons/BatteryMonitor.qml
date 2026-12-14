@@ -1,16 +1,10 @@
 import QtQuick
 import Quickshell
 import Quickshell.Services.UPower
-import "../config"
 import "../port/core"
+import "../config"
 import "../port/i18n"
 
-// Upstream's battery daemon: the charger toasts and the configured warning
-// levels (general.battery.warnLevels), from the same UPower display device the
-// bar's battery icon reads. Upstream also hibernates at
-// general.battery.criticalLevel; Ryoku's session API has no hibernate verb, so
-// that step waits for one (Ryoku's own battery alerts still warn at its
-// critical level).
 Scope {
     id: root
 
@@ -20,7 +14,7 @@ Scope {
     function handleBatteryWarnings(): void {
         const p = UPower.displayDevice.percentage * 100;
 
-        if (!UPower.onBattery) {
+        if (!UPower.onBattery || !UPower.displayDevice.isLaptopBattery) {
             root.lastPercentage = p;
             return;
         }
@@ -39,7 +33,7 @@ Scope {
 
     Connections {
         function onOnBatteryChanged(): void {
-            if (!UPower.displayDevice.ready || !UPower.displayDevice.isLaptopBattery)
+            if (!UPower.displayDevice.ready)
                 return;
 
             if (UPower.onBattery) {
@@ -58,13 +52,19 @@ Scope {
 
     Connections {
         function onReadyChanged(): void {
-            if (UPower.displayDevice.ready && UPower.displayDevice.isLaptopBattery)
-                root.handleBatteryWarnings();
+            if (!UPower.displayDevice.ready)
+                return;
+            root.handleBatteryWarnings();
         }
 
+        target: UPower.displayDevice
+    }
+
+    Connections {
         function onPercentageChanged(): void {
-            if (UPower.displayDevice.ready && UPower.displayDevice.isLaptopBattery)
-                root.handleBatteryWarnings();
+            if (!UPower.displayDevice.ready)
+                return;
+            root.handleBatteryWarnings();
         }
 
         target: UPower.displayDevice
