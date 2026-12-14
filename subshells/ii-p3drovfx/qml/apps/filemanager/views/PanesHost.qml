@@ -2,11 +2,11 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Widgets
 import "../../services"
 import "../../modules/common"
 import "../../../modules/common/widgets"
 import ".."
-import "../home"
 
 /**
  * Dual side-by-side split-pane host matching Expressive File Manager's Panes.tsx.
@@ -66,7 +66,7 @@ Item {
             id: paneRepeater
             model: root.split ? 2 : 1
 
-            delegate: Rectangle {
+            delegate: ClippingRectangle {
                 id: paneBox
                 required property int index
 
@@ -81,24 +81,35 @@ Item {
                     return h.length > 0 ? String(h[i] || "home") : "home";
                 }
                 readonly property bool isActive: root.activePaneIndex === index
-                readonly property bool isFolderPage: loc !== "home" && loc !== "repos"
-                readonly property var folderViewItem: folderLoader.item
+                readonly property bool isSmartPage: loc.startsWith("smart:")
+                readonly property bool isSpaceLensPage: loc === "spacelens"
+                readonly property bool isFolderPage: loc !== "home" && loc !== "repos" && loc !== "settings" && !isSmartPage && !isSpaceLensPage && loc !== "games" && loc !== "rules" && loc !== "workspaces"
+                readonly property string pageKind: {
+                    if (isFolderPage) return "folder";
+                    if (isSmartPage) return "smart";
+                    if (isSpaceLensPage) return "spacelens";
+                    if (loc === "home" || loc === "repos" || loc === "settings" || loc === "workspaces" || loc === "rules" || loc === "games")
+                        return loc;
+                    return "home";
+                }
+                readonly property var folderViewItem: isSmartPage
+                    ? (pageLoader.item && pageLoader.item.folderViewItem ? pageLoader.item.folderViewItem : null)
+                    : (isFolderPage ? pageLoader.item : null)
 
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: FileManagerStyle.radiusPane
                 color: FileManagerStyle.colSurfaceLow
-                clip: true
 
                 function updateDropHover(winX: real, winY: real): var {
-                    if (!folderLoader.item)
+                    if (!paneBox.isFolderPage || !pageLoader.item || !pageLoader.item.updateDropHover)
                         return null;
-                    return folderLoader.item.updateDropHover(winX, winY);
+                    return pageLoader.item.updateDropHover(winX, winY);
                 }
 
                 function clearDropHover(): void {
-                    if (folderLoader.item)
-                        folderLoader.item.clearDropHover();
+                    if (paneBox.isFolderPage && pageLoader.item && pageLoader.item.clearDropHover)
+                        pageLoader.item.clearDropHover();
                 }
 
                 // Focus inactive pane on any pointer press inside it
@@ -222,70 +233,169 @@ Item {
                         }
                     }
 
-                    // ── Pane Content (FolderView or Home/Repos placeholder) ─
+                    // ── Pane Content (URL-loaded on demand so unused views are never compiled at startup) ─
                     Item {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         clip: true
 
                         Loader {
-                            id: folderLoader
+                            id: pageLoader
                             anchors.fill: parent
-                            active: paneBox.isFolderPage
-                            sourceComponent: FolderView {
-                                store: root.store
-                                menuHost: root.menuHost
-                                dragSurface: root.dragSurface
-                                paneIndex: paneBox.index
-                                active: paneBox.isActive
-                                split: root.split
-                                otherIndex: root.split ? (1 - paneBox.index) : -1
-                                onTrashMutated: root.trashMutated()
+                            asynchronous: true
+                            property string _loadedKind: ""
+                            property string _activeKind: ""
+                            onLoaded: {
+                                _activeKind = _loadedKind;
+                                if (paneBox.isActive && _activeKind === "folder" && item && item.forceActiveFocus)
+                                    item.forceActiveFocus();
+                            }
+                            onStatusChanged: {
+                                if (status === Loader.Error)
+                                    console.warn("[FileManager] Failed to load pane view:", _loadedKind, source);
+                            }
+
+                            function syncPage(): void {
+                                const kind = paneBox.pageKind;
+                                if (kind === _loadedKind && (item !== null || status === Loader.Loading))
+                                    return;
+                                _activeKind = "";
+                                _loadedKind = kind;
+                                if (kind === "folder") {
+                                    setSource(Qt.resolvedUrl("FolderView.qml"), {
+                                        store: root.store,
+                                        menuHost: root.menuHost,
+                                        dragSurface: root.dragSurface,
+                                        paneIndex: paneBox.index,
+                                        active: paneBox.isActive,
+                                        split: root.split,
+                                        otherIndex: root.split ? (1 - paneBox.index) : -1
+                                    });
+                                } else if (kind === "home") {
+                                    setSource(Qt.resolvedUrl("../home/HomeView.qml"), {
+                                        store: root.store,
+                                        paneIndex: paneBox.index
+                                    });
+                                } else if (kind === "repos") {
+                                    setSource(Qt.resolvedUrl("../repos/ReposView.qml"), {
+                                        store: root.store,
+                                        menuHost: root.menuHost,
+                                        paneIndex: paneBox.index
+                                    });
+                                } else if (kind === "settings") {
+                                    setSource(Qt.resolvedUrl("SettingsView.qml"), {
+                                        store: root.store,
+                                        paneIndex: paneBox.index
+                                    });
+                                } else if (kind === "smart") {
+                                    setSource(Qt.resolvedUrl("../hubs/SmartView.qml"), {
+                                        store: root.store,
+                                        menuHost: root.menuHost,
+                                        dragSurface: root.dragSurface,
+                                        paneIndex: paneBox.index,
+                                        active: paneBox.isActive,
+                                        split: root.split,
+                                        otherIndex: root.split ? (1 - paneBox.index) : -1
+                                    });
+                                } else if (kind === "spacelens") {
+                                    setSource(Qt.resolvedUrl("../hubs/SpaceLensView.qml"), {
+                                        store: root.store,
+                                        paneIndex: paneBox.index
+                                    });
+                                } else if (kind === "workspaces") {
+                                    setSource(Qt.resolvedUrl("../hubs/WorkspacesView.qml"), {
+                                        store: root.store,
+                                        menuHost: root.menuHost,
+                                        paneIndex: paneBox.index
+                                    });
+                                } else if (kind === "rules") {
+                                    setSource(Qt.resolvedUrl("../hubs/RulesView.qml"), {
+                                        store: root.store,
+                                        menuHost: root.menuHost,
+                                        paneIndex: paneBox.index
+                                    });
+                                } else if (kind === "games") {
+                                    setSource(Qt.resolvedUrl("../hubs/GamesView.qml"), {
+                                        store: root.store,
+                                        menuHost: root.menuHost,
+                                        paneIndex: paneBox.index
+                                    });
+                                }
+                            }
+
+                            Component.onCompleted: Qt.callLater(syncPage)
+                            Connections {
+                                target: paneBox
+                                function onPageKindChanged() { pageLoader.syncPage(); }
                             }
                         }
 
-                        Loader {
-                            id: homeLoader
-                            anchors.fill: parent
-                            active: paneBox.loc === "home"
-                            sourceComponent: HomeView {
-                                store: root.store
-                                paneIndex: paneBox.index
-                            }
-                        }
-
-                        // Placeholder for Repos (implemented in Phase 9)
+                        // Fallback error state so a view load failure never renders a silent blank pane
                         ColumnLayout {
-                            visible: paneBox.loc === "repos"
+                            visible: pageLoader.status === Loader.Error
                             anchors.centerIn: parent
-                            spacing: 14
+                            width: Math.min(parent.width - 48, 360)
+                            spacing: 10
 
-                            MaterialShapeWrappedMaterialSymbol {
+                            MaterialSymbol {
                                 Layout.alignment: Qt.AlignHCenter
-                                shape: MaterialShape.Shape.Flower
-                                text: root.store.locationIcon(paneBox.loc)
-                                iconSize: 44
-                                padding: 24
-                                color: FileManagerStyle.colPrimaryContainer
-                                colSymbol: FileManagerStyle.colOnPrimaryContainer
+                                text: "error_outline"
+                                iconSize: 36
+                                color: FileManagerStyle.colError
                             }
 
                             StyledText {
-                                Layout.alignment: Qt.AlignHCenter
-                                text: Translation.tr(root.store.locationLabel(paneBox.loc))
-                                font.family: FileManagerStyle.fontTitle
-                                font.pixelSize: 32
-                                font.variableAxes: FileManagerStyle.axesDisplay
+                                Layout.fillWidth: true
+                                horizontalAlignment: Text.AlignHCenter
+                                text: Translation.tr("Could not load this view")
+                                font.pixelSize: 16
+                                font.weight: Font.Bold
                                 color: FileManagerStyle.colOnSurface
                             }
 
-                            StyledText {
+                            RippleButtonWithIcon {
                                 Layout.alignment: Qt.AlignHCenter
-                                text: paneBox.loc
-                                font.pixelSize: 13
-                                font.variableAxes: FileManagerStyle.axesCondensed
-                                color: FileManagerStyle.colSubtext
+                                implicitHeight: 40
+                                buttonRadius: 20
+                                horizontalPadding: 18
+                                colBackground: FileManagerStyle.colSecondaryContainer
+                                colBackgroundHover: FileManagerStyle.colSecondaryContainerHover
+                                materialIcon: "refresh"
+                                mainText: Translation.tr("Retry")
+                                onClicked: {
+                                    pageLoader._loadedKind = "";
+                                    pageLoader.syncPage();
+                                }
                             }
+                        }
+
+                        Binding {
+                            target: pageLoader.item
+                            property: "paneIndex"
+                            value: paneBox.index
+                            when: pageLoader.item !== null && pageLoader._activeKind !== ""
+                        }
+                        Binding {
+                            target: pageLoader.item
+                            property: "active"
+                            value: paneBox.isActive
+                            when: pageLoader.item !== null && (pageLoader._activeKind === "folder" || pageLoader._activeKind === "smart")
+                        }
+                        Binding {
+                            target: pageLoader.item
+                            property: "split"
+                            value: root.split
+                            when: pageLoader.item !== null && (pageLoader._activeKind === "folder" || pageLoader._activeKind === "smart")
+                        }
+                        Binding {
+                            target: pageLoader.item
+                            property: "otherIndex"
+                            value: root.split ? (1 - paneBox.index) : -1
+                            when: pageLoader.item !== null && (pageLoader._activeKind === "folder" || pageLoader._activeKind === "smart")
+                        }
+                        Connections {
+                            target: (pageLoader._activeKind === "folder" || pageLoader._activeKind === "smart" || pageLoader._activeKind === "spacelens") ? pageLoader.item : null
+                            function onTrashMutated() { root.trashMutated(); }
                         }
                     }
                 }

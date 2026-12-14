@@ -112,6 +112,7 @@
       "media_deck",
       "media_halo",
       "media_cover",
+      "media_lyrics",
       "compact_media",
       "quick_actions",
       "android_search_bar",
@@ -160,7 +161,9 @@
       "people_holiday",
       "people_countdowns",
       "people_favorites",
-      "home_devices"
+      "home_devices",
+      "github_contributions_2x1",
+      "github_contributions_1x2"
     ]
   },
   "colorscheme": [

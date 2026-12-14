@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import Quickshell.Widgets
 import "../../services"
 import "../../modules/common"
 import "../../../modules/common/widgets"
@@ -51,14 +52,20 @@ M3ESideSheetSlot {
         if (root.selectedObjects.length > 0)
             return null;
         const list = FileManagerService.roots ?? [];
+        const target = root.loc === "spacelens"
+            ? (String(root.store?.lensRoot ?? "") || "/")
+            : root.loc;
         for (let i = 0; i < list.length; i++) {
-            if (list[i].mount === root.loc)
+            if (list[i].mount === target)
                 return list[i];
         }
-        return null;
+        return (root.loc === "spacelens" && list.length > 0) ? list[0] : null;
     }
 
     readonly property string contextMode: {
+        if (root.loc === "workspaces") return "workspaces";
+        if (root.loc === "rules") return "rules";
+        if (root.loc === "games") return "games";
         if (root.singleItem) return "item";
         if (root.selectedObjects.length > 1) return "multi";
         if (root.currentDiskRoot) return "disk";
@@ -80,6 +87,12 @@ M3ESideSheetSlot {
         return Translation.tr("This folder");
     }
 
+    readonly property string contextKey: {
+        if (root.singleItem) return "item:" + String(root.singleItem.path ?? "");
+        if (root.selectedObjects.length > 1) return "multi:" + root.selectedObjects.length;
+        return root.contextMode + ":" + root.loc + ":" + String(root.store?.repoSel ?? "");
+    }
+
     onCanEnlargeChanged: if (!canEnlarge && wide) wide = false
 
     open: root.store?.detailsVisible ?? false
@@ -94,10 +107,10 @@ M3ESideSheetSlot {
         width: root.sheetWidth
         active: root.shouldMount
 
-        sourceComponent: Rectangle {
+        sourceComponent: ClippingRectangle {
+            id: sheetCard
             radius: FileManagerStyle.radiusPane
-            color: FileManagerStyle.colSurfaceHigh
-            clip: true
+            color: FileManagerStyle.colSurfaceLow
 
             ColumnLayout {
                 anchors.fill: parent
@@ -209,95 +222,192 @@ M3ESideSheetSlot {
                     }
                 }
 
-                // ── Scrollable Contextual Body ──────────────────────────
-                Flickable {
-                    id: detailsFlick
+                // ── Scrollable Contextual Body (with rounded top/bottom viewport clipping) ─
+                ClippingRectangle {
+                    id: detailsBodyWrap
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    contentWidth: width
-                    contentHeight: bodyHost.implicitHeight + 24
-                    boundsBehavior: Flickable.StopAtBounds
-                    clip: true
+                    radius: FileManagerStyle.radiusPane
+                    color: "transparent"
 
-                    TouchpadScrollHandler {
-                        flickable: detailsFlick
-                    }
+                    Flickable {
+                        id: detailsFlick
+                        anchors.fill: parent
+                        contentWidth: width
+                        contentHeight: bodyHost.implicitHeight + 24
+                        boundsBehavior: Flickable.StopAtBounds
+                        clip: true
 
-                    ScrollBar.vertical: StyledScrollBar {}
+                        TouchpadScrollHandler {
+                            flickable: detailsFlick
+                        }
 
-                    Item {
-                        id: bodyHost
-                        x: 16
-                        width: Math.max(0, detailsFlick.width - 32)
-                        implicitHeight: activeViewLoader.item ? activeViewLoader.item.implicitHeight : 0
+                        ScrollBar.vertical: StyledScrollBar {}
+
+                        Item {
+                            id: bodyHost
+                            x: 16
+                            width: Math.max(0, detailsFlick.width - 32)
+                            implicitHeight: activeViewLoader.item ? activeViewLoader.item.implicitHeight : 0
+
+                        property real shiftY: 0
+                        transform: Translate { y: bodyHost.shiftY }
+
+                        ParallelAnimation {
+                            id: detailsSwapAnim
+                            NumberAnimation {
+                                target: bodyHost
+                                property: "opacity"
+                                from: 0.35
+                                to: 1.0
+                                duration: 200
+                                easing.type: Easing.OutCubic
+                            }
+                            NumberAnimation {
+                                target: bodyHost
+                                property: "shiftY"
+                                from: 10
+                                to: 0
+                                duration: 260
+                                easing.type: Easing.BezierSpline
+                                easing.bezierCurve: Appearance.animationCurves.emphasizedDecel
+                            }
+                        }
+
+                        Connections {
+                            target: root
+                            function onContextKeyChanged() {
+                                detailsFlick.contentY = 0;
+                                if (FileManagerStyle.reducedMotion) {
+                                    bodyHost.opacity = 1.0;
+                                    bodyHost.shiftY = 0;
+                                    return;
+                                }
+                                detailsSwapAnim.restart();
+                            }
+                        }
 
                         Loader {
                             id: activeViewLoader
                             width: parent.width
-                            sourceComponent: {
-                                if (root.contextMode === "item") return compItem;
-                                if (root.contextMode === "multi") return compMulti;
-                                if (root.contextMode === "disk") return compDisk;
-                                if (root.contextMode === "home") return compHome;
-                                if (root.contextMode === "repos") return compRepo;
-                                return compFolder;
+                            property string _loadedMode: ""
+                            property string _activeMode: ""
+                            onLoaded: _activeMode = _loadedMode
+
+                            function syncView(): void {
+                                const m = root.contextMode;
+                                const key = (m === "workspaces" || m === "rules" || m === "games") ? "hub" : m;
+                                if (key === _loadedMode && item !== null)
+                                    return;
+                                _activeMode = "";
+                                _loadedMode = key;
+                                if (key === "hub") {
+                                    setSource(Qt.resolvedUrl("HubDetails.qml"), {
+                                        store: root.store,
+                                        hubKind: m
+                                    });
+                                } else if (key === "item") {
+                                    setSource(Qt.resolvedUrl("ItemDetails.qml"), {
+                                        store: root.store,
+                                        item: root.singleItem,
+                                        wide: root.wide,
+                                        inTrash: root.loc === "trash"
+                                    });
+                                } else if (key === "multi") {
+                                    setSource(Qt.resolvedUrl("MultiDetails.qml"), {
+                                        store: root.store,
+                                        items: root.selectedObjects
+                                    });
+                                } else if (key === "disk") {
+                                    setSource(Qt.resolvedUrl("DiskDetails.qml"), {
+                                        store: root.store,
+                                        diskRoot: root.currentDiskRoot
+                                    });
+                                } else if (key === "home") {
+                                    setSource(Qt.resolvedUrl("HomeDetails.qml"), {
+                                        store: root.store
+                                    });
+                                } else if (key === "repos") {
+                                    setSource(Qt.resolvedUrl("RepoDetails.qml"), {
+                                        store: root.store
+                                    });
+                                } else {
+                                    setSource(Qt.resolvedUrl("FolderCollectionDetails.qml"), {
+                                        store: root.store,
+                                        loc: root.loc,
+                                        items: root.activeItems
+                                    });
+                                }
                             }
+
+                            Component.onCompleted: syncView()
+                            Connections {
+                                target: root
+                                function onContextModeChanged() { activeViewLoader.syncView(); }
+                            }
+                        }
+
+                        Binding {
+                            target: activeViewLoader.item
+                            property: "hubKind"
+                            value: root.contextMode
+                            when: activeViewLoader.item !== null && activeViewLoader._activeMode === "hub"
+                        }
+                        Binding {
+                            target: activeViewLoader.item
+                            property: "item"
+                            value: root.singleItem
+                            when: activeViewLoader.item !== null && activeViewLoader._activeMode === "item"
+                        }
+                        Binding {
+                            target: activeViewLoader.item
+                            property: "wide"
+                            value: root.wide
+                            when: activeViewLoader.item !== null && activeViewLoader._activeMode === "item"
+                        }
+                        Binding {
+                            target: activeViewLoader.item
+                            property: "inTrash"
+                            value: root.loc === "trash"
+                            when: activeViewLoader.item !== null && activeViewLoader._activeMode === "item"
+                        }
+                        Binding {
+                            target: activeViewLoader.item
+                            property: "items"
+                            value: root.selectedObjects
+                            when: activeViewLoader.item !== null && activeViewLoader._activeMode === "multi"
+                        }
+                        Binding {
+                            target: activeViewLoader.item
+                            property: "diskRoot"
+                            value: root.currentDiskRoot
+                            when: activeViewLoader.item !== null && activeViewLoader._activeMode === "disk"
+                        }
+                        Binding {
+                            target: activeViewLoader.item
+                            property: "loc"
+                            value: root.loc
+                            when: activeViewLoader.item !== null && activeViewLoader._activeMode === "folder"
+                        }
+                        Binding {
+                            target: activeViewLoader.item
+                            property: "items"
+                            value: root.activeItems
+                            when: activeViewLoader.item !== null && activeViewLoader._activeMode === "folder"
+                        }
+                        Connections {
+                            target: activeViewLoader._activeMode === "item" ? activeViewLoader.item : null
+                            function onToggleWide() { root.wide = !root.wide; }
+                            function onTrashMutated() { root.trashMutated(); }
+                        }
+                        Connections {
+                            target: activeViewLoader._activeMode === "folder" ? activeViewLoader.item : null
+                            function onTrashMutated() { root.trashMutated(); }
                         }
                     }
                 }
             }
         }
     }
-
-    Component {
-        id: compItem
-        ItemDetails {
-            store: root.store
-            item: root.singleItem
-            wide: root.wide
-            inTrash: root.loc === "trash"
-            onToggleWide: root.wide = !root.wide
-            onTrashMutated: root.trashMutated()
-        }
-    }
-
-    Component {
-        id: compMulti
-        MultiDetails {
-            store: root.store
-            items: root.selectedObjects
-        }
-    }
-
-    Component {
-        id: compDisk
-        DiskDetails {
-            store: root.store
-            diskRoot: root.currentDiskRoot
-        }
-    }
-
-    Component {
-        id: compFolder
-        FolderCollectionDetails {
-            store: root.store
-            loc: root.loc
-            items: root.activeItems
-            onTrashMutated: root.trashMutated()
-        }
-    }
-
-    Component {
-        id: compHome
-        HomeDetails {
-            store: root.store
-        }
-    }
-
-    Component {
-        id: compRepo
-        RepoDetails {
-            store: root.store
-        }
     }
 }

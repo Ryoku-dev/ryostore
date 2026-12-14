@@ -28,12 +28,30 @@ happens (`~/Projects/ii-tools/tools/measure.sh` checks this).
 
 - **TCP `port`** (default 47210): TLS 1.3, then a WebSocket on path `/iilink/1`. Text
   frames carry JSON objects; frames up to 1 MiB, messages up to 8 MiB. The phone stays
-  connected in the background (unless the user turns that off) and pings every 60 s; a
-  socket silent for 200 s is dropped.
+  connected in the background (unless the user turns that off) and pings every 60 s. The
+  helper pings the phone every 60 s too: a sleeping phone's timers stop, so its own pings
+  stall, while the PC's wake it to answer. A socket silent for 200 s (pongs count) is
+  dropped.
 - **UDP `port`**: discovery. A datagram starting with `iilink?` gets
   `{"iilink":1,"port":N,"fp":"<sha256>","name":"<host>"}` back. mDNS is not used:
   Fedora's default firewall zone keeps 5353 closed, while high ports are open (as
   KDE Connect relies on).
+- **PC up**: the helper sends `iilink!` + the same JSON to UDP `port` of each paired
+  phone that is not connected (at the address it last connected from) and to the LAN
+  broadcast: at start (0, 3, 10, 30 and 90 s) and again after a resume. The app listens
+  there while it stays connected and retries that PC at once, instead of waiting out a
+  backoff that a sleeping phone stretches to many minutes.
+
+- **USB** (no network needed): while the helper runs, the shell (`IiLinkUsbService`) sets
+  `adb reverse tcp:<port> tcp:<port>` on each phone plugged in with USB debugging allowed
+  and the app installed, then sends it `am broadcast -a dev.ii.tools.USB_LINK -n
+  dev.ii.tools/.link.UsbNudge` (the receiver requires `DUMP`, which only adb's shell and
+  the system hold). On a cable with debugging on, the app tries `127.0.0.1:<port>` before
+  any other address, pairing included (a QR code may then carry no `h` at all); a PC
+  without the reverse refuses it at once. The same TLS and pinned fingerprint apply. The
+  helper sees the phone come from loopback and keeps its LAN address for the PC-up
+  announce. Anything the PC dials on the phone (the SFTP server of *files*) goes through
+  `adb forward tcp:0 tcp:<phone port>`.
 
 ## Pairing
 
@@ -495,8 +513,11 @@ On the Wi-Fi side WebSocket `/iilink/1/screen` (link's TLS port, `transport:"ws"
 - PC → phone binary: `[u8 kind][u64 pts µs BE][Annex-B H.264]` (same packet as USB without
   the `u32` length).
 - Phone → PC binary: the same `[1]`/`[2]`/`[3]` input frames as USB, one per WS message.
+- PC → phone text (immediately when an encoder goes live):
+  `{"t":"encoder","encoder":"nvenc"|"vaapi"|"x264","refresh":bool}` so the phone knows
+  whether intra refresh is active before the first frames arrive.
 - PC → phone text (every 1 s while live):
-  `{"t":"stats","bitrate":bps,"max":bps,"kbps":measured_out_kbps,"fps":frames_sent_last_s,"dropped":frames_dropped_last_s,"encoder":"nvenc"|"vaapi"|"x264","fec":pct|null,"cap":ms|null,"capmax":ms|null}`
+  `{"t":"stats","bitrate":bps,"max":bps,"kbps":measured_out_kbps,"fps":frames_sent_last_s,"dropped":frames_dropped_last_s,"encoder":"nvenc"|"vaapi"|"x264","refresh":bool,"fec":pct|null,"cap":ms|null,"capmax":ms|null}`
   (`cap`/`capmax`: capture → send, mean and max over the second, with ii-wf-recorder).
 - Phone → PC text:
   - `{"t":"ping","id":n}` → `{"t":"pong","id":n,"now":µs}` through the same ordered writer
@@ -505,7 +526,11 @@ On the Wi-Fi side WebSocket `/iilink/1/screen` (link's TLS port, `transport:"ws"
     and each frame's send → decoded latency (the phone logs it each second, tag `iiStream`).
   - `{"t":"quality","bitrate":bps,"adaptive":bool}` → live max (clamped 1–80 Mbit/s) and
     adaptive toggle; encoder restarts only if the target bitrate changes.
-  - `{"t":"idr"}` → restarts the encoder for a fresh key frame (at most once per 500 ms).
+  - `{"t":"idr","force"?:bool}` → restarts the encoder (or requests a key frame with
+    `ii-wf-recorder`) at most once per 500 ms. Ignored while intra refresh is active unless
+    `"force":true` (used when the phone never decoded a key frame or stalled).
+  - `{"t":"udp","on":false}` → immediately stops sending video/audio over UDP and falls
+    back to the WebSocket (used if UDP packets stop arriving while the PC is sending).
   - `{"t":"net","loss":pct,"lost":frames}` (UDP sessions, every 1 s) → the parity follows
     (below). With adaptive on, two seconds within 3 s that each lost ≥ 3 frames the parity
     couldn't rebuild lower the bitrate ×0.7 (UDP has no queue to back up, so this is its

@@ -1,7 +1,7 @@
 #:schema ../../schema/item.schema.json
 id = "ii-p3drovfx"
 name = "ii-p3drovfx"
-version = "1.2.1"
+version = "1.2.2"
 summary = "P3DROVFX's illogical-impulse desktop, part by part"
 description = """P3DROVFX's fork of end-4's illogical-impulse (ii), on Ryoku: the Material 3 bar and vertical bar, dynamic island, dock, Overview and search, both sidebars, cheatsheet, session screen, wallpaper selector, OSD, notifications, polkit prompt, lock screen and the ii desktop widget library. Each part can be chosen on its own; the default preset brings the whole desktop. Colours follow Ryoku's palette."""
 license = "GPL-3.0-only AND Apache-2.0 AND MIT"
@@ -13,6 +13,9 @@ surface = "#141313"
 preview = "preview.webp"
 official = true
 screenshots = []
+
+downloadPaused = true
+downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
 
 [requires]
 qmlModules = ["org.kde.kirigami", "org.kde.syntaxhighlighting"]
