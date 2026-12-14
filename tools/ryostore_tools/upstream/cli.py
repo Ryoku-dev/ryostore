@@ -10,9 +10,10 @@ import subprocess
 import sys
 import tempfile
 
-from ..catalogue import ID_PATTERN, generate_category, load_item
+from ..catalogue import CatalogueError, ID_PATTERN, generate_category, load_item
 from ..keybindings import item_keybinding_problems
 from .apply import apply_plan
+from .extractors.model import DeriveError
 from .github import GitHub
 from .merge import plan_update
 from .model import (ANNOUNCEMENT, CANDIDATE, CONFIG, CONFLICTS, DIVERGENCE, LOCK, Integration, UpstreamError, glob_match,
@@ -112,6 +113,26 @@ def upstream_new(item: Path, integration: Integration, sources: dict) -> tuple[l
     return list(result.get("new", [])), [f"Derive on upstream head: {w}" for w in result.get("warnings", [])]
 
 
+class OpenWork(Exception):
+    """The update holds together, but a maintainer has things to fix in its pull request."""
+
+
+def refused_files(item: Path, integration: Integration, plan, error: Exception) -> dict[str, str]:
+    """The files of this update that a failed check names, with the reason, so the rest can go on without them."""
+    reasons: dict[str, str] = {}
+    for line in str(error).splitlines():
+        found = re.match(rf"subshells/{re.escape(item.name)}/(.+?)(?::\d+)*: (.+)", line)
+        if found:
+            reasons.setdefault(found[1], "not allowed by the store's checks: " + found[2])
+    if isinstance(error, DeriveError):
+        names = [v for entry in integration.raw.get("derive", []) for v in entry.values() if isinstance(v, str)]
+        for row in plan.changes:
+            if row.get("local") and any(name == row["new"] or (safe_glob(name) and glob_match(name, row["new"]) is not None) for name in names):
+                reasons.setdefault(row["local"], f"Ryoku's themes and widgets can no longer be read from it: {error}")
+    merged = {row["local"] for row in plan.changes if row.get("local")}
+    return {target: reason for target, reason in reasons.items() if target in merged and target in plan.writes}
+
+
 def update(args, root: Path, item: Path, integration: Integration) -> int:
     if args.command == "publish":
         body = (item / ANNOUNCEMENT).read_text()
@@ -141,10 +162,11 @@ def update(args, root: Path, item: Path, integration: Integration) -> int:
         output("changed", "false")
         output("publish", "true" if publication_pending(root, f"origin/{args.base}", item.name) else "false")
         return 0
-    plan.new, notes = upstream_new(item, integration, sources)
-    plan.warnings.extend(notes)
+    new, notes = upstream_new(item, integration, sources)
     if debt := item_keybinding_problems(item, acceptance=True):
-        plan.warnings.append(f"{len(debt)} keybinding ledger finding(s) still need a decision; see data/KEYBINDINGS.md")
+        notes.append(f"{len(debt)} keybinding ledger finding(s) still need a decision; see data/KEYBINDINGS.md")
+    plan.new = new
+    plan.warnings += notes
     if args.command == "inspect":
         report = record(plan, integration, local_commits(root, item))
         folder = Path(args.out)
@@ -159,19 +181,40 @@ def update(args, root: Path, item: Path, integration: Integration) -> int:
     if integration.raw.get("derive"):
         from .derive import derive
         derive_step = lambda write: derive(item, integration.raw, None, write=write)
-    steps = (lambda: load_item(root, "subshells", item), lambda: generate_category(root, "subshells"))
-    try:
-        report = apply_plan(root, item, integration, plan, *steps, derive=derive_step)
-    except Exception as error:
-        plan.blockers.append(f"Candidate static validation failed: {error}")
-        plan.writes.clear()
-        plan.revisions = dict(plan.pins)
-        plan.revision = plan.previous
-        report = apply_plan(root, item, integration, plan, *steps)
-    changed = commit_candidate(root, item.name, plan.candidate, bool(plan.blockers or plan.conflicts))
+
+    def validate() -> None:
+        todo: list[str] = []
+        load_item(root, "subshells", item, draft=todo)
+        if refused_files(item, integration, plan, problems := CatalogueError("\n".join(todo))):
+            raise problems
+        if todo != plan.todo:
+            raise OpenWork(todo)
+
+    steps = (validate, lambda: generate_category(root, "subshells", draft=item.name))
+    held: dict[str, str] = {}
+    report = None
+    while report is None:
+        try:
+            report = apply_plan(root, item, integration, plan, *steps, derive=derive_step)
+        except OpenWork as work:
+            plan.todo = work.args[0]
+        except Exception as error:
+            if refused := refused_files(item, integration, plan, error):
+                held.update(refused)
+                blockers = plan.blockers
+                plan = plan_update(item, integration, sources, held)
+                plan.new, plan.blockers = new, blockers
+                plan.warnings += notes
+                continue
+            plan.blockers.append(f"Candidate static validation failed: {error}")
+            plan.writes.clear()
+            plan.revisions = dict(plan.pins)
+            plan.revision = plan.previous
+            report = apply_plan(root, item, integration, plan, *steps)
+    changed = commit_candidate(root, item.name, plan.candidate, bool(plan.blockers or plan.conflicts or plan.todo))
     output("changed", "true" if changed else "false")
     output("publish", "true" if publication_pending(root, f"origin/{args.base}", item.name) else "false")
-    print(json.dumps({"item": item.name, "changed": changed, "conflicts": len(report["conflicts"]), "blockers": len(report["blockers"]), "pinAdvanced": plan.advanced}))
+    print(json.dumps({"item": item.name, "changed": changed, "conflicts": len(report["conflicts"]), "toFix": len(report["todo"]), "blockers": len(report["blockers"]), "pinAdvanced": plan.advanced}))
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(summary, "a") as target:
             target.write(markdown(item.name, report))
@@ -291,4 +334,7 @@ def main(argv=None) -> int:
         return run(args)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print(f"upstream: {error}", file=sys.stderr)
+        if os.environ.get("GITHUB_ACTIONS"):
+            detail = str(error).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::error title=Upstream {args.command} {args.item or ''}::{detail}")
         return 1
