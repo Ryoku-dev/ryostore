@@ -1146,16 +1146,16 @@
       "id": "end-4-pc",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "ba997a8029e2927ae0cc166cfca63a5f267b1d6f35dbbec725580bc50b6e3f71",
+      "manifestSha256": "5a7210a68d97e5acda3e8be14d87f07d8da8fe02394a7d7ae518d7530f91c677",
       "metadata": {
         "resourceDelta": {
-          "cpuPct": -0.05,
-          "gpuMB": 4.4,
+          "cpuPct": 0.03,
+          "gpuMB": 3.4,
           "launchesPerMin": 0.0,
-          "pssMB": 67.9,
-          "wakeupsPerSec": -4.0
+          "pssMB": 4.5,
+          "wakeupsPerSec": -2.1
         },
-        "resourceTier": "standard",
+        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "end-4-PC",
@@ -1253,8 +1253,8 @@
           "name": "Tokyo Night Light"
         },
         "desktop": {
-          "bytes": 11867603,
-          "files": 1063,
+          "bytes": 11874465,
+          "files": 1064,
           "name": "end-4-PC"
         },
         "desktopWidgets/end-4-pc": {
@@ -1263,8 +1263,8 @@
           "name": "end-4-PC widgets"
         },
         "dock/end-4-pc-dock": {
-          "bytes": 5252357,
-          "files": 228,
+          "bytes": 5259161,
+          "files": 229,
           "name": "end-4-PC dock"
         },
         "launcher/end-4-pc-overview": {
@@ -1499,7 +1499,7 @@
       ],
       "upstream": "https://github.com/pctrade/end4-pC",
       "upstreamTracked": true,
-      "version": "0.3.0",
+      "version": "0.3.1",
       "widgets": {
         "end-4-pc": [
           {
