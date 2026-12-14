@@ -81,7 +81,7 @@ Rectangle {
                     horizontalAlignment: Text.AlignHCenter
                     text: row.modelData.icon
                     iconSize: Math.round(19 * root.d)
-                    color: IrisStyle.iconColour === "mono" ? IrisStyle.textSecondary : IrisStyle.iconHue(row.modelData.tint)
+                    color: IrisStyle.iconColour === "mono" ? IrisStyle.textSecondary : IrisStyle.iconHue(IrisStyle.accent)
                     opacity: row.shown ? 1 : 0.4
                     Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
                 }
@@ -133,14 +133,12 @@ Rectangle {
                     name: Translation.tr(row.modelData.label)
                     onToggled: root.toggle(row.modelData.id)
                 }
-                Rectangle {
+                IrisHairline {
                     anchors.left: parent.left
                     anchors.leftMargin: Math.round(52 * root.d)
                     anchors.right: parent.right
                     anchors.bottom: parent.bottom
-                    height: 1
                     visible: row.index < root.ordered.length - 1
-                    color: IrisStyle.hairline
                 }
             }
         }

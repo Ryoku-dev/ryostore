@@ -1,29 +1,39 @@
 import QtQuick
+import QtQuick.Effects
+import QtQuick.Shapes
 import Quickshell
+import Quickshell.Io
 import inir
 import inir.services
 import inir.modules.common
+import inir.modules.common.functions
+import inir.modules.common.widgets
 import inir.modules.iris.components
 import inir.modules.iris.settings
 import inir.modules.iris.style
+import inir.modules.iris.state
 import inir.modules.iris.prism.core
 import inir.modules.iris.prism.model
 import inir.modules.iris.prism.controls
 import inir.modules.iris.prism.parts
 
-// Prism's body: sidebar, the page in the middle (heading, hero, sections) and the rail. Lays itself out from the room
-// it is given; the window around it only places it.
+// Prism's body: the sidebar and the page beside it. A page is its name, then (only where a picture decides: Home,
+// Wallpaper, Colour, Type, Lock, the keyboard) the person's own thing drawn as it is now, then its groups as cards.
+// Lays itself out from the room it is given; the window around it only places it.
 Item {
     id: root
     property bool active: true
     property string flashPath: ""
-    // Hosted as a window: square corners (the compositor rounds a window), the lights act on the window, the switch
-    // between hosts reads "Over the desktop".
+    // Hosted as a window: square corners (the compositor rounds a window), the keys act on the window.
     property bool windowed: false
+    visible: root.active || (!root.windowed && root.opacity > 0)
+    // Under Glass the overlay lends the blurred wallpaper and where the panel lies on it.
+    property Item backdrop: null
+    property point screenAt: Qt.point(0, 0)
     signal closeRequested()
-    // The yellow light in a window: the window goes to the dock as any app's would.
+    // In a window: the window goes to the dock as any app's would.
     signal minimizeRequested()
-    // The green light in a window: its column takes the screen.
+    // In a window: its column takes the screen.
     signal growRequested()
 
     // The other host opens on the page this one stands on.
@@ -34,7 +44,8 @@ Item {
 
     Keys.onPressed: event => {
         if (event.key === Qt.Key_Escape) {
-            if (PrismState.query.length > 0) PrismState.query = ""
+            if (sidebar.peeking) { sidebar.peeking = false; PrismState.query = "" }
+            else if (PrismState.query.length > 0) PrismState.query = ""
             else root.closeRequested()
             event.accepted = true
         } else if (event.key === Qt.Key_F && (event.modifiers & Qt.ControlModifier)) {
@@ -46,136 +57,213 @@ Item {
         } else if (event.key === Qt.Key_Right && (event.modifiers & Qt.AltModifier)) {
             PrismState.goForward()
             event.accepted = true
+        } else if (event.text.length === 1 && event.text > " " && event.text !== "\u007f" && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))) {
+            // Typing anywhere looks for it.
+            PrismState.query += event.text
+            root.focusSearch()
+            event.accepted = true
         }
     }
     // Every change made here is iRiS Settings' own: the same history, the island under the page tells it and takes it back.
     Shortcut { sequences: ["Ctrl+Z"]; enabled: root.active && IrisOptions.canUndo; onActivated: IrisOptions.undo() }
     Shortcut { sequences: ["Ctrl+Shift+Z", "Ctrl+Y"]; enabled: root.active && IrisOptions.canRedo; onActivated: IrisOptions.redo() }
 
-    readonly property var page: PrismModel.page(PrismState.page)
-    readonly property bool changesView: PrismState.page === "changes"
-    // A page iRiS draws as a view of its own (Community Hub, Keyboard shortcuts, About) fills the middle below its title.
-    readonly property bool hosted: !PrismState.searching && !root.changesView && String(root.page.view ?? "").length > 0
-    readonly property var sections: PrismState.searching || root.changesView || root.hosted ? [] : PrismModel.sectionsOf(root.page.pageId)
-    // A long page is read in parts of a screenful or two (whole groups, about 24 rows each); a short one stacks every
-    // group. Either way the sidebar's index under the page names each group and follows the reading, and a part ends
-    // on the next one (his 11-07: never looked for sideways, never one two-row group alone on a screen).
-    // Where it splits is read from every row the page may show, so a switch that shows or hides its neighbours
-    // never moves a group into another part under the reader (his 11-10: a toggle threw the page elsewhere).
-    readonly property var layout: root.sections.length === 0 ? [] : PrismModel.layoutOf(root.page.pageId)
-    readonly property bool paged: PrismModel.paged(root.layout)
-    readonly property var parts: {
-        if (!root.paged) return [root.sections]
-        const out = []
-        let part = [], rows = 0
-        for (const section of root.layout) {
-            const n = section.rows.length
-            if (part.length > 0 && rows + n > 28) { out.push(part); part = []; rows = 0 }
-            part.push(section)
-            rows += n
-            if (rows >= 20) { out.push(part); part = []; rows = 0 }
+    readonly property var retained: ({ page: { pageId: "", name: "" }, sections: [] })
+    readonly property var page: {
+        if (root.active) root.retained.page = PrismModel.page(PrismState.page)
+        return root.retained.page
+    }
+    readonly property string pageId: String(root.page.pageId ?? "")
+    // Navigation acknowledges the new page with a short fade. Controls already occupy their final
+    // coordinates, so quick navigation never puts a moving target under the pointer or keyboard.
+    property real enter: 1
+    NumberAnimation { id: pageIn; target: root; property: "enter"; from: 0; to: 1; duration: PrismTheme.ms(180); easing.type: Easing.OutCubic }
+    // Start after layout; reduced motion keeps the first frame fully visible.
+    onPageIdChanged: if (root.watching && !PrismState.searching) {
+        pageIn.stop()
+        pageReady.stop()
+        root.enter = PrismTheme.motion ? 0 : 1
+        if (PrismTheme.motion) pageReady.restart()
+    }
+    Timer {
+        id: pageReady
+        interval: 0
+        onTriggered: {
+            if (root.watching && !PrismState.searching) pageIn.restart()
+            else root.enter = 1
         }
-        if (part.length > 0) out.push(part)
-        // Each part shows its groups as they read now; a group with nothing to show drops out, its neighbours stay.
-        return out.map(titles => root.sections.filter(section => titles.some(entry => entry.title === section.title)))
-            .filter(shown => shown.length > 0)
     }
+    readonly property bool home: !PrismState.searching && root.pageId === "general"
+    // A page iRiS draws as a view of its own (Community Hub, Keyboard shortcuts, About) scrolls its own column.
+    readonly property bool hosted: !PrismState.searching && String(root.page.view ?? "").length > 0
+    // The page's lead (PrismLead) says some rows itself: they leave the groups, and a group it stands for whole goes.
+    readonly property var lead: PrismModel.leads[root.pageId] ?? null
+    readonly property var sections: root.active ? root.sectionsForPage() : root.retained.sections
+    function sectionsForPage(): var {
+        const all = PrismState.searching || root.hosted ? [] : PrismModel.sectionsOf(root.pageId)
+        const shared = all.length > 0 ? PrismModel.essentialsOf(root.pageId) : []
+        if (shared.length > 0) all.splice(all.findIndex(group => group.title === PrismModel.essentials[root.pageId].after) + 1, 0, ...shared)
+        const owned = Array.from(root.lead?.tiles ?? []).map(tile => tile[0])
+        const gone = Array.from(root.lead?.groups ?? [])
+        const next = all.filter(group => !gone.includes(group.title)).map(group => {
+            const kept = group.rows.filter(row => !owned.includes(row.path))
+            if (kept.length === group.rows.length) return group
+            const first = group.rows[0]
+            // The group's own master (named as it) went to the lead: the group still dims by it.
+            const named = String(first.label ?? "").trim().toLowerCase() === String(group.title ?? "").trim().toLowerCase()
+            const master = named && owned.includes(first.path) && String(first.kind) === "switch" ? first : null
+            return { title: group.title, glyph: group.glyph, rows: kept, lead: master }
+        }).filter(group => group.rows.length > 0)
+        const previous = root.retained.sections
+        if (next.length === previous.length && next.every((group, i) => group.title === previous[i].title
+            && group.glyph === previous[i].glyph && group.lead === previous[i].lead
+            && group.rows.length === previous[i].rows.length && group.rows.every((row, j) => row === previous[i].rows[j]))) return previous
+        root.retained.sections = next
+        return next
+    }
+    // The keyboard page draws the keyboard itself, live, where the compositor says which one it is.
+    readonly property bool keyboardShown: root.pageId === "keyboard" && CompositorConfig.has("input", "keyboard.layout")
+    // Displays draws the screen it changes, wherever the compositor names one.
+    readonly property bool displayShown: root.pageId === "display" && CompositorConfig.output !== null
+    readonly property bool deskShown: ["layout", "windows", "glass"].includes(root.pageId) && CompositorConfig.available && CompositorConfig.output !== null
+    // What a page shows before its groups: the person's own thing, as it is now.
+    readonly property Component hero: PrismState.searching ? null
+        : (({ general: homeHero, appearance: studioHero, wallpaper: wallpaperHero, colour: colourHero, typeIcons: typeHero, lock: lockHero, login: loginHero })[root.pageId]
+            ?? (root.keyboardShown ? keyboardHero : root.displayShown ? displayHero : root.deskShown ? deskHero : root.lead ? leadHero : null))
+    // The hero is a picture of the page's own thing: the head leaves it the light.
+    readonly property bool pictured: root.hero !== null && root.hero !== homeHero && root.hero !== leadHero
+    // What acts on the page's own thing, at the head: arrange the Control Center, send a notice, take the screen.
+    readonly property var pageActions: ({
+        controlCenter: [{ id: "arrange", glyph: "dashboard_customize", text: "Arrange it" }],
+        notifications: [{ id: "test", glyph: "notifications_active", text: "Send a test" }],
+        capture: [{ id: "shot", glyph: "screenshot_region", text: "Screenshot" }, { id: "ocr", glyph: "document_scanner", text: "Read text" },
+            { id: "record", glyph: "screen_record", text: "Record" }]
+    })[root.pageId] ?? []
+    // Home is the person's: their name, and the machine they sit at (never a greeting).
+    readonly property string person: String(SystemInfo.displayName || SystemInfo.username || "")
+    readonly property string machine: [String(SystemInfo.username ?? ""), String(SystemInfo.hostname ?? "")].filter(part => part.length > 0).join("@")
+        + (["", "Unknown"].includes(String(SystemInfo.distroName ?? "")) ? "" : "  ·  " + SystemInfo.distroName)
+    readonly property var fact: { const facts = PrismModel.leadOf(root.page); return facts.length > 0 ? facts[0] : null }
+    // The screen tools start once Settings has left the screen, so it is never in the picture.
+    Timer { id: afterClose; property var run: null; interval: 320; onTriggered: if (afterClose.run) afterClose.run() }
+    function act(id: string): void {
+        if (id === "test") { Notifications.sendTestNotifications(); return }
+        if (id === "shot" || id === "ocr" || id === "record") {
+            root.closeRequested()
+            afterClose.run = id === "shot" ? () => GlobalStates.openRegionScreenshot() : () => ShellExec.execDetachedArgs(["inir", "region", id])
+            afterClose.restart()
+            return
+        }
+        if (id === "lockEdit") { root.closeRequested(); IrisState.lockEdit = true; return }
+        if (id === "lockNow") { root.closeRequested(); Session.lock(); return }
+        if (id === "arrange") {
+            root.closeRequested()
+            IrisState.morphOwner = ""
+            GlobalStates.controlPanelOpen = true
+            IrisState.controlEdit = true
+        }
+    }
+
+    // The group a page last showed, or the one a request named.
     readonly property string group: {
-        const chosen = String(PrismState.groupOf[root.page.pageId] ?? "")
-        return root.sections.some(section => section.title === chosen) ? chosen : String(root.sections[0]?.title ?? "")
+        const chosen = String(PrismState.groupOf[root.pageId] ?? "")
+        return root.sections.some(section => section.title === chosen) ? chosen : ""
     }
-    readonly property int partIndex: Math.max(0, root.parts.findIndex(part => part.some(section => section.title === root.group)))
-    readonly property var shownSections: root.parts[root.partIndex] ?? []
-    // The index in the sidebar: every group, with a dot where something differs from the factory.
-    readonly property var groups: root.sections.map(section => ({ title: section.title, changed: section.rows.some(row => PrismModel.changed(row)) }))
-    // Where the reader stands: the group whose head has passed a third of the way down the page.
-    property string spyGroup: ""
-    // The group a press asked for is where the reader stands until the page is scrolled by hand: a short group near
-    // the foot never reaches the reading line, and the index named its neighbour instead (his 11-09).
-    property string heldGroup: ""
-    // True while the page places itself: only a hand's scroll lets go of the group asked for.
-    property bool placing: false
     // Until when a change of layout aims again at what was asked for (rows are still being built under it).
     property real aimUntil: 0
-    readonly property string currentGroup: root.shownSections.some(section => section.title === root.heldGroup) ? root.heldGroup
-        : root.shownSections.some(section => section.title === root.spyGroup) ? root.spyGroup : String(root.shownSections[0]?.title ?? "")
-    function spy(): void {
-        if (sectionsRepeater.count === 0 || glider.running) return
-        const line = centre.contentY + centre.height * 0.3
-        let at = String(sectionsRepeater.itemAt(0)?.modelData?.title ?? "")
-        for (let i = 0; i < sectionsRepeater.count; ++i) {
-            const box = sectionsRepeater.itemAt(i)
-            if (box && box.visible && box.y + content.y <= line) at = String(box.modelData.title)
-        }
-        // The page's foot: the last group is where the reader stands, short as it may be.
-        if (centre.contentY >= centre.contentHeight - centre.height - 2)
-            at = String(sectionsRepeater.itemAt(sectionsRepeater.count - 1)?.modelData?.title ?? at)
-        root.spyGroup = at
+    property string aimed: ""
+    // A group asked for glides to its card's top, clear of the blurred edge.
+    // A group asked for by name (the sidebar, a search's place): it is marked as read, glides into view and its folder
+    // warms with the accent a moment, so the eye lands on it.
+    function markGroup(title: string): void {
+        root.held = title
+        root.land(shelf.boxOf(title))
+        root.showGroup(title)
+        shelf.boxOf(title)?.flash()
+        readLater.restart()
     }
-    function boxOf(title: string): var {
-        for (let i = 0; i < sectionsRepeater.count; ++i) {
-            const box = sectionsRepeater.itemAt(i)
-            if (box?.modelData?.title === title) return box
-        }
-        return null
-    }
-    // A group asked for: on screen it glides to its head; in another part of a long page that part opens first.
     function showGroup(title: string): void {
-        root.heldGroup = title
+        root.aimed = title
         root.aimUntil = Date.now() + 700
-        const box = root.boxOf(title)
-        if (box) root.glide(root.headOf(box))
-        else if (root.paged) PrismState.pickGroup(root.page.pageId, title)
-    }
-    // Where a group's head comes to rest: clear of the blurred edge at the top, its eyebrow whole. The page's first
-    // group keeps the page's own top over it when both fit.
-    function headOf(box: Item): real {
-        const y = box.y + content.y - centreEdge.reach - PrismTheme.dp(6)
-        return box.index === 0 && root.partIndex === 0 && y < centre.height * 0.55 ? 0 : y
+        const box = shelf.boxOf(title)
+        if (box) root.glide(shelf.y + box.y + content.y - centreEdge.reach - PrismTheme.dp(8))
     }
     function glide(y: real): void {
         const to = Math.max(0, Math.min(centre.contentHeight - centre.height, y))
+        root.heldY = to
         if (glider.running && Math.abs(glider.to - to) < 2) return
         if (!glider.running && Math.abs(centre.contentY - to) < 2) return
         glider.stop()
         glider.to = to
         glider.start()
     }
-    NumberAnimation { id: glider; target: centre; property: "contentY"; duration: PrismTheme.ms(360); easing.type: Easing.OutCubic; onStopped: root.spy() }
-    // The page under a group asked for is still growing (rows are built over a few frames): aim again once it rests.
+    NumberAnimation { id: glider; target: centre; property: "contentY"; duration: PrismTheme.ms(360); easing.type: Easing.OutCubic }
+    readonly property Item keyed: root.Window.activeFocusItem
+    onKeyedChanged: {
+        root.reveal(root.keyed)
+        focusLater.restart()
+    }
+    Timer { id: focusLater; interval: 0; onTriggered: root.holdKeys() }
+    // A control that leaves with its page drops the focus on the window: the panel takes it, so Escape and typing go on.
+    function holdKeys(): void {
+        const at = root.Window.activeFocusItem
+        if (root.active && (!at || at === root.Window.contentItem)) root.forceActiveFocus()
+    }
+    function reveal(item: Item): void {
+        if (!item || !centre.visible || centre.moving) return
+        let up = item
+        while (up && up !== content) up = up.parent
+        if (!up) return
+        const y = item.mapToItem(content, 0, 0).y + content.y
+        const pad = PrismTheme.dp(24)
+        if (y - pad < centre.contentY + centreEdge.reach) root.glide(y - pad - centreEdge.reach)
+        else if (y + item.height + pad > centre.contentY + centre.height) root.glide(y + item.height + pad - centre.height)
+    }
+    function cancelAim(): void {
+        glider.stop()
+        aimLater.stop()
+        root.aimed = ""
+        root.aimUntil = 0
+    }
+    Connections {
+        target: Config
+        function onRevisionChanged(): void { root.cancelAim() }
+    }
+    Connections {
+        target: CompositorConfig
+        function onRevisionChanged(): void { root.cancelAim() }
+    }
+    // The page under a group asked for is still growing (cards are placed over a few frames): aim again once it rests.
     Timer {
         id: aimLater
         interval: 50
         onTriggered: {
             if (Date.now() > root.aimUntil) return
             if (root.flashPath.length > 0) { root.placeRow(); return }
-            const box = root.heldGroup.length > 0 ? root.boxOf(root.heldGroup) : null
-            if (box) root.glide(root.headOf(box))
+            if (root.aimed.length > 0) root.showGroup(root.aimed)
         }
     }
-    readonly property real sideWidth: PrismTheme.dp(232)
-    // The side column (profile, Changes, Now Playing). Left to itself it stands on Home, which is about the person,
-    // and wherever the page keeps a wide measure beside it; every other page gets its room. The control at the page's
-    // top is the person's say, remembered: a press that only repeats what the column does by itself gives it back.
-    readonly property string railMode: String(Config.options?.iris?.appearance?.settingsRail ?? "auto")
-    readonly property bool railFits: root.width >= PrismTheme.dp(1080)
-    readonly property bool railAuto: PrismState.page === "general" || root.width - root.sideWidth - PrismTheme.dp(300) >= PrismTheme.dp(900)
-    readonly property bool railOpen: root.railFits && (root.railMode === "open" || root.railMode !== "closed" && root.railAuto)
-    // By hand the column slides; a page that opens already has it where it belongs.
-    property bool railByHand: false
-    property real railShown: root.railOpen ? 1 : 0
-    Behavior on railShown { enabled: root.railByHand; NumberAnimation { duration: PrismTheme.ms(240); easing.type: Easing.OutCubic } }
-    // The page takes the column's room once the column has left, and gives it before the column comes: one layout either way.
-    readonly property real railWidth: root.railOpen || root.railShown > 0 ? PrismTheme.dp(300) : 0
-    Timer { id: railRest; interval: 400; onTriggered: root.railByHand = false }
-    function toggleRail(): void {
-        const next = !root.railOpen
-        root.railByHand = true
-        railRest.restart()
-        Config.setNestedValue("iris.appearance.settingsRail", next === root.railAuto ? "auto" : next ? "open" : "closed")
+
+    // A new picture for the person (the side column's or Home's own face): the shell's picker, then the account's.
+    function chooseAvatar(): void { avatarPicker.open() }
+    FilePickerDialog {
+        id: avatarPicker
+        title: Translation.tr("Profile picture")
+        nameFilters: [Translation.tr("Images") + " (*.png *.jpg *.jpeg *.webp *.bmp *.avif)"]
+        onAccepted: {
+            setAvatar.command = [Directories.inir, "__set-avatar", FileUtils.trimFileProtocol(String(avatarPicker.selectedFile))]
+            setAvatar.running = true
+        }
+    }
+    Process {
+        id: setAvatar
+        onExited: exitCode => { if (exitCode === 0) Directories.userAvatarRevision++ }
     }
 
-    function focusSearch(): void { sidebar.search.input.forceActiveFocus() }
+    function focusSearch(): void {
+        if (sidebar.compact) sidebar.peeking = true
+        sidebar.search.input.forceActiveFocus()
+    }
     // A place a search found: its page, and its group when it names one.
     function openPlace(place: var): void {
         PrismState.query = ""
@@ -186,17 +274,26 @@ Item {
     function takeFirstHit(): void {
         if (PrismState.query.trim().length === 0) return
         const places = PrismModel.places(PrismState.query)
+        root.keyLand = places.length === 0 || String(places[0].group ?? "").length > 0
         if (places.length > 0) { root.openPlace(places[0]); return }
         const hits = PrismModel.search(PrismState.query)
         if (hits.length > 0) root.reach(hits[0])
     }
-    // Reach a row: its page and group, its section unfolded, the row scrolled into view and lit once.
+    property bool keyLand: false
+    function land(item: Item): void {
+        if (!root.keyLand) return
+        root.keyLand = false
+        if (!item) return
+        const next = item.nextItemInFocusChain(true)
+        let up = next
+        while (up && up !== item) up = up.parent
+        if (up) next.forceActiveFocus(Qt.TabFocusReason)
+    }
+    // Reach a row: its page, the row scrolled into view and lit once.
     function reach(row: var): void {
         if (!row) return
         PrismState.query = ""
         PrismState.go(row.page)
-        PrismState.pickGroup(row.page, row.section)
-        root.heldGroup = String(row.section ?? "")
         root.aimUntil = Date.now() + 700
         root.flashPath = row.path
         reachLater.restart()
@@ -205,9 +302,7 @@ Item {
         const item = root.findRow(content, root.flashPath)
         if (!item) return
         const y = item.mapToItem(content, 0, 0).y
-        root.placing = true
-        centre.contentY = Math.max(0, Math.min(centre.contentHeight - centre.height, y - centre.height * 0.35))
-        root.placing = false
+        centre.contentY = Math.max(0, Math.min(centre.contentHeight - centre.height, y + content.y - centre.height * 0.35))
     }
     // The page lays out first; then the row is found where it landed.
     Timer {
@@ -215,12 +310,13 @@ Item {
         interval: 60
         onTriggered: {
             root.placeRow()
+            root.land(root.findRow(content, root.flashPath))
             flashOff.restart()
         }
     }
     function findRow(item: Item, path: string): var {
         for (const child of item.children) {
-            if (child.row !== undefined && child.row?.path === path && child.number !== undefined) return child
+            if (child.row !== undefined && child.row?.path === path && child.flash !== undefined) return child
             const found = root.findRow(child, path)
             if (found) return found
         }
@@ -230,277 +326,424 @@ Item {
 
     Connections {
         target: PrismState
-        function onPageChanged() { glider.stop(); root.heldGroup = ""; root.toTop(); root.spyGroup = ""; IrisOptions.settle() }
+        function onPageChanged() { glider.stop(); root.aimed = ""; root.held = ""; centre.contentY = 0; IrisOptions.settle() }
         // A search reads from its top: the best hits and the places they name come first.
-        function onQueryChanged() { glider.stop(); root.heldGroup = ""; root.toTop() }
-        // A long page brings the head of its new group into sight; a stacked one glides to it once laid out.
+        function onQueryChanged() { glider.stop(); root.aimed = ""; centre.contentY = 0 }
+        // A group asked for (a search place, a request "section/group") comes into sight once the page is laid out.
         function onGroupAskChanged() { groupLater.restart() }
-    }
-    function toTop(): void {
-        root.placing = true
-        centre.contentY = 0
-        root.placing = false
     }
     Timer {
         id: groupLater
         interval: 40
         onTriggered: {
-            if (root.flashPath.length > 0) return
-            root.showGroup(root.group)
+            if (root.flashPath.length === 0 && root.group.length > 0) root.markGroup(root.group)
+            root.keyLand = false
         }
     }
 
-    // The body's round corners are drawn by what stands in them (the sidebar's fill, its glow, the edge veils' feet);
-    // nothing else reaches them. A mask over the whole body rendered every frame of Prism twice, offscreen and again (11-07).
     readonly property bool watching: root.active && root.visible
-    onWatchingChanged: PrismModel.watching = root.watching
+    onWatchingChanged: {
+        PrismModel.watching = root.watching
+        if (!root.watching) {
+            pageIn.stop()
+            pageReady.stop()
+            focusLater.stop()
+            root.enter = 1
+            root.cancelAim()
+            readLater.stop()
+            groupLater.stop()
+            reachLater.stop()
+            flashOff.stop()
+            root.flashPath = ""
+            root.keyLand = false
+        }
+    }
     Component.onCompleted: PrismModel.watching = root.watching
     Component.onDestruction: PrismModel.watching = false
 
+    // Narrow room keeps the sidebar to a column of chapter marks; the whole map opens over the page from it.
+    readonly property bool sideCompact: root.width < PrismTheme.room(840)
+    readonly property real sideWidth: root.sideCompact ? sidebar.thinWidth : sidebar.fullWidth
+    // Keep the resting measure. Expanding either host gives the page itself more room, up to a readable line length.
+    readonly property real measure: Math.min(centre.width - 2 * PrismTheme.dp(32),
+        Math.max(PrismTheme.dp(1040), Math.min(Math.round(centre.width * 0.9), PrismTheme.dp(1280))))
+
+    // The right column (PrismAside): open where the page keeps a comfortable measure beside it; the person may open or
+    // close it (iris.appearance.settingsRail: auto | open | closed). A page iRiS draws itself takes the whole room.
+    readonly property string asideMode: String(Config.options?.iris?.appearance?.settingsRail ?? "auto")
+    readonly property real asideBase: PrismTheme.dp(300)
+    readonly property real asideRoom: root.width - root.sideWidth - root.asideBase
+    readonly property bool asideFits: !root.hosted && root.asideRoom >= PrismTheme.dp(620)
+    readonly property bool asideAuto: root.asideRoom >= PrismTheme.dp(1180)
+    readonly property bool asideOpen: root.asideFits && (root.asideMode === "open" || root.asideMode !== "closed" && root.asideAuto)
+    readonly property real asideWidth: root.asideOpen ? root.asideBase : 0
+    function toggleAside(): void {
+        const next = !root.asideOpen
+        Config.setNestedValue("iris.appearance.settingsRail", next === root.asideAuto ? "auto" : next ? "open" : "closed")
+    }
+
+    // The open page's parts for the sidebar, and those on screen now (a line of cards holds one or two).
+    readonly property var subsections: root.home || PrismState.searching || root.hosted ? [] : root.sections.map(section => String(section.title))
+    property var reading: []
+    // A group pressed in the sidebar is the one read while the page rests where it glided to; a scroll away lets the
+    // page say again what is on screen (a short card used to hand the mark to its neighbour under the reading line).
+    property string held: ""
+    property real heldY: -1
+    function readNow(): void {
+        if (!root.watching) return
+        if (root.subsections.length < 2 || !shelf.visible) { if (root.reading.length > 0) root.reading = []; return }
+        if (root.held.length > 0) {
+            if (glider.running || Math.abs(centre.contentY - root.heldY) < PrismTheme.dp(24)) {
+                if (root.reading.join("|") !== root.held) root.reading = [root.held]
+                return
+            }
+            root.held = ""
+        }
+        const top = centre.contentY + centre.height * 0.32
+        const atEnd = centre.contentY >= centre.contentHeight - centre.height - 2
+        let best = null
+        let last = null
+        for (const title of root.subsections) {
+            const box = shelf.boxOf(title)
+            if (!box || box === last) continue
+            last = box
+            if (best === null || content.y + shelf.y + box.y <= top) best = box
+        }
+        if (atEnd && last) best = last
+        const next = best ? Array.from(best.titles ?? []).map(String) : []
+        if (next.join("|") !== root.reading.join("|")) root.reading = next
+    }
+    Timer { id: readLater; interval: 60; onTriggered: root.readNow() }
+    onSubsectionsChanged: readLater.restart()
+
+    // The panel wears the shell's glass (his 11-20: "tiene que respetar la shell"): under Glass the wallpaper, blurred,
+    // where the panel lies on it, cut by the body's own round (a fill: a clip is square); under Blur nothing, the
+    // compositor blurs behind. Over either, the body is the canvas at the veil's share.
+    Loader {
+        anchors.fill: parent
+        active: PrismTheme.glassWallpaper && !PrismTheme.liquid && root.backdrop !== null
+        sourceComponent: Item {
+            id: glass
+            // The cut fills only once the picture's layer stands (a fill that is no texture yet warns, draws nothing).
+            property bool built: false
+            Component.onCompleted: glass.built = true
+            // The screen's blurred wallpaper, moved so the panel's part of it lies under the panel: a texture of the
+            // panel's own size, redrawn only when the picture changes.
+            Item {
+                id: picture
+                width: glass.width
+                height: glass.height
+                visible: false
+                clip: true
+                layer.enabled: true
+                ShaderEffect {
+                    x: -root.screenAt.x
+                    y: -root.screenAt.y
+                    width: root.backdrop?.width ?? 0
+                    height: root.backdrop?.height ?? 0
+                    property variant source: root.backdrop
+                }
+            }
+            Shape {
+                anchors.fill: parent
+                preferredRendererType: Shape.CurveRenderer
+                ShapePath {
+                    fillItem: glass.built ? picture : null
+                    strokeColor: "transparent"
+                    strokeWidth: -1
+                    PathRectangle { width: glass.width; height: glass.height; radius: body.radius }
+                }
+            }
+        }
+    }
+    Loader {
+        anchors.fill: parent
+        active: PrismTheme.liquid && root.backdrop !== null
+        sourceComponent: LiquidGlass {
+            radius: body.radius
+            backdrop: root.backdrop
+            // The shell's copy is blurred already.
+            blur: 0
+            screenX: root.screenAt.x
+            screenY: root.screenAt.y
+            screenWidth: root.backdrop?.width ?? 1
+            screenHeight: root.backdrop?.height ?? 1
+            light: PrismTheme.light
+            tint: PrismTheme.canvas
+            tintOpacity: PrismTheme.veil
+        }
+    }
     Rectangle {
         id: body
         anchors.fill: parent
-        radius: root.windowed ? 0 : PrismTheme.dp(28)
-        color: PrismTheme.canvas
+        radius: root.windowed ? 0 : PrismTheme.corner
+        // Until wallpaper glass has a texture there is no blur to separate text from the desktop.
+        color: PrismTheme.liquid && root.backdrop !== null ? "transparent"
+            : PrismTheme.glassBlur || (PrismTheme.glassWallpaper && root.backdrop !== null)
+                ? ColorUtils.applyAlpha(PrismTheme.canvas, PrismTheme.veil) : PrismTheme.canvas
         clip: true
 
-        PrismSidebar {
-            id: sidebar
+        // The room the sidebar keeps beside the page; opened over the page, the sidebar is wider than its room.
+        Item {
+            id: sideRoom
             width: root.sideWidth
             height: parent.height
+        }
+        // A press beside the map opened over the page closes it.
+        MouseArea {
+            anchors.fill: parent
+            z: 1
+            visible: sidebar.peeking
+            onClicked: sidebar.peeking = false
+        }
+        PrismSidebar {
+            id: sidebar
+            z: 2
+            compact: root.sideCompact
+            width: sidebar.peeking ? sidebar.fullWidth : root.sideWidth
+            height: parent.height
             corner: body.radius
-            windowed: root.windowed
-            groups: root.sections.length > 1 ? root.groups : []
-            currentGroup: root.currentGroup
-            onCloseRequested: root.closeRequested()
-            onMinimizeRequested: root.minimizeRequested()
-            onGrowRequested: root.growRequested()
-            onSwitchHost: root.switchHost()
+            subsections: root.subsections
+            reading: root.reading
             onReach: row => root.reach(row)
-            onPickGroup: title => root.showGroup(title)
             onSearchEntered: root.takeFirstHit()
+            onPickGroup: title => root.markGroup(title)
+        }
+
+        Loader {
+            id: aside
+            x: body.width - root.asideBase
+            width: root.asideBase
+            height: parent.height
+            visible: opacity > 0
+            opacity: root.asideOpen ? 1 : 0
+            active: root.asideOpen || opacity > 0
+            Behavior on opacity { NumberAnimation { duration: PrismTheme.ms(200); easing.type: Easing.OutCubic } }
+            transform: Translate { x: Math.round((1 - aside.opacity) * PrismTheme.dp(18)) }
+            sourceComponent: PrismAside {
+                active: root.active && root.asideOpen
+                pageId: root.pageId
+                everywhere: root.home || PrismState.searching
+                onReach: row => root.reach(row)
+                onPictureAsked: root.chooseAvatar()
+            }
         }
 
         Flickable {
             id: centre
             visible: !root.hosted
-            anchors.left: sidebar.right
+            anchors.left: sideRoom.right
             anchors.right: parent.right
-            anchors.rightMargin: root.railWidth
+            anchors.rightMargin: root.asideWidth
             height: parent.height
-            contentHeight: content.implicitHeight + PrismTheme.dp(40)
+            contentHeight: content.y + content.implicitHeight + PrismTheme.dp(96)
             boundsBehavior: Flickable.StopAtBounds
             clip: true
-            onContentYChanged: {
-                // A hand on the page: the reading line names the group again.
-                if (!glider.running && !root.placing) { root.heldGroup = ""; root.aimUntil = 0 }
-                root.spy()
+            onMovingChanged: {
+                if (centre.moving) root.cancelAim()
+                else if (root.watching) readLater.restart()
             }
             onContentHeightChanged: {
                 if (Date.now() < root.aimUntil) aimLater.restart()
-                root.spy()
+                else if (!glider.running && centre.contentHeight > 0) {
+                    const maxScroll = Math.max(0, centre.contentHeight - centre.height)
+                    if (centre.contentY > maxScroll) centre.contentY = maxScroll
+                }
+                readLater.restart()
+            }
+            onContentYChanged: if (root.watching && root.subsections.length > 1) readLater.restart()
+            // Over glass the rows fade out through a mask, as the sidebar's do: a band of the fill would stand darker
+            // than the glass, and rows cut square at the edge read as a fault (his 11-21).
+            layer.enabled: visible && PrismTheme.glass && centreEdge.active
+            layer.effect: MultiEffect {
+                maskEnabled: true
+                maskSource: centreEdge.mask
+                maskThresholdMin: 0.5
+                maskSpreadAtMin: 1
             }
 
             Column {
                 id: content
-                x: PrismTheme.dp(32)
-                width: centre.width - PrismTheme.dp(64)
+                x: Math.round((centre.width - width) / 2)
+                y: PrismTheme.dp(24)
+                width: root.measure
                 spacing: 0
+                opacity: root.enter
 
-                PageTop { width: content.width }
-
-                PrismHero {
-                    visible: !PrismState.searching && !root.changesView && root.page.pageId !== "wallpaper"
+                PrismPageHead {
+                    id: pageHead
                     width: content.width
-                    page: root.page
-                    number: PrismModel.index(root.page.pageId) + 1
-                    count: root.sections.reduce((n, section) => n + section.rows.length, 0)
-                    changed: PrismModel.changedOf(root.page.pageId)
-                    restorable: PrismModel.restorableOf(root.page.pageId)
-                    lead: PrismModel.leadOf(root.page)
-                    onRestore: PrismModel.restore(root.page.pageId)
+                    plain: root.hosted || PrismState.searching
+                    pictured: root.pictured
+                    person: root.home
+                    eyebrow: root.home ? root.machine : Translation.tr(String(root.page.group ?? ""))
+                    glyph: String(root.page.glyph ?? "")
+                    turn: PrismModel.index(root.pageId)
+                    tone: PrismModel.hueOf(root.pageId)
+                    // Battery's lead says the charge itself: the head does not say it again.
+                    fact: root.home || root.pageId === "battery" ? null : root.fact
+                    title: PrismState.searching ? "“" + PrismState.asked.trim() + "”"
+                        : root.home && root.person.length > 0 ? root.person : Translation.tr(root.page.name)
+                    line: PrismState.searching ? Translation.tr("Pages and settings that match")
+                        : Translation.tr(String(root.page.subtitle ?? ""))
+                    actions: PrismState.searching ? [] : root.pageActions
+                    // The page's way back to iNiR's at once stands here alone: the side column puts back one line at a time.
+                    restorable: {
+                        if (root.active) root.retained.restorable = !PrismState.searching && PrismModel.restorableOf(root.pageId) > 0
+                        return root.retained.restorable ?? false
+                    }
+                    onAction: id => root.act(id)
+                    onRestore: PrismModel.restore(root.pageId)
+                    onPictureAsked: root.chooseAvatar()
                 }
-                // Wallpaper opens on the wallpaper itself: what is worn and the ones to go back to.
+                Item { width: 1; height: PrismTheme.dp(20) }
                 Loader {
-                    active: !PrismState.searching && !root.changesView && root.page.pageId === "wallpaper"
+                    id: heroBox
+                    active: root.hero !== null
                     visible: active
                     width: content.width
-                    sourceComponent: PrismWallpaperHero {
-                        width: content.width
-                        restorable: PrismModel.restorableOf(root.page.pageId)
-                        onRestore: PrismModel.restore(root.page.pageId)
-                    }
+                    sourceComponent: root.hero
                 }
-                Item { visible: !PrismState.searching && !root.changesView; width: 1; height: PrismTheme.dp(34) }
+                Item { visible: heroBox.active && shelf.visible; width: 1; height: PrismTheme.dp(14) }
+                PrismShelf {
+                    id: shelf
+                    visible: !PrismState.searching && shelf.groups.length > 0
+                    width: content.width
+                    page: root.pageId
+                    groups: root.sections
+                    flashPath: root.flashPath
+                }
 
-                // Home: the settings touched every day, as tiles that act.
                 Loader {
-                    active: !PrismState.searching && !root.changesView && root.page.pageId === "general"
+                    active: PrismState.searching
                     visible: active
                     width: content.width
-                    sourceComponent: Column {
+                    sourceComponent: PrismFound {
                         width: content.width
-                        PrismHomeDeck { width: parent.width }
-                        Item { width: 1; height: PrismTheme.dp(34) }
-                        PrismHome { width: parent.width; onReach: row => root.reach(row) }
-                        Item { width: 1; height: PrismTheme.dp(40) }
-                    }
-                }
-
-                // A search, or every change: the places it names (a page, a group) first, then one chart of rows that
-                // say where they live; a press on a place or a row's name goes there.
-                Loader {
-                    active: PrismState.searching || root.changesView
-                    visible: active
-                    width: content.width
-                    sourceComponent: Column {
-                        width: content.width
-                        id: found
-                        readonly property var hits: PrismState.searching ? PrismModel.search(PrismState.asked) : PrismModel.changes
-                        readonly property var places: PrismState.searching ? PrismModel.places(PrismState.asked) : []
-                        // The rows that fill the screen come in the first frame, the rest a few a frame after it: forty
-                        // rows with their controls in one frame cost ~70 ms.
-                        // A new query starts over; a write in Changes keeps every row it had.
-                        property int built: 12
-                        readonly property string answering: PrismState.asked
-                        onAnsweringChanged: { found.built = 12; grow.restart() }
-                        onHitsChanged: if (found.built < found.hits.length) grow.restart()
-                        Component.onCompleted: if (found.built < found.hits.length) grow.restart()
-                        Timer {
-                            id: grow
-                            interval: 16
-                            repeat: true
-                            onTriggered: { found.built += 8; if (found.built >= found.hits.length) grow.stop() }
-                        }
-                        PrismPlaces {
-                            visible: parent.places.length > 0
-                            width: parent.width
-                            places: parent.places
-                            onOpen: place => root.openPlace(place)
-                        }
-                        Item { visible: parent.places.length > 0; width: 1; height: PrismTheme.dp(30) }
-                        PrismText {
-                            visible: parent.hits.length === 0 && parent.places.length === 0
-                            topPadding: PrismTheme.dp(12)
-                            text: PrismState.searching ? Translation.tr("No setting matches that.") : Translation.tr("Everything is as it came.")
-                            color: PrismTheme.ink2
-                            font.pixelSize: PrismTheme.row
-                        }
-                        PrismSection {
-                            visible: parent.hits.length > 0
-                            width: parent.width
-                            eyebrow: PrismState.searching ? Translation.tr("Settings") : Translation.tr("From the factory profile")
-                            title: Translation.tr("%1 found").arg(parent.hits.length)
-                            rows: found.hits.slice(0, found.built)
-                            showPage: true
-                            onReach: row => root.reach(row)
+                        asked: PrismState.asked
+                        onOpen: place => root.openPlace(place)
+                        onReach: row => root.reach(row)
+                        onCleared: {
+                            PrismState.query = ""
+                            Qt.callLater(root.focusSearch)
                         }
                     }
-                }
-
-                Item { id: groupsAt; width: 1; height: 0 }
-
-                // Groups keyed by title: a write rebuilds the list, never the groups on screen.
-                Repeater {
-                    id: sectionsRepeater
-                    model: ScriptModel { objectProp: "title"; values: root.shownSections }
-                    delegate: Column {
-                        id: sectionBox
-                        required property var modelData
-                        required property int index
-                        visible: sectionBox.modelData.rows.length > 0
-                        width: content.width
-                        PrismSection {
-                            width: parent.width
-                            // The page's name stands once over the page: every group repeating it was noise (his 11-10).
-                            eyebrow: ""
-                            title: Translation.tr(sectionBox.modelData.title)
-                            rows: sectionBox.modelData.rows
-                            heads: sectionBox.index === 0
-                            firstNumber: 1
-                            flashPath: root.flashPath
-                            note: root.paged ? String(root.sections.findIndex(section => section.title === sectionBox.modelData.title) + 1).padStart(2, "0") + " / " + String(root.sections.length).padStart(2, "0") : ""
-                        }
-                        Item { width: 1; height: PrismTheme.dp(36) }
-                    }
-                }
-
-                // A long page's part ends on where to go next: the next part's first group large, the part before quiet.
-                PrismNextGroup {
-                    visible: root.paged && !PrismState.searching && !root.changesView && root.parts.length > 1
-                    width: content.width
-                    previous: root.partIndex > 0 ? String(root.parts[root.partIndex - 1][0].title) : ""
-                    next: root.partIndex < root.parts.length - 1 ? String(root.parts[root.partIndex + 1][0].title) : ""
-                    first: String(root.sections[0]?.title ?? "")
-                    then: root.partIndex < root.parts.length - 1 ? root.parts[root.partIndex + 1].slice(1).map(section => Translation.tr(section.title)) : []
-                    position: root.partIndex + 1
-                    count: root.parts.length
-                    onPick: title => root.showGroup(title)
                 }
             }
         }
 
-        // A page iRiS draws itself: Prism gives it the title and the room; the view scrolls on its own.
-        Item {
-            id: hostedBox
-            visible: root.hosted
-            anchors.left: sidebar.right
-            anchors.right: parent.right
-            anchors.rightMargin: root.railWidth
-            height: parent.height
-            PageTop {
-                id: hostedTop
-                x: PrismTheme.dp(32)
-                width: parent.width - PrismTheme.dp(64)
+        // Hosted views own their Flickable. Give them the same heading as a first row, so it
+        // scrolls away with their content and the full viewport is available to the catalogue.
+        Loader {
+            id: hostedLoader
+            active: root.hosted
+            visible: active
+            opacity: root.enter
+            anchors.fill: centre
+            source: root.hosted ? root.page.view : ""
+            onLoaded: {
+                item.pageHeading = hostedHeading
+                item.measure = Qt.binding(() => root.measure)
+                if (item.markDelegate !== undefined) item.markDelegate = hostedMark
+                if (item.plainMarks !== undefined) item.plainMarks = true
+                if (item.bare !== undefined) item.bare = true
             }
-            Loader {
-                anchors.top: hostedTop.bottom
-                anchors.bottom: parent.bottom
-                anchors.left: parent.left
-                anchors.right: parent.right
-                active: root.hosted
-                source: root.hosted ? root.page.view : ""
+            layer.enabled: visible && PrismTheme.glass && centreEdge.active
+            layer.effect: MultiEffect {
+                maskEnabled: true
+                maskSource: centreEdge.mask
+                maskThresholdMin: 0.5
+                maskSpreadAtMin: 1
+            }
+        }
+        Component {
+            id: hostedHeading
+            PrismPageHead {
+                eyebrow: root.pageId === "system" ? Translation.tr("Made by people who use iNiR") : Translation.tr(String(root.page.group ?? ""))
+                glyph: String(root.page.glyph ?? "")
+                turn: PrismModel.index(root.pageId)
+                tone: PrismModel.hueOf(root.pageId)
+                pictured: root.pageId === "about"
+                title: Translation.tr(root.page.name)
+                line: Translation.tr(String(root.page.subtitle ?? ""))
+            }
+        }
+        Component {
+            id: hostedMark
+            PrismGlyph {
+                text: parent ? String(parent.glyph ?? "") : ""
+                iconSize: PrismTheme.dp(18)
+                color: PrismTheme.ink2
             }
         }
 
-        // Rows leaving the top soften into a blur and fade into the page, and so does the foot while rows wait past it.
+        // Rows leaving the top fade into the page, and so does the foot while rows wait past it: into the fill over a
+        // solid body, through the page's mask over glass (a band drawn again would darken the glass).
         IrisScrollEdge {
             id: centreEdge
-            visible: centre.visible
-            flick: centre
+            flick: hostedLoader.item ?? centre
             anchors.fill: centre
-            reach: PrismTheme.dp(36)
-            veil: PrismTheme.canvas
-            // The veil alone: the blurred band read the page into a texture and blurred it on every scrolled frame,
-            // which is what a weak GPU felt as a page scrolling at few frames (11-11).
+            reach: Math.max(PrismTheme.dp(36), 2 * bottomRightRadius)
+            // Rows that run under the window's keys are gone before they reach them.
+            headInset: root.asideOpen ? 0 : chrome.y + chrome.height
+            headReach: Math.max(2 * topRightRadius, headInset + PrismTheme.dp(36))
+            veil: PrismTheme.glass ? "transparent" : PrismTheme.canvas
+            // The veil alone: a blurred band read the page into a texture on every scrolled frame (11-11).
             blurs: false
-            // Its foot meets the body's round corner unless the rail stands there.
-            bottomRightRadius: root.railWidth > 0 ? 0 : body.radius
+            topRightRadius: root.asideOpen ? 0 : body.radius
+            bottomRightRadius: root.asideOpen ? 0 : body.radius
         }
 
-        PrismRail {
-            id: rail
-            x: Math.round(body.width - rail.width * root.railShown)
-            width: PrismTheme.dp(300)
-            visible: root.railShown > 0
-            opacity: root.railShown
-            height: parent.height
-            active: root.active && rail.visible
-            onSeeAllChanges: PrismState.go("changes")
-            onReach: row => root.reach(row)
-        }
-
-        // The side column's own key, at the page's top corner where the column begins: it folds it away and brings it
-        // back, and stays in reach however far the page is read.
-        PrismRound {
-            visible: root.railFits
-            x: Math.round(body.width - root.railWidth - width - PrismTheme.dp(32))
-            y: PrismTheme.dp(18)
+        // The heading and the scroll fade leave the keys on the canvas in every scheme.
+        Row {
+            id: chrome
+            anchors.right: parent.right
+            anchors.rightMargin: PrismTheme.dp(14)
+            y: PrismTheme.dp(14)
             z: 5
-            glyph: root.railOpen ? "right_panel_close" : "right_panel_open"
-            Accessible.role: Accessible.Button
-            Accessible.name: root.railOpen ? Translation.tr("Hide the side column") : Translation.tr("Show the side column")
-            onClicked: root.toggleRail()
+            spacing: PrismTheme.dp(2)
+            PrismRound {
+                visible: root.asideFits
+                ghost: true
+                glyph: root.asideOpen ? "right_panel_close" : "right_panel_open"
+                glyphSize: PrismTheme.dp(17)
+                Accessible.role: Accessible.Button
+                Accessible.name: root.asideOpen ? Translation.tr("Hide the side column") : Translation.tr("Show the side column")
+                onClicked: root.toggleAside()
+            }
+            PrismRound {
+                ghost: true
+                glyph: root.windowed ? "picture_in_picture_center" : "open_in_new"
+                glyphSize: PrismTheme.dp(17)
+                Accessible.role: Accessible.Button
+                Accessible.name: root.windowed ? Translation.tr("Over the desktop") : Translation.tr("As a window")
+                onClicked: root.switchHost()
+            }
+            PrismRound {
+                visible: root.windowed
+                ghost: true
+                glyph: "remove"
+                glyphSize: PrismTheme.dp(17)
+                Accessible.role: Accessible.Button
+                Accessible.name: Translation.tr("Minimize")
+                onClicked: root.minimizeRequested()
+            }
+            PrismRound {
+                ghost: true
+                glyph: root.windowed || !PrismState.wide ? "open_in_full" : "close_fullscreen"
+                glyphSize: PrismTheme.dp(16)
+                Accessible.role: Accessible.Button
+                Accessible.name: Translation.tr("Use the whole screen")
+                onClicked: root.windowed ? root.growRequested() : (PrismState.wide = !PrismState.wide)
+            }
+            PrismRound {
+                ghost: true
+                glyph: "close"
+                glyphSize: PrismTheme.dp(18)
+                Accessible.role: Accessible.Button
+                Accessible.name: Translation.tr("Close")
+                onClicked: root.closeRequested()
+            }
         }
 
         IrisSettingsIsland {
@@ -512,23 +755,44 @@ Item {
             z: 20
         }
     }
-    // The page's top: back and forward, then where it stands and its name.
-    component PageTop: Column {
-        spacing: 0
-        Row {
-            topPadding: PrismTheme.dp(18)
-            spacing: PrismTheme.dp(8)
-            PrismRound { glyph: "chevron_left"; enabled_: PrismState.canBack; onClicked: PrismState.goBack() }
-            PrismRound { glyph: "chevron_right"; enabled_: PrismState.canForward; onClicked: PrismState.goForward() }
+
+    Component { id: homeHero; PrismHomeHero { onReach: row => root.reach(row) } }
+    Component { id: studioHero; PrismStudio { active: root.active; onCloseAsked: root.closeRequested() } }
+    Component { id: wallpaperHero; PrismWallpaperHero {} }
+    Component { id: colourHero; PrismColourHero { onPickGroup: title => root.showGroup(title) } }
+    Component { id: typeHero; PrismTypeHero { onPickGroup: title => root.showGroup(title) } }
+    Component { id: leadHero; PrismLead { page: root.pageId } }
+    Component { id: lockHero; PrismLockHero { onAction: id => root.act(id); onPickGroup: title => root.showGroup(title) } }
+    Component { id: loginHero; PrismLoginHero {} }
+    // Displays: the screen itself, live, then the page's own switches.
+    Component {
+        id: displayHero
+        Column {
+            spacing: PrismTheme.dp(14)
+            PrismDisplayHero { width: parent.width }
+            PrismLead { width: parent.width; page: root.pageId }
         }
-        Item { width: 1; height: PrismTheme.dp(18) }
-        PrismHeading {
-            width: parent.width
-            eyebrow: PrismState.searching ? Translation.tr("Search")
-                : root.changesView ? Translation.tr("Yours") : Translation.tr(root.page.group)
-            title: PrismState.searching ? "“" + PrismState.asked.trim() + "”"
-                : root.changesView ? Translation.tr("Changes") : Translation.tr(root.page.name)
+    }
+    // Layout, Windows and Glass: the windows themselves, live, then the page's own switches where it has them.
+    Component {
+        id: deskHero
+        Column {
+            spacing: PrismTheme.dp(14)
+            PrismDeskHero { width: parent.width; page: root.pageId }
+            PrismLead { width: parent.width; page: root.pageId; visible: root.lead !== null }
         }
-        Item { width: 1; height: PrismTheme.dp(18) }
+    }
+    // Keyboard: the keyboard itself, live; Super, Ctrl, Alt or Shift held shows what each key does.
+    Component {
+        id: keyboardHero
+        // The keys stand on the page, nothing boxed round them.
+        Item {
+            implicitHeight: map.implicitHeight
+            IrisKeyboardMap {
+                id: map
+                width: parent.width
+                bare: true
+            }
+        }
     }
 }

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import inir.modules.common.widgets
 import inir.modules.iris.style
+import inir.modules.iris.components
 
 // What a face says when it has nothing to show: a mark in its colour, what is true, what comes next. Every face's
 // empty, offline and error state is this one block, centred where its content would sit; a key can follow it.
@@ -19,7 +20,24 @@ ColumnLayout {
     property color tint: blank.face.accent
     spacing: blank.face.dp(4)
 
+    // Keep compact faces and independent Designs in their own voice. A clear face
+    // reads the wallpaper beneath this widget, which can disagree with the shell.
+    readonly property bool lit: !blank.face.small && !blank.face.nothing && !blank.face.stocked && !blank.face.designed
+    Loader {
+        visible: blank.lit
+        active: visible
+        Layout.alignment: Qt.AlignHCenter
+        Layout.preferredHeight: blank.face.dp(blank.face.large ? 72 : 52)
+        Layout.preferredWidth: Layout.preferredHeight * 1.5
+        sourceComponent: IrisLight {
+            glyph: blank.glyph
+            paper: blank.face.lightBackdrop
+            tint: blank.tint
+            warmth: blank.face.accent2
+        }
+    }
     Rectangle {
+        visible: !blank.lit
         Layout.alignment: Qt.AlignHCenter
         Layout.preferredWidth: blank.face.dp(blank.face.large ? 52 : blank.face.small ? 34 : 40)
         Layout.preferredHeight: Layout.preferredWidth

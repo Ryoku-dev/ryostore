@@ -37,10 +37,6 @@ Column {
     // Stacked, each one shows a band under the one before it, a deck seen from the front.
     readonly property real band: Math.round(22 * root.d)
     readonly property real miniWidth: Math.round(root.miniHeight * root.aspect)
-    readonly property url picture: {
-        const own = WallpaperListener.multiMonitorEnabled ? WallpaperListener.effectivePerMonitor?.[root.out?.name ?? ""]?.path : ""
-        return own ? Wallpapers.stillUrlFor(own) : Wallpapers.effectiveWallpaperUrl
-    }
     function pick(count: int): void {
         CompositorConfig.applyDisplay(root.fixed ? "workspaces" : "min-workspaces", count)
     }
@@ -97,16 +93,15 @@ Column {
                         }
                     }
 
-                    Image {
+                    IrisWallpaperView {
+                        reuseBackdrop: true
                         anchors.fill: parent
                         anchors.margins: Math.max(1, Math.round(2 * root.d))
-                        visible: mini.there
-                        source: root.picture
-                        sourceSize.width: Math.round(200 * root.d)
-                        fillMode: Image.PreserveAspectCrop
-                        asynchronous: true
-                        cache: true
-                        smooth: true
+                        active: mini.there
+                        visible: active
+                        screen: Quickshell.screens.find(screen => screen.name === root.out?.name) ?? null
+                        live: false
+                        decodeSize: Qt.size(Math.round(200 * root.d), 0)
                         opacity: mini.lit ? 1 : 0.78
                     }
                     MaterialSymbol {

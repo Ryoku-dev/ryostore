@@ -16,7 +16,7 @@ PreviewScene {
     readonly property var player: MprisController.activePlayer
     readonly property string art: String(MprisController.artUrlOf(playerRoot.player) ?? "")
     readonly property string cover: playerRoot.art.length > 0 ? playerRoot.art : playerRoot.wallpaper
-    readonly property bool roundCover: playerRoot.opt("iris.player.roundCover", false)
+    readonly property string coverShape: playerRoot.opt("iris.player.cover", "melt")
     readonly property bool artBackground: playerRoot.opt("iris.player.artworkBackground", true)
     readonly property bool opensIsland: String(playerRoot.opt("iris.player.bubbleOpens", "card")) === "island"
     readonly property bool pinned: playerRoot.opt("iris.player.cardPinned", false)
@@ -72,15 +72,32 @@ PreviewScene {
             brightness: -0.25
         }
         Rectangle { anchors.fill: parent; visible: playerRoot.artBackground; color: IrisStyle.mediaScrim }
+        IrisArtwork {
+            id: meltingCover
+            visible: playerRoot.coverShape === "melt"
+            source: playerRoot.cover
+            height: Math.round(124 * playerRoot.d)
+            width: Math.round(height * 1.15)
+            radius: 0
+            melt: 1
+            way: 45
+            start: 0.52
+            end: 0.98
+        }
         ColumnLayout {
             anchors.fill: parent
             anchors.margins: Math.round(18 * playerRoot.d)
             spacing: Math.round(10 * playerRoot.d)
             RowLayout {
                 spacing: Math.round(14 * playerRoot.d)
+                Item {
+                    visible: playerRoot.coverShape === "melt"
+                    implicitWidth: meltingCover.width - Math.round(32 * playerRoot.d); implicitHeight: Math.round(84 * playerRoot.d)
+                }
                 ClippingRectangle {
+                    visible: playerRoot.coverShape !== "melt"
                     implicitWidth: Math.round(84 * playerRoot.d); implicitHeight: implicitWidth
-                    radius: playerRoot.roundCover ? width / 2 : IrisStyle.radiusTile
+                    radius: playerRoot.coverShape === "round" ? width / 2 : IrisStyle.radiusTile
                     Behavior on radius { NumberAnimation { duration: IrisStyle.morphDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.morphCurve } }
                     IrisImage { anchors.fill: parent; source: playerRoot.cover }
                 }

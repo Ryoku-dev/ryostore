@@ -15,6 +15,7 @@ import inir.modules.iris.style
 import inir.modules.iris.components
 import inir.modules.iris.preview.parts
 import inir.modules.iris.widgets
+import inir.modules.iris.widgets.prism
 
 PreviewScene {
     id: widgetsRoot
@@ -25,7 +26,9 @@ PreviewScene {
     lowest: Math.round(190 * widgetsRoot.d)
     readonly property bool on: widgetsRoot.opt("iris.modules.desktopWidgets", true)
     readonly property string design: DesktopWidgetDesign.current
-    readonly property bool iris: widgetsRoot.design === "iris"
+    // A design drawn by the family's own faces (Prism) wears iRiS's plates: its slabs are the same frosted glass.
+    readonly property bool faced: DesktopWidgetDesign.faceDesigns.some(face => face.value === widgetsRoot.design)
+    readonly property bool iris: widgetsRoot.design === "iris" || widgetsRoot.faced
     readonly property bool instrument: widgetsRoot.design === "instrument"
     readonly property bool bare: widgetsRoot.instrument || widgetsRoot.design === "readout"
     readonly property string material: String(widgetsRoot.opt("iris.widgets.material", "glass"))
@@ -39,27 +42,31 @@ PreviewScene {
         || (widgetsRoot.outline === "auto" && (!widgetsRoot.clear || Boolean(widgetsRoot.opt("iris.widgets.rim", false)))))
     readonly property bool edgeLit: widgetsRoot.rimShown && (widgetsRoot.glass || IrisStyle.edgeLit) && (IrisStyle.glassEdgeLight > 0 || IrisStyle.glassEdgeLine > 0)
     readonly property real plateRadius: Math.round(Math.max(0, Math.min(40, Number(widgetsRoot.opt("iris.widgets.radius", 22)))) * widgetsRoot.d)
-    readonly property real unit: Math.round(170 * widgetsRoot.d)
-    readonly property real wide: Math.round(250 * widgetsRoot.d)
+    // Prism's faces are measured in their own sizes (176 small, 368 x 176 medium): the scene sets them at the scale
+    // that fits the clock and the weather side by side.
+    readonly property real prismK: widgetsRoot.d * Math.min(1, Math.max(0.5, (widgetsRoot.width - 32 * widgetsRoot.d) / (560 * widgetsRoot.d)))
+    readonly property real unit: widgetsRoot.faced ? Math.round(176 * widgetsRoot.prismK) : Math.round(170 * widgetsRoot.d)
+    readonly property real wide: widgetsRoot.faced ? Math.round(368 * widgetsRoot.prismK) : Math.round(250 * widgetsRoot.d)
     readonly property real gap: Math.round(16 * widgetsRoot.d)
     readonly property real plateX: Math.round((widgetsRoot.width - widgetsRoot.wide - widgetsRoot.gap - widgetsRoot.unit) / 2)
     readonly property real plateY: Math.round((widgetsRoot.height - widgetsRoot.unit) / 2)
     readonly property color plateColor: widgetsRoot.bare ? "transparent" : !widgetsRoot.iris ? Appearance.colors.colLayer2 : widgetsRoot.glass || widgetsRoot.clear
         ? ColorUtils.applyAlpha(IrisStyle.surface, widgetsRoot.clear ? 0
-            : IrisStyle.legibleVeil(widgetsRoot.material, 0, 0, 1)
+            : (IrisStyle.liquidGlass ? IrisStyle.liquidVeil(1, widgetsRoot.material, 0, 0, false) : IrisStyle.legibleVeil(widgetsRoot.material, 0, 0, 1))
                 * (Boolean(widgetsRoot.opt("iris.widgets.legibleAlways", false)) ? 1 : widgetsRoot.strength))
         : ColorUtils.applyAlpha(widgetsRoot.material === "tinted"
             ? ColorUtils.mix(IrisStyle.surface, Appearance.colors.colPrimary, 0.82) : IrisStyle.surface, widgetsRoot.strength)
 
     ShaderEffectSource {
         id: widgetsWall
+        mipmap: IrisStyle.liquidGlass
         anchors.fill: parent
         visible: false
         sourceItem: widgetsRoot.glass ? widgetsRoot.wallpaperView.textureItem : null
         live: true
     }
     Repeater {
-        model: widgetsRoot.on && widgetsRoot.glass ? [
+        model: widgetsRoot.on && widgetsRoot.glass && !widgetsRoot.faced ? [
             Qt.rect(widgetsRoot.plateX, widgetsRoot.plateY, widgetsRoot.wide, widgetsRoot.unit),
             Qt.rect(widgetsRoot.plateX + widgetsRoot.wide + widgetsRoot.gap, widgetsRoot.plateY, widgetsRoot.unit, widgetsRoot.unit)
         ] : []
@@ -72,7 +79,17 @@ PreviewScene {
             height: frost.modelData.height
             radius: widgetsRoot.plateRadius
             color: "transparent"
+            // The plate over it carries the colour.
+            PreviewLens {
+                anchors.fill: parent
+                backdrop: IrisStyle.liquidGlass ? widgetsWall : null
+                radius: frost.radius
+                screenX: frost.x
+                screenY: frost.y
+                tintOpacity: 0
+            }
             MultiEffect {
+                visible: !IrisStyle.liquidGlass
                 x: -frost.x
                 y: -frost.y
                 width: widgetsRoot.width
@@ -88,7 +105,7 @@ PreviewScene {
     }
 
     Rectangle {
-        visible: widgetsRoot.on && !widgetsRoot.printed
+        visible: widgetsRoot.on && !widgetsRoot.printed && !widgetsRoot.faced
         x: widgetsRoot.plateX
         y: widgetsRoot.plateY
         width: widgetsRoot.wide
@@ -158,7 +175,7 @@ PreviewScene {
         }
     }
     Rectangle {
-        visible: widgetsRoot.on && !widgetsRoot.printed
+        visible: widgetsRoot.on && !widgetsRoot.printed && !widgetsRoot.faced
         x: widgetsRoot.plateX + widgetsRoot.wide + widgetsRoot.gap
         y: widgetsRoot.plateY
         width: widgetsRoot.unit
@@ -179,6 +196,71 @@ PreviewScene {
             FaceText { face: widgetsRoot.face; Layout.fillWidth: true; text: IrisFaceData.capitalized(String(Weather.data?.description ?? "")); size: 12.5; weight: Font.DemiBold }
         }
     }
+    // Prism draws every widget with faces of its own: the scene wears the real ones, each handed a stand-in of the
+    // widget it reads (its size, the shared look, the place it sits at), so the picture is the desktop's drawing.
+    component Stand: QtObject {
+        id: stand
+        required property string sizeClass
+        property real x: 0
+        property real y: 0
+        readonly property var parent: null
+        readonly property real screenWidth: widgetsRoot.width
+        readonly property real screenHeight: widgetsRoot.height
+        readonly property real scaleFactor: widgetsRoot.prismK / Math.max(0.01, IrisStyle.density)
+        readonly property real cornerRadiusOverride: -1
+        readonly property var look: prismLook
+        readonly property int widgetTitleWeight: prismLook.titleWeight(stand)
+        readonly property real widgetCardRadius: prismLook.cardRadius(stand)
+        readonly property bool showBackground: true
+        readonly property bool showBorder: true
+        readonly property bool bare: false
+        readonly property bool familyFaced: true
+        readonly property bool hasFamilyFace: true
+        readonly property bool powerActive: widgetsRoot.on
+        readonly property bool visible: widgetsRoot.on
+        readonly property bool motionActive: false
+        readonly property real regionBrightness: 0.3
+        readonly property real regionBrightnessSpread: 0
+        readonly property bool legibleAlways: Boolean(widgetsRoot.opt("iris.widgets.legibleAlways", false))
+        readonly property bool inkOnLight: false
+        readonly property bool forceDarkInk: false
+        readonly property bool stacked: false
+        readonly property bool stackShown: false
+        readonly property var stack: null
+        readonly property bool stackDropHint: false
+        readonly property real stackPos: 0
+        readonly property bool containsPress: false
+        readonly property string outputName: ""
+        property string configEntryName: ""
+        readonly property string timeFormat: "system"
+        function _readConfigKey(key: string): var { return undefined }
+        function familyOption(key: string, fallback: var): var { return fallback }
+    }
+    readonly property IrisWidgetLook prismLook: IrisWidgetLook {}
+    readonly property Stand clockStand: Stand { configEntryName: "clock"; sizeClass: "medium"; x: widgetsRoot.plateX; y: widgetsRoot.plateY }
+    readonly property Stand weatherStand: Stand {
+        configEntryName: "weather"
+        sizeClass: "small"
+        x: widgetsRoot.plateX + widgetsRoot.wide + widgetsRoot.gap
+        y: widgetsRoot.plateY
+    }
+    Loader {
+        active: widgetsRoot.on && widgetsRoot.faced
+        x: widgetsRoot.plateX
+        y: widgetsRoot.plateY
+        width: widgetsRoot.wide
+        height: widgetsRoot.unit
+        sourceComponent: PrismClock { widget: widgetsRoot.clockStand }
+    }
+    Loader {
+        active: widgetsRoot.on && widgetsRoot.faced
+        x: widgetsRoot.plateX + widgetsRoot.wide + widgetsRoot.gap
+        y: widgetsRoot.plateY
+        width: widgetsRoot.unit
+        height: widgetsRoot.unit
+        sourceComponent: PrismWeather { widget: widgetsRoot.weatherStand }
+    }
+
     // What the face parts read, as a widget face would hand it to them, in this scene's options.
     readonly property var face: ({
         small: false, medium: true, large: false, nothing: false, moving: false,
@@ -205,7 +287,7 @@ PreviewScene {
     }
     // A Design that prints the clock and the weather shows its own prints here, on stand-in faces fed by the live clock
     // and forecast (the widgets themselves are not instantiated).
-    readonly property bool printed: widgetsRoot.iris && IrisDesign.has("widgetClock") && IrisDesign.has("widgetWeather")
+    readonly property bool printed: widgetsRoot.design === "iris" && IrisDesign.has("widgetClock") && IrisDesign.has("widgetWeather")
     readonly property var standIn: ({
         small: true, medium: false, large: false,
         dp: v => Math.round(v * widgetsRoot.d), px: v => Math.round(v * widgetsRoot.d * IrisStyle.typeScale),
@@ -239,12 +321,20 @@ PreviewScene {
         onLoaded: item.face = Qt.binding(() => widgetsRoot.standIn)
     }
     OffState { visible: !widgetsRoot.on; text: Translation.tr("Desktop widgets off") }
+    // The page's part: the widgets as the desktop wears them.
+    spots: {
+        const d = widgetsRoot.d
+        return [{ group: "Widgets", x: widgetsRoot.plateX + widgetsRoot.wide + widgetsRoot.gap / 2, y: widgetsRoot.plateY - 14 * d,
+            part: Qt.rect(widgetsRoot.plateX, widgetsRoot.plateY, widgetsRoot.wide + widgetsRoot.gap + widgetsRoot.unit, widgetsRoot.unit),
+            radius: widgetsRoot.plateRadius }]
+    }
     Caption {
         glyph: widgetsRoot.bare ? "avg_pace" : widgetsRoot.glass ? "blur_on" : widgetsRoot.clear ? "select" : "square"
         text: !widgetsRoot.on ? ""
             : widgetsRoot.instrument ? Translation.tr("Dials, scales and ruled lists")
             : widgetsRoot.design === "readout" ? Translation.tr("Quiet figures and open lists")
             : !widgetsRoot.iris ? Translation.tr("Each widget keeps its Material design")
+            : widgetsRoot.faced ? Translation.tr("Frosted slabs · the spectrum only on what each widget draws")
             : widgetsRoot.glass && Boolean(widgetsRoot.opt("iris.widgets.brightWallpapers", false)) ? Translation.tr("Frosted wallpaper · turns to frost over a bright wallpaper")
             : widgetsRoot.glass ? Translation.tr("Frosted wallpaper · darker only where the wallpaper is bright")
             : widgetsRoot.clear ? Translation.tr("Bare wallpaper · a veil only where text needs it")

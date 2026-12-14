@@ -21,7 +21,7 @@ Item {
 
     readonly property bool lyricsExpanded: Config.getNestedValue("background.widgets.mediaControls.lyricsExpanded", false)
     readonly property real headerHeight: root.lyricsExpanded
-        ? Math.round(card.height * 0.34)
+        ? Math.max(Math.round(card.height * 0.34), root.buttonSize + 24)
         : card.height
     readonly property real buttonSize: 34
     readonly property real buttonIconSize: 18
@@ -32,6 +32,7 @@ Item {
     PlayerBase {
         id: playerBase
         player: root.player
+        positionUpdatesActive: root.motion
     }
 
     property color themeSourceColor: playerBase.artDominantColor
@@ -44,7 +45,7 @@ Item {
     readonly property color surfaceColor: Appearance.zzzEverywhere ? Appearance.zzz.paper : Appearance.inirEverywhere ? playerBase.inirLayer1 : (root.effectiveColors?.colPrimaryContainer ?? Appearance.colors.colPrimaryContainer)
     readonly property color ink: Appearance.zzzEverywhere ? Appearance.zzz.ink : Appearance.inirEverywhere ? playerBase.inirText : (root.effectiveColors?.colOnPrimaryContainer ?? Appearance.colors.colOnPrimaryContainer)
     readonly property color accent: Appearance.zzzEverywhere ? Appearance.zzz.accent : Appearance.inirEverywhere ? playerBase.inirPrimary : (root.effectiveColors?.colPrimary ?? Appearance.colors.colPrimary)
-    readonly property color onAccent: root.effectiveColors?.colOnPrimary ?? Appearance.colors.colOnPrimary
+    readonly property color inkOnAccent: root.effectiveColors?.colOnPrimary ?? Appearance.colors.colOnPrimary
 
     StyledRectangularShadow {
         target: card
@@ -101,7 +102,7 @@ Item {
                         top: parent.top
                         bottom: parent.bottom
                     }
-                    width: height
+                    width: Math.min(height, Math.round(card.width * 0.42))
 
                     Rectangle {
                         anchors.fill: parent
@@ -129,7 +130,7 @@ Item {
                     }
                 }
 
-                ColumnLayout {
+                GridLayout {
                     anchors {
                         left: artRect.right
                         right: parent.right
@@ -138,37 +139,56 @@ Item {
                         leftMargin: 16
                         rightMargin: 14
                     }
-                    spacing: 4
+                    columns: root.lyricsExpanded ? 2 : 1
+                    rowSpacing: 4
+                    columnSpacing: 10
 
-                    Item {
-                        Layout.fillHeight: true
-                    }
-
-                    StyledText {
+                    ColumnLayout {
                         Layout.fillWidth: true
-                        text: playerBase.effectiveArtist || Translation.tr("Play")
-                        font.pixelSize: Appearance.font.pixelSize.normal
-                        font.weight: Font.DemiBold
-                        color: root.ink
-                        elide: Text.ElideRight
-                    }
+                        Layout.fillHeight: !root.lyricsExpanded
+                        Layout.alignment: Qt.AlignVCenter
+                        spacing: 4
 
-                    StyledText {
-                        Layout.fillWidth: true
-                        text: StringUtils.cleanMusicTitle(playerBase.effectiveTitle) || Translation.tr("Something")
-                        font.pixelSize: Appearance.font.pixelSize.small
-                        color: ColorUtils.applyAlpha(root.ink, 0.65)
-                        elide: Text.ElideRight
-                    }
+                        Item {
+                            Layout.fillHeight: true
+                        }
 
-                    Item {
-                        Layout.fillHeight: true
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: 8
+
+                            StyledText {
+                                Layout.fillWidth: true
+                                text: playerBase.effectiveArtist || Translation.tr("Play")
+                                font.pixelSize: Appearance.font.pixelSize.normal
+                                font.weight: Font.DemiBold
+                                color: root.ink
+                                elide: Text.ElideRight
+                            }
+
+                            PlayerPager {
+                                Layout.alignment: Qt.AlignVCenter
+                                color: root.ink
+                            }
+                        }
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            text: StringUtils.cleanMusicTitle(playerBase.effectiveTitle) || Translation.tr("Something")
+                            font.pixelSize: Appearance.font.pixelSize.small
+                            color: ColorUtils.applyAlpha(root.ink, 0.65)
+                            elide: Text.ElideRight
+                        }
+
+                        Item {
+                            Layout.fillHeight: true
+                        }
                     }
 
                     Rectangle {
                         id: controlsPill
-                        Layout.alignment: Qt.AlignRight
-                        Layout.bottomMargin: 8
+                        Layout.alignment: root.lyricsExpanded ? Qt.AlignVCenter : Qt.AlignRight
+                        Layout.bottomMargin: root.lyricsExpanded ? 0 : 8
                         implicitWidth: controlsRow.implicitWidth + 10
                         implicitHeight: root.buttonSize + 8
                         radius: Appearance.rounding.full
@@ -193,7 +213,7 @@ Item {
                                     text: "lyrics"
                                     iconSize: root.buttonIconSize
                                     fill: root.lyricsExpanded ? 1 : 0
-                                    color: root.lyricsExpanded ? root.onAccent : root.ink
+                                    color: root.lyricsExpanded ? root.inkOnAccent : root.ink
                                 }
                             }
 
@@ -203,7 +223,7 @@ Item {
                                     ? MaterialShape.Shape.Square
                                     : MaterialShape.Shape.Cookie12Sided
                                 color: root.accent
-                                colSymbol: root.onAccent
+                                colSymbol: root.inkOnAccent
                                 text: playerBase.effectiveIsPlaying ? "pause" : "play_arrow"
                                 iconSize: root.buttonIconSize + 6
                                 fill: 1
@@ -276,12 +296,14 @@ Item {
 
                 PlayerLyrics {
                     id: lyricSheet
+                    motion: root.motion
                     anchors.fill: parent
                     anchors.leftMargin: 18
                     anchors.rightMargin: 18
                     anchors.topMargin: 10
                     anchors.bottomMargin: 14
                     showPlaceholder: false
+                    wholeLines: true
                     opacity: lyricSheet.hasLyrics ? 1 : 0
                     textAlignment: Text.AlignHCenter
                     baseSize: Appearance.font.pixelSize.normal
@@ -319,8 +341,9 @@ Item {
                     MediaVisualizerOverlay {
                         anchors.fill: parent
                         edgeHeight: 42
-                                    visualizerPoints: root.visualizerPoints
+                        visualizerPoints: root.visualizerPoints
                         active: playerBase.effectiveIsPlaying
+                        animate: root.motion
                         playerColor: root.themeSourceColor
                     }
 

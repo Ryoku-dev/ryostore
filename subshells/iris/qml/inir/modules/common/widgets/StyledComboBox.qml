@@ -14,6 +14,11 @@ ComboBox {
     property string settingsSearchDescription: ""
     property list<string> settingsSearchKeywords: []
 
+    // The option it sets, and the way back to its factory value: marked by the title over it (ContentSubsection).
+    property var setting: ""
+    readonly property SettingDefault factoryState: SettingDefault { setting: root.setting }
+    readonly property bool resetByTitle: true
+
     property real baseHeight: Appearance.regaliaEverywhere ? Appearance.regalia.controlHeight : 38
     property real radius: Appearance.regaliaEverywhere ? Appearance.regalia.roundSmall
         : Appearance.angelEverywhere ? Appearance.angel.roundingSmall
