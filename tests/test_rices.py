@@ -67,7 +67,7 @@ class RiceTests(unittest.TestCase):
     def test_what_is_private_or_could_run_stays_behind(self):
         item, left = self.pack()
         text = (item / "rice.json").read_text()
-        for word in ("Springfield", "latitude", "/usr/bin", "/home", "kitty", "curl", "made by ana", "layers", '"author": "ana"'):
+        for word in ("Springfield", "latitude", "/usr/bin", "/home", "kitty", "some-program", "made by ana", "layers", '"author": "ana"'):
             self.assertNotIn(word, text)
         self.assertIn("emailAnchor", text)
         self.assertFalse((item / "fastfetch.jsonc").exists())
