@@ -171,8 +171,16 @@ Item {
             radius: root.s(8)
             color: AuditTheme.Theme.onSurface
             opacity: flashOpacity
-            visible: !pillGlass.active
-            PropertyAnimation on opacity { id: segFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }
+            visible: !pillGlass.active && segRoot.flashOpacity > 0.001
+        }
+
+        NumberAnimation {
+            id: segFlashAnim
+            target: segRoot
+            property: "flashOpacity"
+            to: 0
+            duration: 400
+            easing.type: Easing.OutExpo
         }
 
         Text {

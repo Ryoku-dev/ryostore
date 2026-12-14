@@ -1,6 +1,6 @@
 id = "python"
 name = "Python"
-version = "1.5.0"
+version = "1.5.1"
 summary = "Serpantinum's complete shell look, adapted for Ryoku"
 description = "Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop faces to Ryoku while using Ryoku's compositor and system services. Its OSD, notification card, system panel and password prompt can each be chosen on their own."
 license = "AGPL-3.0-or-later"
@@ -14,6 +14,9 @@ official = true
 
 screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/quick-actions.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png"]
 
+
+downloadPaused = true
+downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
 
 [shell]
 entry = "qml/Scene.qml"

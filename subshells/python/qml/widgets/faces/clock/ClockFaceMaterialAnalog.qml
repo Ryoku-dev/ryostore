@@ -8,6 +8,7 @@ Item {
     clip: true
 
     property bool previewMode: false
+    property real surfaceOpacity: 1.0
 
     property real minWidth: 100
     property real minHeight: 100
@@ -88,19 +89,25 @@ Item {
 
     Timer {
         id: clockTimer
-        interval: Math.max(20, 1000 - (new Date()).getMilliseconds())
-        running: root.visible
+        interval: root.showSeconds
+            ? Math.max(20, 1000 - (new Date()).getMilliseconds())
+            : Math.max(500, (60 - (new Date()).getSeconds()) * 1000 - (new Date()).getMilliseconds())
+        running: root.visible && !root.previewMode
         repeat: true
         triggeredOnStart: true
         onTriggered: {
             var now = new Date();
             root.currentTime = now;
-            var sec = now.getSeconds();
-            if (sec !== root.lastSecond) {
-                root.lastSecond = sec;
-                root.morphSecond(sec);
+            if (root.showSeconds) {
+                var sec = now.getSeconds();
+                if (sec !== root.lastSecond) {
+                    root.lastSecond = sec;
+                    root.morphSecond(sec);
+                }
+                interval = Math.max(20, 1000 - now.getMilliseconds());
+            } else {
+                interval = Math.max(500, (60 - now.getSeconds()) * 1000 - now.getMilliseconds());
             }
-            interval = Math.max(20, 1000 - now.getMilliseconds());
         }
     }
 
@@ -127,7 +134,7 @@ Item {
         return fallback;
     }
 
-    readonly property bool christmasRunning: Festive.decorations && root.visible
+    readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
 
     readonly property color dialColor: resolveColor("primary_container", ThemeBackend.surface0)
     readonly property color hourHandColor: resolveColor("secondary", ThemeBackend.peach)
@@ -142,6 +149,7 @@ Item {
             id: dialCanvas
             anchors.fill: parent
             antialiasing: true
+            opacity: root.surfaceOpacity
 
             property color fillColor: root.dialColor
 
@@ -201,6 +209,7 @@ Item {
             rotation: (root.currentTime.getHours() % 12) * 30 + root.currentTime.getMinutes() * 0.5 + root.currentTime.getSeconds() * (0.5 / 60)
 
             Behavior on rotation {
+                enabled: root.visible && !root.previewMode
                 RotationAnimation {
                     duration: 400
                     direction: RotationAnimation.Clockwise
@@ -227,6 +236,7 @@ Item {
             rotation: root.currentTime.getMinutes() * 6 + root.currentTime.getSeconds() * 0.1
 
             Behavior on rotation {
+                enabled: root.visible && !root.previewMode
                 RotationAnimation {
                     duration: 400
                     direction: RotationAnimation.Clockwise

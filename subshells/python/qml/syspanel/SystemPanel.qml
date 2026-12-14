@@ -69,6 +69,7 @@ HostedPanel {
 
     property bool isDraggingVol: false
     property bool isDraggingBri: false
+    property bool _destroyed: false
 
     property bool canHibernate: false
 
@@ -161,6 +162,9 @@ HostedPanel {
             briPollerTimer.stop();
             startupSequence.stop();
             closeSequence.stop();
+            Qt.callLater(function() {
+                if (!root._destroyed && !root.visible) gc();
+            });
         }
     }
 
@@ -180,6 +184,7 @@ HostedPanel {
     }
 
     Component.onDestruction: {
+        root._destroyed = true;
         NotificationManager.sysPanelOpen = false;
         briPollerTimer.stop();
     }
@@ -324,6 +329,8 @@ HostedPanel {
 
     HyperionShape.StyleRect {
         id: sidebarPanel
+        readonly property Item glassBackdropItem: sidebarBlur
+        readonly property Item glassWallpaperProvider: wallpaperProvider
         anchors.fill: parent
         color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
         radius: Math.min(ThemeBackend.borderRadius, root.s(28))
@@ -334,9 +341,17 @@ HostedPanel {
         clipContent: true
         opacity: root.introContent
 
+        WallpaperLayerProvider {
+            id: wallpaperProvider
+            hostScreen: QsWindow.window ? QsWindow.window.screen : null
+            active: root.visible
+        }
+
         WallpaperBlur {
+            id: sidebarBlur
             z: -1
             anchors.fill: parent
+            surfaceEnabled: root.visible
             topLeftRadius: parent.topLeftRadius
             topRightRadius: parent.topRightRadius
             bottomLeftRadius: parent.bottomLeftRadius
@@ -347,7 +362,7 @@ HostedPanel {
         Loader {
             z: 0
             anchors.fill: parent
-            active: Festive.decorations
+            active: Festive.decorations && root.visible
             sourceComponent: Component {
                 SystemPanelChristmasUnder {
                     panel: root
@@ -410,7 +425,7 @@ HostedPanel {
                             Loader {
                                 z: 5
                                 anchors.fill: parent
-                                active: Festive.decorations
+                                active: Festive.decorations && root.visible
                                 sourceComponent: Component {
                                     Item {
                                         id: avatarHatWrap
@@ -466,7 +481,7 @@ HostedPanel {
 
                             Loader {
                                 anchors.fill: parent
-                                active: Festive.decorations
+                                active: Festive.decorations && root.visible
                                 sourceComponent: Component {
                                     SystemPanelControlGlow {
                                         panel: root
@@ -507,7 +522,7 @@ HostedPanel {
 
                             Loader {
                                 anchors.fill: parent
-                                active: Festive.decorations
+                                active: Festive.decorations && root.visible
                                 sourceComponent: Component {
                                     SystemPanelButtonChristmasDecor {
                                         panel: root
@@ -561,6 +576,13 @@ HostedPanel {
                     property real fillLevel: root.animCapacity / 100
                     property real maxWaveAmp: root.isCharging ? root.s(10) : root.s(6.5)
                     property real waveAmp: (fillLevel < 0.99 && fillLevel > 0.01) ? maxWaveAmp * Math.sin(fillLevel * Math.PI) : 0
+                    readonly property real clampedWaveAmp: (fillLevel < 0.99 && waveAmp > 0) ? Math.min(waveAmp, Math.min(width * fillLevel, width * (1.0 - fillLevel))) : 0
+                    property real wavePhase: 0.0
+                    NumberAnimation on wavePhase {
+                        running: root.visible && !root.isDesktop && batteryBox.fillLevel > 0.0 && batteryBox.fillLevel < 1.0 && (!Festive.decorations || batteryGlass.active)
+                        loops: Animation.Infinite
+                        from: 0; to: Math.PI * 2; duration: root.isCharging ? 1200 : 2200
+                    }
 
                     readonly property bool festiveBatLow: !root.isDesktop && !root.isCharging && root.batCapacity <= 20
                     readonly property color festiveCandyA: festiveBatLow ? Festive.red : (root.isCharging ? Festive.green : Festive.red)
@@ -577,42 +599,43 @@ HostedPanel {
                         tintAmount: 0.3
                     }
 
-                    FluidWave {
-                        id: waveCanvas
+                    Loader {
                         anchors.fill: parent
-                        visible: !Festive.decorations && !batteryGlass.active && root.visible && !root.isDesktop && batteryBox.fillLevel > 0.001
-
-                        property real wavePhase: 0.0
-                        NumberAnimation on wavePhase {
-                            running: root.visible && !root.isDesktop && batteryBox.fillLevel > 0.0 && batteryBox.fillLevel < 1.0 && (!Festive.decorations || batteryGlass.active)
-                            loops: Animation.Infinite
-                            from: 0; to: Math.PI * 2; duration: root.isCharging ? 1200 : 2200
+                        active: !Festive.decorations && !batteryGlass.active && root.visible && !root.isDesktop && batteryBox.fillLevel > 0.001
+                        sourceComponent: Component {
+                            FluidWave {
+                                anchors.fill: parent
+                                radius: batteryBox.radius
+                                fillLevel: batteryBox.fillLevel
+                                waveAmp: batteryBox.clampedWaveAmp
+                                phase: batteryBox.wavePhase
+                                vertical: 0.0
+                                color1: root.batColorFlat
+                                color2: root.batColorFlat
+                            }
                         }
-
-                        radius: batteryBox.radius
-                        fillLevel: batteryBox.fillLevel
-                        waveAmp: (batteryBox.fillLevel < 0.99 && batteryBox.waveAmp > 0) ? Math.min(batteryBox.waveAmp, Math.min(width * batteryBox.fillLevel, width * (1.0 - batteryBox.fillLevel))) : 0
-                        phase: wavePhase
-                        vertical: 0.0
-                        color1: root.batColorFlat
-                        color2: root.batColorFlat
-                    }
-
-                    LiquidFill {
-                        anchors.fill: parent
-                        visible: batteryGlass.active && root.visible && !root.isDesktop && batteryBox.fillLevel > 0.001
-                        radius: batteryBox.radius
-                        fillLevel: batteryBox.fillLevel
-                        waveAmp: waveCanvas.waveAmp
-                        phase: waveCanvas.wavePhase
-                        color1: Qt.alpha(Qt.lighter(root.batColorFlat, 1.1), 0.6)
-                        color2: Qt.alpha(root.batColorFlat, 0.6)
-                        bodyAlpha: 0.18
                     }
 
                     Loader {
                         anchors.fill: parent
-                        active: Festive.decorations && !root.isDesktop
+                        active: batteryGlass.active && root.visible && !root.isDesktop && batteryBox.fillLevel > 0.001
+                        sourceComponent: Component {
+                            LiquidFill {
+                                anchors.fill: parent
+                                radius: batteryBox.radius
+                                fillLevel: batteryBox.fillLevel
+                                waveAmp: batteryBox.clampedWaveAmp
+                                phase: batteryBox.wavePhase
+                                color1: Qt.alpha(Qt.lighter(root.batColorFlat, 1.1), 0.6)
+                                color2: Qt.alpha(root.batColorFlat, 0.6)
+                                bodyAlpha: 0.18
+                            }
+                        }
+                    }
+
+                    Loader {
+                        anchors.fill: parent
+                        active: Festive.decorations && !root.isDesktop && root.visible
                         sourceComponent: Component {
                             FestivePillCandy {
                                 visible: root.visible && batteryBox.fillLevel > 0.001
@@ -627,30 +650,40 @@ HostedPanel {
                         }
                     }
 
-                    BatteryContent {
+                    Loader {
                         anchors.fill: parent
-                        contentTextColor: ThemeBackend.text
-                        iconColor: root.batColorFlat
-                        glass: batteryGlass.active
-                        visible: !root.isDesktop
+                        active: !root.isDesktop
+                        sourceComponent: Component {
+                            BatteryContent {
+                                anchors.fill: parent
+                                contentTextColor: ThemeBackend.text
+                                iconColor: root.batColorFlat
+                                glass: batteryGlass.active
+                            }
+                        }
                     }
 
-                    WaveClip {
+                    Loader {
                         anchors.fill: parent
-                        visible: !root.isDesktop
-                        radius: batteryBox.radius
-                        fillLevel: batteryBox.fillLevel
-                        waveAmp: (!Festive.decorations || batteryGlass.active) ? waveCanvas.waveAmp : 0
-                        phase: waveCanvas.wavePhase
+                        active: !root.isDesktop
+                        sourceComponent: Component {
+                            WaveClip {
+                                anchors.fill: parent
+                                radius: batteryBox.radius
+                                fillLevel: batteryBox.fillLevel
+                                waveAmp: (!Festive.decorations || batteryGlass.active) ? batteryBox.clampedWaveAmp : 0
+                                phase: batteryBox.wavePhase
 
-                        BatteryContent {
-                            width: batteryBox.width
-                            height: batteryBox.height
-                            festive: Festive.decorations && !batteryGlass.active
-                            festiveHalo: batteryBox.festiveHalo
-                            contentTextColor: festive ? batteryBox.festiveInk : (batteryGlass.active ? ThemeBackend.text : ThemeBackend.crust)
-                            iconColor: festive ? batteryBox.festiveInk : (batteryGlass.active ? ThemeBackend.text : ThemeBackend.crust)
-                            glass: batteryGlass.active
+                                BatteryContent {
+                                    width: batteryBox.width
+                                    height: batteryBox.height
+                                    festive: Festive.decorations && !batteryGlass.active
+                                    festiveHalo: batteryBox.festiveHalo
+                                    contentTextColor: festive ? batteryBox.festiveInk : (batteryGlass.active ? ThemeBackend.text : ThemeBackend.crust)
+                                    iconColor: festive ? batteryBox.festiveInk : (batteryGlass.active ? ThemeBackend.text : ThemeBackend.crust)
+                                    glass: batteryGlass.active
+                                }
+                            }
                         }
                     }
 
@@ -675,7 +708,7 @@ HostedPanel {
 
                         Loader {
                             anchors.fill: parent
-                            active: Festive.decorations && profileSwitch.width > root.s(20) && profileSwitch.height > root.s(12)
+                            active: Festive.decorations && root.visible && profileSwitch.width > root.s(20) && profileSwitch.height > root.s(12)
                             sourceComponent: Component {
                                 SystemPanelControlGlow {
                                     panel: root
@@ -736,7 +769,7 @@ HostedPanel {
                         Loader {
                             z: 10
                             anchors.fill: parent
-                            active: Festive.decorations && profileSwitch.width > root.s(20) && profileSwitch.height > root.s(12)
+                            active: Festive.decorations && root.visible && profileSwitch.width > root.s(20) && profileSwitch.height > root.s(12)
                             sourceComponent: Component {
                                 SystemPanelSwitchChristmasDecor {
                                     panel: root
@@ -752,7 +785,7 @@ HostedPanel {
         Loader {
             z: 200
             anchors.fill: parent
-            active: Festive.decorations
+            active: Festive.decorations && root.visible
             sourceComponent: Component {
                 SystemPanelChristmasOver {
                     panel: root
