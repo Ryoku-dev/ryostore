@@ -8905,18 +8905,12 @@
       "accent": "#a2c9fd",
       "author": "Blapples, dodo986, Ryoku Team",
       "description": "Tansu brings SekaiPop's keycap desktop to Ryoku as separate parts: the bar with its equalizer pad and visualizers, the phone app drawer, the dock, the lock screen, notification cards, the volume plate, the password prompt, the overview board, the shortcut board, the recording pill, the power rail, the wallpaper phone and the desktop widgets. The complete subshell adds the phone itself: quick controls, notifications, media and lyrics, wallpapers and Tansu's settings.",
+      "downloadPauseReason": "Upstream update awaits native, resource and owner acceptance.",
+      "downloadPaused": true,
       "id": "tansu",
       "manifest": "manifest.json",
-      "manifestSha256": "889300f5e078ff41b363d1a40c8e58afce638dd8b38202758d3a076827a5ba9a",
+      "manifestSha256": "bbac3623fbe987139bcf4683a72267799648e89ea22565f00533a10a46208afe",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.0,
-          "gpuMB": 3.6,
-          "launchesPerMin": 0.0,
-          "pssMB": 16.6,
-          "wakeupsPerSec": 0.1
-        },
-        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "Tansu",
@@ -8924,93 +8918,93 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 4294446,
-          "files": 1883,
+          "bytes": 4299604,
+          "files": 1884,
           "name": "Tansu"
         },
         "cheatsheet/tansu-cheatsheet": {
-          "bytes": 3703665,
-          "files": 1808,
+          "bytes": 3708780,
+          "files": 1809,
           "name": "Tansu Cheatsheet"
         },
         "colorscheme/tansu-monochrome": {
-          "bytes": 142813,
+          "bytes": 142922,
           "files": 36,
           "name": "Tansu Monochrome"
         },
         "desktop": {
-          "bytes": 47240882,
-          "files": 2232,
+          "bytes": 47388200,
+          "files": 2239,
           "name": "Tansu"
         },
         "desktopWidgets/tansu-widgets": {
-          "bytes": 4612297,
-          "files": 1866,
+          "bytes": 4617412,
+          "files": 1867,
           "name": "Tansu Widgets"
         },
         "dock/tansu-dock": {
-          "bytes": 3994605,
-          "files": 1838,
+          "bytes": 3999720,
+          "files": 1839,
           "name": "Tansu Dock"
         },
         "launcher/tansu-phone": {
-          "bytes": 4012601,
-          "files": 1834,
+          "bytes": 4017716,
+          "files": 1835,
           "name": "Tansu Phone"
         },
         "lockscreen/tansu-lock": {
-          "bytes": 3729748,
-          "files": 1813,
+          "bytes": 3734863,
+          "files": 1814,
           "name": "Tansu Lock Screen"
         },
         "notification/tansu-notification": {
-          "bytes": 3628664,
-          "files": 1807,
+          "bytes": 3633779,
+          "files": 1808,
           "name": "Tansu Notifications"
         },
         "osd/tansu-osd": {
-          "bytes": 3622517,
-          "files": 1806,
+          "bytes": 3627632,
+          "files": 1807,
           "name": "Tansu OSD"
         },
         "overview/tansu-overview": {
-          "bytes": 1010883,
-          "files": 137,
+          "bytes": 1015998,
+          "files": 138,
           "name": "Tansu Overview"
         },
         "polkit/tansu-polkit": {
-          "bytes": 3609488,
-          "files": 1803,
+          "bytes": 3614603,
+          "files": 1804,
           "name": "Tansu Password Prompt"
         },
         "powerMenu/tansu-power": {
-          "bytes": 3632673,
-          "files": 1803,
+          "bytes": 3637788,
+          "files": 1804,
           "name": "Tansu Power Rail"
         },
         "preset/tansu-default": {
-          "bytes": 142398,
+          "bytes": 142507,
           "files": 36,
           "name": "Tansu"
         },
         "preset/tansu-monochrome": {
-          "bytes": 142553,
+          "bytes": 142662,
           "files": 36,
           "name": "Tansu Monochrome"
         },
         "recording/tansu-recording": {
-          "bytes": 3602905,
-          "files": 1802,
+          "bytes": 3608020,
+          "files": 1803,
           "name": "Tansu Recording Pill"
         },
         "settings/tansu-settings": {
-          "bytes": 150563,
+          "bytes": 150672,
           "files": 36,
           "name": "Tansu"
         },
         "wallpaperPicker/tansu-wallpapers": {
-          "bytes": 4245610,
-          "files": 1859,
+          "bytes": 4250725,
+          "files": 1860,
           "name": "Tansu Wallpapers"
         }
       },
@@ -9090,7 +9084,7 @@
       ],
       "upstream": "https://github.com/Blapples/SekaiPop",
       "upstreamTracked": true,
-      "version": "3.1.3",
+      "version": "3.1.4",
       "widgets": {
         "tansu-widgets": [
           {

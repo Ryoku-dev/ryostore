@@ -1,0 +1,502 @@
+{
+  "local": [
+    {
+      "author": "carlos",
+      "sha": "0ca7a67378f4388fe07f51bf099eb88829f4f0ed",
+      "subject": "[subshells] Soften the Tansu phone mesh and read ~ in Ryogami's index"
+    },
+    {
+      "author": "carlos",
+      "sha": "6d99622f80c3d5c32057029d2739de21038bb77c",
+      "subject": "[catalogue] Move Ryoku v2 and reviewed local ports to Ryostore"
+    },
+    {
+      "author": "carlos",
+      "sha": "fdfa7b59c6c5ddbf8deaca920fb52e37734b2fc4",
+      "subject": "Fix Tansu launcher motion and app launches"
+    },
+    {
+      "author": "carlos",
+      "sha": "4ec6c741772274812a4bb8d7beb5b6714b845878",
+      "subject": "Make every subshell's own theme picker apply its full themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "6be01ef4340865cd84e18a0948e198b88fdd31e2",
+      "subject": "Give every subshell its own recording UI, settings window and themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "4c20ec4e24ed3ec053cfafb5d126cf4ca39ce828",
+      "subject": "Open the measured items to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6394d3a796b7952b13182b2107d2759c162d6312",
+      "subject": "Let Ryoku pull each part of a subshell on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "afe1458e90202a5a22aa998ae46e81b18acda4bb",
+      "subject": "Review every changed shortcut in the item keybinding ledgers"
+    },
+    {
+      "author": "carlos",
+      "sha": "548c99ce7dd245809d91bfa1da567bc5793446ce",
+      "subject": "Record upstream lock and divergence for every tracked item"
+    },
+    {
+      "author": "carlos",
+      "sha": "81e08e0568b4bd4a0602991088ce2c7b9802dc36",
+      "subject": "Make every item part load in the lab and keep Ryoku's names its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
+      "subject": "Add faithful ports and offer every subshell part on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "bebf0883e472042d25d4dc74371236f54bc821fb",
+      "subject": "Let items offer every part on its own and follow upstream per file"
+    },
+    {
+      "author": "carlos",
+      "sha": "eb7cd8e894c8ba7bc3840ba2f153ea87f141b063",
+      "subject": "[ryoku] Modularize Hyperion subshells and desktop designs"
+    },
+    {
+      "author": "carlos",
+      "sha": "37bf99ab2a13fdb726b58f6bdef0c6da6a1cc440",
+      "subject": "Fix the item leaks and compositor gaps the new checks found"
+    },
+    {
+      "author": "carlos",
+      "sha": "fe1c7e781198d28471e8060016abc6c718d76bce",
+      "subject": "Add the subshells"
+    }
+  ],
+  "schema": 1,
+  "upstream": [
+    {
+      "author": "Ostrogoth",
+      "sha": "d82164a9de2bdfa8ff059b1c5f0821a73bddd4b3",
+      "subject": "displays: HyprmonMath.js, pure helpers for a hyprmon display handler (matching, choosing, saving profiles) + tests",
+      "url": "https://github.com/Blapples/SekaiPop/commit/d82164a9de2bdfa8ff059b1c5f0821a73bddd4b3"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "4aec3dd75ad78b9c98759761dadb9c0cdcf8acb6",
+      "subject": "displays: scripts/hyprland/hyprmon.sh, hyprmon profiles (list, save, rename, delete, order, apply) + test",
+      "url": "https://github.com/Blapples/SekaiPop/commit/4aec3dd75ad78b9c98759761dadb9c0cdcf8acb6"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "225d0b1e08da7e8cc55ce07780b93b8a238f6d22",
+      "subject": "displays.sh apply: optional 7th field (transform, vrr, bitdepth, cm, sdr levels, mirror), each checked + tests",
+      "url": "https://github.com/Blapples/SekaiPop/commit/225d0b1e08da7e8cc55ce07780b93b8a238f6d22"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "f82ae125814cc63cea9f9c4e5e8eb11a67bd7880",
+      "subject": "displays: HyprmonService (profiles, auto-switch on hotplug, no-screen guard), DisplayService hyprmon mode (extras, mirror, save to profile), settings keys + tests",
+      "url": "https://github.com/Blapples/SekaiPop/commit/f82ae125814cc63cea9f9c4e5e8eb11a67bd7880"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "1d787b7ca7333acf18d66eb8dd9f323867f41f12",
+      "subject": "Settings > Hyprland > Displays: Display handler (SekaiPop | hyprmon), hyprmon profiles (apply, order, rename, delete, save as, auto-switch, keep target), per-screen mirror / rotation / VRR / colour depth / colour mode / SDR levels",
+      "url": "https://github.com/Blapples/SekaiPop/commit/1d787b7ca7333acf18d66eb8dd9f323867f41f12"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "453d21133a11fa8f3971e8ea4e7892a0ae34eb7d",
+      "subject": "Displays card: one screen at a time (Screen tabs, or click it in the layout; the picked one is outlined)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/453d21133a11fa8f3971e8ea4e7892a0ae34eb7d"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "1e7c9b99a04bdc0778924784654d993694d3ab4c",
+      "subject": "Displays card: the picked profile and Keep's target follow the profile that is on after a switch",
+      "url": "https://github.com/Blapples/SekaiPop/commit/1e7c9b99a04bdc0778924784654d993694d3ab4c"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "5f1fc6bd043f2266a7eedd25c76af3bb49f4dbc0",
+      "subject": "hyprmon auto-switch: only when the screens plugged in change (turning one off/on is not a plug), never during the Apply countdown",
+      "url": "https://github.com/Blapples/SekaiPop/commit/5f1fc6bd043f2266a7eedd25c76af3bb49f4dbc0"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "1dc6d86de90bb7c6f1044967988732661de141cb",
+      "subject": "hyprmon: the card's \"on now\" falls back to the profile applied last when hyprmon finds no exact match (an off screen's position)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/1dc6d86de90bb7c6f1044967988732661de141cb"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "0e68ff56f7936318008d18437616baf1e8f754eb",
+      "subject": "displays (hyprmon): Apply and Go back send every setting, defaults included (Hyprland keeps an earlier transform / mirror / vrr / colour until given again, so Go back did not undo a rotation)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/0e68ff56f7936318008d18437616baf1e8f754eb"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "4fb88a78f95b089ebe83fa627acc53dde76a673d",
+      "subject": "Displays: workspaces of a screen that is turned off or mirrors are moved back to it when it is its own screen again (Hyprland does not)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/4fb88a78f95b089ebe83fa627acc53dde76a673d"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "a5eee72f233cccba81bb07caaa93ab52309600bd",
+      "subject": "Displays: the main screen stays where it is when another one mirrors or goes off (normalizing moved it, and the rules going out one by one made Hyprland warn about overlapping screens)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/a5eee72f233cccba81bb07caaa93ab52309600bd"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "b0e703ed78547d0093ab73a62a62078ae251eece",
+      "subject": "Phone: when its screen goes away (unplugged, off, mirroring), it moves to the focused screen, so Settings and their countdown are seen and SUPER+I opens instead of closing an unseen phone",
+      "url": "https://github.com/Blapples/SekaiPop/commit/b0e703ed78547d0093ab73a62a62078ae251eece"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "7ef3ceb7805c8df5aac1d43390c603ec35099913",
+      "subject": "Phone: rebuild the window on the new screen (Qt had already moved it, so a screen change alone left it without a surface)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/7ef3ceb7805c8df5aac1d43390c603ec35099913"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "158ec0a23ede1768bc67d3860e9a8c42d25f16c4",
+      "subject": "Phone: the click-away grab is let go while the window is rebuilt on a new screen, and the release that causes is not taken as a click away",
+      "url": "https://github.com/Blapples/SekaiPop/commit/158ec0a23ede1768bc67d3860e9a8c42d25f16c4"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "ae3ec39b75bc87c734168d9bdca42f362cf57eb4",
+      "subject": "hyprmon.sh apply: pass hyprmon's failure on (it exited 0 whatever hyprmon did, so a failed apply was reported and remembered as applied)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/ae3ec39b75bc87c734168d9bdca42f362cf57eb4"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "daf15cf48851742d72a113dd399a7403b95cca9a",
+      "subject": "hyprmon.sh: use hyprmon's own default folder, ~/.config/hyprmon (it ignores XDG_CONFIG_HOME; with it set, the card and hyprmon read different folders)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/daf15cf48851742d72a113dd399a7403b95cca9a"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "d113d3f1d743a4f5a8a82c7f4ddd4c82efa99a32",
+      "subject": "shell.qml: start HyprmonService with the shell (it only existed once Settings > Hyprland was opened, so no switching on plug / unplug and no no-screen check until then)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/d113d3f1d743a4f5a8a82c7f4ddd4c82efa99a32"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "a8343a143eb81d3fd5e5eff83c973090466ec559",
+      "subject": "displays.sh apply: check every spec before the first is sent (a bad one after a good one left the good screen changed) + test",
+      "url": "https://github.com/Blapples/SekaiPop/commit/a8343a143eb81d3fd5e5eff83c973090466ec559"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "ed32751aa9aaeb46bd5063455adbe83dde9bd9ff",
+      "subject": "Displays (hyprmon): Go back keeps VRR \"fullscreen only\" (the snapshot read Hyprland's on / off and sent 1); one vrrPolicy() for the draft and the snapshot + test",
+      "url": "https://github.com/Blapples/SekaiPop/commit/ed32751aa9aaeb46bd5063455adbe83dde9bd9ff"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "dfd86a119632767a45aa66347ef47460e4ee806b",
+      "subject": "hyprmon auto-switch: a plug during the Apply countdown is kept and chosen when it ends; \"never no screen\" still runs meanwhile; a guard-only read no longer marks the screens as handled (HyprmonMath.topologyStep + tests)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/dfd86a119632767a45aa66347ef47460e4ee806b"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "c9f065e4127c0fa3874529b256b6a49f91cee0cc",
+      "subject": "hyprmon auto-switch: monitor events in the quiet time after an apply are checked once it ends instead of dropped (a real unplug could be lost)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/c9f065e4127c0fa3874529b256b6a49f91cee0cc"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "06ecb8b2c1721443bad9ccdf7384308d0ba46293",
+      "subject": "Display handler: switching sets the other tool's monitor rules aside (hyprmon.lua / monitors.lua), so a reload loads only the chosen one's; SekaiPop with no monitors.lua saves the screens as they are (display-handler.sh + test); displays.sh takes HYPR_DIR",
+      "url": "https://github.com/Blapples/SekaiPop/commit/06ecb8b2c1721443bad9ccdf7384308d0ba46293"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "467e81eb1dfd1809baaa36bee9e313ec98cd8077",
+      "subject": "hyprmon.sh list: keep the ordered names in a variable instead of a PID-named file in /tmp (predictable, and `>` follows a symlink planted there)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/467e81eb1dfd1809baaa36bee9e313ec98cd8077"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "48109ba69a34d95c4dd72c9f6b8a78741227c718",
+      "subject": "HyprmonService.saveProfile: the profile goes through a mktemp file (0600, fresh name) removed by a trap, not a guessable /tmp path written with `>`",
+      "url": "https://github.com/Blapples/SekaiPop/commit/48109ba69a34d95c4dd72c9f6b8a78741227c718"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "0199180feec641fb8e47356ebfb88345c729e345",
+      "subject": "HyprmonService.apply: run the no-screen check after a failed apply too (an undock with the panel off and a failing hyprmon left no screen on)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/0199180feec641fb8e47356ebfb88345c729e345"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "0c0c35d12fa2cb97627b91dc3d9c014b35ffc097",
+      "subject": "Displays: a mirroring screen is never the main one (picker, setMain, the read-time and turn-off fallbacks): it has no place in the layout, so Placed did nothing",
+      "url": "https://github.com/Blapples/SekaiPop/commit/0c0c35d12fa2cb97627b91dc3d9c014b35ffc097"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "c40a1342b54b4bb6552650546aad11c096016c30",
+      "subject": "Displays (hyprmon): Keep follows a rename of its target profile, forgets a deleted one, and never makes a profile that is no longer there",
+      "url": "https://github.com/Blapples/SekaiPop/commit/c40a1342b54b4bb6552650546aad11c096016c30"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "86490694f182d2a1d8893059713aa7b77e20f5a4",
+      "subject": "HyprmonService: commands wait their turn in a queue instead of being refused while one runs (a Keep or an automatic switch during a rename was lost) + queue test",
+      "url": "https://github.com/Blapples/SekaiPop/commit/86490694f182d2a1d8893059713aa7b77e20f5a4"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "4d3b4ebc9a29d24c7abe3930f6aa5a32c74974da",
+      "subject": "Displays: a screen read started before an Apply no longer moves back the workspaces that Apply just noted (reads remember the Apply they started in) + test",
+      "url": "https://github.com/Blapples/SekaiPop/commit/4d3b4ebc9a29d24c7abe3930f6aa5a32c74974da"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "e1575c1b0170708b5ab45595a13019db1753dda6",
+      "subject": "hyprmon.sh apply: rename a mirror's source to the connector its screen is on now (hyprmon matches screens by hardware id but sends the saved name), via a private copy of the profile + tests",
+      "url": "https://github.com/Blapples/SekaiPop/commit/e1575c1b0170708b5ab45595a13019db1753dda6"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "977022c942d8afb700d58930e0699ae7d63256fd",
+      "subject": "Displays (hyprmon): Save screens as empties its field once the save is taken (Enter, then the focus change, submitted twice: saved and applied the profile twice)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/977022c942d8afb700d58930e0699ae7d63256fd"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "ded25e1e1f5af6ab2df732391a9d1b2aa2882a3a",
+      "subject": "HyprmonService: hyprmon commands still waiting when the handler is switched to SekaiPop are dropped (a save's apply could run after the switch and bring hyprmon's rules back) + queue test",
+      "url": "https://github.com/Blapples/SekaiPop/commit/ded25e1e1f5af6ab2df732391a9d1b2aa2882a3a"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "75444e2b30d573bfdccd818e901d0f996d35eb94",
+      "subject": "HyprmonService: a waiting save / apply follows a rename of its profile and is dropped on its delete (a Keep queued during a rename saved under the old name) + queue test",
+      "url": "https://github.com/Blapples/SekaiPop/commit/75444e2b30d573bfdccd818e901d0f996d35eb94"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "ca3b72fe7bdb92f38196208079f95ef50e4c8ba6",
+      "subject": "HyprmonService: a command's completion handler that throws no longer stalls the queue (every later command waited for ever) + test",
+      "url": "https://github.com/Blapples/SekaiPop/commit/ca3b72fe7bdb92f38196208079f95ef50e4c8ba6"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "92aecfc3b511bec933324696d0a8f7d11bca8fcc",
+      "subject": "Displays (hyprmon): after a delete the picked profile moves to the one on now, or the first in the order, instead of none",
+      "url": "https://github.com/Blapples/SekaiPop/commit/92aecfc3b511bec933324696d0a8f7d11bca8fcc"
+    },
+    {
+      "author": "Ostrogoth",
+      "sha": "e33f5dda185e3796b123552d611ac0118db9487e",
+      "subject": "Display handler: say \"Switching to … once the current change is done\" when the switch has to wait for a running command",
+      "url": "https://github.com/Blapples/SekaiPop/commit/e33f5dda185e3796b123552d611ac0118db9487e"
+    },
+    {
+      "author": "pipikatze",
+      "sha": "1d52c744d46dc995dcd3359ee279bd20ddbc6438",
+      "subject": "Keep ancestor tray menus open during submenu navigation",
+      "url": "https://github.com/Blapples/SekaiPop/commit/1d52c744d46dc995dcd3359ee279bd20ddbc6438"
+    },
+    {
+      "author": "pipikatze",
+      "sha": "1b7cece362c6b394a61ccfc9ad11797c7b44000e",
+      "subject": "Test tray submenu navigation and ancestor handle lifetime",
+      "url": "https://github.com/Blapples/SekaiPop/commit/1b7cece362c6b394a61ccfc9ad11797c7b44000e"
+    },
+    {
+      "author": "Masshiro",
+      "sha": "c59dc58ad122ed9fcd5f806d7ea8a5d26a0cb85d",
+      "subject": "Merge pull request #179 from pipikatze/fix/tray-submenu-lifecycle",
+      "url": "https://github.com/Blapples/SekaiPop/commit/c59dc58ad122ed9fcd5f806d7ea8a5d26a0cb85d"
+    },
+    {
+      "author": "Masshiro",
+      "sha": "452d389540813e1b30d5eb668dd14d5d14816d02",
+      "subject": "Merge pull request #167 from Raekh/display-handler",
+      "url": "https://github.com/Blapples/SekaiPop/commit/452d389540813e1b30d5eb668dd14d5d14816d02"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "6266536adbfdcd31d2d315f9b7aa37596f4b526f",
+      "subject": "Shell font: pick the font the shell itself uses (issue #162)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/6266536adbfdcd31d2d315f9b7aa37596f4b526f"
+    },
+    {
+      "author": "Masshiro",
+      "sha": "e1e937d415511d7477d76208f74ee481687fec7e",
+      "subject": "Merge pull request #180 from masshirodev/feature/shell-font",
+      "url": "https://github.com/Blapples/SekaiPop/commit/e1e937d415511d7477d76208f74ee481687fec7e"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "25a6d84863d27bbb133e32e930480c6da70a729f",
+      "subject": "Displays (hyprmon): profiles named in hyprmon's own app work, hyprmon in ~/go/bin is found, and a new profile goes last",
+      "url": "https://github.com/Blapples/SekaiPop/commit/25a6d84863d27bbb133e32e930480c6da70a729f"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "2b32aa247e4133a045e616028fcae296f67886a1",
+      "subject": "Displays (hyprmon): re-running install.sh keeps hyprmon.lua and its line in hyprland.lua, and makes no monitors.lua beside them",
+      "url": "https://github.com/Blapples/SekaiPop/commit/2b32aa247e4133a045e616028fcae296f67886a1"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "b058fc46d3ff05c0106f93b74f65980a19739242",
+      "subject": "Displays (hyprmon): the monitor files follow the display handler however it changes, and the card says when hyprmon is missing",
+      "url": "https://github.com/Blapples/SekaiPop/commit/b058fc46d3ff05c0106f93b74f65980a19739242"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "f0f22c8fcb6b2a5bfb51c12199adc5809e843748",
+      "subject": "Displays: workspaces coming back to a screen are moved in one ordered hyprctl batch, and Keep writes no monitors.lua while hyprmon is the handler but missing",
+      "url": "https://github.com/Blapples/SekaiPop/commit/f0f22c8fcb6b2a5bfb51c12199adc5809e843748"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "7b6fc906ae21b689f7cd2042140d4882e10e5e37",
+      "subject": "Displays (hyprmon): changelog lines for the hyprmon handler (#167), its follow-ups and the tray submenus (#179); DISPLAYS.md and DEVLOG",
+      "url": "https://github.com/Blapples/SekaiPop/commit/7b6fc906ae21b689f7cd2042140d4882e10e5e37"
+    },
+    {
+      "author": "Masshiro",
+      "sha": "d4de2f3ea5c9765fd48eeb9aaf6b8a2e343284ab",
+      "subject": "Merge pull request #181 from masshirodev/fix/hyprmon-followups",
+      "url": "https://github.com/Blapples/SekaiPop/commit/d4de2f3ea5c9765fd48eeb9aaf6b8a2e343284ab"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "cbb705b7073210510880453f4df8e99de1683239",
+      "subject": "Tests: one runner for the whole suite (sekaipop/tests/run-all.sh), and docs/TESTS.md",
+      "url": "https://github.com/Blapples/SekaiPop/commit/cbb705b7073210510880453f4df8e99de1683239"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "a3ad81d1b275a751b0d7651a1d2aa07d4f716bd6",
+      "subject": "Tests: the analyzer test writes only into a folder of its own, and leaves the checkout alone",
+      "url": "https://github.com/Blapples/SekaiPop/commit/a3ad81d1b275a751b0d7651a1d2aa07d4f716bd6"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "3261dd62f3b6e119731222b2a93c4eff7e13466c",
+      "subject": "Tests: the capsule dots are coloured by workspace number (d9a7d0c)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/3261dd62f3b6e119731222b2a93c4eff7e13466c"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "18f195a1773953abc494fca64850f95d4b56eb4e",
+      "subject": "Tests: the dock takes the keyboard for the timer card too; the Files stack is still one (5734799)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/18f195a1773953abc494fca64850f95d4b56eb4e"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "231935e0d641eb0a7e5f5d3b09232f9629716914",
+      "subject": "Tests: the lockscreen's sleep also stops the fingerprint reader (5757f32)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/231935e0d641eb0a7e5f5d3b09232f9629716914"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "2d6b30642f5f55a1fa380e8fb7dfab728e210c6c",
+      "subject": "Tests: wallpaper changes run the shell hooks (646d24f)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/2d6b30642f5f55a1fa380e8fb7dfab728e210c6c"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "9675251485f07de0bf52e3ac1f13dfdb43658674",
+      "subject": "Tests: the lyrics source test follows the widget's later, deliberate changes",
+      "url": "https://github.com/Blapples/SekaiPop/commit/9675251485f07de0bf52e3ac1f13dfdb43658674"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "9e55e129f23f7f8daed41d66aab04281e594503d",
+      "subject": "Tests: the power-press test reads only the lower button's own stack",
+      "url": "https://github.com/Blapples/SekaiPop/commit/9e55e129f23f7f8daed41d66aab04281e594503d"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "dbfd9c1c3cc0cda711fa85c9df42ecbd5f0c856e",
+      "subject": "Tests: a centred popup keeps its bleed on every side",
+      "url": "https://github.com/Blapples/SekaiPop/commit/dbfd9c1c3cc0cda711fa85c9df42ecbd5f0c856e"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "d77907356468c40aa1c3a2f76f181672565da55f",
+      "subject": "Tests: a FINAL Item name is free in a Scope (KeybindsPanel's layer)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/d77907356468c40aa1c3a2f76f181672565da55f"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "405b48a5fba45bb676e32f283d39d68827139081",
+      "subject": "Tests: the hourly labels follow the clock's 12 / 24-hour setting (42a3f49)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/405b48a5fba45bb676e32f283d39d68827139081"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "31e39d5b7b06100a62aec64390cd9db55b3f9f46",
+      "subject": "Keybinds: the List view scrolls by the shell's wheel step, like every other list",
+      "url": "https://github.com/Blapples/SekaiPop/commit/31e39d5b7b06100a62aec64390cd9db55b3f9f46"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "ed27649f754ea22a488c647a10024a1157a457bf",
+      "subject": "Tests: the wheel test reads mt. as Theme., and lists the two areas with a wheel of their own",
+      "url": "https://github.com/Blapples/SekaiPop/commit/ed27649f754ea22a488c647a10024a1157a457bf"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "b38414ee908a705606d7aad754f503dc9c08cf09",
+      "subject": "Plugins: an install shows its progress when git isn't in English",
+      "url": "https://github.com/Blapples/SekaiPop/commit/b38414ee908a705606d7aad754f503dc9c08cf09"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "7ac33acf1bf57041eddb948c858f2a26729ddc4f",
+      "subject": "Docs: DEVLOG for the red tests: each failure, its cause and its fix",
+      "url": "https://github.com/Blapples/SekaiPop/commit/7ac33acf1bf57041eddb948c858f2a26729ddc4f"
+    },
+    {
+      "author": "Masshiro",
+      "sha": "adb83bba6d11daf9b2f53f87679633f76d1984b9",
+      "subject": "Merge pull request #182 from masshirodev/fix/red-tests",
+      "url": "https://github.com/Blapples/SekaiPop/commit/adb83bba6d11daf9b2f53f87679633f76d1984b9"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "b8a9e181c378ed341c05bb71cd856a8757b53067",
+      "subject": "Themes: keep several named custom palettes (issue #164)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/b8a9e181c378ed341c05bb71cd856a8757b53067"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "6714ecfd0c7fc11728f4859be1ce463f9a47edb5",
+      "subject": "Tests: the Palette tool's saved-palettes row is a sideways row with its own wheel handler, like favourites (issue #164)",
+      "url": "https://github.com/Blapples/SekaiPop/commit/6714ecfd0c7fc11728f4859be1ce463f9a47edb5"
+    },
+    {
+      "author": "Masshiro",
+      "sha": "8e91281657d224d82870edba8c7db171487d30d7",
+      "subject": "Merge pull request #183 from masshirodev/feature/custom-palettes",
+      "url": "https://github.com/Blapples/SekaiPop/commit/8e91281657d224d82870edba8c7db171487d30d7"
+    },
+    {
+      "author": "masshirodev",
+      "sha": "fdee25df48976d5db533773fb0cd1887728db2ff",
+      "subject": "Settings: a change made while the shell starts no longer resets every other option",
+      "url": "https://github.com/Blapples/SekaiPop/commit/fdee25df48976d5db533773fb0cd1887728db2ff"
+    },
+    {
+      "author": "Masshiro",
+      "sha": "da9f4f598d9b28cd3156513c1828feb65e48f1a3",
+      "subject": "Merge pull request #184 from masshirodev/fix/settings-lost-on-startup",
+      "url": "https://github.com/Blapples/SekaiPop/commit/da9f4f598d9b28cd3156513c1828feb65e48f1a3"
+    }
+  ]
+}

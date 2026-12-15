@@ -1,6 +1,6 @@
 id = "tansu"
 name = "Tansu"
-version = "3.1.3"
+version = "3.1.4"
 summary = "A keycap desktop with a phone control centre: bar, dock, lock screen, widgets and more"
 description = """Tansu brings SekaiPop's keycap desktop to Ryoku as separate parts: the bar with its equalizer pad and visualizers, the phone app drawer, the dock, the lock screen, notification cards, the volume plate, the password prompt, the overview board, the shortcut board, the recording pill, the power rail, the wallpaper phone and the desktop widgets. The complete subshell adds the phone itself: quick controls, notifications, media and lyrics, wallpapers and Tansu's settings."""
 license = "GPL-3.0-only"
@@ -13,6 +13,9 @@ surface = "#111418"
 preview = "preview.webp"
 official = true
 screenshots = ["screenshots/subshell/quick-panel.webp", "screenshots/subshell/settings.webp", "screenshots/subshell/wallpapers.webp", "screenshots/subshell/applications.webp", "screenshots/subshell/quick-panel-detail.webp", "screenshots/subshell/settings-detail.webp", "screenshots/subshell/wallpapers-detail.webp", "screenshots/subshell/desktop.webp"]
+
+downloadPaused = true
+downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
 
 [shell]
 entry = "qml/Scene.qml"
