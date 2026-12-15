@@ -1,9 +1,9 @@
-import "dash"
 import QtQuick.Layouts
 import "../../config"
 import "../../components"
 import "../../components/filedialog"
 import "../../services"
+import "dash"
 
 GridLayout {
     id: root

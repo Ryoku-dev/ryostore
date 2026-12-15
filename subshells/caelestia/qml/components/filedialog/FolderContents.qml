@@ -101,11 +101,7 @@ Item {
             flickable: view
         }
 
-        // Ryoku: the port's FileSystemModel is a QML object with an `entries`
-        // list (upstream's is a C++ list model), so the view takes its entries.
-        model: folderModel.entries
-
-        readonly property FileSystemModel folderModel: FileSystemModel {
+        model: FileSystemModel {
             path: {
                 if (root.dialog.cwd[0] === "Home")
                     return Paths.home + `/${root.dialog.cwd.slice(1).join("/")}`;
@@ -162,7 +158,7 @@ Item {
         id: item
 
         required property int index
-        required property var modelData
+        required property FileSystemEntry modelData
 
         readonly property real nonAnimHeight: icon.implicitHeight + name.anchors.topMargin + name.implicitHeight + Tokens.padding.medium * 2
 

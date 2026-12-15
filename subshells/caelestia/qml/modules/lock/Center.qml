@@ -1,9 +1,9 @@
-import "center"
 import QtQuick
 import QtQuick.Layouts
 import "../../config"
 import "../../components"
 import "../../services"
+import "center"
 
 ColumnLayout {
     id: root

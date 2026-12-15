@@ -12,7 +12,6 @@ ClippingRectangle {
     radius: IrisStyle.radiusCard
     color: IrisStyle.fillQuiet
     IrisWallpaperView {
-        reuseBackdrop: true
         live: false
         anchors.fill: parent
         screen: GlobalStates.focusedScreen

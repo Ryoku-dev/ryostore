@@ -3,7 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import shell.services as RyokuServices
+import shell.services as Ryoku
 import "../config"
 import "../port/models"
 import "."
@@ -12,16 +12,16 @@ import "../utils"
 Searcher {
     id: root
 
-    readonly property string fallback: Qt.resolvedUrl("../assets/preview.webp").toString().replace(/^file:\/\//, "")
+    readonly property string fallback: Paths.absolutePath("root:/assets/wallpaper.webp")
 
     property bool showPreview: false
     readonly property string current: showPreview ? previewPath : actualCurrent
     property string previewPath
-    readonly property string actualCurrent: RyokuServices.Session.wallpaper || fallback
+    readonly property string actualCurrent: Ryoku.Session.wallpaper || fallback
     property bool previewColourLock
     property bool pendingPreviewClear
 
-    function getCategoryFor(w: var): string {
+    function getCategoryFor(w: FileSystemEntry): string {
         let category = w.parentDir.slice(Paths.wallsdir.length + 1);
         if (category.includes("/"))
             category = category.slice(0, category.indexOf("/"));
@@ -39,8 +39,6 @@ Searcher {
     function preview(path: string): void {
         previewPath = path;
         showPreview = true;
-
-        Colours.showPreview = false;
     }
 
     function stopPreview(): void {
@@ -56,7 +54,7 @@ Searcher {
             Colours.showPreview = false;
     }
 
-    listValues: wallpapers.entries
+    list: wallpapers.entries
     key: "relativePath"
     useFuzzy: GlobalConfig.launcher.useFuzzy.wallpapers
     extraOpts: useFuzzy ? ({}) : ({
@@ -88,5 +86,4 @@ Searcher {
         path: Paths.wallsdir
         filter: FileSystemModel.Images | FileSystemModel.Videos
     }
-
 }

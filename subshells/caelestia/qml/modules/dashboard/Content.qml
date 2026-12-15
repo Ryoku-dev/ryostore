@@ -45,8 +45,8 @@ Item {
         return allTabs.filter(tab => tab.enabled);
     }
 
-    readonly property real nonAnimWidth: view.implicitWidth + viewWrapper.anchors.margins * 2
-    readonly property real nonAnimHeight: tabs.implicitHeight + tabs.anchors.topMargin + view.implicitHeight + viewWrapper.anchors.margins * 2
+    readonly property real nonAnimWidth: dashboardTabs.length > 0 ? view.implicitWidth + viewWrapper.anchors.margins * 2 : 0
+    readonly property real nonAnimHeight: dashboardTabs.length > 0 ? tabs.implicitHeight + tabs.anchors.topMargin + view.implicitHeight + viewWrapper.anchors.margins * 2 : 0
 
     implicitWidth: nonAnimWidth
     implicitHeight: nonAnimHeight
@@ -80,7 +80,7 @@ Item {
         Flickable {
             id: view
 
-            readonly property int currentIndex: root.screenState.dashboardTab
+            readonly property int currentIndex: Math.min(root.screenState.dashboardTab, repeater.count - 1)
             readonly property Item currentItem: {
                 CUtils.dependency(repeater.count); // Trigger update on count change
                 return repeater.itemAt(currentIndex);
@@ -123,8 +123,6 @@ Item {
 
             RowLayout {
                 id: row
-                width: implicitWidth
-                height: implicitHeight
 
                 Repeater {
                     id: repeater
@@ -133,17 +131,28 @@ Item {
                         values: root.dashboardTabs
                     }
 
+                    onCountChanged: {
+                        if (root.screenState.dashboardTab >= count)
+                            root.screenState.dashboardTab = Math.max(0, count - 1);
+                    }
+
                     delegate: Loader {
                         id: paneLoader
 
                         required property int index
                         required property var modelData
-                        active: index === view.currentIndex
 
                         Layout.alignment: Qt.AlignTop
 
                         sourceComponent: modelData.component
 
+                        Component.onCompleted: active = Qt.binding(() => {
+                            if (index === view.currentIndex)
+                                return true;
+                            const vx = Math.floor(view.visibleArea.xPosition * view.contentWidth);
+                            const vex = Math.floor(vx + view.visibleArea.widthRatio * view.contentWidth);
+                            return (vx >= x && vx <= x + implicitWidth) || (vex >= x && vex <= x + implicitWidth);
+                        })
                     }
                 }
             }

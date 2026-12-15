@@ -35,7 +35,6 @@ Item {
     PlayerBase {
         id: playerBase
         player: root.player
-        positionUpdatesActive: root.motion
     }
     
     // Theme seed for the whole player. Defaults to the album-art colour (floating popup
@@ -91,7 +90,6 @@ Item {
             edgeHeight: 35
             visualizerPoints: root.visualizerPoints
             active: playerBase.effectiveIsPlaying
-            animate: root.motion
             playerColor: root.themeSourceColor
         }
         
@@ -259,18 +257,7 @@ Item {
                         }
                     }
                     
-                    Item {
-                        Layout.fillWidth: true
-                        implicitHeight: classicPager.implicitHeight
-                        PlayerPager {
-                            id: classicPager
-                            anchors.centerIn: parent
-                            color: Appearance.zzzEverywhere ? Appearance.zzz.ink
-                                : Appearance.inirEverywhere
-                                ? playerBase.inirText
-                                : (effectiveColors?.colOnLayer0 ?? Appearance.colors.colOnLayer0)
-                        }
-                    }
+                    Item { Layout.fillWidth: true }
                     
                     StyledText {
                         text: playerBase.lengthText

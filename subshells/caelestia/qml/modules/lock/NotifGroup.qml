@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Widgets
 import Quickshell.Services.Notifications
 import "../../config"
 import "../../components"
@@ -220,7 +219,7 @@ StyledRect {
 
             Repeater {
                 model: ScriptModel {
-                    values: root.notifs.slice(0, Config.notifs.groupPreviewNum) as Array
+                    values: root.notifs.slice(0, root.Config.notifs.groupPreviewNum) as Array
                 }
 
                 NotifLine {
@@ -285,7 +284,7 @@ StyledRect {
                 sourceComponent: ColumnLayout {
                     Repeater {
                         model: ScriptModel {
-                            values: root.notifs.slice(Config.notifs.groupPreviewNum) as Array
+                            values: root.notifs.slice(root.Config.notifs.groupPreviewNum) as Array
                         }
 
                         NotifLine {}

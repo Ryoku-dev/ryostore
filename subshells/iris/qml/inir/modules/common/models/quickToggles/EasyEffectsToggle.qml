@@ -23,7 +23,10 @@ QuickToggleModel {
     }
 
     altAction: () => {
-        EasyEffects.openWindow()
+        ShellExec.execFishOrBashOneLiner(
+            "flatpak run com.github.wwmm.easyeffects; or easyeffects",
+            "flatpak run com.github.wwmm.easyeffects || easyeffects"
+        )
         GlobalStates.sidebarRightOpen = false
     }
 

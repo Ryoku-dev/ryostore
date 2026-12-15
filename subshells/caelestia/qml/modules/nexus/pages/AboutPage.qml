@@ -37,11 +37,11 @@ PageBase {
 
         Process {
             running: true
-            command: ["ryoku-shell", "--version"]
+            command: ["ryoku", "--version"]
             stdout: StdioCollector {
                 onStreamFinished: {
-                    const match = text.match(/(\d+(?:\.\d+)+)/);
-                    root.cliVersion = match ? match[1] : text.trim();
+                    const m = text.match(/(\d+(?:\.\d+)+)/);
+                    root.cliVersion = m ? m[1] : text.trim();
                 }
             }
         }

@@ -1,11 +1,11 @@
 pragma Singleton
 
-import ".."
 import QtQuick
 import Quickshell
 import "../../../config"
 import "../../../port/i18n"
 import "../../../utils"
+import ".."
 
 Searcher {
     id: root
@@ -80,12 +80,11 @@ Searcher {
 
         function onClicked(list: AppList): void {
             list.screenState.launcher = false;
-            const suffix = variant === "tonalspot" ? "tonal-spot"
-                : variant === "fruitsalad" ? "fruit-salad" : variant;
-            Quickshell.execDetached([
-                "ryoku-hub", "desktop", "matugen", "set",
-                JSON.stringify({ schemeType: `scheme-${suffix}` })
-            ]);
+            apply();
+        }
+
+        function apply(): void {
+            Quickshell.execDetached(["ryoku-hub", "desktop", "matugen", "set", JSON.stringify({ schemeType: `scheme-${variant.replace("tonalspot", "tonal-spot").replace("fruitsalad", "fruit-salad")}` })]);
         }
     }
 }

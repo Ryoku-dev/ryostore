@@ -59,10 +59,10 @@ Searcher {
     }
 
     function selector(item: var): string {
-        return keys.map(k => item?.[k] ?? "").join(" ");
+        return keys.map(k => item[k]).join(" ");
     }
 
-    listValues: appDb.apps
+    list: appDb.apps
     useFuzzy: GlobalConfig.launcher.useFuzzy.apps
 
     AppDb {

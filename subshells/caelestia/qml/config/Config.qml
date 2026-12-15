@@ -1,10 +1,11 @@
-// Generated from caelestia-dots/shell b51fdb35ca7a14ac5a49e0d94fc5de2d79756aed. Do not edit.
+// Generated from caelestia-dots/shell plugin/src/Caelestia/Config. Do not edit.
 pragma Singleton
 
 import QtQuick
 import Quickshell
 
 Singleton {
+    readonly property bool enabled: GlobalConfig.enabled
     readonly property QtObject appearance: GlobalConfig.appearance
     readonly property QtObject general: GlobalConfig.general
     readonly property QtObject background: GlobalConfig.background

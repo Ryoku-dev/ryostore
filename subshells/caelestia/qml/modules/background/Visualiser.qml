@@ -9,30 +9,24 @@ import "../../port/services"
 import "../../components"
 import "../../services"
 
-// Ryoku: one face of the caelestia-widgets desktop widget set. Upstream fills
-// the background layer behind the windows; here it is a widget Ryoku's host
-// places and sizes, a band as wide as half the screen. Ryogami draws the
-// wallpaper in its own process, so the blur behind the bars
-// (background.visualiser.blur) has no wallpaper item to sample.
 Item {
     id: root
 
     required property ShellScreen screen
-    property Item wallpaper: null
+    property Item wallpaper // Ryoku: a widget, with no wallpaper item to blur
 
-    implicitWidth: Math.round((screen?.width ?? 1920) * 0.5)
-    implicitHeight: Math.round((screen?.height ?? 1080) * 0.25)
+    implicitWidth: Math.round(screen.width / 2)
+    implicitHeight: Math.round(screen.height / 4)
 
-    // background.visualiser.enabled is the widget host's caelestiaVisualiserEnabled here
     readonly property bool shouldBeActive: (!Config.background.visualiser.autoHide || (Hypr.monitorFor(screen)?.activeWorkspace?.toplevels?.values.every(t => t.lastIpcObject?.floating) ?? true))
-    property real offset: shouldBeActive ? 0 : (screen?.height ?? 0) * 0.2
+    property real offset: shouldBeActive ? 0 : screen.height * 0.2
 
     opacity: shouldBeActive ? 1 : 0
 
     Loader {
         asynchronous: true
         anchors.fill: parent
-        active: root.opacity > 0 && Config.background.visualiser.blur && root.wallpaper !== null
+        active: root.opacity > 0 && Config.background.visualiser.blur && root.wallpaper
 
         sourceComponent: MultiEffect {
             source: root.wallpaper
@@ -76,6 +70,7 @@ Item {
                     secondaryColor: Qt.alpha(Colours.palette.m3inversePrimary, 0.7)
                     rounding: Tokens.rounding.medium * Config.background.visualiser.rounding
                     spacing: Tokens.spacing.extraSmall * Config.background.visualiser.spacing
+                    centerGap: Config.background.visualiser.centerGap
                     animationDuration: Tokens.anim.durations.normal
 
                     Behavior on anchors.leftMargin {

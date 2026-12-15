@@ -132,7 +132,7 @@ IrisWidgetFace {
             radius: root.innerRadius
             color: root.fill
             TextInput {
-                cursorDelegate: TextCursor { accent: root.accent }
+                cursorDelegate: TextCursor { accent: IrisStyle.accent }
                 id: entry
                 anchors.fill: parent
                 anchors.leftMargin: root.dp(10)
