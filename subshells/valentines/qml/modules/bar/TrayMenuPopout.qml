@@ -511,7 +511,6 @@ PanelWindow {
                                             anchors.fill: parent
                                             radius: 12
                                             enabled: rowWrap.modelData.enabled
-                                            pressScale: 0.97
                                             opacity: rowWrap.modelData.enabled ? 1.0 : 0.38
                                             onClicked: {
                                                 var entry = rowWrap.modelData;
