@@ -4,11 +4,14 @@ CavaProvider 1.0 CavaProvider.qml
 singleton Cpu 1.0 Cpu.qml
 DiskInfo 1.0 DiskInfo.qml
 singleton Gpu 1.0 Gpu.qml
+HyprDevices 1.0 HyprDevices.qml
+HyprExtras 1.0 HyprExtras.qml
+HyprKeyboard 1.0 HyprKeyboard.qml
+LyricCandidate 1.0 LyricCandidate.qml
 singleton Lyrics 1.0 Lyrics.qml
 singleton Memory 1.0 Memory.qml
 singleton NetworkUsage 1.0 NetworkUsage.qml
 ServiceRef 1.0 ServiceRef.qml
 singleton SessionManager 1.0 SessionManager.qml
 singleton Storage 1.0 Storage.qml
-SystemMonitor 1.0 SystemMonitor.qml
 singleton Weather 1.0 Weather.qml

@@ -326,7 +326,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/services/WallpaperService.qml
 
-- L654 `IpcHandler {`; keys: dynamic (b01c5dd852d56c65)
+- L656 `IpcHandler {`; keys: dynamic (b01c5dd852d56c65)
 
 ### sekaipop/modules/sekai/quickPanel/QuickPanel.qml
 

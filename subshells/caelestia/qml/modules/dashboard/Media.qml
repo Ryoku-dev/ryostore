@@ -1,4 +1,3 @@
-import "media"
 import QtQuick
 import QtQuick.Layouts
 import "../../port/shapes"
@@ -6,6 +5,7 @@ import "../../config"
 import "../../port/i18n"
 import "../../components"
 import "../../services"
+import "media"
 
 Item {
     id: root

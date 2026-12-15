@@ -14,9 +14,6 @@ preview = "preview.webp"
 official = true
 screenshots = ["screenshots/subshell/quick-panel.webp", "screenshots/subshell/settings.webp", "screenshots/subshell/wallpapers.webp", "screenshots/subshell/applications.webp", "screenshots/subshell/quick-panel-detail.webp", "screenshots/subshell/settings-detail.webp", "screenshots/subshell/wallpapers-detail.webp", "screenshots/subshell/desktop.webp"]
 
-downloadPaused = true
-downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
-
 [shell]
 entry = "qml/Scene.qml"
 barEntry = "qml/components/bar/tansu/Main.qml"

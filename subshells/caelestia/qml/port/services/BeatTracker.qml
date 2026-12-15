@@ -3,7 +3,9 @@ import QtQuick
 QtObject {
     id: root
 
-    property var provider
+    property var provider: CavaProvider {
+        bars: 20
+    }
     property real bpm: 120
     property var refs: []
     property real floor: 0

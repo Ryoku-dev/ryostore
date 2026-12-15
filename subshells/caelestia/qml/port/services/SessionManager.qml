@@ -1,47 +1,63 @@
 pragma Singleton
 
-import QtQuick
 import Quickshell
 import shell.services as Ryoku
 
-QtObject {
+// Upstream's session verbs over Ryoku's. Ryoku has no hibernate, so both hibernate verbs suspend,
+// as upstream does where hibernate is unavailable. Its sleep and lock signals fed
+// upstream's idle monitors, which Ryoku's idle daemon replaces.
+Singleton {
+    id: root
+
+    property bool locked: false
+
     signal aboutToSleep
     signal resumed
     signal lockRequested
     signal unlockRequested
 
-    function logout(): void { Ryoku.SessionActions.run("logout"); }
-    function suspend(): void { Ryoku.SessionActions.run("suspend"); }
-    function poweroff(): void { Ryoku.SessionActions.run("shutdown"); }
-    function reboot(): void { Ryoku.SessionActions.run("reboot"); }
-    function lock(): void { Ryoku.SessionActions.run("lock"); }
+    function logout(): void {
+        Ryoku.SessionActions.run("logout");
+    }
 
-    function hibernate(): void {
-        Quickshell.execDetached(["notify-send", "Caelestia", "Hibernate is not available through the Ryoku session API"]);
+    function suspend(): void {
+        Ryoku.SessionActions.run("suspend");
     }
 
     function suspendThenHibernate(): void {
-        hibernate();
+        suspend();
     }
 
-    function exec(command): bool {
-        if (!command || !command.length)
-            return false;
-        const verb = String(command[0]).toLowerCase();
-        if (verb === "logout")
-            logout();
-        else if (verb === "shutdown" || verb === "poweroff")
-            poweroff();
-        else if (verb === "reboot")
-            reboot();
-        else if (verb === "suspend" || verb === "sleep")
-            suspend();
-        else if (verb === "hibernate")
-            hibernate();
-        else if (verb === "lock")
-            lock();
-        else
-            return false;
-        return true;
+    function hibernate(): void {
+        suspend();
+    }
+
+    function poweroff(): void {
+        Ryoku.SessionActions.run("shutdown");
+    }
+
+    function reboot(): void {
+        Ryoku.SessionActions.run("reboot");
+    }
+
+    function exec(command: list<string>): bool {
+        // A session manager's command line (`<name>ctl suspend`) means its verb.
+        let name = command[0] ?? "";
+        if (name.endsWith("ctl") && command.length === 2)
+            name = command[1];
+        else if (name.endsWith("ctl") && command.length === 3 && command[1] === "terminate-user" && !command[2])
+            name = "logout";
+
+        const verbs = {
+            logout,
+            suspend,
+            suspendthenhibernate: suspendThenHibernate,
+            hibernate,
+            poweroff,
+            reboot
+        };
+        const verb = verbs[name.replace(/[-_]/g, "").toLowerCase()];
+        verb?.();
+        return !!verb;
     }
 }

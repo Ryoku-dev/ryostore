@@ -9,5 +9,4 @@ PanelWindow {
 
     WlrLayershell.namespace: `caelestia-${name}`
     color: "transparent"
-
 }

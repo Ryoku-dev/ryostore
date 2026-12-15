@@ -1,34 +1,48 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import "../config"
 import "../port/core"
+import "../config"
 import "../port/i18n"
 import "../port/state"
+import "../services"
 
-// Upstream's game mode daemon wrote Hyprland options (animations, blur, gaps,
-// shadows, rounding, tearing) with hyprctl and reloaded the config to undo
-// them. RuntimeState.gameMode is Ryoku's Flags.gameMode, whose game mode makes
-// those changes through the wm seam on every compositor; this keeps the
-// daemon's toasts and its `gameMode` IPC.
 Scope {
     id: root
 
-    property bool ready
+    function applyGameMode(): void {
+        Hypr.extras.applyOptions(GlobalConfig.utilities.gameMode.options);
+    }
 
-    Component.onCompleted: ready = true
+    function syncState(enableDisable: bool): void {
+        if (RuntimeState.gameMode) {
+            root.applyGameMode();
+            if (GlobalConfig.utilities.toasts.gameModeChanged)
+                Toaster.toast(Tr.tr("Game mode enabled"), Tr.tr("Disabled animations, blur, gaps and shadows"), "gamepad");
+        } else if (enableDisable) {
+            Hypr.extras.message("reload");
+            if (GlobalConfig.utilities.toasts.gameModeChanged)
+                Toaster.toast(Tr.tr("Game mode disabled"), Tr.tr("Window effects restored"), "gamepad");
+        }
+    }
+
+    Component.onCompleted: syncState(false)
 
     Connections {
         function onGameModeChanged(): void {
-            if (!root.ready || !GlobalConfig.utilities.toasts.gameModeChanged)
-                return;
-            if (RuntimeState.gameMode)
-                Toaster.toast(Tr.tr("Game mode enabled"), Tr.tr("Disabled animations, blur, gaps and shadows"), "gamepad");
-            else
-                Toaster.toast(Tr.tr("Game mode disabled"), Tr.tr("Window effects restored"), "gamepad");
+            root.syncState(true);
         }
 
         target: RuntimeState
+    }
+
+    Connections {
+        function onConfigReloaded(): void {
+            if (RuntimeState.gameMode)
+                root.applyGameMode();
+        }
+
+        target: Hypr
     }
 
     IpcHandler {
