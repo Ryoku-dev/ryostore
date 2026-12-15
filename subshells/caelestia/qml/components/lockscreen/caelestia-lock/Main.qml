@@ -18,6 +18,7 @@ Item {
         id: loader
 
         anchors.fill: parent
+        focus: true // A loader is a focus scope: without this the password field never gets the keyboard
         active: !!entry.lock && !!entry.screen
 
         sourceComponent: LockSurface {

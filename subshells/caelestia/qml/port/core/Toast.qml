@@ -1,9 +1,8 @@
 import QtQuick
 
-// One toast of the Toaster: closes after its timeout, and stays until every
-// item that locked it (its on-screen card) lets go.
+// Closes after its timeout, then stays until every item that locked it (its card) lets go.
 QtObject {
-    id: toast
+    id: root
 
     enum Type {
         Info,
@@ -16,38 +15,41 @@ QtObject {
     property string message
     property string icon
     property int type: Toast.Info
-    property int timeout
+    property int timeout: 5000
     property bool closed: false
-    property var _locks: []
+    property var locks: []
+
+    readonly property Timer timer: Timer {
+        interval: root.timeout
+        running: true
+        onTriggered: root.close()
+    }
 
     signal finishedClose
 
-    readonly property string resolvedIcon: icon || ["info", "radio_button_checked_unread", "warning", "error"][type]
-    readonly property int resolvedTimeout: timeout > 0 ? timeout : [5000, 5000, 7000, 10000][type]
-
     function close(): void {
         closed = true;
-        if (_locks.length === 0)
+        if (locks.length === 0)
             finishedClose();
     }
 
     function lock(sender: QtObject): void {
-        _locks = _locks.concat([sender]);
-        sender.destroyed.connect(() => unlock(sender));
+        if (!locks.includes(sender))
+            locks = locks.concat([sender]);
     }
 
     function unlock(sender: QtObject): void {
-        const i = _locks.indexOf(sender);
-        if (i < 0)
+        if (!locks.includes(sender))
             return;
-        _locks = _locks.filter(s => s !== sender);
+        locks = locks.filter(s => s !== sender);
         if (closed)
             close();
     }
 
-    property Timer _timer: Timer {
-        interval: toast.resolvedTimeout
-        running: true
-        onTriggered: toast.close()
+    Component.onCompleted: {
+        if (timeout <= 0)
+            timeout = [5000, 5000, 7000, 10000][type];
+        if (!icon)
+            icon = ["info", "check_circle_unread", "warning", "error"][type];
     }
 }

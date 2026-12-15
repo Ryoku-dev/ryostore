@@ -1,8 +1,8 @@
-import "../effects"
 import QtQuick
 import QtQuick.Templates
 import "../../config"
 import ".."
+import "../effects"
 import "../../services"
 
 Slider {

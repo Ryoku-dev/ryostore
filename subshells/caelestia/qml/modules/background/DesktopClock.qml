@@ -9,21 +9,16 @@ import "../../port/state"
 import "../../components"
 import "../../services"
 
-// Ryoku: one face of the caelestia-widgets desktop widget set. Ryoku's widget
-// host places it (upstream's background.desktopClock.position) and Ryogami
-// draws the wallpaper in its own process, so the plate's wallpaper blur
-// (background.desktopClock.background.blur) has no wallpaper item to sample
-// and the plate stays a plain translucent surface.
 Item {
     id: root
 
-    property Item wallpaper: null
+    property Item wallpaper // Ryoku: a widget, with no wallpaper item to blur
     property real absX
     property real absY
 
     property real clockScale: Config.background.desktopClock.scale
     readonly property bool bgEnabled: Config.background.desktopClock.background.enabled
-    readonly property bool blurEnabled: bgEnabled && Config.background.desktopClock.background.blur && !RuntimeState.gameMode && wallpaper !== null
+    readonly property bool blurEnabled: bgEnabled && Config.background.desktopClock.background.blur && wallpaper && !RuntimeState.gameMode
     readonly property bool invertColors: Config.background.desktopClock.invertColors
     readonly property bool useLightSet: Colours.light ? !invertColors : invertColors
     readonly property color safePrimary: useLightSet ? Colours.palette.m3primaryContainer : Colours.palette.m3primary

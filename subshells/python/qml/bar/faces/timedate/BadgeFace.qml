@@ -220,24 +220,24 @@ Item {
                 spacing: widget ? widget.s(widget.isCompact ? 1.5 : 2) : 2
 
                 Repeater {
-                    model: badgeFaceRoot.sideTimeSegments.length
+                    model: badgeFaceRoot.sideTimeSegments
 
                     Row {
                         id: segmentRow
                         required property int index
-                        readonly property string segmentText: badgeFaceRoot.sideTimeSegments[index] || ""
+                        required property string modelData
                         anchors.horizontalCenter: parent.horizontalCenter
                         spacing: widget ? widget.s(widget.isCompact ? 2 : 2.5) : 2.5
 
                         Repeater {
-                            model: segmentRow.segmentText.length
+                            model: segmentRow.modelData.length
 
                             DotMatrixChar {
                                 required property int index
-                                character: segmentRow.segmentText.charAt(index)
+                                character: segmentRow.modelData.charAt(index)
                                 activeColor: {
                                     if (segmentRow.index === 0) return ThemeBackend.blue;
-                                    if (segmentRow.segmentText === "AM" || segmentRow.segmentText === "PM") return ThemeBackend.subtext0;
+                                    if (segmentRow.modelData === "AM" || segmentRow.modelData === "PM") return ThemeBackend.subtext0;
                                     return ThemeBackend.text;
                                 }
                             }

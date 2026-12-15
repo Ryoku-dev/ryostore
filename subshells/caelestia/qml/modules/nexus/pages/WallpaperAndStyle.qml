@@ -15,10 +15,6 @@ import "../common"
 PageBase {
     id: root
 
-    // Ryoku: Ryogami always draws the wallpaper, so upstream's "Display
-    // wallpaper" switch (background.wallpaperEnabled) has nothing to turn off.
-    readonly property bool wallpaperShown: true
-
     title: Tr.tr("Wallpaper & style")
 
     ColumnLayout {
@@ -46,7 +42,7 @@ PageBase {
 
             Loader {
                 anchors.centerIn: parent
-                opacity: root.wallpaperShown ? 0 : 1
+                opacity: 0
                 active: opacity > 0
 
                 sourceComponent: ColumnLayout {
@@ -76,7 +72,7 @@ PageBase {
 
             WallpaperImpl {
                 anchors.fill: parent
-                opacity: root.wallpaperShown ? 1 : 0
+                opacity: 1
 
                 Behavior on opacity {
                     Anim {
@@ -99,7 +95,7 @@ PageBase {
                 type: IconTextButton.Tonal
                 horizontalPadding: Tokens.padding.extraLarge
                 verticalPadding: Tokens.padding.medium
-                disabled: !root.wallpaperShown
+                disabled: false
                 onClicked: root.nState.openSubPage(1) // Wallpaper page
             }
 
@@ -116,8 +112,7 @@ PageBase {
             }
         }
 
-        // Upstream's "Display wallpaper" switch; Ryogami owns the wallpaper
-        // surface, so the row opens its settings instead.
+        // Ryogami draws the wallpaper, so upstream's on and off switch opens its settings
         NavRow {
             first: true
             icon: "wallpaper"

@@ -4,14 +4,15 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Effects
 import Quickshell
+import "../../port/hyprland"
 import Quickshell.Wayland
 import Ryoku.Blobs
 import "../../config"
+import "../../port/state"
 import "../../components"
 import "../../components/containers"
 import "../../services"
 import "../bar"
-import "../../components/misc"
 
 StyledWindow {
     id: root
@@ -21,26 +22,17 @@ StyledWindow {
 
     readonly property ScreenState screenState: ShellState.forScreen(screen)
 
-    readonly property var monitor: Hypr.monitorFor(screen)
-    readonly property bool hasSpecialWorkspace: (monitor?.lastIpcObject.specialWorkspace?.name.length ?? 0) > 0
-    readonly property bool hasFullscreenOnNormalWs: monitor?.activeWorkspace?.toplevels.values.some(t => t.lastIpcObject.fullscreen > 1) ?? false
-    readonly property bool hasFullscreen: {
-        if (hasSpecialWorkspace) {
-            const specialName = monitor?.lastIpcObject.specialWorkspace?.name;
-            if (!specialName)
-                return false;
-            const specialWs = Hypr.workspaces.values.find(ws => ws.name === specialName);
-            return specialWs?.toplevels.values.some(t => t.lastIpcObject.fullscreen > 1) ?? false;
-        }
-        return hasFullscreenOnNormalWs;
-    }
+    readonly property HyprlandMonitor monitor: Hypr.monitorFor(screen)
+    readonly property HyprlandWorkspace specialWs: Hypr.specialWorkspaceFor(monitor)
+    readonly property bool hasFullscreenOnNormalWs: Hypr.hasFullscreenWindowOnWs(monitor?.activeWorkspace)
+    readonly property bool hasFullscreen: Hypr.hasFullscreenWindow(monitor)
 
     property real fsTransitionProg: hasFullscreen ? 1 : 0
     readonly property real sdfBorderOffset: 2 * fsTransitionProg // SDFs joins are not exact, so offset by 2px to ensure nothing shows
-    readonly property real borderThickness: Config.border.thickness * (1 - fsTransitionProg)
-    readonly property real borderRounding: Config.border.rounding * (1 - fsTransitionProg)
+    readonly property real borderThickness: contentItem.Config.border.thickness * (1 - fsTransitionProg)
+    readonly property real roundingScale: (RuntimeState.gameMode && GlobalConfig.utilities.gameMode.options["decoration:rounding"] === 0 ? 0 : 1) * (1 - fsTransitionProg)
     readonly property real shadowOpacity: 0.7 * (1 - fsTransitionProg)
-    readonly property real borderLayoutThickness: hasFullscreen ? 0 : Config.border.thickness
+    readonly property real borderLayoutThickness: hasFullscreen ? 0 : contentItem.Config.border.thickness
 
     property color surfaceColour: Colours.tPalette.m3surface
 
@@ -48,13 +40,13 @@ StyledWindow {
         if (focusGrab.active || panels.popouts.isDetached)
             return 0;
 
-        if (monitor?.lastIpcObject.specialWorkspace?.name || monitor?.activeWorkspace?.toplevels.values.length > 0)
+        if (specialWs || monitor?.activeWorkspace?.toplevels.values.length > 0)
             return 0;
 
         const thresholds = [];
         for (const panel of ["dashboard", "launcher", "session", "sidebar"])
-            if (Config[panel].enabled)
-                thresholds.push(Config[panel].dragThreshold);
+            if (contentItem.Config[panel].enabled)
+                thresholds.push(contentItem.Config[panel].dragThreshold);
         return Math.max(...thresholds);
     }
 
@@ -67,15 +59,23 @@ StyledWindow {
 
     name: "drawers"
     WlrLayershell.exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.layer: (fsTransitionProg > 0 && Config.general.showOverFullscreen) || (hasSpecialWorkspace && hasFullscreenOnNormalWs) ? WlrLayer.Overlay : WlrLayer.Top
-    WlrLayershell.keyboardFocus: screenState.launcher || screenState.session ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    WlrLayershell.layer: (fsTransitionProg > 0 && contentItem.Config.general.showOverFullscreen) || (specialWs && hasFullscreenOnNormalWs) ? WlrLayer.Overlay : WlrLayer.Top
+    WlrLayershell.keyboardFocus: screenState.launcher || (screenState.session && !screenState.sessionHovered) ? focusGrab.available ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
-    mask: hasFullscreen ? emptyRegion : regions
+    mask: hasFullscreen ? emptyRegion : ownsClicks ? null : regions
 
     anchors.top: true
     anchors.bottom: true
     anchors.left: true
     anchors.right: true
+
+    // Without a focus grab the window takes every click while a drawer is open, and closes it itself
+    readonly property bool ownsClicks: focusGrab.active && !focusGrab.available
+
+    function isOutside(x: real, y: real): bool {
+        const within = r => x >= r.x && x < r.x + r.width && y >= r.y && y < r.y + r.height;
+        return within(regions) && !Array.from(regions.regions).some(within);
+    }
 
     Behavior on fsTransitionProg {
         Anim {}
@@ -109,13 +109,13 @@ StyledWindow {
         win: root
     }
 
-    FocusGrab {
+    HyprlandFocusGrab {
         id: focusGrab
 
         active: {
             const s = root.screenState;
-            const conf = Config;
-            if ((s.launcher && conf.launcher.enabled) || (s.session && conf.session.enabled) || (s.sidebar && conf.sidebar.enabled))
+            const conf = root.contentItem.Config;
+            if ((s.launcher && conf.launcher.enabled) || (s.session && !s.sessionHovered && conf.session.enabled) || (s.sidebar && conf.sidebar.enabled))
                 return true;
             if (!conf.dashboard.showOnHover && s.dashboard && conf.dashboard.enabled)
                 return true;
@@ -136,7 +136,7 @@ StyledWindow {
 
     StyledRect {
         anchors.fill: parent
-        opacity: (root.screenState.session && Config.session.enabled) || panels.popouts.detachedMode !== "" ? 0.5 : 0
+        opacity: (root.screenState.session && !root.screenState.sessionHovered && Config.session.enabled) || panels.popouts.detachedMode !== "" ? 0.5 : 0
         color: Colours.palette.m3scrim
 
         Behavior on opacity {
@@ -160,14 +160,14 @@ StyledWindow {
             id: blobGroup
 
             color: root.surfaceColour
-            smoothing: Config.border.smoothing
+            smoothing: root.contentItem.Config.border.smoothing
         }
 
         BlobInvertedRect {
             anchors.fill: parent
             anchors.margins: -50 // Make border thicker to smooth out bulge from closed drawers
             group: blobGroup
-            radius: root.borderRounding
+            radius: Config.border.rounding * root.roundingScale
             borderLeft: bar.implicitWidth - anchors.margins - root.sdfBorderOffset
             borderRight: root.borderThickness - anchors.margins - root.sdfBorderOffset
             borderTop: root.borderThickness - anchors.margins - root.sdfBorderOffset
@@ -258,6 +258,10 @@ StyledWindow {
         bar: bar
         borderThickness: root.borderLayoutThickness
         fullscreen: root.hasFullscreen
+        onPressed: event => {
+            if (root.ownsClicks && root.isOutside(event.x, event.y))
+                focusGrab.cleared();
+        }
 
         Panels {
             id: panels
@@ -307,6 +311,16 @@ StyledWindow {
             popouts: panels.popouts
 
             fullscreen: root.hasFullscreen
+        }
+    }
+
+    Loader {
+        anchors.fill: parent
+        asynchronous: true
+        active: Config.border.screenRounding * root.roundingScale > 0
+
+        sourceComponent: ScreenCorners {
+            radius: Config.border.screenRounding * root.roundingScale
         }
     }
 

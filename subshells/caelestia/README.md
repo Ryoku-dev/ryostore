@@ -2,9 +2,9 @@
 
 Based on Caelestia shell by the caelestia-dots contributors (https://github.com/caelestia-dots/shell).
 
-A faithful plain-QML port of the [Caelestia shell](https://github.com/caelestia-dots/shell) for Ryoku. It carries the upstream framed bar, popouts, dashboard, launcher, utilities drawer and toasts, Nexus settings, session menu, sidebar, notifications, OSD, lock screen, desktop clock and visualiser from revision `b51fdb35ca7a14ac5a49e0d94fc5de2d79756aed`.
+A faithful plain-QML port of the [Caelestia shell](https://github.com/caelestia-dots/shell) for Ryoku. It carries the upstream framed bar, popouts, dashboard, launcher, utilities drawer and toasts, Nexus settings, session menu, sidebar, notifications, OSD, lock screen, desktop clock and visualiser. The pinned upstream revision is in [data/upstream/integration.json](data/upstream/integration.json).
 
-Caelestia keeps its Material 3 layout and motion while Ryoku supplies compositor-neutral workspace and window state on Hyprland, niri and Wayfire. Ryoku also remains the owner of wallpaper, capture, lock, palette and session actions.
+Caelestia keeps its Material 3 layout and motion while Ryoku supplies compositor-neutral workspace and window state on Hyprland, niri and Umbriel. Ryoku also remains the owner of wallpaper, capture, lock, palette and session actions.
 
 The previous catalogue paused downloads with the reason "Delisted due to issues and bugs." Downloads are open again for Hyperion testers after a version-matched measurement in the Hyperion lab on 2026-12-01.
 
@@ -14,7 +14,7 @@ Applying the complete subshell applies the `caelestia-default` preset. Besides t
 
 - `caelestia-launcher` (Caelestia Launcher): upstream's launcher drawer on Ryoku's launcher route. With the whole Caelestia desktop it slides out of the frame, as upstream's launcher shortcut does. Chosen beside another desktop it slides out of the bottom edge of the screen in a window of its own, built when it opens and released after it closes. Its `>scheme` lists the Caelestia presets that are installed.
 - `caelestia-recording` (Caelestia Recorder Card): upstream's screen recorder card from the utilities drawer, standing in the bottom-right corner while a capture runs, with the REC pill, the recording time, pause and stop.
-- `caelestia-lock` (Caelestia Lock Screen): upstream's lock screen inside Ryoku's lock process: the blurred backdrop, clock, profile picture and morphing password field, weather and forecast, the fetch card, media, resources and the notification dock. Ryoku keeps the session lock, PAM and fingerprint; the password goes through the `lock` object Ryoku hands the surface. The dock reads the notification history the frame keeps.
+- `caelestia-lock` (Caelestia Lock Screen): upstream's lock screen inside Ryoku's lock process: the blurred backdrop, clock, profile picture and morphing password field, weather and forecast, the fetch card, media, resources and the notification dock. Ryoku keeps the session lock, PAM and fingerprint; the password goes through the `lock` object Ryoku hands the surface. The dock reads the notification history the frame keeps. The backdrop is always the wallpaper: Ryoku locks first, so upstream's copy of the screen would be black.
 
 The `caelestia-widgets` desktop widget set (Caelestia Clock, Caelestia Visualiser) carries upstream's background-layer clock and visualiser. Add them from Ryoku's Edit desktop list; Ryoku places and enables them, and their look keys (`background.desktopClock.*`, `background.visualiser.*`) stay in Caelestia's settings.
 
@@ -59,6 +59,7 @@ Defaults are generated from the pinned plugin headers. Removing a stored key res
 
 - Wallpaper controls call `ryogami wallpaper`. The utilities' wallpaper playing switch holds or releases Ryogami's playback pause, and Nexus's "Display wallpaper" row opens Ryogami's settings: Ryogami always draws the wallpaper.
 - Nexus's Colours page lists the Caelestia schemes and M3 variants (as the launcher's `>scheme` and `>variant` do) and opens Ryoku's Style page for the colour source. Its Updates page shows Ryoku's update state and opens Ryoku Settings > Updates; its Plugins page opens Ryoku's add-ons and subshell parts.
+- The launcher's `>light` and `>dark`, and Nexus's Dark theme switch, set Ryoku's own light or dark.
 - Weather comes from Ryoku's daemon; Nexus's weather location row opens Ryoku Settings > Time & language.
 - Game mode is Ryoku's game mode (`Flags.gameMode`); the frame keeps upstream's game mode, charger, battery level and keyboard layout toasts.
 - The area picker's shortcuts and `picker` IPC open Ryoshot (`ryoku-shell screenshot`).
@@ -69,14 +70,31 @@ Defaults are generated from the pinned plugin headers. Removing a stored key res
 - Workspace and window actions use the neutral `Wm` facade.
 - Colours follow Ryoku's active `Theme` palette. The launcher's `>scheme` lists the item's `caelestia-<scheme>` presets and applies one with `ryoku-shell shells apply caelestia <preset>`.
 
-See `PROVENANCE.txt` for excluded desktop-owner directories and deliberate native-plugin degradations.
-## Protected upstream maintenance
+See `PROVENANCE.txt` for what is replaced and what works differently from upstream.
 
-The original source revision described above is historical. Current tracking is
-recorded in [data/upstream/integration.json](data/upstream/integration.json).
-The [shortcut audit and announcements](data/KEYBINDINGS.md) distinguish working
-ports from unported legacy definitions. Daily update PRs preserve local adapters
-and contributor history; see the [maintenance guide](../../docs/upstream-maintenance.md).
+## Upstream updates
 
-Automatic updates remain disabled until this shell is repaired and accepted.
-The maintenance metadata version does not indicate a runtime repair.
+The upstream bot follows Caelestia shell `main`, and the Caelestia CLI `main` for
+its colour schemes. Upstream's files are carried with as few edits as possible;
+[data/upstream/divergence.json](data/upstream/divergence.json) lists every edited
+file. Ryoku's side lives in three places the bot never merges:
+
+- `qml/port/`: the native Caelestia plugin's types in plain QML.
+- `qml/config/`: the plugin's settings model. `GlobalConfig.qml`,
+  `TokenConfig.qml` and their enums are generated from the plugin's C++ headers,
+  carried in `data/source/plugin/`.
+- `qml/Scene.qml` and the few adapters `integration.json` lists with a reason.
+
+After an update, from the Store's folder:
+
+```text
+cd tools && python3 -B -m ryostore_tools.upstream.extractors.caelestia_config ../subshells/caelestia
+python3 -B tools/test.py caelestia
+```
+
+The first command regenerates the settings model. The second fails when upstream
+uses a native type, property or import that the adapters do not offer, and names
+it.
+
+The [shortcut audit](data/KEYBINDINGS.md) lists every upstream shortcut; the
+[maintenance guide](../../docs/upstream-maintenance.md) describes the bot.

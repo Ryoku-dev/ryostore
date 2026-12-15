@@ -47,5 +47,27 @@ PageBase {
             stepSize: 5
             onMoved: v => GlobalConfig.sidebar.dragThreshold = v
         }
+
+        SectionHeader {
+            text: Tr.tr("Power panel")
+        }
+
+        ToggleRow {
+            first: true
+            text: Tr.tr("Show on hover")
+            subtext: Tr.tr("Reveal when the cursor reaches the screen edge")
+            checked: Config.session.showOnHover
+            onToggled: GlobalConfig.session.showOnHover = checked
+        }
+
+        StepperRow {
+            last: true
+            label: Tr.tr("Button size")
+            value: TokenConfig.sizes.session.button
+            from: 40
+            to: 96
+            stepSize: 4
+            onMoved: v => TokenConfig.sizes.session.button = v
+        }
     }
 }

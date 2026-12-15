@@ -4,22 +4,19 @@ import QtQuick
 import Quickshell
 
 Singleton {
-    property list<QtObject> list
-    property var listValues: null
-    readonly property var sourceList: listValues ?? list
+    required property list<QtObject> list
     property string key: "name"
     property bool useFuzzy: false
     property var extraOpts: ({})
-    readonly property var validList: sourceList.filter(item => item !== null && item !== undefined)
 
     // Extra stuff for fuzzy
     property list<string> keys: [key]
     property list<real> weights: [1]
 
-    readonly property var fzf: useFuzzy ? [] : new Fzf.Finder(validList, Object.assign({
+    readonly property var fzf: useFuzzy ? [] : new Fzf.Finder(list, Object.assign({
         selector
     }, extraOpts))
-    readonly property list<var> fuzzyPrepped: useFuzzy ? validList.map(e => {
+    readonly property list<var> fuzzyPrepped: useFuzzy ? list.map(e => {
         const obj = {
             _item: e
         };
@@ -34,13 +31,13 @@ Singleton {
 
     function selector(item: var): string {
         // Only for fzf
-        return item?.[key] ?? "";
+        return item[key];
     }
 
     function query(search: string): var {
         search = transformSearch(search.trim().replace(/\s+/g, " "));
         if (!search)
-            return [...validList];
+            return [...list];
 
         if (useFuzzy)
             return Fuzzy.go(search, fuzzyPrepped, Object.assign({
