@@ -1,0 +1,3300 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/valentines",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "NOTICE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9642d4d2bbfabc04952095aa1c7e90ddbb3ed1da903880ae27d1b3a17c051e8c",
+      "size": 820,
+      "source": "NOTICE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b141b571cfba4d1d9810761f55afda17da832c9d23eee24c7d3109014c4e3dc6",
+      "size": 1563,
+      "source": "README.md"
+    },
+    {
+      "destination": "bin/build-shaders.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "3428a6198aeca8cf29876db19882b76aa26fc46070dfee1bd5faeaf30fe8105a",
+      "size": 712,
+      "source": "bin/build-shaders.sh"
+    },
+    {
+      "destination": "bin/lint.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "8cbbdcbdae8aee43de85ba7c8b5d080204b75e0b0cdf0507f982bbf73d642e6e",
+      "size": 1060,
+      "source": "bin/lint.sh"
+    },
+    {
+      "destination": "bin/render-synth.py",
+      "install": true,
+      "mode": "0755",
+      "sha256": "8025a0725c2b3fc528a4d8eb195b9c1d2cccf1f1ccf7d78eb26936fbf40950d4",
+      "size": 24962,
+      "source": "bin/render-synth.py"
+    },
+    {
+      "destination": "bin/resolve-wallpaper.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "9d5f4d946e0b6b831701c99c362b67b56215bb53f85059ed1d27bcef33168dbd",
+      "size": 1990,
+      "source": "bin/resolve-wallpaper.sh"
+    },
+    {
+      "destination": "data/colorschemes/valentines-pink.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f322dc806c50b6a07ca9477b079c64002449398095afe265068e044f5cc47cd0",
+      "size": 846,
+      "source": "data/colorschemes/valentines-pink.json"
+    },
+    {
+      "destination": "data/presets/valentines-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "00fee275459a359798472c23186645222f6e22bd376b4f3badded560a8e926a5",
+      "size": 531,
+      "source": "data/presets/valentines-default.json"
+    },
+    {
+      "destination": "data/settings/valentines-settings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d3fd6bc8b8cbeb37cdbf668b858afc819a27189fa24d3e5dc2e84f8b7f899919",
+      "size": 2366,
+      "source": "data/settings/valentines-settings.json"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "97db1d537652fc572b9cb6799b29f89638554836aa9e1f9f7de5a4bdfde30ce2",
+      "size": 3100,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e7d4d19222e1e0b25e10e0a8c118f9d39f0c5938d96246f286541634b1a00735",
+      "size": 263636,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/Scene.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4752a2aa2398d5bcfa2f9a6fd6df87ab72be36a09ed9e4ae9797e255c294c898",
+      "size": 7072,
+      "source": "qml/Scene.qml"
+    },
+    {
+      "destination": "qml/assets/fonts/bricolage_semibold.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "25534ff95de6305903a3f74b237f07d9e32adefec13d0f0a0d99a4b820c6a8cf",
+      "size": 116840,
+      "source": "qml/assets/fonts/bricolage_semibold.ttf"
+    },
+    {
+      "destination": "qml/assets/fonts/inter_medium.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872",
+      "size": 417300,
+      "source": "qml/assets/fonts/inter_medium.ttf"
+    },
+    {
+      "destination": "qml/assets/fonts/inter_regular.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
+      "size": 411640,
+      "source": "qml/assets/fonts/inter_regular.ttf"
+    },
+    {
+      "destination": "qml/assets/fonts/inter_semibold.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "78a843fade9d4612a5567302fb595b56976eb5fcebf4fea5a5912d638bafcde3",
+      "size": 419744,
+      "source": "qml/assets/fonts/inter_semibold.ttf"
+    },
+    {
+      "destination": "qml/assets/synth/btn_body.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "21444c433f2b9c2f12ad85f6f3b7d3edc6bf29c2e1defab3007cbd80eb9c402e",
+      "size": 360,
+      "source": "qml/assets/synth/btn_body.webp"
+    },
+    {
+      "destination": "qml/assets/synth/btn_body_gloss.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e985ff7d3242e9d0cc319d183d74c4f88a9f335ff49cb8e21bd4ac6c25cbce5a",
+      "size": 464,
+      "source": "qml/assets/synth/btn_body_gloss.webp"
+    },
+    {
+      "destination": "qml/assets/synth/btn_cream.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "17d11472a8d8b0f6344a2027985ebb1d4063f8b9a1d1b9745fe42e0b8cd01bc7",
+      "size": 496,
+      "source": "qml/assets/synth/btn_cream.webp"
+    },
+    {
+      "destination": "qml/assets/synth/dpad_dark.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2b8fd8bb1fd0ed16b32d683da0430d5b68488c56b995466194392595853bcccb",
+      "size": 578,
+      "source": "qml/assets/synth/dpad_dark.webp"
+    },
+    {
+      "destination": "qml/assets/synth/key_black_down.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "85026831b03bd7e31fa0884f38c5b5e9d004571e1f45ec0c5da4bfb23224295f",
+      "size": 294,
+      "source": "qml/assets/synth/key_black_down.webp"
+    },
+    {
+      "destination": "qml/assets/synth/key_black_up.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ee9c5a176fe83c5ee9c32fddea562d6b51fbfef75d22060dc1e44710d51218d9",
+      "size": 320,
+      "source": "qml/assets/synth/key_black_up.webp"
+    },
+    {
+      "destination": "qml/assets/synth/key_white_down.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5dc793d48bf3aca2d7eaf80be32d5dea70ffae68d8d0b47b940c030c39747248",
+      "size": 644,
+      "source": "qml/assets/synth/key_white_down.webp"
+    },
+    {
+      "destination": "qml/assets/synth/key_white_up.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "14a2e8ff0204d17c94fc2815f495c415c0fb3d9aa07c32b2909b1c9762d2657a",
+      "size": 672,
+      "source": "qml/assets/synth/key_white_up.webp"
+    },
+    {
+      "destination": "qml/assets/synth/knob_hero.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cb8c4adb8d9d2551a3f652fd92288b97cadedd68fff524b24c35cbedabd64c80",
+      "size": 4628,
+      "source": "qml/assets/synth/knob_hero.webp"
+    },
+    {
+      "destination": "qml/assets/synth/knob_small.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e013d23830cce87578f5af8f4ef5bcc9f0455cb187bba52abf209d696603793f",
+      "size": 2508,
+      "source": "qml/assets/synth/knob_small.webp"
+    },
+    {
+      "destination": "qml/assets/synth/layout.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "edb21e7e4abf5066f1d1a72ce584fe0c2e2d88229842a027a036ef37815351f7",
+      "size": 784,
+      "source": "qml/assets/synth/layout.json"
+    },
+    {
+      "destination": "qml/assets/synth/synth_body.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "18bc175bdba767da2926ef15a891162b4e85da57840fcbdf13df0063bce1bed3",
+      "size": 13378,
+      "source": "qml/assets/synth/synth_body.webp"
+    },
+    {
+      "destination": "qml/assets/synth/synth_detail.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fe387dfc66d4d4ab1dc6e543dbb2cdd96c50d37292c671a965e78e531b16d0d9",
+      "size": 25120,
+      "source": "qml/assets/synth/synth_detail.webp"
+    },
+    {
+      "destination": "qml/assets/synth/synth_glass.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6053336d8cd3ee34414b578b3dc62940469e2d423b9581a923b2e2512a772684",
+      "size": 1404,
+      "source": "qml/assets/synth/synth_glass.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_00.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d03cd84f926b25e59ea2e19b245d9c27b03fcdc3252984164472122791c5b61a",
+      "size": 8536,
+      "source": "qml/assets/tv/tv_body_00.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_01.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ca517e755a60a055c356d2b9354961baee49324358afdf28ae079d0df21e1a52",
+      "size": 8400,
+      "source": "qml/assets/tv/tv_body_01.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_02.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fe4fd357ab2d26597df64c2dc1dcb3dc3fb5b23705ede6f14b12a18318c54484",
+      "size": 8478,
+      "source": "qml/assets/tv/tv_body_02.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_03.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ce6d4ee8638bb13cde314b4ed428a076bf64a394922e9e8340f8408f6e1133b0",
+      "size": 8310,
+      "source": "qml/assets/tv/tv_body_03.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_04.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "91a8973aed7c0826ed294a0201299eac2fc85f1f3fa0dc779dde82eb335c83e8",
+      "size": 8386,
+      "source": "qml/assets/tv/tv_body_04.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_05.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2a6257a2149d91903a9ce3879535e6b492c94fbe74239da4379939eae21f1379",
+      "size": 8220,
+      "source": "qml/assets/tv/tv_body_05.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_06.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8e3b1337c54d2afa6c564f8df326140cb777ff4833019e7a60dd393a6d3bc5d2",
+      "size": 8002,
+      "source": "qml/assets/tv/tv_body_06.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_07.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2157b10d15ad5dbbf6628dbb62479dc5b7d67190a9da0567a9319a77c7efd20a",
+      "size": 7840,
+      "source": "qml/assets/tv/tv_body_07.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_08.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "961c8041a1cde8af0ff9bea07494527b8aa0591de5d3272addc036ab426a3691",
+      "size": 7708,
+      "source": "qml/assets/tv/tv_body_08.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_09.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0bb462543b0e04aff28617d72b379ecb6e3cd5d7e185659b2daca19f5b3a2a76",
+      "size": 7268,
+      "source": "qml/assets/tv/tv_body_09.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_10.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cf65b1b5a7b4efbaff4e8eeef7ec8636e986586780f111e617ffb661776d0b81",
+      "size": 6780,
+      "source": "qml/assets/tv/tv_body_10.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_11.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7fda047060034a7892525169c1351adb6a4dbc39751050d6283d6ad3d38ee61c",
+      "size": 6564,
+      "source": "qml/assets/tv/tv_body_11.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_12.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1bdf0252f646941d7bdb9223a881921f661863ce00dce6a2972802f10303c5a9",
+      "size": 5714,
+      "source": "qml/assets/tv/tv_body_12.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_13.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8d16553edfa12093764a9982e6a1f992a221d24d7fca0d53647f8b7d42540048",
+      "size": 6670,
+      "source": "qml/assets/tv/tv_body_13.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_14.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4721f7c5731a457516c7d65cb145962c06aa910e7204597583293b3dd5277139",
+      "size": 6974,
+      "source": "qml/assets/tv/tv_body_14.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_15.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b74d7d1fef6afb8b68f6d5737160fe567d35910753c1e9c5b774df43eca26e9a",
+      "size": 7292,
+      "source": "qml/assets/tv/tv_body_15.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_16.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a761855bd4e929e00a85d4753efc85697b0fa20c3942e3f4ea8702f02c803c87",
+      "size": 7754,
+      "source": "qml/assets/tv/tv_body_16.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_17.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4f8b7f0807780151edd63b0d15979c60a7176c6123085bdc6150c29ae10a5216",
+      "size": 7924,
+      "source": "qml/assets/tv/tv_body_17.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_18.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "55165b0dd0d4f3d23f0cbf5d5e3b63e862d3ffccaacf3dda84ef85d9113c3f86",
+      "size": 8066,
+      "source": "qml/assets/tv/tv_body_18.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_19.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bc98371aa9403e7f1537dba874e63b59e6988e684f5cb0dacd0051a56ef83920",
+      "size": 8148,
+      "source": "qml/assets/tv/tv_body_19.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_20.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de2ff78b7c3af5461bd534b6fc613d948af84a70526d2793999f2fe9b4cb64b1",
+      "size": 8198,
+      "source": "qml/assets/tv/tv_body_20.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_21.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b03a9775267b0ff8fe0d0253b8ec2be1ed3c3227d31c565de178a623119dc759",
+      "size": 8138,
+      "source": "qml/assets/tv/tv_body_21.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_22.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "97eb523a76d5e0f66fc28b9a0d2d9a747e38cfbc3248ab06b4124e2f56d802d0",
+      "size": 8184,
+      "source": "qml/assets/tv/tv_body_22.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_23.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4ec8965d50021d0d00a3ac809a550b7747587e30be6f3124420438f35c5edf62",
+      "size": 8102,
+      "source": "qml/assets/tv/tv_body_23.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_body_24.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aa214bdd572e3a266fd60d7b6c9b8af3501ef28a57c19d97ed3b08f89a3b37b2",
+      "size": 8056,
+      "source": "qml/assets/tv/tv_body_24.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_00.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f30d415256617e84581ff2f88bbdd59cf2e8c9185eacae73610ce6daf6ad1f88",
+      "size": 25774,
+      "source": "qml/assets/tv/tv_detail_00.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_01.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c9e216e090187d78c4b2205322aec9127ed6085f3ce822c6fd5c2b8b4366c9a9",
+      "size": 26350,
+      "source": "qml/assets/tv/tv_detail_01.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_02.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e24a5359e6dc3162c5844d4d93f96505bcd13bffaaadc0fd83ac0b5e28caa80",
+      "size": 26486,
+      "source": "qml/assets/tv/tv_detail_02.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_03.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1cab9f372e4ae6bf52138dd9c81f5565e685e3c9f19e8222bb7827c82b056624",
+      "size": 26142,
+      "source": "qml/assets/tv/tv_detail_03.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_04.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d216ae0b566cced5fd38da34b8320e3548fa0a7e7da92babde36e96228a28cc5",
+      "size": 25666,
+      "source": "qml/assets/tv/tv_detail_04.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_05.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bb2b1b92a42f2d5100ccae91336f85d1ec492bfed025797da99577014d6ba319",
+      "size": 24696,
+      "source": "qml/assets/tv/tv_detail_05.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_06.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4a2bab401a3a560cf6042c5953f46ed4d9a199d7ed89c7a0c6a5b20c3170ec10",
+      "size": 23976,
+      "source": "qml/assets/tv/tv_detail_06.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_07.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9c7788460d9b36c70e1cac1abc3ab5c3a754d660bd20406cca2e0c593c0190c3",
+      "size": 23404,
+      "source": "qml/assets/tv/tv_detail_07.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_08.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4360b2f858ddc832caa5a930f18de4c6d119494fc2e4adbf64d4e819e7984623",
+      "size": 22560,
+      "source": "qml/assets/tv/tv_detail_08.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_09.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8bd75e8879613690fd44bdd40cee973faed1477caece81adc73733ac7af324d1",
+      "size": 21524,
+      "source": "qml/assets/tv/tv_detail_09.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_10.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "451cca8c60bc4d43d27a70acad313fcc8dfd2403de0e2ecffc1e358977915aed",
+      "size": 20704,
+      "source": "qml/assets/tv/tv_detail_10.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_11.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0948c8bdeb1045c272d13f97182f0270e8a4ee1593538fb8c4547c7d1636cb37",
+      "size": 20008,
+      "source": "qml/assets/tv/tv_detail_11.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_12.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c0b768294e750f3a4b8102b8834be9833fea5f99da1cfbbdaa70f70234f413e",
+      "size": 19034,
+      "source": "qml/assets/tv/tv_detail_12.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_13.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1aac151baf1c535541cef111eabd050997d69219aa8a6eb9cd33b9355ce5d863",
+      "size": 20100,
+      "source": "qml/assets/tv/tv_detail_13.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_14.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e98893cbe1dcae7477ef88b1ce0100e7c9dbb0c9ca4b386d470a07e10510708d",
+      "size": 21330,
+      "source": "qml/assets/tv/tv_detail_14.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_15.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "90ca9b89f2f03cffc556e733636a11cf0ff8d44acde1f1f73fa1b5a550ed94c0",
+      "size": 21814,
+      "source": "qml/assets/tv/tv_detail_15.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_16.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c5ee7b89f514fefe8a303ae7eb4ef2808274ddb68463bcc8ee250f05b249c766",
+      "size": 22722,
+      "source": "qml/assets/tv/tv_detail_16.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_17.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "475d7318701898f9682c329164420ff10b4b9f54fcbbfea386b1ce3f4be273a8",
+      "size": 23582,
+      "source": "qml/assets/tv/tv_detail_17.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_18.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b9bddcafde0c57b88a7d53dffd3afc969acae95bbc5bcf4e1e7be71760e977c0",
+      "size": 24002,
+      "source": "qml/assets/tv/tv_detail_18.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_19.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5ceaf30b06fe6b470044f8750e4e1e3d4d72fa0fecf04b8a2cd8694a867a432f",
+      "size": 24520,
+      "source": "qml/assets/tv/tv_detail_19.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_20.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7fd74220109844daacd2c6d2bd68c5692636b76677e914d89daa196a06c2d835",
+      "size": 24990,
+      "source": "qml/assets/tv/tv_detail_20.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_21.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "27b950df8d4e2c1dc0617f256589f79e8eb6026fb0b3baa9b1d696b5f2aae726",
+      "size": 25756,
+      "source": "qml/assets/tv/tv_detail_21.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_22.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d788d9067bebd0aa543666517ff9962fc9e29431b8bc0113dd1a360c0e0a450e",
+      "size": 26008,
+      "source": "qml/assets/tv/tv_detail_22.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_23.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c28f27fd8264112b25524c70bb70c770f1180a64e3e8d83aa3f4887b93ffde27",
+      "size": 26494,
+      "source": "qml/assets/tv/tv_detail_23.webp"
+    },
+    {
+      "destination": "qml/assets/tv/tv_detail_24.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e618a029097a464b83ea477c7b8a0d6fa028444434e2b4e4a2df6666a8030210",
+      "size": 27118,
+      "source": "qml/assets/tv/tv_detail_24.webp"
+    },
+    {
+      "destination": "qml/components/bar/valentines/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de9a5e87e0aacd493486ca255aecb22e40aa48c537e12acf5738b07740981d16",
+      "size": 5711,
+      "source": "qml/components/bar/valentines/Main.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/valentines-cheatsheet/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ec2f33e2b2fde76f467d58ade1d076cac7d43f7916f340d588e4f1b3bb0e8db2",
+      "size": 1406,
+      "source": "qml/components/cheatsheet/valentines-cheatsheet/Main.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/valentines-cheatsheet/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6f9c0ca42d24bcac5115fde3afb9159007bf46664ea6d757152f1a2dc4c4e30d",
+      "size": 204,
+      "source": "qml/components/cheatsheet/valentines-cheatsheet/component.toml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/valentines-widgets/Widget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3b8b7c0db05247b3642dbbade0f62149cc57946b3a5e0a1553eb13006e283a84",
+      "size": 1461,
+      "source": "qml/components/desktopWidgets/valentines-widgets/Widget.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/valentines-widgets/roster.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a30afae9efca10794c89d9a5f6c8cb7f6d1e7da38f52c018f00322d4d6b807e5",
+      "size": 561,
+      "source": "qml/components/desktopWidgets/valentines-widgets/roster.json"
+    },
+    {
+      "destination": "qml/components/dock/valentines-dock/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c60fe226208c48920288c6c397ff65b577234b6b3f09b39bcb88a36702184bb3",
+      "size": 641,
+      "source": "qml/components/dock/valentines-dock/Main.qml"
+    },
+    {
+      "destination": "qml/components/dock/valentines-dock/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e4563d681f7a574aa7ef8e8efe0d8694ac6c3e04a48f2ab4dea43726ab104312",
+      "size": 219,
+      "source": "qml/components/dock/valentines-dock/component.toml"
+    },
+    {
+      "destination": "qml/components/launcher/valentines-launcher/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1f5323b7db56986975ba24f1c73e879eb8a3315adafc6d6f335bc7cc4e036e0c",
+      "size": 2431,
+      "source": "qml/components/launcher/valentines-launcher/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/valentines-launcher/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d76487118d58dc056d6df0c93999be5a8cc1680a3b6ab57b997ae7fcb998498f",
+      "size": 2155,
+      "source": "qml/components/launcher/valentines-launcher/Preview.qml"
+    },
+    {
+      "destination": "qml/components/lockscreen/valentines-lock/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9be297f3cfd033a1d46feb96cd9c57509878033555a4c388d795e57af19225a8",
+      "size": 3977,
+      "source": "qml/components/lockscreen/valentines-lock/Main.qml"
+    },
+    {
+      "destination": "qml/components/lockscreen/valentines-lock/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a1283059b2d292390e139352374b459fd4b68063cd48f891a0f4e55e3ad0be58",
+      "size": 251,
+      "source": "qml/components/lockscreen/valentines-lock/component.toml"
+    },
+    {
+      "destination": "qml/components/notification/valentines-notification/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "335b5c63b462f75e1284746ab515bd152bfba49275e06ecdaf3e6af6b792e109",
+      "size": 3967,
+      "source": "qml/components/notification/valentines-notification/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/valentines-notification/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6455111fdc21e347a4b2291669b3ffa5426a9790ecece9cdd7216448efef8b7d",
+      "size": 191,
+      "source": "qml/components/notification/valentines-notification/component.toml"
+    },
+    {
+      "destination": "qml/components/osd/valentines-osd/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "235b94c3c477566ecc53d016c0f714730293cffc211d7eabed69a7e23361b0e6",
+      "size": 948,
+      "source": "qml/components/osd/valentines-osd/Main.qml"
+    },
+    {
+      "destination": "qml/components/osd/valentines-osd/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ec0e0aac5b0c3784227b5425809c928310e0280206758d44bf86c4e33a879a12",
+      "size": 180,
+      "source": "qml/components/osd/valentines-osd/component.toml"
+    },
+    {
+      "destination": "qml/components/overview/valentines-overview/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4ebb153ac6852ba06b98ead2864c4f85a84de8b4daf5ce0272a5093681182b65",
+      "size": 1295,
+      "source": "qml/components/overview/valentines-overview/Main.qml"
+    },
+    {
+      "destination": "qml/components/overview/valentines-overview/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b4613d3840551724086e0a5b3d058c24d946d68d8759aecc6d8605147f5526c0",
+      "size": 222,
+      "source": "qml/components/overview/valentines-overview/component.toml"
+    },
+    {
+      "destination": "qml/components/polkit/valentines-polkit/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "98f74b43286e59819e6a5f41825849acea802b31ce1800fe99d1652bb5cd9ac5",
+      "size": 827,
+      "source": "qml/components/polkit/valentines-polkit/Main.qml"
+    },
+    {
+      "destination": "qml/components/polkit/valentines-polkit/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9fead5ba94796f23f16659f602b354b07e5258c11ce6aad3355c3347192ddf9e",
+      "size": 164,
+      "source": "qml/components/polkit/valentines-polkit/component.toml"
+    },
+    {
+      "destination": "qml/components/powerMenu/valentines-power/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "10cc7837487ebf909dfedf23d662065a3d0bc6240873bdb9eda352a5ba854092",
+      "size": 1466,
+      "source": "qml/components/powerMenu/valentines-power/Main.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/valentines-power/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fb7970be5cee5bbfa2ae8eef3facb8a5d9bd2f57cb4fe571d1368b38ba1d8e4b",
+      "size": 171,
+      "source": "qml/components/powerMenu/valentines-power/component.toml"
+    },
+    {
+      "destination": "qml/components/recording/valentines-recording/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "179478d311e2373140078659c757a37a11745e5f6c0bc7104e5aa0c0d3e222ce",
+      "size": 387,
+      "source": "qml/components/recording/valentines-recording/Main.qml"
+    },
+    {
+      "destination": "qml/components/recording/valentines-recording/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2f7352c641e4ad0f7d5132eafaecb949700d76d62f026de29fd3bc1b804a092f",
+      "size": 175,
+      "source": "qml/components/recording/valentines-recording/component.toml"
+    },
+    {
+      "destination": "qml/components/sidebar/valentines-control/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8ffdf92977767283a58f88f9e7ee52987c24568ab707958843b1a2848560f08f",
+      "size": 1194,
+      "source": "qml/components/sidebar/valentines-control/Main.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/valentines-control/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "80bb925905db9b5ce903b30fa84f91072406c9791e0046ae75c8443857b27f13",
+      "size": 242,
+      "source": "qml/components/sidebar/valentines-control/component.toml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/valentines-wallpapers/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a17961353e4a96245efbb59faace8288e2579feae5fb274fc9daa228b7b7c06",
+      "size": 1412,
+      "source": "qml/components/wallpaperPicker/valentines-wallpapers/Main.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/valentines-wallpapers/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "222bb4bf9c8b6440e40e50320594ff9af569da981d78e925afa01804179ca8a8",
+      "size": 165,
+      "source": "qml/components/wallpaperPicker/valentines-wallpapers/component.toml"
+    },
+    {
+      "destination": "qml/modules/bar/StagePopout.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f97c748b248d0e1fcee53d0edb1abae104350996ea938ca490e225c538d13c9c",
+      "size": 35426,
+      "source": "qml/modules/bar/StagePopout.qml"
+    },
+    {
+      "destination": "qml/modules/bar/TopBar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9fdf26e40306583cbe9eed1c17b51dcedf55b50c5eeed3e5d957875c8ebb3c99",
+      "size": 36946,
+      "source": "qml/modules/bar/TopBar.qml"
+    },
+    {
+      "destination": "qml/modules/bar/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "390664db3e28b0096ca1af1013edcd157a415eddb89105c0ec347a9fd472de38",
+      "size": 54,
+      "source": "qml/modules/bar/qmldir"
+    },
+    {
+      "destination": "qml/modules/cheatsheet/NotebookCheatsheet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9c9c5bedd3be12b1f6c4b8e136b6f4a56e7bd9a53fd6aaf74a03c322183a2058",
+      "size": 16551,
+      "source": "qml/modules/cheatsheet/NotebookCheatsheet.qml"
+    },
+    {
+      "destination": "qml/modules/cheatsheet/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "843120f820c53f9322022558a9a1845de31252b59437ad801d6f28c12fa2db76",
+      "size": 46,
+      "source": "qml/modules/cheatsheet/qmldir"
+    },
+    {
+      "destination": "qml/modules/controlCenter/ConnectivityBubbleMenu.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "199d6d32118a3e4aec9fa8c38963a22be5d64030dc3ad0caa5bfc4b646538342",
+      "size": 39091,
+      "source": "qml/modules/controlCenter/ConnectivityBubbleMenu.qml"
+    },
+    {
+      "destination": "qml/modules/controlCenter/ControlCenterPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fe59c6d00c515899e23be2e662e844f3102e29ef3b32a2c68fcb03d7f771df91",
+      "size": 46403,
+      "source": "qml/modules/controlCenter/ControlCenterPanel.qml"
+    },
+    {
+      "destination": "qml/modules/controlCenter/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "66d70286ac40cbde8cfff7a120c408a9f5d149b8489515acfd2e2480c67769c1",
+      "size": 100,
+      "source": "qml/modules/controlCenter/qmldir"
+    },
+    {
+      "destination": "qml/modules/dock/FloatingDock.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8e58075382d50d022ca5550b2ae759de3d7358cffe338c2abc7f36aed49c6bb9",
+      "size": 27269,
+      "source": "qml/modules/dock/FloatingDock.qml"
+    },
+    {
+      "destination": "qml/modules/dock/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ecdb01bf10f4459306c59377688e4ab45ab245b74bd6cf704a674bb3465e73c",
+      "size": 34,
+      "source": "qml/modules/dock/qmldir"
+    },
+    {
+      "destination": "qml/modules/launcher/AeroGelChrome.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6a62ab5dd06173e96cc85d2b22740054335d7606675fd3decf5c948d0996cd3a",
+      "size": 2587,
+      "source": "qml/modules/launcher/AeroGelChrome.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/IpodBody.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8718b630dceb686fba7e457a3b103e22e1ac2b4ca72c9692763b556c7da151d6",
+      "size": 16646,
+      "source": "qml/modules/launcher/IpodBody.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/IpodMath.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e9e68edf1287a281b951432efcf0bfb022c379be0db6f3e0e5e2adab19f213ef",
+      "size": 3916,
+      "source": "qml/modules/launcher/IpodMath.js"
+    },
+    {
+      "destination": "qml/modules/launcher/IpodScreen.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "625db26b42e3758ce553d747e733087214f5e4f9cf00672c61555d7e0fa38a82",
+      "size": 52041,
+      "source": "qml/modules/launcher/IpodScreen.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/IpodWheel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "74d2cc998db81d5a7f42c64ddc12611adb91d1c844523b4279affb518dcca179",
+      "size": 18119,
+      "source": "qml/modules/launcher/IpodWheel.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/LauncherOverlay.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dddf15df8f8bd9c2fb79150ffb0010c55ad5bebd8ecfdc8287ecb151566bacb4",
+      "size": 10414,
+      "source": "qml/modules/launcher/LauncherOverlay.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/SynthBody.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4ae7c86e1b774a46d21be5748f27d5dbb9da5b97132d8b27db635ca6ad37fdc0",
+      "size": 16483,
+      "source": "qml/modules/launcher/SynthBody.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/SynthDpad.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1deb9d58604c70c5f75b07dfd63895b921bd593494a53ed919b5e3bc2e8229a4",
+      "size": 3887,
+      "source": "qml/modules/launcher/SynthDpad.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/SynthKeybed.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "60199afb8965d31001efde6c81a210487e14a309f56eda426dc326f3979844a1",
+      "size": 8897,
+      "source": "qml/modules/launcher/SynthKeybed.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/SynthKnob.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ee07bd9e4d3555c89085d110fa6c55f31ef41b23e27e6309f20ef59ff4f2274c",
+      "size": 3987,
+      "source": "qml/modules/launcher/SynthKnob.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/SynthLauncherOverlay.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c7a25baeee79c6cdf4e6e3cec6c42472c00d880f8ae997d7b5204b9124788aa9",
+      "size": 7650,
+      "source": "qml/modules/launcher/SynthLauncherOverlay.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/SynthScreen.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6d7fc1324628b699859f9e4e70f5ba8c4df36d59205f0beafe5ff2573e6f46b8",
+      "size": 53763,
+      "source": "qml/modules/launcher/SynthScreen.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/SynthValenMarks.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eb7b58f8a36d813802ca8c510508e6884cf3fc15067289339abe91ca64e4d6a0",
+      "size": 7512,
+      "source": "qml/modules/launcher/SynthValenMarks.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9e83cd7e232714efd9fb8d2814a54956e9285b298837870f9fb8d787835e8cce",
+      "size": 423,
+      "source": "qml/modules/launcher/qmldir"
+    },
+    {
+      "destination": "qml/modules/lockscreen/LockScreenContent.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f2f92ca8834374f5deab49d0c06aba4b0fe08b2ffa387caa3ed640c51481552e",
+      "size": 39938,
+      "source": "qml/modules/lockscreen/LockScreenContent.qml"
+    },
+    {
+      "destination": "qml/modules/lockscreen/StandaloneLockHost.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ded4732c79d2a3f9a8dc1f9af3ced6b3f8b3977a02b103f137f156df689317bb",
+      "size": 1448,
+      "source": "qml/modules/lockscreen/StandaloneLockHost.qml"
+    },
+    {
+      "destination": "qml/modules/lockscreen/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ec1f143872b057c4d628768cd7d75e241bfd7bc43dc2c9d401197f113d661382",
+      "size": 90,
+      "source": "qml/modules/lockscreen/qmldir"
+    },
+    {
+      "destination": "qml/modules/notifications/NotificationCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0be54183b1f3cf2bc5545ff5fe8a16e98d18cc83a5b38648cfa120a670090f82",
+      "size": 18122,
+      "source": "qml/modules/notifications/NotificationCard.qml"
+    },
+    {
+      "destination": "qml/modules/notifications/ToastStack.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a2b6a7d8707ac410a0e6df04f2623edecbef23b5ec636521748434ad16996602",
+      "size": 4531,
+      "source": "qml/modules/notifications/ToastStack.qml"
+    },
+    {
+      "destination": "qml/modules/notifications/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a8b6d8d281b756446fdb98c43daf24977bcf6aaafb33b2e7f5ba5ea63dd1c45a",
+      "size": 72,
+      "source": "qml/modules/notifications/qmldir"
+    },
+    {
+      "destination": "qml/modules/osd/OsdCapsule.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "600368f41f210bd0bc86213fb1b70f84c26a4fa4d306c9f309eefe0e9d059267",
+      "size": 3522,
+      "source": "qml/modules/osd/OsdCapsule.qml"
+    },
+    {
+      "destination": "qml/modules/osd/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a48e7bb6bc43db640333be38fc933a13c03a0863a337cb452abb57e2238b1b4a",
+      "size": 30,
+      "source": "qml/modules/osd/qmldir"
+    },
+    {
+      "destination": "qml/modules/overview/CrtWorkspaceTv.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "636d6a2c6c1cc6b219cdfb152216b5c7c24f02ed923bd2d7cb05cf751e910456",
+      "size": 26478,
+      "source": "qml/modules/overview/CrtWorkspaceTv.qml"
+    },
+    {
+      "destination": "qml/modules/overview/WorkspaceOverview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "78135919f7c7ed7307f876887dd54219ec70e34ed23e79a25ef1eaafab97c115",
+      "size": 22663,
+      "source": "qml/modules/overview/WorkspaceOverview.qml"
+    },
+    {
+      "destination": "qml/modules/overview/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "76f8fee3847d8b5a867c50fbfd40dd8198d5df7fbd79135a15676bd3dd741b2d",
+      "size": 82,
+      "source": "qml/modules/overview/qmldir"
+    },
+    {
+      "destination": "qml/modules/polkit/PolkitAuthCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fce33246319892467f08ac98b6b9465c8428ac19aed23c6a068e6bb2b2bc1b80",
+      "size": 6314,
+      "source": "qml/modules/polkit/PolkitAuthCard.qml"
+    },
+    {
+      "destination": "qml/modules/polkit/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "52dea555779280b289a313391a208c5f322135444103fe9f32dd9dc7bd0d2e83",
+      "size": 38,
+      "source": "qml/modules/polkit/qmldir"
+    },
+    {
+      "destination": "qml/modules/powerMenu/PowerMenuOverlay.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9bb9d46fae6b4d782b713db3715a269f867915c2c03fd3506c99e47667a3ed86",
+      "size": 17064,
+      "source": "qml/modules/powerMenu/PowerMenuOverlay.qml"
+    },
+    {
+      "destination": "qml/modules/powerMenu/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "764adb9df7df299d29825c0a2eea36fef0984dffa903e1b42b25ef1acbac49e9",
+      "size": 42,
+      "source": "qml/modules/powerMenu/qmldir"
+    },
+    {
+      "destination": "qml/modules/recording/RecordingPill.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d6a39a2dafc46d0409ec414da51c29ade1e303f75e55afbf2e15a57bf3e94833",
+      "size": 2657,
+      "source": "qml/modules/recording/RecordingPill.qml"
+    },
+    {
+      "destination": "qml/modules/recording/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e1429ea4031b3f223cec5ce9b9884278575c73dc7bba0ee7bceb02353c6d6ff5",
+      "size": 36,
+      "source": "qml/modules/recording/qmldir"
+    },
+    {
+      "destination": "qml/modules/settings/SettingsWindow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6813a1c65595e60b324800963764de5f1bb1212256b863688b61ed156f1ebb33",
+      "size": 85660,
+      "source": "qml/modules/settings/SettingsWindow.qml"
+    },
+    {
+      "destination": "qml/modules/settings/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b54bda1fb97d8a692b4c9838bd06c7fa390d863fa5cc1d44691927d27107e276",
+      "size": 38,
+      "source": "qml/modules/settings/qmldir"
+    },
+    {
+      "destination": "qml/modules/wallpaperPicker/PosterWallpaperPicker.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ca99e0e9722e00ffb3433a75f7072f336f5b2912c9d6b469c4eae31e96c50fe2",
+      "size": 14431,
+      "source": "qml/modules/wallpaperPicker/PosterWallpaperPicker.qml"
+    },
+    {
+      "destination": "qml/modules/wallpaperPicker/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "394a33c99fd412b464ea36de42850c19cafc57dd6d619db952693c4e98e91ee3",
+      "size": 52,
+      "source": "qml/modules/wallpaperPicker/qmldir"
+    },
+    {
+      "destination": "qml/modules/widgets/ClockFace.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5b46e46bdbe5ad0617196c24a7a2f54a4f0b663a6eabdb885c43473735a37d55",
+      "size": 1854,
+      "source": "qml/modules/widgets/ClockFace.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/PosterFace.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3e53cf90abf3a8d9beea1f7a2bfd79685d3229e77e808b066888d8b499d89b3f",
+      "size": 2213,
+      "source": "qml/modules/widgets/PosterFace.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/PulseFace.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "22f5fe824b57afcda5a84cc7798dce49769b4c7c1cf6c37c8d74ab2cdd5b6ba4",
+      "size": 3035,
+      "source": "qml/modules/widgets/PulseFace.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/TvFace.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b0943717e134721ed01f5ceb7b3c1c49b6cb30a448d70b56e936f1f175d3adb5",
+      "size": 719,
+      "source": "qml/modules/widgets/TvFace.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "500ef3267ee638d1d5ec83c64ad31e2a195f27eae129d9375e29e68eef19e486",
+      "size": 108,
+      "source": "qml/modules/widgets/qmldir"
+    },
+    {
+      "destination": "qml/primitives/AmbientWash.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2d4fd3dfc695cd03933a35467da5ecfb543e3f63a16e54d5e876249a0ce9962b",
+      "size": 3046,
+      "source": "qml/primitives/AmbientWash.qml"
+    },
+    {
+      "destination": "qml/primitives/CaptureGate.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "af8317b79f4de885752a44192ea4f467db49507f449920a631b21425885de347",
+      "size": 569,
+      "source": "qml/primitives/CaptureGate.js"
+    },
+    {
+      "destination": "qml/primitives/CoverBleedBackdrop.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6c4a8c34b3f148fd4f3270391e7394d1c06a61badc733029a1b4761df3ebce87",
+      "size": 3782,
+      "source": "qml/primitives/CoverBleedBackdrop.qml"
+    },
+    {
+      "destination": "qml/primitives/CrtTv.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "988b523fd740539d0a516d763e5a5859dbcc649368bd6dfd193d31b854dc5314",
+      "size": 11890,
+      "source": "qml/primitives/CrtTv.qml"
+    },
+    {
+      "destination": "qml/primitives/GlassLight.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "be7f263d6a0f71d9cb2ccf37fac65e7bd5a1293ead7769702f65d4ba3c801903",
+      "size": 5714,
+      "source": "qml/primitives/GlassLight.qml"
+    },
+    {
+      "destination": "qml/primitives/GlassSurface.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8be1a22a20210ab033ce180500d4843c192b66eb16bc8840ef9d7408e8bcf665",
+      "size": 10022,
+      "source": "qml/primitives/GlassSurface.qml"
+    },
+    {
+      "destination": "qml/primitives/GroupSurface.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7b4928e6e6c8c940bbaef76db1a97c8743bb2302631a7c10a95ec550df704441",
+      "size": 397,
+      "source": "qml/primitives/GroupSurface.qml"
+    },
+    {
+      "destination": "qml/primitives/KineticText.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "afdf0fc7488352a76ad0ebffad570c3a71115026df3ebf0e4047a3d852984ec5",
+      "size": 6062,
+      "source": "qml/primitives/KineticText.qml"
+    },
+    {
+      "destination": "qml/primitives/LiquidDroplet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f595a1ee165635e1fc2df3f6a79fd080e98486013e7da0069708c7a3e523e30f",
+      "size": 7588,
+      "source": "qml/primitives/LiquidDroplet.qml"
+    },
+    {
+      "destination": "qml/primitives/LiquidWait.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3774866a89301d91173264ae0ab88f73a946c79b3eb3462024405f1ef653022f",
+      "size": 3260,
+      "source": "qml/primitives/LiquidWait.qml"
+    },
+    {
+      "destination": "qml/primitives/MarkerLine.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e6881d58fbc17b691b5f939a6ec728d868f046c5ebf497c54afe9fc007b240f3",
+      "size": 4188,
+      "source": "qml/primitives/MarkerLine.qml"
+    },
+    {
+      "destination": "qml/primitives/MarkerSwipe.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "420d9c440ffd81b605d7ebceff754edd8a55c54378908b33e5bedba783d51a02",
+      "size": 1605,
+      "source": "qml/primitives/MarkerSwipe.qml"
+    },
+    {
+      "destination": "qml/primitives/MaterialIcon.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bbe890e3f0eb28c88bf1a7ad1b7c6b20e110ada281e6baa1ec659d32fa834236",
+      "size": 622,
+      "source": "qml/primitives/MaterialIcon.qml"
+    },
+    {
+      "destination": "qml/primitives/PaintRail.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d4c51d7f5ad7a7131bcceca8e4447c47d892fccf6d63fa0cc29f1d1d6b4b48be",
+      "size": 9641,
+      "source": "qml/primitives/PaintRail.qml"
+    },
+    {
+      "destination": "qml/primitives/PastedPoster.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bbaeca5445514e833be5820eeac28b0bf44dd2a5983baf24ff51f4217bd0304e",
+      "size": 10129,
+      "source": "qml/primitives/PastedPoster.qml"
+    },
+    {
+      "destination": "qml/primitives/PenMark.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bd6c7e034dfa4404864c9e865de085b5724cf31bd722cdc3a187d6a56e989c24",
+      "size": 4145,
+      "source": "qml/primitives/PenMark.qml"
+    },
+    {
+      "destination": "qml/primitives/PlayToggle.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "29094eebaf95b1da24be5a9f17a5dd4fcc90546cf6918916fbab27e6cd306b83",
+      "size": 2412,
+      "source": "qml/primitives/PlayToggle.qml"
+    },
+    {
+      "destination": "qml/primitives/PlayingBars.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e5216c65da1c412100058cd291c85c33826e4fd0fc83d7e188c01f6ada7f740a",
+      "size": 1459,
+      "source": "qml/primitives/PlayingBars.qml"
+    },
+    {
+      "destination": "qml/primitives/SkipTap.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6d7a358540ea0f98046e50f3c134aca694760af154e6e9cd4f0cf05676680259",
+      "size": 1178,
+      "source": "qml/primitives/SkipTap.qml"
+    },
+    {
+      "destination": "qml/primitives/Squircle.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cb3123344e415639948607b3169e43aaed1a6f20c1e0fe430cbf0ce2ab4fd151",
+      "size": 1331,
+      "source": "qml/primitives/Squircle.qml"
+    },
+    {
+      "destination": "qml/primitives/ValenBackdrop.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d712efcced50a5c997451aeead76643cc4ac4b1b912ddc7480df96afb871435c",
+      "size": 8288,
+      "source": "qml/primitives/ValenBackdrop.qml"
+    },
+    {
+      "destination": "qml/primitives/ValenButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8ca9de69b75b222f33ca62fd61a1b8baada7bca578ff79de26de11b97063cbcc",
+      "size": 1650,
+      "source": "qml/primitives/ValenButton.qml"
+    },
+    {
+      "destination": "qml/primitives/ValenGlassCapture.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4a98858a9b465feb443367e14b8303813d7a020d4eb3e56bc6674b1fe2e28ae2",
+      "size": 3493,
+      "source": "qml/primitives/ValenGlassCapture.qml"
+    },
+    {
+      "destination": "qml/primitives/ValenLiquidSwitch.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "956f5c0fd69cd69ca8b4810ccdec185b9c99dcdf7858c8afa27aa1699c3eb00a",
+      "size": 7588,
+      "source": "qml/primitives/ValenLiquidSwitch.qml"
+    },
+    {
+      "destination": "qml/primitives/ValenPourReveal.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2bd84dfa9c5731592d23d721d70636652ab5b6d64fb4b214606f9fe915be24f8",
+      "size": 2271,
+      "source": "qml/primitives/ValenPourReveal.qml"
+    },
+    {
+      "destination": "qml/primitives/ValenRoomBackdrop.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1bc68c34b37697c5d7361dbc4f02d671b0928304586414c264bfe7eaa053da07",
+      "size": 2458,
+      "source": "qml/primitives/ValenRoomBackdrop.qml"
+    },
+    {
+      "destination": "qml/primitives/ValenSafeCapture.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "86382f67464ec9904b55bb32b6111cb590692d73bd3553af914545ac6854c5f7",
+      "size": 4591,
+      "source": "qml/primitives/ValenSafeCapture.qml"
+    },
+    {
+      "destination": "qml/primitives/ValenSpring.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8e2d424d8546caec26a81831cfb83b90a45e786393b4ef05dba2f4950156ac6e",
+      "size": 1846,
+      "source": "qml/primitives/ValenSpring.qml"
+    },
+    {
+      "destination": "qml/primitives/ValenTag.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "103668282ea8c37bf71ae096a9fe887df0ae802104b922421dc9fdaa67e880e1",
+      "size": 11614,
+      "source": "qml/primitives/ValenTag.qml"
+    },
+    {
+      "destination": "qml/primitives/ValenTap.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0d23fda9de523cb8cab7b1be951713b98188eee0b220f5b36f6eaa1109a53ff7",
+      "size": 2299,
+      "source": "qml/primitives/ValenTap.qml"
+    },
+    {
+      "destination": "qml/primitives/ValenToggle.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d1b41f651ec325c14e782c9656980a65739b88136a6d75e56d880738807d3bfe",
+      "size": 2532,
+      "source": "qml/primitives/ValenToggle.qml"
+    },
+    {
+      "destination": "qml/primitives/WallGrain.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0685f0aa43000a683a786179cbb9569a10db9636992d61094fed2e43a2aaf35b",
+      "size": 392,
+      "source": "qml/primitives/WallGrain.qml"
+    },
+    {
+      "destination": "qml/primitives/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8ae5295671e892cd8ddd6708b92d853ccee3151b8d900be817f52d814c838952",
+      "size": 1045,
+      "source": "qml/primitives/qmldir"
+    },
+    {
+      "destination": "qml/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9adaa34428c26cfea8ec2bee58720f8c9589b990dde598df9e8393d5b94611bc",
+      "size": 20,
+      "source": "qml/qmldir"
+    },
+    {
+      "destination": "qml/ryoku/RyokuAdapter.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "36312fcb3afd530fd6f001932ceb456abc153b5ee093dc663868d42a3e503024",
+      "size": 2589,
+      "source": "qml/ryoku/RyokuAdapter.qml"
+    },
+    {
+      "destination": "qml/ryoku/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7cc84ce51e60bae5a7ac6ce236926594d86b3cb4536cd18484855cf8144e5578",
+      "size": 34,
+      "source": "qml/ryoku/qmldir"
+    },
+    {
+      "destination": "qml/services/AppService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "50e201cdcc12d83de81d633ad2d207973567dfc5369fbe0148b7482ae1ee98a5",
+      "size": 5242,
+      "source": "qml/services/AppService.qml"
+    },
+    {
+      "destination": "qml/services/AudioService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f1ed3e69206229e8944e34de37be9f8382740b0f23b080fc67d0ddb84481707f",
+      "size": 2048,
+      "source": "qml/services/AudioService.qml"
+    },
+    {
+      "destination": "qml/services/BluetoothService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6a9f1b8d9380633322af95328c77c22c7f670238c080385d46ecf1448541a4aa",
+      "size": 8029,
+      "source": "qml/services/BluetoothService.qml"
+    },
+    {
+      "destination": "qml/services/BrightnessService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e11e5e8ed46c90cd362709ebee240c6e6a51afc5f4ce99892aec71d7cb8ccc48",
+      "size": 1293,
+      "source": "qml/services/BrightnessService.qml"
+    },
+    {
+      "destination": "qml/services/MediaService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6b426b752cbb2b52041bcb360782c5cc8b1dea49b3f495b5e632c139100fb28c",
+      "size": 7189,
+      "source": "qml/services/MediaService.qml"
+    },
+    {
+      "destination": "qml/services/NetworkService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a3cdf76f37eb2bdcd7a4483c48f9048339ff9453cdffba60e22814ab92e6327e",
+      "size": 8973,
+      "source": "qml/services/NetworkService.qml"
+    },
+    {
+      "destination": "qml/services/NotificationService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "400eefbb48d1cfc8aa81ff094835cf5bf54cce5c97feb1ba89e41095ab8cecbc",
+      "size": 8061,
+      "source": "qml/services/NotificationService.qml"
+    },
+    {
+      "destination": "qml/services/PowerService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5f044cdf590c171a425b293900294e2db4271e58987e977c680eefd9840473be",
+      "size": 3120,
+      "source": "qml/services/PowerService.qml"
+    },
+    {
+      "destination": "qml/services/RecorderService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "746bda87f89bd455395c0398f818dd4f22aa1f37242921f911f66b37d02e0602",
+      "size": 756,
+      "source": "qml/services/RecorderService.qml"
+    },
+    {
+      "destination": "qml/services/Runtime.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "723ffe40214e0cedc64cbcdf74aaecacbe8f0a17e54644f084c6e34cb66715e5",
+      "size": 4640,
+      "source": "qml/services/Runtime.qml"
+    },
+    {
+      "destination": "qml/services/Settings.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2ab4b8c591de058f08a97a874881e2597f711fbb449d19961fd71fa0b17e4e8a",
+      "size": 13600,
+      "source": "qml/services/Settings.qml"
+    },
+    {
+      "destination": "qml/services/SystemStatsService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cd3a4ba523d5081120526aff28d8e195cff8697cb08d14451dc0833b09318647",
+      "size": 2514,
+      "source": "qml/services/SystemStatsService.qml"
+    },
+    {
+      "destination": "qml/services/WallpaperService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "834d99a8131d05e68ed255baed5c101419c23a4f366404df996b09dd667b8474",
+      "size": 3840,
+      "source": "qml/services/WallpaperService.qml"
+    },
+    {
+      "destination": "qml/services/WmBridge.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d9a7ffbf1dfc9bee02eea84b4b0a480ff5cbbd60b3e86a58fdd65837c6b79a48",
+      "size": 15892,
+      "source": "qml/services/WmBridge.qml"
+    },
+    {
+      "destination": "qml/services/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c06e722d54d0642ee68b56db2ecf234f1388a692a181e5e2bef246241f0a12d6",
+      "size": 648,
+      "source": "qml/services/qmldir"
+    },
+    {
+      "destination": "qml/shaders/ambient_wash.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "af4bbd570856953c4796f57421165169a89d7f240f325fed710dc2c2cadfac6c",
+      "size": 4145,
+      "source": "qml/shaders/ambient_wash.frag"
+    },
+    {
+      "destination": "qml/shaders/ambient_wash.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d9e874244d8f67416e445109eb49693ad0d7f3a476a13e87df4e62ca57e1d1d4",
+      "size": 9245,
+      "source": "qml/shaders/ambient_wash.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/cover_bleed.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2ad07082f2c81667c6265ebbf2650c45202368bfefa5bc12f06e42265d1f0210",
+      "size": 2113,
+      "source": "qml/shaders/cover_bleed.frag"
+    },
+    {
+      "destination": "qml/shaders/cover_bleed.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "008c9b69c4d4b0327b84d37eacfdd21b1ef5faa5a44d919916a492e958085a62",
+      "size": 5059,
+      "source": "qml/shaders/cover_bleed.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/grain.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "44ae3b4f1a2db1c6999dd085f94f4a308797f8ae7d6738b6b0cd8d9fe9760c54",
+      "size": 822,
+      "source": "qml/shaders/grain.frag"
+    },
+    {
+      "destination": "qml/shaders/grain.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cc096b1b874c43d0540355eac5ecae5ec5f898523858c824f9a40e0536e05180",
+      "size": 2347,
+      "source": "qml/shaders/grain.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/lens_rim.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "35134c6b18c1b56ff76ad42af2ff738be023930871aba564ebf037820061a97f",
+      "size": 2371,
+      "source": "qml/shaders/lens_rim.frag"
+    },
+    {
+      "destination": "qml/shaders/lens_rim.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e61c35226f0088703fbbb2d4ee3a37108ad0cb0ff4ed79b278fda9f40279142e",
+      "size": 5397,
+      "source": "qml/shaders/lens_rim.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/pour_mask.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2fca9b40f809a9c330835941a7e3c0a10c321da92c16568e2543ff581723a4d9",
+      "size": 2689,
+      "source": "qml/shaders/pour_mask.frag"
+    },
+    {
+      "destination": "qml/shaders/pour_mask.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "36c37cf4f179676a3a452b0a3521628e9b4da0902aa5a956688f5f7c5d189eed",
+      "size": 5985,
+      "source": "qml/shaders/pour_mask.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/squircle_mask.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "32abd5e523df277310c981689fc86ebf34ed7c0161e992f7a45cfd0b66d7f3e5",
+      "size": 1105,
+      "source": "qml/shaders/squircle_mask.frag"
+    },
+    {
+      "destination": "qml/shaders/squircle_mask.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bb97563b3a9a6295bafe2188595ab74b6ab0749573ed7522c91c7a8054e73ca4",
+      "size": 2911,
+      "source": "qml/shaders/squircle_mask.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/stage_pour.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "957a4e8e26aacd1d96d540ce04f5aaf6d7d6bcd4bdd5e356a557ce495f0ec149",
+      "size": 3346,
+      "source": "qml/shaders/stage_pour.frag"
+    },
+    {
+      "destination": "qml/shaders/stage_pour.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3a60f23bcbe1ad1bd6116c209505804c524767347bf1c70954f3cc00b6c10b66",
+      "size": 7377,
+      "source": "qml/shaders/stage_pour.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/tint_modulate.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b39b8a3de3a32eda49e8422f925c9e827cc69cd438d3ba14f4b3798628ab4255",
+      "size": 454,
+      "source": "qml/shaders/tint_modulate.frag"
+    },
+    {
+      "destination": "qml/shaders/tint_modulate.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "74dca94d2323a0c7c0dd691b99d5e2bf2c2172de9ea45c40271230a75c067cd4",
+      "size": 1448,
+      "source": "qml/shaders/tint_modulate.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/valen_dockglass.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "79f16bf23cac440e5086e7c548a1fdb16f18e971397d9201dbc9d5d62212bf56",
+      "size": 4429,
+      "source": "qml/shaders/valen_dockglass.frag"
+    },
+    {
+      "destination": "qml/shaders/valen_dockglass.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f762a49008d065131b849e34e28fe6e6c6fcf64c769becec7531459181155b80",
+      "size": 10248,
+      "source": "qml/shaders/valen_dockglass.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/valen_liquidglass.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b326336ffceefb7f50a6ee1d2daf71150e0eb8b824f96397c7c853426b2fd802",
+      "size": 6076,
+      "source": "qml/shaders/valen_liquidglass.frag"
+    },
+    {
+      "destination": "qml/shaders/valen_liquidglass.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ccbd2066080562f49a0fa6aedae79aaabacdc4107c98b9cd4bd76436f5d605a6",
+      "size": 13827,
+      "source": "qml/shaders/valen_liquidglass.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/valen_liquidglass_neck.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eb73f1b0d0e4b38233db152ec4607834c0c97cb9b731a82a2ded2da9c6a66f21",
+      "size": 7221,
+      "source": "qml/shaders/valen_liquidglass_neck.frag"
+    },
+    {
+      "destination": "qml/shaders/valen_liquidglass_neck.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3065da44712020d58b9c67e1f2989b93c363bdc54efb2212d7f581b6d1c9b0e4",
+      "size": 17649,
+      "source": "qml/shaders/valen_liquidglass_neck.frag.qsb"
+    },
+    {
+      "destination": "qml/theme/Dimens.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fdc0b1624184d913c0c74bbe21c1c8beffed2ce734d2288684dc5e0ef1d8f647",
+      "size": 1636,
+      "source": "qml/theme/Dimens.qml"
+    },
+    {
+      "destination": "qml/theme/Motion.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "180288bd52091f52d6b26dc21ec5072b10bf9f2295c52ac80d6cf6a6ad96e025",
+      "size": 5937,
+      "source": "qml/theme/Motion.qml"
+    },
+    {
+      "destination": "qml/theme/Tonal.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6fc1d977eb2f573669fc1589cbbdb0609321f8c62b3c4c4ded650e1166bc5e73",
+      "size": 5474,
+      "source": "qml/theme/Tonal.js"
+    },
+    {
+      "destination": "qml/theme/Type.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a283c18554641cd936f2f75af9dc8de7fa4a8579e6f7a6a3c5ac1c2c57753a44",
+      "size": 1909,
+      "source": "qml/theme/Type.qml"
+    },
+    {
+      "destination": "qml/theme/ValenPalette.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4e2275da5fc532dade20edf1bd96c74a002b10ed9114e83c6b8142ff1f5a13d4",
+      "size": 5137,
+      "source": "qml/theme/ValenPalette.qml"
+    },
+    {
+      "destination": "qml/theme/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d8e66ac808a9a8062b4917c459e99219b1a8d517504912318e7e2dedbece3eaa",
+      "size": 155,
+      "source": "qml/theme/qmldir"
+    },
+    {
+      "destination": "screenshots/crt-overview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a5b4508a80d19409dbdb3cce6579b6e3a8220b1c781470cc6c0f0cf10f79cfc2",
+      "size": 27884,
+      "source": "screenshots/crt-overview.webp"
+    },
+    {
+      "destination": "screenshots/crt-settings.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d6278da0b7c2b718733cc4e0ae0d21d6cad7aff35756b81083dd37bf44992d30",
+      "size": 177992,
+      "source": "screenshots/crt-settings.webp"
+    },
+    {
+      "destination": "screenshots/notebook-cheatsheet.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "920501b0c0d773cd060608fb67b67bfd3bb7a2f37eb0ec00cc657008e9b7f566",
+      "size": 94500,
+      "source": "screenshots/notebook-cheatsheet.webp"
+    },
+    {
+      "destination": "screenshots/poster-wallpapers.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0df3bdd5007e46f7f89bbc179e551febc06c1d2ae0bb3ad18e8814fcf18d1c11",
+      "size": 156596,
+      "source": "screenshots/poster-wallpapers.webp"
+    },
+    {
+      "destination": "screenshots/power-studio.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "62737aeab6b90a516aff9fd3e61ab2edf774a6d959f411388ba4ddddbf790b54",
+      "size": 74184,
+      "source": "screenshots/power-studio.webp"
+    },
+    {
+      "destination": "screenshots/synth-launcher.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "60c1093ddd159c44b1b832058b35526f3a4922f872b2b2809c79bfe63e969103",
+      "size": 62402,
+      "source": "screenshots/synth-launcher.webp"
+    }
+  ],
+  "id": "valentines",
+  "parts": {
+    "bar": {
+      "bytes": 3117332,
+      "files": [
+        "qml/components/bar/valentines/Main.qml",
+        "qml/modules/bar/StagePopout.qml",
+        "qml/modules/bar/TopBar.qml",
+        "qml/modules/bar/qmldir",
+        "qml/modules/controlCenter/ConnectivityBubbleMenu.qml",
+        "qml/modules/controlCenter/ControlCenterPanel.qml",
+        "qml/modules/controlCenter/qmldir",
+        "qml/modules/launcher/AeroGelChrome.qml",
+        "qml/modules/launcher/IpodBody.qml",
+        "qml/modules/launcher/IpodMath.js",
+        "qml/modules/launcher/IpodScreen.qml",
+        "qml/modules/launcher/IpodWheel.qml",
+        "qml/modules/launcher/LauncherOverlay.qml",
+        "qml/modules/launcher/SynthBody.qml",
+        "qml/modules/launcher/SynthDpad.qml",
+        "qml/modules/launcher/SynthKeybed.qml",
+        "qml/modules/launcher/SynthKnob.qml",
+        "qml/modules/launcher/SynthLauncherOverlay.qml",
+        "qml/modules/launcher/SynthScreen.qml",
+        "qml/modules/launcher/SynthValenMarks.qml",
+        "qml/modules/launcher/qmldir",
+        "qml/modules/overview/CrtWorkspaceTv.qml",
+        "qml/modules/overview/WorkspaceOverview.qml",
+        "qml/modules/overview/qmldir",
+        "qml/modules/settings/SettingsWindow.qml",
+        "qml/modules/settings/qmldir",
+        "qml/primitives/AmbientWash.qml",
+        "qml/primitives/CaptureGate.js",
+        "qml/primitives/CoverBleedBackdrop.qml",
+        "qml/primitives/CrtTv.qml",
+        "qml/primitives/GlassLight.qml",
+        "qml/primitives/GlassSurface.qml",
+        "qml/primitives/GroupSurface.qml",
+        "qml/primitives/KineticText.qml",
+        "qml/primitives/LiquidDroplet.qml",
+        "qml/primitives/LiquidWait.qml",
+        "qml/primitives/MarkerLine.qml",
+        "qml/primitives/MarkerSwipe.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/PaintRail.qml",
+        "qml/primitives/PastedPoster.qml",
+        "qml/primitives/PenMark.qml",
+        "qml/primitives/PlayToggle.qml",
+        "qml/primitives/PlayingBars.qml",
+        "qml/primitives/SkipTap.qml",
+        "qml/primitives/Squircle.qml",
+        "qml/primitives/ValenBackdrop.qml",
+        "qml/primitives/ValenButton.qml",
+        "qml/primitives/ValenGlassCapture.qml",
+        "qml/primitives/ValenLiquidSwitch.qml",
+        "qml/primitives/ValenPourReveal.qml",
+        "qml/primitives/ValenRoomBackdrop.qml",
+        "qml/primitives/ValenSafeCapture.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/ValenTag.qml",
+        "qml/primitives/ValenTap.qml",
+        "qml/primitives/ValenToggle.qml",
+        "qml/primitives/WallGrain.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "cheatsheet/valentines-cheatsheet": {
+      "bytes": 2522365,
+      "files": [
+        "qml/components/cheatsheet/valentines-cheatsheet/Main.qml",
+        "qml/modules/cheatsheet/NotebookCheatsheet.qml",
+        "qml/modules/cheatsheet/qmldir",
+        "qml/primitives/AmbientWash.qml",
+        "qml/primitives/KineticText.qml",
+        "qml/primitives/MarkerLine.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/PenMark.qml",
+        "qml/primitives/ValenTag.qml",
+        "qml/primitives/WallGrain.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "colorscheme/valentines-pink": {
+      "bytes": 2365378,
+      "files": [
+        "data/colorschemes/valentines-pink.json"
+      ]
+    },
+    "core": {
+      "bytes": 2364532,
+      "files": [
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "bin/resolve-wallpaper.sh",
+        "item.toml",
+        "qml/assets/fonts/bricolage_semibold.ttf",
+        "qml/assets/fonts/inter_medium.ttf",
+        "qml/assets/fonts/inter_regular.ttf",
+        "qml/assets/fonts/inter_semibold.ttf",
+        "qml/assets/synth/btn_body.webp",
+        "qml/assets/synth/btn_body_gloss.webp",
+        "qml/assets/synth/btn_cream.webp",
+        "qml/assets/synth/dpad_dark.webp",
+        "qml/assets/synth/key_black_down.webp",
+        "qml/assets/synth/key_black_up.webp",
+        "qml/assets/synth/key_white_down.webp",
+        "qml/assets/synth/key_white_up.webp",
+        "qml/assets/synth/knob_hero.webp",
+        "qml/assets/synth/knob_small.webp",
+        "qml/assets/synth/layout.json",
+        "qml/assets/synth/synth_body.webp",
+        "qml/assets/synth/synth_detail.webp",
+        "qml/assets/synth/synth_glass.webp",
+        "qml/assets/tv/tv_body_00.webp",
+        "qml/assets/tv/tv_body_01.webp",
+        "qml/assets/tv/tv_body_02.webp",
+        "qml/assets/tv/tv_body_03.webp",
+        "qml/assets/tv/tv_body_04.webp",
+        "qml/assets/tv/tv_body_05.webp",
+        "qml/assets/tv/tv_body_06.webp",
+        "qml/assets/tv/tv_body_07.webp",
+        "qml/assets/tv/tv_body_08.webp",
+        "qml/assets/tv/tv_body_09.webp",
+        "qml/assets/tv/tv_body_10.webp",
+        "qml/assets/tv/tv_body_11.webp",
+        "qml/assets/tv/tv_body_12.webp",
+        "qml/assets/tv/tv_body_13.webp",
+        "qml/assets/tv/tv_body_14.webp",
+        "qml/assets/tv/tv_body_15.webp",
+        "qml/assets/tv/tv_body_16.webp",
+        "qml/assets/tv/tv_body_17.webp",
+        "qml/assets/tv/tv_body_18.webp",
+        "qml/assets/tv/tv_body_19.webp",
+        "qml/assets/tv/tv_body_20.webp",
+        "qml/assets/tv/tv_body_21.webp",
+        "qml/assets/tv/tv_body_22.webp",
+        "qml/assets/tv/tv_body_23.webp",
+        "qml/assets/tv/tv_body_24.webp",
+        "qml/assets/tv/tv_detail_00.webp",
+        "qml/assets/tv/tv_detail_01.webp",
+        "qml/assets/tv/tv_detail_02.webp",
+        "qml/assets/tv/tv_detail_03.webp",
+        "qml/assets/tv/tv_detail_04.webp",
+        "qml/assets/tv/tv_detail_05.webp",
+        "qml/assets/tv/tv_detail_06.webp",
+        "qml/assets/tv/tv_detail_07.webp",
+        "qml/assets/tv/tv_detail_08.webp",
+        "qml/assets/tv/tv_detail_09.webp",
+        "qml/assets/tv/tv_detail_10.webp",
+        "qml/assets/tv/tv_detail_11.webp",
+        "qml/assets/tv/tv_detail_12.webp",
+        "qml/assets/tv/tv_detail_13.webp",
+        "qml/assets/tv/tv_detail_14.webp",
+        "qml/assets/tv/tv_detail_15.webp",
+        "qml/assets/tv/tv_detail_16.webp",
+        "qml/assets/tv/tv_detail_17.webp",
+        "qml/assets/tv/tv_detail_18.webp",
+        "qml/assets/tv/tv_detail_19.webp",
+        "qml/assets/tv/tv_detail_20.webp",
+        "qml/assets/tv/tv_detail_21.webp",
+        "qml/assets/tv/tv_detail_22.webp",
+        "qml/assets/tv/tv_detail_23.webp",
+        "qml/assets/tv/tv_detail_24.webp",
+        "qml/shaders/ambient_wash.frag",
+        "qml/shaders/ambient_wash.frag.qsb",
+        "qml/shaders/cover_bleed.frag",
+        "qml/shaders/cover_bleed.frag.qsb",
+        "qml/shaders/grain.frag",
+        "qml/shaders/grain.frag.qsb",
+        "qml/shaders/lens_rim.frag",
+        "qml/shaders/lens_rim.frag.qsb",
+        "qml/shaders/pour_mask.frag",
+        "qml/shaders/pour_mask.frag.qsb",
+        "qml/shaders/squircle_mask.frag",
+        "qml/shaders/squircle_mask.frag.qsb",
+        "qml/shaders/stage_pour.frag",
+        "qml/shaders/stage_pour.frag.qsb",
+        "qml/shaders/tint_modulate.frag",
+        "qml/shaders/tint_modulate.frag.qsb",
+        "qml/shaders/valen_dockglass.frag",
+        "qml/shaders/valen_dockglass.frag.qsb",
+        "qml/shaders/valen_liquidglass.frag",
+        "qml/shaders/valen_liquidglass.frag.qsb",
+        "qml/shaders/valen_liquidglass_neck.frag",
+        "qml/shaders/valen_liquidglass_neck.frag.qsb"
+      ]
+    },
+    "desktop": {
+      "bytes": 4198623,
+      "files": [
+        "bin/build-shaders.sh",
+        "bin/lint.sh",
+        "bin/render-synth.py",
+        "data/colorschemes/valentines-pink.json",
+        "data/presets/valentines-default.json",
+        "data/settings/valentines-settings.json",
+        "preview.webp",
+        "qml/Scene.qml",
+        "qml/components/bar/valentines/Main.qml",
+        "qml/components/cheatsheet/valentines-cheatsheet/Main.qml",
+        "qml/components/cheatsheet/valentines-cheatsheet/component.toml",
+        "qml/components/desktopWidgets/valentines-widgets/Widget.qml",
+        "qml/components/desktopWidgets/valentines-widgets/roster.json",
+        "qml/components/dock/valentines-dock/Main.qml",
+        "qml/components/dock/valentines-dock/component.toml",
+        "qml/components/launcher/valentines-launcher/Main.qml",
+        "qml/components/launcher/valentines-launcher/Preview.qml",
+        "qml/components/lockscreen/valentines-lock/Main.qml",
+        "qml/components/lockscreen/valentines-lock/component.toml",
+        "qml/components/notification/valentines-notification/Main.qml",
+        "qml/components/notification/valentines-notification/component.toml",
+        "qml/components/osd/valentines-osd/Main.qml",
+        "qml/components/osd/valentines-osd/component.toml",
+        "qml/components/overview/valentines-overview/Main.qml",
+        "qml/components/overview/valentines-overview/component.toml",
+        "qml/components/polkit/valentines-polkit/Main.qml",
+        "qml/components/polkit/valentines-polkit/component.toml",
+        "qml/components/powerMenu/valentines-power/Main.qml",
+        "qml/components/powerMenu/valentines-power/component.toml",
+        "qml/components/recording/valentines-recording/Main.qml",
+        "qml/components/recording/valentines-recording/component.toml",
+        "qml/components/sidebar/valentines-control/Main.qml",
+        "qml/components/sidebar/valentines-control/component.toml",
+        "qml/components/wallpaperPicker/valentines-wallpapers/Main.qml",
+        "qml/components/wallpaperPicker/valentines-wallpapers/component.toml",
+        "qml/modules/bar/StagePopout.qml",
+        "qml/modules/bar/TopBar.qml",
+        "qml/modules/bar/qmldir",
+        "qml/modules/cheatsheet/NotebookCheatsheet.qml",
+        "qml/modules/cheatsheet/qmldir",
+        "qml/modules/controlCenter/ConnectivityBubbleMenu.qml",
+        "qml/modules/controlCenter/ControlCenterPanel.qml",
+        "qml/modules/controlCenter/qmldir",
+        "qml/modules/dock/FloatingDock.qml",
+        "qml/modules/dock/qmldir",
+        "qml/modules/launcher/AeroGelChrome.qml",
+        "qml/modules/launcher/IpodBody.qml",
+        "qml/modules/launcher/IpodMath.js",
+        "qml/modules/launcher/IpodScreen.qml",
+        "qml/modules/launcher/IpodWheel.qml",
+        "qml/modules/launcher/LauncherOverlay.qml",
+        "qml/modules/launcher/SynthBody.qml",
+        "qml/modules/launcher/SynthDpad.qml",
+        "qml/modules/launcher/SynthKeybed.qml",
+        "qml/modules/launcher/SynthKnob.qml",
+        "qml/modules/launcher/SynthLauncherOverlay.qml",
+        "qml/modules/launcher/SynthScreen.qml",
+        "qml/modules/launcher/SynthValenMarks.qml",
+        "qml/modules/launcher/qmldir",
+        "qml/modules/lockscreen/LockScreenContent.qml",
+        "qml/modules/lockscreen/StandaloneLockHost.qml",
+        "qml/modules/lockscreen/qmldir",
+        "qml/modules/notifications/NotificationCard.qml",
+        "qml/modules/notifications/ToastStack.qml",
+        "qml/modules/notifications/qmldir",
+        "qml/modules/osd/OsdCapsule.qml",
+        "qml/modules/osd/qmldir",
+        "qml/modules/overview/CrtWorkspaceTv.qml",
+        "qml/modules/overview/WorkspaceOverview.qml",
+        "qml/modules/overview/qmldir",
+        "qml/modules/polkit/PolkitAuthCard.qml",
+        "qml/modules/polkit/qmldir",
+        "qml/modules/powerMenu/PowerMenuOverlay.qml",
+        "qml/modules/powerMenu/qmldir",
+        "qml/modules/recording/RecordingPill.qml",
+        "qml/modules/recording/qmldir",
+        "qml/modules/settings/SettingsWindow.qml",
+        "qml/modules/settings/qmldir",
+        "qml/modules/wallpaperPicker/PosterWallpaperPicker.qml",
+        "qml/modules/wallpaperPicker/qmldir",
+        "qml/modules/widgets/ClockFace.qml",
+        "qml/modules/widgets/PosterFace.qml",
+        "qml/modules/widgets/PulseFace.qml",
+        "qml/modules/widgets/TvFace.qml",
+        "qml/modules/widgets/qmldir",
+        "qml/primitives/AmbientWash.qml",
+        "qml/primitives/CaptureGate.js",
+        "qml/primitives/CoverBleedBackdrop.qml",
+        "qml/primitives/CrtTv.qml",
+        "qml/primitives/GlassLight.qml",
+        "qml/primitives/GlassSurface.qml",
+        "qml/primitives/GroupSurface.qml",
+        "qml/primitives/KineticText.qml",
+        "qml/primitives/LiquidDroplet.qml",
+        "qml/primitives/LiquidWait.qml",
+        "qml/primitives/MarkerLine.qml",
+        "qml/primitives/MarkerSwipe.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/PaintRail.qml",
+        "qml/primitives/PastedPoster.qml",
+        "qml/primitives/PenMark.qml",
+        "qml/primitives/PlayToggle.qml",
+        "qml/primitives/PlayingBars.qml",
+        "qml/primitives/SkipTap.qml",
+        "qml/primitives/Squircle.qml",
+        "qml/primitives/ValenBackdrop.qml",
+        "qml/primitives/ValenButton.qml",
+        "qml/primitives/ValenGlassCapture.qml",
+        "qml/primitives/ValenLiquidSwitch.qml",
+        "qml/primitives/ValenPourReveal.qml",
+        "qml/primitives/ValenRoomBackdrop.qml",
+        "qml/primitives/ValenSafeCapture.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/ValenTag.qml",
+        "qml/primitives/ValenTap.qml",
+        "qml/primitives/ValenToggle.qml",
+        "qml/primitives/WallGrain.qml",
+        "qml/primitives/qmldir",
+        "qml/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir",
+        "screenshots/crt-overview.webp",
+        "screenshots/crt-settings.webp",
+        "screenshots/notebook-cheatsheet.webp",
+        "screenshots/poster-wallpapers.webp",
+        "screenshots/power-studio.webp",
+        "screenshots/synth-launcher.webp"
+      ]
+    },
+    "desktopWidgets/valentines-widgets": {
+      "bytes": 2548776,
+      "files": [
+        "qml/components/desktopWidgets/valentines-widgets/Widget.qml",
+        "qml/components/desktopWidgets/valentines-widgets/roster.json",
+        "qml/modules/widgets/ClockFace.qml",
+        "qml/modules/widgets/PosterFace.qml",
+        "qml/modules/widgets/PulseFace.qml",
+        "qml/modules/widgets/TvFace.qml",
+        "qml/modules/widgets/qmldir",
+        "qml/primitives/CrtTv.qml",
+        "qml/primitives/GlassLight.qml",
+        "qml/primitives/GlassSurface.qml",
+        "qml/primitives/LiquidWait.qml",
+        "qml/primitives/MarkerLine.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/PaintRail.qml",
+        "qml/primitives/PastedPoster.qml",
+        "qml/primitives/PlayToggle.qml",
+        "qml/primitives/SkipTap.qml",
+        "qml/primitives/Squircle.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/ValenTap.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "dock/valentines-dock": {
+      "bytes": 2560935,
+      "files": [
+        "qml/components/dock/valentines-dock/Main.qml",
+        "qml/modules/dock/FloatingDock.qml",
+        "qml/modules/dock/qmldir",
+        "qml/primitives/CaptureGate.js",
+        "qml/primitives/GlassLight.qml",
+        "qml/primitives/GlassSurface.qml",
+        "qml/primitives/LiquidWait.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/PlayToggle.qml",
+        "qml/primitives/PlayingBars.qml",
+        "qml/primitives/SkipTap.qml",
+        "qml/primitives/Squircle.qml",
+        "qml/primitives/ValenBackdrop.qml",
+        "qml/primitives/ValenGlassCapture.qml",
+        "qml/primitives/ValenSafeCapture.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/ValenTag.qml",
+        "qml/primitives/ValenTap.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "launcher/valentines-launcher": {
+      "bytes": 2608946,
+      "files": [
+        "qml/components/launcher/valentines-launcher/Main.qml",
+        "qml/components/launcher/valentines-launcher/Preview.qml",
+        "qml/modules/launcher/IpodMath.js",
+        "qml/modules/launcher/SynthBody.qml",
+        "qml/modules/launcher/SynthDpad.qml",
+        "qml/modules/launcher/SynthKeybed.qml",
+        "qml/modules/launcher/SynthKnob.qml",
+        "qml/modules/launcher/SynthLauncherOverlay.qml",
+        "qml/modules/launcher/SynthScreen.qml",
+        "qml/modules/launcher/SynthValenMarks.qml",
+        "qml/modules/launcher/qmldir",
+        "qml/primitives/AmbientWash.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/PlayingBars.qml",
+        "qml/primitives/ValenPourReveal.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/ValenTag.qml",
+        "qml/primitives/ValenTap.qml",
+        "qml/primitives/WallGrain.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "lockscreen/valentines-lock": {
+      "bytes": 2610517,
+      "files": [
+        "qml/components/lockscreen/valentines-lock/Main.qml",
+        "qml/modules/lockscreen/LockScreenContent.qml",
+        "qml/modules/lockscreen/qmldir",
+        "qml/primitives/AmbientWash.qml",
+        "qml/primitives/CaptureGate.js",
+        "qml/primitives/CrtTv.qml",
+        "qml/primitives/GlassLight.qml",
+        "qml/primitives/GlassSurface.qml",
+        "qml/primitives/LiquidWait.qml",
+        "qml/primitives/MarkerLine.qml",
+        "qml/primitives/MarkerSwipe.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/PastedPoster.qml",
+        "qml/primitives/PlayToggle.qml",
+        "qml/primitives/PlayingBars.qml",
+        "qml/primitives/SkipTap.qml",
+        "qml/primitives/Squircle.qml",
+        "qml/primitives/ValenBackdrop.qml",
+        "qml/primitives/ValenGlassCapture.qml",
+        "qml/primitives/ValenPourReveal.qml",
+        "qml/primitives/ValenSafeCapture.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/ValenTag.qml",
+        "qml/primitives/ValenTap.qml",
+        "qml/primitives/WallGrain.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "notification/valentines-notification": {
+      "bytes": 2533898,
+      "files": [
+        "qml/components/notification/valentines-notification/Main.qml",
+        "qml/modules/notifications/NotificationCard.qml",
+        "qml/modules/notifications/qmldir",
+        "qml/primitives/CaptureGate.js",
+        "qml/primitives/GlassLight.qml",
+        "qml/primitives/GlassSurface.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/ValenBackdrop.qml",
+        "qml/primitives/ValenGlassCapture.qml",
+        "qml/primitives/ValenSafeCapture.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/ValenTap.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "osd/valentines-osd": {
+      "bytes": 2523579,
+      "files": [
+        "qml/components/osd/valentines-osd/Main.qml",
+        "qml/modules/osd/OsdCapsule.qml",
+        "qml/modules/osd/qmldir",
+        "qml/primitives/CaptureGate.js",
+        "qml/primitives/GlassLight.qml",
+        "qml/primitives/GlassSurface.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/PaintRail.qml",
+        "qml/primitives/ValenBackdrop.qml",
+        "qml/primitives/ValenGlassCapture.qml",
+        "qml/primitives/ValenSafeCapture.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "overview/valentines-overview": {
+      "bytes": 2587639,
+      "files": [
+        "qml/components/overview/valentines-overview/Main.qml",
+        "qml/modules/overview/CrtWorkspaceTv.qml",
+        "qml/modules/overview/WorkspaceOverview.qml",
+        "qml/modules/overview/qmldir",
+        "qml/primitives/AmbientWash.qml",
+        "qml/primitives/CaptureGate.js",
+        "qml/primitives/GlassLight.qml",
+        "qml/primitives/GlassSurface.qml",
+        "qml/primitives/KineticText.qml",
+        "qml/primitives/LiquidDroplet.qml",
+        "qml/primitives/MarkerLine.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/ValenBackdrop.qml",
+        "qml/primitives/ValenButton.qml",
+        "qml/primitives/ValenGlassCapture.qml",
+        "qml/primitives/ValenRoomBackdrop.qml",
+        "qml/primitives/ValenSafeCapture.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/ValenTap.qml",
+        "qml/primitives/WallGrain.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "polkit/valentines-polkit": {
+      "bytes": 2537122,
+      "files": [
+        "qml/components/polkit/valentines-polkit/Main.qml",
+        "qml/modules/polkit/PolkitAuthCard.qml",
+        "qml/modules/polkit/qmldir",
+        "qml/primitives/AmbientWash.qml",
+        "qml/primitives/CaptureGate.js",
+        "qml/primitives/GlassLight.qml",
+        "qml/primitives/GlassSurface.qml",
+        "qml/primitives/KineticText.qml",
+        "qml/primitives/LiquidWait.qml",
+        "qml/primitives/MarkerLine.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/ValenBackdrop.qml",
+        "qml/primitives/ValenButton.qml",
+        "qml/primitives/ValenGlassCapture.qml",
+        "qml/primitives/ValenSafeCapture.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/ValenTap.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "powerMenu/valentines-power": {
+      "bytes": 2545255,
+      "files": [
+        "qml/components/powerMenu/valentines-power/Main.qml",
+        "qml/modules/powerMenu/PowerMenuOverlay.qml",
+        "qml/modules/powerMenu/qmldir",
+        "qml/primitives/AmbientWash.qml",
+        "qml/primitives/CaptureGate.js",
+        "qml/primitives/GlassLight.qml",
+        "qml/primitives/GlassSurface.qml",
+        "qml/primitives/KineticText.qml",
+        "qml/primitives/MarkerLine.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/ValenBackdrop.qml",
+        "qml/primitives/ValenButton.qml",
+        "qml/primitives/ValenGlassCapture.qml",
+        "qml/primitives/ValenSafeCapture.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/ValenTap.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "preset/valentines-default": {
+      "bytes": 2365063,
+      "files": [
+        "data/presets/valentines-default.json"
+      ]
+    },
+    "recording/valentines-recording": {
+      "bytes": 2514195,
+      "files": [
+        "qml/components/recording/valentines-recording/Main.qml",
+        "qml/modules/recording/RecordingPill.qml",
+        "qml/modules/recording/qmldir",
+        "qml/primitives/CaptureGate.js",
+        "qml/primitives/GlassLight.qml",
+        "qml/primitives/GlassSurface.qml",
+        "qml/primitives/ValenBackdrop.qml",
+        "qml/primitives/ValenGlassCapture.qml",
+        "qml/primitives/ValenSafeCapture.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/ValenTap.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "settings/valentines-settings": {
+      "bytes": 2366898,
+      "files": [
+        "data/settings/valentines-settings.json"
+      ]
+    },
+    "sidebar/valentines-control": {
+      "bytes": 2656389,
+      "files": [
+        "qml/components/sidebar/valentines-control/Main.qml",
+        "qml/modules/controlCenter/ConnectivityBubbleMenu.qml",
+        "qml/modules/controlCenter/ControlCenterPanel.qml",
+        "qml/modules/controlCenter/qmldir",
+        "qml/primitives/CaptureGate.js",
+        "qml/primitives/CoverBleedBackdrop.qml",
+        "qml/primitives/CrtTv.qml",
+        "qml/primitives/GlassLight.qml",
+        "qml/primitives/GlassSurface.qml",
+        "qml/primitives/KineticText.qml",
+        "qml/primitives/LiquidWait.qml",
+        "qml/primitives/MarkerLine.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/PaintRail.qml",
+        "qml/primitives/PastedPoster.qml",
+        "qml/primitives/PlayToggle.qml",
+        "qml/primitives/PlayingBars.qml",
+        "qml/primitives/SkipTap.qml",
+        "qml/primitives/Squircle.qml",
+        "qml/primitives/ValenBackdrop.qml",
+        "qml/primitives/ValenGlassCapture.qml",
+        "qml/primitives/ValenSafeCapture.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/ValenTap.qml",
+        "qml/primitives/ValenToggle.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "wallpaperPicker/valentines-wallpapers": {
+      "bytes": 2559383,
+      "files": [
+        "qml/components/wallpaperPicker/valentines-wallpapers/Main.qml",
+        "qml/modules/wallpaperPicker/PosterWallpaperPicker.qml",
+        "qml/modules/wallpaperPicker/qmldir",
+        "qml/primitives/AmbientWash.qml",
+        "qml/primitives/CaptureGate.js",
+        "qml/primitives/GlassLight.qml",
+        "qml/primitives/GlassSurface.qml",
+        "qml/primitives/KineticText.qml",
+        "qml/primitives/MarkerLine.qml",
+        "qml/primitives/MaterialIcon.qml",
+        "qml/primitives/PastedPoster.qml",
+        "qml/primitives/PenMark.qml",
+        "qml/primitives/Squircle.qml",
+        "qml/primitives/ValenBackdrop.qml",
+        "qml/primitives/ValenGlassCapture.qml",
+        "qml/primitives/ValenRoomBackdrop.qml",
+        "qml/primitives/ValenSafeCapture.qml",
+        "qml/primitives/ValenSpring.qml",
+        "qml/primitives/ValenTap.qml",
+        "qml/primitives/WallGrain.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/BrightnessService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStatsService.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Tonal.js",
+        "qml/theme/Type.qml",
+        "qml/theme/ValenPalette.qml",
+        "qml/theme/qmldir"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "barEntry": "qml/components/bar/valentines/Main.qml",
+    "entry": "qml/Scene.qml",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [
+      "notifications"
+    ],
+    "ownsSetting": {},
+    "provides": {
+      "cheatsheet": [
+        {
+          "description": "Valen's ruled sound-notebook shortcuts page slapped onto the dimmed desktop and held with two warm tape strips.",
+          "entry": "qml/components/cheatsheet/valentines-cheatsheet/Main.qml",
+          "id": "valentines-cheatsheet",
+          "name": "Valentines Keys Page"
+        }
+      ],
+      "colorscheme": [
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5a5f",
+              "mOnError": "#2a0a0c",
+              "mOnPrimary": "#401a2a",
+              "mOnSecondary": "#fbe6ee",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#a6a6a6",
+              "mOnTertiary": "#2a0e1a",
+              "mOutline": "#262626",
+              "mPrimary": "#f497bc",
+              "mSecondary": "#734256",
+              "mShadow": "#000000",
+              "mSurface": "#000000",
+              "mSurfaceVariant": "#141414",
+              "mTertiary": "#e84c8b"
+            },
+            "light": {
+              "mError": "#ff5a5f",
+              "mOnError": "#2a0a0c",
+              "mOnPrimary": "#401a2a",
+              "mOnSecondary": "#fbe6ee",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#a6a6a6",
+              "mOnTertiary": "#2a0e1a",
+              "mOutline": "#262626",
+              "mPrimary": "#f497bc",
+              "mSecondary": "#734256",
+              "mShadow": "#000000",
+              "mSurface": "#000000",
+              "mSurfaceVariant": "#141414",
+              "mTertiary": "#e84c8b"
+            }
+          },
+          "description": "Valen's default true-black wall with soft OKLCH pink primary and container tones.",
+          "file": "data/colorschemes/valentines-pink.json",
+          "id": "valentines-pink",
+          "name": "Valentines Black & Pink"
+        }
+      ],
+      "desktopWidgets": [
+        {
+          "description": "Valen desktop faces: Bricolage clock with marker drip, taped Now Playing poster, 3D raymarched CRT TV, and system pulse card.",
+          "id": "valentines-widgets",
+          "name": "Valentines Widgets",
+          "roster": "qml/components/desktopWidgets/valentines-widgets/roster.json",
+          "rosterRecords": [
+            {
+              "icon": "schedule",
+              "id": "clock",
+              "kind": "face",
+              "label": "Valentines Clock",
+              "prefix": "valentinesClock",
+              "sizes": [
+                "default"
+              ]
+            },
+            {
+              "icon": "music_note",
+              "id": "poster",
+              "kind": "face",
+              "label": "Valentines Poster",
+              "prefix": "valentinesPoster",
+              "sizes": [
+                "default"
+              ]
+            },
+            {
+              "icon": "tv",
+              "id": "tv",
+              "kind": "face",
+              "label": "Valentines CRT TV",
+              "prefix": "valentinesTv",
+              "sizes": [
+                "default"
+              ]
+            },
+            {
+              "icon": "monitoring",
+              "id": "pulse",
+              "kind": "face",
+              "label": "Valentines Pulse",
+              "prefix": "valentinesPulse",
+              "sizes": [
+                "default"
+              ]
+            }
+          ],
+          "widget": "qml/components/desktopWidgets/valentines-widgets/Widget.qml"
+        }
+      ],
+      "dock": [
+        {
+          "description": "Autohide liquid glass floating dock with Traveling Liquid Droplet focus, 4px marker running dashes, and optional Valen media strip.",
+          "entry": "qml/components/dock/valentines-dock/Main.qml",
+          "id": "valentines-dock",
+          "name": "Valentines Dock"
+        }
+      ],
+      "launcher": [
+        {
+          "description": "Raymarched cartoony 3D Valen synthesizer app launcher with interactive fluted knobs, sculpted D-pad, live typing-reactive 10-white/7-black musical keybed, and embedded Valen OLED display.",
+          "entry": "qml/components/launcher/valentines-launcher/Main.qml",
+          "id": "valentines-launcher",
+          "name": "Valentines VALEN-01 3D Synthesizer",
+          "preview": "qml/components/launcher/valentines-launcher/Preview.qml"
+        }
+      ],
+      "lockscreen": [
+        {
+          "description": "Dark wall with concrete grain, ambient wash, big Bricolage clock, interactive 3D CRT TV, taped Now Playing poster, and glass password pill.",
+          "entry": "qml/components/lockscreen/valentines-lock/Main.qml",
+          "id": "valentines-lock",
+          "name": "Valentines Lock Screen"
+        }
+      ],
+      "notification": [
+        {
+          "description": "Poured liquid glass notification cards with Valen typography and subtle urgency marker dashes.",
+          "entry": "qml/components/notification/valentines-notification/Main.qml",
+          "id": "valentines-notification",
+          "name": "Valentines Notifications"
+        }
+      ],
+      "osd": [
+        {
+          "description": "Floating liquid glass pill with Valen's thumb-free running-paint rail and swelling head bead.",
+          "entry": "qml/components/osd/valentines-osd/Main.qml",
+          "id": "valentines-osd",
+          "name": "Valentines OSD"
+        }
+      ],
+      "overview": [
+        {
+          "description": "3D raymarched CRT TV workspace overview in Broadcast Arc or Stacked TV Wall layout with instant window switching.",
+          "entry": "qml/components/overview/valentines-overview/Main.qml",
+          "id": "valentines-overview",
+          "name": "Valentines Overview"
+        }
+      ],
+      "polkit": [
+        {
+          "description": "Poured liquid glass authentication card with LiquidWait verification ring.",
+          "entry": "qml/components/polkit/valentines-polkit/Main.qml",
+          "id": "valentines-polkit",
+          "name": "Valentines Polkit"
+        }
+      ],
+      "powerMenu": [
+        {
+          "description": "Poured liquid glass power card with five tactile Valen squircle action tiles.",
+          "entry": "qml/components/powerMenu/valentines-power/Main.qml",
+          "id": "valentines-power",
+          "name": "Valentines Power Menu"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "valentines",
+              "cheatsheet": "valentines-cheatsheet",
+              "dock": "valentines-dock",
+              "launcher": "valentines-launcher",
+              "lockscreen": "valentines-lock",
+              "notification": "valentines-notification",
+              "osd": "valentines-osd",
+              "overview": "valentines-overview",
+              "polkit": "valentines-polkit",
+              "powerMenu": "valentines-power",
+              "recording": "valentines-recording",
+              "sidebar": "valentines-control",
+              "wallpaperPicker": "valentines-wallpapers"
+            },
+            "settings": {}
+          },
+          "description": "The complete Valentines desktop: Black & Pink liquid glass bar, autohide dock, control center, launcher, lock screen, and all Valen surfaces.",
+          "file": "data/presets/valentines-default.json",
+          "id": "valentines-default",
+          "name": "Valentines"
+        }
+      ],
+      "recording": [
+        {
+          "description": "Minimal liquid glass pill with pulsing red ink dot and tabular elapsed timer.",
+          "entry": "qml/components/recording/valentines-recording/Main.qml",
+          "id": "valentines-recording",
+          "name": "Valentines Recording Pill"
+        }
+      ],
+      "settings": [
+        {
+          "data": {
+            "pages": [
+              {
+                "icon": "palette",
+                "id": "colour",
+                "rows": [
+                  {
+                    "control": "segmented",
+                    "default": "black-pink",
+                    "id": "colorMode",
+                    "key": "colorMode",
+                    "label": "Colour mode",
+                    "options": [
+                      {
+                        "label": "Black & Pink",
+                        "value": "black-pink"
+                      },
+                      {
+                        "label": "Wallpaper (Matugen)",
+                        "value": "matugen"
+                      },
+                      {
+                        "label": "Playing cover",
+                        "value": "cover"
+                      },
+                      {
+                        "label": "Custom",
+                        "value": "custom"
+                      }
+                    ],
+                    "section": "palette"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "glassBlur",
+                    "key": "glassBlur",
+                    "label": "Liquid glass blur",
+                    "section": "materials"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": false,
+                    "id": "reducedMotion",
+                    "key": "reducedMotion",
+                    "label": "Reduced motion",
+                    "section": "materials"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "palette",
+                    "title": "Palette"
+                  },
+                  {
+                    "id": "materials",
+                    "title": "Materials"
+                  }
+                ],
+                "title": "Colour & wall"
+              },
+              {
+                "icon": "dock_to_bottom",
+                "id": "bardock",
+                "rows": [
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "barVisible",
+                    "key": "barVisible",
+                    "label": "Show top bar",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "top",
+                    "id": "barEdge",
+                    "key": "barEdge",
+                    "label": "Bar edge",
+                    "options": [
+                      {
+                        "label": "Top",
+                        "value": "top"
+                      },
+                      {
+                        "label": "Bottom",
+                        "value": "bottom"
+                      }
+                    ],
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "barMediaBloom",
+                    "key": "barMediaBloom",
+                    "label": "Living media pill",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "dockEnabled",
+                    "key": "dockEnabled",
+                    "label": "Floating dock",
+                    "section": "dock"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "dockAutohide",
+                    "key": "dockAutohide",
+                    "label": "Autohide dock",
+                    "section": "dock"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "dockMediaStrip",
+                    "key": "dockMediaStrip",
+                    "label": "Unified media strip in dock",
+                    "section": "dock"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "bar",
+                    "title": "Bar"
+                  },
+                  {
+                    "id": "dock",
+                    "title": "Dock"
+                  }
+                ],
+                "title": "Bar & dock"
+              }
+            ],
+            "schema": 1,
+            "store": "item"
+          },
+          "file": "data/settings/valentines-settings.json",
+          "id": "valentines-settings",
+          "name": "Valentines"
+        }
+      ],
+      "sidebar": [
+        {
+          "description": "Valen liquid glass quick settings with live 3D CRT TV avatar, running-paint sliders, taped media card, and notification drawer.",
+          "entry": "qml/components/sidebar/valentines-control/Main.qml",
+          "id": "valentines-control",
+          "name": "Valentines Control Center"
+        }
+      ],
+      "wallpaperPicker": [
+        {
+          "description": "Pasted-poster wallpaper browser with live Matugen OKLCH theming toggle.",
+          "entry": "qml/components/wallpaperPicker/valentines-wallpapers/Main.qml",
+          "id": "valentines-wallpapers",
+          "name": "Valentines Wallpapers"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "settings",
+      "hubEditor": "",
+      "ipc": "valentines"
+    },
+    "standaloneBar": true
+  },
+  "version": "2.0.0"
+}

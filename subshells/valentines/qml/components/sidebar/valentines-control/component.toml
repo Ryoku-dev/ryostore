@@ -1,0 +1,3 @@
+name = "Valentines Control Center"
+description = "Valen liquid glass quick settings with live 3D CRT TV avatar, running-paint sliders, taped media card, and notification drawer."
+include = ["qml/assets/fonts", "qml/assets/tv", "qml/shaders"]

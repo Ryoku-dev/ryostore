@@ -1,0 +1,3 @@
+name = "Valentines Notifications"
+description = "Poured liquid glass notification cards with Valen typography and subtle urgency marker dashes."
+include = ["qml/assets/fonts", "qml/shaders"]

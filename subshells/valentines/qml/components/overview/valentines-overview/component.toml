@@ -1,0 +1,3 @@
+name = "Valentines Overview"
+description = "3D raymarched CRT TV workspace overview in Broadcast Arc or Stacked TV Wall layout with instant window switching."
+include = ["qml/assets/fonts", "qml/assets/tv", "qml/shaders"]
