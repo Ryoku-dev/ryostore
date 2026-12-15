@@ -15,6 +15,7 @@ Item {
     readonly property var barWindow: activeTarget ? activeTarget.barWindow : null
     readonly property bool isPreview: activeTarget ? Boolean(activeTarget.isPreview) : false
     readonly property bool moduleActive: activeTarget ? (activeTarget.moduleActive !== undefined ? Boolean(activeTarget.moduleActive) : true) : true
+    readonly property bool barShown: !barWindow || barWindow.contentShown !== false
     readonly property bool isRightBar: (module && module.isRightBar !== undefined) ? Boolean(module.isRightBar) : (barWindow ? (barWindow.barPosition === "right") : false)
     // Ryoku: the bar's own opacity setting (Ryoku Settings) reaches every face through its module.
     readonly property real barOpacity: (module && module.barOpacity !== undefined) ? module.barOpacity : ThemeBackend.elementOpacity
@@ -68,7 +69,7 @@ Item {
     function themeAccent(moduleId) {
         let fallback = BarModuleRegistry.defaultAccent(moduleId) || "mauve";
         let name = String(readSetting(moduleId + "Accent", "", fallback));
-        return ThemeBackend[ThemeBackend.accentNames.indexOf(name) !== -1 ? name : fallback];
+        return ThemeBackend.accentColor(ThemeBackend.isAccentValue(name) ? name : fallback);
     }
 
     function togglePanel(id, arg) {
@@ -91,7 +92,6 @@ Item {
 
     Connections {
         target: (typeof Config !== "undefined") ? Config : null
-        function onSettingsLoaded() { root.configRevision++; }
         function onRawSettingsChanged() { root.configRevision++; }
     }
 }

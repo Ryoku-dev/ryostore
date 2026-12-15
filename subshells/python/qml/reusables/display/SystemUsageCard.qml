@@ -23,6 +23,7 @@ Item {
     property bool hasShadow: false
     property bool blurred: false
     property real bgOpacity: 1.0
+    property real surfaceOpacity: 1.0
     property color shadowColor: Qt.rgba(0, 0, 0, 0.22)
 
     WaveClock {
@@ -121,11 +122,13 @@ Item {
         radius: root.cardRadius
         color: root.shadowColor
         visible: root.hasShadow
+        opacity: root.surfaceOpacity
     }
 
     HyperionShape.StyleRect {
         anchors.fill: parent
         radius: root.cardRadius
+        opacity: root.surfaceOpacity
         color: cardGlass.active ? "transparent" : Qt.alpha(root.colorBase, root.bgOpacity)
 
         GlassFill {

@@ -17,7 +17,11 @@ HyperionShape.StyleRect {
     onOnScreenChanged: loadPreview()
 
     function loadPreview() {
-        if (!onScreen || preview.status !== Loader.Null) return;
+        if (!onScreen) {
+            if (preview.status !== Loader.Null) preview.source = "";
+            return;
+        }
+        if (preview.status !== Loader.Null) return;
         preview.setSource(Qt.resolvedUrl("../../notifications/types/" + faceFile), {
             root: rootObj,
             cardStyle: variant.id,
@@ -66,8 +70,16 @@ HyperionShape.StyleRect {
         radius: parent.radius
         color: AuditTheme.Theme.onSurface
         opacity: styleCard.flashOpacity
-        visible: !glass.active
-        PropertyAnimation on opacity { id: flashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }
+        visible: !glass.active && styleCard.flashOpacity > 0.001
+    }
+
+    NumberAnimation {
+        id: flashAnim
+        target: styleCard
+        property: "flashOpacity"
+        to: 0
+        duration: 400
+        easing.type: Easing.OutExpo
     }
 
     SequentialAnimation {

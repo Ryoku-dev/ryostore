@@ -76,6 +76,7 @@ Item {
             GlassFill {
                 id: glass
                 anchors.fill: parent
+                allowed: parent.opacity > 0.005
                 shadow: root.glassShadow
                 press: btnMa.pressed ? 1 : (root.isHoveredOrHighlighted ? 0.25 : 0)
                 pulse: Math.min(1, root.flashOpacity * 2.5)
@@ -105,8 +106,16 @@ Item {
             radius: root.cornerRadius
             color: AuditTheme.Theme.onSurface
             opacity: root.flashOpacity
-            visible: !glass.active
-            PropertyAnimation on opacity { id: btnFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }
+            visible: !glass.active && root.flashOpacity > 0.001
+        }
+
+        NumberAnimation {
+            id: btnFlashAnim
+            target: root
+            property: "flashOpacity"
+            to: 0
+            duration: 400
+            easing.type: Easing.OutExpo
         }
 
         MouseArea {
