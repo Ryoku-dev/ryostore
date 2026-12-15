@@ -6357,18 +6357,12 @@
       "accent": "#a77ef5",
       "author": "t4lentles5 (Omar Obregon), Ryoku Team",
       "description": "Based on Minflair by t4lentles5 (https://github.com/t4lentles5/minflair). Two bar styles: Convex, an organic curved frame, and Island, a floating pill that grows into its panels, plus a gaming bar for game mode. The dashboard, music, calendar, system usage, notification center, screen capture and control center unfold from the bar. Its launcher, clipboard, wallpaper carousel, power menu, control center, keybind sheet, lock screen, notification banner, OSD and recording pill are each offered on their own, and its settings window and Pomodoro come with the full subshell. Colours follow Ryoku's palette; compositor, wallpaper and system work goes through Ryoku.",
+      "downloadPauseReason": "Upstream update awaits native, resource and owner acceptance.",
+      "downloadPaused": true,
       "id": "minflair",
       "manifest": "manifest.json",
-      "manifestSha256": "3de9014159ba97013c9f9df056dde4d452c4570cbf77eeb07abeca296c12f630",
+      "manifestSha256": "c9eed6d9b29b69bdaf8c306c0ddd222c987b3344a6a85a0bc5fa909b54e281a5",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 1.67,
-          "gpuMB": 175.7,
-          "launchesPerMin": 0.0,
-          "pssMB": 63.3,
-          "wakeupsPerSec": 195.3
-        },
-        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Minflair",
@@ -6376,93 +6370,93 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 919776,
-          "files": 328,
+          "bytes": 941749,
+          "files": 330,
           "name": "Minflair"
         },
         "cheatsheet/minflair-keybindscheatsheet": {
-          "bytes": 287509,
+          "bytes": 287751,
           "files": 164,
           "name": "Minflair Keybinds"
         },
         "clipboard/minflair-clipboard": {
-          "bytes": 298332,
-          "files": 163,
+          "bytes": 299399,
+          "files": 164,
           "name": "Minflair Clipboard"
         },
         "colorscheme/minflair-default": {
-          "bytes": 116804,
+          "bytes": 116913,
           "files": 116,
           "name": "Default"
         },
         "colorscheme/minflair-default-light": {
-          "bytes": 116805,
+          "bytes": 116914,
           "files": 116,
           "name": "Default Light"
         },
         "desktop": {
-          "bytes": 2267538,
-          "files": 397,
+          "bytes": 2435444,
+          "files": 405,
           "name": "Minflair"
         },
         "launcher/minflair-launcher": {
-          "bytes": 317296,
-          "files": 169,
+          "bytes": 318363,
+          "files": 170,
           "name": "Minflair Launcher"
         },
         "lockscreen/minflair-lockscreen": {
-          "bytes": 276349,
+          "bytes": 276510,
           "files": 153,
           "name": "Minflair Lock"
         },
         "notification/minflair-notifications": {
-          "bytes": 246933,
+          "bytes": 247097,
           "files": 149,
           "name": "Minflair Notification"
         },
         "osd/minflair-osd": {
-          "bytes": 241233,
+          "bytes": 241397,
           "files": 144,
           "name": "Minflair OSD"
         },
         "powerMenu/minflair-powermenu": {
-          "bytes": 278794,
-          "files": 160,
+          "bytes": 279861,
+          "files": 161,
           "name": "Minflair Power"
         },
         "preset/minflair-dark": {
-          "bytes": 117319,
+          "bytes": 117428,
           "files": 116,
           "name": "Default"
         },
         "preset/minflair-default": {
-          "bytes": 117151,
+          "bytes": 117260,
           "files": 116,
           "name": "Minflair"
         },
         "preset/minflair-light": {
-          "bytes": 117326,
+          "bytes": 117435,
           "files": 116,
           "name": "Default Light"
         },
         "recording/minflair-recording": {
-          "bytes": 241705,
+          "bytes": 241877,
           "files": 145,
           "name": "Minflair Recording"
         },
         "settings/minflair-settings": {
-          "bytes": 121758,
+          "bytes": 121867,
           "files": 116,
           "name": "Minflair"
         },
         "sidebar/minflair-controlcenter": {
-          "bytes": 335348,
+          "bytes": 335757,
           "files": 168,
           "name": "Minflair Control Center"
         },
         "wallpaperPicker/minflair-wallpaperselector": {
-          "bytes": 296233,
-          "files": 163,
+          "bytes": 297300,
+          "files": 164,
           "name": "Minflair Wallpapers"
         }
       },
@@ -6534,7 +6528,7 @@
       ],
       "upstream": "https://github.com/t4lentles5/minflair",
       "upstreamTracked": true,
-      "version": "1.1.2"
+      "version": "1.1.3"
     },
     {
       "accent": "#c75a2b",
