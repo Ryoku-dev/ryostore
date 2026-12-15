@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Services.Notifications
 import shell.services as Ryoku
 import "../../../ryoku"
+import "../../../theme"
 import "../../../primitives"
 import "../../../services"
 import "../../../modules/notifications"
