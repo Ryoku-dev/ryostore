@@ -902,8 +902,8 @@
       "destination": "qml/modules/bar/TrayMenuPopout.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5a5b0bb964b7ebae9459ed641c61c66c41f5e49b6e2eb7d89072b32fbcd8f386",
-      "size": 26670,
+      "sha256": "cfa2632fb473f123b6e1d70ca2e2bae15a5cf417021293790dfdb0a257e87137",
+      "size": 26705,
       "source": "qml/modules/bar/TrayMenuPopout.qml"
     },
     {
@@ -1974,7 +1974,7 @@
   "id": "valentines",
   "parts": {
     "bar": {
-      "bytes": 3147125,
+      "bytes": 3147160,
       "files": [
         "qml/components/bar/valentines/Main.qml",
         "qml/modules/bar/StagePopout.qml",
@@ -2207,7 +2207,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4233692,
+      "bytes": 4233727,
       "files": [
         "bin/build-shaders.sh",
         "bin/lint.sh",

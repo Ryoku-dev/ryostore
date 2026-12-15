@@ -9174,7 +9174,7 @@
       "description": "Valentines brings the Valen music player's design to your Wayland desktop as an official Ryoku subshell and standalone shell by dodo986: Liquid Glass bar, autohide dock, control center with connectivity bubble menus, notifications, VALEN-01 3D synthesizer app launcher, 3D iPod music deck, 3D CRT workspace overview, wallpaper picker, lock screen, power menu, shortcuts, and desktop widgets.",
       "id": "valentines",
       "manifest": "manifest.json",
-      "manifestSha256": "c9ecc8c1b527c65cb5a4a266621c29340f7880428d78da38598babc5c6adadd7",
+      "manifestSha256": "4a45da8d0ba7c186e12009bab505796261addf1458371685ce3a07837e3628ec",
       "metadata": {
         "resourceDelta": {
           "cpuPct": -0.45,
@@ -9191,7 +9191,7 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 3147125,
+          "bytes": 3147160,
           "files": 178,
           "name": "Valentines"
         },
@@ -9206,7 +9206,7 @@
           "name": "Valentines Black & Pink"
         },
         "desktop": {
-          "bytes": 4233692,
+          "bytes": 4233727,
           "files": 246,
           "name": "Valentines"
         },

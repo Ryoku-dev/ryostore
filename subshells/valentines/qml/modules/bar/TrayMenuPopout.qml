@@ -423,7 +423,7 @@ PanelWindow {
                                     font.family: Type.uiFamily
                                     font.weight: Font.Medium
                                     font.pixelSize: 13
-                                    color: ValenPalette.textSecondary
+                                    color: ValenPalette.primary
                                 }
 
                                 Text {
@@ -447,7 +447,7 @@ PanelWindow {
                                     anchors.centerIn: parent
                                     icon: "close"
                                     size: 15
-                                    color: ValenPalette.textSecondary
+                                    color: ValenPalette.primary
                                 }
                             }
                         }
@@ -545,7 +545,7 @@ PanelWindow {
                                                             ? (isChecked ? "radio_button_checked" : "radio_button_unchecked")
                                                             : (isChecked ? "check_box" : "check_box_outline_blank")
                                                         size: 16
-                                                        color: isChecked ? ValenPalette.primary : ValenPalette.textMuted
+                                                        color: isChecked ? ValenPalette.primary : ValenPalette.withAlpha(ValenPalette.primary, 0.72)
                                                     }
 
                                                     IconImage {
@@ -571,7 +571,7 @@ PanelWindow {
                                                     visible: rowWrap.modelData.hasChildren
                                                     icon: "chevron_right"
                                                     size: 16
-                                                    color: entryTap.hovered ? ValenPalette.primary : ValenPalette.textSecondary
+                                                    color: entryTap.hovered ? ValenPalette.primary : ValenPalette.withAlpha(ValenPalette.primary, 0.72)
                                                 }
                                             }
                                         }
@@ -589,7 +589,7 @@ PanelWindow {
                                         visible: !trayWin._loadTimedOut
                                         width: 18
                                         height: 18
-                                        active: trayWin.visible && !trayWin._loadTimedOut
+                                        running: trayWin.visible && !trayWin._loadTimedOut
                                     }
 
                                     Text {
@@ -598,7 +598,7 @@ PanelWindow {
                                         font.family: Type.uiFamily
                                         font.weight: Font.Medium
                                         font.pixelSize: 13
-                                        color: ValenPalette.textSecondary
+                                        color: ValenPalette.primary
                                     }
                                 }
                             }
