@@ -55,6 +55,8 @@ Item {
             return;
         }
         var switching = open && !_closing && kind !== newKind;
+        if (kind === "bluetooth" && newKind !== "bluetooth" && BluetoothService.scanning)
+            BluetoothService.stopScan();
         kind = newKind;
         _srcX = sx;
         _srcY = sy;

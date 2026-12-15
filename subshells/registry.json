@@ -9152,7 +9152,7 @@
       "description": "Valentines brings the Valen music player's design to your Wayland desktop as an official Ryoku subshell and standalone shell by dodo986: Liquid Glass bar, autohide dock, control center with connectivity bubble menus, notifications, VALEN-01 3D synthesizer app launcher, 3D iPod music deck, 3D CRT workspace overview, wallpaper picker, lock screen, power menu, shortcuts, and desktop widgets.",
       "id": "valentines",
       "manifest": "manifest.json",
-      "manifestSha256": "6339040bd5fb751d0a26f636cfca40224d722b2a80e645f02230bf2889c0c893",
+      "manifestSha256": "c31e0ad3a25b01ae774a92838f83f4b1533816da79d443bf07adc5c57427d277",
       "metadata": {
         "resourceDelta": {
           "cpuPct": -0.45,
@@ -9169,12 +9169,12 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 3117332,
+          "bytes": 3118048,
           "files": 177,
           "name": "Valentines"
         },
         "cheatsheet/valentines-cheatsheet": {
-          "bytes": 2522365,
+          "bytes": 2522836,
           "files": 129,
           "name": "Valentines Keys Page"
         },
@@ -9184,52 +9184,52 @@
           "name": "Valentines Black & Pink"
         },
         "desktop": {
-          "bytes": 4198623,
-          "files": 243,
+          "bytes": 4203912,
+          "files": 245,
           "name": "Valentines"
         },
         "desktopWidgets/valentines-widgets": {
-          "bytes": 2548776,
+          "bytes": 2549247,
           "files": 139,
           "name": "Valentines Widgets"
         },
         "dock/valentines-dock": {
-          "bytes": 2560935,
+          "bytes": 2561450,
           "files": 137,
           "name": "Valentines Dock"
         },
         "launcher/valentines-launcher": {
-          "bytes": 2608946,
+          "bytes": 2609427,
           "files": 138,
           "name": "Valentines VALEN-01 3D Synthesizer"
         },
         "lockscreen/valentines-lock": {
-          "bytes": 2610517,
+          "bytes": 2610988,
           "files": 144,
           "name": "Valentines Lock Screen"
         },
         "notification/valentines-notification": {
-          "bytes": 2533898,
+          "bytes": 2534369,
           "files": 131,
           "name": "Valentines Notifications"
         },
         "osd/valentines-osd": {
-          "bytes": 2523579,
+          "bytes": 2524050,
           "files": 131,
           "name": "Valentines OSD"
         },
         "overview/valentines-overview": {
-          "bytes": 2587639,
+          "bytes": 2588110,
           "files": 139,
           "name": "Valentines Overview"
         },
         "polkit/valentines-polkit": {
-          "bytes": 2537122,
+          "bytes": 2537593,
           "files": 136,
           "name": "Valentines Polkit"
         },
         "powerMenu/valentines-power": {
-          "bytes": 2545255,
+          "bytes": 2545726,
           "files": 135,
           "name": "Valentines Power Menu"
         },
@@ -9239,7 +9239,7 @@
           "name": "Valentines"
         },
         "recording/valentines-recording": {
-          "bytes": 2514195,
+          "bytes": 2514666,
           "files": 130,
           "name": "Valentines Recording Pill"
         },
@@ -9249,12 +9249,12 @@
           "name": "Valentines"
         },
         "sidebar/valentines-control": {
-          "bytes": 2656389,
+          "bytes": 2656991,
           "files": 144,
           "name": "Valentines Control Center"
         },
         "wallpaperPicker/valentines-wallpapers": {
-          "bytes": 2559383,
+          "bytes": 2559854,
           "files": 139,
           "name": "Valentines Wallpapers"
         }

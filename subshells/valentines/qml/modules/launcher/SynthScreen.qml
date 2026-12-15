@@ -333,7 +333,7 @@ Item {
     function moveSelection(delta) {
         var count = results.length;
         if (count <= 0) return;
-        selectedIndex = (selectedIndex + delta + count) % count;
+        selectedIndex = ((selectedIndex + delta) % count + count) % count;
         if (viewIndex === 1) gridView.positionViewAtIndex(selectedIndex, GridView.Contain);
         else listView.positionViewAtIndex(selectedIndex, ListView.Contain);
         triggerWave(0.4);

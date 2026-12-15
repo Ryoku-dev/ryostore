@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "id": "valentines.ipc.root.primary ? \"valentines\" : \"\".0",
+      "sourceId": "c0237aaaf81f6e15",
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "root.primary ? \"valentines\" : \"\"",
+        "<method>"
+      ],
+      "status": "ported",
+      "reason": "Subshell IPC handler invoked by Ryoku/bar actions; no global key registration."
+    },
+    {
+      "id": "valentines.ipc.valentines.0",
+      "sourceId": "b8b96aa0db33253e",
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "valentines",
+        "<method>"
+      ],
+      "status": "ported",
+      "reason": "Subshell IPC handler invoked by Ryoku/bar actions; no global key registration."
+    }
+  ],
+  "sources": [
+    {
+      "path": "qml/Scene.qml",
+      "sha256": "4752a2aa2398d5bcfa2f9a6fd6df87ab72be36a09ed9e4ae9797e255c294c898",
+      "inventory": [
+        {
+          "id": "c0237aaaf81f6e15",
+          "source": "qml/Scene.qml",
+          "line": 121,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "root.primary ? \"valentines\" : \"\""
+        }
+      ]
+    },
+    {
+      "path": "qml/components/bar/valentines/Main.qml",
+      "sha256": "de9a5e87e0aacd493486ca255aecb22e40aa48c537e12acf5738b07740981d16",
+      "inventory": [
+        {
+          "id": "b8b96aa0db33253e",
+          "source": "qml/components/bar/valentines/Main.qml",
+          "line": 101,
+          "chord": "",
+          "definition": "sourceComponent: IpcHandler {",
+          "target": "valentines"
+        }
+      ]
+    }
+  ]
+}

@@ -131,6 +131,7 @@ PanelWindow {
         for (var i = 0; i < pins.length; ++i) {
             var pid = String(pins[i]);
             var key = pid.toLowerCase();
+            if (key.length === 0) continue;
             seen[key] = true;
             var entry = AppService.findById(pid);
             var mw = matchWindows(key);
