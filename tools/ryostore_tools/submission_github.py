@@ -11,6 +11,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 
 from .standards import REPO_PATTERN
+from .upstream.github import GitHubError
 from .submissions import Decision, _uploaded_image, evaluate, repo_section, repository_image, screenshot_references
 
 
@@ -74,7 +75,7 @@ class Gate:
             raise ValueError("Invalid pinned repository reference")
         try:
             return self.client.request("GET", f"/repos/{repository}/contents/{quote(path, safe='/')}?{urlencode({'ref': ref})}")
-        except HTTPError as error:
+        except (HTTPError, GitHubError) as error:
             if error.code == 404:
                 return None
             raise
@@ -109,7 +110,7 @@ class Gate:
         author_repo = repo.removeprefix("https://github.com/")
         try:
             theirs = self.tree(author_repo, commit)
-        except HTTPError as error:
+        except (HTTPError, GitHubError) as error:
             if error.code in {404, 409, 422}:
                 return [f"Repo: {author_repo} is not public, or has no commit {commit[:7]}"]
             raise
@@ -224,6 +225,9 @@ class Gate:
         title = pr.get("title") or ""
         preliminary = evaluate(body, head, author, paths)
         promotions, missing, repos = [], [], {}
+        added_origins, updated_origins = set(), set()
+        # Membership belongs to the PR author, not the person who triggered a rerun.
+        member_can_classify = pr.get("author_association") == "MEMBER"
         if preliminary.products and target == STABLE and not self.maintainer(author):
             missing.append(f"Additions go to {UNSTABLE} first; ryostore submit sends them there. Here: Edit, next to the title, then pick {UNSTABLE} as the base")
         for product in preliminary.products:
@@ -239,9 +243,18 @@ class Gate:
             repos[product] = str(new.get("repo", "")) or ("" if old is None else None) if new else None
             if repos[product]:
                 missing.extend(self.copy_problems(product, repos[product], body, head_repo, head))
+            if new:
+                origins = added_origins if old is None else updated_origins
+                if new.get("origin") == "ryoku-original":
+                    origins.add("original")
+                elif new.get("upstream"):
+                    origins.add("upstream")
             if new and new.get("official", False) and not (old or {}).get("official", False):
                 promotions.append(product)
-        allowed = self.maintainer(author) or self.approved(number, head, author)
+                if old is not None:
+                    # Taking over an existing community item still needs a maintainer.
+                    member_can_classify = False
+        allowed = member_can_classify or self.maintainer(author) or self.approved(number, head, author)
         identities = {}
         refs = screenshot_references(body)
         if len(refs) > 100:
@@ -256,9 +269,9 @@ class Gate:
         decision = evaluate(body, head, author, paths, official_allowed=allowed, official_promotions=tuple(promotions), screenshot_ids=identities, title=title, repos=repos)
         if missing:
             decision = replace(decision, problems=decision.problems + tuple(missing))
-        return self.finish(number, pr, decision)
+        return self.finish(number, pr, decision, added_origins or updated_origins)
 
-    def finish(self, number: int, pr: dict, decision: Decision) -> Decision:
+    def finish(self, number: int, pr: dict, decision: Decision, origins: set[str] | None = None) -> Decision:
         head, body, base = pr["head"]["sha"], pr.get("body") or "", pr["base"]["sha"]
         labels = {label["name"] for label in pr["labels"]}
         fresh = self.client.request("GET", self.prefix + f"/pulls/{number}")
@@ -271,11 +284,12 @@ class Gate:
             for other in self.pages(self.prefix + "/pulls?state=open")
         ):
             decision = replace(decision, problems=decision.problems + ("Close the duplicate: another open PR shares this head commit and its status",))
-        for origin in ("community", "official"):
-            if origin == decision.origin and origin not in labels:
-                self.client.request("POST", self.prefix + f"/issues/{number}/labels", {"labels": [origin]})
-            elif origin != decision.origin and origin in labels:
-                self.client.request("DELETE", self.prefix + f"/issues/{number}/labels/{origin}")
+        wanted = {decision.origin} | (origins or set())
+        for label in ("community", "official", "original", "upstream"):
+            if label in wanted and label not in labels:
+                self.client.request("POST", self.prefix + f"/issues/{number}/labels", {"labels": [label]})
+            elif label not in wanted and label in labels:
+                self.client.request("DELETE", self.prefix + f"/issues/{number}/labels/{label}")
         if decision.sensitive and REVIEW_LABEL not in labels:
             self.client.request("POST", self.prefix + f"/issues/{number}/labels", {"labels": [REVIEW_LABEL]})
         if decision.adult:

@@ -159,7 +159,7 @@ def evaluate(
         problems.append("Classification must be exactly community or official")
     origin = "official" if requested == "official" and official_allowed else "community"
     if requested == "official" and not official_allowed:
-        problems.append("Official status requires a maintainer's authorization; contributors start as community")
+        problems.append("Official status needs a Ryoku organization member or maintainer approval. Promoting a community item requires a maintainer.")
     if official_promotions and (not official_allowed or requested != "official"):
         problems.append("New official = true claims require an authorized Official contribution")
     content = _fields(sections.get("content declaration", ""), problems)

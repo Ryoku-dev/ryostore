@@ -36,7 +36,7 @@ SPDX_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+-]*(?: (?:AND|OR|WITH) [A-Za
 COLOR_PATTERN = re.compile(r"^#[0-9A-Fa-f]{6}$")
 URI_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_.]*$")
 TOP_LEVEL_KEYS = {
-    "id", "name", "version", "summary", "description", "license", "authors", "tags",
+    "id", "name", "version", "summary", "description", "license", "authors", "porters", "tags",
     "upstream", "origin", "accent", "surface", "preview", "screenshots", "official", "listed", "requires",
     "downloadPaused", "downloadPauseReason", "shell", "provides", "lifecycle", "runtime", "fonts",
     "repo", "ryoku", "access",
@@ -726,6 +726,7 @@ class _Item:
         authors = self.strings(metadata, "authors")
         if not authors:
             raise _error(self.toml, "authors", "expected at least one author")
+        porters = self.strings(metadata, "porters", optional=True)
         tags = self.strings(metadata, "tags")
         preview = self.string(metadata, "preview", optional=True, default="preview.webp")
         problem = preview_problem(self.path("preview", preview))
@@ -749,6 +750,11 @@ class _Item:
             raise _error(self.toml, "upstream", "a ryoku-original item has no upstream")
         if origin == "upstream" and not upstream:
             raise _error(self.toml, "upstream", "required with origin = 'upstream'")
+        # Older ports include the team in authors. Preserve pinned item manifests.
+        if upstream and not porters and len(authors) > 1 and authors[-1] == "Ryoku Team":
+            authors, porters = authors[:-1], authors[-1:]
+        if porters and not upstream:
+            raise _error(self.toml, "porters", "a port requires an upstream URL")
         repo = self.string(metadata, "repo", optional=True)
         if repo and not (match := REPO_PATTERN.fullmatch(repo)):
             raise _error(self.toml, "repo", "expected https://github.com/<you>/ryoku-<subshell|widget|other>-<id>")
@@ -839,6 +845,11 @@ class _Item:
                 for key, part in plan.parts.items()
             }
         manifest_raw = manifest_bytes(manifest, self.label)
+        # Released clients reject unknown registry fields. Keep port credits in About.
+        port_credit = ""
+        if porters:
+            names = ["the Ryoku team" if name == "Ryoku Team" else name for name in porters]
+            port_credit = "Ported by " + " and ".join(filter(None, (", ".join(names[:-1]), names[-1]))) + "."
         entry: dict[str, Any] = {
             "id": item_id,
             "name": name,
@@ -848,7 +859,7 @@ class _Item:
             "license": license_id,
             "summary": summary,
             # the Store shows this text, so people read what an item touches before they install it
-            "description": "\n\n".join(filter(None, (description, access_text(access)))),
+            "description": "\n\n".join(filter(None, (description, port_credit, access_text(access)))),
             "tags": tags,
             "screenshots": screenshots,
             "accent": accent,
@@ -858,8 +869,8 @@ class _Item:
             "manifestSha256": hashlib.sha256(manifest_raw).hexdigest(),
             "upstream": upstream or repo,
         }
-        if origin:
-            entry["origin"] = origin
+        if origin or upstream:
+            entry["origin"] = origin or "upstream"
         # Always present so Hub can tell Official from Community.
         entry["official"] = official
         if self.upstream_tracked:

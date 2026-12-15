@@ -35,8 +35,17 @@
       "pattern": "^[A-Za-z0-9][A-Za-z0-9.+-]*(?: (?:AND|OR|WITH) [A-Za-z0-9][A-Za-z0-9.+-]*)*$"
     },
     "authors": {
+      "description": "Creators of the original work, in credit order",
       "type": "array",
       "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmpty"
+      }
+    },
+    "porters": {
+      "description": "People who adapted the upstream project for Ryoku",
+      "type": "array",
       "uniqueItems": true,
       "items": {
         "$ref": "#/$defs/nonEmpty"
@@ -58,7 +67,7 @@
         "upstream",
         "ryoku-original"
       ],
-      "description": "ryoku-original: written for Ryoku, with no upstream URL; upstream: requires upstream"
+      "description": "Use ryoku-original for work created for Ryoku. An upstream URL implies upstream."
     },
     "repo": {
       "type": "string",
@@ -167,7 +176,7 @@
     "official": {
       "type": "boolean",
       "default": false,
-      "description": "true when members of the Ryoku-dev GitHub org made the item's Ryoku-side content (Official); false marks it Community. Setting it needs maintainer authorization"
+      "description": "True when the Ryoku team maintains this item. Existing community items need maintainer approval for promotion."
     },
     "listed": {
       "type": "boolean",

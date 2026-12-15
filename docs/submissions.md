@@ -36,7 +36,9 @@ Resource measurements are the Store's job and can come later: see [items.md](ite
 
 ## Official and community
 
-Everything starts as `community`. `official` means the Ryoku team maintains it, and only a maintainer can grant it, by opening the pull request or approving its newest commit. A new `official = true` in `item.toml` needs the same. Rerun **Submission standards** from Actions afterwards. The tag says who maintains something. It skips no rule.
+Use `community` for community maintenance. A Ryoku organization member can submit a new `official` item. GitHub identifies the pull request author as a member even if they lack write access. Promoting an existing community item or granting official status to an outside submission still requires a maintainer to open the pull request or approve its newest commit. Rerun **Submission standards** from Actions after approval. All evidence checks still apply.
+
+The bot also labels added or updated subshells `original` for work created for Ryoku and `upstream` for ports. When a branch adds new items and updates older ones, the origin labels describe the additions. These labels are independent of maintenance.
 
 ## Content
 

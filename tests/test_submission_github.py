@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 from datetime import datetime, timedelta, timezone
 
 from ryostore_tools.submission_github import FAILING_LABEL, Gate
+from ryostore_tools.upstream.github import GitHubError
 from test_submissions import BODY, COMMIT, HEAD, TITLE
 from test_submissions import REPO as AUTHOR_REPO
 
@@ -161,6 +162,51 @@ class GateTests(unittest.TestCase):
         self.assertTrue(result.problems)
         self.assertEqual(result.origin, "community")
         self.assertEqual(self.statuses(api)[-1]["state"], "failure")
+
+    def test_absent_base_metadata_uses_the_github_clients_not_found_error(self):
+        class Missing:
+            def request(self, method, path):
+                raise GitHubError(method, path, 404, "Not Found")
+
+        gate = Gate(Missing(), REPO, "")
+        self.assertIsNone(gate.metadata(REPO, "subshells/clock/item.toml", HEAD))
+
+    def test_org_member_can_submit_a_new_official_original_without_write_access(self):
+        api = API(BODY.replace("\ncommunity\n", "\nofficial\n"))
+        api.pr.update(author_association="MEMBER", labels=[{"name": "community"}, {"name": "upstream"}])
+        api.base_toml = None
+        api.head_toml = OWN + 'official = true\norigin = "ryoku-original"\n'
+        result = self.run_gate(api)
+        self.assertEqual(result.problems, ())
+        self.assertEqual({label["name"] for label in api.pr["labels"]}, {"official", "original"})
+
+        api.pr["body"] = api.pr["body"].replace("Machine:", "Other:")
+        self.assertTrue(any("Machine" in problem for problem in self.run_gate(api).problems))
+
+    def test_origin_describes_the_new_item_when_the_branch_also_updates_a_port(self):
+        api = API(files=[{"filename": "subshells/clock/item.toml", "status": "added"},
+                         {"filename": "subshells/other/item.toml", "status": "modified"}])
+        gate = Gate(api, REPO, "")
+        def metadata(repository, path, ref):
+            if "other" in path:
+                return {"origin": "upstream", "upstream": "https://example.org/other"}
+            return None if repository == REPO else {"origin": "ryoku-original"}
+        gate.metadata = metadata
+        gate.run({"number": 12})
+        self.assertEqual({label["name"] for label in api.pr["labels"]}, {"community", "original"})
+
+    def test_org_membership_does_not_promote_an_existing_community_item(self):
+        api = API(BODY.replace("\ncommunity\n", "\nofficial\n"))
+        api.pr["author_association"] = "MEMBER"
+        api.head_toml = OWN + 'official = true\n'
+        self.assertTrue(self.run_gate(api).problems)
+
+    def test_upstream_is_independent_of_team_and_the_event_sender(self):
+        api = API()
+        api.pr["author_association"] = "COLLABORATOR"
+        api.head_toml = OWN + 'upstream = "https://example.org/project"\n'
+        self.assertEqual(self.run_gate(api, author_association="MEMBER").problems, ())
+        self.assertEqual({label["name"] for label in api.pr["labels"]}, {"community", "upstream"})
 
     def test_current_maintainer_review_can_authorize_official_promotion(self):
         api = API(BODY.replace("\ncommunity\n", "\nofficial\n"))

@@ -425,7 +425,7 @@ def pull_request_body(checked: Checked, commit: str, record: dict[str, Any], ima
     access = checked.metadata.get("access", {})
     previews = [checked.metadata.get("preview", "preview.webp"), *checked.metadata.get("screenshots", [])]
     return "\n".join([
-        "## Classification", "community", "",
+        "## Classification", "official" if checked.metadata.get("official") else "community", "",
         "## Repo", checked.metadata["repo"], f"Commit: {commit}", "",
         "## What it does", checked.metadata["description"].strip(), "",
         "## Previews", *(f"![{Path(name).stem}]({images}/{name})" for name in previews), "",

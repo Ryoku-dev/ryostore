@@ -34,13 +34,14 @@ Anything else fails the build. So do symlinks, special files, compiled executabl
 | `summary` | yes | one line for the Store card |
 | `description` | yes | text for the detail page |
 | `license` | yes | SPDX id or expression |
-| `authors` | yes | at least one; the registry joins them with `, ` |
+| `authors` | yes | original creators in credit order, at least one. The registry joins them with `, ` in `author` |
+| `porters` | no | people who adapted the upstream project for Ryoku. Requires `upstream`. The Store lists them separately in About |
 | `tags` | yes | search and grouping labels (may be empty) |
 | `upstream` | no | `https://` URL of the project the item came from |
 | `repo` | new items | the author's own repo, `https://github.com/<owner>/ryoku-<subshell\|widget\|other>-<id>`; the Store's copy has to match it ([CONTRIBUTING.md](../CONTRIBUTING.md)) |
 | `ryoku` | with `repo` | the Ryoku version the author last used it on, such as `2.0` |
 | `[access]` | when it applies | one plain sentence for each sensitive thing the item touches, shown in the Store under the description: `keybinds`, `network`, `commands`, `browser`, `cache`, `files`, `settings`, `clipboard`, `notifications`, `microphone`, `camera`, `screen`, `location`, `passwords` |
-| `origin` | no | `ryoku-original` for an item written for Ryoku, which then has no `upstream`; `upstream` requires `upstream`. Omit it for ports |
+| `origin` | no | `ryoku-original` for work written for Ryoku, without an upstream URL. A project URL in `upstream` implies `origin = "upstream"`. The item's own `repo` alone does not establish its origin |
 | `accent`, `surface` | no | `#rrggbb` Store colours; default `#7aa2f7` and `#101010` |
 | `preview` | no | default `preview.webp`; must be a 1920x1080 WebP |
 | `screenshots` | no | paths under `screenshots/` |
@@ -396,13 +397,16 @@ palette = "bin/palette"
 
 ## Provenance
 
-Ryoku Hub tags every Store item with where it comes from:
+The Store distinguishes the original work from the people maintaining its Ryoku version.
 
-- **Official**: members of the Ryoku-dev GitHub org made the item's Ryoku-side content. Set with `official = true`.
-- **Community**: someone outside the org made it. This is `official = false`, the default.
-- **Upstream**: the store's upstream bot keeps the item in sync with the project it came from. Never set by hand: the build adds `upstreamTracked: true` when the item has `data/upstream/integration.json` with `origin` `upstream`, even while that integration is disabled for repair.
+- **Original** means the item was written for Ryoku. Set `origin = "ryoku-original"`.
+- **Upstream** means the item adapts an existing project. Name that project's creators in `authors`, its URL in `upstream`, and credit the Ryoku adaptation separately in `porters`.
+- **Official** means the Ryoku team maintains the item. Set `official = true`.
+- **Community** is the default for other maintainers.
 
-Official and Community exclude each other; Upstream can come with either. Turning `official` on needs maintainer authorization: the submission check rejects a new `official = true` unless a maintainer with write, maintain or admin access opened the pull request or approved it ([submissions.md](submissions.md)).
+Both original work and ports can be official or community maintained. See [submission rules](submissions.md) for authorization.
+
+The build adds `upstreamTracked: true` when `data/upstream/integration.json` declares `origin` as `upstream`, even while automatic updates are paused for repair. Ports without an automated integration still carry the Upstream label.
 
 ## Resource measurements
 

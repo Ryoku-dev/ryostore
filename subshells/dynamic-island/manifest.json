@@ -54,8 +54,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "0ecfa90e1b3e21d6578e725bcfc90905bd9908796072cb70d29c6194f1bfa8fc",
-      "size": 1892,
+      "sha256": "c604ee8e0bffb9f2c7d7d775a5462f6cafaf6880f63e7918abecb5adae746fe6",
+      "size": 1903,
       "source": "item.toml"
     },
     {
@@ -630,7 +630,7 @@
   "id": "dynamic-island",
   "parts": {
     "bar": {
-      "bytes": 336369,
+      "bytes": 336380,
       "files": [
         "qml/AppIcon.qml",
         "qml/ArtImage.qml",
@@ -678,7 +678,7 @@
       ]
     },
     "core": {
-      "bytes": 18359,
+      "bytes": 18370,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -687,7 +687,7 @@
       ]
     },
     "desktop": {
-      "bytes": 3801144,
+      "bytes": 3801155,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -766,7 +766,7 @@
       ]
     },
     "launcher/dynamic-island": {
-      "bytes": 113141,
+      "bytes": 113152,
       "files": [
         "qml/Config.qml",
         "qml/Hub.qml",
@@ -783,7 +783,7 @@
       ]
     },
     "notification/dynamic-island-banner": {
-      "bytes": 123893,
+      "bytes": 123904,
       "files": [
         "qml/AppIcon.qml",
         "qml/Config.qml",
@@ -801,7 +801,7 @@
       ]
     },
     "notification/dynamic-island-card": {
-      "bytes": 43649,
+      "bytes": 43660,
       "files": [
         "qml/components/notification/dynamic-island-card/GlassControl.qml",
         "qml/components/notification/dynamic-island-card/Main.qml",
@@ -809,7 +809,7 @@
       ]
     },
     "osd/dynamic-island": {
-      "bytes": 39794,
+      "bytes": 39805,
       "files": [
         "qml/components/osd/dynamic-island/GlassControl.qml",
         "qml/components/osd/dynamic-island/Main.qml",
@@ -817,7 +817,7 @@
       ]
     },
     "preset/dynamic-island-default": {
-      "bytes": 18539,
+      "bytes": 18550,
       "files": [
         "data/presets/dynamic-island-default.json"
       ]

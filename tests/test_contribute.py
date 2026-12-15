@@ -112,6 +112,9 @@ class ContributeTests(unittest.TestCase):
         checked, head, fork = self.check(target), "a" * 40, "someone/ryostore"
         record = {"ryoku": "v2.0.0", "machine": "niri", "minutes": 30}
         body = contribute.pull_request_body(checked, "b" * 40, record, f"https://raw.githubusercontent.com/{fork}/{head}/subshells/{checked.id}")
+        checked.metadata["official"] = True
+        official = contribute.pull_request_body(checked, "b" * 40, record, "https://example.org")
+        self.assertIn("## Classification\nofficial\n", official)
         pictures = {ref: repository_image(ref, fork, head) for ref in screenshot_references(body)}
         result = evaluate(body, head, "someone", [f"subshells/{checked.id}/item.toml"], screenshot_ids=pictures,
                           title="[ryoku-widget] City Clock 0.1.0", repos={f"subshells/{checked.id}": checked.metadata["repo"]})
