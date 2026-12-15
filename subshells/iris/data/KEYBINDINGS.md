@@ -298,11 +298,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ## Upstream definitions
 
-### GlobalStates.qml
-
-- L791 `sourceComponent: GlobalShortcut {`; keys: dynamic (5cf7585dd72ff7a8)
-- L804 `IpcHandler {`; keys: dynamic (0dda5385f9225e8c)
-
 ### defaults/niri/config.d/70-binds.kdl
 
 - L21 `Mod+Tab repeat=false { toggle-overview; }`; keys: SUPER+TAB (77a69547c38a6e25)
@@ -459,21 +454,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L80 `Shortcut {`; keys: dynamic (259a7227cd88226b)
 - L81 `sequences: [StandardKey.Find]`; keys: dynamic (df55a93f40c46986)
 
-### modules/common/Config.qml
-
-
-### modules/common/Directories.qml
-
-
-### modules/common/functions/ColorUtils.qml
-
-
-### modules/common/functions/StringUtils.qml
-
-
-### modules/common/widgets/CavaSpectrum.qml
-
-
 ### modules/common/widgets/CavaWavyLine.qml
 
 
@@ -486,9 +466,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### modules/common/widgets/OrganicAudioMotion.qml
 
 
-### modules/common/widgets/SettingsSearchRegistry.qml
-
-
 ### modules/common/widgets/SineCookie.qml
 
 
@@ -496,9 +473,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 
 ### modules/common/widgets/VerticalButtonGroup.qml
-
-
-### modules/common/widgets/WallpaperCrossfader.qml
 
 
 ### modules/common/widgets/WaveVisualizer.qml
@@ -634,68 +608,17 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 - L1579 `IpcHandler {`; keys: dynamic (2b163cd768d629fe)
 
-### services/AppSearch.qml
-
-
 ### services/BluetoothStatus.qml
 
 - L28 `IpcHandler {`; keys: dynamic (6a482c7a10e62f49)
 
-### services/Booru.qml
-
-
-### services/Brightness.qml
-
-- L704 `+ &#x27; &amp;&amp; /usr/bin/grim -o &#x27;${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}&#x27; -&#x27;`; keys: dynamic (bd3cdfd9d0c436b7)
-- L722 `IpcHandler {`; keys: dynamic (06f64b9a525db150)
-- L762 `GlobalShortcut {`; keys: dynamic (0eac6bc6964ba186)
-- L768 `GlobalShortcut {`; keys: dynamic (ef6fa716c26b7222)
-
-### services/CavaTheme.qml
-
-
-### services/CompositorService.qml
-
-
-### services/CustomWidgets.qml
-
-
 ### services/DateTime.qml
 
-
-### services/DesktopWidgetLayout.qml
-
-
-### services/DesktopWidgetStacks.qml
-
-- L527 `IpcHandler {`; keys: dynamic (e0d61c437a8ddf28)
 
 ### services/Events.qml
 
 
-### services/GameMode.qml
-
-- L133 `IpcHandler {`; keys: dynamic (87d92a13eced93a1)
-
-### services/GlobalActions.qml
-
-- L113 `IpcHandler {`; keys: dynamic (2cd7e07ce87a5ab6)
-
-### services/Lume.qml
-
-
 ### services/LyricsService.qml
-
-
-### services/MprisController.qml
-
-- L1530 `IpcHandler {`; keys: dynamic (1858c03d62277fd8)
-
-### services/Notifications.qml
-
-- L738 `IpcHandler {`; keys: dynamic (c1dfd6f597c334ea)
-
-### services/ScreenTime.qml
 
 
 ### services/TimerService.qml
@@ -704,43 +627,11 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### services/Todo.qml
 
 
-### services/Wallhaven.qml
-
-
-### services/WallpaperLuma.qml
-
-
-### services/Wallpapers.qml
-
-
-### services/Weather.qml
-
-
-### services/WidgetPowerManager.qml
-
-- L112 `IpcHandler {`; keys: dynamic (077f65ba3b0732fd)
-
-### services/WorldClock.qml
-
-
 ### services/deferred/AnimeWatch.qml
-
-
-### services/deferred/CavaService.qml
-
-
-### services/deferred/EasyEffects.qml
-
-
-### services/deferred/LauncherSearch.qml
 
 
 ### services/deferred/NewsService.qml
 
-
-### services/deferred/PackageSearch.qml
-
-- L312 `IpcHandler {`; keys: dynamic (f8309af97d5419af)
 
 ### qml/inir/modules/iris/bar/IrisBar.qml
 
@@ -750,16 +641,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L1234 `sequence: &quot;Escape&quot;`; keys: ESCAPE (87099719a355960c)
 - L1239 `Shortcut {`; keys: dynamic (a4f108ef3c2ef403)
 - L1240 `sequence: &quot;Escape&quot;`; keys: ESCAPE (7ca5ed63ce637444)
-
-### modules/shared/regionSelector/RegionSelectorRouter.qml
-
-- L41 `IpcHandler {`; keys: dynamic (132f5fa545e02f7f)
-- L74 `GlobalShortcut { name: &quot;regionScreenshot&quot;; description: &quot;Takes a screenshot of the selected region&quot;; onPressed: root.screenshot() }`; keys: dynamic (b803ef8c313ea2d8)
-- L75 `GlobalShortcut { name: &quot;regionSearch&quot;; description: &quot;Searches the selected region&quot;; onPressed: root.search() }`; keys: dynamic (d33e52b32bd0999e)
-- L76 `GlobalShortcut { name: &quot;regionOcr&quot;; description: &quot;Recognizes text in the selected region&quot;; onPressed: root.ocr() }`; keys: dynamic (ef00031ea74aaf25)
-- L77 `GlobalShortcut { name: &quot;regionRecord&quot;; description: &quot;Records the selected region&quot;; onPressed: root.record() }`; keys: dynamic (5113e76e48175efb)
-- L78 `GlobalShortcut { name: &quot;regionRecordWithSound&quot;; description: &quot;Records the selected region with the configured audio profile&quot;; onPressed: root.recordWithSound() }`; keys: dynamic (bfe9e6b6d8689c35)
-- L79 `GlobalShortcut { name: &quot;regionMenu&quot;; description: &quot;Opens the unified snip menu&quot;; onPressed: root.menu() }`; keys: dynamic (3a0d11cf415af040)
 
 ### qml/inir/modules/regionSelector/RegionSelectorRouter.qml
 
@@ -986,3 +867,206 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/inir/services/deferred/PackageSearch.qml
 
 - L359 `IpcHandler {`; keys: dynamic (68ab05ba53204dce)
+
+### GlobalStates.qml
+
+- L674 `IpcHandler {`; keys: dynamic (0dda5385f9225e8c)
+
+### modules/common/Config.qml
+
+
+### modules/common/Directories.qml
+
+
+### modules/common/functions/ColorUtils.qml
+
+
+### modules/common/functions/StringUtils.qml
+
+
+### modules/common/widgets/CavaSpectrum.qml
+
+
+### modules/common/widgets/SettingsSearchRegistry.qml
+
+
+### modules/common/widgets/WallpaperCrossfader.qml
+
+
+### modules/shared/cheatsheet/CheatsheetKeybinds.qml
+
+- L82 `Shortcut {`; keys: dynamic (77e82498b993368d)
+- L83 `sequences: [StandardKey.Find]`; keys: dynamic (28ef3df61f8f3a25)
+
+### modules/shared/regionSelector/RegionSelectorRouter.qml
+
+- L54 `IpcHandler {`; keys: dynamic (132f5fa545e02f7f)
+
+### services/AppSearch.qml
+
+
+### services/Booru.qml
+
+
+### services/Brightness.qml
+
+- L736 `+ &#x27; &amp;&amp; grim -o &#x27;${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}&#x27; -&#x27;`; keys: dynamic (196a8c3e0fe5e644)
+- L753 `IpcHandler {`; keys: dynamic (06f64b9a525db150)
+
+### services/CavaTheme.qml
+
+
+### services/CompositorService.qml
+
+
+### services/CustomWidgets.qml
+
+
+### services/DesktopWidgetLayout.qml
+
+
+### services/DesktopWidgetStacks.qml
+
+- L546 `IpcHandler {`; keys: dynamic (e0d61c437a8ddf28)
+
+### services/GameMode.qml
+
+- L175 `IpcHandler {`; keys: dynamic (87d92a13eced93a1)
+
+### services/GlobalActions.qml
+
+- L117 `IpcHandler {`; keys: dynamic (2cd7e07ce87a5ab6)
+
+### services/HyprlandModel.js
+
+- L5 `+ &quot;local o = {} for _, w in ipairs(hl.get_windows()) do local l = w.layout &quot;`; keys: dynamic (00993e7a0f241d90)
+
+### services/Lume.qml
+
+
+### services/MprisController.qml
+
+- L1627 `IpcHandler {`; keys: dynamic (1858c03d62277fd8)
+
+### services/Notifications.qml
+
+- L805 `IpcHandler {`; keys: dynamic (c1dfd6f597c334ea)
+
+### services/ScreenTime.qml
+
+
+### services/Wallhaven.qml
+
+
+### services/WallpaperLuma.qml
+
+
+### services/Wallpapers.qml
+
+
+### services/Weather.qml
+
+
+### services/WidgetPowerManager.qml
+
+- L114 `IpcHandler {`; keys: dynamic (077f65ba3b0732fd)
+
+### services/WorldClock.qml
+
+
+### services/deferred/CavaService.qml
+
+
+### services/deferred/EasyEffects.qml
+
+
+### services/deferred/LauncherSearch.qml
+
+
+### services/deferred/PackageSearch.qml
+
+- L260 `IpcHandler {`; keys: dynamic (f8309af97d5419af)
+
+### snowarch/inir-hub:families/iris/edit/IrisEditBar.qml
+
+- L146 `Shortcut { sequences: [&quot;Ctrl+Z&quot;]; enabled: root.present; onActivated: IrisEditHistory.undo() }`; keys: CTRL+Z (285f3f16fdb770ed)
+- L147 `Shortcut { sequences: [&quot;Ctrl+Shift+Z&quot;, &quot;Ctrl+Y&quot;]; enabled: root.present; onActivated: IrisEditHistory.redo() }`; keys: CTRL+SHIFT+Z / CTRL+Y (e652188db1b88446)
+
+### snowarch/inir-hub:families/iris/edit/IrisEditStage.qml
+
+- L135 `+ &#x27; L ${x + w} ${y + h - c} A ${c} ${c} 0 0 1 ${x + w - c} ${y + h}&#x27;`; keys: dynamic (6a3cbccc1e155eba)
+- L136 `+ &#x27; L ${x + c} ${y + h} A ${c} ${c} 0 0 1 ${x} ${y + h - c}&#x27;`; keys: dynamic (3ca9c5528defdee4)
+- L137 `+ &#x27; L ${x} ${y + c} A ${c} ${c} 0 0 1 ${x + c} ${y} Z&#x27;`; keys: dynamic (86e5fa6b8c3b26fa)
+- L142 `+ &#x27; C ${x + w - q + s} ${y} ${x + w} ${y + q - s} ${x + w} ${y + q}&#x27;`; keys: dynamic (c61555d5ccac5ead)
+- L143 `+ &#x27; L ${x + w} ${y + h - q}&#x27;`; keys: dynamic (0fbf40e55fb7f4ce)
+- L144 `+ &#x27; C ${x + w} ${y + h - q + s} ${x + w - q + s} ${y + h} ${x + w - q} ${y + h}&#x27;`; keys: dynamic (dc2fa400e4f77bc6)
+- L145 `+ &#x27; L ${x + q} ${y + h}&#x27;`; keys: dynamic (5b12dfd1b6ae150c)
+- L146 `+ &#x27; C ${x + q - s} ${y + h} ${x} ${y + h - q + s} ${x} ${y + h - q}&#x27;`; keys: dynamic (306361d526a1da15)
+- L147 `+ &#x27; L ${x} ${y + q}&#x27;`; keys: dynamic (6feaf4fd746c068a)
+- L148 `+ &#x27; C ${x} ${y + q - s} ${x + q - s} ${y} ${x + q} ${y} Z&#x27;`; keys: dynamic (d5924987d749934c)
+
+### snowarch/inir-hub:families/iris/edit/IrisWidgetBar.qml
+
+- L97 `Shortcut {`; keys: dynamic (988c9f66c73ef16c)
+- L98 `sequence: &quot;Ctrl+F&quot;`; keys: CTRL+F (8e71dc1bebaa2fac)
+- L106 `Shortcut {`; keys: dynamic (0a75df5dba707775)
+- L107 `sequence: &quot;Escape&quot;`; keys: ESCAPE (e57de7f548c0dd50)
+- L122 `Shortcut { sequences: [StandardKey.Undo]; enabled: root.holdsKeyboard &amp;&amp; !root.typing; onActivated: DesktopEditHistory.undo() }`; keys: dynamic (ef66354102f4531d)
+- L123 `Shortcut { sequences: [StandardKey.Redo, &quot;Ctrl+Y&quot;]; enabled: root.holdsKeyboard &amp;&amp; !root.typing; onActivated: DesktopEditHistory.redo() }`; keys: CTRL+Y (bd1c6c6cdad18a8b)
+- L125 `Shortcut { sequence: &quot;Left&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(-1, 0) }`; keys: LEFT (a78659b8f046a9c1)
+- L126 `Shortcut { sequence: &quot;Right&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(1, 0) }`; keys: RIGHT (ef1aa82c2fc422fa)
+- L127 `Shortcut { sequence: &quot;Up&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, -1) }`; keys: UP (d96df7f33e38d2e0)
+- L128 `Shortcut { sequence: &quot;Down&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, 1) }`; keys: DOWN (c33c054e12468fca)
+- L129 `Shortcut { sequence: &quot;Shift+Left&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(-10, 0) }`; keys: SHIFT+LEFT (ebb1307aec7af042)
+- L130 `Shortcut { sequence: &quot;Shift+Right&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(10, 0) }`; keys: SHIFT+RIGHT (b1652802314ee606)
+- L131 `Shortcut { sequence: &quot;Shift+Up&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, -10) }`; keys: SHIFT+UP (8da359041fd154e2)
+- L132 `Shortcut { sequence: &quot;Shift+Down&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, 10) }`; keys: SHIFT+DOWN (362278e6dd8f0f53)
+- L133 `Shortcut {`; keys: dynamic (2a084dc22488b716)
+- L134 `sequences: [StandardKey.Delete, &quot;Backspace&quot;]`; keys: BACKSPACE (a3bf40b982330997)
+
+### snowarch/inir-hub:families/iris/lock/IrisLockRehearsal.qml
+
+- L52 `Shortcut {`; keys: dynamic (81a94478a7638850)
+- L53 `sequence: &quot;Escape&quot;`; keys: ESCAPE (adfdd57116a72961)
+
+### snowarch/inir-hub:families/iris/prism/PrismPanel.qml
+
+- L68 `Shortcut { sequences: [&quot;Ctrl+Z&quot;]; enabled: root.active &amp;&amp; IrisOptions.canUndo; onActivated: IrisOptions.undo() }`; keys: CTRL+Z (dd0aee546127a729)
+- L69 `Shortcut { sequences: [&quot;Ctrl+Shift+Z&quot;, &quot;Ctrl+Y&quot;]; enabled: root.active &amp;&amp; IrisOptions.canRedo; onActivated: IrisOptions.redo() }`; keys: CTRL+SHIFT+Z / CTRL+Y (48be3d7251e68ebe)
+
+### snowarch/inir-hub:families/iris/session/IrisSessionScreen.qml
+
+- L73 `Shortcut {`; keys: dynamic (0f4fa359b73b51fc)
+- L75 `sequences: [StandardKey.Cancel]`; keys: dynamic (6ed493c4b2464a92)
+
+### snowarch/inir-hub:families/iris/settings/IrisSettings.qml
+
+- L710 `Shortcut {`; keys: dynamic (554f69dd1843f9a9)
+- L711 `sequence: &quot;Escape&quot;`; keys: ESCAPE (f8416227bd1f3759)
+- L724 `Shortcut { sequence: &quot;Ctrl+F&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: searchField.forceActiveFocus() }`; keys: CTRL+F (c748cbf470878d73)
+- L726 `Shortcut { sequences: [&quot;Ctrl+Z&quot;]; enabled: GlobalStates.settingsOverlayOpen &amp;&amp; IrisOptions.canUndo; onActivated: IrisOptions.undo() }`; keys: CTRL+Z (0854379538dc10f6)
+- L727 `Shortcut { sequences: [&quot;Ctrl+Shift+Z&quot;, &quot;Ctrl+Y&quot;]; enabled: GlobalStates.settingsOverlayOpen &amp;&amp; IrisOptions.canRedo; onActivated: IrisOptions.redo() }`; keys: CTRL+SHIFT+Z / CTRL+Y (6b787bbaa9780341)
+- L781 `Shortcut { sequence: &quot;Ctrl+Down&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(1) }`; keys: CTRL+DOWN (abdb321dec4b6b81)
+- L782 `Shortcut { sequence: &quot;Ctrl+Up&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(-1) }`; keys: CTRL+UP (956a2a75c9d14b72)
+- L783 `Shortcut { sequences: [&quot;Alt+Left&quot;, &quot;Ctrl+[&quot;]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goBack() }`; keys: ALT+LEFT / CTRL+[ (dfcc213599483ed3)
+- L784 `Shortcut { sequences: [&quot;Alt+Right&quot;, &quot;Ctrl+]&quot;]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goForward() }`; keys: ALT+RIGHT (331bc133bbd51e3f)
+
+### snowarch/inir-hub:families/iris/sidebar/IrisSidebar.qml
+
+- L151 `Shortcut {`; keys: dynamic (d0ff5c50f5cd5162)
+- L152 `sequence: &quot;Escape&quot;`; keys: ESCAPE (3e5545d5d3c09573)
+- L156 `Shortcut { sequence: &quot;Ctrl+E&quot;; enabled: root.open; onActivated: root.editing = !root.editing }`; keys: CTRL+E (c86fd7719b21bfb5)
+
+### snowarch/inir-hub:families/iris/studio/IrisStudio.qml
+
+- L117 `Shortcut {`; keys: dynamic (5cb6f734cf1b1caa)
+- L118 `sequence: &quot;Escape&quot;`; keys: ESCAPE (a97d3f703dd57da6)
+- L125 `Shortcut { sequences: [StandardKey.Undo]; enabled: IrisState.studioOpen; onActivated: IrisEditHistory.undo() }`; keys: dynamic (f0472a9b74fe9bcf)
+- L126 `Shortcut { sequences: [StandardKey.Redo, &quot;Ctrl+Shift+Z&quot;]; enabled: IrisState.studioOpen; onActivated: IrisEditHistory.redo() }`; keys: CTRL+SHIFT+Z (ff68031aafc4525a)
+- L127 `Shortcut { sequence: &quot;Ctrl+F&quot;; enabled: IrisState.studioOpen; onActivated: searchField.forceActiveFocus() }`; keys: CTRL+F (a152846fa6c007e1)
+
+### snowarch/inir-hub:families/iris/wallpaper/IrisWallpaperPicker.qml
+
+- L101 `Shortcut { sequence: &quot;Alt+Left&quot;; enabled: root.morphOpen &amp;&amp; engine.source === &quot;library&quot; &amp;&amp; engine.canGoBack; onActivated: engine.goBack() }`; keys: ALT+LEFT (7b881c784dc08698)
+- L102 `Shortcut { sequence: &quot;Alt+Right&quot;; enabled: root.morphOpen &amp;&amp; engine.source === &quot;library&quot; &amp;&amp; engine.canGoForward; onActivated: engine.goForward() }`; keys: ALT+RIGHT (cec5c33652b69592)
+- L103 `Shortcut { sequence: &quot;Alt+Up&quot;; enabled: root.morphOpen &amp;&amp; engine.source === &quot;library&quot;; onActivated: engine.goUp() }`; keys: ALT+UP (f32ba21f09aaad4b)

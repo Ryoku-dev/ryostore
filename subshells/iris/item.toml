@@ -1,6 +1,6 @@
 id = "iris"
 name = "Shima"
-version = "3.0.0"
+version = "3.0.1"
 summary = "Island bar, Shima dock, Spotlight and widgets for Ryoku"
 description = "Shima adapts iNiR 3's iRiS family as a modular subshell: the Island bar with its designs, notice cards and widget shelf, Prism Settings and Studio, and independently selectable dock, Spotlight, Orbit overview, wallpaper picker, Control Center, desktop widgets, OSD, session screen, shortcuts sheet and password prompt."
 license = "GPL-3.0-only"
@@ -13,6 +13,9 @@ surface = "#000000"
 preview = "preview.webp"
 official = true
 screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png", "screenshots/subshell/widgets.png", "screenshots/widgets/clocks.png", "screenshots/widgets/tools.png", "screenshots/widgets/typography.png", "screenshots/extras/notification.png", "screenshots/extras/cheatsheet.png"]
+
+downloadPaused = true
+downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
 
 [requires]
 qmlModules = ["QtCore", "QtMultimedia", "QtQml", "Qt.labs.folderlistmodel", "Qt5Compat.GraphicalEffects"]

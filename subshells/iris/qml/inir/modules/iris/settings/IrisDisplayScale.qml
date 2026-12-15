@@ -26,10 +26,6 @@ Column {
     }
     readonly property real gap: Math.round(8 * root.d)
     readonly property real tileWidth: root.steps.length > 0 ? Math.floor((root.width - root.gap * (root.steps.length - 1)) / root.steps.length) : root.width
-    readonly property url picture: {
-        const own = WallpaperListener.multiMonitorEnabled ? WallpaperListener.effectivePerMonitor?.[root.out?.name ?? ""]?.path : ""
-        return own ? Wallpapers.stillUrlFor(own) : Wallpapers.effectiveWallpaperUrl
-    }
 
     spacing: Math.round(8 * root.d)
 
@@ -68,20 +64,19 @@ Column {
                     color: "#0b0b0c" // iris-literal: the bezel is the hardware's black, whatever the theme
                     clip: true
 
-                    Image {
+                    IrisWallpaperView {
+                        reuseBackdrop: true
                         anchors.fill: parent
                         anchors.margins: Math.max(1, Math.round(2 * root.d))
-                        source: root.picture
-                        sourceSize.width: Math.round(200 * root.d)
-                        fillMode: Image.PreserveAspectCrop
-                        asynchronous: true
-                        cache: true
-                        smooth: true
+                        screen: Quickshell.screens.find(screen => screen.name === root.out?.name) ?? null
+                        live: false
+                        decodeSize: Qt.size(Math.round(200 * root.d), 0)
                         opacity: step.chosen ? 1 : press.containsMouse || step.activeFocus ? 0.8 : 0.5
                         Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
                     }
                     // One window, its words at this scale: the more the scale, the fewer fit.
                     Rectangle {
+                        id: window
                         readonly property real ink: Math.max(3, bezel.width * 0.05 * step.scale_)
                         x: Math.round(bezel.width * 0.12)
                         y: Math.round(bezel.height * 0.16)
@@ -95,20 +90,30 @@ Column {
                             y: parent.ink * 0.6
                             width: parent.width - parent.ink * 1.6
                             spacing: parent.ink * 0.3
+                            // A window wraps its words and ends a paragraph on its last whole line, as a real one
+                            // would: an ellipsis inside a title, or a line cut in half at the edge, read as broken.
                             IrisText {
+                                id: heading
                                 width: parent.width
                                 text: Translation.tr("Morning notes")
-                                font.pixelSize: Math.round(parent.parent.ink * 1.15)
+                                font.pixelSize: Math.round(window.ink * 1.15)
                                 font.weight: IrisStyle.weight(Font.DemiBold)
-                                elide: Text.ElideRight
+                                wrapMode: Text.WordWrap
+                                maximumLineCount: 2
+                                elide: Text.ElideNone
                                 renderType: Text.QtRendering
                             }
                             IrisText {
+                                readonly property int fits: Math.floor((window.height - window.ink * 1.2 - heading.height - window.ink * 0.3)
+                                    / (font.pixelSize * 1.3))
+                                visible: fits > 0
                                 width: parent.width
                                 text: Translation.tr("Words, icons and windows take this much room on this screen, and the rest is space.")
                                 color: IrisStyle.subtext
-                                font.pixelSize: Math.round(parent.parent.ink)
+                                font.pixelSize: Math.round(window.ink)
                                 wrapMode: Text.WordWrap
+                                maximumLineCount: Math.max(1, fits)
+                                elide: Text.ElideRight
                                 renderType: Text.QtRendering
                             }
                         }

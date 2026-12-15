@@ -5,12 +5,16 @@
   "summary": "One living body: the Island, the chassis and Apple-grade motion.",
   "tagline": "Island, pieces and a Dock on any edge.",
   "icon": "visibility",
-  "version": "2.33.87",
+  "art": "iris",
+  "glyph": "dust",
+  "version": "2.33.177",
   "provides": "modules/iris",
   "wears": ["iris.appearance.design"],
   "parts": {
+    "loginInspector": "lock/IrisLoginInspector.qml",
     "critical": "critical/ShellIrisCriticalPanels.qml",
     "panels": "ShellIrisPanelsImpl.qml",
+    "greeting": "screens/IrisWelcome.qml",
     "closeConfirm": "closeConfirm/IrisCloseConfirmContent.qml",
     "editStage": "edit/IrisEditStage.qml",
     "lockSurface": "lock/IrisLockSurface.qml",
@@ -64,6 +68,7 @@
     "widget.sizeGrip": "widgets/IrisSizeGrip.qml",
     "widgetLook": "widgets/IrisWidgetLook.qml",
     "widgetPlate": "widgets/IrisWidgetPlate.qml",
+    "widgetPlate.editorial": "widgets/IrisWidgetFace.qml",
     "designFace": "widgets/IrisDesignFace.qml",
     "mediaCard": "components/IrisMediaCard.qml",
     "artwork": "components/IrisArtwork.qml",
@@ -84,6 +89,7 @@
     "prefix": "iris",
     "face": "iris",
     "faceLabel": "iRiS",
+    "ignores": ["borderOpacity", "borderWidth"],
     "plain": "material",
     "choices": ["iris", "prism", "material", "instrument", "readout"],
     "faces": [{"value": "prism", "label": "Prism", "glyph": "flare", "part": "widgetPrism", "ignores": ["showBorder", "borderOpacity", "borderWidth", "showWeather"]}]
@@ -119,6 +125,21 @@
     "irisPolkit"
   ],
   "settings": {
+    "loginType": {
+      "key": "iris.lock.type"
+    },
+    "loginScene": {
+      "key": "iris.lock.scene"
+    },
+    "loginSession": {
+      "key": "iris.lock.blocks.session"
+    },
+    "loginNumbersFont": {
+      "key": "iris.appearance.numbersFontFamily"
+    },
+    "loginTitleFont": {
+      "key": "iris.appearance.titleFontFamily"
+    },
     "edgeMusic": {
       "key": "iris.surround.music",
       "when": "iris.surround.enable",
@@ -126,7 +147,7 @@
     },
     "font": {
       "key": "iris.appearance.fontFamily",
-      "fallback": "Geist"
+      "fallback": "Montserrat"
     },
     "scheme": {
       "key": "iris.appearance.scheme",
@@ -151,6 +172,7 @@
   },
   "loginScreen": {
     "look": "iris",
+    "styles": ["cover", "frame", "lens"],
     "reads": [
       "iris.lock.scene",
       "iris.lock.type",
@@ -194,27 +216,27 @@
   },
   "widgetOptions": {
     "clock": [
-      {"key":"iris.face","label":"Face","type":"choice","default":"analog","when":["face",{"wears":"iris"}],"choices":[["analog","Analog","schedule"],["digital","Digital","timer_10"],["hour","Hour","wb_twilight"],["greeting","Greeting","waving_hand"]]},
+      {"key":"iris.face","page":"look","label":"Face","type":"choice","default":"analog","when":["face",{"wears":"iris"}],"choices":[["analog","Analog","schedule"],["digital","Digital","timer_10"],["hour","Hour","wb_twilight"],["greeting","Greeting","waving_hand"],["poster","Poster","format_size"]]},
       {"key":"iris.seconds","label":"Second hand","type":"switch","default":true,"when":["face",{"wears":"iris"},{"iris.face":"analog"}]},
       {"key":"iris.week","label":"Week strip","type":"switch","default":true,"when":["face",{"wears":"iris"},{"iris.face":["analog","digital","greeting"]},{"not":{"sizeClass":"small"}}]}
     ],
     "mediaControls": [
-      {"key":"iris.face","label":"Face","type":"choice","default":"classic","when":["face",{"wears":"iris"},{"not":{"sizeClass":"small"}}],"choices":[["classic","Classic","music_note"],["prism","Prism","flare"],["vinyl","Vinyl","album"]],"keywords":["player","lyrics","prism","glass","refraction","spotify","vinyl","record"]},
+      {"key":"iris.face","page":"look","label":"Face","type":"choice","default":"classic","when":["face",{"wears":"iris"},{"not":{"sizeClass":"small"}}],"choices":[["classic","Classic","music_note"],["prism","Prism","flare"],["vinyl","Vinyl","album"]],"keywords":["player","lyrics","prism","glass","refraction","spotify","vinyl","record"]},
       {"key":"iris.lyrics","label":"Synced lyrics","type":"switch","default":true,"when":["face",{"any":[{"wears":"prism"},{"iris.face":["classic","prism"]}]}]},
       {"key":"iris.rest","label":"Rest when paused","type":"switch","default":false,"when":"face"}
     ],
     "monthCalendar": [
-      {"key":"iris.face","label":"Face","type":"choice","default":"month","when":["face",{"wears":"iris"}],"choices":[["month","Month","calendar_view_month"],["week","Week","view_week"]]}
+      {"key":"iris.face","page":"look","label":"Face","type":"choice","default":"month","when":["face",{"wears":"iris"}],"choices":[["month","Month","calendar_view_month"],["week","Week","view_week"]]}
     ],
     "screenTime": [
-      {"key":"iris.face","label":"Face","type":"choice","default":"curve","when":["face",{"wears":"iris"}],"choices":[["curve","Curve","monitoring"],["ribbon","Ribbon","view_column"]]}
+      {"key":"iris.face","page":"look","label":"Face","type":"choice","default":"curve","when":["face",{"wears":"iris"}],"choices":[["curve","Curve","monitoring"],["ribbon","Ribbon","view_column"]]}
     ],
     "systemMonitor": [
-      {"key":"iris.face","label":"Face","type":"choice","default":"trend","when":["face",{"wears":"iris"}],"choices":[["trend","Trend","show_chart"],["bars","Bars","bar_chart"]]},
+      {"key":"iris.face","page":"look","label":"Face","type":"choice","default":"trend","when":["face",{"wears":"iris"}],"choices":[["trend","Trend","show_chart"],["bars","Bars","bar_chart"]]},
       {"key":"iris.lead","label":"Main","type":"choice","default":"auto","when":"face","choices":[["auto","Auto"],["cpu","Processor","memory"],["mem","Memory","memory_alt"],["gpu","Graphics","developer_board"],["temp","CPU heat","thermostat"],["gpuTemp","GPU heat","thermostat"]],"keywords":["lead","main","first","big"]}
     ],
     "controls": [
-      {"key":"iris.face","label":"Face","type":"choice","default":"tiles","when":["face",{"wears":"iris"},{"not":{"sizeClass":"small"}}],"choices":[["tiles","Tiles","view_agenda"],["discs","Discs","radio_button_checked"]],"keywords":["round","circles","nothing","toggles"]},
+      {"key":"iris.face","page":"look","label":"Face","type":"choice","default":"tiles","when":["face",{"wears":"iris"},{"not":{"sizeClass":"small"}}],"choices":[["tiles","Tiles","view_agenda"],["discs","Discs","radio_button_checked"]],"keywords":["round","circles","nothing","toggles"]},
       {"key":"iris.tile.wifi","label":"Wi-Fi","type":"switch","default":true,"when":"face","tune":false,"keywords":["keys","tiles","toggle"]},
       {"key":"iris.tile.bluetooth","label":"Bluetooth","type":"switch","default":true,"when":"face","tune":false,"keywords":["keys","tiles","toggle"]},
       {"key":"iris.tile.focus","label":"Focus","type":"switch","default":true,"when":"face","tune":false,"keywords":["keys","tiles","toggle"]},
@@ -226,24 +248,26 @@
       {"key":"iris.sliders","label":"Volume and brightness","type":"switch","default":true,"when":{"any":[{"wears":"prism"},{"not":{"sizeClass":"small"}}]},"tune":false}
     ],
     "palette": [
-      {"key":"iris.source","label":"Colours from","type":"choice","default":"wallpaper","choices":[["wallpaper","Wallpaper"],["music","Music"],["random","Random"]]}
+      {"key":"iris.source","when":"face","label":"Colours from","type":"choice","default":"wallpaper","choices":[["wallpaper","Wallpaper"],["music","Music"],["random","Random"]]}
     ],
     "weather": [
-      {"key": "iris.face", "label": "Face", "type": "choice", "default": "classic", "when": ["face", {"wears": "iris"}], "choices": [["classic", "Classic", "partly_cloudy_day"], ["poster", "Poster", "format_size"], ["week", "Week", "date_range"]], "keywords": ["poster", "big", "condensed", "headline", "cartel"]},
+      {"key": "iris.face", "page": "look", "label": "Face", "type": "choice", "default": "classic", "when": ["face", {"wears": "iris"}], "choices": [["classic", "Classic", "partly_cloudy_day"], ["poster", "Poster", "format_size"], ["week", "Week", "date_range"]], "keywords": ["poster", "big", "condensed", "headline", "cartel"]},
       {"key":"iris.details","label":"Details","type":"switch","default":true,"when":["face",{"wears":"iris"},{"sizeClass":"large"},{"iris.face":"classic"}],"keywords":["humidity","wind","uv","air"]}
     ],
     "battery": [
-      {"key":"iris.face","label":"Face","type":"choice","default":"classic","when":["face",{"wears":"iris"}],"choices":[["classic","Classic","battery_full"],["cells","Cells","battery_5_bar"]],"keywords":["cells","bars","battery"]}
+      {"key":"iris.face","page":"look","label":"Face","type":"choice","default":"classic","when":["face",{"wears":"iris"}],"choices":[["classic","Classic","battery_full"],["cells","Cells","battery_5_bar"]],"keywords":["cells","bars","battery"]}
     ],
     "todo": [
-      {"key":"iris.face","label":"Face","type":"choice","default":"list","when":["face",{"wears":"iris"}],"choices":[["list","List","checklist"],["progress","Progress","linear_scale"]],"keywords":["progress","done","segments","tasks"]}
+      {"key":"iris.face","page":"look","label":"Face","type":"choice","default":"list","when":["face",{"wears":"iris"}],"choices":[["list","List","checklist"],["progress","Progress","linear_scale"]],"keywords":["progress","done","segments","tasks"]}
     ],
     "worldClock": [
-      {"key":"iris.face","label":"Face","type":"choice","default":"classic","when":["face",{"wears":"iris"}],"choices":[["classic","Classic","public"],["offset","Offset","more_time"]],"keywords":["offset","difference","hours","zones"]}
+      {"key":"iris.face","page":"look","label":"Face","type":"choice","default":"classic","when":["face",{"wears":"iris"}],"choices":[["classic","Classic","public"],["offset","Offset","more_time"]],"keywords":["offset","difference","hours","zones"]}
     ],
     "*": [
-      {"key":"iris.prism","label":"Prism","type":"choice","default":"quiet","page":"look","when":[{"wears":"prism"},{"not":{"widget":"mediaControls"}}],"choices":[["quiet","Quiet","crop_square"],["beam","Beam","flare"],["folder","Folder","folder"]],"keywords":["prism","light","beam","folder","glass","spectrum","luz"]},
+      {"key":"iris.prism","label":"Prism","type":"choice","default":"auto","page":"look","when":[{"wears":"prism"},{"not":{"widget":"mediaControls"}}],"choices":[["auto","Same as every widget"],["quiet","Quiet","crop_square"],["beam","Beam","flare"],["folder","Folder","folder"],["pocket","Pocket","folder_open"],["archive","Archive","inventory_2"],["smoked","Smoked","folder_special"],["board","Board","dashboard"]],"keywords":["prism","light","beam","folder","glass","spectrum","luz","pocket","archive","smoked","board","sheet","carpeta","bolsillo","archivo","tablero"]},
       {"key":"iris.shadow","label":"Shadow","type":"range","default":0,"min":0,"max":100,"step":5,"unit":" %","page":"look","when":["face",{"showBackground":true},{"any":[{"wears":"prism"},{"iris.face":"prism"}]}],"keywords":["shadow","depth","lift","sombra"]},
+      {"key":"iris.grain","label":"Grain","type":"range","default":-1,"min":-1,"max":200,"step":1,"unit":" %","page":"look","lowLabel":"Same as every widget","zeroLabel":"Off","when":[{"wears":"prism"},{"showBackground":true}],"keywords":["grain","glass","noise","texture","grano","ruido"]},
+      {"key":"iris.opacity","label":"Background strength","type":"range","default":-1,"min":19,"max":100,"step":1,"unit":" %","page":"look","lowLabel":"Same as every widget","when":["face",{"showBackground":true}]},
       {"key":"iris.material","label":"Material","type":"choice","default":"auto","page":"look","tune":true,"when":["face",{"showBackground":true}],"choices":[["auto","Same as every widget"],["glass","Glass"],["solid","Solid"],["tinted","Tinted"]],"keywords":["glass","transparent","background","plate","fondo","vidrio"]}
     ]
   }

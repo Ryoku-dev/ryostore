@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Effects
+import QtQuick.Controls
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Widgets
@@ -18,6 +19,7 @@ import inir.modules.iris.pieces
 import Ryoku.Ui.Singletons as Ui
 import shell.services as Ryoku
 import inir.modules.iris.state
+import inir.modules.iris.settings
 
 Item {
     id: root
@@ -27,6 +29,13 @@ Item {
     readonly property bool windowWorkspaceMap: Ui.Wm.caps.windowWorkspaceMap === true
     readonly property bool occupied: root.anyFloating || root.drag !== null || landing.running || root.cardPresent
     property bool suppressed: false
+    property bool zonedBar: false
+    property var barTarget: null
+    property var editOccluders: []
+    function coveredByEditor(x: real, y: real, w: real, h: real): bool {
+        return root.editOccluders.some(r => r && r.width > 0 && r.height > 0
+            && x < r.x + r.width && x + w > r.x && y < r.y + r.height && y + h > r.y)
+    }
     readonly property real d: IrisStyle.density
     readonly property var options: Config.options?.iris?.bubbles ?? ({})
     readonly property var islandSlots: IrisPieces.slotIds
@@ -91,7 +100,10 @@ Item {
     function baseKindOf(slot: string): string {
         if (root.isTrayApp(slot)) return ""
         if (root.isApp(slot)) return "app"
-        if (!root.isExtra(slot)) return String(root.kinds[slot] ?? "")
+        if (!root.isExtra(slot)) {
+            const kind = String(root.kinds[slot] ?? "")
+            return kind === "workspaces" && !CompositorService.isNiri ? "" : kind
+        }
         const kind = slot.slice(6)
         return IrisPieces.available(kind) ? kind : ""
     }
@@ -376,6 +388,7 @@ Item {
                     && ["top-left", "top-right", "bottom-left", "bottom-right"].includes(place) && place.includes(root.islandSideName))
                 owner = "island"
             if (owner.length === 0) continue
+            if (owner === "island" && root.zonedBar && !root.isExtra(slot)) continue
             const vertical = IrisFrame.vertical(side)
             const members = place.startsWith("edge:") ? [slot]
                 : root.ordered(place, owned.filter(other => root.configuredPlace(other) === place && root.baseKindOf(other).length > 0))
@@ -421,6 +434,7 @@ Item {
     }
     Component.onDestruction: {
         if (root.screenName.length === 0) return
+        IrisFrame.publishOpen("card:" + root.screenName, root.screenName, null)
         DesktopArrange.setBodies(root.screenName, "iris", [])
         const next = Object.assign({}, IrisState.absorbed ?? {})
         delete next[root.screenName]
@@ -759,6 +773,22 @@ Item {
         else grown.height = root.height - inset - grown.y
         return Object.assign(grown, { runsTo: wall })
     }
+    // Two lines out of one corner (a row on the top wall run to the right one, a column on the right wall run up to the
+    // top) cross there, each welded to its walls alone: the elbow between them stayed a square notch, and the frame's
+    // light (holo, the music frame) turned on its point (his 11-16 capture). The second joins the first, so the elbow is
+    // a fillet of its own round; the join it gives up is the one to the wall the first lies along, hidden under it.
+    function weldElbows(cornered: var): void {
+        for (let i = 0; i < cornered.length; i++) for (let j = i + 1; j < cornered.length; j++) {
+            const a = cornered[i], b = cornered[j]
+            if (a.body.runsTo !== b.side || b.body.runsTo !== a.side) continue
+            const p = a.body, q = b.body
+            if (Math.max(p.x, q.x) > Math.min(p.x + p.width, q.x + q.width) + 1
+                    || Math.max(p.y, q.y) > Math.min(p.y + p.height, q.y + q.height) + 1) continue
+            const own = !q.joins ? [] : Array.isArray(q.joins) ? q.joins : [q.joins]
+            const kept = own.filter(name => name !== "pieceEdge:" + a.side)
+            q.joins = kept.length > 0 ? [kept[0], p.id] : p.id
+        }
+    }
     // A line lying wholly inside another that shares its corner (a bubble on the bottom wall under a column on the side)
     // draws nothing of its own: two bodies there lean into each other, one reads as one surface.
     function holds(outer: var, inner: var): bool {
@@ -882,11 +912,17 @@ Item {
         }
         const runs = root.joinRuns(lines)
         const alias = runs.alias
+        const cornered = []
         runs.lines.forEach((line, i) => {
             const holder = runs.lines.find((other, j) => i !== j && root.holds(other.shape, line.shape) && (j < i || !root.holds(line.shape, other.shape)))
             if (holder) { for (const id in alias) if (alias[id] === line.shape.id) alias[id] = holder.shape.id }
-            else out.push(root.meltInto(line.shape, line.side, sides))
+            else {
+                const body = root.meltInto(line.shape, line.side, sides)
+                out.push(body)
+                if (body.runsTo) cornered.push({ body: body, side: line.side })
+            }
         })
+        root.weldElbows(cornered)
         for (const side of sides) out.unshift(root.edgeBody(side))
         if (carried.shown && !root.carryingIsland) {
             const size = root.size * carried.scale
@@ -934,8 +970,11 @@ Item {
     // rests on that edge, the way the Island and the Dock do. A bubble placed freely over the desktop has no edge and stays.
     readonly property bool autoHide: Boolean(root.options?.autoHide ?? false) && root.bubblesHere
     readonly property bool workspaceEmpty: {
-        if (!root.autoHide || !(root.options?.revealOnEmpty ?? true) || !CompositorService.isNiri) return false
-        const active = (NiriService.allWorkspaces ?? []).find(ws => ws.output === root.screenName && ws.is_active)
+        if (!root.autoHide || !(root.options?.revealOnEmpty ?? true)) return false
+        if (typeof CompositorService.workspaceEmptyOnOutput === "function")
+            return CompositorService.workspaceEmptyOnOutput(root.screenName)
+        if (!CompositorService.isNiri) return false
+        const active = (NiriService.allWorkspaces ?? []).find(ws => ws.output === (root.screenName) && ws.is_active)
         return active !== undefined && !(NiriService.windows ?? []).some(w => w.workspace_id === active.id)
     }
     // The bubble whose menu is open: its edge stays out while the menu does.
@@ -1085,6 +1124,9 @@ Item {
         if (!root.isExtra(root.drag.slot)) {
             const slot = root.slotCentre(root.drag.slot)
             if (Math.hypot(x - slot.x, y - slot.y) < root.attachDistance) return { zone: "island", x: slot.x, y: slot.y }
+        } else if (root.zonedBar && IrisState.edit) {
+            const target = root.barTarget?.(x, y)
+            if (target) return { zone: "island", barZone: target.zone, before: target.before, x: x, y: y }
         } else if (root.islandReach(x, y) < root.attachDistance) {
             const centre = root.islandCentre()
             return { zone: "island", x: centre.x, y: centre.y }
@@ -1127,15 +1169,17 @@ Item {
 
     function writeEntry(slot: string, place): void {
         slot = root.ownerSlot(slot)
+        const updates = {}
         if ((place.index ?? -1) >= 0) {
             const line = (root.baseLines[place.zone] ?? []).filter(other => other !== slot)
             line.splice(Math.min(place.index, line.length), 0, slot)
             const order = root.lineOrder.filter(entry => entry && entry.place !== place.zone)
                 .map(entry => ({ place: String(entry.place), slots: Array.from(entry.slots ?? []).map(String) }))
             order.push({ place: place.zone, slots: line })
-            Config.setNestedValue("iris.bubbles.order", order)
+            updates["iris.bubbles.order"] = order
         }
         if (root.isApp(slot)) {
+            if (Object.keys(updates).length) Config.setNestedValues(updates)
             const appId = IrisPieces.appIdOf(slot)
             if (place.zone === "island" || place.zone === "dock") IrisPieces.removeApp(appId)
             else IrisPieces.placeApp(appId, place.zone,
@@ -1150,7 +1194,6 @@ Item {
             return
         }
         const path = root.configPath(slot)
-        const updates = {}
         updates[path + ".place"] = place.zone
         if (root.isExtra(slot)) {
             const kind = slot.slice(6)
@@ -1159,10 +1202,22 @@ Item {
             // One piece, one place: the Island carries it in bar.pieces, or it floats as
             // an extra. Landing on the Island joins that list, leaving it drops out of it.
             const carried = Array.from(Config.options?.iris?.bar?.pieces ?? []).map(entry => String(entry))
-            if (onIsland && !carried.includes(kind))
+            if (onIsland && place.barZone !== undefined) {
+                const previous = IrisOptions.barZonesFor(root.screenName)
+                const next = previous.map(list => list.filter(id => id !== kind))
+                const list = next[place.barZone]
+                const at = list.indexOf(String(place.before ?? ""))
+                list.splice(at < 0 ? list.length : at, 0, kind)
+                Object.assign(updates, IrisOptions.barZoneWrites(next, previous))
+            } else if (onIsland && !carried.includes(kind)) {
                 updates["iris.bar.pieces"] = carried.concat([kind])
-            else if (!onIsland && carried.includes(kind))
-                updates["iris.bar.pieces"] = carried.filter(entry => entry !== kind)
+            } else if (!onIsland) {
+                if (carried.includes(kind)) updates["iris.bar.pieces"] = carried.filter(entry => entry !== kind)
+                if (root.drag?.barOrigin) IrisOptions.barZonePaths.forEach((key, i) => {
+                    const list = IrisOptions.configuredBarZones()[i]
+                    if (list.includes(kind)) updates[key] = list.filter(id => id !== kind)
+                })
+            }
         }
         if (place.zone === "free" || place.zone.startsWith("edge:")) {
             updates[path + ".fx"] = Math.round(place.x / Math.max(1, root.width) * 10000) / 10000
@@ -1182,7 +1237,17 @@ Item {
         const place = root.resolve(drag.x, drag.y)
         if (root.carryingIsland) {
             IrisState.bubbleDrag = null
-            if (place.zone !== IrisFrame.islandEdge) Config.setNestedValue("iris.bar.position", place.zone)
+            if (place.zone !== IrisFrame.islandEdge) {
+                const layout = String(Config.options?.iris?.bar?.layout ?? "island")
+                if (drag.barOrigin) {
+                    const current = IrisOptions.barZonesFor(root.screenName)
+                    const updates = IrisOptions.barZoneWrites(current, current)
+                    updates["iris.bar.position"] = place.zone
+                    if (["pods", "menubar"].includes(layout) && ["left", "right"].includes(place.zone))
+                        updates["iris.bar.layout"] = "full"
+                    Config.setNestedValues(updates)
+                } else Config.setNestedValue("iris.bar.position", place.zone)
+            }
             return
         }
         landing.slot = drag.slot
@@ -1292,8 +1357,9 @@ Item {
         function settle(): void {
             bubble.report()
             if (!bubble.floating) { bubble.placed = false; return }
-            Qt.callLater(() => bubble.placed = bubble.floating)
+            settleTimer.restart()
         }
+        Timer { id: settleTimer; interval: 0; onTriggered: bubble.placed = bubble.floating }
         Behavior on x { enabled: bubble.placed; NumberAnimation { duration: IrisStyle.moveDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.moveCurve } }
         Behavior on y { enabled: bubble.placed; NumberAnimation { duration: IrisStyle.moveDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.moveCurve } }
         function report(): void {
@@ -1305,7 +1371,9 @@ Item {
         onCarriedChanged: bubble.report()
         readonly property bool yielded: root.placeName(bubble.slot) === "island"
             && (IrisFrame.placeBodies["spotlight"]?.screen ?? "") === root.screenName
-        opacity: bubble.carried || bubble.yielded ? 0 : 1
+        readonly property bool covered: IrisState.edit && root.coveredByEditor(bubble.x + bubble.tuck.x, bubble.y + bubble.tuck.y, bubble.width, bubble.height)
+        opacity: bubble.carried || bubble.yielded || bubble.covered ? 0 : 1
+        enabled: !bubble.covered
         Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
 
         IrisBubbleFace {
@@ -1319,6 +1387,7 @@ Item {
             absorb: bubble.absorb
             pressed: grip.pressed && !grip.lifting
             hovered: bubbleHover.hovered
+            open: IrisState.edit ? IrisState.editSelection === bubble.owner : (root.cardOpen && root.cardSource === (bubble.rect?.source ?? "float-" + bubble.slot)) || bubble.menuUp
         }
         property real wheelAccumulator: 0
         HoverHandler {
@@ -1331,12 +1400,12 @@ Item {
             }
         }
         WheelHandler {
-            enabled: bubble.kind === "trayApp"
+            enabled: !IrisState.edit && bubble.kind === "trayApp"
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
             onWheel: event => bubble.trayItem?.scroll(event.angleDelta.y || event.angleDelta.x, event.angleDelta.y === 0)
         }
         WheelHandler {
-            enabled: bubble.kind === "sound" || bubble.kind === "mic"
+            enabled: !IrisState.edit && (bubble.kind === "sound" || bubble.kind === "mic")
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
             onWheel: event => {
                 bubble.wheelAccumulator += event.angleDelta.y || event.pixelDelta.y * 4
@@ -1366,20 +1435,12 @@ Item {
             }
         }
         Rectangle {
-            visible: IrisState.edit && bubble.floating
-            anchors.fill: parent
-            anchors.margins: -Math.round(3 * root.d)
-            radius: IrisStyle.pieceRadius(width)
-            color: "transparent"
-            border.width: Math.max(1, Math.round(2 * root.d))
-            border.color: IrisState.editSelection === bubble.owner ? IrisStyle.accent : IrisStyle.border
-            Behavior on border.color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
-        }
-        Rectangle {
             id: editBadge
-            visible: IrisState.edit && bubble.floating && !bubble.carried
-            anchors.horizontalCenter: parent.left
-            anchors.verticalCenter: parent.top
+            visible: IrisState.edit && bubble.floating && !bubble.carried && (bubbleHover.hovered || IrisState.editSelection === bubble.owner || homeHover.hovered)
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.leftMargin: -Math.round(2 * root.d)
+            anchors.topMargin: -Math.round(2 * root.d)
             width: Math.round(16 * root.d)
             height: width
             radius: IrisStyle.capsule(width)
@@ -1387,7 +1448,6 @@ Item {
             border.width: Math.max(1, Math.round(root.d))
             border.color: IrisStyle.bodySurface
             scale: IrisState.edit ? 1 : 0
-            Behavior on scale { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
             MaterialSymbol {
                 anchors.centerIn: parent
                 text: "remove"
@@ -1395,6 +1455,7 @@ Item {
                 iconSize: Math.round(12 * root.d)
                 color: IrisStyle.onTint
             }
+            HoverHandler { id: homeHover }
             MouseArea {
                 anchors.fill: parent
                 anchors.margins: -Math.round(4 * root.d)
@@ -1680,14 +1741,11 @@ Item {
             x: Math.round(hint.cx - width / 2)
             y: Math.round(hint.cy - height / 2)
             radius: IrisStyle.pieceRadius(width)
-            color: hint.active ? IrisStyle.tintFill(IrisStyle.accent) : IrisStyle.veilLight
-            border.width: Math.max(1, Math.round(1.5 * root.d))
-            border.color: hint.active ? IrisStyle.accent : IrisStyle.borderStrong
-            scale: hint.active ? 1.08 : 1
+            color: hint.active ? IrisStyle.tintFillHover(IrisStyle.accent) : IrisStyle.veilLight
+            border.width: 0
             opacity: root.drag?.released ? 0 : 1
             Behavior on x { NumberAnimation { duration: IrisStyle.duration(160); easing.type: IrisStyle.feedbackEasing } }
             Behavior on y { NumberAnimation { duration: IrisStyle.duration(160); easing.type: IrisStyle.feedbackEasing } }
-            Behavior on scale { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
             Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
             Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
         }
@@ -1703,9 +1761,8 @@ Item {
         radius: IrisStyle.pieceRadius(width)
         visible: opacity > 0
         opacity: shown ? 1 : 0
-        color: IrisStyle.tintFill(IrisStyle.accent)
-        border.width: Math.max(1, Math.round(1.5 * root.d))
-        border.color: IrisStyle.accent
+        color: IrisStyle.tintFillHover(IrisStyle.accent)
+        border.width: 0
         Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
     }
     Repeater {
@@ -1724,8 +1781,7 @@ Item {
                 : Math.round((root.height - height) / 2)
             radius: Math.min(width, height) / 2
             color: edgeHint.active ? IrisStyle.tintFill(IrisStyle.accent) : IrisStyle.veilLight
-            border.width: Math.max(1, Math.round(1.5 * root.d))
-            border.color: edgeHint.active ? IrisStyle.accent : IrisStyle.borderStrong
+            border.width: 0
             Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
         }
     }
@@ -1842,8 +1898,8 @@ Item {
         return a
     }
     readonly property var cardBesides: root.cardAnchor ? IrisFrame.besides(root.screenName, root.cardOrigin, false) : []
-    readonly property var cardRest: root.cardOpen && root.cardPlacement
-        ? ({ x: root.cardPlacement.x, y: root.cardPlacement.y, width: card.width, height: card.height }) : null
+    readonly property var cardRest: root.cardPresent && card.width > 1 && card.height > 1
+        ? ({ x: card.x, y: card.y, width: card.width, height: card.height }) : null
     onCardRestChanged: IrisFrame.publishOpen("card:" + root.screenName, root.screenName, root.cardRest)
     readonly property real cardBaseRadius: IrisStyle.surfaceRadius("cards", IrisStyle.radiusSheet)
     readonly property var cardNest: {
@@ -1876,7 +1932,12 @@ Item {
         enabled: root.cardArmed
         onClicked: root.closeCard()
     }
-    Shortcut { sequence: "Escape"; enabled: root.cardOpen; onActivated: root.closeCard() }
+    // Escape, from the chassis's one Shortcut.
+    function escapeKey(): bool {
+        if (!root.cardOpen) return false
+        root.closeCard()
+        return true
+    }
 
     IrisBodyShadow {
         readonly property var body: card.bodyRect
@@ -1931,9 +1992,10 @@ Item {
         // it can be put away. Hidden while the resize grip owns that edge.
         Rectangle {
             id: cardGrabber
+            z: 25
             readonly property bool sideways: root.cardPlacement?.sideways ?? root.islandSide
             visible: IrisStyle.cardGrabber && !IrisState.edit && card.progress > 0.6
-            opacity: grabberHover.hovered ? 1 : 0.55
+            opacity: grabberHover.containsMouse ? 1 : 0.55
             Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
             width: cardGrabber.sideways ? Math.max(2, Math.round(3 * root.d)) : Math.round(34 * root.d)
             height: cardGrabber.sideways ? Math.round(34 * root.d) : Math.max(2, Math.round(3 * root.d))
@@ -1945,8 +2007,14 @@ Item {
             y: cardGrabber.sideways
                 ? Math.round((card.height - height) / 2)
                 : (root.barBottom ? card.height - height - Math.round(7 * root.d) : Math.round(7 * root.d))
-            HoverHandler { id: grabberHover; cursorShape: Qt.PointingHandCursor }
-            TapHandler { onTapped: IrisState.bubbleCard = null }
+            MouseArea {
+                id: grabberHover
+                anchors.fill: parent
+                anchors.margins: -Math.round(8 * root.d)
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: IrisState.bubbleCard = null
+            }
         }
 
         Item {
@@ -2003,13 +2071,17 @@ Item {
                 readonly property bool moreBelow: cardScroller.contentY + cardScroller.height < cardScroller.contentHeight - 1
                 anchors.fill: parent
                 anchors.margins: cardContent.bleeds ? 0 : root.cardPad
+                contentWidth: width
                 contentHeight: cardContent.contentHeight
+                boundsBehavior: Flickable.StopAtBounds
+                ScrollBar.vertical: IrisScrollBar { showWhileActive: true; active: cardScroller.moving || hovered || pressed }
                 interactive: cardScroller.contentHeight > cardScroller.height + 1
                 clip: !cardContent.bleeds
 
                 IrisCardContent {
                     id: cardContent
                     width: cardScroller.width
+                    onKindChanged: cardScroller.contentY = 0
                     bodyRadius: card.radius
                     bodyInset: root.cardPad
                     kind: root.cardKind

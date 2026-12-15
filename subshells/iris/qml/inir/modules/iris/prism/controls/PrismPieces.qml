@@ -125,6 +125,7 @@ Column {
         width: Math.min(root.width, PrismTheme.dp(320))
         height: PrismTheme.dp(32)
         glyph: "search"
+        searchMode: true
         placeholder: Translation.tr("Filter %1 available").arg(root.rest.length)
         onEdited: text => root.typed = text
         // Return adds the first match and clears the filter for the next one.

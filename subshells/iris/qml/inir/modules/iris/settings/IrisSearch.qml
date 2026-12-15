@@ -248,8 +248,9 @@ Singleton {
     function prepare(entry: var): var {
         const name = String(entry.name ?? "")
         entry.foldedName = root.fold(name)
-        entry.nameTokens = root.tokens(name + " " + (entry.english ?? ""))
-        entry.initials = root.tokens(name).map(token => token[0]).join("")
+        const words = entry.foldedName.split(/[^a-z0-9]+/).filter(part => part.length > 0)
+        entry.nameTokens = words.concat(root.tokens(entry.english ?? ""))
+        entry.initials = words.map(token => token[0]).join("")
         entry.otherTokens = root.tokens([entry.detail ?? "", entry.areaName ?? "", entry.words ?? ""].join(" "))
         entry.describedTokens = root.tokens(entry.description ?? "")
         entry.flat = entry.nameTokens.join("")
@@ -323,12 +324,18 @@ Singleton {
         }
         return out
     }
-    // Rebuilt once per config revision, and only when someone searches.
-    readonly property var cache: ({ revision: -1, entries: [] })
+    // Translations finish loading asynchronously after a config write. A
+    // search made during that load must not pin the old language in the cache.
+    readonly property var cache: ({ revision: -1, translations: null, settings: null, entries: [] })
     function entries(): var {
-        if (root.cache.revision !== Config.revision || root.cache.entries.length === 0) {
+        const translations = Translation.activeTranslations
+        const settings = IrisOptions.settings
+        if (root.cache.revision !== Config.revision || root.cache.translations !== translations
+            || root.cache.settings !== settings || root.cache.entries.length === 0) {
             root.cache.entries = root.build()
             root.cache.revision = Config.revision
+            root.cache.translations = translations
+            root.cache.settings = settings
         }
         return root.cache.entries
     }
@@ -339,7 +346,7 @@ Singleton {
         const whole = root.fold(query).trim()
         if (whole.length === 0) return []
         const areas = new Set(all.filter(entry => entry.kind === "section" && whole.length >= 3
-            && root.tokens(entry.name + " " + (entry.english ?? "")).some(token => token.startsWith(whole))).map(entry => entry.area))
+            && entry.nameTokens.some(token => token.startsWith(whole))).map(entry => entry.area))
         const hits = []
         for (const entry of all) {
             let s = root.score(query, entry)
