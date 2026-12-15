@@ -1,24 +1,31 @@
-Caelestia Ryoku Bar Style
+Caelestia for Ryoku
 
 Upstream: Caelestia shell, https://github.com/caelestia-dots/shell
-Pinned revision: b51fdb35ca7a14ac5a49e0d94fc5de2d79756aed
+Pinned revision: see data/upstream/integration.json
 Upstream license: GNU General Public License version 3
 Ported to Ryoku by: lhen
 License: GNU General Public License version 3; see LICENSE
 
-All 251 upstream files under modules, services, components, config and utils are carried from the pinned revision, except the following desktop-owner directories:
-- modules/areapicker: Ryoshot owns region and screen capture.
-- modules/background: Ryogami owns the wallpaper surface and engine.
-- modules/lock: qylock and `ryoku-shell lock` own locking.
+Upstream's components, daemons, modules, services and utils are carried at the pinned revision. data/upstream/integration.json lists the files that are left out and the ones Ryoku replaces, each with a reason; data/upstream/divergence.json lists every carried file that was edited.
 
-The native Caelestia plugin is replaced by plain QML. Config and token defaults are generated from the pinned plugin headers. Ryoku services provide compositor state, palette, audio, media, weather, session actions, keep-awake state and desktop surface routing. The native shader hosts are replaced by the bundled crossfade shader, Material shapes are painted by the carried Canvas implementation, translations return the source text with JavaScript plural selection, and image analysis uses Canvas.
+The native Caelestia plugin is replaced by plain QML in qml/port and qml/config. The settings and token models are generated from the plugin's C++ headers, carried in data/source/plugin. Blob shapes come from Ryoku's own Ryoku.Blobs plugin.
 
-Honest degradations:
-- Calculator results require `qalc` on PATH.
-- Beat timing is derived from Ryoku's cava bars instead of the native beat tracker.
-- Lyrics load local LRC files from the configured lyrics directory; online Caelestia lyric providers are not contacted.
-- Focus-grab click-away is inert where the compositor lacks a neutral grab API; Escape and explicit close controls remain.
-- Hyprland-only pinning and layer-rule mutation are hidden or handed to Ryoku.
-- Hibernate reports unavailable when Ryoku has no supported session action.
+Carried assets:
+- qml/assets/google-sans-flex: Google Sans Flex, SIL Open Font License 1.1 (LICENSE beside it), unchanged from upstream.
+- qml/assets/wallpaper.webp: upstream's featured wallpaper (assets/wallpaper.webp), recompressed at quality 88.
+- qml/assets/bongocat.gif, kurukuru.gif, dino.png, logo.svg: unchanged from upstream.
+- qml/port/shaders: crossfade.frag and roundedmask.frag from upstream's plugin, with their compiled .qsb files.
+- qml/port/shapes: Material shape geometry, Apache License 2.0 (LICENSE in that folder).
+
+Different from upstream:
+- Text is English only; upstream's translations are not carried.
+- The calculator needs `qalc`.
+- The beat the media page dances to comes from Ryoku's spectrum, not a beat tracker.
+- Online lyrics come from LRCLIB only; upstream's NetEase source is not carried.
+- Face sign-in belongs to Ryoku's lock process; upstream's face options do nothing.
+- Ryoku has no hibernate: the hibernate buttons suspend, and a critical battery does not hibernate the machine.
+- Pinning a window is unavailable, and the window panel shows no process id.
+- Wallpapers change with Ryogami's transition; upstream's wallpaper transitions are not carried. Picking a wallpaper does not preview its colours first.
+- Where a window manager cannot capture one window (niri), the window popup shows no picture.
 
 Shape and wavy-line QML originated in the earlier Ryoku port and the imi bar style in this store (dodo986, GPL-3.0). They remain GPL-3.0-compatible.

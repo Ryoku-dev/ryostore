@@ -44,15 +44,9 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | qs ipc call shell openSurface active caelestia#sidebar | ported | Upstream global shortcut caelestia:sidebar, reached on Ryoku&#x27;s surface bus route caelestia#sidebar while the Caelestia frame runs; no default chord. Add one in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs ipc call shell openSurface active caelestia#utilities | ported | Upstream global shortcut caelestia:utilities, reached on Ryoku&#x27;s surface bus route caelestia#utilities while the Caelestia frame runs; no default chord. Add one in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs ipc call shell openSurface active caelestia#lock | ported | Upstream global shortcut caelestia:lock, reached on Ryoku&#x27;s surface bus route caelestia#lock while the Caelestia frame runs; no default chord. Add one in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
-| dynamic / unnamed | qs ipc call shell openSurface active caelestia#screenshot | ported | Upstream global shortcut caelestia:screenshot, reached on Ryoku&#x27;s surface bus route caelestia#screenshot while the Caelestia frame runs; no default chord. Add one in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
-| dynamic / unnamed | qs ipc call shell openSurface active caelestia#screenshotFreeze | ported | Upstream global shortcut caelestia:screenshotFreeze, reached on Ryoku&#x27;s surface bus route caelestia#screenshotFreeze while the Caelestia frame runs; no default chord. Add one in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
-| dynamic / unnamed | qs ipc call shell openSurface active caelestia#screenshotClip | ported | Upstream global shortcut caelestia:screenshotClip, reached on Ryoku&#x27;s surface bus route caelestia#screenshotClip while the Caelestia frame runs; no default chord. Add one in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
-| dynamic / unnamed | qs ipc call shell openSurface active caelestia#screenshotFreezeClip | ported | Upstream global shortcut caelestia:screenshotFreezeClip, reached on Ryoku&#x27;s surface bus route caelestia#screenshotFreezeClip while the Caelestia frame runs; no default chord. Add one in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs -c shell ipc call picker | ported | Upstream IPC target &#x27;picker&#x27; (open, openFreeze, openClip, openFreezeClip), live while the Caelestia frame runs. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs -c shell ipc call drawers | ported | Upstream IPC target &#x27;drawers&#x27; (toggle, list, isOpen), live while the Caelestia frame runs. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs -c shell ipc call nexus | ported | Upstream IPC target &#x27;nexus&#x27; (open), live while the Caelestia frame runs. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
-| dynamic / unnamed | qs -c shell ipc call toaster | ported | Upstream IPC target &#x27;toaster&#x27; (info, success, warn, error), live while the Caelestia frame runs. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
-| dynamic / unnamed | qs -c shell ipc call idleInhibitor | ported | Upstream IPC target &#x27;idleInhibitor&#x27; (isEnabled, toggle, enable, disable), live while the Caelestia frame runs. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs -c shell ipc call gameMode | ported | Upstream IPC target &#x27;gameMode&#x27; (isEnabled, toggle, enable, disable), live while the Caelestia frame runs. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs ipc call shell openSurface active caelestia#brightnessUp | ported | Caelestia brightness-up shortcut, bound through Ryoku&#x27;s surface route while the frame is active. |
 | dynamic / unnamed | qs ipc call shell openSurface active caelestia#brightnessDown | ported | Caelestia brightness-down shortcut, bound through Ryoku&#x27;s surface route while the frame is active. |
@@ -76,6 +70,16 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | qs -c shell ipc call shell openSurface active caelestia#mediaStop | ported | The caelestia shortcut adapter listens for caelestia#mediaStop on the Ryoku surface bus while its component is loaded. No global chord is installed. |
 | dynamic / unnamed | qs -c shell ipc call mpris playPause | ported | The loaded component exposes mpris.playPause() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
 | dynamic / unnamed | not ported | excluded | wallpaper IPC. Wallpaper changes require an image path and are routed through Ryoku’s wallpaper picker. |
+| dynamic / unnamed | qs -c shell ipc call gameMode | ported | Upstream IPC target &#x27;gameMode&#x27; over Ryoku&#x27;s Flags.gameMode, live while the Caelestia frame runs. No chord. |
+| dynamic / unnamed | qs -c shell ipc call idleInhibitor | ported | Upstream IPC target &#x27;idleInhibitor&#x27; (isEnabled, toggle, enable, disable), served by qml/port/RyokuDaemon.qml over Ryoku&#x27;s keep awake, live while the Caelestia frame runs. No chord. |
+| dynamic / unnamed | qs -c shell ipc call idleInhibitor | ported | Upstream IPC target &#x27;idleInhibitor&#x27; over Ryoku&#x27;s Flags.keepAwake, live while the Caelestia frame runs. No chord. |
+| dynamic / unnamed | qs -c shell ipc call picker | ported | Upstream IPC target &#x27;picker&#x27;; opens Ryoku&#x27;s region capture, live while the Caelestia frame runs. No chord. |
+| dynamic / unnamed | qs -c shell ipc call shell openSurface active caelestia#lock | ported | Upstream global shortcut caelestia:lock, reached on Ryoku&#x27;s surface bus route caelestia#lock; runs Ryoku&#x27;s lock. No global chord is installed. |
+| dynamic / unnamed | qs -c shell ipc call shell openSurface active caelestia#screenshot | ported | Upstream global shortcuts caelestia:screenshot, screenshotFreeze, screenshotClip and screenshotFreezeClip, each on its surface bus route caelestia#&lt;name&gt;; they open Ryoku&#x27;s region capture. No global chord is installed. |
+| dynamic / unnamed | qs -c shell ipc call hypr | ported | Upstream IPC target &#x27;hypr&#x27; (refreshDevices, cycleSpecialWorkspace, listSpecialWorkspaces), live while the Caelestia frame runs. No chord. |
+| dynamic / unnamed | qs -c shell ipc call shell openSurface active caelestia#refreshDevices | ported | Upstream global shortcut caelestia:refreshDevices, reached on Ryoku&#x27;s surface bus route caelestia#refreshDevices. No global chord is installed. |
+| dynamic / unnamed | qs -c shell ipc call audio | ported | Upstream IPC target &#x27;audio&#x27; (cycleOutput), live while the Caelestia frame runs. No chord. |
+| dynamic / unnamed | qs -c shell ipc call wallpaper | ported | Upstream IPC target &#x27;wallpaper&#x27;, applied through Ryogami, live while the Caelestia frame runs. No chord. |
 
 ## Upstream definitions
 
@@ -92,6 +96,14 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### components/widgets/WavyTopRect.qml
 
 
+### daemons/GameMode.qml
+
+- L48 `IpcHandler {`; keys: dynamic (0c42d7819d2fbaf2)
+
+### daemons/IdleInhibit.qml
+
+- L29 `IpcHandler {`; keys: dynamic (02ea13f75f8e6349)
+
 ### daemons/Shortcuts.qml
 
 - L17 `CustomShortcut {`; keys: dynamic (952e75aa420956e7)
@@ -101,10 +113,10 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L64 `CustomShortcut {`; keys: dynamic (83d046ef71158f61)
 - L79 `CustomShortcut {`; keys: dynamic (21762d7dfa6d562b)
 - L87 `CustomShortcut {`; keys: dynamic (d98b8ae15c2aa2d3)
-- L100 `CustomShortcut {`; keys: dynamic (a12ee8c53dda66ea)
-- L112 `IpcHandler {`; keys: dynamic (78a21b24b8670cd3)
-- L139 `IpcHandler {`; keys: dynamic (9e476f3a0c998fe7)
-- L147 `IpcHandler {`; keys: dynamic (f0c9428f31005b1b)
+- L102 `CustomShortcut {`; keys: dynamic (a12ee8c53dda66ea)
+- L114 `IpcHandler {`; keys: dynamic (78a21b24b8670cd3)
+- L141 `IpcHandler {`; keys: dynamic (9e476f3a0c998fe7)
+- L149 `IpcHandler {`; keys: dynamic (f0c9428f31005b1b)
 
 ### modules/areapicker/AreaPicker.qml
 
@@ -125,9 +137,9 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### modules/lock/Lock.qml
 
-- L44 `CustomShortcut {`; keys: dynamic (e7620c90540139f0)
-- L52 `CustomShortcut {`; keys: dynamic (1343cedd0cc8f990)
-- L59 `IpcHandler {`; keys: dynamic (e3cb8eb533c337dd)
+- L65 `CustomShortcut {`; keys: dynamic (e7620c90540139f0)
+- L73 `CustomShortcut {`; keys: dynamic (1343cedd0cc8f990)
+- L80 `IpcHandler {`; keys: dynamic (e3cb8eb533c337dd)
 
 ### modules/nexus/pages/panels/UtilitiesPanel.qml
 
@@ -138,6 +150,69 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### modules/utilities/toasts/Toasts.qml
 
 
+### qml/daemons/GameMode.qml
+
+- L48 `IpcHandler {`; keys: dynamic (557a3439d2cfad83)
+
+### qml/daemons/Shortcuts.qml
+
+- L17 `CustomShortcut {`; keys: dynamic (2c74c46552ecf7ee)
+- L25 `CustomShortcut {`; keys: dynamic (1ec113e702bc6933)
+- L38 `CustomShortcut {`; keys: dynamic (8ad62dc52444f938)
+- L51 `CustomShortcut {`; keys: dynamic (af3867135c3f573e)
+- L64 `CustomShortcut {`; keys: dynamic (026ad66359f00a09)
+- L79 `CustomShortcut {`; keys: dynamic (cb6f1a0183fe2eb7)
+- L87 `CustomShortcut {`; keys: dynamic (8ef0baf5d21e9c1e)
+- L102 `CustomShortcut {`; keys: dynamic (ad1998453c2427d4)
+- L114 `IpcHandler {`; keys: dynamic (2c2669d879cdd343)
+- L141 `IpcHandler {`; keys: dynamic (c8354d7b5785e3c0)
+- L149 `IpcHandler {`; keys: dynamic (6f7c9b5c92d39cf9)
+
+### qml/port/RyokuDaemon.qml
+
+- L56 `CustomShortcut {`; keys: dynamic (c149a3cfac015678)
+- L71 `CustomShortcut {`; keys: dynamic (be3061ecaf35afd5)
+- L79 `IpcHandler {`; keys: dynamic (786c94638df8de31)
+- L99 `IpcHandler {`; keys: dynamic (7608e18e97313160)
+
+### qml/services/Audio.qml
+
+- L186 `IpcHandler {`; keys: dynamic (db791976016cc1b9)
+
+### qml/services/Brightness.qml
+
+- L85 `CustomShortcut {`; keys: dynamic (0555cc76f759aab5)
+- L93 `CustomShortcut {`; keys: dynamic (c0633ee2ace7217f)
+- L100 `IpcHandler {`; keys: dynamic (b8befd8f8b9134c7)
+
+### qml/services/Hypr.qml
+
+- L133 `extras.batchMessage([&#x27;eval hl.bind(&quot;Caps_Lock&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;, &#x27;eval hl.bind(&quot;Num_Lock&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;, &#x27;eval hl.bind(&quot;code:66&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;]);`; keys: EVAL HL.BIND( (de43fe39aac26e5f)
+- L203 `IpcHandler {`; keys: dynamic (bc74c9a76a3ffd3f)
+- L220 `CustomShortcut {`; keys: dynamic (990c0d23bdd2fc39)
+
+### qml/services/Notifs.qml
+
+- L131 `CustomShortcut {`; keys: dynamic (ae20e742ba11ad9a)
+- L142 `CustomShortcut {`; keys: dynamic (c95b98ecf1aa6716)
+- L151 `IpcHandler {`; keys: dynamic (f1962c6a8b550669)
+
+### qml/services/Players.qml
+
+- L95 `CustomShortcut {`; keys: dynamic (72bc87988188462e)
+- L107 `CustomShortcut {`; keys: dynamic (12f80fd56ca06569)
+- L119 `CustomShortcut {`; keys: dynamic (0d73b9dec8548549)
+- L131 `CustomShortcut {`; keys: dynamic (ba1db196a7b71ceb)
+- L138 `IpcHandler {`; keys: dynamic (5c52aff47f041d03)
+
+### qml/services/Wallpapers.qml
+
+- L64 `IpcHandler {`; keys: dynamic (e368746f91a014d6)
+
+### services/Audio.qml
+
+- L186 `IpcHandler {`; keys: dynamic (d2d5d8774dfa11b3)
+
 ### services/Brightness.qml
 
 - L97 `CustomShortcut {`; keys: dynamic (d7c93bae8a83034e)
@@ -146,9 +221,9 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### services/Hypr.qml
 
-- L114 `extras.batchMessage([&#x27;eval hl.bind(&quot;Caps_Lock&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;, &#x27;eval hl.bind(&quot;Num_Lock&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;, &#x27;eval hl.bind(&quot;code:66&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;]);`; keys: EVAL HL.BIND( (fbac0e281c2750a5)
-- L195 `IpcHandler {`; keys: dynamic (7200b3be98ebb2eb)
-- L212 `CustomShortcut {`; keys: dynamic (a18f95fff326e164)
+- L133 `extras.batchMessage([&#x27;eval hl.bind(&quot;Caps_Lock&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;, &#x27;eval hl.bind(&quot;Num_Lock&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;, &#x27;eval hl.bind(&quot;code:66&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;]);`; keys: EVAL HL.BIND( (fbac0e281c2750a5)
+- L202 `IpcHandler {`; keys: dynamic (7200b3be98ebb2eb)
+- L219 `CustomShortcut {`; keys: dynamic (a18f95fff326e164)
 
 ### services/Nmcli.qml
 
@@ -173,57 +248,9 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### services/VPN.qml
 
 
+### services/Wallpapers.qml
+
+- L69 `IpcHandler {`; keys: dynamic (537e12e557078b20)
+
 ### services/Weather.qml
 
-
-### qml/daemons/Shortcuts.qml
-
-- L36 `CustomShortcut {`; keys: dynamic (2c74c46552ecf7ee)
-- L42 `CustomShortcut {`; keys: dynamic (1ec113e702bc6933)
-- L54 `CustomShortcut {`; keys: dynamic (8ad62dc52444f938)
-- L60 `CustomShortcut {`; keys: dynamic (af3867135c3f573e)
-- L66 `CustomShortcut {`; keys: dynamic (026ad66359f00a09)
-- L72 `CustomShortcut {`; keys: dynamic (cb6f1a0183fe2eb7)
-- L81 `CustomShortcut {`; keys: dynamic (8ef0baf5d21e9c1e)
-- L88 `CustomShortcut {`; keys: dynamic (ad1998453c2427d4)
-- L101 `CustomShortcut {`; keys: dynamic (8eeeb75ff8b0bc93)
-- L107 `CustomShortcut {`; keys: dynamic (cce9317fa554cf44)
-- L113 `CustomShortcut {`; keys: dynamic (69c61d29120a9977)
-- L119 `CustomShortcut {`; keys: dynamic (a77a3588be294dc8)
-- L125 `IpcHandler {`; keys: dynamic (2c2669d879cdd343)
-- L145 `IpcHandler {`; keys: dynamic (c8354d7b5785e3c0)
-- L168 `IpcHandler {`; keys: dynamic (6f7c9b5c92d39cf9)
-- L176 `IpcHandler {`; keys: dynamic (62f8039b85d0dd26)
-- L196 `IpcHandler {`; keys: dynamic (9f072b73b22c350a)
-
-### qml/daemons/GameMode.qml
-
-- L34 `IpcHandler {`; keys: dynamic (557a3439d2cfad83)
-
-### qml/services/Brightness.qml
-
-- L85 `CustomShortcut {`; keys: dynamic (0555cc76f759aab5)
-- L93 `CustomShortcut {`; keys: dynamic (c0633ee2ace7217f)
-- L100 `IpcHandler {`; keys: dynamic (b8befd8f8b9134c7)
-
-### qml/services/Audio.qml
-
-- L187 `IpcHandler {`; keys: dynamic (db791976016cc1b9)
-
-### qml/services/Notifs.qml
-
-- L131 `CustomShortcut {`; keys: dynamic (ae20e742ba11ad9a)
-- L142 `CustomShortcut {`; keys: dynamic (c95b98ecf1aa6716)
-- L151 `IpcHandler {`; keys: dynamic (f1962c6a8b550669)
-
-### qml/services/Players.qml
-
-- L95 `CustomShortcut {`; keys: dynamic (72bc87988188462e)
-- L107 `CustomShortcut {`; keys: dynamic (12f80fd56ca06569)
-- L119 `CustomShortcut {`; keys: dynamic (0d73b9dec8548549)
-- L131 `CustomShortcut {`; keys: dynamic (ba1db196a7b71ceb)
-- L138 `IpcHandler {`; keys: dynamic (5c52aff47f041d03)
-
-### qml/services/Wallpapers.qml
-
-- L66 `IpcHandler {`; keys: dynamic (e368746f91a014d6)

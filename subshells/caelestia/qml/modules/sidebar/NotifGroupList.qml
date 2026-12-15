@@ -43,7 +43,7 @@ LazyListView {
 
             let count = 0;
             let i = 0;
-            const previewNum = Config.notifs.groupPreviewNum;
+            const previewNum = root.Config.notifs.groupPreviewNum;
             while (i < root.notifs.length && count < previewNum) {
                 if (!(root.notifs[i]?.closed ?? true))
                     count++;
@@ -62,21 +62,18 @@ LazyListView {
             required property NotifData modelData
 
             property int startY
-            property bool adding: false
-            property bool removing: false
-            property bool animationsEnabled: true
-            property bool trackViewport: false
-            property bool ready: true
-            property real preferredHeight: modelData?.closed || removing ? 0 : notifInner.nonAnimHeight
-            property real visibleHeight: modelData?.closed || removing ? 0 : notifInner.implicitHeight
 
             Component.onCompleted: modelData?.lock(this)
             Component.onDestruction: modelData?.unlock(this)
 
+            readonly property LazyItem lazy: LazyItem {
+                preferredHeight: notif.modelData?.closed || removing ? 0 : notifInner.nonAnimHeight
+                visibleHeight: notif.modelData?.closed || removing ? 0 : notifInner.implicitHeight
+            }
             implicitHeight: notifInner.implicitHeight
 
-            opacity: removing || adding ? 0 : 1
-            scale: removing || adding ? 0.7 : 1
+            opacity: lazy.removing || lazy.adding ? 0 : 1
+            scale: lazy.removing || lazy.adding ? 0.7 : 1
 
             hoverEnabled: true
             cursorShape: notifInner.body?.hoveredLink ? Qt.PointingHandCursor : pressed ? Qt.ClosedHandCursor : undefined
@@ -136,7 +133,7 @@ LazyListView {
             }
 
             Behavior on y {
-                enabled: notif.ready
+                enabled: notif.lazy.ready
 
                 Anim {}
             }

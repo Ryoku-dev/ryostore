@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import "../../port/hyprland"
 import Quickshell.Wayland
 import "../../config"
 import "../../port/i18n"
@@ -13,7 +14,7 @@ Item {
     id: root
 
     required property ShellScreen screen
-    required property var client
+    required property HyprlandToplevel client
 
     Layout.preferredWidth: preview.implicitWidth + Tokens.padding.extraLargeIncreased
     Layout.fillHeight: true
