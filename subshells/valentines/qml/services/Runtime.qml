@@ -13,8 +13,13 @@ Singleton {
     property bool controlHostedExternally: false
     property var targetScreen: Quickshell.screens.length > 0 ? Quickshell.screens[0] : null
     property real barCenterWidth: 320
+    property real barRightX: 0
+    property real barRightWidth: 280
 
     property bool stageOpen: false
+    property bool trayMenuOpen: false
+    property var trayMenuItem: null
+    property real trayMenuAnchorX: 0
     property bool controlCenterOpen: false
     property bool ipodOpen: false
     property bool launcherOpen: false
@@ -42,6 +47,7 @@ Singleton {
 
     function closeAllPopouts() {
         stageOpen = false;
+        trayMenuOpen = false;
         controlCenterOpen = false;
         ipodOpen = false;
         launcherOpen = false;
@@ -56,6 +62,24 @@ Singleton {
         var next = !stageOpen;
         closeAllPopouts();
         stageOpen = next;
+    }
+
+    function toggleTrayMenu(item, screen, anchorX) {
+        if (!item || !item.hasMenu) return;
+        if (screen) targetScreen = screen;
+        if (trayMenuOpen && trayMenuItem === item) {
+            trayMenuOpen = false;
+            return;
+        }
+        if (trayMenuOpen) {
+            trayMenuAnchorX = anchorX || 0;
+            trayMenuItem = item;
+            return;
+        }
+        closeAllPopouts();
+        trayMenuAnchorX = anchorX || 0;
+        trayMenuItem = item;
+        trayMenuOpen = true;
     }
 
     function toggleControlCenter(screen) {
