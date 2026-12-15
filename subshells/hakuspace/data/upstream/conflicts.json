@@ -1,0 +1,30 @@
+{
+  "conflicts": [
+    {
+      "path": "src/home/.config/quickshell/hakuspace/services/AgentService.qml",
+      "reason": "not allowed by the store's checks: repeating 200 ms Timer whose running (!!root.settingsPreview) is not bound to visibility or activity; gate it on visibility or activity, or list {\"item\": \"subshells/hakuspace\", \"check\": \"timer\", \"file\": \"qml/hakuspace/services/AgentService.qml\", \"key\": \"Timer@3\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@3)",
+      "target": "qml/hakuspace/services/AgentService.qml"
+    },
+    {
+      "path": "src/home/.config/quickshell/hakuspace/services/UiState.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/hakuspace/services/UiState.qml"
+    },
+    {
+      "path": "src/home/.config/quickshell/hakuspace/services/ShellSettingsStore.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: agentOpenTrigger (used by qml/hakuspace/components/agent/AgentTrigger.qml); barVisibilityMode (used by qml/hakuspace/components/LeftBar.qml, qml/hakuspace/components/Taskbar.qml, qml/hakuspace/components/TopBar.qml and more); hakuMenuAnimation (used by qml/hakuspace/components/hakumenu/HakuMenuAttachedFlare.qml); soundControls (used by qml/hakuspace/services/SoundEffects.qml); soundEnabled (used by qml/hakuspace/services/SoundEffects.qml); soundHover (used by qml/hakuspace/services/SoundEffects.qml); soundPanels (used by qml/hakuspace/services/SoundEffects.qml); soundSystem (used by qml/hakuspace/services/SoundEffects.qml); soundVolume (used by qml/hakuspace/services/SoundEffects.qml)",
+      "target": "qml/hakuspace/services/ShellSettingsStore.qml"
+    },
+    {
+      "path": "src/home/.config/quickshell/hakuspace/services/SysStats.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: hasCpu (used by qml/hakuspace/components/agent/AgentSurface.qml)",
+      "target": "qml/hakuspace/services/SysStats.qml"
+    },
+    {
+      "path": "src/home/.config/quickshell/hakuspace/services/Theme.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: agentPanelHeightRatio (used by qml/hakuspace/components/AgentPanel.qml); agentPanelMinHeight (used by qml/hakuspace/components/AgentPanel.qml); agentPanelMinWidth (used by qml/hakuspace/components/AgentPanel.qml); agentPanelWidthRatio (used by qml/hakuspace/components/AgentPanel.qml); agentTriggerHeight (used by qml/hakuspace/components/agent/AgentTrigger.qml); agentTriggerWidthRatio (used by qml/hakuspace/components/agent/AgentTrigger.qml)",
+      "target": "qml/hakuspace/services/Theme.qml"
+    }
+  ],
+  "schema": 1
+}

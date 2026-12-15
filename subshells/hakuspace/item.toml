@@ -2,7 +2,7 @@
 
 id = "hakuspace"
 name = "HakuSpace"
-version = "0.2.3"
+version = "0.2.4"
 summary = "HakuSpace's Hikai shell: flared top bar, HakuMenu, dock and dashboard"
 description = """The Quickshell (Hikai) side of HakuSpace: a monochrome, accent-led bar with flared panels, HakuMenu, a dock, navigation dashboard and lock screen, wearing Ryoku's colours. Every part is offered on its own, and its accent presets come as colour schemes."""
 license = "MIT"
@@ -14,6 +14,9 @@ official = true
 listed = true
 preview = "preview.webp"
 screenshots = ["screenshots/hikai-1.webp", "screenshots/hikai-2.webp"]
+
+downloadPaused = true
+downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
 
 [shell]
 # The action layer loads its theme pages by path (ActionMenuSurface, UiCatalog).
