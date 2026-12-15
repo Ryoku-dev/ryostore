@@ -1,0 +1,48 @@
+{
+  "absolute": {
+    "baseline": {
+      "cpuPct": 1.3,
+      "gpuMB": 237.9,
+      "launchesPerMin": 3.0,
+      "processes": 4,
+      "pssMB": 1072.4,
+      "unseenPidsPerMin": 0.0,
+      "wakeupsPerSec": 188.7
+    },
+    "item": {
+      "cpuPct": 0.85,
+      "gpuMB": 284.3,
+      "launchesPerMin": 3.0,
+      "processes": 3,
+      "pssMB": 1054.4,
+      "unseenPidsPerMin": 0.0,
+      "wakeupsPerSec": 111.3
+    }
+  },
+  "baseline": "orpheus",
+  "delta": {
+    "cpuPct": -0.45,
+    "gpuMB": 46.4,
+    "launchesPerMin": 0.0,
+    "pssMB": -18.0,
+    "wakeupsPerSec": -77.4
+  },
+  "id": "valentines",
+  "leftoverProcesses": [],
+  "machine": {
+    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Navi 22 [Radeon RX 6700/6700 XT/6750 XT / 6800M/6850M XT] (rev c1)",
+    "outputs": [
+      "HDMI-A-1 1920x1080"
+    ],
+    "scale": 1.0
+  },
+  "measuredAt": "2026-12-15T18:35:10+03:00",
+  "ryoku": "v2.0.0",
+  "tier": "light",
+  "version": "2.0.0",
+  "window": {
+    "lingerSeconds": 5.0,
+    "sampleSeconds": 20.0,
+    "settleSeconds": 20.0
+  }
+}

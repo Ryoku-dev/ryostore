@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "colour",
+      "title": "Colour & wall",
+      "icon": "palette",
+      "sections": [
+        { "id": "palette", "title": "Palette" },
+        { "id": "materials", "title": "Materials" }
+      ],
+      "rows": [
+        {
+          "id": "colorMode",
+          "section": "palette",
+          "label": "Colour mode",
+          "control": "segmented",
+          "key": "colorMode",
+          "default": "black-pink",
+          "options": [
+            { "value": "black-pink", "label": "Black & Pink" },
+            { "value": "matugen", "label": "Wallpaper (Matugen)" },
+            { "value": "cover", "label": "Playing cover" },
+            { "value": "custom", "label": "Custom" }
+          ]
+        },
+        { "id": "glassBlur", "section": "materials", "label": "Liquid glass blur", "control": "toggle", "key": "glassBlur", "default": true },
+        { "id": "reducedMotion", "section": "materials", "label": "Reduced motion", "control": "toggle", "key": "reducedMotion", "default": false }
+      ]
+    },
+    {
+      "id": "bardock",
+      "title": "Bar & dock",
+      "icon": "dock_to_bottom",
+      "sections": [
+        { "id": "bar", "title": "Bar" },
+        { "id": "dock", "title": "Dock" }
+      ],
+      "rows": [
+        { "id": "barVisible", "section": "bar", "label": "Show top bar", "control": "toggle", "key": "barVisible", "default": true },
+        {
+          "id": "barEdge",
+          "section": "bar",
+          "label": "Bar edge",
+          "control": "segmented",
+          "key": "barEdge",
+          "default": "top",
+          "options": [
+            { "value": "top", "label": "Top" },
+            { "value": "bottom", "label": "Bottom" }
+          ]
+        },
+        { "id": "barMediaBloom", "section": "bar", "label": "Living media pill", "control": "toggle", "key": "barMediaBloom", "default": true },
+        { "id": "dockEnabled", "section": "dock", "label": "Floating dock", "control": "toggle", "key": "dockEnabled", "default": true },
+        { "id": "dockAutohide", "section": "dock", "label": "Autohide dock", "control": "toggle", "key": "dockAutohide", "default": true },
+        { "id": "dockMediaStrip", "section": "dock", "label": "Unified media strip in dock", "control": "toggle", "key": "dockMediaStrip", "default": true }
+      ]
+    }
+  ]
+}
