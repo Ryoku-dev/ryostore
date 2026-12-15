@@ -53,11 +53,11 @@ Singleton {
         if (action === "lock") {
             Runtime.lockActive = true;
         } else if (action === "suspend") {
-            Quickshell.execDetached(["loginctl", "suspend"]);
+            Quickshell.execDetached(["sh", "-c", "ryoku-host power suspend 2>/dev/null || dbus-send --system --dest=org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager.Suspend boolean:true"]);
         } else if (action === "reboot") {
-            Quickshell.execDetached(["loginctl", "reboot"]);
+            Quickshell.execDetached(["sh", "-c", "ryoku-host power reboot 2>/dev/null || dbus-send --system --dest=org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager.Reboot boolean:true"]);
         } else if (action === "shutdown") {
-            Quickshell.execDetached(["loginctl", "poweroff"]);
+            Quickshell.execDetached(["sh", "-c", "ryoku-host power poweroff 2>/dev/null || dbus-send --system --dest=org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager.PowerOff boolean:true"]);
         } else if (action === "logout") {
             if (WmBridge.standaloneHelperPath.length > 0) {
                 Quickshell.execDetached([WmBridge.standaloneHelperPath, "logout"]);

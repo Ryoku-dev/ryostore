@@ -47,7 +47,10 @@ PanelWindow {
 
     function setQuery(text) {}
 
-    function toggleLandscape() {}
+    function toggleLandscape() {
+        landscapeFlipped = !landscapeFlipped;
+        flipProgress = landscapeFlipped ? 1.0 : 0.0;
+    }
 
     function beginClose() {
         if (isClosing) return;
