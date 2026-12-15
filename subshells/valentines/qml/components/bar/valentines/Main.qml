@@ -22,10 +22,12 @@ Scope {
     property bool _synthClosing: false
     property bool _ccClosing: false
     property bool _stageMounted: false
+    property bool _trayMenuMounted: false
 
     Connections {
         target: Runtime
         function onStageOpenChanged() { if (Runtime.stageOpen) root._stageMounted = true; }
+        function onTrayMenuOpenChanged() { if (Runtime.trayMenuOpen) root._trayMenuMounted = true; }
     }
 
     RyokuAdapter {}
@@ -42,6 +44,20 @@ Scope {
             openRequested: Runtime.stageOpen
             onCloseRequested: Runtime.stageOpen = false
             onExitFinished: root._stageMounted = false
+        }
+    }
+    LazyLoader {
+        active: root.ownOverlays && root._trayMenuMounted
+        TrayMenuPopout {
+            targetScreen: Runtime.targetScreen || root.modelData
+            openRequested: Runtime.trayMenuOpen
+            trayItem: Runtime.trayMenuItem
+            anchorX: Runtime.trayMenuAnchorX
+            onCloseRequested: Runtime.trayMenuOpen = false
+            onExitFinished: {
+                root._trayMenuMounted = false;
+                if (!Runtime.trayMenuOpen) Runtime.trayMenuItem = null;
+            }
         }
     }
     LazyLoader {

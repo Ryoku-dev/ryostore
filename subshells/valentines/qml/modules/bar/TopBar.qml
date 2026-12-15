@@ -629,6 +629,15 @@ PanelWindow {
             magnifyMul: 0.50
             shadowAmt: barWin.isUnified ? 0.0 : 0.75
             interactiveGlint: !barWin.isUnified
+            onXChanged: Runtime.barRightX = Dimens.chromeInset + x
+            onWidthChanged: {
+                Runtime.barRightWidth = width;
+                Runtime.barRightX = Dimens.chromeInset + x;
+            }
+            Component.onCompleted: {
+                Runtime.barRightWidth = width;
+                Runtime.barRightX = Dimens.chromeInset + x;
+            }
 
             Behavior on width {
                 NumberAnimation {
@@ -657,9 +666,19 @@ PanelWindow {
                             width: 28
                             height: 28
                             radius: Dimens.radiusPill
-                            onClicked: modelData.activate()
+                            onClicked: {
+                                if (modelData.onlyMenu && modelData.hasMenu) {
+                                    var cx = trayBtn.mapToItem(null, trayBtn.width * 0.5, 0).x;
+                                    Runtime.toggleTrayMenu(modelData, barWin.screen, cx);
+                                } else {
+                                    modelData.activate();
+                                }
+                            }
                             onRightClicked: {
-                                if (modelData.hasMenu) modelData.display(barWin, trayBtn.x, barWin.height);
+                                if (modelData.hasMenu) {
+                                    var cx = trayBtn.mapToItem(null, trayBtn.width * 0.5, 0).x;
+                                    Runtime.toggleTrayMenu(modelData, barWin.screen, cx);
+                                }
                             }
 
                             IconImage {

@@ -62,7 +62,7 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "de55f4da86e0addfec8013bb457a57bfbc757bff41e595e83a382631a45e4acf",
+      "sha256": "25beefe69ff6305c404585d79a2556c80c2aebf8872858d6f8533cd0184a13d4",
       "size": 1531,
       "source": "data/KEYBINDINGS.md"
     },
@@ -78,7 +78,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "8b4bda08b5fcdf3f5f77235bca99a43eee163f3fa8c99585badeba1baa771650",
+      "sha256": "27d836502df4fe72d7d7d239d454e74c9c74fa204309a12837480bf7be3e100d",
       "size": 2998,
       "source": "data/keybindings.json"
     },
@@ -118,8 +118,8 @@
       "destination": "qml/Scene.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4752a2aa2398d5bcfa2f9a6fd6df87ab72be36a09ed9e4ae9797e255c294c898",
-      "size": 7072,
+      "sha256": "6d096162f122861ab13cd9ea5b31ec26f3d5263e95dea36c98df7b70df1e0fdf",
+      "size": 7751,
       "source": "qml/Scene.qml"
     },
     {
@@ -670,8 +670,8 @@
       "destination": "qml/components/bar/valentines/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "de9a5e87e0aacd493486ca255aecb22e40aa48c537e12acf5738b07740981d16",
-      "size": 5711,
+      "sha256": "93f42868b4ce24e7fda0e02214b556654381b70198a16c63aa69458a3200dc5d",
+      "size": 6393,
       "source": "qml/components/bar/valentines/Main.qml"
     },
     {
@@ -894,16 +894,24 @@
       "destination": "qml/modules/bar/TopBar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9fdf26e40306583cbe9eed1c17b51dcedf55b50c5eeed3e5d957875c8ebb3c99",
-      "size": 36946,
+      "sha256": "e6ddc85f5e4ef2ab04d0490bc0518e195fb5f69cb98b41de71b587aa0e864447",
+      "size": 37900,
       "source": "qml/modules/bar/TopBar.qml"
+    },
+    {
+      "destination": "qml/modules/bar/TrayMenuPopout.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3e2181832988e99d522dbde24574c3e4f7440761a78a9f3a2f2128a105247916",
+      "size": 26731,
+      "source": "qml/modules/bar/TrayMenuPopout.qml"
     },
     {
       "destination": "qml/modules/bar/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "390664db3e28b0096ca1af1013edcd157a415eddb89105c0ec347a9fd472de38",
-      "size": 54,
+      "sha256": "282f5aa88fa136ec2ccb14ed1b4ad40a58cf82bb0b569a9550e423cfdada297c",
+      "size": 92,
       "source": "qml/modules/bar/qmldir"
     },
     {
@@ -1646,8 +1654,8 @@
       "destination": "qml/services/Runtime.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "723ffe40214e0cedc64cbcdf74aaecacbe8f0a17e54644f084c6e34cb66715e5",
-      "size": 4640,
+      "sha256": "4af1f04c901a116100fb80a7480cfb8769ddb12146d38ea98463ea2ff1a573e3",
+      "size": 5373,
       "source": "qml/services/Runtime.qml"
     },
     {
@@ -1966,11 +1974,12 @@
   "id": "valentines",
   "parts": {
     "bar": {
-      "bytes": 3118048,
+      "bytes": 3147186,
       "files": [
         "qml/components/bar/valentines/Main.qml",
         "qml/modules/bar/StagePopout.qml",
         "qml/modules/bar/TopBar.qml",
+        "qml/modules/bar/TrayMenuPopout.qml",
         "qml/modules/bar/qmldir",
         "qml/modules/controlCenter/ConnectivityBubbleMenu.qml",
         "qml/modules/controlCenter/ControlCenterPanel.qml",
@@ -2053,7 +2062,7 @@
       ]
     },
     "cheatsheet/valentines-cheatsheet": {
-      "bytes": 2522836,
+      "bytes": 2523569,
       "files": [
         "qml/components/cheatsheet/valentines-cheatsheet/Main.qml",
         "qml/modules/cheatsheet/NotebookCheatsheet.qml",
@@ -2198,7 +2207,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4203912,
+      "bytes": 4233729,
       "files": [
         "bin/build-shaders.sh",
         "bin/lint.sh",
@@ -2239,6 +2248,7 @@
         "qml/components/wallpaperPicker/valentines-wallpapers/component.toml",
         "qml/modules/bar/StagePopout.qml",
         "qml/modules/bar/TopBar.qml",
+        "qml/modules/bar/TrayMenuPopout.qml",
         "qml/modules/bar/qmldir",
         "qml/modules/cheatsheet/NotebookCheatsheet.qml",
         "qml/modules/cheatsheet/qmldir",
@@ -2353,7 +2363,7 @@
       ]
     },
     "desktopWidgets/valentines-widgets": {
-      "bytes": 2549247,
+      "bytes": 2549980,
       "files": [
         "qml/components/desktopWidgets/valentines-widgets/Widget.qml",
         "qml/components/desktopWidgets/valentines-widgets/roster.json",
@@ -2402,7 +2412,7 @@
       ]
     },
     "dock/valentines-dock": {
-      "bytes": 2561450,
+      "bytes": 2562183,
       "files": [
         "qml/components/dock/valentines-dock/Main.qml",
         "qml/modules/dock/FloatingDock.qml",
@@ -2449,7 +2459,7 @@
       ]
     },
     "launcher/valentines-launcher": {
-      "bytes": 2609427,
+      "bytes": 2610160,
       "files": [
         "qml/components/launcher/valentines-launcher/Main.qml",
         "qml/components/launcher/valentines-launcher/Preview.qml",
@@ -2497,7 +2507,7 @@
       ]
     },
     "lockscreen/valentines-lock": {
-      "bytes": 2610988,
+      "bytes": 2611721,
       "files": [
         "qml/components/lockscreen/valentines-lock/Main.qml",
         "qml/modules/lockscreen/LockScreenContent.qml",
@@ -2551,7 +2561,7 @@
       ]
     },
     "notification/valentines-notification": {
-      "bytes": 2534369,
+      "bytes": 2535102,
       "files": [
         "qml/components/notification/valentines-notification/Main.qml",
         "qml/modules/notifications/NotificationCard.qml",
@@ -2592,7 +2602,7 @@
       ]
     },
     "osd/valentines-osd": {
-      "bytes": 2524050,
+      "bytes": 2524783,
       "files": [
         "qml/components/osd/valentines-osd/Main.qml",
         "qml/modules/osd/OsdCapsule.qml",
@@ -2633,7 +2643,7 @@
       ]
     },
     "overview/valentines-overview": {
-      "bytes": 2588110,
+      "bytes": 2588843,
       "files": [
         "qml/components/overview/valentines-overview/Main.qml",
         "qml/modules/overview/CrtWorkspaceTv.qml",
@@ -2682,7 +2692,7 @@
       ]
     },
     "polkit/valentines-polkit": {
-      "bytes": 2537593,
+      "bytes": 2538326,
       "files": [
         "qml/components/polkit/valentines-polkit/Main.qml",
         "qml/modules/polkit/PolkitAuthCard.qml",
@@ -2728,7 +2738,7 @@
       ]
     },
     "powerMenu/valentines-power": {
-      "bytes": 2545726,
+      "bytes": 2546459,
       "files": [
         "qml/components/powerMenu/valentines-power/Main.qml",
         "qml/modules/powerMenu/PowerMenuOverlay.qml",
@@ -2779,7 +2789,7 @@
       ]
     },
     "recording/valentines-recording": {
-      "bytes": 2514666,
+      "bytes": 2515399,
       "files": [
         "qml/components/recording/valentines-recording/Main.qml",
         "qml/modules/recording/RecordingPill.qml",
@@ -2825,7 +2835,7 @@
       ]
     },
     "sidebar/valentines-control": {
-      "bytes": 2656991,
+      "bytes": 2657724,
       "files": [
         "qml/components/sidebar/valentines-control/Main.qml",
         "qml/modules/controlCenter/ConnectivityBubbleMenu.qml",
@@ -2879,7 +2889,7 @@
       ]
     },
     "wallpaperPicker/valentines-wallpapers": {
-      "bytes": 2559854,
+      "bytes": 2560587,
       "files": [
         "qml/components/wallpaperPicker/valentines-wallpapers/Main.qml",
         "qml/modules/wallpaperPicker/PosterWallpaperPicker.qml",
