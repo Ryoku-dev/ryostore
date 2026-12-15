@@ -1,0 +1,120 @@
+{
+  "conflicts": [
+    {
+      "path": "default/input-methods/indicator.py",
+      "reason": "overlapping upstream and local edits",
+      "target": "data/default/input-methods/indicator.py"
+    },
+    {
+      "path": "shell/Commons/Util.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/nomarchy/Commons/Util.qml"
+    },
+    {
+      "path": "shell/plugins/README.md",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/README.md"
+    },
+    {
+      "path": "shell/plugins/agents/Panel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/agents/Panel.qml"
+    },
+    {
+      "path": "shell/plugins/bar/indicators/PasswordlessLogin.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/bar/indicators/PasswordlessLogin.qml"
+    },
+    {
+      "path": "shell/plugins/bar/widgets/KeyboardLayout.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/bar/widgets/KeyboardLayout.qml"
+    },
+    {
+      "path": "shell/plugins/bar/widgets/SystemUpdate.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/plugins/bar/widgets/SystemUpdate.qml"
+    },
+    {
+      "path": "shell/plugins/clipboard/Clipboard.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/clipboard/Clipboard.qml"
+    },
+    {
+      "path": "shell/plugins/dock/Dock.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/dock/Dock.qml"
+    },
+    {
+      "path": "shell/plugins/dock/DockWindow.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/dock/DockWindow.qml"
+    },
+    {
+      "path": "shell/plugins/panels/bluetooth/Panel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/panels/bluetooth/Panel.qml"
+    },
+    {
+      "path": "shell/plugins/panels/dropbox/Service.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/panels/dropbox/Service.qml"
+    },
+    {
+      "path": "shell/plugins/panels/fingerprint/Panel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/panels/fingerprint/Panel.qml"
+    },
+    {
+      "path": "shell/plugins/panels/network/Panel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/panels/network/Panel.qml"
+    },
+    {
+      "path": "shell/plugins/panels/power/Panel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/panels/power/Panel.qml"
+    },
+    {
+      "path": "shell/plugins/panels/tailscale/Panel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/panels/tailscale/Panel.qml"
+    },
+    {
+      "path": "shell/plugins/panels/tailscale/Service.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/panels/tailscale/Service.qml"
+    },
+    {
+      "path": "shell/plugins/panels/weather/Panel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/panels/weather/Panel.qml"
+    },
+    {
+      "path": "shell/plugins/services/battery/Service.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/services/battery/Service.qml"
+    },
+    {
+      "path": "shell/plugins/voice/effects/HaloEffect.qml",
+      "reason": "not allowed by the store's checks: QML module 'nomarchy.plugins.voice.effects' is not a platform module, a folder under one of [shell] modules, or listed in requires.qmlModules",
+      "target": "qml/plugins/voice/effects/HaloEffect.qml"
+    },
+    {
+      "path": "shell/plugins/voice/effects/RibbonsEffect.qml",
+      "reason": "not allowed by the store's checks: QML module 'nomarchy.plugins.voice.effects' is not a platform module, a folder under one of [shell] modules, or listed in requires.qmlModules",
+      "target": "qml/plugins/voice/effects/RibbonsEffect.qml"
+    },
+    {
+      "path": "shell/startup-cover.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/covers/StartupCover.qml"
+    },
+    {
+      "path": "shell/plugins/services/remote-session/Service.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (hyprctl); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/nomarchy\", \"check\": \"compositor\", \"file\": \"qml/plugins/services/remote-session/Service.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/plugins/services/remote-session/Service.qml"
+    }
+  ],
+  "schema": 1
+}

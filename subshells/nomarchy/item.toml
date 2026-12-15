@@ -1,6 +1,6 @@
 id = "nomarchy"
 name = "Nomarchy"
-version = "1.4.0"
+version = "1.4.1"
 summary = "Omarchy's plugin-driven bar and panels adapted to Ryoku"
 description = "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own."
 license = "MIT"
@@ -13,6 +13,9 @@ surface = "#000000"
 preview = "preview.webp"
 screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png", "screenshots/extras/notification.png", "screenshots/extras/osd.png"]
 official = true
+
+downloadPaused = true
+downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
 
 [shell]
 entry = "qml/Scene.qml"
