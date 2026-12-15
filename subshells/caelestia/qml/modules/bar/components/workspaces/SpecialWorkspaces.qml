@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
+import "../../../../port/hyprland"
 import "../../../../port/core"
 import "../../../../port/components"
 import "../../../../config"
@@ -12,14 +13,14 @@ import "../../../../services"
 Item {
     id: root
 
-    required property var monitor
+    required property HyprlandMonitor monitor
 
-    readonly property int activeSpecialId: monitor?.lastIpcObject.specialWorkspace?.id ?? 0
-    readonly property var wsIds: {
+    readonly property string activeSpecialAddress: Hypr.specialWorkspaceFor(monitor)?.address ?? ""
+    readonly property var wsAddresses: {
         const allMonitors = !Config.bar.workspaces.perMonitor;
-        return Hypr.workspaces.values.filter(w => w.name.startsWith("special:") && (allMonitors || w.monitor === root.monitor)).map(w => w.id);
+        return Hypr.workspaces.values.filter(w => Hypr.isSpecialWorkspace(w) && (allMonitors || w.monitor === root.monitor)).map(w => w.address);
     }
-    readonly property int activeIdx: wsIds.indexOf(activeSpecialId)
+    readonly property int activeIdx: wsAddresses.indexOf(activeSpecialAddress)
     readonly property real maxViewY: Math.max(0, view.contentHeight - height)
 
     readonly property Workspace activeWs: {
@@ -31,8 +32,8 @@ Item {
         if (!activeWs)
             return;
 
-        const top = activeWs.layoutY;
-        const bottom = top + activeWs.preferredHeight;
+        const top = activeWs.lazy.layoutY;
+        const bottom = top + activeWs.lazy.preferredHeight;
 
         let target = view.y;
         if (top < -target)
@@ -74,7 +75,7 @@ Item {
             root.ensureVisible();
         }
 
-        target: root.activeWs?.LazyListView ?? null
+        target: root.activeWs?.lazy ?? null
     }
 
     Item {
@@ -157,11 +158,11 @@ Item {
         onContentHeightChanged: root.ensureVisible()
 
         model: ScriptModel {
-            values: root.wsIds
+            values: root.wsAddresses
         }
 
         delegate: Workspace {
-            activeWsId: root.activeSpecialId
+            activeWsAddress: root.activeSpecialAddress
             ws: modelData
             monitor: root.monitor
             offMonitorColour: Colours.palette.m3outline
@@ -222,9 +223,9 @@ Item {
 
             const ws = view.itemAt(event.x, event.y - view.y) as Workspace;
             if (ws) {
-                const match = Hypr.workspaces.values.find(w => w.id === ws.ws);
+                const match = Hypr.workspaceByAddress(ws.ws);
                 if (match)
-                    Hypr.toggleSpecial(Hypr.trimWsName(match.name));
+                    Hypr.toggleSpecial(match.name);
             } else {
                 Hypr.toggleSpecial("special");
             }

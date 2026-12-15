@@ -621,7 +621,8 @@ Singleton {
         environment: ({
                 // qmllint enable incompatible-type
                 LANG: "C.UTF-8",
-                LC_ALL: "C.UTF-8"
+                LC_ALL: "C.UTF-8",
+                LANGUAGE: "C.UTF-8"
             })
         stdout: StdioCollector {
             onStreamFinished: {
@@ -639,7 +640,7 @@ Singleton {
                     root.updateStatus({
                         connected: false,
                         state: "disconnected",
-                        reason: Tr.tr("The VPN service is not running. Start it from Ryoku Hub."),
+                        reason: Tr.mark("Service not running: %1", [root.active.service]), // Starting it differs between Ryoku's editions
                         authUrl: "",
                         server: ""
                     });

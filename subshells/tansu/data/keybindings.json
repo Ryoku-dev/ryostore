@@ -2160,13 +2160,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "b01c5dd852d56c65",
-          "line": 654,
+          "line": 656,
           "source": "qml/services/WallpaperService.qml",
           "target": "tansu-wallpaper"
         }
       ],
       "path": "qml/services/WallpaperService.qml",
-      "sha256": "abf8c114b787ce68fc1c901fa1312b8f9ad7c8a9ae98283dbe4678b3420a15f8"
+      "sha256": "da45fe027c4b3aac661febc03b1caf08d7971d1a4561b2e872ab4d9dbc9358bb"
     },
     {
       "inventory": [
