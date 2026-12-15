@@ -1595,3 +1595,190 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L266 `GlobalShortcut {`; keys: dynamic (462a550cfe3f9745)
 - L272 `IpcHandler {`; keys: dynamic (c356caba8e6ac3a7)
 - L292 `GlobalShortcut {`; keys: dynamic (85696eeabcab3db1)
+
+### apps/calendar/dashboard/spaces/SpaceSheet.qml
+
+- L627 `+ (stepRow.modelData.taskId ? StudyService.linksOf({ type: &quot;task&quot;, id: stepRow.modelData.taskId }).filter(ref =&gt; ref.type !== &quot;space&quot;).length : 0))`; keys: dynamic (88c7c6e17fb16324)
+
+### apps/filemanager-picker.qml
+
+- L717 `Shortcut {`; keys: dynamic (977a8780c916d29b)
+- L718 `sequence: &quot;Escape&quot;`; keys: ESCAPE (9c48ef2637af28a1)
+- L726 `Shortcut {`; keys: dynamic (3acedda09792b00c)
+- L727 `sequence: &quot;Ctrl+L&quot;`; keys: CTRL+L (acc1f3284510cf4d)
+- L735 `Shortcut {`; keys: dynamic (6d998342fb19c911)
+- L736 `sequence: &quot;Ctrl+F&quot;`; keys: CTRL+F (58264a10f5885519)
+- L742 `Shortcut {`; keys: dynamic (6d72e21b98b9d835)
+- L743 `sequence: &quot;Ctrl+H&quot;`; keys: CTRL+H (1282ce74a6173a37)
+- L749 `Shortcut {`; keys: dynamic (72a79078e0a59cf8)
+- L750 `sequence: &quot;Ctrl+Shift+N&quot;`; keys: CTRL+SHIFT+N (4571c44de96bf7f3)
+- L757 `Shortcut { sequence: &quot;Alt+Left&quot;; onActivated: root.goBack() }`; keys: ALT+LEFT (76be19a3b4d3968c)
+- L758 `Shortcut { sequence: &quot;Alt+Right&quot;; onActivated: root.goForward() }`; keys: ALT+RIGHT (da1fd3c470f9fc6e)
+- L759 `Shortcut { sequence: &quot;Alt+Up&quot;; onActivated: root.goUp() }`; keys: ALT+UP (27e008170d1e9291)
+- L760 `Shortcut {`; keys: dynamic (86ecb5efdd50d75a)
+- L761 `sequence: &quot;Return&quot;`; keys: RETURN (5f25c029d7753b74)
+
+### apps/notes/NotesAppContent.qml
+
+- L301 `Shortcut {`; keys: dynamic (cb9263cac35b5351)
+- L302 `sequences: [&quot;Ctrl+N&quot;]`; keys: CTRL+N (a099ef8c606ee1f3)
+- L307 `Shortcut {`; keys: dynamic (fa0758233aee7b19)
+- L308 `sequences: [&quot;Ctrl+F&quot;]`; keys: CTRL+F (e488a99ab9f36f58)
+- L313 `Shortcut {`; keys: dynamic (18d5f937cb9008c8)
+- L314 `sequences: [&quot;Ctrl+Shift+F&quot;]`; keys: CTRL+SHIFT+F (424c20323466d9d5)
+- L319 `Shortcut {`; keys: dynamic (bd0ccac3cae3fdf7)
+- L320 `sequences: [&quot;Escape&quot;]`; keys: ESCAPE (167855cd87198042)
+
+### modules/common/Appearance.qml
+
+- L383 `+ &quot;\|\| hyprctl eval &#x27;hl.config({ decoration = { blur = { enabled = true } } })&#x27;&quot;]);`; keys: dynamic (0ad62e5e0633afc0)
+
+### modules/common/DevToolsRegistry.qml
+
+- L1399 `sampleInput: &quot;bind = SUPER SHIFT, T, exec, kitty\nbindl = , Print, exec, grim\nSuper+Q: killactive\nCtrl+Alt+Delete → exit\nhl.bind(\&quot;SUPER + D\&quot;, hl.dsp.window.float({ action = \&quot;toggle\&quot; }))\nbind = SUPER, B, movefocsu, l&quot;,`; keys: ALT+BIND = SUPER SHIFT, T, EXEC, KITTY\NBINDL = , PRINT, EXEC, GRIM\NSUPER+Q: KILLACTIVE\NCTRL+DELETE → EXIT\NHL.BIND(\ (b7e1bf4f98b3dde9)
+
+### modules/common/draw/LiveDrawWindow.qml
+
+- L816 `+ &#x27;M${cx - r} ${cy}A${r} ${r} 0 1 0 ${cx + r} ${cy}A${r} ${r} 0 1 0 ${cx - r} ${cy}Z&#x27;`; keys: dynamic (ea74abd49ebc8452)
+
+### modules/common/utils/ScreenshotAction.qml
+
+- L95 `+ &#x27;${cleanup}&#x27;];`; keys: dynamic (52fb1df5e70d1ae7)
+
+### modules/ii/background/shortcuts/DesktopShortcutContextDialog.qml
+
+- L110 `+ &#x27;cd -- &quot;$p&quot; 2&gt;/dev/null \|\| cd -- &quot;$(dirname -- &quot;$1&quot;)&quot; \|\| exit 1; exec ${terminal}${run}&#x27;,`; keys: dynamic (a4e6a8e5ec26bf41)
+
+### modules/ii/cheatsheet/CheatsheetWorkspaces.qml
+
+- L590 `Shortcut {`; keys: dynamic (030db6689298380a)
+- L592 `sequences: [&quot;Ctrl+1&quot;, &quot;Ctrl+&amp;&quot;]`; keys: CTRL+1 / CTRL+&amp; (c367b539fc98308d)
+- L595 `Shortcut {`; keys: dynamic (f99840a702be1ba6)
+- L597 `sequences: [&quot;Ctrl+2&quot;, &quot;Ctrl+é&quot;]`; keys: CTRL+2 / CTRL+É (08c15ee8d358943c)
+- L600 `Shortcut {`; keys: dynamic (29ccdf58cbd47fa1)
+- L602 `sequences: [&quot;Ctrl+3&quot;, &quot;Ctrl+\&quot;&quot;]`; keys: CTRL+3 / CTRL+\ (85e6247b015a3c34)
+- L605 `Shortcut {`; keys: dynamic (d4c08637402dfe23)
+- L607 `sequences: [&quot;Ctrl+4&quot;, &quot;Ctrl+&#x27;&quot;]`; keys: CTRL+4 / CTRL (ca20b59a23b99ca6)
+- L610 `Shortcut {`; keys: dynamic (493fe5b330d2baad)
+- L612 `sequences: [&quot;Ctrl+5&quot;, &quot;Ctrl+(&quot;]`; keys: CTRL+5 / CTRL+( (9db6e7f3ca670362)
+- L615 `Shortcut {`; keys: dynamic (ed8f3686985313a3)
+- L617 `sequences: [&quot;Ctrl+6&quot;, &quot;Ctrl+-&quot;]`; keys: CTRL+6 / CTRL+- (d8233d69b082d644)
+- L620 `Shortcut {`; keys: dynamic (3096cdaf86d0af77)
+- L622 `sequences: [&quot;Ctrl+7&quot;, &quot;Ctrl+è&quot;]`; keys: CTRL+7 / CTRL+È (fd30a752fff0146b)
+- L625 `Shortcut {`; keys: dynamic (745b3f182e30b007)
+- L627 `sequences: [&quot;Ctrl+8&quot;, &quot;Ctrl+_&quot;]`; keys: CTRL+8 / CTRL+_ (da815792957799e7)
+- L630 `Shortcut {`; keys: dynamic (a6f88c1f623541cc)
+- L632 `sequences: [&quot;Ctrl+9&quot;, &quot;Ctrl+ç&quot;]`; keys: CTRL+9 / CTRL+Ç (1a9434b19bc8978e)
+- L636 `Shortcut {`; keys: dynamic (fae57ab150569c82)
+- L638 `sequences: [&quot;Ctrl+Alt+1&quot;, &quot;Ctrl+Alt+&amp;&quot;]`; keys: CTRL+ALT+1 / CTRL+ALT+&amp; (e35447a2475482ae)
+- L641 `Shortcut {`; keys: dynamic (8a1a155cdd9bf804)
+- L643 `sequences: [&quot;Ctrl+Alt+2&quot;, &quot;Ctrl+Alt+é&quot;]`; keys: CTRL+ALT+2 / CTRL+ALT+É (c766b07254bcf40a)
+- L646 `Shortcut {`; keys: dynamic (e17fa1c841b2ab65)
+- L648 `sequences: [&quot;Ctrl+Alt+3&quot;, &quot;Ctrl+Alt+\&quot;&quot;]`; keys: CTRL+ALT+3 / CTRL+ALT+\ (08cfa3acd8e6dde5)
+- L651 `Shortcut {`; keys: dynamic (126e7ad9cf091159)
+- L653 `sequences: [&quot;Ctrl+Alt+4&quot;, &quot;Ctrl+Alt+&#x27;&quot;]`; keys: CTRL+ALT+4 / CTRL+ALT (ce175d68b96d70b3)
+- L656 `Shortcut {`; keys: dynamic (8ffb3d7373153797)
+- L658 `sequences: [&quot;Ctrl+Alt+5&quot;, &quot;Ctrl+Alt+(&quot;]`; keys: CTRL+ALT+5 / CTRL+ALT+( (6aab2c17b852bd87)
+- L661 `Shortcut {`; keys: dynamic (8f0e565079d94faf)
+- L663 `sequences: [&quot;Ctrl+Alt+6&quot;, &quot;Ctrl+Alt+-&quot;]`; keys: CTRL+ALT+6 / CTRL+ALT+- (bf5c375d12591758)
+- L666 `Shortcut {`; keys: dynamic (581d55cfe685eb5d)
+- L668 `sequences: [&quot;Ctrl+Alt+7&quot;, &quot;Ctrl+Alt+è&quot;]`; keys: CTRL+ALT+7 / CTRL+ALT+È (b666cda4e2eb2165)
+- L671 `Shortcut {`; keys: dynamic (f661725a9214d8ea)
+- L673 `sequences: [&quot;Ctrl+Alt+8&quot;, &quot;Ctrl+Alt+_&quot;]`; keys: CTRL+ALT+8 / CTRL+ALT+_ (8a5376daf91b6870)
+- L676 `Shortcut {`; keys: dynamic (a4dbe04785135d12)
+- L678 `sequences: [&quot;Ctrl+Alt+9&quot;, &quot;Ctrl+Alt+ç&quot;]`; keys: CTRL+ALT+9 / CTRL+ALT+Ç (33617ff7b366a73c)
+- L682 `Shortcut {`; keys: dynamic (f61fc626355b1d08)
+- L684 `sequence: &quot;/&quot;`; keys: / (1a4d4653ad4cc657)
+- L688 `Shortcut {`; keys: dynamic (c569890eaa6ed779)
+- L690 `sequence: &quot;Ctrl+N&quot;`; keys: CTRL+N (df984632159190d4)
+- L698 `Shortcut {`; keys: dynamic (61b8788a2a8064fd)
+- L700 `sequence: &quot;Escape&quot;`; keys: ESCAPE (09a70be3c59ff3a9)
+
+### modules/ii/cheatsheet/commands/CheatsheetCommands.qml
+
+- L182 `Shortcut {`; keys: dynamic (ebce2e883fd40c89)
+- L184 `sequence: &quot;Ctrl+F&quot;`; keys: CTRL+F (b2d6f8c37ed2a28c)
+- L187 `Shortcut {`; keys: dynamic (b5e375db22bb9bba)
+- L189 `sequence: &quot;Ctrl+N&quot;`; keys: CTRL+N (5a315208b1ea5a4b)
+- L192 `Shortcut {`; keys: dynamic (79be843004a787c5)
+- L194 `sequence: &quot;Ctrl+I&quot;`; keys: CTRL+I (4fac0cc2e65f1fca)
+- L197 `Shortcut {`; keys: dynamic (076b5d1e06837872)
+- L199 `sequence: &quot;Down&quot;`; keys: DOWN (fe3aef03c3579743)
+- L202 `Shortcut {`; keys: dynamic (6876a57ca7463293)
+- L204 `sequence: &quot;Up&quot;`; keys: UP (907e99cfa38e93e1)
+- L207 `Shortcut {`; keys: dynamic (972311d99b81796b)
+- L209 `sequences: [&quot;Ctrl+Return&quot;, &quot;Ctrl+Enter&quot;]`; keys: CTRL+RETURN / CTRL+ENTER (4885f5aed96be64b)
+- L212 `Shortcut {`; keys: dynamic (926e1255734852c7)
+- L214 `sequence: &quot;Ctrl+E&quot;`; keys: CTRL+E (0115c53c1178d3f2)
+- L217 `Shortcut {`; keys: dynamic (4022abc931f65b00)
+- L219 `sequence: &quot;Ctrl+D&quot;`; keys: CTRL+D (9e75f58a1e9e5fe2)
+- L225 `Shortcut {`; keys: dynamic (fe3b8faa8585c538)
+- L227 `sequence: &quot;Escape&quot;`; keys: ESCAPE (729549f6978a1d23)
+- L248 `Shortcut {`; keys: dynamic (0c4572f920fb5a82)
+- L250 `sequences: [&quot;Alt+&quot; + (tagShortcut.index + 1), &quot;Alt+&quot; + tagShortcut.shiftedDigits[tagShortcut.index]]`; keys: ALT / ALT (a149e2beb72429e8)
+- L1018 `Shortcut {`; keys: dynamic (fafc43a447760524)
+- L1020 `sequence: &quot;Down&quot;`; keys: DOWN (33cdd7dfa03b1496)
+- L1023 `Shortcut {`; keys: dynamic (cad646dac7c4d6be)
+- L1025 `sequence: &quot;Up&quot;`; keys: UP (1eac29c470f2ef57)
+- L1028 `Shortcut {`; keys: dynamic (212eab978932b02d)
+- L1030 `sequences: [&quot;Ctrl+Return&quot;, &quot;Ctrl+Enter&quot;]`; keys: CTRL+RETURN / CTRL+ENTER (f9e6302ae4e5da7c)
+
+### modules/ii/cheatsheet/commands/CommandForm.qml
+
+- L121 `Shortcut {`; keys: dynamic (0f2b67865e1d6623)
+- L123 `sequences: [&quot;Ctrl+Return&quot;, &quot;Ctrl+Enter&quot;]`; keys: CTRL+RETURN / CTRL+ENTER (bfc4248c4d9e1c6a)
+- L126 `Shortcut {`; keys: dynamic (afebbb2f69bccb59)
+- L128 `sequence: &quot;Escape&quot;`; keys: ESCAPE (8f01ca43536a4a13)
+
+### modules/ii/dynamicIsland/styles/notch/NotchRestingFace.qml
+
+- L255 `+ slotKey.charAt(0).toUpperCase() + slotKey.slice(1) + &quot;Slot.qml&quot;), {face: face})`; keys: dynamic (a4d5de489f607f92)
+
+### modules/ii/overview/OverviewWindow.qml
+
+- L272 `+ &#x27; &amp;&amp; notify-send -a Overview -i &#x27;${q(path)}&#x27; &#x27;${q(Translation.tr(&quot;Screenshot saved&quot;))}&#x27; &#x27;${q(root.appName)}&#x27;&#x27;]);`; keys: dynamic (e8ffb46a2fcd7fd1)
+
+### modules/ii/regionSelector/RegionSelection.qml
+
+- L1027 `Shortcut {`; keys: dynamic (f6ce0ea56aeabcad)
+- L1028 `sequence: &quot;Escape&quot;`; keys: ESCAPE (a9dfab5aae575d12)
+- L1032 `Shortcut {`; keys: dynamic (a872bcbe173a586f)
+- L1033 `sequence: &quot;Ctrl+Z&quot;`; keys: CTRL+Z (5a5fdf5b866a444b)
+
+### modules/ii/topLayer/TopLayerPanel.qml
+
+- L427 `Shortcut {`; keys: dynamic (df993f804a8963f1)
+- L428 `sequence: &quot;Ctrl+D&quot;`; keys: CTRL+D (81c7f06e191c7128)
+- L432 `Shortcut {`; keys: dynamic (cc325e557e4d74c4)
+- L433 `sequence: &quot;Ctrl+O&quot;`; keys: CTRL+O (ae33cf59a6ae75ae)
+- L437 `Shortcut {`; keys: dynamic (08ffc60e2ddb65bd)
+- L438 `sequence: &quot;Ctrl+P&quot;`; keys: CTRL+P (34ec933c42de93c1)
+- L1134 `Shortcut {`; keys: dynamic (ed6eb3d71fc45ff4)
+- L1135 `sequence: &quot;Ctrl+D&quot;`; keys: CTRL+D (24caf31545cb6baa)
+- L1139 `Shortcut {`; keys: dynamic (cc1b68eb66ecab10)
+- L1140 `sequence: &quot;Ctrl+O&quot;`; keys: CTRL+O (3177a429731227a7)
+- L1144 `Shortcut {`; keys: dynamic (39d886557a734203)
+- L1145 `sequence: &quot;Ctrl+P&quot;`; keys: CTRL+P (aabd24d34904a9be)
+
+### modules/settings/configs/presets/PublishDialog.qml
+
+- L90 `+ &#x27;exec grim ${onScreen}&#x27;${StringUtils.shellSingleQuoteEscape(target)}&#x27;&#x27;];`; keys: dynamic (bf9b28053b68b0e1)
+
+### services/GameDetector.qml
+
+- L291 `+ &#x27;treating ${root.focusedWindow?.[&quot;class&quot;] ?? root.focusedAddress} as a game&#x27;);`; keys: dynamic (bd7d788916db86ea)
+- L399 `+ &#x27;mangohud=${root.mangoHudGame \|\| &quot;-&quot;} gpuPolling=${root.gpuRequested} gpu=${root.gpuPercent}% &#x27;`; keys: dynamic (3a6ade72cccb9228)
+- L400 `+ &#x27;focusedFullscreen=${root.focusedFullscreen}&#x27;);`; keys: dynamic (72e45606e507d60d)
+- L407 `+ &#x27;${root.gpuHold.running ? &quot;counting&quot; : &quot;idle&quot;}&#x27;);`; keys: dynamic (833518c62128a1db)
+
+### services/HyprlandData.qml
+
+- L532 `+ &#x27;{ [ -e &quot;$f&quot; ] \|\| : &gt; &quot;$f&quot;; } \|\| exit 1; &#x27;`; keys: dynamic (05d04b1b1f5778d5)
+
+### services/ThemePreviewCache.qml
+
+- L219 `+ &#x27;venv=&quot;\${ILLOGICAL_IMPULSE_VIRTUAL_ENV:-\${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/.venv}&quot;; &#x27;`; keys: dynamic (34b36d0133501cc4)
+- L221 `+ &#x27;token=${PreviewLogic.shellQuote(token)}; tok=$(cat &quot;$token&quot; 2&gt;/dev/null \|\| echo 0); &#x27;`; keys: dynamic (d41dfd276ec49c54)
+- L222 `+ &#x27;exec python3 ${PreviewLogic.shellQuote(script)} --path ${PreviewLogic.shellQuote(wallpaper)} &#x27;`; keys: dynamic (8c39ec80d599bd97)
+- L223 `+ &#x27;--mode ${mode} --termscheme ${PreviewLogic.shellQuote(termscheme)} --blend_bg_fg &#x27;`; keys: dynamic (07cfda6eab197f9b)
+- L224 `+ &#x27;--all-previews ${PreviewLogic.shellQuote(out)} &#x27;`; keys: dynamic (819b7f29741f0ff6)

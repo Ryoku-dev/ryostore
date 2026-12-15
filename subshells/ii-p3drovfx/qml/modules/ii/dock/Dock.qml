@@ -181,7 +181,10 @@ Scope {
             readonly property real magExtra: enableMagnification
                 ? dockContent.maximumMagnificationExtra * (dockContent.magnificationDynamicSpacing ? 2 : 1)
                 : 0
-            readonly property real magCrossExtra: enableMagnification ? dockContent.maximumMagnificationCrossExtra : 0
+            // The lens holds full strength over the icons' rise and fades over
+            // as much room again above it (DockContent cross-reach): reserve both,
+            // or the fade is squeezed into the shadow pad.
+            readonly property real magCrossExtra: enableMagnification ? dockContent.maximumMagnificationCrossExtra * 2 : 0
 
             readonly property bool isVertical: dock.isVertical
             readonly property real dockThickness: dockRoot.sizing.dockThickness
@@ -735,6 +738,10 @@ Scope {
                         }
                         anchors.horizontalCenterOffset: dock.isVertical ? 0 : lensShift
                         anchors.verticalCenterOffset: dock.isVertical ? lensShift : 0
+                        // Centred items snap to whole pixels by default; with a
+                        // width that changes every lens frame the whole tray
+                        // stepped a pixel sideways and its edge flickered.
+                        anchors.alignWhenCentered: false
 
                         // Clear old anchors before installing the new edge. Conditional
                         // anchors can overlap during a preset change, stretch the tray

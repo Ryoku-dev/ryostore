@@ -108,6 +108,7 @@
   {"id":"media_deck","prefix":"iiMediaDeck","label":"Deck Media (2x1)","icon":"album","gloss":"音楽","kind":"canvas","sizes":[],"category":"Media","configPage":"widgets/DesktopMediaPlayersConfig.qml"},
   {"id":"media_halo","prefix":"iiMediaHalo","label":"Halo Media (1x1)","icon":"motion_photos_on","gloss":"音楽","kind":"canvas","sizes":[],"category":"Media","configPage":"widgets/DesktopMediaPlayersConfig.qml"},
   {"id":"media_cover","prefix":"iiMediaCover","label":"Cover Media (1x2)","icon":"photo_album","gloss":"音楽","kind":"canvas","sizes":[],"category":"Media","configPage":"widgets/DesktopMediaPlayersConfig.qml"},
+  {"id":"media_lyrics","prefix":"iiMediaLyrics","label":"Lyrics (2x1)","icon":"lyrics","kind":"face","sizes":[],"category":"Media","configPage":"widgets/DesktopMediaLyricsConfig.qml"},
   {"id":"compact_media","prefix":"iiCompactMedia","label":"Compact Media (2x1)","icon":"graphic_eq","gloss":"音楽","kind":"canvas","sizes":[],"category":"Media","configPage":"widgets/DesktopCompactMediaConfig.qml"},
   {"id":"quick_actions","prefix":"iiQuickActions","label":"Quick Actions","icon":"widgets","gloss":"道具","kind":"canvas","sizes":[],"category":"Utility","configPage":"widgets/DesktopQuickActionsConfig.qml"},
   {"id":"android_search_bar","prefix":"iiAndroidSearchBar","label":"Android Search Bar","icon":"search","gloss":"道具","kind":"canvas","sizes":[],"category":"Utility","configPage":"widgets/DesktopAndroidSearchBarConfig.qml"},
@@ -156,5 +157,7 @@
   {"id":"people_holiday","prefix":"iiPeopleHoliday","label":"Next Holiday","icon":"celebration","gloss":"人々","kind":"canvas","sizes":[],"category":"People","configPage":"widgets/DesktopPeopleWidgetsConfig.qml"},
   {"id":"people_countdowns","prefix":"iiPeopleCountdowns","label":"Countdowns","icon":"event_upcoming","gloss":"人々","kind":"canvas","sizes":[],"category":"People","configPage":"widgets/DesktopPeopleWidgetsConfig.qml"},
   {"id":"people_favorites","prefix":"iiPeopleFavorites","label":"Favorite People","icon":"group","gloss":"人々","kind":"canvas","sizes":[],"category":"People","configPage":"widgets/DesktopPeopleWidgetsConfig.qml"},
-  {"id":"home_devices","prefix":"iiHomeDevices","label":"Home","icon":"home_iot_device","gloss":"道具","kind":"canvas","sizes":[],"category":"Utility","configPage":"widgets/DesktopHomeWidgetConfig.qml"}
+  {"id":"home_devices","prefix":"iiHomeDevices","label":"Home","icon":"home_iot_device","gloss":"道具","kind":"canvas","sizes":[],"category":"Utility","configPage":"widgets/DesktopHomeWidgetConfig.qml"},
+  {"id":"github_contributions_2x1","prefix":"iiGithubContributions2x1","label":"GitHub Contributions (2x1)","icon":"commit","kind":"face","sizes":[],"category":"Utility","configPage":"widgets/DesktopGithubContributionsConfig.qml"},
+  {"id":"github_contributions_1x2","prefix":"iiGithubContributions1x2","label":"GitHub Contributions (1x2)","icon":"commit","kind":"face","sizes":[],"category":"Utility","configPage":"widgets/DesktopGithubContributionsConfig.qml"}
 ]

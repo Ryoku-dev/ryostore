@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-shot GVFS network mount/unmount helper for Samba (smb://) and SFTP (sftp://).
+"""One-shot GVFS network mount/unmount helper for Samba (smb://), SFTP (sftp://), and FTP/FTPS (ftp://, ftps://, ftpis://).
 
 Exits immediately after completing (0 idle processes).
 Outputs single-line JSON: {"ok": bool, "mount": str, "uri": str, "error": str}
@@ -11,6 +11,25 @@ import pty
 import select
 import subprocess
 import time
+from urllib.parse import quote
+
+
+SUPPORTED_SCHEMES = ("smb://", "sftp://", "ftp://", "ftps://", "ftpis://")
+
+
+def _inject_username(uri: str, username: str, anonymous: bool) -> str:
+    """Embed username into FTP/SFTP URI authority when not already present."""
+    if anonymous or not username or "://" not in uri:
+        return uri
+    scheme, rest = uri.split("://", 1)
+    scheme_low = scheme.lower()
+    if scheme_low not in ("ftp", "ftps", "ftpis", "sftp"):
+        return uri
+    authority, sep, tail = rest.partition("/")
+    if "@" in authority or not authority:
+        return uri
+    encoded_user = quote(username, safe="")
+    return f"{scheme}://{encoded_user}@{authority}{sep}{tail}"
 
 
 def find_gvfs_mount(uri: str) -> str:
@@ -36,29 +55,46 @@ def find_gvfs_mount(uri: str) -> str:
         return ""
     scheme = uri.split("://", 1)[0].lower()
     rest = uri.split("://", 1)[1] if "://" in uri else ""
-    host = rest.split("/", 1)[0].split("@")[-1].split(":")[0].lower()
+    authority = rest.split("/", 1)[0]
+    hostport = authority.split("@")[-1]
+    host = hostport.split(":")[0].lower()
+    port = hostport.split(":")[1] if ":" in hostport else ""
+    fallback = ""
     for name in os.listdir(gvfs_dir):
         low = name.lower()
+        matched = False
         if scheme == "smb" and low.startswith("smb-share:") and host and host in low:
-            return os.path.join(gvfs_dir, name)
-        if scheme == "sftp" and low.startswith("sftp:") and host and host in low:
-            return os.path.join(gvfs_dir, name)
-    return ""
+            matched = True
+        elif scheme == "sftp" and low.startswith("sftp:") and host and host in low:
+            matched = True
+        elif scheme in ("ftp", "ftps", "ftpis") and host and host in low:
+            if low.startswith(f"{scheme}:") or (scheme == "ftps" and low.startswith("ftpis:")):
+                matched = True
+        if matched:
+            candidate = os.path.join(gvfs_dir, name)
+            if port and f"port={port}" in low:
+                return candidate
+            if not fallback:
+                fallback = candidate
+    return fallback
 
 
 def mount_uri(uri: str, username: str, domain: str, password: str, anonymous: bool, timeout: float = 20.0):
-    if not (uri.startswith("smb://") or uri.startswith("sftp://")):
-        return {"ok": False, "error": "Only smb:// and sftp:// URIs are supported"}
+    low_uri = uri.lower()
+    if not any(low_uri.startswith(s) for s in SUPPORTED_SCHEMES):
+        return {"ok": False, "error": "Only smb://, sftp://, ftp://, and ftps:// URIs are supported"}
+
+    target_uri = _inject_username(uri, username, anonymous)
 
     # Already mounted?
-    existing = find_gvfs_mount(uri)
+    existing = find_gvfs_mount(target_uri) or (find_gvfs_mount(uri) if target_uri != uri else "")
     if existing:
         return {"ok": True, "mount": existing, "uri": uri, "alreadyMounted": True}
 
     args = ["gio", "mount"]
     if anonymous:
         args.append("-a")
-    args.append(uri)
+    args.append(target_uri)
 
     master_fd, slave_fd = pty.openpty()
     try:
@@ -110,6 +146,9 @@ def mount_uri(uri: str, username: str, domain: str, password: str, anonymous: bo
                 elif "(yes/no" in low or "continue connecting" in low:
                     os.write(master_fd, b"yes\n")
                     buf = ""
+                elif "continue anyway" in low or "(y/n" in low or "[y/n]" in low:
+                    os.write(master_fd, b"y\n")
+                    buf = ""
             if proc.poll() is not None:
                 break
 
@@ -124,8 +163,8 @@ def mount_uri(uri: str, username: str, domain: str, password: str, anonymous: bo
             pass
 
     rc = proc.returncode
-    mnt = find_gvfs_mount(uri)
-    if mnt and uri.startswith("sftp://"):
+    mnt = find_gvfs_mount(target_uri) or (find_gvfs_mount(uri) if target_uri != uri else "")
+    if mnt and low_uri.startswith("sftp://"):
         android_storage = os.path.join(mnt, "storage", "emulated", "0")
         if os.path.isdir(android_storage):
             mnt = android_storage
@@ -145,9 +184,140 @@ def unmount_uri(target: str):
     return {"ok": False, "error": err}
 
 
+def _rclone_mounts() -> dict:
+    """Return {remote_name: mount_point} for all currently active fuse.rclone mounts."""
+    mounts = {}
+    try:
+        with open("/proc/mounts", "r", encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                parts = line.split()
+                if len(parts) < 3:
+                    continue
+                src, target, fstype = parts[0], parts[1], parts[2]
+                if fstype == "fuse.rclone" or fstype == "rclone":
+                    remote = src.split(":", 1)[0].strip()
+                    if remote:
+                        mounts[remote] = target.replace("\\040", " ")
+    except OSError:
+        pass
+    return mounts
+
+
+def list_rclone():
+    """List configured rclone remotes, their types, and whether they are mounted."""
+    installed = False
+    version = ""
+    remotes = []
+    try:
+        ver = subprocess.run(["rclone", "version"], capture_output=True, text=True, timeout=5)
+        if ver.returncode == 0:
+            installed = True
+            lines = (ver.stdout or "").strip().splitlines()
+            version = lines[0] if lines else "rclone"
+    except (FileNotFoundError, subprocess.TimeoutExpired, OSError):
+        return {"ok": True, "installed": False, "version": "", "remotes": []}
+
+    active = _rclone_mounts()
+    try:
+        res = subprocess.run(["rclone", "listremotes", "--long"], capture_output=True, text=True, timeout=8)
+        if res.returncode == 0:
+            for raw in (res.stdout or "").splitlines():
+                line = raw.strip()
+                if not line or ":" not in line:
+                    continue
+                name, rest = line.split(":", 1)
+                name = name.strip()
+                rtype = rest.strip()
+                if not name:
+                    continue
+                mount_path = active.get(name, "")
+                is_ii_gdrive = (name == "ii-gdrive")
+                label = "Google Drive" if is_ii_gdrive else name
+                remotes.append({
+                    "name": name,
+                    "label": label,
+                    "type": rtype or "cloud",
+                    "mounted": bool(mount_path),
+                    "mount": mount_path,
+                    "isShellDrive": is_ii_gdrive,
+                })
+    except (FileNotFoundError, subprocess.TimeoutExpired, OSError):
+        pass
+
+    return {"ok": True, "installed": installed, "version": version, "remotes": remotes}
+
+
+def mount_rclone(remote: str, timeout: float = 15.0):
+    remote = remote.strip().rstrip(":")
+    if not remote:
+        return {"ok": False, "error": "No rclone remote specified"}
+    active = _rclone_mounts()
+    if remote in active:
+        return {"ok": True, "mount": active[remote], "remote": remote}
+
+    base_dir = f"/run/user/{os.getuid()}/ii-rclone"
+    mount_dir = os.path.join(base_dir, remote)
+    try:
+        os.makedirs(mount_dir, exist_ok=True)
+    except OSError as exc:
+        return {"ok": False, "error": f"Cannot create mount directory: {exc}"}
+
+    try:
+        res = subprocess.run(
+            [
+                "rclone", "mount", f"{remote}:", mount_dir,
+                "--vfs-cache-mode", "writes",
+                "--dir-cache-time", "30s",
+                "--daemon",
+                "--daemon-wait", "10s",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+    except FileNotFoundError:
+        return {"ok": False, "error": "rclone is not installed"}
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "rclone mount timed out"}
+    except OSError as exc:
+        return {"ok": False, "error": str(exc)}
+
+    if res.returncode == 0:
+        # Verify mount appeared in /proc/mounts
+        deadline = time.monotonic() + 3.0
+        while time.monotonic() < deadline:
+            if remote in _rclone_mounts():
+                return {"ok": True, "mount": mount_dir, "remote": remote}
+            time.sleep(0.15)
+        return {"ok": True, "mount": mount_dir, "remote": remote}
+
+    err = (res.stderr or res.stdout or "").strip() or f"rclone mount failed (code {res.returncode})"
+    return {"ok": False, "error": err.splitlines()[-1]}
+
+
+def unmount_rclone(target: str):
+    target = target.strip()
+    if not target:
+        return {"ok": False, "error": "No mount target specified"}
+    for cmd in (["fusermount3", "-u", target], ["fusermount", "-u", target], ["umount", target]):
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+            if res.returncode == 0:
+                return {"ok": True}
+        except FileNotFoundError:
+            continue
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
+    return {"ok": False, "error": "Failed to unmount rclone remote"}
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--action", choices=["mount", "unmount"], required=True)
+    p.add_argument(
+        "--action",
+        choices=["mount", "unmount", "list-rclone", "mount-rclone", "unmount-rclone"],
+        required=True,
+    )
     p.add_argument("--uri", default="")
     p.add_argument("--username", default="")
     p.add_argument("--domain", default="")
@@ -157,10 +327,15 @@ def main():
 
     if args.action == "mount":
         res = mount_uri(args.uri.strip(), args.username, args.domain, args.password, args.anonymous)
-    else:
+    elif args.action == "unmount":
         res = unmount_uri(args.uri.strip())
+    elif args.action == "list-rclone":
+        res = list_rclone()
+    elif args.action == "mount-rclone":
+        res = mount_rclone(args.uri.strip())
+    else:
+        res = unmount_rclone(args.uri.strip())
     print(json.dumps(res, ensure_ascii=False))
-
 
 if __name__ == "__main__":
     main()

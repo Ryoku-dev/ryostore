@@ -2,6 +2,7 @@ import "../../../common"
 import "../../../common/widgets"
 import "../../../common/functions"
 import "../../../../services"
+import "../../../../services/calendarImports"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
