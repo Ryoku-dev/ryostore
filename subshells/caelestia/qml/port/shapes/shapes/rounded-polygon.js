@@ -290,7 +290,7 @@ class RoundedPolygon {
     static star(numVerticesPerRadius, radius = 1, innerRadius = .5, rounding = CornerRounding.Unrounded, innerRounding = null, perVertexRounding = null, centerX = 0, centerY = 0) {
         let pvRounding = perVertexRounding
         if (pvRounding == null && innerRounding != null) {
-            pvRounding = Array.from({ length: numVerticesPerRadius * 2 }).flatMap(() => [rounding, innerRounding])
+            pvRounding = Array.from({ length: numVerticesPerRadius * 2 }, (_, i) => i % 2 ? innerRounding : rounding)
         }
 
         return RoundedPolygon.fromVertices(RoundedPolygon.starVerticesFromNumVerts(numVerticesPerRadius, radius, innerRadius, centerX, centerY), rounding, perVertexRounding, centerX, centerY)

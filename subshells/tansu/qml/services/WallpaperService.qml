@@ -331,7 +331,9 @@ Singleton {
     function readIndex(text) {
         let data = {}
         try {
-            data = JSON.parse(text)
+            // Ryogami saves its own paths with the home folder as ~.
+            const home = JSON.stringify(Quickshell.env("HOME") + "/").slice(0, -1)
+            data = JSON.parse(text.replace(/"~\//g, () => home))
         } catch (e) {
             return
         }

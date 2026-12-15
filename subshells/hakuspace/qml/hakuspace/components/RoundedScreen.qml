@@ -12,6 +12,8 @@ Item {
     readonly property real sideInset: ScreenGeometry.borderThickness
     readonly property real cornerRadius: ScreenGeometry.roundedRadius
     readonly property color frameColor: Theme.surface
+    // Place the lower corners above each output's visible full bar.
+    readonly property real taskbarInset: ScreenGeometry.taskbarReservation()
     readonly property Item frameItem: frame
     property alias horizontalReservationWindow: horizontalReservation
     property alias leftReservationWindow: leftReservation
@@ -32,35 +34,28 @@ Item {
         // Draw only the small corner masks and rails instead of repainting an output-sized image.
         Item {
             id: frame
-            readonly property bool reducedMotion: Quickshell.env("HAKUSPACE_REDUCED_MOTION") === "1"
             readonly property bool transitionDriven: BarTransitionState.hostActive && BarTransitionState.armed
             readonly property string activeEdge: BarTransitionState.phase === "hiding" ? BarTransitionState.fromEdge
                 : BarTransitionState.active ? BarTransitionState.toEdge
                 : BarTransitionState.settledEdge
-            readonly property string edge: transitionDriven ? activeEdge : ChromeLayout.statusEdge
-            readonly property string outputName: rootItem.modelData ? rootItem.modelData.name : ""
-            readonly property bool barOpenOnOutput: !ChromeLayout.statusBarAutoHide
-                || ScreenGeometry.isStatusBarRevealed(edge, outputName)
-            property real reserveProgress: barOpenOnOutput ? 1.0 : 0.0
-            Behavior on reserveProgress {
-                NumberAnimation {
-                    duration: frame.reducedMotion ? 0
-                        : (frame.barOpenOnOutput ? HAnimation.dockOpenDuration : HAnimation.dockCloseDuration)
-                    easing.type: Easing.BezierSpline
-                    easing.bezierCurve: frame.barOpenOnOutput ? HAnimation.dockOpenCurve : HAnimation.dockCloseCurve
-                }
-            }
-            readonly property real bottomReserve: edge === "bottom" ? Math.round(ScreenGeometry.taskbarHeight * reserveProgress) : 0
+            function edgeX(edge) { return edge === "left" ? ScreenGeometry.leftBarWidth : 0 }
+            function edgeY(edge) { return edge === "top" ? Math.round(Theme.topBarHeight) : 0 }
+            function edgeBottomReserve(edge) { return edge === "bottom" ? ScreenGeometry.taskbarHeight : 0 }
+            function edgeLeftRail(edge) { return edge === "left" ? 0 : t }
+            function edgeTopInset(edge) { return edge === "top" ? 0 : t }
+            function edgeBottomInset(edge) { return edge === "bottom" ? 0 : t }
 
             opacity: transitionDriven ? BarTransitionState.modulesOpacity : 1
-            x: edge === "left" ? ScreenGeometry.leftBarWidth * reserveProgress : 0
+            x: transitionDriven ? edgeX(activeEdge) : ScreenGeometry.leftChromeWidth
             width: parent.width - x
-            y: edge === "top" ? Math.round(Theme.topBarHeight * reserveProgress) : 0
-            height: Math.max(0, parent.height - y - bottomReserve)
+            y: transitionDriven ? edgeY(activeEdge) : (ChromeLayout.topBarMode ? Math.round(Theme.topBarHeight) : 0)
+            height: transitionDriven
+                ? Math.max(0, parent.height - y - edgeBottomReserve(activeEdge))
+                : Math.max(0, parent.height - y - rootItem.taskbarInset)
             readonly property real t: rootItem.sideInset
-            readonly property real leftRail: edge === "left" ? t * (1 - reserveProgress) : t
-            readonly property real topInset: edge === "top" ? t * (1 - reserveProgress) : t
-            readonly property real bottomInset: edge === "bottom" ? t * (1 - reserveProgress) : t
+            readonly property real leftRail: transitionDriven ? edgeLeftRail(activeEdge) : (ChromeLayout.leftBarMode ? 0 : t)
+            readonly property real topInset: transitionDriven ? edgeTopInset(activeEdge) : ScreenGeometry.topBorderThickness
+            readonly property real bottomInset: transitionDriven ? edgeBottomInset(activeEdge) : ScreenGeometry.bottomInset
             readonly property real r: ScreenGeometry.maskRadius(width, height)
             Repeater {
                 model: 4

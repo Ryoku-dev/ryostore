@@ -36,8 +36,8 @@ Singleton {
             implicitWidth: nexus.implicitWidth
             implicitHeight: nexus.implicitHeight
 
-            minimumSize.width: Tokens.sizes.nexus.minWidth
-            minimumSize.height: Tokens.sizes.nexus.minHeight
+            minimumSize.width: contentItem.Tokens.sizes.nexus.minWidth
+            minimumSize.height: contentItem.Tokens.sizes.nexus.minHeight
 
 
             title: Tr.tr("Nexus — %1").arg(PageRegistry.pages[nexus.nState.currentPageIdx].label)

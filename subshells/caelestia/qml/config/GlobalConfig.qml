@@ -1,101 +1,22 @@
-// Generated from caelestia-dots/shell b51fdb35ca7a14ac5a49e0d94fc5de2d79756aed. Do not edit.
+// Generated from caelestia-dots/shell plugin/src/Caelestia/Config. Do not edit.
 pragma Singleton
 
 import QtCore
 import QtQuick
-import Quickshell
-import Quickshell.Io
 
-Singleton {
+ConfigStore {
     id: root
 
-    property var _raw: root._parse(file.text())
-    property bool _ready
-    Component.onCompleted: _ready = true
+    file: "shell.json"
 
-    function _parse(text: string): var {
-        try {
-            const parsed = JSON.parse(text || "{}");
-            if (parsed !== null && typeof parsed === "object" && !Array.isArray(parsed))
-                return parsed;
-        } catch (error) {
-            console.warn("caelestia.config: invalid JSON, using defaults", error);
-        }
-        return {};
-    }
-
-    function _at(path): var {
-        let value = root._raw;
-        for (const key of path) {
-            if (value === null || typeof value !== "object" || !(key in value))
-                return undefined;
-            value = value[key];
-        }
-        return value;
-    }
-
-    function _v(path, fallback): var {
-        const value = root._at(path);
-        if (value === undefined || value === null)
-            return fallback;
-        if (Array.isArray(fallback))
-            return Array.isArray(value) ? value : fallback;
-        if (typeof fallback === "object")
-            return typeof value === "object" && !Array.isArray(value) ? value : fallback;
-        return typeof value === typeof fallback ? value : fallback;
-    }
-
-    function _e(path, keys, fallback): int {
-        const value = root._at(path);
-        if (typeof value === "number")
-            return value >= 0 && value < keys.length ? value : fallback;
-        if (typeof value !== "string")
-            return fallback;
-        const index = keys.findIndex(key => key.toLowerCase() === value.toLowerCase());
-        return index < 0 ? fallback : index;
-    }
-
-    function _std(location: int): string {
-        return decodeURIComponent(StandardPaths.writableLocation(location).toString().replace(/^file:\/\//, ""));
-    }
-
-    function set(path, value): void {
-        if (typeof path === "string")
-            path = path.split(".");
-        const raw = JSON.parse(JSON.stringify(root._raw));
-        let node = raw;
-        for (const key of path.slice(0, -1)) {
-            if (node[key] === null || typeof node[key] !== "object" || Array.isArray(node[key]))
-                node[key] = {};
-            node = node[key];
-        }
-        node[path[path.length - 1]] = value;
-        root._raw = raw;
-        file.setText(JSON.stringify(raw, null, 4) + "\n");
-    }
-
-    function forScreen(screen: string): QtObject {
-        return root;
-    }
-
-    FileView {
-        id: file
-        path: `${Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config"}/ryoku/caelestia/shell.json`
-        blockLoading: true
-        watchChanges: true
-        atomicWrites: true
-        printErrors: false
-        onFileChanged: reload()
-        onLoaded: root._raw = root._parse(text())
-    }
     property bool enabled: root._v(["enabled"], true)
-    onEnabledChanged: if (root._ready) root.set(["enabled"], enabled)
+    onEnabledChanged: root._w(this, ["enabled"])
     readonly property QtObject appearance: QtObject {
         property real deformScale: root._v(["appearance", "deformScale"], 1)
-        onDeformScaleChanged: if (root._ready) root.set(["appearance", "deformScale"], deformScale)
+        onDeformScaleChanged: root._w(this, ["appearance", "deformScale"])
         readonly property QtObject rounding: QtObject {
             property real scale: root._v(["appearance", "rounding", "scale"], 1)
-            onScaleChanged: if (root._ready) root.set(["appearance", "rounding", "scale"], scale)
+            onScaleChanged: root._w(this, ["appearance", "rounding", "scale"])
             readonly property int extraSmall: Math.trunc(TokenConfig.appearance.rounding.extraSmall * scale)
             readonly property int small: Math.trunc(TokenConfig.appearance.rounding.small * scale)
             readonly property int medium: Math.trunc(TokenConfig.appearance.rounding.medium * scale)
@@ -108,7 +29,7 @@ Singleton {
         }
         readonly property QtObject spacing: QtObject {
             property real scale: root._v(["appearance", "spacing", "scale"], 1)
-            onScaleChanged: if (root._ready) root.set(["appearance", "spacing", "scale"], scale)
+            onScaleChanged: root._w(this, ["appearance", "spacing", "scale"])
             readonly property int extraSmall: Math.trunc(TokenConfig.appearance.spacing.extraSmall * scale)
             readonly property int small: Math.trunc(TokenConfig.appearance.spacing.small * scale)
             readonly property int medium: Math.trunc(TokenConfig.appearance.spacing.medium * scale)
@@ -120,7 +41,7 @@ Singleton {
         }
         readonly property QtObject padding: QtObject {
             property real scale: root._v(["appearance", "padding", "scale"], 1)
-            onScaleChanged: if (root._ready) root.set(["appearance", "padding", "scale"], scale)
+            onScaleChanged: root._w(this, ["appearance", "padding", "scale"])
             readonly property int extraSmall: Math.trunc(TokenConfig.appearance.padding.extraSmall * scale)
             readonly property int small: Math.trunc(TokenConfig.appearance.padding.small * scale)
             readonly property int medium: Math.trunc(TokenConfig.appearance.padding.medium * scale)
@@ -132,268 +53,268 @@ Singleton {
         }
         readonly property QtObject font: QtObject {
             property real scale: root._v(["appearance", "font", "scale"], 1)
-            onScaleChanged: if (root._ready) root.set(["appearance", "font", "scale"], scale)
+            onScaleChanged: root._w(this, ["appearance", "font", "scale"])
             readonly property QtObject headline: QtObject {
                 property string family: root._v(["appearance", "font", "headline", "family"], "GoogleSansFlex")
-                onFamilyChanged: if (root._ready) root.set(["appearance", "font", "headline", "family"], family)
+                onFamilyChanged: root._w(this, ["appearance", "font", "headline", "family"])
                 readonly property QtObject large: QtObject {
                     property string family: root._v(["appearance", "font", "headline", "large", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "headline", "large", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "headline", "large", "family"])
                     property int size: root._v(["appearance", "font", "headline", "large", "size"], 32)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "headline", "large", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "headline", "large", "size"])
                     property int weight: root._v(["appearance", "font", "headline", "large", "weight"], 500)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "headline", "large", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "headline", "large", "weight"])
                     property bool italic: root._v(["appearance", "font", "headline", "large", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "headline", "large", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "headline", "large", "italic"])
                     property var vaxes: root._v(["appearance", "font", "headline", "large", "vaxes"], {"ROND": 25})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "headline", "large", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "headline", "large", "vaxes"])
                 }
                 readonly property QtObject medium: QtObject {
                     property string family: root._v(["appearance", "font", "headline", "medium", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "headline", "medium", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "headline", "medium", "family"])
                     property int size: root._v(["appearance", "font", "headline", "medium", "size"], 28)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "headline", "medium", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "headline", "medium", "size"])
                     property int weight: root._v(["appearance", "font", "headline", "medium", "weight"], 500)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "headline", "medium", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "headline", "medium", "weight"])
                     property bool italic: root._v(["appearance", "font", "headline", "medium", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "headline", "medium", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "headline", "medium", "italic"])
                     property var vaxes: root._v(["appearance", "font", "headline", "medium", "vaxes"], {"ROND": 25})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "headline", "medium", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "headline", "medium", "vaxes"])
                 }
                 readonly property QtObject small: QtObject {
                     property string family: root._v(["appearance", "font", "headline", "small", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "headline", "small", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "headline", "small", "family"])
                     property int size: root._v(["appearance", "font", "headline", "small", "size"], 24)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "headline", "small", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "headline", "small", "size"])
                     property int weight: root._v(["appearance", "font", "headline", "small", "weight"], 500)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "headline", "small", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "headline", "small", "weight"])
                     property bool italic: root._v(["appearance", "font", "headline", "small", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "headline", "small", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "headline", "small", "italic"])
                     property var vaxes: root._v(["appearance", "font", "headline", "small", "vaxes"], {"ROND": 25})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "headline", "small", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "headline", "small", "vaxes"])
                 }
             }
             readonly property QtObject title: QtObject {
                 property string family: root._v(["appearance", "font", "title", "family"], "GoogleSansFlex")
-                onFamilyChanged: if (root._ready) root.set(["appearance", "font", "title", "family"], family)
+                onFamilyChanged: root._w(this, ["appearance", "font", "title", "family"])
                 readonly property QtObject large: QtObject {
                     property string family: root._v(["appearance", "font", "title", "large", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "title", "large", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "title", "large", "family"])
                     property int size: root._v(["appearance", "font", "title", "large", "size"], 22)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "title", "large", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "title", "large", "size"])
                     property int weight: root._v(["appearance", "font", "title", "large", "weight"], 500)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "title", "large", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "title", "large", "weight"])
                     property bool italic: root._v(["appearance", "font", "title", "large", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "title", "large", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "title", "large", "italic"])
                     property var vaxes: root._v(["appearance", "font", "title", "large", "vaxes"], {"ROND": 25})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "title", "large", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "title", "large", "vaxes"])
                 }
                 readonly property QtObject medium: QtObject {
                     property string family: root._v(["appearance", "font", "title", "medium", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "title", "medium", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "title", "medium", "family"])
                     property int size: root._v(["appearance", "font", "title", "medium", "size"], 16)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "title", "medium", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "title", "medium", "size"])
                     property int weight: root._v(["appearance", "font", "title", "medium", "weight"], 500)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "title", "medium", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "title", "medium", "weight"])
                     property bool italic: root._v(["appearance", "font", "title", "medium", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "title", "medium", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "title", "medium", "italic"])
                     property var vaxes: root._v(["appearance", "font", "title", "medium", "vaxes"], {"ROND": 25})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "title", "medium", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "title", "medium", "vaxes"])
                 }
                 readonly property QtObject small: QtObject {
                     property string family: root._v(["appearance", "font", "title", "small", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "title", "small", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "title", "small", "family"])
                     property int size: root._v(["appearance", "font", "title", "small", "size"], 14)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "title", "small", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "title", "small", "size"])
                     property int weight: root._v(["appearance", "font", "title", "small", "weight"], 500)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "title", "small", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "title", "small", "weight"])
                     property bool italic: root._v(["appearance", "font", "title", "small", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "title", "small", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "title", "small", "italic"])
                     property var vaxes: root._v(["appearance", "font", "title", "small", "vaxes"], {"ROND": 25})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "title", "small", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "title", "small", "vaxes"])
                 }
             }
             readonly property QtObject body: QtObject {
                 property string family: root._v(["appearance", "font", "body", "family"], "GoogleSansFlex")
-                onFamilyChanged: if (root._ready) root.set(["appearance", "font", "body", "family"], family)
+                onFamilyChanged: root._w(this, ["appearance", "font", "body", "family"])
                 readonly property QtObject large: QtObject {
                     property string family: root._v(["appearance", "font", "body", "large", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "body", "large", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "body", "large", "family"])
                     property int size: root._v(["appearance", "font", "body", "large", "size"], 16)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "body", "large", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "body", "large", "size"])
                     property int weight: root._v(["appearance", "font", "body", "large", "weight"], 400)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "body", "large", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "body", "large", "weight"])
                     property bool italic: root._v(["appearance", "font", "body", "large", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "body", "large", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "body", "large", "italic"])
                     property var vaxes: root._v(["appearance", "font", "body", "large", "vaxes"], {"ROND": 25})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "body", "large", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "body", "large", "vaxes"])
                 }
                 readonly property QtObject medium: QtObject {
                     property string family: root._v(["appearance", "font", "body", "medium", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "body", "medium", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "body", "medium", "family"])
                     property int size: root._v(["appearance", "font", "body", "medium", "size"], 14)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "body", "medium", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "body", "medium", "size"])
                     property int weight: root._v(["appearance", "font", "body", "medium", "weight"], 400)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "body", "medium", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "body", "medium", "weight"])
                     property bool italic: root._v(["appearance", "font", "body", "medium", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "body", "medium", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "body", "medium", "italic"])
                     property var vaxes: root._v(["appearance", "font", "body", "medium", "vaxes"], {"ROND": 25})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "body", "medium", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "body", "medium", "vaxes"])
                 }
                 readonly property QtObject small: QtObject {
                     property string family: root._v(["appearance", "font", "body", "small", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "body", "small", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "body", "small", "family"])
                     property int size: root._v(["appearance", "font", "body", "small", "size"], 12)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "body", "small", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "body", "small", "size"])
                     property int weight: root._v(["appearance", "font", "body", "small", "weight"], 400)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "body", "small", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "body", "small", "weight"])
                     property bool italic: root._v(["appearance", "font", "body", "small", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "body", "small", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "body", "small", "italic"])
                     property var vaxes: root._v(["appearance", "font", "body", "small", "vaxes"], {"ROND": 25})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "body", "small", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "body", "small", "vaxes"])
                 }
             }
             readonly property QtObject label: QtObject {
                 property string family: root._v(["appearance", "font", "label", "family"], "GoogleSansFlex")
-                onFamilyChanged: if (root._ready) root.set(["appearance", "font", "label", "family"], family)
+                onFamilyChanged: root._w(this, ["appearance", "font", "label", "family"])
                 readonly property QtObject large: QtObject {
                     property string family: root._v(["appearance", "font", "label", "large", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "label", "large", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "label", "large", "family"])
                     property int size: root._v(["appearance", "font", "label", "large", "size"], 14)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "label", "large", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "label", "large", "size"])
                     property int weight: root._v(["appearance", "font", "label", "large", "weight"], 500)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "label", "large", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "label", "large", "weight"])
                     property bool italic: root._v(["appearance", "font", "label", "large", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "label", "large", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "label", "large", "italic"])
                     property var vaxes: root._v(["appearance", "font", "label", "large", "vaxes"], {"ROND": 25})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "label", "large", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "label", "large", "vaxes"])
                 }
                 readonly property QtObject medium: QtObject {
                     property string family: root._v(["appearance", "font", "label", "medium", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "label", "medium", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "label", "medium", "family"])
                     property int size: root._v(["appearance", "font", "label", "medium", "size"], 12)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "label", "medium", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "label", "medium", "size"])
                     property int weight: root._v(["appearance", "font", "label", "medium", "weight"], 500)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "label", "medium", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "label", "medium", "weight"])
                     property bool italic: root._v(["appearance", "font", "label", "medium", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "label", "medium", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "label", "medium", "italic"])
                     property var vaxes: root._v(["appearance", "font", "label", "medium", "vaxes"], {"ROND": 25})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "label", "medium", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "label", "medium", "vaxes"])
                 }
                 readonly property QtObject small: QtObject {
                     property string family: root._v(["appearance", "font", "label", "small", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "label", "small", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "label", "small", "family"])
                     property int size: root._v(["appearance", "font", "label", "small", "size"], 11)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "label", "small", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "label", "small", "size"])
                     property int weight: root._v(["appearance", "font", "label", "small", "weight"], 400)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "label", "small", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "label", "small", "weight"])
                     property bool italic: root._v(["appearance", "font", "label", "small", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "label", "small", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "label", "small", "italic"])
                     property var vaxes: root._v(["appearance", "font", "label", "small", "vaxes"], {"ROND": 25})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "label", "small", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "label", "small", "vaxes"])
                 }
             }
             readonly property QtObject mono: QtObject {
                 property string family: root._v(["appearance", "font", "mono", "family"], "CaskaydiaCove NF")
-                onFamilyChanged: if (root._ready) root.set(["appearance", "font", "mono", "family"], family)
+                onFamilyChanged: root._w(this, ["appearance", "font", "mono", "family"])
                 readonly property QtObject large: QtObject {
                     property string family: root._v(["appearance", "font", "mono", "large", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "mono", "large", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "mono", "large", "family"])
                     property int size: root._v(["appearance", "font", "mono", "large", "size"], 16)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "mono", "large", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "mono", "large", "size"])
                     property int weight: root._v(["appearance", "font", "mono", "large", "weight"], 400)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "mono", "large", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "mono", "large", "weight"])
                     property bool italic: root._v(["appearance", "font", "mono", "large", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "mono", "large", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "mono", "large", "italic"])
                     property var vaxes: root._v(["appearance", "font", "mono", "large", "vaxes"], {})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "mono", "large", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "mono", "large", "vaxes"])
                 }
                 readonly property QtObject medium: QtObject {
                     property string family: root._v(["appearance", "font", "mono", "medium", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "mono", "medium", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "mono", "medium", "family"])
                     property int size: root._v(["appearance", "font", "mono", "medium", "size"], 14)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "mono", "medium", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "mono", "medium", "size"])
                     property int weight: root._v(["appearance", "font", "mono", "medium", "weight"], 400)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "mono", "medium", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "mono", "medium", "weight"])
                     property bool italic: root._v(["appearance", "font", "mono", "medium", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "mono", "medium", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "mono", "medium", "italic"])
                     property var vaxes: root._v(["appearance", "font", "mono", "medium", "vaxes"], {})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "mono", "medium", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "mono", "medium", "vaxes"])
                 }
                 readonly property QtObject small: QtObject {
                     property string family: root._v(["appearance", "font", "mono", "small", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "mono", "small", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "mono", "small", "family"])
                     property int size: root._v(["appearance", "font", "mono", "small", "size"], 12)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "mono", "small", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "mono", "small", "size"])
                     property int weight: root._v(["appearance", "font", "mono", "small", "weight"], 400)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "mono", "small", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "mono", "small", "weight"])
                     property bool italic: root._v(["appearance", "font", "mono", "small", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "mono", "small", "italic"], italic)
+                    onItalicChanged: root._w(this, ["appearance", "font", "mono", "small", "italic"])
                     property var vaxes: root._v(["appearance", "font", "mono", "small", "vaxes"], {})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "mono", "small", "vaxes"], vaxes)
+                    onVaxesChanged: root._w(this, ["appearance", "font", "mono", "small", "vaxes"])
                 }
             }
             readonly property QtObject icon: QtObject {
                 property string family: root._v(["appearance", "font", "icon", "family"], "Material Symbols Rounded")
-                onFamilyChanged: if (root._ready) root.set(["appearance", "font", "icon", "family"], family)
+                onFamilyChanged: root._w(this, ["appearance", "font", "icon", "family"])
                 readonly property QtObject extraLarge: QtObject {
                     property string family: root._v(["appearance", "font", "icon", "extraLarge", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "icon", "extraLarge", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "icon", "extraLarge", "family"])
                     property int size: root._v(["appearance", "font", "icon", "extraLarge", "size"], 36)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "icon", "extraLarge", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "icon", "extraLarge", "size"])
                     property int weight: root._v(["appearance", "font", "icon", "extraLarge", "weight"], 400)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "icon", "extraLarge", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "icon", "extraLarge", "weight"])
                     property bool italic: root._v(["appearance", "font", "icon", "extraLarge", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "icon", "extraLarge", "italic"], italic)
-                    property var vaxes: root._v(["appearance", "font", "icon", "extraLarge", "vaxes"], {})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "icon", "extraLarge", "vaxes"], vaxes)
+                    onItalicChanged: root._w(this, ["appearance", "font", "icon", "extraLarge", "italic"])
+                    property var vaxes: root._v(["appearance", "font", "icon", "extraLarge", "vaxes"], {"ROND": 25})
+                    onVaxesChanged: root._w(this, ["appearance", "font", "icon", "extraLarge", "vaxes"])
                 }
                 readonly property QtObject large: QtObject {
                     property string family: root._v(["appearance", "font", "icon", "large", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "icon", "large", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "icon", "large", "family"])
                     property int size: root._v(["appearance", "font", "icon", "large", "size"], 24)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "icon", "large", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "icon", "large", "size"])
                     property int weight: root._v(["appearance", "font", "icon", "large", "weight"], 400)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "icon", "large", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "icon", "large", "weight"])
                     property bool italic: root._v(["appearance", "font", "icon", "large", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "icon", "large", "italic"], italic)
-                    property var vaxes: root._v(["appearance", "font", "icon", "large", "vaxes"], {})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "icon", "large", "vaxes"], vaxes)
+                    onItalicChanged: root._w(this, ["appearance", "font", "icon", "large", "italic"])
+                    property var vaxes: root._v(["appearance", "font", "icon", "large", "vaxes"], {"ROND": 25})
+                    onVaxesChanged: root._w(this, ["appearance", "font", "icon", "large", "vaxes"])
                 }
                 readonly property QtObject medium: QtObject {
                     property string family: root._v(["appearance", "font", "icon", "medium", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "icon", "medium", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "icon", "medium", "family"])
                     property int size: root._v(["appearance", "font", "icon", "medium", "size"], 18)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "icon", "medium", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "icon", "medium", "size"])
                     property int weight: root._v(["appearance", "font", "icon", "medium", "weight"], 400)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "icon", "medium", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "icon", "medium", "weight"])
                     property bool italic: root._v(["appearance", "font", "icon", "medium", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "icon", "medium", "italic"], italic)
-                    property var vaxes: root._v(["appearance", "font", "icon", "medium", "vaxes"], {})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "icon", "medium", "vaxes"], vaxes)
+                    onItalicChanged: root._w(this, ["appearance", "font", "icon", "medium", "italic"])
+                    property var vaxes: root._v(["appearance", "font", "icon", "medium", "vaxes"], {"ROND": 25})
+                    onVaxesChanged: root._w(this, ["appearance", "font", "icon", "medium", "vaxes"])
                 }
                 readonly property QtObject small: QtObject {
                     property string family: root._v(["appearance", "font", "icon", "small", "family"], "")
-                    onFamilyChanged: if (root._ready) root.set(["appearance", "font", "icon", "small", "family"], family)
+                    onFamilyChanged: root._w(this, ["appearance", "font", "icon", "small", "family"])
                     property int size: root._v(["appearance", "font", "icon", "small", "size"], 15)
-                    onSizeChanged: if (root._ready) root.set(["appearance", "font", "icon", "small", "size"], size)
+                    onSizeChanged: root._w(this, ["appearance", "font", "icon", "small", "size"])
                     property int weight: root._v(["appearance", "font", "icon", "small", "weight"], 400)
-                    onWeightChanged: if (root._ready) root.set(["appearance", "font", "icon", "small", "weight"], weight)
+                    onWeightChanged: root._w(this, ["appearance", "font", "icon", "small", "weight"])
                     property bool italic: root._v(["appearance", "font", "icon", "small", "italic"], false)
-                    onItalicChanged: if (root._ready) root.set(["appearance", "font", "icon", "small", "italic"], italic)
-                    property var vaxes: root._v(["appearance", "font", "icon", "small", "vaxes"], {})
-                    onVaxesChanged: if (root._ready) root.set(["appearance", "font", "icon", "small", "vaxes"], vaxes)
+                    onItalicChanged: root._w(this, ["appearance", "font", "icon", "small", "italic"])
+                    property var vaxes: root._v(["appearance", "font", "icon", "small", "vaxes"], {"ROND": 25})
+                    onVaxesChanged: root._w(this, ["appearance", "font", "icon", "small", "vaxes"])
                 }
             }
             property string clock: root._v(["appearance", "font", "clock"], "Rubik")
-            onClockChanged: if (root._ready) root.set(["appearance", "font", "clock"], clock)
+            onClockChanged: root._w(this, ["appearance", "font", "clock"])
             property string workspaces: root._v(["appearance", "font", "workspaces"], "Rubik")
-            onWorkspacesChanged: if (root._ready) root.set(["appearance", "font", "workspaces"], workspaces)
+            onWorkspacesChanged: root._w(this, ["appearance", "font", "workspaces"])
         }
         readonly property QtObject anim: QtObject {
             readonly property QtObject durations: QtObject {
                 property real scale: root._v(["appearance", "anim", "durations", "scale"], 1)
-                onScaleChanged: if (root._ready) root.set(["appearance", "anim", "durations", "scale"], scale)
+                onScaleChanged: root._w(this, ["appearance", "anim", "durations", "scale"])
                 readonly property int small: Math.trunc(TokenConfig.appearance.animDurations.small * scale)
                 readonly property int normal: Math.trunc(TokenConfig.appearance.animDurations.normal * scale)
                 readonly property int large: Math.trunc(TokenConfig.appearance.animDurations.large * scale)
@@ -408,462 +329,479 @@ Singleton {
         }
         readonly property QtObject transparency: QtObject {
             property bool enabled: root._v(["appearance", "transparency", "enabled"], false)
-            onEnabledChanged: if (root._ready) root.set(["appearance", "transparency", "enabled"], enabled)
+            onEnabledChanged: root._w(this, ["appearance", "transparency", "enabled"])
             property real base: root._v(["appearance", "transparency", "base"], 0.85)
-            onBaseChanged: if (root._ready) root.set(["appearance", "transparency", "base"], base)
+            onBaseChanged: root._w(this, ["appearance", "transparency", "base"])
             property real layers: root._v(["appearance", "transparency", "layers"], 0.4)
-            onLayersChanged: if (root._ready) root.set(["appearance", "transparency", "layers"], layers)
+            onLayersChanged: root._w(this, ["appearance", "transparency", "layers"])
         }
     }
     readonly property QtObject general: QtObject {
         property string logo: root._v(["general", "logo"], "")
-        onLogoChanged: if (root._ready) root.set(["general", "logo"], logo)
+        onLogoChanged: root._w(this, ["general", "logo"])
         property string language: root._v(["general", "language"], "")
-        onLanguageChanged: if (root._ready) root.set(["general", "language"], language)
+        onLanguageChanged: root._w(this, ["general", "language"])
         property bool showOverFullscreen: root._v(["general", "showOverFullscreen"], false)
-        onShowOverFullscreenChanged: if (root._ready) root.set(["general", "showOverFullscreen"], showOverFullscreen)
+        onShowOverFullscreenChanged: root._w(this, ["general", "showOverFullscreen"])
         property real mediaGifSpeedAdjustment: root._v(["general", "mediaGifSpeedAdjustment"], 300)
-        onMediaGifSpeedAdjustmentChanged: if (root._ready) root.set(["general", "mediaGifSpeedAdjustment"], mediaGifSpeedAdjustment)
+        onMediaGifSpeedAdjustmentChanged: root._w(this, ["general", "mediaGifSpeedAdjustment"])
         property real sessionGifSpeed: root._v(["general", "sessionGifSpeed"], 0.7)
-        onSessionGifSpeedChanged: if (root._ready) root.set(["general", "sessionGifSpeed"], sessionGifSpeed)
+        onSessionGifSpeedChanged: root._w(this, ["general", "sessionGifSpeed"])
         readonly property QtObject apps: QtObject {
             property var terminal: root._v(["general", "apps", "terminal"], ["foot"])
-            onTerminalChanged: if (root._ready) root.set(["general", "apps", "terminal"], terminal)
+            onTerminalChanged: root._w(this, ["general", "apps", "terminal"])
             property var audio: root._v(["general", "apps", "audio"], ["pwvucontrol"])
-            onAudioChanged: if (root._ready) root.set(["general", "apps", "audio"], audio)
+            onAudioChanged: root._w(this, ["general", "apps", "audio"])
             property var playback: root._v(["general", "apps", "playback"], ["mpv"])
-            onPlaybackChanged: if (root._ready) root.set(["general", "apps", "playback"], playback)
+            onPlaybackChanged: root._w(this, ["general", "apps", "playback"])
             property var explorer: root._v(["general", "apps", "explorer"], ["thunar"])
-            onExplorerChanged: if (root._ready) root.set(["general", "apps", "explorer"], explorer)
+            onExplorerChanged: root._w(this, ["general", "apps", "explorer"])
         }
         readonly property QtObject idle: QtObject {
             property bool lockBeforeSleep: root._v(["general", "idle", "lockBeforeSleep"], true)
-            onLockBeforeSleepChanged: if (root._ready) root.set(["general", "idle", "lockBeforeSleep"], lockBeforeSleep)
+            onLockBeforeSleepChanged: root._w(this, ["general", "idle", "lockBeforeSleep"])
             property bool inhibitWhenAudio: root._v(["general", "idle", "inhibitWhenAudio"], true)
-            onInhibitWhenAudioChanged: if (root._ready) root.set(["general", "idle", "inhibitWhenAudio"], inhibitWhenAudio)
+            onInhibitWhenAudioChanged: root._w(this, ["general", "idle", "inhibitWhenAudio"])
             property bool inhibitWhenCharging: root._v(["general", "idle", "inhibitWhenCharging"], false)
-            onInhibitWhenChargingChanged: if (root._ready) root.set(["general", "idle", "inhibitWhenCharging"], inhibitWhenCharging)
-            readonly property ConfigList timeouts: ConfigList { store: root; path: ["general", "idle", "timeouts"]; defaults: [{"timeout": 180, "idleAction": "lock"}, {"timeout": 300, "idleAction": "dpms off", "returnAction": "dpms on"}, {"timeout": 600, "idleAction": ["suspendThenHibernate"]}] }
+            onInhibitWhenChargingChanged: root._w(this, ["general", "idle", "inhibitWhenCharging"])
+            readonly property ConfigList timeouts: ConfigList { store: root; path: ["general", "idle", "timeouts"]; fields: ({"enabled": true, "timeout": 300, "idleAction": null, "returnAction": null, "inhibitWhenAudio": false, "inhibitWhenCharging": false, "respectInhibitors": true}); defaults: [{"timeout": 180, "idleAction": "lock"}, {"timeout": 300, "idleAction": "dpms off", "returnAction": "dpms on"}, {"timeout": 600, "idleAction": ["suspendThenHibernate"]}] }
         }
         readonly property QtObject battery: QtObject {
-            readonly property ConfigList warnLevels: ConfigList { store: root; path: ["general", "battery", "warnLevels"]; defaults: [{"level": 20, "title": "Low battery", "message": "You might want to plug in a charger", "icon": "battery_android_frame_2"}, {"level": 10, "title": "Did you see the previous message?", "message": "You should probably plug in a charger <b>now</b>", "icon": "battery_android_frame_1"}, {"level": 5, "title": "Critical battery level", "message": "PLUG THE CHARGER RIGHT NOW!!", "icon": "battery_android_alert", "critical": true}] }
+            readonly property ConfigList warnLevels: ConfigList { store: root; path: ["general", "battery", "warnLevels"]; fields: ({"level": -1, "title": "", "message": "", "icon": "", "critical": false}); defaults: [{"level": 20, "title": "Low battery", "message": "You might want to plug in a charger", "icon": "battery_android_frame_2"}, {"level": 10, "title": "Did you see the previous message?", "message": "You should probably plug in a charger <b>now</b>", "icon": "battery_android_frame_1"}, {"level": 5, "title": "Critical battery level", "message": "PLUG THE CHARGER RIGHT NOW!!", "icon": "battery_android_alert", "critical": true}] }
             property int criticalLevel: root._v(["general", "battery", "criticalLevel"], 3)
-            onCriticalLevelChanged: if (root._ready) root.set(["general", "battery", "criticalLevel"], criticalLevel)
+            onCriticalLevelChanged: root._w(this, ["general", "battery", "criticalLevel"])
         }
     }
     readonly property QtObject background: QtObject {
         property bool enabled: root._v(["background", "enabled"], true)
-        onEnabledChanged: if (root._ready) root.set(["background", "enabled"], enabled)
+        onEnabledChanged: root._w(this, ["background", "enabled"])
         property bool wallpaperEnabled: root._v(["background", "wallpaperEnabled"], true)
-        onWallpaperEnabledChanged: if (root._ready) root.set(["background", "wallpaperEnabled"], wallpaperEnabled)
+        onWallpaperEnabledChanged: root._w(this, ["background", "wallpaperEnabled"])
         property int wallpaperTransition: root._e(["background", "wallpaperTransition"], ["ChromaticBloom", "ColourDistance", "Crossfade", "Crosshatch", "Crosswarp", "Directional", "DirectionalWipe", "FadeColour", "Glitch", "GlitchDisplace", "HeatMelt", "InkSplash", "InkwellDrop", "Iris", "Morph", "ParametricGlitch", "Perlin", "Pixelate", "PixelfadeWave", "PlasmaFlow", "PolkaDotsCurtain", "PuzzleRight", "RandomSquares", "Smoke", "SoftWarpFade", "VoronoiShatter", "ZoomBlurPull"], 2)
-        onWallpaperTransitionChanged: if (root._ready) root.set(["background", "wallpaperTransition"], wallpaperTransition)
+        onWallpaperTransitionChanged: root._w(this, ["background", "wallpaperTransition"], ["ChromaticBloom", "ColourDistance", "Crossfade", "Crosshatch", "Crosswarp", "Directional", "DirectionalWipe", "FadeColour", "Glitch", "GlitchDisplace", "HeatMelt", "InkSplash", "InkwellDrop", "Iris", "Morph", "ParametricGlitch", "Perlin", "Pixelate", "PixelfadeWave", "PlasmaFlow", "PolkaDotsCurtain", "PuzzleRight", "RandomSquares", "Smoke", "SoftWarpFade", "VoronoiShatter", "ZoomBlurPull"])
         readonly property QtObject desktopClock: QtObject {
             property bool enabled: root._v(["background", "desktopClock", "enabled"], false)
-            onEnabledChanged: if (root._ready) root.set(["background", "desktopClock", "enabled"], enabled)
-            property real scale: root._v(["background", "desktopClock", "scale"], 1.0)
-            onScaleChanged: if (root._ready) root.set(["background", "desktopClock", "scale"], scale)
+            onEnabledChanged: root._w(this, ["background", "desktopClock", "enabled"])
+            property real scale: root._v(["background", "desktopClock", "scale"], 1)
+            onScaleChanged: root._w(this, ["background", "desktopClock", "scale"])
             property string position: root._v(["background", "desktopClock", "position"], "bottom-right")
-            onPositionChanged: if (root._ready) root.set(["background", "desktopClock", "position"], position)
+            onPositionChanged: root._w(this, ["background", "desktopClock", "position"])
             property bool invertColors: root._v(["background", "desktopClock", "invertColors"], false)
-            onInvertColorsChanged: if (root._ready) root.set(["background", "desktopClock", "invertColors"], invertColors)
+            onInvertColorsChanged: root._w(this, ["background", "desktopClock", "invertColors"])
             readonly property QtObject background: QtObject {
                 property bool enabled: root._v(["background", "desktopClock", "background", "enabled"], false)
-                onEnabledChanged: if (root._ready) root.set(["background", "desktopClock", "background", "enabled"], enabled)
+                onEnabledChanged: root._w(this, ["background", "desktopClock", "background", "enabled"])
                 property real opacity: root._v(["background", "desktopClock", "background", "opacity"], 0.7)
-                onOpacityChanged: if (root._ready) root.set(["background", "desktopClock", "background", "opacity"], opacity)
+                onOpacityChanged: root._w(this, ["background", "desktopClock", "background", "opacity"])
                 property bool blur: root._v(["background", "desktopClock", "background", "blur"], true)
-                onBlurChanged: if (root._ready) root.set(["background", "desktopClock", "background", "blur"], blur)
+                onBlurChanged: root._w(this, ["background", "desktopClock", "background", "blur"])
             }
             readonly property QtObject shadow: QtObject {
                 property bool enabled: root._v(["background", "desktopClock", "shadow", "enabled"], true)
-                onEnabledChanged: if (root._ready) root.set(["background", "desktopClock", "shadow", "enabled"], enabled)
+                onEnabledChanged: root._w(this, ["background", "desktopClock", "shadow", "enabled"])
                 property real opacity: root._v(["background", "desktopClock", "shadow", "opacity"], 0.7)
-                onOpacityChanged: if (root._ready) root.set(["background", "desktopClock", "shadow", "opacity"], opacity)
+                onOpacityChanged: root._w(this, ["background", "desktopClock", "shadow", "opacity"])
                 property real blur: root._v(["background", "desktopClock", "shadow", "blur"], 0.4)
-                onBlurChanged: if (root._ready) root.set(["background", "desktopClock", "shadow", "blur"], blur)
+                onBlurChanged: root._w(this, ["background", "desktopClock", "shadow", "blur"])
             }
         }
         readonly property QtObject visualiser: QtObject {
             property bool enabled: root._v(["background", "visualiser", "enabled"], false)
-            onEnabledChanged: if (root._ready) root.set(["background", "visualiser", "enabled"], enabled)
+            onEnabledChanged: root._w(this, ["background", "visualiser", "enabled"])
             property bool autoHide: root._v(["background", "visualiser", "autoHide"], true)
-            onAutoHideChanged: if (root._ready) root.set(["background", "visualiser", "autoHide"], autoHide)
+            onAutoHideChanged: root._w(this, ["background", "visualiser", "autoHide"])
             property bool blur: root._v(["background", "visualiser", "blur"], false)
-            onBlurChanged: if (root._ready) root.set(["background", "visualiser", "blur"], blur)
+            onBlurChanged: root._w(this, ["background", "visualiser", "blur"])
             property real rounding: root._v(["background", "visualiser", "rounding"], 1)
-            onRoundingChanged: if (root._ready) root.set(["background", "visualiser", "rounding"], rounding)
+            onRoundingChanged: root._w(this, ["background", "visualiser", "rounding"])
             property real spacing: root._v(["background", "visualiser", "spacing"], 1)
-            onSpacingChanged: if (root._ready) root.set(["background", "visualiser", "spacing"], spacing)
+            onSpacingChanged: root._w(this, ["background", "visualiser", "spacing"])
+            property real centerGap: root._v(["background", "visualiser", "centerGap"], 0.2)
+            onCenterGapChanged: root._w(this, ["background", "visualiser", "centerGap"])
         }
     }
     readonly property QtObject bar: QtObject {
         property bool persistent: root._v(["bar", "persistent"], true)
-        onPersistentChanged: if (root._ready) root.set(["bar", "persistent"], persistent)
+        onPersistentChanged: root._w(this, ["bar", "persistent"])
         property bool showOnHover: root._v(["bar", "showOnHover"], true)
-        onShowOnHoverChanged: if (root._ready) root.set(["bar", "showOnHover"], showOnHover)
+        onShowOnHoverChanged: root._w(this, ["bar", "showOnHover"])
         property int dragThreshold: root._v(["bar", "dragThreshold"], 20)
-        onDragThresholdChanged: if (root._ready) root.set(["bar", "dragThreshold"], dragThreshold)
+        onDragThresholdChanged: root._w(this, ["bar", "dragThreshold"])
         readonly property QtObject scrollActions: QtObject {
             property bool workspaces: root._v(["bar", "scrollActions", "workspaces"], true)
-            onWorkspacesChanged: if (root._ready) root.set(["bar", "scrollActions", "workspaces"], workspaces)
+            onWorkspacesChanged: root._w(this, ["bar", "scrollActions", "workspaces"])
             property bool volume: root._v(["bar", "scrollActions", "volume"], true)
-            onVolumeChanged: if (root._ready) root.set(["bar", "scrollActions", "volume"], volume)
+            onVolumeChanged: root._w(this, ["bar", "scrollActions", "volume"])
             property bool brightness: root._v(["bar", "scrollActions", "brightness"], true)
-            onBrightnessChanged: if (root._ready) root.set(["bar", "scrollActions", "brightness"], brightness)
+            onBrightnessChanged: root._w(this, ["bar", "scrollActions", "brightness"])
         }
         readonly property QtObject popouts: QtObject {
             property bool activeWindow: root._v(["bar", "popouts", "activeWindow"], true)
-            onActiveWindowChanged: if (root._ready) root.set(["bar", "popouts", "activeWindow"], activeWindow)
+            onActiveWindowChanged: root._w(this, ["bar", "popouts", "activeWindow"])
             property bool tray: root._v(["bar", "popouts", "tray"], true)
-            onTrayChanged: if (root._ready) root.set(["bar", "popouts", "tray"], tray)
+            onTrayChanged: root._w(this, ["bar", "popouts", "tray"])
             property bool statusIcons: root._v(["bar", "popouts", "statusIcons"], true)
-            onStatusIconsChanged: if (root._ready) root.set(["bar", "popouts", "statusIcons"], statusIcons)
+            onStatusIconsChanged: root._w(this, ["bar", "popouts", "statusIcons"])
         }
         readonly property QtObject workspaces: QtObject {
             property int shown: root._v(["bar", "workspaces", "shown"], 5)
-            onShownChanged: if (root._ready) root.set(["bar", "workspaces", "shown"], shown)
+            onShownChanged: root._w(this, ["bar", "workspaces", "shown"])
             property bool activeIndicator: root._v(["bar", "workspaces", "activeIndicator"], true)
-            onActiveIndicatorChanged: if (root._ready) root.set(["bar", "workspaces", "activeIndicator"], activeIndicator)
+            onActiveIndicatorChanged: root._w(this, ["bar", "workspaces", "activeIndicator"])
             property bool occupiedBg: root._v(["bar", "workspaces", "occupiedBg"], false)
-            onOccupiedBgChanged: if (root._ready) root.set(["bar", "workspaces", "occupiedBg"], occupiedBg)
+            onOccupiedBgChanged: root._w(this, ["bar", "workspaces", "occupiedBg"])
             property bool showUnoccupied: root._v(["bar", "workspaces", "showUnoccupied"], true)
-            onShowUnoccupiedChanged: if (root._ready) root.set(["bar", "workspaces", "showUnoccupied"], showUnoccupied)
+            onShowUnoccupiedChanged: root._w(this, ["bar", "workspaces", "showUnoccupied"])
             property bool perMonitor: root._v(["bar", "workspaces", "perMonitor"], true)
-            onPerMonitorChanged: if (root._ready) root.set(["bar", "workspaces", "perMonitor"], perMonitor)
+            onPerMonitorChanged: root._w(this, ["bar", "workspaces", "perMonitor"])
             property bool showWindows: root._v(["bar", "workspaces", "showWindows"], true)
-            onShowWindowsChanged: if (root._ready) root.set(["bar", "workspaces", "showWindows"], showWindows)
+            onShowWindowsChanged: root._w(this, ["bar", "workspaces", "showWindows"])
             property bool showWindowsOnSpecialWorkspaces: root._v(["bar", "workspaces", "showWindowsOnSpecialWorkspaces"], true)
-            onShowWindowsOnSpecialWorkspacesChanged: if (root._ready) root.set(["bar", "workspaces", "showWindowsOnSpecialWorkspaces"], showWindowsOnSpecialWorkspaces)
+            onShowWindowsOnSpecialWorkspacesChanged: root._w(this, ["bar", "workspaces", "showWindowsOnSpecialWorkspaces"])
             property int maxWindowIcons: root._v(["bar", "workspaces", "maxWindowIcons"], 5)
-            onMaxWindowIconsChanged: if (root._ready) root.set(["bar", "workspaces", "maxWindowIcons"], maxWindowIcons)
+            onMaxWindowIconsChanged: root._w(this, ["bar", "workspaces", "maxWindowIcons"])
             property bool activeTrail: root._v(["bar", "workspaces", "activeTrail"], true)
-            onActiveTrailChanged: if (root._ready) root.set(["bar", "workspaces", "activeTrail"], activeTrail)
+            onActiveTrailChanged: root._w(this, ["bar", "workspaces", "activeTrail"])
             property int displayType: root._e(["bar", "workspaces", "displayType"], ["Shapes", "Text", "Icons"], 0)
-            onDisplayTypeChanged: if (root._ready) root.set(["bar", "workspaces", "displayType"], displayType)
+            onDisplayTypeChanged: root._w(this, ["bar", "workspaces", "displayType"], ["Shapes", "Text", "Icons"])
             property int specialDisplayType: root._e(["bar", "workspaces", "specialDisplayType"], ["Shapes", "Text", "Icons"], 2)
-            onSpecialDisplayTypeChanged: if (root._ready) root.set(["bar", "workspaces", "specialDisplayType"], specialDisplayType)
+            onSpecialDisplayTypeChanged: root._w(this, ["bar", "workspaces", "specialDisplayType"], ["Shapes", "Text", "Icons"])
             property string label: root._v(["bar", "workspaces", "label"], "  ")
-            onLabelChanged: if (root._ready) root.set(["bar", "workspaces", "label"], label)
+            onLabelChanged: root._w(this, ["bar", "workspaces", "label"])
             property string occupiedLabel: root._v(["bar", "workspaces", "occupiedLabel"], "󰮯")
-            onOccupiedLabelChanged: if (root._ready) root.set(["bar", "workspaces", "occupiedLabel"], occupiedLabel)
+            onOccupiedLabelChanged: root._w(this, ["bar", "workspaces", "occupiedLabel"])
             property string activeLabel: root._v(["bar", "workspaces", "activeLabel"], "󰮯")
-            onActiveLabelChanged: if (root._ready) root.set(["bar", "workspaces", "activeLabel"], activeLabel)
+            onActiveLabelChanged: root._w(this, ["bar", "workspaces", "activeLabel"])
             property int capitalisation: root._e(["bar", "workspaces", "capitalisation"], ["Preserve", "Upper", "Lower"], 0)
-            onCapitalisationChanged: if (root._ready) root.set(["bar", "workspaces", "capitalisation"], capitalisation)
-            readonly property ConfigList workspaceIcons: ConfigList { store: root; path: ["bar", "workspaces", "workspaceIcons"]; defaults: [] }
-            readonly property ConfigList specialWorkspaceIcons: ConfigList { store: root; path: ["bar", "workspaces", "specialWorkspaceIcons"]; defaults: [{"name": "special", "regex": "", "flags": "", "icon": "star"}, {"name": "communication", "regex": "", "flags": "", "icon": "forum"}, {"name": "music", "regex": "", "flags": "", "icon": "music_cast"}, {"name": "todo", "regex": "", "flags": "", "icon": "checklist"}, {"name": "sysmon", "regex": "", "flags": "", "icon": "monitor_heart"}] }
+            onCapitalisationChanged: root._w(this, ["bar", "workspaces", "capitalisation"], ["Preserve", "Upper", "Lower"])
+            readonly property ConfigList workspaceIcons: ConfigList { store: root; path: ["bar", "workspaces", "workspaceIcons"]; fields: ({"name": "", "regex": "", "flags": "", "icon": ""}); defaults: [] }
+            readonly property ConfigList specialWorkspaceIcons: ConfigList { store: root; path: ["bar", "workspaces", "specialWorkspaceIcons"]; fields: ({"name": "", "regex": "", "flags": "", "icon": ""}); defaults: [{"name": "special", "icon": "star"}, {"name": "communication", "icon": "forum"}, {"name": "music", "icon": "music_cast"}, {"name": "todo", "icon": "checklist"}, {"name": "sysmon", "icon": "monitor_heart"}] }
             property var ignoredTags: root._v(["bar", "workspaces", "ignoredTags"], ["hide_in_bar", "xwl_popup"])
-            onIgnoredTagsChanged: if (root._ready) root.set(["bar", "workspaces", "ignoredTags"], ignoredTags)
-            readonly property ConfigList windowIcons: ConfigList { store: root; path: ["bar", "workspaces", "windowIcons"]; defaults: [{"name": "", "regex": "steam(_app_(default|[0-9]+))?", "flags": "", "icon": "sports_esports"}] }
+            onIgnoredTagsChanged: root._w(this, ["bar", "workspaces", "ignoredTags"])
+            readonly property ConfigList windowIcons: ConfigList { store: root; path: ["bar", "workspaces", "windowIcons"]; fields: ({"name": "", "regex": "", "flags": "", "icon": ""}); defaults: [{"regex": "steam(_app_(default|[0-9]+))?", "icon": "sports_esports"}] }
         }
         readonly property QtObject activeWindow: QtObject {
             property bool compact: root._v(["bar", "activeWindow", "compact"], false)
-            onCompactChanged: if (root._ready) root.set(["bar", "activeWindow", "compact"], compact)
+            onCompactChanged: root._w(this, ["bar", "activeWindow", "compact"])
             property bool inverted: root._v(["bar", "activeWindow", "inverted"], false)
-            onInvertedChanged: if (root._ready) root.set(["bar", "activeWindow", "inverted"], inverted)
+            onInvertedChanged: root._w(this, ["bar", "activeWindow", "inverted"])
             property bool showOnHover: root._v(["bar", "activeWindow", "showOnHover"], true)
-            onShowOnHoverChanged: if (root._ready) root.set(["bar", "activeWindow", "showOnHover"], showOnHover)
+            onShowOnHoverChanged: root._w(this, ["bar", "activeWindow", "showOnHover"])
         }
         readonly property QtObject tray: QtObject {
             property bool background: root._v(["bar", "tray", "background"], false)
-            onBackgroundChanged: if (root._ready) root.set(["bar", "tray", "background"], background)
+            onBackgroundChanged: root._w(this, ["bar", "tray", "background"])
             property bool recolour: root._v(["bar", "tray", "recolour"], false)
-            onRecolourChanged: if (root._ready) root.set(["bar", "tray", "recolour"], recolour)
+            onRecolourChanged: root._w(this, ["bar", "tray", "recolour"])
             property bool compact: root._v(["bar", "tray", "compact"], false)
-            onCompactChanged: if (root._ready) root.set(["bar", "tray", "compact"], compact)
-            readonly property ConfigList iconSubs: ConfigList { store: root; path: ["bar", "tray", "iconSubs"]; defaults: [] }
+            onCompactChanged: root._w(this, ["bar", "tray", "compact"])
+            readonly property ConfigList iconSubs: ConfigList { store: root; path: ["bar", "tray", "iconSubs"]; fields: ({"id": "", "icon": "", "image": ""}); defaults: [] }
             property var hiddenIcons: root._v(["bar", "tray", "hiddenIcons"], [])
-            onHiddenIconsChanged: if (root._ready) root.set(["bar", "tray", "hiddenIcons"], hiddenIcons)
+            onHiddenIconsChanged: root._w(this, ["bar", "tray", "hiddenIcons"])
         }
         readonly property QtObject clock: QtObject {
             property bool background: root._v(["bar", "clock", "background"], false)
-            onBackgroundChanged: if (root._ready) root.set(["bar", "clock", "background"], background)
+            onBackgroundChanged: root._w(this, ["bar", "clock", "background"])
             property bool showDate: root._v(["bar", "clock", "showDate"], false)
-            onShowDateChanged: if (root._ready) root.set(["bar", "clock", "showDate"], showDate)
+            onShowDateChanged: root._w(this, ["bar", "clock", "showDate"])
             property bool showIcon: root._v(["bar", "clock", "showIcon"], true)
-            onShowIconChanged: if (root._ready) root.set(["bar", "clock", "showIcon"], showIcon)
+            onShowIconChanged: root._w(this, ["bar", "clock", "showIcon"])
             property bool showSeconds: root._v(["bar", "clock", "showSeconds"], false)
-            onShowSecondsChanged: if (root._ready) root.set(["bar", "clock", "showSeconds"], showSeconds)
+            onShowSecondsChanged: root._w(this, ["bar", "clock", "showSeconds"])
         }
-        readonly property ConfigList statusIcons: ConfigList { store: root; path: ["bar", "statusIcons"]; defaults: [{"id": "lockStatus", "enabled": true}, {"id": "audio", "enabled": false}, {"id": "microphone", "enabled": false}, {"id": "kbLayout", "enabled": false}, {"id": "network", "enabled": true}, {"id": "bluetooth", "enabled": true}, {"id": "battery", "enabled": true}] }
-        readonly property ConfigList entries: ConfigList { store: root; path: ["bar", "entries"]; defaults: [{"id": "logo", "enabled": true}, {"id": "workspaces", "enabled": true}, {"id": "spacer", "enabled": true}, {"id": "activeWindow", "enabled": true}, {"id": "spacer", "enabled": true}, {"id": "tray", "enabled": true}, {"id": "clock", "enabled": true}, {"id": "statusIcons", "enabled": true}, {"id": "power", "enabled": true}] }
+        readonly property ConfigList statusIcons: ConfigList { store: root; path: ["bar", "statusIcons"]; fields: ({"id": "", "enabled": true}); defaults: [{"id": "lockStatus", "enabled": true}, {"id": "audio", "enabled": false}, {"id": "microphone", "enabled": false}, {"id": "kbLayout", "enabled": false}, {"id": "network", "enabled": true}, {"id": "bluetooth", "enabled": true}, {"id": "battery", "enabled": true}] }
+        readonly property ConfigList entries: ConfigList { store: root; path: ["bar", "entries"]; fields: ({"id": "", "enabled": true}); defaults: [{"id": "logo", "enabled": true}, {"id": "workspaces", "enabled": true}, {"id": "spacer", "enabled": true}, {"id": "activeWindow", "enabled": true}, {"id": "spacer", "enabled": true}, {"id": "tray", "enabled": true}, {"id": "clock", "enabled": true}, {"id": "statusIcons", "enabled": true}, {"id": "power", "enabled": true}] }
         property var excludedScreens: root._v(["bar", "excludedScreens"], [])
-        onExcludedScreensChanged: if (root._ready) root.set(["bar", "excludedScreens"], excludedScreens)
+        onExcludedScreensChanged: root._w(this, ["bar", "excludedScreens"])
     }
     readonly property QtObject border: QtObject {
         property int thickness: root._v(["border", "thickness"], 10)
-        onThicknessChanged: if (root._ready) root.set(["border", "thickness"], thickness)
+        onThicknessChanged: root._w(this, ["border", "thickness"])
         property int rounding: root._v(["border", "rounding"], 25)
-        onRoundingChanged: if (root._ready) root.set(["border", "rounding"], rounding)
+        onRoundingChanged: root._w(this, ["border", "rounding"])
         property int smoothing: root._v(["border", "smoothing"], 20)
-        onSmoothingChanged: if (root._ready) root.set(["border", "smoothing"], smoothing)
-        // upstream BorderConfig's read-only minThickness and clampedThickness
+        onSmoothingChanged: root._w(this, ["border", "smoothing"])
+        property int screenRounding: root._v(["border", "screenRounding"], 0)
+        onScreenRoundingChanged: root._w(this, ["border", "screenRounding"])
         readonly property int minThickness: 2
         readonly property int clampedThickness: Math.max(minThickness, thickness)
     }
     readonly property QtObject dashboard: QtObject {
         property bool enabled: root._v(["dashboard", "enabled"], true)
-        onEnabledChanged: if (root._ready) root.set(["dashboard", "enabled"], enabled)
+        onEnabledChanged: root._w(this, ["dashboard", "enabled"])
         property bool showOnHover: root._v(["dashboard", "showOnHover"], true)
-        onShowOnHoverChanged: if (root._ready) root.set(["dashboard", "showOnHover"], showOnHover)
+        onShowOnHoverChanged: root._w(this, ["dashboard", "showOnHover"])
         property bool showDashboard: root._v(["dashboard", "showDashboard"], true)
-        onShowDashboardChanged: if (root._ready) root.set(["dashboard", "showDashboard"], showDashboard)
+        onShowDashboardChanged: root._w(this, ["dashboard", "showDashboard"])
         property bool showMedia: root._v(["dashboard", "showMedia"], true)
-        onShowMediaChanged: if (root._ready) root.set(["dashboard", "showMedia"], showMedia)
+        onShowMediaChanged: root._w(this, ["dashboard", "showMedia"])
         property bool showPerformance: root._v(["dashboard", "showPerformance"], true)
-        onShowPerformanceChanged: if (root._ready) root.set(["dashboard", "showPerformance"], showPerformance)
+        onShowPerformanceChanged: root._w(this, ["dashboard", "showPerformance"])
         property bool showWeather: root._v(["dashboard", "showWeather"], true)
-        onShowWeatherChanged: if (root._ready) root.set(["dashboard", "showWeather"], showWeather)
+        onShowWeatherChanged: root._w(this, ["dashboard", "showWeather"])
         property bool showClockSeconds: root._v(["dashboard", "showClockSeconds"], false)
-        onShowClockSecondsChanged: if (root._ready) root.set(["dashboard", "showClockSeconds"], showClockSeconds)
+        onShowClockSecondsChanged: root._w(this, ["dashboard", "showClockSeconds"])
         property int mediaUpdateInterval: root._v(["dashboard", "mediaUpdateInterval"], 500)
-        onMediaUpdateIntervalChanged: if (root._ready) root.set(["dashboard", "mediaUpdateInterval"], mediaUpdateInterval)
+        onMediaUpdateIntervalChanged: root._w(this, ["dashboard", "mediaUpdateInterval"])
         property int resourceUpdateInterval: root._v(["dashboard", "resourceUpdateInterval"], 1000)
-        onResourceUpdateIntervalChanged: if (root._ready) root.set(["dashboard", "resourceUpdateInterval"], resourceUpdateInterval)
+        onResourceUpdateIntervalChanged: root._w(this, ["dashboard", "resourceUpdateInterval"])
         property int dragThreshold: root._v(["dashboard", "dragThreshold"], 50)
-        onDragThresholdChanged: if (root._ready) root.set(["dashboard", "dragThreshold"], dragThreshold)
+        onDragThresholdChanged: root._w(this, ["dashboard", "dragThreshold"])
         readonly property QtObject performance: QtObject {
             property bool showBattery: root._v(["dashboard", "performance", "showBattery"], true)
-            onShowBatteryChanged: if (root._ready) root.set(["dashboard", "performance", "showBattery"], showBattery)
+            onShowBatteryChanged: root._w(this, ["dashboard", "performance", "showBattery"])
             property bool showGpu: root._v(["dashboard", "performance", "showGpu"], true)
-            onShowGpuChanged: if (root._ready) root.set(["dashboard", "performance", "showGpu"], showGpu)
+            onShowGpuChanged: root._w(this, ["dashboard", "performance", "showGpu"])
             property bool showCpu: root._v(["dashboard", "performance", "showCpu"], true)
-            onShowCpuChanged: if (root._ready) root.set(["dashboard", "performance", "showCpu"], showCpu)
+            onShowCpuChanged: root._w(this, ["dashboard", "performance", "showCpu"])
             property bool showMemory: root._v(["dashboard", "performance", "showMemory"], true)
-            onShowMemoryChanged: if (root._ready) root.set(["dashboard", "performance", "showMemory"], showMemory)
+            onShowMemoryChanged: root._w(this, ["dashboard", "performance", "showMemory"])
             property bool showStorage: root._v(["dashboard", "performance", "showStorage"], true)
-            onShowStorageChanged: if (root._ready) root.set(["dashboard", "performance", "showStorage"], showStorage)
+            onShowStorageChanged: root._w(this, ["dashboard", "performance", "showStorage"])
             property bool showNetwork: root._v(["dashboard", "performance", "showNetwork"], true)
-            onShowNetworkChanged: if (root._ready) root.set(["dashboard", "performance", "showNetwork"], showNetwork)
+            onShowNetworkChanged: root._w(this, ["dashboard", "performance", "showNetwork"])
         }
     }
     readonly property QtObject launcher: QtObject {
         property bool enabled: root._v(["launcher", "enabled"], true)
-        onEnabledChanged: if (root._ready) root.set(["launcher", "enabled"], enabled)
+        onEnabledChanged: root._w(this, ["launcher", "enabled"])
         property bool showOnHover: root._v(["launcher", "showOnHover"], false)
-        onShowOnHoverChanged: if (root._ready) root.set(["launcher", "showOnHover"], showOnHover)
+        onShowOnHoverChanged: root._w(this, ["launcher", "showOnHover"])
         property int maxShown: root._v(["launcher", "maxShown"], 7)
-        onMaxShownChanged: if (root._ready) root.set(["launcher", "maxShown"], maxShown)
+        onMaxShownChanged: root._w(this, ["launcher", "maxShown"])
         property int maxWallpapers: root._v(["launcher", "maxWallpapers"], 9)
-        onMaxWallpapersChanged: if (root._ready) root.set(["launcher", "maxWallpapers"], maxWallpapers)
+        onMaxWallpapersChanged: root._w(this, ["launcher", "maxWallpapers"])
         property string specialPrefix: root._v(["launcher", "specialPrefix"], "@")
-        onSpecialPrefixChanged: if (root._ready) root.set(["launcher", "specialPrefix"], specialPrefix)
+        onSpecialPrefixChanged: root._w(this, ["launcher", "specialPrefix"])
         property string actionPrefix: root._v(["launcher", "actionPrefix"], ">")
-        onActionPrefixChanged: if (root._ready) root.set(["launcher", "actionPrefix"], actionPrefix)
+        onActionPrefixChanged: root._w(this, ["launcher", "actionPrefix"])
         property bool enableDangerousActions: root._v(["launcher", "enableDangerousActions"], false)
-        onEnableDangerousActionsChanged: if (root._ready) root.set(["launcher", "enableDangerousActions"], enableDangerousActions)
+        onEnableDangerousActionsChanged: root._w(this, ["launcher", "enableDangerousActions"])
         property int dragThreshold: root._v(["launcher", "dragThreshold"], 50)
-        onDragThresholdChanged: if (root._ready) root.set(["launcher", "dragThreshold"], dragThreshold)
+        onDragThresholdChanged: root._w(this, ["launcher", "dragThreshold"])
         property bool vimKeybinds: root._v(["launcher", "vimKeybinds"], false)
-        onVimKeybindsChanged: if (root._ready) root.set(["launcher", "vimKeybinds"], vimKeybinds)
+        onVimKeybindsChanged: root._w(this, ["launcher", "vimKeybinds"])
         property var favouriteApps: root._v(["launcher", "favouriteApps"], [])
-        onFavouriteAppsChanged: if (root._ready) root.set(["launcher", "favouriteApps"], favouriteApps)
+        onFavouriteAppsChanged: root._w(this, ["launcher", "favouriteApps"])
         property var hiddenApps: root._v(["launcher", "hiddenApps"], [])
-        onHiddenAppsChanged: if (root._ready) root.set(["launcher", "hiddenApps"], hiddenApps)
+        onHiddenAppsChanged: root._w(this, ["launcher", "hiddenApps"])
         readonly property QtObject useFuzzy: QtObject {
             property bool apps: root._v(["launcher", "useFuzzy", "apps"], false)
-            onAppsChanged: if (root._ready) root.set(["launcher", "useFuzzy", "apps"], apps)
+            onAppsChanged: root._w(this, ["launcher", "useFuzzy", "apps"])
             property bool actions: root._v(["launcher", "useFuzzy", "actions"], false)
-            onActionsChanged: if (root._ready) root.set(["launcher", "useFuzzy", "actions"], actions)
+            onActionsChanged: root._w(this, ["launcher", "useFuzzy", "actions"])
             property bool schemes: root._v(["launcher", "useFuzzy", "schemes"], false)
-            onSchemesChanged: if (root._ready) root.set(["launcher", "useFuzzy", "schemes"], schemes)
+            onSchemesChanged: root._w(this, ["launcher", "useFuzzy", "schemes"])
             property bool variants: root._v(["launcher", "useFuzzy", "variants"], false)
-            onVariantsChanged: if (root._ready) root.set(["launcher", "useFuzzy", "variants"], variants)
+            onVariantsChanged: root._w(this, ["launcher", "useFuzzy", "variants"])
             property bool wallpapers: root._v(["launcher", "useFuzzy", "wallpapers"], false)
-            onWallpapersChanged: if (root._ready) root.set(["launcher", "useFuzzy", "wallpapers"], wallpapers)
+            onWallpapersChanged: root._w(this, ["launcher", "useFuzzy", "wallpapers"])
         }
-        readonly property ConfigList actions: ConfigList { store: root; path: ["launcher", "actions"]; defaults: [{"name": "Calculator", "icon": "calculate", "description": "Do simple maths equations (powered by Qalc)", "command": ["autocomplete", "calc"]}, {"name": "Scheme", "icon": "palette", "description": "Change the current colour scheme", "command": ["autocomplete", "scheme"]}, {"name": "Wallpaper", "icon": "image", "description": "Change the current wallpaper", "command": ["autocomplete", "wallpaper"]}, {"name": "Variant", "icon": "colors", "description": "Change the current scheme variant", "command": ["autocomplete", "variant"]}, {"name": "Random", "icon": "casino", "description": "Switch to a random wallpaper", "command": ["ryogami", "wallpaper", "random"]}, {"name": "Light", "icon": "light_mode", "description": "Change the scheme to light mode", "command": ["setMode", "light"]}, {"name": "Dark", "icon": "dark_mode", "description": "Change the scheme to dark mode", "command": ["setMode", "dark"]}, {"name": "Shutdown", "icon": "power_settings_new", "description": "Shutdown the system", "command": ["poweroff"], "dangerous": true}, {"name": "Reboot", "icon": "cached", "description": "Reboot the system", "command": ["reboot"], "dangerous": true}, {"name": "Logout", "icon": "exit_to_app", "description": "Log out of the current session", "command": ["logout"], "dangerous": true}, {"name": "Lock", "icon": "lock", "description": "Lock the current session", "command": ["ryoku-shell", "lock"]}, {"name": "Sleep", "icon": "bedtime", "description": "Suspend then hibernate", "command": ["suspendThenHibernate"]}, {"name": "Settings", "icon": "settings", "description": "Configure the shell", "command": ["qs", "ipc", "call", "shell", "openSurface", "", "settings"]}] }
+        readonly property ConfigList actions: ConfigList { store: root; path: ["launcher", "actions"]; fields: ({"enabled": true, "name": "", "icon": "", "description": "", "command": [], "dangerous": false}); defaults: [{"name": "Calculator", "icon": "calculate", "description": "Do simple maths equations (powered by Qalc)", "command": ["autocomplete", "calc"]}, {"name": "Scheme", "icon": "palette", "description": "Change the current colour scheme", "command": ["autocomplete", "scheme"]}, {"name": "Wallpaper", "icon": "image", "description": "Change the current wallpaper", "command": ["autocomplete", "wallpaper"]}, {"name": "Variant", "icon": "colors", "description": "Change the current scheme variant", "command": ["autocomplete", "variant"]}, {"name": "Random", "icon": "casino", "description": "Switch to a random wallpaper", "command": ["ryogami", "wallpaper", "random"]}, {"name": "Light", "icon": "light_mode", "description": "Change the scheme to light mode", "command": ["setMode", "light"]}, {"name": "Dark", "icon": "dark_mode", "description": "Change the scheme to dark mode", "command": ["setMode", "dark"]}, {"name": "Shutdown", "icon": "power_settings_new", "description": "Shutdown the system", "command": ["poweroff"], "dangerous": true}, {"name": "Reboot", "icon": "cached", "description": "Reboot the system", "command": ["reboot"], "dangerous": true}, {"name": "Logout", "icon": "exit_to_app", "description": "Log out of the current session", "command": ["logout"], "dangerous": true}, {"name": "Lock", "icon": "lock", "description": "Lock the current session", "command": ["ryoku-shell", "lock"]}, {"name": "Sleep", "icon": "bedtime", "description": "Suspend then hibernate", "command": ["suspendThenHibernate"]}, {"name": "Settings", "icon": "settings", "description": "Configure the shell", "command": ["qs", "ipc", "call", "shell", "openSurface", "", "settings"]}] }
     }
     readonly property QtObject lock: QtObject {
         property bool enabled: root._v(["lock", "enabled"], true)
-        onEnabledChanged: if (root._ready) root.set(["lock", "enabled"], enabled)
+        onEnabledChanged: root._w(this, ["lock", "enabled"])
+        property bool hidden: root._v(["lock", "hidden"], false)
+        onHiddenChanged: root._w(this, ["lock", "hidden"])
         property bool useWallpaper: root._v(["lock", "useWallpaper"], false)
-        onUseWallpaperChanged: if (root._ready) root.set(["lock", "useWallpaper"], useWallpaper)
+        onUseWallpaperChanged: root._w(this, ["lock", "useWallpaper"])
         property bool recolourLogo: root._v(["lock", "recolourLogo"], true)
-        onRecolourLogoChanged: if (root._ready) root.set(["lock", "recolourLogo"], recolourLogo)
+        onRecolourLogoChanged: root._w(this, ["lock", "recolourLogo"])
         property bool enableFprint: root._v(["lock", "enableFprint"], true)
-        onEnableFprintChanged: if (root._ready) root.set(["lock", "enableFprint"], enableFprint)
+        onEnableFprintChanged: root._w(this, ["lock", "enableFprint"])
         property int maxFprintTries: root._v(["lock", "maxFprintTries"], 3)
-        onMaxFprintTriesChanged: if (root._ready) root.set(["lock", "maxFprintTries"], maxFprintTries)
-        property bool enableHowdy: root._v(["lock", "enableHowdy"], true)
-        onEnableHowdyChanged: if (root._ready) root.set(["lock", "enableHowdy"], enableHowdy)
-        property int maxHowdyTries: root._v(["lock", "maxHowdyTries"], 3)
-        onMaxHowdyTriesChanged: if (root._ready) root.set(["lock", "maxHowdyTries"], maxHowdyTries)
-        property bool triggerHowdyOnWake: root._v(["lock", "triggerHowdyOnWake"], true)
-        onTriggerHowdyOnWakeChanged: if (root._ready) root.set(["lock", "triggerHowdyOnWake"], triggerHowdyOnWake)
+        onMaxFprintTriesChanged: root._w(this, ["lock", "maxFprintTries"])
+        property bool enableFaceAuth: root._v(["lock", "enableFaceAuth"], true)
+        onEnableFaceAuthChanged: root._w(this, ["lock", "enableFaceAuth"])
+        property int faceAuthProvider: root._e(["lock", "faceAuthProvider"], ["Howdy", "Visage"], 0)
+        onFaceAuthProviderChanged: root._w(this, ["lock", "faceAuthProvider"], ["Howdy", "Visage"])
+        property int maxFaceAuthTries: root._v(["lock", "maxFaceAuthTries"], 3)
+        onMaxFaceAuthTriesChanged: root._w(this, ["lock", "maxFaceAuthTries"])
+        property bool triggerFaceAuthOnWake: root._v(["lock", "triggerFaceAuthOnWake"], true)
+        onTriggerFaceAuthOnWakeChanged: root._w(this, ["lock", "triggerFaceAuthOnWake"])
         property bool hideNotifs: root._v(["lock", "hideNotifs"], false)
-        onHideNotifsChanged: if (root._ready) root.set(["lock", "hideNotifs"], hideNotifs)
+        onHideNotifsChanged: root._w(this, ["lock", "hideNotifs"])
         property bool enableSessionControls: root._v(["lock", "enableSessionControls"], false)
-        onEnableSessionControlsChanged: if (root._ready) root.set(["lock", "enableSessionControls"], enableSessionControls)
+        onEnableSessionControlsChanged: root._w(this, ["lock", "enableSessionControls"])
     }
     readonly property QtObject nexus: QtObject {
         property int wallpapersPerRow: root._v(["nexus", "wallpapersPerRow"], 4)
-        onWallpapersPerRowChanged: if (root._ready) root.set(["nexus", "wallpapersPerRow"], wallpapersPerRow)
+        onWallpapersPerRowChanged: root._w(this, ["nexus", "wallpapersPerRow"])
         property int maxNetworksShown: root._v(["nexus", "maxNetworksShown"], 5)
-        onMaxNetworksShownChanged: if (root._ready) root.set(["nexus", "maxNetworksShown"], maxNetworksShown)
+        onMaxNetworksShownChanged: root._w(this, ["nexus", "maxNetworksShown"])
         property int networkRescanInterval: root._v(["nexus", "networkRescanInterval"], 15000)
-        onNetworkRescanIntervalChanged: if (root._ready) root.set(["nexus", "networkRescanInterval"], networkRescanInterval)
+        onNetworkRescanIntervalChanged: root._w(this, ["nexus", "networkRescanInterval"])
     }
     readonly property QtObject notifs: QtObject {
         property bool expire: root._v(["notifs", "expire"], true)
-        onExpireChanged: if (root._ready) root.set(["notifs", "expire"], expire)
+        onExpireChanged: root._w(this, ["notifs", "expire"])
         property int fullscreen: root._e(["notifs", "fullscreen"], ["On", "Off"], 0)
-        onFullscreenChanged: if (root._ready) root.set(["notifs", "fullscreen"], fullscreen)
+        onFullscreenChanged: root._w(this, ["notifs", "fullscreen"], ["On", "Off"])
         property int defaultExpireTimeout: root._v(["notifs", "defaultExpireTimeout"], 5000)
-        onDefaultExpireTimeoutChanged: if (root._ready) root.set(["notifs", "defaultExpireTimeout"], defaultExpireTimeout)
+        onDefaultExpireTimeoutChanged: root._w(this, ["notifs", "defaultExpireTimeout"])
         property int fullscreenExpireTimeout: root._v(["notifs", "fullscreenExpireTimeout"], 2000)
-        onFullscreenExpireTimeoutChanged: if (root._ready) root.set(["notifs", "fullscreenExpireTimeout"], fullscreenExpireTimeout)
+        onFullscreenExpireTimeoutChanged: root._w(this, ["notifs", "fullscreenExpireTimeout"])
         property real clearThreshold: root._v(["notifs", "clearThreshold"], 0.3)
-        onClearThresholdChanged: if (root._ready) root.set(["notifs", "clearThreshold"], clearThreshold)
+        onClearThresholdChanged: root._w(this, ["notifs", "clearThreshold"])
         property int expandThreshold: root._v(["notifs", "expandThreshold"], 20)
-        onExpandThresholdChanged: if (root._ready) root.set(["notifs", "expandThreshold"], expandThreshold)
+        onExpandThresholdChanged: root._w(this, ["notifs", "expandThreshold"])
         property bool actionOnClick: root._v(["notifs", "actionOnClick"], false)
-        onActionOnClickChanged: if (root._ready) root.set(["notifs", "actionOnClick"], actionOnClick)
+        onActionOnClickChanged: root._w(this, ["notifs", "actionOnClick"])
         property int groupPreviewNum: root._v(["notifs", "groupPreviewNum"], 3)
-        onGroupPreviewNumChanged: if (root._ready) root.set(["notifs", "groupPreviewNum"], groupPreviewNum)
+        onGroupPreviewNumChanged: root._w(this, ["notifs", "groupPreviewNum"])
         property bool openExpanded: root._v(["notifs", "openExpanded"], false)
-        onOpenExpandedChanged: if (root._ready) root.set(["notifs", "openExpanded"], openExpanded)
+        onOpenExpandedChanged: root._w(this, ["notifs", "openExpanded"])
     }
     readonly property QtObject osd: QtObject {
         property bool enabled: root._v(["osd", "enabled"], true)
-        onEnabledChanged: if (root._ready) root.set(["osd", "enabled"], enabled)
+        onEnabledChanged: root._w(this, ["osd", "enabled"])
         property int hideDelay: root._v(["osd", "hideDelay"], 2000)
-        onHideDelayChanged: if (root._ready) root.set(["osd", "hideDelay"], hideDelay)
+        onHideDelayChanged: root._w(this, ["osd", "hideDelay"])
         property bool enableBrightness: root._v(["osd", "enableBrightness"], true)
-        onEnableBrightnessChanged: if (root._ready) root.set(["osd", "enableBrightness"], enableBrightness)
+        onEnableBrightnessChanged: root._w(this, ["osd", "enableBrightness"])
         property bool enableMicrophone: root._v(["osd", "enableMicrophone"], false)
-        onEnableMicrophoneChanged: if (root._ready) root.set(["osd", "enableMicrophone"], enableMicrophone)
+        onEnableMicrophoneChanged: root._w(this, ["osd", "enableMicrophone"])
+        property bool showOnHover: root._v(["osd", "showOnHover"], true)
+        onShowOnHoverChanged: root._w(this, ["osd", "showOnHover"])
     }
     readonly property QtObject services: QtObject {
         property string weatherLocation: root._v(["services", "weatherLocation"], "")
-        onWeatherLocationChanged: if (root._ready) root.set(["services", "weatherLocation"], weatherLocation)
+        onWeatherLocationChanged: root._w(this, ["services", "weatherLocation"])
         property int weatherUnits: root._e(["services", "weatherUnits"], ["Auto", "Celsius", "Fahrenheit", "Kelvin"], 0)
-        onWeatherUnitsChanged: if (root._ready) root.set(["services", "weatherUnits"], weatherUnits)
+        onWeatherUnitsChanged: root._w(this, ["services", "weatherUnits"], ["Auto", "Celsius", "Fahrenheit", "Kelvin"])
         property int sensorUnits: root._e(["services", "sensorUnits"], ["Auto", "Celsius", "Fahrenheit", "Kelvin"], 1)
-        onSensorUnitsChanged: if (root._ready) root.set(["services", "sensorUnits"], sensorUnits)
+        onSensorUnitsChanged: root._w(this, ["services", "sensorUnits"], ["Auto", "Celsius", "Fahrenheit", "Kelvin"])
         property int dataUnits: root._e(["services", "dataUnits"], ["Binary", "Decimal"], 0)
-        onDataUnitsChanged: if (root._ready) root.set(["services", "dataUnits"], dataUnits)
+        onDataUnitsChanged: root._w(this, ["services", "dataUnits"], ["Binary", "Decimal"])
         property int clockFormat: root._e(["services", "clockFormat"], ["Auto", "TwelveHour", "TwentyFourHour"], 0)
-        onClockFormatChanged: if (root._ready) root.set(["services", "clockFormat"], clockFormat)
+        onClockFormatChanged: root._w(this, ["services", "clockFormat"], ["Auto", "TwelveHour", "TwentyFourHour"])
         property int gpuType: root._e(["services", "gpuType"], ["Auto", "Nvidia", "Generic", "None"], 0)
-        onGpuTypeChanged: if (root._ready) root.set(["services", "gpuType"], gpuType)
+        onGpuTypeChanged: root._w(this, ["services", "gpuType"], ["Auto", "Nvidia", "Generic", "None"])
         property int visualiserBars: root._v(["services", "visualiserBars"], 60)
-        onVisualiserBarsChanged: if (root._ready) root.set(["services", "visualiserBars"], visualiserBars)
+        onVisualiserBarsChanged: root._w(this, ["services", "visualiserBars"])
         property real audioIncrement: root._v(["services", "audioIncrement"], 0.1)
-        onAudioIncrementChanged: if (root._ready) root.set(["services", "audioIncrement"], audioIncrement)
+        onAudioIncrementChanged: root._w(this, ["services", "audioIncrement"])
         property real brightnessIncrement: root._v(["services", "brightnessIncrement"], 0.1)
-        onBrightnessIncrementChanged: if (root._ready) root.set(["services", "brightnessIncrement"], brightnessIncrement)
-        property real maxVolume: root._v(["services", "maxVolume"], 1.0)
-        onMaxVolumeChanged: if (root._ready) root.set(["services", "maxVolume"], maxVolume)
+        onBrightnessIncrementChanged: root._w(this, ["services", "brightnessIncrement"])
+        property real maxVolume: root._v(["services", "maxVolume"], 1)
+        onMaxVolumeChanged: root._w(this, ["services", "maxVolume"])
         property bool smartScheme: root._v(["services", "smartScheme"], true)
-        onSmartSchemeChanged: if (root._ready) root.set(["services", "smartScheme"], smartScheme)
+        onSmartSchemeChanged: root._w(this, ["services", "smartScheme"])
         property string defaultPlayer: root._v(["services", "defaultPlayer"], "Spotify")
-        onDefaultPlayerChanged: if (root._ready) root.set(["services", "defaultPlayer"], defaultPlayer)
-        readonly property ConfigList playerAliases: ConfigList { store: root; path: ["services", "playerAliases"]; defaults: [{"from": "com.github.th_ch.youtube_music", "to": "YT Music"}] }
+        onDefaultPlayerChanged: root._w(this, ["services", "defaultPlayer"])
+        readonly property ConfigList playerAliases: ConfigList { store: root; path: ["services", "playerAliases"]; fields: ({"from": "", "to": ""}); defaults: [{"from": "com.github.th_ch.youtube_music", "to": "YT Music"}] }
         property int lyricsBackend: root._e(["services", "lyricsBackend"], ["Auto", "Local", "LRCLIB", "NetEase"], 0)
-        onLyricsBackendChanged: if (root._ready) root.set(["services", "lyricsBackend"], lyricsBackend)
+        onLyricsBackendChanged: root._w(this, ["services", "lyricsBackend"], ["Auto", "Local", "LRCLIB", "NetEase"])
     }
     readonly property QtObject session: QtObject {
         property bool enabled: root._v(["session", "enabled"], true)
-        onEnabledChanged: if (root._ready) root.set(["session", "enabled"], enabled)
+        onEnabledChanged: root._w(this, ["session", "enabled"])
         property int dragThreshold: root._v(["session", "dragThreshold"], 30)
-        onDragThresholdChanged: if (root._ready) root.set(["session", "dragThreshold"], dragThreshold)
+        onDragThresholdChanged: root._w(this, ["session", "dragThreshold"])
         property bool vimKeybinds: root._v(["session", "vimKeybinds"], false)
-        onVimKeybindsChanged: if (root._ready) root.set(["session", "vimKeybinds"], vimKeybinds)
+        onVimKeybindsChanged: root._w(this, ["session", "vimKeybinds"])
         readonly property QtObject icons: QtObject {
             property string logout: root._v(["session", "icons", "logout"], "logout")
-            onLogoutChanged: if (root._ready) root.set(["session", "icons", "logout"], logout)
+            onLogoutChanged: root._w(this, ["session", "icons", "logout"])
             property string shutdown: root._v(["session", "icons", "shutdown"], "power_settings_new")
-            onShutdownChanged: if (root._ready) root.set(["session", "icons", "shutdown"], shutdown)
+            onShutdownChanged: root._w(this, ["session", "icons", "shutdown"])
             property string hibernate: root._v(["session", "icons", "hibernate"], "downloading")
-            onHibernateChanged: if (root._ready) root.set(["session", "icons", "hibernate"], hibernate)
+            onHibernateChanged: root._w(this, ["session", "icons", "hibernate"])
             property string reboot: root._v(["session", "icons", "reboot"], "cached")
-            onRebootChanged: if (root._ready) root.set(["session", "icons", "reboot"], reboot)
+            onRebootChanged: root._w(this, ["session", "icons", "reboot"])
         }
         readonly property QtObject commands: QtObject {
             property var logout: root._v(["session", "commands", "logout"], ["logout"])
-            onLogoutChanged: if (root._ready) root.set(["session", "commands", "logout"], logout)
+            onLogoutChanged: root._w(this, ["session", "commands", "logout"])
             property var shutdown: root._v(["session", "commands", "shutdown"], ["poweroff"])
-            onShutdownChanged: if (root._ready) root.set(["session", "commands", "shutdown"], shutdown)
+            onShutdownChanged: root._w(this, ["session", "commands", "shutdown"])
             property var hibernate: root._v(["session", "commands", "hibernate"], ["hibernate"])
-            onHibernateChanged: if (root._ready) root.set(["session", "commands", "hibernate"], hibernate)
+            onHibernateChanged: root._w(this, ["session", "commands", "hibernate"])
             property var reboot: root._v(["session", "commands", "reboot"], ["reboot"])
-            onRebootChanged: if (root._ready) root.set(["session", "commands", "reboot"], reboot)
+            onRebootChanged: root._w(this, ["session", "commands", "reboot"])
         }
+        property bool showOnHover: root._v(["session", "showOnHover"], false)
+        onShowOnHoverChanged: root._w(this, ["session", "showOnHover"])
     }
     readonly property QtObject sidebar: QtObject {
         property bool enabled: root._v(["sidebar", "enabled"], true)
-        onEnabledChanged: if (root._ready) root.set(["sidebar", "enabled"], enabled)
+        onEnabledChanged: root._w(this, ["sidebar", "enabled"])
         property bool showOnHover: root._v(["sidebar", "showOnHover"], false)
-        onShowOnHoverChanged: if (root._ready) root.set(["sidebar", "showOnHover"], showOnHover)
+        onShowOnHoverChanged: root._w(this, ["sidebar", "showOnHover"])
         property int minHoverThreshold: root._v(["sidebar", "minHoverThreshold"], 200)
-        onMinHoverThresholdChanged: if (root._ready) root.set(["sidebar", "minHoverThreshold"], minHoverThreshold)
+        onMinHoverThresholdChanged: root._w(this, ["sidebar", "minHoverThreshold"])
         property int dragThreshold: root._v(["sidebar", "dragThreshold"], 80)
-        onDragThresholdChanged: if (root._ready) root.set(["sidebar", "dragThreshold"], dragThreshold)
+        onDragThresholdChanged: root._w(this, ["sidebar", "dragThreshold"])
     }
     readonly property QtObject utilities: QtObject {
         property bool enabled: root._v(["utilities", "enabled"], true)
-        onEnabledChanged: if (root._ready) root.set(["utilities", "enabled"], enabled)
+        onEnabledChanged: root._w(this, ["utilities", "enabled"])
         property int maxToasts: root._v(["utilities", "maxToasts"], 4)
-        onMaxToastsChanged: if (root._ready) root.set(["utilities", "maxToasts"], maxToasts)
+        onMaxToastsChanged: root._w(this, ["utilities", "maxToasts"])
+        property bool showOnHover: root._v(["utilities", "showOnHover"], true)
+        onShowOnHoverChanged: root._w(this, ["utilities", "showOnHover"])
         readonly property QtObject cards: QtObject {
             property bool keepAwake: root._v(["utilities", "cards", "keepAwake"], true)
-            onKeepAwakeChanged: if (root._ready) root.set(["utilities", "cards", "keepAwake"], keepAwake)
+            onKeepAwakeChanged: root._w(this, ["utilities", "cards", "keepAwake"])
             property bool recorder: root._v(["utilities", "cards", "recorder"], true)
-            onRecorderChanged: if (root._ready) root.set(["utilities", "cards", "recorder"], recorder)
+            onRecorderChanged: root._w(this, ["utilities", "cards", "recorder"])
             property bool quickToggles: root._v(["utilities", "cards", "quickToggles"], true)
-            onQuickTogglesChanged: if (root._ready) root.set(["utilities", "cards", "quickToggles"], quickToggles)
+            onQuickTogglesChanged: root._w(this, ["utilities", "cards", "quickToggles"])
         }
         readonly property QtObject toasts: QtObject {
             property string fullscreen: root._v(["utilities", "toasts", "fullscreen"], "off")
-            onFullscreenChanged: if (root._ready) root.set(["utilities", "toasts", "fullscreen"], fullscreen)
+            onFullscreenChanged: root._w(this, ["utilities", "toasts", "fullscreen"])
             property bool configLoaded: root._v(["utilities", "toasts", "configLoaded"], true)
-            onConfigLoadedChanged: if (root._ready) root.set(["utilities", "toasts", "configLoaded"], configLoaded)
+            onConfigLoadedChanged: root._w(this, ["utilities", "toasts", "configLoaded"])
             property bool chargingChanged: root._v(["utilities", "toasts", "chargingChanged"], true)
-            onChargingChangedChanged: if (root._ready) root.set(["utilities", "toasts", "chargingChanged"], chargingChanged)
+            onChargingChangedChanged: root._w(this, ["utilities", "toasts", "chargingChanged"])
             property bool gameModeChanged: root._v(["utilities", "toasts", "gameModeChanged"], true)
-            onGameModeChangedChanged: if (root._ready) root.set(["utilities", "toasts", "gameModeChanged"], gameModeChanged)
+            onGameModeChangedChanged: root._w(this, ["utilities", "toasts", "gameModeChanged"])
             property bool dndChanged: root._v(["utilities", "toasts", "dndChanged"], true)
-            onDndChangedChanged: if (root._ready) root.set(["utilities", "toasts", "dndChanged"], dndChanged)
+            onDndChangedChanged: root._w(this, ["utilities", "toasts", "dndChanged"])
             property bool audioOutputChanged: root._v(["utilities", "toasts", "audioOutputChanged"], true)
-            onAudioOutputChangedChanged: if (root._ready) root.set(["utilities", "toasts", "audioOutputChanged"], audioOutputChanged)
+            onAudioOutputChangedChanged: root._w(this, ["utilities", "toasts", "audioOutputChanged"])
             property bool audioInputChanged: root._v(["utilities", "toasts", "audioInputChanged"], true)
-            onAudioInputChangedChanged: if (root._ready) root.set(["utilities", "toasts", "audioInputChanged"], audioInputChanged)
+            onAudioInputChangedChanged: root._w(this, ["utilities", "toasts", "audioInputChanged"])
             property bool capsLockChanged: root._v(["utilities", "toasts", "capsLockChanged"], true)
-            onCapsLockChangedChanged: if (root._ready) root.set(["utilities", "toasts", "capsLockChanged"], capsLockChanged)
+            onCapsLockChangedChanged: root._w(this, ["utilities", "toasts", "capsLockChanged"])
             property bool numLockChanged: root._v(["utilities", "toasts", "numLockChanged"], true)
-            onNumLockChangedChanged: if (root._ready) root.set(["utilities", "toasts", "numLockChanged"], numLockChanged)
+            onNumLockChangedChanged: root._w(this, ["utilities", "toasts", "numLockChanged"])
             property bool kbLayoutChanged: root._v(["utilities", "toasts", "kbLayoutChanged"], true)
-            onKbLayoutChangedChanged: if (root._ready) root.set(["utilities", "toasts", "kbLayoutChanged"], kbLayoutChanged)
+            onKbLayoutChangedChanged: root._w(this, ["utilities", "toasts", "kbLayoutChanged"])
             property bool kbLimit: root._v(["utilities", "toasts", "kbLimit"], true)
-            onKbLimitChanged: if (root._ready) root.set(["utilities", "toasts", "kbLimit"], kbLimit)
+            onKbLimitChanged: root._w(this, ["utilities", "toasts", "kbLimit"])
             property bool vpnChanged: root._v(["utilities", "toasts", "vpnChanged"], true)
-            onVpnChangedChanged: if (root._ready) root.set(["utilities", "toasts", "vpnChanged"], vpnChanged)
+            onVpnChangedChanged: root._w(this, ["utilities", "toasts", "vpnChanged"])
             property bool nowPlaying: root._v(["utilities", "toasts", "nowPlaying"], false)
-            onNowPlayingChanged: if (root._ready) root.set(["utilities", "toasts", "nowPlaying"], nowPlaying)
+            onNowPlayingChanged: root._w(this, ["utilities", "toasts", "nowPlaying"])
         }
         readonly property QtObject vpn: QtObject {
             property bool enabled: root._v(["utilities", "vpn", "enabled"], false)
-            onEnabledChanged: if (root._ready) root.set(["utilities", "vpn", "enabled"], enabled)
-            readonly property ConfigList provider: ConfigList { store: root; path: ["utilities", "vpn", "provider"]; defaults: [] }
+            onEnabledChanged: root._w(this, ["utilities", "vpn", "enabled"])
+            readonly property ConfigList provider: ConfigList { store: root; path: ["utilities", "vpn", "provider"]; fields: ({"id": "", "name": "", "displayName": "", "interface": "", "connectCmd": [], "disconnectCmd": []}); defaults: [] }
             property string selectedProvider: root._v(["utilities", "vpn", "selectedProvider"], "")
-            onSelectedProviderChanged: if (root._ready) root.set(["utilities", "vpn", "selectedProvider"], selectedProvider)
+            onSelectedProviderChanged: root._w(this, ["utilities", "vpn", "selectedProvider"])
         }
-        readonly property ConfigList quickToggles: ConfigList { store: root; path: ["utilities", "quickToggles"]; defaults: [{"id": "wifi", "enabled": true}, {"id": "bluetooth", "enabled": true}, {"id": "mic", "enabled": true}, {"id": "settings", "enabled": true}, {"id": "gameMode", "enabled": true}, {"id": "wallpaperPlaying", "enabled": true}, {"id": "dnd", "enabled": true}, {"id": "vpn", "enabled": false}] }
+        readonly property QtObject gameMode: QtObject {
+            property var options: root._v(["utilities", "gameMode", "options"], {"animations:enabled": 0, "decoration:shadow:enabled": 0, "decoration:blur:enabled": 0, "general:gaps_in": 0, "general:gaps_out": 0, "general:border_size": 1, "decoration:rounding": 0, "general:allow_tearing": 1})
+            onOptionsChanged: root._w(this, ["utilities", "gameMode", "options"])
+        }
+        readonly property ConfigList quickToggles: ConfigList { store: root; path: ["utilities", "quickToggles"]; fields: ({"id": "", "enabled": true}); defaults: [{"id": "wifi", "enabled": true}, {"id": "bluetooth", "enabled": true}, {"id": "mic", "enabled": true}, {"id": "settings", "enabled": true}, {"id": "gameMode", "enabled": true}, {"id": "wallpaperPlaying", "enabled": true}, {"id": "dnd", "enabled": true}, {"id": "vpn", "enabled": false}] }
     }
     readonly property QtObject paths: QtObject {
         property string wallpaperDir: root._v(["paths", "wallpaperDir"], root._std(StandardPaths.PicturesLocation) + "/Wallpapers")
-        onWallpaperDirChanged: if (root._ready) root.set(["paths", "wallpaperDir"], wallpaperDir)
+        onWallpaperDirChanged: root._w(this, ["paths", "wallpaperDir"])
         property string lyricsDir: root._v(["paths", "lyricsDir"], root._std(StandardPaths.MusicLocation) + "/Lyrics/")
-        onLyricsDirChanged: if (root._ready) root.set(["paths", "lyricsDir"], lyricsDir)
+        onLyricsDirChanged: root._w(this, ["paths", "lyricsDir"])
         property string sessionGif: root._v(["paths", "sessionGif"], "root:/assets/kurukuru.gif")
-        onSessionGifChanged: if (root._ready) root.set(["paths", "sessionGif"], sessionGif)
+        onSessionGifChanged: root._w(this, ["paths", "sessionGif"])
         property string mediaGif: root._v(["paths", "mediaGif"], "root:/assets/bongocat.gif")
-        onMediaGifChanged: if (root._ready) root.set(["paths", "mediaGif"], mediaGif)
+        onMediaGifChanged: root._w(this, ["paths", "mediaGif"])
         property string noNotifsPic: root._v(["paths", "noNotifsPic"], "root:/assets/dino.png")
-        onNoNotifsPicChanged: if (root._ready) root.set(["paths", "noNotifsPic"], noNotifsPic)
+        onNoNotifsPicChanged: root._w(this, ["paths", "noNotifsPic"])
         property string lockNoNotifsPic: root._v(["paths", "lockNoNotifsPic"], "root:/assets/dino.png")
-        onLockNoNotifsPicChanged: if (root._ready) root.set(["paths", "lockNoNotifsPic"], lockNoNotifsPic)
+        onLockNoNotifsPicChanged: root._w(this, ["paths", "lockNoNotifsPic"])
     }
 }

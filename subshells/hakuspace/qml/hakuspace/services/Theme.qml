@@ -65,6 +65,8 @@ QtObject {
     readonly property string accentSeed: accent.toString()
     readonly property color accentDark: accent
     readonly property color accentLight: accent
+    // HakuMenu's Theme tab draws its layout track on `panel` in light mode.
+    readonly property color panel: surface
     readonly property color surface: ShellSettingsStore.surfaceTone === "ink" ? role("surfaceContainerLowest", isLight ? Design.surfaceInkLight : Design.surfaceInkDark)
                                       : ShellSettingsStore.surfaceTone === "soft" ? role("surfaceContainer", isLight ? Design.surfaceSoftLight : Design.surfaceSoftDark)
                                       : role("surface", isLight ? Design.surfaceDefaultLight : Design.surfaceDefaultDark)

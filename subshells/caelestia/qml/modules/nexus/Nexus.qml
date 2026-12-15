@@ -34,7 +34,7 @@ Item {
     BlobGroup {
         id: blobGroup
 
-        smoothing: Tokens.rounding.medium
+        smoothing: root.Tokens.rounding.medium
         color: root.blobColour
     }
 

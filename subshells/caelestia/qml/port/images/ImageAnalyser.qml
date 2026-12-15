@@ -1,78 +1,51 @@
 import QtQuick
+import Quickshell
+import Quickshell.Io
 
-// The dominant colour (most common 5-bit-per-channel colour of the opaque pixels)
-// and mean luminance of an image file or an item, read through a Canvas.
+// The plugin's analyser over Quickshell's quantizer, which reads files: a path is read as
+// it is, an item (a tray icon) is first written to a private file.
 Item {
     id: root
 
     property string source
     property Item sourceItem
     property int rescaleSize: 128
-    property color dominantColour: "black"
-    property real luminance: 0
+    readonly property color dominantColour: quantizer.colors[0] ?? "black"
+    readonly property real luminance: {
+        const colours = Array.from(quantizer.colors);
+        return colours.reduce((sum, c) => sum + Math.sqrt(0.299 * c.r ** 2 + 0.587 * c.g ** 2 + 0.114 * c.b ** 2), 0) / (colours.length || 1);
+    }
 
     function requestUpdate(): void {
         if (sourceItem) {
-            if (sourceItem.width > 0 && sourceItem.height > 0 && sourceItem.visible)
-                sourceItem.grabToImage(result => canvas.analyse(result.url), Qt.size(rescaleSize, rescaleSize));
-        } else if (source) {
-            canvas.analyse(source.startsWith("/") ? "file://" + source : source);
+            if (sourceItem.width <= 0 || sourceItem.height <= 0 || !sourceItem.visible)
+                return;
+            sourceItem.grabToImage(result => {
+                const path = `${Quickshell.env("XDG_RUNTIME_DIR")}/caelestia-grab-${Math.random().toString(36).slice(2)}.png`;
+                if (!result.saveToFile(path))
+                    return;
+                quantizer.grab = path;
+                quantizer.source = Qt.url(`file://${path}`);
+            }, Qt.size(rescaleSize, rescaleSize));
+        } else {
+            quantizer.source = source ? Qt.url(source.startsWith("/") ? `file://${encodeURI(source)}` : source) : "";
         }
     }
 
     onSourceChanged: requestUpdate()
     onSourceItemChanged: requestUpdate()
 
-    width: 0
-    height: 0
+    ColorQuantizer {
+        id: quantizer
 
-    Canvas {
-        id: canvas
+        property string grab
 
-        property string pending
-
-        function analyse(url: string): void {
-            if (pending)
-                unloadImage(pending);
-            pending = url;
-            if (isImageLoaded(url))
-                requestPaint();
-            else
-                loadImage(url);
-        }
-
-        // drawn off-screen: the canvas must stay in the scene to paint
-        width: root.rescaleSize
-        height: root.rescaleSize
-        opacity: 0
-        renderTarget: Canvas.Image
-
-        onImageLoaded: requestPaint()
-        onPaint: {
-            if (!pending || !isImageLoaded(pending))
-                return;
-            const ctx = getContext("2d");
-            ctx.clearRect(0, 0, width, height);
-            ctx.drawImage(pending, 0, 0, width, height);
-            const px = ctx.getImageData(0, 0, width, height).data;
-            const counts = {};
-            let best = 0, bestCount = 0, lum = 0, n = 0;
-            for (let i = 0; i < px.length; i += 4) {
-                if (px[i + 3] === 0)
-                    continue;
-                const key = ((px[i] & 0xF8) << 16) | ((px[i + 1] & 0xF8) << 8) | (px[i + 2] & 0xF8);
-                const c = (counts[key] ?? 0) + 1;
-                counts[key] = c;
-                if (c > bestCount) {
-                    best = key;
-                    bestCount = c;
-                }
-                const r = px[i] / 255, g = px[i + 1] / 255, b = px[i + 2] / 255;
-                lum += Math.sqrt(0.299 * r * r + 0.587 * g * g + 0.114 * b * b);
-                n++;
-            }
-            root.dominantColour = Qt.rgba((best >> 16 & 0xFF) / 255, (best >> 8 & 0xFF) / 255, (best & 0xFF) / 255, 1);
-            root.luminance = n ? lum / n : 0;
+        depth: 3
+        rescaleSize: root.rescaleSize
+        onColorsChanged: {
+            if (grab)
+                Quickshell.execDetached(["rm", "-f", "--", grab]);
+            grab = "";
         }
     }
 }

@@ -16,29 +16,15 @@ Item {
     required property var modelData
     width: modelData ? modelData.width : 0
     height: modelData ? modelData.height : 0
+    readonly property var horizontalBounds: ScreenGeometry.horizontalBounds(width)
     property bool panelOpen: false
     property bool closing: false
     property bool forceBottomAttached: false
     property bool openedAtLeft: !forceBottomAttached && ChromeLayout.leftBarMode
     property bool openedAtBottom: forceBottomAttached || ScreenGeometry.bottomAttached
-    // Latch held-open autohide bar attachment so TrayMenuPanel avoids overlapping a revealed bar.
-    property bool openedWithHeldBar: false
-    readonly property string outputName: modelData ? modelData.name : ""
-    readonly property bool barHeldOpen: openedWithHeldBar || (panelOpen && ChromeLayout.statusBarAutoHide && !forceBottomAttached
-        && (UiState.activePanel === "tray" || ScreenGeometry.isStatusBarRevealed(ChromeLayout.statusEdge, outputName)))
-    readonly property real effectiveTopEdge: (ChromeLayout.topBarMode && (!ChromeLayout.statusBarAutoHide || barHeldOpen))
-        ? Theme.topBarHeight : ScreenGeometry.topBorderThickness
-    readonly property real effectiveLeftEdge: openedAtLeft
-        ? ((ChromeLayout.leftBarMode && (!ChromeLayout.statusBarAutoHide || barHeldOpen)) ? ScreenGeometry.leftBarWidth : ScreenGeometry.leftInset)
-        : ScreenGeometry.leftInset
-    readonly property real effectiveBottomReserve: openedAtBottom
-        ? (ChromeLayout.taskbarMode ? ScreenGeometry.taskbarHeight : ScreenGeometry.dockbarHeight + ScreenGeometry.bottomInset)
-        : (ChromeLayout.taskbarMode && (!ChromeLayout.statusBarAutoHide || barHeldOpen) ? ScreenGeometry.taskbarHeight : ScreenGeometry.bottomReservation(outputName))
-    readonly property real effectiveAvailableHeight: Math.max(0, height - effectiveTopEdge - effectiveBottomReserve)
-    readonly property var horizontalBounds: ({ start: effectiveLeftEdge, end: Math.max(effectiveLeftEdge, width - ScreenGeometry.rightInset) })
     readonly property real attachmentY: openedAtBottom
-        ? (height - effectiveBottomReserve)
-        : effectiveTopEdge
+        ? (ChromeLayout.taskbarMode ? height - ScreenGeometry.taskbarHeight : height - ScreenGeometry.dockbarHeight - ScreenGeometry.bottomInset)
+        : ScreenGeometry.chromeAttachmentY(height)
     function attachedBodyY(screenHeight, contentHeight, distance) {
         return openedAtBottom ? attachmentY - (distance || 0) - contentHeight : attachmentY + (distance || 0)
     }
@@ -51,7 +37,7 @@ Item {
     property Component panelComponent: null
     property var panelProps: ({})
     property var panelKey: null
-    property real maxPanelContentHeight: Math.max(0, root.effectiveAvailableHeight
+    property real maxPanelContentHeight: Math.max(0, ScreenGeometry.availableAttachedHeight(height)
         - Theme.hugRadius - 16 - Theme.pad)
     signal dismissed()
     readonly property var liveSafeZones: {
@@ -59,8 +45,8 @@ Item {
         var anchorVisual = localAnchorRect
         if (root.openedAtLeft) {
             // Keep hover corridors and the retained close mask above an exclusive Dock.
-            var usableHeight = Math.min(height, root.modelData.height - root.effectiveBottomReserve)
-            var sideBody = {x: root.effectiveLeftEdge, y: flare.start,
+            var usableHeight = Math.min(height, root.modelData.height - ScreenGeometry.bottomReservation(root.modelData.name))
+            var sideBody = {x: ScreenGeometry.contentLeftEdge, y: flare.start,
                 width: Math.max(flare.currentHeight, flare.naturalContentWidth + flare.horizontalPadding * 2),
                 height: Math.max(0, flare.end - flare.start)}
             var retainedSide = flare.interactionEnvelope
@@ -118,14 +104,10 @@ Item {
         if (panelOpen) {
             openedAtLeft = !forceBottomAttached && ChromeLayout.leftBarMode
             openedAtBottom = forceBottomAttached || ScreenGeometry.bottomAttached
-            openedWithHeldBar = ChromeLayout.statusBarAutoHide && !forceBottomAttached
-                && (UiState.activePanel === "tray" || ScreenGeometry.isStatusBarRevealed(ChromeLayout.statusEdge, outputName))
             closing = false
             Qt.callLater(function() { if (root && root.panelOpen) keyHandler.forceActiveFocus() })
         } else if (flare.currentHeight > 0) {
             closing = true
-        } else {
-            openedWithHeldBar = false
         }
     }
 
@@ -151,10 +133,10 @@ Item {
                 && (root.forceBottomAttached || root.openedAtBottom === ScreenGeometry.bottomAttached && root.openedAtLeft === ChromeLayout.leftBarMode)
                 && (root.panelOpen || root.closing)
             attach: root.openedAtLeft ? FlareHost.Left : root.openedAtBottom ? FlareHost.Bottom : FlareHost.Top
-            x: root.openedAtLeft ? root.effectiveLeftEdge : 0
+            x: root.openedAtLeft ? ScreenGeometry.contentLeftEdge : 0
             y: root.openedAtLeft ? 0 : root.attachmentY
             width: visualLayer.width - x
-            height: root.openedAtLeft ? visualLayer.height : root.effectiveAvailableHeight
+            height: root.openedAtLeft ? visualLayer.height : ScreenGeometry.availableAttachedHeight(visualLayer.height)
             transform: Matrix4x4 {
                 matrix: root.openedAtLeft ? Qt.matrix4x4(0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
                     : Qt.matrix4x4(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
@@ -207,7 +189,7 @@ Item {
         // Overlays visualLayer seamlessly in tiled mode; floats cleanly over fullscreen clients.
         Rectangle {
             id: contentSurface
-            x: root.openedAtLeft ? root.effectiveLeftEdge : flare.start
+            x: root.openedAtLeft ? ScreenGeometry.contentLeftEdge : flare.start
             y: root.openedAtLeft ? flare.start : root.openedAtBottom ? root.attachmentY - flare.currentHeight : root.attachmentY
             width: root.openedAtLeft ? flare.currentHeight : Math.max(0, flare.end - flare.start)
             height: root.openedAtLeft ? Math.max(0, flare.end - flare.start) : flare.currentHeight
@@ -271,10 +253,10 @@ Item {
             id: flare
             surfaceColor: "transparent"
             attach: root.openedAtLeft ? FlareHost.Left : root.openedAtBottom ? FlareHost.Bottom : FlareHost.Top
-            x: root.openedAtLeft ? root.effectiveLeftEdge : 0
+            x: root.openedAtLeft ? ScreenGeometry.contentLeftEdge : 0
             y: root.openedAtLeft ? 0 : root.attachmentY
             width: contentLayer.width - x
-            height: root.openedAtLeft ? contentLayer.height : root.effectiveAvailableHeight
+            height: root.openedAtLeft ? contentLayer.height : ScreenGeometry.availableAttachedHeight(contentLayer.height)
             anchorRect: root.anchorRect
             hostRect: root.hostRect
             // Cold side panels measure content only after their native output plane is configured.
@@ -282,21 +264,18 @@ Item {
             content: root.panelComponent
             contentProps: root.openedAtLeft ? Object.assign({}, root.panelProps, {
                 maxWidth: Math.max(1, Math.min(root.panelProps.maxWidth || contentLayer.width,
-                    contentLayer.width - root.effectiveLeftEdge - horizontalPadding * 2 - ScreenGeometry.rightInset)),
+                    contentLayer.width - ScreenGeometry.contentLeftEdge - horizontalPadding * 2 - ScreenGeometry.rightInset)),
                 maxHeight: Math.max(1, Math.min(root.panelProps.maxHeight || contentLayer.height,
-                    contentLayer.height - root.effectiveTopEdge - root.effectiveBottomReserve - verticalPadding * 2))
+                    contentLayer.height - ScreenGeometry.topBorderThickness - ScreenGeometry.bottomReservation(root.modelData ? root.modelData.name : "") - verticalPadding * 2))
             }) : root.panelProps
             contentKey: root.panelKey
             maxWidth: Math.min(400, Math.max(0, root.horizontalBounds.end - root.horizontalBounds.start))
             horizontalPadding: 22
-            wBounds: root.openedAtLeft ? ({start: root.effectiveTopEdge,
-                end: Math.max(root.effectiveTopEdge, contentLayer.height - root.effectiveBottomReserve)})
-                : root.horizontalBounds
+            wBounds: root.openedAtLeft ? ({start: ScreenGeometry.topBorderThickness,
+                end: Math.max(ScreenGeometry.topBorderThickness, contentLayer.height - ScreenGeometry.bottomReservation(root.modelData ? root.modelData.name : ""))})
+                : ScreenGeometry.horizontalBounds(contentLayer.width)
             onSettled: (isShown) => {
-                if (!isShown && !root.panelOpen) {
-                    root.closing = false
-                    root.openedWithHeldBar = false
-                }
+                if (!isShown && !root.panelOpen) root.closing = false
             }
         }
     }

@@ -2,11 +2,11 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import "../../port/hyprland"
 import "../../config"
 import "../../port/i18n"
 import "../../components"
 import "../../services"
-import Ryoku.Ui.Singletons
 
 ColumnLayout {
     id: root
@@ -93,10 +93,12 @@ ColumnLayout {
 
             WButton {
                 required property int index
-                readonly property int wsId: Math.floor((Hypr.activeWsId - 1) / 10) * 10 + index + 1
-                readonly property bool isCurrent: root.client?.workspace.id === wsId
+                readonly property int wsId: Math.floor((Math.max(1, Hypr.activeWsNumber) - 1) / 10) * 10 + index + 1
+                readonly property bool isCurrent: root.client?.workspace?.address === String(wsId)
 
-                onClicked: Wm.moveWindowToWorkspace(root.client?.address ?? "", wsId)
+                onClicked: {
+                    Hypr.dispatch(`hl.dsp.window.move({ window = "address:0x${root.client?.address}", workspace = "${wsId}", follow = true })`);
+                }
 
                 color: isCurrent ? Colours.tPalette.m3surfaceContainerHighest : Colours.palette.m3tertiaryContainer
                 textColor: isCurrent ? Colours.palette.m3onSurface : Colours.palette.m3onTertiaryContainer
@@ -117,17 +119,31 @@ ColumnLayout {
         WButton {
             color: Colours.palette.m3secondaryContainer
             textColor: Colours.palette.m3onSecondaryContainer
+            visible: Hyprland.canFloat
             text: root.client?.lastIpcObject.floating ? Tr.tr("Tile") : Tr.tr("Float")
-            visible: Wm.caps.windowFloat === true
-            onClicked: Wm.floatWindow(root.client?.address ?? "")
+            onClicked: Hypr.dispatch(`hl.dsp.window.float({ window = "address:0x${root.client?.address}" })`)
         }
 
+        Loader {
+            asynchronous: true
+            active: false // Ryoku has no pin action
+            Layout.fillWidth: active
+            Layout.leftMargin: active ? 0 : -parent.spacing
+            Layout.rightMargin: active ? 0 : -parent.spacing
+
+            sourceComponent: WButton {
+                color: Colours.palette.m3secondaryContainer
+                textColor: Colours.palette.m3onSecondaryContainer
+                text: root.client?.lastIpcObject.pinned ? Tr.tr("Unpin") : Tr.tr("Pin")
+                onClicked: Hypr.dispatch(`hl.dsp.window.pin({ window = "address:0x${root.client?.address}" })`)
+            }
+        }
 
         WButton {
             color: Colours.palette.m3errorContainer
             textColor: Colours.palette.m3onErrorContainer
             text: Tr.tr("Kill")
-            onClicked: Wm.closeWindow(root.client?.address ?? "")
+            onClicked: Hypr.dispatch(`hl.dsp.window.kill({ window = "address:0x${root.client?.address}" })`)
         }
     }
 

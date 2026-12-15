@@ -4,9 +4,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import shell.services as ShellServices
 import "../config"
 import "../port/images"
+import "../port/state"
 import "."
 import "../utils"
 
@@ -14,51 +14,14 @@ Singleton {
     id: root
 
     property bool showPreview
-    property string scheme: "Ryoku"
-    property string flavour: "Ryoku"
+    property string scheme
+    property string flavour
     readonly property bool light: showPreview ? previewLight : currentLight
-    property bool currentLight: current.m3surface.hslLightness > 0.5
+    property bool currentLight
     property bool previewLight
     readonly property M3Palette palette: showPreview ? preview : current
     readonly property M3TPalette tPalette: M3TPalette {}
-    readonly property M3Palette current: M3Palette {
-        m3background: ShellServices.Theme.surface
-        m3onBackground: ShellServices.Theme.onSurface
-        m3surface: ShellServices.Theme.surface
-        m3surfaceDim: ShellServices.Theme.surfaceContainerLow
-        m3surfaceBright: ShellServices.Theme.surfaceContainerHigh
-        m3surfaceContainerLowest: ShellServices.Theme.surfaceContainerLowest
-        m3surfaceContainerLow: ShellServices.Theme.surfaceContainerLow
-        m3surfaceContainer: ShellServices.Theme.surfaceContainer
-        m3surfaceContainerHigh: ShellServices.Theme.surfaceContainerHigh
-        m3surfaceContainerHighest: ShellServices.Theme.surfaceContainerHighest
-        m3onSurface: ShellServices.Theme.onSurface
-        m3surfaceVariant: ShellServices.Theme.surfaceVariant
-        m3onSurfaceVariant: ShellServices.Theme.onSurfaceVariant
-        m3inverseSurface: ShellServices.Theme.inverseSurface
-        m3inverseOnSurface: ShellServices.Theme.inverseOnSurface
-        m3outline: ShellServices.Theme.outline
-        m3outlineVariant: ShellServices.Theme.outlineVariant
-        m3shadow: ShellServices.Theme.shadow
-        m3scrim: ShellServices.Theme.scrim
-        m3surfaceTint: ShellServices.Theme.surfaceTint
-        m3primary: ShellServices.Theme.primary
-        m3onPrimary: ShellServices.Theme.onPrimary
-        m3primaryContainer: ShellServices.Theme.primaryContainer
-        m3onPrimaryContainer: ShellServices.Theme.onPrimaryContainer
-        m3secondary: ShellServices.Theme.secondary
-        m3onSecondary: ShellServices.Theme.onSecondary
-        m3secondaryContainer: ShellServices.Theme.secondaryContainer
-        m3onSecondaryContainer: ShellServices.Theme.onSecondaryContainer
-        m3tertiary: ShellServices.Theme.tertiary
-        m3onTertiary: ShellServices.Theme.onTertiary
-        m3tertiaryContainer: ShellServices.Theme.tertiaryContainer
-        m3onTertiaryContainer: ShellServices.Theme.onTertiaryContainer
-        m3error: ShellServices.Theme.error
-        m3onError: ShellServices.Theme.onError
-        m3errorContainer: ShellServices.Theme.errorContainer
-        m3onErrorContainer: ShellServices.Theme.onErrorContainer
-    }
+    readonly property M3Palette current: M3Palette {}
     readonly property M3Palette preview: M3Palette {}
     readonly property Transparency transparency: Transparency {}
     readonly property alias wallLuminance: analyser.luminance
@@ -120,10 +83,33 @@ Singleton {
         Quickshell.execDetached(["ryoku-hub", "desktop", "matugen", "set", JSON.stringify({ mode })]);
     }
 
-    function reloadHyprRules(): void {}
+    function reloadHyprRules(): void {
+        const rule = `eval hl.layer_rule({ match = { namespace = "caelestia-drawers" }, %1 = %2 })`;
+        Hypr.extras.batchMessage([rule.arg("blur").arg(transparency.enabled), rule.arg("ignore_alpha").arg(Math.max(0, transparency.base - 0.03))]);
+    }
 
-    function requestReloadHyprRules(): void {}
+    function requestReloadHyprRules(): void {
+        if (cooldownTimer.running) {
+            root.cooldownPending = true;
+        } else {
+            root.reloadHyprRules();
+            cooldownTimer.restart();
+        }
+    }
 
+    Component.onCompleted: root.requestReloadHyprRules()
+
+    Connections {
+        function onConfigReloaded(): void {
+            root.reloadHyprRules();
+        }
+
+        target: Hypr
+    }
+
+    ThemeScheme {
+        onLoaded: root.load(text(), false)
+    }
 
     ImageAnalyser {
         id: analyser
@@ -131,6 +117,18 @@ Singleton {
         source: Wallpapers.current
     }
 
+    Timer {
+        id: cooldownTimer
+
+        interval: 30
+        onTriggered: {
+            if (root.cooldownPending) {
+                root.cooldownPending = false;
+                root.reloadHyprRules();
+                restart();
+            }
+        }
+    }
 
     Timer {
         id: cAnimCompleteTimer

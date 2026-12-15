@@ -59,7 +59,8 @@ ClippingRectangle {
     // The strength of the reflection across the glass (0 = none).
     property real glare: 0.16
     // The mesh as a whole (the tile has its own strength in it): 0 = none, 1 = as drawn.
-    property real meshStrength: 1
+    // As drawn it stripes the picture; low, it only reads as a screen.
+    property real meshStrength: 0.15
 
     // A phone's glass: how far in from the face's edge it starts and how round it is.
     readonly property real inset: mt.phoneScreenInset

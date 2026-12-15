@@ -117,7 +117,7 @@ Singleton {
                     newSinks.push(node);
                 else if (node.audio)
                     newSources.push(node);
-            } else if (node.audio) {
+            } else if (node.audio && node.name !== "cava") { // Ryoku's own capture
                 newStreams.push(node);
             }
         }
@@ -181,7 +181,6 @@ Singleton {
 
     BeatTracker {
         id: beatTracker
-        provider: cava
     }
 
     IpcHandler {

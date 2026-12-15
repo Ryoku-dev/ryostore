@@ -1,7 +1,9 @@
-pragma ComponentBehavior: Bound
-
 import QtQuick
-import "../../components"
+
+// The plugin's list: it lays delegates out by their final height while they animate, keeps a
+// removed one until its animation ends, and reports resizes above the viewport.
+// ponytail: every row gets a delegate, upstream only the visible ones. Cull by `viewport`
+// if a list here ever holds hundreds.
 Item {
     id: root
 
@@ -9,11 +11,11 @@ Item {
     property Component delegate: null
 
     property real spacing: 0
-    readonly property alias contentHeight: listView.contentHeight
-    readonly property real layoutHeight: _layoutHeight
+    readonly property alias contentHeight: priv.contentHeight
+    readonly property alias layoutHeight: priv.layoutHeight
     property real contentY: 0
 
-    property rect viewport: Qt.rect(0, 0, 0, 0)
+    property rect viewport
     property bool useCustomViewport: false
     property real cacheBuffer: 0
     property bool cullDelegates: true
@@ -23,198 +25,220 @@ Item {
     property int removeDuration: 300
     property int readyDelay: 0
 
-    readonly property alias count: listView.count
-
-    property real _layoutHeight: 0
-    property bool _populated: false
+    readonly property alias count: priv.count
+    // Changes whenever the index to item mapping does, for bindings on itemAtIndex().
+    readonly property alias itemsDirty: priv.itemsDirty
 
     signal viewportAdjustNeeded(delta: real)
 
     function itemAtIndex(index: int): Item {
-        return listView.itemAtIndex(index);
+        return priv.items[index] ?? null;
     }
 
     function itemAt(x: real, y: real): Item {
-        return listView.itemAt(x, y + listView.contentY);
+        if (x < 0 || x >= width)
+            return null;
+        return priv.items.find(i => i.visible && y >= i.y + contentY && y < i.y + contentY + priv.visibleHeight(i)) ?? null;
     }
 
-    function _recalcLayoutHeight(): void {
-        const kids = listView.contentItem.children;
-        let total = 0;
-        let hasItem = false;
-        for (let i = 0; i < kids.length; ++i) {
-            const item = kids[i];
-            if (!item || item.removing)
-                continue;
-            const h = item.preferredHeight !== undefined && item.preferredHeight >= 0 ? item.preferredHeight : item.implicitHeight;
-            if (h <= 0)
-                continue;
-            if (hasItem)
-                total += root.spacing;
-            hasItem = true;
-            total += h;
-        }
-        root._layoutHeight = total;
-    }
-
-    onSpacingChanged: _recalcLayoutHeight()
-
-    onModelChanged: {
-        _populated = false;
-        Qt.callLater(() => {
-            root._populated = true;
-            root._recalcLayoutHeight();
-        });
-    }
-
+    onModelChanged: priv.reset()
+    onDelegateChanged: priv.reset()
+    onSpacingChanged: priv.relayout()
+    onContentYChanged: priv.relayout()
+    onWidthChanged: priv.items.forEach(i => i.width = width)
     Component.onCompleted: {
-        Qt.callLater(() => {
-            root._populated = true;
-            root._recalcLayoutHeight();
-        });
+        priv.complete = true;
+        priv.reset();
     }
 
-    ListView {
-        id: listView
+    QtObject {
+        id: priv
 
-        anchors.left: parent.left
-        anchors.right: parent.right
-        height: 1
-        contentWidth: width
-        interactive: false
-        reuseItems: false
-        // Outer Flickable owns scrolling; keep all notification delegates instantiated for exact layoutHeight.
-        cacheBuffer: 100000
-        spacing: root.spacing
-        model: root.model
-        delegate: root.delegate
+        property bool complete: false
+        property real contentHeight: 0
+        property real layoutHeight: 0
+        property int count: 0
+        property int itemsDirty: 0
+        property var items: []
+        property var dying: []
 
-        populate: Transition {}
-
-        add: Transition {
-            enabled: root._populated
-
-            SequentialAnimation {
-                PropertyAction {
-                    property: "animationsEnabled"
-                    value: false
-                }
-                PropertyAction {
-                    property: "adding"
-                    value: true
-                }
-                PropertyAction {
-                    property: "animationsEnabled"
-                    value: true
-                }
-                PauseAnimation {
-                    duration: Math.max(1, root.readyDelay)
-                }
-                PropertyAction {
-                    property: "adding"
-                    value: false
-                }
-            }
+        function layoutHeightOf(item: Item): real {
+            return item.lazy.preferredHeight >= 0 ? item.lazy.preferredHeight : item.implicitHeight;
         }
 
-        displaced: Transition {
-            PropertyAction {
-                property: "animationsEnabled"
-                value: true
-            }
-            PropertyAction {
-                property: "adding"
-                value: false
-            }
-            Anim {
-                properties: "y"
-            }
+        function visibleHeight(item: Item): real {
+            return item.lazy.visibleHeight >= 0 ? item.lazy.visibleHeight : layoutHeightOf(item);
         }
 
-        remove: Transition {
-            SequentialAnimation {
-                PropertyAction {
-                    property: "ListView.delayRemove"
-                    value: true
-                }
-                PropertyAction {
-                    property: "removing"
-                    value: true
-                }
-                PauseAnimation {
-                    duration: root.removeDuration
-                }
-                PropertyAction {
-                    property: "ListView.delayRemove"
-                    value: false
-                }
+        function create(index: int, adding: bool): Item {
+            const item = root.delegate.createObject(root, {
+                index,
+                modelData: root.model.values[index],
+                width: root.width,
+                visible: false,
+                "lazy.adding": adding
+            });
+            if (!item)
+                return console.error("LazyListView:", root.delegate.errorString());
+            let known = layoutHeightOf(item);
+            const resized = () => {
+                const height = layoutHeightOf(item);
+                const top = root.useCustomViewport ? root.viewport.y : root.contentY;
+                if (item.lazy.ready && !item.lazy.removing && item.lazy.trackViewport && height !== known && item.lazy.layoutY + root.contentY < top)
+                    root.viewportAdjustNeeded(height - known);
+                known = height;
+                Qt.callLater(relayout);
+            };
+            item.implicitHeightChanged.connect(resized);
+            item.lazy.preferredHeightChanged.connect(resized);
+            item.lazy.visibleHeightChanged.connect(() => Qt.callLater(relayout));
+            return item;
+        }
+
+        function insert(first: int, last: int, adding: bool): void {
+            if (!root.delegate)
+                return;
+            for (let i = first; i <= last; i++) {
+                const item = create(i, adding);
+                if (item)
+                    items.splice(i, 0, item);
             }
+            mapped();
+            relayout();
+            reveal.restart();
+        }
+
+        function remove(first: int, last: int): void {
+            for (const item of items.splice(first, last - first + 1)) {
+                if (!item.lazy.ready || root.removeDuration <= 0) {
+                    drop(item);
+                    continue;
+                }
+                dying.push(item);
+                item.lazy.removing = true;
+                expiry.createObject(item, {
+                    item
+                });
+            }
+            mapped();
+            Qt.callLater(relayout);
+        }
+
+        function drop(item: Item): void {
+            dying = dying.filter(i => i !== item);
+            item.visible = false;
+            item.destroy();
+            Qt.callLater(relayout);
+        }
+
+        function mapped(): void {
+            items.forEach((item, i) => item.index = i);
+            count = items.length;
+            itemsDirty++;
+        }
+
+        function refresh(): void {
+            items.forEach((item, i) => item.modelData = root.model.values[i]);
+        }
+
+        function reset(): void {
+            if (!complete)
+                return;
+            for (const item of items.concat(dying))
+                drop(item);
+            items = [];
+            const rows = root.model?.values.length ?? 0;
+            if (rows > 0)
+                insert(0, rows - 1, false);
+            else
+                mapped();
+        }
+
+        // Only rows with a height take spacing, so a collapsed one leaves no gap.
+        function relayout(): void {
+            let y = 0;
+            let visible = 0;
+            for (const item of items) {
+                if (!item)
+                    continue;
+                const height = layoutHeightOf(item);
+                const shown = visibleHeight(item);
+                const target = y > 0 && height > 0 ? y + root.spacing : y;
+                const seen = visible > 0 && shown > 0 ? visible + root.spacing : visible;
+                if (!item.lazy.ready)
+                    item.y = seen - root.contentY;
+                else if (height > 0)
+                    item.y = target - root.contentY;
+                item.lazy.layoutY = target - root.contentY;
+                if (height > 0)
+                    y = target + height;
+                if (shown > 0)
+                    visible = seen + shown;
+            }
+            for (const item of dying) {
+                const shown = visibleHeight(item);
+                if (shown > 0)
+                    visible = Math.max(visible, item.y + shown);
+            }
+            layoutHeight = y;
+            contentHeight = visible;
         }
     }
 
-    // Delayed binding prevents ListView geometryChange -> contentHeight binding loops.
-    Binding {
-        target: listView
-        property: "height"
-        value: Math.max(1, listView.contentHeight)
-        delayed: true
+    // New rows get a moment to lay out unseen before they animate in.
+    Timer {
+        id: reveal
+
+        interval: root.readyDelay
+        onTriggered: {
+            for (const item of priv.items) {
+                if (item.lazy.ready)
+                    continue;
+                item.visible = true;
+                item.lazy.adding = false;
+                item.lazy.ready = true;
+            }
+            priv.relayout();
+        }
     }
 
-    Instantiator {
-        model: listView.contentItem.children
+    Component {
+        id: expiry
 
-        delegate: QtObject {
-            id: tracker
+        Timer {
+            property Item item
 
-            required property var modelData
-            property real prevHeight: -1
-            property bool heightKnown: false
+            interval: root.removeDuration
+            running: true
+            onTriggered: priv.drop(item)
+        }
+    }
 
-            function currentPreferredHeight(): real {
-                if (!modelData || modelData.removing)
-                    return 0;
-                if (modelData.preferredHeight !== undefined && modelData.preferredHeight >= 0)
-                    return modelData.preferredHeight;
-                return modelData.implicitHeight;
-            }
-
-            function handleHeightChange(): void {
-                const h = currentPreferredHeight();
-                if (heightKnown && !modelData.removing && Math.abs(h - prevHeight) > 0.01) {
-                    const vpTop = root.useCustomViewport ? root.viewport.y : root.contentY;
-                    if (modelData.trackViewport && modelData.y < vpTop)
-                        root.viewportAdjustNeeded(h - prevHeight);
-                }
-                prevHeight = h;
-                heightKnown = true;
-                root._recalcLayoutHeight();
-            }
-
-            Component.onCompleted: {
-                prevHeight = currentPreferredHeight();
-                heightKnown = true;
-                root._recalcLayoutHeight();
-            }
-
-            readonly property Connections conn: Connections {
-                target: tracker.modelData
-                ignoreUnknownSignals: true
-
-                function onPreferredHeightChanged(): void {
-                    tracker.handleHeightChange();
-                }
-
-                function onImplicitHeightChanged(): void {
-                    tracker.handleHeightChange();
-                }
-
-                function onRemovingChanged(): void {
-                    root._recalcLayoutHeight();
-                }
-            }
+    Connections {
+        function onRowsInserted(parent: var, first: int, last: int): void {
+            priv.insert(first, last, true);
         }
 
-        onObjectAdded: root._recalcLayoutHeight()
-        onObjectRemoved: root._recalcLayoutHeight()
+        function onRowsAboutToBeRemoved(parent: var, first: int, last: int): void {
+            priv.remove(first, last);
+        }
+
+        function onRowsMoved(parent: var, start: int, end: int, destination: var, row: int): void {
+            const moved = priv.items.splice(start, end - start + 1);
+            priv.items.splice(row > start ? row - moved.length : row, 0, ...moved);
+            priv.mapped();
+            priv.relayout();
+        }
+
+        function onDataChanged(): void {
+            priv.refresh();
+        }
+
+        function onModelReset(): void {
+            priv.reset();
+        }
+
+        target: priv.complete ? root.model : null
+        ignoreUnknownSignals: true
     }
 }

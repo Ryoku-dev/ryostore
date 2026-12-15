@@ -14,6 +14,7 @@ from ..catalogue import CatalogueError, ID_PATTERN, generate_category, load_item
 from ..keybindings import item_keybinding_problems
 from .apply import apply_plan
 from .extractors.model import DeriveError
+from .generate import GenerateError, generate
 from .github import GitHub
 from .merge import plan_update
 from .model import (ANNOUNCEMENT, CANDIDATE, CONFIG, CONFLICTS, DIVERGENCE, LOCK, Integration, UpstreamError, glob_match,
@@ -129,6 +130,8 @@ def refused_files(item: Path, integration: Integration, plan, error: Exception) 
         for row in plan.changes:
             if row.get("local") and any(name == row["new"] or (safe_glob(name) and glob_match(name, row["new"]) is not None) for name in names):
                 reasons.setdefault(row["local"], f"Ryoku's themes and widgets can no longer be read from it: {error}")
+    if isinstance(error, GenerateError):
+        reasons.update({target: f"Ryoku's generated files can no longer be made from it: {error}" for target in plan.writes if target.startswith(error.folder + "/")})
     merged = {row["local"] for row in plan.changes if row.get("local")}
     return {target: reason for target, reason in reasons.items() if target in merged and target in plan.writes}
 
@@ -177,10 +180,10 @@ def update(args, root: Path, item: Path, integration: Integration) -> int:
                           "changes": len(plan.changes), "conflicts": len(plan.conflicts), "adopted": len(plan.adopted),
                           "blockers": len(plan.blockers), "report": str(folder / "report.json")}))
         return 0
-    derive_step = None
-    if integration.raw.get("derive"):
+    def derive_step(write: bool) -> dict:
         from .derive import derive
-        derive_step = lambda write: derive(item, integration.raw, None, write=write)
+        changed = derive(item, integration.raw, None, write=write)["changed"]
+        return {"changed": changed + generate(item, integration.raw.get("generate", []), write=write)}
 
     def validate() -> None:
         todo: list[str] = []

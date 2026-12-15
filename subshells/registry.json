@@ -184,314 +184,314 @@
       "description": "The Caelestia shell's framed bar, dashboard, launcher, utilities, session menu, sidebar and OSD, in plain QML, with its Nexus settings app, its lock screen and its desktop clock and visualiser.",
       "id": "caelestia",
       "manifest": "manifest.json",
-      "manifestSha256": "c92e59ac2d8b84a7c798b4894cbdac95d3f0ea7746cbf436c2634d19842b881f",
+      "manifestSha256": "2a2769d74689c23c4df5da7d028861922e612a340fb5eef0cce97af641fa9656",
       "metadata": {
         "resourceDelta": {
-          "cpuPct": 0.03,
+          "cpuPct": 0.0,
           "gpuMB": 76.9,
-          "launchesPerMin": 94.0,
-          "pssMB": 74.9,
-          "wakeupsPerSec": 5.5
+          "launchesPerMin": 0.0,
+          "pssMB": 43.4,
+          "wakeupsPerSec": 1.9
         },
-        "resourceTier": "heavy"
+        "resourceTier": "standard"
       },
       "name": "Caelestia",
       "official": false,
       "origin": "upstream",
       "parts": {
         "colorscheme/caelestia-catppuccin-frappe": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Catppuccin Frappe"
         },
         "colorscheme/caelestia-catppuccin-latte": {
-          "bytes": 56919,
+          "bytes": 58354,
           "files": 7,
           "name": "Catppuccin Latte"
         },
         "colorscheme/caelestia-catppuccin-macchiato": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Catppuccin Macchiato"
         },
         "colorscheme/caelestia-catppuccin-mocha": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Catppuccin Mocha"
         },
         "colorscheme/caelestia-darkgreen": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Darkgreen"
         },
         "colorscheme/caelestia-darkgreen-hard": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Darkgreen Hard"
         },
         "colorscheme/caelestia-dracula": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Dracula"
         },
         "colorscheme/caelestia-everblush": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Everblush"
         },
         "colorscheme/caelestia-everforest": {
-          "bytes": 57340,
+          "bytes": 58775,
           "files": 7,
           "name": "Everforest"
         },
         "colorscheme/caelestia-everforest-hard": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Everforest Hard"
         },
         "colorscheme/caelestia-everforest-soft": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Everforest Soft"
         },
         "colorscheme/caelestia-gruvbox": {
-          "bytes": 57340,
+          "bytes": 58775,
           "files": 7,
           "name": "Gruvbox"
         },
         "colorscheme/caelestia-gruvbox-hard": {
-          "bytes": 57340,
+          "bytes": 58775,
           "files": 7,
           "name": "Gruvbox Hard"
         },
         "colorscheme/caelestia-gruvbox-soft": {
-          "bytes": 57340,
+          "bytes": 58775,
           "files": 7,
           "name": "Gruvbox Soft"
         },
         "colorscheme/caelestia-nord": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Nord"
         },
         "colorscheme/caelestia-oldworld": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Oldworld"
         },
         "colorscheme/caelestia-onedark": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Onedark"
         },
         "colorscheme/caelestia-rosepine": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Rosepine"
         },
         "colorscheme/caelestia-rosepine-dawn": {
-          "bytes": 56919,
+          "bytes": 58354,
           "files": 7,
           "name": "Rosepine Dawn"
         },
         "colorscheme/caelestia-rosepine-moon": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Rosepine Moon"
         },
         "colorscheme/caelestia-shadotheme": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Shadotheme"
         },
         "colorscheme/caelestia-signature": {
-          "bytes": 57340,
+          "bytes": 58775,
           "files": 7,
           "name": "Caelestia"
         },
         "colorscheme/caelestia-solarized": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Solarized"
         },
         "colorscheme/caelestia-tokyonight": {
-          "bytes": 56918,
+          "bytes": 58353,
           "files": 7,
           "name": "Tokyonight"
         },
         "desktop": {
-          "bytes": 2685480,
-          "files": 525,
+          "bytes": 6904151,
+          "files": 578,
           "name": "Caelestia"
         },
         "desktopWidgets/caelestia-widgets": {
-          "bytes": 587179,
-          "files": 92,
+          "bytes": 4514436,
+          "files": 110,
           "name": "Caelestia Widgets"
         },
         "launcher/caelestia-launcher": {
-          "bytes": 657512,
-          "files": 123,
+          "bytes": 4591178,
+          "files": 145,
           "name": "Caelestia Launcher"
         },
         "lockscreen/caelestia-lock": {
-          "bytes": 779943,
-          "files": 147,
+          "bytes": 4711245,
+          "files": 168,
           "name": "Caelestia Lock Screen"
         },
         "preset/caelestia-catppuccin-frappe": {
-          "bytes": 56623,
+          "bytes": 58058,
           "files": 7,
           "name": "Catppuccin Frappe"
         },
         "preset/caelestia-catppuccin-latte": {
-          "bytes": 56623,
+          "bytes": 58058,
           "files": 7,
           "name": "Catppuccin Latte"
         },
         "preset/caelestia-catppuccin-macchiato": {
-          "bytes": 56626,
+          "bytes": 58061,
           "files": 7,
           "name": "Catppuccin Macchiato"
         },
         "preset/caelestia-catppuccin-mocha": {
-          "bytes": 56622,
+          "bytes": 58057,
           "files": 7,
           "name": "Catppuccin Mocha"
         },
         "preset/caelestia-darkgreen": {
-          "bytes": 56615,
+          "bytes": 58050,
           "files": 7,
           "name": "Darkgreen"
         },
         "preset/caelestia-darkgreen-hard": {
-          "bytes": 56620,
+          "bytes": 58055,
           "files": 7,
           "name": "Darkgreen Hard"
         },
         "preset/caelestia-default": {
-          "bytes": 56651,
+          "bytes": 58086,
           "files": 7,
           "name": "Caelestia"
         },
         "preset/caelestia-dracula": {
-          "bytes": 56613,
+          "bytes": 58048,
           "files": 7,
           "name": "Dracula"
         },
         "preset/caelestia-everblush": {
-          "bytes": 56615,
+          "bytes": 58050,
           "files": 7,
           "name": "Everblush"
         },
         "preset/caelestia-everforest": {
-          "bytes": 56616,
+          "bytes": 58051,
           "files": 7,
           "name": "Everforest"
         },
         "preset/caelestia-everforest-hard": {
-          "bytes": 56621,
+          "bytes": 58056,
           "files": 7,
           "name": "Everforest Hard"
         },
         "preset/caelestia-everforest-light": {
-          "bytes": 56617,
+          "bytes": 58052,
           "files": 7,
           "name": "Everforest Light"
         },
         "preset/caelestia-everforest-soft": {
-          "bytes": 56621,
+          "bytes": 58056,
           "files": 7,
           "name": "Everforest Soft"
         },
         "preset/caelestia-gruvbox": {
-          "bytes": 56613,
+          "bytes": 58048,
           "files": 7,
           "name": "Gruvbox"
         },
         "preset/caelestia-gruvbox-hard": {
-          "bytes": 56618,
+          "bytes": 58053,
           "files": 7,
           "name": "Gruvbox Hard"
         },
         "preset/caelestia-gruvbox-hard-light": {
-          "bytes": 56619,
+          "bytes": 58054,
           "files": 7,
           "name": "Gruvbox Hard Light"
         },
         "preset/caelestia-gruvbox-light": {
-          "bytes": 56614,
+          "bytes": 58049,
           "files": 7,
           "name": "Gruvbox Light"
         },
         "preset/caelestia-gruvbox-soft": {
-          "bytes": 56618,
+          "bytes": 58053,
           "files": 7,
           "name": "Gruvbox Soft"
         },
         "preset/caelestia-gruvbox-soft-light": {
-          "bytes": 56619,
+          "bytes": 58054,
           "files": 7,
           "name": "Gruvbox Soft Light"
         },
         "preset/caelestia-nord": {
-          "bytes": 56610,
+          "bytes": 58045,
           "files": 7,
           "name": "Nord"
         },
         "preset/caelestia-oldworld": {
-          "bytes": 56614,
+          "bytes": 58049,
           "files": 7,
           "name": "Oldworld"
         },
         "preset/caelestia-onedark": {
-          "bytes": 56613,
+          "bytes": 58048,
           "files": 7,
           "name": "Onedark"
         },
         "preset/caelestia-rosepine": {
-          "bytes": 56614,
+          "bytes": 58049,
           "files": 7,
           "name": "Rosepine"
         },
         "preset/caelestia-rosepine-dawn": {
-          "bytes": 56620,
+          "bytes": 58055,
           "files": 7,
           "name": "Rosepine Dawn"
         },
         "preset/caelestia-rosepine-moon": {
-          "bytes": 56619,
+          "bytes": 58054,
           "files": 7,
           "name": "Rosepine Moon"
         },
         "preset/caelestia-shadotheme": {
-          "bytes": 56616,
+          "bytes": 58051,
           "files": 7,
           "name": "Shadotheme"
         },
         "preset/caelestia-signature": {
-          "bytes": 56615,
+          "bytes": 58050,
           "files": 7,
           "name": "Caelestia"
         },
         "preset/caelestia-signature-light": {
-          "bytes": 56616,
+          "bytes": 58051,
           "files": 7,
           "name": "Caelestia Light"
         },
         "preset/caelestia-solarized": {
-          "bytes": 56615,
+          "bytes": 58050,
           "files": 7,
           "name": "Solarized"
         },
         "preset/caelestia-tokyonight": {
-          "bytes": 56616,
+          "bytes": 58051,
           "files": 7,
           "name": "Tokyonight"
         },
         "recording/caelestia-recording": {
-          "bytes": 1632390,
-          "files": 381,
+          "bytes": 5578248,
+          "files": 405,
           "name": "Caelestia Recorder Card"
         }
       },
@@ -588,7 +588,7 @@
       ],
       "upstream": "https://github.com/caelestia-dots/shell",
       "upstreamTracked": true,
-      "version": "2.3.0",
+      "version": "2.5.0",
       "widgets": {
         "caelestia-widgets": [
           {
@@ -2008,12 +2008,18 @@
       "accent": "#7aa2f7",
       "author": "Hakuimaku",
       "description": "The Quickshell (Hikai) side of HakuSpace: a monochrome, accent-led bar with flared panels, HakuMenu, a dock, navigation dashboard and lock screen, wearing Ryoku's colours. Every part is offered on its own, and its accent presets come as colour schemes.",
-      "downloadPauseReason": "Upstream update awaits native, resource and owner acceptance.",
-      "downloadPaused": true,
       "id": "hakuspace",
       "manifest": "manifest.json",
-      "manifestSha256": "178bbcce342f26ebe9bf9aa9aa6ead77804f99a468b822d2475adfd2caa3f586",
+      "manifestSha256": "c5a938c55897cfc1b578d753b87c6af95d10bb7935226dbd2a5b4c9d6c908d3b",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.12,
+          "gpuMB": 49.8,
+          "launchesPerMin": 0.0,
+          "pssMB": 40.7,
+          "wakeupsPerSec": 10.7
+        },
+        "resourceTier": "standard",
         "standaloneBar": true
       },
       "name": "HakuSpace",
@@ -2021,178 +2027,178 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 1327723,
-          "files": 185,
+          "bytes": 1273422,
+          "files": 182,
           "name": "HakuSpace"
         },
         "clipboard/hakuspace-clipboard": {
-          "bytes": 798090,
-          "files": 124,
+          "bytes": 766807,
+          "files": 121,
           "name": "HakuSpace Clipboard"
         },
         "colorscheme/hakuspace-green": {
-          "bytes": 410350,
-          "files": 78,
+          "bytes": 392192,
+          "files": 76,
           "name": "HakuSpace Green"
         },
         "colorscheme/hakuspace-grey": {
-          "bytes": 410350,
-          "files": 78,
+          "bytes": 392192,
+          "files": 76,
           "name": "HakuSpace Grey"
         },
         "colorscheme/hakuspace-peach": {
-          "bytes": 410350,
-          "files": 78,
+          "bytes": 392192,
+          "files": 76,
           "name": "HakuSpace Peach"
         },
         "colorscheme/hakuspace-pink": {
-          "bytes": 410350,
-          "files": 78,
+          "bytes": 392192,
+          "files": 76,
           "name": "HakuSpace Pink"
         },
         "colorscheme/hakuspace-slate-blue": {
-          "bytes": 410350,
-          "files": 78,
+          "bytes": 392192,
+          "files": 76,
           "name": "HakuSpace Slate Blue"
         },
         "colorscheme/hakuspace-white": {
-          "bytes": 410350,
-          "files": 78,
+          "bytes": 392192,
+          "files": 76,
           "name": "HakuSpace White"
         },
         "colorscheme/hakuspace-yellow": {
-          "bytes": 410350,
-          "files": 78,
+          "bytes": 392192,
+          "files": 76,
           "name": "HakuSpace Yellow"
         },
         "desktop": {
-          "bytes": 4040305,
-          "files": 372,
+          "bytes": 2714853,
+          "files": 324,
           "name": "HakuSpace"
         },
         "dock/hakuspace-dock": {
-          "bytes": 509291,
-          "files": 96,
+          "bytes": 487636,
+          "files": 94,
           "name": "HakuSpace Dockbar"
         },
         "launcher/hakuspace-hakumenu": {
-          "bytes": 1000861,
-          "files": 141,
+          "bytes": 967155,
+          "files": 138,
           "name": "HakuMenu"
         },
         "lockscreen/hakuspace-lock": {
-          "bytes": 472499,
-          "files": 86,
+          "bytes": 454341,
+          "files": 84,
           "name": "HakuSpace Lock"
         },
         "notification/hakuspace-notification": {
-          "bytes": 416975,
-          "files": 80,
+          "bytes": 398817,
+          "files": 78,
           "name": "HakuSpace Notifications"
         },
         "osd/hakuspace-osd": {
-          "bytes": 414305,
-          "files": 78,
+          "bytes": 396147,
+          "files": 76,
           "name": "HakuSpace OSD"
         },
         "overview/hakuspace-windows": {
-          "bytes": 429870,
-          "files": 85,
+          "bytes": 411712,
+          "files": 83,
           "name": "HakuSpace Window Navigator"
         },
         "powerMenu/hakuspace-power": {
-          "bytes": 798078,
-          "files": 124,
+          "bytes": 766795,
+          "files": 121,
           "name": "HakuSpace Power"
         },
         "preset/hakuspace-default": {
-          "bytes": 409944,
-          "files": 78,
+          "bytes": 391786,
+          "files": 76,
           "name": "HakuSpace"
         },
         "preset/hakuspace-green": {
-          "bytes": 410076,
-          "files": 78,
+          "bytes": 391918,
+          "files": 76,
           "name": "HakuSpace Green"
         },
         "preset/hakuspace-green-light": {
-          "bytes": 410077,
-          "files": 78,
+          "bytes": 391919,
+          "files": 76,
           "name": "HakuSpace Green Light"
         },
         "preset/hakuspace-grey": {
-          "bytes": 410075,
-          "files": 78,
+          "bytes": 391917,
+          "files": 76,
           "name": "HakuSpace Grey"
         },
         "preset/hakuspace-grey-light": {
-          "bytes": 410076,
-          "files": 78,
+          "bytes": 391918,
+          "files": 76,
           "name": "HakuSpace Grey Light"
         },
         "preset/hakuspace-peach": {
-          "bytes": 410076,
-          "files": 78,
+          "bytes": 391918,
+          "files": 76,
           "name": "HakuSpace Peach"
         },
         "preset/hakuspace-peach-light": {
-          "bytes": 410077,
-          "files": 78,
+          "bytes": 391919,
+          "files": 76,
           "name": "HakuSpace Peach Light"
         },
         "preset/hakuspace-pink": {
-          "bytes": 410075,
-          "files": 78,
+          "bytes": 391917,
+          "files": 76,
           "name": "HakuSpace Pink"
         },
         "preset/hakuspace-pink-light": {
-          "bytes": 410076,
-          "files": 78,
+          "bytes": 391918,
+          "files": 76,
           "name": "HakuSpace Pink Light"
         },
         "preset/hakuspace-slate-blue": {
-          "bytes": 410081,
-          "files": 78,
+          "bytes": 391923,
+          "files": 76,
           "name": "HakuSpace Slate Blue"
         },
         "preset/hakuspace-slate-blue-light": {
-          "bytes": 410082,
-          "files": 78,
+          "bytes": 391924,
+          "files": 76,
           "name": "HakuSpace Slate Blue Light"
         },
         "preset/hakuspace-white": {
-          "bytes": 410076,
-          "files": 78,
+          "bytes": 391918,
+          "files": 76,
           "name": "HakuSpace White"
         },
         "preset/hakuspace-white-light": {
-          "bytes": 410077,
-          "files": 78,
+          "bytes": 391919,
+          "files": 76,
           "name": "HakuSpace White Light"
         },
         "preset/hakuspace-yellow": {
-          "bytes": 410077,
-          "files": 78,
+          "bytes": 391919,
+          "files": 76,
           "name": "HakuSpace Yellow"
         },
         "preset/hakuspace-yellow-light": {
-          "bytes": 410078,
-          "files": 78,
+          "bytes": 391920,
+          "files": 76,
           "name": "HakuSpace Yellow Light"
         },
         "settings/hakuspace-settings": {
-          "bytes": 419818,
-          "files": 78,
+          "bytes": 401660,
+          "files": 76,
           "name": "HakuSpace"
         },
         "sidebar/hakuspace-sidebar": {
-          "bytes": 444717,
-          "files": 82,
+          "bytes": 426385,
+          "files": 80,
           "name": "HakuSpace Control Center"
         },
         "wallpaperPicker/hakuspace-wallpaper": {
-          "bytes": 622442,
-          "files": 103,
+          "bytes": 603089,
+          "files": 101,
           "name": "HakuSpace Wallpapers"
         }
       },
@@ -2274,7 +2280,7 @@
       ],
       "upstream": "https://github.com/hakuimaku/hakuspace",
       "upstreamTracked": true,
-      "version": "0.2.4"
+      "version": "0.2.3"
     },
     {
       "accent": "#cbc4cb",
@@ -8901,14 +8907,14 @@
       "description": "Tansu brings SekaiPop's keycap desktop to Ryoku as separate parts: the bar with its equalizer pad and visualizers, the phone app drawer, the dock, the lock screen, notification cards, the volume plate, the password prompt, the overview board, the shortcut board, the recording pill, the power rail, the wallpaper phone and the desktop widgets. The complete subshell adds the phone itself: quick controls, notifications, media and lyrics, wallpapers and Tansu's settings.",
       "id": "tansu",
       "manifest": "manifest.json",
-      "manifestSha256": "e629aa3d725730fc9cd7d522985a7af7458e1e23df07a2c873dff993ac4648ae",
+      "manifestSha256": "889300f5e078ff41b363d1a40c8e58afce638dd8b38202758d3a076827a5ba9a",
       "metadata": {
         "resourceDelta": {
-          "cpuPct": -0.05,
-          "gpuMB": -1.5,
+          "cpuPct": 0.0,
+          "gpuMB": 3.6,
           "launchesPerMin": 0.0,
-          "pssMB": 19.1,
-          "wakeupsPerSec": -0.9
+          "pssMB": 16.6,
+          "wakeupsPerSec": 0.1
         },
         "resourceTier": "light",
         "standaloneBar": true
@@ -8918,12 +8924,12 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 4294264,
+          "bytes": 4294446,
           "files": 1883,
           "name": "Tansu"
         },
         "cheatsheet/tansu-cheatsheet": {
-          "bytes": 3703483,
+          "bytes": 3703665,
           "files": 1808,
           "name": "Tansu Cheatsheet"
         },
@@ -8933,52 +8939,52 @@
           "name": "Tansu Monochrome"
         },
         "desktop": {
-          "bytes": 47240625,
+          "bytes": 47240882,
           "files": 2232,
           "name": "Tansu"
         },
         "desktopWidgets/tansu-widgets": {
-          "bytes": 4612115,
+          "bytes": 4612297,
           "files": 1866,
           "name": "Tansu Widgets"
         },
         "dock/tansu-dock": {
-          "bytes": 3994423,
+          "bytes": 3994605,
           "files": 1838,
           "name": "Tansu Dock"
         },
         "launcher/tansu-phone": {
-          "bytes": 4012344,
+          "bytes": 4012601,
           "files": 1834,
           "name": "Tansu Phone"
         },
         "lockscreen/tansu-lock": {
-          "bytes": 3729566,
+          "bytes": 3729748,
           "files": 1813,
           "name": "Tansu Lock Screen"
         },
         "notification/tansu-notification": {
-          "bytes": 3628482,
+          "bytes": 3628664,
           "files": 1807,
           "name": "Tansu Notifications"
         },
         "osd/tansu-osd": {
-          "bytes": 3622335,
+          "bytes": 3622517,
           "files": 1806,
           "name": "Tansu OSD"
         },
         "overview/tansu-overview": {
-          "bytes": 1010701,
+          "bytes": 1010883,
           "files": 137,
           "name": "Tansu Overview"
         },
         "polkit/tansu-polkit": {
-          "bytes": 3609306,
+          "bytes": 3609488,
           "files": 1803,
           "name": "Tansu Password Prompt"
         },
         "powerMenu/tansu-power": {
-          "bytes": 3632491,
+          "bytes": 3632673,
           "files": 1803,
           "name": "Tansu Power Rail"
         },
@@ -8993,7 +8999,7 @@
           "name": "Tansu Monochrome"
         },
         "recording/tansu-recording": {
-          "bytes": 3602723,
+          "bytes": 3602905,
           "files": 1802,
           "name": "Tansu Recording Pill"
         },
@@ -9003,7 +9009,7 @@
           "name": "Tansu"
         },
         "wallpaperPicker/tansu-wallpapers": {
-          "bytes": 4245353,
+          "bytes": 4245610,
           "files": 1859,
           "name": "Tansu Wallpapers"
         }
@@ -9084,7 +9090,7 @@
       ],
       "upstream": "https://github.com/Blapples/SekaiPop",
       "upstreamTracked": true,
-      "version": "3.1.2",
+      "version": "3.1.3",
       "widgets": {
         "tansu-widgets": [
           {
