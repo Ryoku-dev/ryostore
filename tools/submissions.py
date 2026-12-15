@@ -109,7 +109,11 @@ def main(argv=None) -> int:
                 return 0
             event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
             url = "https://github.com/" + repository + "/actions/runs/" + os.environ["GITHUB_RUN_ID"]
-            decision = Gate(client, repository, url).run(event)
+            gate = Gate(client, repository, url)
+            decision = gate.run(event)
+            if gate.labels_only:
+                print(f"Merged PR labels refreshed ({decision.origin}). Existing reviews and checks are unchanged.")
+                return 0
         lines = [f"Origin: {decision.origin}", f"Product changes: {', '.join(decision.products) or 'none (repository maintenance)'}"]
         lines += ["- " + problem for problem in decision.problems]
         if not decision.problems:

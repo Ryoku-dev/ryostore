@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 
 from ryostore_tools.submission_github import FAILING_LABEL, Gate
 from ryostore_tools.upstream.github import GitHubError
+import test_submission_bootstrap
 from test_submissions import BODY, COMMIT, HEAD, TITLE
 from test_submissions import REPO as AUTHOR_REPO
 
@@ -170,6 +171,29 @@ class GateTests(unittest.TestCase):
 
         gate = Gate(Missing(), REPO, "")
         self.assertIsNone(gate.metadata(REPO, "subshells/clock/item.toml", HEAD))
+
+    def test_merged_recheck_uses_current_trusted_tools_without_a_pending_status(self):
+        bootstrap = test_submission_bootstrap.BootstrapTests().bootstrap
+        self.assertEqual(bootstrap({"pull_request": {"head": {"sha": HEAD}, "merged": True}}), [])
+        source = test_submission_bootstrap.WORKFLOW.read_text()
+        self.assertIn("github.event.pull_request.state == 'open'", source)
+        self.assertIn("github.ref == 'refs/heads/unstable-dev' && github.sha", source)
+        self.assertIn("github.event.pull_request.base.sha ||", source)
+        self.assertNotIn("github.event.pull_request.head.sha", source)
+
+    def test_merged_recheck_only_changes_origin_labels(self):
+        api = API(BODY.replace("\ncommunity\n", "\nofficial\n").replace("Machine:", "Other:"))
+        api.pr.update(merged=True, state="closed", author_association="MEMBER",
+                      labels=[{"name": "community"}, {"name": "keep"}])
+        api.head_toml = OWN + 'official = true\norigin = "ryoku-original"\n'
+        api.base_toml = None
+        api.last_edited = "2026-12-13T09:00:00Z"
+        api.reviews = [{"id": 4, "state": "APPROVED", "user": {"login": "maintainer"}}]
+        result = Gate(api, REPO, "").run({"inputs": {"number": "12"}})
+        self.assertTrue(result.problems)
+        self.assertEqual({label["name"] for label in api.pr["labels"]}, {"keep", "official", "original"})
+        self.assertFalse(self.statuses(api))
+        self.assertEqual(api.reviews[0]["state"], "APPROVED")
 
     def test_org_member_can_submit_a_new_official_original_without_write_access(self):
         api = API(BODY.replace("\ncommunity\n", "\nofficial\n"))

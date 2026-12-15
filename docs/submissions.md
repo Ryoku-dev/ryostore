@@ -14,7 +14,7 @@ For a rice, `check` also proves that nothing in it runs, that it names no place,
 
 They cannot tell whether the pictures are honest, the idea is good, or the author really used it. That is the review.
 
-`submissions.yml` runs the base branch's tools only and reads a pull request through GitHub's API. It never checks out or runs a contributor's code. Item tests run in `check.yml`, which has no write access.
+`submissions.yml` runs the base branch's tools only and reads a pull request through GitHub's API. It never checks out or runs a contributor's code. For a merged PR, run Submission standards manually on `unstable-dev` with the PR number to refresh only its classification labels. This uses the current development bot and leaves reviews and checks intact. Item tests run in `check.yml`, which has no write access.
 
 ## What to look at
 

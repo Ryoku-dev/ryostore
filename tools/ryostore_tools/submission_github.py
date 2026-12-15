@@ -44,6 +44,7 @@ class Gate:
         self.prefix = f"/repos/{repository}"
         self.permissions: dict[str, bool] = {}
         self.last_edit: datetime | None = None
+        self.labels_only = False
 
     def pages(self, path: str) -> list[dict]:
         rows = []
@@ -194,6 +195,9 @@ class Gate:
         head = pr["head"]["sha"]
         if not re.fullmatch(r"[a-f0-9]{40}", head) or pr["base"]["repo"]["full_name"].casefold() != self.repository.casefold():
             raise ValueError("PR does not belong to this repository")
+        self.labels_only = bool(pr.get("merged"))
+        if self.labels_only:
+            return self.inspect(number, pr)
         self.status(head, "pending", "Checking contribution evidence and origin")
         try:
             return self.inspect(number, pr)
@@ -209,7 +213,10 @@ class Gate:
             return self.finish(number, pr, declaration)
         if self.confirmed_adult(number):
             return self.finish(number, pr, replace(declaration, adult=True, problems=declaration.problems + ("Prohibited 18+ content was previously declined; only a maintainer can clear that decision",)))
-        self.invalidate_approvals(number)
+        if self.labels_only:
+            self.last_edit = self.edited_at(number)
+        else:
+            self.invalidate_approvals(number)
         head_repo = (pr["head"]["repo"] or {}).get("full_name")
         if not head_repo:
             raise ValueError("Cannot inspect an unavailable fork")
@@ -276,10 +283,12 @@ class Gate:
         labels = {label["name"] for label in pr["labels"]}
         fresh = self.client.request("GET", self.prefix + f"/pulls/{number}")
         if (fresh["head"]["sha"], fresh.get("body") or "", fresh["base"]["sha"], fresh.get("title")) != (head, body, base, pr.get("title")) or (not decision.adult and self.edited_at(number) != self.last_edit):
+            if self.labels_only:
+                raise ValueError("PR changed during label refresh")
             decision = replace(decision, problems=decision.problems + ("PR changed during validation; the latest event must be checked",))
             self.status(head, "failure", "PR changed during validation; wait for its latest check")
             return decision
-        if not decision.adult and any(
+        if not self.labels_only and not decision.adult and any(
             other["number"] != number and other["head"]["sha"] == head
             for other in self.pages(self.prefix + "/pulls?state=open")
         ):
@@ -290,6 +299,8 @@ class Gate:
                 self.client.request("POST", self.prefix + f"/issues/{number}/labels", {"labels": [label]})
             elif label not in wanted and label in labels:
                 self.client.request("DELETE", self.prefix + f"/issues/{number}/labels/{label}")
+        if self.labels_only:
+            return decision
         if decision.sensitive and REVIEW_LABEL not in labels:
             self.client.request("POST", self.prefix + f"/issues/{number}/labels", {"labels": [REVIEW_LABEL]})
         if decision.adult:
