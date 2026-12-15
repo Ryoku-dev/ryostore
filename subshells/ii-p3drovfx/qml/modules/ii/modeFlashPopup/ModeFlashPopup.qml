@@ -2,7 +2,6 @@ import "../../.."
 import "../../../services"
 import "../../common"
 import "../../common/widgets"
-import "../dynamicIsland/core"
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -16,8 +15,7 @@ import Quickshell.Hyprland
 Scope {
     id: root
 
-    readonly property bool ownedByIsland: Config.options.panelFamily === "ii" && IslandPolicy.ownsModeFlash
-    readonly property bool isOpen: !root.ownedByIsland && GlobalStates.modeFlashActive && GlobalStates.modeFlashPayload !== null
+    readonly property bool isOpen: GlobalStates.modeFlashActive && GlobalStates.modeFlashPayload !== null
 
     LazyLoader {
         active: root.isOpen

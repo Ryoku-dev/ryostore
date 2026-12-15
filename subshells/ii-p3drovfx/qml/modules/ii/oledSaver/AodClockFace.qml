@@ -1,6 +1,5 @@
 import QtQuick
 import "../../.."
-import "../../../services"
 import "../../common"
 
 /**
@@ -17,8 +16,6 @@ Item {
     property string style: Config.options.oledSaver.clockStyle ?? "widgets"
     /// False while nothing of the face is on screen: the faces stop their clocks.
     property bool running: true
-    // LockSurface supplies its filtered count, or -1 when notifications are disabled.
-    property int notificationCount: Notifications.list.length
 
     Loader {
         id: faceLoader
@@ -39,8 +36,6 @@ Item {
             : root.style === "dots" ? dotsFace
             : root.style === "analog" ? analogFace
             : root.style === "info" ? infoFace
-            : root.style === "almanac" ? almanacFace
-            : root.style === "petal" ? petalFace
             : null
     }
 
@@ -71,19 +66,6 @@ Item {
     Component {
         id: analogFace
         AodShapeAnalogClock {
-            running: root.running
-        }
-    }
-    Component {
-        id: almanacFace
-        AodAlmanacClock {
-            running: root.running
-            notificationCount: root.notificationCount
-        }
-    }
-    Component {
-        id: petalFace
-        AodPetalClock {
             running: root.running
         }
     }

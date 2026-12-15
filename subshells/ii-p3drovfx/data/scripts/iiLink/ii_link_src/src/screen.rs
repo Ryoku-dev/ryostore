@@ -543,7 +543,7 @@ impl WriterQueue {
         g.items.push_back(WriterItem {
             enqueued_at: Instant::now(),
             video_bytes: len,
-            is_frame: kind != 0 && kind != KIND_HEVC_CONFIG,
+            is_frame: kind != 0,
             msg: Message::Binary(payload.into()),
         });
         self.notify.notify_one();
@@ -911,12 +911,6 @@ async fn run_ws_conn((ws, wants_udp, udp_audio): PhoneConn, sess: &mut WsSession
                 sess.encoder_name = rec.encoder;
                 sess.refresh = rec.refresh;
                 sess.emit_live(rec.encoder);
-                // Tell the phone the encoder's refresh mode right away, before the first
-                // frames arrive, instead of waiting for the 1 Hz stats tick.
-                let enc_msg = json!({"t": "encoder", "encoder": sess.encoder_name, "refresh": sess.refresh}).to_string();
-                if !queue.push_control(Message::text(enc_msg)) {
-                    return conn_lost("queue_full");
-                }
                 if !sess.screen_started {
                     let _ = sess.input_tx.send(Cmd::ScreenStart { w: sess.w, h: sess.h });
                     sess.screen_started = true;
@@ -948,17 +942,10 @@ async fn run_ws_conn((ws, wants_udp, udp_audio): PhoneConn, sess: &mut WsSession
                         backoff_until = Some(tokio::time::Instant::now() + Duration::from_millis(300));
                     }
                     Some((kind, payload)) => {
-                        let is_config = kind == 0 || kind == KIND_HEVC_CONFIG;
                         // UDP while the phone is there: no queue, no head-of-line blocking.
                         if sess.wants_udp {
                             if let Some(u) = sess.udp.as_mut() {
                                 if u.send_frame(&payload).await {
-                                    // Mirror tiny codec configs (~100 B) onto the reliable WebSocket too:
-                                    // if UDP drops or reorders frame 1, the decoder still configures
-                                    // (duplicates are ignored by ScreenDecoder).
-                                    if is_config && !queue.push_video(kind, payload) {
-                                        return conn_lost("queue_full");
-                                    }
                                     if kind == 2 {
                                         dropping = false;
                                         dropping_since = None;
@@ -968,7 +955,7 @@ async fn run_ws_conn((ws, wants_udp, udp_audio): PhoneConn, sess: &mut WsSession
                                 }
                             }
                         }
-                        if is_config {
+                        if kind == 0 {
                             if !queue.push_video(kind, payload) {
                                 return conn_lost("queue_full");
                             }
@@ -1128,7 +1115,6 @@ async fn run_ws_conn((ws, wants_udp, udp_audio): PhoneConn, sess: &mut WsSession
                         "fps": frames_sent,
                         "dropped": dropped,
                         "encoder": sess.encoder_name,
-                        "refresh": sess.refresh,
                         // Capture → send (ms, mean and max over the second): the PC's share
                         // of the phone's capture → decoded latency (patched wf-recorder only).
                         "cap": cap_mean,
@@ -1214,21 +1200,10 @@ async fn run_ws_conn((ws, wants_udp, udp_audio): PhoneConn, sess: &mut WsSession
                                 }
                             }
                         }
-                        "udp" => {
-                            // Phone detected UDP is not arriving and wants instant WebSocket fallback.
-                            if v["on"].as_bool() == Some(false) && sess.wants_udp {
-                                sess.wants_udp = false;
-                                sess.udp_audio = false;
-                                trace("udp", "disabled by phone");
-                            }
-                        }
                         "idr" => {
                             // A refreshing encoder heals the phone's picture by itself: a restart
                             // would only freeze it ~300 ms and send the burst refresh avoids.
-                            // `force: true` overrides this when the phone has not decoded a key
-                            // frame yet (e.g. initial IDR lost on UDP) and cannot heal without one.
-                            let force = v["force"].as_bool() == Some(true);
-                            if (!sess.refresh || force) && last_idr.is_none_or(|t| t.elapsed() >= IDR_COOLDOWN) {
+                            if !sess.refresh && last_idr.is_none_or(|t| t.elapsed() >= IDR_COOLDOWN) {
                                 last_idr = Some(Instant::now());
                                 restart_intended(
                                     "idr",

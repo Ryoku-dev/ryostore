@@ -325,7 +325,6 @@ Item {
 
     StyledRectangularShadow {
         target: card
-        visible: !Config.options.appearance.transparency.enable && !Config.options.appearance.transparency.popups
     }
 
     // ── Pages ────────────────────────────────────────────────────────────────
@@ -393,7 +392,7 @@ Item {
         anchors.right: parent.right
         implicitHeight: root.currentPage.implicitHeight + root.padding * 2
         radius: Appearance.rounding.windowRounding
-        color: Appearance.colors.colBackgroundSurfaceContainer
+        color: Appearance.m3colors.m3surfaceContainer
         clip: true
 
         Behavior on implicitHeight {
@@ -491,7 +490,6 @@ Item {
 
         StyledRectangularShadow {
             target: sideCard
-            visible: !Config.options.appearance.transparency.enable && !Config.options.appearance.transparency.popups
         }
 
         Rectangle {
@@ -500,7 +498,7 @@ Item {
             anchors.right: parent.right
             implicitHeight: (side.content?.implicitHeight ?? 0) + root.padding * 2
             radius: Appearance.rounding.windowRounding
-            color: Appearance.colors.colBackgroundSurfaceContainer
+            color: Appearance.m3colors.m3surfaceContainer
             clip: true
 
             Behavior on implicitHeight {

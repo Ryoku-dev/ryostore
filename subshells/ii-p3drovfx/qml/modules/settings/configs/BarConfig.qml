@@ -110,9 +110,11 @@ Item {
             if (!compInfo)
                 return;
             if (typeof compInfo.pageId !== "undefined") {
-                const win = barConfigRoot.QsWindow.window?.settingsController;
+                const win = barConfigRoot.QsWindow.window;
                 if (win && win.pageIndexById !== undefined) {
-                    win.openDestination(win.pageIndexById(compInfo.pageId), "", compInfo.sectionTitle ? Translation.tr(compInfo.sectionTitle) : "");
+                    if (compInfo.sectionTitle)
+                        win.pendingSectionHighlight = Translation.tr(compInfo.sectionTitle);
+                    win.currentPage = win.pageIndexById(compInfo.pageId);
                 }
             } else if (BarPages.byId[componentId]) {
                 barConfigRoot.activeSubPage = Qt.resolvedUrl("widgets/" + BarPages.byId[componentId]);

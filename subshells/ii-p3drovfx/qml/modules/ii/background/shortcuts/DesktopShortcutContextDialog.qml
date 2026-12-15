@@ -138,11 +138,13 @@ ItemContextDialog {
         onTriggered: root.dismiss()
     }
 
-    function copyItem() {
+    // A paste into a file manager expects a URI list, matching how the dock
+    // exports a file shortcut: encoded path.
+    function copyItemReference() {
         const target = root.entry.path;
         if (!target)
             return;
-        Quickshell.execDetached([`${Directories.scriptPath}/clipboard/copy_file_to_clipboard.py`, target]);
+        root.copyText("file://" + encodeURI(target).replace(/#/g, "%23").replace(/\?/g, "%3F"));
     }
     actions: [
         { id: "open", text: entry.type === "group" ? Translation.tr("Open group") : Translation.tr("Open"),
@@ -357,7 +359,7 @@ ItemContextDialog {
                         else if (modelData.id === "copyPath")
                             root.copyText(root.entry.path || "");
                         else
-                            root.copyItem();
+                            root.copyItemReference();
                         root.confirmCopy(modelData.id);
                     }
                 }

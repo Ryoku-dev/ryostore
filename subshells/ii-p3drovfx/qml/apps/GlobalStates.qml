@@ -20,13 +20,11 @@ Singleton {
     property bool islandDashboardOpen: false
     property bool modesOpen: false
     property bool notesAppOpen: false
-    property string notesAppPendingNote: ""
     property bool notesOpen: false
     property string timetableRequestedDate: ""
     property int timetableNavigationRequest: 0
     property bool osdVolumeOpen: false
-    // Standalone app windows are always an active interactive surface, so StyledToolTip works on buttons.
-    property bool overlayOpen: true
+    property bool overlayOpen: false
     property bool overviewOpen: false
     property bool policiesPanelOpen: false
     property bool dashboardPanelOpen: false
@@ -36,9 +34,6 @@ Singleton {
     property bool settingsOpen: false
     property bool usageOpen: false
     property bool vitalsAppOpen: false
-    property string vitalsAppPendingPage: ""
-    property bool weatherAppOpen: false
-    property string weatherAppPendingPage: ""
     property bool wallpaperSelectorOpen: false
     property bool desktopMenuOpen: false
     property bool screenLocked: false
@@ -63,18 +58,4 @@ Singleton {
     function editHistoryEndBatch() {}
     function editUndo() {}
     function editRedo() {}
-
-    function openSettingsPage(pageId, subPageId = "", sectionId = ""): void {
-        const page = String(pageId ?? "").trim();
-        const sub = String(subPageId ?? "").trim();
-        const sec = String(sectionId ?? "").trim();
-        if (sub.length > 0)
-            Quickshell.execDetached(["qs", "-c", "ii", "ipc", "call", "settings", "openSubPage", page, sub]);
-        else if (sec.length > 0)
-            Quickshell.execDetached(["qs", "-c", "ii", "ipc", "call", "settings", "openSection", page, sec]);
-        else if (page.length > 0)
-            Quickshell.execDetached(["qs", "-c", "ii", "ipc", "call", "settings", "openPage", page]);
-        else
-            Quickshell.execDetached(["qs", "-c", "ii", "ipc", "call", "settings", "open"]);
-    }
 }

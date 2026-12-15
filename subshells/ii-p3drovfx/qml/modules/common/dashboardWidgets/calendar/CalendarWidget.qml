@@ -24,6 +24,7 @@ Item {
 
     readonly property bool compact: root.width > 0 && root.width < 300
     property int monthShift: 0
+    property int entranceTrigger: -1
     property bool keyboardEnabled: root.visible
     property bool showShortcutHints: false
     property bool ctrlPressed: false
@@ -137,6 +138,9 @@ Item {
         } else return false;
         return true;
     }
+    property int _entranceKey: 0
+    readonly property bool entranceAnimationsEnabled: Config.options.sidebar.dashboardEntranceAnimations
+
     property var viewingDate: CalendarLayout.getDateInXMonthsTime(monthShift)
     property var calendarLayout: CalendarLayout.getCalendarLayout(viewingDate, monthShift === 0, Config.options.time.firstDayOfWeek)
 
@@ -183,6 +187,16 @@ Item {
             });
         }
         return list;
+    }
+
+    onEntranceTriggerChanged: {
+        if (entranceAnimationsEnabled && entranceTrigger >= 0)
+            _entranceKey++;
+    }
+
+    onMonthShiftChanged: {
+        if (entranceAnimationsEnabled)
+            _entranceKey++;
     }
 
     property real _monthTextOpacity: 1.0
@@ -434,6 +448,10 @@ Item {
                                     calendarLayout[modelData][index].month,
                                     calendarLayout[modelData][index].day
                                 )
+                                gridRow: modelData
+                                gridCol: index
+                                entranceKey: root._entranceKey
+                                entranceAnimationsEnabled: root.entranceAnimationsEnabled
                                 cellSize: root.cellSize
                             }
                         }

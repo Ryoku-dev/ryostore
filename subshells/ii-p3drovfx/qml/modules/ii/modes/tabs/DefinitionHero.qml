@@ -328,7 +328,10 @@ Rectangle {
                     Modes.toggleRoutine(root.current.id);
                     return;
                 }
-                Modes.toggleLast();
+                if (root.isOn)
+                    Modes.toggle(root.current.id);
+                else
+                    Modes.toggleLast();
             }
 
             StyledToolTip {

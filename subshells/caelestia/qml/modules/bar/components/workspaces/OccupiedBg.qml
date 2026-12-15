@@ -47,6 +47,8 @@ Item {
     component OccupiedRect: StyledRect {
         required property int index
         required property Workspace modelData
+        property bool adding
+        property bool removing
 
         property real topRadius: ifAdjacent(0, -1, 0, width / 2)
         property real bottomRadius: ifAdjacent(root.workspaces.length - 1, 1, 0, width / 2)
@@ -54,7 +56,7 @@ Item {
         property real bottomPadding: ifAdjacent(root.workspaces.length - 1, 1, root.wsSpacing, 0)
 
         function ifAdjacent(exclIdx: int, adj: int, yes: real, no: real): real {
-            if (AnimatedRepeater.adding || AnimatedRepeater.removing || !modelData?.isOccupied || index === exclIdx)
+            if (adding || removing || !modelData?.isOccupied || index === exclIdx)
                 return no;
             return root.workspaces[index + adj]?.isOccupied ? yes : no;
         }
@@ -64,7 +66,7 @@ Item {
         anchors.margins: -1
 
         y: modelData ? modelData.y + anchors.margins - topPadding : 0
-        implicitHeight: modelData ? modelData.visibleHeight - anchors.margins * 2 + topPadding + bottomPadding : 0
+        implicitHeight: modelData ? modelData.lazy.visibleHeight - anchors.margins * 2 + topPadding + bottomPadding : 0
 
         color: Qt.alpha(root.colour, 1)
         topLeftRadius: topRadius

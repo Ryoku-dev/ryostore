@@ -10,19 +10,16 @@ import "../../port/state"
 import "../../components"
 import "../../services"
 
-// Ryoku: upstream's WlSessionLockSurface, drawn inside the surface Ryoku's lock
-// process holds on each output. `lock` is Ryoku's lock object; the Pam adapter
-// signs in through it, and Ryoku ends the session lock once it answers "ok",
-// which plays upstream's unlock animation.
+// Ryoku: an item on the surface Ryoku's lock process holds; Pam signs in through its lock
 Item {
     id: root
 
     required property var screen
     required property var lock
     readonly property Pam pam: pam
+    readonly property bool lockReady: content.lockReady
 
     readonly property alias unlocking: unlockAnim.running
-    readonly property bool lockReady: content.lockReady
 
     Pam {
         id: pam
@@ -136,17 +133,17 @@ Item {
                 Anim {
                     target: lockBg
                     property: "radius"
-                    to: Tokens.rounding.extraLarge * 1.5
+                    to: lockContent.Tokens.rounding.extraLarge * 1.5
                 }
                 Anim {
                     target: lockContent
                     property: "implicitWidth"
-                    to: (root.screen?.height ?? 0) * Tokens.sizes.lock.heightMult * Tokens.sizes.lock.ratio
+                    to: (root.screen?.height ?? 0) * lockContent.Tokens.sizes.lock.heightMult * lockContent.Tokens.sizes.lock.ratio
                 }
                 Anim {
                     target: lockContent
                     property: "implicitHeight"
-                    to: (root.screen?.height ?? 0) * Tokens.sizes.lock.heightMult
+                    to: (root.screen?.height ?? 0) * lockContent.Tokens.sizes.lock.heightMult
                 }
             }
         }
@@ -167,25 +164,9 @@ Item {
             blurMultiplier: 1
         }
 
-        // Ryoku: the wallpaper sits under the screen copy, which a compositor
-        // may refuse while the session is locked.
         Loader {
             anchors.fill: parent
-            sourceComponent: wallpaperBackground
-        }
-
-        Loader {
-            anchors.fill: parent
-            active: !Config.lock.useWallpaper
-            sourceComponent: screencopyBackground
-        }
-    }
-
-    Component {
-        id: screencopyBackground
-
-        ScreencopyView {
-            captureSource: root.screen
+            sourceComponent: wallpaperBackground // Ryoku locks before this loads, so a copy of the screen is black
         }
     }
 
@@ -208,6 +189,7 @@ Item {
         implicitWidth: size
         implicitHeight: size
 
+        visible: !Config.lock.hidden
         rotation: 180
         scale: 0
 

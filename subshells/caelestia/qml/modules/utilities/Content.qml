@@ -1,11 +1,11 @@
 pragma ComponentBehavior: Bound
 
-import "cards"
 import QtQuick
 import QtQuick.Layouts
 import "../../config"
 import "../../components"
 import "../bar/popouts" as BarPopouts
+import "cards"
 
 Item {
     id: root

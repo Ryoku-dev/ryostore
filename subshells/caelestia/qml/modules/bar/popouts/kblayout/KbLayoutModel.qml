@@ -1,51 +1,87 @@
-import QtQuick
-import Ryoku.Ui.Singletons
+pragma ComponentBehavior: Bound
 
-QtObject {
+import QtQuick
+import Quickshell.Io
+import Ryoku.Ui.Singletons
+import "../../../../config"
+import "../../../../port/core"
+import "../../../../port/i18n"
+
+// Upstream's model over Ryoku's window service: every layout but the active one.
+Item {
     id: root
 
-    readonly property var visibleModel: layouts
-    readonly property string activeLabel: Wm.keyboardLayout || ""
-    property bool started: false
-
-    function label(entry): string {
-        if (typeof entry === "string")
-            return entry;
-        return String(entry?.label ?? entry?.name ?? entry?.layout ?? "");
-    }
+    property alias visibleModel: visibleModel
+    property string activeLabel
+    property int activeIndex: -1
+    property var names: ({})
+    property bool notified: false
 
     function start(): void {
-        if (started)
-            return;
-        started = true;
         refresh();
     }
 
+    // The service gives layout codes or names, and the active layout by name.
     function refresh(): void {
-        layouts.clear();
-        const configured = Wm.keyboardLayouts || [];
-        for (let index = 0; index < configured.length; index++)
-            layouts.append({ layoutIndex: index, label: label(configured[index]) });
-        if (!configured.length && activeLabel)
-            layouts.append({ layoutIndex: 0, label: activeLabel });
+        const layouts = [...new Set(Wm.keyboardLayouts)];
+        const labels = layouts.map(l => names[l] ? Tr.trCtx("%1 - %2", "keyboard layout code and name").arg(l.toUpperCase()).arg(names[l]) : l);
+        activeIndex = layouts.findIndex(l => l === Wm.keyboardLayout || names[l] === Wm.keyboardLayout);
+        if (activeIndex < 0 && layouts.length === 1)
+            activeIndex = 0;
+        activeLabel = labels[activeIndex] ?? Wm.keyboardLayout;
+
+        visibleModel.clear();
+        layouts.forEach((token, layoutIndex) => {
+            if (layoutIndex !== activeIndex)
+                visibleModel.append({
+                    layoutIndex,
+                    token,
+                    label: labels[layoutIndex]
+                });
+        });
+
+        if (layouts.length > 4 && !notified && GlobalConfig.utilities.toasts.kbLimit) {
+            notified = true;
+            Toaster.toast(Tr.tr("Keyboard layout limit"), Tr.tr("XKB supports only 4 layouts at a time"), "warning");
+        }
     }
 
     function switchTo(index: int): void {
-        const values = Wm.keyboardLayouts || [];
-        if (!Wm.caps.keyboardLayoutSwitch || !values.length)
-            return;
-        const current = Math.max(0, values.findIndex(entry => label(entry) === activeLabel));
-        const steps = (index - current + values.length) % values.length;
-        for (let step = 0; step < steps; step++)
+        const count = new Set(Wm.keyboardLayouts).size;
+        for (let i = (index - Math.max(0, activeIndex) + count) % count; i > 0; i--)
             Wm.cycleKeyboardLayout();
     }
 
-    onActiveLabelChanged: refresh()
+    visible: false
 
-    property Connections wmConnections: Connections {
-        target: Wm
-        function onKeyboardLayoutsChanged(): void { root.refresh(); }
+    ListModel {
+        id: visibleModel
     }
 
-    property ListModel layouts: ListModel {}
+    Connections {
+        function onKeyboardLayoutChanged(): void {
+            root.refresh();
+        }
+
+        function onKeyboardLayoutsChanged(): void {
+            root.refresh();
+        }
+
+        target: Wm
+    }
+
+    FileView {
+        path: "/usr/share/X11/xkb/rules/base.lst"
+        printErrors: false
+        onLoaded: {
+            const layouts = text().match(/! layout\n([\s\S]*?)\n\n/)?.[1] ?? "";
+            root.names = layouts.split("\n").reduce((names, l) => {
+                const [, code, name] = l.trim().match(/^(\S+)\s+(.+)$/) ?? [];
+                if (code)
+                    names[code] = name;
+                return names;
+            }, {});
+            root.refresh();
+        }
+    }
 }

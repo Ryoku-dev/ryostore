@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# Runs inside the lab as the desktop user; tools/lab/lab installs it as lab-session.
+# The desktop is headless weston > niri > the shipped ryoku-shell.service.
+set -euo pipefail
+
+export XDG_RUNTIME_DIR=/run/user/$UID
+export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus
+VARIABLES=(WAYLAND_DISPLAY NIRI_SOCKET XDG_CURRENT_DESKTOP XDG_SESSION_TYPE RYOKU_WM QT_QPA_PLATFORM RYOSTORE_REVAMPED_BASE)
+SHELL_LOG=$HOME/.local/state/ryoku/surfaces/shell.log
+
+wait_for() {
+  local what=$1
+  shift
+  for _ in {1..600}; do
+    if "$@" 2>/dev/null; then return; fi
+    sleep 0.1
+  done
+  echo "lab: $what did not come up" >&2
+  journalctl --user --no-pager -n 40 >&2
+  exit 1
+}
+
+stop() {
+  systemctl --user stop ryoku-shell.service ryogami.service lab-niri.service lab-weston.service 2>/dev/null || true
+  systemctl --user unset-environment "${VARIABLES[@]}"
+  rm -f "$XDG_RUNTIME_DIR"/niri.*.sock
+}
+
+start() {
+  stop
+  [[ -d $HOME/.config/quickshell ]] || ryoku materialize
+  cat >"$XDG_RUNTIME_DIR/lab-niri.kdl" <<'EOF'
+hotkey-overlay {
+    skip-at-startup
+}
+animations {
+    off
+}
+EOF
+  systemd-run --user --quiet --collect --unit=lab-weston.service -- \
+    weston --backend=headless --renderer=gl --width=1920 --height=1080 \
+    --socket=wayland-host --idle-time=0 --shell=kiosk-shell.so
+  wait_for weston test -S "$XDG_RUNTIME_DIR/wayland-host"
+  systemd-run --user --quiet --collect --unit=lab-niri.service --setenv=WAYLAND_DISPLAY=wayland-host -- \
+    niri --config "$XDG_RUNTIME_DIR/lab-niri.kdl"
+  wait_for niri compgen -G "$XDG_RUNTIME_DIR/niri.*.sock" >/dev/null
+
+  NIRI_SOCKET=$(compgen -G "$XDG_RUNTIME_DIR/niri.*.sock")
+  WAYLAND_DISPLAY=${NIRI_SOCKET##*/niri.}
+  WAYLAND_DISPLAY=${WAYLAND_DISPLAY%%.*}
+  export NIRI_SOCKET WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri XDG_SESSION_TYPE=wayland \
+    RYOKU_WM=niri QT_QPA_PLATFORM=wayland RYOSTORE_REVAMPED_BASE=/store
+  systemctl --user import-environment "${VARIABLES[@]}"
+  rm -f "$SHELL_LOG"
+  # The shell holds its reload cover until Ryogami, the wallpaper service, has answered.
+  systemctl --user start ryogami.service ryoku-shell.service
+  wait_for "the shell" grep -qi 'configuration loaded' "$SHELL_LOG"
+  echo "lab: desktop up on $WAYLAND_DISPLAY"
+}
+
+# One run per item with nothing else installed: the shell reads an index of every installed item,
+# so one with a large entry (Iris) adds tens of MB to all the others and to Orpheus.
+measure() {
+  local ryoku=$1 id other failed=0
+  shift
+  for id in "$@"; do
+    ryoku-shell barstyle orpheus
+    while read -r other; do
+      ryostore remove subshells "$other"
+    done < <(jq -r '.items[] | select(.source != "shipped") | .id' "$HOME/.local/state/ryoku/store/shells.json")
+    ryostore install subshells "$id"
+    PYTHONUNBUFFERED=1 python3 /store/tools/measure.py \
+      --ryoku "$ryoku" --out /captures/measurements "$id" || failed=1
+  done
+  return "$failed"
+}
+
+run() {
+  local entry
+  while IFS= read -r entry; do
+    [[ $entry =~ ^[A-Za-z_][A-Za-z0-9_]*= ]] && eval "export $entry"
+  done < <(systemctl --user show-environment)
+  exec "$@"
+}
+
+case ${1:-} in
+  start | stop) "$1" ;;
+  run) shift; run "$@" ;;
+  measure) shift; measure "$@" ;;
+  *) echo 'usage: lab-session start|stop|run COMMAND...|measure RYOKU ID...' >&2; exit 2 ;;
+esac

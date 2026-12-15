@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.UPower
-import shell.services as Ryoku
 import "../../port/core"
 import "../../config"
 import "../../port/i18n"
@@ -16,9 +15,6 @@ StyledRect {
     id: root
 
     required property real rootHeight
-
-    Component.onCompleted: Ryoku.Session.watchers++
-    Component.onDestruction: Ryoku.Session.watchers--
     readonly property int cBoxSize: Tokens.font.body.medium.pointSize * 2
 
     implicitHeight: layout.implicitHeight + layout.anchors.topMargin + layout.anchors.margins

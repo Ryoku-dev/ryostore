@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.services as Ryoku
 import "../../../port/shapes"
 import "../../../config"
 import "../../../port/i18n"
@@ -17,9 +16,6 @@ Item {
 
     required property ScreenState screenState
     required property FileDialog facePicker
-
-    Component.onCompleted: Ryoku.Session.watchers++
-    Component.onDestruction: Ryoku.Session.watchers--
 
     property color pfpFallbackColour: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
 

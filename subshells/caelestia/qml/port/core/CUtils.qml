@@ -3,16 +3,30 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "../../config"
 
-// What the panels used from the plugin's CUtils, in QML.
+// The plugin's CUtils in QML.
 Singleton {
     id: root
 
-    // shortcut: no lock-key state without the plugin; the caps/num lock icons stay hidden
-    readonly property bool capsLock: false
-    readonly property string version: "2.0.0"
-    readonly property string qtVersion: "6"
-    readonly property bool numLock: false
+    // The upstream release this port is taken from.
+    readonly property string version: "2.6.0"
+    property string qtVersion
+
+    // QML cannot ask Qt its version; the library's file name ends in it.
+    Process {
+        running: true
+        command: ["readlink", "-f", "/usr/lib/libQt6Core.so.6"]
+        stdout: StdioCollector {
+            onStreamFinished: root.qtVersion = text.trim().split(".so.")[1] ?? ""
+        }
+    }
+
+    // The enum behind each property upstream asks a name for.
+    readonly property var enums: ({
+            backend: LyricsBackend.Enum,
+            wallpaperTransition: WallpaperTransition.Enum
+        })
 
     function clamp(value: real, min: real, max: real): real {
         if (!(value > min))
@@ -22,38 +36,32 @@ Singleton {
 
     function dependency(value): void {}
 
-    function enumToString(object, propertyName: string): string {
-        const enums = {
-            backend: ["Auto", "Local", "LRCLIB", "NetEase"],
-            wallpaperTransition: [
-                "ChromaticBloom", "ColourDistance", "Crossfade", "Crosshatch",
-                "Crosswarp", "Directional", "DirectionalWipe", "FadeColour",
-                "Glitch", "GlitchDisplace", "HeatMelt", "InkSplash",
-                "InkwellDrop", "Iris", "Morph", "ParametricGlitch", "Perlin",
-                "Pixelate", "PixelfadeWave", "PlasmaFlow", "PolkaDotsCurtain",
-                "PuzzleRight", "RandomSquares", "Smoke", "SoftWarpFade",
-                "VoronoiShatter", "ZoomBlurPull"
-            ]
-        };
-        const values = enums[propertyName];
-        const index = Number(object?.[propertyName]);
-        return values && index >= 0 && index < values.length ? values[index] : "";
+    function enumToString(target: QtObject, property: string, value: var): string {
+        if (!target || !enums[property])
+            return "";
+        return Qt.enumValueToString(enums[property], value ?? target[property]);
     }
 
     function toLocalFile(url: url): string {
         return decodeURIComponent(url.toString().replace(/^file:\/\//, ""));
     }
 
-    function copyFile(source: url, target: url): bool {
-        const reader = fileView.createObject(root, { path: toLocalFile(source) });
+    function copyFile(source: url, target: url, overwrite = true): bool {
+        const reader = fileView.createObject(root, {
+            path: toLocalFile(source)
+        });
         const data = reader.data();
         reader.destroy();
-        if (!data || data.byteLength === 0)
+        if (!data?.byteLength)
             return false;
-        const writer = fileView.createObject(root, { path: toLocalFile(target) });
-        writer.setData(data);
+        const writer = fileView.createObject(root, {
+            path: toLocalFile(target)
+        });
+        const write = overwrite || !writer.data()?.byteLength;
+        if (write)
+            writer.setData(data);
         writer.destroy();
-        return true;
+        return write;
     }
 
     function deleteFile(path: url): bool {
@@ -61,12 +69,14 @@ Singleton {
         return true;
     }
 
+    // The rect form exists for upstream's area picker, which Ryoku does not use.
     function saveItem(target: Item, path: url, onSaved: var, onFailed: var): void {
+        const file = toLocalFile(path);
         target.grabToImage(result => {
-            if (result.saveToFile(toLocalFile(path)))
-                onSaved?.();
+            if (result.saveToFile(file))
+                onSaved?.(file);
             else
-                onFailed?.();
+                onFailed?.(file);
         });
     }
 

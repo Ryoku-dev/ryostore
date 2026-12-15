@@ -2,7 +2,6 @@ import "../../.."
 import "../../../services"
 import "../../common"
 import "../../common/widgets"
-import "../dynamicIsland/core"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -12,7 +11,6 @@ import Quickshell.Hyprland
 Scope {
     id: root
 
-    readonly property bool ownedByIsland: Config.options.panelFamily === "ii" && IslandPolicy.ownsKeyboardPopup
     property bool isOpen: false
     property string _prevLayout: ""
 
@@ -20,7 +18,7 @@ Scope {
     Connections {
         target: HyprlandXkb
         function onCurrentLayoutNameChanged() {
-            if (!root.ownedByIsland && root._prevLayout !== "" && root._prevLayout !== HyprlandXkb.currentLayoutName && HyprlandXkb.layoutCodes.length > 1 && Config.options.bar.tooltips.enablePopups && Config.options.bar.tooltips.enableKeyboardLayoutTransitionPopup) {
+            if (root._prevLayout !== "" && root._prevLayout !== HyprlandXkb.currentLayoutName && HyprlandXkb.layoutCodes.length > 1 && Config.options.bar.tooltips.enablePopups && Config.options.bar.tooltips.enableKeyboardLayoutTransitionPopup) {
                 root.isOpen = true;
                 hideTimer.restart();
             }
@@ -51,11 +49,10 @@ Scope {
     }
 
     LazyLoader {
-        active: !root.ownedByIsland
-            && ((root.isOpen
+        active: (root.isOpen
                 && Config.options.bar.tooltips.enablePopups
                 && Config.options.bar.tooltips.enableKeyboardLayoutTransitionPopup)
-            || (typeof popupContent !== "undefined" && popupContent ? popupContent.isExitAnimRunning : false))
+            || (typeof popupContent !== "undefined" && popupContent ? popupContent.isExitAnimRunning : false)
 
         component: PanelWindow {
             id: popupWindow

@@ -1,4 +1,3 @@
-import "performance"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.UPower
@@ -7,6 +6,7 @@ import "../../port/i18n"
 import "../../port/services"
 import "../../components"
 import "../../services"
+import "performance"
 
 Item {
     id: root

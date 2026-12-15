@@ -1,2 +1,4 @@
 singleton PersistentState 1.0 PersistentState.qml
 singleton RuntimeState 1.0 RuntimeState.qml
+ThemeScheme 1.0 ThemeScheme.qml
+SchemePresets 1.0 SchemePresets.qml

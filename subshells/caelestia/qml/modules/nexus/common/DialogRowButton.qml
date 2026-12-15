@@ -78,9 +78,9 @@ Item {
                 elevation.opacity: 1
                 openButton.opacity: 0
                 dialogContent.opacity: 1
-                dialogBg.radius: Tokens.rounding.extraLargeIncreased
-                dialogBg.bottomLeftRadius: Tokens.rounding.extraLargeIncreased
-                dialogBg.bottomRightRadius: Tokens.rounding.extraLargeIncreased
+                dialogBg.radius: root.Tokens.rounding.extraLargeIncreased
+                dialogBg.bottomLeftRadius: root.Tokens.rounding.extraLargeIncreased
+                dialogBg.bottomRightRadius: root.Tokens.rounding.extraLargeIncreased
                 dialogWrapper.x: (root.rootParent.width - root.openWidth) / 2
                 dialogWrapper.y: (root.rootParent.height - root.openHeight) / 2
                 dialogWrapper.width: root.openWidth

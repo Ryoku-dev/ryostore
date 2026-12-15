@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import "../../services"
@@ -40,26 +39,17 @@ Rectangle {
     readonly property bool hasSelection: sel.length > 0
     readonly property bool hasClip: !!(root.store?.clip && root.store.clip.paths && root.store.clip.paths.length > 0)
     readonly property bool detailsVisible: root.store?.detailsVisible ?? false
-    readonly property bool searchInputActiveFocus: searchInput.activeFocus
 
     property bool moreExpanded: false
     property bool searchOpen: false
     property bool breadcrumbEditing: false
+    property bool newMenuOpen: false
     property bool viewMenuOpen: false
 
     function focusSearch(): void {
         root.searchOpen = true;
         searchInput.forceActiveFocus();
         searchInput.selectAll();
-    }
-
-    function focusSearchWithText(ch: string): void {
-        const next = String(root.pane?.query ?? "") + String(ch ?? "");
-        root.searchOpen = true;
-        root.store.setPane({ query: next });
-        searchInput.text = next;
-        searchInput.forceActiveFocus();
-        searchInput.cursorPosition = searchInput.text.length;
     }
 
     function focusBreadcrumbEdit(): void {
@@ -175,8 +165,8 @@ Rectangle {
                     implicitHeight: 44
                     padding: 0
                     enabled: !modelData.disabled
-                    colBackground: FileManagerStyle.colLayer2
-                    colBackgroundHover: FileManagerStyle.colLayer2Hover
+                    colBackground: FileManagerStyle.colSurfaceHigh
+                    colBackgroundHover: FileManagerStyle.colSurfaceHighest
                     topLeftRadius: (isFirst || isPressed) ? 22 : 8
                     bottomLeftRadius: topLeftRadius
                     topRightRadius: (isLast || isPressed) ? 22 : 8
@@ -220,7 +210,7 @@ Rectangle {
             implicitHeight: 44
             radius: 22
             clip: true
-            color: FileManagerStyle.colLayer2
+            color: FileManagerStyle.colSurfaceHigh
 
             HoverHandler {
                 id: crumbHover
@@ -264,35 +254,8 @@ Rectangle {
                     font.variableAxes: FileManagerStyle.axesCondensed
                     clip: true
 
-                    property var suggestions: []
-                    property int suggestIdx: 0
-                    property int _compToken: 0
-
-                    Timer {
-                        id: compDebounce
-                        interval: 90
-                        repeat: false
-                        onTriggered: {
-                            const raw = breadcrumbInput.text.trim();
-                            if (!root.breadcrumbEditing || !raw || raw.startsWith("fm://")) {
-                                breadcrumbInput.suggestions = [];
-                                return;
-                            }
-                            const tok = ++breadcrumbInput._compToken;
-                            FileManagerService.completePath(raw, res => {
-                                if (tok !== breadcrumbInput._compToken || !root.breadcrumbEditing)
-                                    return;
-                                breadcrumbInput.suggestions = (res && res.ok && Array.isArray(res.items)) ? res.items : [];
-                                breadcrumbInput.suggestIdx = 0;
-                            });
-                        }
-                    }
-
-                    onTextEdited: compDebounce.restart()
-
                     onAccepted: {
                         const raw = text.trim();
-                        breadcrumbInput.suggestions = [];
                         root.breadcrumbEditing = false;
                         if (raw.length === 0)
                             return;
@@ -305,102 +268,8 @@ Rectangle {
                         }
                         root.store.navigate(raw);
                     }
-                    onActiveFocusChanged: {
-                        if (!activeFocus) {
-                            breadcrumbInput.suggestions = [];
-                            root.breadcrumbEditing = false;
-                        }
-                    }
-                    Keys.onEscapePressed: {
-                        breadcrumbInput.suggestions = [];
-                        root.breadcrumbEditing = false;
-                    }
-                    Keys.onTabPressed: event => {
-                        event.accepted = true;
-                        const list = breadcrumbInput.suggestions ?? [];
-                        if (list.length > 0) {
-                            const pick = String(list[Math.max(0, Math.min(breadcrumbInput.suggestIdx, list.length - 1))]);
-                            breadcrumbInput.text = pick;
-                            breadcrumbInput.cursorPosition = pick.length;
-                            compDebounce.restart();
-                        } else {
-                            compDebounce.triggered();
-                        }
-                    }
-                    Keys.onDownPressed: event => {
-                        const list = breadcrumbInput.suggestions ?? [];
-                        if (list.length > 0) {
-                            breadcrumbInput.suggestIdx = (breadcrumbInput.suggestIdx + 1) % list.length;
-                            event.accepted = true;
-                        }
-                    }
-                    Keys.onUpPressed: event => {
-                        const list = breadcrumbInput.suggestions ?? [];
-                        if (list.length > 0) {
-                            breadcrumbInput.suggestIdx = (breadcrumbInput.suggestIdx - 1 + list.length) % list.length;
-                            event.accepted = true;
-                        }
-                    }
-                }
-
-                // Floating M3E Path Autocomplete Popup (Phase 15 — 0 RAM when closed)
-                Popup {
-                    id: compPopup
-                    parent: breadcrumbInput
-                    x: -10
-                    y: breadcrumbInput.height + 10
-                    width: Math.max(280, breadcrumbInput.width + 64)
-                    padding: 6
-                    visible: root.breadcrumbEditing && (breadcrumbInput.suggestions?.length ?? 0) > 0
-                    closePolicy: Popup.NoAutoClose
-                    background: Rectangle {
-                        radius: 18
-                        color: FileManagerStyle.colSurfaceHigh
-                    }
-                    contentItem: Column {
-                        spacing: 2
-                        Repeater {
-                            model: (breadcrumbInput.suggestions ?? []).slice(0, 8)
-                            delegate: RippleButton {
-                                id: sgBtn
-                                required property string modelData
-                                required property int index
-                                readonly property bool sel: index === breadcrumbInput.suggestIdx
-                                width: compPopup.width - 12
-                                implicitHeight: 32
-                                buttonRadius: 12
-                                padding: 0
-                                colBackground: sel ? FileManagerStyle.colSecondaryContainer : "transparent"
-                                colBackgroundHover: FileManagerStyle.colSecondaryContainerHover
-                                onClicked: {
-                                    breadcrumbInput.text = sgBtn.modelData;
-                                    breadcrumbInput.cursorPosition = sgBtn.modelData.length;
-                                    breadcrumbInput.suggestions = [];
-                                    root.breadcrumbEditing = false;
-                                    root.store.navigate(sgBtn.modelData);
-                                }
-                                contentItem: RowLayout {
-                                    anchors.fill: parent
-                                    anchors.leftMargin: 10
-                                    anchors.rightMargin: 10
-                                    spacing: 8
-                                    MaterialSymbol {
-                                        text: "folder"
-                                        iconSize: 16
-                                        color: sgBtn.sel ? FileManagerStyle.colOnSecondaryContainer : FileManagerStyle.colOnSurfaceVariant
-                                    }
-                                    StyledText {
-                                        Layout.fillWidth: true
-                                        text: sgBtn.modelData
-                                        elide: Text.ElideMiddle
-                                        font.pixelSize: 12
-                                        font.weight: sgBtn.sel ? Font.Bold : Font.Normal
-                                        color: sgBtn.sel ? FileManagerStyle.colOnSecondaryContainer : FileManagerStyle.colOnSurface
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    onActiveFocusChanged: if (!activeFocus) root.breadcrumbEditing = false
+                    Keys.onEscapePressed: root.breadcrumbEditing = false
                 }
 
                 StyledText {
@@ -439,10 +308,9 @@ Rectangle {
                 }
 
                 // Real filesystem path segments
-                Row {
+                RowLayout {
                     visible: !root.breadcrumbEditing && !root.isVirtual
-                    width: Math.min(implicitWidth, Math.max(80, breadcrumbBox.width - 52))
-                    Layout.fillWidth: false
+                    Layout.maximumWidth: Math.max(80, breadcrumbBox.width - 52)
                     spacing: 0
                     clip: true
 
@@ -554,8 +422,8 @@ Rectangle {
                     implicitWidth: 34
                     implicitHeight: 34
                     buttonRadius: 17
-                    colBackground: FileManagerStyle.colLayer3
-                    colBackgroundHover: FileManagerStyle.colLayer3Hover
+                    colBackground: FileManagerStyle.colSurfaceHighest
+                    colBackgroundHover: FileManagerStyle.colSurfaceBright
                     onClicked: {
                         const p = root.displayFullPath();
                         Quickshell.execDetached(["wl-copy", p]);
@@ -589,7 +457,7 @@ Rectangle {
             implicitHeight: 44
             radius: expanded ? 16 : 22
             clip: true
-            color: expanded ? FileManagerStyle.colSecondaryContainer : FileManagerStyle.colLayer2
+            color: expanded ? FileManagerStyle.colSecondaryContainer : FileManagerStyle.colSurfaceHigh
 
             Behavior on implicitWidth {
                 enabled: !FileManagerStyle.reducedMotion
@@ -613,7 +481,7 @@ Rectangle {
                     implicitHeight: 44
                     buttonRadius: 22
                     colBackground: "transparent"
-                    colBackgroundHover: searchBox.expanded ? "transparent" : FileManagerStyle.colLayer2Hover
+                    colBackgroundHover: "transparent"
                     onClicked: root.focusSearch()
 
                     contentItem: MaterialSymbol {
@@ -635,7 +503,6 @@ Rectangle {
                     id: searchInput
                     visible: searchBox.expanded
                     Layout.fillWidth: true
-                    Layout.fillHeight: true
                     verticalAlignment: TextInput.AlignVCenter
                     text: String(root.pane?.query ?? "")
                     color: FileManagerStyle.colOnSecondaryContainer
@@ -645,11 +512,6 @@ Rectangle {
                     font.pixelSize: 14
                     font.weight: Font.Medium
                     clip: true
-
-                    HoverHandler {
-                        enabled: searchBox.expanded
-                        cursorShape: Qt.IBeamCursor
-                    }
 
                     onTextEdited: root.store.setPane({ query: text })
                     onActiveFocusChanged: {
@@ -701,7 +563,7 @@ Rectangle {
                     { icon: "content_cut", tip: Translation.tr("Cut (Ctrl+X)"), disabled: !root.hasSelection || !root.isFolder, run: () => root.copyRequested(true) },
                     { icon: "content_copy", tip: Translation.tr("Copy (Ctrl+C)"), disabled: !root.hasSelection, run: () => root.copyRequested(false) },
                     { icon: "content_paste", tip: Translation.tr("Paste (Ctrl+V)"), disabled: !root.hasClip || !root.isFolder, run: () => root.pasteRequested() },
-                    { icon: "drive_file_rename_outline", tip: Translation.tr("Rename (F2 / Ctrl+R)"), disabled: root.sel.length !== 1 || !root.isFolder, run: () => root.renameRequested() },
+                    { icon: "drive_file_rename_outline", tip: Translation.tr("Rename (F2)"), disabled: root.sel.length !== 1 || !root.isFolder, run: () => root.renameRequested() },
                     { icon: "delete", tip: Translation.tr("Move to trash (Del)"), disabled: !root.hasSelection || root.loc === "trash", run: () => root.trashRequested() }
                 ]
 
@@ -738,7 +600,7 @@ Rectangle {
             implicitHeight: 44
             implicitWidth: moreInner.implicitWidth + 8
             radius: 22
-            color: FileManagerStyle.colLayer2
+            color: FileManagerStyle.colSurfaceHigh
 
             RowLayout {
                 id: moreInner
@@ -836,24 +698,98 @@ Rectangle {
         }
 
         // ── 6. SplitButton: New (Primary) ───────────────────────────────
-        M3EActionSplitButton {
+        Row {
+            id: newSplit
+            spacing: 3
+            opacity: root.isFolder ? 1.0 : 0.4
             enabled: root.isFolder
-            opacity: enabled ? 1 : 0.4
-            label: Translation.tr("New")
-            menuHost: root.menuHost
-            menuTooltip: Translation.tr("More creation options")
-            onClicked: root.createFolderRequested()
-            groups: [
-                [
-                    { icon: "create_new_folder", label: Translation.tr("Folder"), shortcut: "Ctrl+Shift+N", onClick: () => root.createFolderRequested() },
-                    { icon: "note_add", label: Translation.tr("Text document"), onClick: () => root.createFileRequested("New document.txt") }
-                ],
-                [
-                    { icon: "description", label: Translation.tr("Document (.docx)"), onClick: () => root.createFileRequested("Untitled document.docx") },
-                    { icon: "table_chart", label: Translation.tr("Spreadsheet (.xlsx)"), onClick: () => root.createFileRequested("Untitled spreadsheet.xlsx") },
-                    { icon: "slideshow", label: Translation.tr("Presentation (.pptx)"), onClick: () => root.createFileRequested("Untitled presentation.pptx") }
-                ]
-            ]
+
+            RippleButton {
+                implicitHeight: 44
+                implicitWidth: newMainRow.implicitWidth + 30
+                padding: 0
+                topLeftRadius: 22
+                bottomLeftRadius: 22
+                topRightRadius: 6
+                bottomRightRadius: 6
+                colBackground: FileManagerStyle.colPrimary
+                colBackgroundHover: FileManagerStyle.colPrimaryHover
+                onClicked: root.createFolderRequested()
+
+                contentItem: Item {
+                    anchors.fill: parent
+
+                    Row {
+                        id: newMainRow
+                        anchors.centerIn: parent
+                        spacing: 6
+
+                        MaterialSymbol {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: "add"
+                            iconSize: 20
+                            color: FileManagerStyle.colOnPrimary
+                        }
+                        StyledText {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: Translation.tr("New")
+                            font.pixelSize: 14
+                            font.weight: Font.Bold
+                            font.variableAxes: FileManagerStyle.axesRound
+                            color: FileManagerStyle.colOnPrimary
+                        }
+                    }
+                }
+            }
+
+            RippleButton {
+                id: newChevBtn
+                implicitHeight: 44
+                implicitWidth: root.newMenuOpen ? 44 : 36
+                padding: 0
+                topLeftRadius: root.newMenuOpen ? 22 : 6
+                bottomLeftRadius: topLeftRadius
+                topRightRadius: 22
+                bottomRightRadius: 22
+                colBackground: FileManagerStyle.colPrimary
+                colBackgroundHover: FileManagerStyle.colPrimaryHover
+
+                Behavior on implicitWidth {
+                    enabled: !FileManagerStyle.reducedMotion
+                    animation: FileManagerStyle.motionSmall.numberAnimation.createObject(this)
+                }
+                Behavior on topLeftRadius {
+                    enabled: !FileManagerStyle.reducedMotion
+                    animation: FileManagerStyle.motionSmall.numberAnimation.createObject(this)
+                }
+
+                onClicked: {
+                    root.newMenuOpen = true;
+                    root.menuHost.openAtItem(newChevBtn, [
+                        [
+                            { icon: "create_new_folder", label: Translation.tr("Folder"), shortcut: "Ctrl+Shift+N", onClick: () => root.createFolderRequested() },
+                            { icon: "note_add", label: Translation.tr("Text document"), onClick: () => root.createFileRequested("New document.txt") }
+                        ],
+                        [
+                            { icon: "description", label: Translation.tr("Document (.docx)"), onClick: () => root.createFileRequested("Untitled document.docx") },
+                            { icon: "table_chart", label: Translation.tr("Spreadsheet (.xlsx)"), onClick: () => root.createFileRequested("Untitled spreadsheet.xlsx") },
+                            { icon: "slideshow", label: Translation.tr("Presentation (.pptx)"), onClick: () => root.createFileRequested("Untitled presentation.pptx") }
+                        ]
+                    ], { align: "right", width: 250, onClose: () => { root.newMenuOpen = false; } });
+                }
+
+                contentItem: MaterialSymbol {
+                    anchors.centerIn: parent
+                    text: "keyboard_arrow_down"
+                    iconSize: 20
+                    rotation: root.newMenuOpen ? 180 : 0
+                    color: FileManagerStyle.colOnPrimary
+                    Behavior on rotation {
+                        enabled: !FileManagerStyle.reducedMotion
+                        animation: FileManagerStyle.motionFast.numberAnimation.createObject(this)
+                    }
+                }
+            }
         }
 
         // ── 7. SplitButton: View & Sort (Tonal) ─────────────────────────
@@ -872,15 +808,15 @@ Rectangle {
                 bottomLeftRadius: 22
                 topRightRadius: 6
                 bottomRightRadius: 6
-                colBackground: FileManagerStyle.colLayer2
-                colBackgroundHover: FileManagerStyle.colLayer2Hover
+                colBackground: FileManagerStyle.colSecondaryContainer
+                colBackgroundHover: FileManagerStyle.colSecondaryContainerHover
                 onClicked: root.store.setPane({ view: viewSplit.curView === "grid" ? "list" : "grid" })
 
                 contentItem: MaterialSymbol {
                     anchors.centerIn: parent
                     text: viewSplit.curView === "grid" ? "grid_view" : "view_list"
                     iconSize: 20
-                    color: FileManagerStyle.colOnSurface
+                    color: FileManagerStyle.colOnSecondaryContainer
                 }
 
                 StyledToolTip {
@@ -897,8 +833,8 @@ Rectangle {
                 bottomLeftRadius: topLeftRadius
                 topRightRadius: 22
                 bottomRightRadius: 22
-                colBackground: root.viewMenuOpen ? FileManagerStyle.colSecondaryContainer : FileManagerStyle.colLayer2
-                colBackgroundHover: root.viewMenuOpen ? FileManagerStyle.colSecondaryContainerHover : FileManagerStyle.colLayer2Hover
+                colBackground: FileManagerStyle.colSecondaryContainer
+                colBackgroundHover: FileManagerStyle.colSecondaryContainerHover
 
                 Behavior on implicitWidth {
                     enabled: !FileManagerStyle.reducedMotion
@@ -934,15 +870,11 @@ Rectangle {
                     text: "keyboard_arrow_down"
                     iconSize: 20
                     rotation: root.viewMenuOpen ? 180 : 0
-                    color: root.viewMenuOpen ? FileManagerStyle.colOnSecondaryContainer : FileManagerStyle.colOnSurface
+                    color: FileManagerStyle.colOnSecondaryContainer
                     Behavior on rotation {
                         enabled: !FileManagerStyle.reducedMotion
                         animation: FileManagerStyle.motionFast.numberAnimation.createObject(this)
                     }
-                }
-
-                StyledToolTip {
-                    text: Translation.tr("View & sort options")
                 }
             }
         }
