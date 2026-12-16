@@ -2079,11 +2079,11 @@
       "upstream": "ilyamiro/serpantinum"
     },
     "qml/bar/faces/focus/DefaultFace.qml": {
-      "blob": "07f8e681eae574bddcd408e61a2901ea8da22091",
+      "blob": "472001bfb6716204814f310b4560bddb31044e7f",
       "path": "src/quickshell/bar/faces/focus/DefaultFace.qml",
-      "sha256": "a94936ad3251135caf6ec75d9f64f7be40fc861a905488efabaa3352b147e8d7",
-      "since": "f90a9029fabe2eadf272687a8b690361234e0170",
-      "transformed": "a94936ad3251135caf6ec75d9f64f7be40fc861a905488efabaa3352b147e8d7",
+      "sha256": "1435557678b60e94ad4257cb947224aeb4d96adf86f9b3054d93edb1fb54dca5",
+      "since": "179d16582f9554cf434f20f2e940bee7e9f132b8",
+      "transformed": "1435557678b60e94ad4257cb947224aeb4d96adf86f9b3054d93edb1fb54dca5",
       "upstream": "ilyamiro/serpantinum"
     },
     "qml/bar/faces/focus/FocusFace.qml": {
@@ -2366,8 +2366,11 @@
       "upstream": "ilyamiro/serpantinum"
     },
     "qml/bar/faces/workspaces/WorkspacesFace.qml": {
+      "blob": "9ee88e5bd45533059f8d3ef92259aa32fc76503a",
       "path": "src/quickshell/bar/faces/workspaces/WorkspacesFace.qml",
-      "since": "492ed93fbf57f8d4d0cf8a30ff07c51e97010511",
+      "sha256": "ddb10f7508751e856b4b20e9dbc772613c492a86842a3fdd04a6b87e74777ce4",
+      "since": "179d16582f9554cf434f20f2e940bee7e9f132b8",
+      "transformed": "ddb10f7508751e856b4b20e9dbc772613c492a86842a3fdd04a6b87e74777ce4",
       "upstream": "ilyamiro/serpantinum"
     },
     "qml/bar/faces/workspaces/qmldir": {

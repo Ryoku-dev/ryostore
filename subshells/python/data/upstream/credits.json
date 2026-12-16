@@ -1656,6 +1656,36 @@
       "sha": "38c41759159e835ac39914343722b67262b1f252",
       "subject": "refactor(lock): remove unused disk label properties",
       "url": "https://github.com/ilyamiro/serpantinum/commit/38c41759159e835ac39914343722b67262b1f252"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "74971c47b6f54b70704d7f9676e30e3119d54789",
+      "subject": "fix(bar): position workspaces and focus content by x/y so switching bar sides can't freeze their size (#714)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/74971c47b6f54b70704d7f9676e30e3119d54789"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "2b42afd5bd96e2195909563708d1beb1069e3488",
+      "subject": "chore(aur): bundle Ski 0.7.12",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2b42afd5bd96e2195909563708d1beb1069e3488"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c5153cce0b817202e7d898a2d54d49a459451609",
+      "subject": "chore(install): require Ski 0.7.12",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c5153cce0b817202e7d898a2d54d49a459451609"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ebee1a0112e58d57635f2c5040cc4cb8789bc2ee",
+      "subject": "chore: pin serpantinum-audio 0.4.2",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ebee1a0112e58d57635f2c5040cc4cb8789bc2ee"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "179d16582f9554cf434f20f2e940bee7e9f132b8",
+      "subject": "fix(eq): stop only the channel test process the script started",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/179d16582f9554cf434f20f2e940bee7e9f132b8"
     }
   ]
 }

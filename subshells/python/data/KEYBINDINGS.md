@@ -806,9 +806,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### src/quickshell/bar/faces/workspaces/PillsFace.qml
 
 
-### src/quickshell/bar/faces/workspaces/WorkspacesFace.qml
-
-
 ### src/quickshell/guide/general/LocationInfo.qml
 
 
@@ -1315,4 +1312,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L49 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Enter&quot;; onActivated: root.toggle() }`; keys: ENTER (949cea42fe087c2f)
 
 ### src/quickshell/singletons/info/SysData.qml
+
+
+### src/quickshell/bar/faces/workspaces/WorkspacesFace.qml
 
