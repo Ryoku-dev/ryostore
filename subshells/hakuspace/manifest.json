@@ -478,8 +478,8 @@
       "destination": "data/upstream/UPDATE.md",
       "install": true,
       "mode": "0644",
-      "sha256": "fefeae84d581abff9951aa460cb032cce980410862b8307777e7638f8407d044",
-      "size": 27821,
+      "sha256": "22d4b3c9eb5856e210352d4d82b03e9295d298e589678489e80ec039077fee7c",
+      "size": 5113,
       "source": "data/upstream/UPDATE.md"
     },
     {
@@ -502,8 +502,8 @@
       "destination": "data/upstream/credits.json",
       "install": true,
       "mode": "0644",
-      "sha256": "852fa68f7871ca9c34094ac874778511ee4f0c79cd927d80528e3bb231c97233",
-      "size": 14574,
+      "sha256": "bba33d89b3b15d0bee406bef0d98de90c46e9b7e35f8fcb136b22397473d481d",
+      "size": 14878,
       "source": "data/upstream/credits.json"
     },
     {
@@ -518,7 +518,7 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "db76d7b5bbb76282ece171ebebcb92853ba4eec704bcf2a83412caa3031383f1",
+      "sha256": "38011724b1a4b5ddfa279d7eda5be81919a37e219d450eb95993fefb858af3be",
       "size": 40190,
       "source": "data/upstream/integration.json"
     },
@@ -526,16 +526,16 @@
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "27627fb96aeef69a4cc9b77a82e42967b3ed2f0202db3a935e14675973d2d7ed",
-      "size": 124442,
+      "sha256": "f520ca25e88d8c8a7988517eafbbbb62553f56cc9c509e765e7d33b206e0a158",
+      "size": 124927,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "data/upstream/report.json",
       "install": true,
       "mode": "0644",
-      "sha256": "67ef22e74015daf468b9f7b79a66af7070a717f5ec4a20b4fcf65e4b9849e1a0",
-      "size": 205036,
+      "sha256": "0428f47d146af8db6c4e6d7c3be16ac35a1ef887bb4ae48bb492e9c2dabc9f58",
+      "size": 6661,
       "source": "data/upstream/report.json"
     },
     {
@@ -1017,6 +1017,14 @@
       "sha256": "8d7f533feaf921fa433fd7dd19a0c169ff434ffe66eb33afd1306f00ae195a21",
       "size": 4823,
       "source": "qml/hakuspace/components/BarTransitionOverlay.qml"
+    },
+    {
+      "destination": "qml/hakuspace/components/CenterPromptOverlay.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "78da7e569212dd5548f69e71ec70ddddd66ecf82ae81968357938acd7a9f7799",
+      "size": 4757,
+      "source": "qml/hakuspace/components/CenterPromptOverlay.qml"
     },
     {
       "destination": "qml/hakuspace/components/DockBar.qml",
@@ -3263,7 +3271,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4074840,
+      "bytes": 3859303,
       "files": [
         "adapters/qml/hakuspace/services/AgendaStore.qml",
         "adapters/qml/hakuspace/services/AppState.qml",
@@ -3388,6 +3396,7 @@
         "qml/hakuspace/components/AgentPanel.qml",
         "qml/hakuspace/components/AppBarMenuPanel.qml",
         "qml/hakuspace/components/BarTransitionOverlay.qml",
+        "qml/hakuspace/components/CenterPromptOverlay.qml",
         "qml/hakuspace/components/DockBar.qml",
         "qml/hakuspace/components/HakuMenuPanel.qml",
         "qml/hakuspace/components/LeftBar.qml",

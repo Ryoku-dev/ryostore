@@ -323,6 +323,12 @@
       "sha": "fb0055814b410237a6d2771ffaedc8c852803a8c",
       "subject": "feat(hikai): add native agent settings confirmation",
       "url": "https://github.com/hakuimaku/hakuspace/commit/fb0055814b410237a6d2771ffaedc8c852803a8c"
+    },
+    {
+      "author": "Daffa Maulana Satria",
+      "sha": "91f28c2e9e4244e5065c5acc3f525092e51a3bca",
+      "subject": "feat(hikai): show periodic prompt overlay in topbar autohide mode (#42)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/91f28c2e9e4244e5065c5acc3f525092e51a3bca"
     }
   ]
 }

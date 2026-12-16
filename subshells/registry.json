@@ -2012,7 +2012,7 @@
       "downloadPaused": true,
       "id": "hakuspace",
       "manifest": "manifest.json",
-      "manifestSha256": "cf1d6dcfa4b134462f48b5c513ab8320bb7fa3e7eb2f0c4ccb5953423dc23cd9",
+      "manifestSha256": "5f473067afbf0e30f4b7c27ddcd956b512ab56a7abc53c99dc81dafadf1ce99a",
       "metadata": {
         "standaloneBar": true
       },
@@ -2066,8 +2066,8 @@
           "name": "HakuSpace Yellow"
         },
         "desktop": {
-          "bytes": 4074840,
-          "files": 371,
+          "bytes": 3859303,
+          "files": 372,
           "name": "HakuSpace"
         },
         "dock/hakuspace-dock": {

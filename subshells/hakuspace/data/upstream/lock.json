@@ -288,6 +288,14 @@
       "transformed": "8d7f533feaf921fa433fd7dd19a0c169ff434ffe66eb33afd1306f00ae195a21",
       "upstream": "hakuimaku/hakuspace"
     },
+    "qml/hakuspace/components/CenterPromptOverlay.qml": {
+      "blob": "8a6242251a0d5d4b46f25accee649308c7a29882",
+      "path": "src/home/.config/quickshell/hakuspace/components/CenterPromptOverlay.qml",
+      "sha256": "78da7e569212dd5548f69e71ec70ddddd66ecf82ae81968357938acd7a9f7799",
+      "since": "91f28c2e9e4244e5065c5acc3f525092e51a3bca",
+      "transformed": "78da7e569212dd5548f69e71ec70ddddd66ecf82ae81968357938acd7a9f7799",
+      "upstream": "hakuimaku/hakuspace"
+    },
     "qml/hakuspace/components/DockBar.qml": {
       "blob": "f738d7f13c7a6b0085f7a6cbbabdb9473c06574f",
       "path": "src/home/.config/quickshell/hakuspace/components/DockBar.qml",
