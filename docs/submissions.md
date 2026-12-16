@@ -56,9 +56,9 @@ Every pull request goes to `unstable-dev`; the last check refuses any pull reque
     "caelestia": {"commit": "<full commit on unstable-dev>", "version": "2.5.0"},
 ```
 
-On every push to `unstable-dev`, `stable-view.yml` builds `main` from the pins: each item folder exactly as it was at its commit, `subshells/registry.json` from the pinned rows with only the fields older Store apps accept, and `tracks.json` with both tracks for newer apps. Everything else, tools and workflows included, comes from `unstable-dev`. It moves `main` forward and never forces.
+On every push to `unstable-dev`, `stable-view.yml` builds `main` from the pins: each item folder exactly as it was at its commit, `subshells/registry.json` from the pinned rows with only the fields older Store apps accept, and `tracks.json` with both tracks for newer apps. Everything else, tools and workflows included, comes from `unstable-dev`. It moves `main` forward and never forces. Merge nothing into `main` by hand, including pull requests the old tools on `main` still pass: the view would drop that change, so it stops with an error instead. To keep such a change, merge `main` into `unstable-dev` and pin it.
 
-- **Promote an item.** Use it on unstable for a few days, then set its line to the commit and version you tried, in a pull request that changes nothing else. A code owner approves it; nobody promotes their own work. `python3 tools/stable.py check` refuses a commit that is not on `unstable-dev` yet, a version that does not match, or files that no longer match their manifest.
+- **Promote an item.** Use it on unstable for a few days, then set its line to the commit and version you tried, in a pull request that changes nothing else. Contributors cannot promote themselves: the check fails until a maintainer approves the newest commit, then rerun **Submission standards**. A maintainer's own promotion passes the check, and only the **unstable-dev reviews** ruleset makes the code owner review it. Until that ruleset is applied, a maintainer can promote alone. `python3 tools/stable.py check` refuses a commit that is not on `unstable-dev` yet, a version that does not match, or files that no longer match their manifest.
 - **Roll back.** Point the line at an older commit. Older apps offer the older version as an update.
 - **Stop installs now.** Add `"paused": "why"` to the line. The item stays listed and removable, but nobody can install it.
 - **Take it off stable.** Delete the line.
@@ -71,6 +71,6 @@ Use squash for a contributor's pull request. Every change to an item needs a COD
 
 Docs and tooling changes need the first and last section of the form, passing tests and the same approval.
 
-The rulesets for `main` and `unstable-dev` are in `.github/branch-protection.json`: reviews and checks on `unstable-dev`, which the owner, administrators, GitHub Actions and the release bot skip, and on `main` only the owner and the release bot may push, forward only. Fill in the release bot's app id before applying it; the labels are in `.github/labels.json`. An administrator has to apply them through GitHub; changing the file changes nothing by itself.
+The rulesets for `main` and `unstable-dev` are in `.github/branch-protection.json`: reviews and checks on `unstable-dev`, which the owner, administrators, GitHub Actions and the release bot skip, and on `main` only the owner and the release bot may push. A bypass skips every rule in its ruleset, so forward only and no deletion live in a third ruleset that nobody bypasses: **Protect maintained branches**, which is already applied and must stay. Fill in the release bot's app id before applying it; the labels are in `.github/labels.json`. An administrator has to apply them through GitHub; changing the file changes nothing by itself.
 
 A runner that dies before its first API call can leave an old status showing. Check that the newest run finished before you merge.

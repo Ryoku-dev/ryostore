@@ -231,8 +231,9 @@ class Gate:
         paths = [file["filename"] for file in files]
         paths += [file["previous_filename"] for file in files if file.get("previous_filename")]
         if paths == [STABLE_FILE]:
-            # A promotion needs no form; the item was checked when it landed. Nobody promotes their
-            # own work: another maintainer approves this head, and CODEOWNERS makes it the owner.
+            # A promotion needs no form; the item was checked when it landed. Contributors cannot
+            # promote themselves: a maintainer approves this head. A maintainer's own pin passes
+            # here; the code owner's review is the unstable-dev ruleset's job, not this gate's.
             if self.maintainer(author) or self.approved(number, head, author):
                 return self.finish(number, pr, Decision("promotion", (), (), False, False))
             return self.finish(number, pr, Decision("promotion", (), ("A promotion to stable needs a code owner's approval of this commit",), False, False))

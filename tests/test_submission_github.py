@@ -158,6 +158,10 @@ class GateTests(unittest.TestCase):
         api = API("", files=promotion)
         api.reviews = [{"id": 1, "state": "APPROVED", "commit_id": HEAD, "user": {"login": "contributor"}}]
         self.assertTrue(self.run_gate(api).problems)
+        # a maintainer's own pin passes the gate; the code owner review is left to the ruleset
+        api = API("", files=promotion)
+        api.pr["user"]["login"] = "maintainer"
+        self.assertEqual(self.run_gate(api).problems, ())
         api = API(files=promotion + [{"filename": "subshells/clock/qml/Main.qml", "status": "modified"}])
         self.assertTrue(any("pull request of their own" in line for line in self.run_gate(api).problems))
 
