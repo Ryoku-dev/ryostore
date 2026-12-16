@@ -3177,11 +3177,6 @@
     },
     {
       "inventory": [],
-      "path": "shell/plugins/panels/audio/Panel.qml",
-      "sha256": "3bb0136816b7e5fde816995d7f283876aaac5fbe0ffae9036c71ea11d8b7d331"
-    },
-    {
-      "inventory": [],
       "path": "shell/plugins/panels/elsewhen/Globe.qml",
       "sha256": "297a35236e928aefb837b197e673b81a7268834368653019f4fb93863d7d2943"
     },
@@ -4522,481 +4517,6 @@
       "sha256": "30b740eb2f1c1e7ecc4d5b8855ea7d2181326111ba4b0352bf01623cf3a70c82"
     },
     {
-      "inventory": [
-        {
-          "chord": "SUPER+SPACE",
-          "definition": "o.bind(\"SUPER + SPACE\", \"Omarchy menu\", { menu = \"root\" })",
-          "id": "1286dda7dd0eb0c4",
-          "line": 3,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ALT+SPACE",
-          "definition": "o.bind(\"SUPER + ALT + SPACE\", \"Apps\", { ipc = \"omarchy.dock.apps\" })",
-          "id": "e04903e7502d9f92",
-          "line": 4,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+D",
-          "definition": "o.bind(\"SUPER + D\", \"Agent dialogue\", \"omarchy-voice toggle\")",
-          "id": "e89d857cc1599b5d",
-          "line": 5,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+E",
-          "definition": "o.bind(\"SUPER + CTRL + E\", \"Emojis\", { panel = \"omarchy.emojis\" })",
-          "id": "ebc999ae46ebd8cd",
-          "line": 6,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+C",
-          "definition": "o.bind(\"SUPER + CTRL + C\", \"Capture menu\", { menu = \"capture\" })",
-          "id": "9c7f6d00039ea7d1",
-          "line": 7,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+O",
-          "definition": "o.bind(\"SUPER + CTRL + O\", \"Toggle menu\", { menu = \"toggle\" })",
-          "id": "4cde61563bbec61c",
-          "line": 8,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+H",
-          "definition": "o.bind(\"SUPER + CTRL + H\", \"Hardware menu\", { menu = \"hardware\" })",
-          "id": "e3bdc6bb95d10c7f",
-          "line": 9,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+CODE:201",
-          "definition": "o.bind(\"SUPER + SHIFT + code:201\", \"Omarchy menu\", { menu = \"root\" })",
-          "id": "98b850f74b3fce35",
-          "line": 10,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ESCAPE",
-          "definition": "o.bind(\"SUPER + ESCAPE\", \"System menu\", { menu = \"system\" })",
-          "id": "0d5092fd2aa2bab7",
-          "line": 11,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "XF86POWEROFF",
-          "definition": "o.bind(\"XF86PowerOff\", \"Power menu\", { menu = \"system\" }, { locked = true })",
-          "id": "36dd5f226c3c60eb",
-          "line": 12,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+K",
-          "definition": "o.bind(\"SUPER + K\", \"Keybindings\", { menu = \"learn.keybindings\" })",
-          "id": "13ecde4136de3c24",
-          "line": 13,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ALT+K",
-          "definition": "o.bind(\"SUPER + ALT + K\", \"Tmux keybindings\", \"omarchy-menu-tmux-keybindings\")",
-          "id": "e8fb76e5852c4c0a",
-          "line": 14,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+K",
-          "definition": "o.bind(\"SUPER + CTRL + K\", \"Herdr keybindings\", \"omarchy-menu-herdr-keybindings\")",
-          "id": "a5aa0bc68dd8d47f",
-          "line": 15,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SPACE",
-          "definition": "o.bind(\"SUPER + CTRL + SPACE\", \"Background switcher\", { menu = \"background\" })",
-          "id": "801fc6ff455a40ee",
-          "line": 17,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+W",
-          "definition": "o.bind(\"SUPER + CTRL + W\", \"Background switcher\", { menu = \"background\" })",
-          "id": "733ad156c8fabec3",
-          "line": 18,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+SPACE",
-          "definition": "o.bind(\"SUPER + SHIFT + CTRL + SPACE\", \"Theme menu\", { menu = \"theme\" })",
-          "id": "b3aa1399c6ae428b",
-          "line": 19,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+T",
-          "definition": "o.bind(\"SUPER + CTRL + T\", \"Theme menu\", { menu = \"theme\" })",
-          "id": "97169545017ee2a2",
-          "line": 20,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+BACKSPACE",
-          "definition": "o.bind(\"SUPER + BACKSPACE\", \"Toggle transparency on a window\", \"omarchy-hyprland-window-transparency-toggle\")",
-          "id": "a17da8a0184c7998",
-          "line": 21,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+BACKSPACE",
-          "definition": "o.bind(\"SUPER + SHIFT + BACKSPACE\", \"Toggle window gaps\", \"omarchy-hyprland-window-gaps-toggle\")",
-          "id": "534303e6e017beb5",
-          "line": 22,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+BACKSPACE",
-          "definition": "o.bind(\"SUPER + CTRL + BACKSPACE\", \"Toggle single-window square aspect\", \"omarchy-hyprland-window-single-square-aspect-toggle\")",
-          "id": "9a5fdf973763f43e",
-          "line": 23,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+COMMA",
-          "definition": "o.bind(\"SUPER + comma\", \"Dismiss, invoke, or focus last notification\", { ipc = \"notifications.act\" })",
-          "id": "68309b799a740629",
-          "line": 27,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+COMMA",
-          "definition": "o.bind(\"SUPER + SHIFT + comma\", \"Dismiss all notifications\", { ipc = \"notifications.dismissAll\" })",
-          "id": "3ee39ca827ef6c13",
-          "line": 28,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+COMMA",
-          "definition": "o.bind(\"SUPER + CTRL + comma\", \"Control notifications with the keyboard\", { ipc = \"notifications.keyboard\" })",
-          "id": "020267d53cf59a3c",
-          "line": 29,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ALT+COMMA",
-          "definition": "o.bind(\"SUPER + ALT + comma\", \"Dismiss last notification\", { ipc = \"notifications.dismissOne\" })",
-          "id": "0189296187f09859",
-          "line": 30,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ALT+SHIFT+COMMA",
-          "definition": "o.bind(\"SUPER + SHIFT + ALT + comma\", \"Open notification history\", { ipc = \"notifications.showHistory\" })",
-          "id": "67a31a73b2f1fa05",
-          "line": 31,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+COMMA",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + comma\", \"Toggle silencing notifications\", { ipc = \"notifications.toggleDnd\" })",
-          "id": "cdf6ec1ebfec5fd2",
-          "line": 32,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+DELETE",
-          "definition": "o.bind(\"SUPER + CTRL + Delete\", \"Toggle laptop display\", \"omarchy-hyprland-monitor-internal toggle\")",
-          "id": "51b69480612e2048",
-          "line": 35,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+DELETE",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + Delete\", \"Toggle laptop display mirroring\", \"omarchy-hyprland-monitor-internal-mirror toggle\")",
-          "id": "8f3e69cb7a2ba6a1",
-          "line": 36,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:ON:LID SWITCH",
-          "definition": "o.bind(\"switch:on:Lid Switch\", nil, \"omarchy-system-lid-close\", { locked = true })",
-          "id": "709c5de92626b19e",
-          "line": 37,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:OFF:LID SWITCH",
-          "definition": "o.bind(\"switch:off:Lid Switch\", nil, \"omarchy-system-lid-open\", { locked = true })",
-          "id": "94503e99b3c86a07",
-          "line": 38,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:ON:APPLE SMC POWER/LID EVENTS",
-          "definition": "o.bind(\"switch:on:Apple SMC power/lid events\", nil, \"omarchy-system-lid-close\", { locked = true })",
-          "id": "6e95f0ac315750b8",
-          "line": 40,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:OFF:APPLE SMC POWER/LID EVENTS",
-          "definition": "o.bind(\"switch:off:Apple SMC power/lid events\", nil, \"omarchy-system-lid-open\", { locked = true })",
-          "id": "605a948b8287b66b",
-          "line": 41,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:ON:CROS_EC_BUTTONS",
-          "definition": "o.bind(\"switch:on:cros_ec_buttons\", nil, \"omarchy-system-lid-close\", { locked = true })",
-          "id": "4ae30c02540cb0c2",
-          "line": 43,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:OFF:CROS_EC_BUTTONS",
-          "definition": "o.bind(\"switch:off:cros_ec_buttons\", nil, \"omarchy-system-lid-open\", { locked = true })",
-          "id": "e9abffc1bc1c174b",
-          "line": 44,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:ON:GPIO-KEYS",
-          "definition": "o.bind(\"switch:on:gpio-keys\", nil, \"omarchy-system-lid-close\", { locked = true })",
-          "id": "080fe49afb8e3074",
-          "line": 46,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:OFF:GPIO-KEYS",
-          "definition": "o.bind(\"switch:off:gpio-keys\", nil, \"omarchy-system-lid-open\", { locked = true })",
-          "id": "27fbd0525e6db478",
-          "line": 47,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "PRINT",
-          "definition": "o.bind(\"PRINT\", \"Screenshot\", \"omarchy-capture-screenshot\")",
-          "id": "2b33bcf65f4836f6",
-          "line": 49,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+C",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + C\", \"Screenshot\", \"omarchy-capture-screenshot\")",
-          "id": "5b504739d2c7a25a",
-          "line": 50,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+SHIFT+C",
-          "definition": "o.bind(\"SUPER + SHIFT + CTRL + ALT + C\", \"Screenrecording with no audio\", \"omarchy-capture-screenrecording\")",
-          "id": "6d99345643a2b575",
-          "line": 51,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "ALT+PRINT",
-          "definition": "o.bind(\"ALT + PRINT\", \"Screenrecording\", \"omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord\")",
-          "id": "9c14d9df972d04b6",
-          "line": 52,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ALT+CODE:34",
-          "definition": "o.bind(\"SUPER + ALT + code:34\", \"Make webcam overlay smaller\", \"omarchy-capture-webcam-resize smaller\")",
-          "id": "c1bbd187be94171d",
-          "line": 53,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ALT+CODE:35",
-          "definition": "o.bind(\"SUPER + ALT + code:35\", \"Make webcam overlay larger\", \"omarchy-capture-webcam-resize larger\")",
-          "id": "2f7e90b641c5a04f",
-          "line": 54,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+PRINT",
-          "definition": "o.bind(\"SUPER + PRINT\", \"Color picker\", \"omarchy-capture-color\")",
-          "id": "7760851899b42187",
-          "line": 55,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+PRINT",
-          "definition": "o.bind(\"SUPER + CTRL + PRINT\", \"Extract text (OCR) from screenshot\", \"omarchy-capture-text\")",
-          "id": "363dff0050412e35",
-          "line": 56,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "OMARCHY-CAPTURE-REGION",
-          "definition": "selection_binds[keys] = hl.bind(keys, hl.dsp.exec_cmd(\"omarchy-capture-region \" .. mode))",
-          "id": "4485a41bf34401d9",
-          "line": 89,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+S",
-          "definition": "o.bind(\"SUPER + CTRL + S\", \"Share\", { menu = \"share\" })",
-          "id": "19d702a631c2a6a7",
-          "line": 110,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL",
-          "definition": "o.bind(\"SUPER + CTRL + \" .. keyboard.key(\"PERIOD\"), \"Transcode\", \"omarchy-transcode\")",
-          "id": "348633611e7d4cee",
-          "line": 112,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+R",
-          "definition": "o.bind(\"SUPER + CTRL + R\", \"Set reminder\", { menu = \"reminder-set\" })",
-          "id": "fd754672dba9cede",
-          "line": 114,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+R",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + R\", \"Show reminders\", \"omarchy-reminder show\")",
-          "id": "cd7b50f39a071b6a",
-          "line": 115,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+R",
-          "definition": "o.bind(\"SUPER + SHIFT + CTRL + R\", \"Clear reminders\", \"omarchy-reminder clear\")",
-          "id": "bb08ef315914f37c",
-          "line": 116,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+T",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + T\", \"Show time\", \"omarchy-notification-time\")",
-          "id": "862a3866519d440e",
-          "line": 118,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+B",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + B\", \"Show battery remaining\", \"omarchy-notification-battery\")",
-          "id": "19552795d2cdbae7",
-          "line": 119,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+W",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + W\", \"Toggle weather\", \"omarchy-notification-weather\")",
-          "id": "72a10bae2d9d296f",
-          "line": 120,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+A",
-          "definition": "o.bind(\"SUPER + SHIFT + CTRL + A\", \"Agent\", \"omarchy-agent --pick\")",
-          "id": "1726d0e7d5092dcf",
-          "line": 122,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+A",
-          "definition": "o.bind(\"SUPER + CTRL + A\", \"Audio\", { panel = \"omarchy.audio\" })",
-          "id": "6d913c9d5c516909",
-          "line": 123,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+B",
-          "definition": "o.bind(\"SUPER + CTRL + B\", \"Bluetooth\", { panel = \"omarchy.bluetooth\" })",
-          "id": "7166bf18eaa0ce5f",
-          "line": 124,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+D",
-          "definition": "o.bind(\"SUPER + CTRL + D\", \"Display\", { panel = \"omarchy.monitor\" })",
-          "id": "51b8c1af99fdfc40",
-          "line": 125,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+D",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + D\", \"Calendar\", { panel = \"omarchy.clock\" })",
-          "id": "d11bfc05e6301369",
-          "line": 126,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+E",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + E\", \"World clock\", { panel = \"omarchy.elsewhen\" })",
-          "id": "a4ee5949b938eb4c",
-          "line": 127,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+N",
-          "definition": "o.bind(\"SUPER + CTRL + N\", \"Network\", { panel = \"omarchy.network\" })",
-          "id": "e0639a2bc2ba2b48",
-          "line": 128,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+P",
-          "definition": "o.bind(\"SUPER + CTRL + P\", \"Power\", { panel = \"omarchy.power\" })",
-          "id": "9210b1a32fb22af0",
-          "line": 129,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+X",
-          "definition": "o.bind(\"SUPER + CTRL + X\", \"Agents\", { panel = \"omarchy.agents\" })",
-          "id": "282e6d8e8d5905ea",
-          "line": 130,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+T",
-          "definition": "o.bind(\"SUPER + SHIFT + T\", \"Activity\", { tui = \"btop\" })",
-          "id": "9d97ca3a8c38b743",
-          "line": 131,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "",
-          "definition": "o.bind(",
-          "id": "9503f18efaf81ec7",
-          "line": 138,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+Z",
-          "definition": "o.bind(\"SUPER + CTRL + Z\", \"Zoom in\", function()",
-          "id": "5b009772d0cd76d9",
-          "line": 145,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+Z",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + Z\", \"Reset zoom\", function()",
-          "id": "2a1c201a241b093b",
-          "line": 150,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+L",
-          "definition": "o.bind(\"SUPER + CTRL + L\", \"Lock system\", \"omarchy-system-lock\")",
-          "id": "a8061b2ee9ae664a",
-          "line": 154,
-          "source": "default/hypr/bindings/utilities.lua"
-        }
-      ],
-      "path": "default/hypr/bindings/utilities.lua",
-      "sha256": "91b237131b7eae82b9461d97f899ea845e3a3993d157a2d2b9cc91ace1f54efb"
-    },
-    {
       "inventory": [],
       "path": "shell/plugins/agents/Panel.qml",
       "sha256": "471867f521bec7d08cc58058c4c92b4b6e901fc12a2d6f29209a4840c86604c6"
@@ -5224,13 +4744,493 @@
     },
     {
       "inventory": [],
-      "path": "shell/plugins/notifications/Service.qml",
-      "sha256": "ca66f1f24cfdb873f110c21100748ede2946b8e870779668308d950178f11978"
+      "path": "shell/plugins/panels/elsewhen/Panel.qml",
+      "sha256": "f0f5fff116cb4cc144971afa50c84901e97c67896109705e56d2d53bc1eec94d"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+SPACE",
+          "definition": "o.bind(\"SUPER + SPACE\", \"Omarchy menu\", { menu = \"root\" })",
+          "id": "1286dda7dd0eb0c4",
+          "line": 3,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SPACE",
+          "definition": "o.bind(\"SUPER + ALT + SPACE\", \"Apps\", { ipc = \"omarchy.dock.apps\" })",
+          "id": "e04903e7502d9f92",
+          "line": 4,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+D",
+          "definition": "o.bind(\"SUPER + D\", \"Agent dialogue\", \"omarchy-voice toggle\")",
+          "id": "e89d857cc1599b5d",
+          "line": 5,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+E",
+          "definition": "o.bind(\"SUPER + CTRL + E\", \"Emojis\", { panel = \"omarchy.emojis\" })",
+          "id": "ebc999ae46ebd8cd",
+          "line": 6,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+C",
+          "definition": "o.bind(\"SUPER + CTRL + C\", \"Capture menu\", { menu = \"capture\" })",
+          "id": "9c7f6d00039ea7d1",
+          "line": 7,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+O",
+          "definition": "o.bind(\"SUPER + CTRL + O\", \"Toggle menu\", { menu = \"toggle\" })",
+          "id": "4cde61563bbec61c",
+          "line": 8,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+H",
+          "definition": "o.bind(\"SUPER + CTRL + H\", \"Hardware menu\", { menu = \"hardware\" })",
+          "id": "e3bdc6bb95d10c7f",
+          "line": 9,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+CODE:201",
+          "definition": "o.bind(\"SUPER + SHIFT + code:201\", \"Omarchy menu\", { menu = \"root\" })",
+          "id": "98b850f74b3fce35",
+          "line": 10,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ESCAPE",
+          "definition": "o.bind(\"SUPER + ESCAPE\", \"System menu\", { menu = \"system\" })",
+          "id": "0d5092fd2aa2bab7",
+          "line": 11,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "XF86POWEROFF",
+          "definition": "o.bind(\"XF86PowerOff\", \"Power menu\", { menu = \"system\" })",
+          "id": "30381e88fd61ebd4",
+          "line": 15,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+K",
+          "definition": "o.bind(\"SUPER + K\", \"Keybindings\", { menu = \"learn.keybindings\" })",
+          "id": "13ecde4136de3c24",
+          "line": 16,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ALT+K",
+          "definition": "o.bind(\"SUPER + ALT + K\", \"Tmux keybindings\", \"omarchy-menu-tmux-keybindings\")",
+          "id": "e8fb76e5852c4c0a",
+          "line": 17,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+K",
+          "definition": "o.bind(\"SUPER + CTRL + K\", \"Herdr keybindings\", \"omarchy-menu-herdr-keybindings\")",
+          "id": "a5aa0bc68dd8d47f",
+          "line": 18,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SPACE",
+          "definition": "o.bind(\"SUPER + CTRL + SPACE\", \"Background switcher\", { menu = \"background\" })",
+          "id": "801fc6ff455a40ee",
+          "line": 20,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+W",
+          "definition": "o.bind(\"SUPER + CTRL + W\", \"Background switcher\", { menu = \"background\" })",
+          "id": "733ad156c8fabec3",
+          "line": 21,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+SPACE",
+          "definition": "o.bind(\"SUPER + SHIFT + CTRL + SPACE\", \"Theme menu\", { menu = \"theme\" })",
+          "id": "b3aa1399c6ae428b",
+          "line": 22,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+T",
+          "definition": "o.bind(\"SUPER + CTRL + T\", \"Theme menu\", { menu = \"theme\" })",
+          "id": "97169545017ee2a2",
+          "line": 23,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+BACKSPACE",
+          "definition": "o.bind(\"SUPER + BACKSPACE\", \"Toggle transparency on a window\", \"omarchy-hyprland-window-transparency-toggle\")",
+          "id": "a17da8a0184c7998",
+          "line": 24,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+BACKSPACE",
+          "definition": "o.bind(\"SUPER + SHIFT + BACKSPACE\", \"Toggle window gaps\", \"omarchy-hyprland-window-gaps-toggle\")",
+          "id": "534303e6e017beb5",
+          "line": 25,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+BACKSPACE",
+          "definition": "o.bind(\"SUPER + CTRL + BACKSPACE\", \"Toggle single-window square aspect\", \"omarchy-hyprland-window-single-square-aspect-toggle\")",
+          "id": "9a5fdf973763f43e",
+          "line": 26,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+COMMA",
+          "definition": "o.bind(\"SUPER + comma\", \"Dismiss, invoke, or focus last notification\", { ipc = \"notifications.act\" })",
+          "id": "68309b799a740629",
+          "line": 30,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+COMMA",
+          "definition": "o.bind(\"SUPER + SHIFT + comma\", \"Dismiss all notifications\", { ipc = \"notifications.dismissAll\" })",
+          "id": "3ee39ca827ef6c13",
+          "line": 31,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+COMMA",
+          "definition": "o.bind(\"SUPER + CTRL + comma\", \"Control notifications with the keyboard\", { ipc = \"notifications.keyboard\" })",
+          "id": "020267d53cf59a3c",
+          "line": 32,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ALT+COMMA",
+          "definition": "o.bind(\"SUPER + ALT + comma\", \"Dismiss last notification\", { ipc = \"notifications.dismissOne\" })",
+          "id": "0189296187f09859",
+          "line": 33,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+COMMA",
+          "definition": "o.bind(\"SUPER + SHIFT + ALT + comma\", \"Open notification history\", { ipc = \"notifications.showHistory\" })",
+          "id": "67a31a73b2f1fa05",
+          "line": 34,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+COMMA",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + comma\", \"Toggle silencing notifications\", { ipc = \"notifications.toggleDnd\" })",
+          "id": "cdf6ec1ebfec5fd2",
+          "line": 35,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+DELETE",
+          "definition": "o.bind(\"SUPER + CTRL + Delete\", \"Toggle laptop display\", \"omarchy-hyprland-monitor-internal toggle\")",
+          "id": "51b69480612e2048",
+          "line": 38,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+DELETE",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + Delete\", \"Toggle laptop display mirroring\", \"omarchy-hyprland-monitor-internal-mirror toggle\")",
+          "id": "8f3e69cb7a2ba6a1",
+          "line": 39,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:ON:LID SWITCH",
+          "definition": "o.bind(\"switch:on:Lid Switch\", nil, \"omarchy-system-lid-close\", { locked = true })",
+          "id": "709c5de92626b19e",
+          "line": 40,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:OFF:LID SWITCH",
+          "definition": "o.bind(\"switch:off:Lid Switch\", nil, \"omarchy-system-lid-open\", { locked = true })",
+          "id": "94503e99b3c86a07",
+          "line": 41,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:ON:APPLE SMC POWER/LID EVENTS",
+          "definition": "o.bind(\"switch:on:Apple SMC power/lid events\", nil, \"omarchy-system-lid-close\", { locked = true })",
+          "id": "6e95f0ac315750b8",
+          "line": 43,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:OFF:APPLE SMC POWER/LID EVENTS",
+          "definition": "o.bind(\"switch:off:Apple SMC power/lid events\", nil, \"omarchy-system-lid-open\", { locked = true })",
+          "id": "605a948b8287b66b",
+          "line": 44,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:ON:CROS_EC_BUTTONS",
+          "definition": "o.bind(\"switch:on:cros_ec_buttons\", nil, \"omarchy-system-lid-close\", { locked = true })",
+          "id": "4ae30c02540cb0c2",
+          "line": 46,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:OFF:CROS_EC_BUTTONS",
+          "definition": "o.bind(\"switch:off:cros_ec_buttons\", nil, \"omarchy-system-lid-open\", { locked = true })",
+          "id": "e9abffc1bc1c174b",
+          "line": 47,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:ON:GPIO-KEYS",
+          "definition": "o.bind(\"switch:on:gpio-keys\", nil, \"omarchy-system-lid-close\", { locked = true })",
+          "id": "080fe49afb8e3074",
+          "line": 49,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:OFF:GPIO-KEYS",
+          "definition": "o.bind(\"switch:off:gpio-keys\", nil, \"omarchy-system-lid-open\", { locked = true })",
+          "id": "27fbd0525e6db478",
+          "line": 50,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "PRINT",
+          "definition": "o.bind(\"PRINT\", \"Screenshot\", \"omarchy-capture-screenshot\")",
+          "id": "2b33bcf65f4836f6",
+          "line": 52,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+C",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + C\", \"Screenshot\", \"omarchy-capture-screenshot\")",
+          "id": "5b504739d2c7a25a",
+          "line": 53,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+SHIFT+C",
+          "definition": "o.bind(\"SUPER + SHIFT + CTRL + ALT + C\", \"Screenrecording with no audio\", \"omarchy-capture-screenrecording\")",
+          "id": "6d99345643a2b575",
+          "line": 54,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "ALT+PRINT",
+          "definition": "o.bind(\"ALT + PRINT\", \"Screenrecording\", \"omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord\")",
+          "id": "9c14d9df972d04b6",
+          "line": 55,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ALT+CODE:34",
+          "definition": "o.bind(\"SUPER + ALT + code:34\", \"Make webcam overlay smaller\", \"omarchy-capture-webcam-resize smaller\")",
+          "id": "c1bbd187be94171d",
+          "line": 56,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ALT+CODE:35",
+          "definition": "o.bind(\"SUPER + ALT + code:35\", \"Make webcam overlay larger\", \"omarchy-capture-webcam-resize larger\")",
+          "id": "2f7e90b641c5a04f",
+          "line": 57,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+PRINT",
+          "definition": "o.bind(\"SUPER + PRINT\", \"Color picker\", \"omarchy-capture-color\")",
+          "id": "7760851899b42187",
+          "line": 58,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+PRINT",
+          "definition": "o.bind(\"SUPER + CTRL + PRINT\", \"Extract text (OCR) from screenshot\", \"omarchy-capture-text\")",
+          "id": "363dff0050412e35",
+          "line": 59,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "OMARCHY-CAPTURE-REGION",
+          "definition": "selection_binds[keys] = hl.bind(keys, hl.dsp.exec_cmd(\"omarchy-capture-region \" .. mode))",
+          "id": "4485a41bf34401d9",
+          "line": 92,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+S",
+          "definition": "o.bind(\"SUPER + CTRL + S\", \"Share\", { menu = \"share\" })",
+          "id": "19d702a631c2a6a7",
+          "line": 113,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL",
+          "definition": "o.bind(\"SUPER + CTRL + \" .. keyboard.key(\"PERIOD\"), \"Transcode\", \"omarchy-transcode\")",
+          "id": "348633611e7d4cee",
+          "line": 115,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+R",
+          "definition": "o.bind(\"SUPER + CTRL + R\", \"Set reminder\", { menu = \"reminder-set\" })",
+          "id": "fd754672dba9cede",
+          "line": 117,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+R",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + R\", \"Show reminders\", \"omarchy-reminder show\")",
+          "id": "cd7b50f39a071b6a",
+          "line": 118,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+R",
+          "definition": "o.bind(\"SUPER + SHIFT + CTRL + R\", \"Clear reminders\", \"omarchy-reminder clear\")",
+          "id": "bb08ef315914f37c",
+          "line": 119,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+T",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + T\", \"Show time\", \"omarchy-notification-time\")",
+          "id": "862a3866519d440e",
+          "line": 121,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+B",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + B\", \"Show battery remaining\", \"omarchy-notification-battery\")",
+          "id": "19552795d2cdbae7",
+          "line": 122,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+W",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + W\", \"Toggle weather\", \"omarchy-notification-weather\")",
+          "id": "72a10bae2d9d296f",
+          "line": 123,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+A",
+          "definition": "o.bind(\"SUPER + SHIFT + CTRL + A\", \"Agent\", \"omarchy-agent --pick\")",
+          "id": "1726d0e7d5092dcf",
+          "line": 125,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+A",
+          "definition": "o.bind(\"SUPER + CTRL + A\", \"Audio\", { panel = \"omarchy.audio\" })",
+          "id": "6d913c9d5c516909",
+          "line": 126,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+B",
+          "definition": "o.bind(\"SUPER + CTRL + B\", \"Bluetooth\", { panel = \"omarchy.bluetooth\" })",
+          "id": "7166bf18eaa0ce5f",
+          "line": 127,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+D",
+          "definition": "o.bind(\"SUPER + CTRL + D\", \"Display\", { panel = \"omarchy.monitor\" })",
+          "id": "51b8c1af99fdfc40",
+          "line": 128,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+D",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + D\", \"Calendar\", { panel = \"omarchy.clock\" })",
+          "id": "d11bfc05e6301369",
+          "line": 129,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+E",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + E\", \"World clock\", { panel = \"omarchy.elsewhen\" })",
+          "id": "a4ee5949b938eb4c",
+          "line": 130,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+N",
+          "definition": "o.bind(\"SUPER + CTRL + N\", \"Network\", { panel = \"omarchy.network\" })",
+          "id": "e0639a2bc2ba2b48",
+          "line": 131,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+P",
+          "definition": "o.bind(\"SUPER + CTRL + P\", \"Power\", { panel = \"omarchy.power\" })",
+          "id": "9210b1a32fb22af0",
+          "line": 132,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+X",
+          "definition": "o.bind(\"SUPER + CTRL + X\", \"Agents\", { panel = \"omarchy.agents\" })",
+          "id": "282e6d8e8d5905ea",
+          "line": 133,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+T",
+          "definition": "o.bind(\"SUPER + SHIFT + T\", \"Activity\", { tui = \"btop\" })",
+          "id": "9d97ca3a8c38b743",
+          "line": 134,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "",
+          "definition": "o.bind(",
+          "id": "9503f18efaf81ec7",
+          "line": 141,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+Z",
+          "definition": "o.bind(\"SUPER + CTRL + Z\", \"Zoom in\", function()",
+          "id": "5b009772d0cd76d9",
+          "line": 148,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+Z",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + Z\", \"Reset zoom\", function()",
+          "id": "2a1c201a241b093b",
+          "line": 153,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+L",
+          "definition": "o.bind(\"SUPER + CTRL + L\", \"Lock system\", \"omarchy-system-lock\")",
+          "id": "a8061b2ee9ae664a",
+          "line": 157,
+          "source": "default/hypr/bindings/utilities.lua"
+        }
+      ],
+      "path": "default/hypr/bindings/utilities.lua",
+      "sha256": "f1339b061f8dbbb3a95f80bf986583188307b7024d16db5e22c1addab8749f6b"
     },
     {
       "inventory": [],
-      "path": "shell/plugins/panels/elsewhen/Panel.qml",
-      "sha256": "f0f5fff116cb4cc144971afa50c84901e97c67896109705e56d2d53bc1eec94d"
+      "path": "shell/plugins/notifications/Service.qml",
+      "sha256": "24c50779add3170839d33893463c7794203b2fb1748c887fc9faf2f11d84231c"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/panels/audio/Panel.qml",
+      "sha256": "f3d92e579842961be381d3467df20c9281fb691aec9df4a1c99e8d8f132b3a05"
     }
   ]
 }

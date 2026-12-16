@@ -464,9 +464,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### shell/plugins/emojis/Emojis.qml
 
 
-### shell/plugins/panels/audio/Panel.qml
-
-
 ### shell/plugins/panels/elsewhen/Globe.qml
 
 
@@ -695,76 +692,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L111 `o.bind(&quot;SUPER + &quot; .. slash, &quot;Monitor scaling up&quot;, &quot;omarchy-hyprland-monitor-scaling up&quot;)`; keys: SUPER (7b34854972e50041)
 - L112 `o.bind(&quot;SUPER + ALT + &quot; .. slash, &quot;Monitor scaling down&quot;, &quot;omarchy-hyprland-monitor-scaling down&quot;)`; keys: SUPER+ALT (8f0cafca3a8d4ff3)
 
-### default/hypr/bindings/utilities.lua
-
-- L3 `o.bind(&quot;SUPER + SPACE&quot;, &quot;Omarchy menu&quot;, { menu = &quot;root&quot; })`; keys: SUPER+SPACE (1286dda7dd0eb0c4)
-- L4 `o.bind(&quot;SUPER + ALT + SPACE&quot;, &quot;Apps&quot;, { ipc = &quot;omarchy.dock.apps&quot; })`; keys: SUPER+ALT+SPACE (e04903e7502d9f92)
-- L5 `o.bind(&quot;SUPER + D&quot;, &quot;Agent dialogue&quot;, &quot;omarchy-voice toggle&quot;)`; keys: SUPER+D (e89d857cc1599b5d)
-- L6 `o.bind(&quot;SUPER + CTRL + E&quot;, &quot;Emojis&quot;, { panel = &quot;omarchy.emojis&quot; })`; keys: SUPER+CTRL+E (ebc999ae46ebd8cd)
-- L7 `o.bind(&quot;SUPER + CTRL + C&quot;, &quot;Capture menu&quot;, { menu = &quot;capture&quot; })`; keys: SUPER+CTRL+C (9c7f6d00039ea7d1)
-- L8 `o.bind(&quot;SUPER + CTRL + O&quot;, &quot;Toggle menu&quot;, { menu = &quot;toggle&quot; })`; keys: SUPER+CTRL+O (4cde61563bbec61c)
-- L9 `o.bind(&quot;SUPER + CTRL + H&quot;, &quot;Hardware menu&quot;, { menu = &quot;hardware&quot; })`; keys: SUPER+CTRL+H (e3bdc6bb95d10c7f)
-- L10 `o.bind(&quot;SUPER + SHIFT + code:201&quot;, &quot;Omarchy menu&quot;, { menu = &quot;root&quot; })`; keys: SUPER+SHIFT+CODE:201 (98b850f74b3fce35)
-- L11 `o.bind(&quot;SUPER + ESCAPE&quot;, &quot;System menu&quot;, { menu = &quot;system&quot; })`; keys: SUPER+ESCAPE (0d5092fd2aa2bab7)
-- L12 `o.bind(&quot;XF86PowerOff&quot;, &quot;Power menu&quot;, { menu = &quot;system&quot; }, { locked = true })`; keys: XF86POWEROFF (36dd5f226c3c60eb)
-- L13 `o.bind(&quot;SUPER + K&quot;, &quot;Keybindings&quot;, { menu = &quot;learn.keybindings&quot; })`; keys: SUPER+K (13ecde4136de3c24)
-- L14 `o.bind(&quot;SUPER + ALT + K&quot;, &quot;Tmux keybindings&quot;, &quot;omarchy-menu-tmux-keybindings&quot;)`; keys: SUPER+ALT+K (e8fb76e5852c4c0a)
-- L15 `o.bind(&quot;SUPER + CTRL + K&quot;, &quot;Herdr keybindings&quot;, &quot;omarchy-menu-herdr-keybindings&quot;)`; keys: SUPER+CTRL+K (a5aa0bc68dd8d47f)
-- L17 `o.bind(&quot;SUPER + CTRL + SPACE&quot;, &quot;Background switcher&quot;, { menu = &quot;background&quot; })`; keys: SUPER+CTRL+SPACE (801fc6ff455a40ee)
-- L18 `o.bind(&quot;SUPER + CTRL + W&quot;, &quot;Background switcher&quot;, { menu = &quot;background&quot; })`; keys: SUPER+CTRL+W (733ad156c8fabec3)
-- L19 `o.bind(&quot;SUPER + SHIFT + CTRL + SPACE&quot;, &quot;Theme menu&quot;, { menu = &quot;theme&quot; })`; keys: SUPER+CTRL+SHIFT+SPACE (b3aa1399c6ae428b)
-- L20 `o.bind(&quot;SUPER + CTRL + T&quot;, &quot;Theme menu&quot;, { menu = &quot;theme&quot; })`; keys: SUPER+CTRL+T (97169545017ee2a2)
-- L21 `o.bind(&quot;SUPER + BACKSPACE&quot;, &quot;Toggle transparency on a window&quot;, &quot;omarchy-hyprland-window-transparency-toggle&quot;)`; keys: SUPER+BACKSPACE (a17da8a0184c7998)
-- L22 `o.bind(&quot;SUPER + SHIFT + BACKSPACE&quot;, &quot;Toggle window gaps&quot;, &quot;omarchy-hyprland-window-gaps-toggle&quot;)`; keys: SUPER+SHIFT+BACKSPACE (534303e6e017beb5)
-- L23 `o.bind(&quot;SUPER + CTRL + BACKSPACE&quot;, &quot;Toggle single-window square aspect&quot;, &quot;omarchy-hyprland-window-single-square-aspect-toggle&quot;)`; keys: SUPER+CTRL+BACKSPACE (9a5fdf973763f43e)
-- L27 `o.bind(&quot;SUPER + comma&quot;, &quot;Dismiss, invoke, or focus last notification&quot;, { ipc = &quot;notifications.act&quot; })`; keys: SUPER+COMMA (68309b799a740629)
-- L28 `o.bind(&quot;SUPER + SHIFT + comma&quot;, &quot;Dismiss all notifications&quot;, { ipc = &quot;notifications.dismissAll&quot; })`; keys: SUPER+SHIFT+COMMA (3ee39ca827ef6c13)
-- L29 `o.bind(&quot;SUPER + CTRL + comma&quot;, &quot;Control notifications with the keyboard&quot;, { ipc = &quot;notifications.keyboard&quot; })`; keys: SUPER+CTRL+COMMA (020267d53cf59a3c)
-- L30 `o.bind(&quot;SUPER + ALT + comma&quot;, &quot;Dismiss last notification&quot;, { ipc = &quot;notifications.dismissOne&quot; })`; keys: SUPER+ALT+COMMA (0189296187f09859)
-- L31 `o.bind(&quot;SUPER + SHIFT + ALT + comma&quot;, &quot;Open notification history&quot;, { ipc = &quot;notifications.showHistory&quot; })`; keys: SUPER+ALT+SHIFT+COMMA (67a31a73b2f1fa05)
-- L32 `o.bind(&quot;SUPER + CTRL + ALT + comma&quot;, &quot;Toggle silencing notifications&quot;, { ipc = &quot;notifications.toggleDnd&quot; })`; keys: SUPER+CTRL+ALT+COMMA (cdf6ec1ebfec5fd2)
-- L35 `o.bind(&quot;SUPER + CTRL + Delete&quot;, &quot;Toggle laptop display&quot;, &quot;omarchy-hyprland-monitor-internal toggle&quot;)`; keys: SUPER+CTRL+DELETE (51b69480612e2048)
-- L36 `o.bind(&quot;SUPER + CTRL + ALT + Delete&quot;, &quot;Toggle laptop display mirroring&quot;, &quot;omarchy-hyprland-monitor-internal-mirror toggle&quot;)`; keys: SUPER+CTRL+ALT+DELETE (8f3e69cb7a2ba6a1)
-- L37 `o.bind(&quot;switch:on:Lid Switch&quot;, nil, &quot;omarchy-system-lid-close&quot;, { locked = true })`; keys: SWITCH:ON:LID SWITCH (709c5de92626b19e)
-- L38 `o.bind(&quot;switch:off:Lid Switch&quot;, nil, &quot;omarchy-system-lid-open&quot;, { locked = true })`; keys: SWITCH:OFF:LID SWITCH (94503e99b3c86a07)
-- L40 `o.bind(&quot;switch:on:Apple SMC power/lid events&quot;, nil, &quot;omarchy-system-lid-close&quot;, { locked = true })`; keys: SWITCH:ON:APPLE SMC POWER/LID EVENTS (6e95f0ac315750b8)
-- L41 `o.bind(&quot;switch:off:Apple SMC power/lid events&quot;, nil, &quot;omarchy-system-lid-open&quot;, { locked = true })`; keys: SWITCH:OFF:APPLE SMC POWER/LID EVENTS (605a948b8287b66b)
-- L43 `o.bind(&quot;switch:on:cros_ec_buttons&quot;, nil, &quot;omarchy-system-lid-close&quot;, { locked = true })`; keys: SWITCH:ON:CROS_EC_BUTTONS (4ae30c02540cb0c2)
-- L44 `o.bind(&quot;switch:off:cros_ec_buttons&quot;, nil, &quot;omarchy-system-lid-open&quot;, { locked = true })`; keys: SWITCH:OFF:CROS_EC_BUTTONS (e9abffc1bc1c174b)
-- L46 `o.bind(&quot;switch:on:gpio-keys&quot;, nil, &quot;omarchy-system-lid-close&quot;, { locked = true })`; keys: SWITCH:ON:GPIO-KEYS (080fe49afb8e3074)
-- L47 `o.bind(&quot;switch:off:gpio-keys&quot;, nil, &quot;omarchy-system-lid-open&quot;, { locked = true })`; keys: SWITCH:OFF:GPIO-KEYS (27fbd0525e6db478)
-- L49 `o.bind(&quot;PRINT&quot;, &quot;Screenshot&quot;, &quot;omarchy-capture-screenshot&quot;)`; keys: PRINT (2b33bcf65f4836f6)
-- L50 `o.bind(&quot;SUPER + CTRL + ALT + C&quot;, &quot;Screenshot&quot;, &quot;omarchy-capture-screenshot&quot;)`; keys: SUPER+CTRL+ALT+C (5b504739d2c7a25a)
-- L51 `o.bind(&quot;SUPER + SHIFT + CTRL + ALT + C&quot;, &quot;Screenrecording with no audio&quot;, &quot;omarchy-capture-screenrecording&quot;)`; keys: SUPER+CTRL+ALT+SHIFT+C (6d99345643a2b575)
-- L52 `o.bind(&quot;ALT + PRINT&quot;, &quot;Screenrecording&quot;, &quot;omarchy-capture-screenrecording --stop-recording \|\| omarchy-menu toggle trigger.capture.screenrecord&quot;)`; keys: ALT+PRINT (9c14d9df972d04b6)
-- L53 `o.bind(&quot;SUPER + ALT + code:34&quot;, &quot;Make webcam overlay smaller&quot;, &quot;omarchy-capture-webcam-resize smaller&quot;)`; keys: SUPER+ALT+CODE:34 (c1bbd187be94171d)
-- L54 `o.bind(&quot;SUPER + ALT + code:35&quot;, &quot;Make webcam overlay larger&quot;, &quot;omarchy-capture-webcam-resize larger&quot;)`; keys: SUPER+ALT+CODE:35 (2f7e90b641c5a04f)
-- L55 `o.bind(&quot;SUPER + PRINT&quot;, &quot;Color picker&quot;, &quot;omarchy-capture-color&quot;)`; keys: SUPER+PRINT (7760851899b42187)
-- L56 `o.bind(&quot;SUPER + CTRL + PRINT&quot;, &quot;Extract text (OCR) from screenshot&quot;, &quot;omarchy-capture-text&quot;)`; keys: SUPER+CTRL+PRINT (363dff0050412e35)
-- L89 `selection_binds[keys] = hl.bind(keys, hl.dsp.exec_cmd(&quot;omarchy-capture-region &quot; .. mode))`; keys: OMARCHY-CAPTURE-REGION (4485a41bf34401d9)
-- L110 `o.bind(&quot;SUPER + CTRL + S&quot;, &quot;Share&quot;, { menu = &quot;share&quot; })`; keys: SUPER+CTRL+S (19d702a631c2a6a7)
-- L112 `o.bind(&quot;SUPER + CTRL + &quot; .. keyboard.key(&quot;PERIOD&quot;), &quot;Transcode&quot;, &quot;omarchy-transcode&quot;)`; keys: SUPER+CTRL (348633611e7d4cee)
-- L114 `o.bind(&quot;SUPER + CTRL + R&quot;, &quot;Set reminder&quot;, { menu = &quot;reminder-set&quot; })`; keys: SUPER+CTRL+R (fd754672dba9cede)
-- L115 `o.bind(&quot;SUPER + CTRL + ALT + R&quot;, &quot;Show reminders&quot;, &quot;omarchy-reminder show&quot;)`; keys: SUPER+CTRL+ALT+R (cd7b50f39a071b6a)
-- L116 `o.bind(&quot;SUPER + SHIFT + CTRL + R&quot;, &quot;Clear reminders&quot;, &quot;omarchy-reminder clear&quot;)`; keys: SUPER+CTRL+SHIFT+R (bb08ef315914f37c)
-- L118 `o.bind(&quot;SUPER + CTRL + ALT + T&quot;, &quot;Show time&quot;, &quot;omarchy-notification-time&quot;)`; keys: SUPER+CTRL+ALT+T (862a3866519d440e)
-- L119 `o.bind(&quot;SUPER + CTRL + ALT + B&quot;, &quot;Show battery remaining&quot;, &quot;omarchy-notification-battery&quot;)`; keys: SUPER+CTRL+ALT+B (19552795d2cdbae7)
-- L120 `o.bind(&quot;SUPER + CTRL + ALT + W&quot;, &quot;Toggle weather&quot;, &quot;omarchy-notification-weather&quot;)`; keys: SUPER+CTRL+ALT+W (72a10bae2d9d296f)
-- L122 `o.bind(&quot;SUPER + SHIFT + CTRL + A&quot;, &quot;Agent&quot;, &quot;omarchy-agent --pick&quot;)`; keys: SUPER+CTRL+SHIFT+A (1726d0e7d5092dcf)
-- L123 `o.bind(&quot;SUPER + CTRL + A&quot;, &quot;Audio&quot;, { panel = &quot;omarchy.audio&quot; })`; keys: SUPER+CTRL+A (6d913c9d5c516909)
-- L124 `o.bind(&quot;SUPER + CTRL + B&quot;, &quot;Bluetooth&quot;, { panel = &quot;omarchy.bluetooth&quot; })`; keys: SUPER+CTRL+B (7166bf18eaa0ce5f)
-- L125 `o.bind(&quot;SUPER + CTRL + D&quot;, &quot;Display&quot;, { panel = &quot;omarchy.monitor&quot; })`; keys: SUPER+CTRL+D (51b8c1af99fdfc40)
-- L126 `o.bind(&quot;SUPER + CTRL + ALT + D&quot;, &quot;Calendar&quot;, { panel = &quot;omarchy.clock&quot; })`; keys: SUPER+CTRL+ALT+D (d11bfc05e6301369)
-- L127 `o.bind(&quot;SUPER + CTRL + ALT + E&quot;, &quot;World clock&quot;, { panel = &quot;omarchy.elsewhen&quot; })`; keys: SUPER+CTRL+ALT+E (a4ee5949b938eb4c)
-- L128 `o.bind(&quot;SUPER + CTRL + N&quot;, &quot;Network&quot;, { panel = &quot;omarchy.network&quot; })`; keys: SUPER+CTRL+N (e0639a2bc2ba2b48)
-- L129 `o.bind(&quot;SUPER + CTRL + P&quot;, &quot;Power&quot;, { panel = &quot;omarchy.power&quot; })`; keys: SUPER+CTRL+P (9210b1a32fb22af0)
-- L130 `o.bind(&quot;SUPER + CTRL + X&quot;, &quot;Agents&quot;, { panel = &quot;omarchy.agents&quot; })`; keys: SUPER+CTRL+X (282e6d8e8d5905ea)
-- L131 `o.bind(&quot;SUPER + SHIFT + T&quot;, &quot;Activity&quot;, { tui = &quot;btop&quot; })`; keys: SUPER+SHIFT+T (9d97ca3a8c38b743)
-- L138 `o.bind(`; keys: dynamic (9503f18efaf81ec7)
-- L145 `o.bind(&quot;SUPER + CTRL + Z&quot;, &quot;Zoom in&quot;, function()`; keys: SUPER+CTRL+Z (5b009772d0cd76d9)
-- L150 `o.bind(&quot;SUPER + CTRL + ALT + Z&quot;, &quot;Reset zoom&quot;, function()`; keys: SUPER+CTRL+ALT+Z (2a1c201a241b093b)
-- L154 `o.bind(&quot;SUPER + CTRL + L&quot;, &quot;Lock system&quot;, &quot;omarchy-system-lock&quot;)`; keys: SUPER+CTRL+L (a8061b2ee9ae664a)
-
 ### shell/plugins/agents/Panel.qml
 
 
@@ -831,8 +758,81 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### shell/plugins/image-picker/ImagePicker.qml
 
 
+### shell/plugins/panels/elsewhen/Panel.qml
+
+
+### default/hypr/bindings/utilities.lua
+
+- L3 `o.bind(&quot;SUPER + SPACE&quot;, &quot;Omarchy menu&quot;, { menu = &quot;root&quot; })`; keys: SUPER+SPACE (1286dda7dd0eb0c4)
+- L4 `o.bind(&quot;SUPER + ALT + SPACE&quot;, &quot;Apps&quot;, { ipc = &quot;omarchy.dock.apps&quot; })`; keys: SUPER+ALT+SPACE (e04903e7502d9f92)
+- L5 `o.bind(&quot;SUPER + D&quot;, &quot;Agent dialogue&quot;, &quot;omarchy-voice toggle&quot;)`; keys: SUPER+D (e89d857cc1599b5d)
+- L6 `o.bind(&quot;SUPER + CTRL + E&quot;, &quot;Emojis&quot;, { panel = &quot;omarchy.emojis&quot; })`; keys: SUPER+CTRL+E (ebc999ae46ebd8cd)
+- L7 `o.bind(&quot;SUPER + CTRL + C&quot;, &quot;Capture menu&quot;, { menu = &quot;capture&quot; })`; keys: SUPER+CTRL+C (9c7f6d00039ea7d1)
+- L8 `o.bind(&quot;SUPER + CTRL + O&quot;, &quot;Toggle menu&quot;, { menu = &quot;toggle&quot; })`; keys: SUPER+CTRL+O (4cde61563bbec61c)
+- L9 `o.bind(&quot;SUPER + CTRL + H&quot;, &quot;Hardware menu&quot;, { menu = &quot;hardware&quot; })`; keys: SUPER+CTRL+H (e3bdc6bb95d10c7f)
+- L10 `o.bind(&quot;SUPER + SHIFT + code:201&quot;, &quot;Omarchy menu&quot;, { menu = &quot;root&quot; })`; keys: SUPER+SHIFT+CODE:201 (98b850f74b3fce35)
+- L11 `o.bind(&quot;SUPER + ESCAPE&quot;, &quot;System menu&quot;, { menu = &quot;system&quot; })`; keys: SUPER+ESCAPE (0d5092fd2aa2bab7)
+- L15 `o.bind(&quot;XF86PowerOff&quot;, &quot;Power menu&quot;, { menu = &quot;system&quot; })`; keys: XF86POWEROFF (30381e88fd61ebd4)
+- L16 `o.bind(&quot;SUPER + K&quot;, &quot;Keybindings&quot;, { menu = &quot;learn.keybindings&quot; })`; keys: SUPER+K (13ecde4136de3c24)
+- L17 `o.bind(&quot;SUPER + ALT + K&quot;, &quot;Tmux keybindings&quot;, &quot;omarchy-menu-tmux-keybindings&quot;)`; keys: SUPER+ALT+K (e8fb76e5852c4c0a)
+- L18 `o.bind(&quot;SUPER + CTRL + K&quot;, &quot;Herdr keybindings&quot;, &quot;omarchy-menu-herdr-keybindings&quot;)`; keys: SUPER+CTRL+K (a5aa0bc68dd8d47f)
+- L20 `o.bind(&quot;SUPER + CTRL + SPACE&quot;, &quot;Background switcher&quot;, { menu = &quot;background&quot; })`; keys: SUPER+CTRL+SPACE (801fc6ff455a40ee)
+- L21 `o.bind(&quot;SUPER + CTRL + W&quot;, &quot;Background switcher&quot;, { menu = &quot;background&quot; })`; keys: SUPER+CTRL+W (733ad156c8fabec3)
+- L22 `o.bind(&quot;SUPER + SHIFT + CTRL + SPACE&quot;, &quot;Theme menu&quot;, { menu = &quot;theme&quot; })`; keys: SUPER+CTRL+SHIFT+SPACE (b3aa1399c6ae428b)
+- L23 `o.bind(&quot;SUPER + CTRL + T&quot;, &quot;Theme menu&quot;, { menu = &quot;theme&quot; })`; keys: SUPER+CTRL+T (97169545017ee2a2)
+- L24 `o.bind(&quot;SUPER + BACKSPACE&quot;, &quot;Toggle transparency on a window&quot;, &quot;omarchy-hyprland-window-transparency-toggle&quot;)`; keys: SUPER+BACKSPACE (a17da8a0184c7998)
+- L25 `o.bind(&quot;SUPER + SHIFT + BACKSPACE&quot;, &quot;Toggle window gaps&quot;, &quot;omarchy-hyprland-window-gaps-toggle&quot;)`; keys: SUPER+SHIFT+BACKSPACE (534303e6e017beb5)
+- L26 `o.bind(&quot;SUPER + CTRL + BACKSPACE&quot;, &quot;Toggle single-window square aspect&quot;, &quot;omarchy-hyprland-window-single-square-aspect-toggle&quot;)`; keys: SUPER+CTRL+BACKSPACE (9a5fdf973763f43e)
+- L30 `o.bind(&quot;SUPER + comma&quot;, &quot;Dismiss, invoke, or focus last notification&quot;, { ipc = &quot;notifications.act&quot; })`; keys: SUPER+COMMA (68309b799a740629)
+- L31 `o.bind(&quot;SUPER + SHIFT + comma&quot;, &quot;Dismiss all notifications&quot;, { ipc = &quot;notifications.dismissAll&quot; })`; keys: SUPER+SHIFT+COMMA (3ee39ca827ef6c13)
+- L32 `o.bind(&quot;SUPER + CTRL + comma&quot;, &quot;Control notifications with the keyboard&quot;, { ipc = &quot;notifications.keyboard&quot; })`; keys: SUPER+CTRL+COMMA (020267d53cf59a3c)
+- L33 `o.bind(&quot;SUPER + ALT + comma&quot;, &quot;Dismiss last notification&quot;, { ipc = &quot;notifications.dismissOne&quot; })`; keys: SUPER+ALT+COMMA (0189296187f09859)
+- L34 `o.bind(&quot;SUPER + SHIFT + ALT + comma&quot;, &quot;Open notification history&quot;, { ipc = &quot;notifications.showHistory&quot; })`; keys: SUPER+ALT+SHIFT+COMMA (67a31a73b2f1fa05)
+- L35 `o.bind(&quot;SUPER + CTRL + ALT + comma&quot;, &quot;Toggle silencing notifications&quot;, { ipc = &quot;notifications.toggleDnd&quot; })`; keys: SUPER+CTRL+ALT+COMMA (cdf6ec1ebfec5fd2)
+- L38 `o.bind(&quot;SUPER + CTRL + Delete&quot;, &quot;Toggle laptop display&quot;, &quot;omarchy-hyprland-monitor-internal toggle&quot;)`; keys: SUPER+CTRL+DELETE (51b69480612e2048)
+- L39 `o.bind(&quot;SUPER + CTRL + ALT + Delete&quot;, &quot;Toggle laptop display mirroring&quot;, &quot;omarchy-hyprland-monitor-internal-mirror toggle&quot;)`; keys: SUPER+CTRL+ALT+DELETE (8f3e69cb7a2ba6a1)
+- L40 `o.bind(&quot;switch:on:Lid Switch&quot;, nil, &quot;omarchy-system-lid-close&quot;, { locked = true })`; keys: SWITCH:ON:LID SWITCH (709c5de92626b19e)
+- L41 `o.bind(&quot;switch:off:Lid Switch&quot;, nil, &quot;omarchy-system-lid-open&quot;, { locked = true })`; keys: SWITCH:OFF:LID SWITCH (94503e99b3c86a07)
+- L43 `o.bind(&quot;switch:on:Apple SMC power/lid events&quot;, nil, &quot;omarchy-system-lid-close&quot;, { locked = true })`; keys: SWITCH:ON:APPLE SMC POWER/LID EVENTS (6e95f0ac315750b8)
+- L44 `o.bind(&quot;switch:off:Apple SMC power/lid events&quot;, nil, &quot;omarchy-system-lid-open&quot;, { locked = true })`; keys: SWITCH:OFF:APPLE SMC POWER/LID EVENTS (605a948b8287b66b)
+- L46 `o.bind(&quot;switch:on:cros_ec_buttons&quot;, nil, &quot;omarchy-system-lid-close&quot;, { locked = true })`; keys: SWITCH:ON:CROS_EC_BUTTONS (4ae30c02540cb0c2)
+- L47 `o.bind(&quot;switch:off:cros_ec_buttons&quot;, nil, &quot;omarchy-system-lid-open&quot;, { locked = true })`; keys: SWITCH:OFF:CROS_EC_BUTTONS (e9abffc1bc1c174b)
+- L49 `o.bind(&quot;switch:on:gpio-keys&quot;, nil, &quot;omarchy-system-lid-close&quot;, { locked = true })`; keys: SWITCH:ON:GPIO-KEYS (080fe49afb8e3074)
+- L50 `o.bind(&quot;switch:off:gpio-keys&quot;, nil, &quot;omarchy-system-lid-open&quot;, { locked = true })`; keys: SWITCH:OFF:GPIO-KEYS (27fbd0525e6db478)
+- L52 `o.bind(&quot;PRINT&quot;, &quot;Screenshot&quot;, &quot;omarchy-capture-screenshot&quot;)`; keys: PRINT (2b33bcf65f4836f6)
+- L53 `o.bind(&quot;SUPER + CTRL + ALT + C&quot;, &quot;Screenshot&quot;, &quot;omarchy-capture-screenshot&quot;)`; keys: SUPER+CTRL+ALT+C (5b504739d2c7a25a)
+- L54 `o.bind(&quot;SUPER + SHIFT + CTRL + ALT + C&quot;, &quot;Screenrecording with no audio&quot;, &quot;omarchy-capture-screenrecording&quot;)`; keys: SUPER+CTRL+ALT+SHIFT+C (6d99345643a2b575)
+- L55 `o.bind(&quot;ALT + PRINT&quot;, &quot;Screenrecording&quot;, &quot;omarchy-capture-screenrecording --stop-recording \|\| omarchy-menu toggle trigger.capture.screenrecord&quot;)`; keys: ALT+PRINT (9c14d9df972d04b6)
+- L56 `o.bind(&quot;SUPER + ALT + code:34&quot;, &quot;Make webcam overlay smaller&quot;, &quot;omarchy-capture-webcam-resize smaller&quot;)`; keys: SUPER+ALT+CODE:34 (c1bbd187be94171d)
+- L57 `o.bind(&quot;SUPER + ALT + code:35&quot;, &quot;Make webcam overlay larger&quot;, &quot;omarchy-capture-webcam-resize larger&quot;)`; keys: SUPER+ALT+CODE:35 (2f7e90b641c5a04f)
+- L58 `o.bind(&quot;SUPER + PRINT&quot;, &quot;Color picker&quot;, &quot;omarchy-capture-color&quot;)`; keys: SUPER+PRINT (7760851899b42187)
+- L59 `o.bind(&quot;SUPER + CTRL + PRINT&quot;, &quot;Extract text (OCR) from screenshot&quot;, &quot;omarchy-capture-text&quot;)`; keys: SUPER+CTRL+PRINT (363dff0050412e35)
+- L92 `selection_binds[keys] = hl.bind(keys, hl.dsp.exec_cmd(&quot;omarchy-capture-region &quot; .. mode))`; keys: OMARCHY-CAPTURE-REGION (4485a41bf34401d9)
+- L113 `o.bind(&quot;SUPER + CTRL + S&quot;, &quot;Share&quot;, { menu = &quot;share&quot; })`; keys: SUPER+CTRL+S (19d702a631c2a6a7)
+- L115 `o.bind(&quot;SUPER + CTRL + &quot; .. keyboard.key(&quot;PERIOD&quot;), &quot;Transcode&quot;, &quot;omarchy-transcode&quot;)`; keys: SUPER+CTRL (348633611e7d4cee)
+- L117 `o.bind(&quot;SUPER + CTRL + R&quot;, &quot;Set reminder&quot;, { menu = &quot;reminder-set&quot; })`; keys: SUPER+CTRL+R (fd754672dba9cede)
+- L118 `o.bind(&quot;SUPER + CTRL + ALT + R&quot;, &quot;Show reminders&quot;, &quot;omarchy-reminder show&quot;)`; keys: SUPER+CTRL+ALT+R (cd7b50f39a071b6a)
+- L119 `o.bind(&quot;SUPER + SHIFT + CTRL + R&quot;, &quot;Clear reminders&quot;, &quot;omarchy-reminder clear&quot;)`; keys: SUPER+CTRL+SHIFT+R (bb08ef315914f37c)
+- L121 `o.bind(&quot;SUPER + CTRL + ALT + T&quot;, &quot;Show time&quot;, &quot;omarchy-notification-time&quot;)`; keys: SUPER+CTRL+ALT+T (862a3866519d440e)
+- L122 `o.bind(&quot;SUPER + CTRL + ALT + B&quot;, &quot;Show battery remaining&quot;, &quot;omarchy-notification-battery&quot;)`; keys: SUPER+CTRL+ALT+B (19552795d2cdbae7)
+- L123 `o.bind(&quot;SUPER + CTRL + ALT + W&quot;, &quot;Toggle weather&quot;, &quot;omarchy-notification-weather&quot;)`; keys: SUPER+CTRL+ALT+W (72a10bae2d9d296f)
+- L125 `o.bind(&quot;SUPER + SHIFT + CTRL + A&quot;, &quot;Agent&quot;, &quot;omarchy-agent --pick&quot;)`; keys: SUPER+CTRL+SHIFT+A (1726d0e7d5092dcf)
+- L126 `o.bind(&quot;SUPER + CTRL + A&quot;, &quot;Audio&quot;, { panel = &quot;omarchy.audio&quot; })`; keys: SUPER+CTRL+A (6d913c9d5c516909)
+- L127 `o.bind(&quot;SUPER + CTRL + B&quot;, &quot;Bluetooth&quot;, { panel = &quot;omarchy.bluetooth&quot; })`; keys: SUPER+CTRL+B (7166bf18eaa0ce5f)
+- L128 `o.bind(&quot;SUPER + CTRL + D&quot;, &quot;Display&quot;, { panel = &quot;omarchy.monitor&quot; })`; keys: SUPER+CTRL+D (51b8c1af99fdfc40)
+- L129 `o.bind(&quot;SUPER + CTRL + ALT + D&quot;, &quot;Calendar&quot;, { panel = &quot;omarchy.clock&quot; })`; keys: SUPER+CTRL+ALT+D (d11bfc05e6301369)
+- L130 `o.bind(&quot;SUPER + CTRL + ALT + E&quot;, &quot;World clock&quot;, { panel = &quot;omarchy.elsewhen&quot; })`; keys: SUPER+CTRL+ALT+E (a4ee5949b938eb4c)
+- L131 `o.bind(&quot;SUPER + CTRL + N&quot;, &quot;Network&quot;, { panel = &quot;omarchy.network&quot; })`; keys: SUPER+CTRL+N (e0639a2bc2ba2b48)
+- L132 `o.bind(&quot;SUPER + CTRL + P&quot;, &quot;Power&quot;, { panel = &quot;omarchy.power&quot; })`; keys: SUPER+CTRL+P (9210b1a32fb22af0)
+- L133 `o.bind(&quot;SUPER + CTRL + X&quot;, &quot;Agents&quot;, { panel = &quot;omarchy.agents&quot; })`; keys: SUPER+CTRL+X (282e6d8e8d5905ea)
+- L134 `o.bind(&quot;SUPER + SHIFT + T&quot;, &quot;Activity&quot;, { tui = &quot;btop&quot; })`; keys: SUPER+SHIFT+T (9d97ca3a8c38b743)
+- L141 `o.bind(`; keys: dynamic (9503f18efaf81ec7)
+- L148 `o.bind(&quot;SUPER + CTRL + Z&quot;, &quot;Zoom in&quot;, function()`; keys: SUPER+CTRL+Z (5b009772d0cd76d9)
+- L153 `o.bind(&quot;SUPER + CTRL + ALT + Z&quot;, &quot;Reset zoom&quot;, function()`; keys: SUPER+CTRL+ALT+Z (2a1c201a241b093b)
+- L157 `o.bind(&quot;SUPER + CTRL + L&quot;, &quot;Lock system&quot;, &quot;omarchy-system-lock&quot;)`; keys: SUPER+CTRL+L (a8061b2ee9ae664a)
+
 ### shell/plugins/notifications/Service.qml
 
 
-### shell/plugins/panels/elsewhen/Panel.qml
+### shell/plugins/panels/audio/Panel.qml
 

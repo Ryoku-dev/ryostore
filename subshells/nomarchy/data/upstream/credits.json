@@ -2772,6 +2772,654 @@
       "sha": "71f8737a9c6fae9e7cf809201a5d71a7cace5cfa",
       "subject": "Merge pull request #20849 from ThePrimeagen/fix/97aa4ec5-e7c4-4514-ba9c-fe7919f4f94b",
       "url": "https://github.com/basecamp/omarchy/commit/71f8737a9c6fae9e7cf809201a5d71a7cace5cfa"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "263b01d615cec814d8e6da523cde3d32f657635e",
+      "subject": "Keep EDID color to Apple displays on Apple Silicon",
+      "url": "https://github.com/basecamp/omarchy/commit/263b01d615cec814d8e6da523cde3d32f657635e"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "85425688da280d9134d52fae144aea859694e5b8",
+      "subject": "Recheck Apple port rules on hotplug and keep a global cm",
+      "url": "https://github.com/basecamp/omarchy/commit/85425688da280d9134d52fae144aea859694e5b8"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "c98497f78768469169bf0e02ac834cb46298cb8c",
+      "subject": "Give description rules EDID color and keep merged rules intact",
+      "url": "https://github.com/basecamp/omarchy/commit/c98497f78768469169bf0e02ac834cb46298cb8c"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "644be5d99088b3c23b7ac6f455419483b3573437",
+      "subject": "Keep one display's cm off a broader description rule",
+      "url": "https://github.com/basecamp/omarchy/commit/644be5d99088b3c23b7ac6f455419483b3573437"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "931a4be0b0e315f32200799a59eb1096939ea1bb",
+      "subject": "Test the description-rule recheck on hotplug",
+      "url": "https://github.com/basecamp/omarchy/commit/931a4be0b0e315f32200799a59eb1096939ea1bb"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "e74d5af5819bd6c6749499f1aedf1ed3ece14dea",
+      "subject": "Name Hyprland's default sRGB instead of a PC",
+      "url": "https://github.com/basecamp/omarchy/commit/e74d5af5819bd6c6749499f1aedf1ed3ece14dea"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "aa116846a4f6de4c662989bc1a88e91eb53dfc0e",
+      "subject": "Keep a rule for every monitor a fallback for the panel",
+      "url": "https://github.com/basecamp/omarchy/commit/aa116846a4f6de4c662989bc1a88e91eb53dfc0e"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "3989b9894114b1a9685c7d4ca08836b07308d0b0",
+      "subject": "Give the Studio XDR EDID color too",
+      "url": "https://github.com/basecamp/omarchy/commit/3989b9894114b1a9685c7d4ca08836b07308d0b0"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "840caacc4f22f06651584e14dc0745dec878cc46",
+      "subject": "Keep EDID color from signalling a wide gamut",
+      "url": "https://github.com/basecamp/omarchy/commit/840caacc4f22f06651584e14dc0745dec878cc46"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "fad5e8629f07e8ecd1d30562adaaa12da9134cc3",
+      "subject": "Read a spaced desc: rule as Hyprland does",
+      "url": "https://github.com/basecamp/omarchy/commit/fad5e8629f07e8ecd1d30562adaaa12da9134cc3"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "7d04ac6820944cf8b54fb3ba5281952988047710",
+      "subject": "Keep user desc: rules off the copies' names",
+      "url": "https://github.com/basecamp/omarchy/commit/7d04ac6820944cf8b54fb3ba5281952988047710"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "c663ef47a39c1cfab841ae44f09cbdede913bbba",
+      "subject": "Cite how the panel gets its copy at startup",
+      "url": "https://github.com/basecamp/omarchy/commit/c663ef47a39c1cfab841ae44f09cbdede913bbba"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "fee8d50faca6a896e2f52b0ccc25eeff502abb6d",
+      "subject": "Cite Hyprland's auto default and unescape test comments",
+      "url": "https://github.com/basecamp/omarchy/commit/fee8d50faca6a896e2f52b0ccc25eeff502abb6d"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "76f4d033440e1649cff1f537a11fc1b6a495f7cf",
+      "subject": "Pin a description rule that matches mixed monitors",
+      "url": "https://github.com/basecamp/omarchy/commit/76f4d033440e1649cff1f537a11fc1b6a495f7cf"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "8ba17ec2d45e00e594e171d1bb5197727c7a5ff2",
+      "subject": "Stop the power key opening the system menu behind the lock",
+      "url": "https://github.com/basecamp/omarchy/commit/8ba17ec2d45e00e594e171d1bb5197727c7a5ff2"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "40039d04c5e894b3baf9ea31c814aac68fc7a104",
+      "subject": "Document Hyprland 0.57.2 rule ordering and desc: caveats in wide-gamut.lua",
+      "url": "https://github.com/basecamp/omarchy/commit/40039d04c5e894b3baf9ea31c814aac68fc7a104"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "f39e0e0bf9482de289edd35de56409f3a6c65692",
+      "subject": "Reject monitor rules with no output on Apple Silicon",
+      "url": "https://github.com/basecamp/omarchy/commit/f39e0e0bf9482de289edd35de56409f3a6c65692"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "3ff5a2f5c27e997304a0f249b81310bd8c847b53",
+      "subject": "Use the monitor description from the hotplug event",
+      "url": "https://github.com/basecamp/omarchy/commit/3ff5a2f5c27e997304a0f249b81310bd8c847b53"
+    },
+    {
+      "author": "Satya Benson",
+      "sha": "031abc96ba8c3270a4309252c8a5af6f1a3a62e3",
+      "subject": "Resume lock fingerprint on compositor input activity",
+      "url": "https://github.com/basecamp/omarchy/commit/031abc96ba8c3270a4309252c8a5af6f1a3a62e3"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "b610b2b05c478772ea855b28ccea6e8d1b37e588",
+      "subject": "Keep fingerprint wake coverage in the handler test",
+      "url": "https://github.com/basecamp/omarchy/commit/b610b2b05c478772ea855b28ccea6e8d1b37e588"
+    },
+    {
+      "author": "Omabot",
+      "sha": "4f2a358797dcb49d70bb63b829d3733a9dc5a142",
+      "subject": "Control an Android phone from the desktop with scrcpy",
+      "url": "https://github.com/basecamp/omarchy/commit/4f2a358797dcb49d70bb63b829d3733a9dc5a142"
+    },
+    {
+      "author": "Omabot",
+      "sha": "043aa3429fdc41412df728e861788d9a3f155353",
+      "subject": "Add omarchy phone, so an agent can operate an Android phone",
+      "url": "https://github.com/basecamp/omarchy/commit/043aa3429fdc41412df728e861788d9a3f155353"
+    },
+    {
+      "author": "Omabot",
+      "sha": "6a360794c7152bbb8421c48a4b60b66d23b99655",
+      "subject": "Let a phone window finish before the next case, and count waits rather than seconds",
+      "url": "https://github.com/basecamp/omarchy/commit/6a360794c7152bbb8421c48a4b60b66d23b99655"
+    },
+    {
+      "author": "Omabot",
+      "sha": "d6ff4fbcc0b40f0357567e20d4b2f2dd6a4f6a79",
+      "subject": "Name a row by the row, scroll the way a list runs, and open any app link",
+      "url": "https://github.com/basecamp/omarchy/commit/d6ff4fbcc0b40f0357567e20d4b2f2dd6a4f6a79"
+    },
+    {
+      "author": "Omabot",
+      "sha": "ae696de7f2047113612987135a581dc1cac180ed",
+      "subject": "Install the phone server as omarchy-android-control",
+      "url": "https://github.com/basecamp/omarchy/commit/ae696de7f2047113612987135a581dc1cac180ed"
+    },
+    {
+      "author": "Omabot",
+      "sha": "1097b2e3ad61e387676f84c26ed716b856dc2776",
+      "subject": "Merge branch 'android-phone-scrcpy' into phone-agent",
+      "url": "https://github.com/basecamp/omarchy/commit/1097b2e3ad61e387676f84c26ed716b856dc2776"
+    },
+    {
+      "author": "Omabot",
+      "sha": "87bf8f996a169ead1f78570cf1ddd710ed18b724",
+      "subject": "Tell agents which links open and which way a list scrolls",
+      "url": "https://github.com/basecamp/omarchy/commit/87bf8f996a169ead1f78570cf1ddd710ed18b724"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "2f85122875526b98a5950710649cb9e31e9ae8e1",
+      "subject": "Let touch and pen scroll the app launcher",
+      "url": "https://github.com/basecamp/omarchy/commit/2f85122875526b98a5950710649cb9e31e9ae8e1"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "6fbd698ed2f79de86c919be1ec0dd253c6a8ae5c",
+      "subject": "Retry notification state writes after a FileView failure",
+      "url": "https://github.com/basecamp/omarchy/commit/6fbd698ed2f79de86c919be1ec0dd253c6a8ae5c"
+    },
+    {
+      "author": "ivan nuic",
+      "sha": "11e790203ecb9c324c9680d736c484dbd4fc15ae",
+      "subject": "Refuse Wi-Fi band pinning on NetworkManager's iwd backend",
+      "url": "https://github.com/basecamp/omarchy/commit/11e790203ecb9c324c9680d736c484dbd4fc15ae"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "07b4d7b68a3022f39b812f49d83a486a32f69638",
+      "subject": "Honor the active keyboard layout in Game Vibes shortcuts",
+      "url": "https://github.com/basecamp/omarchy/commit/07b4d7b68a3022f39b812f49d83a486a32f69638"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "2b00ffa2c337154cfc659eb96923a1b0046830de",
+      "subject": "Keep a held Game Vibes binding through auto-repeat",
+      "url": "https://github.com/basecamp/omarchy/commit/2b00ffa2c337154cfc659eb96923a1b0046830de"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "fc1dfd30d289b6919972f3ca9bb191c89269279e",
+      "subject": "Reflect the active analog audio port in the shell",
+      "url": "https://github.com/basecamp/omarchy/commit/fc1dfd30d289b6919972f3ca9bb191c89269279e"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "d7002288fdd9b3e0541887454f5b730a15e6da54",
+      "subject": "Show the active line-out label on multi-port sinks",
+      "url": "https://github.com/basecamp/omarchy/commit/d7002288fdd9b3e0541887454f5b730a15e6da54"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "b1f701195dd7288fce4325e1a61bbf2d9160676e",
+      "subject": "Use the controlled output's port in volume displays",
+      "url": "https://github.com/basecamp/omarchy/commit/b1f701195dd7288fce4325e1a61bbf2d9160676e"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "7ee190c906b15f0a2ad000d91c8d4d16c1d9481c",
+      "subject": "Show the silent glyph for headphones at zero volume",
+      "url": "https://github.com/basecamp/omarchy/commit/7ee190c906b15f0a2ad000d91c8d4d16c1d9481c"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "c3ea9aa22b07a81e9ab1743e0f8a9efc1461212b",
+      "subject": "Keep blur off in Glassy mode when animations are off",
+      "url": "https://github.com/basecamp/omarchy/commit/c3ea9aa22b07a81e9ab1743e0f8a9efc1461212b"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "c0f72f583a6c1dd7c488dbaf0698e71643a35faf",
+      "subject": "Preserve Ghostty SSH sessions when reloading terminals",
+      "url": "https://github.com/basecamp/omarchy/commit/c0f72f583a6c1dd7c488dbaf0698e71643a35faf"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "fb7b25acb8e327e0310cd3858be356bd4a8569e3",
+      "subject": "Let T3 Code frame attached composer banners",
+      "url": "https://github.com/basecamp/omarchy/commit/fb7b25acb8e327e0310cd3858be356bd4a8569e3"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "aaa2d0d718496b0b303eb5894ca8161ab64d84e8",
+      "subject": "Keep the pointer in place when minimizing windows",
+      "url": "https://github.com/basecamp/omarchy/commit/aaa2d0d718496b0b303eb5894ca8161ab64d84e8"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "95d5d250caac2004fb87495272ba74895d9b881a",
+      "subject": "Assert that minimize refocuses after moving the window",
+      "url": "https://github.com/basecamp/omarchy/commit/95d5d250caac2004fb87495272ba74895d9b881a"
+    },
+    {
+      "author": "ivan nuic",
+      "sha": "787c631d832ae90a29bd60daa152c3751983d535",
+      "subject": "fix: detect live iwd Wi-Fi connections",
+      "url": "https://github.com/basecamp/omarchy/commit/787c631d832ae90a29bd60daa152c3751983d535"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "f3fb3bba27966b471c8cede692b62eb2842b2a33",
+      "subject": "Keep Herdr tab names in sync under noclobber",
+      "url": "https://github.com/basecamp/omarchy/commit/f3fb3bba27966b471c8cede692b62eb2842b2a33"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "459751dd5ab387b83e3ffc38a5f85cc17783cf0b",
+      "subject": "Keep tiled windows in cycle order when focused from the dock",
+      "url": "https://github.com/basecamp/omarchy/commit/459751dd5ab387b83e3ffc38a5f85cc17783cf0b"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "08ba8be09df7ec5326eaa2c4b940a7de2618b6b1",
+      "subject": "Keep tiled window positions when floating at fractional scale",
+      "url": "https://github.com/basecamp/omarchy/commit/08ba8be09df7ec5326eaa2c4b940a7de2618b6b1"
+    },
+    {
+      "author": "Omabot",
+      "sha": "9a9e9115611dd793daf981fb741c5a111685acd0",
+      "subject": "Ask for fresh confirmation before irreversible destruction",
+      "url": "https://github.com/basecamp/omarchy/commit/9a9e9115611dd793daf981fb741c5a111685acd0"
+    },
+    {
+      "author": "Omabot",
+      "sha": "aa2b653588ad8841eebd558bbbcf59ad50dc27ce",
+      "subject": "Merge remote-tracking branch 'origin/quattro' into computer-amazing-confirm-destruction",
+      "url": "https://github.com/basecamp/omarchy/commit/aa2b653588ad8841eebd558bbbcf59ad50dc27ce"
+    },
+    {
+      "author": "Omabot",
+      "sha": "34bf663759cecef8191836773d151f987dc20c06",
+      "subject": "Skip redundant waits and script setup in browser presses",
+      "url": "https://github.com/basecamp/omarchy/commit/34bf663759cecef8191836773d151f987dc20c06"
+    },
+    {
+      "author": "Omabot",
+      "sha": "099f447d459900a3b3bb868decd48ac2123a99ea",
+      "subject": "Read Hyprland state without spawning hyprctl",
+      "url": "https://github.com/basecamp/omarchy/commit/099f447d459900a3b3bb868decd48ac2123a99ea"
+    },
+    {
+      "author": "Omabot",
+      "sha": "addb60dc61aa44c0fec37e321591b0c4bb255a34",
+      "subject": "Merge remote-tracking branch 'origin/quattro' into computer-amazing-confirm-destruction",
+      "url": "https://github.com/basecamp/omarchy/commit/addb60dc61aa44c0fec37e321591b0c4bb255a34"
+    },
+    {
+      "author": "Omabot",
+      "sha": "b9fe5b41bdc8855621785706079a0eb6e335abd0",
+      "subject": "Save browser downloads to a named folder",
+      "url": "https://github.com/basecamp/omarchy/commit/b9fe5b41bdc8855621785706079a0eb6e335abd0"
+    },
+    {
+      "author": "Omabot",
+      "sha": "b2ecd8720a927e9880fe53e39f8f26448364de26",
+      "subject": "Choose a desktop combo box option by name",
+      "url": "https://github.com/basecamp/omarchy/commit/b2ecd8720a927e9880fe53e39f8f26448364de26"
+    },
+    {
+      "author": "Omabot",
+      "sha": "8aca33a11ec785150f6fb524a64e784ba3821e98",
+      "subject": "Map clicks from zoomed window screenshots",
+      "url": "https://github.com/basecamp/omarchy/commit/8aca33a11ec785150f6fb524a64e784ba3821e98"
+    },
+    {
+      "author": "Omabot",
+      "sha": "1eb5eb28499a7349fc25ed65abdaa94054facef1",
+      "subject": "Find and reveal offscreen desktop controls",
+      "url": "https://github.com/basecamp/omarchy/commit/1eb5eb28499a7349fc25ed65abdaa94054facef1"
+    },
+    {
+      "author": "Omabot",
+      "sha": "ada549e88f0a312c1320c00a4551155c211ad3c5",
+      "subject": "Scroll to controls clipped inside a browser container",
+      "url": "https://github.com/basecamp/omarchy/commit/ada549e88f0a312c1320c00a4551155c211ad3c5"
+    },
+    {
+      "author": "Omabot",
+      "sha": "92bc89868270effa293cbfef5596fe0e03e9b5b3",
+      "subject": "Revalidate screenshot geometry and window coverage before a click",
+      "url": "https://github.com/basecamp/omarchy/commit/92bc89868270effa293cbfef5596fe0e03e9b5b3"
+    },
+    {
+      "author": "Omabot",
+      "sha": "c7aea2bc48c1adb59242b329829206b62f7683a8",
+      "subject": "Save downloads across filesystems and recheck the final click target",
+      "url": "https://github.com/basecamp/omarchy/commit/c7aea2bc48c1adb59242b329829206b62f7683a8"
+    },
+    {
+      "author": "Omabot",
+      "sha": "9207950300eda5e109ca5cbcc0bcc752fbd6e149",
+      "subject": "Reveal clipped controls whose centers lie inside the window",
+      "url": "https://github.com/basecamp/omarchy/commit/9207950300eda5e109ca5cbcc0bcc752fbd6e149"
+    },
+    {
+      "author": "Omabot",
+      "sha": "62103bb4809b84167b8ab302bd56517169537895",
+      "subject": "Cover successful, ambiguous and unreported combo box choices",
+      "url": "https://github.com/basecamp/omarchy/commit/62103bb4809b84167b8ab302bd56517169537895"
+    },
+    {
+      "author": "Omabot",
+      "sha": "769f9c068258b263fe4577c3b6685854b71947e0",
+      "subject": "Move file naming out of the browser relay event loop",
+      "url": "https://github.com/basecamp/omarchy/commit/769f9c068258b263fe4577c3b6685854b71947e0"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "de76e9363f72d17d2524e663aea7322ec01416e3",
+      "subject": "Skip crash notifications for CMake runtime probes",
+      "url": "https://github.com/basecamp/omarchy/commit/de76e9363f72d17d2524e663aea7322ec01416e3"
+    },
+    {
+      "author": "Scott Jones",
+      "sha": "fdc6e286eff7574f2ffff691369e31c41d5105ed",
+      "subject": "Inherit port-rule cm in last-rule-wins desc: order",
+      "url": "https://github.com/basecamp/omarchy/commit/fdc6e286eff7574f2ffff691369e31c41d5105ed"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "8e36e816fd4209629379f03c0d7573a4ef1dc061",
+      "subject": "Share the first-update marker across accounts",
+      "url": "https://github.com/basecamp/omarchy/commit/8e36e816fd4209629379f03c0d7573a4ef1dc061"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "43339cde3d79a696472c5df5a3d3aebc64e52b82",
+      "subject": "Show prefix help when --help follows a command prefix",
+      "url": "https://github.com/basecamp/omarchy/commit/43339cde3d79a696472c5df5a3d3aebc64e52b82"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "2e1eb50969546f7b3a8a2a1fd43455dc917b9e9a",
+      "subject": "Stop omarchy-refresh-limine when sudo fails or is cancelled",
+      "url": "https://github.com/basecamp/omarchy/commit/2e1eb50969546f7b3a8a2a1fd43455dc917b9e9a"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "cfd88bb5217cb1b6e10383199e958d0ea66cfe9b",
+      "subject": "Handle help and reject invalid arguments in argumentless toggles and nightlight",
+      "url": "https://github.com/basecamp/omarchy/commit/cfd88bb5217cb1b6e10383199e958d0ea66cfe9b"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "2d733b48ffbbb5b123ab0dba763d7b79625568f4",
+      "subject": "Exit 1 from omarchy-menu-images when the image picker is cancelled",
+      "url": "https://github.com/basecamp/omarchy/commit/2d733b48ffbbb5b123ab0dba763d7b79625568f4"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "3c4bbcb90023403ff80cdd4ce79f498a0973f301",
+      "subject": "Translate Esc in git setup prompts to exit 130",
+      "url": "https://github.com/basecamp/omarchy/commit/3c4bbcb90023403ff80cdd4ce79f498a0973f301"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "4a442bb87b6d79381236de2a695b12e8748ca4e8",
+      "subject": "Stop a failed terminal or editor install from changing the default",
+      "url": "https://github.com/basecamp/omarchy/commit/4a442bb87b6d79381236de2a695b12e8748ca4e8"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "eb7c9b0872c55ae3a4a1331f1db71b3de88fe528",
+      "subject": "Test both monitor rule orders in one Lua process",
+      "url": "https://github.com/basecamp/omarchy/commit/eb7c9b0872c55ae3a4a1331f1db71b3de88fe528"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "f6bbe1b8704043f9998b565468f397f042a2e45b",
+      "subject": "Keep Limine refresh cases in the boot-backend suite",
+      "url": "https://github.com/basecamp/omarchy/commit/f6bbe1b8704043f9998b565468f397f042a2e45b"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "a3f0af38d654fcaffbf28be32a9bcd096dc2c481",
+      "subject": "Merge pull request #23378 from omacom/computer-amazing-confirm-destruction",
+      "url": "https://github.com/basecamp/omarchy/commit/a3f0af38d654fcaffbf28be32a9bcd096dc2c481"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "523f21dbe518fc3e2368f43e1b6a9862db9db53f",
+      "subject": "Merge pull request #23380 from omacom/computer-amazing-browser-speed",
+      "url": "https://github.com/basecamp/omarchy/commit/523f21dbe518fc3e2368f43e1b6a9862db9db53f"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "4b8441eaa62be13e4bbadcb1d572f7b06142603b",
+      "subject": "Merge pull request #23381 from omacom/computer-amazing-hypr-ipc",
+      "url": "https://github.com/basecamp/omarchy/commit/4b8441eaa62be13e4bbadcb1d572f7b06142603b"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "4a75acb54bc7dc734e74657bfebe018343c5e2de",
+      "subject": "Merge pull request #23382 from omacom/computer-amazing-desktop-choice",
+      "url": "https://github.com/basecamp/omarchy/commit/4a75acb54bc7dc734e74657bfebe018343c5e2de"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "41f57833ecad4ae48d97450ef030ccff62d7e45c",
+      "subject": "Merge pull request #23385 from omacom/computer-amazing-desktop-capture",
+      "url": "https://github.com/basecamp/omarchy/commit/41f57833ecad4ae48d97450ef030ccff62d7e45c"
+    },
+    {
+      "author": "Omabot",
+      "sha": "2bb165d07cecc8df997238983ed13900014e346a",
+      "subject": "Merge quattro to preserve desktop row reveal and combo help",
+      "url": "https://github.com/basecamp/omarchy/commit/2bb165d07cecc8df997238983ed13900014e346a"
+    },
+    {
+      "author": "Omabot",
+      "sha": "72f9d96beb36e1e2acc1b8c49e27c5ab0c983b80",
+      "subject": "Merge quattro to preserve fast presses and recheck named downloads",
+      "url": "https://github.com/basecamp/omarchy/commit/72f9d96beb36e1e2acc1b8c49e27c5ab0c983b80"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "efbc2219234ab56f505e9cab16fc3f65febafbee",
+      "subject": "Merge pull request #23383 from omacom/computer-amazing-desktop-rows",
+      "url": "https://github.com/basecamp/omarchy/commit/efbc2219234ab56f505e9cab16fc3f65febafbee"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "58d480eb77e86707e58415b51144bfde0207b408",
+      "subject": "Merge pull request #23384 from omacom/computer-amazing-browser-download",
+      "url": "https://github.com/basecamp/omarchy/commit/58d480eb77e86707e58415b51144bfde0207b408"
+    },
+    {
+      "author": "Marcelo Alcantara",
+      "sha": "d5d3e8ce914b05a09b70f72fd78d2318ebbb30c8",
+      "subject": "Merge pull request #23310 from crkva/fix/refuse-iwd-wifi-band-pinning",
+      "url": "https://github.com/basecamp/omarchy/commit/d5d3e8ce914b05a09b70f72fd78d2318ebbb30c8"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "66a2a08c0902bdd3e0b1287287072ce5bc6bc6e9",
+      "subject": "Merge pull request #23397 from omacom/fix/issue-23396",
+      "url": "https://github.com/basecamp/omarchy/commit/66a2a08c0902bdd3e0b1287287072ce5bc6bc6e9"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "942634a45c58cde99c24de962201ab85df9531fc",
+      "subject": "Merge pull request #23389 from omacom/fix/issue-23387",
+      "url": "https://github.com/basecamp/omarchy/commit/942634a45c58cde99c24de962201ab85df9531fc"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "348b65c3e77db7ac8b19d57e34a79d046fa8bbfa",
+      "subject": "Merge pull request #23366 from omacom/fix/issue-23364",
+      "url": "https://github.com/basecamp/omarchy/commit/348b65c3e77db7ac8b19d57e34a79d046fa8bbfa"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "229138e07dbe4efa072b3c341331b641e46f1101",
+      "subject": "Merge pull request #23361 from omacom/fix/issue-23356",
+      "url": "https://github.com/basecamp/omarchy/commit/229138e07dbe4efa072b3c341331b641e46f1101"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "747b3771bbbe7d8f2fff64062a3fc1362ffd970c",
+      "subject": "Merge pull request #23360 from omacom/fix/issue-23358",
+      "url": "https://github.com/basecamp/omarchy/commit/747b3771bbbe7d8f2fff64062a3fc1362ffd970c"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "05f0bbd05c01d21d9ee6f3f153651829d20bc8c9",
+      "subject": "Merge pull request #23346 from omacom/fix/issue-23344",
+      "url": "https://github.com/basecamp/omarchy/commit/05f0bbd05c01d21d9ee6f3f153651829d20bc8c9"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "299a6beb3052e06c90a0eda43a7465abff9855c7",
+      "subject": "Merge pull request #23342 from omacom/fix/issue-23335",
+      "url": "https://github.com/basecamp/omarchy/commit/299a6beb3052e06c90a0eda43a7465abff9855c7"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "e86869c21d2c19a780355c46353bf187cdbf670e",
+      "subject": "Merge pull request #23341 from omacom/fix/issue-23321",
+      "url": "https://github.com/basecamp/omarchy/commit/e86869c21d2c19a780355c46353bf187cdbf670e"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "869d3c3a926a7ae9d70486c2943ba894f31c865d",
+      "subject": "Merge pull request #23313 from omacom/fix/issue-23312",
+      "url": "https://github.com/basecamp/omarchy/commit/869d3c3a926a7ae9d70486c2943ba894f31c865d"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "cf0f33b766010598d65f07c8022db56fe0ea6fb6",
+      "subject": "Merge pull request #23306 from omacom/fix/issue-23298",
+      "url": "https://github.com/basecamp/omarchy/commit/cf0f33b766010598d65f07c8022db56fe0ea6fb6"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "b6e7127649e6953b654b21357f502cb39e107fb2",
+      "subject": "Merge pull request #23297 from omacom/fix/issue-23296",
+      "url": "https://github.com/basecamp/omarchy/commit/b6e7127649e6953b654b21357f502cb39e107fb2"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "e9889d4d55387c118d1fc7f66629649d5070c8fa",
+      "subject": "Merge pull request #23215 from omacom/fix/issue-23214",
+      "url": "https://github.com/basecamp/omarchy/commit/e9889d4d55387c118d1fc7f66629649d5070c8fa"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "2a88aa63b393d9561bda9a92566a5c3fd5a31090",
+      "subject": "Merge pull request #23213 from omacom/fix/issue-23208",
+      "url": "https://github.com/basecamp/omarchy/commit/2a88aa63b393d9561bda9a92566a5c3fd5a31090"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "6b9387d5afc33a3471265b28ac0222a3a0695848",
+      "subject": "Merge pull request #23129 from omacom/android-phone-scrcpy",
+      "url": "https://github.com/basecamp/omarchy/commit/6b9387d5afc33a3471265b28ac0222a3a0695848"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "b79779de24b2952cc4dd477587216ae0a0c31a8f",
+      "subject": "Merge pull request #23138 from omacom/phone-agent",
+      "url": "https://github.com/basecamp/omarchy/commit/b79779de24b2952cc4dd477587216ae0a0c31a8f"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "3b78e4ce0d10684ea9e9e256ad77f4709e8819bd",
+      "subject": "Update translations (#23435)",
+      "url": "https://github.com/basecamp/omarchy/commit/3b78e4ce0d10684ea9e9e256ad77f4709e8819bd"
+    },
+    {
+      "author": "Marcelo Alcantara",
+      "sha": "3f085b49afda8f9c016938fdc3117a09f069f4ca",
+      "subject": "Merge pull request #19660 from scottjones/fix/wide-gamut-apple-only",
+      "url": "https://github.com/basecamp/omarchy/commit/3f085b49afda8f9c016938fdc3117a09f069f4ca"
+    },
+    {
+      "author": "Marcelo Alcantara",
+      "sha": "39de843f6c3af01c31681e16232188355bc19dd6",
+      "subject": "Merge pull request #19439 from scottjones/fix/power-key-no-menu-while-locked",
+      "url": "https://github.com/basecamp/omarchy/commit/39de843f6c3af01c31681e16232188355bc19dd6"
+    },
+    {
+      "author": "Marcelo Alcantara",
+      "sha": "4a30c49d92c3fbd31baa91575831c8e1c4d8628b",
+      "subject": "Merge pull request #19336 from satchlj/lock-wake-on-any-input",
+      "url": "https://github.com/basecamp/omarchy/commit/4a30c49d92c3fbd31baa91575831c8e1c4d8628b"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "bcb92bcc55c9a4b7059a970e6ea27ac5e60a922e",
+      "subject": "Fix curated app installs over SSH (#23172)",
+      "url": "https://github.com/basecamp/omarchy/commit/bcb92bcc55c9a4b7059a970e6ea27ac5e60a922e"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "007f56cdf42421c9b805c42f10b8b39e0827deb5",
+      "subject": "Keep tests off the live desktop and fix the ones failing on quattro (#23438)",
+      "url": "https://github.com/basecamp/omarchy/commit/007f56cdf42421c9b805c42f10b8b39e0827deb5"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "0974f2672720347ffc1b19323fd3eedff18c9c42",
+      "subject": "Merge pull request #20840 from ThePrimeagen/fix/a91daa4a-d263-498b-b91f-19fd19ec547f",
+      "url": "https://github.com/basecamp/omarchy/commit/0974f2672720347ffc1b19323fd3eedff18c9c42"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "1f5e8ccd8a1a1ffdf130da202bed68ba60cef474",
+      "subject": "Merge pull request #20837 from ThePrimeagen/fix/f3f42425-6ae7-4c5a-9187-1fa598c1e348",
+      "url": "https://github.com/basecamp/omarchy/commit/1f5e8ccd8a1a1ffdf130da202bed68ba60cef474"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "b7e0332a454853dc309783006871838108449292",
+      "subject": "Merge pull request #19488 from ThePrimeagen/fix/38bbdeef-ad09-4677-9b87-9fdf2877d00c",
+      "url": "https://github.com/basecamp/omarchy/commit/b7e0332a454853dc309783006871838108449292"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "44cb3cca45a36aa679935ca5b0e71c419c389943",
+      "subject": "Merge pull request #19454 from ThePrimeagen/fix/36d68882-47b4-4155-b563-adb5d2889bbb",
+      "url": "https://github.com/basecamp/omarchy/commit/44cb3cca45a36aa679935ca5b0e71c419c389943"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "fb14af6fa56674963986953b7093c45e90085698",
+      "subject": "Merge pull request #19453 from ThePrimeagen/fix/c3473dde-3e03-4b8f-a2fc-dcc9006859ab",
+      "url": "https://github.com/basecamp/omarchy/commit/fb14af6fa56674963986953b7093c45e90085698"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "d815d7bcb95b1631a2a7545b6619d6b6f4cccb0d",
+      "subject": "Merge pull request #17899 from ThePrimeagen/fix/install-cancel-defaults",
+      "url": "https://github.com/basecamp/omarchy/commit/d815d7bcb95b1631a2a7545b6619d6b6f4cccb0d"
     }
   ]
 }

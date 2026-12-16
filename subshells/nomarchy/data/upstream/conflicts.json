@@ -119,6 +119,16 @@
       "path": "shell/plugins/bar/indicators/PasswordlessSudo.qml",
       "reason": "overlapping upstream and local edits",
       "target": "qml/plugins/bar/indicators/PasswordlessSudo.qml"
+    },
+    {
+      "path": "shell/Commons/PulseAudio.qml",
+      "reason": "not allowed by the store's checks: onExited restarts it through Timer reconnect with no condition but its exit status; gate it on visibility or activity, or list {\"item\": \"subshells/nomarchy\", \"check\": \"process\", \"file\": \"qml/nomarchy/Commons/PulseAudio.qml\", \"key\": \"events\"} with a reason in tools/behaviour-allowlist.json (Process events)",
+      "target": "qml/nomarchy/Commons/PulseAudio.qml"
+    },
+    {
+      "path": "shell/plugins/panels/audio/Panel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/panels/audio/Panel.qml"
     }
   ],
   "schema": 1
