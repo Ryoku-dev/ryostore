@@ -195,10 +195,13 @@ class StableTests(unittest.TestCase):
 
     def test_build_refuses_a_source_without_pins(self):
         self.store.item("clock", "1.0.0").commit()
-        err = io.StringIO()
-        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+        err, out = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
             self.assertEqual(stable.main(["--root", str(self.store.root), "build"]), 1)
+            # a branch cut before stable.json existed still passes its checks
+            self.assertEqual(stable.main(["--root", str(self.store.root), "check"]), 0)
         self.assertIn("refusing to build an empty stable view", err.getvalue())
+        self.assertIn("nothing pinned", out.getvalue())
 
     def test_cli_builds_from_committed_pins(self):
         head = self.store.item("clock", "1.0.0").commit()

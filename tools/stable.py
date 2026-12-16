@@ -26,6 +26,10 @@ def main(argv: list[str] | None = None) -> int:
     git = Git(args.root.resolve())
     try:
         if args.command == "check":
+            # Branches cut before the pins existed carry none; building still refuses that.
+            if not (git.root / STABLE_FILE).is_file():
+                print(f"{STABLE_FILE}: not here, nothing pinned to check")
+                return 0
             text = (git.root / STABLE_FILE).read_text(encoding="utf-8")
             head, previous = git.resolve(args.head), git.resolve(args.previous)
             if head is None:
