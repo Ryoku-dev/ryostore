@@ -4,465 +4,24 @@
     "native": "not run by updater",
     "owner": "required"
   },
-  "acceptedRevision": "9de3d259a005e35610138c2304914a444b2af400",
+  "acceptedRevision": "b91c7a30ab4931bbc1da22401331000387c996a7",
   "adopted": [
-    "qml/apps/calculator/CalculatorAppContent.qml",
-    "qml/apps/calculator/components/CalcBase.qml",
-    "qml/apps/calculator/components/CalcButton.qml",
-    "qml/apps/calculator/components/CalcChip.qml",
-    "qml/apps/calculator/components/CalcConfirmDialog.qml",
-    "qml/apps/calculator/components/CalcDisplay.qml",
-    "qml/apps/calculator/components/CalcEmptyState.qml",
-    "qml/apps/calculator/components/CalcGuides.qml",
-    "qml/apps/calculator/components/CalcHistoryList.qml",
-    "qml/apps/calculator/components/CalcIconButton.qml",
-    "qml/apps/calculator/components/CalcKey.qml",
-    "qml/apps/calculator/components/CalcKeySound.qml",
-    "qml/apps/calculator/components/CalcNavBar.qml",
-    "qml/apps/calculator/components/CalcNavBlur.qml",
-    "qml/apps/calculator/components/CalcOrnament.qml",
-    "qml/apps/calculator/components/CalcPad.qml",
-    "qml/apps/calculator/components/CalcRail.qml",
-    "qml/apps/calculator/components/CalcSegmented.qml",
-    "qml/apps/calculator/components/CalcSettingsRow.qml",
-    "qml/apps/calculator/components/CalcSymbol.qml",
-    "qml/apps/calculator/components/CalcText.qml",
-    "qml/apps/calculator/components/CalcToggleRow.qml",
-    "qml/apps/calculator/components/CalcUnitSheet.qml",
-    "qml/apps/calculator/components/CalculatorStyle.qml",
-    "qml/apps/calculator/logic/CalculatorLogic.js",
-    "qml/apps/calculator/pages/CalculatorPage.qml",
-    "qml/apps/calculator/pages/ConvertPage.qml",
-    "qml/apps/calculator/pages/HistoryPage.qml",
-    "qml/apps/calculator/pages/SettingsPage.qml",
-    "qml/apps/texteditor/TeDocument.qml",
-    "qml/apps/texteditor/TeRecovery.qml",
-    "qml/apps/texteditor/TeSession.qml",
-    "qml/apps/texteditor/TeSettings.qml",
-    "qml/apps/texteditor/TeStore.qml",
-    "qml/apps/texteditor/TeStyle.qml",
-    "qml/apps/texteditor/TeSystemIntegration.qml",
-    "qml/apps/texteditor/chrome/TeBanner.qml",
-    "qml/apps/texteditor/chrome/TeFindBar.qml",
-    "qml/apps/texteditor/chrome/TeMoreMenu.qml",
-    "qml/apps/texteditor/chrome/TePathPill.qml",
-    "qml/apps/texteditor/chrome/TeStatusPill.qml",
-    "qml/apps/texteditor/chrome/TeTabBar.qml",
-    "qml/apps/texteditor/chrome/TeToolbar.qml",
-    "qml/apps/texteditor/components/TeButton.qml",
-    "qml/apps/texteditor/components/TeButtonGroup.qml",
-    "qml/apps/texteditor/components/TeChip.qml",
-    "qml/apps/texteditor/components/TeIconButton.qml",
-    "qml/apps/texteditor/components/TeSegmented.qml",
-    "qml/apps/texteditor/components/TeShapeBadge.qml",
-    "qml/apps/texteditor/components/TeSplitButton.qml",
-    "qml/apps/texteditor/components/TeSwitchRow.qml",
-    "qml/apps/texteditor/editor/TeEditorHost.qml",
-    "qml/apps/texteditor/editor/TePreview.qml",
-    "qml/apps/texteditor/editor/TeSourceEditor.qml",
-    "qml/apps/texteditor/logic/TeFind.js",
-    "qml/apps/texteditor/logic/TeFormat.js",
-    "qml/apps/texteditor/logic/TeMarkdown.js",
-    "qml/apps/texteditor/logic/TeText.js",
-    "qml/apps/texteditor/logic/TeToolbarTiers.js",
-    "qml/apps/texteditor/overlays/TeGoTo.qml",
-    "qml/apps/texteditor/pages/TeEmptyState.qml",
-    "qml/apps/texteditor/pages/TeSettingsPage.qml",
-    "qml/apps/texteditor/sheets/TeSaveAsSheet.qml",
-    "qml/apps/texteditor/sheets/TeSheetHost.qml",
-    "qml/apps/texteditor/sheets/TeUnsavedSheet.qml",
-    "qml/assets/calculator-click.wav",
-    "qml/assets/icons/ii-calculator-symbolic.svg",
-    "qml/assets/icons/ii-calculator.svg",
-    "qml/assets/icons/ii-texteditor-symbolic.svg",
-    "qml/assets/icons/ii-texteditor.svg",
-    "qml/modules/common/widgets/SmoothFillSymbol.qml",
-    "data/scripts/texteditor/build-highlighter-plugin.sh",
-    "data/scripts/texteditor/export_pdf.sh",
-    "data/scripts/texteditor/launch.sh",
-    "data/scripts/texteditor/measure.sh",
-    "data/scripts/texteditor/system_integration.sh",
-    "qml/services/calendarImports/GmailCalendarImport.qml",
-    "qml/services/calendarImports/OutlookCalendarImport.qml",
-    "qml/services/calendarImports/OutlookIcsImport.qml",
-    "qml/services/desktopTools/CommandsService.qml",
-    "qml/services/desktopTools/WorkspaceProfileService.qml",
-    "qml/services/imageBrowsers/BooruResponseData.qml",
-    "qml/services/imageBrowsers/WallpaperBrowser.qml",
-    "qml/services/imageBrowsers/WallpaperResponseData.qml"
+    "qml/apps/filemanager/chrome/FileManagerMenuHost.qml",
+    "qml/apps/filemanager/hubs/FolderSpaceView.qml",
+    "qml/modules/common/widgets/M3ETreemapChart.qml"
   ],
   "automaticMerge": false,
   "blockers": [],
-  "candidate": "9de3d259a005e35610138c2304914a444b2af400",
+  "candidate": "b91c7a30ab4931bbc1da22401331000387c996a7",
   "changes": [
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "shortcut review",
-      "local": "qml/GlobalStates.qml",
-      "new": "GlobalStates.qml",
-      "old": "GlobalStates.qml",
-      "status": "M"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "qml/apps/GlobalStates.qml",
-      "new": "apps/GlobalStates.qml",
-      "old": "apps/GlobalStates.qml",
-      "status": "M"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "shortcut review",
-      "local": "qml/apps/calculator.qml",
-      "new": "apps/calculator.qml",
-      "old": "apps/calculator.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/CalculatorAppContent.qml",
-      "new": "apps/calculator/CalculatorAppContent.qml",
-      "old": "apps/calculator/CalculatorAppContent.qml",
-      "status": "A"
-    },
     {
       "components": [
         "shared"
       ],
       "disposition": "excluded: Upstream documentation, not part of the payload.",
       "local": null,
-      "new": "apps/calculator/README.md",
-      "old": "apps/calculator/README.md",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcBase.qml",
-      "new": "apps/calculator/components/CalcBase.qml",
-      "old": "apps/calculator/components/CalcBase.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcButton.qml",
-      "new": "apps/calculator/components/CalcButton.qml",
-      "old": "apps/calculator/components/CalcButton.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcChip.qml",
-      "new": "apps/calculator/components/CalcChip.qml",
-      "old": "apps/calculator/components/CalcChip.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcConfirmDialog.qml",
-      "new": "apps/calculator/components/CalcConfirmDialog.qml",
-      "old": "apps/calculator/components/CalcConfirmDialog.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcDisplay.qml",
-      "new": "apps/calculator/components/CalcDisplay.qml",
-      "old": "apps/calculator/components/CalcDisplay.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcEmptyState.qml",
-      "new": "apps/calculator/components/CalcEmptyState.qml",
-      "old": "apps/calculator/components/CalcEmptyState.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "guide"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcGuides.qml",
-      "new": "apps/calculator/components/CalcGuides.qml",
-      "old": "apps/calculator/components/CalcGuides.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcHistoryList.qml",
-      "new": "apps/calculator/components/CalcHistoryList.qml",
-      "old": "apps/calculator/components/CalcHistoryList.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcIconButton.qml",
-      "new": "apps/calculator/components/CalcIconButton.qml",
-      "old": "apps/calculator/components/CalcIconButton.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcKey.qml",
-      "new": "apps/calculator/components/CalcKey.qml",
-      "old": "apps/calculator/components/CalcKey.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcKeySound.qml",
-      "new": "apps/calculator/components/CalcKeySound.qml",
-      "old": "apps/calculator/components/CalcKeySound.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "bar"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcNavBar.qml",
-      "new": "apps/calculator/components/CalcNavBar.qml",
-      "old": "apps/calculator/components/CalcNavBar.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcNavBlur.qml",
-      "new": "apps/calculator/components/CalcNavBlur.qml",
-      "old": "apps/calculator/components/CalcNavBlur.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcOrnament.qml",
-      "new": "apps/calculator/components/CalcOrnament.qml",
-      "old": "apps/calculator/components/CalcOrnament.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcPad.qml",
-      "new": "apps/calculator/components/CalcPad.qml",
-      "old": "apps/calculator/components/CalcPad.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcRail.qml",
-      "new": "apps/calculator/components/CalcRail.qml",
-      "old": "apps/calculator/components/CalcRail.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcSegmented.qml",
-      "new": "apps/calculator/components/CalcSegmented.qml",
-      "old": "apps/calculator/components/CalcSegmented.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "settings"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcSettingsRow.qml",
-      "new": "apps/calculator/components/CalcSettingsRow.qml",
-      "old": "apps/calculator/components/CalcSettingsRow.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcSymbol.qml",
-      "new": "apps/calculator/components/CalcSymbol.qml",
-      "old": "apps/calculator/components/CalcSymbol.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcText.qml",
-      "new": "apps/calculator/components/CalcText.qml",
-      "old": "apps/calculator/components/CalcText.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcToggleRow.qml",
-      "new": "apps/calculator/components/CalcToggleRow.qml",
-      "old": "apps/calculator/components/CalcToggleRow.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalcUnitSheet.qml",
-      "new": "apps/calculator/components/CalcUnitSheet.qml",
-      "old": "apps/calculator/components/CalcUnitSheet.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/components/CalculatorStyle.qml",
-      "new": "apps/calculator/components/CalculatorStyle.qml",
-      "old": "apps/calculator/components/CalculatorStyle.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/logic/CalculatorLogic.js",
-      "new": "apps/calculator/logic/CalculatorLogic.js",
-      "old": "apps/calculator/logic/CalculatorLogic.js",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/pages/CalculatorPage.qml",
-      "new": "apps/calculator/pages/CalculatorPage.qml",
-      "old": "apps/calculator/pages/CalculatorPage.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/pages/ConvertPage.qml",
-      "new": "apps/calculator/pages/ConvertPage.qml",
-      "old": "apps/calculator/pages/ConvertPage.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/pages/HistoryPage.qml",
-      "new": "apps/calculator/pages/HistoryPage.qml",
-      "old": "apps/calculator/pages/HistoryPage.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "settings"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/calculator/pages/SettingsPage.qml",
-      "new": "apps/calculator/pages/SettingsPage.qml",
-      "old": "apps/calculator/pages/SettingsPage.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "qml/apps/filemanager/views/FolderArt.qml",
-      "new": "apps/filemanager/views/FolderArt.qml",
-      "old": "apps/filemanager/views/FolderArt.qml",
-      "status": "M"
-    },
-    {
-      "components": [
-        "services"
-      ],
-      "disposition": "conflict",
-      "local": "qml/apps/services/CalculatorService.qml",
-      "new": "apps/services/CalculatorService.qml",
-      "old": "apps/services/CalculatorService.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "services"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "qml/apps/services/TransferService.qml",
-      "new": "apps/services/TransferService.qml",
-      "old": "apps/services/TransferService.qml",
-      "status": "M"
-    },
-    {
-      "components": [
-        "settings"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "qml/apps/settingsApp/GlobalStates.qml",
-      "new": "apps/settingsApp/GlobalStates.qml",
-      "old": "apps/settingsApp/GlobalStates.qml",
+      "new": "apps/README.md",
+      "old": "apps/README.md",
       "status": "M"
     },
     {
@@ -470,459 +29,189 @@
         "shared"
       ],
       "disposition": "shortcut review",
-      "local": "qml/apps/texteditor.qml",
-      "new": "apps/texteditor.qml",
-      "old": "apps/texteditor.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/TeDocument.qml",
-      "new": "apps/texteditor/TeDocument.qml",
-      "old": "apps/texteditor/TeDocument.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/TeRecovery.qml",
-      "new": "apps/texteditor/TeRecovery.qml",
-      "old": "apps/texteditor/TeRecovery.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/TeSession.qml",
-      "new": "apps/texteditor/TeSession.qml",
-      "old": "apps/texteditor/TeSession.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "settings"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/TeSettings.qml",
-      "new": "apps/texteditor/TeSettings.qml",
-      "old": "apps/texteditor/TeSettings.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/TeStore.qml",
-      "new": "apps/texteditor/TeStore.qml",
-      "old": "apps/texteditor/TeStore.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/TeStyle.qml",
-      "new": "apps/texteditor/TeStyle.qml",
-      "old": "apps/texteditor/TeStyle.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/TeSystemIntegration.qml",
-      "new": "apps/texteditor/TeSystemIntegration.qml",
-      "old": "apps/texteditor/TeSystemIntegration.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/chrome/TeBanner.qml",
-      "new": "apps/texteditor/chrome/TeBanner.qml",
-      "old": "apps/texteditor/chrome/TeBanner.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "bar"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/chrome/TeFindBar.qml",
-      "new": "apps/texteditor/chrome/TeFindBar.qml",
-      "old": "apps/texteditor/chrome/TeFindBar.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/chrome/TeMoreMenu.qml",
-      "new": "apps/texteditor/chrome/TeMoreMenu.qml",
-      "old": "apps/texteditor/chrome/TeMoreMenu.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/chrome/TePathPill.qml",
-      "new": "apps/texteditor/chrome/TePathPill.qml",
-      "old": "apps/texteditor/chrome/TePathPill.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/chrome/TeStatusPill.qml",
-      "new": "apps/texteditor/chrome/TeStatusPill.qml",
-      "old": "apps/texteditor/chrome/TeStatusPill.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "bar"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/chrome/TeTabBar.qml",
-      "new": "apps/texteditor/chrome/TeTabBar.qml",
-      "old": "apps/texteditor/chrome/TeTabBar.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "bar"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/chrome/TeToolbar.qml",
-      "new": "apps/texteditor/chrome/TeToolbar.qml",
-      "old": "apps/texteditor/chrome/TeToolbar.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/components/TeButton.qml",
-      "new": "apps/texteditor/components/TeButton.qml",
-      "old": "apps/texteditor/components/TeButton.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/components/TeButtonGroup.qml",
-      "new": "apps/texteditor/components/TeButtonGroup.qml",
-      "old": "apps/texteditor/components/TeButtonGroup.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/components/TeChip.qml",
-      "new": "apps/texteditor/components/TeChip.qml",
-      "old": "apps/texteditor/components/TeChip.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/components/TeIconButton.qml",
-      "new": "apps/texteditor/components/TeIconButton.qml",
-      "old": "apps/texteditor/components/TeIconButton.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/components/TeSegmented.qml",
-      "new": "apps/texteditor/components/TeSegmented.qml",
-      "old": "apps/texteditor/components/TeSegmented.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/components/TeShapeBadge.qml",
-      "new": "apps/texteditor/components/TeShapeBadge.qml",
-      "old": "apps/texteditor/components/TeShapeBadge.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/components/TeSplitButton.qml",
-      "new": "apps/texteditor/components/TeSplitButton.qml",
-      "old": "apps/texteditor/components/TeSplitButton.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/components/TeSwitchRow.qml",
-      "new": "apps/texteditor/components/TeSwitchRow.qml",
-      "old": "apps/texteditor/components/TeSwitchRow.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/editor/TeEditorHost.qml",
-      "new": "apps/texteditor/editor/TeEditorHost.qml",
-      "old": "apps/texteditor/editor/TeEditorHost.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "conflict",
-      "local": "qml/apps/texteditor/editor/TeHighlighterBridge.qml",
-      "new": "apps/texteditor/editor/TeHighlighterBridge.qml",
-      "old": "apps/texteditor/editor/TeHighlighterBridge.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/editor/TePreview.qml",
-      "new": "apps/texteditor/editor/TePreview.qml",
-      "old": "apps/texteditor/editor/TePreview.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/editor/TeSourceEditor.qml",
-      "new": "apps/texteditor/editor/TeSourceEditor.qml",
-      "old": "apps/texteditor/editor/TeSourceEditor.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/logic/TeFind.js",
-      "new": "apps/texteditor/logic/TeFind.js",
-      "old": "apps/texteditor/logic/TeFind.js",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/logic/TeFormat.js",
-      "new": "apps/texteditor/logic/TeFormat.js",
-      "old": "apps/texteditor/logic/TeFormat.js",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/logic/TeMarkdown.js",
-      "new": "apps/texteditor/logic/TeMarkdown.js",
-      "old": "apps/texteditor/logic/TeMarkdown.js",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/logic/TeText.js",
-      "new": "apps/texteditor/logic/TeText.js",
-      "old": "apps/texteditor/logic/TeText.js",
-      "status": "A"
-    },
-    {
-      "components": [
-        "bar"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/logic/TeToolbarTiers.js",
-      "new": "apps/texteditor/logic/TeToolbarTiers.js",
-      "old": "apps/texteditor/logic/TeToolbarTiers.js",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/overlays/TeGoTo.qml",
-      "new": "apps/texteditor/overlays/TeGoTo.qml",
-      "old": "apps/texteditor/overlays/TeGoTo.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/pages/TeEmptyState.qml",
-      "new": "apps/texteditor/pages/TeEmptyState.qml",
-      "old": "apps/texteditor/pages/TeEmptyState.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "settings"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/pages/TeSettingsPage.qml",
-      "new": "apps/texteditor/pages/TeSettingsPage.qml",
-      "old": "apps/texteditor/pages/TeSettingsPage.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "excluded: Upstream's qmldir files name qs.* modules; the item writes its own (adapters qml/**/qmldir).",
-      "local": null,
-      "new": "apps/texteditor/qmldir",
-      "old": "apps/texteditor/qmldir",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/sheets/TeSaveAsSheet.qml",
-      "new": "apps/texteditor/sheets/TeSaveAsSheet.qml",
-      "old": "apps/texteditor/sheets/TeSaveAsSheet.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/sheets/TeSheetHost.qml",
-      "new": "apps/texteditor/sheets/TeSheetHost.qml",
-      "old": "apps/texteditor/sheets/TeSheetHost.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/apps/texteditor/sheets/TeUnsavedSheet.qml",
-      "new": "apps/texteditor/sheets/TeUnsavedSheet.qml",
-      "old": "apps/texteditor/sheets/TeUnsavedSheet.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/assets/calculator-click.wav",
-      "new": "assets/calculator-click.wav",
-      "old": "assets/calculator-click.wav",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/assets/icons/ii-calculator-symbolic.svg",
-      "new": "assets/icons/ii-calculator-symbolic.svg",
-      "old": "assets/icons/ii-calculator-symbolic.svg",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/assets/icons/ii-calculator.svg",
-      "new": "assets/icons/ii-calculator.svg",
-      "old": "assets/icons/ii-calculator.svg",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/assets/icons/ii-texteditor-symbolic.svg",
-      "new": "assets/icons/ii-texteditor-symbolic.svg",
-      "old": "assets/icons/ii-texteditor-symbolic.svg",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "qml/assets/icons/ii-texteditor.svg",
-      "new": "assets/icons/ii-texteditor.svg",
-      "old": "assets/icons/ii-texteditor.svg",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "outside port",
-      "local": null,
-      "new": "integrations/hyprglass/patches/0001-smooth-contour-lens-hyprland-0.57.patch",
-      "old": "integrations/hyprglass/patches/0001-smooth-contour-lens-hyprland-0.57.patch",
+      "local": "qml/apps/filemanager.qml",
+      "new": "apps/filemanager.qml",
+      "old": "apps/filemanager.qml",
       "status": "M"
     },
     {
       "components": [
         "shared"
       ],
-      "disposition": "outside port",
-      "local": null,
-      "new": "integrations/hyprglass/patches/0001-smooth-contour-lens.patch",
-      "old": "integrations/hyprglass/patches/0001-smooth-contour-lens.patch",
+      "disposition": "merged; local changes preserved",
+      "local": "qml/apps/filemanager/FileManagerStore.qml",
+      "new": "apps/filemanager/FileManagerStore.qml",
+      "old": "apps/filemanager/FileManagerStore.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/apps/filemanager/chrome/FileManagerMenuHost.qml",
+      "new": "apps/filemanager/chrome/FileManagerMenuHost.qml",
+      "old": "apps/filemanager/chrome/FileManagerMenuHost.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/apps/filemanager/chrome/FileManagerOnboarding.qml",
+      "new": "apps/filemanager/chrome/FileManagerOnboarding.qml",
+      "old": "apps/filemanager/chrome/FileManagerOnboarding.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/apps/filemanager/chrome/FileManagerSidebar.qml",
+      "new": "apps/filemanager/chrome/FileManagerSidebar.qml",
+      "old": "apps/filemanager/chrome/FileManagerSidebar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/apps/filemanager/details/DetailsPanel.qml",
+      "new": "apps/filemanager/details/DetailsPanel.qml",
+      "old": "apps/filemanager/details/DetailsPanel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/apps/filemanager/hubs/FolderSpaceView.qml",
+      "new": "apps/filemanager/hubs/FolderSpaceView.qml",
+      "old": "apps/filemanager/hubs/FolderSpaceView.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/apps/filemanager/hubs/WorkspacesView.qml",
+      "new": "apps/filemanager/hubs/WorkspacesView.qml",
+      "old": "apps/filemanager/hubs/WorkspacesView.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/apps/filemanager/views/FileTileDelegate.qml",
+      "new": "apps/filemanager/views/FileTileDelegate.qml",
+      "old": "apps/filemanager/views/FileTileDelegate.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/apps/filemanager/views/FolderView.qml",
+      "new": "apps/filemanager/views/FolderView.qml",
+      "old": "apps/filemanager/views/FolderView.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/apps/filemanager/views/PanesHost.qml",
+      "new": "apps/filemanager/views/PanesHost.qml",
+      "old": "apps/filemanager/views/PanesHost.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "shortcut review",
+      "local": "qml/apps/gallery.qml",
+      "new": "apps/gallery.qml",
+      "old": "apps/gallery.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/apps/gallery/GalleryAppBar.qml",
+      "new": "apps/gallery/GalleryAppBar.qml",
+      "old": "apps/gallery/GalleryAppBar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/apps/modules/common/Config.qml",
+      "new": "apps/modules/common/Config.qml",
+      "old": "apps/modules/common/Config.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "manual review",
+      "local": "qml/apps/modules/ii/contextMenu",
+      "new": "apps/modules/ii/contextMenu",
+      "old": "apps/modules/ii/contextMenu",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "manual review",
+      "local": "qml/apps/modules/ii/editMode/EditDragArea.qml",
+      "new": "apps/modules/ii/editMode/EditDragArea.qml",
+      "old": "apps/modules/ii/editMode/EditDragArea.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "manual review",
+      "local": "qml/apps/modules/ii/editMode/EditPanelRow.qml",
+      "new": "apps/modules/ii/editMode/EditPanelRow.qml",
+      "old": "apps/modules/ii/editMode/EditPanelRow.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "manual review",
+      "local": "qml/apps/services/ContextMenus.qml",
+      "new": "apps/services/ContextMenus.qml",
+      "old": "apps/services/ContextMenus.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "conflict",
+      "local": "qml/apps/services/FileManagerService.qml",
+      "new": "apps/services/FileManagerService.qml",
+      "old": "apps/services/FileManagerService.qml",
       "status": "M"
     },
     {
@@ -950,9 +239,9 @@
         "shared"
       ],
       "disposition": "merged; local changes preserved",
-      "local": "qml/modules/common/functions/WidgetPlacement.qml",
-      "new": "modules/common/functions/WidgetPlacement.qml",
-      "old": "modules/common/functions/WidgetPlacement.qml",
+      "local": "qml/modules/common/widgets/M3ESideSheetSlot.qml",
+      "new": "modules/common/widgets/M3ESideSheetSlot.qml",
+      "old": "modules/common/widgets/M3ESideSheetSlot.qml",
       "status": "M"
     },
     {
@@ -960,9 +249,9 @@
         "shared"
       ],
       "disposition": "merged; local changes preserved",
-      "local": "qml/modules/common/widgets/MaterialSymbol.qml",
-      "new": "modules/common/widgets/MaterialSymbol.qml",
-      "old": "modules/common/widgets/MaterialSymbol.qml",
+      "local": "qml/modules/common/widgets/M3ESunburstChart.qml",
+      "new": "modules/common/widgets/M3ESunburstChart.qml",
+      "old": "modules/common/widgets/M3ESunburstChart.qml",
       "status": "M"
     },
     {
@@ -970,60 +259,10 @@
         "shared"
       ],
       "disposition": "adopted",
-      "local": "qml/modules/common/widgets/SmoothFillSymbol.qml",
-      "new": "modules/common/widgets/SmoothFillSymbol.qml",
-      "old": "modules/common/widgets/SmoothFillSymbol.qml",
+      "local": "qml/modules/common/widgets/M3ETreemapChart.qml",
+      "new": "modules/common/widgets/M3ETreemapChart.qml",
+      "old": "modules/common/widgets/M3ETreemapChart.qml",
       "status": "A"
-    },
-    {
-      "components": [
-        "desktop"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "qml/modules/ii/background/shortcuts/DesktopFolderArt.qml",
-      "new": "modules/ii/background/shortcuts/DesktopFolderArt.qml",
-      "old": "modules/ii/background/shortcuts/DesktopFolderArt.qml",
-      "status": "M"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "qml/modules/ii/background/widgets/WidgetDelegate.qml",
-      "new": "modules/ii/background/widgets/WidgetDelegate.qml",
-      "old": "modules/ii/background/widgets/WidgetDelegate.qml",
-      "status": "M"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "qml/modules/ii/background/widgets/WidgetStateManager.qml",
-      "new": "modules/ii/background/widgets/WidgetStateManager.qml",
-      "old": "modules/ii/background/widgets/WidgetStateManager.qml",
-      "status": "M"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "qml/modules/ii/clock/components/ClockProgressRing.qml",
-      "new": "modules/ii/clock/components/ClockProgressRing.qml",
-      "old": "modules/ii/clock/components/ClockProgressRing.qml",
-      "status": "M"
-    },
-    {
-      "components": [
-        "desktop"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "qml/modules/ii/editMode/EditDesktopIconsPage.qml",
-      "new": "modules/ii/editMode/EditDesktopIconsPage.qml",
-      "old": "modules/ii/editMode/EditDesktopIconsPage.qml",
-      "status": "M"
     },
     {
       "components": [
@@ -1040,69 +279,9 @@
         "settings"
       ],
       "disposition": "merged; local changes preserved",
-      "local": "qml/modules/settings/configs/hyprland/ShortcutsTab.qml",
-      "new": "modules/settings/configs/hyprland/ShortcutsTab.qml",
-      "old": "modules/settings/configs/hyprland/ShortcutsTab.qml",
-      "status": "M"
-    },
-    {
-      "components": [
-        "settings"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "qml/modules/settings/configs/lockscreen/LockWidgetLayer.qml",
-      "new": "modules/settings/configs/lockscreen/LockWidgetLayer.qml",
-      "old": "modules/settings/configs/lockscreen/LockWidgetLayer.qml",
-      "status": "M"
-    },
-    {
-      "components": [
-        "settings"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "qml/modules/settings/configs/overlays/AppCard.qml",
-      "new": "modules/settings/configs/overlays/AppCard.qml",
-      "old": "modules/settings/configs/overlays/AppCard.qml",
-      "status": "M"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "excluded: mpv wallpaper plugin; Ryogami owns the wallpaper, and the wallpaper selector applies through it.",
-      "local": null,
-      "new": "plugins/texteditor-highlighter/CMakeLists.txt",
-      "old": "plugins/texteditor-highlighter/CMakeLists.txt",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "excluded: mpv wallpaper plugin; Ryogami owns the wallpaper, and the wallpaper selector applies through it.",
-      "local": null,
-      "new": "plugins/texteditor-highlighter/src/markdownhighlighter.cpp",
-      "old": "plugins/texteditor-highlighter/src/markdownhighlighter.cpp",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "excluded: mpv wallpaper plugin; Ryogami owns the wallpaper, and the wallpaper selector applies through it.",
-      "local": null,
-      "new": "plugins/texteditor-highlighter/src/markdownhighlighter.h",
-      "old": "plugins/texteditor-highlighter/src/markdownhighlighter.h",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "data/scripts/apps/render_app_icons.py",
-      "new": "scripts/apps/render_app_icons.py",
-      "old": "scripts/apps/render_app_icons.py",
+      "local": "qml/modules/settings/configs/contextMenus/ContextMenusStage.qml",
+      "new": "modules/settings/configs/contextMenus/ContextMenusStage.qml",
+      "old": "modules/settings/configs/contextMenus/ContextMenusStage.qml",
       "status": "M"
     },
     {
@@ -1110,9 +289,9 @@
         "shared"
       ],
       "disposition": "merged; local changes preserved",
-      "local": "data/scripts/hyprglass/build-hyprglass-plugin.sh",
-      "new": "scripts/hyprglass/build-hyprglass-plugin.sh",
-      "old": "scripts/hyprglass/build-hyprglass-plugin.sh",
+      "local": "qml/modules/welcome/WelcomeShellAppsPage.qml",
+      "new": "modules/welcome/WelcomeShellAppsPage.qml",
+      "old": "modules/welcome/WelcomeShellAppsPage.qml",
       "status": "M"
     },
     {
@@ -1120,99 +299,39 @@
         "shared"
       ],
       "disposition": "merged; local changes preserved",
-      "local": "data/scripts/presets_helper.py",
-      "new": "scripts/presets_helper.py",
-      "old": "scripts/presets_helper.py",
+      "local": "data/scripts/filemanager/spacelens_helper.py",
+      "new": "scripts/filemanager/spacelens_helper.py",
+      "old": "scripts/filemanager/spacelens_helper.py",
       "status": "M"
     },
     {
       "components": [
         "shared"
       ],
-      "disposition": "excluded: Upstream's test suite for its own development; Ryoku's lab proves the port.",
-      "local": null,
-      "new": "scripts/tests/run_widget_placement_tests.py",
-      "old": "scripts/tests/run_widget_placement_tests.py",
+      "disposition": "merged; local changes preserved",
+      "local": "data/scripts/filemanager/system_integration.py",
+      "new": "scripts/filemanager/system_integration.py",
+      "old": "scripts/filemanager/system_integration.py",
       "status": "M"
     },
     {
       "components": [
         "shared"
       ],
-      "disposition": "excluded: Upstream's test suite for its own development; Ryoku's lab proves the port.",
-      "local": null,
-      "new": "scripts/tests/test_file_transfer_live_notification_contract.py",
-      "old": "scripts/tests/test_file_transfer_live_notification_contract.py",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "excluded: Upstream's test suite for its own development; Ryoku's lab proves the port.",
-      "local": null,
-      "new": "scripts/tests/test_presets_helper.py",
-      "old": "scripts/tests/test_presets_helper.py",
+      "disposition": "merged; local changes preserved",
+      "local": "data/scripts/gallery/set_default_viewer.sh",
+      "new": "scripts/gallery/set_default_viewer.sh",
+      "old": "scripts/gallery/set_default_viewer.sh",
       "status": "M"
     },
     {
       "components": [
         "shared"
       ],
-      "disposition": "adopted",
-      "local": "data/scripts/texteditor/build-highlighter-plugin.sh",
-      "new": "scripts/texteditor/build-highlighter-plugin.sh",
-      "old": "scripts/texteditor/build-highlighter-plugin.sh",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "data/scripts/texteditor/export_pdf.sh",
-      "new": "scripts/texteditor/export_pdf.sh",
-      "old": "scripts/texteditor/export_pdf.sh",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "data/scripts/texteditor/launch.sh",
-      "new": "scripts/texteditor/launch.sh",
-      "old": "scripts/texteditor/launch.sh",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
-      "local": "data/scripts/texteditor/measure.sh",
-      "new": "scripts/texteditor/measure.sh",
-      "old": "scripts/texteditor/measure.sh",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "adopted",
+      "disposition": "merged; local changes preserved",
       "local": "data/scripts/texteditor/system_integration.sh",
       "new": "scripts/texteditor/system_integration.sh",
       "old": "scripts/texteditor/system_integration.sh",
-      "status": "A"
-    },
-    {
-      "components": [
-        "services"
-      ],
-      "disposition": "shortcut review",
-      "local": "qml/services/AppSearch.qml",
-      "new": "services/AppSearch.qml",
-      "old": "services/AppSearch.qml",
       "status": "M"
     },
     {
@@ -1220,171 +339,41 @@
         "services"
       ],
       "disposition": "merged; local changes preserved",
-      "local": "qml/services/DefaultApps.qml",
-      "new": "services/DefaultApps.qml",
-      "old": "services/DefaultApps.qml",
+      "local": "qml/services/ContextMenus.qml",
+      "new": "services/ContextMenus.qml",
+      "old": "services/ContextMenus.qml",
       "status": "M"
     },
     {
       "components": [
-        "services"
-      ],
-      "disposition": "shortcut review",
-      "local": "qml/services/IiLinkService.qml",
-      "new": "services/IiLinkService.qml",
-      "old": "services/IiLinkService.qml",
-      "status": "M"
-    },
-    {
-      "components": [
-        "launcher",
-        "services"
-      ],
-      "disposition": "shortcut review",
-      "local": "qml/services/LauncherSearch.qml",
-      "new": "services/LauncherSearch.qml",
-      "old": "services/LauncherSearch.qml",
-      "status": "M"
-    },
-    {
-      "components": [
+        "bar",
         "services"
       ],
       "disposition": "merged; local changes preserved",
-      "local": "qml/services/LyricsService.qml",
-      "new": "services/LyricsService.qml",
-      "old": "services/LyricsService.qml",
-      "status": "M"
-    },
-    {
-      "components": [
-        "services"
-      ],
-      "disposition": "shortcut review",
-      "local": "qml/services/ProgressService.qml",
-      "new": "services/ProgressService.qml",
-      "old": "services/ProgressService.qml",
+      "local": "qml/services/TaskbarApps.qml",
+      "new": "services/TaskbarApps.qml",
+      "old": "services/TaskbarApps.qml",
       "status": "M"
     },
     {
       "components": [
         "shared"
       ],
-      "disposition": "excluded: Upstream's test suite for its own development; Ryoku's lab proves the port.",
+      "disposition": "excluded: ii's entry point and startup services; Ryoku's entries (qml/components/bar/ii-p3drovfx, qml/extras, qml/components) load each panel instead.",
       "local": null,
-      "new": "tests/background/tst_WidgetPlacement.qml",
-      "old": "tests/background/tst_WidgetPlacement.qml",
+      "new": "shell.qml",
+      "old": "shell.qml",
       "status": "M"
     },
     {
       "components": [
         "shared"
       ],
-      "disposition": "excluded: Upstream's test suite for its own development; Ryoku's lab proves the port.",
-      "local": null,
-      "new": "tests/calculator_logic.test.cjs",
-      "old": "tests/calculator_logic.test.cjs",
+      "disposition": "conflict",
+      "local": "qml/apps/calculator.qml",
+      "new": "apps/calculator.qml",
+      "old": "apps/calculator.qml",
       "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "excluded: Upstream's test suite for its own development; Ryoku's lab proves the port.",
-      "local": null,
-      "new": "tests/texteditor/TeFind.test.cjs",
-      "old": "tests/texteditor/TeFind.test.cjs",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "excluded: Upstream's test suite for its own development; Ryoku's lab proves the port.",
-      "local": null,
-      "new": "tests/texteditor/TeFormat.test.cjs",
-      "old": "tests/texteditor/TeFormat.test.cjs",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "excluded: Upstream's test suite for its own development; Ryoku's lab proves the port.",
-      "local": null,
-      "new": "tests/texteditor/TeMarkdown.test.cjs",
-      "old": "tests/texteditor/TeMarkdown.test.cjs",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "excluded: Upstream's test suite for its own development; Ryoku's lab proves the port.",
-      "local": null,
-      "new": "tests/texteditor/TeText.test.cjs",
-      "old": "tests/texteditor/TeText.test.cjs",
-      "status": "A"
-    },
-    {
-      "components": [
-        "bar"
-      ],
-      "disposition": "excluded: Upstream's test suite for its own development; Ryoku's lab proves the port.",
-      "local": null,
-      "new": "tests/texteditor/TeToolbarTiers.test.cjs",
-      "old": "tests/texteditor/TeToolbarTiers.test.cjs",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "excluded: Upstream's test suite for its own development; Ryoku's lab proves the port.",
-      "local": null,
-      "new": "tests/texteditor/system_integration.test.sh",
-      "old": "tests/texteditor/system_integration.test.sh",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "excluded: Upstream's test suite for its own development; Ryoku's lab proves the port.",
-      "local": null,
-      "new": "tests/texteditor/tst_TeButtonsCentering.qml",
-      "old": "tests/texteditor/tst_TeButtonsCentering.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "excluded: Upstream's test suite for its own development; Ryoku's lab proves the port.",
-      "local": null,
-      "new": "tests/texteditor/tst_TeStore.qml",
-      "old": "tests/texteditor/tst_TeStore.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "qml/translations/en_US.json",
-      "new": "translations/en_US.json",
-      "old": "translations/en_US.json",
-      "status": "M"
-    },
-    {
-      "components": [
-        "shared"
-      ],
-      "disposition": "merged; local changes preserved",
-      "local": "qml/translations/pt_BR.json",
-      "new": "translations/pt_BR.json",
-      "old": "translations/pt_BR.json",
-      "status": "M"
     },
     {
       "components": [
@@ -1411,6 +400,16 @@
         "services"
       ],
       "disposition": "conflict",
+      "local": "qml/apps/services/CalculatorService.qml",
+      "new": "apps/services/CalculatorService.qml",
+      "old": "apps/services/CalculatorService.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "conflict",
       "local": "qml/apps/services/SpacesService.qml",
       "new": "apps/services/SpacesService.qml",
       "old": "apps/services/SpacesService.qml",
@@ -1424,6 +423,26 @@
       "local": "qml/apps/settingsApp/SettingsSession.qml",
       "new": "apps/settingsApp/SettingsSession.qml",
       "old": "apps/settingsApp/SettingsSession.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "local": "qml/apps/texteditor.qml",
+      "new": "apps/texteditor.qml",
+      "old": "apps/texteditor.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "local": "qml/apps/texteditor/editor/TeHighlighterBridge.qml",
+      "new": "apps/texteditor/editor/TeHighlighterBridge.qml",
+      "old": "apps/texteditor/editor/TeHighlighterBridge.qml",
       "status": "A"
     },
     {
@@ -1484,88 +503,6 @@
       "local": "qml/services/SpaceSessions.qml",
       "new": "services/SpaceSessions.qml",
       "old": "services/SpaceSessions.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "services"
-      ],
-      "disposition": "adopted",
-      "local": "qml/services/calendarImports/GmailCalendarImport.qml",
-      "new": "services/calendarImports/GmailCalendarImport.qml",
-      "old": "services/calendarImports/GmailCalendarImport.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "services"
-      ],
-      "disposition": "adopted",
-      "local": "qml/services/calendarImports/OutlookCalendarImport.qml",
-      "new": "services/calendarImports/OutlookCalendarImport.qml",
-      "old": "services/calendarImports/OutlookCalendarImport.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "services"
-      ],
-      "disposition": "adopted",
-      "local": "qml/services/calendarImports/OutlookIcsImport.qml",
-      "new": "services/calendarImports/OutlookIcsImport.qml",
-      "old": "services/calendarImports/OutlookIcsImport.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "desktop",
-        "services"
-      ],
-      "disposition": "adopted",
-      "local": "qml/services/desktopTools/CommandsService.qml",
-      "new": "services/desktopTools/CommandsService.qml",
-      "old": "services/desktopTools/CommandsService.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "desktop",
-        "services"
-      ],
-      "disposition": "adopted",
-      "local": "qml/services/desktopTools/WorkspaceProfileService.qml",
-      "new": "services/desktopTools/WorkspaceProfileService.qml",
-      "old": "services/desktopTools/WorkspaceProfileService.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "services"
-      ],
-      "disposition": "adopted",
-      "local": "qml/services/imageBrowsers/BooruResponseData.qml",
-      "new": "services/imageBrowsers/BooruResponseData.qml",
-      "old": "services/imageBrowsers/BooruResponseData.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "services"
-      ],
-      "disposition": "adopted",
-      "local": "qml/services/imageBrowsers/WallpaperBrowser.qml",
-      "new": "services/imageBrowsers/WallpaperBrowser.qml",
-      "old": "services/imageBrowsers/WallpaperBrowser.qml",
-      "status": "A"
-    },
-    {
-      "components": [
-        "services"
-      ],
-      "disposition": "adopted",
-      "local": "qml/services/imageBrowsers/WallpaperResponseData.qml",
-      "new": "services/imageBrowsers/WallpaperResponseData.qml",
-      "old": "services/imageBrowsers/WallpaperResponseData.qml",
       "status": "A"
     },
     {
@@ -2299,19 +1236,360 @@
       "path": "services/maintenance/QuickshellRebuild.qml",
       "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
       "target": "qml/services/maintenance/QuickshellRebuild.qml"
+    },
+    {
+      "path": "apps/modules/ii/contextMenu",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/modules/ii/contextMenu",
+      "target": "qml/apps/modules/ii/contextMenu"
+    },
+    {
+      "path": "apps/modules/ii/editMode/EditDragArea.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/modules/ii/editMode/EditDragArea.qml",
+      "target": "qml/apps/modules/ii/editMode/EditDragArea.qml"
+    },
+    {
+      "path": "apps/modules/ii/editMode/EditPanelRow.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/modules/ii/editMode/EditPanelRow.qml",
+      "target": "qml/apps/modules/ii/editMode/EditPanelRow.qml"
+    },
+    {
+      "path": "apps/services/ContextMenus.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/ContextMenus.qml",
+      "target": "qml/apps/services/ContextMenus.qml"
     }
   ],
   "disabled": false,
   "keybindingChanges": [
+    {
+      "added": [
+        {
+          "chord": "CTRL+SHIFT+T",
+          "definition": "Shortcut { sequence: \"Ctrl+Shift+T\"; onActivated: store.reopenClosedTab() }",
+          "id": "dd4c2be24f440a87",
+          "line": 279,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "definition": "Shortcut { sequence: \"Ctrl+Tab\"; onActivated: store.cycleTab(1) }",
+          "id": "5c3ccb57dac8add5",
+          "line": 281,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "definition": "Shortcut { sequence: \"Ctrl+Shift+Tab\"; onActivated: store.cycleTab(-1) }",
+          "id": "1b529cf4871a7107",
+          "line": 282,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+BACKTAB",
+          "definition": "Shortcut { sequence: \"Ctrl+Backtab\"; onActivated: store.cycleTab(-1) }",
+          "id": "3ed14b26a7cd516f",
+          "line": 283,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+PGDOWN",
+          "definition": "Shortcut { sequence: \"Ctrl+PgDown\"; onActivated: store.cycleTab(1) }",
+          "id": "ba394174cd44b233",
+          "line": 284,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+PGUP",
+          "definition": "Shortcut { sequence: \"Ctrl+PgUp\"; onActivated: store.cycleTab(-1) }",
+          "id": "675d6237bbe1381c",
+          "line": 285,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "ALT+1",
+          "definition": "Shortcut { sequence: \"Alt+1\"; onActivated: store.switchTabIndex(1) }",
+          "id": "627a87afcf675969",
+          "line": 286,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "ALT+2",
+          "definition": "Shortcut { sequence: \"Alt+2\"; onActivated: store.switchTabIndex(2) }",
+          "id": "60e080c53875416c",
+          "line": 287,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "ALT+3",
+          "definition": "Shortcut { sequence: \"Alt+3\"; onActivated: store.switchTabIndex(3) }",
+          "id": "7958d355d92c34a7",
+          "line": 288,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "ALT+4",
+          "definition": "Shortcut { sequence: \"Alt+4\"; onActivated: store.switchTabIndex(4) }",
+          "id": "f71a3002a0f857f3",
+          "line": 289,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "ALT+5",
+          "definition": "Shortcut { sequence: \"Alt+5\"; onActivated: store.switchTabIndex(5) }",
+          "id": "178af765f616851d",
+          "line": 290,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "ALT+6",
+          "definition": "Shortcut { sequence: \"Alt+6\"; onActivated: store.switchTabIndex(6) }",
+          "id": "711b51cc652aea64",
+          "line": 291,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "ALT+7",
+          "definition": "Shortcut { sequence: \"Alt+7\"; onActivated: store.switchTabIndex(7) }",
+          "id": "20456e422081ff72",
+          "line": 292,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "ALT+8",
+          "definition": "Shortcut { sequence: \"Alt+8\"; onActivated: store.switchTabIndex(8) }",
+          "id": "48a684e8902db569",
+          "line": 293,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "ALT+9",
+          "definition": "Shortcut { sequence: \"Alt+9\"; onActivated: store.switchTabIndex(9) }",
+          "id": "55eef5d1f0b30712",
+          "line": 294,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "ALT+HOME",
+          "definition": "Shortcut { sequence: \"Alt+Home\"; onActivated: store.navigate(\"home\") }",
+          "id": "bc93eb0bbed524dc",
+          "line": 301,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+H",
+          "definition": "Shortcut { sequence: \"Ctrl+H\"; onActivated: { store.showHidden = !store.showHidden; store.scheduleSave(); } }",
+          "id": "441c49658fc72298",
+          "line": 302,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+B",
+          "definition": "Shortcut { sequence: \"Ctrl+B\"; onActivated: store.toggleSidebar() }",
+          "id": "932e95eaefe910d8",
+          "line": 303,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+I",
+          "definition": "Shortcut { sequence: \"Ctrl+I\"; onActivated: store.toggleDetailsPanel() }",
+          "id": "c8959f66a146f50e",
+          "line": 304,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "ALT+RETURN",
+          "definition": "Shortcut { sequence: \"Alt+Return\"; onActivated: store.toggleDetailsPanel() }",
+          "id": "71ba5257b0006679",
+          "line": 305,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+COMMA",
+          "definition": "Shortcut { sequence: \"Ctrl+,\"; onActivated: store.navigate(\"settings\") }",
+          "id": "9f80c129095ce354",
+          "line": 306,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "F3",
+          "definition": "Shortcut { sequence: \"F3\"; onActivated: store.toggleSplit() }",
+          "id": "b2a859a031a02d3b",
+          "line": 307,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "F5",
+          "definition": "Shortcut { sequence: \"F5\"; onActivated: { const fv = panesHost.activeFolderView(); if (fv) fv.reload(true); } }",
+          "id": "1e7a8c56e01749fb",
+          "line": 308,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "F6",
+          "definition": "Shortcut { sequence: \"F6\"; onActivated: store.toggleFocusOtherPane() }",
+          "id": "3868edd7d4575710",
+          "line": 309,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "fde95295edf5de45",
+          "line": 310,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "F4",
+          "definition": "sequence: \"F4\"",
+          "id": "99c739fd5381229b",
+          "line": 311,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "961f3580e254a28c",
+          "line": 320,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+C",
+          "definition": "sequence: \"Ctrl+Shift+C\"",
+          "id": "cb522aafe17d5a03",
+          "line": 321,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+1",
+          "definition": "Shortcut { sequence: \"Ctrl+1\"; enabled: root.fileShortcutsEnabled; onActivated: store.setPane({ view: \"grid\" }) }",
+          "id": "4a1747e833b1aef6",
+          "line": 332,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+2",
+          "definition": "Shortcut { sequence: \"Ctrl+2\"; enabled: root.fileShortcutsEnabled; onActivated: store.setPane({ view: \"list\" }) }",
+          "id": "85c852bac9716fa8",
+          "line": 333,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL",
+          "definition": "Shortcut { sequence: \"Ctrl++\"; enabled: root.fileShortcutsEnabled; onActivated: store.adjustTileSize(24) }",
+          "id": "5ada0a0976719aa1",
+          "line": 334,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+=",
+          "definition": "Shortcut { sequence: \"Ctrl+=\"; enabled: root.fileShortcutsEnabled; onActivated: store.adjustTileSize(24) }",
+          "id": "91d6e38733938ae3",
+          "line": 335,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+-",
+          "definition": "Shortcut { sequence: \"Ctrl+-\"; enabled: root.fileShortcutsEnabled; onActivated: store.adjustTileSize(-24) }",
+          "id": "d00b3133c6cd4166",
+          "line": 336,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+0",
+          "definition": "Shortcut { sequence: \"Ctrl+0\"; enabled: root.fileShortcutsEnabled; onActivated: store.adjustTileSize(0) }",
+          "id": "46e8e8734468b874",
+          "line": 337,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "f2fff6d18a71f364",
+          "line": 340,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+Z",
+          "definition": "sequence: \"Ctrl+Z\"",
+          "id": "c19f954491aff72a",
+          "line": 341,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "07b62affe4947e50",
+          "line": 345,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+R",
+          "definition": "sequence: \"Ctrl+R\"",
+          "id": "fca5743bb0095c25",
+          "line": 346,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "ba99db7ee4ead8ef",
+          "line": 355,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+D",
+          "definition": "sequence: \"Ctrl+D\"",
+          "id": "8e28bb0a6d07a16e",
+          "line": 356,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "3a89948d40625ddd",
+          "line": 365,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "CTRL+S",
+          "definition": "sequence: \"Ctrl+S\"",
+          "id": "5568153fe484548f",
+          "line": 366,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "01b570d747995375",
+          "line": 370,
+          "source": "apps/filemanager.qml"
+        },
+        {
+          "chord": "DELETE",
+          "definition": "sequence: \"Delete\"",
+          "id": "bd6496ada7da0e77",
+          "line": 371,
+          "source": "apps/filemanager.qml"
+        }
+      ],
+      "components": [
+        "shared"
+      ],
+      "disposition": "shortcut review",
+      "local": "qml/apps/filemanager.qml",
+      "new": "apps/filemanager.qml",
+      "old": "apps/filemanager.qml",
+      "removed": [],
+      "status": "M"
+    },
     {
       "added": [],
       "components": [
         "shared"
       ],
       "disposition": "shortcut review",
-      "local": "qml/GlobalStates.qml",
-      "new": "GlobalStates.qml",
-      "old": "GlobalStates.qml",
+      "local": "qml/apps/gallery.qml",
+      "new": "apps/gallery.qml",
+      "old": "apps/gallery.qml",
       "removed": [],
       "status": "M"
     },
@@ -2329,10 +1607,52 @@
       "components": [
         "shared"
       ],
-      "disposition": "shortcut review",
+      "disposition": "conflict",
       "local": "qml/apps/calculator.qml",
       "new": "apps/calculator.qml",
       "old": "apps/calculator.qml",
+      "removed": [],
+      "status": "A"
+    },
+    {
+      "added": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "75efb59b4b553378",
+          "line": 86,
+          "source": "apps/notes.qml",
+          "target": "notes"
+        }
+      ],
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "local": "qml/apps/notes.qml",
+      "new": "apps/notes.qml",
+      "old": "apps/notes.qml",
+      "removed": [],
+      "status": "A"
+    },
+    {
+      "added": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "53da5acfd612e263",
+          "line": 74,
+          "source": "apps/settingsApp/SettingsSession.qml",
+          "target": "settings"
+        }
+      ],
+      "components": [
+        "settings"
+      ],
+      "disposition": "conflict",
+      "local": "qml/apps/settingsApp/SettingsSession.qml",
+      "new": "apps/settingsApp/SettingsSession.qml",
+      "old": "apps/settingsApp/SettingsSession.qml",
       "removed": [],
       "status": "A"
     },
@@ -2609,175 +1929,10 @@
       "components": [
         "shared"
       ],
-      "disposition": "shortcut review",
+      "disposition": "conflict",
       "local": "qml/apps/texteditor.qml",
       "new": "apps/texteditor.qml",
       "old": "apps/texteditor.qml",
-      "removed": [],
-      "status": "A"
-    },
-    {
-      "added": [
-        {
-          "chord": "",
-          "definition": "+ ` bootSettled=${PanelSchedule.bootSettled} idle=${PanelSchedule.idle} hold=${PanelSchedule.hold}`",
-          "id": "c89f0c122fed3696",
-          "line": 30,
-          "source": "services/AppSearch.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ ` waiting=${PanelSchedule.waiting.length} incubating=${PanelSchedule.incubatingCount}`",
-          "id": "eb9e8bc7caa6459b",
-          "line": 31,
-          "source": "services/AppSearch.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ ` frameOwner=${PanelSchedule.frameOwner?.startupSurface ?? \"none\"} configReady=${Config.ready}`;",
-          "id": "1d9aa0f493b031bf",
-          "line": 32,
-          "source": "services/AppSearch.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ ` XDG_DATA_DIRS=${JSON.stringify(Quickshell.env(\"XDG_DATA_DIRS\") ?? \"\")} HOME=${JSON.stringify(Quickshell.env(\"HOME\") ?? \"\")}`;",
-          "id": "61d0e6ef56e26cd4",
-          "line": 126,
-          "source": "services/AppSearch.qml"
-        },
-        {
-          "chord": "",
-          "definition": "IpcHandler {",
-          "id": "99fed632451e6eb3",
-          "line": 150,
-          "source": "services/AppSearch.qml",
-          "target": "appSearch"
-        },
-        {
-          "chord": "",
-          "definition": "+ ` loadRequested=${root._loadRequested} frecency=${root.frecencySearch} sloppy=${root.sloppySearch}`",
-          "id": "4b370f68ee806f70",
-          "line": 158,
-          "source": "services/AppSearch.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ ` fuzzyThreshold=${root.fuzzyThreshold} relativeCutoff=${root.fuzzyRelativeCutoff} ${root._panelState()}`;",
-          "id": "729862dd2239df7e",
-          "line": 159,
-          "source": "services/AppSearch.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ ` best=${rawFuzzy.length > 0 ? rawFuzzy[0].score.toFixed(3) : \"-\"}`);",
-          "id": "de3a4c6d85a7098e",
-          "line": 213,
-          "source": "services/AppSearch.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ ` list=${root.list.length} hits=${results.length} top=${JSON.stringify(results.slice(0, 5).map(e => e.name))}`);",
-          "id": "9f9f2ca07cfd9110",
-          "line": 297,
-          "source": "services/AppSearch.qml"
-        }
-      ],
-      "components": [
-        "services"
-      ],
-      "disposition": "shortcut review",
-      "local": "qml/services/AppSearch.qml",
-      "new": "services/AppSearch.qml",
-      "old": "services/AppSearch.qml",
-      "removed": [],
-      "status": "M"
-    },
-    {
-      "added": [],
-      "components": [
-        "services"
-      ],
-      "disposition": "shortcut review",
-      "local": "qml/services/IiLinkService.qml",
-      "new": "services/IiLinkService.qml",
-      "old": "services/IiLinkService.qml",
-      "removed": [],
-      "status": "M"
-    },
-    {
-      "added": [],
-      "components": [
-        "launcher",
-        "services"
-      ],
-      "disposition": "shortcut review",
-      "local": "qml/services/LauncherSearch.qml",
-      "new": "services/LauncherSearch.qml",
-      "old": "services/LauncherSearch.qml",
-      "removed": [],
-      "status": "M"
-    },
-    {
-      "added": [
-        {
-          "chord": "",
-          "definition": "IpcHandler {",
-          "id": "6fd9b1723ceb1a63",
-          "line": 340,
-          "source": "services/ProgressService.qml",
-          "target": "fileTransfer"
-        }
-      ],
-      "components": [
-        "services"
-      ],
-      "disposition": "shortcut review",
-      "local": "qml/services/ProgressService.qml",
-      "new": "services/ProgressService.qml",
-      "old": "services/ProgressService.qml",
-      "removed": [],
-      "status": "M"
-    },
-    {
-      "added": [
-        {
-          "chord": "",
-          "definition": "IpcHandler {",
-          "id": "75efb59b4b553378",
-          "line": 86,
-          "source": "apps/notes.qml",
-          "target": "notes"
-        }
-      ],
-      "components": [
-        "shared"
-      ],
-      "disposition": "conflict",
-      "local": "qml/apps/notes.qml",
-      "new": "apps/notes.qml",
-      "old": "apps/notes.qml",
-      "removed": [],
-      "status": "A"
-    },
-    {
-      "added": [
-        {
-          "chord": "",
-          "definition": "IpcHandler {",
-          "id": "53da5acfd612e263",
-          "line": 74,
-          "source": "apps/settingsApp/SettingsSession.qml",
-          "target": "settings"
-        }
-      ],
-      "components": [
-        "settings"
-      ],
-      "disposition": "conflict",
-      "local": "qml/apps/settingsApp/SettingsSession.qml",
-      "new": "apps/settingsApp/SettingsSession.qml",
-      "old": "apps/settingsApp/SettingsSession.qml",
       "removed": [],
       "status": "A"
     },
@@ -2977,7 +2132,7 @@
     }
   ],
   "new": [],
-  "previous": "bb2c5683444dead983e163f8e1d9ee87082765bf",
+  "previous": "9de3d259a005e35610138c2304914a444b2af400",
   "repository": "P3DROVFX/ii-p3drovfx",
   "schema": 2,
   "todo": [
@@ -2985,71 +2140,71 @@
   ],
   "upstreamCommits": [
     {
-      "author": "P3DROVFX",
-      "sha": "02b1264fb6e482ceb824227b0d3ac98f82c4a799",
-      "subject": "fix: fix the progress bar from dock pomodoro using high cpu and avoid recoloring icons when using media mode",
-      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/02b1264fb6e482ceb824227b0d3ac98f82c4a799"
-    },
-    {
-      "author": "P3DROVFX",
-      "sha": "042f02d596c3350cbd707a440080df0c4b70f06b",
-      "subject": "fix(file-manager): prevent stuck 0% live notifications on small transfers",
-      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/042f02d596c3350cbd707a440080df0c4b70f06b"
-    },
-    {
-      "author": "P3DROVFX",
-      "sha": "d1fa4a58fb0837df3e575941254a2c7fdb324894",
-      "subject": "fix(iiLink): require sshfs for phone storage and explain when it is missing",
-      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/d1fa4a58fb0837df3e575941254a2c7fdb324894"
+      "author": "Scrimas",
+      "sha": "a8d98065369972d504fafc5cf16dff8555a43ca9",
+      "subject": "fix(file-manager): keep the revealed item above the selection bar",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a8d98065369972d504fafc5cf16dff8555a43ca9"
     },
     {
       "author": "Scrimas",
-      "sha": "92112b363958c2f9cd66b72c689fcdcedccb8f76",
-      "subject": "feat(desktop): outlined folder symbols that fill on hover, as an option",
-      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/92112b363958c2f9cd66b72c689fcdcedccb8f76"
+      "sha": "8475ad23b3cb0b39872ae77171d6796a6a0a3d2a",
+      "subject": "fix(file-manager): drop corner pills from file tiles",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8475ad23b3cb0b39872ae77171d6796a6a0a3d2a"
     },
     {
       "author": "Scrimas",
-      "sha": "775109b88ef27d81ba7f210e8a247892ea4dce02",
-      "subject": "fix(desktop): cross-fade folder symbols between outlined and filled",
-      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/775109b88ef27d81ba7f210e8a247892ea4dce02"
+      "sha": "1feeef1cb592726b2e3b6679b7fb63dac92eeb69",
+      "subject": "feat(file-manager): route right-click menus through the menu registry",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1feeef1cb592726b2e3b6679b7fb63dac92eeb69"
     },
     {
       "author": "Scrimas",
-      "sha": "2b000efab8cdcfb8e89c9016be9a93d8482710a9",
-      "subject": "feat(desktop): folder symbols grow as they fill, instead of turning bold",
-      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2b000efab8cdcfb8e89c9016be9a93d8482710a9"
+      "sha": "ba1295ada3de722f9751c178e98d36d6c544337a",
+      "subject": "feat(file-manager): show what takes space in a folder from its status pill",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ba1295ada3de722f9751c178e98d36d6c544337a"
     },
     {
-      "author": "P3DROVFX",
-      "sha": "a41eebdb357589414938a6459cf0f063f5b029e6",
-      "subject": "feat(apps): add a text editor to the shell",
-      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a41eebdb357589414938a6459cf0f063f5b029e6"
+      "author": "Scrimas",
+      "sha": "e89e7d6a4a0c348a472a941b0a3c2e868f22f987",
+      "subject": "fix(file-manager): slide the details sheet and glide the grid with it",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e89e7d6a4a0c348a472a941b0a3c2e868f22f987"
     },
     {
-      "author": "P3DROVFX",
-      "sha": "802974d21f5a04519ab3cb37e31b5c97c7a5baec",
-      "subject": "feat(apps): add a calculator app to the shell",
-      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/802974d21f5a04519ab3cb37e31b5c97c7a5baec"
+      "author": "Scrimas",
+      "sha": "3e9f6490524f0b7e9c11d709276489b906f592b6",
+      "subject": "fix(file-manager): glide on every side sheet and rail push, fix details shortcuts",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3e9f6490524f0b7e9c11d709276489b906f592b6"
     },
     {
-      "author": "P3DROVFX",
-      "sha": "2479041abb51b126517ced6cffb0c2723078eb9f",
-      "subject": "fix(presets): preserve widget scale and adapt placement across displays",
-      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2479041abb51b126517ced6cffb0c2723078eb9f"
+      "author": "Scrimas",
+      "sha": "b155a254b09391028b1e46ce96d1d69950f4eb63",
+      "subject": "feat(file-manager): allow a themed icon in place of the built-in logo",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b155a254b09391028b1e46ce96d1d69950f4eb63"
     },
     {
-      "author": "P3DROVFX",
-      "sha": "9de3d259a005e35610138c2304914a444b2af400",
-      "subject": "fix(glass): clamp monitor-edge sample padding",
-      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/9de3d259a005e35610138c2304914a444b2af400"
+      "author": "Scrimas",
+      "sha": "7e468f00f602c29e073cd1bef40ceddfc8fd4a9b",
+      "subject": "feat(apps): allow themed icons for every shell app",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/7e468f00f602c29e073cd1bef40ceddfc8fd4a9b"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "3c8f1f518f698a0f1a225ac4e5fb43a7cd6600ec",
+      "subject": "fix(file-manager): keep the type-ahead pill clear of the status pill",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3c8f1f518f698a0f1a225ac4e5fb43a7cd6600ec"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "b91c7a30ab4931bbc1da22401331000387c996a7",
+      "subject": "fix(file-manager): stop the sidebar section binding loop",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b91c7a30ab4931bbc1da22401331000387c996a7"
     }
   ],
   "upstreams": [
     {
-      "accepted": "9de3d259a005e35610138c2304914a444b2af400",
-      "candidate": "9de3d259a005e35610138c2304914a444b2af400",
-      "previous": "bb2c5683444dead983e163f8e1d9ee87082765bf",
+      "accepted": "b91c7a30ab4931bbc1da22401331000387c996a7",
+      "candidate": "b91c7a30ab4931bbc1da22401331000387c996a7",
+      "previous": "9de3d259a005e35610138c2304914a444b2af400",
       "repo": "P3DROVFX/ii-p3drovfx"
     },
     {

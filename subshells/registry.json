@@ -2290,7 +2290,7 @@
       "downloadPaused": true,
       "id": "ii-p3drovfx",
       "manifest": "manifest.json",
-      "manifestSha256": "cc0dde8cd5c2e94d70872cf63c89025e37751878e03a79dd4fff50ccf4e91591",
+      "manifestSha256": "5abeac26a9313fe19534299dc68ffc0f9d7d3fe29f8b3708033ca73a097a5ddc",
       "metadata": {
         "standaloneBar": true
       },
@@ -2298,17 +2298,17 @@
       "official": true,
       "parts": {
         "bar": {
-          "bytes": 70102841,
-          "files": 4239,
+          "bytes": 70155094,
+          "files": 4241,
           "name": "ii-p3drovfx"
         },
         "cheatsheet/ii-p3drovfx-cheatsheet": {
-          "bytes": 33807622,
+          "bytes": 33818355,
           "files": 1932,
           "name": "ii cheatsheet"
         },
         "clipboard/ii-p3drovfx-clipboard": {
-          "bytes": 49614078,
+          "bytes": 49624811,
           "files": 1990,
           "name": "ii clipboard"
         },
@@ -2648,102 +2648,102 @@
           "name": "Zen Garden"
         },
         "desktop": {
-          "bytes": 87964275,
-          "files": 6034,
+          "bytes": 88002524,
+          "files": 6037,
           "name": "ii-p3drovfx"
         },
         "desktopWidgets/ii-p3drovfx-widgets": {
-          "bytes": 35868454,
+          "bytes": 35879187,
           "files": 2308,
           "name": "ii widgets"
         },
         "dock/ii-p3drovfx-dock": {
-          "bytes": 31461675,
+          "bytes": 31472408,
           "files": 1849,
           "name": "ii dock"
         },
         "dock/ii-p3drovfx-tdock": {
-          "bytes": 21366499,
+          "bytes": 21373881,
           "files": 624,
           "name": "Tablet taskbar"
         },
         "launcher/ii-p3drovfx-search": {
-          "bytes": 49613823,
+          "bytes": 49624556,
           "files": 1990,
           "name": "ii search"
         },
         "launcher/ii-p3drovfx-tdrawer": {
-          "bytes": 29724040,
+          "bytes": 29731422,
           "files": 1014,
           "name": "Tablet app drawer"
         },
         "launcher/ii-p3drovfx-wstart": {
-          "bytes": 24732520,
+          "bytes": 24743096,
           "files": 831,
           "name": "Waffle Start menu"
         },
         "lockscreen/ii-p3drovfx-lock": {
-          "bytes": 30522997,
+          "bytes": 30533730,
           "files": 1774,
           "name": "ii lock screen"
         },
         "lockscreen/ii-p3drovfx-wlock": {
-          "bytes": 21230186,
+          "bytes": 21237568,
           "files": 623,
           "name": "Waffle lock screen"
         },
         "notification/ii-p3drovfx-notification": {
-          "bytes": 30069230,
+          "bytes": 30079963,
           "files": 1667,
           "name": "ii notification"
         },
         "notification/ii-p3drovfx-wnotification": {
-          "bytes": 21242030,
+          "bytes": 21249412,
           "files": 625,
           "name": "Waffle notification"
         },
         "osd/ii-p3drovfx-osd": {
-          "bytes": 29998640,
+          "bytes": 30009373,
           "files": 1658,
           "name": "ii OSD"
         },
         "osd/ii-p3drovfx-wosd": {
-          "bytes": 21178684,
+          "bytes": 21186066,
           "files": 610,
           "name": "Waffle OSD"
         },
         "overview/ii-p3drovfx-overview": {
-          "bytes": 49613805,
+          "bytes": 49624538,
           "files": 1990,
           "name": "ii overview"
         },
         "overview/ii-p3drovfx-trecents": {
-          "bytes": 21361957,
+          "bytes": 21369339,
           "files": 620,
           "name": "Tablet recents"
         },
         "overview/ii-p3drovfx-wtaskview": {
-          "bytes": 21223267,
+          "bytes": 21230649,
           "files": 625,
           "name": "Waffle Task View"
         },
         "polkit/ii-p3drovfx-polkit": {
-          "bytes": 30011593,
+          "bytes": 30022326,
           "files": 1664,
           "name": "ii authentication"
         },
         "polkit/ii-p3drovfx-wpolkit": {
-          "bytes": 21201043,
+          "bytes": 21208425,
           "files": 623,
           "name": "Waffle authentication"
         },
         "powerMenu/ii-p3drovfx-session": {
-          "bytes": 30011276,
+          "bytes": 30022009,
           "files": 1659,
           "name": "ii session screen"
         },
         "powerMenu/ii-p3drovfx-wsession": {
-          "bytes": 21210082,
+          "bytes": 21217464,
           "files": 621,
           "name": "Waffle session screen"
         },
@@ -3088,7 +3088,7 @@
           "name": "Zen Garden"
         },
         "recording/ii-p3drovfx-recording": {
-          "bytes": 30000602,
+          "bytes": 30011335,
           "files": 1657,
           "name": "ii recording card"
         },
@@ -3168,27 +3168,27 @@
           "name": "ii · Wallpaper selector"
         },
         "sidebar/ii-p3drovfx-dashboard": {
-          "bytes": 33454891,
+          "bytes": 33465624,
           "files": 2112,
           "name": "ii dashboard"
         },
         "sidebar/ii-p3drovfx-tshade": {
-          "bytes": 28046174,
+          "bytes": 28053556,
           "files": 1022,
           "name": "Tablet shade"
         },
         "sidebar/ii-p3drovfx-waction": {
-          "bytes": 21315663,
+          "bytes": 21323045,
           "files": 693,
           "name": "Waffle Action Center"
         },
         "sidebar/ii-p3drovfx-wnotifications": {
-          "bytes": 21239852,
+          "bytes": 21247234,
           "files": 637,
           "name": "Waffle notification centre"
         },
         "wallpaperPicker/ii-p3drovfx-wallpapers": {
-          "bytes": 30299777,
+          "bytes": 30310510,
           "files": 1685,
           "name": "ii wallpaper selector"
         }

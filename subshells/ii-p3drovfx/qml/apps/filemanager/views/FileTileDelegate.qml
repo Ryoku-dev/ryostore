@@ -49,22 +49,60 @@ Item {
     readonly property bool isHidden: !!(root.item?.hidden || String(root.item?.name ?? "").startsWith("."))
     readonly property bool compact: root.tileSize < 110
     readonly property int thumbBucket: Fmt.quantizedThumbSize(root.tileSize)
-    readonly property bool onImage: !isDir && (String(root.item?.kind ?? "") === "image" || String(root.item?.kind ?? "") === "video")
     readonly property int childCount: Number(root.item?.childCount ?? 0)
-    readonly property string extText: String(root.item?.ext ?? "")
-    readonly property bool shellTranslucent: Appearance.shellTransparent
 
     property bool _entered: FileManagerStyle.reducedMotion
     property bool _animateEntry: false
     property bool _pooled: false
 
+    // Set by the view while its columns re-deal (a side sheet pushing the pane). The
+    // view places delegates directly, so Behaviors on x/y never run: the tile is held
+    // at its old slot by a Translate and eased into the new one instead.
+    property bool glide: false
+    // Centres a tile drawn narrower or wider than its cell (the view holds its size during a re-deal).
+    property real slotShift: 0
+    property real _slotX: NaN
+    property real _slotY: NaN
+    transform: [
+        Translate { id: glideShift },
+        Translate { x: root.slotShift }
+    ]
+
+    function _followSlot(): void {
+        // NaN: a new or reused tile is being placed, not moved.
+        if (root.glide && !isNaN(root._slotX)) {
+            glideShift.x += root._slotX - root.x;
+            glideShift.y += root._slotY - root.y;
+        }
+        root._slotX = root.x;
+        root._slotY = root.y;
+    }
+    onXChanged: _followSlot()
+    onYChanged: _followSlot()
+
+    // The slot moves on every frame of a push. A NumberAnimation restarted that often never
+    // advances (the offset piled up and drained only once the pane stopped), so the offset
+    // decays by each frame's real time instead and new moves just add to it.
+    FrameAnimation {
+        running: glideShift.x !== 0 || glideShift.y !== 0
+        onTriggered: {
+            // 1% of the offset is left after elementMoveSmall's duration (ln 100 ≈ 4.6).
+            const k = Math.exp(-frameTime * 4600 / Appearance.animation.elementMoveSmall.duration);
+            glideShift.x = Math.abs(glideShift.x) < 0.5 ? 0 : glideShift.x * k;
+            glideShift.y = Math.abs(glideShift.y) < 0.5 ? 0 : glideShift.y * k;
+        }
+    }
+
     GridView.onPooled: {
         riseTimer.stop();
+        glideShift.x = 0;
+        glideShift.y = 0;
         root._pooled = true;
     }
     GridView.onReused: {
         root._pooled = false;
         root._entered = true;
+        root._slotX = NaN;
     }
 
     Component.onCompleted: {
@@ -258,56 +296,6 @@ Item {
                                 NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
                             }
                         }
-                    }
-                }
-
-                // Corner pill TL: file extension (solid when shell is solid, translucent when shell transparency is on)
-                Rectangle {
-                    visible: !root.isDir && !root.compact && root.extText.length > 0 && !root.selected
-                    anchors.left: parent.left
-                    anchors.top: parent.top
-                    anchors.margins: 8
-                    implicitHeight: 22
-                    implicitWidth: extLbl.implicitWidth + 14
-                    radius: 11
-                    color: root.shellTranslucent
-                        ? (root.onImage ? Qt.rgba(0, 0, 0, 0.50) : Qt.alpha(FileManagerStyle.colSurface, 0.72))
-                        : FileManagerStyle.colSurfaceHighest
-
-                    Text {
-                        id: extLbl
-                        anchors.centerIn: parent
-                        renderType: Text.QtRendering
-                        text: root.extText
-                        font.family: FileManagerStyle.fontMain
-                        font.pixelSize: 10
-                        font.weight: Font.Bold
-                        color: (root.shellTranslucent && root.onImage) ? "#ffffff" : FileManagerStyle.colOnSurface
-                    }
-                }
-
-                // Corner pill BR: file size
-                Rectangle {
-                    visible: !root.isDir && !root.compact
-                    anchors.right: parent.right
-                    anchors.bottom: parent.bottom
-                    anchors.margins: 8
-                    implicitHeight: 22
-                    implicitWidth: szLbl.implicitWidth + 14
-                    radius: 11
-                    color: root.shellTranslucent
-                        ? (root.onImage ? Qt.rgba(0, 0, 0, 0.50) : Qt.alpha(FileManagerStyle.colSurface, 0.72))
-                        : FileManagerStyle.colSurfaceHighest
-
-                    Text {
-                        id: szLbl
-                        anchors.centerIn: parent
-                        renderType: Text.QtRendering
-                        text: Fmt.fmtSize(root.item?.size ?? 0, 0)
-                        font.family: FileManagerStyle.fontMain
-                        font.pixelSize: 10
-                        font.weight: Font.Bold
-                        color: (root.shellTranslucent && root.onImage) ? "#ffffff" : FileManagerStyle.colOnSurface
                     }
                 }
 
@@ -599,7 +587,7 @@ Item {
                     ? root.subText
                     : (root.isDir
                         ? (root.childCount >= 0 ? `${root.childCount} ${root.childCount === 1 ? "item" : "items"}` : Translation.tr("Folder"))
-                        : Fmt.fmtAgo(root.item?.mtime ?? 0))
+                        : [Fmt.fmtSize(root.item?.size ?? 0, 0), Fmt.fmtAgo(root.item?.mtime ?? 0)].filter(t => t.length > 0).join(" · "))
                 font.family: FileManagerStyle.fontMain
                 font.pixelSize: 11
                 color: root.selected

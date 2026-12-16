@@ -1408,6 +1408,66 @@
       "sha": "9de3d259a005e35610138c2304914a444b2af400",
       "subject": "fix(glass): clamp monitor-edge sample padding",
       "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/9de3d259a005e35610138c2304914a444b2af400"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "a8d98065369972d504fafc5cf16dff8555a43ca9",
+      "subject": "fix(file-manager): keep the revealed item above the selection bar",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a8d98065369972d504fafc5cf16dff8555a43ca9"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "8475ad23b3cb0b39872ae77171d6796a6a0a3d2a",
+      "subject": "fix(file-manager): drop corner pills from file tiles",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8475ad23b3cb0b39872ae77171d6796a6a0a3d2a"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "1feeef1cb592726b2e3b6679b7fb63dac92eeb69",
+      "subject": "feat(file-manager): route right-click menus through the menu registry",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1feeef1cb592726b2e3b6679b7fb63dac92eeb69"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "ba1295ada3de722f9751c178e98d36d6c544337a",
+      "subject": "feat(file-manager): show what takes space in a folder from its status pill",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ba1295ada3de722f9751c178e98d36d6c544337a"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "e89e7d6a4a0c348a472a941b0a3c2e868f22f987",
+      "subject": "fix(file-manager): slide the details sheet and glide the grid with it",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e89e7d6a4a0c348a472a941b0a3c2e868f22f987"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "3e9f6490524f0b7e9c11d709276489b906f592b6",
+      "subject": "fix(file-manager): glide on every side sheet and rail push, fix details shortcuts",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3e9f6490524f0b7e9c11d709276489b906f592b6"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "b155a254b09391028b1e46ce96d1d69950f4eb63",
+      "subject": "feat(file-manager): allow a themed icon in place of the built-in logo",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b155a254b09391028b1e46ce96d1d69950f4eb63"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "7e468f00f602c29e073cd1bef40ceddfc8fd4a9b",
+      "subject": "feat(apps): allow themed icons for every shell app",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/7e468f00f602c29e073cd1bef40ceddfc8fd4a9b"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "3c8f1f518f698a0f1a225ac4e5fb43a7cd6600ec",
+      "subject": "fix(file-manager): keep the type-ahead pill clear of the status pill",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3c8f1f518f698a0f1a225ac4e5fb43a7cd6600ec"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "b91c7a30ab4931bbc1da22401331000387c996a7",
+      "subject": "fix(file-manager): stop the sidebar section binding loop",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b91c7a30ab4931bbc1da22401331000387c996a7"
     }
   ]
 }

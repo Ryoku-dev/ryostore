@@ -153,7 +153,10 @@ Item {
                 canOpen: true
             });
         }
-        return list;
+        return list.map(entry => {
+            const url = Config.appIconUrl(entry.id === "easyeffects" ? "easyEffects" : entry.id);
+            return url ? Object.assign(entry, { customLogo: url }) : entry;
+        });
     }
 
     readonly property int enabledCount: root.appEntries.filter(a => a.enabled).length

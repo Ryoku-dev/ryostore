@@ -719,6 +719,26 @@
       "path": "services/maintenance/QuickshellRebuild.qml",
       "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
       "target": "qml/services/maintenance/QuickshellRebuild.qml"
+    },
+    {
+      "path": "apps/modules/ii/contextMenu",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/modules/ii/contextMenu",
+      "target": "qml/apps/modules/ii/contextMenu"
+    },
+    {
+      "path": "apps/modules/ii/editMode/EditDragArea.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/modules/ii/editMode/EditDragArea.qml",
+      "target": "qml/apps/modules/ii/editMode/EditDragArea.qml"
+    },
+    {
+      "path": "apps/modules/ii/editMode/EditPanelRow.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/modules/ii/editMode/EditPanelRow.qml",
+      "target": "qml/apps/modules/ii/editMode/EditPanelRow.qml"
+    },
+    {
+      "path": "apps/services/ContextMenus.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/ContextMenus.qml",
+      "target": "qml/apps/services/ContextMenus.qml"
     }
   ],
   "schema": 1

@@ -1,6 +1,6 @@
 ## Upstream update: ii-p3drovfx
 
-- [P3DROVFX/ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx): [bb2c5683444d → 9de3d259a005](https://github.com/P3DROVFX/ii-p3drovfx/compare/bb2c5683444dead983e163f8e1d9ee87082765bf...9de3d259a005e35610138c2304914a444b2af400)
+- [P3DROVFX/ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx): [9de3d259a005 → b91c7a30ab49](https://github.com/P3DROVFX/ii-p3drovfx/compare/9de3d259a005e35610138c2304914a444b2af400...b91c7a30ab4931bbc1da22401331000387c996a7)
 - [end-4/rounded-polygon-qmljs](https://github.com/end-4/rounded-polygon-qmljs): [e31ec4cb4ebf → e31ec4cb4ebf](https://github.com/end-4/rounded-polygon-qmljs/compare/e31ec4cb4ebf6a46b267f5c42eabf6874916fa16...e31ec4cb4ebf6a46b267f5c42eabf6874916fa16)
 
 Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
@@ -69,7 +69,7 @@ Resolve each file by hand, then run `tools/upstream.py resolve ii-p3drovfx <file
 - [ ] qml/modules/common/panels/lock/LockScreen.qml (modules/common/panels/lock/LockScreen.qml): 4 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json
 - [ ] qml/modules/common/utils/ScreenshotAction.qml (modules/common/utils/ScreenshotAction.qml): overlapping upstream and local edits
 - [ ] qml/modules/common/widgets/ContentSection.qml (modules/common/widgets/ContentSection.qml): overlapping upstream and local edits
-- All 144 conflicts are retained in `data/upstream/report.json`.
+- All 148 conflicts are retained in `data/upstream/report.json`.
 
 ### To fix before this can merge
 
@@ -79,47 +79,9 @@ Resolve each file by hand, then run `tools/upstream.py resolve ii-p3drovfx <file
 
 ### Adopted upstream files
 
-- qml/apps/calculator/CalculatorAppContent.qml
-- qml/apps/calculator/components/CalcBase.qml
-- qml/apps/calculator/components/CalcButton.qml
-- qml/apps/calculator/components/CalcChip.qml
-- qml/apps/calculator/components/CalcConfirmDialog.qml
-- qml/apps/calculator/components/CalcDisplay.qml
-- qml/apps/calculator/components/CalcEmptyState.qml
-- qml/apps/calculator/components/CalcGuides.qml
-- qml/apps/calculator/components/CalcHistoryList.qml
-- qml/apps/calculator/components/CalcIconButton.qml
-- qml/apps/calculator/components/CalcKey.qml
-- qml/apps/calculator/components/CalcKeySound.qml
-- qml/apps/calculator/components/CalcNavBar.qml
-- qml/apps/calculator/components/CalcNavBlur.qml
-- qml/apps/calculator/components/CalcOrnament.qml
-- qml/apps/calculator/components/CalcPad.qml
-- qml/apps/calculator/components/CalcRail.qml
-- qml/apps/calculator/components/CalcSegmented.qml
-- qml/apps/calculator/components/CalcSettingsRow.qml
-- qml/apps/calculator/components/CalcSymbol.qml
-- qml/apps/calculator/components/CalcText.qml
-- qml/apps/calculator/components/CalcToggleRow.qml
-- qml/apps/calculator/components/CalcUnitSheet.qml
-- qml/apps/calculator/components/CalculatorStyle.qml
-- qml/apps/calculator/logic/CalculatorLogic.js
-- qml/apps/calculator/pages/CalculatorPage.qml
-- qml/apps/calculator/pages/ConvertPage.qml
-- qml/apps/calculator/pages/HistoryPage.qml
-- qml/apps/calculator/pages/SettingsPage.qml
-- qml/apps/texteditor/TeDocument.qml
-- qml/apps/texteditor/TeRecovery.qml
-- qml/apps/texteditor/TeSession.qml
-- qml/apps/texteditor/TeSettings.qml
-- qml/apps/texteditor/TeStore.qml
-- qml/apps/texteditor/TeStyle.qml
-- qml/apps/texteditor/TeSystemIntegration.qml
-- qml/apps/texteditor/chrome/TeBanner.qml
-- qml/apps/texteditor/chrome/TeFindBar.qml
-- qml/apps/texteditor/chrome/TeMoreMenu.qml
-- qml/apps/texteditor/chrome/TePathPill.qml
-- All 84 adopted files are retained in `data/upstream/report.json`.
+- qml/apps/filemanager/chrome/FileManagerMenuHost.qml
+- qml/apps/filemanager/hubs/FolderSpaceView.qml
+- qml/modules/common/widgets/M3ETreemapChart.qml
 
 ### Review and acceptance
 
@@ -151,65 +113,62 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 
 | Source | Port | Components | Result |
 | --- | --- | --- | --- |
-| GlobalStates.qml | qml/GlobalStates.qml | shared | shortcut review |
-| apps/GlobalStates.qml | qml/apps/GlobalStates.qml | shared | merged; local changes preserved |
-| apps/calculator.qml | qml/apps/calculator.qml | shared | shortcut review |
-| apps/calculator/CalculatorAppContent.qml | qml/apps/calculator/CalculatorAppContent.qml | shared | adopted |
-| apps/calculator/README.md | outside port | shared | excluded: Upstream documentation, not part of the payload. |
-| apps/calculator/components/CalcBase.qml | qml/apps/calculator/components/CalcBase.qml | shared | adopted |
-| apps/calculator/components/CalcButton.qml | qml/apps/calculator/components/CalcButton.qml | shared | adopted |
-| apps/calculator/components/CalcChip.qml | qml/apps/calculator/components/CalcChip.qml | shared | adopted |
-| apps/calculator/components/CalcConfirmDialog.qml | qml/apps/calculator/components/CalcConfirmDialog.qml | shared | adopted |
-| apps/calculator/components/CalcDisplay.qml | qml/apps/calculator/components/CalcDisplay.qml | shared | adopted |
-| apps/calculator/components/CalcEmptyState.qml | qml/apps/calculator/components/CalcEmptyState.qml | shared | adopted |
-| apps/calculator/components/CalcGuides.qml | qml/apps/calculator/components/CalcGuides.qml | guide | adopted |
-| apps/calculator/components/CalcHistoryList.qml | qml/apps/calculator/components/CalcHistoryList.qml | shared | adopted |
-| apps/calculator/components/CalcIconButton.qml | qml/apps/calculator/components/CalcIconButton.qml | shared | adopted |
-| apps/calculator/components/CalcKey.qml | qml/apps/calculator/components/CalcKey.qml | shared | adopted |
-| apps/calculator/components/CalcKeySound.qml | qml/apps/calculator/components/CalcKeySound.qml | shared | adopted |
-| apps/calculator/components/CalcNavBar.qml | qml/apps/calculator/components/CalcNavBar.qml | bar | adopted |
-| apps/calculator/components/CalcNavBlur.qml | qml/apps/calculator/components/CalcNavBlur.qml | shared | adopted |
-| apps/calculator/components/CalcOrnament.qml | qml/apps/calculator/components/CalcOrnament.qml | shared | adopted |
-| apps/calculator/components/CalcPad.qml | qml/apps/calculator/components/CalcPad.qml | shared | adopted |
-| apps/calculator/components/CalcRail.qml | qml/apps/calculator/components/CalcRail.qml | shared | adopted |
-| apps/calculator/components/CalcSegmented.qml | qml/apps/calculator/components/CalcSegmented.qml | shared | adopted |
-| apps/calculator/components/CalcSettingsRow.qml | qml/apps/calculator/components/CalcSettingsRow.qml | settings | adopted |
-| apps/calculator/components/CalcSymbol.qml | qml/apps/calculator/components/CalcSymbol.qml | shared | adopted |
-| apps/calculator/components/CalcText.qml | qml/apps/calculator/components/CalcText.qml | shared | adopted |
-| apps/calculator/components/CalcToggleRow.qml | qml/apps/calculator/components/CalcToggleRow.qml | shared | adopted |
-| apps/calculator/components/CalcUnitSheet.qml | qml/apps/calculator/components/CalcUnitSheet.qml | shared | adopted |
-| apps/calculator/components/CalculatorStyle.qml | qml/apps/calculator/components/CalculatorStyle.qml | shared | adopted |
-| apps/calculator/logic/CalculatorLogic.js | qml/apps/calculator/logic/CalculatorLogic.js | shared | adopted |
-| apps/calculator/pages/CalculatorPage.qml | qml/apps/calculator/pages/CalculatorPage.qml | shared | adopted |
-| apps/calculator/pages/ConvertPage.qml | qml/apps/calculator/pages/ConvertPage.qml | shared | adopted |
-| apps/calculator/pages/HistoryPage.qml | qml/apps/calculator/pages/HistoryPage.qml | shared | adopted |
-| apps/calculator/pages/SettingsPage.qml | qml/apps/calculator/pages/SettingsPage.qml | settings | adopted |
-| apps/filemanager/views/FolderArt.qml | qml/apps/filemanager/views/FolderArt.qml | shared | merged; local changes preserved |
+| apps/README.md | outside port | shared | excluded: Upstream documentation, not part of the payload. |
+| apps/filemanager.qml | qml/apps/filemanager.qml | shared | shortcut review |
+| apps/filemanager/FileManagerStore.qml | qml/apps/filemanager/FileManagerStore.qml | shared | merged; local changes preserved |
+| apps/filemanager/chrome/FileManagerMenuHost.qml | qml/apps/filemanager/chrome/FileManagerMenuHost.qml | shared | adopted |
+| apps/filemanager/chrome/FileManagerOnboarding.qml | qml/apps/filemanager/chrome/FileManagerOnboarding.qml | shared | merged; local changes preserved |
+| apps/filemanager/chrome/FileManagerSidebar.qml | qml/apps/filemanager/chrome/FileManagerSidebar.qml | bar | merged; local changes preserved |
+| apps/filemanager/details/DetailsPanel.qml | qml/apps/filemanager/details/DetailsPanel.qml | shared | merged; local changes preserved |
+| apps/filemanager/hubs/FolderSpaceView.qml | qml/apps/filemanager/hubs/FolderSpaceView.qml | shared | adopted |
+| apps/filemanager/hubs/WorkspacesView.qml | qml/apps/filemanager/hubs/WorkspacesView.qml | shared | merged; local changes preserved |
+| apps/filemanager/views/FileTileDelegate.qml | qml/apps/filemanager/views/FileTileDelegate.qml | shared | merged; local changes preserved |
+| apps/filemanager/views/FolderView.qml | qml/apps/filemanager/views/FolderView.qml | shared | merged; local changes preserved |
+| apps/filemanager/views/PanesHost.qml | qml/apps/filemanager/views/PanesHost.qml | shared | merged; local changes preserved |
+| apps/gallery.qml | qml/apps/gallery.qml | shared | shortcut review |
+| apps/gallery/GalleryAppBar.qml | qml/apps/gallery/GalleryAppBar.qml | bar | merged; local changes preserved |
+| apps/modules/common/Config.qml | qml/apps/modules/common/Config.qml | shared | merged; local changes preserved |
+| apps/modules/ii/contextMenu | qml/apps/modules/ii/contextMenu | shared | manual review |
+| apps/modules/ii/editMode/EditDragArea.qml | qml/apps/modules/ii/editMode/EditDragArea.qml | shared | manual review |
+| apps/modules/ii/editMode/EditPanelRow.qml | qml/apps/modules/ii/editMode/EditPanelRow.qml | shared | manual review |
+| apps/services/ContextMenus.qml | qml/apps/services/ContextMenus.qml | services | manual review |
+| apps/services/FileManagerService.qml | qml/apps/services/FileManagerService.qml | services | conflict |
+| modules/common/Config.qml | qml/modules/common/Config.qml | shared | merged; local changes preserved |
+| modules/common/ShellActionRegistry.qml | qml/modules/common/ShellActionRegistry.qml | shared | merged; local changes preserved |
+| modules/common/widgets/M3ESideSheetSlot.qml | qml/modules/common/widgets/M3ESideSheetSlot.qml | shared | merged; local changes preserved |
+| modules/common/widgets/M3ESunburstChart.qml | qml/modules/common/widgets/M3ESunburstChart.qml | shared | merged; local changes preserved |
+| modules/common/widgets/M3ETreemapChart.qml | qml/modules/common/widgets/M3ETreemapChart.qml | shared | adopted |
+| modules/settings/configs/OverlaysConfig.qml | qml/modules/settings/configs/OverlaysConfig.qml | settings | conflict |
+| modules/settings/configs/contextMenus/ContextMenusStage.qml | qml/modules/settings/configs/contextMenus/ContextMenusStage.qml | settings | merged; local changes preserved |
+| modules/welcome/WelcomeShellAppsPage.qml | qml/modules/welcome/WelcomeShellAppsPage.qml | shared | merged; local changes preserved |
+| scripts/filemanager/spacelens_helper.py | data/scripts/filemanager/spacelens_helper.py | shared | merged; local changes preserved |
+| scripts/filemanager/system_integration.py | data/scripts/filemanager/system_integration.py | shared | merged; local changes preserved |
+| scripts/gallery/set_default_viewer.sh | data/scripts/gallery/set_default_viewer.sh | shared | merged; local changes preserved |
+| scripts/texteditor/system_integration.sh | data/scripts/texteditor/system_integration.sh | shared | merged; local changes preserved |
+| services/ContextMenus.qml | qml/services/ContextMenus.qml | services | merged; local changes preserved |
+| services/TaskbarApps.qml | qml/services/TaskbarApps.qml | bar, services | merged; local changes preserved |
+| shell.qml | outside port | shared | excluded: ii&#x27;s entry point and startup services; Ryoku&#x27;s entries (qml/components/bar/ii-p3drovfx, qml/extras, qml/components) load each panel instead. |
+| apps/calculator.qml | qml/apps/calculator.qml | shared | conflict |
+| apps/calendar/TimetableGrid.qml | qml/apps/calendar/TimetableGrid.qml | shared | conflict |
+| apps/notes.qml | qml/apps/notes.qml | shared | conflict |
 | apps/services/CalculatorService.qml | qml/apps/services/CalculatorService.qml | services | conflict |
-| apps/services/TransferService.qml | qml/apps/services/TransferService.qml | services | merged; local changes preserved |
-| apps/settingsApp/GlobalStates.qml | qml/apps/settingsApp/GlobalStates.qml | settings | merged; local changes preserved |
-| apps/texteditor.qml | qml/apps/texteditor.qml | shared | shortcut review |
-| apps/texteditor/TeDocument.qml | qml/apps/texteditor/TeDocument.qml | shared | adopted |
-| apps/texteditor/TeRecovery.qml | qml/apps/texteditor/TeRecovery.qml | shared | adopted |
-| apps/texteditor/TeSession.qml | qml/apps/texteditor/TeSession.qml | shared | adopted |
-| apps/texteditor/TeSettings.qml | qml/apps/texteditor/TeSettings.qml | settings | adopted |
-| apps/texteditor/TeStore.qml | qml/apps/texteditor/TeStore.qml | shared | adopted |
-| apps/texteditor/TeStyle.qml | qml/apps/texteditor/TeStyle.qml | shared | adopted |
-| apps/texteditor/TeSystemIntegration.qml | qml/apps/texteditor/TeSystemIntegration.qml | shared | adopted |
+| apps/services/SpacesService.qml | qml/apps/services/SpacesService.qml | services | conflict |
+| apps/settingsApp/SettingsSession.qml | qml/apps/settingsApp/SettingsSession.qml | settings | conflict |
+| apps/texteditor.qml | qml/apps/texteditor.qml | shared | conflict |
+| apps/texteditor/editor/TeHighlighterBridge.qml | qml/apps/texteditor/editor/TeHighlighterBridge.qml | shared | conflict |
+| apps/vitals.qml | qml/apps/vitals.qml | shared | conflict |
+| apps/weather.qml | qml/apps/weather.qml | shared | conflict |
 
-All 148 file changes are retained in `data/upstream/report.json`.
+All 50 file changes are retained in `data/upstream/report.json`.
 
 ### Changed shortcut definitions
 
-- GlobalStates.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
+- apps/filemanager.qml: 38 added/changed, 0 removed/changed definitions, listed in the report.
+- apps/gallery.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
 - apps/calculator.qml: 1 added/changed, 0 removed/changed definitions, listed in the report.
-- apps/texteditor.qml: 38 added/changed, 0 removed/changed definitions, listed in the report.
-- services/AppSearch.qml: 9 added/changed, 0 removed/changed definitions, listed in the report.
-- services/IiLinkService.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- services/LauncherSearch.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- services/ProgressService.qml: 1 added/changed, 0 removed/changed definitions, listed in the report.
 - apps/notes.qml: 1 added/changed, 0 removed/changed definitions, listed in the report.
 - apps/settingsApp/SettingsSession.qml: 1 added/changed, 0 removed/changed definitions, listed in the report.
+- apps/texteditor.qml: 38 added/changed, 0 removed/changed definitions, listed in the report.
 - apps/vitals.qml: 1 added/changed, 0 removed/changed definitions, listed in the report.
 - apps/weather.qml: 1 added/changed, 0 removed/changed definitions, listed in the report.
 - modules/ii/cheatsheet/CheatsheetController.qml: 1 added/changed, 0 removed/changed definitions, listed in the report.
@@ -221,16 +180,16 @@ All 148 file changes are retained in `data/upstream/report.json`.
 
 Upstream commits (original authors and links):
 
-- [02b1264fb6e4](https://github.com/P3DROVFX/ii-p3drovfx/commit/02b1264fb6e482ceb824227b0d3ac98f82c4a799) — P3DROVFX: fix: fix the progress bar from dock pomodoro using high cpu and avoid recoloring icons when using media mode
-- [042f02d596c3](https://github.com/P3DROVFX/ii-p3drovfx/commit/042f02d596c3350cbd707a440080df0c4b70f06b) — P3DROVFX: fix(file-manager): prevent stuck 0% live notifications on small transfers
-- [d1fa4a58fb08](https://github.com/P3DROVFX/ii-p3drovfx/commit/d1fa4a58fb0837df3e575941254a2c7fdb324894) — P3DROVFX: fix(iiLink): require sshfs for phone storage and explain when it is missing
-- [92112b363958](https://github.com/P3DROVFX/ii-p3drovfx/commit/92112b363958c2f9cd66b72c689fcdcedccb8f76) — Scrimas: feat(desktop): outlined folder symbols that fill on hover, as an option
-- [775109b88ef2](https://github.com/P3DROVFX/ii-p3drovfx/commit/775109b88ef27d81ba7f210e8a247892ea4dce02) — Scrimas: fix(desktop): cross-fade folder symbols between outlined and filled
-- [2b000efab8cd](https://github.com/P3DROVFX/ii-p3drovfx/commit/2b000efab8cdcfb8e89c9016be9a93d8482710a9) — Scrimas: feat(desktop): folder symbols grow as they fill, instead of turning bold
-- [a41eebdb3575](https://github.com/P3DROVFX/ii-p3drovfx/commit/a41eebdb357589414938a6459cf0f063f5b029e6) — P3DROVFX: feat(apps): add a text editor to the shell
-- [802974d21f5a](https://github.com/P3DROVFX/ii-p3drovfx/commit/802974d21f5a04519ab3cb37e31b5c97c7a5baec) — P3DROVFX: feat(apps): add a calculator app to the shell
-- [2479041abb51](https://github.com/P3DROVFX/ii-p3drovfx/commit/2479041abb51b126517ced6cffb0c2723078eb9f) — P3DROVFX: fix(presets): preserve widget scale and adapt placement across displays
-- [9de3d259a005](https://github.com/P3DROVFX/ii-p3drovfx/commit/9de3d259a005e35610138c2304914a444b2af400) — P3DROVFX: fix(glass): clamp monitor-edge sample padding
+- [a8d980653699](https://github.com/P3DROVFX/ii-p3drovfx/commit/a8d98065369972d504fafc5cf16dff8555a43ca9) — Scrimas: fix(file-manager): keep the revealed item above the selection bar
+- [8475ad23b3cb](https://github.com/P3DROVFX/ii-p3drovfx/commit/8475ad23b3cb0b39872ae77171d6796a6a0a3d2a) — Scrimas: fix(file-manager): drop corner pills from file tiles
+- [1feeef1cb592](https://github.com/P3DROVFX/ii-p3drovfx/commit/1feeef1cb592726b2e3b6679b7fb63dac92eeb69) — Scrimas: feat(file-manager): route right-click menus through the menu registry
+- [ba1295ada3de](https://github.com/P3DROVFX/ii-p3drovfx/commit/ba1295ada3de722f9751c178e98d36d6c544337a) — Scrimas: feat(file-manager): show what takes space in a folder from its status pill
+- [e89e7d6a4a0c](https://github.com/P3DROVFX/ii-p3drovfx/commit/e89e7d6a4a0c348a472a941b0a3c2e868f22f987) — Scrimas: fix(file-manager): slide the details sheet and glide the grid with it
+- [3e9f6490524f](https://github.com/P3DROVFX/ii-p3drovfx/commit/3e9f6490524f0b7e9c11d709276489b906f592b6) — Scrimas: fix(file-manager): glide on every side sheet and rail push, fix details shortcuts
+- [b155a254b093](https://github.com/P3DROVFX/ii-p3drovfx/commit/b155a254b09391028b1e46ce96d1d69950f4eb63) — Scrimas: feat(file-manager): allow a themed icon in place of the built-in logo
+- [7e468f00f602](https://github.com/P3DROVFX/ii-p3drovfx/commit/7e468f00f602c29e073cd1bef40ceddfc8fd4a9b) — Scrimas: feat(apps): allow themed icons for every shell app
+- [3c8f1f518f69](https://github.com/P3DROVFX/ii-p3drovfx/commit/3c8f1f518f698a0f1a225ac4e5fb43a7cd6600ec) — Scrimas: fix(file-manager): keep the type-ahead pill clear of the status pill
+- [b91c7a30ab49](https://github.com/P3DROVFX/ii-p3drovfx/commit/b91c7a30ab4931bbc1da22401331000387c996a7) — Scrimas: fix(file-manager): stop the sidebar section binding loop
 
 Local port contributors: carlos.
 Original licences and notices are retained. Credit is recorded without attribution trailers.
