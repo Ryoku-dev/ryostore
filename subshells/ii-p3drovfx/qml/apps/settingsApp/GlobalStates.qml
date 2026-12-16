@@ -201,6 +201,16 @@ Singleton {
         root._shellIpc(target ? ["gallery", "openPath", target] : ["gallery", "open"]);
     }
 
+    function openTextEditorApp(path = ""): void {
+        const target = String(path ?? "");
+        root._shellIpc(["texteditor", "open", target]);
+    }
+
+    function openCalculatorApp(page = ""): void {
+        const p = String(page ?? "");
+        root._shellIpc(p ? ["calculatorApp", "openPage", p] : ["calculatorApp", "open"]);
+    }
+
     function openWeatherApp(page = ""): void {
         const p = String(page ?? "");
         root._shellIpc(p ? ["weatherApp", "openPage", p] : ["weatherApp", "open"]);

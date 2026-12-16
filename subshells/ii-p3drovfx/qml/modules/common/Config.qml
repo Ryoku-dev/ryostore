@@ -1005,11 +1005,10 @@ Singleton {
         const entry = {
             "id": instanceId,
             "widgetId": widgetId,
-            "x": startX,
-            "y": startY,
             "placementStrategy": "free",
             "lockBehavior": lockBehavior
         };
+        WidgetPlacement.setDesktopOrigin(entry, monitorName, startX, startY);
         // Added from a screen (Edit Mode): it lives on that screen only. Without
         // one (Settings) it follows the primary monitor; see WidgetPlacement.showsOn.
         if (monitorName)
@@ -1040,8 +1039,7 @@ Singleton {
         delete copy.positions;
         delete copy.lockPositions;
         copy.id = root._freeWidgetInstanceId(cloned, source.widgetId);
-        copy.x = placed.x + 40;
-        copy.y = placed.y + 40;
+        WidgetPlacement.setDesktopOrigin(copy, monitorName, placed.x + 40, placed.y + 40);
         if (placed.scale !== undefined && placed.scale !== null)
             copy.scale = placed.scale;
         cloned.splice(at + 1, 0, copy);
@@ -5316,6 +5314,8 @@ Singleton {
                     property string folderArt: "fileManager" // theme | shapes | fileManager
                     // Pictures inside a folder drawn on its icon (Dolphin's folder thumbnails).
                     property bool folderPreviews: false
+                    // Folder symbols outlined at rest, filled on hover and selection.
+                    property bool outlineFolderSymbols: false
                     // The launch pad: sections of icons named by their entry name or
                     // path, each on a card at its own rectangle (x, y, width, height,
                     // set by dragging and resizing the card; a section without one
@@ -7376,6 +7376,15 @@ Singleton {
             }
 
             /**
+             * Standalone Text Editor app (apps/texteditor.qml). Runs in its own qs -p process so closing
+             * it returns all memory to the OS. Preferences live in `${Directories.appsState}/texteditor.json`.
+             */
+            property JsonObject textEditorApp: JsonObject {
+                property bool enable: true
+                property bool openFloating: true
+            }
+
+            /**
              * EasyEffects: the app, and how the quick switchers (island bubble, quick
              * toggle, bar widget, keybinds) behave. Edited from the app's settings page.
              */
@@ -7462,6 +7471,12 @@ Singleton {
                 /// change colour when the wallpaper does.
                 property string boardLight: "#f7f6f2"
                 property string boardDark: "#1f2124"
+            }
+
+            // Standalone ii Calculator (apps/calculator.qml).
+            property JsonObject calculatorApp: JsonObject {
+                property bool enable: true
+                property bool openFloating: true
             }
 
             /**

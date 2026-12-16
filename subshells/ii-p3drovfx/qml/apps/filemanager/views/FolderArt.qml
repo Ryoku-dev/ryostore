@@ -35,6 +35,8 @@ Item {
     // The papers' rise as a multiple of the file manager's: a small folder
     // needs more of its sheet to show the lift at all.
     property real liftScale: 1
+    // The symbol outlined at rest, filled on hover (the desktop's choice).
+    property bool outlineSymbol: false
 
     readonly property var hue: root.tokens ?? FileManagerStyle.hueTokens(root.customHue.length > 0 ? root.customHue : Fmt.hueForItem(root.item))
     readonly property color paperInk: root.hue.paper ?? root.hue.onContainer
@@ -71,11 +73,12 @@ Item {
         radius: Math.round(Math.min(width, height) * 0.26)
         color: root.colFront
 
-        MaterialSymbol {
+        SmoothFillSymbol {
             anchors.centerIn: parent
             text: root.dropOver ? "download" : (root.customIcon.length > 0 ? root.customIcon : Fmt.iconForItem(root.item))
             iconSize: Math.max(14, Math.round(Math.min(parent.width, parent.height) * 0.52))
-            fill: 1
+            outlined: root.outlineSymbol
+            solid: root.hovered || root.dropOver
             color: root.colIcon
         }
     }
@@ -194,11 +197,12 @@ Item {
             }
         }
 
-        MaterialSymbol {
+        SmoothFillSymbol {
             anchors.centerIn: parent
             text: root.dropOver ? "download" : (root.customIcon.length > 0 ? root.customIcon : Fmt.iconForItem(root.item))
             iconSize: Math.max(10, Math.min(Math.round(frontFlap.height * 0.62), Math.round(root.width * 0.24)))
-            fill: 1
+            outlined: root.outlineSymbol
+            solid: root.hovered || root.dropOver
             opacity: 0.9
             color: root.colIcon
         }

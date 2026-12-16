@@ -664,11 +664,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "data/scripts/apps/render_app_icons.py": {
-      "blob": "eb825adf4c560b16b1967377c443233cbf3cd543",
+      "blob": "8ed495b3d7c6b81badf81e30c8a713c673b6d5fc",
       "path": "scripts/apps/render_app_icons.py",
-      "sha256": "13e5335234c32a4c465078651126bf43327a81194dcff0758bd7823af31fb0e8",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "13e5335234c32a4c465078651126bf43327a81194dcff0758bd7823af31fb0e8",
+      "sha256": "4b685afbfc525b71b8d451be9d8c390c24141e56f16a78d7886f4092a7019bc8",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "4b685afbfc525b71b8d451be9d8c390c24141e56f16a78d7886f4092a7019bc8",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "data/scripts/apps/render_iitools_banner.py": {
@@ -1256,11 +1256,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "data/scripts/hyprglass/build-hyprglass-plugin.sh": {
-      "blob": "df525c7dd0bca76db5bd7f6a3a1937bd276587ce",
+      "blob": "2e0f5281d13b4af2c28a49cd115c4453003d72a9",
       "path": "scripts/hyprglass/build-hyprglass-plugin.sh",
-      "sha256": "40d4b8a33a32be06f600b972addec94628561d2184869dea1f8edb5affe5c989",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "40d4b8a33a32be06f600b972addec94628561d2184869dea1f8edb5affe5c989",
+      "sha256": "e9450d46c6a4a875f1b87d0bcfc0ce0953deb2f2c59019564f108c1114f2733b",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "e9450d46c6a4a875f1b87d0bcfc0ce0953deb2f2c59019564f108c1114f2733b",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "data/scripts/hyprland/drag_monitor.cpp": {
@@ -1720,11 +1720,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "data/scripts/presets_helper.py": {
-      "blob": "0f49c65b86708e7ef7c1d7ba26227da2c5fa9c2f",
+      "blob": "c0eda0a1aecc025109e3a050857a893800da47dc",
       "path": "scripts/presets_helper.py",
-      "sha256": "d6252c5f863600832652073892b92e1ec2c381a45a88fdfa5c336a177f7c05f3",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "d6252c5f863600832652073892b92e1ec2c381a45a88fdfa5c336a177f7c05f3",
+      "sha256": "6f1fcce7bd0a3572e8dc69ba168182e285161f52052a6611ed671cecf1a0172b",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "6f1fcce7bd0a3572e8dc69ba168182e285161f52052a6611ed671cecf1a0172b",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "data/scripts/privacy_probe.cpp": {
@@ -1823,6 +1823,46 @@
       "transformed": "f75e69e8185ff6e1e321a3a233601aedbba9a27a48091c12c0de9aa4fafddaec",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
+    "data/scripts/texteditor/build-highlighter-plugin.sh": {
+      "blob": "14f3b3d1dec58b4cd50205e18d963d1a29e5f663",
+      "path": "scripts/texteditor/build-highlighter-plugin.sh",
+      "sha256": "34155346aa8f38ee2f4b4edcb5a4392dda02509d4edc9000377624c822a78898",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "34155346aa8f38ee2f4b4edcb5a4392dda02509d4edc9000377624c822a78898",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "data/scripts/texteditor/export_pdf.sh": {
+      "blob": "b2f939def5f9dc645a1841caf8a26bed85a66d0c",
+      "path": "scripts/texteditor/export_pdf.sh",
+      "sha256": "aeeb5668f6e0ecd8f0f6223284b10f0e123897ca59dc8444014e0c338725cc49",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "aeeb5668f6e0ecd8f0f6223284b10f0e123897ca59dc8444014e0c338725cc49",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "data/scripts/texteditor/launch.sh": {
+      "blob": "628355f4cb9afbca55267712977c699157668c87",
+      "path": "scripts/texteditor/launch.sh",
+      "sha256": "d90a1e40ebc3f470f97df4afa468113cc4e9280069dfeb5ffb42776aa7cfe368",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "d90a1e40ebc3f470f97df4afa468113cc4e9280069dfeb5ffb42776aa7cfe368",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "data/scripts/texteditor/measure.sh": {
+      "blob": "7e25b05b8bb7e96ea0abd6110b2cd8944ff6ab6a",
+      "path": "scripts/texteditor/measure.sh",
+      "sha256": "4e25e6d356e2f6a598e5ad84014d22f2c27fb210e1b9490bab80fb4d91b957ca",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "4e25e6d356e2f6a598e5ad84014d22f2c27fb210e1b9490bab80fb4d91b957ca",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "data/scripts/texteditor/system_integration.sh": {
+      "blob": "582d6b90025bd406c12184a42b77251ea9884d3c",
+      "path": "scripts/texteditor/system_integration.sh",
+      "sha256": "483a1ef09dc73b5a08c2007fafd985c674efb19895fae42e2449781ec3b3a3e2",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "483a1ef09dc73b5a08c2007fafd985c674efb19895fae42e2449781ec3b3a3e2",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
     "data/scripts/ticktick-auth.sh": {
       "blob": "b8bdb07e6732c9aedcd2667b8efa51e2f2338485",
       "path": "scripts/ticktick-auth.sh",
@@ -1903,11 +1943,243 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/GlobalStates.qml": {
-      "blob": "b1d29bdb10f522d55c1960b403cca8112776b744",
+      "blob": "0153a3bb7845eb399242e493e9548c2bb1fb0c57",
       "path": "apps/GlobalStates.qml",
-      "sha256": "68b52586c3afea013b6297f5d170103bdd6be5b623b4b739f520b1b8593d8c8a",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "68b52586c3afea013b6297f5d170103bdd6be5b623b4b739f520b1b8593d8c8a",
+      "sha256": "338f02f3bc66187ca330bd78007a655da01e9fd57df566ad7ca108d1f64e067f",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "338f02f3bc66187ca330bd78007a655da01e9fd57df566ad7ca108d1f64e067f",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/CalculatorAppContent.qml": {
+      "blob": "35e674d7293cdd5d84f2573de6c56475c06d092c",
+      "path": "apps/calculator/CalculatorAppContent.qml",
+      "sha256": "dbd4185263927b5381314ec8fc50d4f778e56ef795da520879eb4a3d5b139685",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "b48a49706227711f9648f1b85b62af5e289f5ec0fbc113bbd9dedd63949212d5",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcBase.qml": {
+      "blob": "592b83c818aeba830c941bca8f57489244317f54",
+      "path": "apps/calculator/components/CalcBase.qml",
+      "sha256": "7e57290d4e6c6bbcf9dbf71e4806d1e3e28840b156f76eebebf9e41a9d303be5",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "e3ab6e58084b4f55f21f9ced9140baa8472a1f753207b317f31fff9c0645cbc6",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcButton.qml": {
+      "blob": "9895bbba2cb894d1de95aacd891501f0629fc2dc",
+      "path": "apps/calculator/components/CalcButton.qml",
+      "sha256": "b489cad4238477b504dfddcfad567b4435ce3f45240fdade565caaf297acdd3c",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "a2a30a18599b14e2a20666961134cc74e85b9b2f9306604ee9874edb1c9de648",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcChip.qml": {
+      "blob": "cccde4bc6808091d2e02050306c3b7b9a7d687e1",
+      "path": "apps/calculator/components/CalcChip.qml",
+      "sha256": "4468ab0c780edc52e11c89ef5f009c7ea6d38515428e970096869838eb97ca94",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "4468ab0c780edc52e11c89ef5f009c7ea6d38515428e970096869838eb97ca94",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcConfirmDialog.qml": {
+      "blob": "5d89a6be8e495a87889f75c9b2ab0e26abc38db3",
+      "path": "apps/calculator/components/CalcConfirmDialog.qml",
+      "sha256": "fc09543c1597461e3a2c16c05af7356b9a8a106afcfb61659650bb89935b03e8",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "ab8d227871adda3bcf7fc45d927cf9da33c5fa47f1c881969b19e966628ba24a",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcDisplay.qml": {
+      "blob": "acf275ebdf2c1440f4296f97c706ae6f6897b143",
+      "path": "apps/calculator/components/CalcDisplay.qml",
+      "sha256": "eec0e6cba73f1e3fb279408fe28467a6310837e391341c8b4b466a46e76a50ea",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "5de9d990a6073e8890be37b264a64c102bc943956947622c26fa2522f13294ed",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcEmptyState.qml": {
+      "blob": "e24b7d4abac8df5439968b0af8ceb9afb298ce30",
+      "path": "apps/calculator/components/CalcEmptyState.qml",
+      "sha256": "bcd7b036d953b744b291d0587aea466156cebdbfcdda61f970955fa62fbb13db",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "e4deb782255affc287cc679e73a3dfde97616d940a90a7cb2fefdcd6a8f1b8ff",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcGuides.qml": {
+      "blob": "d30faa18f10eb463e54acf1f0d86b9ef9a4fc8af",
+      "path": "apps/calculator/components/CalcGuides.qml",
+      "sha256": "df418c0c33ce05f3602b94713e14696c81785e087eadd0b634a575a3fca4e10b",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "df418c0c33ce05f3602b94713e14696c81785e087eadd0b634a575a3fca4e10b",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcHistoryList.qml": {
+      "blob": "f2065f9509b171d6966175ebaf53a7516b8224e6",
+      "path": "apps/calculator/components/CalcHistoryList.qml",
+      "sha256": "5bfd26ebfab4285495fe578658907b2a7b2b564e7152a79802937360e66ca1bf",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "6d2d4eeca36cb350f0aaccd7e933ddd879e3ee4b4535342fad1cf76bff43c9c3",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcIconButton.qml": {
+      "blob": "309f83df51f4ca504c0ffe0eba1708a9764a6b06",
+      "path": "apps/calculator/components/CalcIconButton.qml",
+      "sha256": "76cd15f2c9f9cc65cd9f07ab29f2e6cb7d2abbd54b092ab8fa694b44d3050daf",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "3b9217a280475109372f4295efd2090dc870e0e9afd71c0e52b93260baed2e94",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcKey.qml": {
+      "blob": "1ab2e07d7649f8ffbe9dddd5b5c563f558179a7e",
+      "path": "apps/calculator/components/CalcKey.qml",
+      "sha256": "709916c4ac0d868d7811fc206727e0c1696e4630497fb9f861b90c607864cad5",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "d132b1c45e0509c24f3ed89c00f48af391f68133aece23dea12dc75ef8993616",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcKeySound.qml": {
+      "blob": "66e9ff8ef12303947b45ea769305f104fa49f09a",
+      "path": "apps/calculator/components/CalcKeySound.qml",
+      "sha256": "d81e9e08827b873e1a5b6a6747719d5e76bcc5e701a2e048f88974d56776eae7",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "d81e9e08827b873e1a5b6a6747719d5e76bcc5e701a2e048f88974d56776eae7",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcNavBar.qml": {
+      "blob": "95d66134a97254b4e72fa6ed2d552bda95ac5572",
+      "path": "apps/calculator/components/CalcNavBar.qml",
+      "sha256": "0717c6d0d3ca01455a8230e23a8dcb076de7f8563893e75ce6d484c272bc97aa",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "2e2c99334bbea0c8343ff293f759bf97be794828f44c073368da551f1ee5ba47",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcNavBlur.qml": {
+      "blob": "c59c8dd69a72c83af8600b6892f4aaec0b35d3a1",
+      "path": "apps/calculator/components/CalcNavBlur.qml",
+      "sha256": "0972950ce25c92efbfb5056165fdbdc8ba8c6c5d35c4b95de4c57d83813d9309",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "6ab4e422e85fcc4cf04e4e02e06c298f01b23e8ca1728608b2ea0c81eeef3f6c",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcOrnament.qml": {
+      "blob": "a0b7abdfe4010ff0d44d158417674fa4b17d1b2c",
+      "path": "apps/calculator/components/CalcOrnament.qml",
+      "sha256": "3cdd37844e6cb768d9465f4121c8f1dab3e89d67f5b9a5041fcb86480a8783b9",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "31b2115cb2f759365cbe856835dd38e964a1f2859387f2d8f3edb62c90a946d1",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcPad.qml": {
+      "blob": "92af2d111bf7b4a38a737bc2eaf19473a723f683",
+      "path": "apps/calculator/components/CalcPad.qml",
+      "sha256": "567acd576839effc0d72a8f88f51b3d05984fa056ec8e63e0f5399e2470f6238",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "00c8d9a97f25d8822372fee875ae479c44c8f62503e77984213e0044ef3e76e8",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcRail.qml": {
+      "blob": "126f2da08ff24b63bb17ccd87ce7cefce33f56ff",
+      "path": "apps/calculator/components/CalcRail.qml",
+      "sha256": "10345957774de47fa3a20fb194a29a66a1c4c583c6add5cb884acde8a8b67418",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "0cd105f252fb689c9cfb7e2baece36ebad3105b6098803c72b0e5e4d8c7a3391",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcSegmented.qml": {
+      "blob": "6d45d95379d2ad30dc8fc7b4a9020004a2a07aef",
+      "path": "apps/calculator/components/CalcSegmented.qml",
+      "sha256": "694983c2beeb5414c162a5a11449fbafcafb1315c0cbd2f4f81fd36d571235e9",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "a53759f4ea30889489c7dd00d3f18bbe99e76c7a7114710f06cda95db777e7ad",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcSettingsRow.qml": {
+      "blob": "376d4e0e2d15edf92fb98dcb2ad06b4e9355930e",
+      "path": "apps/calculator/components/CalcSettingsRow.qml",
+      "sha256": "5db016d5c19c71e4b89f4cbe3aecdb5b9a660c2735f14860a33c12d7eb7ab85f",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "5e09063533aafd140b6d23a305def9f37071057cdc0b7edec8acca5e04ac06f9",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcSymbol.qml": {
+      "blob": "9c085ff8add1760e1ee1580ab4f193bf339c36c8",
+      "path": "apps/calculator/components/CalcSymbol.qml",
+      "sha256": "ce5c90a1d363ce2d86db33a3d65da11026ad3b2c12927b1a7213a66ffbde38d6",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "d9a82be5256a09378de2910f42df259010b075553744afb10a84a3957f5a3334",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcText.qml": {
+      "blob": "2269dcb9723c2a8aa636e45b07777a4941fa0f2c",
+      "path": "apps/calculator/components/CalcText.qml",
+      "sha256": "6d89f06b06c6eb74bb008ee603e57e3f13fe3b989f7a66955a3147f183999cbf",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "38e745c5f8702a874a0c4cb1251d5c92738173151d1ad33a8a44d96f53d68e63",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcToggleRow.qml": {
+      "blob": "61f8770864cfd6b4644605df2bb2ef4c7c2b8b9f",
+      "path": "apps/calculator/components/CalcToggleRow.qml",
+      "sha256": "3f61c347cd960a862a2daa1809a8fa6a41cceefc7e6ea2174f8e378d8de50c77",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "4d085c8e857c71bc9f6a2beb1344a9391311979a8f5741be57c362d8475600d6",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalcUnitSheet.qml": {
+      "blob": "a57c4d3fc9ef6495c6718b29c9a3737cbd79cde6",
+      "path": "apps/calculator/components/CalcUnitSheet.qml",
+      "sha256": "d15045197ddc9a138cad173b6a4e273673a73e3ad67f757236de2c8d4ce7ea46",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "eaf15ac17bc69552e91c5dc28b50994bbec0bbc02ca203744257654f931f22aa",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/components/CalculatorStyle.qml": {
+      "blob": "935311be44b81ec2c34a7b183498a284e2aaea5d",
+      "path": "apps/calculator/components/CalculatorStyle.qml",
+      "sha256": "f58093011cea5b0ad317f784cdc28f9023295a8a78919dd9a2b86e8f71898243",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "492affdba1b8a7ad5f5ac1597ff7b80cd0a3fe54a5d35d2b58059df18d47ea99",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/logic/CalculatorLogic.js": {
+      "blob": "45d5b53cc842368da20841e364c5651539439592",
+      "path": "apps/calculator/logic/CalculatorLogic.js",
+      "sha256": "72501e9ac847205cccd55204660721944ef0169e73dd234aeb34d1ac551ec854",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "72501e9ac847205cccd55204660721944ef0169e73dd234aeb34d1ac551ec854",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/pages/CalculatorPage.qml": {
+      "blob": "4f3cab34c2f6061e2e55794e0276d49a05f33427",
+      "path": "apps/calculator/pages/CalculatorPage.qml",
+      "sha256": "72ffee5ad217e8eb4b6a1399ec0ecbb5e9dfea24780532c59f4aadb92909e92d",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "7c94f18ce7328f5da13593476bd4f2fd2c1627b5f5fd81f1120d11eb593c30b2",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/pages/ConvertPage.qml": {
+      "blob": "6f543b2986a49395057ff211407da6e8e615ee75",
+      "path": "apps/calculator/pages/ConvertPage.qml",
+      "sha256": "e350c1c8d334eec3c761df52205c93c32a8ce674b0dbbaf55c8c953285ff1692",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "50bf870af31d1d0a6ac7af091f766141e464cacb121492347e7f8043063c7739",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/pages/HistoryPage.qml": {
+      "blob": "f5f4f28e0273caeaa5e087bb16b8b6a214b02f57",
+      "path": "apps/calculator/pages/HistoryPage.qml",
+      "sha256": "41ecc86929328a86a2d7bbddf09b9d5a47531c414f610b70b7e9b70729f5b1f2",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "0305d000717955116dc882e59e8b597c8d41306dd8b241e7fcfcb47e642ec7ac",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/calculator/pages/SettingsPage.qml": {
+      "blob": "83c873a353022cafe5c4dc160103982693665ecd",
+      "path": "apps/calculator/pages/SettingsPage.qml",
+      "sha256": "c3bfd0bfd3532a248953ed15ac4193ddbfdce69cdd1dd6132a9629b1d9a6e254",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "995ef7296070b4b7c47ea9b87481b3cee79cd3ded9bb71877bba1c9ac63377a9",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/calendar.qml": {
@@ -3124,11 +3396,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/filemanager/views/FolderArt.qml": {
-      "blob": "c343b2491215cc4fdfa7d93fc61b8d96a6ea01db",
+      "blob": "bb41eb7052d30e5af7448ef7b5884768566bc6fb",
       "path": "apps/filemanager/views/FolderArt.qml",
-      "sha256": "1656cf2146595716b9545e0eed48e1be6c913263e02f44bacdb19eca43b59e8b",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "237884fa62ac1aadd6df0233718b6ee8d480232a9dcc6452c20580f4a823c412",
+      "sha256": "bf6f6a22421c090d600b14fc21e82d847668e2689e2c5d7dc66f4d23e1ff18c6",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "6d727b5b63444711697ece798c4334c9e94945a9a08feb29c8c9fad374d0e4e8",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/filemanager/views/FolderView.qml": {
@@ -3719,11 +3991,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/services/TransferService.qml": {
-      "blob": "cdd7229c254a4bedc0dad83dc91fa8d03c739fb7",
+      "blob": "083b2094cb9d7b23275c7e2b992e55f3e0fb01fa",
       "path": "apps/services/TransferService.qml",
-      "sha256": "0197e2fbc664fc646d9fa748ff657d4f45d981a3238bf4cfa2798d491380c7a5",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "d33232bc9f3ed433b73ce0f32e5d307a1132118fbfd51a522c9b2816221b3491",
+      "sha256": "0daa7ce6d987fcd2ab56855315c8666f55d9360a7c40744a8c2480b86ce3ea9a",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "8b5a04e3878e681cd19a9ae328fa101e97e07e9410d640cd302dc3893b78fcac",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/services/VitalsService.qml": {
@@ -3767,11 +4039,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/settingsApp/GlobalStates.qml": {
-      "blob": "136c449a8f992bfa4f97f719126cf20fb0774662",
+      "blob": "e2be148ffebc7f58af88d0ecfdb9f0f7398c1f21",
       "path": "apps/settingsApp/GlobalStates.qml",
-      "sha256": "fa702887853d932f5f70c49e588371395fd814aa43762b775ec46361a245acb2",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "a8e5c3a7714ae79622d619952b0de12c6aa2ea805eca897aa74e94956e22113e",
+      "sha256": "f428ff463ee9839071030ce5d341d5c22684ac7b265cc411622834bf4358fb85",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "90f29fecce88411a4cc07f8936a1b95fc369483cdbc5f31c82c269de16366824",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/settingsApp/settings.qml": {
@@ -3780,6 +4052,294 @@
       "sha256": "5a012e1d9dcce7a1f628e66d31bbdd186afd96a3eff29b6dc3812efebada0191",
       "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
       "transformed": "5a012e1d9dcce7a1f628e66d31bbdd186afd96a3eff29b6dc3812efebada0191",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/TeDocument.qml": {
+      "blob": "43d8b37aac8147704412746bc550a6127fda24d6",
+      "path": "apps/texteditor/TeDocument.qml",
+      "sha256": "744a5153a3b6d81b7da6056081854b59e33d6f85ac162e54887757cecd9d778f",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "744a5153a3b6d81b7da6056081854b59e33d6f85ac162e54887757cecd9d778f",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/TeRecovery.qml": {
+      "blob": "a85b7f592e1e661046a63235419125e70bd6b4ff",
+      "path": "apps/texteditor/TeRecovery.qml",
+      "sha256": "0f4bed15004dedcd8497209bbc81cdeeb40ac81cc7556013d7eb5bf0f67cea12",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "4087e627496af2205503325aa46b1adeba679644aa88c0245e186948227c5ad2",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/TeSession.qml": {
+      "blob": "44ea6ba699598f895c8f59fb1794e3dc25f6950d",
+      "path": "apps/texteditor/TeSession.qml",
+      "sha256": "0487c144acadd0cfdb71e353f90fc149c1e583d5da3b05934db04e6b5f255372",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "4ecab730fd55e11b9df50dc0fb46c2423a820c20bc7bf1ad932495dcb81c63b3",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/TeSettings.qml": {
+      "blob": "dcdc7e7897e02a4cd1fe3a7fe3033827dc958993",
+      "path": "apps/texteditor/TeSettings.qml",
+      "sha256": "8a7b85e886fcdbec47a395ce32cee900f5aa1041692faec5e98cca94a44a6184",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "4062db0817f7f800a8ab5607c5105f7aee595c028716c3f59234bfe8cafde42c",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/TeStore.qml": {
+      "blob": "a5eb710a98b64a597fa1884c11f5e76704740913",
+      "path": "apps/texteditor/TeStore.qml",
+      "sha256": "d089cf3e0e2214e94ed42b861020a2b4427a6d7dfc685cdaa66fe5aa0ce6e498",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "b88af4949f491a956b40775375d605bae362dbbe604722b38ba61af5f2d4739e",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/TeStyle.qml": {
+      "blob": "b053692522230033a85dd9181bdc4ee4e39f6528",
+      "path": "apps/texteditor/TeStyle.qml",
+      "sha256": "e079e75be497ad73bc7c180b2309a02ca130752c88bc6a10ecc8bd67e4dbc4b6",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "69777200f8b103687dc3b8b4bf6287c692128ea2b2260dd673d8ca46ffb83ab6",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/TeSystemIntegration.qml": {
+      "blob": "ede2be8bdfb2ea09313206a43884c940aec75633",
+      "path": "apps/texteditor/TeSystemIntegration.qml",
+      "sha256": "d996e9bbc0e8662697dc63d1de2ac2677c0d1388d4859cae7065eb101489d0d5",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "80f9e6b4038706bdedbf12dbac1d77b9a7ae8e8d831673d929953d48e9b63c76",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/chrome/TeBanner.qml": {
+      "blob": "f80e26e39e1aad5abdd5d72a4c9c65f82bd693f4",
+      "path": "apps/texteditor/chrome/TeBanner.qml",
+      "sha256": "0fc4a344e5da171b45c602789b579ac1f7ab2a1e65de36c9483fcbdd579adf1c",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "22821443f0b74d095d3275540ab87459fcdf5ec7b5be299e3aba67b35bc681e8",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/chrome/TeFindBar.qml": {
+      "blob": "d29d5cd26ade5314b0e5a73574183add52891e2d",
+      "path": "apps/texteditor/chrome/TeFindBar.qml",
+      "sha256": "56f3b5afd1182009379c4a9a471b6ea1203c2e74a77fab8546c4192ec12cb82c",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "1542a3e0c081bdc2cc9a5c306160ef230459e66fe9e71350c7e0ffe2bd5967e5",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/chrome/TeMoreMenu.qml": {
+      "blob": "2d9b892d4fe814a7221be903492a882531d56f7b",
+      "path": "apps/texteditor/chrome/TeMoreMenu.qml",
+      "sha256": "8b7af4b3debc185326b15aab66fdb80b31ede06152799a36df1793f95fb483b9",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "f1dca2983c3a5beb9ae21c8c1d4e7fbfbc5f7aa6e34a76e908ede4e6dc834c2e",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/chrome/TePathPill.qml": {
+      "blob": "da6193ac03260796281a584409fc7db6653ac5d9",
+      "path": "apps/texteditor/chrome/TePathPill.qml",
+      "sha256": "3d9fdc6764a1514177c5e72bf7f97a80a9e82c120213691e62146576d230a6e5",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "d463378daa1ee09ab57ce0812d90c44fbe019aa725b1a2d96b1f54e0b4c324de",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/chrome/TeStatusPill.qml": {
+      "blob": "c5666c066017c8fcce156dd3e43c8df568846f9f",
+      "path": "apps/texteditor/chrome/TeStatusPill.qml",
+      "sha256": "83c55ea096612aded473dd224473de9f6b2602f910361c15eb2374a83328f078",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "8fcfa48e02483fd355eb22082a8aa05b733ae4bae39285a14b819d673ff91dd2",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/chrome/TeTabBar.qml": {
+      "blob": "91d386aa5c821005759c7d8cf96f926f9c1c70f4",
+      "path": "apps/texteditor/chrome/TeTabBar.qml",
+      "sha256": "30e3f2df0a0e898a8d5198db290662935caa699484f0af01923ca52f9af99ca2",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "32465fed8f32e5e8072fe47c64de3346a54d3212338dca39e6054694101faf1f",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/chrome/TeToolbar.qml": {
+      "blob": "794337bbfe700c44a373c91551ec51561fbc39d4",
+      "path": "apps/texteditor/chrome/TeToolbar.qml",
+      "sha256": "26e0b3f0466e0ee158bbb917cfb9e871f4edaffca6905cd4931287ece4f94a62",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "466b526ff67931d7962884d70655704dad6f328f6b67a0fb401fc3cd852431e1",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/components/TeButton.qml": {
+      "blob": "5988f8cdb995905f2255e539fc3ff54353a1aeca",
+      "path": "apps/texteditor/components/TeButton.qml",
+      "sha256": "cf8c2a89fedc2da6b4115a5f8cd32bca7792eadd307577ca612b63215961db9a",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "b2aac3c096cefca94f88748ec0d5fee05645cc959ca980ffd9bcfd16982ad4ee",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/components/TeButtonGroup.qml": {
+      "blob": "53aac68c873a5059b090473dd1ef4d30a4999607",
+      "path": "apps/texteditor/components/TeButtonGroup.qml",
+      "sha256": "502cee0a7893304af0fcb6d8e006260ef7ce7ea4b0f82bee077b507ad9f623a8",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "0825d1198a1d3cdf86e68218a4ffb9f9e2021edb8d2a0d40a59a3bf254a00cb7",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/components/TeChip.qml": {
+      "blob": "06853cdf1f1423f468aafe809983614146d076af",
+      "path": "apps/texteditor/components/TeChip.qml",
+      "sha256": "fe41d6b4a8cdbe59213f9aceb8485c29a9c769ab1937f7194504f8c786918bb9",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "0e12260d23b54d0fe688c51398ff9200a319682d3b066a00bcbe8a9ec07ca6ec",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/components/TeIconButton.qml": {
+      "blob": "89f11ddefd4c2566818ba30eb2a410205ab9ecd9",
+      "path": "apps/texteditor/components/TeIconButton.qml",
+      "sha256": "0e10c5e682e39f9336c2176d44a5169b6e88d16f6c0aa1e547c9fb0b2b5786f9",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "d8b6e53c5d4dcf55832a5bd25d83ae7c3b1533f6bf834969f9bec21c0627a87c",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/components/TeSegmented.qml": {
+      "blob": "afd90d4e6ae27724dee0d88480eb1613dfdc525d",
+      "path": "apps/texteditor/components/TeSegmented.qml",
+      "sha256": "4d2e0ec48f5d4725c1073467cbb742363cf5070faa31e7b3126e29267ff6a66c",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "2bb1385b3e8103a9ad6cc56caf00137ed32f85ff99f2691a0cda7745e9b5b0b2",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/components/TeShapeBadge.qml": {
+      "blob": "a3e49751e1e29c132a1e658610ab25b23d5104dd",
+      "path": "apps/texteditor/components/TeShapeBadge.qml",
+      "sha256": "7a7bc1d71d986f0b72448c2d9806325d64b6cb1c85bb21f99825bc5651d15321",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "8c4b3266bd1e25670d9451c7f91b3815f859b81940006835fe4f7c769abce5d2",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/components/TeSplitButton.qml": {
+      "blob": "de1dd9608d29dce848a2b8431dc21a6dd30cd50e",
+      "path": "apps/texteditor/components/TeSplitButton.qml",
+      "sha256": "43ff889bcce29b83f374a054f5c6cbb0457dc4616d572caa16c6916577a1e130",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "e7c7c59b8f52d0d0eaa5f4ceecd67558ceb8f6c1c1522f2fdc06929b85fbef86",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/components/TeSwitchRow.qml": {
+      "blob": "6a44466280b8750ab2bd2818fdfa4dd2cce7a362",
+      "path": "apps/texteditor/components/TeSwitchRow.qml",
+      "sha256": "44c4946c91def87689d956be7315abe81f55b152b7ab6e2b28d5308ba188ff77",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "57116579b0aee3f6b12fb328767941a0862b40101870845d98f92370fb979b1a",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/editor/TeEditorHost.qml": {
+      "blob": "9170d904bf3d8f13b577f7f5308a18fbe658d684",
+      "path": "apps/texteditor/editor/TeEditorHost.qml",
+      "sha256": "a6d67be8cc12bda343162fdf600514658f8b134d6aa89d71471095fca9cf4b78",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "556187e6ed03df1ae8124b6644b5b6c21f1d638c0a0fa70344e828c18500343b",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/editor/TePreview.qml": {
+      "blob": "46818c7d13d550dd5a0879ffb515d933a704d216",
+      "path": "apps/texteditor/editor/TePreview.qml",
+      "sha256": "56276580e5acb4f9fee97ff877f80a552011b0a2f10d1b2fd5df74a561a23fb4",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "c37acbe0e10f77f0f2803d416b10c2b122684ce08dac7857ae734b2f6bdc7445",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/editor/TeSourceEditor.qml": {
+      "blob": "e7ff7a1332033f5c66550498bb3d1cc188f2bbc3",
+      "path": "apps/texteditor/editor/TeSourceEditor.qml",
+      "sha256": "4d53705ce95baf2064b54c53e13f25969c7669b9bf04565a23c51f759b515c40",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "35a49c14dbffbf557bab5c4850bfc1dad72d67eb1610aed68f197929ad9c5f38",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/logic/TeFind.js": {
+      "blob": "301cfe0281c6ac1cabb8b71b246956dfff0b79ca",
+      "path": "apps/texteditor/logic/TeFind.js",
+      "sha256": "9d51e83e27ba37f558abbf1b88dcd526ac39329ea14a53f31b3a78023401f3d2",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "9d51e83e27ba37f558abbf1b88dcd526ac39329ea14a53f31b3a78023401f3d2",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/logic/TeFormat.js": {
+      "blob": "dcafee20551cb18a67cd7141fd9ec8744fffd587",
+      "path": "apps/texteditor/logic/TeFormat.js",
+      "sha256": "58b3eb76092e9e2945be58af8034f6ec4708540a2288fe2d6231785dccd42b16",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "58b3eb76092e9e2945be58af8034f6ec4708540a2288fe2d6231785dccd42b16",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/logic/TeMarkdown.js": {
+      "blob": "2398ffc01028cf27395915f68e4833af9a347d6b",
+      "path": "apps/texteditor/logic/TeMarkdown.js",
+      "sha256": "c1edcf76333eb446b201f2183242436b5bc9925692e002e7a7de4177680a76c0",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "c1edcf76333eb446b201f2183242436b5bc9925692e002e7a7de4177680a76c0",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/logic/TeText.js": {
+      "blob": "9d6830f02f42f21cd0ed74662f3acef7bf2701df",
+      "path": "apps/texteditor/logic/TeText.js",
+      "sha256": "54e85a2583b9e8383152347a06e21095e394ec8475993efabd89c0f35383777e",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "54e85a2583b9e8383152347a06e21095e394ec8475993efabd89c0f35383777e",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/logic/TeToolbarTiers.js": {
+      "blob": "333db13082b4a667993b0f817b7db23400ddab91",
+      "path": "apps/texteditor/logic/TeToolbarTiers.js",
+      "sha256": "d0d55c3c68f28fc4d5ede8cd5423646a07e9ae9c8e0197c0754fa080d8d6f202",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "d0d55c3c68f28fc4d5ede8cd5423646a07e9ae9c8e0197c0754fa080d8d6f202",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/overlays/TeGoTo.qml": {
+      "blob": "9e7bc85be769ae398fe2199dff1a465cc72c3e2e",
+      "path": "apps/texteditor/overlays/TeGoTo.qml",
+      "sha256": "c55e6192ac7e7255eb3a7b55413b4ee7e2da2dd28a95bfd37491a9cd35da3802",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "d745d28afb1285d16e9c6f90fe7e6e138cfdc7893d3e621c58856e1998b3afdd",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/pages/TeEmptyState.qml": {
+      "blob": "5c728552b3837edcb887acfd105ed09a1521ebc6",
+      "path": "apps/texteditor/pages/TeEmptyState.qml",
+      "sha256": "356513ddf29113d3b04a046da80736c6b20a788850b842a122af15a1e0295fcb",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "733eef94880cd840c8542f51ebd96addb825522810d7db8b6f5ee8498a3d66d3",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/pages/TeSettingsPage.qml": {
+      "blob": "1a0801ea37de025706764069564dbf50961fbe9c",
+      "path": "apps/texteditor/pages/TeSettingsPage.qml",
+      "sha256": "59e7faa9ff3da785dc5147192f187221ab5f0d380631bfcc52b6c290f1bb1ed2",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "6049a0775d6e2a5b7471eddc623ddf35b7528bbf394907cf53578afb4a5c2620",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/sheets/TeSaveAsSheet.qml": {
+      "blob": "1f57896670e2f330b5ee77ff8606d40b97e1e391",
+      "path": "apps/texteditor/sheets/TeSaveAsSheet.qml",
+      "sha256": "b128ae9f06301500abbc8bc7bb9de84e21bbc70bbae90c6d65ed2f6b9a230fa0",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "ba4b57cd56a1484112bec1fa4a4a3806ecfced26ee2a4f4afa37d4e15e6d5084",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/sheets/TeSheetHost.qml": {
+      "blob": "853fea1553395283b0eec8a2f0b454b0ee242ada",
+      "path": "apps/texteditor/sheets/TeSheetHost.qml",
+      "sha256": "bbaa8dd211c950eceb96af10145654ac394b5825b5ecfc52a6a1653044321eb5",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "71d8467db025ca77d6c738737f205cd15579db5e00e53bb8e9c9169e607f7521",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/texteditor/sheets/TeUnsavedSheet.qml": {
+      "blob": "fdefc9573930284dc37527a2cb229a062566c957",
+      "path": "apps/texteditor/sheets/TeUnsavedSheet.qml",
+      "sha256": "488a0085c6302d0510b9488a659cafcab2a3456ff87208941e7e89f51db37207",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "b3c040d2ddd6a8894803c99eefcfbb2db19514472fd5a83fdd539212a8dd953c",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/vitals/VitalsAppContent.qml": {
@@ -4300,6 +4860,14 @@
       "sha256": "316befbe4aaddb38a04667a46ee3e53ed5f6894308010ddcc246d2a2f16a0994",
       "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
       "transformed": "316befbe4aaddb38a04667a46ee3e53ed5f6894308010ddcc246d2a2f16a0994",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/assets/calculator-click.wav": {
+      "blob": "f7f7c0a12cc5b504e4d69dd4fef65bd3cfaba2b5",
+      "path": "assets/calculator-click.wav",
+      "sha256": "528295af18fe34e7c49afa673e523118f1346fd6593c27e71f32a659453929e2",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "528295af18fe34e7c49afa673e523118f1346fd6593c27e71f32a659453929e2",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/assets/data/default_preview_colors_dark.json": {
@@ -5302,6 +5870,22 @@
       "transformed": "39e2c15449e7fa75ebe3a29f3f99e2e9ee11b5ef36aebf4dda3d30e484635495",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
+    "qml/assets/icons/ii-calculator-symbolic.svg": {
+      "blob": "80ab61a33f92193e3d909f9b095ef5e7f9f0a32a",
+      "path": "assets/icons/ii-calculator-symbolic.svg",
+      "sha256": "c6a0a80b989c1ac2ccb38aa5022a419e6b7c818ddc06b3d22c07cc535e9d7429",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "c6a0a80b989c1ac2ccb38aa5022a419e6b7c818ddc06b3d22c07cc535e9d7429",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/assets/icons/ii-calculator.svg": {
+      "blob": "789f34f2e52a23e3d792c6ccb390bc49f85a5128",
+      "path": "assets/icons/ii-calculator.svg",
+      "sha256": "8c8dfc73d6568d537e5ae3e38ddaff98560b52912c5585cf1c10e8da4e417461",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "8c8dfc73d6568d537e5ae3e38ddaff98560b52912c5585cf1c10e8da4e417461",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
     "qml/assets/icons/ii-calendar-symbolic.svg": {
       "blob": "c661254c64cfd90d9b03b27a5dc7a576bbcf58ea",
       "path": "assets/icons/ii-calendar-symbolic.svg",
@@ -5388,6 +5972,22 @@
       "sha256": "3b410983a11a3c40a939e328e7dc3e22048a5ee266fb79ce696fc39eebbf2804",
       "since": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
       "transformed": "3b410983a11a3c40a939e328e7dc3e22048a5ee266fb79ce696fc39eebbf2804",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/assets/icons/ii-texteditor-symbolic.svg": {
+      "blob": "594289d02ba457722f79d3d4f29ac1cecd3e621a",
+      "path": "assets/icons/ii-texteditor-symbolic.svg",
+      "sha256": "13f81c97dee196e5205a09e7d27da4e1fc56b597a002cdb99a87efdbf2792829",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "13f81c97dee196e5205a09e7d27da4e1fc56b597a002cdb99a87efdbf2792829",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/assets/icons/ii-texteditor.svg": {
+      "blob": "f156d6896fae29a7d2e1edb4e372fdf5608cc6c7",
+      "path": "assets/icons/ii-texteditor.svg",
+      "sha256": "15e7e09b69c3835d9e3b6284cd1b5bdc6383a3d7afd7df2d07eada266da1ba65",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "15e7e09b69c3835d9e3b6284cd1b5bdc6383a3d7afd7df2d07eada266da1ba65",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/assets/icons/ii-tools-symbolic.svg": {
@@ -7559,11 +8159,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/common/Config.qml": {
-      "blob": "e060811a0ce7400ea23a0e93e3dc69a769c04ca0",
+      "blob": "c8a3d9541e92d2454a1db96fdec37156d07e892a",
       "path": "modules/common/Config.qml",
-      "sha256": "b08a07f62a7c4e5b0c8fe768883b0323ad725af0cbb475359ad6a4f44d821aab",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "8a0b966c4fcfe2f0b8918c0f28e4a66eacd585d28a0557be45768451732305c3",
+      "sha256": "a91dfbdc39a975adf3a6dacce3b2917b60d839f2ae218d079252a0ebccfb5401",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "055637003b7a5b177281db940e8345366bb0b0c1104393bb6df3f6f26ab045a5",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/common/DevToolsEngineHost.qml": {
@@ -7687,11 +8287,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/common/ShellActionRegistry.qml": {
-      "blob": "f9e1712c24db18e61de02ac2ede4e42dbd5f5cd2",
+      "blob": "5c90f8db27fa1ffc569095a075bc315a90946896",
       "path": "modules/common/ShellActionRegistry.qml",
-      "sha256": "c0d03a2373563bc82b829e84c954082d8bc4f6cedaf0e12caaca5cdd993d1d11",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "62a141b98b6220e890157091bfa5daa67661b33f421c1f981891c18b52c009bc",
+      "sha256": "efe2f4e35fff75c0d62973a65839e5edb80cbf0f79432df8ea513184faa23821",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "3e6bd1675f6cd9a2052e7f107ceb6a0e4ecdd066a29ddcbc09d481a928a35638",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/common/ShellModePolicy.qml": {
@@ -8207,11 +8807,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/common/functions/WidgetPlacement.qml": {
-      "blob": "bf91418a7ac63eb8823cb52350f82af4b51a9bbe",
+      "blob": "130cfb262bd7a8bb59b67503965a58a39974d7cc",
       "path": "modules/common/functions/WidgetPlacement.qml",
-      "sha256": "e513123dac26197296c3dc1b88dd19bec17e7e5f82a5cbc44a60b2939d6ca32b",
-      "since": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
-      "transformed": "3c2af80858ad8ed943ff58a1fa40fdf2c33a28b4de1169803435182da8249a4a",
+      "sha256": "2d1271240c8007d3cda6f4eb7420f2ed4004016138c2a6b5ebf6b2c27dce6ddb",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "b146f465d01f800bda2c7c841c9e6e02ca8a8a81b749ab5b9e2c3aeee93ce363",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/common/functions/WorkspaceLockUtils.qml": {
@@ -11111,11 +11711,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/common/widgets/MaterialSymbol.qml": {
-      "blob": "e65c376161fa4a2eac7d83be2618f3211a2e04c5",
+      "blob": "6f029195c0c6184dcc5c436007a313733ae64828",
       "path": "modules/common/widgets/MaterialSymbol.qml",
-      "sha256": "a2d3fcb5347f91ef56fab630c4c77057f535d35189a9617ab5c38191ce760e9b",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "27a9df5af090377913131016171db5da6b48158cb538d75b93c40ae4caa583d7",
+      "sha256": "5bea5892073d9c6b5af8d657eb5ad19fba6a3f9ee7f9536b4e16b607d1091f04",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "34a1033de6b7011a44f86b7ded67e5de5f65d0f8852bcb6ff21b3ce506c8ef43",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/common/widgets/MaterialTextArea.qml": {
@@ -11596,6 +12196,14 @@
       "sha256": "c0674779fc9ca81462471e06b3f44904301f5601ece5e37ee625cd11b3204036",
       "since": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
       "transformed": "6ac527b39d07f7e5ef5aa10407c962990bcaa092c85b884dce9cb2a2cc7823bf",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/modules/common/widgets/SmoothFillSymbol.qml": {
+      "blob": "d5b2cedb80fe87683b2292ff089194107d618442",
+      "path": "modules/common/widgets/SmoothFillSymbol.qml",
+      "sha256": "3005130fc0a48a86ee53bdda3bc1330021d54c24047e71589734b57fbc1065f3",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "13cc1c54f85719f16ba1657f3f3dc033bf782fc5eadfc340a3a2bf7634b53efe",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/common/widgets/SpectrumShaderEffect.qml": {
@@ -12822,11 +13430,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/shortcuts/DesktopFolderArt.qml": {
-      "blob": "706416ac3dca9b808cc99212d77e0342a0ff2bae",
+      "blob": "f5834ee83d6bfdd46dd09373eb2a53dc02846f15",
       "path": "modules/ii/background/shortcuts/DesktopFolderArt.qml",
-      "sha256": "a9c66feb01e7b0fe8cb3f224d0a83174f9738b5d365baccb0fb142b99e61a61c",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "2f3de940c7bba74adef4cb450a5a56d631df3bbcf407d7e58e1018ec6ace0674",
+      "sha256": "ca50ace729bdae40aad2f79485fe46c05e80af1c802261c6837b01af5b6cb456",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "42aa9fbdff822bfd02723aa6b7921a70138881742f86e62bda5d60a69752e38d",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/shortcuts/DesktopGroupFace.qml": {
@@ -13070,11 +13678,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/widgets/WidgetDelegate.qml": {
-      "blob": "a7551130d4cacd1102b9b6696c77afa3343cd762",
+      "blob": "2ff254dde1bfe2829a3e95ab7a34d62873f10a0c",
       "path": "modules/ii/background/widgets/WidgetDelegate.qml",
-      "sha256": "820d22ca0b2cf1a521d4f6a3cde00629561760eb2cac079a52a1d049a4b2d85c",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "21fe4b135a3000936d8771eb389b6973477a34c3a750f446b3ffb4ac3adadf16",
+      "sha256": "0312d2783eae1051fd1438c7eade9cfa840a2f6cadbb8a72a8821488bc2bb0af",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "f1625cfbbe41a11c4c6ceb42c866cfe492ca664fe5e1f2bdbcdb7d3b3c727970",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/widgets/WidgetDragMath.js": {
@@ -13086,11 +13694,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/widgets/WidgetStateManager.qml": {
-      "blob": "7b70d359f3f93370f25768772f0e83e010e87ad0",
+      "blob": "798ab0b4d542cc41dedf49f3735f05886ab99fbc",
       "path": "modules/ii/background/widgets/WidgetStateManager.qml",
-      "sha256": "6bf82fdd6107b5bbb2c9accdcad18e6ad86f0d07ee1276be6adce75ad0eba296",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "fff4bcd0e17625b06bdb33947225650a64eedfc0bbaca74afa292a04692c6cc6",
+      "sha256": "39ed4a06e672b8adeea2bbb9dd25fe3658cbefd0bedcf0a1ab5f5060c392b452",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "be4236e395d6af4aa1962a1aedbabc0476b3b27d542312776904f0189d13123f",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/widgets/WidgetTextEntry.qml": {
@@ -17566,11 +18174,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/clock/components/ClockProgressRing.qml": {
-      "blob": "5509d13c5be993e9ef9f95e2f08e67e7aae169fe",
+      "blob": "54658eeb807fc9b327494321d214083eeb540bdf",
       "path": "modules/ii/clock/components/ClockProgressRing.qml",
-      "sha256": "0f0687f8635c74bec595adce0514211ad576474740c6ea6db15cd90e16a04490",
-      "since": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
-      "transformed": "080ecf19d245c7aa6b625c45dac444346c062c16fdbc6491ffd7c43fc6b20e78",
+      "sha256": "f9b4685600b0672e638fefc24ad69590a42d89107dd38fc8cb3ac55bee5a9b90",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "d9840913a3dd63bc384ea945b09466aa75be72d84ed5bb24cef4876b87e850ad",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/clock/components/ClockRail.qml": {
@@ -20142,11 +20750,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/editMode/EditDesktopIconsPage.qml": {
-      "blob": "a3d0a0699570c2cc37f16004f9d4ab1146c7b99e",
+      "blob": "a4cdf5e366c5b0c8393500ad4e856659fd3643b7",
       "path": "modules/ii/editMode/EditDesktopIconsPage.qml",
-      "sha256": "2e9c08d754acc5d8d9377789501dfaa6f1d22270fa26cf2b13e71ec2e217c6c4",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "623914adc4d37f8baef5a8e24362b6080ca2cc006c4a13f6cd4d131dae39c0c7",
+      "sha256": "ca8559bd6b4f43225616f4ac86e6ced9f3bbaba155fd01b00fc5e72de4046cd5",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "d8248d141a5cc482a696cfe6cc0c96836d2eff9bbcb41199b4d076129c61d912",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/editMode/EditDockAppearancePage.qml": {
@@ -25081,11 +25689,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/settings/configs/hyprland/ShortcutsTab.qml": {
-      "blob": "74558a3ac6bac8d3dce3675479fabfd9f74dcd04",
+      "blob": "5ce31e7259e4a20a824e203674d615450715c9ec",
       "path": "modules/settings/configs/hyprland/ShortcutsTab.qml",
-      "sha256": "c28371dd0df3c58f24cd6b209ab74f22bb793d940526a0706f4e93ede456413c",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "f9970f3487c4d33dafa521cb393a32503407cc0ec1dbfad1f6226373cbb6faee",
+      "sha256": "d1ce8b6befb84f3f1bbea22446abb80ad12d1cb03472bd918d36fe3440e4e27b",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "062584dab8b2e8156bd66b30ac250e5c7cb2572976eba88527663caa4e6901b1",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/settings/configs/hyprland/ZscrollPluginCard.qml": {
@@ -25329,11 +25937,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/settings/configs/lockscreen/LockWidgetLayer.qml": {
-      "blob": "a1bc8f1f9ad0c365cdf83763ed71b3ce2c43d13e",
+      "blob": "83668555a80061d855c1710bd65ed9dba2848114",
       "path": "modules/settings/configs/lockscreen/LockWidgetLayer.qml",
-      "sha256": "5f971fc83066959512f4864a86b49412f6f9689a591420964ee095b6853edc39",
-      "since": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
-      "transformed": "f0cc841bf899446144e4c54d751f900bfe82d2a4eecf2a3a4da49fd7ca40c4fb",
+      "sha256": "7b0c99f32e566c341ccf11bb8f1178c0de53d45ff3386c0a042e7a9456a03884",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "7fbd4361ce3e9c617409cb490ac49663286ed18a530795fe6fe69d9287ff7858",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/settings/configs/network/BluetoothConnectedDeviceDelegate.qml": {
@@ -25377,11 +25985,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/settings/configs/overlays/AppCard.qml": {
-      "blob": "9bee0d7c9402aaaf17054fad1c00fce3384cccfa",
+      "blob": "b43ce23559dde4e151d2c604833718c64ad38bc6",
       "path": "modules/settings/configs/overlays/AppCard.qml",
-      "sha256": "e119e0f6fa10396378c83ca971df1b6a5bb7120e1495fd921ce2f2afb7479e20",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "81309b9f9aac2947cac2dcdf764cc67e18480fbf2098e23c51af5647b3d9412d",
+      "sha256": "6d05d9ccad0faca689a858785014e91da357c0441be98515c892dca94a3bc766",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "71ae10651b4c32f6328e295f368d4c36a8e6ef8293250c300bd7beb1c2dd5daf",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/settings/configs/overlays/KeyboardConfig.qml": {
@@ -29344,11 +29952,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/services/DefaultApps.qml": {
-      "blob": "b5068f2e11bb47297ae88f10c107718e99f48e9e",
+      "blob": "563f6e245b7b213d09667c35982914b255576021",
       "path": "services/DefaultApps.qml",
-      "sha256": "f9755b60b87da17b28bc757d3751aa44d8d497a878260701ef417fc195afa7a3",
-      "since": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
-      "transformed": "f71fc017cb95677b2b5caca441219950262a1ef94ffebbc479c1ca07184c327f",
+      "sha256": "0f9bfc960424c791c27e115c6edb9a5880944998bb393cbb8bda4fbf25bbfa28",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "df3cf57d8445b6747b3b19079c9806deda44ad0b0ab43cbd556cb0f3ac318efb",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/services/DepthEffect.qml": {
@@ -29880,11 +30488,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/services/LyricsService.qml": {
-      "blob": "35a7ead30a53e3ff682f1a5bcc3f379551eb5d95",
+      "blob": "b5e72e4e99a8ab947e3fed9722e53fa605c4dfc8",
       "path": "services/LyricsService.qml",
-      "sha256": "85c451a29c4c418834b25ed5fa5852ffbce214c15b453cdec6bee2b3180dd969",
-      "since": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
-      "transformed": "57f686ccd40e73b61c68679017dc5255d263676d8128cdc257695f26409ef019",
+      "sha256": "b11fd8de05e89a6ffb355d2525dcf0257ff9150798ee4abe9a5171ab3275a8e4",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "88ff321e08d11aa2bc9c9d937140e82c9dcb07cf32c307d71018caea5f86b18b",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/services/LyricsTranslation.qml": {
@@ -31455,12 +32063,52 @@
       "transformed": "8498956c12ed7033d4d0d476ad47e17920cf8f3d125c58b0eca237ebb9baab6a",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
+    "qml/services/calendarImports/GmailCalendarImport.qml": {
+      "blob": "43d7ebec872e66f329465b3f6b85dede018075a9",
+      "path": "services/calendarImports/GmailCalendarImport.qml",
+      "sha256": "bac3d1cbc52071673ed4d92269c06e74dbd1da6dc8760adaaa5b61b5a73b6895",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "2c23bbcb9f0ac8df4b7e37f29e2550bbda19a8ebed3a31c1f49970fe61bdb327",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/services/calendarImports/OutlookCalendarImport.qml": {
+      "blob": "7391590c2c26b0a79e83bd06d27567c73f91e75a",
+      "path": "services/calendarImports/OutlookCalendarImport.qml",
+      "sha256": "04b27c9edd169b8a1d5d7adedc4ce0c143ddb08db6c66115dc1562980c1d7bd1",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "58e6603a09ad62ecbd7715c16b9208c224d24699d1d05dd0d78866d2c04a1a8f",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/services/calendarImports/OutlookIcsImport.qml": {
+      "blob": "bbc1f4f6246843f3de9d3cb1ff9582ecd1440b95",
+      "path": "services/calendarImports/OutlookIcsImport.qml",
+      "sha256": "b9784a281aac2e91dde10c891da1cd4db092e5d0678d1d8f084ed21eda0e2381",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "7370c35df410e584c5ea40b5d16afcf0fb32628375195014c97b25ececec0529",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
     "qml/services/closedWindows/ClosedWindowsLogic.js": {
       "blob": "e69e53af22c49508367a5f4c4f11931ce5006149",
       "path": "services/closedWindows/ClosedWindowsLogic.js",
       "sha256": "cdd3673283734627ed750c5be28bc34dc42324f080407bcb6e943d2db89fb621",
       "since": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
       "transformed": "cdd3673283734627ed750c5be28bc34dc42324f080407bcb6e943d2db89fb621",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/services/desktopTools/CommandsService.qml": {
+      "blob": "6208923ee8e0e83c4ea184910773226560097070",
+      "path": "services/desktopTools/CommandsService.qml",
+      "sha256": "4aa63687636e91356992b5d9d5e6c7ba1c9e6252920cd29aa4dfbc63954f061c",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "d46873a2557ea64205f26294c79797b1f07a59a8c066369a42ffaabb72be1bf4",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/services/desktopTools/WorkspaceProfileService.qml": {
+      "blob": "7da736143fee9577de0d7caf507852f38f885f64",
+      "path": "services/desktopTools/WorkspaceProfileService.qml",
+      "sha256": "89af8129c824b5cc3f78d1e36279d644dd4fb8f1819166add9c59c527fad0a9b",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "f18d27984df44663ace2fbe41467c1b934c35b42a4f6b78030f7f7fa2476c59b",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/services/displayCalibration/DisplayCalibrationUtils.js": {
@@ -31501,6 +32149,30 @@
       "sha256": "a2bae0278f80ba1959e0158dd73627d84f54fea50385db20415b4010fd56e68c",
       "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
       "transformed": "6789d964eb9cd26a6ba43aa2602517f53ba6675f714483f212dd7781df09e335",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/services/imageBrowsers/BooruResponseData.qml": {
+      "blob": "c7ca92fa182bb2ed3c01ce3ae0ea14bf07b2bfd3",
+      "path": "services/imageBrowsers/BooruResponseData.qml",
+      "sha256": "5a68ffc6c66d5543568d878c672d35dc178998adc3d7af660c0bdaead2132128",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "ec23ff33942fe1ba8f9d54ba49fabe8346b799384cefcea39868778ac68ecbb5",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/services/imageBrowsers/WallpaperBrowser.qml": {
+      "blob": "c6fa60f0c3c0145c6fffbc9d1685a25d5c09e90f",
+      "path": "services/imageBrowsers/WallpaperBrowser.qml",
+      "sha256": "cabbe0bef5d430d6b54d30ae4965b3cd942f9fa3e18a971397e1595651d68115",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "2cdd1b8f4ebce8f1e8f4ee07f4c1d893a856375e8ce51fb2c5b86baabe70f27a",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/services/imageBrowsers/WallpaperResponseData.qml": {
+      "blob": "46f3ed8bcb5b4a11e93f3f42ea29c5d4e1e2adcf",
+      "path": "services/imageBrowsers/WallpaperResponseData.qml",
+      "sha256": "bbbfa612a1d8facf06865019e99bd9d361390bc3b7a82dfe16a48e95c3e4b3e4",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "5d50ac4c6f5e91bc26759e7296ac46c46bfb90da5167054b333e67af9f4e09e3",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/services/jobview_monitor.cpp": {
@@ -32024,19 +32696,19 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/translations/en_US.json": {
-      "blob": "4fc86248f98394f70af594993d44fb1fb461d1fe",
+      "blob": "8093412d6a7dd0a1e83d502aeb7e0ed0aa122df0",
       "path": "translations/en_US.json",
-      "sha256": "f247775df26ec54db273df12ed5f3ad915031015104e39c2e5305814960512b3",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "f247775df26ec54db273df12ed5f3ad915031015104e39c2e5305814960512b3",
+      "sha256": "2484618a07933efd9d4ea6c3184672e3b6c9e1d498f77035615550a88a899528",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "2484618a07933efd9d4ea6c3184672e3b6c9e1d498f77035615550a88a899528",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/translations/pt_BR.json": {
-      "blob": "89f35784da7c406889a213c4a3bdb6e21f14fd39",
+      "blob": "e81da03d952000a36f48e32718f4eededb86a53e",
       "path": "translations/pt_BR.json",
-      "sha256": "544e6d1781a760ec461eff271cf5680760f3db75f10c4e160600bab77176b4ea",
-      "since": "bb2c5683444dead983e163f8e1d9ee87082765bf",
-      "transformed": "544e6d1781a760ec461eff271cf5680760f3db75f10c4e160600bab77176b4ea",
+      "sha256": "9e56c80a0b1cbc3e7e9c6929c53999df28b096238b3e6dd8d3010ac219d5c5f9",
+      "since": "9de3d259a005e35610138c2304914a444b2af400",
+      "transformed": "9e56c80a0b1cbc3e7e9c6929c53999df28b096238b3e6dd8d3010ac219d5c5f9",
       "upstream": "P3DROVFX/ii-p3drovfx"
     }
   },

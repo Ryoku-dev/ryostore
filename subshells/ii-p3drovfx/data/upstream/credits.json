@@ -1348,6 +1348,66 @@
       "sha": "bb2c5683444dead983e163f8e1d9ee87082765bf",
       "subject": "feat(file-manager): add full support to fpt, ftps and ftpis and fix some UI problems",
       "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/bb2c5683444dead983e163f8e1d9ee87082765bf"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "02b1264fb6e482ceb824227b0d3ac98f82c4a799",
+      "subject": "fix: fix the progress bar from dock pomodoro using high cpu and avoid recoloring icons when using media mode",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/02b1264fb6e482ceb824227b0d3ac98f82c4a799"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "042f02d596c3350cbd707a440080df0c4b70f06b",
+      "subject": "fix(file-manager): prevent stuck 0% live notifications on small transfers",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/042f02d596c3350cbd707a440080df0c4b70f06b"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "d1fa4a58fb0837df3e575941254a2c7fdb324894",
+      "subject": "fix(iiLink): require sshfs for phone storage and explain when it is missing",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/d1fa4a58fb0837df3e575941254a2c7fdb324894"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "92112b363958c2f9cd66b72c689fcdcedccb8f76",
+      "subject": "feat(desktop): outlined folder symbols that fill on hover, as an option",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/92112b363958c2f9cd66b72c689fcdcedccb8f76"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "775109b88ef27d81ba7f210e8a247892ea4dce02",
+      "subject": "fix(desktop): cross-fade folder symbols between outlined and filled",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/775109b88ef27d81ba7f210e8a247892ea4dce02"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "2b000efab8cdcfb8e89c9016be9a93d8482710a9",
+      "subject": "feat(desktop): folder symbols grow as they fill, instead of turning bold",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2b000efab8cdcfb8e89c9016be9a93d8482710a9"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "a41eebdb357589414938a6459cf0f063f5b029e6",
+      "subject": "feat(apps): add a text editor to the shell",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a41eebdb357589414938a6459cf0f063f5b029e6"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "802974d21f5a04519ab3cb37e31b5c97c7a5baec",
+      "subject": "feat(apps): add a calculator app to the shell",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/802974d21f5a04519ab3cb37e31b5c97c7a5baec"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "2479041abb51b126517ced6cffb0c2723078eb9f",
+      "subject": "fix(presets): preserve widget scale and adapt placement across displays",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2479041abb51b126517ced6cffb0c2723078eb9f"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "9de3d259a005e35610138c2304914a444b2af400",
+      "subject": "fix(glass): clamp monitor-edge sample padding",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/9de3d259a005e35610138c2304914a444b2af400"
     }
   ]
 }

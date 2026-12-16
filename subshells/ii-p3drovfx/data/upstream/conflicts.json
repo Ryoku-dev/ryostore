@@ -694,6 +694,31 @@
       "path": "modules/common/Directories.qml",
       "reason": "the Ryoku adapter lacks what merged files now use: studyPath (used by qml/apps/services/StudyService.qml, qml/modules/common/dashboardWidgets/todo/NewTaskSheet.qml, qml/services/StudyAutomations.qml); todoRemoteCachePath (used by qml/apps/services/Todo.qml)",
       "target": "qml/modules/common/Directories.qml"
+    },
+    {
+      "path": "apps/calculator.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/calculator.qml"
+    },
+    {
+      "path": "apps/services/CalculatorService.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (hyprctl); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/services/CalculatorService.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/services/CalculatorService.qml"
+    },
+    {
+      "path": "apps/texteditor.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/texteditor.qml"
+    },
+    {
+      "path": "apps/texteditor/editor/TeHighlighterBridge.qml",
+      "reason": "not allowed by the store's checks: QML module 'TextEditorHighlighter' is not a platform module, a folder under one of [shell] modules, or listed in requires.qmlModules",
+      "target": "qml/apps/texteditor/editor/TeHighlighterBridge.qml"
+    },
+    {
+      "path": "services/maintenance/QuickshellRebuild.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/maintenance/QuickshellRebuild.qml"
     }
   ],
   "schema": 1
