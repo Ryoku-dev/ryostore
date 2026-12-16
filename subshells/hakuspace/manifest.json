@@ -278,8 +278,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "e8d0723de729004c160b34ffd5f94d7e337a831fa2e833449dd67dd4b70468bf",
-      "size": 78142,
+      "sha256": "f5b111f845bb4e9c3b2b100e9084b983d382924417e15d7a1c50fee979f7e348",
+      "size": 78587,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -342,8 +342,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "d098113d39b7c5864078bb6e379932abdc93e1df8888e89ad06efff8b41bc5c8",
-      "size": 161194,
+      "sha256": "9d3b69acb32d143285187dce82dceeb998d52bedcb3df68803f94e3d887b8557",
+      "size": 162638,
       "source": "data/keybindings.json"
     },
     {
@@ -478,8 +478,8 @@
       "destination": "data/upstream/UPDATE.md",
       "install": true,
       "mode": "0644",
-      "sha256": "22d4b3c9eb5856e210352d4d82b03e9295d298e589678489e80ec039077fee7c",
-      "size": 5113,
+      "sha256": "3af473430d914a4d112188035adc1fe8e3b356a8833a7aa32854f6a79796c51e",
+      "size": 16215,
       "source": "data/upstream/UPDATE.md"
     },
     {
@@ -502,8 +502,8 @@
       "destination": "data/upstream/credits.json",
       "install": true,
       "mode": "0644",
-      "sha256": "bba33d89b3b15d0bee406bef0d98de90c46e9b7e35f8fcb136b22397473d481d",
-      "size": 14878,
+      "sha256": "6a683b55ba60e83937380e537ca4ddb7c8ec1801992f59c753df48a2a1be9aa7",
+      "size": 16897,
       "source": "data/upstream/credits.json"
     },
     {
@@ -518,7 +518,7 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "38011724b1a4b5ddfa279d7eda5be81919a37e219d450eb95993fefb858af3be",
+      "sha256": "66212d9c30762a01e6f203dfebf6510a14e6269f6359cf02a201d8f6882db6f4",
       "size": 40190,
       "source": "data/upstream/integration.json"
     },
@@ -526,16 +526,16 @@
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "f520ca25e88d8c8a7988517eafbbbb62553f56cc9c509e765e7d33b206e0a158",
-      "size": 124927,
+      "sha256": "32ab4c84a10d860f510be954c33404c6fc8d9e56fa480992940c05ebf9c9b61f",
+      "size": 135563,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "data/upstream/report.json",
       "install": true,
       "mode": "0644",
-      "sha256": "0428f47d146af8db6c4e6d7c3be16ac35a1ef887bb4ae48bb492e9c2dabc9f58",
-      "size": 6661,
+      "sha256": "bd92a0811512917ea9d329b70e92dcaf65f81057152a83f2d3ffbb70954d0aab",
+      "size": 59183,
       "source": "data/upstream/report.json"
     },
     {
@@ -998,8 +998,8 @@
       "destination": "qml/hakuspace/components/AgentPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "27da4301c2da2090aacebc0f2e6dd56af18cc87b933d7622ce4f2a55f292f6ce",
-      "size": 7320,
+      "sha256": "2a7b7a5ecbf58444bd55dfd537d29123243b1907e98f6f68e79f8560a2c9bd54",
+      "size": 7376,
       "source": "qml/hakuspace/components/AgentPanel.qml"
     },
     {
@@ -1046,8 +1046,8 @@
       "destination": "qml/hakuspace/components/LeftBar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "dc6e70b111ec7c3495ab81eabf0aa87cae707a4224f43cbc3cb648846481dd71",
-      "size": 6436,
+      "sha256": "8b5d3d3fcd4b8fac484351ae0a0713033c0f10a0a6be368d99eda0b265598cb9",
+      "size": 6532,
       "source": "qml/hakuspace/components/LeftBar.qml"
     },
     {
@@ -1086,8 +1086,8 @@
       "destination": "qml/hakuspace/components/RoundedScreen.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c21f1942c87826cd5c477f366faddb2cf6d692df85f0daa9c69640f37eeeb44f",
-      "size": 6476,
+      "sha256": "41b54198e7ab0543961fe1927b91826a818fdd91a7067c5d2cc92a7ce28b6236",
+      "size": 7637,
       "source": "qml/hakuspace/components/RoundedScreen.qml"
     },
     {
@@ -1110,8 +1110,8 @@
       "destination": "qml/hakuspace/components/Taskbar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "07e6200528bde8ce4c22112542defa244ff12af6b5c56721404a5c98c18ad33c",
-      "size": 12868,
+      "sha256": "57b94f68306d2a87dcadb99a095e229e3cee014f962a11941e55a4199c4e01cb",
+      "size": 12958,
       "source": "qml/hakuspace/components/Taskbar.qml"
     },
     {
@@ -1126,8 +1126,8 @@
       "destination": "qml/hakuspace/components/TopBar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d129c3bad9bd43436696a4e9ddc90401a59383d94108418bd87e38c56eaa24f2",
-      "size": 8163,
+      "sha256": "b6f5208c69f955beb059956c200418f31cd89113d9c0c25522c291e7e0e34645",
+      "size": 8259,
       "source": "qml/hakuspace/components/TopBar.qml"
     },
     {
@@ -1299,6 +1299,14 @@
       "source": "qml/hakuspace/components/actionmenu/qmldir"
     },
     {
+      "destination": "qml/hakuspace/components/agent/AgentBackground.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cdeefae8197c1d0a928af7a7a12cfd5ea16e196abf4502f80de90ef3dd22c013",
+      "size": 8100,
+      "source": "qml/hakuspace/components/agent/AgentBackground.qml"
+    },
+    {
       "destination": "qml/hakuspace/components/agent/AgentOutcomeDetails.qml",
       "install": true,
       "mode": "0644",
@@ -1310,8 +1318,8 @@
       "destination": "qml/hakuspace/components/agent/AgentSurface.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "52b341a7d8a0666ab3a19efb0ba18027e60b3bd7ff4df59b88b7ea908381ca33",
-      "size": 106215,
+      "sha256": "cb4405f9a632c452c3e5a912b1a0dc452903a6ce64d9a7581684783bbc812dd6",
+      "size": 111982,
       "source": "qml/hakuspace/components/agent/AgentSurface.qml"
     },
     {
@@ -1323,6 +1331,14 @@
       "source": "qml/hakuspace/components/agent/AgentTrigger.qml"
     },
     {
+      "destination": "qml/hakuspace/components/agent/CharacterPose.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0c77a0cde6d75c4c6d0374a4e2c2d3e90ec660b394dde6ef76b141af41c66318",
+      "size": 2404,
+      "source": "qml/hakuspace/components/agent/CharacterPose.qml"
+    },
+    {
       "destination": "qml/hakuspace/components/agent/ChatText.js",
       "install": true,
       "mode": "0644",
@@ -1331,11 +1347,139 @@
       "source": "qml/hakuspace/components/agent/ChatText.js"
     },
     {
+      "destination": "qml/hakuspace/components/agent/WelcomeCharacter.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "75bac83b28a1bf07813cbaeb36842f89ea67d000fdb85ae10a78a50016b6966b",
+      "size": 4188,
+      "source": "qml/hakuspace/components/agent/WelcomeCharacter.qml"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/cloud.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a46135154375f47f06dd9c92f8e333aceece933a147bdec15694b60ab3cf5fad",
+      "size": 332,
+      "source": "qml/hakuspace/components/agent/assets/background/cloud.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/poses/confused.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0ee47077da48637d3f849c83cc4a637c129eaf2f2e71ebd9d463fd84dad0361b",
+      "size": 853,
+      "source": "qml/hakuspace/components/agent/assets/background/poses/confused.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/poses/head-static.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e3469549796087e156b67df61d3b66268352e02d244262410df193091fc1a767",
+      "size": 877,
+      "source": "qml/hakuspace/components/agent/assets/background/poses/head-static.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/poses/head.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "60f66e13eb5d3f1728164e9aa83bd2fe1ba952da8853be303f9790b2bbda79b8",
+      "size": 568,
+      "source": "qml/hakuspace/components/agent/assets/background/poses/head.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/poses/listening.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "57494535d5b0092fde36389e9b7870f853cbc37e8686d109fb88554a62eb5922",
+      "size": 674,
+      "source": "qml/hakuspace/components/agent/assets/background/poses/listening.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/poses/responding.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fa3fc7e6a2d7943e4ad4af36e5db1ed0aa0ada1bbdaeedb9582583a1d7b21a35",
+      "size": 833,
+      "source": "qml/hakuspace/components/agent/assets/background/poses/responding.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/poses/resting.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9525422eb8eee5731c2f95a39e9382faeb74f11ee5673f3abaa4b60e154668ee",
+      "size": 916,
+      "source": "qml/hakuspace/components/agent/assets/background/poses/resting.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/poses/thinking.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3280d7329938a66d9215e44fbab8409ca107648e4f25c983e6dc62538a19aa13",
+      "size": 899,
+      "source": "qml/hakuspace/components/agent/assets/background/poses/thinking.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/welcome.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "79604d9b95335e92f3453177a95ca1ed23e6e27020f5509bbb31c8e3d6509984",
+      "size": 1524,
+      "source": "qml/hakuspace/components/agent/assets/background/welcome.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/welcome/ahoge.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5649fa347eb9c7151424c15cd058992bd9ddc4499e19d1907fe7be60d9779f19",
+      "size": 238,
+      "source": "qml/hakuspace/components/agent/assets/background/welcome/ahoge.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/welcome/bangs.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "789adb525c4fae9a50588275f4c4c5da9c0b664d75970805ba25989e033b15a9",
+      "size": 291,
+      "source": "qml/hakuspace/components/agent/assets/background/welcome/bangs.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/welcome/body.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5fb4da412e51b013e9b637a941366a22d8d7d91050b05262d914225d86f012c4",
+      "size": 1245,
+      "source": "qml/hakuspace/components/agent/assets/background/welcome/body.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/welcome/hair-back.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d1b7aaaa5d742819cc3921fcca39e7fe22acb6ac4c24491c1d537618f6817308",
+      "size": 281,
+      "source": "qml/hakuspace/components/agent/assets/background/welcome/hair-back.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/welcome/hair-left.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bcee3b496d6feb8452afaaddff2740659071262f5db884fabca3ae257e54fa19",
+      "size": 359,
+      "source": "qml/hakuspace/components/agent/assets/background/welcome/hair-left.svg"
+    },
+    {
+      "destination": "qml/hakuspace/components/agent/assets/background/welcome/hair-right.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0ac62b6f22331af0428653512f5271813baf16c77326cbcb07948301f7673f18",
+      "size": 252,
+      "source": "qml/hakuspace/components/agent/assets/background/welcome/hair-right.svg"
+    },
+    {
       "destination": "qml/hakuspace/components/appbar/AppBarContent.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a3c864341769cf3a618c57107e64bc4801d0530db034a83138a9b97b14428cbf",
-      "size": 18372,
+      "sha256": "32a525e07a572d6bf7ad9fb314359957ab06b768b5d292f06248838450327cfb",
+      "size": 21066,
       "source": "qml/hakuspace/components/appbar/AppBarContent.qml"
     },
     {
@@ -1366,8 +1510,8 @@
       "destination": "qml/hakuspace/components/bar/LeftStatusModules.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9d1ea58084e6529d3653980a88ab2c4eb7afd208ea20d3c288f4f2dfdc6b375e",
-      "size": 8638,
+      "sha256": "ef38a7d32597530c1c809bd83490baa2ab8e237449229c3471a6e78c5181be7f",
+      "size": 9541,
       "source": "qml/hakuspace/components/bar/LeftStatusModules.qml"
     },
     {
@@ -1382,8 +1526,8 @@
       "destination": "qml/hakuspace/components/bar/StatusModules.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0cd613068e467afa00b9300fca64725ef9f8265d394a4004a0f63cc20d089dc3",
-      "size": 12018,
+      "sha256": "55d82376f061324f08ff4a20f40bd6101802fc6071ee52ae9a739b3ea522c017",
+      "size": 13003,
       "source": "qml/hakuspace/components/bar/StatusModules.qml"
     },
     {
@@ -1630,8 +1774,8 @@
       "destination": "qml/hakuspace/components/dock/DockItem.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e2e5ab648bcd189023485c702a6040fec2605f1dc8e296a2f40c0c638d014e34",
-      "size": 8245,
+      "sha256": "207c7a66eebd067e3981c1f22e661e891d3d7c8ce8a1727f25bb823c61594405",
+      "size": 8686,
       "source": "qml/hakuspace/components/dock/DockItem.qml"
     },
     {
@@ -1750,8 +1894,8 @@
       "destination": "qml/hakuspace/components/hakumenu/HakuMenuAttachedFlare.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a6a7634d184426ccc6c9cd332449011567821d0622399d6c08d657313f76ffe9",
-      "size": 21558,
+      "sha256": "5b5698a5efbc1d581bb3d4a5340ad911230d85fa16fedee449e3de7c9b97572a",
+      "size": 21613,
       "source": "qml/hakuspace/components/hakumenu/HakuMenuAttachedFlare.qml"
     },
     {
@@ -1790,8 +1934,8 @@
       "destination": "qml/hakuspace/components/hakumenu/HakuMenuRoot.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "746d1619264a1cf2ff8cd5642a593f77824a523dc3a3bd0d886e657daf5f44d7",
-      "size": 14067,
+      "sha256": "73c9dbb9f5903849854568e97e7434c7e1f378fd622fe8f1b3e8f8dcecf8f0db",
+      "size": 14831,
       "source": "qml/hakuspace/components/hakumenu/HakuMenuRoot.qml"
     },
     {
@@ -2603,6 +2747,14 @@
       "source": "qml/hakuspace/services/ChromeLayout.qml"
     },
     {
+      "destination": "qml/hakuspace/services/ChromeSettingsState.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "094472f9a72ec8178f2bce899750efda4404153c856eb3f66ccba05d95ade3c6",
+      "size": 4382,
+      "source": "qml/hakuspace/services/ChromeSettingsState.qml"
+    },
+    {
       "destination": "qml/hakuspace/services/ClipboardHistory.qml",
       "install": true,
       "mode": "0644",
@@ -2681,6 +2833,14 @@
       "sha256": "a84e41f5e1201aaf0c5f393266c60ed7f5d7bb617c3e5df046ed842c68d6f6fe",
       "size": 10448,
       "source": "qml/hakuspace/services/GeneralMenuService.qml"
+    },
+    {
+      "destination": "qml/hakuspace/services/GeometrySettingsState.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cafc6bb70c5fedd2cb2da0d6ad1f74e733be497165c50743133c50bfbf2f556f",
+      "size": 2126,
+      "source": "qml/hakuspace/services/GeometrySettingsState.qml"
     },
     {
       "destination": "qml/hakuspace/services/HAnimation.qml",
@@ -2982,7 +3142,7 @@
   "id": "hakuspace",
   "parts": {
     "bar": {
-      "bytes": 1328533,
+      "bytes": 1341507,
       "files": [
         "qml/components/bar/hakuspace/Main.qml",
         "qml/components/shared/Utilities.qml",
@@ -3091,7 +3251,9 @@
         "qml/hakuspace/components/top/WallpaperGroup.qml",
         "qml/hakuspace/components/top/WindowTitle.qml",
         "qml/hakuspace/components/top/Workspaces.qml",
-        "qml/hakuspace/components/top/qmldir"
+        "qml/hakuspace/components/top/qmldir",
+        "qml/hakuspace/services/ChromeSettingsState.qml",
+        "qml/hakuspace/services/GeometrySettingsState.qml"
       ]
     },
     "clipboard/hakuspace-clipboard": {
@@ -3271,7 +3433,7 @@
       ]
     },
     "desktop": {
-      "bytes": 3859303,
+      "bytes": 3981921,
       "files": [
         "adapters/qml/hakuspace/services/AgendaStore.qml",
         "adapters/qml/hakuspace/services/AppState.qml",
@@ -3422,10 +3584,28 @@
         "qml/hakuspace/components/actionmenu/pages/ExitPage.qml",
         "qml/hakuspace/components/actionmenu/pages/PowerPage.qml",
         "qml/hakuspace/components/actionmenu/pages/RecordPage.qml",
+        "qml/hakuspace/components/agent/AgentBackground.qml",
         "qml/hakuspace/components/agent/AgentOutcomeDetails.qml",
         "qml/hakuspace/components/agent/AgentSurface.qml",
         "qml/hakuspace/components/agent/AgentTrigger.qml",
+        "qml/hakuspace/components/agent/CharacterPose.qml",
         "qml/hakuspace/components/agent/ChatText.js",
+        "qml/hakuspace/components/agent/WelcomeCharacter.qml",
+        "qml/hakuspace/components/agent/assets/background/cloud.svg",
+        "qml/hakuspace/components/agent/assets/background/poses/confused.svg",
+        "qml/hakuspace/components/agent/assets/background/poses/head-static.svg",
+        "qml/hakuspace/components/agent/assets/background/poses/head.svg",
+        "qml/hakuspace/components/agent/assets/background/poses/listening.svg",
+        "qml/hakuspace/components/agent/assets/background/poses/responding.svg",
+        "qml/hakuspace/components/agent/assets/background/poses/resting.svg",
+        "qml/hakuspace/components/agent/assets/background/poses/thinking.svg",
+        "qml/hakuspace/components/agent/assets/background/welcome.svg",
+        "qml/hakuspace/components/agent/assets/background/welcome/ahoge.svg",
+        "qml/hakuspace/components/agent/assets/background/welcome/bangs.svg",
+        "qml/hakuspace/components/agent/assets/background/welcome/body.svg",
+        "qml/hakuspace/components/agent/assets/background/welcome/hair-back.svg",
+        "qml/hakuspace/components/agent/assets/background/welcome/hair-left.svg",
+        "qml/hakuspace/components/agent/assets/background/welcome/hair-right.svg",
         "qml/hakuspace/components/appbar/AppBarContent.qml",
         "qml/hakuspace/components/appbar/AppBarMenuContent.qml",
         "qml/hakuspace/components/appbar/AppBarTooltip.qml",
@@ -3566,12 +3746,14 @@
         "qml/hakuspace/components/windownav/WindowPreview.qml",
         "qml/hakuspace/config/README.md",
         "qml/hakuspace/services/AgentSettingsStore.qml",
+        "qml/hakuspace/services/ChromeSettingsState.qml",
+        "qml/hakuspace/services/GeometrySettingsState.qml",
         "screenshots/hikai-1.webp",
         "screenshots/hikai-2.webp"
       ]
     },
     "dock/hakuspace-dock": {
-      "bytes": 510101,
+      "bytes": 517618,
       "files": [
         "qml/components/dock/hakuspace-dock/Main.qml",
         "qml/hakuspace/components/DockBar.qml",
@@ -3591,11 +3773,12 @@
         "qml/hakuspace/components/flare/FlareGeometry.js",
         "qml/hakuspace/components/flare/FlareHost.qml",
         "qml/hakuspace/components/flare/FlareMorph.qml",
-        "qml/hakuspace/components/flare/FlareSurface.qml"
+        "qml/hakuspace/components/flare/FlareSurface.qml",
+        "qml/hakuspace/services/ChromeSettingsState.qml"
       ]
     },
     "launcher/hakuspace-hakumenu": {
-      "bytes": 1001671,
+      "bytes": 1006872,
       "files": [
         "qml/components/launcher/hakuspace-hakumenu/Main.qml",
         "qml/components/shared/Utilities.qml",
@@ -3660,7 +3843,8 @@
         "qml/hakuspace/components/taskmanager/glassgrid/TaskManagerMotion.js",
         "qml/hakuspace/components/taskmanager/glassgrid/TaskProcessPane.qml",
         "qml/hakuspace/components/taskmanager/glassgrid/TaskProcessRow.qml",
-        "qml/hakuspace/components/taskmanager/glassgrid/TaskWaterGauge.qml"
+        "qml/hakuspace/components/taskmanager/glassgrid/TaskWaterGauge.qml",
+        "qml/hakuspace/services/ChromeSettingsState.qml"
       ]
     },
     "lockscreen/hakuspace-lock": {

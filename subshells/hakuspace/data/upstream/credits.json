@@ -329,6 +329,48 @@
       "sha": "91f28c2e9e4244e5065c5acc3f525092e51a3bca",
       "subject": "feat(hikai): show periodic prompt overlay in topbar autohide mode (#42)",
       "url": "https://github.com/hakuimaku/hakuspace/commit/91f28c2e9e4244e5065c5acc3f525092e51a3bca"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "238736b4843a01dc3eaa4a94a7105bf8c7423329",
+      "subject": "feat: integrate attested Settings providers for Tensey V6 (#43)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/238736b4843a01dc3eaa4a94a7105bf8c7423329"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "06b327f4848631ac258523fc8c5a341cc1a404c5",
+      "subject": "fix(wallpaper): detect Niri from the current session",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/06b327f4848631ac258523fc8c5a341cc1a404c5"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "0baa1bdc074603fbd0124eacbe629a0e40fadfc2",
+      "subject": "fix(hikai): append agent messages incrementally and reuse transcript delegates",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/0baa1bdc074603fbd0124eacbe629a0e40fadfc2"
+    },
+    {
+      "author": "Daffa Maulana Satria",
+      "sha": "74c0e949795dd74965afa8548a23f3e7bd383f18",
+      "subject": "fix(screenshot): guard against overlapping capture sessions (#44)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/74c0e949795dd74965afa8548a23f3e7bd383f18"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "cc83357e7d9d452053f9c64226ae4f6b554e0c8e",
+      "subject": "docs(readme): credit Arucaden for all merged contributions",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/cc83357e7d9d452053f9c64226ae4f6b554e0c8e"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "8b14912cbc5d3c6b8eb7a6c8ee11a21c0e83617b",
+      "subject": "fix(agent): enhance setup card with scrolling logs and dynamic messages",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/8b14912cbc5d3c6b8eb7a6c8ee11a21c0e83617b"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "1376199a7aa4dd641533b3344a33e61b59570e3d",
+      "subject": "fix(agent): restore the last selected mode when reopening the panel",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/1376199a7aa4dd641533b3344a33e61b59570e3d"
     }
   ]
 }

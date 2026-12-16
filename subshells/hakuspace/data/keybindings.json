@@ -3725,6 +3725,26 @@
     {
       "inventory": [
         {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "f09d6ff1e7fc748c",
+          "line": 1389,
+          "source": "src/home/.config/quickshell/hakuspace/components/NavigationPanel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "sequence: StandardKey.Cancel",
+          "id": "de56a75620d71ed4",
+          "line": 1390,
+          "source": "src/home/.config/quickshell/hakuspace/components/NavigationPanel.qml"
+        }
+      ],
+      "path": "src/home/.config/quickshell/hakuspace/components/NavigationPanel.qml",
+      "sha256": "ad46ae8d4149e76e9ce1be9a0cd2e27331b793cbc1639fdbabf6f550229da052"
+    },
+    {
+      "inventory": [
+        {
           "chord": "SUPER+SHIFT+SLASH",
           "definition": "Mod+Shift+Slash { show-hotkey-overlay; }",
           "id": "7bbd7973e6f7e3ae",
@@ -3894,15 +3914,15 @@
         },
         {
           "chord": "SUPER+P",
-          "definition": "Mod+P            hotkey-overlay-title=\"Screenshot Region\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/screenshot.sh\"; }",
-          "id": "8020ddb809900e20",
+          "definition": "Mod+P            repeat=false hotkey-overlay-title=\"Screenshot Region\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/screenshot.sh\"; }",
+          "id": "d8bfac2510a37408",
           "line": 39,
           "source": "src/home/.config/niri/keybinds.kdl"
         },
         {
           "chord": "SUPER+SHIFT+P",
-          "definition": "Mod+Shift+P      hotkey-overlay-title=\"Screenshot Fullscreen\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/screenshot.sh --fullscreen\"; }",
-          "id": "36d597a6bbc6226d",
+          "definition": "Mod+Shift+P      repeat=false hotkey-overlay-title=\"Screenshot Fullscreen\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/screenshot.sh --fullscreen\"; }",
+          "id": "ac2e44b10379dfd9",
           "line": 40,
           "source": "src/home/.config/niri/keybinds.kdl"
         },
@@ -4370,27 +4390,49 @@
         }
       ],
       "path": "src/home/.config/niri/keybinds.kdl",
-      "sha256": "9ea4c0de5b1cd1fbd07673a4bc8732f20a9a83fa42486465554f29dac1bd1acb"
+      "sha256": "b84fe8d0bd3c5b60ed37e2fd4d63e259b2dbf2cf12660c2c96f363aa560eb800"
     },
     {
       "inventory": [
         {
           "chord": "",
           "definition": "Shortcut {",
-          "id": "f09d6ff1e7fc748c",
-          "line": 1389,
-          "source": "src/home/.config/quickshell/hakuspace/components/NavigationPanel.qml"
+          "id": "dd261e852571a6f0",
+          "line": 100,
+          "source": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuRoot.qml"
+        },
+        {
+          "chord": "CTRL+LEFT",
+          "chords": [
+            "CTRL+LEFT",
+            "ALT+LEFT"
+          ],
+          "definition": "sequences: [\"Ctrl+Left\", \"Alt+Left\"]",
+          "id": "fb3323a339c72c42",
+          "line": 101,
+          "source": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuRoot.qml"
         },
         {
           "chord": "",
-          "definition": "sequence: StandardKey.Cancel",
-          "id": "de56a75620d71ed4",
-          "line": 1390,
-          "source": "src/home/.config/quickshell/hakuspace/components/NavigationPanel.qml"
+          "definition": "Shortcut {",
+          "id": "f4f4dad475fc2c92",
+          "line": 109,
+          "source": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuRoot.qml"
+        },
+        {
+          "chord": "CTRL+RIGHT",
+          "chords": [
+            "CTRL+RIGHT",
+            "ALT+RIGHT"
+          ],
+          "definition": "sequences: [\"Ctrl+Right\", \"Alt+Right\"]",
+          "id": "d1696a37adecd892",
+          "line": 110,
+          "source": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuRoot.qml"
         }
       ],
-      "path": "src/home/.config/quickshell/hakuspace/components/NavigationPanel.qml",
-      "sha256": "ad46ae8d4149e76e9ce1be9a0cd2e27331b793cbc1639fdbabf6f550229da052"
+      "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuRoot.qml",
+      "sha256": "73c9dbb9f5903849854568e97e7434c7e1f378fd622fe8f1b3e8f8dcecf8f0db"
     }
   ]
 }

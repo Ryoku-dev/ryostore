@@ -2012,7 +2012,7 @@
       "downloadPaused": true,
       "id": "hakuspace",
       "manifest": "manifest.json",
-      "manifestSha256": "5f473067afbf0e30f4b7c27ddcd956b512ab56a7abc53c99dc81dafadf1ce99a",
+      "manifestSha256": "937a6513e51ac1eb42ad739a0e34528043836eb0e127a77bab02396304f52efd",
       "metadata": {
         "standaloneBar": true
       },
@@ -2021,8 +2021,8 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 1328533,
-          "files": 185,
+          "bytes": 1341507,
+          "files": 187,
           "name": "HakuSpace"
         },
         "clipboard/hakuspace-clipboard": {
@@ -2066,18 +2066,18 @@
           "name": "HakuSpace Yellow"
         },
         "desktop": {
-          "bytes": 3859303,
-          "files": 372,
+          "bytes": 3981921,
+          "files": 392,
           "name": "HakuSpace"
         },
         "dock/hakuspace-dock": {
-          "bytes": 510101,
-          "files": 96,
+          "bytes": 517618,
+          "files": 97,
           "name": "HakuSpace Dockbar"
         },
         "launcher/hakuspace-hakumenu": {
-          "bytes": 1001671,
-          "files": 141,
+          "bytes": 1006872,
+          "files": 142,
           "name": "HakuMenu"
         },
         "lockscreen/hakuspace-lock": {

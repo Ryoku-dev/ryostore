@@ -4,32 +4,541 @@
     "native": "not run by updater",
     "owner": "required"
   },
-  "acceptedRevision": "91f28c2e9e4244e5065c5acc3f525092e51a3bca",
+  "acceptedRevision": "1376199a7aa4dd641533b3344a33e61b59570e3d",
   "adopted": [
-    "qml/hakuspace/components/CenterPromptOverlay.qml"
+    "qml/hakuspace/components/agent/AgentBackground.qml",
+    "qml/hakuspace/components/agent/CharacterPose.qml",
+    "qml/hakuspace/components/agent/WelcomeCharacter.qml",
+    "qml/hakuspace/components/agent/assets/background/cloud.svg",
+    "qml/hakuspace/components/agent/assets/background/poses/confused.svg",
+    "qml/hakuspace/components/agent/assets/background/poses/head-static.svg",
+    "qml/hakuspace/components/agent/assets/background/poses/head.svg",
+    "qml/hakuspace/components/agent/assets/background/poses/listening.svg",
+    "qml/hakuspace/components/agent/assets/background/poses/responding.svg",
+    "qml/hakuspace/components/agent/assets/background/poses/resting.svg",
+    "qml/hakuspace/components/agent/assets/background/poses/thinking.svg",
+    "qml/hakuspace/components/agent/assets/background/welcome.svg",
+    "qml/hakuspace/components/agent/assets/background/welcome/ahoge.svg",
+    "qml/hakuspace/components/agent/assets/background/welcome/bangs.svg",
+    "qml/hakuspace/components/agent/assets/background/welcome/body.svg",
+    "qml/hakuspace/components/agent/assets/background/welcome/hair-back.svg",
+    "qml/hakuspace/components/agent/assets/background/welcome/hair-left.svg",
+    "qml/hakuspace/components/agent/assets/background/welcome/hair-right.svg",
+    "qml/hakuspace/services/ChromeSettingsState.qml",
+    "qml/hakuspace/services/GeometrySettingsState.qml"
   ],
   "automaticMerge": false,
   "blockers": [],
-  "candidate": "91f28c2e9e4244e5065c5acc3f525092e51a3bca",
+  "candidate": "1376199a7aa4dd641533b3344a33e61b59570e3d",
   "changes": [
     {
       "components": [
         "shared"
       ],
-      "disposition": "adopted",
-      "local": "qml/hakuspace/components/CenterPromptOverlay.qml",
-      "new": "src/home/.config/quickshell/hakuspace/components/CenterPromptOverlay.qml",
-      "old": "src/home/.config/quickshell/hakuspace/components/CenterPromptOverlay.qml",
+      "disposition": "excluded: Upstream documentation and screenshots; README.md credits the project and links them.",
+      "local": null,
+      "new": "README.md",
+      "old": "README.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Upstream documentation and screenshots; README.md credits the project and links them.",
+      "local": null,
+      "new": "docs/core/settings-schema.md",
+      "old": "docs/core/settings-schema.md",
       "status": "A"
     },
     {
       "components": [
         "shared"
       ],
-      "disposition": "excluded: Ryoku hosts each part from its own entry (qml/components/bar/hakuspace and qml/components/<kind>/<id>, with the floating utilities in qml/components/shared/Utilities.qml), so the upstream ShellRoot and its per-screen surface list are not loaded.",
+      "disposition": "excluded: Installer, updater and packaging; the Ryoku store installs the item.",
       "local": null,
-      "new": "src/home/.config/quickshell/hakuspace/components/EphemeralSurfaces.qml",
-      "old": "src/home/.config/quickshell/hakuspace/components/EphemeralSurfaces.qml",
+      "new": "scripts/core.sh",
+      "old": "scripts/core.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer, updater and packaging; the Ryoku store installs the item.",
+      "local": null,
+      "new": "scripts/core_metadata.py",
+      "old": "scripts/core_metadata.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer, updater and packaging; the Ryoku store installs the item.",
+      "local": null,
+      "new": "scripts/registry.sh",
+      "old": "scripts/registry.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer, updater and packaging; the Ryoku store installs the item.",
+      "local": null,
+      "new": "scripts/variables.sh",
+      "old": "scripts/variables.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
+      "new": "src/core/.hakuspace-core.json",
+      "old": "src/core/.hakuspace-core.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
+      "new": "src/core/.hakuspace-settings-owner.json",
+      "old": "src/core/.hakuspace-settings-owner.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
+      "new": "src/core/.hakuspace-settings-providers.json",
+      "old": "src/core/.hakuspace-settings-providers.json",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
+      "new": "src/core/.hakuspace-settings.json",
+      "old": "src/core/.hakuspace-settings.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
+      "new": "src/core/hikai/hikai_agent_settings_ctl.py",
+      "old": "src/core/hikai/hikai_agent_settings_ctl.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
+      "new": "src/core/hikai/hikai_runtime_state_ctl.py",
+      "old": "src/core/hikai/hikai_runtime_state_ctl.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
+      "new": "src/core/hikai/hikai_settings_ctl.py",
+      "old": "src/core/hikai/hikai_settings_ctl.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
+      "new": "src/core/hikai/hikai_wallpaper_settings_ctl.py",
+      "old": "src/core/hikai/hikai_wallpaper_settings_ctl.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
+      "new": "src/core/shared/screenshot.sh",
+      "old": "src/core/shared/screenshot.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
+      "new": "src/core/shared/setting_ctl.py",
+      "old": "src/core/shared/setting_ctl.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
+      "new": "src/core/shared/theme_settings_ctl.py",
+      "old": "src/core/shared/theme_settings_ctl.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
+      "new": "src/core/shared/wallpaper_set.sh",
+      "old": "src/core/shared/wallpaper_set.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config.",
+      "local": null,
+      "new": "src/home/.config/niri/keybinds.kdl",
+      "old": "src/home/.config/niri/keybinds.kdl",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/AgentPanel.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/AgentPanel.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/AgentPanel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/LeftBar.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/LeftBar.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/LeftBar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/RoundedScreen.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/RoundedScreen.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/RoundedScreen.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/Taskbar.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/Taskbar.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/Taskbar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/TopBar.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/TopBar.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/TopBar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/AgentBackground.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/AgentBackground.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/AgentBackground.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/agent/AgentSurface.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/AgentSurface.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/AgentSurface.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/CharacterPose.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/CharacterPose.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/CharacterPose.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/WelcomeCharacter.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/WelcomeCharacter.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/WelcomeCharacter.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/cloud.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/cloud.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/cloud.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/poses/confused.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/confused.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/confused.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/poses/head-static.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/head-static.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/head-static.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/poses/head.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/head.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/head.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/poses/listening.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/listening.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/listening.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/poses/responding.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/responding.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/responding.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/poses/resting.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/resting.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/resting.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/poses/thinking.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/thinking.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/thinking.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/welcome.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/welcome/ahoge.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/ahoge.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/ahoge.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/welcome/bangs.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/bangs.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/bangs.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/welcome/body.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/body.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/body.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/welcome/hair-back.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/hair-back.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/hair-back.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/welcome/hair-left.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/hair-left.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/hair-left.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/assets/background/welcome/hair-right.svg",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/hair-right.svg",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/hair-right.svg",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/appbar/AppBarContent.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/appbar/AppBarContent.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/appbar/AppBarContent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/bar/LeftStatusModules.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/bar/LeftStatusModules.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/bar/LeftStatusModules.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/bar/StatusModules.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/bar/StatusModules.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/bar/StatusModules.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "dock"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/dock/DockItem.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/dock/DockItem.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/dock/DockItem.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/hakumenu/HakuMenuAttachedFlare.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuAttachedFlare.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuAttachedFlare.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/hakumenu/HakuMenuRoot.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuRoot.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuRoot.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Upstream's own `qs -c hakuspace ipc call ...` surface. Ryoku reaches each part through its component kind's route; the item's own verbs are the `hakuspace` target in qml/components/shared/Utilities.qml. data/KEYBINDINGS.md records the decision for every upstream target.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/ipc/SettingsMutationOwner.qml",
+      "old": "src/home/.config/quickshell/hakuspace/ipc/SettingsMutationOwner.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Upstream's own `qs -c hakuspace ipc call ...` surface. Ryoku reaches each part through its component kind's route; the item's own verbs are the `hakuspace` target in qml/components/shared/Utilities.qml. data/KEYBINDINGS.md records the decision for every upstream target.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/ipc/SettingsObservationIpc.qml",
+      "old": "src/home/.config/quickshell/hakuspace/ipc/SettingsObservationIpc.qml",
       "status": "M"
     },
     {
@@ -40,6 +549,169 @@
       "local": "qml/hakuspace/services/AgentService.qml",
       "new": "src/home/.config/quickshell/hakuspace/services/AgentService.qml",
       "old": "src/home/.config/quickshell/hakuspace/services/AgentService.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings",
+        "services"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/services/ChromeSettingsState.qml",
+      "new": "src/home/.config/quickshell/hakuspace/services/ChromeSettingsState.qml",
+      "old": "src/home/.config/quickshell/hakuspace/services/ChromeSettingsState.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings",
+        "services"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/services/GeometrySettingsState.qml",
+      "new": "src/home/.config/quickshell/hakuspace/services/GeometrySettingsState.qml",
+      "old": "src/home/.config/quickshell/hakuspace/services/GeometrySettingsState.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings",
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/hakuspace/services/ShellSettingsStore.qml",
+      "new": "src/home/.config/quickshell/hakuspace/services/ShellSettingsStore.qml",
+      "old": "src/home/.config/quickshell/hakuspace/services/ShellSettingsStore.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/hakuspace/services/qmldir",
+      "new": "src/home/.config/quickshell/hakuspace/services/qmldir",
+      "old": "src/home/.config/quickshell/hakuspace/services/qmldir",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "tests/settings_runtime_fixture.qml",
+      "old": "tests/settings_runtime_fixture.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "tests/test_settings_agent.py",
+      "old": "tests/test_settings_agent.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "tests/test_settings_chrome.py",
+      "old": "tests/test_settings_chrome.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "tests/test_settings_general.py",
+      "old": "tests/test_settings_general.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "tests/test_settings_geometry.py",
+      "old": "tests/test_settings_geometry.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "tests/test_settings_owner.py",
+      "old": "tests/test_settings_owner.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "tests/test_settings_runtime.py",
+      "old": "tests/test_settings_runtime.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "tests/test_settings_runtime_state.py",
+      "old": "tests/test_settings_runtime_state.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "tests/test_settings_sound_expansion.py",
+      "old": "tests/test_settings_sound_expansion.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "tests/test_settings_theme.py",
+      "old": "tests/test_settings_theme.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "tests/test_settings_visual.py",
+      "old": "tests/test_settings_visual.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "tests/test_settings_wallpaper.py",
+      "old": "tests/test_settings_wallpaper.py",
       "status": "A"
     }
   ],
@@ -71,7 +743,677 @@
     }
   ],
   "disabled": false,
-  "keybindingChanges": [],
+  "keybindingChanges": [
+    {
+      "added": [
+        {
+          "chord": "SUPER+SHIFT+SLASH",
+          "definition": "Mod+Shift+Slash { show-hotkey-overlay; }",
+          "id": "7bbd7973e6f7e3ae",
+          "line": 11,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+Q",
+          "definition": "Mod+Q            hotkey-overlay-title=\"Open a Terminal: kitty\" { spawn \"kitty\"; }",
+          "id": "0ba2f5335ed0ff83",
+          "line": 14,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+C",
+          "definition": "Mod+C            repeat=false { close-window; }",
+          "id": "e5c6bd3f674d333e",
+          "line": 15,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+E",
+          "definition": "Mod+E            hotkey-overlay-title=\"Open File Manager\" { spawn \"sh\" \"-c\" \"xdg-open \\\"$HOME\\\"\"; }",
+          "id": "bbb01c5b620c59dd",
+          "line": 16,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SPACE",
+          "definition": "Mod+Space        hotkey-overlay-title=\"Run Application Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/launcher.sh drun\"; }",
+          "id": "4f51b6e63a3816da",
+          "line": 17,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+B",
+          "definition": "Mod+B            hotkey-overlay-title=\"Open Browser\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/open_browser.sh\"; }",
+          "id": "ee0c20c40adc3227",
+          "line": 18,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SLASH",
+          "definition": "Mod+Slash        hotkey-overlay-title=\"Open Emoji Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/launcher.sh emoji\"; }",
+          "id": "c7adec491a3301de",
+          "line": 19,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+R",
+          "definition": "Mod+R            repeat=false hotkey-overlay-title=\"Toggle Temp Note\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/temp_note.sh\"; }",
+          "id": "79f95f84c0d53d3f",
+          "line": 20,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+I",
+          "definition": "Mod+I            hotkey-overlay-title=\"Settings\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/settings_manager.sh\"; }",
+          "id": "cd100238dd4a94ed",
+          "line": 21,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+N",
+          "definition": "Mod+N            hotkey-overlay-title=\"Open Notification Center\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/notif.sh toggle\"; }",
+          "id": "ceba6d176ea82ecf",
+          "line": 22,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+ESCAPE",
+          "definition": "Super+Shift+Ctrl+Escape repeat=false allow-inhibiting=false hotkey-overlay-title=\"Emergency fallback to Classic\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/haku_backend.sh --recover-if-hikai\"; }",
+          "id": "7560e0ace632c3f2",
+          "line": 23,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+V",
+          "definition": "Mod+V            hotkey-overlay-title=\"Clipboard Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/clipboard_menu.sh\"; }",
+          "id": "23b124bee82c6898",
+          "line": 25,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+V",
+          "definition": "Mod+Shift+V      hotkey-overlay-title=\"Wipe Clipboard\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/clipboard_menu.sh --wipe\"; }",
+          "id": "b4a3083819f64c28",
+          "line": 26,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+K",
+          "definition": "Mod+K            hotkey-overlay-title=\"Screen Share\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/display_share.sh\"; }",
+          "id": "253d557e6895301c",
+          "line": 27,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+O",
+          "definition": "Mod+O            hotkey-overlay-title=\"Record Screen\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/record.sh\"; }",
+          "id": "e77f16c91c2683f3",
+          "line": 28,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+O",
+          "definition": "Mod+Shift+O      hotkey-overlay-title=\"Record Screen (Select)\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/record.sh --select\"; }",
+          "id": "9bccfb4050082ee5",
+          "line": 29,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+TAB",
+          "definition": "Mod+Tab          hotkey-overlay-title=\"Haku Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/hakumenu.sh\"; }",
+          "id": "f3e9fb9cd380c24a",
+          "line": 30,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+GRAVE",
+          "definition": "Mod+Grave        hotkey-overlay-title=\"Hikai Navigation\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/navigation.sh toggle\"; }",
+          "id": "6d0d9d3d54de384a",
+          "line": 31,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+Y",
+          "definition": "Mod+Y            hotkey-overlay-title=\"Wallpaper Simple\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/wallpaper_select.sh --simple\"; }",
+          "id": "30dd198d1fe04ed8",
+          "line": 32,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+Y",
+          "definition": "Mod+Shift+Y      hotkey-overlay-title=\"Wallpaper Shell\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/wallpaper_select.sh --shell\"; }",
+          "id": "e37af55e83a1bdd2",
+          "line": 33,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+E",
+          "definition": "Mod+Shift+E      hotkey-overlay-title=\"Exit Session\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/exit.sh\"; }",
+          "id": "59612f0066a93b7a",
+          "line": 34,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+Q",
+          "definition": "Mod+Shift+Q      hotkey-overlay-title=\"Power Menu\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/shutdown.sh\"; }",
+          "id": "909b668bcc2aeb4b",
+          "line": 35,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+T",
+          "definition": "Mod+T            hotkey-overlay-title=\"Cava Underbar\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/cava_manager.sh\"; }",
+          "id": "4d9c224f13a7cae1",
+          "line": 37,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+T",
+          "definition": "Mod+Shift+T      hotkey-overlay-title=\"Toggle Cava Position\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/cava_manager.sh --position\"; }",
+          "id": "ab66c8c1b7d537a5",
+          "line": 38,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+P",
+          "definition": "Mod+P            repeat=false hotkey-overlay-title=\"Screenshot Region\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/screenshot.sh\"; }",
+          "id": "d8bfac2510a37408",
+          "line": 39,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+P",
+          "definition": "Mod+Shift+P      repeat=false hotkey-overlay-title=\"Screenshot Fullscreen\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/screenshot.sh --fullscreen\"; }",
+          "id": "ac2e44b10379dfd9",
+          "line": 40,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+Z",
+          "definition": "Mod+Shift+Z      hotkey-overlay-title=\"Cycle Statusbar Mode\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/statusbar_manager.sh --cycle\"; }",
+          "id": "f6ead235b0e81366",
+          "line": 42,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+Z",
+          "definition": "Mod+Z            hotkey-overlay-title=\"Toggle Taskbar\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/taskbar_manager.sh --toggle\"; }",
+          "id": "7088a9ad1999b186",
+          "line": 43,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+Z",
+          "definition": "Mod+Ctrl+Z       hotkey-overlay-title=\"Toggle Statusbar\" { spawn \"sh\" \"-c\" \"$HOME/.local/bin/statusbar_manager.sh --toggle\"; }",
+          "id": "5a9b27dcf2d6c224",
+          "line": 44,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+W",
+          "definition": "Mod+W            { toggle-window-floating; }",
+          "id": "d6f83ef89732c5f1",
+          "line": 47,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+G",
+          "definition": "Mod+G            repeat=false { toggle-overview; }",
+          "id": "3dd3c1134abf5a22",
+          "line": 48,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+D",
+          "definition": "Mod+D            { set-column-width \"+10%\"; }",
+          "id": "92607a48b54ba3cc",
+          "line": 50,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+D",
+          "definition": "Mod+Shift+D      { set-column-width \"-10%\"; }",
+          "id": "c44f9ebd332ea953",
+          "line": 51,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+F",
+          "definition": "Mod+F            { maximize-column; }",
+          "id": "66b042c7f879213a",
+          "line": 53,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+F",
+          "definition": "Mod+Shift+F      { fullscreen-window; }",
+          "id": "3a33830ce5e5912d",
+          "line": 54,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+ALT+F",
+          "definition": "Mod+Alt+F        { maximize-window-to-edges; }",
+          "id": "74dd6ac1db253ab9",
+          "line": 55,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+M",
+          "definition": "Mod+M            { maximize-window-to-edges; }",
+          "id": "e9ec4317f14afab8",
+          "line": 56,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+LEFT",
+          "definition": "Mod+Left  { focus-column-left; }",
+          "id": "19c081a4228943e6",
+          "line": 58,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+A",
+          "definition": "Mod+A     { focus-column-left; }",
+          "id": "56152821fe727446",
+          "line": 59,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+DOWN",
+          "definition": "Mod+Down  { focus-window-down; }",
+          "id": "04d033fb36a416d9",
+          "line": 60,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+UP",
+          "definition": "Mod+Up    { focus-window-up; }",
+          "id": "4be31f01961cc097",
+          "line": 61,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+RIGHT",
+          "definition": "Mod+Right { focus-column-right; }",
+          "id": "a97838b431e62e99",
+          "line": 62,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+S",
+          "definition": "Mod+S     { focus-column-right; }",
+          "id": "1d2192e501f1823a",
+          "line": 63,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+A",
+          "definition": "Mod+Shift+A     { move-column-left; }",
+          "id": "80a2d85043ee4d93",
+          "line": 65,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+S",
+          "definition": "Mod+Shift+S     { move-column-right; }",
+          "id": "8132cfd16f2ff994",
+          "line": 66,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+LEFT",
+          "definition": "Mod+Shift+Left  { move-column-left; }",
+          "id": "1389c835ef6599d4",
+          "line": 67,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+DOWN",
+          "definition": "Mod+Shift+Down  { move-window-down; }",
+          "id": "5ece292a3ce8d6a3",
+          "line": 68,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+UP",
+          "definition": "Mod+Shift+Up    { move-window-up; }",
+          "id": "3abc3fe9b5792c2f",
+          "line": 69,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+RIGHT",
+          "definition": "Mod+Shift+Right { move-column-right; }",
+          "id": "9f5b4ca898027865",
+          "line": 70,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+WHEELSCROLLDOWN",
+          "definition": "Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }",
+          "id": "ddba3532c176e85a",
+          "line": 73,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+WHEELSCROLLUP",
+          "definition": "Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }",
+          "id": "31a2af04b0613b81",
+          "line": 74,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+WHEELSCROLLDOWN",
+          "definition": "Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }",
+          "id": "0751fefa3cf44fc8",
+          "line": 75,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+WHEELSCROLLUP",
+          "definition": "Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }",
+          "id": "25a63ff3ad5bf80a",
+          "line": 76,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+WHEELSCROLLRIGHT",
+          "definition": "Mod+WheelScrollRight      { focus-column-right; }",
+          "id": "235284aad8361cc0",
+          "line": 78,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+WHEELSCROLLLEFT",
+          "definition": "Mod+WheelScrollLeft       { focus-column-left; }",
+          "id": "a1a8af0e1a30a404",
+          "line": 79,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+WHEELSCROLLRIGHT",
+          "definition": "Mod+Ctrl+WheelScrollRight { move-column-right; }",
+          "id": "04361f8ed5def3c0",
+          "line": 80,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+WHEELSCROLLLEFT",
+          "definition": "Mod+Ctrl+WheelScrollLeft  { move-column-left; }",
+          "id": "5c818cacd4ea08f1",
+          "line": 81,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+WHEELSCROLLDOWN",
+          "definition": "Mod+Shift+WheelScrollDown      { focus-column-right; }",
+          "id": "a38631ec49b25d06",
+          "line": 83,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+WHEELSCROLLUP",
+          "definition": "Mod+Shift+WheelScrollUp        { focus-column-left; }",
+          "id": "b3a9c5f647049530",
+          "line": 84,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+WHEELSCROLLDOWN",
+          "definition": "Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }",
+          "id": "2e8815a11b5dcf4a",
+          "line": 85,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+WHEELSCROLLUP",
+          "definition": "Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }",
+          "id": "160069d9ccdbc6bb",
+          "line": 86,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+1",
+          "definition": "Mod+1 { focus-workspace 1; }",
+          "id": "653e452f786bd058",
+          "line": 89,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+2",
+          "definition": "Mod+2 { focus-workspace 2; }",
+          "id": "d60b24e814f54d8d",
+          "line": 90,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+3",
+          "definition": "Mod+3 { focus-workspace 3; }",
+          "id": "192ef2e614d34e5e",
+          "line": 91,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+4",
+          "definition": "Mod+4 { focus-workspace 4; }",
+          "id": "d720e6561c431bff",
+          "line": 92,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+5",
+          "definition": "Mod+5 { focus-workspace 5; }",
+          "id": "f88f8f5e420bf9c5",
+          "line": 93,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+6",
+          "definition": "Mod+6 { focus-workspace 6; }",
+          "id": "3c88ac7dbefa2220",
+          "line": 94,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+7",
+          "definition": "Mod+7 { focus-workspace 7; }",
+          "id": "6241996f9f4f8ff5",
+          "line": 95,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+8",
+          "definition": "Mod+8 { focus-workspace 8; }",
+          "id": "b73402c35be1dd4b",
+          "line": 96,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+9",
+          "definition": "Mod+9 { focus-workspace 9; }",
+          "id": "74d20acece9fe095",
+          "line": 97,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+1",
+          "definition": "Mod+Shift+1 { move-column-to-workspace 1; }",
+          "id": "c5561d0c31be39b2",
+          "line": 98,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+2",
+          "definition": "Mod+Shift+2 { move-column-to-workspace 2; }",
+          "id": "73babc5c40635e1d",
+          "line": 99,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+3",
+          "definition": "Mod+Shift+3 { move-column-to-workspace 3; }",
+          "id": "78aa7d938657c19e",
+          "line": 100,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+4",
+          "definition": "Mod+Shift+4 { move-column-to-workspace 4; }",
+          "id": "acb172d146f6f360",
+          "line": 101,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+5",
+          "definition": "Mod+Shift+5 { move-column-to-workspace 5; }",
+          "id": "1c9c28b632ced23b",
+          "line": 102,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+6",
+          "definition": "Mod+Shift+6 { move-column-to-workspace 6; }",
+          "id": "3f704bc383fbfe48",
+          "line": 103,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+7",
+          "definition": "Mod+Shift+7 { move-column-to-workspace 7; }",
+          "id": "8c7491127883f50d",
+          "line": 104,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+8",
+          "definition": "Mod+Shift+8 { move-column-to-workspace 8; }",
+          "id": "76aad6fe091bd528",
+          "line": 105,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "SUPER+SHIFT+9",
+          "definition": "Mod+Shift+9 { move-column-to-workspace 9; }",
+          "id": "98f7ab0d6df6e16b",
+          "line": 106,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioRaiseVolume allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh volume-up\"; }",
+          "id": "abfc143ea04e7e2c",
+          "line": 109,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioLowerVolume allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh volume-down\"; }",
+          "id": "375b9827f7e615ec",
+          "line": 110,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioMute        allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh volume-mute\"; }",
+          "id": "c8f7402aae80a552",
+          "line": 111,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioMicMute     allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh mic-mute\"; }",
+          "id": "f09567a03506cc03",
+          "line": 112,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioPlay        allow-when-locked=true { spawn-sh \"playerctl play-pause\"; }",
+          "id": "a0aba97985d3853a",
+          "line": 114,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioPause       allow-when-locked=true { spawn-sh \"playerctl play-pause\"; }",
+          "id": "9ede19d72cceafee",
+          "line": 115,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioStop        allow-when-locked=true { spawn-sh \"playerctl stop\"; }",
+          "id": "c5bea543810e61f6",
+          "line": 116,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioPrev        allow-when-locked=true { spawn-sh \"playerctl previous\"; }",
+          "id": "5694351f981f57c8",
+          "line": 117,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioNext        allow-when-locked=true { spawn-sh \"playerctl next\"; }",
+          "id": "dfaa029c1a6f59e6",
+          "line": 118,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86MonBrightnessUp allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh brightness-up\"; }",
+          "id": "f15ed3214d709a9d",
+          "line": 120,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86MonBrightnessDown allow-when-locked=true { spawn-sh \"$HOME/.local/bin/level_control.sh brightness-down\"; }",
+          "id": "a859f96ed30476b2",
+          "line": 121,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "ALT+TAB",
+          "definition": "Alt+Tab { next-window scope=\"all\"; }",
+          "id": "9632af1aa1a86530",
+          "line": 126,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        },
+        {
+          "chord": "ALT+SHIFT+TAB",
+          "definition": "Alt+Shift+Tab { previous-window scope=\"all\"; }",
+          "id": "1e1ada7af6a89b8a",
+          "line": 127,
+          "source": "src/home/.config/niri/keybinds.kdl"
+        }
+      ],
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config.",
+      "local": null,
+      "new": "src/home/.config/niri/keybinds.kdl",
+      "old": "src/home/.config/niri/keybinds.kdl",
+      "removed": [],
+      "status": "M"
+    },
+    {
+      "added": [],
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/hakumenu/HakuMenuRoot.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuRoot.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuRoot.qml",
+      "removed": [],
+      "status": "M"
+    }
+  ],
   "localCommits": [
     {
       "author": "carlos",
@@ -120,25 +1462,64 @@
     }
   ],
   "new": [],
-  "previous": "fb0055814b410237a6d2771ffaedc8c852803a8c",
+  "previous": "91f28c2e9e4244e5065c5acc3f525092e51a3bca",
   "repository": "hakuimaku/hakuspace",
   "schema": 2,
   "todo": [],
   "upstreamCommits": [
     {
+      "author": "hakuimaku",
+      "sha": "238736b4843a01dc3eaa4a94a7105bf8c7423329",
+      "subject": "feat: integrate attested Settings providers for Tensey V6 (#43)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/238736b4843a01dc3eaa4a94a7105bf8c7423329"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "06b327f4848631ac258523fc8c5a341cc1a404c5",
+      "subject": "fix(wallpaper): detect Niri from the current session",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/06b327f4848631ac258523fc8c5a341cc1a404c5"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "0baa1bdc074603fbd0124eacbe629a0e40fadfc2",
+      "subject": "fix(hikai): append agent messages incrementally and reuse transcript delegates",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/0baa1bdc074603fbd0124eacbe629a0e40fadfc2"
+    },
+    {
       "author": "Daffa Maulana Satria",
-      "sha": "91f28c2e9e4244e5065c5acc3f525092e51a3bca",
-      "subject": "feat(hikai): show periodic prompt overlay in topbar autohide mode (#42)",
-      "url": "https://github.com/hakuimaku/hakuspace/commit/91f28c2e9e4244e5065c5acc3f525092e51a3bca"
+      "sha": "74c0e949795dd74965afa8548a23f3e7bd383f18",
+      "subject": "fix(screenshot): guard against overlapping capture sessions (#44)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/74c0e949795dd74965afa8548a23f3e7bd383f18"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "cc83357e7d9d452053f9c64226ae4f6b554e0c8e",
+      "subject": "docs(readme): credit Arucaden for all merged contributions",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/cc83357e7d9d452053f9c64226ae4f6b554e0c8e"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "8b14912cbc5d3c6b8eb7a6c8ee11a21c0e83617b",
+      "subject": "fix(agent): enhance setup card with scrolling logs and dynamic messages",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/8b14912cbc5d3c6b8eb7a6c8ee11a21c0e83617b"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "1376199a7aa4dd641533b3344a33e61b59570e3d",
+      "subject": "fix(agent): restore the last selected mode when reopening the panel",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/1376199a7aa4dd641533b3344a33e61b59570e3d"
     }
   ],
   "upstreams": [
     {
-      "accepted": "91f28c2e9e4244e5065c5acc3f525092e51a3bca",
-      "candidate": "91f28c2e9e4244e5065c5acc3f525092e51a3bca",
-      "previous": "fb0055814b410237a6d2771ffaedc8c852803a8c",
+      "accepted": "1376199a7aa4dd641533b3344a33e61b59570e3d",
+      "candidate": "1376199a7aa4dd641533b3344a33e61b59570e3d",
+      "previous": "91f28c2e9e4244e5065c5acc3f525092e51a3bca",
       "repo": "hakuimaku/hakuspace"
     }
   ],
-  "warnings": []
+  "warnings": [
+    "Upstream changed the source of Ryoku adapter qml/hakuspace/services/ShellSettingsStore.qml: src/home/.config/quickshell/hakuspace/services/ShellSettingsStore.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)",
+    "Upstream changed the source of Ryoku adapter qml/hakuspace/services/qmldir: src/home/.config/quickshell/hakuspace/services/qmldir (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)"
+  ]
 }
