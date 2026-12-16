@@ -219,12 +219,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L105 `CustomShortcut {`; keys: dynamic (380aa232071e5117)
 - L112 `IpcHandler {`; keys: dynamic (06f64b9a525db150)
 
-### services/Hypr.qml
-
-- L133 `extras.batchMessage([&#x27;eval hl.bind(&quot;Caps_Lock&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;, &#x27;eval hl.bind(&quot;Num_Lock&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;, &#x27;eval hl.bind(&quot;code:66&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;]);`; keys: EVAL HL.BIND( (fbac0e281c2750a5)
-- L202 `IpcHandler {`; keys: dynamic (7200b3be98ebb2eb)
-- L219 `CustomShortcut {`; keys: dynamic (a18f95fff326e164)
-
 ### services/Nmcli.qml
 
 
@@ -254,3 +248,9 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### services/Weather.qml
 
+
+### services/Hypr.qml
+
+- L136 `extras.batchMessage(keys.map(key =&gt; &#x27;eval hl.bind(${luaString(key)}, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), ${flags})&#x27;));`; keys: CAELESTIA:REFRESHDEVICES (59a9610140dfe7b2)
+- L205 `IpcHandler {`; keys: dynamic (7200b3be98ebb2eb)
+- L222 `CustomShortcut {`; keys: dynamic (a18f95fff326e164)

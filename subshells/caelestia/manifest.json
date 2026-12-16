@@ -38,8 +38,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "a4a3f08f8199df648a0575406ae74adf4ab3e2088c190d7006fa716bed2671cf",
-      "size": 22939,
+      "sha256": "b77b555c54fc89349f140022cfaede233c6d1fcd2beeb6e314039317faaaa1cb",
+      "size": 22542,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -238,8 +238,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "c09a79df9fc17e745d63dd9c02c3db21cb558096a9dfa265514f52eafe2c6e74",
-      "size": 53398,
+      "sha256": "0c6cb1075d6d7f461f250f63d242011941c0289285d8626669a642ff261ac5fa",
+      "size": 53058,
       "source": "data/keybindings.json"
     },
     {
@@ -923,12 +923,28 @@
       "source": "data/source/schemes/tokyonight/medium/dark.txt"
     },
     {
+      "destination": "data/upstream/UPDATE.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "38bb79f1993579be7715706142d3213c80c1080d2759701cb398977eda172159",
+      "size": 2951,
+      "source": "data/upstream/UPDATE.md"
+    },
+    {
       "destination": "data/upstream/contributions.json",
       "install": true,
       "mode": "0644",
       "sha256": "5aa57751347e6ea07437e83742cb742186e9b7fccefd6c30d2014b4ecc5a250e",
       "size": 11328,
       "source": "data/upstream/contributions.json"
+    },
+    {
+      "destination": "data/upstream/credits.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "31d45a71f1e85305ab58d588500a1a73e0ebdbb7a714f647849e123093c3e1be",
+      "size": 2498,
+      "source": "data/upstream/credits.json"
     },
     {
       "destination": "data/upstream/divergence.json",
@@ -942,7 +958,7 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "9fe43ab6bd26bb37a8ded1f2a839ad7b06155de697f348c78f2986159aea8b88",
+      "sha256": "5cf405929f371a8f1442e45524fe855ce0c2c758916c1a8f1c7e915e98ae9a74",
       "size": 15234,
       "source": "data/upstream/integration.json"
     },
@@ -950,16 +966,24 @@
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "27591c0df6b5882a82065bd623c56ca9c5e1ef7472d012af4e1fd471109d1caf",
+      "sha256": "2ee45edc900be442244feba0bcbc4feb6626a557b2d9cb852406a2b5d4850f06",
       "size": 144916,
       "source": "data/upstream/lock.json"
+    },
+    {
+      "destination": "data/upstream/report.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b4e2f5f09a3143a5ccc4f5834414337dfbdc3308dba71e2c2da65ce2d15449da",
+      "size": 5465,
+      "source": "data/upstream/report.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "b6c6f3217cbdfa1b7b7c837bf3eb5a4eba36ab0140d4e7db6fd27da7ac43b9a5",
-      "size": 1446,
+      "sha256": "ac53548af1180e482597fe87d49522c7d4299b3954bc617e673e938afb82efea",
+      "size": 1555,
       "source": "item.toml"
     },
     {
@@ -4398,8 +4422,8 @@
       "destination": "qml/services/Hypr.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "569352850f0b99f5607ba0572b75f68821b7b00ccd05d7c21eb86b3cf2ee18d0",
-      "size": 8824,
+      "sha256": "f4a85c46fac5cc8cd63e365f52d056744c2329552ca4936931fec05a5e4a70d5",
+      "size": 8689,
       "source": "qml/services/Hypr.qml"
     },
     {
@@ -4630,151 +4654,151 @@
   "id": "caelestia",
   "parts": {
     "colorscheme/caelestia-catppuccin-frappe": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-catppuccin-frappe.json"
       ]
     },
     "colorscheme/caelestia-catppuccin-latte": {
-      "bytes": 58354,
+      "bytes": 58463,
       "files": [
         "data/colorschemes/caelestia-catppuccin-latte.json"
       ]
     },
     "colorscheme/caelestia-catppuccin-macchiato": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-catppuccin-macchiato.json"
       ]
     },
     "colorscheme/caelestia-catppuccin-mocha": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-catppuccin-mocha.json"
       ]
     },
     "colorscheme/caelestia-darkgreen": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-darkgreen.json"
       ]
     },
     "colorscheme/caelestia-darkgreen-hard": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-darkgreen-hard.json"
       ]
     },
     "colorscheme/caelestia-dracula": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-dracula.json"
       ]
     },
     "colorscheme/caelestia-everblush": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-everblush.json"
       ]
     },
     "colorscheme/caelestia-everforest": {
-      "bytes": 58775,
+      "bytes": 58884,
       "files": [
         "data/colorschemes/caelestia-everforest.json"
       ]
     },
     "colorscheme/caelestia-everforest-hard": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-everforest-hard.json"
       ]
     },
     "colorscheme/caelestia-everforest-soft": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-everforest-soft.json"
       ]
     },
     "colorscheme/caelestia-gruvbox": {
-      "bytes": 58775,
+      "bytes": 58884,
       "files": [
         "data/colorschemes/caelestia-gruvbox.json"
       ]
     },
     "colorscheme/caelestia-gruvbox-hard": {
-      "bytes": 58775,
+      "bytes": 58884,
       "files": [
         "data/colorschemes/caelestia-gruvbox-hard.json"
       ]
     },
     "colorscheme/caelestia-gruvbox-soft": {
-      "bytes": 58775,
+      "bytes": 58884,
       "files": [
         "data/colorschemes/caelestia-gruvbox-soft.json"
       ]
     },
     "colorscheme/caelestia-nord": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-nord.json"
       ]
     },
     "colorscheme/caelestia-oldworld": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-oldworld.json"
       ]
     },
     "colorscheme/caelestia-onedark": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-onedark.json"
       ]
     },
     "colorscheme/caelestia-rosepine": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-rosepine.json"
       ]
     },
     "colorscheme/caelestia-rosepine-dawn": {
-      "bytes": 58354,
+      "bytes": 58463,
       "files": [
         "data/colorschemes/caelestia-rosepine-dawn.json"
       ]
     },
     "colorscheme/caelestia-rosepine-moon": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-rosepine-moon.json"
       ]
     },
     "colorscheme/caelestia-shadotheme": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-shadotheme.json"
       ]
     },
     "colorscheme/caelestia-signature": {
-      "bytes": 58775,
+      "bytes": 58884,
       "files": [
         "data/colorschemes/caelestia-signature.json"
       ]
     },
     "colorscheme/caelestia-solarized": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-solarized.json"
       ]
     },
     "colorscheme/caelestia-tokyonight": {
-      "bytes": 58353,
+      "bytes": 58462,
       "files": [
         "data/colorschemes/caelestia-tokyonight.json"
       ]
     },
     "core": {
-      "bytes": 57929,
+      "bytes": 58038,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -4785,7 +4809,7 @@
       ]
     },
     "desktop": {
-      "bytes": 6904151,
+      "bytes": 6914302,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/caelestia-catppuccin-frappe.json",
@@ -4898,10 +4922,13 @@
         "data/source/schemes/shadotheme/default/dark.txt",
         "data/source/schemes/solarized/medium/dark.txt",
         "data/source/schemes/tokyonight/medium/dark.txt",
+        "data/upstream/UPDATE.md",
         "data/upstream/contributions.json",
+        "data/upstream/credits.json",
         "data/upstream/divergence.json",
         "data/upstream/integration.json",
         "data/upstream/lock.json",
+        "data/upstream/report.json",
         "preview.webp",
         "qml/Scene.qml",
         "qml/assets/bongocat.gif",
@@ -5362,7 +5389,7 @@
       ]
     },
     "desktopWidgets/caelestia-widgets": {
-      "bytes": 4514436,
+      "bytes": 4514410,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -5471,7 +5498,7 @@
       ]
     },
     "launcher/caelestia-launcher": {
-      "bytes": 4591178,
+      "bytes": 4591152,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -5615,7 +5642,7 @@
       ]
     },
     "lockscreen/caelestia-lock": {
-      "bytes": 4711245,
+      "bytes": 4711219,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -5782,187 +5809,187 @@
       ]
     },
     "preset/caelestia-catppuccin-frappe": {
-      "bytes": 58058,
+      "bytes": 58167,
       "files": [
         "data/presets/caelestia-catppuccin-frappe.json"
       ]
     },
     "preset/caelestia-catppuccin-latte": {
-      "bytes": 58058,
+      "bytes": 58167,
       "files": [
         "data/presets/caelestia-catppuccin-latte.json"
       ]
     },
     "preset/caelestia-catppuccin-macchiato": {
-      "bytes": 58061,
+      "bytes": 58170,
       "files": [
         "data/presets/caelestia-catppuccin-macchiato.json"
       ]
     },
     "preset/caelestia-catppuccin-mocha": {
-      "bytes": 58057,
+      "bytes": 58166,
       "files": [
         "data/presets/caelestia-catppuccin-mocha.json"
       ]
     },
     "preset/caelestia-darkgreen": {
-      "bytes": 58050,
+      "bytes": 58159,
       "files": [
         "data/presets/caelestia-darkgreen.json"
       ]
     },
     "preset/caelestia-darkgreen-hard": {
-      "bytes": 58055,
+      "bytes": 58164,
       "files": [
         "data/presets/caelestia-darkgreen-hard.json"
       ]
     },
     "preset/caelestia-default": {
-      "bytes": 58086,
+      "bytes": 58195,
       "files": [
         "data/presets/caelestia-default.json"
       ]
     },
     "preset/caelestia-dracula": {
-      "bytes": 58048,
+      "bytes": 58157,
       "files": [
         "data/presets/caelestia-dracula.json"
       ]
     },
     "preset/caelestia-everblush": {
-      "bytes": 58050,
+      "bytes": 58159,
       "files": [
         "data/presets/caelestia-everblush.json"
       ]
     },
     "preset/caelestia-everforest": {
-      "bytes": 58051,
+      "bytes": 58160,
       "files": [
         "data/presets/caelestia-everforest.json"
       ]
     },
     "preset/caelestia-everforest-hard": {
-      "bytes": 58056,
+      "bytes": 58165,
       "files": [
         "data/presets/caelestia-everforest-hard.json"
       ]
     },
     "preset/caelestia-everforest-light": {
-      "bytes": 58052,
+      "bytes": 58161,
       "files": [
         "data/presets/caelestia-everforest-light.json"
       ]
     },
     "preset/caelestia-everforest-soft": {
-      "bytes": 58056,
+      "bytes": 58165,
       "files": [
         "data/presets/caelestia-everforest-soft.json"
       ]
     },
     "preset/caelestia-gruvbox": {
-      "bytes": 58048,
+      "bytes": 58157,
       "files": [
         "data/presets/caelestia-gruvbox.json"
       ]
     },
     "preset/caelestia-gruvbox-hard": {
-      "bytes": 58053,
+      "bytes": 58162,
       "files": [
         "data/presets/caelestia-gruvbox-hard.json"
       ]
     },
     "preset/caelestia-gruvbox-hard-light": {
-      "bytes": 58054,
+      "bytes": 58163,
       "files": [
         "data/presets/caelestia-gruvbox-hard-light.json"
       ]
     },
     "preset/caelestia-gruvbox-light": {
-      "bytes": 58049,
+      "bytes": 58158,
       "files": [
         "data/presets/caelestia-gruvbox-light.json"
       ]
     },
     "preset/caelestia-gruvbox-soft": {
-      "bytes": 58053,
+      "bytes": 58162,
       "files": [
         "data/presets/caelestia-gruvbox-soft.json"
       ]
     },
     "preset/caelestia-gruvbox-soft-light": {
-      "bytes": 58054,
+      "bytes": 58163,
       "files": [
         "data/presets/caelestia-gruvbox-soft-light.json"
       ]
     },
     "preset/caelestia-nord": {
-      "bytes": 58045,
+      "bytes": 58154,
       "files": [
         "data/presets/caelestia-nord.json"
       ]
     },
     "preset/caelestia-oldworld": {
-      "bytes": 58049,
+      "bytes": 58158,
       "files": [
         "data/presets/caelestia-oldworld.json"
       ]
     },
     "preset/caelestia-onedark": {
-      "bytes": 58048,
+      "bytes": 58157,
       "files": [
         "data/presets/caelestia-onedark.json"
       ]
     },
     "preset/caelestia-rosepine": {
-      "bytes": 58049,
+      "bytes": 58158,
       "files": [
         "data/presets/caelestia-rosepine.json"
       ]
     },
     "preset/caelestia-rosepine-dawn": {
-      "bytes": 58055,
+      "bytes": 58164,
       "files": [
         "data/presets/caelestia-rosepine-dawn.json"
       ]
     },
     "preset/caelestia-rosepine-moon": {
-      "bytes": 58054,
+      "bytes": 58163,
       "files": [
         "data/presets/caelestia-rosepine-moon.json"
       ]
     },
     "preset/caelestia-shadotheme": {
-      "bytes": 58051,
+      "bytes": 58160,
       "files": [
         "data/presets/caelestia-shadotheme.json"
       ]
     },
     "preset/caelestia-signature": {
-      "bytes": 58050,
+      "bytes": 58159,
       "files": [
         "data/presets/caelestia-signature.json"
       ]
     },
     "preset/caelestia-signature-light": {
-      "bytes": 58051,
+      "bytes": 58160,
       "files": [
         "data/presets/caelestia-signature-light.json"
       ]
     },
     "preset/caelestia-solarized": {
-      "bytes": 58050,
+      "bytes": 58159,
       "files": [
         "data/presets/caelestia-solarized.json"
       ]
     },
     "preset/caelestia-tokyonight": {
-      "bytes": 58051,
+      "bytes": 58160,
       "files": [
         "data/presets/caelestia-tokyonight.json"
       ]
     },
     "recording/caelestia-recording": {
-      "bytes": 5578248,
+      "bytes": 5578222,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -7504,5 +7531,5 @@
     },
     "settingsWindow": "qml/settings/Main.qml"
   },
-  "version": "2.5.0"
+  "version": "2.5.1"
 }

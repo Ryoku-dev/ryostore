@@ -1,6 +1,6 @@
 id = "caelestia"
 name = "Caelestia"
-version = "2.5.0"
+version = "2.5.1"
 summary = "Framed Material 3 shell"
 description = """The Caelestia shell's framed bar, dashboard, launcher, utilities, session menu, sidebar and OSD, in plain QML, with its Nexus settings app, its lock screen and its desktop clock and visualiser."""
 license = "GPL-3.0-only"
@@ -18,6 +18,9 @@ screenshots = [
   "screenshots/session.webp",
   "screenshots/settings.webp",
 ]
+
+downloadPaused = true
+downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
 
 [shell]
 entry = "qml/Scene.qml"

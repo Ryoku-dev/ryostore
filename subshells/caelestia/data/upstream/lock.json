@@ -2481,11 +2481,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "qml/services/Hypr.qml": {
-      "blob": "4c955984799c5d1574589da95bdcc477b3fd06fb",
+      "blob": "fa4a99c39c95d5df0cf9abec3a84b32ce25ae56a",
       "path": "services/Hypr.qml",
-      "sha256": "848651824179cb63a47649de06b32c1c173302663bbb5a09733bc38f660ef859",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "93715dc9884548f4ccfa196d005b6dbe41e685ff446b09b644a220b5b95c5cf1",
+      "sha256": "35dc6b8c151746690c65936371198c25f98b96b67ccacbf0269dffe7bef5ccf0",
+      "since": "e2548b68985bd4f5103e58b34c1eb519b9192842",
+      "transformed": "7ea4bf252d47aa1def2af4360735082193b8ef1c5023cf2fd34530d18624c8fb",
       "upstream": "caelestia-dots/shell"
     },
     "qml/services/Nmcli.qml": {

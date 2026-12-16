@@ -1,0 +1,159 @@
+{
+  "acceptance": {
+    "measurements": "requires current record",
+    "native": "not run by updater",
+    "owner": "required"
+  },
+  "acceptedRevision": "e2548b68985bd4f5103e58b34c1eb519b9192842",
+  "adopted": [],
+  "automaticMerge": false,
+  "blockers": [],
+  "candidate": "e2548b68985bd4f5103e58b34c1eb519b9192842",
+  "changes": [
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/services/Hypr.qml",
+      "new": "services/Hypr.qml",
+      "old": "services/Hypr.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "caelestia-dots/cli:flake.lock",
+      "old": "caelestia-dots/cli:flake.lock",
+      "status": "M"
+    }
+  ],
+  "conflicts": [],
+  "disabled": false,
+  "keybindingChanges": [
+    {
+      "added": [
+        {
+          "chord": "CAELESTIA:REFRESHDEVICES",
+          "definition": "extras.batchMessage(keys.map(key => `eval hl.bind(${luaString(key)}, hl.dsp.global(\"caelestia:refreshDevices\"), ${flags})`));",
+          "id": "59a9610140dfe7b2",
+          "line": 136,
+          "source": "services/Hypr.qml"
+        }
+      ],
+      "components": [
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/services/Hypr.qml",
+      "new": "services/Hypr.qml",
+      "old": "services/Hypr.qml",
+      "removed": [
+        {
+          "chord": "EVAL HL.BIND(",
+          "definition": "extras.batchMessage(['eval hl.bind(\"Caps_Lock\", hl.dsp.global(\"caelestia:refreshDevices\"), { locked = true, non_consuming = true, ignore_mods = true, release = true })', 'eval hl.bind(\"Num_Lock\", hl.dsp.global(\"caelestia:refreshDevices\"), { locked = true, non_consuming = true, ignore_mods = true, release = true })', 'eval hl.bind(\"code:66\", hl.dsp.global(\"caelestia:refreshDevices\"), { locked = true, non_consuming = true, ignore_mods = true, release = true })']);",
+          "id": "fbac0e281c2750a5",
+          "line": 133,
+          "source": "services/Hypr.qml"
+        }
+      ],
+      "status": "M"
+    }
+  ],
+  "localCommits": [
+    {
+      "author": "carlos",
+      "sha": "a5f1a9868060f814e6ae6bf71ee984bd50a25925",
+      "subject": "[subshells] Bring Caelestia to upstream's current code and follow it"
+    },
+    {
+      "author": "carlos",
+      "sha": "6d99622f80c3d5c32057029d2739de21038bb77c",
+      "subject": "[catalogue] Move Ryoku v2 and reviewed local ports to Ryostore"
+    },
+    {
+      "author": "carlos",
+      "sha": "4ec6c741772274812a4bb8d7beb5b6714b845878",
+      "subject": "Make every subshell's own theme picker apply its full themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "6be01ef4340865cd84e18a0948e198b88fdd31e2",
+      "subject": "Give every subshell its own recording UI, settings window and themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "4c20ec4e24ed3ec053cfafb5d126cf4ca39ce828",
+      "subject": "Open the measured items to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6394d3a796b7952b13182b2107d2759c162d6312",
+      "subject": "Let Ryoku pull each part of a subshell on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "548c99ce7dd245809d91bfa1da567bc5793446ce",
+      "subject": "Record upstream lock and divergence for every tracked item"
+    },
+    {
+      "author": "carlos",
+      "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
+      "subject": "Add faithful ports and offer every subshell part on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "bebf0883e472042d25d4dc74371236f54bc821fb",
+      "subject": "Let items offer every part on its own and follow upstream per file"
+    },
+    {
+      "author": "carlos",
+      "sha": "7c6dfe7f009e2fbcd82448eb735574915023b7c3",
+      "subject": "[tooling] Add protected upstream subshell maintenance"
+    },
+    {
+      "author": "carlos",
+      "sha": "fe1c7e781198d28471e8060016abc6c718d76bce",
+      "subject": "Add the subshells"
+    }
+  ],
+  "new": [],
+  "previous": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+  "repository": "caelestia-dots/shell",
+  "schema": 2,
+  "todo": [],
+  "upstreamCommits": [
+    {
+      "author": "Danny Atropos",
+      "sha": "e2548b68985bd4f5103e58b34c1eb519b9192842",
+      "subject": "fix(services): prevent caps/num lock binds from being shadowed (#2425)",
+      "url": "https://github.com/caelestia-dots/shell/commit/e2548b68985bd4f5103e58b34c1eb519b9192842"
+    },
+    {
+      "author": "github-actions[bot]",
+      "sha": "567814da9271772869e4d19cc3c06f37e70566b5",
+      "subject": "chore(nix): update flake inputs [CI]",
+      "url": "https://github.com/caelestia-dots/cli/commit/567814da9271772869e4d19cc3c06f37e70566b5"
+    }
+  ],
+  "upstreams": [
+    {
+      "accepted": "e2548b68985bd4f5103e58b34c1eb519b9192842",
+      "candidate": "e2548b68985bd4f5103e58b34c1eb519b9192842",
+      "previous": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "repo": "caelestia-dots/shell"
+    },
+    {
+      "accepted": "567814da9271772869e4d19cc3c06f37e70566b5",
+      "candidate": "567814da9271772869e4d19cc3c06f37e70566b5",
+      "previous": "0a835419036758daa3600c50a52f38f2a4136e80",
+      "repo": "caelestia-dots/cli"
+    }
+  ],
+  "warnings": [
+    "Derive on upstream head failed: caelestia-dots/cli:src/caelestia/data/schemes/*/*/*.txt: sources from a second upstream are read offline only"
+  ]
+}

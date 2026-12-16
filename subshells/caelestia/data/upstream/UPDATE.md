@@ -1,0 +1,57 @@
+## Upstream update: caelestia
+
+- [caelestia-dots/shell](https://github.com/caelestia-dots/shell): [18e5e002c550 → e2548b68985b](https://github.com/caelestia-dots/shell/compare/18e5e002c5504e32842fa5d7e0af997f24a8779e...e2548b68985bd4f5103e58b34c1eb519b9192842)
+- [caelestia-dots/cli](https://github.com/caelestia-dots/cli): [0a8354190367 → 567814da9271](https://github.com/caelestia-dots/cli/compare/0a835419036758daa3600c50a52f38f2a4136e80...567814da9271772869e4d19cc3c06f37e70566b5)
+
+Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
+
+### Warnings
+
+- Derive on upstream head failed: caelestia-dots/cli:src/caelestia/data/schemes/*/*/*.txt: sources from a second upstream are read offline only
+
+### Review and acceptance
+
+- [ ] Verify independent/full/mixed entry loading and complete unload.
+- [ ] Verify Settings palette and Ryoku/authored design modes.
+- [ ] Review keybinding ports and announce remaps/exclusions.
+- [ ] Capture changed UI and run version-matched resource measurements.
+- [ ] Owner review; downloads stay paused until accepted.
+
+### Ryoku platform shortcuts
+
+Items never bind these chords; Ryoku routes them to the selected component.
+
+| Shortcut | Ryoku command |
+| --- | --- |
+| SUPER+W | `ryogami wallpaper ui` |
+| SUPER+V | `ryoku-shell clipboard` |
+| SUPER+ESCAPE | `ryoku-shell quicksettings` |
+| SUPER+COMMA | `ryoku-shell hub open` |
+| SUPER+PERIOD | `ryoku-shell subshell-settings` |
+| SUPER+SPACE | `ryoku-shell launcher` |
+| SUPER+K | `ryoku-shell cheatsheet` |
+| SUPER+TAB | `ryoku-shell overview` |
+| SUPER+L | `ryoku-shell lock` |
+
+The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outstanding definition. Compositor keymaps are excluded automatically; only global shortcut and IPC definitions need a decision.
+
+### Affected files and components
+
+| Source | Port | Components | Result |
+| --- | --- | --- | --- |
+| services/Hypr.qml | qml/services/Hypr.qml | services | merged; local changes preserved |
+| caelestia-dots/cli:flake.lock | outside port | shared | outside port |
+
+### Changed shortcut definitions
+
+- services/Hypr.qml: 1 added/changed, 1 removed/changed definitions, listed in the report.
+
+### Contributor credit
+
+Upstream commits (original authors and links):
+
+- [e2548b68985b](https://github.com/caelestia-dots/shell/commit/e2548b68985bd4f5103e58b34c1eb519b9192842) — Danny Atropos: fix(services): prevent caps/num lock binds from being shadowed (#2425)
+- [567814da9271](https://github.com/caelestia-dots/cli/commit/567814da9271772869e4d19cc3c06f37e70566b5) — github-actions[bot]: chore(nix): update flake inputs [CI]
+
+Local port contributors: carlos.
+Original licences and notices are retained. Credit is recorded without attribution trailers.
