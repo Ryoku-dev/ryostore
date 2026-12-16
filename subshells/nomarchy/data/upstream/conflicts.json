@@ -114,6 +114,11 @@
       "path": "shell/plugins/services/remote-session/Service.qml",
       "reason": "not allowed by the store's checks: calls hyprland directly (hyprctl); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/nomarchy\", \"check\": \"compositor\", \"file\": \"qml/plugins/services/remote-session/Service.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
       "target": "qml/plugins/services/remote-session/Service.qml"
+    },
+    {
+      "path": "shell/plugins/bar/indicators/PasswordlessSudo.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/bar/indicators/PasswordlessSudo.qml"
     }
   ],
   "schema": 1

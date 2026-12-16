@@ -3177,11 +3177,6 @@
     },
     {
       "inventory": [],
-      "path": "shell/plugins/image-picker/ImagePicker.qml",
-      "sha256": "93fa643c7d7bd49cb7c18b35d7ab76ef44ecc3d95b73690889d9cbcc97cd0d09"
-    },
-    {
-      "inventory": [],
       "path": "shell/plugins/panels/audio/Panel.qml",
       "sha256": "3bb0136816b7e5fde816995d7f283876aaac5fbe0ffae9036c71ea11d8b7d331"
     },
@@ -5003,11 +4998,6 @@
     },
     {
       "inventory": [],
-      "path": "shell/Commons/Util.qml",
-      "sha256": "cb1955cd50e4df28be01cfbfb56c7c44d1a756b584ac053cacfc388c1adc9699"
-    },
-    {
-      "inventory": [],
       "path": "shell/plugins/agents/Panel.qml",
       "sha256": "471867f521bec7d08cc58058c4c92b4b6e901fc12a2d6f29209a4840c86604c6"
     },
@@ -5160,11 +5150,6 @@
     },
     {
       "inventory": [],
-      "path": "shell/plugins/notifications/Service.qml",
-      "sha256": "377ccce8b1f9f8a60a70aa69d350e14f9aebc9c424e9aa5e6856d624c2e5d48d"
-    },
-    {
-      "inventory": [],
       "path": "shell/plugins/panels/bluetooth/Panel.qml",
       "sha256": "afe356faf03126e86d5792eab6fa648d0dc11d49c56574c0be3123ee4b9d85e5"
     },
@@ -5187,11 +5172,6 @@
       ],
       "path": "shell/plugins/panels/elsewhen/Model.js",
       "sha256": "713fa204c722b009f6ef6333c0d926e3021b29d9ff6bbb31392fd42878e92f92"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/panels/elsewhen/Panel.qml",
-      "sha256": "b08cc8dabb3b7526da001619f53b8c450dc8d7c158065082148ac19f30a5c217"
     },
     {
       "inventory": [],
@@ -5231,6 +5211,26 @@
       ],
       "path": "shell/shell.qml",
       "sha256": "19ed0593867632ee52767c24de163d024f4093eb66ac33232157e373f253b82c"
+    },
+    {
+      "inventory": [],
+      "path": "shell/Commons/Util.qml",
+      "sha256": "889658b99b49aace6c6d52fb331eadd000731d6267fa43e3c7003ad020b41d36"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/image-picker/ImagePicker.qml",
+      "sha256": "7ce433c11250724d5aa9d465d7f230d12d118b87b38cc0d656d8bd160c373f72"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/notifications/Service.qml",
+      "sha256": "ca66f1f24cfdb873f110c21100748ede2946b8e870779668308d950178f11978"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/panels/elsewhen/Panel.qml",
+      "sha256": "f0f5fff116cb4cc144971afa50c84901e97c67896109705e56d2d53bc1eec94d"
     }
   ]
 }

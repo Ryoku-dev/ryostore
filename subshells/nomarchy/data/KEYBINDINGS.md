@@ -464,9 +464,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### shell/plugins/emojis/Emojis.qml
 
 
-### shell/plugins/image-picker/ImagePicker.qml
-
-
 ### shell/plugins/panels/audio/Panel.qml
 
 
@@ -768,9 +765,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L150 `o.bind(&quot;SUPER + CTRL + ALT + Z&quot;, &quot;Reset zoom&quot;, function()`; keys: SUPER+CTRL+ALT+Z (2a1c201a241b093b)
 - L154 `o.bind(&quot;SUPER + CTRL + L&quot;, &quot;Lock system&quot;, &quot;omarchy-system-lock&quot;)`; keys: SUPER+CTRL+L (a8061b2ee9ae664a)
 
-### shell/Commons/Util.qml
-
-
 ### shell/plugins/agents/Panel.qml
 
 
@@ -804,9 +798,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L617 `+ value + &quot;=${&quot; + value + &quot;%\&quot;${&quot; + value + &quot;##*[!$&#x27;\\n&#x27;]}\&quot;}\n&quot;`; keys: dynamic (a42f0c6cf16bcab4)
 - L684 `+ &#x27;for __omarchy_group in &quot;${__omarchy_groups[@​]}&quot;; do wait &quot;$__omarchy_group&quot; \|\| __omarchy_failed=1; done\n&#x27;`; keys: dynamic (8bfb51fb1296b898)
 
-### shell/plugins/notifications/Service.qml
-
-
 ### shell/plugins/panels/bluetooth/Panel.qml
 
 
@@ -814,9 +805,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 - L973 `+ &quot;&amp;latitude=&quot; + points.map(function(p) { return p.lat }).join(&quot;,&quot;)`; keys: dynamic (6cf39c8047e3314e)
 - L974 `+ &quot;&amp;longitude=&quot; + points.map(function(p) { return p.lon }).join(&quot;,&quot;)`; keys: dynamic (06065b26163a82b4)
-
-### shell/plugins/panels/elsewhen/Panel.qml
-
 
 ### shell/plugins/panels/network/Panel.qml
 
@@ -836,3 +824,15 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### shell/shell.qml
 
 - L1917 `GlobalShortcut {`; keys: dynamic (794b25910b67a28a)
+
+### shell/Commons/Util.qml
+
+
+### shell/plugins/image-picker/ImagePicker.qml
+
+
+### shell/plugins/notifications/Service.qml
+
+
+### shell/plugins/panels/elsewhen/Panel.qml
+

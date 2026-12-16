@@ -1,6 +1,6 @@
 ## Upstream update: nomarchy
 
-- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → 7c74bf74c666](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...7c74bf74c666b9d7b8f35ee1f89394e381b014fa)
+- [basecamp/omarchy](https://github.com/basecamp/omarchy): [7c74bf74c666 → 71f8737a9c6f](https://github.com/basecamp/omarchy/compare/7c74bf74c666b9d7b8f35ee1f89394e381b014fa...71f8737a9c6fae9e7cf809201a5d71a7cace5cfa)
 
 Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
 
@@ -31,71 +31,13 @@ Resolve each file by hand, then run `tools/upstream.py resolve nomarchy <file>`.
 - [ ] qml/plugins/voice/effects/RibbonsEffect.qml (shell/plugins/voice/effects/RibbonsEffect.qml): not allowed by the store&#x27;s checks: QML module &#x27;nomarchy.plugins.voice.effects&#x27; is not a platform module, a folder under one of [shell] modules, or listed in requires.qmlModules
 - [ ] qml/covers/StartupCover.qml (shell/startup-cover.qml): overlapping upstream and local edits
 - [ ] qml/plugins/services/remote-session/Service.qml (shell/plugins/services/remote-session/Service.qml): not allowed by the store&#x27;s checks: calls hyprland directly (hyprctl); declare requires.windowManager = &quot;hyprland&quot;, gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {&quot;item&quot;: &quot;subshells/nomarchy&quot;, &quot;check&quot;: &quot;compositor&quot;, &quot;file&quot;: &quot;qml/plugins/services/remote-session/Service.qml&quot;, &quot;key&quot;: &quot;hyprland&quot;} with a reason in tools/behaviour-allowlist.json
+- [ ] qml/plugins/bar/indicators/PasswordlessSudo.qml (shell/plugins/bar/indicators/PasswordlessSudo.qml): overlapping upstream and local edits
 
 ### Warnings
 
 - Upstream changed the source of Ryoku adapter bin/omarchy: bin/omarchy (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-agent: bin/omarchy-agent (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-agent-account-add: bin/omarchy-agent-account-add (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-agent-account-exec: bin/omarchy-agent-account-exec (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-agent-account-state: bin/omarchy-agent-account-state (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-agent-account-use: bin/omarchy-agent-account-use (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-agent-make: bin/omarchy-agent-make (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-audio-output-volume: bin/omarchy-audio-output-volume (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-bar: bin/omarchy-bar (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-battery-status: bin/omarchy-battery-status (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-brightness-display: bin/omarchy-brightness-display (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-camera-tuning: bin/omarchy-camera-tuning (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-default-agent: bin/omarchy-default-agent (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-default-editor: bin/omarchy-default-editor (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-dock: bin/omarchy-dock (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-font-set: bin/omarchy-font-set (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-install-ai-cli: bin/omarchy-install-ai-cli (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-launch-browser: bin/omarchy-launch-browser (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-launch-editor: bin/omarchy-launch-editor (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-launch-floating-terminal-with-presentation: bin/omarchy-launch-floating-terminal-with-presentation (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-launch-or-focus: bin/omarchy-launch-or-focus (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-launch-terminal: bin/omarchy-launch-terminal (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-launch-webapp: bin/omarchy-launch-webapp (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-menu-keybindings: bin/omarchy-menu-keybindings (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-models: bin/omarchy-models (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-network-speedtest: bin/omarchy-network-speedtest (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-network-status: bin/omarchy-network-status (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-notification-send: bin/omarchy-notification-send (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-plugin-add: bin/omarchy-plugin-add (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-plugin-disable: bin/omarchy-plugin-disable (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-plugin-enable: bin/omarchy-plugin-enable (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-powerprofiles-set: bin/omarchy-powerprofiles-set (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-remove-security-fingerprint: bin/omarchy-remove-security-fingerprint (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-restart-shell: bin/omarchy-restart-shell (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-setup-security-fingerprint: bin/omarchy-setup-security-fingerprint (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-setup-security-fingerprint-enroll: bin/omarchy-setup-security-fingerprint-enroll (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-shell: bin/omarchy-shell (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-sudo-passwordless: bin/omarchy-sudo-passwordless (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-system-lock: bin/omarchy-system-lock (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter bin/omarchy-system-sleep-lock: bin/omarchy-system-sleep-lock (Ryoku adapter (protected in schema 1).)
-- All 56 warnings are retained in `data/upstream/report.json`.
-
-### Adopted upstream files
-
-- qml/plugins/panels/recoverykey/Panel.qml
-- qml/plugins/panels/recoverykey/manifest.json
-- qml/plugins/services/system-update/BarWidget.qml
-- qml/plugins/services/system-update/Service.qml
-- qml/plugins/services/system-update/manifest.json
-- qml/plugins/voice/Voice.qml
-- qml/plugins/voice/VoiceModel.js
-- qml/plugins/voice/effects/Mist.qml
-- qml/plugins/voice/manifest.json
-- qml/plugins/bar/indicators/RemoteSession.qml
-- qml/plugins/dock/manifest.json
-- qml/plugins/local-models/manifest.json
-- qml/plugins/panels/camera/manifest.json
-- qml/plugins/panels/fingerprint/manifest.json
-- qml/plugins/panels/mv7plus/manifest.json
-- qml/plugins/services/remote-session/RemoteSessionModel.js
-- qml/plugins/services/remote-session/manifest.json
-- qml/plugins/services/remote-session/probe.sh
+- Upstream changed the source of Ryoku adapter data/default/omarchy/omarchy-menu.jsonc: default/omarchy/omarchy-menu.jsonc (Ryoku adapter (protected in schema 1).)
+- Derive on upstream head failed: default/hypr/looknfeel.lua: unrecognised Lua
 
 ### Review and acceptance
 
@@ -127,185 +69,107 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 
 | Source | Port | Components | Result |
 | --- | --- | --- | --- |
-| .github/CODEOWNERS | outside port | shared | outside port |
-| .github/dependabot.yml | outside port | shared | outside port |
-| .github/workflows/actions.lock | outside port | shared | outside port |
-| .github/workflows/ci-qemu-image.yml | outside port | shared | outside port |
-| .github/workflows/i18n-check.yml | outside port | shared | outside port |
-| .github/workflows/i18n-sync.yml | outside port | shared | outside port |
-| .github/workflows/test.yml | outside port | shared | outside port |
-| .greptile/config.json | outside port | shared | outside port |
-| .greptile/files.json | outside port | shared | outside port |
-| AGENTS.md | outside port | shared | outside port |
-| README.md | outside port | shared | outside port |
-| agents/skills/command-metadata.md | outside port | shared | outside port |
-| agents/skills/install-scripts.md | outside port | shared | outside port |
-| agents/skills/mise-tools.md | outside port | shared | outside port |
-| agents/skills/shell-dev.md | outside port | shared | outside port |
-| agents/skills/snapdragon-power-tuning.md | outside port | shared | outside port |
 | bin/omarchy | bin/omarchy | shared | Ryoku adapter |
-| bin/omarchy-agent | bin/omarchy-agent | shared | Ryoku adapter |
-| bin/omarchy-agent-account-add | bin/omarchy-agent-account-add | shared | Ryoku adapter |
-| bin/omarchy-agent-account-dispatch | outside port | shared | outside port |
-| bin/omarchy-agent-account-exec | bin/omarchy-agent-account-exec | shared | Ryoku adapter |
-| bin/omarchy-agent-account-state | bin/omarchy-agent-account-state | shared | Ryoku adapter |
-| bin/omarchy-agent-account-use | bin/omarchy-agent-account-use | shared | Ryoku adapter |
-| bin/omarchy-agent-cpu-supported | outside port | shared | outside port |
-| bin/omarchy-agent-make | bin/omarchy-agent-make | shared | Ryoku adapter |
-| bin/omarchy-agent-resume | outside port | shared | outside port |
-| bin/omarchy-agent-usage-agy | outside port | shared | outside port |
-| bin/omarchy-agent-usage-cursor | outside port | shared | outside port |
-| bin/omarchy-agent-usage-grokbot | outside port | shared | outside port |
-| bin/omarchy-apply-bluetooth-privacy | outside port | shared | outside port |
-| bin/omarchy-apply-gpu-memory | outside port | shared | outside port |
-| bin/omarchy-apply-hp-omnibook-x14-kr1-sleep | outside port | shared | outside port |
-| bin/omarchy-audio-output-volume | bin/omarchy-audio-output-volume | shared | Ryoku adapter |
-| bin/omarchy-audio-tuning | outside port | shared | outside port |
-| bin/omarchy-authenticated-github | outside port | shared | outside port |
-| bin/omarchy-bar | bin/omarchy-bar | bar | Ryoku adapter |
-| bin/omarchy-battery-limit | outside port | shared | outside port |
-| bin/omarchy-battery-status | bin/omarchy-battery-status | shared | Ryoku adapter |
-| bin/omarchy-battery-usage | outside port | shared | outside port |
-| bin/omarchy-bluetooth | outside port | shared | outside port |
-| bin/omarchy-boot-backend | outside port | shared | outside port |
-| bin/omarchy-boot-cmdline | outside port | shared | outside port |
-| bin/omarchy-boot-notify | outside port | shared | outside port |
-| bin/omarchy-boot-partitions | outside port | shared | outside port |
-| bin/omarchy-boot-rebuild | outside port | shared | outside port |
+| bin/omarchy-agent-browser | outside port | shared | outside port |
+| bin/omarchy-agent-computer | outside port | shared | outside port |
+| bin/omarchy-apply-high-memory | outside port | shared | outside port |
+| bin/omarchy-computer | outside port | shared | outside port |
+| bin/omarchy-hyprland-window-gaps-toggle | outside port | shared | outside port |
+| bin/omarchy-language | outside port | shared | outside port |
+| bin/omarchy-security-secure-boot | outside port | shared | outside port |
+| bin/omarchy-system-sleep-brcmfmac | outside port | shared | outside port |
+| bin/omarchy-system-stats-memory | outside port | shared | outside port |
+| bin/omarchy-update-memory | outside port | shared | outside port |
+| bin/omarchy-update-system-pkgs | outside port | shared | outside port |
+| bin/omarchy-voice | outside port | shared | outside port |
+| default/agents/skills/omarchy-browser/SKILL.md | outside port | shared | outside port |
+| default/agents/skills/omarchy-computer/SKILL.md | outside port | shared | outside port |
+| default/bash/fns/rsyncing | outside port | shared | outside port |
+| default/computer/omarchy_computer/a11y.py | outside port | shared | outside port |
+| default/computer/omarchy_computer/browser.py | outside port | shared | outside port |
+| default/computer/omarchy_computer/browserd.py | outside port | shared | outside port |
+| default/computer/omarchy_computer/capture.py | outside port | shared | outside port |
+| default/computer/omarchy_computer/cli.py | outside port | shared | outside port |
+| default/computer/omarchy_computer/desktop.lua | outside port | desktop | outside port |
+| default/computer/omarchy_computer/desktop.py | outside port | desktop | outside port |
+| default/computer/omarchy_computer/hypr.py | outside port | shared | outside port |
+| default/computer/omarchy_computer/keyboard.py | outside port | shared | outside port |
+| default/computer/omarchy_computer/page.js | outside port | shared | outside port |
+| default/computer/omarchy_computer/pointer.py | outside port | shared | outside port |
+| default/computer/omarchy_computer/text.py | outside port | shared | outside port |
+| default/computer/omarchy_computer/workspace.py | outside port | shared | outside port |
+| default/hypr/apps.lua | outside port | shared | outside port |
+| default/hypr/apps/agent.lua | outside port | shared | outside port |
+| default/i18n/ar/cli.json | outside port | shared | outside port |
+| default/i18n/ar/menu.json | data/default/i18n/ar/menu.json | shared | merged; local changes preserved |
+| default/i18n/ar/shell.json | data/default/i18n/ar/shell.json | shared | merged; local changes preserved |
+| default/i18n/bg/cli.json | outside port | shared | outside port |
+| default/i18n/bg/menu.json | data/default/i18n/bg/menu.json | shared | merged; local changes preserved |
+| default/i18n/bg/shell.json | data/default/i18n/bg/shell.json | shared | merged; local changes preserved |
+| default/i18n/bn/cli.json | outside port | shared | outside port |
+| default/i18n/bn/menu.json | data/default/i18n/bn/menu.json | shared | merged; local changes preserved |
+| default/i18n/bn/shell.json | data/default/i18n/bn/shell.json | shared | merged; local changes preserved |
+| default/i18n/ca/cli.json | outside port | shared | outside port |
+| default/i18n/ca/menu.json | data/default/i18n/ca/menu.json | shared | merged; local changes preserved |
+| default/i18n/ca/shell.json | data/default/i18n/ca/shell.json | shared | merged; local changes preserved |
+| default/i18n/cs/cli.json | outside port | shared | outside port |
+| default/i18n/cs/menu.json | data/default/i18n/cs/menu.json | shared | merged; local changes preserved |
 
-All 5943 file changes are retained in `data/upstream/report.json`.
+All 336 file changes are retained in `data/upstream/report.json`.
 
 ### Changed shortcut definitions
 
-- bin/omarchy-bar: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- bin/omarchy-menu-keybindings: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- bin/omarchy-plugin-enable: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- default/hypr/bindings/dictation.lua: 1 added/changed, 0 removed/changed definitions, listed in the report.
-- default/hypr/bindings/media.lua: 33 added/changed, 0 removed/changed definitions, listed in the report.
-- default/hypr/bindings/tiling.lua: 79 added/changed, 0 removed/changed definitions, listed in the report.
-- default/hypr/bindings/utilities.lua: 67 added/changed, 0 removed/changed definitions, listed in the report.
 - shell/Commons/Util.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- shell/plugins/agents/Panel.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- shell/plugins/bar/Bar.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- shell/plugins/bar/widgets/Indicators.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- shell/plugins/menu/Menu.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- shell/plugins/menu/MenuModel.js: 0 added/changed, 0 removed/changed definitions, listed in the report.
+- shell/plugins/image-picker/ImagePicker.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
 - shell/plugins/notifications/Service.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- shell/plugins/panels/bluetooth/Panel.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- shell/plugins/panels/elsewhen/Model.js: 0 added/changed, 0 removed/changed definitions, listed in the report.
 - shell/plugins/panels/elsewhen/Panel.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- shell/plugins/panels/network/Panel.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- shell/plugins/panels/tailscale/Panel.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- shell/plugins/services/media/Service.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- shell/services/AppLibrary.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
-- shell/services/PluginRegistry.qml: 0 added/changed, 9 removed/changed definitions, listed in the report.
-- shell/shell.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
 
 ### Contributor credit
 
 Upstream commits (original authors and links):
 
-- [80d88d53c86a](https://github.com/basecamp/omarchy/commit/80d88d53c86af26582562923fc387c9be05fe257) — Emir Beganović: Insert Secure Boot kernel switches before -- (#21252)
-- [f0dc841c9926](https://github.com/basecamp/omarchy/commit/f0dc841c9926b495d07fe6abfa725425179f903f) — Emir Beganović: Keep trial entry in BootOrder and finalize on stale BootCurrent (#21261)
-- [3563cc9e028f](https://github.com/basecamp/omarchy/commit/3563cc9e028fa088c5b4e2b8931abb2ac52429ca) — Marcelo Alcantara: Enable Apple Silicon GPU support in btop (#21186)
-- [d6497e8f1dc4](https://github.com/basecamp/omarchy/commit/d6497e8f1dc4cfefe5936dc11dd6d138c5592fc6) — Omarchybot: Dual boot Windows on systemd-boot with Omarchy&#x27;s images on an XBOOTLDR partition (#21250)
-- [35a994f32124](https://github.com/basecamp/omarchy/commit/35a994f32124d84be5633a7d731f96bc94daebfb) — Yinan Zhou: Fix boot-sync signing with ukify 262 (#21084)
-- [8210b67b7f0d](https://github.com/basecamp/omarchy/commit/8210b67b7f0d59d8944e60382fe652d77dcd9061) — Omarchybot: Make the dock glassy by default, set like the bar&#x27;s background (#21224)
-- [952b9dd31159](https://github.com/basecamp/omarchy/commit/952b9dd3115968358154d1a0ed71a9eb24c6c8e2) — David Heinemeier Hansson: Tag Proton games launched outside Steam, and keep every game from idling (#21283)
-- [be7119ce1966](https://github.com/basecamp/omarchy/commit/be7119ce19664c8fbd5dee17afb709d0c775c479) — Omarchybot: Update translations (#21297)
-- [765a40cc43b6](https://github.com/basecamp/omarchy/commit/765a40cc43b69d7ce83683554e7511097a32d6e3) — Omarchybot: Give a KEYMAP-only console its XKB layout while the splash&#x27;s hooks wait on a .pacnew (#21290)
-- [b918a78db076](https://github.com/basecamp/omarchy/commit/b918a78db0764ee1d215d66a609f8bc3df49517e) — David Heinemeier Hansson: Quit Steam before removing it (#21309)
-- [b1170260ce80](https://github.com/basecamp/omarchy/commit/b1170260ce80826fc8287bd02dd5d77a404a82d3) — Omarchybot: Call the Cursor editor Grok Build, with Grok&#x27;s mark (#21307)
-- [e6079f6725af](https://github.com/basecamp/omarchy/commit/e6079f6725aff883ffec14d965e3b0b9c6da476c) — Omarchybot: Update translations (#21317)
-- [a900c1f706e4](https://github.com/basecamp/omarchy/commit/a900c1f706e4b87bc901044e5e15c02fd521e720) — David Heinemeier Hansson: Make agent notifications consistent: ready again, title and description, agent logos (#21128)
-- [5742de23cc30](https://github.com/basecamp/omarchy/commit/5742de23cc307c79b37f25e5b6b5134882035ba3) — David Heinemeier Hansson: Add Auto Dock: a glassy shelf only once the workspace has a window (#21145)
-- [b6127f6c0914](https://github.com/basecamp/omarchy/commit/b6127f6c0914cd48a83ccea000af2d5e72c39332) — Emir Beganović: Fix T2 repo migration for providers and included files (#21281)
-- [70a06cf45b6b](https://github.com/basecamp/omarchy/commit/70a06cf45b6b4d53529478ea4b0d7a40aaeb8ebb) — Emir Beganović: Quiet T2 Mac fan curve under bursty loads (#21316)
-- [639b13a5c1b6](https://github.com/basecamp/omarchy/commit/639b13a5c1b6359f8f79316d705ed2de5ec7aed3) — Omarchybot: Update translations (#21318)
-- [b06379149f71](https://github.com/basecamp/omarchy/commit/b06379149f71ddf04210418c4128732a5d282b4a) — Emir Beganović: Keep agent dispatchers out of the package tree (#21109)
-- [10fd49cba371](https://github.com/basecamp/omarchy/commit/10fd49cba37102cd8daf991ccd5ad0e17fa20dc6) — Emir Beganović: Skip NVIDIA DRM devices in omarchy-splash-hold (#21280)
-- [10fcf81879d6](https://github.com/basecamp/omarchy/commit/10fcf81879d6a640bc28c5fbad7100c3f0a7e2d5) — Jaša Šonc: Retry mounting a freshly unlocked drive until UDisks2 allows it (#21151)
-- [ead317fb5461](https://github.com/basecamp/omarchy/commit/ead317fb5461efe10f349606b6c7ed85fc0181d5) — Omarchybot: Update translations (#21319)
-- [4ec0b8c8dc51](https://github.com/basecamp/omarchy/commit/4ec0b8c8dc510fccbce3af9c4033d4dedfa225ba) — Emir Beganović: Wait for a connected native display before leaving firmware splash (#21279)
-- [a072450ce493](https://github.com/basecamp/omarchy/commit/a072450ce49391bfbdcfd0a609c99dca1fd8e207) — Birk Skyum: Keep KillMode=process intact and wait for network in omarchy-agent-resume (#21296)
-- [0985624a956d](https://github.com/basecamp/omarchy/commit/0985624a956de9330661d7371f0bbbe4c2af7d13) — Birk Skyum: Keep terminals alive when a child process hits the OOM cap (#21315)
-- [9cbb9068269b](https://github.com/basecamp/omarchy/commit/9cbb9068269bf3c5db79b8a6e34c9db561e7d0b8) — Birk Skyum: Give the HP OmniBook Ultra 14 working speakers and microphones (#21328)
-- [2ac6b0f9450d](https://github.com/basecamp/omarchy/commit/2ac6b0f9450d79c765b2213f57c137db0b36e15d) — Omarchybot: Update translations (#21331)
-- [4d0085be3422](https://github.com/basecamp/omarchy/commit/4d0085be342243ad8c67a902b73c50ffe05d8b87) — Birk Skyum: Defer app-graphical.slice MemorySwapMax cap from #21315 (#21332)
-- [dbc2c902f532](https://github.com/basecamp/omarchy/commit/dbc2c902f5322caf933469c38120215b421b55da) — Alexander Holbreich: Recover device trees a snapshot restore left behind (#20861)
-- [874548a37e5b](https://github.com/basecamp/omarchy/commit/874548a37e5b0da0846db7f80f3f3011a6f9bcd4) — Jake Potrebic: Wait for the next track&#x27;s title before showing the media skip OSD (#19556)
-- [73d9734780be](https://github.com/basecamp/omarchy/commit/73d9734780be44073226235e3848efcc54638dbc) — Vishal Agrawal: Keep Antigravity usage refreshes from opening sign-in tabs (#21313)
-- [149315c3e686](https://github.com/basecamp/omarchy/commit/149315c3e686334de462043a89abeed0f358df21) — Omarchybot: Add --local-model, --provider, and --every-login to omarchy agent resume (#21372)
-- [2847263b515d](https://github.com/basecamp/omarchy/commit/2847263b515d2a1871aaf200c247ff21d4bca3dd) — David Heinemeier Hansson: Add Tiny: lean Hyprland session and Ctrl+Reboot menu variant (#20674)
-- [f21ee8558720](https://github.com/basecamp/omarchy/commit/f21ee8558720871b39fb51070cb3afe66bb9c426) — Omarchybot: Update translations (#21379)
-- [7783a2466660](https://github.com/basecamp/omarchy/commit/7783a2466660e66fc3a107d81631f292d20c7bf5) — Birk Skyum: Fix multi-kernel ESP exhaustion and duplicate hook rebuilds during systemd-boot sync and switch finalize (#21377)
-- [157f6a4a9d4e](https://github.com/basecamp/omarchy/commit/157f6a4a9d4e17eef69de6b55392183aca96e63d) — Birk Skyum: Keep 95-omarchy-boot-trial.hook on disk until pacman -U finishes (#21383)
-- [38a148313902](https://github.com/basecamp/omarchy/commit/38a1483139022390eaee2b95cb60a3f79de81b80) — David Heinemeier Hansson: Add omarchy system stats memory for real memory and model headroom (#21385)
-- [44b06cf9dd64](https://github.com/basecamp/omarchy/commit/44b06cf9dd6484fb60754124602d3844038c8234) — David Heinemeier Hansson: Start the document portal only where Flatpak or Snap is installed (#21387)
-- [6bf049bc9171](https://github.com/basecamp/omarchy/commit/6bf049bc9171a6746b2cb1a98d0c2d002a407904) — David Heinemeier Hansson: Count per-CPU free pagesets as free in omarchy system stats memory (#21388)
-- [d75c48196a64](https://github.com/basecamp/omarchy/commit/d75c48196a648e1de1197a6b60ee765cbafcf03d) — David Heinemeier Hansson: Keep dictation and the crash watcher off in Tiny (#21386)
-- [322523c11279](https://github.com/basecamp/omarchy/commit/322523c11279ed36451049859d56d5b9c048b9ad) — Emir Beganović: Keep weather units accurate when wttr.in is unavailable (#21397)
-- [87788b5d532b](https://github.com/basecamp/omarchy/commit/87788b5d532b6aa42ea76d9f5a95264f03e6198b) — Omarchybot: Update translations (#21398)
-- [625fb3828922](https://github.com/basecamp/omarchy/commit/625fb38289229b5f797e5fd95d96be9258fe8f90) — Birk Skyum: Select V4L2 video decoder in Chromium on Snapdragon laptops (#21353)
-- [12955d194b66](https://github.com/basecamp/omarchy/commit/12955d194b6634b047d2e776c6a0ed6cf231d158) — Birk Skyum: Enable s2idle deep sleep and USB power management on HP OmniBook Ultra 14 (#21408)
-- [a454c84ce6b8](https://github.com/basecamp/omarchy/commit/a454c84ce6b8f7e960ca76503888d6d504927631) — David Heinemeier Hansson: Stub omarchy-theme-set-splash in platform-setup-test (#21450)
-- [de46768fbcee](https://github.com/basecamp/omarchy/commit/de46768fbcee21d3dbe97088f15242f126a3fa15) — Emir Beganović: Harden Greptile review config (#21453)
-- [dcdb27440dd9](https://github.com/basecamp/omarchy/commit/dcdb27440dd9f86917729a4b453e7144debc59df) — Omarchybot: Migrate existing IPU7 installs to the signed kernel modules (#21357)
-- [951a765f644d](https://github.com/basecamp/omarchy/commit/951a765f644d298b4eaa294eb4750b68764980c5) — David Heinemeier Hansson: Add o alias for omarchy (#21462)
-- [9a1ed02c9aaf](https://github.com/basecamp/omarchy/commit/9a1ed02c9aaf65b25e0e7ec268739600458f187f) — Emir Beganović: Lock GitHub Actions dependencies with actions.lock (#21465)
-- [48de021e50e3](https://github.com/basecamp/omarchy/commit/48de021e50e36855fabacb17d66a84b39dc955ca) — Emir Beganović: Wait for WirePlumber to persist speaker tuning as default sink (#21392)
-- [861c2cf1cafc](https://github.com/basecamp/omarchy/commit/861c2cf1cafc901d18f5b2bc5358736ec913a17f) — Emir Beganović: Add Dependabot config for GitHub Actions with 7-day cooldown (#21467)
-- [b4619be0d866](https://github.com/basecamp/omarchy/commit/b4619be0d86675e76629b26179d8c00794e67f9b) — Emir Beganović: Add CODEOWNERS for workflow and CI paths (#21468)
-- [66392e2e34ef](https://github.com/basecamp/omarchy/commit/66392e2e34ef25010491709b512ed9faa649aa7b) — Emir Beganović: Ship omarchy-boot-secure by default on x86_64 (#21472)
-- [b1641276aee9](https://github.com/basecamp/omarchy/commit/b1641276aee9a277741a852c0f401af96169ffa7) — Omarchybot: Install xpadneo prebuilt and signed on linux-omarchy (#21448)
-- [1bdef8e0501a](https://github.com/basecamp/omarchy/commit/1bdef8e0501a8cb6d6fa93167b3f76be61bc33fe) — David Heinemeier Hansson: Enable intel-lpmd on Arrow Lake-H Intel laptops (#21457)
-- [eeffd6df51eb](https://github.com/basecamp/omarchy/commit/eeffd6df51ebec6fe95c72c7f876ed7eb63de039) — Emir Beganović: Stub _package_dir_modes_repair in passwordless grant lifecycle test (#21484)
-- [676214259f99](https://github.com/basecamp/omarchy/commit/676214259f999387261897e981833b2a465c2065) — Emir Beganović: Keep Intel i915 on DRM in kmscon (#21460)
-- [28d0d073d1ec](https://github.com/basecamp/omarchy/commit/28d0d073d1ec12e2c3080222c3677108de0ad225) — Emir Beganović: Discover packaged commands in dev-linked omarchy CLI (#21478)
-- [e169d6e77e38](https://github.com/basecamp/omarchy/commit/e169d6e77e38089b9b770f92148b5904e9fa2381) — David Heinemeier Hansson: Stream thinking, activity, and network models in Game Vibes Studio (#21489)
-- [cdded80de520](https://github.com/basecamp/omarchy/commit/cdded80de5203a62793cb7dfa08aaa6c2b65805a) — Chris: Keep wired Xbox controllers working with xpadneo (#8489)
-- [4c13dc3e0709](https://github.com/basecamp/omarchy/commit/4c13dc3e0709dde5eaf3244b34441f8b3e774d76) — Tim auf der Landwehr: Don&#x27;t add controller users to the input group (#12895)
-- [76efc8148cc0](https://github.com/basecamp/omarchy/commit/76efc8148cc015824c7d150c23542407cee8c4af) — David Heinemeier Hansson: Enable battery-only Wi-Fi power save for verified low-latency radios (#21495)
-- [dfe16c262730](https://github.com/basecamp/omarchy/commit/dfe16c262730173e07173e5a20068534e35476b7) — Omarchybot: Ask pacman whether the kernel is pinned before moving xpadneo off DKMS (#21486)
-- [6d8561992659](https://github.com/basecamp/omarchy/commit/6d856199265924f9a44b2e4c711ea56d46bba2e5) — Torgny Bjers: Enable Bluetooth privacy so BLE Xbox controllers keep their pairing (#21258)
-- [6c4485ae1634](https://github.com/basecamp/omarchy/commit/6c4485ae1634cdf1e4f956a2a81f99df38c10454) — Omarchybot: Make Bluetooth Xbox controllers work out of the box on linux-omarchy (#21477)
-- [13c9bbf45ead](https://github.com/basecamp/omarchy/commit/13c9bbf45ead91a1659575a8f8f1549231eca785) — David Heinemeier Hansson: Run zoxide add and herdr tab rename asynchronously on cd (#21510)
-- [15a2294c645f](https://github.com/basecamp/omarchy/commit/15a2294c645f4726d03354e2a4add8f4f7c5915a) — David Heinemeier Hansson: Tab-complete theme, font, and icon names (#21511)
-- [b05efe0395d8](https://github.com/basecamp/omarchy/commit/b05efe0395d8f60e8c335b8519b3fa3918736f99) — David Heinemeier Hansson: Show a tiny status bar in Tiny (#21517)
-- [48daa9bd84ce](https://github.com/basecamp/omarchy/commit/48daa9bd84cea85b19757a349646e5d87fa7fa04) — Jaša Šonc: Recognize the boot splash&#x27;s processes beside a cgroup v1 hierarchy (#20609)
-- [7e4aeb1df27c](https://github.com/basecamp/omarchy/commit/7e4aeb1df27c5c55c142d50f37548b6339f398d4) — David Heinemeier Hansson: Don&#x27;t start the shell when restarting it in Tiny (#21526)
-- [85c690eb623e](https://github.com/basecamp/omarchy/commit/85c690eb623ecea8c8402e57b60a8879015c81a6) — David Heinemeier Hansson: Show Tiny&#x27;s background in the theme&#x27;s colors (#21521)
-- [b230c1667128](https://github.com/basecamp/omarchy/commit/b230c1667128774c4ead8db4f90b0d5e04d5e627) — David Heinemeier Hansson: Add omarchy bluetooth start and stop (#21522)
-- [2d89c7b355ac](https://github.com/basecamp/omarchy/commit/2d89c7b355accd7819f9ad292b903cf76c420dc8) — David Heinemeier Hansson: Park audio on sockets and stop Bluetooth and shell units in Tiny (#21523)
-- [cb2febca749b](https://github.com/basecamp/omarchy/commit/cb2febca749b1d5d73f1186b7c44c18696c69893) — Oscar Madera: fix(chromium): exclude runtime singleton directories from tmpfiles cleanup (#20811)
-- [a170818a2d08](https://github.com/basecamp/omarchy/commit/a170818a2d08f6141d714e24f5ddfd44ccaad8ba) — Jaša Šonc: Stop asking for a volume another unlock agent opened (#20638)
-- [82d87a99d18f](https://github.com/basecamp/omarchy/commit/82d87a99d18f8862860c5ca1544626cf66cbd807) — David Heinemeier Hansson: Drop notifications quietly in Tiny instead of failing their caller (#21534)
-- [65affab8454e](https://github.com/basecamp/omarchy/commit/65affab8454e80d0b148ee9fdcfdffdc63683b96) — David Heinemeier Hansson: Keep uwsm app-daemon, gvfs/dconf, and drive automount off in Tiny (#21525)
-- [d5ef00596b7f](https://github.com/basecamp/omarchy/commit/d5ef00596b7f42bf7c181a5b8b3f69aaf260c2d3) — David Heinemeier Hansson: Add omarchy drive mount and unmount (#21530)
-- [39809aa71199](https://github.com/basecamp/omarchy/commit/39809aa71199042ece06dfa439ca83d73c332cda) — David Heinemeier Hansson: Open apps and run commands in Tiny with a tiny launcher on Super+Space (#21536)
-- [ee7dfbc1c15f](https://github.com/basecamp/omarchy/commit/ee7dfbc1c15f95ccabe7767d0bb13074ddb1a9e5) — David Heinemeier Hansson: Don&#x27;t launch a terminal by default in Tiny (#21542)
-- [c2cbb5f06d44](https://github.com/basecamp/omarchy/commit/c2cbb5f06d446dc9a85449a0bfc2404d7391e1da) — David Heinemeier Hansson: Rename omarchy system reboot tiny to omarchy system tiny (#21545)
-- [e52b69d3b3b6](https://github.com/basecamp/omarchy/commit/e52b69d3b3b6991ccdd434e1ef6e6f02ed62bb1a) — Omarchybot: Update translations (#21548)
-- [cb15b75c4fa5](https://github.com/basecamp/omarchy/commit/cb15b75c4fa5bd18455b0d95198c510543cedc37) — Birk Skyum: Add Microsoft Surface Pro 12th Edition hardware setup (#21559)
-- [577bb369a6ed](https://github.com/basecamp/omarchy/commit/577bb369a6edc91f371afb827f02ebbb89863fee) — Marcelo Alcantara: Swap stock Mesa/vulkan-asahi to mesa-aurora/vulkan-aurora on linux-aurora 7.3+ updates (#21454)
-- [75c3a62bf896](https://github.com/basecamp/omarchy/commit/75c3a62bf896e627594651584759400a3e814a6f) — Marcelo Alcantara: Migrate legacy Apple Silicon voxtype and share-picker AUR builds to Omarchy packages (#21456)
-- [932f3e138621](https://github.com/basecamp/omarchy/commit/932f3e138621e4359f39cce245d224e04a3712d0) — Omarchybot: Update translations (#21564)
-- [30796ff2ab1c](https://github.com/basecamp/omarchy/commit/30796ff2ab1c1eb20c98287c2f4244e0c07466de) — Marcelo Alcantara: Warn during omarchy update when legacy Omarchy Mac repos are configured (#21455)
-- [c82aef5ea06b](https://github.com/basecamp/omarchy/commit/c82aef5ea06b0bb53757085c5d377517be7c702b) — Omarchybot: Update translations (#21565)
-- [c7e507029954](https://github.com/basecamp/omarchy/commit/c7e50702995442e6e9da86185e90d774eaef5972) — David Heinemeier Hansson: Open a terminal for launcher commands only on output or failure (#21552)
-- [6d8bbe64c48b](https://github.com/basecamp/omarchy/commit/6d8bbe64c48b604d5c947c2e0c1a362aaf10fdf6) — Ben: Treat app word prefixes as label prefixes in menu search (#10457)
-- [4f6d4a855f9b](https://github.com/basecamp/omarchy/commit/4f6d4a855f9b77dfe2250885f9cfdc3ee45af8f5) — David Heinemeier Hansson: Grant local seat access to DRM accelerator devices (Intel NPU) (#21605)
-- [9d08b1bcc840](https://github.com/basecamp/omarchy/commit/9d08b1bcc840e6c36653bd7b99cf3d2ad8ab0df0) — David Heinemeier Hansson: Sign out before suspend in Tiny (#21601)
-- [04b97e984e5d](https://github.com/basecamp/omarchy/commit/04b97e984e5d16b8bb238c7d95583a5e1a601c27) — Jaša Šonc: Complete a command&#x27;s arguments beside its subcommands, and alias routes (#17714)
-- [a81b43d6adb5](https://github.com/basecamp/omarchy/commit/a81b43d6adb5b36cd769997eff96457e5e6e91fb) — David Heinemeier Hansson: Keep Bluetooth selection stable and group repeated discovery names (#21603)
-- [2dbce6685ce9](https://github.com/basecamp/omarchy/commit/2dbce6685ce945bc87a90e1a20012c64d1cd7ad4) — David Heinemeier Hansson: Add system suspend/hibernate, capture color, and fill remaining CLI completion gaps (#21617)
-- [d756cd8dcf6e](https://github.com/basecamp/omarchy/commit/d756cd8dcf6e9f839e4587483de325792b345ddd) — David Heinemeier Hansson: Share clipboard history entries over Taildrop (#21602)
-- [a55a4e5db511](https://github.com/basecamp/omarchy/commit/a55a4e5db5117986fb9aa479b55e49cf930f2bc8) — David Heinemeier Hansson: Keep all CPU cores available across sleep/wake on intel-lpmd laptops (#21606)
-- [7f322c455b8e](https://github.com/basecamp/omarchy/commit/7f322c455b8e33de533f24e99df58cb7fba9dbf1) — Omarchybot: Update translations (#21618)
-- [03326da51083](https://github.com/basecamp/omarchy/commit/03326da510832d78357f678c7162dcdeccf86ba0) — Omarchybot: Let important menu entries win search ties (#21612)
-- [a0ccccd53239](https://github.com/basecamp/omarchy/commit/a0ccccd532391511ac035d6dc9fff273d43127f5) — Mikhail Turov: Wire GNOME Keyring into omarchy-login PAM stack (#20542)
-- [037b883be41a](https://github.com/basecamp/omarchy/commit/037b883be41abcecc018a212297643da2ef8c305) — Omarchybot: Give Snapper cleanup time to finish Limine sync (#21599)
-- The complete commit/author list is in `data/upstream/credits.json` and the report.
+- [120cfe66aeb9](https://github.com/basecamp/omarchy/commit/120cfe66aeb97028c6c3fd531f23276654c741ed) — Omabot: Follow the desktop language for Voice wave 1
+- [1de929bf0bdd](https://github.com/basecamp/omarchy/commit/1de929bf0bdd5b9a82559236962f9dd7362bd371) — Omabot: Recognize localized stop phrases followed by Unicode punctuation
+- [d250395ecdfa](https://github.com/basecamp/omarchy/commit/d250395ecdfa3ace94c3ee9272e62dc72af65ac7) — Omabot: Keep localized Voice text replies fully readable
+- [08c13c7be7d6](https://github.com/basecamp/omarchy/commit/08c13c7be7d6efefa15a221a8f8c95ef9a1d8cbc) — Omabot: Show the localized question during silent confirmation
+- [627589422803](https://github.com/basecamp/omarchy/commit/6275894228039977e8c75057bba54ae28a5b854a) — Omabot: Require localized speech plugins to declare their languages
+- [094880232d85](https://github.com/basecamp/omarchy/commit/094880232d85bf4978525dd65c35b7d35847b81b) — David Heinemeier Hansson: Move omarchy computer to omarchy agent computer and fix hidden Qt focus + agent-workspace bugs (#23259)
+- [1033753dc59f](https://github.com/basecamp/omarchy/commit/1033753dc59f6daf6d5ec4c324d7da77be9f6dbd) — Omarchybot: Keep Chrome and other self-scoped apps under the high-memory cap (#23257)
+- [ebedbb79dbbd](https://github.com/basecamp/omarchy/commit/ebedbb79dbbdd26a852eff4121b19f546509a12d) — Omarchybot: Cancel hibernation before unloading Broadcom Wi-Fi another module holds (#23279)
+- [cac15c00c40d](https://github.com/basecamp/omarchy/commit/cac15c00c40d8b6bc1c8290f617088b71a2cc401) — Omabot: Merge quattro into localized Voice
+- [a180ac1747c4](https://github.com/basecamp/omarchy/commit/a180ac1747c41cf288d68e9c6634c9fdfde1f098) — Omabot: Keep localized Voice replies intact and clean up replaced voices
+- [a829579d3e2f](https://github.com/basecamp/omarchy/commit/a829579d3e2f3e772a84e078e8bac298b07ca23e) — Omabot: Defer busy voice cleanup and keep fallback conversation read-only
+- [43b24d4f084a](https://github.com/basecamp/omarchy/commit/43b24d4f084ae83deaa90c1c5f5713bc72463072) — Omarchybot: Give 12 and 16 GiB machines the compressed-swap profile from their next boot (#23256)
+- [8119d967ef63](https://github.com/basecamp/omarchy/commit/8119d967ef639db82ac980b6c871cf8167b37675) — Omarchybot: Add omarchy agent browser: the agent&#x27;s own Chromium on its hidden workspace, driven over DevTools (#23216)
+- [efb352ec91f8](https://github.com/basecamp/omarchy/commit/efb352ec91f8b10f92c801542afc095e8f45702e) — Omabot: Merge remote-tracking branch &#x27;origin/quattro&#x27; into fix23238b
+- [4b3fdfa51d3f](https://github.com/basecamp/omarchy/commit/4b3fdfa51d3fb7939571798aa8396fe1e0956b68) — Omabot: Offer to install missing voices from a desktop notification
+- [70087b69c785](https://github.com/basecamp/omarchy/commit/70087b69c785b9200f128660c14253f9800d5e7a) — Omarchybot: Merge pull request #23238 from omacom/voice-lang1
+- [94fa1d4cb1bc](https://github.com/basecamp/omarchy/commit/94fa1d4cb1bc004a31efebff38b32771f43fc4f0) — Omarchybot: Update translations (#23326)
+- [bcbb90cb8908](https://github.com/basecamp/omarchy/commit/bcbb90cb89088fbfcc02ee12eedf18bd46701f20) — David Heinemeier Hansson: Send the shell&#x27;s own notifications in-process (#23043)
+- [a8b244a7d2e3](https://github.com/basecamp/omarchy/commit/a8b244a7d2e336232fd9eefafec8e4d722adde05) — Omarchybot: Update translations (#23330)
+- [748159d4ab31](https://github.com/basecamp/omarchy/commit/748159d4ab31b82ba526ccf4ed070dda125bad7b) — Omarchybot: Scale zram, swappiness, and kswapd watermarks proportionally to RAM (#23331)
+- [c77ba594d27d](https://github.com/basecamp/omarchy/commit/c77ba594d27d8034ade8f9aa5f9f943799e8a49c) — Omarchybot: Update translations (#23345)
+- [c6757fd28858](https://github.com/basecamp/omarchy/commit/c6757fd28858ecf54c705e399f2dfa3ee341e701) — Omabot: Localize Omarchy Voice for the remaining desktop languages
+- [25aef5e353d9](https://github.com/basecamp/omarchy/commit/25aef5e353d9848f7e4a692a3b944d8db918ffdf) — Omarchybot: Point computer agents at the command that recovers, find controls by row, show a combo box&#x27;s choice (#23314)
+- [78c29314185c](https://github.com/basecamp/omarchy/commit/78c29314185cbd00766d8befba313031c51e9936) — Omarchybot: Make hidden computer and browser use reliable: windows keep drawing, launches stay hidden, no secret typed (#23322)
+- [2ddeb691a804](https://github.com/basecamp/omarchy/commit/2ddeb691a80461c233759516d9ae3ecc971b6d36) — Omarchybot: Let the agent borrow the screen when its hidden workspace cannot do a job (#23324)
+- [f9e9a9ad737f](https://github.com/basecamp/omarchy/commit/f9e9a9ad737f9e01cb8966d522550d4415b08175) — Omarchybot: Give the agent a desktop of its own (#23352)
+- [dc65c43f7925](https://github.com/basecamp/omarchy/commit/dc65c43f792529b2bf25e8a7eab67dc96e15fa31) — Omarchybot: Read Chromium&#x27;s accessibility tree afresh, not from its cached snapshot (#23325)
+- [b0009dea5226](https://github.com/basecamp/omarchy/commit/b0009dea5226ca11944feb45d9069f4ffc66b24a) — Omarchybot: Merge pull request #23315 from omacom/voice-lang2
+- [aff38787bdad](https://github.com/basecamp/omarchy/commit/aff38787bdad51ee9c45995f01a0dc7130a14043) — Omarchybot: Keep the agent&#x27;s desktop from ending the person&#x27;s session (#23373)
+- [753aae68f8c2](https://github.com/basecamp/omarchy/commit/753aae68f8c21d69e7e3cdc2818ce3ed3f5e529a) — Brett Tegart: Enroll Secure Boot keys on Audit-only firmware (#21745)
+- [fc85e1b3a640](https://github.com/basecamp/omarchy/commit/fc85e1b3a640baea07b0afdd8d11ae8c4aec62e9) — Omarchybot: Update translations (#23376)
+- [9bb32c87fe2c](https://github.com/basecamp/omarchy/commit/9bb32c87fe2c82c8a26203db9d90114c3d28765e) — Omarchybot: Pull in .NET 10 for Pinta when the update moves dotnet-runtime to 11 (#23375)
+- [b0d88036de29](https://github.com/basecamp/omarchy/commit/b0d88036de295150b5030ed6a185a115c1af6477) — Omarchybot: Keep the stand-in desktop processes&#x27; arguments for the whole test (#23377)
+- [3c7cb85298c2](https://github.com/basecamp/omarchy/commit/3c7cb85298c270093dc8aeea6563d4f2c99d72fd) — Omarchybot: Update translations (#23379)
+- [df3ae583acca](https://github.com/basecamp/omarchy/commit/df3ae583accabd8b0ab2072f7ee75afb4388bbd9) — Jake Roberts: Tell MSI users to enable maximum security mode (#21723)
+- [410b1be8f6c8](https://github.com/basecamp/omarchy/commit/410b1be8f6c8629a1b5541f8f3d334b8a7c02997) — Omarchybot: Update translations (#23391)
+- [92e60c268022](https://github.com/basecamp/omarchy/commit/92e60c2680222f391ee4629d181c130d0381dd2a) — ThePrimeagen: Report window gaps correctly when toggling them
+- [01b90212b50e](https://github.com/basecamp/omarchy/commit/01b90212b50e59696a713f41d6ffa14ecd006923) — ThePrimeagen: Reject rsw when the source is not a directory
+- [e68875891f31](https://github.com/basecamp/omarchy/commit/e68875891f31ca4939129e9def58b07e2430dede) — ThePrimeagen: Merge pull request #21142 from ThePrimeagen/fix/6323ca78-4af2-4abe-9045-a54c35bfaab8
+- [ccfcac0fcf75](https://github.com/basecamp/omarchy/commit/ccfcac0fcf752ad2e4c14bbd8d8bcff3bc5881b7) — Omarchybot: Update translations (#23400)
+- [cc35ce89e56e](https://github.com/basecamp/omarchy/commit/cc35ce89e56e7676ba8f9f0ac267282c3602fc41) — Emir Beganović: Leave NVMe disks on the kernel default I/O scheduler (#23398)
+- [71f8737a9c6f](https://github.com/basecamp/omarchy/commit/71f8737a9c6fae9e7cf809201a5d71a7cace5cfa) — ThePrimeagen: Merge pull request #20849 from ThePrimeagen/fix/97aa4ec5-e7c4-4514-ba9c-fe7919f4f94b
 
 Local port contributors: carlos.
 Original licences and notices are retained. Credit is recorded without attribution trailers.

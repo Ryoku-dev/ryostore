@@ -2520,6 +2520,258 @@
       "sha": "7c74bf74c666b9d7b8f35ee1f89394e381b014fa",
       "subject": "Skip MT7925 Bluetooth unload after failed initialization (#22678)",
       "url": "https://github.com/basecamp/omarchy/commit/7c74bf74c666b9d7b8f35ee1f89394e381b014fa"
+    },
+    {
+      "author": "Omabot",
+      "sha": "120cfe66aeb97028c6c3fd531f23276654c741ed",
+      "subject": "Follow the desktop language for Voice wave 1",
+      "url": "https://github.com/basecamp/omarchy/commit/120cfe66aeb97028c6c3fd531f23276654c741ed"
+    },
+    {
+      "author": "Omabot",
+      "sha": "1de929bf0bdd5b9a82559236962f9dd7362bd371",
+      "subject": "Recognize localized stop phrases followed by Unicode punctuation",
+      "url": "https://github.com/basecamp/omarchy/commit/1de929bf0bdd5b9a82559236962f9dd7362bd371"
+    },
+    {
+      "author": "Omabot",
+      "sha": "d250395ecdfa3ace94c3ee9272e62dc72af65ac7",
+      "subject": "Keep localized Voice text replies fully readable",
+      "url": "https://github.com/basecamp/omarchy/commit/d250395ecdfa3ace94c3ee9272e62dc72af65ac7"
+    },
+    {
+      "author": "Omabot",
+      "sha": "08c13c7be7d6efefa15a221a8f8c95ef9a1d8cbc",
+      "subject": "Show the localized question during silent confirmation",
+      "url": "https://github.com/basecamp/omarchy/commit/08c13c7be7d6efefa15a221a8f8c95ef9a1d8cbc"
+    },
+    {
+      "author": "Omabot",
+      "sha": "6275894228039977e8c75057bba54ae28a5b854a",
+      "subject": "Require localized speech plugins to declare their languages",
+      "url": "https://github.com/basecamp/omarchy/commit/6275894228039977e8c75057bba54ae28a5b854a"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "094880232d85bf4978525dd65c35b7d35847b81b",
+      "subject": "Move omarchy computer to omarchy agent computer and fix hidden Qt focus + agent-workspace bugs (#23259)",
+      "url": "https://github.com/basecamp/omarchy/commit/094880232d85bf4978525dd65c35b7d35847b81b"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "1033753dc59f6daf6d5ec4c324d7da77be9f6dbd",
+      "subject": "Keep Chrome and other self-scoped apps under the high-memory cap (#23257)",
+      "url": "https://github.com/basecamp/omarchy/commit/1033753dc59f6daf6d5ec4c324d7da77be9f6dbd"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "ebedbb79dbbdd26a852eff4121b19f546509a12d",
+      "subject": "Cancel hibernation before unloading Broadcom Wi-Fi another module holds (#23279)",
+      "url": "https://github.com/basecamp/omarchy/commit/ebedbb79dbbdd26a852eff4121b19f546509a12d"
+    },
+    {
+      "author": "Omabot",
+      "sha": "cac15c00c40d8b6bc1c8290f617088b71a2cc401",
+      "subject": "Merge quattro into localized Voice",
+      "url": "https://github.com/basecamp/omarchy/commit/cac15c00c40d8b6bc1c8290f617088b71a2cc401"
+    },
+    {
+      "author": "Omabot",
+      "sha": "a180ac1747c41cf288d68e9c6634c9fdfde1f098",
+      "subject": "Keep localized Voice replies intact and clean up replaced voices",
+      "url": "https://github.com/basecamp/omarchy/commit/a180ac1747c41cf288d68e9c6634c9fdfde1f098"
+    },
+    {
+      "author": "Omabot",
+      "sha": "a829579d3e2f3e772a84e078e8bac298b07ca23e",
+      "subject": "Defer busy voice cleanup and keep fallback conversation read-only",
+      "url": "https://github.com/basecamp/omarchy/commit/a829579d3e2f3e772a84e078e8bac298b07ca23e"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "43b24d4f084ae83deaa90c1c5f5713bc72463072",
+      "subject": "Give 12 and 16 GiB machines the compressed-swap profile from their next boot (#23256)",
+      "url": "https://github.com/basecamp/omarchy/commit/43b24d4f084ae83deaa90c1c5f5713bc72463072"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "8119d967ef639db82ac980b6c871cf8167b37675",
+      "subject": "Add omarchy agent browser: the agent's own Chromium on its hidden workspace, driven over DevTools (#23216)",
+      "url": "https://github.com/basecamp/omarchy/commit/8119d967ef639db82ac980b6c871cf8167b37675"
+    },
+    {
+      "author": "Omabot",
+      "sha": "efb352ec91f8b10f92c801542afc095e8f45702e",
+      "subject": "Merge remote-tracking branch 'origin/quattro' into fix23238b",
+      "url": "https://github.com/basecamp/omarchy/commit/efb352ec91f8b10f92c801542afc095e8f45702e"
+    },
+    {
+      "author": "Omabot",
+      "sha": "4b3fdfa51d3fb7939571798aa8396fe1e0956b68",
+      "subject": "Offer to install missing voices from a desktop notification",
+      "url": "https://github.com/basecamp/omarchy/commit/4b3fdfa51d3fb7939571798aa8396fe1e0956b68"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "70087b69c785b9200f128660c14253f9800d5e7a",
+      "subject": "Merge pull request #23238 from omacom/voice-lang1",
+      "url": "https://github.com/basecamp/omarchy/commit/70087b69c785b9200f128660c14253f9800d5e7a"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "94fa1d4cb1bc004a31efebff38b32771f43fc4f0",
+      "subject": "Update translations (#23326)",
+      "url": "https://github.com/basecamp/omarchy/commit/94fa1d4cb1bc004a31efebff38b32771f43fc4f0"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "bcbb90cb89088fbfcc02ee12eedf18bd46701f20",
+      "subject": "Send the shell's own notifications in-process (#23043)",
+      "url": "https://github.com/basecamp/omarchy/commit/bcbb90cb89088fbfcc02ee12eedf18bd46701f20"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "a8b244a7d2e336232fd9eefafec8e4d722adde05",
+      "subject": "Update translations (#23330)",
+      "url": "https://github.com/basecamp/omarchy/commit/a8b244a7d2e336232fd9eefafec8e4d722adde05"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "748159d4ab31b82ba526ccf4ed070dda125bad7b",
+      "subject": "Scale zram, swappiness, and kswapd watermarks proportionally to RAM (#23331)",
+      "url": "https://github.com/basecamp/omarchy/commit/748159d4ab31b82ba526ccf4ed070dda125bad7b"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "c77ba594d27d8034ade8f9aa5f9f943799e8a49c",
+      "subject": "Update translations (#23345)",
+      "url": "https://github.com/basecamp/omarchy/commit/c77ba594d27d8034ade8f9aa5f9f943799e8a49c"
+    },
+    {
+      "author": "Omabot",
+      "sha": "c6757fd28858ecf54c705e399f2dfa3ee341e701",
+      "subject": "Localize Omarchy Voice for the remaining desktop languages",
+      "url": "https://github.com/basecamp/omarchy/commit/c6757fd28858ecf54c705e399f2dfa3ee341e701"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "25aef5e353d9848f7e4a692a3b944d8db918ffdf",
+      "subject": "Point computer agents at the command that recovers, find controls by row, show a combo box's choice (#23314)",
+      "url": "https://github.com/basecamp/omarchy/commit/25aef5e353d9848f7e4a692a3b944d8db918ffdf"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "78c29314185cbd00766d8befba313031c51e9936",
+      "subject": "Make hidden computer and browser use reliable: windows keep drawing, launches stay hidden, no secret typed (#23322)",
+      "url": "https://github.com/basecamp/omarchy/commit/78c29314185cbd00766d8befba313031c51e9936"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "2ddeb691a80461c233759516d9ae3ecc971b6d36",
+      "subject": "Let the agent borrow the screen when its hidden workspace cannot do a job (#23324)",
+      "url": "https://github.com/basecamp/omarchy/commit/2ddeb691a80461c233759516d9ae3ecc971b6d36"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "f9e9a9ad737f9e01cb8966d522550d4415b08175",
+      "subject": "Give the agent a desktop of its own (#23352)",
+      "url": "https://github.com/basecamp/omarchy/commit/f9e9a9ad737f9e01cb8966d522550d4415b08175"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "dc65c43f792529b2bf25e8a7eab67dc96e15fa31",
+      "subject": "Read Chromium's accessibility tree afresh, not from its cached snapshot (#23325)",
+      "url": "https://github.com/basecamp/omarchy/commit/dc65c43f792529b2bf25e8a7eab67dc96e15fa31"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "b0009dea5226ca11944feb45d9069f4ffc66b24a",
+      "subject": "Merge pull request #23315 from omacom/voice-lang2",
+      "url": "https://github.com/basecamp/omarchy/commit/b0009dea5226ca11944feb45d9069f4ffc66b24a"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "aff38787bdad51ee9c45995f01a0dc7130a14043",
+      "subject": "Keep the agent's desktop from ending the person's session (#23373)",
+      "url": "https://github.com/basecamp/omarchy/commit/aff38787bdad51ee9c45995f01a0dc7130a14043"
+    },
+    {
+      "author": "Brett Tegart",
+      "sha": "753aae68f8c21d69e7e3cdc2818ce3ed3f5e529a",
+      "subject": "Enroll Secure Boot keys on Audit-only firmware (#21745)",
+      "url": "https://github.com/basecamp/omarchy/commit/753aae68f8c21d69e7e3cdc2818ce3ed3f5e529a"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "fc85e1b3a640baea07b0afdd8d11ae8c4aec62e9",
+      "subject": "Update translations (#23376)",
+      "url": "https://github.com/basecamp/omarchy/commit/fc85e1b3a640baea07b0afdd8d11ae8c4aec62e9"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "9bb32c87fe2c82c8a26203db9d90114c3d28765e",
+      "subject": "Pull in .NET 10 for Pinta when the update moves dotnet-runtime to 11 (#23375)",
+      "url": "https://github.com/basecamp/omarchy/commit/9bb32c87fe2c82c8a26203db9d90114c3d28765e"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "b0d88036de295150b5030ed6a185a115c1af6477",
+      "subject": "Keep the stand-in desktop processes' arguments for the whole test (#23377)",
+      "url": "https://github.com/basecamp/omarchy/commit/b0d88036de295150b5030ed6a185a115c1af6477"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "3c7cb85298c270093dc8aeea6563d4f2c99d72fd",
+      "subject": "Update translations (#23379)",
+      "url": "https://github.com/basecamp/omarchy/commit/3c7cb85298c270093dc8aeea6563d4f2c99d72fd"
+    },
+    {
+      "author": "Jake Roberts",
+      "sha": "df3ae583accabd8b0ab2072f7ee75afb4388bbd9",
+      "subject": "Tell MSI users to enable maximum security mode (#21723)",
+      "url": "https://github.com/basecamp/omarchy/commit/df3ae583accabd8b0ab2072f7ee75afb4388bbd9"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "410b1be8f6c8629a1b5541f8f3d334b8a7c02997",
+      "subject": "Update translations (#23391)",
+      "url": "https://github.com/basecamp/omarchy/commit/410b1be8f6c8629a1b5541f8f3d334b8a7c02997"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "92e60c2680222f391ee4629d181c130d0381dd2a",
+      "subject": "Report window gaps correctly when toggling them",
+      "url": "https://github.com/basecamp/omarchy/commit/92e60c2680222f391ee4629d181c130d0381dd2a"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "01b90212b50e59696a713f41d6ffa14ecd006923",
+      "subject": "Reject rsw when the source is not a directory",
+      "url": "https://github.com/basecamp/omarchy/commit/01b90212b50e59696a713f41d6ffa14ecd006923"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "e68875891f31ca4939129e9def58b07e2430dede",
+      "subject": "Merge pull request #21142 from ThePrimeagen/fix/6323ca78-4af2-4abe-9045-a54c35bfaab8",
+      "url": "https://github.com/basecamp/omarchy/commit/e68875891f31ca4939129e9def58b07e2430dede"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "ccfcac0fcf752ad2e4c14bbd8d8bcff3bc5881b7",
+      "subject": "Update translations (#23400)",
+      "url": "https://github.com/basecamp/omarchy/commit/ccfcac0fcf752ad2e4c14bbd8d8bcff3bc5881b7"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "cc35ce89e56e7676ba8f9f0ac267282c3602fc41",
+      "subject": "Leave NVMe disks on the kernel default I/O scheduler (#23398)",
+      "url": "https://github.com/basecamp/omarchy/commit/cc35ce89e56e7676ba8f9f0ac267282c3602fc41"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "71f8737a9c6fae9e7cf809201a5d71a7cace5cfa",
+      "subject": "Merge pull request #20849 from ThePrimeagen/fix/97aa4ec5-e7c4-4514-ba9c-fe7919f4f94b",
+      "url": "https://github.com/basecamp/omarchy/commit/71f8737a9c6fae9e7cf809201a5d71a7cace5cfa"
     }
   ]
 }
