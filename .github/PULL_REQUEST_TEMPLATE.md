@@ -1,7 +1,7 @@
 <!-- Adding something to the Store? Don't fill this in by hand.
 An addition: `ryostore submit <your folder>` opens the pull request with everything below done.
 A rice: press "Submit to the Store" on it in Ryogami, or run `ryostore submit <its name>`.
-Both go to the unstable-dev branch, not main. CONTRIBUTING.md has the steps.
+Both go to the unstable-dev branch; main is generated and takes no pull requests. CONTRIBUTING.md has the steps.
 For docs and tooling, keep only the first and last sections. -->
 
 ## Classification

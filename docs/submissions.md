@@ -48,15 +48,22 @@ Targeted dehumanisation, calls for violence and the like go to a person, never a
 
 ## From unstable to everyone
 
-Pull requests go to `unstable-dev`. The last check refuses a contributor's addition to `main`. Ryoku on the unstable channel reads that branch, so a merge there is already out for testing. Install things, use them, and look at the reports for a few days. Then move the batch:
+Every pull request goes to `unstable-dev`; the last check refuses any pull request to `main`. Ryoku on the unstable channel reads `unstable-dev`, so a merge there is already out for testing.
 
-```sh
-gh pr create -R Ryoku-dev/ryostore --base main --head unstable-dev --title "[release] Move unstable to stable" --body "$(printf '## Classification\nofficial\n')"
+`main` is generated. `stable.json` on `unstable-dev` pins each stable item to a commit and version, one item per line, ids sorted:
+
+```json
+    "caelestia": {"commit": "<full commit on unstable-dev>", "version": "2.5.0"},
 ```
 
-- **Merge it with a merge commit.** Squashing gives the two branches different histories, and the next batch conflicts with itself.
-- **Something isn't ready?** Revert it on `unstable-dev` first, or set `listed = false` on it.
-- **Urgent fix?** A maintainer can send one straight to `main`. `sync-unstable.yml` merges whatever lands on `main` back into `unstable-dev`. If that run fails, the two touched the same lines: merge by hand.
+On every push to `unstable-dev`, `stable-view.yml` builds `main` from the pins: each item folder exactly as it was at its commit, `subshells/registry.json` from the pinned rows with only the fields older Store apps accept, and `tracks.json` with both tracks for newer apps. Everything else, tools and workflows included, comes from `unstable-dev`. It moves `main` forward and never forces.
+
+- **Promote an item.** Use it on unstable for a few days, then set its line to the commit and version you tried, in a pull request that changes nothing else. A code owner approves it; nobody promotes their own work. `python3 tools/stable.py check` refuses a commit that is not on `unstable-dev` yet, a version that does not match, or files that no longer match their manifest.
+- **Roll back.** Point the line at an older commit. Older apps offer the older version as an update.
+- **Stop installs now.** Add `"paused": "why"` to the line. The item stays listed and removable, but nobody can install it.
+- **Take it off stable.** Delete the line.
+- **Same version, other files?** The check warns: raise `version`, or copies people already have never update.
+- **Not ready on unstable either?** Revert it on `unstable-dev`, or set `listed = false` on it.
 
 ## Merging
 
@@ -64,6 +71,6 @@ Use squash for a contributor's pull request. Every change to an item needs a COD
 
 Docs and tooling changes need the first and last section of the form, passing tests and the same approval.
 
-The checks and rules for `main` and `unstable-dev` are in `.github/branch-protection.json`, the labels in `.github/labels.json`. An administrator has to apply the first through GitHub; changing the file changes nothing by itself.
+The rulesets for `main` and `unstable-dev` are in `.github/branch-protection.json`: reviews and checks on `unstable-dev`, which the owner, administrators, GitHub Actions and the release bot skip, and on `main` only the owner and the release bot may push, forward only. Fill in the release bot's app id before applying it; the labels are in `.github/labels.json`. An administrator has to apply them through GitHub; changing the file changes nothing by itself.
 
 A runner that dies before its first API call can leave an old status showing. Check that the newest run finished before you merge.

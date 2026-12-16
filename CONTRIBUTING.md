@@ -103,7 +103,7 @@ It goes to the `unstable-dev` branch. For an update, raise `version` and do the 
 
 ## Who gets it, and when
 
-Accepted work goes to people on Ryoku's unstable channel first, so it is used on real machines before everyone has it. If it holds up, it moves to stable with the next batch. To try what others sent in, switch your own machine: `ryoku track unstable`.
+Accepted work goes to people on Ryoku's unstable channel first, so it is used on real machines before everyone has it. If it holds up, a maintainer promotes that version to stable on its own; your next update starts on unstable again. To try what others sent in, switch your own machine: `ryoku track unstable`.
 
 ## After it is in
 

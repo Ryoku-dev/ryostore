@@ -131,18 +131,35 @@ class GateTests(unittest.TestCase):
         api = API()
         api.pr["base"]["ref"] = "unstable-dev"
         self.assertEqual(self.run_gate(api).problems, ())
-        api = API()
-        api.pr["base"]["ref"] = "main"
-        self.assertTrue(any("unstable-dev first" in line for line in self.run_gate(api).problems))
 
-    def test_moving_unstable_to_main_needs_no_form(self):
-        api = API("## Classification\nofficial\n")
-        api.pr["base"]["ref"] = "main"
-        api.pr["head"] |= {"ref": "unstable-dev", "repo": {"full_name": REPO}}
-        self.assertEqual(self.run_gate(api).problems, ())
-        # the same branch name on a fork is a contribution like any other
-        api.pr["head"]["repo"] = {"full_name": "contributor/store"}
+    def test_main_is_generated_and_refuses_every_pull_request(self):
+        # main is built from stable.json; even the old unstable-dev to main batch is refused
+        for author, head in (("contributor", {}), ("maintainer", {"ref": "unstable-dev", "repo": {"full_name": REPO}})):
+            api = API("## Classification\nofficial\n")
+            api.pr["user"]["login"] = author
+            api.pr["base"]["ref"] = "main"
+            api.pr["head"] |= head
+            problems = self.run_gate(api).problems
+            self.assertTrue(any("main is built from stable.json" in line for line in problems), problems)
+            self.assertEqual(self.statuses(api)[-1]["state"], "failure")
+            self.assertFalse(any("/pulls/12/files" in path for _, path, _ in api.calls))
+
+    def test_changing_only_stable_json_is_a_promotion_for_a_code_owner(self):
+        promotion = [{"filename": "stable.json", "status": "modified"}]
+        api = API("", files=promotion)
+        api.pr["base"]["ref"] = "unstable-dev"
+        self.assertTrue(any("code owner's approval" in line for line in self.run_gate(api).problems))
+        self.assertEqual(self.statuses(api)[-1]["state"], "failure")
+        api = API("", files=promotion)
+        api.reviews = [{"id": 1, "state": "APPROVED", "commit_id": HEAD, "user": {"login": "maintainer"}}]
+        self.assertEqual(self.run_gate(api, action="labeled").problems, ())
+        self.assertEqual(self.statuses(api)[-1]["state"], "success")
+        # a contributor's own approval does not count, and a pin cannot ride along with an item
+        api = API("", files=promotion)
+        api.reviews = [{"id": 1, "state": "APPROVED", "commit_id": HEAD, "user": {"login": "contributor"}}]
         self.assertTrue(self.run_gate(api).problems)
+        api = API(files=promotion + [{"filename": "subshells/clock/qml/Main.qml", "status": "modified"}])
+        self.assertTrue(any("pull request of their own" in line for line in self.run_gate(api).problems))
 
     def test_a_rice_is_its_authors_to_change(self):
         gate = Gate(API(), REPO, "")

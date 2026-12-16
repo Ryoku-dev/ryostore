@@ -5,10 +5,13 @@ The subshell catalogue for Ryoku v2 Hyperion. Every item is one folder with its 
 | Branch | What it is | Who gets it |
 |---|---|---|
 | `unstable-dev` | where every pull request goes, tried here first | Ryoku on the unstable channel |
-| `main` | what worked | everyone else |
+| `main` | generated: every item at the commit `stable.json` pins it to. Nobody edits it | everyone else, and every Store app already installed |
 | [`old`](https://github.com/Ryoku-dev/ryostore/tree/old) | the v1 catalogue, for old installations | Ryoku v1 |
 
-How a batch moves from the first to the second is in [docs/submissions.md](docs/submissions.md#from-unstable-to-everyone).
+Store apps from before the two tracks read `main/subshells/registry.json` and fetch items from
+`main`, so they only see pinned versions, in the fields they accept. Newer apps read
+`main/tracks.json`, which lists both versions of each item and the commit each lives at.
+Items reach stable one at a time: [docs/submissions.md](docs/submissions.md#from-unstable-to-everyone).
 The [migration reviews](docs/upstream-reviews/README.md) hold the open upstream proposals carried over
 with their original contributor credits.
 
@@ -27,6 +30,7 @@ To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 |---|---|
 | `subshells/<id>/` | one folder per item, with its real bar, dock, launcher, widgets and extras |
 | `subshells/registry.json` | the generated list of subshells and parts |
+| `stable.json` | the stable pins: one line per item with its commit and version; `main` is built from it |
 | `rices/<id>/`, `rices/registry.json` | saved looks people sent in, and their generated list ([items.md](docs/items.md#rices)) |
 | `templates/` | the starters: a subshell (or one part of it, with `--only bar`, `dock` or `launcher`) and a widget |
 | `schema/item.schema.json` | schema for item metadata |
@@ -35,6 +39,7 @@ To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 | `tools/parts.py` | prints each item part's files and bytes and the loads the build could not follow, so an owner knows what to declare with `include` ([items.md](docs/items.md#parts)) |
 | `tools/contribute.py` | what `ryostore new`, `test` and `submit` run; Ryoku fetches it from here |
 | `tools/ryostore_tools/standards.py` | the rules in CONTRIBUTING.md a machine can check |
+| `tools/stable.py` | `check` verifies the pins in `stable.json`; `build` writes the stable view `main` carries |
 | `tools/new.py` | makes an item from a starter inside this repo |
 | `tools/test.py` | runs every item's own tests |
 | `tools/upstream.py` | inspects and prepares protected upstream update PRs |
@@ -49,7 +54,7 @@ To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 | `.github/workflows/check.yml` | catalogue validation and read-only item tests; item-owned workflows are named `<id>-*.yml` |
 | `.github/workflows/submissions.yml` | the pull request form and labels, without running the contributor's code |
 | `.github/workflows/deadlines.yml` | closes a pull request whose checks failed for a week |
-| `.github/workflows/sync-unstable.yml` | gives `unstable-dev` everything that lands on `main` |
+| `.github/workflows/stable-view.yml` | rebuilds `main` from `stable.json` on every push to `unstable-dev`, forward only |
 
 ## One item, independent parts
 

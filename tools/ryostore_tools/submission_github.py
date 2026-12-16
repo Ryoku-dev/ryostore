@@ -21,8 +21,8 @@ REVIEW_LABEL = "needs-content-review"
 FAILING_LABEL = "checks failing"
 FAILED = {"failure", "timed_out", "startup_failure"}
 DAYS_TO_FIX = 7
-# additions go to the first and are tried there; the second only takes what the first holds
-UNSTABLE, STABLE = "unstable-dev", "main"
+# every pull request goes to the first; the second is generated from the pins in STABLE_FILE
+UNSTABLE, STABLE, STABLE_FILE = "unstable-dev", "main", "stable.json"
 
 
 def ensure_labels(client, repository: str, definitions: list[dict]):
@@ -221,22 +221,29 @@ class Gate:
         if not head_repo:
             raise ValueError("Cannot inspect an unavailable fork")
         base, target = pr["base"]["sha"], pr["base"].get("ref")
-        if target == STABLE and pr["head"].get("ref") == UNSTABLE and head_repo.casefold() == self.repository.casefold():
-            # every addition in it went through this check on its own pull request
-            return self.finish(number, pr, Decision("official", (), (), False, False))
+        if target == STABLE:
+            return self.finish(number, pr, Decision("community", (), (
+                f"{STABLE} is built from {STABLE_FILE} and takes no pull requests. Edit, next to the title, then pick {UNSTABLE} as the base",
+            ), False, False))
         files = self.pages(self.prefix + f"/pulls/{number}/files")
         if len(files) != pr["changed_files"] or len(files) >= 3000:
             raise ValueError("Cannot validate an incomplete PR file list")
         paths = [file["filename"] for file in files]
         paths += [file["previous_filename"] for file in files if file.get("previous_filename")]
+        if paths == [STABLE_FILE]:
+            # A promotion needs no form; the item was checked when it landed. Nobody promotes their
+            # own work: another maintainer approves this head, and CODEOWNERS makes it the owner.
+            if self.maintainer(author) or self.approved(number, head, author):
+                return self.finish(number, pr, Decision("promotion", (), (), False, False))
+            return self.finish(number, pr, Decision("promotion", (), ("A promotion to stable needs a code owner's approval of this commit",), False, False))
         title = pr.get("title") or ""
         preliminary = evaluate(body, head, author, paths)
         promotions, missing, repos = [], [], {}
         added_origins, updated_origins = set(), set()
         # Membership belongs to the PR author, not the person who triggered a rerun.
         member_can_classify = pr.get("author_association") == "MEMBER"
-        if preliminary.products and target == STABLE and not self.maintainer(author):
-            missing.append(f"Additions go to {UNSTABLE} first; ryostore submit sends them there. Here: Edit, next to the title, then pick {UNSTABLE} as the base")
+        if STABLE_FILE in paths:
+            missing.append(f"{STABLE_FILE}: promote items in a pull request of their own")
         for product in preliminary.products:
             if product.startswith("rices/"):
                 missing.extend(self.rice_owner_problems(product, head_repo, head, base, author))
