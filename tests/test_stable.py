@@ -8,6 +8,7 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -209,6 +210,62 @@ class StableTests(unittest.TestCase):
             self.assertEqual(stable.main(["--root", str(self.store.root), "build", "--source", source]), 0)
         tree = out.getvalue().split()[-1]
         self.assertEqual(self.show(tree, "stable.json")["subshells"]["clock"]["version"], "1.0.0")
+
+
+def workflow_script(workflow: str, step: str) -> str:
+    """The `run: |` block of one named step, dedented."""
+    lines = (ROOT / ".github/workflows" / workflow).read_text().splitlines()
+    start = next(i for i, line in enumerate(lines) if line.strip() == f"- name: {step}")
+    run = next(i for i in range(start, len(lines)) if lines[i].strip() == "run: |")
+    indent = len(lines[run]) - len(lines[run].lstrip()) + 2
+    body = []
+    for line in lines[run + 1:]:
+        if line.strip() and len(line) - len(line.lstrip()) < indent:
+            break
+        body.append(line[indent:])
+    return "\n".join(body) + "\n"
+
+
+class WorkflowTests(unittest.TestCase):
+    def test_the_view_commit_moves_main_forward_and_is_skipped_when_unchanged(self):
+        with tempfile.TemporaryDirectory() as temp:
+            store = Store(Path(temp))
+            shutil.copytree(ROOT / "tools", store.root / "tools", dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "lab"))
+            main = store.item("clock", "1.0.0").commit("old main")
+            git(store.root, "update-ref", "refs/remotes/origin/main", main)
+            (store.root / "stable.json").write_text(format_pins(pins({"clock": {"commit": main, "version": "1.0.0"}})))
+            source = store.item("clock", "1.1.0").commit("unstable")
+            script = workflow_script("stable-view.yml", "Build the view on top of main")
+
+            def run() -> dict[str, str]:
+                output, summary = Path(temp, "output"), Path(temp, "summary")
+                output.write_text("")
+                env = os.environ | {"GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(summary),
+                                    "GIT_AUTHOR_NAME": "bot", "GIT_AUTHOR_EMAIL": "bot@example.invalid",
+                                    "GIT_COMMITTER_NAME": "bot", "GIT_COMMITTER_EMAIL": "bot@example.invalid"}
+                subprocess.run(["bash", "-c", script], cwd=store.root, env=env, check=True, capture_output=True)
+                return dict(line.split("=", 1) for line in output.read_text().splitlines())
+
+            first = run()
+            self.assertEqual(first["changed"], "true")
+            commit = first["commit"]
+            self.assertEqual(git(store.root, "rev-parse", f"{commit}^"), main)
+            self.assertEqual(json.loads(git(store.root, "show", f"{commit}:tracks.json"))["from"], source)
+            self.assertEqual(git(store.root, "rev-parse", f"{commit}:subshells/clock"), git(store.root, "rev-parse", f"{main}:subshells/clock"))
+            git(store.root, "update-ref", "refs/remotes/origin/main", commit)
+            self.assertEqual(run(), {"changed": "false"})
+
+    def test_main_only_moves_forward_and_waits_for_the_release_bot(self):
+        view = (ROOT / ".github/workflows/stable-view.yml").read_text()
+        push = workflow_script("stable-view.yml", "Move main forward")
+        self.assertIn('"$COMMIT:refs/heads/main"', push)
+        self.assertNotIn("--force", push)
+        self.assertIn("cancel-in-progress: false", view)
+        self.assertIn("if: steps.bot.outputs.ready == 'true'", view)
+        self.assertIn("Dry run:", workflow_script("stable-view.yml", "Look for the release bot"))
+        check_workflow = (ROOT / ".github/workflows/check.yml").read_text()
+        self.assertIn("branches-ignore: [main]", check_workflow)
+        self.assertIn("tools/stable.py check", check_workflow)
 
 
 class FirstViewTests(unittest.TestCase):

@@ -2,6 +2,8 @@ name: Check catalogue
 
 on:
   push:
+    # main is generated from stable.json pins; stable-view.yml checks it before it moves
+    branches-ignore: [main]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -25,6 +27,15 @@ jobs:
           python-version: "3.11"
       - name: Validate items and check generated files
         run: python3 tools/build.py --check
+      - name: Check stable pins
+        if: always()
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        # A pull request may only pin commits its base already has: promote what was tried.
+        run: |
+          head=HEAD
+          if [[ -n "$BASE_REF" ]]; then head="origin/$BASE_REF"; fi
+          python3 tools/stable.py check --head "$head"
       - name: Install ImageMagick
         run: command -v convert magick > /dev/null || sudo apt-get install -qq -y imagemagick
       - name: Test catalogue tooling
