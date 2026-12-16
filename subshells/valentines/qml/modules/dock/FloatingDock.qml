@@ -55,25 +55,103 @@ PanelWindow {
     property bool _edgeHovered: false
     property bool _dockHovered: false
     property bool _previewHovered: false
-    property bool _revealed: !Settings.dockAutohide || forceReveal || _edgeHovered || _dockHovered || _previewHovered
+    property bool _menuOpen: Runtime.dockMenuOpen && !!Runtime.targetScreen
+        && !!dockWin.targetScreen && Runtime.targetScreen.name === dockWin.targetScreen.name
+    property bool _revealed: !Settings.dockAutohide || forceReveal || _edgeHovered || _dockHovered || _previewHovered || _menuOpen
 
     property real _pointerX: -1000
     property bool _pointerOnStrip: false
     property var _previewItem: null
     property real _previewCenterX: 0
 
+    property var _menuAnchorItem: null
+    property bool _menuAnchorFixed: false
+    property real _menuAnchorFixedX: 0
+
+    // Live menu anchor: follows the clicked item as the dock magnifies and
+    // settles back after the overlay takes pointer focus. The extra deps keep
+    // the mapping reactive when an item or its parent slot changes width.
+    readonly property real _menuLiveAnchorX: {
+        if (!_menuOpen) return Runtime.dockMenuAnchorX;
+        var it = _menuAnchorItem;
+        if (it) {
+            try {
+                if (it.width > 0 && it.parent) {
+                    var deps = it.x + it.width + it.parent.x + it.parent.width
+                        + dockGlass.x + dockGlass.width;
+                    var pt = it.mapToItem(dockWin.contentItem, it.width * 0.5, 0);
+                    return pt.x + deps * 0.0;
+                }
+            } catch (e) {
+                return dockGlass.x + dockGlass.width * 0.5;
+            }
+        }
+        if (_menuAnchorFixed) return _menuAnchorFixedX;
+        return dockGlass.x + dockGlass.width * 0.5;
+    }
+
+    // Keep the popout neck glued to the real dock rect instead of the
+    // snapshot taken on open, so dock magnification settling never leaves
+    // glass shoulders wider than the dock.
+    Binding {
+        target: Runtime
+        property: "dockMenuAnchorX"
+        when: dockWin._menuOpen
+        value: dockWin._menuLiveAnchorX
+    }
+
+    Binding {
+        target: Runtime
+        property: "dockMenuDockX"
+        when: dockWin._menuOpen
+        value: dockGlass.x
+    }
+
+    Binding {
+        target: Runtime
+        property: "dockMenuDockW"
+        when: dockWin._menuOpen
+        value: dockGlass.width
+    }
+
     on_EdgeHoveredChanged: _syncReveal()
     on_DockHoveredChanged: _syncReveal()
     on_PreviewHoveredChanged: _syncReveal()
     onForceRevealChanged: _syncReveal()
+    on_MenuOpenChanged: {
+        if (_menuOpen) {
+            _previewItem = null;
+            previewHideTimer.stop();
+        } else {
+            _menuAnchorItem = null;
+        }
+        _syncReveal();
+    }
 
     Connections {
         target: Settings
         function onDockAutohideChanged() { dockWin._syncReveal(); }
     }
 
+    function openDockMenuFor(item, anchorItem, anchorOverride) {
+        var ax = anchorOverride !== undefined ? anchorOverride : 0;
+        dockWin._menuAnchorItem = anchorItem || null;
+        dockWin._menuAnchorFixed = !anchorItem && anchorOverride !== undefined;
+        dockWin._menuAnchorFixedX = ax;
+        if (anchorItem) {
+            var pt = anchorItem.mapToItem(dockWin.contentItem, anchorItem.width * 0.5, 0);
+            ax = pt.x;
+        } else if (anchorOverride === undefined) {
+            ax = dockGlass.x + dockGlass.width * 0.5;
+        }
+        dockWin._previewItem = null;
+        previewHideTimer.stop();
+        Runtime.toggleDockMenu(item || null, dockWin.targetScreen || dockWin.screen,
+            ax, dockGlass.x, dockGlass.width);
+    }
+
     function _syncReveal() {
-        if (!Settings.dockAutohide || forceReveal || _edgeHovered || _dockHovered || _previewHovered) {
+        if (!Settings.dockAutohide || forceReveal || _edgeHovered || _dockHovered || _previewHovered || _menuOpen) {
             hideDelay.stop();
             _revealed = true;
         } else {
@@ -85,7 +163,8 @@ PanelWindow {
         id: hideDelay
         interval: 480
         onTriggered: {
-            if (!dockWin._edgeHovered && !dockWin._dockHovered && !dockWin._previewHovered && !dockWin.forceReveal && Settings.dockAutohide) {
+            if (!dockWin._edgeHovered && !dockWin._dockHovered && !dockWin._previewHovered
+                    && !dockWin._menuOpen && !dockWin.forceReveal && Settings.dockAutohide) {
                 dockWin._revealed = false;
                 dockWin._previewItem = null;
             }
@@ -111,7 +190,7 @@ PanelWindow {
     }
 
     readonly property var dockItems: {
-        var pins = Array.isArray(Settings.dockPinned) ? Settings.dockPinned : [];
+        var pins = DockService.pins || [];
         var wins = WmBridge.windows || [];
         var out = [];
         var seen = {};
@@ -216,7 +295,7 @@ PanelWindow {
 
     Item {
         id: previewHost
-        visible: dockWin._previewItem !== null && dockWin._previewItem.running && dockWin._revealed
+        visible: dockWin._previewItem !== null && dockWin._previewItem.running && dockWin._revealed && !dockWin._menuOpen
         anchors.bottom: dockGlass.top
         anchors.bottomMargin: 12
         x: Math.max(16, Math.min(dockWin.width - width - 16, dockWin._previewCenterX - width * 0.5))
@@ -370,6 +449,15 @@ PanelWindow {
             }
         }
 
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.RightButton
+            onClicked: (ev) => {
+                var pt = mapToItem(dockWin.contentItem, ev.x, ev.y);
+                dockWin.openDockMenuFor(null, null, pt.x);
+            }
+        }
+
         Row {
             id: dockRow
             anchors.centerIn: parent
@@ -383,7 +471,7 @@ PanelWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 baseColor: Runtime.launcherOpen ? ValenPalette.container : ValenPalette.fill
                 onClicked: Runtime.toggleLauncher(dockWin.screen)
-                onRightClicked: Settings.dockAutohide = !Settings.dockAutohide
+                onRightClicked: dockWin.openDockMenuFor(null, ipodDockBtn)
 
                 ValenTag {
                     anchors.centerIn: parent
@@ -433,7 +521,8 @@ PanelWindow {
                             required property int index
 
                             readonly property real baseSize: 48
-                            readonly property real slotCenterX: x + width * 0.5
+                            readonly property real baseSlotW: Math.round(baseSize * 0.94 + 6)
+                            readonly property real slotCenterX: x + baseSlotW * 0.5
                             readonly property real dist: dockWin._pointerOnStrip
                                 ? Math.abs(dockWin._pointerX - slotCenterX) : 999
                             readonly property real bell: dist < 118
@@ -516,6 +605,7 @@ PanelWindow {
                                         AppService.launch(appSlot.modelData.entry);
                                     }
                                 }
+                                onRightClicked: dockWin.openDockMenuFor(appSlot.modelData, appTap)
 
                                 IconImage {
                                     id: dockIco

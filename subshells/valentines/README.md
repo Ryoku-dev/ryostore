@@ -8,7 +8,7 @@ A Wayland desktop shell built in Quickshell around [Valen](https://github.com/do
 - **VALEN-01 3D Synthesizer Launcher**: Raymarched 3D synthesizer app launcher with working knobs, D-pad, typing-reactive quick-launch keybed, wet-paint bank pours, calculator (`=`), and shell runner (`>`).
 - **3D Valen iPod**: Music and quick-actions deck opened from the bar's `V` tag.
 - **Control Center & Notifications**: Unified Liquid Glass controls with right-click Wi-Fi and Bluetooth bubble menus, working notification history, and 6-position Liquid Glass banners.
-- **Full Desktop**: Autohide dock, 3D CRT workspace overview, wallpaper picker with Matugen theming, lock screen, power menu, shortcuts, widgets, and Settings.
+- **Full Desktop**: Floating dock with right-click app actions (focus/open, new window, pin/unpin, close windows) and dock options, 3D CRT workspace overview, wallpaper picker with Matugen theming, lock screen, power menu, shortcuts, widgets, and Settings.
 
 ## How you use it
 
@@ -17,7 +17,7 @@ ryostore test ./valentines
 ryoku-shell ipc call valentines settings
 ```
 
-Press **Super** for the VALEN-01 synthesizer launcher, click the **`V`** tag for the iPod (right-click for Settings), click the clock pill for the media popout, and right-click **Wi-Fi** or **Bluetooth** in Control Center for their bubble menus.
+Press **Super** for the VALEN-01 synthesizer launcher, click the **`V`** tag for the iPod (right-click for Settings), click the clock pill for the media popout, right-click a dock icon or the dock itself for its menu, and right-click **Wi-Fi** or **Bluetooth** in Control Center for their bubble menus.
 
 ## Why install it
 

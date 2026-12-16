@@ -32,6 +32,8 @@ PanelWindow {
     property bool landscapeFlipped: false
     property real flipProgress: 0.0
     property bool isClosing: false
+    property bool _exitEmitted: false
+    property real _exitFade: 1.0
 
     readonly property bool isPocket: Settings.ipodPlacement === "pocket"
     readonly property bool isMoving: enterAnim.running || exitAnim.running || flipAnim.running
@@ -52,16 +54,34 @@ PanelWindow {
         flipProgress = landscapeFlipped ? 1.0 : 0.0;
     }
 
+    function _finishExit() {
+        if (_exitEmitted) return;
+        _exitEmitted = true;
+        reducedExit.stop();
+        exitFinished();
+    }
+
+    function _resetEnter() {
+        _exitEmitted = false;
+        reducedExit.stop();
+        _exitFade = 1.0;
+        if (Motion.reducedMotion) {
+            lift = 0; tilt = 0; scrimAlpha = 1; backlight = 1;
+        } else {
+            enterAnim.restart();
+        }
+        focusTimer.restart();
+    }
+
     function beginClose() {
         if (isClosing) return;
         isClosing = true;
-        Runtime.ipodOpen = false;
         closeRequested();
+        enterAnim.stop();
         if (Motion.reducedMotion) {
-            exitFinished();
+            reducedExit.restart();
             return;
         }
-        enterAnim.stop();
         exitAnim.restart();
     }
 
@@ -71,11 +91,13 @@ PanelWindow {
         } else if (openRequested && isClosing) {
             isClosing = false;
             exitAnim.stop();
-            enterAnim.restart();
+            _resetEnter();
         }
     }
 
     Component.onCompleted: {
+        _exitEmitted = false;
+        _exitFade = 1.0;
         ipodBody.screenItem.reset();
         if (!Motion.reducedMotion) {
             enterAnim.restart();
@@ -134,7 +156,7 @@ PanelWindow {
 
     ParallelAnimation {
         id: exitAnim
-        onFinished: launcherWin.exitFinished()
+        onFinished: launcherWin._finishExit()
 
         NumberAnimation {
             target: launcherWin
@@ -166,6 +188,15 @@ PanelWindow {
         }
     }
 
+    SequentialAnimation {
+        id: reducedExit
+        NumberAnimation {
+            target: launcherWin; property: "_exitFade"
+            to: 0.0; duration: Motion.reducedMs; easing.type: Easing.Linear
+        }
+        ScriptAction { script: launcherWin._finishExit() }
+    }
+
     HoverHandler {
         id: winHover
         enabled: Settings.ipodPointerTilt && !Motion.reducedMotion
@@ -193,6 +224,7 @@ PanelWindow {
     Rectangle {
         anchors.fill: parent
         color: Qt.rgba(0.01, 0.01, 0.015, (launcherWin.isPocket ? 0.36 : 0.64) * launcherWin.scrimAlpha)
+        opacity: launcherWin._exitFade
 
         AmbientWash {
             anchors.fill: parent
@@ -221,6 +253,7 @@ PanelWindow {
         id: ipodContainer
         width: ipodBody.width * launcherWin.ipodScale
         height: ipodBody.height * launcherWin.ipodScale
+        opacity: launcherWin._exitFade
 
         x: launcherWin.isPocket
             ? (38 + launcherWin.flipProgress * 120)
@@ -259,7 +292,7 @@ PanelWindow {
         anchors.rightMargin: 24
         anchors.bottomMargin: 20
         spacing: 8
-        opacity: launcherWin.scrimAlpha * 0.88
+        opacity: launcherWin.scrimAlpha * 0.88 * launcherWin._exitFade
 
         ValenTap {
             width: placeLbl.implicitWidth + 24

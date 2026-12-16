@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "b141b571cfba4d1d9810761f55afda17da832c9d23eee24c7d3109014c4e3dc6",
-      "size": 1563,
+      "sha256": "d8bc746b893ff74466c8ec3e41c44b7b5c1f0606155886cfd3e920916025d1ae",
+      "size": 1717,
       "source": "README.md"
     },
     {
@@ -94,15 +94,15 @@
       "destination": "data/settings/valentines-settings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "d3fd6bc8b8cbeb37cdbf668b858afc819a27189fa24d3e5dc2e84f8b7f899919",
-      "size": 2366,
+      "sha256": "1ea5023e02b7d27be072dd1623b47fafaa885a3e7ca6a03d0a4c50d85ab0f3a9",
+      "size": 2364,
       "source": "data/settings/valentines-settings.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "97db1d537652fc572b9cb6799b29f89638554836aa9e1f9f7de5a4bdfde30ce2",
+      "sha256": "07219ddf184fcc7f7f4b70c4364ed6be672910948a124f5d75a7c5dea171368c",
       "size": 3100,
       "source": "item.toml"
     },
@@ -710,8 +710,8 @@
       "destination": "qml/components/dock/valentines-dock/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c60fe226208c48920288c6c397ff65b577234b6b3f09b39bcb88a36702184bb3",
-      "size": 641,
+      "sha256": "d40455c323d08dcd69b8205793950d8e9015c84dd496d8ff8df875a8c21de93e",
+      "size": 2172,
       "source": "qml/components/dock/valentines-dock/Main.qml"
     },
     {
@@ -886,8 +886,8 @@
       "destination": "qml/modules/bar/StagePopout.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f97c748b248d0e1fcee53d0edb1abae104350996ea938ca490e225c538d13c9c",
-      "size": 35426,
+      "sha256": "67aaa669206aaade826c0390fab3f2170134f60d8d6578f3dca09469bf1c8615",
+      "size": 36079,
       "source": "qml/modules/bar/StagePopout.qml"
     },
     {
@@ -902,8 +902,8 @@
       "destination": "qml/modules/bar/TrayMenuPopout.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cfa2632fb473f123b6e1d70ca2e2bae15a5cf417021293790dfdb0a257e87137",
-      "size": 26705,
+      "sha256": "d20433489bcd2fb772f464f1e8064ea9107fc64c6287f455fa7745541ba0de79",
+      "size": 27355,
       "source": "qml/modules/bar/TrayMenuPopout.qml"
     },
     {
@@ -942,8 +942,8 @@
       "destination": "qml/modules/controlCenter/ControlCenterPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "fe59c6d00c515899e23be2e662e844f3102e29ef3b32a2c68fcb03d7f771df91",
-      "size": 46403,
+      "sha256": "4171df35736d81f153b604a0f3ceb7f7984a111249b251cc56c2371e96edd174",
+      "size": 47083,
       "source": "qml/modules/controlCenter/ControlCenterPanel.qml"
     },
     {
@@ -955,19 +955,27 @@
       "source": "qml/modules/controlCenter/qmldir"
     },
     {
+      "destination": "qml/modules/dock/DockMenuPopout.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f4273c2bd7ebb83e97d967fddbce8e043044720d731442200fdaf18251a78c94",
+      "size": 23508,
+      "source": "qml/modules/dock/DockMenuPopout.qml"
+    },
+    {
       "destination": "qml/modules/dock/FloatingDock.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6d667221c84f851fe5dcc8a24a600b7d03b02677ff56e08d00938ba43bc77bfe",
-      "size": 27313,
+      "sha256": "91e7fd457a59fe6228509d706b57a376b4c2cd89cb7ad1014bbeaee633d36bf9",
+      "size": 30697,
       "source": "qml/modules/dock/FloatingDock.qml"
     },
     {
       "destination": "qml/modules/dock/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "7ecdb01bf10f4459306c59377688e4ab45ab245b74bd6cf704a674bb3465e73c",
-      "size": 34,
+      "sha256": "41c7ad228563e3c5445a0d50a72f81ef1e9bf40550a3fe2ed88211a38ab15784",
+      "size": 72,
       "source": "qml/modules/dock/qmldir"
     },
     {
@@ -1014,8 +1022,8 @@
       "destination": "qml/modules/launcher/LauncherOverlay.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5b9be778c9b1a6b3dd42260013895270210a4d8f3813ac1e81a74c3665a13fa7",
-      "size": 10518,
+      "sha256": "c75bb4ebca25ea7b29bd1be5d44b2b3302c1a977ad6d397fd6fb262e4de62c04",
+      "size": 11454,
       "source": "qml/modules/launcher/LauncherOverlay.qml"
     },
     {
@@ -1054,8 +1062,8 @@
       "destination": "qml/modules/launcher/SynthLauncherOverlay.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c7a25baeee79c6cdf4e6e3cec6c42472c00d880f8ae997d7b5204b9124788aa9",
-      "size": 7650,
+      "sha256": "a2b88b42d6fc1651df85f8b32d81777a9e67a5a04bfd5752ef1ab29ba5f3fb95",
+      "size": 8594,
       "source": "qml/modules/launcher/SynthLauncherOverlay.qml"
     },
     {
@@ -1566,8 +1574,8 @@
       "destination": "qml/ryoku/RyokuAdapter.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "36312fcb3afd530fd6f001932ceb456abc153b5ee093dc663868d42a3e503024",
-      "size": 2589,
+      "sha256": "1cfcc0f0b3d173b13903c36ab04570479a382b43ac3b8d3316cbfdec3e11303c",
+      "size": 2644,
       "source": "qml/ryoku/RyokuAdapter.qml"
     },
     {
@@ -1609,6 +1617,14 @@
       "sha256": "e11e5e8ed46c90cd362709ebee240c6e6a51afc5f4ce99892aec71d7cb8ccc48",
       "size": 1293,
       "source": "qml/services/BrightnessService.qml"
+    },
+    {
+      "destination": "qml/services/DockService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a32d2a783c70b6d9b9b399fc4c45eccbe989389a45640d1efb1959d47c2fbf2",
+      "size": 4161,
+      "source": "qml/services/DockService.qml"
     },
     {
       "destination": "qml/services/MediaService.qml",
@@ -1654,16 +1670,16 @@
       "destination": "qml/services/Runtime.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4af1f04c901a116100fb80a7480cfb8769ddb12146d38ea98463ea2ff1a573e3",
-      "size": 5373,
+      "sha256": "aa8775844be33cfbce079bc791929b43388f3276fe9b520786b3d41059133524",
+      "size": 6334,
       "source": "qml/services/Runtime.qml"
     },
     {
       "destination": "qml/services/Settings.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2ab4b8c591de058f08a97a874881e2597f711fbb449d19961fd71fa0b17e4e8a",
-      "size": 13600,
+      "sha256": "8c48bfbb05de2516c2f1b908f6bdc46706feebcddce9b3e7876e4f92e90eed03",
+      "size": 13592,
       "source": "qml/services/Settings.qml"
     },
     {
@@ -1694,8 +1710,8 @@
       "destination": "qml/services/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "c06e722d54d0642ee68b56db2ecf234f1388a692a181e5e2bef246241f0a12d6",
-      "size": 648,
+      "sha256": "f78aa31975c996869fb8f85a8395fb6c5ebc47b382745c1e9ecd67af48b80719",
+      "size": 690,
       "source": "qml/services/qmldir"
     },
     {
@@ -1974,7 +1990,7 @@
   "id": "valentines",
   "parts": {
     "bar": {
-      "bytes": 3147160,
+      "bytes": 3156388,
       "files": [
         "qml/components/bar/valentines/Main.qml",
         "qml/modules/bar/StagePopout.qml",
@@ -2042,6 +2058,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2062,7 +2079,7 @@
       ]
     },
     "cheatsheet/valentines-cheatsheet": {
-      "bytes": 2523569,
+      "bytes": 2528934,
       "files": [
         "qml/components/cheatsheet/valentines-cheatsheet/Main.qml",
         "qml/modules/cheatsheet/NotebookCheatsheet.qml",
@@ -2081,6 +2098,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2101,13 +2119,13 @@
       ]
     },
     "colorscheme/valentines-pink": {
-      "bytes": 2365378,
+      "bytes": 2365532,
       "files": [
         "data/colorschemes/valentines-pink.json"
       ]
     },
     "core": {
-      "bytes": 2364532,
+      "bytes": 2364686,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -2207,7 +2225,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4233727,
+      "bytes": 4271414,
       "files": [
         "bin/build-shaders.sh",
         "bin/lint.sh",
@@ -2255,6 +2273,7 @@
         "qml/modules/controlCenter/ConnectivityBubbleMenu.qml",
         "qml/modules/controlCenter/ControlCenterPanel.qml",
         "qml/modules/controlCenter/qmldir",
+        "qml/modules/dock/DockMenuPopout.qml",
         "qml/modules/dock/FloatingDock.qml",
         "qml/modules/dock/qmldir",
         "qml/modules/launcher/AeroGelChrome.qml",
@@ -2337,6 +2356,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2363,7 +2383,7 @@
       ]
     },
     "desktopWidgets/valentines-widgets": {
-      "bytes": 2549980,
+      "bytes": 2555345,
       "files": [
         "qml/components/desktopWidgets/valentines-widgets/Widget.qml",
         "qml/components/desktopWidgets/valentines-widgets/roster.json",
@@ -2392,6 +2412,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2412,9 +2433,10 @@
       ]
     },
     "dock/valentines-dock": {
-      "bytes": 2562183,
+      "bytes": 2603597,
       "files": [
         "qml/components/dock/valentines-dock/Main.qml",
+        "qml/modules/dock/DockMenuPopout.qml",
         "qml/modules/dock/FloatingDock.qml",
         "qml/modules/dock/qmldir",
         "qml/primitives/CaptureGate.js",
@@ -2428,6 +2450,7 @@
         "qml/primitives/Squircle.qml",
         "qml/primitives/ValenBackdrop.qml",
         "qml/primitives/ValenGlassCapture.qml",
+        "qml/primitives/ValenLiquidSwitch.qml",
         "qml/primitives/ValenSafeCapture.qml",
         "qml/primitives/ValenSpring.qml",
         "qml/primitives/ValenTag.qml",
@@ -2439,6 +2462,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2459,7 +2483,7 @@
       ]
     },
     "launcher/valentines-launcher": {
-      "bytes": 2610160,
+      "bytes": 2616469,
       "files": [
         "qml/components/launcher/valentines-launcher/Main.qml",
         "qml/components/launcher/valentines-launcher/Preview.qml",
@@ -2487,6 +2511,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2507,7 +2532,7 @@
       ]
     },
     "lockscreen/valentines-lock": {
-      "bytes": 2611721,
+      "bytes": 2617086,
       "files": [
         "qml/components/lockscreen/valentines-lock/Main.qml",
         "qml/modules/lockscreen/LockScreenContent.qml",
@@ -2541,6 +2566,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2561,7 +2587,7 @@
       ]
     },
     "notification/valentines-notification": {
-      "bytes": 2535126,
+      "bytes": 2540491,
       "files": [
         "qml/components/notification/valentines-notification/Main.qml",
         "qml/modules/notifications/NotificationCard.qml",
@@ -2582,6 +2608,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2602,7 +2629,7 @@
       ]
     },
     "osd/valentines-osd": {
-      "bytes": 2524783,
+      "bytes": 2530148,
       "files": [
         "qml/components/osd/valentines-osd/Main.qml",
         "qml/modules/osd/OsdCapsule.qml",
@@ -2623,6 +2650,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2643,7 +2671,7 @@
       ]
     },
     "overview/valentines-overview": {
-      "bytes": 2588843,
+      "bytes": 2594208,
       "files": [
         "qml/components/overview/valentines-overview/Main.qml",
         "qml/modules/overview/CrtWorkspaceTv.qml",
@@ -2672,6 +2700,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2692,7 +2721,7 @@
       ]
     },
     "polkit/valentines-polkit": {
-      "bytes": 2538326,
+      "bytes": 2543691,
       "files": [
         "qml/components/polkit/valentines-polkit/Main.qml",
         "qml/modules/polkit/PolkitAuthCard.qml",
@@ -2718,6 +2747,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2738,7 +2768,7 @@
       ]
     },
     "powerMenu/valentines-power": {
-      "bytes": 2546459,
+      "bytes": 2551824,
       "files": [
         "qml/components/powerMenu/valentines-power/Main.qml",
         "qml/modules/powerMenu/PowerMenuOverlay.qml",
@@ -2763,6 +2793,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2783,13 +2814,13 @@
       ]
     },
     "preset/valentines-default": {
-      "bytes": 2365063,
+      "bytes": 2365217,
       "files": [
         "data/presets/valentines-default.json"
       ]
     },
     "recording/valentines-recording": {
-      "bytes": 2515399,
+      "bytes": 2520764,
       "files": [
         "qml/components/recording/valentines-recording/Main.qml",
         "qml/modules/recording/RecordingPill.qml",
@@ -2809,6 +2840,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2829,13 +2861,13 @@
       ]
     },
     "settings/valentines-settings": {
-      "bytes": 2366898,
+      "bytes": 2367050,
       "files": [
         "data/settings/valentines-settings.json"
       ]
     },
     "sidebar/valentines-control": {
-      "bytes": 2657724,
+      "bytes": 2663769,
       "files": [
         "qml/components/sidebar/valentines-control/Main.qml",
         "qml/modules/controlCenter/ConnectivityBubbleMenu.qml",
@@ -2869,6 +2901,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -2889,7 +2922,7 @@
       ]
     },
     "wallpaperPicker/valentines-wallpapers": {
-      "bytes": 2560587,
+      "bytes": 2565952,
       "files": [
         "qml/components/wallpaperPicker/valentines-wallpapers/Main.qml",
         "qml/modules/wallpaperPicker/PosterWallpaperPicker.qml",
@@ -2918,6 +2951,7 @@
         "qml/services/AudioService.qml",
         "qml/services/BluetoothService.qml",
         "qml/services/BrightnessService.qml",
+        "qml/services/DockService.qml",
         "qml/services/MediaService.qml",
         "qml/services/NetworkService.qml",
         "qml/services/NotificationService.qml",
@@ -3161,7 +3195,7 @@
                 "rows": [
                   {
                     "control": "segmented",
-                    "default": "black-pink",
+                    "default": "matugen",
                     "id": "colorMode",
                     "key": "colorMode",
                     "label": "Colour mode",
@@ -3262,7 +3296,7 @@
                   },
                   {
                     "control": "toggle",
-                    "default": true,
+                    "default": false,
                     "id": "dockAutohide",
                     "key": "dockAutohide",
                     "label": "Autohide dock",
@@ -3324,5 +3358,5 @@
     },
     "standaloneBar": true
   },
-  "version": "2.0.0"
+  "version": "2.1.0"
 }

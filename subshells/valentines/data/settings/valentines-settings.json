@@ -17,7 +17,7 @@
           "label": "Colour mode",
           "control": "segmented",
           "key": "colorMode",
-          "default": "black-pink",
+          "default": "matugen",
           "options": [
             { "value": "black-pink", "label": "Black & Pink" },
             { "value": "matugen", "label": "Wallpaper (Matugen)" },
@@ -53,7 +53,7 @@
         },
         { "id": "barMediaBloom", "section": "bar", "label": "Living media pill", "control": "toggle", "key": "barMediaBloom", "default": true },
         { "id": "dockEnabled", "section": "dock", "label": "Floating dock", "control": "toggle", "key": "dockEnabled", "default": true },
-        { "id": "dockAutohide", "section": "dock", "label": "Autohide dock", "control": "toggle", "key": "dockAutohide", "default": true },
+        { "id": "dockAutohide", "section": "dock", "label": "Autohide dock", "control": "toggle", "key": "dockAutohide", "default": false },
         { "id": "dockMediaStrip", "section": "dock", "label": "Unified media strip in dock", "control": "toggle", "key": "dockMediaStrip", "default": true }
       ]
     }

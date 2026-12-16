@@ -23,6 +23,7 @@ QtObject {
     Component.onCompleted: {
         Runtime.isRyoku = true;
         WmBridge.hostWm = Wm;
+        if (Ryoku.Dock) DockService.host = Ryoku.Dock;
         NotificationService.hostNotifs = Ryoku.Notifs;
         RecorderService.hostRecorder = Ryoku.Recorder;
         PowerService.hostRunAction = function(action) {
