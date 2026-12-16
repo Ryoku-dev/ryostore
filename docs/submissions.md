@@ -1,171 +1,76 @@
-# What RyoStore accepts
+# How reviews work
 
-RyoStore serves a community. A submission must solve a useful, repeatable need
-for people other than its author. Personal account integrations, hard-coded
-machine paths and one person's private workflow are not a Store product.
+For the people who review and merge. Contributors only need [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-These rules apply to additions and updates in `subshells/`, and will apply to
-the categories under `customization/` when their support is implemented. Those
-six folders are currently reserved, not working install targets. A new category
-needs its schema, packaging, safe lifecycle, documentation and tests reviewed
-before it can accept products. Standalone desktop widgets belong to that future
-category; widgets bundled with a subshell remain inside the subshell.
+## What the checks prove
 
-## The acceptance checklist
+| Check | Proves |
+|---|---|
+| `screen` | the security screen found nothing |
+| `check` | it builds, its tests pass, its QML parses, and its README, description, previews and `[access]` meet CONTRIBUTING.md |
+| `Ryostore submission standards` | the pull request form is complete, it has its own repo with the right name, and `subshells/<id>/` holds exactly the files of that repo at the commit it names |
 
-- **Community value:** explain who benefits, the real problem and how others can
-  configure it. No personal-only convenience features or unexplained dependencies.
-- **A distinct contribution:** search existing items and Ryoku's defaults first.
-  Name the closest comparison and explain the meaningful difference. Duplicate
-  products, cosmetic copies without a distinct design, and repetitive features
-  should improve an existing item instead.
-- **Equal or better replacements:** replacing a default requires at least its
-  feature coverage, usability, keyboard access, reliability and safe lifecycle.
-  Show a comparison and resource evidence; a prettier screenshot alone is not
-  parity. Preserve the Ryoku-owned shortcuts and selected component routes.
-- **Finished behavior and design:** useful controls must work, layouts must be
-  intentional, and ordinary states must be readable and complete. Placeholder
-  visuals, generic filler, invented functionality, broken controls and low-effort
-  ports are declined. Review the actual result rather than guessing which tools
-  the contributor used.
-- **Four or more real screenshots in the PR:** embed at least four distinct
-  images of the submitted version. Show the complete scene and useful
-  interactions, settings and independent parts. Follow [showcases.md](showcases.md).
-  Duplicate images, mockups and empty wallpaper do not count. Closeups can be
-  small when they show a complete, readable component.
-- **Tested and independently reviewed on a machine before submission:** run the
-  exact submitted commit on Ryoku v2 Hyperion, then have another person review
-  it running. Name both accounts, the machine/session, exact commands, results
-  and accessible logs. Include independent loading, interactions, mixed
-  selection, unload, restore and removal. Report unsupported hardware honestly.
-  Unit tests, a video, screenshots or a checked box alone do not prove this.
-- **Settings belong to users:** disclose every external setting, file, dependency,
-  network access and migration before the user enables it. Store private
-  preferences in the item's own namespace. Never silently change system settings,
-  shortcuts, another app's configuration or the user's selected components.
-- **Every override is optional and reversible:** an override must have an
-  off-by-default toggle or setting. The product must offer cleanup, restore of
-  prior values and clean uninstall. Preserve unrelated data and edits users make
-  afterward; never restore a whole stale backup over newer user configuration.
-  Test enable, disable, restore, cleanup and uninstall. A disclaimer does not
-  excuse a forced override or missing recovery controls.
-- **Credits and maintenance:** preserve licences, notices, upstream authors and
-  contributor credit. State source revisions, wallpaper licences, dependencies,
-  who maintains the item and how future updates will be ported.
+For a rice, `check` also proves that nothing in it runs, that it names no place, account or folder, that every file in it is used, and that its pictures are real and different. The last check proves it comes from the person it says.
 
-New items may remain unlisted, and updates may keep downloads paused while
-maintainers certify resources and release readiness. That does **not** exempt
-their PRs from screenshots, machine evidence or the other rules. Automated
-upstream PRs follow the same acceptance standard and stay blocked until the
-required evidence and review are complete. Historical measurements must never
-be relabelled as current.
+They cannot tell whether the pictures are honest, the idea is good, or the author really used it. That is the review.
 
-## Content rules
+`submissions.yml` runs the base branch's tools only and reads a pull request through GitHub's API. It never checks out or runs a contributor's code. For a merged PR, run Submission standards manually on `unstable-dev` with the PR number to refresh only its classification labels. This uses the current development bot and leaves reviews and checks intact. Item tests run in `check.yml`, which has no write access.
 
-**No 18+ content.** This covers the submitted assets, wallpapers, screenshots and
-linked showcase material. A declaration of `Adult content: yes` automatically
-closes the PR. A maintainer who confirms prohibited content applies
-`declined: adult-content`; automation closes it, including if it is reopened.
-The bot's decline remains recorded after edits or an unauthorized label removal.
-Only a maintainer may clear the decline label after reviewing a correction.
-Do not repost prohibited material in an appeal; contact a maintainer with the
-PR number and a plain explanation.
+## What to look at
 
-Specific extreme hate-content concerns are held for human review with
-`needs-content-review`. Examples include targeted dehumanisation, advocacy of
-genocide or calls for violence. Context matters: political, religious, artistic
-and other expression is not rejected by a keyword, viewpoint or symbol filter.
-A contributor flags a concern with `Extreme hate content: review` and explains
-it; reviewers decide the case. This is separate from the no-18+ rule.
+- **Run it.** `ryostore test <folder>` on a checkout of the author's repo puts it on your machine.
+- **Is it finished?** Every control works. It reads well in all four styles, light and dark.
+- **Does it belong?** Useful to more people than its author, and not the same as something already here. Work that replaces one of Ryoku's own parts does at least as much as the original.
+- **Is `[access]` true?** The check finds the usual calls by pattern. Read the code for the unusual ones. A false or missing line is a reason to say no.
+- **Does it leave people's settings alone?** A change to anything outside its own settings is off until someone turns it on, and can be undone.
+- **AI is allowed, slop is not.** Judge what you see, not how it was made.
+- **Credits.** Upstream authors are named and their licences kept.
 
-Automation does not classify images or infer authorship. Undeclared prohibited
-images, visual quality, usefulness, originality and truthful machine evidence
-must be checked by the maintainer. A false declaration is grounds for rejection.
+A pull request changes one addition. Items that were here before additions had their own repo have no `repo` in `item.toml`; their pull requests name the tested commit under `Tested` instead.
 
-## Official and Community
+Resource measurements are the Store's job and can come later: see [items.md](items.md#resource-measurements). `listed = false` hides an item, and `downloadPaused = true` with a `downloadPauseReason` shows it without offering the download.
 
-Every PR carries exactly one classification label:
+## One week to fix a failing check
 
-| Tag | Meaning | Who grants it |
-|---|---|---|
-| `community` | A contribution from the community, meeting the same acceptance standard | Default; select `community` in the PR template |
-| `official` | A Ryoku-maintained contribution for which the team takes responsibility | A maintainer with write/maintain/admin access, or a current approving review from one |
+`deadlines.yml` runs daily. It labels a contributor's failing pull request `checks failing` and says when it closes, takes the label off when the checks pass, and closes it a week after the label went on. Maintainers and bots have no deadline. Remove the label to give someone another week.
 
-The metadata workflow applies the label. Contributors do not need repository
-label permissions. A read-only collaborator or triager cannot grant Official
-status. A new `official = true` claim in `item.toml` requires an authorized
-Official PR. A community PR may fix an existing Official item without changing
-its existing status or claiming to be an Official contribution.
+## Official and community
 
-The existing item field defaults to `false`, meaning Community; it is not a
-topic to insert into the free-form `tags` array. Custom stores cannot grant the
-Ryoku Official badge. The classification says who maintains a contribution,
-not that it can skip quality, content, safety or testing requirements.
+Use `community` for community maintenance. A Ryoku organization member can submit a new `official` item. GitHub identifies the pull request author as a member even if they lack write access. Promoting an existing community item or granting official status to an outside submission still requires a maintainer to open the pull request or approve its newest commit. Rerun **Submission standards** from Actions after approval. All evidence checks still apply.
 
-## What CI proves, and what a reviewer must check
+The bot also labels added or updated subshells `original` for work created for Ryoku and `upstream` for ports. When a branch adds new items and updates older ones, the origin labels describe the additions. These labels are independent of maintenance.
 
-The trusted metadata workflow checks classification and official promotions,
-the completed requirements, at least four distinct image references, the exact
-tested commit, independent reviewer identity, evidence links and settings
-disclosures. For images committed to a repo it checks their existence at the
-PR head and compares blob hashes, so renaming the same file does not create a
-second screenshot. GitHub image uploads are distinct references whose actual
-content a human must inspect. Links and statements can lie; CI is not approval.
+## Content
 
-Every content PR needs a maintainer's CODEOWNER approval as well as passing
-`screen`, `check` and `Ryostore submission standards` checks. New commits dismiss old
-approvals. On every metadata run, the workflow checks GitHub's last-edit timestamp
-and dismisses approvals submitted at or before that edit. This also covers queued
-or previously failed edit events. Approvals
-submitted after the edit remain valid. An approval means the reviewer has checked the full checklist above,
-including the pre-submission machine review, settings recovery and content.
-Do not approve merely because the checks are green.
+**Nothing 18+**, in the work, its pictures or what they link to. `Adult content: yes` closes the pull request. Adding `declined: adult-content` does the same, and only a maintainer can undo it by removing the label.
 
-Docs/tooling-only changes need classification, the content declaration, normal
-tests and CODEOWNER review. They do not need product screenshots or a desktop
-machine session. A PR touching an item, even its README or tests, is a product
-change; calling it documentation does not bypass the requirements.
-Measurement-only changes also require the product evidence: those records feed
-the item information users see in Store.
+Targeted dehumanisation, calls for violence and the like go to a person, never a word filter. The author writes `Extreme hate content: review`, or you add `needs-content-review`. Ordinary political, religious and artistic work is fine.
 
-Keep only one open PR per head commit. GitHub stores this required status on the
-commit, so the workflow fails if another open PR shares it. Close duplicates and
-re-run the remaining PR's metadata check.
+## From unstable to everyone
 
-The canonical repository permits `pull_request_target` only for
-`pr-security-screen.yml`. Run **Submission standards** manually against the
-default branch with the PR number after each relevant change. Confirm the
-result applies to the current head before approving.
+Every pull request goes to `unstable-dev`; the last check refuses any pull request to `main`. Ryoku on the unstable channel reads `unstable-dev`, so a merge there is already out for testing.
 
-The write-enabled `submissions.yml` workflow runs only the base branch's tools.
-It reads the head's metadata and images through GitHub's API as data; it never
-checks out, imports or runs PR code. Catalogue/item tests remain in the separate
-read-only `check.yml` workflow. No extra credential is needed.
+`main` is generated. `stable.json` on `unstable-dev` pins each stable item to a commit and version, one item per line, ids sorted:
 
-The proposed protection template requires all three checks and a CODEOWNER review
-with stale approvals dismissed. Administrators retain the owner's requested
-direct-to-main maintenance control; bypassing the PR path is an explicit owner
-responsibility, never an exemption granted to contributors by a tag.
-Leave review-dismissal restrictions disabled so the workflow can dismiss stale
-approvals. A refused dismissal fails the check and is retried on the next run.
+```json
+    "caelestia": {"commit": "<full commit on unstable-dev>", "version": "2.5.0"},
+```
 
-The workflow posts a pending status before checkout, Python setup or label
-maintenance. A runner or GitHub outage before that first API request can still
-leave an earlier status visible; metadata changes cannot invalidate a commit
-status instantly. Maintainers must verify the latest event's workflow completed
-successfully before merging. The `needs-content-review` label is informational;
-the required CODEOWNER approval is the human acceptance gate.
+On every push to `unstable-dev`, `stable-view.yml` builds `main` from the pins: each item folder exactly as it was at its commit, `subshells/registry.json` from the pinned rows with only the fields older Store apps accept, and `tracks.json` with both tracks for newer apps. Everything else, tools and workflows included, comes from `unstable-dev`. It moves `main` forward and never forces. Merge nothing into `main` by hand, including pull requests the old tools on `main` still pass: the view would drop that change, so it stops with an error instead. To keep such a change, merge `main` into `unstable-dev` and pin it.
 
-The reviewable repository configuration is
-`.github/branch-protection.json`; only an administrator can install or change
-it through GitHub's branch-protection API. `.github/labels.json` defines the
-labels. Changing a JSON file alone does not change repository settings.
+- **Promote an item.** Use it on unstable for a few days, then set its line to the commit and version you tried, in a pull request that changes nothing else. Contributors cannot promote themselves: the check fails until a maintainer approves the newest commit, then rerun **Submission standards**. A maintainer's own promotion passes the check, and only the **unstable-dev reviews** ruleset makes the code owner review it. Until that ruleset is applied, a maintainer can promote alone. `python3 tools/stable.py check` refuses a commit that is not on `unstable-dev` yet, a version that does not match, or files that no longer match their manifest.
+- **Roll back.** Point the line at an older commit. Older apps offer the older version as an update.
+- **Stop installs now.** Add `"paused": "why"` to the line. The item stays listed and removable, but nobody can install it.
+- **Take it off stable.** Delete the line.
+- **Same version, other files?** The check warns: raise `version`, or copies people already have never update.
+- **Not ready on unstable either?** Revert it on `unstable-dev`, or set `listed = false` on it.
 
-If a maintainer authorizes an Official promotion by approving the current head,
-re-run **Submission standards** from Actions with the PR number, or add its
-`official` label to trigger a fresh metadata check. A stale, dismissed or
-changes-requested review cannot authorize a promotion.
+## Merging
 
-The workflow's security boundary follows GitHub's guidance on
-[untrusted contributions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions)
-and [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
+Use squash for a contributor's pull request. Every change to an item needs a CODEOWNER's approval and the three checks. A new commit dismisses old approvals, and so does editing the pull request's text. Two open pull requests cannot share a commit, because GitHub keeps the status on the commit.
+
+Docs and tooling changes need the first and last section of the form, passing tests and the same approval.
+
+The rulesets for `main` and `unstable-dev` are in `.github/branch-protection.json`: reviews and checks on `unstable-dev`, which the owner, administrators, GitHub Actions and the release bot skip, and on `main` only the owner and the release bot may push. A bypass skips every rule in its ruleset, so forward only and no deletion live in a third ruleset that nobody bypasses: **Protect maintained branches**, which is already applied and must stay. Fill in the release bot's app id before applying it; the labels are in `.github/labels.json`. An administrator has to apply them through GitHub; changing the file changes nothing by itself.
+
+A runner that dies before its first API call can leave an old status showing. Check that the newest run finished before you merge.

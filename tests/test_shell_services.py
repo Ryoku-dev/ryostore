@@ -1,4 +1,5 @@
 """Contracts shared by ports whose panels and launchers run inside the shell."""
+import json
 from pathlib import Path
 import unittest
 
@@ -11,6 +12,45 @@ def qml(item, path):
 
 
 class ShellServiceContracts(unittest.TestCase):
+    def test_end4pc_settings_ship_with_the_dock_alone(self):
+        manifest = json.loads((ITEMS / "end-4-pc/manifest.json").read_text())
+        dock = manifest["shell"]["provides"]["dock"][0]
+        files = manifest["parts"]["dock/" + dock["id"]]["files"]
+        self.assertIn(dock["options"], files)
+        self.assertIn("qml/end4pc/modules/common/Config.qml", files)
+        self.assertNotIn("qml/end4pc/modules/ii/settings/pages/InterfaceConfig.qml", files)
+        options = (ITEMS / "end-4-pc" / dock["options"]).read_text()
+        self.assertIn("ownsPlacement: true", options)
+        self.assertIn("Common.Config.options.dock", options)
+
+    def test_end4pc_editor_and_dock_share_pins_on_all_outputs(self):
+        source = qml("end-4-pc", "end4pc/modules/ii/dock/Dock.qml")
+        panel = source.split("Variants {", 1)[0]
+        self.assertIn('designId: "end-4-pc-dock"', panel)
+        self.assertIn("pinnedApps: Config.options?.dock.pinnedApps", panel)
+        self.assertIn("function setPinnedApps(ids)", panel)
+        self.assertIn("Config.options.dock.pinnedApps = ids", panel)
+        self.assertIn("ShellServices.Dock.designActions = root", panel)
+        self.assertIn("ShellServices.Dock.designActions === root", panel)
+
+    def test_end4pc_dock_follows_the_edited_output(self):
+        # The shared panel creates its own windows. The per-output entry
+        # cannot position them through the host's surface property.
+        dock = qml("end-4-pc", "end4pc/modules/ii/dock/Dock.qml")
+        self.assertIn("StageFramedLayer {", dock)
+        self.assertIn("screenName: dockRoot.screen?.name", dock)
+        self.assertIn("edge: dockRoot.position", dock)
+        self.assertIn("frameLayer.framed ? WlrLayer.Overlay", dock)
+        self.assertIn("frameLayer.framed || dockContextMenu.isOpen", dock)
+        self.assertIn("inputRect: frameLayer.maskRect(", dock)
+        for area in ("dockMouseArea", "riseArea"):
+            self.assertRegex(dock, rf"id: {area}\s+parent: frameLayer\.rest")
+        self.assertIn("popupOrigin: frameLayer.maskRect(", dock)
+        for name in ("DockTooltip", "DragApps"):
+            popup = qml("end-4-pc", f"end4pc/modules/common/widgets/{name}.qml")
+            self.assertIn("popupOrigin.x", popup)
+            self.assertIn("popupOrigin.y", popup)
+
     def test_qsbar_uses_the_same_inhibitor_as_controls(self):
         widget = qml("qsbar", "modules/IdleInhibitorWidget.qml")
         self.assertIn("Toggles.keepAwake", widget)

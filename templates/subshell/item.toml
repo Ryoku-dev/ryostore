@@ -4,7 +4,7 @@ id = "example-subshell"
 name = "Example Subshell"
 version = "0.1.0"
 summary = "A modular desktop starting point"
-description = "A bar, dock and searchable app launcher with independent entries and a complete preset."
+description = "Describe your subshell here: what it looks like, what it does, and what makes it different from the others."
 license = "GPL-3.0-or-later"
 authors = ["Your Name"]
 tags = ["subshell", "bar", "dock", "launcher"]
@@ -12,6 +12,11 @@ origin = "ryoku-original"
 preview = "preview.webp"
 screenshots = []
 listed = false
+
+# If it touches anything sensitive, such as keybinds, the network, a browser or someone's files,
+# say so here in one plain sentence each. `ryostore test` tells you which ones it found.
+# [access]
+# network = "Gets the forecast from open-meteo.com once an hour."
 
 [shell]
 entry = "qml/components/bar/example-subshell/Main.qml"
