@@ -12,3 +12,4 @@ singleton AppService 1.0 AppService.qml
 singleton WallpaperService 1.0 WallpaperService.qml
 singleton RecorderService 1.0 RecorderService.qml
 singleton SystemStatsService 1.0 SystemStatsService.qml
+singleton DockService 1.0 DockService.qml

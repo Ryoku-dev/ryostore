@@ -33,6 +33,8 @@ PanelWindow {
     property real scrimAlpha: Motion.reducedMotion ? 1.0 : 0.0
     property real tubeOpen: Motion.reducedMotion ? 1.0 : 0.04
     property bool isClosing: false
+    property bool _exitEmitted: false
+    property real _exitFade: 1.0
 
     readonly property real fitScale: {
         var sw = Math.max(640, synthWin.width);
@@ -44,16 +46,35 @@ PanelWindow {
         if (synthBody.screenItem) synthBody.screenItem.setQuery(text);
     }
 
+    function _finishExit() {
+        if (_exitEmitted) return;
+        _exitEmitted = true;
+        reducedExit.stop();
+        exitFinished();
+    }
+
+    function _resetEnter() {
+        _exitEmitted = false;
+        reducedExit.stop();
+        _exitFade = 1.0;
+        if (Motion.reducedMotion) {
+            lift = 0; tiltIn = 0; bodyScale = 1.0; bodyOpacity = 1.0; scrimAlpha = 1.0; tubeOpen = 1.0;
+        } else {
+            enterAnim.restart();
+            pourKickTimer.restart();
+        }
+        focusTimer.restart();
+    }
+
     function beginClose() {
         if (isClosing) return;
         isClosing = true;
-        Runtime.launcherOpen = false;
         closeRequested();
+        enterAnim.stop();
         if (Motion.reducedMotion) {
-            exitFinished();
+            reducedExit.restart();
             return;
         }
-        enterAnim.stop();
         exitAnim.restart();
     }
 
@@ -63,11 +84,13 @@ PanelWindow {
         } else if (openRequested && isClosing) {
             isClosing = false;
             exitAnim.stop();
-            enterAnim.restart();
+            _resetEnter();
         }
     }
 
     Component.onCompleted: {
+        _exitEmitted = false;
+        _exitFade = 1.0;
         if (synthBody.screenItem) synthBody.screenItem.reset();
         if (!Motion.reducedMotion) {
             enterAnim.restart();
@@ -162,7 +185,16 @@ PanelWindow {
                 easing.type: Easing.InCubic
             }
         }
-        ScriptAction { script: synthWin.exitFinished() }
+        ScriptAction { script: synthWin._finishExit() }
+    }
+
+    SequentialAnimation {
+        id: reducedExit
+        NumberAnimation {
+            target: synthWin; property: "_exitFade"
+            to: 0.0; duration: Motion.reducedMs; easing.type: Easing.Linear
+        }
+        ScriptAction { script: synthWin._finishExit() }
     }
 
     property real pointerNx: 0
@@ -196,7 +228,7 @@ PanelWindow {
     Rectangle {
         anchors.fill: parent
         color: "#66050408"
-        opacity: synthWin.scrimAlpha
+        opacity: synthWin.scrimAlpha * synthWin._exitFade
 
         MouseArea {
             anchors.fill: parent
@@ -211,7 +243,7 @@ PanelWindow {
         width: synthBody.width
         height: synthBody.height
         scale: synthWin.bodyScale
-        opacity: synthWin.bodyOpacity
+        opacity: synthWin.bodyOpacity * synthWin._exitFade
 
         MouseArea {
             anchors.fill: parent

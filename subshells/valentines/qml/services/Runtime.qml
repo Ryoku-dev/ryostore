@@ -20,6 +20,11 @@ Singleton {
     property bool trayMenuOpen: false
     property var trayMenuItem: null
     property real trayMenuAnchorX: 0
+    property bool dockMenuOpen: false
+    property var dockMenuItem: null
+    property real dockMenuAnchorX: 0
+    property real dockMenuDockX: 0
+    property real dockMenuDockW: 0
     property bool controlCenterOpen: false
     property bool ipodOpen: false
     property bool launcherOpen: false
@@ -48,6 +53,7 @@ Singleton {
     function closeAllPopouts() {
         stageOpen = false;
         trayMenuOpen = false;
+        dockMenuOpen = false;
         controlCenterOpen = false;
         ipodOpen = false;
         launcherOpen = false;
@@ -55,6 +61,29 @@ Singleton {
         cheatsheetOpen = false;
         wallpaperOpen = false;
         overviewOpen = false;
+    }
+
+    function openDockMenu(item, screen, anchorX, dockX, dockW) {
+        if (screen) targetScreen = screen;
+        closeAllPopouts();
+        dockMenuItem = item || null;
+        dockMenuAnchorX = anchorX || 0;
+        dockMenuDockX = dockX || 0;
+        dockMenuDockW = dockW || 0;
+        dockMenuOpen = true;
+    }
+
+    function toggleDockMenu(item, screen, anchorX, dockX, dockW) {
+        var sameScreen = !screen || !targetScreen || screen.name === targetScreen.name;
+        if (dockMenuOpen && sameScreen && dockMenuItem === (item || null)) {
+            dockMenuOpen = false;
+            return;
+        }
+        openDockMenu(item, screen, anchorX, dockX, dockW);
+    }
+
+    function closeDockMenu() {
+        dockMenuOpen = false;
     }
 
     function toggleStage(screen) {

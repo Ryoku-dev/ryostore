@@ -12,8 +12,8 @@ Singleton {
         || (Quickshell.env("HOME") + "/.config")) + "/valentines"
     readonly property string configPath: configDir + "/settings.json"
 
-    property string colorMode: "black-pink"
-    property string customSeed: "#E84C8B"
+    property string colorMode: "matugen"
+    property string customSeed: "#5AC48A"
     property bool customBlackWall: true
     property real grainStrength: 1.0
     property real washStrength: 1.0
@@ -22,31 +22,31 @@ Singleton {
     property string overviewLayout: "arc"
 
     property bool glassBlur: true
-    property real glassLiquid: 1.15
-    property real glassBlurRadius: 8.0
-    property real glassTint: 0.30
-    property real glassRim: 0.78
-    property real glassDispersion: 1.25
+    property real glassLiquid: 2.0
+    property real glassBlurRadius: 6.0
+    property real glassTint: 0.15
+    property real glassRim: 1.27
+    property real glassDispersion: 2.0
     property real glassGrain: 0.018
     property bool glassRealtime: true
 
     property string barEdge: "top"
-    property string barLayout: "islands"
+    property string barLayout: "unified"
     property bool barVisible: true
     property bool barShowSeconds: false
     property bool barMediaBloom: true
     property bool dockEnabled: true
-    property bool dockAutohide: true
+    property bool dockAutohide: false
     property bool dockMediaStrip: true
     property var dockPinned: ["valen", "kitty", "firefox", "org.gnome.Nautilus", "code"]
-    property string notificationPosition: "top-right"
+    property string notificationPosition: "bottom-center"
 
     property var launcherPinned: ["valen", "firefox", "kitty", "code", "org.gnome.Nautilus", "spotify", "discord"]
     property var launcherRecent: []
-    property string synthViewMode: "list"
+    property string synthViewMode: "compact"
     property bool synthPointerTilt: true
-    property string ipodPlacement: "center"
-    property string ipodFinish: "obsidian-pink"
+    property string ipodPlacement: "pocket"
+    property string ipodFinish: "tinted"
     property bool ipodLcdMesh: true
     property bool ipodPointerTilt: true
 
@@ -147,15 +147,15 @@ Singleton {
 
     function applyDefaults() {
         _applying = true;
-        colorMode = "black-pink";
-        customSeed = "#E84C8B";
+        colorMode = "matugen";
+        customSeed = "#5AC48A";
         customBlackWall = true;
         glassBlur = true;
-        glassLiquid = 1.15;
-        glassBlurRadius = 8.0;
-        glassTint = 0.30;
-        glassRim = 0.78;
-        glassDispersion = 1.25;
+        glassLiquid = 2.0;
+        glassBlurRadius = 6.0;
+        glassTint = 0.15;
+        glassRim = 1.27;
+        glassDispersion = 2.0;
         glassGrain = 0.018;
         glassRealtime = true;
         grainStrength = 1.0;
@@ -164,18 +164,18 @@ Singleton {
         overlayBackdrop = "blurred";
         overviewLayout = "arc";
         barEdge = "top";
-        barLayout = "islands";
+        barLayout = "unified";
         barVisible = true;
         barShowSeconds = false;
         barMediaBloom = true;
         dockEnabled = true;
-        dockAutohide = true;
+        dockAutohide = false;
         dockMediaStrip = true;
-        notificationPosition = "top-right";
-        synthViewMode = "list";
+        notificationPosition = "bottom-center";
+        synthViewMode = "compact";
         synthPointerTilt = true;
-        ipodPlacement = "center";
-        ipodFinish = "obsidian-pink";
+        ipodPlacement = "pocket";
+        ipodFinish = "tinted";
         ipodLcdMesh = true;
         ipodPointerTilt = true;
         lyricsEnabled = true;

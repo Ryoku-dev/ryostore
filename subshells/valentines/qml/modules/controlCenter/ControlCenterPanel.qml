@@ -29,9 +29,19 @@ PanelWindow {
 
     property int _tvChannel: 0
     property bool _closing: false
+    property bool _exitEmitted: false
+    property real _exitFade: 1.0
     property real _across: Motion.reducedMotion ? 1.0 : 0.0
     property real _down: Motion.reducedMotion ? 1.0 : 0.0
     property real _settle: 0.0
+
+    function _finishExit() {
+        if (_exitEmitted) return;
+        _exitEmitted = true;
+        reducedExit.stop();
+        retractSafety.stop();
+        exitFinished();
+    }
 
     function beginClose() {
         if (_closing) return;
@@ -39,10 +49,9 @@ PanelWindow {
         if (bubbleMenu.open) bubbleMenu.closeMenu();
         closeRequested();
         if (Motion.reducedMotion) {
-            _across = 0.0;
-            _down = 0.0;
-            _settle = 0.0;
-            exitFinished();
+            downStagger.stop();
+            settleDelay.stop();
+            reducedExit.restart();
             return;
         }
         downStagger.stop();
@@ -56,10 +65,22 @@ PanelWindow {
         downSpring.target = 0.0;
     }
 
+    SequentialAnimation {
+        id: reducedExit
+        NumberAnimation {
+            target: ccWin; property: "_exitFade"
+            to: 0.0; duration: Motion.reducedMs; easing.type: Easing.Linear
+        }
+        ScriptAction { script: ccWin._finishExit() }
+    }
+
     onOpenRequestedChanged: {
         if (!openRequested) beginClose();
         else if (_closing) {
             _closing = false;
+            _exitEmitted = false;
+            _exitFade = 1.0;
+            reducedExit.stop();
             acrossSpring.stiffness = Motion.springMenuPourAcross.stiffness;
             acrossSpring.dampingRatio = Motion.springMenuPourAcross.dampingRatio;
             downSpring.stiffness = Motion.springMenuPourDown.stiffness;
@@ -78,7 +99,7 @@ PanelWindow {
         target: Motion.reducedMotion ? 1.0 : 1.0
         onValueChanged: {
             ccWin._across = value;
-            if (ccWin._closing && value <= 0.03 && ccWin._down <= 0.03) ccWin.exitFinished();
+            if (ccWin._closing && value <= 0.03 && ccWin._down <= 0.03) ccWin._finishExit();
         }
     }
 
@@ -90,7 +111,7 @@ PanelWindow {
         target: 0.0
         onValueChanged: {
             ccWin._down = value;
-            if (ccWin._closing && value <= 0.03 && ccWin._across <= 0.03) ccWin.exitFinished();
+            if (ccWin._closing && value <= 0.03 && ccWin._across <= 0.03) ccWin._finishExit();
         }
     }
 
@@ -123,10 +144,12 @@ PanelWindow {
         id: retractSafety
         interval: 420
         running: ccWin._closing
-        onTriggered: if (ccWin._closing) ccWin.exitFinished()
+        onTriggered: if (ccWin._closing) ccWin._finishExit()
     }
 
     Component.onCompleted: {
+        _exitEmitted = false;
+        _exitFade = 1.0;
         NetworkService.refresh();
         BluetoothService.refresh();
         BrightnessService.refresh();
@@ -297,7 +320,7 @@ PanelWindow {
         y: ccWin.hostY + ccWin.pourTransY
         width: ccWin.panelWidth
         height: Math.min(ccWin.height - Dimens.barHeight - Dimens.chromeInset * 3, ccCol.implicitHeight + 8)
-        opacity: Math.max(0.0, Math.min(1.0, ccWin.pourMin * 1.45))
+        opacity: Math.max(0.0, Math.min(1.0, ccWin.pourMin * 1.45)) * ccWin._exitFade
 
         transform: Scale {
             origin.x: ccHost.width - 36

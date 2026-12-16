@@ -30,6 +30,8 @@ PanelWindow {
     property bool showLyrics: false
     property bool skippedBack: false
     property bool _closing: false
+    property bool _exitEmitted: false
+    property real _exitFade: 1.0
     property real _across: Motion.reducedMotion ? 1.0 : 0.0
     property real _down: Motion.reducedMotion ? 1.0 : 0.0
     property real _paint: 0.0
@@ -89,9 +91,10 @@ PanelWindow {
         _closing = true;
         closeRequested();
         if (Motion.reducedMotion) {
-            _across = 0.0;
-            _down = 0.0;
-            _finish();
+            downStagger.stop();
+            pourAnim.stop();
+            _paint = 0.0;
+            reducedExit.restart();
             return;
         }
         downStagger.stop();
@@ -107,7 +110,10 @@ PanelWindow {
     }
 
     function _finish() {
+        if (_exitEmitted) return;
+        _exitEmitted = true;
         retractSafety.stop();
+        reducedExit.stop();
         exitFinished();
     }
 
@@ -116,6 +122,9 @@ PanelWindow {
             requestDismiss();
         } else if (_closing) {
             _closing = false;
+            _exitEmitted = false;
+            _exitFade = 1.0;
+            reducedExit.stop();
             retractSafety.stop();
             acrossSpring.stiffness = Motion.springMenuPourAcross.stiffness;
             acrossSpring.dampingRatio = Motion.springMenuPourAcross.dampingRatio;
@@ -126,6 +135,15 @@ PanelWindow {
             downStagger.restart();
             pourAnim.restart();
         }
+    }
+
+    SequentialAnimation {
+        id: reducedExit
+        NumberAnimation {
+            target: stageWin; property: "_exitFade"
+            to: 0.0; duration: Motion.reducedMs; easing.type: Easing.Linear
+        }
+        ScriptAction { script: stageWin._finish() }
     }
 
     ValenSpring {
@@ -206,6 +224,8 @@ PanelWindow {
 
     Component.onCompleted: {
         _paintSeed = 1.0 + Math.random() * 12.0;
+        _exitEmitted = false;
+        _exitFade = 1.0;
         if (initialSmokeProgress >= 0) {
             acrossSpring.snapTo(initialSmokeProgress);
             downSpring.snapTo(initialSmokeProgress);
@@ -250,7 +270,7 @@ PanelWindow {
         width: stageWin.glassBoxW
         height: stageWin.glassBoxH
         radius: stageWin.cardR
-        opacity: Math.min(1.0, Math.max(stageWin._across, stageWin._down) * 8.0)
+        opacity: Math.min(1.0, Math.max(stageWin._across, stageWin._down) * 8.0) * stageWin._exitFade
         backdrop: stageBackdrop
         screenX: x
         screenY: y
