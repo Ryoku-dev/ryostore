@@ -1614,6 +1614,48 @@
       "sha": "f90a9029fabe2eadf272687a8b690361234e0170",
       "subject": "feat(website): add hand-drawn Christmas decorations to the homepage logo",
       "url": "https://github.com/ilyamiro/serpantinum/commit/f90a9029fabe2eadf272687a8b690361234e0170"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "35ee8f4a9ef8b9931ab71cafa74d6393a047ab23",
+      "subject": "docs: add Trendshift and GitHub stats badges to README",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/35ee8f4a9ef8b9931ab71cafa74d6393a047ab23"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "9cb4cf849b269439e0256084cd0f0fcf41974f99",
+      "subject": "docs: move and resize README badges below banner",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/9cb4cf849b269439e0256084cd0f0fcf41974f99"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "0185f6a4755fda0ee3285c031dd0961a37e6631d",
+      "subject": "docs: move Ko-fi button above banner and center Trendshift badge",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/0185f6a4755fda0ee3285c031dd0961a37e6631d"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ed6be0e13e76f00a711c8155841cdafc5c5be109",
+      "subject": "docs: restore Ko-fi button to native size in README",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ed6be0e13e76f00a711c8155841cdafc5c5be109"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "842737d1f476f3471a17669d36b09446060475a9",
+      "subject": "feat: add timer, stopwatch and pomodoro CLI commands",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/842737d1f476f3471a17669d36b09446060475a9"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d257ed0c00f2a67cf178e89a9826e2125f9db59f",
+      "subject": "fix(sysinfo): scale disk sizes past 1 TB (#713)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d257ed0c00f2a67cf178e89a9826e2125f9db59f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "38c41759159e835ac39914343722b67262b1f252",
+      "subject": "refactor(lock): remove unused disk label properties",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/38c41759159e835ac39914343722b67262b1f252"
     }
   ]
 }

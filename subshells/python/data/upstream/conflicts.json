@@ -419,6 +419,16 @@
       "path": "src/quickshell/singletons/theme/ThemeBackend.qml",
       "reason": "the Ryoku adapter lacks what merged files now use: accentColor (used by qml/bar/BarFaceBase.qml, qml/guide/bar/modules/BarWorkspacesCard.qml, qml/reusables/inputs/AccentSelector.qml); isAccentValue (used by qml/bar/BarFaceBase.qml, qml/guide/bar/modules/BarModulesSettings.qml)",
       "target": "qml/singletons/theme/ThemeBackend.qml"
+    },
+    {
+      "path": "src/quickshell/singletons/system/FocusTimer.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/singletons/system/FocusTimer.qml"
+    },
+    {
+      "path": "src/quickshell/singletons/info/SysData.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: formatGb (used by qml/quickactions/actions/SystemUsage.qml)",
+      "target": "qml/singletons/info/SysData.qml"
     }
   ],
   "schema": 1

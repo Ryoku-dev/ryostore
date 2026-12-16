@@ -6063,26 +6063,6 @@
     {
       "inventory": [
         {
-          "chord": "RETURN",
-          "definition": "Shortcut { enabled: root.visible && root.isActiveTab && !root.isEditingTime; sequence: \"Return\"; onActivated: root.toggle() }",
-          "id": "d7c099c8e50276bc",
-          "line": 47,
-          "source": "src/quickshell/reusables/display/focustimer/FocusTimerPanel.qml"
-        },
-        {
-          "chord": "ENTER",
-          "definition": "Shortcut { enabled: root.visible && root.isActiveTab && !root.isEditingTime; sequence: \"Enter\"; onActivated: root.toggle() }",
-          "id": "949cea42fe087c2f",
-          "line": 48,
-          "source": "src/quickshell/reusables/display/focustimer/FocusTimerPanel.qml"
-        }
-      ],
-      "path": "src/quickshell/reusables/display/focustimer/FocusTimerPanel.qml",
-      "sha256": "54dfb12dac397bbcbea686e220cc76798a43845673870e74d0f3f8293972c1aa"
-    },
-    {
-      "inventory": [
-        {
           "chord": "",
           "definition": "Shortcut {",
           "id": "2e6c66108c344e08",
@@ -7939,11 +7919,6 @@
     },
     {
       "inventory": [],
-      "path": "src/quickshell/singletons/info/SysData.qml",
-      "sha256": "ac1f326d5c7a17cc372e628acce89d1311a349657e9c0e3a92681be62230a6a6"
-    },
-    {
-      "inventory": [],
       "path": "src/quickshell/singletons/info/SystemInfo.qml",
       "sha256": "df5d6019075a8c9595f0d004fada0747d780813f5a8bfbcece235e8aa01f11c9"
     },
@@ -8058,6 +8033,31 @@
       "inventory": [],
       "path": "src/quickshell/widgets/faces/weather/WeatherFaceFull.qml",
       "sha256": "2f25aba369276ee66644f1b70e82404fd5c20551bcf1a781a57506253bdaec9b"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "RETURN",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab && !root.isEditingTime; sequence: \"Return\"; onActivated: root.toggle() }",
+          "id": "d7c099c8e50276bc",
+          "line": 48,
+          "source": "src/quickshell/reusables/display/focustimer/FocusTimerPanel.qml"
+        },
+        {
+          "chord": "ENTER",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab && !root.isEditingTime; sequence: \"Enter\"; onActivated: root.toggle() }",
+          "id": "949cea42fe087c2f",
+          "line": 49,
+          "source": "src/quickshell/reusables/display/focustimer/FocusTimerPanel.qml"
+        }
+      ],
+      "path": "src/quickshell/reusables/display/focustimer/FocusTimerPanel.qml",
+      "sha256": "6f71665bce6342c17cff5c9762db262311641d5dd9d46ec73d09eee5a13d4e55"
+    },
+    {
+      "inventory": [],
+      "path": "src/quickshell/singletons/info/SysData.qml",
+      "sha256": "afb2a3402d946cd0e579fb2fa753e7cb4dfc34e34bae8b91572ebd11a07cd5bf"
     }
   ]
 }

@@ -7288,7 +7288,7 @@
       "downloadPaused": true,
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "6c1490a7fc879ef8ea6e57174303b2f3d88001dd73dabd385a1ec4e14b798321",
+      "manifestSha256": "d32cff2815d89c362a745bae2aae8482485b172543085fe3ed45de45c564391f",
       "metadata": {
         "standaloneBar": true
       },
@@ -7297,1002 +7297,1002 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 70655115,
+          "bytes": 70665727,
           "files": 686,
           "name": "Python"
         },
         "clipboard/python-clipboard": {
-          "bytes": 70689883,
+          "bytes": 70700495,
           "files": 689,
           "name": "Python"
         },
         "colorscheme/python-alexandrite": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Alexandrite"
         },
         "colorscheme/python-amber": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Amber"
         },
         "colorscheme/python-amethyst": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Amethyst"
         },
         "colorscheme/python-ametrine": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Ametrine"
         },
         "colorscheme/python-andromeda": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Andromeda"
         },
         "colorscheme/python-aquamarine": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Aquamarine"
         },
         "colorscheme/python-aventurine": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Aventurine"
         },
         "colorscheme/python-ayu-dark": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Ayu Dark"
         },
         "colorscheme/python-ayu-mirage": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Ayu Mirage"
         },
         "colorscheme/python-benitoite": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Benitoite"
         },
         "colorscheme/python-beryl": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Beryl"
         },
         "colorscheme/python-bloodstone": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Bloodstone"
         },
         "colorscheme/python-bronze": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Bronze"
         },
         "colorscheme/python-carbonfox": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Carbonfox"
         },
         "colorscheme/python-carnelian": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Carnelian"
         },
         "colorscheme/python-charoite": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Charoite"
         },
         "colorscheme/python-chrysocolla": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Chrysocolla"
         },
         "colorscheme/python-citrine": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Citrine"
         },
         "colorscheme/python-cobalt2": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Cobalt2"
         },
         "colorscheme/python-copper": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Copper"
         },
         "colorscheme/python-coral": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Coral"
         },
         "colorscheme/python-cyberpunk": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Cyberpunk"
         },
         "colorscheme/python-dracula": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Dracula"
         },
         "colorscheme/python-duskfox": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Duskfox"
         },
         "colorscheme/python-emerald": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Emerald"
         },
         "colorscheme/python-espresso": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Espresso"
         },
         "colorscheme/python-everforest": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Everforest"
         },
         "colorscheme/python-flexoki-dark": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Flexoki Dark"
         },
         "colorscheme/python-flexoki-light": {
-          "bytes": 61719154,
+          "bytes": 61729680,
           "files": 112,
           "name": "Flexoki Light"
         },
         "colorscheme/python-frappe": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Frappe"
         },
         "colorscheme/python-garnet": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Garnet"
         },
         "colorscheme/python-github-dark": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "GitHub Dark"
         },
         "colorscheme/python-github-light": {
-          "bytes": 61719154,
+          "bytes": 61729680,
           "files": 112,
           "name": "GitHub Light"
         },
         "colorscheme/python-gruvbox": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Gruvbox"
         },
         "colorscheme/python-heliodor": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Heliodor"
         },
         "colorscheme/python-hematite": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Hematite"
         },
         "colorscheme/python-horizon": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Horizon"
         },
         "colorscheme/python-iolite": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Iolite"
         },
         "colorscheme/python-jade": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Jade"
         },
         "colorscheme/python-jasper": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Jasper"
         },
         "colorscheme/python-kanagawa": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Kanagawa"
         },
         "colorscheme/python-kanagawa-dragon": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Kanagawa Dragon"
         },
         "colorscheme/python-kunzite": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Kunzite"
         },
         "colorscheme/python-lapis": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Lapis"
         },
         "colorscheme/python-larimar": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Larimar"
         },
         "colorscheme/python-latte": {
-          "bytes": 61719154,
+          "bytes": 61729680,
           "files": 112,
           "name": "Latte"
         },
         "colorscheme/python-macchiato": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Macchiato"
         },
         "colorscheme/python-malachite": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Malachite"
         },
         "colorscheme/python-mariana": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Mariana"
         },
         "colorscheme/python-material-darker": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Material Darker"
         },
         "colorscheme/python-material-ocean": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Material Ocean"
         },
         "colorscheme/python-mocha": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Mocha"
         },
         "colorscheme/python-monokai": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Monokai"
         },
         "colorscheme/python-moonstone": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Moonstone"
         },
         "colorscheme/python-morganite": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Morganite"
         },
         "colorscheme/python-night-owl": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Night Owl"
         },
         "colorscheme/python-nord": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Nord"
         },
         "colorscheme/python-obsidian": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Obsidian"
         },
         "colorscheme/python-one-dark": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "One Dark"
         },
         "colorscheme/python-onyx": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Onyx"
         },
         "colorscheme/python-opal": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Opal"
         },
         "colorscheme/python-palenight": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Palenight"
         },
         "colorscheme/python-panda": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Panda"
         },
         "colorscheme/python-papercolor-light": {
-          "bytes": 61719154,
+          "bytes": 61729680,
           "files": 112,
           "name": "PaperColor Light"
         },
         "colorscheme/python-pearl": {
-          "bytes": 61719154,
+          "bytes": 61729680,
           "files": 112,
           "name": "Pearl"
         },
         "colorscheme/python-peridot": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Peridot"
         },
         "colorscheme/python-platinum": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Platinum"
         },
         "colorscheme/python-poimandres": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Poimandres"
         },
         "colorscheme/python-pyrite": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Pyrite"
         },
         "colorscheme/python-quartz": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Quartz"
         },
         "colorscheme/python-rhodochrosite": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Rhodochrosite"
         },
         "colorscheme/python-rhodonite": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Rhodonite"
         },
         "colorscheme/python-rose-pine": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Rose Pine"
         },
         "colorscheme/python-rose-pine-dawn": {
-          "bytes": 61719154,
+          "bytes": 61729680,
           "files": 112,
           "name": "Rose Pine Dawn"
         },
         "colorscheme/python-rose-pine-moon": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Rose Pine Moon"
         },
         "colorscheme/python-ruby": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Ruby"
         },
         "colorscheme/python-sapphire": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Sapphire"
         },
         "colorscheme/python-shades-of-purple": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Shades of Purple"
         },
         "colorscheme/python-solarized": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Solarized"
         },
         "colorscheme/python-sphene": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Sphene"
         },
         "colorscheme/python-spinel": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Spinel"
         },
         "colorscheme/python-sugilite": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Sugilite"
         },
         "colorscheme/python-sunburst": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Sunburst"
         },
         "colorscheme/python-sunstone": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Sunstone"
         },
         "colorscheme/python-synthwave-84": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "SynthWave '84"
         },
         "colorscheme/python-tanzanite": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Tanzanite"
         },
         "colorscheme/python-titanium": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Titanium"
         },
         "colorscheme/python-tokyo": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Tokyo"
         },
         "colorscheme/python-tokyo-storm": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Tokyo Storm"
         },
         "colorscheme/python-topaz": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Topaz"
         },
         "colorscheme/python-tourmaline": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Tourmaline"
         },
         "colorscheme/python-turquoise": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Turquoise"
         },
         "colorscheme/python-vesper": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Vesper"
         },
         "colorscheme/python-zircon": {
-          "bytes": 61719153,
+          "bytes": 61729679,
           "files": 112,
           "name": "Zircon"
         },
         "desktop": {
-          "bytes": 88647744,
+          "bytes": 88366339,
           "files": 1228,
           "name": "Python"
         },
         "desktopWidgets/python": {
-          "bytes": 70641605,
+          "bytes": 70652217,
           "files": 708,
           "name": "python"
         },
         "dock/python": {
-          "bytes": 70589124,
+          "bytes": 70599736,
           "files": 680,
           "name": "Python"
         },
         "launcher/python": {
-          "bytes": 71063957,
+          "bytes": 71074569,
           "files": 694,
           "name": "Python"
         },
         "notification/python-notifications": {
-          "bytes": 70592201,
+          "bytes": 70602813,
           "files": 681,
           "name": "Python"
         },
         "osd/python-osd": {
-          "bytes": 70591045,
+          "bytes": 70601657,
           "files": 681,
           "name": "Python"
         },
         "polkit/python-polkit": {
-          "bytes": 70597211,
+          "bytes": 70607823,
           "files": 683,
           "name": "Python"
         },
         "preset/python-alexandrite": {
-          "bytes": 61719033,
+          "bytes": 61729559,
           "files": 112,
           "name": "Alexandrite"
         },
         "preset/python-amber": {
-          "bytes": 61719027,
+          "bytes": 61729553,
           "files": 112,
           "name": "Amber"
         },
         "preset/python-amethyst": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Amethyst"
         },
         "preset/python-ametrine": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Ametrine"
         },
         "preset/python-andromeda": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Andromeda"
         },
         "preset/python-aquamarine": {
-          "bytes": 61719032,
+          "bytes": 61729558,
           "files": 112,
           "name": "Aquamarine"
         },
         "preset/python-aventurine": {
-          "bytes": 61719032,
+          "bytes": 61729558,
           "files": 112,
           "name": "Aventurine"
         },
         "preset/python-ayu-dark": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Ayu Dark"
         },
         "preset/python-ayu-mirage": {
-          "bytes": 61719032,
+          "bytes": 61729558,
           "files": 112,
           "name": "Ayu Mirage"
         },
         "preset/python-benitoite": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Benitoite"
         },
         "preset/python-beryl": {
-          "bytes": 61719027,
+          "bytes": 61729553,
           "files": 112,
           "name": "Beryl"
         },
         "preset/python-bloodstone": {
-          "bytes": 61719032,
+          "bytes": 61729558,
           "files": 112,
           "name": "Bloodstone"
         },
         "preset/python-bronze": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Bronze"
         },
         "preset/python-carbonfox": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Carbonfox"
         },
         "preset/python-carnelian": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Carnelian"
         },
         "preset/python-charoite": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Charoite"
         },
         "preset/python-chrysocolla": {
-          "bytes": 61719033,
+          "bytes": 61729559,
           "files": 112,
           "name": "Chrysocolla"
         },
         "preset/python-citrine": {
-          "bytes": 61719029,
+          "bytes": 61729555,
           "files": 112,
           "name": "Citrine"
         },
         "preset/python-cobalt2": {
-          "bytes": 61719029,
+          "bytes": 61729555,
           "files": 112,
           "name": "Cobalt2"
         },
         "preset/python-copper": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Copper"
         },
         "preset/python-coral": {
-          "bytes": 61719027,
+          "bytes": 61729553,
           "files": 112,
           "name": "Coral"
         },
         "preset/python-cyberpunk": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Cyberpunk"
         },
         "preset/python-default": {
-          "bytes": 61718954,
+          "bytes": 61729480,
           "files": 112,
           "name": "Python"
         },
         "preset/python-dracula": {
-          "bytes": 61719029,
+          "bytes": 61729555,
           "files": 112,
           "name": "Dracula"
         },
         "preset/python-duskfox": {
-          "bytes": 61719029,
+          "bytes": 61729555,
           "files": 112,
           "name": "Duskfox"
         },
         "preset/python-emerald": {
-          "bytes": 61719029,
+          "bytes": 61729555,
           "files": 112,
           "name": "Emerald"
         },
         "preset/python-espresso": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Espresso"
         },
         "preset/python-everforest": {
-          "bytes": 61719032,
+          "bytes": 61729558,
           "files": 112,
           "name": "Everforest"
         },
         "preset/python-flexoki-dark": {
-          "bytes": 61719034,
+          "bytes": 61729560,
           "files": 112,
           "name": "Flexoki Dark"
         },
         "preset/python-flexoki-light": {
-          "bytes": 61719036,
+          "bytes": 61729562,
           "files": 112,
           "name": "Flexoki Light"
         },
         "preset/python-frappe": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Frappe"
         },
         "preset/python-garnet": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Garnet"
         },
         "preset/python-github-dark": {
-          "bytes": 61719033,
+          "bytes": 61729559,
           "files": 112,
           "name": "GitHub Dark"
         },
         "preset/python-github-light": {
-          "bytes": 61719035,
+          "bytes": 61729561,
           "files": 112,
           "name": "GitHub Light"
         },
         "preset/python-gruvbox": {
-          "bytes": 61719029,
+          "bytes": 61729555,
           "files": 112,
           "name": "Gruvbox"
         },
         "preset/python-heliodor": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Heliodor"
         },
         "preset/python-hematite": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Hematite"
         },
         "preset/python-horizon": {
-          "bytes": 61719029,
+          "bytes": 61729555,
           "files": 112,
           "name": "Horizon"
         },
         "preset/python-iolite": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Iolite"
         },
         "preset/python-jade": {
-          "bytes": 61719026,
+          "bytes": 61729552,
           "files": 112,
           "name": "Jade"
         },
         "preset/python-jasper": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Jasper"
         },
         "preset/python-kanagawa": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Kanagawa"
         },
         "preset/python-kanagawa-dragon": {
-          "bytes": 61719037,
+          "bytes": 61729563,
           "files": 112,
           "name": "Kanagawa Dragon"
         },
         "preset/python-kunzite": {
-          "bytes": 61719029,
+          "bytes": 61729555,
           "files": 112,
           "name": "Kunzite"
         },
         "preset/python-lapis": {
-          "bytes": 61719027,
+          "bytes": 61729553,
           "files": 112,
           "name": "Lapis"
         },
         "preset/python-larimar": {
-          "bytes": 61719029,
+          "bytes": 61729555,
           "files": 112,
           "name": "Larimar"
         },
         "preset/python-latte": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Latte"
         },
         "preset/python-macchiato": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Macchiato"
         },
         "preset/python-malachite": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Malachite"
         },
         "preset/python-mariana": {
-          "bytes": 61719029,
+          "bytes": 61729555,
           "files": 112,
           "name": "Mariana"
         },
         "preset/python-material-darker": {
-          "bytes": 61719037,
+          "bytes": 61729563,
           "files": 112,
           "name": "Material Darker"
         },
         "preset/python-material-ocean": {
-          "bytes": 61719036,
+          "bytes": 61729562,
           "files": 112,
           "name": "Material Ocean"
         },
         "preset/python-mocha": {
-          "bytes": 61719027,
+          "bytes": 61729553,
           "files": 112,
           "name": "Mocha"
         },
         "preset/python-monokai": {
-          "bytes": 61719029,
+          "bytes": 61729555,
           "files": 112,
           "name": "Monokai"
         },
         "preset/python-moonstone": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Moonstone"
         },
         "preset/python-morganite": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Morganite"
         },
         "preset/python-night-owl": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Night Owl"
         },
         "preset/python-nord": {
-          "bytes": 61719026,
+          "bytes": 61729552,
           "files": 112,
           "name": "Nord"
         },
         "preset/python-obsidian": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Obsidian"
         },
         "preset/python-one-dark": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "One Dark"
         },
         "preset/python-onyx": {
-          "bytes": 61719026,
+          "bytes": 61729552,
           "files": 112,
           "name": "Onyx"
         },
         "preset/python-opal": {
-          "bytes": 61719026,
+          "bytes": 61729552,
           "files": 112,
           "name": "Opal"
         },
         "preset/python-palenight": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Palenight"
         },
         "preset/python-panda": {
-          "bytes": 61719027,
+          "bytes": 61729553,
           "files": 112,
           "name": "Panda"
         },
         "preset/python-papercolor-light": {
-          "bytes": 61719039,
+          "bytes": 61729565,
           "files": 112,
           "name": "PaperColor Light"
         },
         "preset/python-pearl": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Pearl"
         },
         "preset/python-peridot": {
-          "bytes": 61719029,
+          "bytes": 61729555,
           "files": 112,
           "name": "Peridot"
         },
         "preset/python-platinum": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Platinum"
         },
         "preset/python-poimandres": {
-          "bytes": 61719032,
+          "bytes": 61729558,
           "files": 112,
           "name": "Poimandres"
         },
         "preset/python-pyrite": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Pyrite"
         },
         "preset/python-quartz": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Quartz"
         },
         "preset/python-rhodochrosite": {
-          "bytes": 61719035,
+          "bytes": 61729561,
           "files": 112,
           "name": "Rhodochrosite"
         },
         "preset/python-rhodonite": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Rhodonite"
         },
         "preset/python-rose-pine": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Rose Pine"
         },
         "preset/python-rose-pine-dawn": {
-          "bytes": 61719037,
+          "bytes": 61729563,
           "files": 112,
           "name": "Rose Pine Dawn"
         },
         "preset/python-rose-pine-moon": {
-          "bytes": 61719036,
+          "bytes": 61729562,
           "files": 112,
           "name": "Rose Pine Moon"
         },
         "preset/python-ruby": {
-          "bytes": 61719026,
+          "bytes": 61729552,
           "files": 112,
           "name": "Ruby"
         },
         "preset/python-sapphire": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Sapphire"
         },
         "preset/python-shades-of-purple": {
-          "bytes": 61719038,
+          "bytes": 61729564,
           "files": 112,
           "name": "Shades of Purple"
         },
         "preset/python-solarized": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Solarized"
         },
         "preset/python-sphene": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Sphene"
         },
         "preset/python-spinel": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Spinel"
         },
         "preset/python-sugilite": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Sugilite"
         },
         "preset/python-sunburst": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Sunburst"
         },
         "preset/python-sunstone": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Sunstone"
         },
         "preset/python-synthwave-84": {
-          "bytes": 61719034,
+          "bytes": 61729560,
           "files": 112,
           "name": "SynthWave '84"
         },
         "preset/python-tanzanite": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Tanzanite"
         },
         "preset/python-titanium": {
-          "bytes": 61719030,
+          "bytes": 61729556,
           "files": 112,
           "name": "Titanium"
         },
         "preset/python-tokyo": {
-          "bytes": 61719027,
+          "bytes": 61729553,
           "files": 112,
           "name": "Tokyo"
         },
         "preset/python-tokyo-storm": {
-          "bytes": 61719033,
+          "bytes": 61729559,
           "files": 112,
           "name": "Tokyo Storm"
         },
         "preset/python-topaz": {
-          "bytes": 61719027,
+          "bytes": 61729553,
           "files": 112,
           "name": "Topaz"
         },
         "preset/python-tourmaline": {
-          "bytes": 61719032,
+          "bytes": 61729558,
           "files": 112,
           "name": "Tourmaline"
         },
         "preset/python-turquoise": {
-          "bytes": 61719031,
+          "bytes": 61729557,
           "files": 112,
           "name": "Turquoise"
         },
         "preset/python-vesper": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Vesper"
         },
         "preset/python-zircon": {
-          "bytes": 61719028,
+          "bytes": 61729554,
           "files": 112,
           "name": "Zircon"
         },
         "sidebar/python-syspanel": {
-          "bytes": 70591160,
+          "bytes": 70601772,
           "files": 681,
           "name": "Python"
         },
         "wallpaperPicker/python-wallpapers": {
-          "bytes": 72934567,
+          "bytes": 72945179,
           "files": 706,
           "name": "Python Wallpapers"
         }

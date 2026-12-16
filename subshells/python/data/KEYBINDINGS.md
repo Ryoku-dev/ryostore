@@ -845,11 +845,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L28 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab; sequence: &quot;Return&quot;; onActivated: root.toggle() }`; keys: RETURN (31fd20d61b69aa78)
 - L29 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab; sequence: &quot;Enter&quot;; onActivated: root.toggle() }`; keys: ENTER (f1735f32e6f259e8)
 
-### src/quickshell/reusables/display/focustimer/FocusTimerPanel.qml
-
-- L47 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Return&quot;; onActivated: root.toggle() }`; keys: RETURN (d7c099c8e50276bc)
-- L48 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Enter&quot;; onActivated: root.toggle() }`; keys: ENTER (949cea42fe087c2f)
-
 ### src/quickshell/reusables/inputs/FilePicker.qml
 
 - L116 `Shortcut {`; keys: dynamic (2e6c66108c344e08)
@@ -1266,9 +1261,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### src/quickshell/singletons/environment/Gamma.qml
 
 
-### src/quickshell/singletons/info/SysData.qml
-
-
 ### src/quickshell/singletons/info/SystemInfo.qml
 
 
@@ -1315,4 +1307,12 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L47 `sequence: &quot;Escape&quot;`; keys: ESCAPE (301056133394e94f)
 
 ### src/quickshell/widgets/faces/weather/WeatherFaceFull.qml
+
+
+### src/quickshell/reusables/display/focustimer/FocusTimerPanel.qml
+
+- L48 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Return&quot;; onActivated: root.toggle() }`; keys: RETURN (d7c099c8e50276bc)
+- L49 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Enter&quot;; onActivated: root.toggle() }`; keys: ENTER (949cea42fe087c2f)
+
+### src/quickshell/singletons/info/SysData.qml
 
