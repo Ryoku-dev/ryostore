@@ -55,6 +55,8 @@ class Store:
         raw = json_bytes(data)
         (folder / "manifest.json").write_bytes(raw)
         self.rows[item_id] = {"id": item_id, "name": item_id.title(), "version": version, "path": f"subshells/{item_id}",
+                              "author": "Someone", "summary": "A clock", "description": "Tells the time", "tags": ["time"],
+                              "screenshots": [], "preview": "preview.png", "accent": "#ff8800",
                               "manifest": "manifest.json", "manifestSha256": hashlib.sha256(raw).hexdigest()} | (row or {})
         return self
 
@@ -135,6 +137,17 @@ class StableTests(unittest.TestCase):
         errors, _ = check(self.git, pins({"clock": {"commit": head, "version": "1.0.0"}}), head)
         for field in ("manifest.license", "system.glow", "registry metadata.score"):
             self.assertTrue(any(field in error for error in errors), (field, errors))
+
+    def test_a_row_value_that_would_drop_the_whole_registry_is_refused(self):
+        bad = {"metadata": {"resourceTier": "huge"}, "parts": {"core": {"bytes": 1, "files": 1}}, "accent": "orange",
+               "provides": {"preset": ["Not An Id"]}, "tags": ["", "time"], "summary": "", "preview": "../escape.png"}
+        head = self.store.item("clock", "1.0.0", row=bad).commit()
+        errors, _ = check(self.git, pins({"clock": {"commit": head, "version": "1.0.0"}}), head)
+        for field in ("resourceTier", "parts.core", "accent", "provides.preset", "empty tag", "summary", "preview"):
+            self.assertTrue(any(field in error for error in errors), (field, errors))
+        # a bar with no measurement is the one row the oldest app lets go without a tier
+        head = self.store.item("clock", "1.0.1", row={"metadata": {"standaloneBar": True}, "parts": {"bar": {"bytes": 1, "files": 1}}}).commit()
+        self.assertEqual(check(self.git, pins({"clock": {"commit": head, "version": "1.0.1"}}), head), ([], []))
 
     def test_paused_stops_installs_without_hiding_the_item(self):
         head = self.store.item("clock", "1.0.0").commit()
@@ -230,33 +243,66 @@ def workflow_script(workflow: str, step: str) -> str:
 
 
 class WorkflowTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.temp = Path(temp.name)
+        (self.temp / "repo").mkdir()
+        self.store = Store(self.temp / "repo")
+        shutil.copytree(ROOT / "tools", self.store.root / "tools", dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "lab"))
+        self.main = self.store.item("clock", "1.0.0").commit("old main")
+        self.move("main", self.main)
+        (self.store.root / "stable.json").write_text(format_pins(pins({"clock": {"commit": self.main, "version": "1.0.0"}})))
+        self.source = self.store.item("clock", "1.1.0").commit("unstable")
+        self.move("unstable-dev", self.source)
+
+    def move(self, branch: str, commit: str):
+        git(self.store.root, "update-ref", f"refs/remotes/origin/{branch}", commit)
+
+    def run_build(self, check: bool = True) -> dict[str, str]:
+        output, summary = self.temp / "output", self.temp / "summary"
+        output.write_text("")
+        env = os.environ | {"GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(summary),
+                            "GIT_AUTHOR_NAME": "bot", "GIT_AUTHOR_EMAIL": "bot@example.invalid",
+                            "GIT_COMMITTER_NAME": "bot", "GIT_COMMITTER_EMAIL": "bot@example.invalid"}
+        script = workflow_script("stable-view.yml", "Build the view on top of main")
+        result = subprocess.run(["bash", "-c", script], cwd=self.store.root, env=env, check=check, capture_output=True, text=True)
+        self.stderr = result.stderr
+        return dict(line.split("=", 1) for line in output.read_text().splitlines()) | ({} if check else {"exit": str(result.returncode)})
+
     def test_the_view_commit_moves_main_forward_and_is_skipped_when_unchanged(self):
-        with tempfile.TemporaryDirectory() as temp:
-            store = Store(Path(temp))
-            shutil.copytree(ROOT / "tools", store.root / "tools", dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "lab"))
-            main = store.item("clock", "1.0.0").commit("old main")
-            git(store.root, "update-ref", "refs/remotes/origin/main", main)
-            (store.root / "stable.json").write_text(format_pins(pins({"clock": {"commit": main, "version": "1.0.0"}})))
-            source = store.item("clock", "1.1.0").commit("unstable")
-            script = workflow_script("stable-view.yml", "Build the view on top of main")
+        first = self.run_build()
+        self.assertEqual(first["changed"], "true")
+        commit = first["commit"]
+        self.assertEqual(git(self.store.root, "rev-parse", f"{commit}^"), self.main)
+        self.assertEqual(json.loads(git(self.store.root, "show", f"{commit}:tracks.json"))["from"], self.source)
+        self.assertEqual(git(self.store.root, "rev-parse", f"{commit}:subshells/clock"), git(self.store.root, "rev-parse", f"{self.main}:subshells/clock"))
+        self.move("main", commit)
+        self.assertEqual(self.run_build(), {"changed": "false"})
+        # the next push builds on the earlier view, which is not in unstable-dev's history
+        newer = self.store.item("clock", "1.2.0").commit("newer")
+        self.move("unstable-dev", newer)
+        self.assertEqual(git(self.store.root, "rev-parse", f"{self.run_build()['commit']}^"), commit)
 
-            def run() -> dict[str, str]:
-                output, summary = Path(temp, "output"), Path(temp, "summary")
-                output.write_text("")
-                env = os.environ | {"GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(summary),
-                                    "GIT_AUTHOR_NAME": "bot", "GIT_AUTHOR_EMAIL": "bot@example.invalid",
-                                    "GIT_COMMITTER_NAME": "bot", "GIT_COMMITTER_EMAIL": "bot@example.invalid"}
-                subprocess.run(["bash", "-c", script], cwd=store.root, env=env, check=True, capture_output=True)
-                return dict(line.split("=", 1) for line in output.read_text().splitlines())
+    def test_a_hand_commit_on_main_stops_the_view_instead_of_being_reverted(self):
+        git(self.store.root, "checkout", "-q", "-b", "hotfix", self.main)
+        hotfix = self.store.item("clock", "1.0.1").commit("hotfix straight on main")
+        git(self.store.root, "checkout", "-q", "unstable-dev")
+        self.move("main", hotfix)
+        result = self.run_build(check=False)
+        self.assertEqual(result["exit"], "1")
+        self.assertNotIn("commit", result)
+        self.assertIn("not a stable view", self.stderr)
+        # merging main into unstable-dev is the way out: main is then in its history
+        git(self.store.root, "merge", "-q", "--no-edit", "-s", "ours", "hotfix")
+        self.move("unstable-dev", git(self.store.root, "rev-parse", "HEAD"))
+        self.assertEqual(git(self.store.root, "rev-parse", f"{self.run_build()['commit']}^"), hotfix)
 
-            first = run()
-            self.assertEqual(first["changed"], "true")
-            commit = first["commit"]
-            self.assertEqual(git(store.root, "rev-parse", f"{commit}^"), main)
-            self.assertEqual(json.loads(git(store.root, "show", f"{commit}:tracks.json"))["from"], source)
-            self.assertEqual(git(store.root, "rev-parse", f"{commit}:subshells/clock"), git(store.root, "rev-parse", f"{main}:subshells/clock"))
-            git(store.root, "update-ref", "refs/remotes/origin/main", commit)
-            self.assertEqual(run(), {"changed": "false"})
+    def test_a_re_run_of_an_older_push_leaves_main_alone(self):
+        newer = self.store.item("clock", "1.2.0").commit("newer")
+        self.move("unstable-dev", newer)
+        git(self.store.root, "checkout", "-q", "--detach", self.source)
+        self.assertEqual(self.run_build(), {"changed": "false"})
 
     def test_main_only_moves_forward_and_waits_for_the_release_bot(self):
         view = (ROOT / ".github/workflows/stable-view.yml").read_text()
@@ -266,9 +312,24 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("cancel-in-progress: false", view)
         self.assertIn("if: steps.bot.outputs.ready == 'true'", view)
         self.assertIn("Dry run:", workflow_script("stable-view.yml", "Look for the release bot"))
+        # the job mints a token that can write main, so no action may move under it
+        for line in view.splitlines():
+            if "uses:" in line:
+                self.assertRegex(line, r"uses: [\w./-]+@[0-9a-f]{40}\b")
         check_workflow = (ROOT / ".github/workflows/check.yml").read_text()
         self.assertIn("branches-ignore: [main]", check_workflow)
         self.assertIn("tools/stable.py check", check_workflow)
+
+
+    def test_forward_only_lives_in_a_ruleset_nobody_bypasses(self):
+        rulesets = json.loads((ROOT / ".github/branch-protection.json").read_text())
+        for ruleset in rulesets:
+            rules = {rule["type"] for rule in ruleset["rules"]}
+            if ruleset["bypass_actors"]:
+                self.assertFalse(rules & {"deletion", "non_fast_forward"}, ruleset["name"])
+        guard = next(r for r in rulesets if not r["bypass_actors"])
+        self.assertEqual({rule["type"] for rule in guard["rules"]}, {"deletion", "non_fast_forward"})
+        self.assertEqual(set(guard["conditions"]["ref_name"]["include"]), {"~DEFAULT_BRANCH", "refs/heads/unstable-dev"})
 
 
 class FirstViewTests(unittest.TestCase):

@@ -22,12 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.11"
       - name: Build the view on top of main
@@ -40,7 +40,27 @@ jobs:
         run: |
           set -euo pipefail
           source=$(git rev-parse HEAD)
+          tip=$(git rev-parse origin/unstable-dev)
+          # a re-run of an older push would roll main back to that push's pins
+          if [[ "$source" != "$tip" ]]; then
+            echo "\`$source\` is no longer the tip of unstable-dev (\`$tip\`); the newer run builds main." >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           parent=$(git rev-parse origin/main)
+          # The view never reads main's own files, so a hand commit on main would be reverted
+          # without a word. main may only be an ancestor of unstable-dev or an earlier view.
+          if ! git merge-base --is-ancestor "$parent" "$source"; then
+            from=$(git cat-file blob "$parent:tracks.json" 2>/dev/null | python3 -c 'import json, sys; print(json.load(sys.stdin)["from"])' 2>/dev/null || true)
+            subject=$(git log -1 --format=%s "$parent")
+            if [[ "$subject" != "[catalogue] Stable view of unstable-dev "* || -z "$from" ]] || ! git merge-base --is-ancestor "$from" "$source" 2>/dev/null; then
+              {
+                echo "main \`$parent\` (\"$subject\") is not a stable view and not in unstable-dev's history."
+                echo "Someone changed main by hand. Merge main into unstable-dev, pin what should stay in stable.json, and push."
+              } | tee -a "$GITHUB_STEP_SUMMARY" >&2
+              exit 1
+            fi
+          fi
           tree=$(python3 tools/stable.py build --source "$source")
           {
             echo "## Stable view"

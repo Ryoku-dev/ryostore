@@ -11,8 +11,6 @@
       {"actor_type": "Integration", "actor_id": null, "bypass_mode": "always"}
     ],
     "rules": [
-      {"type": "deletion"},
-      {"type": "non_fast_forward"},
       {"type": "pull_request", "parameters": {
         "required_approving_review_count": 1,
         "require_code_owner_review": true,
@@ -40,9 +38,18 @@
       {"actor_type": "Integration", "actor_id": null, "bypass_mode": "always"}
     ],
     "rules": [
-      {"type": "deletion"},
-      {"type": "non_fast_forward"},
       {"type": "update"}
+    ]
+  },
+  {
+    "name": "Protect maintained branches",
+    "target": "branch",
+    "enforcement": "active",
+    "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH", "refs/heads/unstable-dev"], "exclude": []}},
+    "bypass_actors": [],
+    "rules": [
+      {"type": "deletion"},
+      {"type": "non_fast_forward"}
     ]
   }
 ]

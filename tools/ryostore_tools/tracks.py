@@ -58,6 +58,15 @@ STABLE_PRESET = {
 }
 
 
+# The same clients' value rules for a row (ryostore-app 87a738d3 validateProductEntry): one
+# row that fails them makes the app drop the whole subshells registry.
+ROW_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+ROW_KIND = re.compile(r"^[a-z][A-Za-z0-9]*$")
+ROW_COLOR = re.compile(r"^#[0-9A-Fa-f]{6}$")
+ROW_HASH = re.compile(r"^[0-9a-f]{64}$")
+TIERS = {"light", "standard", "heavy"}
+
+
 class TrackError(ValueError):
     pass
 
@@ -244,7 +253,7 @@ def check(git: Git, pins: dict, head: str, previous: str | None = None) -> tuple
             manifest = json.loads(manifest_raw)
             errors.extend(file_problems(git, commit, label, manifest))
             if category == "subshells":
-                errors.extend(f"{where}: {problem}" for problem in client_problems(row, manifest))
+                errors.extend(f"{where}: {problem}" for problem in client_problems(stable_row(category, pinned_row(row, pin)), manifest))
             if git.show(head, f"{label}/item.toml") is None:
                 warnings.append(f"{label}: gone from unstable-dev; stable keeps {pin['version']} until the pin is removed")
             old = old_rows.get(category, {}).get(item_id)
@@ -268,8 +277,60 @@ def file_problems(git: Git, commit: str, label: str, manifest: dict) -> list[str
     return [f"{label}@{commit[:10]}: files differ from the manifest: {', '.join(wrong[:5])}"] if wrong else []
 
 
+def product_path(value: Any) -> bool:
+    if not isinstance(value, str) or value in ("", ".") or "\\" in value or "\0" in value or value.startswith("/"):
+        return False
+    return all(part not in ("", ".", "..") and not part.startswith(".ryostore-") for part in value.split("/"))
+
+
+def part_key(key: str) -> bool:
+    if key in ("bar", "desktop"):
+        return True
+    kind, _, row = key.partition("/")
+    return bool(ROW_KIND.fullmatch(kind) and ROW_ID.fullmatch(row))
+
+
+def row_problems(category: str, row: dict) -> list[str]:
+    item_id = row.get("id")
+    problems = [] if isinstance(item_id, str) and ROW_ID.fullmatch(item_id) else ["registry id: invalid"]
+    problems += [f"registry {name}: missing" for name in ("name", "version", "author", "summary", "description")
+                 if not isinstance(row.get(name), str) or not row.get(name)]
+    problems += [f"registry {name}: invalid path" for name in ("path", "preview", "manifest") if not product_path(row.get(name))]
+    if row.get("path") != f"{category}/{item_id}":
+        problems.append(f"registry path: must be {category}/{item_id}")
+    for name in ("tags", "screenshots"):
+        if not isinstance(row.get(name), list):
+            problems.append(f"registry {name}: missing")
+    if any(not isinstance(tag, str) or not tag for tag in row.get("tags") or []):
+        problems.append("registry tags: empty tag")
+    if not all(product_path(shot) for shot in row.get("screenshots") or []):
+        problems.append("registry screenshots: invalid path")
+    problems += [f"registry {name}: invalid colour" for name in ("accent", "surface")
+                 if row.get(name) and not (isinstance(row[name], str) and ROW_COLOR.fullmatch(row[name]))]
+    for kind, ids in (row.get("provides") or {}).items():
+        if not ROW_KIND.fullmatch(kind) or not isinstance(ids, list) or len(set(map(str, ids))) != len(ids) \
+                or not all(isinstance(i, str) and ROW_ID.fullmatch(i) for i in ids):
+            problems.append(f"registry provides.{kind}: invalid")
+    if any(not isinstance(m, str) or not m or any(c in m for c in "/\\\0") for m in row.get("requiresQmlModules") or []):
+        problems.append("registry requiresQmlModules: invalid module")
+    meta = row.get("metadata")
+    if isinstance(meta, dict) and not (not meta.get("resourceTier") and meta.get("standaloneBar") and meta.get("resourceDelta") is None) \
+            and meta.get("resourceTier") not in TIERS:
+        problems.append(f"registry metadata.resourceTier: must be one of {', '.join(sorted(TIERS))}")
+    for key, part in (row.get("parts") or {}).items():
+        if key == "core" or not part_key(key) or not isinstance(part, dict) or part.get("bytes", 0) < 0 or part.get("files", 0) < 0:
+            problems.append(f"registry parts.{key}: invalid")
+    for widget_set, widgets in (row.get("widgets") or {}).items():
+        if not ROW_ID.fullmatch(widget_set) or any(not isinstance(w, dict) or not w.get("id") for w in widgets or []):
+            problems.append(f"registry widgets.{widget_set}: invalid")
+    if not isinstance(row.get("manifestSha256"), str) or not ROW_HASH.fullmatch(row["manifestSha256"]):
+        problems.append("registry manifestSha256: invalid")
+    return problems
+
+
 def client_problems(row: dict, manifest: dict) -> list[str]:
-    problems = unknown_keys(row.get("metadata", {}), STABLE_METADATA, "registry metadata")
+    problems = row_problems("subshells", row)
+    problems += unknown_keys(row.get("metadata", {}), STABLE_METADATA, "registry metadata")
     problems += unknown_keys(manifest, STABLE_MANIFEST, "manifest")
     for entry in manifest.get("files", []):
         if set(entry) != STABLE_FILE_FIELDS:
