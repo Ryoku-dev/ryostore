@@ -11061,6 +11061,12 @@
       "sha": "edfd44bcd7a6761308c28aaae3155e9fa5177c11",
       "subject": "fix(wallpaper): share media-aware preview dwell",
       "url": "https://github.com/snowarch/inir-hub/commit/edfd44bcd7a6761308c28aaae3155e9fa5177c11"
+    },
+    {
+      "author": "ruiya",
+      "sha": "1c38f0d803016833e197d0c8b1555ef2e7de7252",
+      "subject": "video-editor: enable Open With via desktop entry overrides (#75)",
+      "url": "https://github.com/snowarch/inir-hub/commit/1c38f0d803016833e197d0c8b1555ef2e7de7252"
     }
   ]
 }
