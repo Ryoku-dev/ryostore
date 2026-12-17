@@ -1,0 +1,28 @@
+#:schema ../../schema/item.schema.json
+
+id = "example-widget"
+name = "Example Widget"
+version = "0.1.0"
+summary = "The time, the date and how much of the day is left"
+description = "Describe your widget here: what it shows, what you can change, and what makes it worth a place on a desktop."
+license = "GPL-3.0-or-later"
+authors = ["Your Name"]
+tags = ["widget", "clock"]
+origin = "ryoku-original"
+preview = "preview.webp"
+screenshots = []
+listed = false
+
+# If it touches anything sensitive, such as keybinds, the network, a browser or someone's files,
+# say so here in one plain sentence each. `ryostore test` tells you which ones it found.
+# [access]
+# network = "Gets the forecast from open-meteo.com once an hour."
+
+[shell]
+componentsOnly = true
+
+[[provides.desktopWidgets]]
+id = "example-widget"
+name = "Example Widget"
+roster = "qml/components/desktopWidgets/example-widget/roster.json"
+widget = "qml/components/desktopWidgets/example-widget/Widget.qml"

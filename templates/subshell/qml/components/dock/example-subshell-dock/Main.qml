@@ -20,7 +20,7 @@ Item {
         implicitWidth: buttons.implicitWidth + LithicTokens.space.s4 * 2
         implicitHeight: 60
         anchors.bottom: true
-        WlrLayershell.namespace: "example-dock"
+        WlrLayershell.namespace: "example-subshell-dock"
         Style.StyleRect {
             anchors.fill: parent
             color: Ryoku.Theme.surface

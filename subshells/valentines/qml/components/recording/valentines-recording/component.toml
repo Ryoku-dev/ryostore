@@ -1,0 +1,3 @@
+name = "Valentines Recording Pill"
+description = "Minimal liquid glass pill with pulsing red ink dot and tabular elapsed timer."
+include = ["qml/assets/fonts", "qml/shaders"]

@@ -1,0 +1,3 @@
+name = "Valentines Wallpapers"
+description = "Pasted-poster wallpaper browser with live Matugen OKLCH theming toggle."
+include = ["qml/assets/fonts", "qml/shaders"]

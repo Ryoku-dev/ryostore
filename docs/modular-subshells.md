@@ -77,7 +77,7 @@ actual map in the README; do not preserve empty component folders.
 Every item lives under `subshells/<id>/`, including designs that only draw a bar
 and attached panels. Those set `[shell] componentsOnly = true` and
 `standaloneBar = true`; they omit a full preset. Scaffold one with
-`python3 tools/new.py subshell my-bar --bar-only`. An actual
+`python3 tools/new.py subshell my-bar --only bar`. An actual
 searchable app launcher can be a launcher contribution. An application strip
 that works without the bar can be a dock contribution. A panel's row of shortcut
 icons alone is not a separate dock. Shima has a bar, dock, launcher and desktop
