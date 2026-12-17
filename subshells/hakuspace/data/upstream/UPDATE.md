@@ -1,0 +1,228 @@
+## Upstream update: hakuspace
+
+- [hakuimaku/hakuspace](https://github.com/hakuimaku/hakuspace): [1cc1afbb7ba2 → 9b48bbc76706](https://github.com/hakuimaku/hakuspace/compare/1cc1afbb7ba2812cb84eac2f104396769de30f50...9b48bbc767065fc08e6eb969f078cbb73e1c2f8d)
+
+Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
+
+### Conflicts to resolve
+
+Resolve each file by hand, then run `tools/upstream.py resolve hakuspace <file>`.
+
+- [ ] qml/hakuspace/components/NavigationPanel.qml (src/home/.config/quickshell/hakuspace/components/NavigationPanel.qml): overlapping upstream and local edits
+- [ ] qml/hakuspace/components/sidebar/SidebarControlCenter.qml (src/home/.config/quickshell/hakuspace/components/hakumenu/ControlCenter.qml): overlapping upstream and local edits
+- [ ] qml/hakuspace/services/AgentService.qml (src/home/.config/quickshell/hakuspace/services/AgentService.qml): not allowed by the store&#x27;s checks: repeating 200 ms Timer whose running (!!root.settingsPreview) is not bound to visibility or activity; gate it on visibility or activity, or list {&quot;item&quot;: &quot;subshells/hakuspace&quot;, &quot;check&quot;: &quot;timer&quot;, &quot;file&quot;: &quot;qml/hakuspace/services/AgentService.qml&quot;, &quot;key&quot;: &quot;Timer@​3&quot;} with a reason in tools/behaviour-allowlist.json (Timer Timer@​3)
+- [ ] qml/hakuspace/services/UiState.qml (src/home/.config/quickshell/hakuspace/services/UiState.qml): overlapping upstream and local edits
+- [ ] qml/hakuspace/services/ShellSettingsStore.qml (src/home/.config/quickshell/hakuspace/services/ShellSettingsStore.qml): the Ryoku adapter lacks what merged files now use: agentOpenTrigger (used by qml/hakuspace/components/agent/AgentTrigger.qml); barVisibilityMode (used by qml/hakuspace/components/LeftBar.qml, qml/hakuspace/components/Taskbar.qml, qml/hakuspace/components/TopBar.qml and more); conflicts (used by qml/hakuspace/services/ChromeSettingsState.qml, qml/hakuspace/services/GeometrySettingsState.qml); hakuMenuAnimation (used by qml/hakuspace/components/hakumenu/HakuMenuAttachedFlare.qml); soundControls (used by qm...
+- [ ] qml/hakuspace/services/SysStats.qml (src/home/.config/quickshell/hakuspace/services/SysStats.qml): the Ryoku adapter lacks what merged files now use: hasCpu (used by qml/hakuspace/components/agent/AgentSurface.qml)
+- [ ] qml/hakuspace/services/Theme.qml (src/home/.config/quickshell/hakuspace/services/Theme.qml): the Ryoku adapter lacks what merged files now use: agentPanelHeightRatio (used by qml/hakuspace/components/AgentPanel.qml); agentPanelMinHeight (used by qml/hakuspace/components/AgentPanel.qml); agentPanelMinWidth (used by qml/hakuspace/components/AgentPanel.qml); agentPanelWidthRatio (used by qml/hakuspace/components/AgentPanel.qml); agentTriggerHeight (used by qml/hakuspace/components/agent/AgentTrigger.qml); agentTriggerWidthRatio (used by qml/hakuspace/components/agent/AgentTrigger.qml)
+
+### Warnings
+
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/Audio.qml: src/home/.config/quickshell/hakuspace/services/Audio.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/Brightness.qml: src/home/.config/quickshell/hakuspace/services/Brightness.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/DeviceHubService.qml: src/home/.config/quickshell/hakuspace/services/DeviceHubService.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/LockState.qml: src/home/.config/quickshell/hakuspace/services/LockState.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/Notifications.qml: src/home/.config/quickshell/hakuspace/services/Notifications.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/PowerProfile.qml: src/home/.config/quickshell/hakuspace/services/PowerProfile.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/Recorder.qml: src/home/.config/quickshell/hakuspace/services/Recorder.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/ShellSettingsStore.qml: src/home/.config/quickshell/hakuspace/services/ShellSettingsStore.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/SysStats.qml: src/home/.config/quickshell/hakuspace/services/SysStats.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/Theme.qml: src/home/.config/quickshell/hakuspace/services/Theme.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/qmldir: src/home/.config/quickshell/hakuspace/services/qmldir (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+
+### Adopted upstream files
+
+- qml/hakuspace/assets/sounds/obsidian/dashboard.close.wav
+- qml/hakuspace/assets/sounds/obsidian/dashboard.open.wav
+- qml/hakuspace/assets/sounds/obsidian/device.connect.wav
+- qml/hakuspace/assets/sounds/obsidian/device.disconnect.wav
+- qml/hakuspace/assets/sounds/obsidian/drawer.close.wav
+- qml/hakuspace/assets/sounds/obsidian/drawer.open.wav
+- qml/hakuspace/assets/sounds/obsidian/lock.engage.wav
+- qml/hakuspace/assets/sounds/obsidian/lock.error.wav
+- qml/hakuspace/assets/sounds/obsidian/lock.unlock.wav
+- qml/hakuspace/assets/sounds/obsidian/notify.critical.wav
+- qml/hakuspace/assets/sounds/obsidian/notify.dismiss.wav
+- qml/hakuspace/assets/sounds/obsidian/notify.normal.wav
+- qml/hakuspace/assets/sounds/obsidian/osd.brightness.wav
+- qml/hakuspace/assets/sounds/obsidian/osd.mute.wav
+- qml/hakuspace/assets/sounds/obsidian/osd.volume.wav
+- qml/hakuspace/assets/sounds/obsidian/power.profile.wav
+- qml/hakuspace/assets/sounds/obsidian/recorder.start.wav
+- qml/hakuspace/assets/sounds/obsidian/recorder.stop.wav
+- qml/hakuspace/assets/sounds/obsidian/sidebar.close.wav
+- qml/hakuspace/assets/sounds/obsidian/sidebar.open.wav
+- qml/hakuspace/assets/sounds/obsidian/tab.switch.wav
+- qml/hakuspace/assets/sounds/obsidian/timer.complete.wav
+- qml/hakuspace/assets/sounds/obsidian/timer.pause.wav
+- qml/hakuspace/assets/sounds/obsidian/timer.start.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.click.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.confirm.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.error.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.hover.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.slider.tick.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.toggle.off.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.toggle.on.wav
+- qml/hakuspace/assets/sounds/obsidian/workspace.switch.wav
+- qml/hakuspace/components/AgentPanel.qml
+- qml/hakuspace/components/CenterPromptOverlay.qml
+- qml/hakuspace/components/actionmenu/pages/DisplaySharePage.qml
+- qml/hakuspace/components/agent/AgentBackground.qml
+- qml/hakuspace/components/agent/AgentOutcomeDetails.qml
+- qml/hakuspace/components/agent/AgentSurface.qml
+- qml/hakuspace/components/agent/AgentTrigger.qml
+- qml/hakuspace/components/agent/CharacterPose.qml
+- All 64 adopted files are retained in `data/upstream/report.json`.
+
+### Review and acceptance
+
+- [ ] Verify independent/full/mixed entry loading and complete unload.
+- [ ] Verify Settings palette and Ryoku/authored design modes.
+- [ ] Review keybinding ports and announce remaps/exclusions.
+- [ ] Capture changed UI and run version-matched resource measurements.
+- [ ] Owner review; downloads stay paused until accepted.
+
+### Ryoku platform shortcuts
+
+Items never bind these chords; Ryoku routes them to the selected component.
+
+| Shortcut | Ryoku command |
+| --- | --- |
+| SUPER+W | `ryogami wallpaper ui` |
+| SUPER+V | `ryoku-shell clipboard` |
+| SUPER+ESCAPE | `ryoku-shell quicksettings` |
+| SUPER+COMMA | `ryoku-shell hub open` |
+| SUPER+PERIOD | `ryoku-shell subshell-settings` |
+| SUPER+SPACE | `ryoku-shell launcher` |
+| SUPER+K | `ryoku-shell cheatsheet` |
+| SUPER+TAB | `ryoku-shell overview` |
+| SUPER+L | `ryoku-shell lock` |
+
+The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outstanding definition. Compositor keymaps are excluded automatically; only global shortcut and IPC definitions need a decision.
+
+### Affected files and components
+
+| Source | Port | Components | Result |
+| --- | --- | --- | --- |
+| .gitignore | outside port | shared | excluded: Repository metadata. |
+| README.md | outside port | shared | excluded: Upstream documentation and screenshots; README.md credits the project and links them. |
+| assets/screenshot/hikai-3.webp | outside port | shared | excluded: Upstream documentation and screenshots; README.md credits the project and links them. |
+| docs/core/settings-schema.md | outside port | settings | excluded: Upstream documentation and screenshots; README.md credits the project and links them. |
+| docs/core/util.md | outside port | shared | excluded: Upstream documentation and screenshots; README.md credits the project and links them. |
+| docs/management.md | outside port | shared | excluded: Upstream documentation and screenshots; README.md credits the project and links them. |
+| docs/vietnamese/VN_management.md | outside port | shared | excluded: Upstream documentation and screenshots; README.md credits the project and links them. |
+| scripts/core.sh | outside port | shared | excluded: Installer, updater and packaging; the Ryoku store installs the item. |
+| scripts/core_metadata.py | outside port | shared | excluded: Installer, updater and packaging; the Ryoku store installs the item. |
+| scripts/desktop_defaults.sh | outside port | desktop | excluded: Installer, updater and packaging; the Ryoku store installs the item. |
+| scripts/directories.sh | outside port | shared | excluded: Installer, updater and packaging; the Ryoku store installs the item. |
+| scripts/doctor.sh | outside port | shared | excluded: Installer, updater and packaging; the Ryoku store installs the item. |
+| scripts/registry.sh | outside port | shared | excluded: Installer, updater and packaging; the Ryoku store installs the item. |
+| scripts/unlink.sh | outside port | shared | excluded: Installer, updater and packaging; the Ryoku store installs the item. |
+| scripts/variables.sh | outside port | shared | excluded: Installer, updater and packaging; the Ryoku store installs the item. |
+| src/core/.hakuspace-core.json | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/.hakuspace-settings-owner.json | outside port | settings | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/.hakuspace-settings-providers.json | outside port | settings | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/.hakuspace-settings.json | outside port | settings | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/README.md | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/appbar_ctl.sh | outside port | bar | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/appbar_layer.py | outside port | bar | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/backend_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/cava_layer.py | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/classic_palette.py | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/clipboard_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/display_share_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/exit_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/hakumenu_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/hm_general.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/hm_general_rofi.py | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/hm_setting.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/launcher_rofi.sh | outside port | launcher | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/niri_animation_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/power_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/record_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/shell_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/shortcut_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/theme_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/wallpaper_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/waybar_ctl.sh | outside port | bar | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/wlr_toplevel.py | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/facade/backend_switcher.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/facade/change_theme.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/facade/clipboard_menu.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+
+All 347 file changes are retained in `data/upstream/report.json`.
+
+### Changed shortcut definitions
+
+- src/home/.config/hypr/config/keybinding.lua: 73 added/changed, 0 removed/changed definitions, listed in the report.
+- src/home/.config/mango/bind.conf: 77 added/changed, 0 removed/changed definitions, listed in the report.
+- src/home/.config/niri/keybinds.kdl: 92 added/changed, 0 removed/changed definitions, listed in the report.
+- src/home/.config/quickshell/hakuspace/components/NavigationPanel.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
+- src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuRoot.qml: 0 added/changed, 0 removed/changed definitions, listed in the report.
+- src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml: 1 added/changed, 0 removed/changed definitions, listed in the report.
+
+### Contributor credit
+
+Upstream commits (original authors and links):
+
+- [f8ed7f74fb79](https://github.com/hakuimaku/hakuspace/commit/f8ed7f74fb79ef7b5d496b2422a6cc3f9da56aba) — hakuimaku: update README screenshot
+- [466bad528dcb](https://github.com/hakuimaku/hakuspace/commit/466bad528dcb901defc110985d9894e935d1065e) — hakuimaku: hikai(sound): add monoline sound effects with pulse-simple daemon (#39)
+- [1c2811d673ec](https://github.com/hakuimaku/hakuspace/commit/1c2811d673ec2fd8c0c3326a9495339c02267c56) — hakuimaku: thunar: add document templates and default mime apps
+- [f477767e397f](https://github.com/hakuimaku/hakuspace/commit/f477767e397f30ede851e98e4195224719dc8bad) — hakuimaku: niri: bind alt-tab switcher across all workspaces
+- [5ac2f7735a7e](https://github.com/hakuimaku/hakuspace/commit/5ac2f7735a7e59e0628b041d4848709e6be0fb27) — hakuimaku: mango: use native switcher across all workspaces for alt-tab
+- [d23b582182d8](https://github.com/hakuimaku/hakuspace/commit/d23b582182d8ad6b8d97d02716a0e46990b98ff2) — hakuimaku: labwc: include all workspaces in alt-tab window switcher
+- [d6e3ddea0255](https://github.com/hakuimaku/hakuspace/commit/d6e3ddea025560bf121ae00534f829d40bc1c281) — hakuimaku: core(theme): style mangowm switcher title bar with theme tokens
+- [6833dace4f57](https://github.com/hakuimaku/hakuspace/commit/6833dace4f57b5110a18feeb0dbf9060ff7624b0) — hakuimaku: core(display): add wired screen sharing and remap record keybinds
+- [edcff811cb54](https://github.com/hakuimaku/hakuspace/commit/edcff811cb540bec5ec8ee7545a0002f945a6194) — hakuimaku: hikai(workspaces): highlight and group extended display workspaces
+- [9212dcdb39c5](https://github.com/hakuimaku/hakuspace/commit/9212dcdb39c5f0e7cd158fc8f8051f3d8154fd71) — Arucaden: feat(hikai): add auto-hide visibility mode for status bars
+- [f817d13e02cb](https://github.com/hakuimaku/hakuspace/commit/f817d13e02cb069fc3036388c9fdb8cbf162cf07) — hakuimaku: core(theme): update color0 to match surface for better readability in dark mode
+- [cdfb6bda05cc](https://github.com/hakuimaku/hakuspace/commit/cdfb6bda05cc20f7761fb9f15c1f95533b0127f1) — hakuimaku: core(fastfetch): update disk module key and format for improved display
+- [1786654b584c](https://github.com/hakuimaku/hakuspace/commit/1786654b584c8420f2ab7f7128225e9f32f9ecf7) — hakuimaku: hyprland: enable wobble, haze blur, motion blur and speed up animations
+- [b6503975dc69](https://github.com/hakuimaku/hakuspace/commit/b6503975dc6973579e1d1b6e86613ea86cb0cc74) — hakuimaku: hyprland: refactor window and layer rules into data tables
+- [4740d3e072a7](https://github.com/hakuimaku/hakuspace/commit/4740d3e072a743773a93372fb0f2536eb10e2d8a) — hakuimaku: hikai(hakumenu): add expand open animation and setting
+- [671c5f4e76f2](https://github.com/hakuimaku/hakuspace/commit/671c5f4e76f24392425210af10a9f0b20ffed729) — hakuimaku: hikai(settings): add hakumenu animation preview
+- [b07a7c16d1b0](https://github.com/hakuimaku/hakuspace/commit/b07a7c16d1b0a8c06cdfeda709e7d425cd387db7) — Arucaden: feat(hikai): refine bar visibility transitions and HakuMenu sync
+- [c596f39cb94a](https://github.com/hakuimaku/hakuspace/commit/c596f39cb94ae67a3488c149946ba6583b0d00a8) — Arucaden: Merge remote-tracking branch &#x27;upstream/main&#x27; into feat/topbar-autohide
+- [a1664e0ea498](https://github.com/hakuimaku/hakuspace/commit/a1664e0ea49847219fa0496bb70e56b75e0a90d0) — Daffa Maulana Satria: feat(hikai): add auto-hide visibility mode for status bars (#41)
+- [7eb818714417](https://github.com/hakuimaku/hakuspace/commit/7eb81871441744a89f6a370d4c9d5ce649a3c301) — hakuimaku: hikai(settings): preserve selected pill text contrast when disabled
+- [4f9642578537](https://github.com/hakuimaku/hakuspace/commit/4f96425785379a2570b70f9e5cb4c480d49464a9) — hakuimaku: hikai(agent): add tensey agent panel, isolated repo lifecycle and settings
+- [90660c1b4306](https://github.com/hakuimaku/hakuspace/commit/90660c1b4306c221917bf05d4e0900c0ec6c160d) — hakuimaku: docs(readme): add community contributors table
+- [58ff00242a48](https://github.com/hakuimaku/hakuspace/commit/58ff00242a48edccb8ce92242550cc2e9fe567b5) — hakuimaku: feat(agent): show live CPU temperature and LLM RAM
+- [fa141156ce18](https://github.com/hakuimaku/hakuspace/commit/fa141156ce18bc314219165be719360c933f1187) — hakuimaku: hikai(hakumenu): add reveal animation option
+- [0cdff7ba5806](https://github.com/hakuimaku/hakuspace/commit/0cdff7ba5806997470082f31bc1f4a76717ae5c0) — hakuimaku: hikai: keep autohide status bars aligned with hakumenu and navigation
+- [e9cd08fffa89](https://github.com/hakuimaku/hakuspace/commit/e9cd08fffa896fa43de6bcc210cb8041783458ce) — hakuimaku: hikai(agent): refine chat rendering and text selection
+- [7b17db3e22f9](https://github.com/hakuimaku/hakuspace/commit/7b17db3e22f9e6de5129765d77c7edb947b69b08) — hakuimaku: kitty: update color8 to a lighter shade for better contrast
+- [9bbf7c6a837e](https://github.com/hakuimaku/hakuspace/commit/9bbf7c6a837e285d381e7b09e1e6cbdf4f4a988b) — hakuimaku: feat(agent): add Chat and Agent tabs with live CPU usage
+- [cf53677af8b8](https://github.com/hakuimaku/hakuspace/commit/cf53677af8b8e0cf58489c0e7b1aea82deedfa8a) — hakuimaku: feat(agent): add persistent chat history and conversation drawer
+- [e4d82998767f](https://github.com/hakuimaku/hakuspace/commit/e4d82998767fa2bc1c39a8aec589bd60a4b85157) — hakuimaku: feat(agent): dock conversation sidebar and add transcript controls
+- [446bf6777a27](https://github.com/hakuimaku/hakuspace/commit/446bf6777a27d41832f28813743a30acc0d2e04a) — hakuimaku: fix(agent): refine the Tensey mode picker
+- [74ad7c113785](https://github.com/hakuimaku/hakuspace/commit/74ad7c113785926ff920ee278212237558998873) — hakuimaku: hikai(agent): refine tensey controls, model registry and popup anchoring
+- [0cf0ddc22ffb](https://github.com/hakuimaku/hakuspace/commit/0cf0ddc22ffb6fcba2eb2ed2dbe158cdd5f1d55f) — hakuimaku: feat(agent): integrate Tensey GPU settings
+- [94f6f22435e2](https://github.com/hakuimaku/hakuspace/commit/94f6f22435e2e915f313a63ef11f131b627976ac) — hakuimaku: docs(core): annotate HakuSpace scripts for discovery
+- [e814848e5463](https://github.com/hakuimaku/hakuspace/commit/e814848e5463301d214e0d0ed17d218a37f3475c) — hakuimaku: feat(core): validate and publish HakuSpace knowledge catalogs
+- [a5b46d543645](https://github.com/hakuimaku/hakuspace/commit/a5b46d5436458383bd4bcc8aec5ccccef06fde9a) — hakuimaku: feat(settings): expose attested typed read-only preferences
+- [62700c0157e8](https://github.com/hakuimaku/hakuspace/commit/62700c0157e83e6ba7dfa8d0a854ac421f673773) — hakuimaku: feat(hikai): observe sound runtime and preserve Settings drafts
+- [b6f3993772ea](https://github.com/hakuimaku/hakuspace/commit/b6f3993772eac425ea6c67b739468bb08fb5b13f) — hakuimaku: feat(settings): qualify isolated authorized mutation and recovery
+- [78403c86a381](https://github.com/hakuimaku/hakuspace/commit/78403c86a3815f423f572f723ad44e9058d3fe05) — hakuimaku: fix(leftbar): report Classic layout cycling rejection
+- [7c93c6470a42](https://github.com/hakuimaku/hakuspace/commit/7c93c6470a42e246afe7fdeb4e03788e0da77b9e) — hakuimaku: test(leftbar): restore the isolated harness after core layout changes
+- [9854dc519a07](https://github.com/hakuimaku/hakuspace/commit/9854dc519a075d5fd660055a1527b58c797dd552) — hakuimaku: test(settings): retain the isolated Tray reload fixture
+- [7a00638ce62c](https://github.com/hakuimaku/hakuspace/commit/7a00638ce62c7a55e481d5802020ada4ce59f4f5) — hakuimaku: fix(sound): stabilize daemon lifecycle during shell teardown
+- [a7465c245c11](https://github.com/hakuimaku/hakuspace/commit/a7465c245c11adb233e02552d9e7e09fa5e15488) — hakuimaku: test(leftbar): align runtime contract with current shell behavior
+- [7f48668de8a2](https://github.com/hakuimaku/hakuspace/commit/7f48668de8a28130f21b76cff6b531dba32e7012) — hakuimaku: feat(settings): qualify deployable mutation owner and attestation
+- [69d8de17469d](https://github.com/hakuimaku/hakuspace/commit/69d8de17469d63096b51112a16ef6a0182728f5e) — hakuimaku: fix(settings): tighten worker evidence and qualify IPC accounting
+- [fb0055814b41](https://github.com/hakuimaku/hakuspace/commit/fb0055814b410237a6d2771ffaedc8c852803a8c) — hakuimaku: feat(hikai): add native agent settings confirmation
+- [91f28c2e9e42](https://github.com/hakuimaku/hakuspace/commit/91f28c2e9e4244e5065c5acc3f525092e51a3bca) — Daffa Maulana Satria: feat(hikai): show periodic prompt overlay in topbar autohide mode (#42)
+- [238736b4843a](https://github.com/hakuimaku/hakuspace/commit/238736b4843a01dc3eaa4a94a7105bf8c7423329) — hakuimaku: feat: integrate attested Settings providers for Tensey V6 (#43)
+- [06b327f48486](https://github.com/hakuimaku/hakuspace/commit/06b327f4848631ac258523fc8c5a341cc1a404c5) — hakuimaku: fix(wallpaper): detect Niri from the current session
+- [0baa1bdc0746](https://github.com/hakuimaku/hakuspace/commit/0baa1bdc074603fbd0124eacbe629a0e40fadfc2) — hakuimaku: fix(hikai): append agent messages incrementally and reuse transcript delegates
+- [74c0e949795d](https://github.com/hakuimaku/hakuspace/commit/74c0e949795dd74965afa8548a23f3e7bd383f18) — Daffa Maulana Satria: fix(screenshot): guard against overlapping capture sessions (#44)
+- [cc83357e7d9d](https://github.com/hakuimaku/hakuspace/commit/cc83357e7d9d452053f9c64226ae4f6b554e0c8e) — hakuimaku: docs(readme): credit Arucaden for all merged contributions
+- [8b14912cbc5d](https://github.com/hakuimaku/hakuspace/commit/8b14912cbc5d3c6b8eb7a6c8ee11a21c0e83617b) — hakuimaku: fix(agent): enhance setup card with scrolling logs and dynamic messages
+- [1376199a7aa4](https://github.com/hakuimaku/hakuspace/commit/1376199a7aa4dd641533b3344a33e61b59570e3d) — hakuimaku: fix(agent): restore the last selected mode when reopening the panel
+- [f7ed9d273fdc](https://github.com/hakuimaku/hakuspace/commit/f7ed9d273fdcbf289b5b1563812f095e5a056797) — hakuimaku: feat(hakumenu): move sidebar controls into the Hub tab
+- [fc307d2cefe6](https://github.com/hakuimaku/hakuspace/commit/fc307d2cefe65a4381873618061ae52fb7a48ab3) — hakuimaku: core(record): include source labels, ports, and default state in json
+- [df6a946e14d7](https://github.com/hakuimaku/hakuspace/commit/df6a946e14d742da8072f23e2c2bb6bfa10de4a6) — hakuimaku: hikai(record): display human-readable microphone labels and default state
+- [9b48bbc76706](https://github.com/hakuimaku/hakuspace/commit/9b48bbc767065fc08e6eb969f078cbb73e1c2f8d) — hakuimaku: feat(session): unify autostart across compositors
+
+Local port contributors: carlos.
+Original licences and notices are retained. Credit is recorded without attribution trailers.

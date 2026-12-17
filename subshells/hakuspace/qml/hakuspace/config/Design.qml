@@ -229,6 +229,8 @@ QtObject {
     readonly property real hakuMenuThemeWidthRatio: 0.36
     readonly property real hakuMenuMaxWidthRatio: 0.42
     readonly property real hakuMenuHeightRatio: 0.42
+    readonly property real controlCenterWidthRatio: 0.45
+    readonly property real controlCenterHeightRatio: 0.44
     readonly property real taskManagerMiniWidthRatio: 0.43
     readonly property real taskManagerMiniHeightRatio: 0.398
     readonly property real taskManagerMiniLeftColumnRatio: 0.34
@@ -282,4 +284,12 @@ QtObject {
     readonly property int actionLayerPowerSpacing: 16
     readonly property int actionLayerPowerTileSpacing: 10
     readonly property real actionLayerPowerIconFactor: 3.1
+
+    // Agent layer bottom-edge trigger and panel layout geometry.
+    readonly property real agentTriggerWidthRatio: 0.20
+    readonly property int agentTriggerHeight: 4
+    readonly property real agentPanelWidthRatio: 0.504
+    readonly property real agentPanelHeightRatio: 0.55
+    readonly property real agentPanelMinWidth: 540
+    readonly property real agentPanelMinHeight: 380
 }
