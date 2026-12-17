@@ -10,37 +10,38 @@ from ryostore_tools.submissions import evaluate
 
 
 HEAD = "a" * 40
+COMMIT = "d" * 40
+REPO = "https://github.com/contributor/ryoku-widget-clock"
+TITLE = "[ryoku-widget] Clock 1.0.0"
 BODY = f"""## Classification
 community
 
-## Community benefit
-A configurable clock for people using multiple time zones, with no personal account required.
+## Repo
+{REPO}
+Commit: {COMMIT}
 
-## Distinctiveness
-The existing clocks lack a searchable time-zone comparison; this adds that workflow.
+## What it does
+A clock that puts several time zones side by side and finds a city as you type.
 
-## Default replacement
-None. This is an optional independent widget.
-
-## Screenshots
+## Previews
 ![desktop](https://github.com/user-attachments/assets/one)
 ![settings](https://github.com/user-attachments/assets/two)
 ![search](https://github.com/user-attachments/assets/three)
 ![light](https://github.com/user-attachments/assets/four)
+![dark](https://github.com/user-attachments/assets/five)
 
-## Machine testing
-Commit: {HEAD}
-Machine: Ryoku v2 Hyperion, niri, two displays, Qt 6.12.
-Commands: Native load/show/hide/unload, mixed selection, restore and removal.
-Results: Passed with no residual windows, processes or settings changes.
-Evidence: https://github.com/user-attachments/files/123/native-log.txt
-Tester: @contributor
-Reviewer: @independent
+## What it touches
+Nothing outside its own folder.
 
-## Settings impact
-Mode: none
-Disclosure: Only private preferences are written; no system or other app settings change.
-Uninstall: Remove through Store; only this item's owned files are removed.
+## Tested
+Ryoku: v2.0.0
+Machine: niri, two displays
+Result: Used for a day. No problems in the shell's log.
+
+## Promises
+- [x] I used this on my own machine before opening the pull request.
+- [x] I will fix failing checks within a week.
+- [x] I will update it when a new Ryoku version needs it.
 
 ## Content declaration
 Adult content: no
@@ -50,7 +51,8 @@ Extreme hate content: none
 
 class SubmissionTests(unittest.TestCase):
     def check(self, body=BODY, **kwargs):
-        return evaluate(body, HEAD, "contributor", ["subshells/clock/qml/Main.qml"], **kwargs)
+        options = {"title": TITLE, "repos": {"subshells/clock": REPO}} | kwargs
+        return evaluate(body, HEAD, "contributor", ["subshells/clock/qml/Main.qml"], **options)
 
     def test_complete_community_submission_passes_structural_checks(self):
         decision = self.check()
@@ -58,37 +60,51 @@ class SubmissionTests(unittest.TestCase):
         self.assertEqual(decision.origin, "community")
         self.assertEqual(decision.products, ("subshells/clock",))
 
-    def test_three_screenshots_are_insufficient(self):
-        result = self.check(BODY.replace("![light](https://github.com/user-attachments/assets/four)", ""))
-        self.assertTrue(any("four" in problem for problem in result.problems))
+    def test_four_previews_are_not_enough(self):
+        result = self.check(BODY.replace("![dark](https://github.com/user-attachments/assets/five)", ""))
+        self.assertTrue(any("at least 5" in problem for problem in result.problems))
 
     def test_duplicate_images_and_hidden_examples_do_not_pad_the_count(self):
         for body, identities in (
-            (BODY.replace("assets/four", "assets/three"), None),
-            (BODY.replace("![light]", "<!-- ![light]").replace("assets/four)", "assets/four) -->"), None),
-            (BODY.replace("![light](https://github.com/user-attachments/assets/four)", "```\n![light](https://github.com/user-attachments/assets/four)\n```"), None),
-            (BODY, {f"https://github.com/user-attachments/assets/{name}": "same-bytes" for name in ("one", "two", "three", "four")}),
+            (BODY.replace("assets/five", "assets/three"), None),
+            (BODY.replace("![dark]", "<!-- ![dark]").replace("assets/five)", "assets/five) -->"), None),
+            (BODY.replace("![dark](https://github.com/user-attachments/assets/five)", "```\n![dark](https://github.com/user-attachments/assets/five)\n```"), None),
+            (BODY, {f"https://github.com/user-attachments/assets/{name}": "same-bytes" for name in ("one", "two", "three", "four", "five")}),
         ):
             with self.subTest(body=body, identities=identities):
-                self.assertTrue(any("four" in p for p in self.check(body, screenshot_ids=identities).problems))
+                self.assertTrue(any("at least 5" in p for p in self.check(body, screenshot_ids=identities).problems))
 
-    def test_current_commit_and_independent_machine_review_are_required(self):
-        for old, new, expected in (
-            (HEAD, "b" * 40, "current commit"),
-            ("Reviewer: @independent", "Reviewer: @contributor", "independent"),
-            ("Evidence: https://github.com/user-attachments/files/123/native-log.txt", "Evidence: TODO", "Evidence"),
+    def test_every_addition_comes_from_its_own_repo(self):
+        for change, expected in (
+            ({"repos": {"subshells/clock": ""}}, "own repo"),
+            ({"title": "Add my clock"}, "[ryoku-widget]"),
+            ({"title": "[ryoku-subshell] Clock 1.0.0"}, "[ryoku-widget]"),
+            ({"body": BODY.replace(REPO, REPO.replace("contributor", "someone"))}, "same link"),
+            ({"body": BODY.replace(COMMIT, "main")}, "full commit"),
         ):
-            with self.subTest(expected=expected):
-                self.assertTrue(any(expected in p for p in self.check(BODY.replace(old, new)).problems))
+            with self.subTest(expected=expected, change=change):
+                self.assertTrue(any(expected in p for p in self.check(**change).problems))
 
-    def test_forced_or_undisclosed_settings_overrides_fail(self):
-        self.assertTrue(any("opt-in" in p for p in self.check(BODY.replace("Mode: none", "Mode: forced")).problems))
-        incomplete = BODY.replace("Mode: none", "Mode: opt-in")
-        result = self.check(incomplete)
-        for field in ("Paths", "Toggle", "Restore", "Cleanup"):
-            self.assertTrue(any(field in p for p in result.problems), field)
-        complete = incomplete.replace("Mode: opt-in", "Mode: opt-in\nPaths: shell.json clock.enabled\nToggle: Settings > Clock > Enable, off by default.\nRestore: Restore previous settings in Clock options.\nCleanup: Remove private data with Clean up in Clock options.")
-        self.assertEqual(self.check(complete).problems, ())
+    def test_one_pull_request_adds_one_thing(self):
+        repos = {"subshells/clock": REPO, "subshells/dock": REPO}
+        result = evaluate(BODY, HEAD, "contributor", ["subshells/clock/item.toml", "subshells/dock/item.toml"], title=TITLE, repos=repos)
+        self.assertTrue(any("one addition" in p for p in result.problems))
+
+    def test_items_from_before_own_repos_name_the_tested_commit_instead(self):
+        older = {"title": "[catalogue] Fix the clock", "repos": {"subshells/clock": None}}
+        self.assertTrue(any("newest commit" in p for p in self.check(**older).problems))
+        body = BODY.replace("Ryoku: v2.0.0", f"Commit: {HEAD}\nRyoku: v2.0.0")
+        self.assertEqual(self.check(body, **older).problems, ())
+
+    def test_what_it_touches_and_every_promise_are_needed(self):
+        for old, new, expected in (
+            ("Nothing outside its own folder.", "TODO", "What it touches"),
+            ("- [x] I will fix", "- [ ] I will fix", "promises"),
+            ("- [x] I will update it when a new Ryoku version needs it.\n", "", "promises"),
+            ("Machine: niri, two displays", "Machine: TODO", "Machine"),
+        ):
+            with self.subTest(expected=expected, new=new):
+                self.assertTrue(any(expected in p for p in self.check(BODY.replace(old, new)).problems))
 
     def test_official_origin_and_metadata_promotion_require_authorization(self):
         body = BODY.replace("\ncommunity\n", "\nofficial\n")
@@ -131,12 +147,12 @@ class SubmissionTests(unittest.TestCase):
         self.assertTrue(mixed.products)
         self.assertTrue(mixed.problems)
 
-    def test_reserved_customization_content_is_not_silently_installable(self):
-        result = evaluate(BODY, HEAD, "contributor", ["customization/desktop-widgets/clock/Main.qml"])
-        self.assertEqual(result.products, ("customization/desktop-widgets/clock",))
-        self.assertTrue(any("category support" in p for p in result.problems))
-        reserved = evaluate("## Classification\ncommunity\n## Content declaration\nAdult content: no\nExtreme hate content: none\n", HEAD, "contributor", ["customization/desktop-widgets/.gitkeep"])
-        self.assertEqual(reserved.products, ())
+    def test_products_live_in_one_folder_under_subshells(self):
+        for path in ("customization/desktop-widgets/clock/Main.qml", "widgets/clock/item.toml"):
+            with self.subTest(path=path):
+                result = evaluate(BODY, HEAD, "contributor", [path])
+                self.assertEqual(result.products, ())
+                self.assertTrue(any("one folder" in p for p in result.problems))
 
     def test_measurement_only_changes_require_product_evidence(self):
         body = "## Classification\ncommunity\n## Content declaration\nAdult content: no\nExtreme hate content: none\n"

@@ -34,10 +34,14 @@ Anything else fails the build. So do symlinks, special files, compiled executabl
 | `summary` | yes | one line for the Store card |
 | `description` | yes | text for the detail page |
 | `license` | yes | SPDX id or expression |
-| `authors` | yes | at least one; the registry joins them with `, ` |
+| `authors` | yes | original creators in credit order, at least one. The registry joins them with `, ` in `author` |
+| `porters` | no | people who adapted the upstream project for Ryoku. Requires `upstream`. The Store lists them separately in About |
 | `tags` | yes | search and grouping labels (may be empty) |
 | `upstream` | no | `https://` URL of the project the item came from |
-| `origin` | no | `ryoku-original` for an item written for Ryoku, which then has no `upstream`; `upstream` requires `upstream`. Omit it for ports |
+| `repo` | new items | the author's own repo, `https://github.com/<owner>/ryoku-<subshell\|widget\|other>-<id>`; the Store's copy has to match it ([CONTRIBUTING.md](../CONTRIBUTING.md)) |
+| `ryoku` | with `repo` | the Ryoku version the author last used it on, such as `2.0` |
+| `[access]` | when it applies | one plain sentence for each sensitive thing the item touches, shown in the Store under the description: `keybinds`, `network`, `commands`, `browser`, `cache`, `files`, `settings`, `clipboard`, `notifications`, `microphone`, `camera`, `screen`, `location`, `passwords` |
+| `origin` | no | `ryoku-original` for work written for Ryoku, without an upstream URL. A project URL in `upstream` implies `origin = "upstream"`. The item's own `repo` alone does not establish its origin |
 | `accent`, `surface` | no | `#rrggbb` Store colours; default `#7aa2f7` and `#101010` |
 | `preview` | no | default `preview.webp`; must be a 1920x1080 WebP |
 | `screenshots` | no | paths under `screenshots/` |
@@ -87,7 +91,7 @@ All items require `[shell]`:
 | `barEntry` | optional separate bar entry under `qml/`; then `entry` contains only full-subshell extras |
 | `subshellOwns` | optional owned surfaces belonging to full-subshell extras; requires `barEntry` |
 | `settingsWindow` | optional: the item's own settings window, a QML root under `qml/` that Super+. opens while the item is the active subshell; separate from `entry` and `barEntry`. It installs with the bar and the full desktop. See [shells.md](shells.md#settings) |
-| `componentsOnly` | `true` when the package supplies independent components without a full desktop preset; requires `standaloneBar`, excludes `barEntry`, `subshellOwns`, `preset` and subshell-only settings |
+| `componentsOnly` | `true` when the package supplies independent components without a full desktop preset. With `standaloneBar` its bar is `entry`; without it there is no `entry`, as for a widget on its own. Excludes `barEntry`, `subshellOwns`, `preset` and subshell-only settings |
 | `standaloneBar` | opt into Appearance > Bar after the bar works independently |
 | `barWindowManager`, `barPaths` | optional compositor gate on the bar and `entry` (the full desktop), with the files only they reach; see [Compositor gates on parts](#compositor-gates-on-parts) |
 | `sharedCompositorPaths` | optional globs for files gated and ungated parts both load, whose calls of a gated compositor do nothing elsewhere; see [Compositor gates on parts](#compositor-gates-on-parts) |
@@ -393,17 +397,20 @@ palette = "bin/palette"
 
 ## Provenance
 
-Ryoku Hub tags every Store item with where it comes from:
+The Store distinguishes the original work from the people maintaining its Ryoku version.
 
-- **Official**: members of the Ryoku-dev GitHub org made the item's Ryoku-side content. Set with `official = true`.
-- **Community**: someone outside the org made it. This is `official = false`, the default.
-- **Upstream**: the store's upstream bot keeps the item in sync with the project it came from. Never set by hand: the build adds `upstreamTracked: true` when the item has `data/upstream/integration.json` with `origin` `upstream`, even while that integration is disabled for repair.
+- **Original** means the item was written for Ryoku. Set `origin = "ryoku-original"`.
+- **Upstream** means the item adapts an existing project. Name that project's creators in `authors`, its URL in `upstream`, and credit the Ryoku adaptation separately in `porters`.
+- **Official** means the Ryoku team maintains the item. Set `official = true`.
+- **Community** is the default for other maintainers.
 
-Official and Community exclude each other; Upstream can come with either. Turning `official` on needs maintainer authorization: the submission check rejects a new `official = true` unless a maintainer with write, maintain or admin access opened the pull request or approved it ([submissions.md](submissions.md)).
+Both original work and ports can be official or community maintained. See [submission rules](submissions.md) for authorization.
+
+The build adds `upstreamTracked: true` when `data/upstream/integration.json` declares `origin` as `upstream`, even while automatic updates are paused for repair. Ports without an automated integration still carry the Upstream label.
 
 ## Resource measurements
 
-Every listed subshell whose downloads are not paused has a committed record `measurements/<id>.json`, measured for its current `version`. `tools/build.py --check` fails when a downloadable listed item's record is missing or was measured for an older version. Paused or unlisted candidates may retain older records as historical evidence: the check reports a warning and publishes no resource tier or delta from those records. Removing a pause requires a current measurement.
+Every listed subshell whose downloads are not paused, except one with its own `repo`, has a committed record `measurements/<id>.json`, measured for its current `version`. `tools/build.py --check` fails when a downloadable listed item's record is missing or was measured for an older version. Paused or unlisted candidates may retain older records as historical evidence: the check reports a warning and publishes no resource tier or delta from those records. Removing a pause requires a current measurement.
 
 Malformed records, records for nonexistent items, records newer than their item's version, and leftover processes still fail the check. A plain build reports version and leftover-process problems as warnings. Unlisted items need no record.
 
@@ -421,3 +428,19 @@ Records come from `tools/measure.py`, run inside a Ryoku desktop (a lab containe
 | `absolute`, `window` | the sampled item and baseline numbers, and the settle, sample and linger seconds |
 
 Never edit a record by hand; measure again after every version bump.
+
+## Rices
+
+A rice is one folder too, but nothing in it is code and nobody writes it by hand: `ryostore submit <rice>` makes it from a saved look.
+
+```text
+rices/<id>/
+├── item.toml          # name, version, what it looks like, who sent it, who made the wallpaper
+├── rice.json          # the look, as Ryoku saved it, without anything private
+├── preview.webp       # the empty desktop
+├── screenshots/       # 1.webp to 3.webp, the author's own
+├── manifest.json      # generated
+└── wall.webp, ...     # only files rice.json names
+```
+
+`item.toml` has exactly these fields: `id`, `name`, `version`, `summary`, `description` (80 to 600 characters), `author`, `github`, `wallpaper`, `accent`, `surface` and `ryoku`. It installs to `~/.config/ryoku/rices/<id>/`, next to the rices people saved themselves, and changes nothing until they apply it. `tools/ryostore_tools/rices.py` holds the rules and makes `rices/registry.json`.

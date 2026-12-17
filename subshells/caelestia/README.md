@@ -55,6 +55,8 @@ Nexus edits the generated upstream config model. Changes persist under:
 
 Defaults are generated from the pinned plugin headers. Removing a stored key restores its upstream default.
 
+Sizes, spacing, padding, rounding, font sizes and animation timings are upstream's tokens and live beside it in `~/.config/ryoku/caelestia/shell-tokens.json`, so a key such as `sizes.bar.innerWidth` goes there, not in `shell.json`.
+
 ## Ryoku handoffs
 
 - Wallpaper controls call `ryogami wallpaper`. The utilities' wallpaper playing switch holds or releases Ryogami's playback pause, and Nexus's "Display wallpaper" row opens Ryogami's settings: Ryogami always draws the wallpaper.

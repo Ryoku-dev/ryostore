@@ -1,0 +1,3 @@
+name = "Valentines Lock Screen"
+description = "Dark wall with concrete grain, ambient wash, big Bricolage clock, interactive 3D CRT TV, taped Now Playing poster, and glass password pill."
+include = ["qml/assets/fonts", "qml/assets/tv", "qml/shaders"]

@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   metadata:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.state == 'open'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -64,23 +65,23 @@ jobs:
           head = pr['head']['sha']
           if not re.fullmatch(r'[a-f0-9]{40}', head):
               raise ValueError('Invalid PR head')
-          request('POST', f'/repos/{repository}/statuses/{head}', {
-              'context': 'Ryostore submission standards', 'state': 'pending',
-              'description': 'Checking contribution evidence and origin',
-              'target_url': f"https://github.com/{repository}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
-          })
+          if not pr.get("merged"):
+              request('POST', f'/repos/{repository}/statuses/{head}', {
+                  'context': 'Ryostore submission standards', 'state': 'pending',
+                  'description': 'Checking contribution evidence and origin',
+                  'target_url': f"https://github.com/{repository}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+              })
           PY
       - name: Check out trusted base tools only
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.event.pull_request.base.sha || github.event.repository.default_branch }}
+          ref: ${{ github.event.pull_request.base.sha || (github.ref == 'refs/heads/unstable-dev' && github.sha) || github.event.repository.default_branch }}
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-      - name: Check evidence and origin without running PR code
-        run: python3 tools/submissions.py github
       - name: Refresh classification and moderation label definitions
-        if: always()
         continue-on-error: true
         run: python3 tools/submissions.py labels
+      - name: Check evidence and origin without running PR code
+        run: python3 tools/submissions.py github

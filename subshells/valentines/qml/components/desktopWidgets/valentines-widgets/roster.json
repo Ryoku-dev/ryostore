@@ -1,0 +1,6 @@
+[
+  { "id": "clock",  "prefix": "valentinesClock",  "label": "Valentines Clock",  "kind": "face", "sizes": ["default"], "icon": "schedule" },
+  { "id": "poster", "prefix": "valentinesPoster", "label": "Valentines Poster", "kind": "face", "sizes": ["default"], "icon": "music_note" },
+  { "id": "tv",     "prefix": "valentinesTv",     "label": "Valentines CRT TV", "kind": "face", "sizes": ["default"], "icon": "tv" },
+  { "id": "pulse",  "prefix": "valentinesPulse",  "label": "Valentines Pulse",  "kind": "face", "sizes": ["default"], "icon": "monitoring" }
+]

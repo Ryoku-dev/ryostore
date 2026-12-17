@@ -49,7 +49,8 @@ Item {
         }
         menuLoader.active = false;
         const topLeft = root.QsWindow.mapFromItem(button, 0, 0);
-        root.anchorRect = Qt.rect(topLeft.x, topLeft.y, button.width, button.height);
+        const bottomRight = root.QsWindow.mapFromItem(button, button.width, button.height);
+        root.anchorRect = Qt.rect(topLeft.x, topLeft.y, bottomRight.x - topLeft.x, bottomRight.y - topLeft.y);
         root.appId = appId;
         root.desktopEntry = DesktopEntries.heuristicLookup(appId);
         menuLoader.active = true;

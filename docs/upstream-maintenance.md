@@ -183,7 +183,7 @@ PR; the bot never merges it.
 
 The workflow reads trusted tools from the base branch and works in a separate
 candidate checkout. A branch that only the bot has committed to restarts from the
-newest base, so version bumps on `main` never jam it; the old commits stay in its
+newest base, so version bumps on `unstable-dev` never jam it; the old commits stay in its
 history. Once a contributor has committed, the branch is kept and a newer base is
 merged normally, regenerating only generated manifest/registry conflicts. Source
 conflicts require review. No reset or force push is used; a remote advance
@@ -238,9 +238,9 @@ catalogue. Optional commands use public services/IPC; custom chords are
 registered through Ryoku Settings > Windows > Keyboard shortcuts, preserving
 user overrides.
 
-Every new shell/bar includes `data/keybindings.json` and generated
-`data/KEYBINDINGS.md`; the templates include the five documented platform
-actions. Inventory all upstream definitions and local global-shortcut objects,
+Every port includes `data/keybindings.json` and generated
+`data/KEYBINDINGS.md`; the subshell template includes the five documented platform
+actions. An item with its own `repo` says it under `[access]` instead and needs no ledger. Inventory all upstream definitions and local global-shortcut objects,
 including dynamic ones.
 
 Definitions are classed by where they come from:
@@ -265,7 +265,7 @@ native provider tests.
 ```sh
 python3 -B tools/keybindings.py inventory path/to/bindings.lua
 python3 -B tools/keybindings.py announce subshells/my-shell
-python3 -B tools/keybindings.py check --base origin/main
+python3 -B tools/keybindings.py check --base origin/unstable-dev
 ```
 
 Keep relative source paths, exact digests and definition IDs (`sourceId`).
