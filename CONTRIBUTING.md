@@ -1,63 +1,147 @@
-# Contributing to RyoStore
+# Put your work in the Store
 
-Keep one item in one folder, with a clear owner and independently usable parts.
-Python 3.11 or newer runs the catalogue tools. Native checks also need the current
-Ryoku v2 Hyperion checkout and its packaged QML dependencies.
+You made a widget, a bar or a whole desktop for Ryoku and want other people to have it. Good. This page is all you need to read.
 
-Start with [the first-item walkthrough](docs/first-item.md), then read
-[the acceptance requirements](docs/submissions.md). You write `item.toml`, code,
-tests and documentation. `tools/build.py` generates the file manifest and shop
-registry; neither JSON file needs to be written by hand.
+## The short version
 
-1. Create a local branch and scaffold an item:
-   `python3 tools/new.py subshell my-desktop` (add `--bar-only` for a bar without a complete preset).
-   New shell templates start unlisted. Replace the sample preview and author details.
-2. Follow [the modular subshell guide](docs/modular-subshells.md) to build a new
-   design, or [the porting walkthrough](docs/porting.md) to bring existing code.
-   Use [the platform API](docs/shells.md) and [metadata reference](docs/items.md).
-3. Keep each real bar, dock, launcher and full-desktop extra separate. Declare
-   only the parts the code actually supplies. Test every entry alone and mixed
-   with another package before calling it modular.
-   Preserve authored shapes and typography for the optional Subshell design
-   mode; both that mode and the four Ryoku styles keep the Settings palette.
-   Include the [shortcut ledger and announcement](docs/upstream-maintenance.md#shortcut-ownership-and-contribution-gates).
-   Preserve Ryoku's wallpaper, clipboard, control-menu and Hub actions.
-4. Capture real, readable previews using [the showcase guide](docs/showcases.md).
-   Every supplied component needs its own images; a wallpaper alone is not a preview.
-   Embed **at least four distinct screenshots in every product PR**, including
-   updates and paused/unlisted candidates.
-5. Bump `version`, run `python3 tools/build.py subshells/<id>`, then
-   `python3 tools/test.py subshells/<id>`. Run tooling tests with
-   `python3 -m unittest discover -s tests -p 'test_*.py'`.
-   Generated manifests and registries belong in the change; never hand-edit them.
-6. Include native load/show/hide/unload and mixed-selection evidence, source and
-   wallpaper provenance, dependency/file/network details, and the folder map in
-   the item's README. Review [the acceptance gates](docs/review.md), including
-   current resource measurements. `python3 tools/build.py --check` is the final
-   generated-file and measurement gate.
-7. Before submission, test the final commit on a Ryoku machine and have another
-   person review it running. Fill in the PR template with their accounts, exact
-   commit, machine, commands, results and accessible evidence. Select `community`;
-   `official` requires a maintainer's authorization. CODEOWNER approval is required
-   in addition to CI. Do not describe screenshots as hardware or release certification.
+```sh
+ryostore new widget rain-clock        # makes ./ryoku-widget-rain-clock, already working
+ryostore test ryoku-widget-rain-clock # checks it and puts it on your machine
+# use it, change it, test again, take your pictures
+ryostore test ryoku-widget-rain-clock --done
+ryostore submit ryoku-widget-rain-clock
+```
 
-Submissions must be useful to the community, distinct from existing offerings
-and complete in behavior and design. Default replacements must be equal or
-better. Disclose settings impact; every override needs an off-by-default toggle,
-cleanup, restore and clean uninstall. Forced changes and low-effort filler are
-not accepted. **18+ content is declined**; declared or maintainer-confirmed cases
-are automatically closed. Specific extreme hate-content concerns go to human
-review; ordinary expression is not rejected by a keyword filter. The full
-[requirements and enforcement boundaries](docs/submissions.md) apply to both tags.
+`ryostore` is already on every Ryoku. `submit` opens the pull request for you, filled in. It uses GitHub's `gh`, which Ryoku also has, and signs you in if you aren't.
 
-Ryoku ships Kairos and Orpheus. Their implementations stay in Ryoku. Optional
-subshells live here. Nacre, Obi, Sumi, legacy rices, Ryotunes skins, decor/launcher
-art, account profiles and software/tool installation bundles are retired offerings. Fastfetch
-presets and emblems remain in the legacy catalogue under Decor; developer tools
-in this repository are maintained tooling, not products to install.
+Only want to share how your desktop looks? That is a rice, and it is [one button](#send-a-rice).
 
-You maintain what you submit. Preserve upstream licences, NOTICE and provenance;
-explain how future upstream changes will be ported. Keep incomplete work
-`listed = false`. To show an existing candidate while preventing downloads, use
-`downloadPaused = true` with an honest `downloadPauseReason`. Installed copies
-remain removable. Removing a pause is a release decision after the checks pass.
+## The rules
+
+1. **One addition, one repo.** Everything it needs sits in that one repo, at the top level. The Store keeps a reviewed copy.
+2. **Name the repo for what it is:**
+
+   | Repo | For |
+   |---|---|
+   | `ryoku-subshell-<name>` | a whole desktop |
+   | `ryoku-widget-<name>` | desktop widgets and nothing else |
+   | `ryoku-other-<name>` | anything else, such as a bar, dock, launcher or lock screen |
+
+   The pull request is titled the same way: `[ryoku-widget] Rain Clock 1.0.0`. If it is an *other*, the first sentence of the description says what it is.
+3. **At least five preview pictures.** Real, sharp, all different, 1280×720 or larger. Show it in use, not only the wallpaper.
+4. **Say what it touches.** Keybinds, network, browser, cache, people's files: one plain sentence for each under `[access]` in `item.toml`. The Store shows it before people install. Nothing hidden.
+5. **Use it on your own machine first.** Not in your head, not in a screenshot. `ryostore submit` refuses work that hasn't been through `ryostore test`.
+6. **Keep the README short.** What it does, how you use it day to day, why someone should install it. Under 250 words, plus credits.
+7. **Fit in with Ryoku.** Follow the four styles and the light and dark colours people picked. See [How it should look](#how-it-should-look).
+8. **You maintain it.** When a new Ryoku comes out, test your work on it and send the update. It is yours, not ours.
+
+Also: credit the people whose work you used and keep their licence. Nothing 18+. Nothing that changes someone's settings without them turning it on first.
+
+## Used AI?
+
+That's fine. The result has to be good, and nobody should be able to tell. Generated work is usually easy to spot: uneven spacing, icons from three different sets, buttons that do nothing, text that sounds like an advert, features nobody asked for. Finish it by hand. Go over the small things until it looks like someone cared, because reviewers will.
+
+## Step by step
+
+### 1. Start
+
+```sh
+ryostore new subshell <name>
+ryostore new widget <name>
+ryostore new bar <name>        # also: dock, launcher
+```
+
+You get a folder that already runs:
+
+| File | What you do with it |
+|---|---|
+| `item.toml` | name, version, description, what it touches |
+| `qml/` | your work |
+| `README.md` | fill in the three headings |
+| `preview.webp`, `screenshots/` | your pictures, listed in `item.toml` |
+| `LICENSE` | yours to choose; GPL-3.0 to begin with |
+
+Write the description for someone who has never heard of it: what it is, then what it does. 80 to 600 characters.
+
+Making something else? Start from the closest one. [docs/items.md](docs/items.md) lists every part Ryoku can load.
+
+### 2. Try it
+
+```sh
+ryostore test <folder>
+```
+
+It checks the files, installs your work on this machine and opens the place where people will pick it: subshells in Ryoku Settings, widgets in the widget list. Run it again after every change.
+
+It also lists what is left before you can submit. `--check` only checks. `--remove` takes it off again.
+
+### 3. Live with it
+
+Use it for a while. Try light and dark, all four styles, a second screen if you have one, and turn it on and off a few times. Then:
+
+```sh
+ryostore test <folder> --done
+```
+
+This looks for errors your work left in the shell's log, takes it off your machine and checks that nothing keeps running.
+
+### 4. Send it
+
+Push your repo, then:
+
+```sh
+ryostore submit <folder>
+```
+
+It goes to the `unstable-dev` branch. For an update, raise `version` and do the same again.
+
+## After you submit
+
+- **Watch the checks.** They run by themselves and say what is wrong. Fixing them is your job.
+- **If a check fails you have one week.** After that the pull request closes. You can always send it again.
+- **Reviews can take long.** People do them in their free time. Asking once is fine.
+
+## Who gets it, and when
+
+Accepted work goes to people on Ryoku's unstable channel first, so it is used on real machines before everyone has it. If it holds up, a maintainer promotes that version to stable on its own; your next update starts on unstable again. To try what others sent in, switch your own machine: `ryoku track unstable`.
+
+## After it is in
+
+A new Ryoku version can break your work. Test it, change `ryoku` in `item.toml` to the new version, and submit the update.
+
+Later we plan to count installs. Work that hardly anyone installs for a long time will be archived until its author updates or improves it.
+
+## Send a rice
+
+A rice is your whole look: wallpaper, colours, bar, widgets, window style. No repo needed.
+
+1. Open Ryogami, the wallpaper picker, go to **Rices** and save your desktop, or open a rice you already have and apply it.
+2. Press **Submit to the Store**. Ryoku goes to an empty workspace and takes the first picture for you.
+3. Add one to three pictures of your own, with windows open. Say what it looks like and who made the wallpaper.
+4. GitHub opens with the form filled in. Read it and press **Create pull request**.
+
+From a terminal it is `ryostore submit <name of the rice>`.
+
+Ryoku leaves out what isn't the look: your keys, window rules, startup programs, location, accounts, folders, and a fastfetch that runs commands. The Store checks the same list again. The whole rice stays under 30 MB, so a long live wallpaper may have to be shorter. Only send wallpapers you may share.
+
+Changed it? Apply it, submit it again, and the same pull request updates. Once it is in, that opens a new one.
+
+## How it should look
+
+People choose one of four styles in Ryoku, light or dark, and Ryoku's colours or their wallpaper's. Your work follows all of it, live. Use Ryoku's own parts and it happens by itself. Write a colour or a corner by hand and it breaks.
+
+- [Styles and colours](https://github.com/Ryoku-dev/ryoku/blob/main/docs/lithic/styles.md): the rule, and how to meet it. Read this one.
+- [Lithic](https://github.com/Ryoku-dev/ryoku/blob/main/docs/lithic/README.md): cut corners, engraved lines. Ryoku's own.
+- [Material](https://github.com/Ryoku-dev/ryoku/blob/main/docs/material/README.md): round, springy, colour instead of lines.
+- [Adwaita](https://github.com/Ryoku-dev/ryoku/blob/main/docs/adwaita/README.md): calm, grey, GNOME.
+- [Fluent](https://github.com/Ryoku-dev/ryoku/blob/main/docs/fluent/README.md): small corners, thin outlines, Windows 11.
+
+A subshell may also have a look of its own, which people can choose instead. It still keeps their colours.
+
+## More, when you need it
+
+- [Building a subshell](docs/modular-subshells.md), [porting an existing one](docs/porting.md)
+- [What Ryoku gives your code](docs/shells.md), [every field in item.toml](docs/items.md)
+- [Taking good pictures](docs/showcases.md)
+- [How reviews work](docs/submissions.md)
+- [Running a store of your own](docs/host-a-store.md)

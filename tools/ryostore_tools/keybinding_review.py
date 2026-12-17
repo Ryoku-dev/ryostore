@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import tomllib
 
 from .keybindings import RESERVED, binding_inventory, ledger_problems, reviewed_source, reserved_registrations
 from .upstream.report import inline
@@ -58,7 +59,13 @@ def contribution_problems(root: Path, base: str) -> list[str]:
                 if binding_inventory(str((root / path).relative_to(item)), content):
                     local_bindings.append((str((root / path).relative_to(item)), content))
         if not ledger.exists():
-            if new or local_bindings:
+            # an item with its own repo says so under [access], and may take no chord of Ryoku's
+            if tomllib.loads((item / "item.toml").read_text()).get("repo"):
+                problems.extend(
+                    f"{relative}/{path}: packages must not register reserved Ryoku chord {chord}"
+                    for path, content in local_bindings for chord in reserved_registrations(path, content)
+                )
+            elif new or local_bindings:
                 problems.append(f"{relative}: add data/keybindings.json and announce every port/remap/exclusion")
             continue
         try:

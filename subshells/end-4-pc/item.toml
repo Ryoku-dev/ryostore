@@ -1,7 +1,7 @@
 #:schema ../../schema/item.schema.json
 id = "end-4-pc"
 name = "end-4-PC"
-version = "0.3.0"
+version = "0.3.1"
 summary = "end-4-PC's Material bar, overview, sidebars and desktop widgets for Ryoku"
 description = "A faithful port of end-4-PC by pc trade, the maintained fork of end-4's illogical-impulse. Its bar, dock, overview search, clipboard, session menu, wallpaper selector, sidebar, notifications, OSD, polkit prompt, lock screen and desktop widgets are each selectable on their own; the complete subshell adds the left sidebar, overlay widgets, media controls, on-screen keyboard and its settings window."
 license = "GPL-3.0-only"

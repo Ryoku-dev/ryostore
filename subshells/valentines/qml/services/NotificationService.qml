@@ -1,0 +1,247 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+pragma Singleton
+import QtQuick
+import Quickshell
+import Quickshell.Services.Notifications
+
+Singleton {
+    id: notifs
+
+    property var hostNotifs: null
+    property bool _standaloneDnd: false
+
+    readonly property bool dnd: hostNotifs ? Boolean(hostNotifs.dnd) : _standaloneDnd
+
+    function setDnd(value) {
+        var next = Boolean(value);
+        if (hostNotifs) {
+            hostNotifs.dnd = next;
+        } else {
+            _standaloneDnd = next;
+        }
+    }
+
+    function toggleDnd() {
+        setDnd(!dnd);
+    }
+
+    property var _standalonePopups: []
+    property var _standaloneHistory: []
+
+    readonly property var popups: {
+        if (hostNotifs) {
+            var src = hostNotifs.popups || hostNotifs.activePopups || [];
+            return _normalizeList(src);
+        }
+        return _standalonePopups;
+    }
+
+    readonly property var history: {
+        if (hostNotifs) {
+            var src = hostNotifs.history || hostNotifs.list || hostNotifs.notifications || [];
+            return _normalizeList(src);
+        }
+        return _standaloneHistory;
+    }
+
+    readonly property int unreadCount: history.length
+
+    function pushStandaloneNotification(n) {
+        if (!n) return;
+        n.tracked = true;
+        var stamp = _nowStamp();
+        var item = {
+            id: String(n.id),
+            appName: String(n.appName || "Notification"),
+            summary: String(n.summary || ""),
+            body: String(n.body || ""),
+            icon: String(n.image || n.appIcon || ""),
+            urgency: Number(n.urgency),
+            timeStr: stamp,
+            time: stamp,
+            actions: _extractActions(n),
+            raw: n
+        };
+        _standaloneHistory = [item].concat(_standaloneHistory).slice(0, 40);
+        if (!dnd) {
+            _standalonePopups = [item].concat(_standalonePopups).slice(0, 4);
+            var nid = item.id;
+            var t = Qt.createQmlObject('import QtQuick; Timer { repeat: false }', notifs);
+            t.interval = n.urgency === NotificationUrgency.Critical ? 8000 : 4200;
+            t.triggered.connect(function() {
+                notifs.closePopup(nid);
+                t.destroy();
+            });
+            t.start();
+        }
+    }
+
+    function _extractActions(n) {
+        var out = [];
+        if (!n || !n.actions) return out;
+        var acts = n.actions;
+        var len = acts.length !== undefined ? acts.length : 0;
+        for (var i = 0; i < len; ++i) {
+            var a = acts[i];
+            if (!a) continue;
+            var label = String(a.text || a.label || a.identifier || "");
+            if (label.length === 0) continue;
+            out.push({
+                identifier: String(a.identifier || i),
+                text: label,
+                raw: a
+            });
+        }
+        return out;
+    }
+
+    function _formatTime(n) {
+        if (hostNotifs && typeof hostNotifs.timeLabel === "function") {
+            try {
+                var lbl = String(hostNotifs.timeLabel(n) || "");
+                if (lbl.length > 0) return lbl;
+            } catch (e) {}
+        }
+        return String(n.timeStr || n.time || "");
+    }
+
+    function _resolveIcon(n) {
+        if (!n) return "";
+        var img = String(n.image || "");
+        var appIco = String(n.appIcon || "");
+        if (appIco.indexOf("material:") === 0) return appIco;
+        if (hostNotifs && typeof hostNotifs.imageUrl === "function") {
+            try {
+                if (img.length > 0) {
+                    var u1 = String(hostNotifs.imageUrl(img, false) || "");
+                    if (u1.length > 0) return u1;
+                }
+                if (appIco.length > 0) {
+                    var u2 = String(hostNotifs.imageUrl(appIco, true) || "");
+                    if (u2.length > 0) return u2;
+                }
+            } catch (e) {}
+        }
+        var raw = img.length > 0 ? img : appIco;
+        if (raw.length === 0) return "";
+        if (raw.charAt(0) === "/") return "file://" + raw;
+        if (raw.indexOf(":") > 0) return raw;
+        return Quickshell.iconPath(raw, true);
+    }
+
+    function _normalizeList(rawList) {
+        var out = [];
+        if (!rawList) return out;
+        var len = rawList.length !== undefined ? rawList.length : (rawList.count || 0);
+        for (var i = 0; i < len; ++i) {
+            var n = rawList[i];
+            if (!n) continue;
+            var ts = _formatTime(n);
+            out.push({
+                id: String(n.id !== undefined ? n.id : i),
+                appName: String(n.appName || "System"),
+                summary: String(n.summary || n.title || ""),
+                body: String(n.body || ""),
+                icon: _resolveIcon(n),
+                urgency: Number(n.urgency !== undefined ? n.urgency : 1),
+                timeStr: ts,
+                time: ts,
+                actions: _extractActions(n),
+                raw: n
+            });
+        }
+        return out;
+    }
+
+    function _nowStamp() {
+        var d = new Date();
+        var hh = d.getHours();
+        var mm = d.getMinutes();
+        return (hh < 10 ? "0" + hh : hh) + ":" + (mm < 10 ? "0" + mm : mm);
+    }
+
+    function dismiss(id) {
+        var sid = String(id);
+        if (hostNotifs) {
+            var target = _findRaw(sid);
+            if (target) {
+                if (typeof hostNotifs.dismiss === "function") hostNotifs.dismiss(target);
+                else if (typeof target.dismiss === "function") target.dismiss();
+            }
+            return;
+        }
+        var targetLocal = _findStandalone(sid);
+        if (targetLocal && targetLocal.raw && typeof targetLocal.raw.dismiss === "function") {
+            targetLocal.raw.dismiss();
+        }
+        _standalonePopups = _standalonePopups.filter(function(x) { return x.id !== sid; });
+        _standaloneHistory = _standaloneHistory.filter(function(x) { return x.id !== sid; });
+    }
+
+    function dismissHistory(id) {
+        dismiss(id);
+    }
+
+    function closePopup(id) {
+        var sid = String(id);
+        if (hostNotifs) {
+            var target = _findRaw(sid);
+            if (target && typeof hostNotifs.removePopup === "function") hostNotifs.removePopup(target);
+            return;
+        }
+        _standalonePopups = _standalonePopups.filter(function(x) { return x.id !== sid; });
+    }
+
+    function clearHistory() {
+        if (hostNotifs) {
+            if (typeof hostNotifs.clearAll === "function") hostNotifs.clearAll();
+            else if (typeof hostNotifs.dismissAll === "function") hostNotifs.dismissAll();
+            return;
+        }
+        var h = _standaloneHistory.slice();
+        for (var i = 0; i < h.length; ++i) {
+            if (h[i].raw && typeof h[i].raw.dismiss === "function") h[i].raw.dismiss();
+        }
+        _standalonePopups = [];
+        _standaloneHistory = [];
+    }
+
+    function clearAll() {
+        clearHistory();
+    }
+
+    function invokeAction(id, actionObj) {
+        if (actionObj && actionObj.raw && typeof actionObj.raw.invoke === "function") {
+            actionObj.raw.invoke();
+            return;
+        }
+        var raw = _findRaw(String(id));
+        if (!raw) {
+            var loc = _findStandalone(String(id));
+            raw = loc ? loc.raw : null;
+        }
+        if (raw && raw.actions && raw.actions.length > 0) {
+            var a = raw.actions[0];
+            if (a && typeof a.invoke === "function") a.invoke();
+        }
+    }
+
+    function _findRaw(id) {
+        var sid = String(id);
+        for (var i = 0; i < history.length; ++i) {
+            if (history[i].id === sid) return history[i].raw;
+        }
+        for (var j = 0; j < popups.length; ++j) {
+            if (popups[j].id === sid) return popups[j].raw;
+        }
+        return null;
+    }
+
+    function _findStandalone(id) {
+        var sid = String(id);
+        for (var i = 0; i < _standaloneHistory.length; ++i) {
+            if (_standaloneHistory[i].id === sid) return _standaloneHistory[i];
+        }
+        return null;
+    }
+}
