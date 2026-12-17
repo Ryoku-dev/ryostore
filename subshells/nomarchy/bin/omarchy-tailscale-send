@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 machine=${1:-}; [[ -n $machine ]] || { echo 'Usage: omarchy-tailscale-send <machine> [file...]' >&2; exit 2; }; shift
 files=("$@")

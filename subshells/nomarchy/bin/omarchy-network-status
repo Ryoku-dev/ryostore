@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 probe=1.1.1.1
 route=$(ip -j route get "$probe" 2>/dev/null || printf '[]')

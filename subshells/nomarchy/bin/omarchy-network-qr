@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 meta=0; interface=''
 for arg in "$@"; do [[ $arg != --meta ]] || { meta=1; continue; }; interface=$arg; done

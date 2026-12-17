@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # omarchy:summary=Manage the webcam relay and image tuning for this laptop
 # omarchy:subcommand=on [--force] — Start the userland camera relay with this laptop's tuning

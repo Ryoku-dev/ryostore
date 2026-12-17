@@ -10,6 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from ryostore_tools.catalogue import CATEGORIES, SHELL_CATEGORIES, CatalogueError, build, load_item
+from ryostore_tools.standards import interpreter_problems
 
 spec = importlib.util.spec_from_file_location("unified_scaffold", ROOT / "tools/new.py")
 scaffold = importlib.util.module_from_spec(spec)
@@ -28,6 +29,19 @@ class UnifiedCatalogueTests(unittest.TestCase):
     def test_all_shell_items_are_in_the_single_tree(self):
         ids = {p.parent.name for p in (ROOT / "subshells").glob("*/item.toml")}
         self.assertTrue({"caelestia", "chroma", "dynamic-island", "gokko", "imi", "iris", "karuma", "lumania", "nomarchy", "orbit", "python", "qsbar", "ricelin", "sukunabikona", "tansu"} <= ids)
+
+    def test_scripts_find_their_interpreter_through_env(self):
+        # NixOS has no /bin/bash: Nomarchy's helpers failed there with "bad interpreter".
+        for item in sorted((ROOT / "subshells").glob("*/item.toml")):
+            with self.subTest(item.parent.name):
+                self.assertEqual(interpreter_problems(item.parent), [])
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            (folder / "a.sh").write_text("#!/bin/bash\n")
+            (folder / "b.py").write_text("#!/usr/bin/python3\n")
+            (folder / "c.sh").write_text("#!/usr/bin/env bash\n#!/bin/bash\n")
+            (folder / "d.sh").write_text("#!/bin/sh\n")
+            self.assertEqual([line.split(":")[0] for line in interpreter_problems(folder)], ["a.sh", "b.py"])
 
     def test_bar_only_starter_is_a_component_in_the_same_catalogue(self):
         with tempfile.TemporaryDirectory() as directory:
