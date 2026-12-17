@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # omarchy:summary=Restart the shell
 # Ryoku: the shell is Ryoku's, so the restart is `ryoku-shell reload`; the

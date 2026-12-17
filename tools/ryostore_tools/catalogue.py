@@ -906,7 +906,7 @@ class _Item:
         warnings: list[str] = []
         if shell_block is not None:
             measured = measurements.load(self.repo_root, item_id)
-            notes = measurements.problems(self.label, version, measured, required=listed and not paused and not repo, warnings=warnings)
+            notes = measurements.problems(self.label, version, measured, required=listed and not paused, warnings=warnings)
             if measured is not None and measured["version"] == version and listed:
                 entry["metadata"] = measurements.registry_metadata(measured)
             if shell_block.get("standaloneBar"):

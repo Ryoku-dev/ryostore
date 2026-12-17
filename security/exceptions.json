@@ -38,13 +38,6 @@
     },
     {
       "rule": "edition.distro_tool",
-      "path": "subshells/gokko/qml/macshell/MacBar.qml",
-      "sha256": "0adf784bb923d043d8a71ed1d3c02deb8ce49f01b446d770e627bb37563ab1af",
-      "reason": "The bar compares tray identifier keywords to classify update indicators.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
       "path": "subshells/ii-p3drovfx/data/scripts/deps/deps.py",
       "sha256": "b443c0141ac37de7dbe126ded88d179d5227516ece991ab2f45ede1b0664cbbb",
       "reason": "The dependency probe checks helper availability and queries installed packages on the detected host.",
@@ -361,7 +354,7 @@
     {
       "rule": "edition.distro_tool",
       "path": "subshells/tansu/tests/test_components.py",
-      "sha256": "4761ff97ac62c2d917a0979c588eb6f31107955e42e4a5b5fc0e862e9debd2e5",
+      "sha256": "c3ee045840ad04e3e35c58f4234b365d0a41344626778334d99751b3eee8bafc",
       "reason": "The component regression test rejects direct calls to edition-specific commands.",
       "expires": "2027-06-13"
     },
@@ -417,7 +410,7 @@
     {
       "rule": "manifest.privileged_destination",
       "path": "subshells/nomarchy/manifest.json",
-      "sha256": "efbbc267ec4750f0dd43dedd65879890056101707c89084f8d80cdc4db44fd5b",
+      "sha256": "6351d666ef0bdccd44c98958f00fd2510ccba95b83c25cfbb75717fa2917325b",
       "reason": "All flagged shell.json paths are relative Omarchy defaults and translations under the Nomarchy item data directory. None targets the live desktop configuration.",
       "expires": "2027-06-13"
     },
@@ -543,21 +536,21 @@
     {
       "rule": "shell.privilege_escalation",
       "path": "subshells/nomarchy/bin/omarchy-remove-security-fingerprint",
-      "sha256": "f5ca7ebe1a48efbda9d8cb3d8e2fec5ab9de4f2e138eea9cea6edc460af639d8",
+      "sha256": "3da05f5a03c60dcaf81c5e9026981ab6231ce1bf057653992e25c34dfd78f108",
       "reason": "The word sudo is the fingerprint sign-in policy target passed to the Ryoku authentication helper, or part of its status text.",
       "expires": "2027-06-13"
     },
     {
       "rule": "shell.privilege_escalation",
       "path": "subshells/nomarchy/bin/omarchy-setup-security-fingerprint",
-      "sha256": "ad51928db155107f7ca378a8f2e01cf8c81bfe7b719c3cd0edf3130341873223",
+      "sha256": "e0daf687167678840e22f96376545ba44ec5319fe7df1b7fa6564ac5e27dd769",
       "reason": "The enrolment flow delegates the sign-in target to ryoku-host auth and explains the choice to the user.",
       "expires": "2027-06-13"
     },
     {
       "rule": "shell.privilege_escalation",
       "path": "subshells/nomarchy/bin/omarchy-setup-security-fingerprint-enroll",
-      "sha256": "ae8e7986a808b74bf2142c692fc2c539fa526ab316b999b9561a921a48672d4a",
+      "sha256": "969f59acf1a3a4cd827d8efac2ed8525f8bee36187d04663bf6c9d320247e015",
       "reason": "The enrolment flow iterates sign-in targets for host authentication checks. The target name is data.",
       "expires": "2027-06-13"
     },

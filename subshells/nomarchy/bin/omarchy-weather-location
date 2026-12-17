@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 file=${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/subshells/nomarchy/settings/weather.json
 case ${1:-} in
