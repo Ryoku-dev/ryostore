@@ -246,6 +246,34 @@ Singleton {
         return root.setValue(outputName, widgetKey, "enable", Boolean(enabled))
     }
 
+    // Settings changes the desktop default and clears per-output copies in one write.
+    function setEverywhereMany(entries: var): void {
+        const updates = ({})
+        const records = root._normalizedRecords()
+        let cleared = false
+        for (const [widget, values] of entries) {
+            const path = root._basePath(widget)
+            if (!path) continue
+            for (const key of Object.keys(values)) {
+                updates[path + "." + key] = values[key]
+                for (const record of records) {
+                    if (root.isLockScope(record.output)) continue
+                    const holder = record.widgets[root._holder(record.output, widget, key)]
+                    if (holder && Object.prototype.hasOwnProperty.call(holder, key)) {
+                        delete holder[key]
+                        cleared = true
+                    }
+                }
+            }
+        }
+        if (cleared) updates["background.widgets.outputOverrides"] = records
+        if (Object.keys(updates).length > 0) Config.setNestedValues(updates)
+    }
+
+    function setEverywhere(widget: string, values: var): void {
+        root.setEverywhereMany([[widget, values]])
+    }
+
     function initializeOutputLayout(outputName, width, height, widgetValues, leaving): bool {
         const output = root._outputName(outputName)
         const outputWidth = Math.max(0, Math.round(Number(width) || 0))

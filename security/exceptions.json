@@ -249,7 +249,7 @@
     {
       "rule": "edition.distro_tool",
       "path": "subshells/iris/qml/inir/modules/iris/settings/IrisOptions.qml",
-      "sha256": "35ce24a2d26f95c6aedc5deb8d4214163c00027e7d8ba887c977658ecd17aca0",
+      "sha256": "f2e9c541afde715cd35a93a29476b267654801d1d55256b04c24b28ebd08c85d",
       "reason": "This example update command is placeholder text in a settings field.",
       "expires": "2027-06-13"
     },

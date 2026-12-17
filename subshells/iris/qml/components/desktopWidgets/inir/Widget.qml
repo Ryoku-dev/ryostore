@@ -79,7 +79,7 @@ Item {
         id: face
         anchors.fill: parent
         active: Common.Directories.ready && adapter.kind === "face" && faceProv.item !== null && faceProv.item.widget !== null
-        sourceComponent: (faceProv.item && faceProv.item.widget) ? faceProv.item.widget.irisFace : null
+        sourceComponent: faceProv.item?.widget?.resolvedIrisFace ?? null
     }
     // The Ryoku skin hollows the face's own plate so the slot backing shows.
     Binding {

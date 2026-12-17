@@ -10,7 +10,7 @@ Singleton {
 
     property bool collectionReady: false
     property int watchers: 0
-    readonly property bool refreshing: collector.running
+    readonly property bool refreshing: collector.running ?? false
     property bool _cancelling: false
     property bool _refreshAfterCancel: false
     signal collected(int exitCode)

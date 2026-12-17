@@ -34,13 +34,12 @@ ColumnLayout {
     property Component optionRows: null
     // The keys this sheet draws itself; every other row of the widget comes from the manifest, on its page.
     readonly property var drawn: ["sizeClass", DesktopWidgetDesign.spec.key, "widgetScale", "placementStrategy", "locked"]
-        .concat(root.widget.familyFaced ? ["showBackground", "iris.material"] : [])
-        .concat(root.widget.ownControlKeys)
+        .concat(root.widget.irisFaced ? ["showBackground", "iris.material"] : [])
     readonly property var widgetRows: root.optionRows ? DesktopWidgetOptions.sheetRows(root.widget.configEntryName, "widget", root.drawn)
         .map(spec => Object.assign({}, spec, { group: "" })) : []
     readonly property var lookRows: root.optionRows ? DesktopWidgetOptions.sheetRows(root.widget.configEntryName, "look", root.drawn)
         .map(spec => Object.assign({}, spec, { group: "" })) : []
-    readonly property bool faced: root.widget.familyFaced
+    readonly property bool faced: root.widget.irisFaced
     readonly property bool plated: root.widget.showBackground
     readonly property var pages: [
         { value: "widget", label: "Widget" },
@@ -119,14 +118,14 @@ ColumnLayout {
             spacing: PrismTheme.dp(1)
             PrismText {
                 Layout.fillWidth: true
-                text: [root.widget.sizeChoices.length > 1 ? (root.widget.sizeLabels[root.widget.sizeClass] ?? "") : "",
+                text: [root.widget.irisSizeChoices.length > 1 ? (root.widget.irisSizeLabels[root.widget.sizeClass] ?? "") : "",
                     root.designLabel].filter(part => part.length > 0).join(" · ")
                 color: PrismTheme.ink2
                 font.pixelSize: PrismTheme.small
             }
             PrismText {
                 Layout.fillWidth: true
-                text: root.widget.displayName
+                text: DesktopWidgetRegistry.displayName(root.widget.configEntryName)
                 font.pixelSize: PrismTheme.head
                 font.weight: Font.Bold
             }

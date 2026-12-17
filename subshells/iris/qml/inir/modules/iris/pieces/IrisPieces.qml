@@ -257,8 +257,10 @@ QtObject {
         }
     }
     function dependencyHint(id: string): string {
+        const hint = root.dependencyHints[id] ?? ""
+        if (hint.length === 0) return ""
         if (id === "watching" && !(AnimeWatch.enabled && AnimeWatch.detected)) return ""
-        return root.available(id) ? "" : String(root.dependencyHints[id] ?? "")
+        return root.available(id) ? "" : hint
     }
 
     // Pieces whose resting face is a glyph, so it can be chosen. Pieces that draw a

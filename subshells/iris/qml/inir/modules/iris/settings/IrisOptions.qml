@@ -106,7 +106,9 @@ QtObject {
         if (spec.bundle) {
             if (spec.keyed) return String(Config.getNestedValue(spec.bundle[0], "") ?? "")
             const now = spec.bundle.map(path => String(Config.getNestedValue(path, "") ?? ""))
-            return (spec.choices ?? []).find(choice => root.same(choice.values.map(value => String(value)), now))?.value ?? ""
+            const matches = choice => choice.values.every((value, index) => value === null || value === undefined
+                || root.same(String(value), now[index]))
+            return (spec.choices ?? []).find(matches)?.value ?? ""
         }
         return Config.getNestedValue(spec.path, spec.fallback)
     }
@@ -235,8 +237,10 @@ QtObject {
     }
     // ── Home's pins from any row: right-click or press and hold a row, "Pin to Home"; Ctrl+Z takes it back.
     readonly property var homeSpec: ({ path: "iris.appearance.settingsHome", kind: "list", label: "Home" })
+    // Config publishes a new options object after every write. Only a change to the pins should rebuild their rows.
+    readonly property string homePinsKey: JSON.stringify(Array.from(Config.options?.iris?.appearance?.settingsHome ?? root.homeDefault, String))
     function homeList(): var {
-        return Array.from(Config.options?.iris?.appearance?.settingsHome ?? root.homeDefault).map(entry => String(entry))
+        return JSON.parse(root.homePinsKey)
     }
     // What Home can hold, looked up per row: scanning the list for every row of every page cost Prism's sidebar 180 ms
     // on each write (11-07).
@@ -368,7 +372,6 @@ QtObject {
         if (spec.choicesFrom === "primaryScreens") return [{ label: "Auto", value: "" }].concat(Quickshell.screens.map(screen => ({ label: String(screen.name), value: String(screen.name) })))
         if (spec.choicesFrom === "monitorSources") return [{ label: "Default output", value: "" }].concat(Audio.outputDevices.map(node => ({ label: Audio.friendlyDeviceName(node), value: String(node.name) + ".monitor" })))
         if (spec.choicesFrom === "microphones") return [{ label: "Default microphone", value: "" }].concat(Audio.inputDevices.map(node => ({ label: Audio.friendlyDeviceName(node), value: String(node.name) })))
-        if (spec.choicesFrom === "iconThemes") { IconThemeService.ensureInitialized(); return IconThemeService.availableThemes.map(name => ({ label: String(name).replace(/[_-]/g, " "), value: String(name) })) }
         // Ryoku: the colour themes are this item's store presets (colourThemeChoices).
         if (spec.choicesFrom === "colourThemes") return root.colourThemeChoices.map(theme => ({ label: theme.label, value: theme.value }))
         if (spec.choicesFrom) return DesktopWidgetOptions.choicesFor(String(spec.choicesFrom))
@@ -540,7 +543,7 @@ QtObject {
         { keys: ["apps.update", "updates.", "shellUpdates."], page: "updates", title: "Updates" },
         { keys: ["language.ui", "weather.useUSCS", "weather.city", "weather.manualLat", "weather.manualLon", "weather.enableGPS", "weather.fetchInterval"], page: "time-language", title: "Time & language" },
         { keys: ["background.backend.", "background.transition.", "background.autoWallpaper.", "background.multiMonitor.", "wallpapers.directory"], page: "wallpaper-colours", title: "Wallpaper & colours" },
-        { keys: ["appearance.typography."], page: "fonts-icons", title: "Fonts & icons" },
+        { keys: ["appearance.typography.", "appearance.iconTheme"], page: "fonts-icons", title: "Fonts & icons" },
         { keys: ["appearance."], page: "wallpaper-colours", title: "Wallpaper & colours" },
         { keys: ["panelFamily", "familyCycle", "familyTransitionAnimation"], page: "subshells", title: "Subshells" },
         { keys: ["iris.dock.iconSize", "iris.dock.magnification"], page: "dock", title: "Dock" }
@@ -550,7 +553,10 @@ QtObject {
         if (spec.section === "capture") return root.ryokuPages.find(entry => entry.page === "screen-capture")
         const path = String(spec.path ?? (spec.bundle ? spec.bundle[0] : ""))
         if (path.length === 0 || spec.state || spec.set) return null
-        return root.ryokuPages.find(entry => entry.keys.some(key => key.endsWith(".") ? path.startsWith(key) : path === key)) ?? null
+        for (const entry of root.ryokuPages)
+            for (const key of entry.keys)
+                if (key.endsWith(".") ? path.startsWith(key) : path === key) return entry
+        return null
     }
     function openRyoku(page: string): void {
         GlobalStates.settingsOverlayOpen = false
@@ -1009,7 +1015,7 @@ QtObject {
         { target: "island", group: "Desktop page", label: "Header veil", showIf: () => root.islandEngineDraws("Desktop.qml"), description: "How much the wallpaper is dimmed behind the time.", path: "iris.bar.desktopBannerVeil", visibleWhen: "iris.bar.desktopBanner=wallpaper", kind: "range", fallback: 100, min: 0, max: 100, step: 5, unit: " %", keywords: ["header", "banner", "dim", "dark", "veil", "scrim", "contrast", "wallpaper"] },
         { target: "island", group: "Desktop page", label: "Header blur", showIf: () => root.islandEngineDraws("Desktop.qml"), description: "Softens the wallpaper behind the time.", path: "iris.bar.desktopBannerBlur", visibleWhen: "iris.bar.desktopBanner=wallpaper", kind: "range", fallback: 0, min: 0, max: 100, step: 5, unit: " %", keywords: ["header", "banner", "blur", "soft", "frost", "wallpaper"] },
         { target: "island", group: "Desktop page", label: "Blocks", showIf: () => root.islandEngineDraws("Desktop.qml"), tune: true, description: "What sits under the time, in the order you switch them on. You can also arrange them on the Island itself: open its desktop page and tap the pencil.", path: "iris.bar.desktopBlocks", kind: "pieces", fallback: ["profile", "context", "workspaces", "forecast", "agenda", "modules"], choices: [{label:"Profile",value:"profile"},{label:"Current app",value:"context"},{label:"Workspaces",value:"workspaces"},{label:"Forecast",value:"forecast"},{label:"Up next",value:"agenda"},{label:"Vitals",value:"vitals"},{label:"Modules",value:"modules"}] },
-        { target: "island", group: "Desktop page", label: "Your modules", description: "Modules written with the Shima SDK sit in the page's Modules block.", path: "iris.bar.rightModules", kind: "pieces", fallback: [], choicesFrom: "irisModules", showIf: () => (CustomWidgets.widgets ?? []).some(widget => String(widget.faces?.iris?.path ?? "").length > 0), keywords: ["sdk", "custom", "module", "plugin", "extension", "widget"] },
+        { target: "island", group: "Desktop page", label: "Your modules", description: "Modules written with the Shima SDK sit in the page's Modules block.", path: "iris.bar.rightModules", kind: "pieces", fallback: [], choicesFrom: "irisModules", showIf: () => CustomWidgets.irisModules.length > 0, keywords: ["sdk", "custom", "module", "plugin", "extension", "widget"] },
         { target: "island", group: "Desktop page", label: "Block style", showIf: () => root.islandEngineDraws("Desktop.qml"), description: "How the Island page's blocks sit.", path: "iris.bar.blockStyle", kind: "choice", tune: true, fallback: "plain", choices: [{label:"Plain",value:"plain",glyph:"view_agenda",detail:"Rows on the Island's black, like the rest of the page."},{label:"Grouped",value:"grouped",glyph:"splitscreen",detail:"The forecast and vitals strips on quiet plates."}] },
         { target: "island", group: "Pages", label: "Page width", description: "How wide the open Island is.", path: "iris.bar.pageWidth", kind: "range", fallback: 440, min: 360, max: 600, step: 10, unit: " px" },
         { target: "island", group: "Pages", label: "Navigation", tune: true, description: "What the open Island's navigation row offers, in the order you switch them on. Pages come first; scroll over the row, or swipe sideways anywhere on the open Island, to move between them.", path: "iris.bar.navItems", kind: "pieces", fallback: ["media", "activity", "desktop", "shelf", "weather", "calendar", "vitals", "tray", "tools", "focus", "today", "controls", "settings"], choices: [{label:"Now playing",value:"media"},{label:"Live activities",value:"activity"},{label:"Desktop",value:"desktop"},{label:"Shelf",value:"shelf"},{label:"Weather",value:"weather"},{label:"Calendar",value:"calendar"},{label:"Vitals",value:"vitals"},{label:"Tray",value:"tray"},{label:"Timers",value:"tools"},{label:"Focus panel",value:"focus"},{label:"Today panel",value:"today"},{label:"Quick controls",value:"controls"},{label:"Settings",value:"settings"}] },
@@ -1236,9 +1242,10 @@ QtObject {
             const equalizer = piece.id === "equalizer"
             const section = equalizer ? "equalizer" : anime ? "anime" : "bubbles"
             const group = equalizer ? "Bubble" : anime ? (piece.id === "anime" ? "Airing" : "Continue") : "Extra bubbles"
-            const hint = IrisPieces.dependencyHint(piece.id)
             rows.push({ section: section, group: group, label: piece.label,
-                description: hint.length > 0 ? hint : piece.description,
+                // Availability can change while Settings is opening. Read the hint on the row instead of
+                // rebuilding the Settings and Prism models when a background probe finishes.
+                get description() { return IrisPieces.dependencyHint(piece.id) || piece.description },
                 piece: piece.id, keywords: piece.keywords ?? [],
                 // Under Bubbles the extras are a long list of switches: they wait behind the area's Fine-tune.
                 path: path + ".enable", kind: "switch", fallback: false, tune: !anime })
@@ -1734,7 +1741,7 @@ QtObject {
         { section: "appearance", group: "App colours", part: "What your apps take", label: "The shell's accent", description: "Apps and terminals wear the accent you chose instead of one from the wallpaper.", path: "iris.appearance.accentForApps", showIf: () => !IrisStyle.followsTheme && ThemeService.isAutoTheme && !["theme", "wallpaper"].includes(String(Config.getNestedValue("iris.appearance.accent", "blue"))), kind: "switch", fallback: true, keywords: ["apps", "accent", "gtk", "terminal", "match", "sync", "same colour", "acento", "aplicaciones"] },
         { section: "appearance", group: "App colours", part: "What your apps take", label: "The shell's material", tune: true, description: "Apps and terminals sit on the same paper as the shell.", path: "iris.appearance.materialForApps", visibleWhen: "appearance.theme=auto", kind: "switch", fallback: true, keywords: ["apps", "terminal", "gtk", "sync", "match", "surfaces", "background", "sincronizar", "aplicaciones"] },
         { section: "appearance", group: "App colours", part: "What your apps take", label: "The shell's font", description: "Apps read in the font the shell shows.", path: "appearance.typography.syncWithSystem", kind: "switch", tune: true, fallback: true, keywords: ["apps", "gtk", "qt", "system font", "fuente del sistema", "aplicaciones"] },
-        { section: "appearance", group: "App colours", part: "What your apps take", label: "Icons", description: "The icon set apps and the tray draw.", path: "appearance.iconTheme", set: name => IconThemeService.setTheme(name), kind: "choice", tune: true, choicesFrom: "iconThemes", fallback: "", keywords: ["icon theme", "icon pack", "papirus", "adwaita", "whitesur", "tray icons", "app icons", "iconos"] },
+        { section: "appearance", group: "App colours", part: "What your apps take", label: "Icons", description: "The icon set apps and the tray draw.", path: "appearance.iconTheme", kind: "choice", tune: true, fallback: "", keywords: ["icon theme", "icon pack", "papirus", "adwaita", "whitesur", "tray icons", "app icons", "iconos"] },
         { section: "appearance", group: "App colours", part: "Toolkits and terminals", label: "GTK and KDE apps", description: "They wear the shell's colours, made again for each wallpaper.", path: "appearance.wallpaperTheming.enableAppsAndShell", kind: "switch", fallback: true, keywords: ["matugen", "theme", "gtk", "kde", "colors", "colours", "apps", "wallpaper"] },
         { section: "appearance", group: "App colours", part: "Toolkits and terminals", label: "Qt apps", path: "appearance.wallpaperTheming.enableQtApps", visibleWhen: "appearance.wallpaperTheming.enableAppsAndShell", kind: "switch", tune: true, fallback: true },
         { section: "appearance", group: "App colours", part: "Toolkits and terminals", label: "Terminals", path: "appearance.wallpaperTheming.enableTerminal", kind: "switch", fallback: true, keywords: ["kitty", "foot", "alacritty", "ghostty", "wezterm"] },
@@ -2370,22 +2377,25 @@ QtObject {
     readonly property var homeSuggested: root.homeDefault.concat(["background.autoWallpaper.enable", "iris.dock.autoHide", "iris.appearance.motion", "light.night.colorTemperature", "audio.protection.enable"])
     readonly property var homeCandidates: {
         const out = []
-        const add = (spec, value) => {
-            const area = root.sectionById(String(spec.section ?? ""))
-            const label = String(spec.label ?? "")
-            const group = String(spec.group ?? "")
-            out.push({ value: value, label: label, area: String(area?.title ?? ""), group: group !== label ? group : "", icon: String(area?.icon ?? "settings"),
-                get tint() { return area?.tint ?? IrisStyle.identity.gray }, daily: root.homeSuggested.includes(value),
-                search: [label, Translation.tr(label), group, Translation.tr(group), String(area?.title ?? ""), Translation.tr(String(area?.title ?? ""))].concat(spec.keywords ?? []).join(" ").toLowerCase() })
-        }
-        root.dailySwitches.forEach(spec => add(spec, spec.id))
-        const seen = new Set()
+        for (const spec of root.dailySwitches) root.addHomeCandidate(out, spec, spec.id)
+        const seen = ({})
         for (const spec of root.settings) {
-            if (!spec.path || spec.mirror || spec.section === "general" || seen.has(spec.path) || !["switch", "choice", "range"].includes(String(spec.kind))) continue
-            seen.add(spec.path)
-            add(spec, spec.path)
+            if (!spec.path || spec.mirror || spec.section === "general" || seen[spec.path] || !["switch", "choice", "range"].includes(String(spec.kind))) continue
+            seen[spec.path] = true
+            root.addHomeCandidate(out, spec, spec.path)
         }
         return out
+    }
+    function addHomeCandidate(out: var, spec: var, value: string): void {
+        let area = root.sections[0]
+        const wanted = root.retiredAreas[String(spec.section ?? "")] ?? String(spec.section ?? "")
+        for (const section of root.sections) if (section.id === wanted) { area = section; break }
+        const label = String(spec.label ?? "")
+        const group = String(spec.group ?? "")
+        const areaTitle = String(area?.title ?? "")
+        out.push({ value: value, label: label, area: areaTitle, group: group !== label ? group : "", icon: String(area?.icon ?? "settings"),
+            tint: area?.tint ?? IrisStyle.identity.gray, daily: root.homeSuggested.includes(value),
+            search: [label, Translation.tr(label), group, Translation.tr(group), areaTitle, Translation.tr(areaTitle)].concat(spec.keywords ?? []).join(" ").toLowerCase() })
     }
     readonly property var movedGroups: ({
         desktop: { to: "wallpaper", groups: ["Wallpaper shuffle", "Scaling", "Live wallpapers", "Glyph art", "Wallpaper gallery", "Behind windows", "Parallax", "Overview backdrop"] }
@@ -2400,7 +2410,7 @@ QtObject {
         const known = new Set(rows.filter(spec => !spec.mirror).map(spec => spec.path))
         const own = path => rows.find(spec => spec.path === path && !spec.mirror) ?? root.studio.find(spec => spec.path === path && !spec.mirror)
         // Home: the rows it was given (Customize › On Home), each the area's own row said once more.
-        for (const id of Array.from(Config.options?.iris?.appearance?.settingsHome ?? root.homeDefault)) {
+        for (const id of root.homeList()) {
             const spec = root.dailySwitches.find(entry => entry.id === id) ?? own(id)
             if (spec) rows.push(root.derive(spec, { section: "general", group: "Every day", mirror: true,
                 origin: { section: String(spec.section ?? root.placed(root.derive({ section: root.sectionOf(spec) }, spec)).section), group: String(spec.group ?? "") }, tune: false, description: undefined, cards: undefined, tiles: undefined, visibleWhen: undefined, target: undefined }))

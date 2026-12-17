@@ -13,15 +13,15 @@ RowLayout {
     spacing: PrismTheme.dp(6)
 
     Repeater {
-        model: root.widget.sizeChoices
+        model: root.widget.irisSizeChoices
         SheetCard {
             id: card
             required property string modelData
             readonly property real cell: PrismTheme.dp(13)
             readonly property real gap: PrismTheme.dp(3)
             chosen: root.widget.sizeClass === card.modelData
-            label: root.widget.sizeLabels[card.modelData] ?? card.modelData
-            onPicked: root.widget.commitSize(card.modelData)
+            label: root.widget.irisSizeLabels[card.modelData] ?? card.modelData
+            onPicked: root.widget.commitIrisSize(card.modelData)
             Grid {
                 anchors.centerIn: parent
                 columns: 2

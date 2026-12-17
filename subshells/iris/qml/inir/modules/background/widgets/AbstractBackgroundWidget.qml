@@ -1832,7 +1832,7 @@ AbstractWidget {
     // Read a possibly-nested key from configEntry (e.g. "cookie.size" → configEntry.cookie.size)
     readonly property var _designResolved: DesktopWidgetDesign.resolve(root.configEntryName,
         String(root._storedConfigKey("iris.design") ?? "auto"), String(root._storedConfigKey("design") ?? "auto"),
-        root.irisFace !== null)
+        root.irisFace !== null || DesktopWidgetDesign.drawsIn(root.configEntryName, DesktopWidgetDesign.faceDesign))
     readonly property string widgetSharedDesign: root._designResolved.design
     readonly property var widgetDesignValues: DesktopWidgetDesign.values(root.configEntryName, root.widgetSharedDesign)
     function _readConfigKey(key: string): var {
@@ -2122,11 +2122,40 @@ AbstractWidget {
 
     property Component irisFace: null
     property bool irisOnly: false
+    readonly property string manifestFacePath: root._designResolved.wear === "iris" && root.irisFace !== null
+        ? "" : DesktopWidgetDesign.partOf(root.configEntryName, root._designResolved.wear ?? "")
+    readonly property Component resolvedIrisFace: root.manifestFacePath.length > 0 ? manifestFace : root.irisFace
+    Component {
+        id: manifestFace
+        Loader {
+            id: face
+            property bool ryokuBare: false
+            readonly property string path: root.manifestFacePath
+            onPathChanged: face.load()
+            Component.onCompleted: face.load()
+            function load(): void {
+                if (face.path.length > 0) face.setSource(face.path, { widget: root })
+                else face.source = ""
+            }
+            Binding {
+                when: face.item?.hasOwnProperty("ryokuBare") ?? false
+                target: face.item
+                property: "ryokuBare"
+                value: face.ryokuBare
+            }
+        }
+    }
     readonly property var designChoices: {
         const list = []
         const family = Config.options?.panelFamily ?? "ii"
         if (family !== "iris" && family !== "ii") return list
-        if (family === "iris" && root.irisFace !== null) list.push({ value: "iris", icon: "auto_awesome", label: Translation.tr("Shima") })
+        if (family === "iris") {
+            if (root.irisFace !== null || DesktopWidgetDesign.drawsIn(root.configEntryName, "iris"))
+                list.push({ value: "iris", icon: "auto_awesome", label: Translation.tr("Shima") })
+            for (const design of DesktopWidgetDesign.faceDesigns)
+                if (DesktopWidgetDesign.drawsIn(root.configEntryName, design.value))
+                    list.push({ value: design.value, icon: design.glyph, label: Translation.tr(design.label) })
+        }
         if (family === "ii" || !root.irisOnly) list.push({ value: "material", icon: "widgets", label: Translation.tr("Material") })
         if (DesktopWidgetDesign.supports(root.configEntryName)) {
             list.push({ value: "instrument", icon: "avg_pace", label: Translation.tr("iNstrument") })
@@ -2137,8 +2166,9 @@ AbstractWidget {
     readonly property string irisDesign: root._designResolved.face
         || (root.irisOnly && root.widgetSharedDesign === "individual") ? "iris" : "material"
     // The design this widget shows, as the global picker names it.
-    readonly property string widgetDesign: root.irisDesign === "iris" ? "iris"
-        : root.widgetSharedDesign === "individual" ? "material" : root.widgetSharedDesign
+    readonly property string familyFaceDesign: root.irisDesign === "iris" ? (root._designResolved.wear || "iris") : ""
+    readonly property string widgetDesign: root.familyFaceDesign || (root.widgetSharedDesign === "individual"
+        ? "material" : root.widgetSharedDesign)
     readonly property bool widgetDesignShared: root.widgetDesign === DesktopWidgetDesign.current
     readonly property bool widgetDesignMatchable: !root.widgetDesignShared || DesktopWidgetDesign.exceptionCount > 0
     function useDesignEverywhere(): void { DesktopWidgetDesign.apply(root.widgetDesign) }
@@ -2155,7 +2185,7 @@ AbstractWidget {
     property var irisSizes: ["small"]
     property string irisDefaultSize: root.irisSizes[0]
     property var irisOptions: root.familyOptions
-    readonly property bool irisFaced: root.widgetIris && root.irisFace !== null
+    readonly property bool irisFaced: root.widgetIris && root.resolvedIrisFace !== null
     // A Ryoku slot renders a widget's irisFace itself and never shows the widget, so neither its own face copy
     // nor its Material body is built there; outside a slot the Material body loads only while no face is worn.
     readonly property bool materialShown: !root.irisFaced && !(root.ryokuHosted && root.irisFace !== null)
@@ -2188,6 +2218,7 @@ AbstractWidget {
         readonly property color accent: root.irisAccent
         readonly property color accent2: root.irisAccent2
         readonly property color accent3: root.irisAccent3
+        readonly property color tintedPlate: root.irisTintedPlate
         readonly property bool rim: root.irisRim
         readonly property real blur: Math.max(0, Math.min(100, Number(root.irisWidgetOptions.blur ?? 100))) / 100
         function material(widget: var): string { return widget.showBackground ? widget.irisMaterial : "clear" }
@@ -2250,7 +2281,7 @@ AbstractWidget {
         anchors.fill: parent
         active: root.irisFaced && !root.ryokuHosted
         opacity: root.widgetOpacity * root.dimOpacity
-        sourceComponent: root.irisFace
+        sourceComponent: root.resolvedIrisFace
     }
 
     function widgetSemanticSet(role: string): var {

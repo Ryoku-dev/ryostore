@@ -142,8 +142,8 @@ ColumnLayout {
                 value: Math.max(0, page.controls.cornerValue)
                 glyph: "rounded_corner"
                 label: corners.live <= 0 ? Translation.tr("Auto") : Math.round(corners.live) + " px"
-                onMoved: value => page.widget.previewValue("cornerRadius", value <= 0 ? -1 : Math.round(value))
-                onCommitted: value => page.widget.commitValue("cornerRadius", value <= 0 ? -1 : Math.round(value))
+                onMoved: value => page.widget.previewIrisValue("cornerRadius", value <= 0 ? -1 : Math.round(value))
+                onCommitted: value => page.widget.commitIrisValue("cornerRadius", value <= 0 ? -1 : Math.round(value))
             }
         }
         SheetLine {
@@ -162,10 +162,10 @@ ColumnLayout {
                 value: page.controls.opacityValue
                 glyph: "opacity"
                 label: Math.round(veil.live) + "%"
-                onMoved: value => page.widget.previewValue("iris.opacity", Math.round(value))
+                onMoved: value => page.widget.previewIrisValue("iris.opacity", Math.round(value))
                 onCommitted: value => {
                     const chosen = Math.round(value)
-                    page.widget.commitValue("iris.opacity",
+                    page.widget.commitIrisValue("iris.opacity",
                         chosen === Math.round(Number(Config.options?.iris?.widgets?.opacity ?? 100)) ? -1 : chosen)
                 }
             }

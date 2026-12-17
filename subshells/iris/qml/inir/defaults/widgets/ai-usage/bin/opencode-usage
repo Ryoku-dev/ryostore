@@ -53,7 +53,8 @@ WINDOW_HORIZON_S = 8 * 24 * 3600
 # rows; `_days` carries one bucket per day from the first recorded message so a
 # reader can offer 60/90/180/all-time views without touching OpenCode itself.
 AGGREGATE_HISTORY_DAYS = 730
-BUSY_TIMEOUT_MS = 30 * 60 * 1000
+SESSION_ACTIVITY_TIMEOUT_MS = 30 * 60 * 1000
+SESSION_BUSY_TIMEOUT_MS = 6 * 60 * 1000
 
 
 def env_int(name: str, default: int) -> int:
@@ -457,7 +458,7 @@ def load_sessions(limit: int = 10) -> list[dict]:
                 "tokens_reasoning, tokens_cache_write, cost "
                 "from session_v2 order by (time_busy > coalesce(time_idle,0) "
                 "and time_busy between ? and ?) desc, time_updated desc limit ?",
-                (now_ms - BUSY_TIMEOUT_MS, now_ms, as_int(limit) or 10),
+                (now_ms - SESSION_BUSY_TIMEOUT_MS, now_ms, as_int(limit) or 10),
             ).fetchall()
     except sqlite3.Error:
         return []
@@ -473,7 +474,8 @@ def load_sessions(limit: int = 10) -> list[dict]:
             "updated": as_int(updated),
             "tokens": as_int(inp) + as_int(output) + as_int(reasoning) + as_int(cw),
             "cost": round(as_float(cost), 4),
-            "running": as_int(busy) > as_int(idle) and 0 <= now_ms - as_int(busy) <= BUSY_TIMEOUT_MS,
+            "running": as_int(busy) > as_int(idle) and 0 <= now_ms - as_int(busy) <= SESSION_BUSY_TIMEOUT_MS
+                and 0 <= now_ms - as_int(updated) <= SESSION_ACTIVITY_TIMEOUT_MS,
         })
     return out
 

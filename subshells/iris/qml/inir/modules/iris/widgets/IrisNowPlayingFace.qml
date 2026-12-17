@@ -223,7 +223,7 @@ IrisWidgetFace {
         anchors.fill: parent
         visible: root.resting && !root.prismStyle
         readonly property bool paused: root.hasPlayer
-        readonly property var last: Persistent.states.lastPlayed
+        readonly property var last: Persistent.states.lastPlayed ?? ({})
         // Only what a tap can bring back: a closed browser video stayed here and a tap did nothing (his 10-30).
         readonly property bool remembered: !rest.paused && String(rest.last.title ?? "").length > 0 && MprisController.lastPlayedApp() !== null
         // A tap wakes it: plays what is paused, or opens the app that played last. Where the face carries its own play

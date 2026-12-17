@@ -54,7 +54,6 @@ Item {
         // As wide as the longest area name in its open weight (a translation runs longer), within a third more; both
         // bounds grow with the text scale.
         readonly property real widest: {
-            Translation.activeTranslations
             return Math.max(0, ...root.sections.map(entry => indexType.advanceWidth(Translation.tr(String(entry.title ?? "")))))
         }
         FontMetrics { id: indexType; font.family: IrisStyle.fontRead; font.pixelSize: IrisStyle.typeBody; font.weight: IrisStyle.weight(Font.DemiBold) }

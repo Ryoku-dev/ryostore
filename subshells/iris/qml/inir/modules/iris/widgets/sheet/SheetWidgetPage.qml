@@ -16,18 +16,11 @@ ColumnLayout {
     spacing: PrismTheme.dp(18)
 
     ColumnLayout {
-        visible: page.widget.sizeChoices.length > 1
+        visible: page.widget.irisSizeChoices.length > 1
         Layout.fillWidth: true
         spacing: PrismTheme.dp(8)
         SheetCaption { text: Translation.tr("Size") }
         SheetSizes { widget: page.widget }
-    }
-
-    Loader {
-        active: page.widget.ownControls !== null
-        visible: active
-        Layout.fillWidth: true
-        sourceComponent: page.widget.ownControls
     }
 
     ColumnLayout {
@@ -47,7 +40,7 @@ ColumnLayout {
                 value: page.controls.scaleValue
                 glyph: "aspect_ratio"
                 label: Math.round(scale.live) + "%"
-                onMoved: value => page.widget.previewScale(Math.round(value))
+                onMoved: value => page.widget.previewIrisScale(Math.round(value))
                 onCommitted: value => page.widget.commitIrisScale(Math.round(value))
             }
         }
