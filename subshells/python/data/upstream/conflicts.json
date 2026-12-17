@@ -1,0 +1,435 @@
+{
+  "conflicts": [
+    {
+      "path": "src/assets/languages/de.json",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/assets/languages/de.json"
+    },
+    {
+      "path": "src/assets/languages/en.json",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/assets/languages/en.json"
+    },
+    {
+      "path": "src/assets/languages/es.json",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/assets/languages/es.json"
+    },
+    {
+      "path": "src/assets/languages/fr.json",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/assets/languages/fr.json"
+    },
+    {
+      "path": "src/assets/languages/it.json",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/assets/languages/it.json"
+    },
+    {
+      "path": "src/assets/languages/nl.json",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/assets/languages/nl.json"
+    },
+    {
+      "path": "src/assets/languages/pl.json",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/assets/languages/pl.json"
+    },
+    {
+      "path": "src/assets/languages/pt.json",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/assets/languages/pt.json"
+    },
+    {
+      "path": "src/assets/languages/ru.json",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/assets/languages/ru.json"
+    },
+    {
+      "path": "src/assets/languages/ua.json",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/assets/languages/ua.json"
+    },
+    {
+      "path": "src/quickshell/bar/Bar.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/bar/Bar.qml"
+    },
+    {
+      "path": "src/quickshell/bar/BarModuleRegistry.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/bar/BarModuleRegistry.qml"
+    },
+    {
+      "path": "src/quickshell/bar/faces/bat/BatFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/bar/faces/bat/BatFace.qml"
+    },
+    {
+      "path": "src/quickshell/bar/faces/focus/FocusFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/bar/faces/focus/FocusFace.qml"
+    },
+    {
+      "path": "src/quickshell/bar/faces/info/InfoFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/bar/faces/info/InfoFace.qml"
+    },
+    {
+      "path": "src/quickshell/bar/faces/kb/KbFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/bar/faces/kb/KbFace.qml"
+    },
+    {
+      "path": "src/quickshell/bar/faces/media/MediaFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/bar/faces/media/MediaFace.qml"
+    },
+    {
+      "path": "src/quickshell/bar/faces/vis/VisFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/bar/faces/vis/VisFace.qml"
+    },
+    {
+      "path": "src/quickshell/bar/faces/vol/VolFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/bar/faces/vol/VolFace.qml"
+    },
+    {
+      "path": "src/quickshell/bar/faces/wifi/WifiFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/bar/faces/wifi/WifiFace.qml"
+    },
+    {
+      "path": "src/quickshell/calendar/CalendarPopup.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/calendar/CalendarPopup.qml"
+    },
+    {
+      "path": "src/quickshell/dock/Dock.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/dock/PythonDock.qml"
+    },
+    {
+      "path": "src/quickshell/guide/AboutTab.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/AboutTab.qml"
+    },
+    {
+      "path": "src/quickshell/guide/GuidePopup.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/GuidePopup.qml"
+    },
+    {
+      "path": "src/quickshell/guide/OnScreenDisplayTab.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/OnScreenDisplayTab.qml"
+    },
+    {
+      "path": "src/quickshell/guide/bar/general/BarGeneralState.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/bar/general/BarGeneralState.qml"
+    },
+    {
+      "path": "src/quickshell/guide/bar/modules/BarModuleStyleCard.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/bar/modules/BarModuleStyleCard.qml"
+    },
+    {
+      "path": "src/quickshell/guide/general/GeneralLocationSection.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/general/GeneralLocationSection.qml"
+    },
+    {
+      "path": "src/quickshell/guide/general/GeneralTab.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/general/GeneralTab.qml"
+    },
+    {
+      "path": "src/quickshell/guide/notifications/NotificationPositionRow.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/notifications/NotificationPositionRow.qml"
+    },
+    {
+      "path": "src/quickshell/guide/theme/ThemePresetsSection.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/theme/ThemePresetsSection.qml"
+    },
+    {
+      "path": "src/quickshell/guide/theme/ThemeTab.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/theme/ThemeTab.qml"
+    },
+    {
+      "path": "src/quickshell/guide/theme/ThemeTabState.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/theme/ThemeTabState.qml"
+    },
+    {
+      "path": "src/quickshell/guide/wellbeing/WellbeingBottomPanel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/wellbeing/WellbeingBottomPanel.qml"
+    },
+    {
+      "path": "src/quickshell/guide/wellbeing/WellbeingMidRow.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/wellbeing/WellbeingMidRow.qml"
+    },
+    {
+      "path": "src/quickshell/guide/wellbeing/WellbeingState.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/guide/wellbeing/WellbeingState.qml"
+    },
+    {
+      "path": "src/quickshell/media/MusicBottomHeader.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/media/MusicBottomHeader.qml"
+    },
+    {
+      "path": "src/quickshell/media/MusicCover.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/media/MusicCover.qml"
+    },
+    {
+      "path": "src/quickshell/media/MusicEqView.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/media/MusicEqView.qml"
+    },
+    {
+      "path": "src/quickshell/media/MusicEqualizerState.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/media/MusicEqualizerState.qml"
+    },
+    {
+      "path": "src/quickshell/media/art_fetch.sh",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/media/art_fetch.sh"
+    },
+    {
+      "path": "src/quickshell/media/equalizer.sh",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/media/equalizer.sh"
+    },
+    {
+      "path": "src/quickshell/network/NetworkCoreLayer.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/network/NetworkCoreLayer.qml"
+    },
+    {
+      "path": "src/quickshell/network/NetworkPopup.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/network/NetworkPopup.qml"
+    },
+    {
+      "path": "src/quickshell/notifications/Notification.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/notifications/Notification.qml"
+    },
+    {
+      "path": "src/quickshell/notifications/NotificationManager.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/notifications/NotificationManager.qml"
+    },
+    {
+      "path": "src/quickshell/notifications/styles/MaterialDecor.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/notifications/styles/MaterialDecor.qml"
+    },
+    {
+      "path": "src/quickshell/quickactions/actions/DrawAction.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/quickactions/actions/DrawAction.qml"
+    },
+    {
+      "path": "src/quickshell/reusables/behavior/Draggable.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/reusables/behavior/Draggable.qml"
+    },
+    {
+      "path": "src/quickshell/reusables/display/FlipIcon.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/reusables/display/FlipIcon.qml"
+    },
+    {
+      "path": "src/quickshell/reusables/display/GlassFill.qml",
+      "reason": "not allowed by the store's checks: repeating 450 ms Timer whose running (!rt.ready && rt.resolveAttempts < 24) is not bound to visibility or activity; gate it on visibility or activity, or list {\"item\": \"subshells/python\", \"check\": \"timer\", \"file\": \"qml/reusables/display/GlassFill.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/reusables/display/GlassFill.qml"
+    },
+    {
+      "path": "src/quickshell/reusables/display/MarqueeText.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/reusables/display/MarqueeText.qml"
+    },
+    {
+      "path": "src/quickshell/reusables/display/NotificationBox.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/reusables/display/NotificationBox.qml"
+    },
+    {
+      "path": "src/quickshell/reusables/display/WallpaperBlur.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/reusables/display/WallpaperBlur.qml"
+    },
+    {
+      "path": "src/quickshell/reusables/display/focustimer/FocusPomodoroPanel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml"
+    },
+    {
+      "path": "src/quickshell/reusables/guide/SettingsRow.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/reusables/guide/SettingsRow.qml"
+    },
+    {
+      "path": "src/quickshell/reusables/inputs/Dropdown.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/reusables/inputs/Dropdown.qml"
+    },
+    {
+      "path": "src/quickshell/reusables/inputs/Input.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/reusables/inputs/Input.qml"
+    },
+    {
+      "path": "src/quickshell/reusables/inputs/LyricsPicker.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/reusables/inputs/LyricsPicker.qml"
+    },
+    {
+      "path": "src/quickshell/reusables/inputs/NumberSelector.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/reusables/inputs/NumberSelector.qml"
+    },
+    {
+      "path": "src/quickshell/reusables/media/Visualizer.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/reusables/media/Visualizer.qml"
+    },
+    {
+      "path": "src/quickshell/singletons/audio/LyricsMatch.js",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/singletons/audio/LyricsMatch.js"
+    },
+    {
+      "path": "src/quickshell/singletons/system/FocusTimer.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/singletons/system/FocusTimer.qml"
+    },
+    {
+      "path": "src/quickshell/singletons/widgetcontrols/DockAppMenuController.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/singletons/widgetcontrols/DockAppMenuController.qml"
+    },
+    {
+      "path": "src/quickshell/singletons/widgetcontrols/OsdController.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/singletons/widgetcontrols/OsdController.qml"
+    },
+    {
+      "path": "src/quickshell/volume/VolumePopup.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/volume/VolumePopup.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/WidgetRegistry.qml",
+      "reason": "Ryoku's themes and widgets can no longer be read from it: src/quickshell/widgets/WidgetRegistry.qml: types.visualizer: unrecognised key 'defaultWidthRatio'",
+      "target": "qml/widgets/WidgetRegistry.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/battery/BatteryFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/battery/BatteryFace.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/clock/ClockFaceMaterialLumen.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/clock/ClockFaceMaterialLumen.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/github/GithubFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/github/GithubFace.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/image/ImageFaceBase.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/image/ImageFaceBase.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/music/MusicFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/music/MusicFace.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/music/MusicFaceLyrics.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/music/MusicFaceLyrics.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/music/MusicFaceRound.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/music/MusicFaceRound.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/notes/NotesFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/notes/NotesFace.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/text/TextFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/text/TextFace.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/usage/UsageFaceBase.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/usage/UsageFaceBase.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/usage/UsageFaceCircleBase.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/usage/UsageFaceCircleBase.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/user/UserFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/user/UserFace.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/user/UserFaceMaterial.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/user/UserFaceMaterial.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/weather/WeatherFaceCompact.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/weather/WeatherFaceCompact.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/weather/WeatherFaceFull.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/weather/WeatherFaceFull.qml"
+    },
+    {
+      "path": "src/quickshell/widgets/faces/weather/WeatherFaceRound.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/widgets/faces/weather/WeatherFaceRound.qml"
+    },
+    {
+      "path": "src/quickshell/singletons/info/SysData.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: formatGb (used by qml/quickactions/actions/SystemUsage.qml)",
+      "target": "qml/singletons/info/SysData.qml"
+    },
+    {
+      "path": "src/quickshell/singletons/system/Updater.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: kind (used by qml/guide/general/GeneralBehaviorSection.qml); progress (used by qml/guide/GuideSidebar.qml); state (used by qml/guide/GuideSidebar.qml)",
+      "target": "qml/singletons/system/Updater.qml"
+    },
+    {
+      "path": "src/quickshell/singletons/theme/ThemeBackend.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: accentColor (used by qml/bar/BarFaceBase.qml, qml/guide/bar/modules/BarWorkspacesCard.qml, qml/reusables/inputs/AccentSelector.qml); isAccentValue (used by qml/bar/BarFaceBase.qml, qml/guide/bar/modules/BarModulesSettings.qml)",
+      "target": "qml/singletons/theme/ThemeBackend.qml"
+    }
+  ],
+  "schema": 1
+}
