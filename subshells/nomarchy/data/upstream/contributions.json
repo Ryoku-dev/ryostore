@@ -271,7 +271,7 @@
       "kind": "dock",
       "id": "nomarchy-dock",
       "name": "Dock",
-      "description": "",
+      "description": "App dock shown on floating workspaces",
       "folder": "shell/plugins/dock",
       "entry": "qml/components/dock/nomarchy-dock/Main.qml"
     },
