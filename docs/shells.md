@@ -150,7 +150,28 @@ A wallpaper picker applies a wallpaper through Ryogami, with the `ryogami` verbs
 
 `dock`, `osd`, `notification`, `sidebar`, `recording` and `polkit`, selected by `shell.json` `dock.design` and `designs.<kind>`. The root is an `Item` or `Scope` that creates its own windows, or exposes `surface`.
 
-**Dock.** The entry root receives `screen`, `surfaceVisible` and `stageEditing`, and exposes `surface` (its `PanelWindow`). An optional `options` path under `qml/` supplies the design settings. Ryoku loads it only for the selected installed design; it receives a `page` string and `config`, and emits `pageRequested(string)` for nested pages. Omit `options` for shared placement/size controls alone.
+**Dock.** The entry root receives `screen`, `surfaceVisible` and `stageEditing`, and exposes `surface` (its `PanelWindow`).
+
+An optional `options` path under `qml/` supplies the selected design's settings.
+The dock part includes the page and its imports, so it must work on its own.
+For nested pages, declare `property string page: ""` and emit
+`pageRequested(string)`. A design with its own placement and behaviour settings
+can declare `readonly property bool ownsPlacement: true` on the options root
+to replace the shared controls. Bind to the same settings as the dock.
+
+If the design also owns its pins, expose `designId`, `pinnedApps` and
+`setPinnedApps(ids)` on the shared panel. Publish that panel as
+`shell.services.Dock.designActions` while it runs so Apps & Pinned can edit
+the same list as the dock menu. On teardown clear the reference only if
+it still points to this panel.
+
+The Stage Editor previews the actual dock. Give each dock window a
+`StageFramedLayer` from `shell.modules.stage.frame` with that output's name,
+size and dock edge. Bind the window's thickness to the layer's `extent`,
+place the dock in `rest`, and map pointer regions through `maskRect()`.
+While `framed` is true, reveal the dock on the overlay layer and keep its
+usual exclusive zone. This also applies to a shared panel that creates its
+own window per output, as in end-4-PC.
 
 **OSD.** The `OsdDesignLoader` contract: the root receives `kind`, `screen`, `us`, `shown`, `value`, `maxValue`, `muted`, `icon`, `iconSource` and `label`, and exposes `placement`, `reveal` and its implicit size. The keyboard-layout OSD stays Ryoku's.
 

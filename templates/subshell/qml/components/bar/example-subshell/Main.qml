@@ -13,7 +13,7 @@ PanelWindow {
     color: "transparent"
     implicitHeight: 44
     anchors { top: true; left: true; right: true }
-    WlrLayershell.namespace: "example-bar"
+    WlrLayershell.namespace: "example-subshell-bar"
 
     // Hub writes this item's settings page (data/settings/) here.
     FileView {

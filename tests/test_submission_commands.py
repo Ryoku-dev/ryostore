@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import unittest
 
-from test_submissions import BODY, HEAD
+from test_submissions import BODY
 
 
 SPEC = importlib.util.spec_from_file_location("submission_command", Path(__file__).resolve().parent.parent / "tools/submissions.py")
@@ -27,18 +27,18 @@ class LocalCommandTests(unittest.TestCase):
             git("init", "-b", "main")
             git("config", "user.name", "Test")
             git("config", "user.email", "test@example.com")
-            (root / "README.md").write_text("fixture\n")
+            item = root / "subshells/clock"
+            item.mkdir(parents=True)
+            (item / "item.toml").write_text('id = "clock"\nversion = "1.0.0"\n')
             git("add", ".")
             git("commit", "-m", "fixture")
             base = git("rev-parse", "HEAD")
-            item = root / "subshells/clock"
-            item.mkdir(parents=True)
             (item / "item.toml").write_text('id = "clock"\n')
             git("add", ".")
             git("commit", "-m", "item")
             head = git("rev-parse", "HEAD")
             body = root / "pr.md"
-            body.write_text(BODY.replace(HEAD, head))
+            body.write_text(BODY.replace("Ryoku: v2.0.0", f"Commit: {head}\nRyoku: v2.0.0"))
             original_root = command.ROOT
             command.ROOT = root
             try:
