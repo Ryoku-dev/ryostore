@@ -1,0 +1,25 @@
+{
+  "conflicts": [
+    {
+      "path": "sekaipop/modules/sekai/bar/TrayPopups.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/tansu/bar/TrayPopups.qml"
+    },
+    {
+      "path": "sekaipop/modules/sekai/quickPanel/QuickPanel.qml",
+      "reason": "6 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/tansu/quickPanel/QuickPanel.qml"
+    },
+    {
+      "path": "sekaipop/services/HyprmonService.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (hyprctl); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/tansu\", \"check\": \"compositor\", \"file\": \"qml/services/HyprmonService.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/services/HyprmonService.qml"
+    },
+    {
+      "path": "sekaipop/services/ThemeService.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: customIdFor (used by qml/services/PaletteService.qml); customList (used by qml/services/PaletteService.qml); customName (used by qml/services/PaletteService.qml); deleteCustom (used by qml/services/PaletteService.qml); isCustom (used by qml/services/PaletteService.qml); nextCustomName (used by qml/services/PaletteService.qml); renameCustom (used by qml/services/PaletteService.qml)",
+      "target": "qml/services/ThemeService.qml"
+    }
+  ],
+  "schema": 1
+}
