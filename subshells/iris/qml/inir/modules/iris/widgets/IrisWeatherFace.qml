@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import inir.services
 import inir.modules.common
+import inir.modules.common.functions
 import inir.modules.common.widgets
 import inir.modules.iris.style
 
@@ -383,7 +384,7 @@ IrisWidgetFace {
                         radius: IrisStyle.capsule(height)
                         gradient: Gradient {
                             orientation: Gradient.Horizontal
-                            GradientStop { position: 0; color: root.accent }
+                            GradientStop { position: 0; color: ColorUtils.mix(root.accent, root.inkSecondary, 0.62) }
                             GradientStop { position: 1; color: root.warm }
                         }
                     }

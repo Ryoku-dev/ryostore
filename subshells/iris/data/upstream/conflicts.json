@@ -1,0 +1,505 @@
+{
+  "conflicts": [
+    {
+      "path": "assets/wallpapers/120523661_p0.jpg",
+      "reason": "Mapped file missing from verified archive: assets/wallpapers/120523661_p0.jpg",
+      "target": "qml/inir/assets/wallpapers/120523661_p0.jpg"
+    },
+    {
+      "path": "modules/common/Directories.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/common/Directories.qml"
+    },
+    {
+      "path": "modules/common/ThemePresets.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/common/ThemePresets.qml"
+    },
+    {
+      "path": "modules/common/functions/Session.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/common/functions/Session.qml"
+    },
+    {
+      "path": "modules/common/functions/ShellExec.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/common/functions/ShellExec.qml"
+    },
+    {
+      "path": "modules/common/glyph/GlyphAtlas.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/common/widgets/qmldir; update both by hand",
+      "target": "qml/inir/modules/common/widgets/GlyphAtlas.qml"
+    },
+    {
+      "path": "modules/common/glyph/GlyphLookGrid.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/common/widgets/qmldir; update both by hand",
+      "target": "qml/inir/modules/common/widgets/GlyphLookGrid.qml"
+    },
+    {
+      "path": "modules/common/glyph/GlyphWord.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/common/widgets/qmldir; update both by hand",
+      "target": "qml/inir/modules/common/widgets/GlyphWord.qml"
+    },
+    {
+      "path": "modules/common/models/quickToggles/CloudflareWarpToggle.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/common/models/quickToggles/CloudflareWarpToggle.qml"
+    },
+    {
+      "path": "modules/common/models/quickToggles/ScreenSnipToggle.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/common/models/quickToggles/ScreenSnipToggle.qml"
+    },
+    {
+      "path": "modules/common/widgets/CavaSpectrum.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/common/widgets/CavaSpectrum.qml"
+    },
+    {
+      "path": "modules/common/widgets/CircularProgress.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/common/widgets/CircularProgress.qml"
+    },
+    {
+      "path": "modules/common/widgets/ContextMenu.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/common/widgets/ContextMenu.qml"
+    },
+    {
+      "path": "modules/common/widgets/GlyphArt.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/common/widgets/qmldir; update both by hand",
+      "target": "qml/inir/modules/common/widgets/GlyphArt.qml"
+    },
+    {
+      "path": "modules/common/widgets/LiveWindowCapture.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/common/widgets/LiveWindowCapture.qml"
+    },
+    {
+      "path": "modules/common/widgets/LiveWindowCaptureView.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/common/widgets/LiveWindowCaptureView.qml"
+    },
+    {
+      "path": "modules/common/widgets/LiveWindowCropView.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/common/widgets/LiveWindowCropView.qml"
+    },
+    {
+      "path": "modules/common/widgets/ThumbnailImage.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/common/widgets/ThumbnailImage.qml"
+    },
+    {
+      "path": "modules/common/widgets/WallpaperGlyphs.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/common/widgets/qmldir; update both by hand",
+      "target": "qml/inir/modules/common/widgets/WallpaperGlyphs.qml"
+    },
+    {
+      "path": "modules/common/widgets/WallpaperVideoTransition.qml",
+      "reason": "not allowed by the store's checks: 'Qt.resolvedUrl(\"wallpaperTransitions/\" + shaderName + \".frag.qsb\")' may load each of qml/inir/modules/common/widgets/wallpaperTransitions/Doom.frag.qsb, qml/inir/modules/common/widgets/wallpaperTransitions/Peel.frag.qsb, qml/inir/modules/common/widgets/wallpaperTransitions/circlePit.frag.qsb and 22 more, which part 'bar', 'bar', 'cheatsheet/iris-cheatsheet', 'cheatsheet/iris-cheatsheet', 'colorscheme/iris-angel', 'colorscheme/iris-angel-light', 'colorscheme/iris-ayu', 'colorscheme/iris-catppuccin-frappe', 'colorscheme/iris-catppuccin-latte', 'colorscheme/iris-catppuccin-macchiato', 'colorscheme/iris-catppuccin-mocha', 'colorscheme/iris-cobalt2', 'colorscheme/iris-crush-charm', 'colorscheme/iris-cursor', 'colorscheme/iris-dracula', 'colorscheme/iris-everforest', 'colorscheme/iris-fields-of-the-shire', 'colorscheme/iris-fields-of-the-shire-light', 'colorscheme/iris-flexoki', 'colorscheme/iris-github-dark', 'colorscheme/iris-gruvbox-dark', 'colorscheme/iris-gruvbox-material', 'colorscheme/iris-iris-ink', 'colorscheme/iris-kanagawa', 'colorscheme/iris-kanagawa-dragon', 'colorscheme/iris-lucent-orng', 'colorscheme/iris-material-black', 'colorscheme/iris-material-ocean', 'colorscheme/iris-matrix', 'colorscheme/iris-mercury', 'colorscheme/iris-monokai', 'colorscheme/iris-monokai-pro', 'colorscheme/iris-nightowl', 'colorscheme/iris-nord', 'colorscheme/iris-one-dark', 'colorscheme/iris-orng', 'colorscheme/iris-osaka-jade', 'colorscheme/iris-palenight', 'colorscheme/iris-regalia', 'colorscheme/iris-regalia-ivory', 'colorscheme/iris-rose-pine', 'colorscheme/iris-sakura', 'colorscheme/iris-samurai', 'colorscheme/iris-solarized-dark', 'colorscheme/iris-synthwave84', 'colorscheme/iris-tokyo-night', 'colorscheme/iris-vercel', 'colorscheme/iris-vesper', 'colorscheme/iris-vitesse-dark', 'colorscheme/iris-vitesse-light', 'colorscheme/iris-zen-garden', 'colorscheme/iris-zenburn', 'desktopWidgets/inir', 'desktopWidgets/inir', 'dock/shima', 'dock/shima', 'launcher/spotlight', 'launcher/spotlight', 'osd/iris-onscreendisplay', 'osd/iris-onscreendisplay', 'overview/iris-orbit', 'overview/iris-orbit', 'polkit/iris-polkit', 'polkit/iris-polkit', 'powerMenu/iris-session', 'powerMenu/iris-session', 'preset/iris-adaptive', 'preset/iris-afterglow', 'preset/iris-airisu', 'preset/iris-angel', 'preset/iris-angel-light', 'preset/iris-aurora', 'preset/iris-ayu', 'preset/iris-catppuccin-frappe', 'preset/iris-catppuccin-latte', 'preset/iris-catppuccin-macchiato', 'preset/iris-catppuccin-mocha', 'preset/iris-cobalt2', 'preset/iris-crush-charm', 'preset/iris-cursor', 'preset/iris-daybreak', 'preset/iris-default', 'preset/iris-dracula', 'preset/iris-everforest', 'preset/iris-faded-light', 'preset/iris-fields-of-the-shire', 'preset/iris-fields-of-the-shire-light', 'preset/iris-film-burn', 'preset/iris-flexoki', 'preset/iris-frost', 'preset/iris-github-dark', 'preset/iris-grain-orb', 'preset/iris-gruvbox-dark', 'preset/iris-gruvbox-material', 'preset/iris-horizon', 'preset/iris-inir', 'preset/iris-ink', 'preset/iris-kanagawa', 'preset/iris-kanagawa-dragon', 'preset/iris-liquid-glass', 'preset/iris-lucent-orng', 'preset/iris-lume', 'preset/iris-magical-girl', 'preset/iris-material-black', 'preset/iris-material-ocean', 'preset/iris-matrix', 'preset/iris-meadow', 'preset/iris-mercury', 'preset/iris-monokai', 'preset/iris-monokai-pro', 'preset/iris-monolith', 'preset/iris-neo-tokyo', 'preset/iris-nightowl', 'preset/iris-nord', 'preset/iris-obsidian', 'preset/iris-one-dark', 'preset/iris-orng', 'preset/iris-osaka-jade', 'preset/iris-palenight', 'preset/iris-polaroid', 'preset/iris-regalia', 'preset/iris-regalia-ivory', 'preset/iris-rose-pine', 'preset/iris-sakura', 'preset/iris-sakura-look', 'preset/iris-samurai', 'preset/iris-shima', 'preset/iris-signal', 'preset/iris-solarized-dark', 'preset/iris-spirit-forest', 'preset/iris-synthwave84', 'preset/iris-terminal', 'preset/iris-tokyo-night', 'preset/iris-twilight', 'preset/iris-unit-01', 'preset/iris-vercel', 'preset/iris-vesper', 'preset/iris-vitesse-dark', 'preset/iris-vitesse-light', 'preset/iris-y2k', 'preset/iris-zen-garden', 'preset/iris-zenburn', 'sidebar/iris-control-center', 'sidebar/iris-control-center', 'wallpaperPicker/iris-wallpapers', 'wallpaperPicker/iris-wallpapers' does not hold; declare it with the row's include, [shell] barInclude or [shell] shared",
+      "target": "qml/inir/modules/common/widgets/WallpaperVideoTransition.qml"
+    },
+    {
+      "path": "modules/shared/mediaControls/MediaControls.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/mediaControls/MediaControls.qml"
+    },
+    {
+      "path": "modules/shared/regionSelector/RegionSelectorRouter.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/regionSelector/RegionSelectorRouter.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/ShellIrisPanelsImpl.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/ShellIrisPanelsImpl.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/background/IrisDesktopActions.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/background/IrisDesktopActions.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/bar/IrisBar.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/inir/modules/iris/bar/IrisBar.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/bar/IrisIsland.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/bar/IrisIsland.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/bar/island/IslandActivityPage.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/bar/island/IslandActivityPage.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/bar/island/IslandBarZones.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/bar/island/IslandBarZones.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/bar/island/IslandDesktopPage.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/bar/island/IslandDesktopPage.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/bar/island/IslandLiveGrid.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/bar/island/IslandLiveGrid.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/bar/island/IslandShelfPage.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/bar/island/IslandShelfPage.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/bar/island/designs/ledger/Desktop.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/bar/island/designs/ledger/Desktop.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/bar/island/designs/tiles/Desktop.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/bar/island/designs/tiles/Desktop.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/components/IrisArtwork.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/components/IrisArtwork.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/components/IrisColumnStrip.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/components/IrisColumnStrip.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/components/IrisGlassEdge.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/components/IrisGlassEdge.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/control/IrisControlGrid.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/control/IrisControlGrid.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/control/IrisControlOptions.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/control/IrisControlOptions.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/control/IrisQuickPanel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/control/IrisQuickPanel.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/dock/IrisDock.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/dock/IrisDock.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/edit/IrisEditBar.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/edit/IrisEditBar.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/edit/IrisEditRows.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/edit/IrisEditRows.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/edit/IrisShelfOptions.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/iris/edit/qmldir; update both by hand",
+      "target": "qml/inir/modules/iris/edit/IrisShelfOptions.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/edit/IrisWidgetSheet.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/iris/edit/qmldir; update both by hand",
+      "target": "qml/inir/modules/iris/edit/IrisWidgetSheet.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/edit/IrisWidgetShelf.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/iris/edit/qmldir; update both by hand",
+      "target": "qml/inir/modules/iris/edit/IrisWidgetShelf.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/notificationPopup/IrisBanners.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/notificationPopup/IrisBanners.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/notificationPopup/IrisNotificationPopup.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/notificationPopup/IrisNotificationPopup.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/onScreenDisplay/IrisOSD.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/onScreenDisplay/IrisOSD.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/orbit/IrisOrbitThumb.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/orbit/IrisOrbitThumb.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/palette/IrisPalette.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/palette/IrisPalette.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/pieces/IrisPieces.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/pieces/IrisPieces.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/preview/IrisGroupPreview.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/preview/IrisGroupPreview.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/preview/scenes/BarZonesScene.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/preview/scenes/BarZonesScene.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/prism/controls/PrismDesigns.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/iris/prism/controls/qmldir; update both by hand",
+      "target": "qml/inir/modules/iris/prism/controls/PrismDesigns.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/prism/controls/PrismModes.qml",
+      "reason": "not allowed by the store's checks: relative import 'root:modules/common/glyph/GlyphArt.js' must be relative to the item",
+      "target": "qml/inir/modules/iris/prism/controls/PrismModes.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/prism/fx/PrismRefraction.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/iris/prism/fx/qmldir; update both by hand",
+      "target": "qml/inir/modules/iris/prism/fx/PrismRefraction.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/prism/model/PrismModel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/prism/model/PrismModel.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/prism/parts/PrismHeading.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/iris/prism/parts/qmldir; update both by hand",
+      "target": "qml/inir/modules/iris/prism/parts/PrismHeading.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/prism/parts/PrismHero.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/iris/prism/parts/qmldir; update both by hand",
+      "target": "qml/inir/modules/iris/prism/parts/PrismHero.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/prism/parts/PrismHomeDeck.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/iris/prism/parts/qmldir; update both by hand",
+      "target": "qml/inir/modules/iris/prism/parts/PrismHomeDeck.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/prism/parts/PrismNextGroup.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/iris/prism/parts/qmldir; update both by hand",
+      "target": "qml/inir/modules/iris/prism/parts/PrismNextGroup.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/prism/parts/PrismRail.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/iris/prism/parts/qmldir; update both by hand",
+      "target": "qml/inir/modules/iris/prism/parts/PrismRail.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/prism/parts/PrismThumb.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/inir/modules/iris/prism/parts/qmldir; update both by hand",
+      "target": "qml/inir/modules/iris/prism/parts/PrismThumb.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/screens/IrisRest.qml",
+      "reason": "not allowed by the store's checks: QML module 'inir.modules.shared.rest' is not a platform module, a folder under one of [shell] modules, or listed in requires.qmlModules",
+      "target": "qml/inir/modules/iris/screens/IrisRest.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/session/IrisSessionScreen.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/session/IrisSessionScreen.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/settings/IrisAboutPage.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/settings/IrisAboutPage.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/settings/IrisOptions.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/settings/IrisOptions.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/settings/IrisShortcutsPage.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/settings/IrisShortcutsPage.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/settings/IrisThemes.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/settings/IrisThemes.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/settings/IrisWallpaperCard.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/settings/IrisWallpaperCard.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/settings/IrisWindowRules.qml",
+      "reason": "not allowed by the store's checks: calls niri directly (niri msg); declare requires.windowManager = \"niri\", gate the part that reaches it on niri and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/iris\", \"check\": \"compositor\", \"file\": \"qml/inir/modules/iris/settings/IrisWindowRules.qml\", \"key\": \"niri\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/inir/modules/iris/settings/IrisWindowRules.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/sidebar/IrisSidebarSection.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/sidebar/IrisSidebarSection.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/stage/IrisCardContent.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/stage/IrisCardContent.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/wallpaper/IrisWallpaperPicker.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/wallpaper/IrisWallpaperPicker.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/wallpaper/WallpaperEngine.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/wallpaper/WallpaperEngine.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/widgets/IrisDayFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/widgets/IrisDayFace.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/widgets/IrisNowPlayingFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/widgets/IrisNowPlayingFace.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/widgets/IrisWidgetControls.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/widgets/IrisWidgetControls.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/widgets/IrisWidgetFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/widgets/IrisWidgetFace.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/widgets/IrisWidgetGallery.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/inir/modules/iris/widgets/IrisWidgetGallery.qml"
+    },
+    {
+      "path": "GlobalStates.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: bootGreetingStill (used by qml/inir/modules/iris/screens/IrisWelcome.qml); desktopReady (used by qml/inir/modules/iris/screens/IrisWelcome.qml)",
+      "target": "qml/inir/GlobalStates.qml"
+    },
+    {
+      "path": "modules/common/Appearance.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: familyNativeGlass (used by qml/inir/modules/common/widgets/PopupToolTip.qml, qml/inir/modules/common/widgets/StyledRectangularShadow.qml); glassBorder (used by qml/inir/modules/mediaControls/PlayerControl.qml); glassTint (used by qml/inir/modules/common/m3/M3ToolTip.qml, qml/inir/modules/common/widgets/GlassBackground.qml, qml/inir/modules/common/widgets/StyledToolTipContent.qml and more); liquidEverywhere (used by qml/inir/modules/common/widgets/GlassBackground.qml); umbrielNativeGlass (used by qml/inir/modules/common/widgets/StyledRectangularShadow.qml)",
+      "target": "qml/inir/modules/common/Appearance.qml"
+    },
+    {
+      "path": "modules/common/Config.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: _isQtObject (used by qml/inir/modules/common/ConfigFactory.qml); _plain (used by qml/inir/modules/common/ConfigFactory.qml); family (used by qml/inir/modules/common/widgets/GlassBackground.qml)",
+      "target": "qml/inir/modules/common/Config.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/style/IrisCompositorBlur.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: background (used by qml/inir/modules/iris/widgets/IrisWidgetPlate.qml)",
+      "target": "qml/inir/modules/iris/style/IrisCompositorBlur.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/style/IrisDesign.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: light (used by qml/inir/modules/iris/widgets/PrismBody.qml)",
+      "target": "qml/inir/modules/iris/style/IrisDesign.qml"
+    },
+    {
+      "path": "snowarch/inir-hub:families/iris/style/IrisStyle.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: classicFills (used by qml/inir/modules/iris/prism/core/PrismTheme.qml); coverMelts (used by qml/inir/modules/iris/bar/island/IslandMediaPage.qml, qml/inir/modules/iris/components/IrisMediaCard.qml); coverRound (used by qml/inir/modules/iris/bar/island/IslandCompactColumn.qml, qml/inir/modules/iris/bar/island/IslandMediaPage.qml, qml/inir/modules/iris/components/IrisMediaCard.qml); lens (used by qml/inir/modules/iris/field/IrisField.qml); liquidGlass (used by qml/inir/modules/iris/components/IrisGlassPane.qml, qml/inir/modules/iris/components/IrisWallpaperView.qml, qml/inir/modules/iris/field/IrisField.qml and more); liquidVeil (used by qml/inir/modules/iris/preview/scenes/WidgetsScene.qml, qml/inir/modules/iris/widgets/IrisWidgetPlate.qml); materialFill (used by qml/inir/modules/iris/prism/core/PrismTheme.qml); materialRest (used by qml/inir/modules/iris/prism/core/PrismTheme.qml); materialSheet (used by qml/inir/modules/iris/prism/core/PrismTheme.qml); oklchOf (used by qml/inir/modules/iris/components/IrisLight.qml); posterGround (used by qml/inir/modules/iris/components/IrisPosterCard.qml, qml/inir/modules/iris/prism/parts/PrismIslandFaces.qml, qml/inir/modules/iris/welcome/IrisWelcomeShell.qml); quietHover (used by qml/inir/modules/iris/components/IrisControlRow.qml, qml/inir/modules/iris/components/IrisSegmented.qml, qml/inir/modules/iris/settings/IrisAutostartList.qml and more); rinLiquid (used by qml/inir/modules/iris/prism/core/PrismTheme.qml); tintWash (used by qml/inir/modules/iris/settings/IrisBindInspector.qml, qml/inir/modules/iris/settings/IrisKeyboardMap.qml, qml/inir/modules/iris/settings/IrisMouseMap.qml); wallpaperOnMedia (used by qml/inir/modules/iris/lock/IrisLockOptions.qml, qml/inir/modules/iris/prism/parts/PrismLockHero.qml); wallpaperTone (used by qml/inir/modules/iris/components/IrisLight.qml, qml/inir/modules/iris/prism/core/PrismTheme.qml); widgetPaletteFor (used by qml/inir/modules/iris/widgets/IrisWidgetLook.qml); widgetRoleFor (used by qml/inir/modules/iris/widgets/IrisWidgetLook.qml)",
+      "target": "qml/inir/modules/iris/style/IrisStyle.qml"
+    },
+    {
+      "path": "services/CompositorConfig.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: bind (used by qml/inir/modules/iris/settings/IrisBindInspector.qml); displayFacts (used by qml/inir/modules/iris/prism/parts/PrismDisplayHero.qml, qml/inir/modules/iris/settings/IrisDisplayFacts.qml); layoutModes (used by qml/inir/modules/iris/settings/IrisLayoutModes.qml); own (used by qml/inir/modules/iris/settings/IrisKeyboardMap.qml); rinOwnBinds (used by qml/inir/modules/iris/settings/IrisKeyboardMap.qml); watchDisplays (used by qml/inir/modules/iris/prism/parts/PrismDisplayHero.qml, qml/inir/modules/iris/settings/IrisDisplayFacts.qml); watchEvery (used by qml/inir/modules/iris/prism/parts/PrismDisplayHero.qml, qml/inir/modules/iris/settings/IrisDisplayFacts.qml)",
+      "target": "qml/inir/services/CompositorConfig.qml"
+    },
+    {
+      "path": "services/CompositorService.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: activateJayWorkspaceOnOutput (used by qml/inir/modules/iris/bar/island/IslandWorkspaces.qml); blurRegions (used by qml/inir/modules/common/widgets/PopupToolTip.qml); isJay (used by qml/inir/modules/iris/bar/island/IslandWorkspaces.qml); isNiri (used by qml/inir/modules/iris/dock/IrisDockOrder.qml); isRin (used by qml/inir/modules/iris/critical/IrisVerbs.qml, qml/inir/modules/iris/field/IrisBlurRegion.qml, qml/inir/modules/iris/frame/IrisFrame.qml and more); isUmbriel (used by qml/inir/modules/iris/prism/core/PrismTheme.qml); jayWorkspaceWindows (used by qml/inir/modules/iris/bar/island/IslandWorkspaces.qml); niriNative (used by qml/inir/modules/iris/settings/IrisBindInspector.qml, qml/inir/modules/iris/settings/IrisMouseMap.qml); workspaceEmptyOnOutput (used by qml/inir/modules/iris/settings/IrisSettings.qml, qml/inir/modules/iris/stage/IrisStage.qml)",
+      "target": "qml/inir/services/CompositorService.qml"
+    },
+    {
+      "path": "services/DateTime.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: uptimeDisplay (used by qml/inir/modules/iris/bar/island/IslandDashboard.qml, qml/inir/modules/iris/preview/scenes/IslandPageScene.qml, qml/inir/modules/iris/widgets/IrisProfileFace.qml and more)",
+      "target": "qml/inir/services/DateTime.qml"
+    },
+    {
+      "path": "services/DesktopEditHistory.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: canRedo (used by qml/inir/modules/iris/edit/IrisWidgetBar.qml); canUndo (used by qml/inir/modules/iris/edit/IrisWidgetBar.qml); cancel (used by qml/inir/modules/iris/edit/IrisWidgetBar.qml); changed (used by qml/inir/modules/iris/edit/IrisWidgetBar.qml); exitPending (used by qml/inir/modules/iris/edit/IrisWidgetBar.qml); finish (used by qml/inir/modules/iris/background/IrisDesktopMenuPart.qml, qml/inir/modules/iris/edit/IrisWidgetBar.qml); optionChanged (used by qml/inir/modules/iris/edit/IrisSheetRows.qml); requestClose (used by qml/inir/modules/iris/edit/IrisWidgetBar.qml); revertOption (used by qml/inir/modules/iris/edit/IrisSheetRows.qml); trackBasePaths (used by qml/inir/modules/iris/edit/IrisSheetRows.qml, qml/inir/modules/iris/settings/IrisDockPinned.qml, qml/inir/modules/iris/settings/IrisSetting.qml)",
+      "target": "qml/inir/services/DesktopEditHistory.qml"
+    },
+    {
+      "path": "services/DesktopEditStage.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: setAside (used by qml/inir/modules/iris/edit/IrisWidgetBar.qml); setTiles (used by qml/inir/modules/iris/edit/IrisWidgetBar.qml)",
+      "target": "qml/inir/services/DesktopEditStage.qml"
+    },
+    {
+      "path": "services/Hub.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: approveUpdate (used by qml/inir/modules/iris/settings/IrisHubPage.qml); authorLinks (used by qml/inir/modules/iris/settings/IrisHubPage.qml); installCount (used by qml/inir/modules/iris/settings/IrisHubPage.qml); readyUpdates (used by qml/inir/modules/iris/settings/IrisHubPage.qml); reviewOf (used by qml/inir/modules/iris/settings/IrisHubPage.qml); reviewText (used by qml/inir/modules/iris/settings/IrisHubPage.qml); supportLinks (used by qml/inir/modules/iris/settings/IrisHubPage.qml)",
+      "target": "qml/inir/services/Hub.qml"
+    },
+    {
+      "path": "services/MaterialThemeLoader.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: holdRecolour (used by qml/inir/modules/common/widgets/PaletteFade.qml); releaseRecolour (used by qml/inir/modules/common/widgets/PaletteFade.qml)",
+      "target": "qml/inir/services/MaterialThemeLoader.qml"
+    },
+    {
+      "path": "services/MprisController.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: selectablePlayers (used by qml/inir/modules/mediaControls/components/PlayerPager.qml)",
+      "target": "qml/inir/services/MprisController.qml"
+    },
+    {
+      "path": "services/Notifications.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: gameModeSuppressionActive (used by qml/inir/modules/iris/prism/parts/PrismAside.qml); quietHoursActive (used by qml/inir/modules/iris/prism/parts/PrismAside.qml); sendTestNotifications (used by qml/inir/modules/iris/prism/PrismPanel.qml)",
+      "target": "qml/inir/services/Notifications.qml"
+    },
+    {
+      "path": "services/TimerService.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: adjustPomodoroLap (used by qml/inir/modules/iris/widgets/IrisTimerFace.qml, qml/inir/modules/iris/widgets/prism/PrismTimer.qml)",
+      "target": "qml/inir/services/TimerService.qml"
+    },
+    {
+      "path": "services/Translation.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: activeTranslations (used by qml/inir/modules/iris/settings/IrisSearch.qml, qml/inir/modules/iris/settings/IrisSettings.qml); languageCode (used by qml/inir/modules/iris/settings/IrisKeyboardMap.qml); trLabel (used by qml/inir/modules/iris/settings/IrisBindInspector.qml)",
+      "target": "qml/inir/services/Translation.qml"
+    },
+    {
+      "path": "services/Wallhaven.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: catalogCachedImage (used by qml/inir/modules/common/widgets/CatalogImageSource.qml); catalogNeedsAgent (used by qml/inir/modules/common/widgets/CatalogImageSource.qml); openBrowser (used by qml/inir/modules/iris/wallpaper/WallpaperBrowser.qml, qml/inir/modules/iris/wallpaper/WallpaperMosaic.qml, qml/inir/modules/iris/wallpaper/WallpaperReel.qml); requestCatalogImage (used by qml/inir/modules/common/widgets/CatalogImageSource.qml)",
+      "target": "qml/inir/services/Wallhaven.qml"
+    },
+    {
+      "path": "services/Wallpapers.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: clearGlyphPhase (used by qml/inir/modules/common/glyph/WallpaperGlyphs.qml); clearVideoSource (used by qml/inir/modules/common/widgets/VideoCrossfader.qml); configuredTransitionDuration (used by qml/inir/modules/common/widgets/VideoCrossfader.qml, qml/inir/modules/common/widgets/WallpaperCrossfader.qml, qml/inir/modules/common/widgets/WallpaperMediaHandoff.qml and more); familyTarget (used by qml/inir/modules/iris/welcome/IrisWelcomeAppearance.qml); fileRevisions (used by qml/inir/modules/common/widgets/VideoCrossfader.qml); glyphPhases (used by qml/inir/modules/common/glyph/WallpaperGlyphs.qml, qml/inir/modules/common/widgets/EffectiveWallpaperView.qml); imageFillFor (used by qml/inir/modules/common/widgets/EffectiveWallpaperView.qml); internalPreviewPath (used by qml/inir/modules/iris/components/IrisPosterCard.qml); pictureUnreadable (used by qml/inir/modules/common/widgets/WallpaperCrossfader.qml, qml/inir/modules/iris/prism/fx/PrismEditorialImage.qml); previewDuration (used by qml/inir/modules/common/widgets/WallpaperMediaHandoff.qml); publishGlyphPhase (used by qml/inir/modules/common/glyph/WallpaperGlyphs.qml); publishVideoSource (used by qml/inir/modules/common/widgets/VideoCrossfader.qml); setVideoPlaybackDemand (used by qml/inir/modules/common/widgets/VideoCrossfader.qml); stillPathFor (used by qml/inir/modules/common/widgets/WallpaperCrossfader.qml, qml/inir/modules/iris/prism/fx/PrismEditorialImage.qml); stillRevision (used by qml/inir/modules/common/widgets/WallpaperCrossfader.qml); transitionEnabled (used by qml/inir/modules/common/widgets/WallpaperMediaHandoff.qml); transitionMs (used by qml/inir/modules/common/widgets/PaletteFade.qml, qml/inir/modules/iris/background/IrisBackground.qml); transitionType (used by qml/inir/modules/common/widgets/WallpaperMediaHandoff.qml); videoFillFor (used by qml/inir/modules/common/widgets/EffectiveWallpaperView.qml); videoPlaybackFailed (used by qml/inir/modules/common/widgets/VideoCrossfader.qml); videoPlaybackRequest (used by qml/inir/modules/common/widgets/VideoCrossfader.qml); videoSources (used by qml/inir/modules/common/widgets/VideoCrossfader.qml)",
+      "target": "qml/inir/services/Wallpapers.qml"
+    },
+    {
+      "path": "services/deferred/AnimeService.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: coverSource (used by qml/inir/modules/iris/components/IrisBubbleFace.qml, qml/inir/modules/iris/state/AnimeWatch.qml, qml/inir/modules/iris/wallpaper/WallpaperContext.qml)",
+      "target": "qml/inir/services/deferred/AnimeService.qml"
+    }
+  ],
+  "schema": 1
+}

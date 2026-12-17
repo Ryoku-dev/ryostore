@@ -28,7 +28,7 @@ Item {
     PlatformShape.StyleRect {
         anchors.fill: parent
         radius: row.plateRadius
-        color: tap.pressed ? IrisStyle.fillActive : hover.hovered && row.available ? IrisStyle.fillQuiet : "transparent"
+        color: tap.pressed ? IrisStyle.fillActive : hover.hovered && row.available ? IrisStyle.quietHover : "transparent"
         Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
     }
     RowLayout {

@@ -7,6 +7,8 @@ import inir.modules.common
 import inir.modules.iris.frame
 import inir.modules.iris.components
 import inir.modules.iris.field as Field
+import inir.modules.iris.state
+import inir.services
 
 PanelWindow {
     id: root
@@ -36,7 +38,8 @@ PanelWindow {
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.namespace: "quickshell:iris-settings"
     WlrLayershell.layer: GlobalStates.settingsNativeDialogOpen ? WlrLayer.Bottom : WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: GlobalStates.settingsNativeDialogOpen ? WlrKeyboardFocus.None : WlrKeyboardFocus.Exclusive
+    // iris-overlay-place: IrisSettings' frame (an IrisMorphSurface with overlay: true) stands over the chassis.
+    WlrLayershell.keyboardFocus: PolkitService.active || IrisState.menusUp > 0 ? WlrKeyboardFocus.None : GlobalStates.settingsNativeDialogOpen ? WlrKeyboardFocus.None : WlrKeyboardFocus.Exclusive
     mask: GlobalStates.settingsOverlayOpen && body.frame.armed ? null : frameRegion
 
     Region {
