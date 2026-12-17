@@ -4387,7 +4387,7 @@ Scope {
     }
     // System notifications get the UI sound; apps (Discord, Spotify, browsers…) play their own, so they stay silent here
     readonly property var systemNotifApps: ["", "macbar", "macshell", "settings", "system", "notify-send", "networkmanager", "network",
-        "power", "upower", "battery", "udiskie", "udisks", "disks", "polkit", "systemd", "screenshot", "grim", "hyprland", "bluetooth", "blueman", "updates", "pacman"]
+        "power", "upower", "battery", "udiskie", "udisks", "disks", "polkit", "systemd", "screenshot", "grim", "hyprland", "bluetooth", "blueman", "updates"]
     function isSystemNotif(n) {
         var app = (n.appName || "").toLowerCase();
         try { if (n.hints && (n.hints["sound-file"] || n.hints["sound-name"])) return false; } catch (e) {}

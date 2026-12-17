@@ -60,7 +60,7 @@ All enhanced QML, assets, shaders, preferences and helper code are in
 ```sh
 node --test tests/enhanced.test.mjs
 python3 -m unittest discover -s tests -p 'test_*.py'
-bash tests/enhanced-install /path/to/unmodified/ryoku/shell/quickshell/shell /path/to/ryostore-content
+python3 tests/enhanced-install.py /path/to/unmodified/ryoku/shell/quickshell/shell /path/to/ryostore-content
 ```
 
 The install test refuses a core with the old standalone or enhanced module
