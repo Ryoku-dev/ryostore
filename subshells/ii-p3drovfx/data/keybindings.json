@@ -11271,6 +11271,1118 @@
       ],
       "path": "qml/ryoku/StandaloneApps.qml",
       "sha256": "f0735f68a7c1da191993be737e4e618f712d5c5a1583a9d468bb2d2db70b8f39"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ (stepRow.modelData.taskId ? StudyService.linksOf({ type: \"task\", id: stepRow.modelData.taskId }).filter(ref => ref.type !== \"space\").length : 0))",
+          "id": "88c7c6e17fb16324",
+          "line": 627,
+          "source": "apps/calendar/dashboard/spaces/SpaceSheet.qml"
+        }
+      ],
+      "path": "apps/calendar/dashboard/spaces/SpaceSheet.qml",
+      "sha256": "a24deab66801e10b56f405a4be2ac0a400a9dbb5e460db85e849a4713d9229be"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "977a8780c916d29b",
+          "line": 717,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "9c48ef2637af28a1",
+          "line": 718,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "3acedda09792b00c",
+          "line": 726,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "CTRL+L",
+          "definition": "sequence: \"Ctrl+L\"",
+          "id": "acc1f3284510cf4d",
+          "line": 727,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "6d998342fb19c911",
+          "line": 735,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "CTRL+F",
+          "definition": "sequence: \"Ctrl+F\"",
+          "id": "58264a10f5885519",
+          "line": 736,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "6d72e21b98b9d835",
+          "line": 742,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "CTRL+H",
+          "definition": "sequence: \"Ctrl+H\"",
+          "id": "1282ce74a6173a37",
+          "line": 743,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "72a79078e0a59cf8",
+          "line": 749,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+N",
+          "definition": "sequence: \"Ctrl+Shift+N\"",
+          "id": "4571c44de96bf7f3",
+          "line": 750,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "ALT+LEFT",
+          "definition": "Shortcut { sequence: \"Alt+Left\"; onActivated: root.goBack() }",
+          "id": "76be19a3b4d3968c",
+          "line": 757,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "ALT+RIGHT",
+          "definition": "Shortcut { sequence: \"Alt+Right\"; onActivated: root.goForward() }",
+          "id": "da1fd3c470f9fc6e",
+          "line": 758,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "ALT+UP",
+          "definition": "Shortcut { sequence: \"Alt+Up\"; onActivated: root.goUp() }",
+          "id": "27e008170d1e9291",
+          "line": 759,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "86ecb5efdd50d75a",
+          "line": 760,
+          "source": "apps/filemanager-picker.qml"
+        },
+        {
+          "chord": "RETURN",
+          "definition": "sequence: \"Return\"",
+          "id": "5f25c029d7753b74",
+          "line": 761,
+          "source": "apps/filemanager-picker.qml"
+        }
+      ],
+      "path": "apps/filemanager-picker.qml",
+      "sha256": "d74aff7c175f76822008d9a9f1a842dcd88aa6fe140b21bf354a1fdb1692a0cc"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "cb9263cac35b5351",
+          "line": 301,
+          "source": "apps/notes/NotesAppContent.qml"
+        },
+        {
+          "chord": "CTRL+N",
+          "definition": "sequences: [\"Ctrl+N\"]",
+          "id": "a099ef8c606ee1f3",
+          "line": 302,
+          "source": "apps/notes/NotesAppContent.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "fa0758233aee7b19",
+          "line": 307,
+          "source": "apps/notes/NotesAppContent.qml"
+        },
+        {
+          "chord": "CTRL+F",
+          "definition": "sequences: [\"Ctrl+F\"]",
+          "id": "e488a99ab9f36f58",
+          "line": 308,
+          "source": "apps/notes/NotesAppContent.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "18d5f937cb9008c8",
+          "line": 313,
+          "source": "apps/notes/NotesAppContent.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+F",
+          "definition": "sequences: [\"Ctrl+Shift+F\"]",
+          "id": "424c20323466d9d5",
+          "line": 314,
+          "source": "apps/notes/NotesAppContent.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "bd0ccac3cae3fdf7",
+          "line": 319,
+          "source": "apps/notes/NotesAppContent.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequences: [\"Escape\"]",
+          "id": "167855cd87198042",
+          "line": 320,
+          "source": "apps/notes/NotesAppContent.qml"
+        }
+      ],
+      "path": "apps/notes/NotesAppContent.qml",
+      "sha256": "e3c667db54fd115107a2fb4616636441cb6c68565de07bc061b6996292e65c1b"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \"|| hyprctl eval 'hl.config({ decoration = { blur = { enabled = true } } })'\"]);",
+          "id": "0ad62e5e0633afc0",
+          "line": 383,
+          "source": "modules/common/Appearance.qml"
+        }
+      ],
+      "path": "modules/common/Appearance.qml",
+      "sha256": "8405c0ce209032cb07b3c0f2fd338a717913a053c7387b49b6aac289304af205"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "ALT+BIND = SUPER SHIFT, T, EXEC, KITTY\\NBINDL = , PRINT, EXEC, GRIM\\NSUPER+Q: KILLACTIVE\\NCTRL+DELETE → EXIT\\NHL.BIND(\\",
+          "definition": "sampleInput: \"bind = SUPER SHIFT, T, exec, kitty\\nbindl = , Print, exec, grim\\nSuper+Q: killactive\\nCtrl+Alt+Delete → exit\\nhl.bind(\\\"SUPER + D\\\", hl.dsp.window.float({ action = \\\"toggle\\\" }))\\nbind = SUPER, B, movefocsu, l\",",
+          "id": "b7e1bf4f98b3dde9",
+          "line": 1399,
+          "source": "modules/common/DevToolsRegistry.qml"
+        }
+      ],
+      "path": "modules/common/DevToolsRegistry.qml",
+      "sha256": "044a6c3856e46198c4054b8d233f9a209916d69c24f15bd8b6f31c2eb85b1413"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ `M${cx - r} ${cy}A${r} ${r} 0 1 0 ${cx + r} ${cy}A${r} ${r} 0 1 0 ${cx - r} ${cy}Z`",
+          "id": "ea74abd49ebc8452",
+          "line": 816,
+          "source": "modules/common/draw/LiveDrawWindow.qml"
+        }
+      ],
+      "path": "modules/common/draw/LiveDrawWindow.qml",
+      "sha256": "f998034cb4f01c0dc4445e50136c2a36699a1abc5f074eb9b6af277784b115ae"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ `${cleanup}`];",
+          "id": "52fb1df5e70d1ae7",
+          "line": 95,
+          "source": "modules/common/utils/ScreenshotAction.qml"
+        }
+      ],
+      "path": "modules/common/utils/ScreenshotAction.qml",
+      "sha256": "ecbdb7fd9096c85f9f91a001f6f41ff185023725b99384d20405a8a4795a71fd"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ `cd -- \"$p\" 2>/dev/null || cd -- \"$(dirname -- \"$1\")\" || exit 1; exec ${terminal}${run}`,",
+          "id": "a4e6a8e5ec26bf41",
+          "line": 110,
+          "source": "modules/ii/background/shortcuts/DesktopShortcutContextDialog.qml"
+        }
+      ],
+      "path": "modules/ii/background/shortcuts/DesktopShortcutContextDialog.qml",
+      "sha256": "0cd45912dd18485259ac3f293bddd3afeadecf13e9a636383c2f7b57b9cf4a3a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "030db6689298380a",
+          "line": 590,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+1",
+          "chords": [
+            "CTRL+1",
+            "CTRL+&"
+          ],
+          "definition": "sequences: [\"Ctrl+1\", \"Ctrl+&\"]",
+          "id": "c367b539fc98308d",
+          "line": 592,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "f99840a702be1ba6",
+          "line": 595,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+2",
+          "chords": [
+            "CTRL+2",
+            "CTRL+É"
+          ],
+          "definition": "sequences: [\"Ctrl+2\", \"Ctrl+é\"]",
+          "id": "08c15ee8d358943c",
+          "line": 597,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "29ccdf58cbd47fa1",
+          "line": 600,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+3",
+          "chords": [
+            "CTRL+3",
+            "CTRL+\\"
+          ],
+          "definition": "sequences: [\"Ctrl+3\", \"Ctrl+\\\"\"]",
+          "id": "85e6247b015a3c34",
+          "line": 602,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "d4c08637402dfe23",
+          "line": 605,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+4",
+          "chords": [
+            "CTRL+4",
+            "CTRL"
+          ],
+          "definition": "sequences: [\"Ctrl+4\", \"Ctrl+'\"]",
+          "id": "ca20b59a23b99ca6",
+          "line": 607,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "493fe5b330d2baad",
+          "line": 610,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+5",
+          "chords": [
+            "CTRL+5",
+            "CTRL+("
+          ],
+          "definition": "sequences: [\"Ctrl+5\", \"Ctrl+(\"]",
+          "id": "9db6e7f3ca670362",
+          "line": 612,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "ed8f3686985313a3",
+          "line": 615,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+6",
+          "chords": [
+            "CTRL+6",
+            "CTRL+-"
+          ],
+          "definition": "sequences: [\"Ctrl+6\", \"Ctrl+-\"]",
+          "id": "d8233d69b082d644",
+          "line": 617,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "3096cdaf86d0af77",
+          "line": 620,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+7",
+          "chords": [
+            "CTRL+7",
+            "CTRL+È"
+          ],
+          "definition": "sequences: [\"Ctrl+7\", \"Ctrl+è\"]",
+          "id": "fd30a752fff0146b",
+          "line": 622,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "745b3f182e30b007",
+          "line": 625,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+8",
+          "chords": [
+            "CTRL+8",
+            "CTRL+_"
+          ],
+          "definition": "sequences: [\"Ctrl+8\", \"Ctrl+_\"]",
+          "id": "da815792957799e7",
+          "line": 627,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "a6f88c1f623541cc",
+          "line": 630,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+9",
+          "chords": [
+            "CTRL+9",
+            "CTRL+Ç"
+          ],
+          "definition": "sequences: [\"Ctrl+9\", \"Ctrl+ç\"]",
+          "id": "1a9434b19bc8978e",
+          "line": 632,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "fae57ab150569c82",
+          "line": 636,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+ALT+1",
+          "chords": [
+            "CTRL+ALT+1",
+            "CTRL+ALT+&"
+          ],
+          "definition": "sequences: [\"Ctrl+Alt+1\", \"Ctrl+Alt+&\"]",
+          "id": "e35447a2475482ae",
+          "line": 638,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "8a1a155cdd9bf804",
+          "line": 641,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+ALT+2",
+          "chords": [
+            "CTRL+ALT+2",
+            "CTRL+ALT+É"
+          ],
+          "definition": "sequences: [\"Ctrl+Alt+2\", \"Ctrl+Alt+é\"]",
+          "id": "c766b07254bcf40a",
+          "line": 643,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "e17fa1c841b2ab65",
+          "line": 646,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+ALT+3",
+          "chords": [
+            "CTRL+ALT+3",
+            "CTRL+ALT+\\"
+          ],
+          "definition": "sequences: [\"Ctrl+Alt+3\", \"Ctrl+Alt+\\\"\"]",
+          "id": "08cfa3acd8e6dde5",
+          "line": 648,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "126e7ad9cf091159",
+          "line": 651,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+ALT+4",
+          "chords": [
+            "CTRL+ALT+4",
+            "CTRL+ALT"
+          ],
+          "definition": "sequences: [\"Ctrl+Alt+4\", \"Ctrl+Alt+'\"]",
+          "id": "ce175d68b96d70b3",
+          "line": 653,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "8ffb3d7373153797",
+          "line": 656,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+ALT+5",
+          "chords": [
+            "CTRL+ALT+5",
+            "CTRL+ALT+("
+          ],
+          "definition": "sequences: [\"Ctrl+Alt+5\", \"Ctrl+Alt+(\"]",
+          "id": "6aab2c17b852bd87",
+          "line": 658,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "8f0e565079d94faf",
+          "line": 661,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+ALT+6",
+          "chords": [
+            "CTRL+ALT+6",
+            "CTRL+ALT+-"
+          ],
+          "definition": "sequences: [\"Ctrl+Alt+6\", \"Ctrl+Alt+-\"]",
+          "id": "bf5c375d12591758",
+          "line": 663,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "581d55cfe685eb5d",
+          "line": 666,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+ALT+7",
+          "chords": [
+            "CTRL+ALT+7",
+            "CTRL+ALT+È"
+          ],
+          "definition": "sequences: [\"Ctrl+Alt+7\", \"Ctrl+Alt+è\"]",
+          "id": "b666cda4e2eb2165",
+          "line": 668,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "f661725a9214d8ea",
+          "line": 671,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+ALT+8",
+          "chords": [
+            "CTRL+ALT+8",
+            "CTRL+ALT+_"
+          ],
+          "definition": "sequences: [\"Ctrl+Alt+8\", \"Ctrl+Alt+_\"]",
+          "id": "8a5376daf91b6870",
+          "line": 673,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "a4dbe04785135d12",
+          "line": 676,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+ALT+9",
+          "chords": [
+            "CTRL+ALT+9",
+            "CTRL+ALT+Ç"
+          ],
+          "definition": "sequences: [\"Ctrl+Alt+9\", \"Ctrl+Alt+ç\"]",
+          "id": "33617ff7b366a73c",
+          "line": 678,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "f61fc626355b1d08",
+          "line": 682,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "/",
+          "definition": "sequence: \"/\"",
+          "id": "1a4d4653ad4cc657",
+          "line": 684,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "c569890eaa6ed779",
+          "line": 688,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "CTRL+N",
+          "definition": "sequence: \"Ctrl+N\"",
+          "id": "df984632159190d4",
+          "line": 690,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "61b8788a2a8064fd",
+          "line": 698,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "09a70be3c59ff3a9",
+          "line": 700,
+          "source": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+        }
+      ],
+      "path": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml",
+      "sha256": "2f4813100369e71956a9a37c8813605156ec18eea3d7d22851c99b975a45d621"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "ebce2e883fd40c89",
+          "line": 182,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "CTRL+F",
+          "definition": "sequence: \"Ctrl+F\"",
+          "id": "b2d6f8c37ed2a28c",
+          "line": 184,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "b5e375db22bb9bba",
+          "line": 187,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "CTRL+N",
+          "definition": "sequence: \"Ctrl+N\"",
+          "id": "5a315208b1ea5a4b",
+          "line": 189,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "79be843004a787c5",
+          "line": 192,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "CTRL+I",
+          "definition": "sequence: \"Ctrl+I\"",
+          "id": "4fac0cc2e65f1fca",
+          "line": 194,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "076b5d1e06837872",
+          "line": 197,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "DOWN",
+          "definition": "sequence: \"Down\"",
+          "id": "fe3aef03c3579743",
+          "line": 199,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "6876a57ca7463293",
+          "line": 202,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "UP",
+          "definition": "sequence: \"Up\"",
+          "id": "907e99cfa38e93e1",
+          "line": 204,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "972311d99b81796b",
+          "line": 207,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "CTRL+RETURN",
+          "chords": [
+            "CTRL+RETURN",
+            "CTRL+ENTER"
+          ],
+          "definition": "sequences: [\"Ctrl+Return\", \"Ctrl+Enter\"]",
+          "id": "4885f5aed96be64b",
+          "line": 209,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "926e1255734852c7",
+          "line": 212,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "CTRL+E",
+          "definition": "sequence: \"Ctrl+E\"",
+          "id": "0115c53c1178d3f2",
+          "line": 214,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "4022abc931f65b00",
+          "line": 217,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "CTRL+D",
+          "definition": "sequence: \"Ctrl+D\"",
+          "id": "9e75f58a1e9e5fe2",
+          "line": 219,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "fe3b8faa8585c538",
+          "line": 225,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "729549f6978a1d23",
+          "line": 227,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "0c4572f920fb5a82",
+          "line": 248,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "ALT",
+          "chords": [
+            "ALT",
+            "ALT"
+          ],
+          "definition": "sequences: [\"Alt+\" + (tagShortcut.index + 1), \"Alt+\" + tagShortcut.shiftedDigits[tagShortcut.index]]",
+          "id": "a149e2beb72429e8",
+          "line": 250,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "fafc43a447760524",
+          "line": 1018,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "DOWN",
+          "definition": "sequence: \"Down\"",
+          "id": "33cdd7dfa03b1496",
+          "line": 1020,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "cad646dac7c4d6be",
+          "line": 1023,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "UP",
+          "definition": "sequence: \"Up\"",
+          "id": "1eac29c470f2ef57",
+          "line": 1025,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "212eab978932b02d",
+          "line": 1028,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        },
+        {
+          "chord": "CTRL+RETURN",
+          "chords": [
+            "CTRL+RETURN",
+            "CTRL+ENTER"
+          ],
+          "definition": "sequences: [\"Ctrl+Return\", \"Ctrl+Enter\"]",
+          "id": "f9e6302ae4e5da7c",
+          "line": 1030,
+          "source": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml"
+        }
+      ],
+      "path": "modules/ii/cheatsheet/commands/CheatsheetCommands.qml",
+      "sha256": "145aeabf9ac7ee4ea7d9e52f15df9746040125e3d60e2e467f58229fe1bdf4cf"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "0f2b67865e1d6623",
+          "line": 121,
+          "source": "modules/ii/cheatsheet/commands/CommandForm.qml"
+        },
+        {
+          "chord": "CTRL+RETURN",
+          "chords": [
+            "CTRL+RETURN",
+            "CTRL+ENTER"
+          ],
+          "definition": "sequences: [\"Ctrl+Return\", \"Ctrl+Enter\"]",
+          "id": "bfc4248c4d9e1c6a",
+          "line": 123,
+          "source": "modules/ii/cheatsheet/commands/CommandForm.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "afebbb2f69bccb59",
+          "line": 126,
+          "source": "modules/ii/cheatsheet/commands/CommandForm.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "8f01ca43536a4a13",
+          "line": 128,
+          "source": "modules/ii/cheatsheet/commands/CommandForm.qml"
+        }
+      ],
+      "path": "modules/ii/cheatsheet/commands/CommandForm.qml",
+      "sha256": "887acfd53bc5c0f6fb52717d99ed97042a4fa3155f98f28fc639ac308ac39e86"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ slotKey.charAt(0).toUpperCase() + slotKey.slice(1) + \"Slot.qml\"), {face: face})",
+          "id": "a4d5de489f607f92",
+          "line": 255,
+          "source": "modules/ii/dynamicIsland/styles/notch/NotchRestingFace.qml"
+        }
+      ],
+      "path": "modules/ii/dynamicIsland/styles/notch/NotchRestingFace.qml",
+      "sha256": "fdb42af9f4f736f86b0bd04015d784e122962eebaf38cbde5b1b8342d689c5c8"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ ` && notify-send -a Overview -i '${q(path)}' '${q(Translation.tr(\"Screenshot saved\"))}' '${q(root.appName)}'`]);",
+          "id": "e8ffb46a2fcd7fd1",
+          "line": 272,
+          "source": "modules/ii/overview/OverviewWindow.qml"
+        }
+      ],
+      "path": "modules/ii/overview/OverviewWindow.qml",
+      "sha256": "70c329bc0e4605004890a11cb89d34ce64b43e8e40d2bbefa655c22add71ee1f"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "f6ce0ea56aeabcad",
+          "line": 1027,
+          "source": "modules/ii/regionSelector/RegionSelection.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "a9dfab5aae575d12",
+          "line": 1028,
+          "source": "modules/ii/regionSelector/RegionSelection.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "a872bcbe173a586f",
+          "line": 1032,
+          "source": "modules/ii/regionSelector/RegionSelection.qml"
+        },
+        {
+          "chord": "CTRL+Z",
+          "definition": "sequence: \"Ctrl+Z\"",
+          "id": "5a5fdf5b866a444b",
+          "line": 1033,
+          "source": "modules/ii/regionSelector/RegionSelection.qml"
+        }
+      ],
+      "path": "modules/ii/regionSelector/RegionSelection.qml",
+      "sha256": "3f5778209606f8a111f730574b945d3b7ed6203ada56a377dba7aa92564cea9f"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "df993f804a8963f1",
+          "line": 427,
+          "source": "modules/ii/topLayer/TopLayerPanel.qml"
+        },
+        {
+          "chord": "CTRL+D",
+          "definition": "sequence: \"Ctrl+D\"",
+          "id": "81c7f06e191c7128",
+          "line": 428,
+          "source": "modules/ii/topLayer/TopLayerPanel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "cc325e557e4d74c4",
+          "line": 432,
+          "source": "modules/ii/topLayer/TopLayerPanel.qml"
+        },
+        {
+          "chord": "CTRL+O",
+          "definition": "sequence: \"Ctrl+O\"",
+          "id": "ae33cf59a6ae75ae",
+          "line": 433,
+          "source": "modules/ii/topLayer/TopLayerPanel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "08ffc60e2ddb65bd",
+          "line": 437,
+          "source": "modules/ii/topLayer/TopLayerPanel.qml"
+        },
+        {
+          "chord": "CTRL+P",
+          "definition": "sequence: \"Ctrl+P\"",
+          "id": "34ec933c42de93c1",
+          "line": 438,
+          "source": "modules/ii/topLayer/TopLayerPanel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "ed6eb3d71fc45ff4",
+          "line": 1134,
+          "source": "modules/ii/topLayer/TopLayerPanel.qml"
+        },
+        {
+          "chord": "CTRL+D",
+          "definition": "sequence: \"Ctrl+D\"",
+          "id": "24caf31545cb6baa",
+          "line": 1135,
+          "source": "modules/ii/topLayer/TopLayerPanel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "cc1b68eb66ecab10",
+          "line": 1139,
+          "source": "modules/ii/topLayer/TopLayerPanel.qml"
+        },
+        {
+          "chord": "CTRL+O",
+          "definition": "sequence: \"Ctrl+O\"",
+          "id": "3177a429731227a7",
+          "line": 1140,
+          "source": "modules/ii/topLayer/TopLayerPanel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "39d886557a734203",
+          "line": 1144,
+          "source": "modules/ii/topLayer/TopLayerPanel.qml"
+        },
+        {
+          "chord": "CTRL+P",
+          "definition": "sequence: \"Ctrl+P\"",
+          "id": "aabd24d34904a9be",
+          "line": 1145,
+          "source": "modules/ii/topLayer/TopLayerPanel.qml"
+        }
+      ],
+      "path": "modules/ii/topLayer/TopLayerPanel.qml",
+      "sha256": "2a176cea936beee95f72fede8f9de8473a5e63c544a634f6f67b9fa8a2cb4efc"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ `exec grim ${onScreen}'${StringUtils.shellSingleQuoteEscape(target)}'`];",
+          "id": "bf9b28053b68b0e1",
+          "line": 90,
+          "source": "modules/settings/configs/presets/PublishDialog.qml"
+        }
+      ],
+      "path": "modules/settings/configs/presets/PublishDialog.qml",
+      "sha256": "365c31bb5dc40cd16a95df0196d47873ef6311037c6c68f6b6aa00d1d6c8cee1"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ `treating ${root.focusedWindow?.[\"class\"] ?? root.focusedAddress} as a game`);",
+          "id": "bd7d788916db86ea",
+          "line": 291,
+          "source": "services/GameDetector.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `mangohud=${root.mangoHudGame || \"-\"} gpuPolling=${root.gpuRequested} gpu=${root.gpuPercent}% `",
+          "id": "3a6ade72cccb9228",
+          "line": 399,
+          "source": "services/GameDetector.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `focusedFullscreen=${root.focusedFullscreen}`);",
+          "id": "72e45606e507d60d",
+          "line": 400,
+          "source": "services/GameDetector.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `${root.gpuHold.running ? \"counting\" : \"idle\"}`);",
+          "id": "833518c62128a1db",
+          "line": 407,
+          "source": "services/GameDetector.qml"
+        }
+      ],
+      "path": "services/GameDetector.qml",
+      "sha256": "f61e98442fb690b5271fbebbeb5c1cd2ab756e579a279612f791d47cab86cda4"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ `{ [ -e \"$f\" ] || : > \"$f\"; } || exit 1; `",
+          "id": "05d04b1b1f5778d5",
+          "line": 532,
+          "source": "services/HyprlandData.qml"
+        }
+      ],
+      "path": "services/HyprlandData.qml",
+      "sha256": "3731105eb93d0967f0b7ffde3b05fb95a24a520a323556817df717f845ad2e67"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ `venv=\"\\${ILLOGICAL_IMPULSE_VIRTUAL_ENV:-\\${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/.venv}\"; `",
+          "id": "34b36d0133501cc4",
+          "line": 219,
+          "source": "services/ThemePreviewCache.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `token=${PreviewLogic.shellQuote(token)}; tok=$(cat \"$token\" 2>/dev/null || echo 0); `",
+          "id": "d41dfd276ec49c54",
+          "line": 221,
+          "source": "services/ThemePreviewCache.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `exec python3 ${PreviewLogic.shellQuote(script)} --path ${PreviewLogic.shellQuote(wallpaper)} `",
+          "id": "8c39ec80d599bd97",
+          "line": 222,
+          "source": "services/ThemePreviewCache.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `--mode ${mode} --termscheme ${PreviewLogic.shellQuote(termscheme)} --blend_bg_fg `",
+          "id": "07cfda6eab197f9b",
+          "line": 223,
+          "source": "services/ThemePreviewCache.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ `--all-previews ${PreviewLogic.shellQuote(out)} `",
+          "id": "819b7f29741f0ff6",
+          "line": 224,
+          "source": "services/ThemePreviewCache.qml"
+        }
+      ],
+      "path": "services/ThemePreviewCache.qml",
+      "sha256": "f4e3b8b72183bdd307131f3cb31a56af588892ee2161a25417d7367b6976eb7f"
     }
   ]
 }

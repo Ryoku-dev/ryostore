@@ -147,6 +147,40 @@ StyledFlickable {
             ]
             onSelected: value => Config.options.background.desktopIcons.iconBackground = value
         }
+        EditOptionChips {
+            Layout.fillWidth: true
+            label: Translation.tr("Folder icons")
+            currentValue: root.options.folderArt ?? "fileManager"
+            options: [
+                { "displayName": Translation.tr("Icon theme"), "value": "theme", "icon": "folder" },
+                { "displayName": Translation.tr("Shapes"), "value": "shapes", "icon": "interests" },
+                { "displayName": Translation.tr("File manager"), "value": "fileManager", "icon": "folder_open" },
+            ]
+            onSelected: value => Config.options.background.desktopIcons.folderArt = value
+        }
+        EditPanelRow {
+            Layout.fillWidth: true
+            first: true
+            last: true
+            symbol: "photo_library"
+            title: Translation.tr("Folder previews")
+            subtitle: Translation.tr("Pictures inside a folder show on its icon")
+            trailingKind: "switch"
+            switchChecked: root.options.folderPreviews ?? false
+            onActivated: Config.options.background.desktopIcons.folderPreviews = !(root.options.folderPreviews ?? false)
+        }
+        EditPanelRow {
+            Layout.fillWidth: true
+            first: true
+            last: true
+            visible: (root.options.folderArt ?? "fileManager") !== "theme"
+            symbol: "format_paint"
+            title: Translation.tr("Outlined folder symbols")
+            subtitle: Translation.tr("Symbols fill and grow when you point at a folder or select it")
+            trailingKind: "switch"
+            switchChecked: root.options.outlineFolderSymbols ?? false
+            onActivated: Config.options.background.desktopIcons.outlineFolderSymbols = !(root.options.outlineFolderSymbols ?? false)
+        }
 
         EditPanelSectionLabel {
             text: Translation.tr("App groups")

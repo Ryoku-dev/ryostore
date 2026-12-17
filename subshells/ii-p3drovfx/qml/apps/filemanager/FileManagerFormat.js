@@ -6,21 +6,62 @@ var GB = MB * 1024;
 var TB = GB * 1024;
 
 var KIND_MAP = {
-    folder:  { icon: "folder",          label: "Folder",       hue: "primary"   },
-    image:   { icon: "image",           label: "Image",        hue: "tertiary"  },
-    video:   { icon: "movie",           label: "Video",        hue: "violet"    },
-    audio:   { icon: "music_note",      label: "Audio",        hue: "rose"      },
-    pdf:     { icon: "picture_as_pdf",  label: "PDF document", hue: "rose"      },
-    doc:     { icon: "description",     label: "Document",     hue: "blue"      },
-    sheet:   { icon: "table_chart",     label: "Spreadsheet",  hue: "primary"   },
-    slides:  { icon: "slideshow",       label: "Presentation", hue: "amber"     },
-    code:    { icon: "code",            label: "Source code",  hue: "secondary" },
-    archive: { icon: "folder_zip",      label: "Archive",      hue: "amber"     },
-    app:     { icon: "deployed_code",   label: "Application",  hue: "blue"      },
-    text:    { icon: "article",         label: "Text",         hue: "secondary" },
-    design:  { icon: "design_services", label: "Design",       hue: "violet"    },
-    iso:     { icon: "album",           label: "Disk image",   hue: "secondary" }
+    folder:   { icon: "folder",          label: "Folder",            hue: "primary"   },
+    image:    { icon: "image",           label: "Image",             hue: "tertiary"  },
+    video:    { icon: "movie",           label: "Video",             hue: "violet"    },
+    audio:    { icon: "music_note",      label: "Audio",             hue: "rose"      },
+    pdf:      { icon: "picture_as_pdf",  label: "PDF document",      hue: "rose"      },
+    doc:      { icon: "description",     label: "Document",          hue: "blue"      },
+    sheet:    { icon: "table_chart",     label: "Spreadsheet",       hue: "primary"   },
+    slides:   { icon: "slideshow",       label: "Presentation",      hue: "amber"     },
+    code:     { icon: "code",            label: "Source code",       hue: "secondary" },
+    archive:  { icon: "folder_zip",      label: "Archive",           hue: "amber"     },
+    app:      { icon: "deployed_code",   label: "Application",       hue: "blue"      },
+    text:     { icon: "article",         label: "Text",              hue: "secondary" },
+    design:   { icon: "design_services", label: "Design",            hue: "violet"    },
+    iso:      { icon: "album",           label: "Disk image",        hue: "secondary" },
+    markdown: { icon: "markdown",        label: "Markdown",          hue: "secondary" },
+    font:     { icon: "font_download",   label: "Font",              hue: "amber"     },
+    model:    { icon: "view_in_ar",      label: "3D model",          hue: "blue"      },
+    ebook:    { icon: "menu_book",       label: "E-book",            hue: "rose"      },
+    calendar: { icon: "event",           label: "Calendar event",    hue: "rose"      },
+    contact:  { icon: "contact_page",    label: "Contact card",      hue: "blue"      },
+    database: { icon: "database",        label: "Database",          hue: "tertiary"  },
+    log:      { icon: "receipt_long",    label: "Log file",          hue: "secondary" },
+    key:      { icon: "key",             label: "Key / certificate", hue: "violet"    },
+    subtitle: { icon: "closed_caption",  label: "Subtitles",         hue: "amber"     },
+    vector:   { icon: "draw",            label: "Vector image",      hue: "violet"    },
+    rom:      { icon: "videogame_asset", label: "Game ROM",          hue: "violet"    }
 };
+
+var ROM_PLATFORM = {
+    nsp: "Switch",
+    xci: "Switch",
+    rvz: "GameCube",
+    gcm: "GameCube",
+    chd: "PS2",
+    cso: "PSP",
+    gba: "GBA",
+    gb:  "Game Boy",
+    gbc: "Game Boy",
+    sfc: "SNES",
+    smc: "SNES",
+    z64: "N64",
+    nds: "DS"
+};
+
+function romPlatform(name) {
+    var s = String(name || "");
+    var dot = s.lastIndexOf(".");
+    if (dot < 0 || dot + 1 >= s.length)
+        return "ROM";
+    var e = s.slice(dot + 1).toLowerCase();
+    return ROM_PLATFORM[e] || "ROM";
+}
+
+function baseName(name) {
+    return String(name || "").replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
+}
 
 var SPECIAL_FOLDERS = {
     Desktop:   { icon: "desktop_windows", hue: "secondary" },
@@ -62,7 +103,61 @@ var FOLDER_ICON_PRESETS = [
     { id: "print",       icon: "print",              hue: "amber",     label: "To Print" },
     { id: "iso",         icon: "album",              hue: "secondary", label: "ISOs" },
     { id: "installers",  icon: "install_desktop",    hue: "blue",      label: "Installers" },
-    { id: "apps",        icon: "apps",               hue: "violet",    label: "Apps" }
+    { id: "apps",        icon: "apps",               hue: "violet",    label: "Apps" },
+    // General
+    { id: "pinned",      icon: "push_pin",           hue: "primary",   label: "Pinned" },
+    { id: "starred",     icon: "star",               hue: "amber",     label: "Starred" },
+    { id: "favorites",   icon: "favorite",           hue: "rose",      label: "Favorites" },
+    { id: "home",        icon: "home",               hue: "primary",   label: "Home" },
+    { id: "private",     icon: "lock",               hue: "secondary", label: "Private" },
+    { id: "cloud",       icon: "cloud",              hue: "blue",      label: "Cloud" },
+    { id: "archived",    icon: "archive",            hue: "secondary", label: "Archive" },
+    { id: "ideas",       icon: "lightbulb",          hue: "amber",     label: "Ideas" },
+    { id: "quick",       icon: "bolt",               hue: "amber",     label: "Quick access" },
+    { id: "launch",      icon: "rocket_launch",      hue: "tertiary",  label: "Launch" },
+    { id: "tools",       icon: "build",              hue: "secondary", label: "Tools" },
+    // Documents
+    { id: "downloads",   icon: "download",           hue: "blue",      label: "Downloads" },
+    { id: "documents",   icon: "description",        hue: "blue",      label: "Documents" },
+    { id: "pdfs",        icon: "picture_as_pdf",     hue: "rose",      label: "PDFs" },
+    { id: "receipts",    icon: "receipt_long",       hue: "amber",     label: "Receipts" },
+    { id: "notes",       icon: "edit_note",          hue: "secondary", label: "Notes" },
+    { id: "reading",     icon: "menu_book",          hue: "tertiary",  label: "Reading" },
+    { id: "books",       icon: "book_2",             hue: "tertiary",  label: "Books" },
+    { id: "library",     icon: "library_books",      hue: "blue",      label: "Library" },
+    { id: "planning",    icon: "calendar_month",     hue: "primary",   label: "Planning" },
+    { id: "mail",        icon: "mail",               hue: "blue",      label: "Mail" },
+    // Development
+    { id: "data",        icon: "data_object",        hue: "secondary", label: "Data" },
+    { id: "databases",   icon: "database",           hue: "blue",      label: "Databases" },
+    { id: "builds",      icon: "deployed_code",      hue: "tertiary",  label: "Builds" },
+    { id: "javascript",  icon: "javascript",         hue: "amber",     label: "JavaScript" },
+    { id: "network",     icon: "hub",                hue: "violet",    label: "Network" },
+    { id: "keys",        icon: "key",                hue: "amber",     label: "Keys" },
+    { id: "security",    icon: "shield",             hue: "rose",      label: "Security" },
+    { id: "hardware",    icon: "memory",             hue: "secondary", label: "Hardware" },
+    // Creative
+    { id: "art",         icon: "palette",            hue: "violet",    label: "Art" },
+    { id: "drawings",    icon: "brush",              hue: "rose",      label: "Drawings" },
+    { id: "design",      icon: "design_services",    hue: "violet",    label: "Design" },
+    { id: "models3d",    icon: "view_in_ar",         hue: "tertiary",  label: "3D Models" },
+    { id: "photos",      icon: "photo_library",      hue: "amber",     label: "Photos" },
+    { id: "editing",     icon: "movie_edit",         hue: "rose",      label: "Video Editing" },
+    { id: "music",       icon: "music_note",         hue: "rose",      label: "Music" },
+    { id: "audio",       icon: "headphones",         hue: "violet",    label: "Audio" },
+    { id: "recordings",  icon: "mic",                hue: "secondary", label: "Recordings" },
+    { id: "podcasts",    icon: "podcasts",           hue: "violet",    label: "Podcasts" },
+    { id: "fonts",       icon: "font_download",      hue: "primary",   label: "Fonts" },
+    // Life
+    { id: "savings",     icon: "savings",            hue: "amber",     label: "Savings" },
+    { id: "shopping",    icon: "shopping_cart",      hue: "blue",      label: "Shopping" },
+    { id: "recipes",     icon: "restaurant",         hue: "amber",     label: "Recipes" },
+    { id: "fitness",     icon: "fitness_center",     hue: "tertiary",  label: "Fitness" },
+    { id: "health",      icon: "medical_services",   hue: "rose",      label: "Health" },
+    { id: "family",      icon: "family_restroom",    hue: "primary",   label: "Family" },
+    { id: "pets",        icon: "pets",               hue: "amber",     label: "Pets" },
+    { id: "flights",     icon: "flight",             hue: "blue",      label: "Flights" },
+    { id: "events",      icon: "celebration",        hue: "violet",    label: "Events" }
 ];
 
 function kindInfo(kind) {
@@ -160,4 +255,79 @@ function quantizedThumbSize(tilePx) {
     if (tilePx <= 192)
         return 256;
     return 320;
+}
+
+// Group partition/device roots by physical drive so callers render Drive -> Partitions consistently.
+function groupStorageDrives(roots, includeDevices) {
+    var list = Array.isArray(roots) ? roots : [];
+    var out = [];
+    var byKey = {};
+    for (var i = 0; i < list.length; i++) {
+        var r = list[i];
+        if (!r || r.type === "cloud" || r.type === "network")
+            continue;
+        if (!includeDevices && r.type !== "disk")
+            continue;
+        var hasDisk = String(r.diskDevice || "").length > 0;
+        var key = hasDisk ? String(r.diskDevice) : String(r.device || r.id || r.mount || i);
+        if (!byKey[key]) {
+            var grp = {
+                key: key,
+                type: String(r.type || "disk"),
+                model: String(hasDisk ? (r.diskModel || r.model || key) : (r.label || r.model || key)),
+                device: hasDisk ? String(r.diskDevice) : String(r.device || ""),
+                diskSize: Number(r.diskSize || 0),
+                mountedTotal: 0,
+                mountedUsed: 0,
+                mountedFree: 0,
+                unmountedTotal: 0,
+                mountedCount: 0,
+                unmountedCount: 0,
+                primaryMount: "",
+                partitions: []
+            };
+            byKey[key] = grp;
+            out.push(grp);
+        }
+        var g = byKey[key];
+        g.partitions.push(r);
+        var isMounted = r.mounted !== false && String(r.mount || "").length > 0;
+        var tot = Number(r.total || 0);
+        if (isMounted && tot > 0) {
+            var used = Math.max(0, Number(r.used || 0));
+            var freeB = Number(r.free || 0);
+            if (freeB <= 0 && tot > used)
+                freeB = tot - used;
+            g.mountedTotal += tot;
+            g.mountedUsed += used;
+            g.mountedFree += freeB;
+            g.mountedCount += 1;
+            if (!g.primaryMount)
+                g.primaryMount = String(r.mount);
+        } else if (!isMounted) {
+            g.unmountedCount += 1;
+            g.unmountedTotal += tot;
+        } else if (!g.primaryMount) {
+            g.primaryMount = String(r.mount);
+        }
+    }
+    return out;
+}
+
+// A plain JS array from any list value. Lists of strings kept in a `var` (a group's
+// order/hiddenRows/pins, a root's subvolumes) can reach QML as a QStringList-style
+// sequence wrapper depending on the Qt version: `Array.isArray` is false for it, so
+// checking with it silently drops the data (hidden rows never hid, issue #203).
+function asList(v) {
+    if (v === undefined || v === null || typeof v === "string")
+        return [];
+    if (Array.isArray(v))
+        return v;
+    var n = Number(v.length);
+    if (!(n >= 0))
+        return [];
+    var out = [];
+    for (var i = 0; i < n; i++)
+        out.push(v[i]);
+    return out;
 }

@@ -51,11 +51,26 @@ Singleton {
     readonly property string appsState: FileUtils.trimFileProtocol(`${state}/user/apps`)
     // Shared shell state/cache paths read by standalone apps (no mkdir/rm side effects).
     readonly property string todoPath: FileUtils.trimFileProtocol(`${state}/user/todo.json`)
+    readonly property string studyPath: FileUtils.trimFileProtocol(`${state}/user/study.json`)
+    readonly property string todoRemoteCachePath: FileUtils.trimFileProtocol(`${state}/user/generated/todo_remote.json`)
     readonly property string persistentStatesPath: FileUtils.trimFileProtocol(`${state}/states.json`)
     readonly property string remindersPath: FileUtils.trimFileProtocol(`${state}/user/reminders.json`)
     readonly property string notesPath: FileUtils.trimFileProtocol(`${state}/user/notes.json`)
+    readonly property string notesDir: FileUtils.trimFileProtocol(`${state}/user/notes`)
+    readonly property string notesIndexPath: `${notesDir}/index.json`
+    readonly property string notesDocsDir: `${notesDir}/docs`
+    readonly property string notesAssetsDir: `${notesDir}/assets`
+    readonly property string notesRevisionsDir: `${notesDir}/revisions`
+    readonly property string notesLegacyBackupPath: `${notesPath}.migrated`
+    readonly property string notesLinkPreviewsCacheDir: FileUtils.trimFileProtocol(`${cache}/media/link_previews`)
+    readonly property string latexOutput: FileUtils.trimFileProtocol(`${cache}/media/latex`)
+    readonly property string tempImages: `/tmp/quickshell-${Quickshell.env("USER") || "user"}/media/images`
     readonly property string holidaysCachePath: FileUtils.trimFileProtocol(`${state}/user/generated/holidays.json`)
     readonly property string googleCalendarColorsPath: FileUtils.trimFileProtocol(`${state}/user/generated/google_calendar_colors.json`)
     readonly property string weatherCachePath: FileUtils.trimFileProtocol(`${state}/user/generated/weather.json`)
     readonly property string phoneContactsPath: FileUtils.trimFileProtocol(`${state}/user/iilink/contacts.json`)
+    // The shell's IiLinkService caches the phone's last calendar feed here; apps
+    // read it instead of booting the `ii_link` helper (see apps/services/CalendarService.qml).
+    readonly property string phoneCalendarPath: FileUtils.trimFileProtocol(`${state}/user/iilink/calendar.json`)
+    readonly property string phonePeersPath: FileUtils.trimFileProtocol(`${state}/user/iilink/peers.json`)
 }

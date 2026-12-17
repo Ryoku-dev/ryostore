@@ -2,6 +2,7 @@ import "../modules/common"
 import "../../modules/common/widgets"
 import "../../modules/common/functions"
 import "../services"
+import "dashboard/components" as Dash
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -139,6 +140,7 @@ Item {
 
     // ─── Editor state ───
     property date formDate: new Date()
+    property var draftModes: []
     property string formTitle: ""
     property string formDescription: ""
     property int formStartMinutes: 9 * 60
@@ -146,6 +148,7 @@ Item {
     property bool formAllDay: false
     property string createKind: "event"
 
+    onFormAllDayChanged: root.emitCreateSpan()
     onFormDateChanged: root.emitCreateSpan()
     onFormStartMinutesChanged: root.emitCreateSpan()
     onFormEndMinutesChanged: root.emitCreateSpan()
@@ -262,7 +265,7 @@ Item {
                     return;
                 root.eventDetails = reply.event;
                 root.loadUpcomingOccurrences(eventData);
-            });
+            }, eventData.calendar ?? "");
         }
         root.setMode("details");
     }
@@ -276,7 +279,7 @@ Item {
             if (!reply?.ok || root.event !== eventData)
                 return;
             root.upcomingOccurrences = (reply.occurrences ?? []).slice(0, 5);
-        });
+        }, eventData.calendar ?? "");
     }
 
     function localCalendarDate(value) {
@@ -418,6 +421,7 @@ Item {
     }
 
     function startCreateAt(date, startMinutes, endMinutes) {
+        root.draftModes = [];
         if (root.sportsEvent)
             SportsService.clearFocusedGame(root.event?.id);
         const now = DateTime.clock.date;
@@ -444,13 +448,14 @@ Item {
         root.formRepeatByDay = [];
         root.formAlarms = [];
         root.setMode("create");
+        root.emitCreateSpan();
         titleInput.forceActiveFocus();
     }
 
     /** Mirrors the editor's span into the grid while a new event is being built. */
     function emitCreateSpan() {
         if (root.mode === "create" && root.createKind === "event")
-            root.createSpanChanged(root.formDate, root.formStartMinutes, root.formEndMinutes);
+            root.createSpanChanged(root.formDate, root.formAllDay ? -1 : root.formStartMinutes, root.formAllDay ? -1 : root.formEndMinutes);
     }
 
     /** Takes a span set by dragging the grid's draft; the title and the rest stay. */
@@ -486,7 +491,7 @@ Item {
         root.formRepeatByDay = root.eventDetails?.recurrence?.byDay ?? [];
         root.formAlarms = (root.eventDetails?.alarms ?? []).map(alarm => String(alarm.minutesBefore));
         CalendarService.readEvent(eventData.uid, reply => {
-            if (!reply?.ok) return;
+            if (!reply?.ok || root.event !== eventData || root.mode !== "edit") return;
             root.eventDetails = reply.event;
             root.formRepeat = reply.event.recurrence?.freq ?? "";
             root.formRepeatUntil = reply.event.recurrence?.until ?? "";
@@ -494,7 +499,7 @@ Item {
             root.formColorToken = reply.event.color ?? "";
             root.formCategories = reply.event.categories ?? [];
             root.formAlarms = (reply.event.alarms ?? []).map(alarm => String(alarm.minutesBefore));
-        });
+        }, eventData.calendar ?? "");
         root.setMode("edit");
     }
 
@@ -627,6 +632,7 @@ Item {
         }
         const payload = {
             editMode: root.mode === "edit",
+            modeIds: root.draftModes,
             event: root.event,
             date: root.formDate,
             title: root.formTitle.trim(),
@@ -1656,6 +1662,15 @@ Item {
                             width: parent.width
                             spacing: 12
 
+                            Dash.ModePicker {
+                                Layout.fillWidth: true
+                                visible: !!root.event?.uid && !root.sportsEvent
+                                series: !!root.event?.repeatSymbol || !!root.eventDetails?.recurrence
+                                selectedIds: StudyService.data.eventSettings?.["uid:" + root.event?.uid]?.modeIds ?? []
+                                inheritedIds: SpacesService.inheritedModes(root.event?.uid)
+                                onEdited: ids => StudyService.updateEvent("uid:" + root.event.uid, { modeIds: ids })
+                            }
+
                             // Built only when an actual sports event is shown.
                             // SportsEventDetails is ~900 lines; with sports off
                             // (or any non-sport event) it used to sit here fully
@@ -2277,6 +2292,14 @@ Item {
                                 font.pixelSize: Appearance.font.pixelSize.smallest
                                 font.weight: Font.Bold
                                 color: Appearance.colors.colOnSurfaceVariant
+                            }
+
+                            Dash.ModePicker {
+                                Layout.fillWidth: true
+                                visible: root.mode === "create" && root.createKind === "event"
+                                series: !!root.formRepeat
+                                selectedIds: root.draftModes
+                                onEdited: ids => root.draftModes = ids
                             }
 
                             ColorPickerRow {

@@ -40,11 +40,17 @@ QtObject {
     property bool defaultViewerBusy: false
 
     // ── Native C++ accelerator state ────────────────────────────────────
+    // A missing helper is downloaded once per launch, without asking; the prompt
+    // only appears when that download failed or there is none for this system.
     property bool helperReady: true
     property bool helperChecked: false
     property bool helperCanBuild: false
+    property bool helperCanDownload: false
     property bool helperBuilding: false
-    property string helperBuildError: ""
+    property bool helperFetching: false
+    property bool helperFetchFailed: false
+    property string helperError: ""
+    property bool _helperAutoFetched: false
 
     readonly property int gridColumns: gridSize === "P" ? 7 : (gridSize === "G" ? 3 : 5)
     readonly property string stateFilePath: `${Directories.appsState}/gallery.json`
@@ -709,35 +715,47 @@ QtObject {
         const target = String(path ?? "").trim();
         if (!target)
             return;
+        store._pendingExternalTarget = target;
         const hit = (store.items ?? []).find(it => it.path === target);
         if (hit) {
             const folderSiblings = store.items.filter(it => it.folder === hit.folder);
             store.openLocalViewer(hit.path, folderSiblings.length > 0 ? folderSiblings : store.items, null);
-            return;
+        } else {
+            const fname = target.split("/").pop() || target;
+            const dot = fname.lastIndexOf(".");
+            const ext = dot > 0 ? fname.slice(dot + 1).toUpperCase() : "";
+            const stem = dot > 0 ? fname.slice(0, dot) : fname;
+            const title = stem.replace(/[_-]+/g, " ").trim() || fname;
+            const isVid = /\.(mp4|mkv|webm|mov|avi|m4v|3gp|ogv|ts|flv|wmv)$/i.test(fname);
+            store.openLocalViewer(target, [{
+                id: target,
+                path: target,
+                file: fname,
+                title: title,
+                ext: ext,
+                type: isVid ? "video" : "photo",
+                root: "",
+                folder: target.split("/").slice(0, -1).join("/"),
+                isSub: false,
+                mtime: Date.now(),
+                size: 0,
+                w: 0,
+                h: 0,
+                dur: 0,
+                thumb: ""
+            }], null);
         }
-        const fname = target.split("/").pop() || target;
-        const dot = fname.lastIndexOf(".");
-        const ext = dot > 0 ? fname.slice(dot + 1).toUpperCase() : "";
-        const stem = dot > 0 ? fname.slice(0, dot) : fname;
-        const title = stem.replace(/[_-]+/g, " ").trim() || fname;
-        const isVid = /\.(mp4|mkv|webm|mov|avi|m4v|3gp|ogv|ts|flv|wmv)$/i.test(fname);
-        store.openLocalViewer(target, [{
-            id: target,
-            path: target,
-            file: fname,
-            title: title,
-            ext: ext,
-            type: isVid ? "video" : "photo",
-            root: "",
-            folder: target.split("/").slice(0, -1).join("/"),
-            isSub: false,
-            mtime: Date.now(),
-            size: 0,
-            w: 0,
-            h: 0,
-            dur: 0,
-            thumb: ""
-        }], null);
+        // Always scan the exact parent folder so the gallery roll shows all media in that
+        // folder (handles cold start before library scan finishes, unindexed folders, and new files).
+        if (externalDirProc.running)
+            externalDirProc.running = false;
+        externalDirProc.targetPath = target;
+        externalDirProc.command = [
+            "python3", store.scanScriptPath, "scan-dir",
+            "--path", target,
+            "--show-videos", store.showVideos ? "1" : "0"
+        ];
+        externalDirProc.running = true;
     }
 
     function checkDefaultViewer(): void {
@@ -773,13 +791,15 @@ QtObject {
         nativeHelperProc.running = true;
     }
 
-    function buildNativeHelper(): void {
+    // verb: "fetch" downloads the CI's build, "build" compiles it here.
+    function getNativeHelper(verb): void {
         if (nativeHelperProc.running)
             return;
-        store.helperBuilding = true;
-        store.helperBuildError = "";
-        nativeHelperProc.actionMode = "build";
-        nativeHelperProc.command = ["bash", store.buildHelperScriptPath, "build"];
+        store.helperFetching = verb === "fetch";
+        store.helperBuilding = verb === "build";
+        store.helperError = "";
+        nativeHelperProc.actionMode = verb;
+        nativeHelperProc.command = ["bash", store.buildHelperScriptPath, verb];
         nativeHelperProc.running = true;
     }
 
@@ -904,6 +924,7 @@ QtObject {
 
     property bool _rescanPending: false
     property bool _prefsLoaded: false
+    property string _pendingExternalTarget: ""
 
     function loadPrefs(content): void {
         try {
@@ -1034,6 +1055,41 @@ QtObject {
             store._prefsLoaded = true;
             if (!store.loadedOnce)
                 store.rescan();
+        }
+    }
+
+    property Process _externalDirProc: Process {
+        id: externalDirProc
+        property string targetPath: ""
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const data = JSON.parse(this.text || "{}");
+                    if (!data.ok || !Array.isArray(data.items) || data.items.length === 0)
+                        return;
+                    if (!store.viewerOpen || store.viewerSource !== "local")
+                        return;
+                    const reqTarget = externalDirProc.targetPath;
+                    if (reqTarget !== store._pendingExternalTarget)
+                        return;
+                    const curItem = (store.viewerIndex >= 0 && store.viewerIndex < store.viewerList.length)
+                        ? store.viewerList[store.viewerIndex]
+                        : null;
+                    const curPath = curItem ? String(curItem.path || "") : "";
+                    if (curPath !== reqTarget && curPath !== String(data.target || ""))
+                        return;
+                    const ordered = store.sortOrder === "asc"
+                        ? data.items.slice().reverse()
+                        : data.items;
+                    const idx = ordered.findIndex(it => it.path === data.target || it.path === reqTarget);
+                    if (idx < 0)
+                        return;
+                    store.viewerList = ordered;
+                    store.viewerIndex = idx;
+                } catch (e) {
+                    console.warn("[Gallery] Failed to parse external dir scan:", e);
+                }
+            }
         }
     }
 
@@ -1184,36 +1240,49 @@ QtObject {
         property string actionMode: "check"
         stdout: StdioCollector {
             onStreamFinished: {
+                const mode = nativeHelperProc.actionMode;
                 store.helperBuilding = false;
+                store.helperFetching = false;
                 store.helperChecked = true;
+                // No output, or output that is not JSON, reads as a failure without a message.
+                let res = {};
                 try {
-                    const res = JSON.parse(this.text || "{}");
-                    if (typeof res.ready === "boolean")
-                        store.helperReady = res.ready;
-                    if (typeof res.canBuild === "boolean")
-                        store.helperCanBuild = res.canBuild;
-                    if (nativeHelperProc.actionMode === "build") {
-                        if (res.ok && res.ready) {
-                            store.helperBuildError = "";
-                            store.helperPromptDismissed = true;
-                            store.savePrefs();
-                            store.showSnack(Translation.tr("Native C++ accelerator built"), "", null);
-                            store.rescan();
-                        } else {
-                            store.helperBuildError = String(res.error || Translation.tr("Build failed"));
-                        }
+                    res = JSON.parse(this.text || "{}");
+                } catch (e) {}
+                if (typeof res.ready === "boolean")
+                    store.helperReady = res.ready;
+                if (typeof res.canBuild === "boolean")
+                    store.helperCanBuild = res.canBuild;
+                if (typeof res.canDownload === "boolean")
+                    store.helperCanDownload = res.canDownload;
+                if (mode === "check") {
+                    // One built here is the user's to rebuild, never replaced by a download.
+                    if (!store.helperReady && store.helperCanDownload && res.builtHere !== true && !store._helperAutoFetched) {
+                        store._helperAutoFetched = true;
+                        // The check still counts as running until this handler returns.
+                        Qt.callLater(() => store.getNativeHelper("fetch"));
                     }
-                } catch (e) {
-                    if (nativeHelperProc.actionMode === "build")
-                        store.helperBuildError = Translation.tr("Build failed");
+                } else if (res.ok && res.ready) {
+                    store.helperError = "";
+                    store.helperPromptDismissed = true;
+                    store.savePrefs();
+                    store.showSnack(mode === "fetch"
+                        ? Translation.tr("Native C++ accelerator downloaded")
+                        : Translation.tr("Native C++ accelerator built"), "", null);
+                    store.rescan();
+                } else {
+                    if (mode === "fetch")
+                        store.helperFetchFailed = true;
+                    store.helperError = String(res.error || (mode === "fetch"
+                        ? Translation.tr("Download failed")
+                        : Translation.tr("Build failed")));
                 }
             }
         }
-        onExited: code => {
+        onExited: {
             store.helperBuilding = false;
+            store.helperFetching = false;
             store.helperChecked = true;
-            if (code !== 0 && nativeHelperProc.actionMode === "build" && !store.helperBuildError)
-                store.helperBuildError = Translation.tr("Build failed");
         }
     }
 

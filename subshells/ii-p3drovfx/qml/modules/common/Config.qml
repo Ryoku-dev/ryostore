@@ -13,6 +13,7 @@ Singleton {
     property string filePath: Directories.shellConfigPath
     property alias options: configOptionsJsonAdapter
     property bool ready: false
+    onReadyChanged: if (ready && Quickshell.env("II_BOOT_TRACE") === "1") console.info("II_BOOT config ready")
     property int readWriteDelay: 75 // milliseconds
     property bool blockWrites: false
     // Wall-clock time (ms) at singleton init. Used to detect legitimately missing
@@ -32,7 +33,10 @@ Singleton {
     // JsonAdapter hasn't fully merged values into all nested JsonObjects yet.
     // Increased from 3000 to 5000 to prevent config.json resets during
     // shell hot-reload while Phone services are initializing.
-    property int writeGuardDelay: 5000
+    // Standalone Settings app only edits config and exits on close, so keep the
+    // guard short so immediate toggles persist right away.
+    readonly property bool _isSettingsApp: Quickshell.env("II_SETTINGS_APP") === "1"
+    property int writeGuardDelay: _isSettingsApp ? 150 : 5000
 
     /**
      * What kind of thing a config value is, in the vocabulary the checks below
@@ -473,6 +477,14 @@ Singleton {
     readonly property bool applyingExternal: root._incomingRaw !== null
     /// Bumped each time an external change has been fully applied.
     property int externalApplySerial: 0
+    /// Per-area dirty flags recorded during the most recent external apply so
+    /// PresetTransition can skip stages whose targets did not change.
+    property bool lastExternalChangedBar: true
+    property bool lastExternalChangedDock: true
+    property bool lastExternalChangedWidgets: true
+    property bool lastExternalChangedAny: true
+    property var _incomingChangedSections: ({})
+    property bool _incomingWidgetsChanged: false
 
     FileView {
         id: incomingFileView
@@ -541,7 +553,27 @@ Singleton {
         root._stagedTextCurrent = true;
         // A newer file replaces whatever is still queued from an older one.
         root._incomingRaw = raw;
-        root._incomingSections = Object.keys(raw);
+        root._incomingChangedSections = ({});
+        root._incomingWidgetsChanged = false;
+        // Apply structural mode/layout sections first while PanelSchedule.hold
+        // is active: flipping sidebar.sidebarStyle (connectModeActive) or
+        // appearance.fakeScreenRounding before `bar` / `dock` / `background`
+        // tears down panels that are being replaced BEFORE their bindings are
+        // churned by ~100+ property assignments.
+        const priorityOrder = ["panelFamily", "sidebar", "appearance"];
+        const keys = Object.keys(raw);
+        const prioritized = [];
+        for (let i = 0; i < priorityOrder.length; i++) {
+            const k = priorityOrder[i];
+            if (Object.prototype.hasOwnProperty.call(raw, k))
+                prioritized.push(k);
+        }
+        for (let i = 0; i < keys.length; i++) {
+            const k = keys[i];
+            if (priorityOrder.indexOf(k) === -1)
+                prioritized.push(k);
+        }
+        root._incomingSections = prioritized;
         // Build panels once against the final config, not every stage of it.
         PanelSchedule.hold = true;
         incomingStepTimer.stop();
@@ -559,7 +591,8 @@ Singleton {
             // At least one section per frame; more while they stay cheap.
             do {
                 const key = sections.shift();
-                root._assignIncoming(root.options, key, raw[key]);
+                if (root._assignIncoming(root.options, key, raw[key], key))
+                    root._incomingChangedSections[key] = true;
             } while (sections.length > 0 && (GlobalStates.presetHoldMotion || Date.now() - start < root._incomingFrameBudgetMs));
         } finally {
             root._assigningIncoming = false;
@@ -568,6 +601,11 @@ Singleton {
             incomingStepTimer.restart();
             return;
         }
+        const changed = root._incomingChangedSections;
+        root.lastExternalChangedBar = Boolean(changed["bar"] || changed["sidebar"] || changed["appearance"]);
+        root.lastExternalChangedDock = Boolean(changed["dock"] || changed["appearance"]);
+        root.lastExternalChangedWidgets = root._incomingWidgetsChanged;
+        root.lastExternalChangedAny = Object.keys(changed).length > 0;
         root._incomingRaw = null;
         PanelSchedule.hold = false;
         if (root._incomingNeedsSave) {
@@ -583,26 +621,79 @@ Singleton {
         root.externalApplySerial++;
     }
 
-    function _assignIncoming(target, key, next) {
+    function _arraysEqual(current, next) {
+        if (!current || !next)
+            return false;
+        const len = current.length;
+        if (len !== next.length)
+            return false;
+        for (let i = 0; i < len; i++) {
+            const a = current[i];
+            const b = next[i];
+            if (a === b)
+                continue;
+            if (a !== null && b !== null && typeof a === "object" && typeof b === "object")
+                return JSON.stringify(Array.from(current)) === JSON.stringify(next);
+            return false;
+        }
+        return true;
+    }
+
+    function _assignIncoming(target, key, next, path) {
         const current = target[key];
         // Unknown keys are dropped, nulls skipped — as the adapter does.
         if (current === undefined || next === null || next === undefined)
-            return;
+            return false;
         if (typeof next === "object" && !Array.isArray(next)) {
             if (current !== null && typeof current === "object" && !root.isArrayLike(current)) {
-                for (const child in next)
-                    root._assignIncoming(current, child, next[child]);
+                let anyChanged = false;
+                if (path === "bar") {
+                    // Apply structural bar keys first so Bar <-> VerticalBar / Island
+                    // teardown happens before style/widget bindings churn.
+                    const barFirst = ["enable", "vertical", "bottom", "cornerStyle", "floatingNotch"];
+                    for (let i = 0; i < barFirst.length; i++) {
+                        const bk = barFirst[i];
+                        if (Object.prototype.hasOwnProperty.call(next, bk)) {
+                            if (root._assignIncoming(current, bk, next[bk], "bar." + bk))
+                                anyChanged = true;
+                        }
+                    }
+                    for (const child in next) {
+                        if (barFirst.indexOf(child) !== -1)
+                            continue;
+                        if (root._assignIncoming(current, child, next[child], "bar." + child))
+                            anyChanged = true;
+                    }
+                    return anyChanged;
+                }
+                for (const child in next) {
+                    const childPath = path ? (path + "." + child) : child;
+                    if (root._assignIncoming(current, child, next[child], childPath)) {
+                        anyChanged = true;
+                        if (childPath === "background.activeWidgets" || childPath === "background.widgets" || childPath.startsWith("background.widgets."))
+                            root._incomingWidgetsChanged = true;
+                    }
+                }
+                return anyChanged;
             }
-            return;
+            return false;
         }
         if (Array.isArray(next) || root.isArrayLike(current)) {
-            if (JSON.stringify(Array.from(current || [])) !== JSON.stringify(next)) {
+            if (!root._arraysEqual(current, next)) {
                 target[key] = next;
+                if (path && (path === "background.activeWidgets" || path === "background.widgets" || path.startsWith("background.widgets.")))
+                    root._incomingWidgetsChanged = true;
+                return true;
             }
-            return;
+            return false;
         }
-        if (current !== next)
+        if (current !== next) {
             target[key] = next;
+            if (path && (path === "background.activeWidgets" || path === "background.widgets" || path.startsWith("background.widgets.")))
+                root._incomingWidgetsChanged = true;
+            return true;
+        }
+        return false;
     }
 
     Timer {
@@ -612,6 +703,17 @@ Singleton {
         interval: 16
         repeat: false
         onTriggered: root._applyIncomingStep()
+    }
+
+    function flushPendingWrites(): void {
+        if (!fileWriteTimer.running)
+            return;
+        fileWriteTimer.stop();
+        if (root.blockWrites || !root.ready)
+            return;
+        configFileView.writeAdapter();
+        root._adapterMatchesDisk();
+        LocalPreferences.syncFromConfig();
     }
 
     Timer {
@@ -903,11 +1005,10 @@ Singleton {
         const entry = {
             "id": instanceId,
             "widgetId": widgetId,
-            "x": startX,
-            "y": startY,
             "placementStrategy": "free",
             "lockBehavior": lockBehavior
         };
+        WidgetPlacement.setDesktopOrigin(entry, monitorName, startX, startY);
         // Added from a screen (Edit Mode): it lives on that screen only. Without
         // one (Settings) it follows the primary monitor; see WidgetPlacement.showsOn.
         if (monitorName)
@@ -938,8 +1039,7 @@ Singleton {
         delete copy.positions;
         delete copy.lockPositions;
         copy.id = root._freeWidgetInstanceId(cloned, source.widgetId);
-        copy.x = placed.x + 40;
-        copy.y = placed.y + 40;
+        WidgetPlacement.setDesktopOrigin(copy, monitorName, placed.x + 40, placed.y + 40);
         if (placed.scale !== undefined && placed.scale !== null)
             copy.scale = placed.scale;
         cloned.splice(at + 1, 0, copy);
@@ -2030,6 +2130,12 @@ Singleton {
     // here too. Anything whose full value set can't be read off one such list
     // (background widget placementStrategy, which also accepts undocumented
     // aliases) is left out on purpose.
+    /** Themed icon the user chose for a shell app; "" when unset or missing from the theme. */
+    function appIconUrl(appId) {
+        const name = root.options?.appIcons?.[appId] ?? "";
+        return name ? Quickshell.iconPath(name, true) : "";
+    }
+
     readonly property var enumConstraints: ({
             "panelFamily": ["ii", "tablet", "waffle"],
             "contextMenu.style": ["comfortable", "compact"],
@@ -2962,6 +3068,11 @@ Singleton {
                 property JsonObject tailscale: JsonObject {
                     property bool enable: false
                 }
+                // The link over a USB cable, with no network: `adb reverse` of the link's
+                // port when the phone is plugged in with USB debugging allowed.
+                property JsonObject usb: JsonObject {
+                    property bool enable: true
+                }
                 // Other PCs linked to this one, straight from helper to helper (paired once
                 // through the phone): the copied text and images go to them.
                 property JsonObject pcLink: JsonObject {
@@ -3425,6 +3536,16 @@ Singleton {
                     property real contentTransparency: 0.38
                 }
                 property int blurSize: 10
+                property JsonObject liquidGlass: JsonObject {
+                    property bool enable: false
+                    property real frost: 0.25
+                    property real refraction: 3.20
+                    property real depth: 0.90
+                    property real dispersion: 0.15
+                    property real splay: 0.35
+                    property bool applyToShellApps: true
+                    property list<string> windowClasses: []
+                }
                 // Keep blurSize at its existing path for presets. These defaults
                 // match the II Hyprland look; the compositor still owns enabled.
                 property JsonObject blur: JsonObject {
@@ -4590,6 +4711,27 @@ Singleton {
                         property real y: 200
                         property int widgetSize: 100
                     }
+                    property JsonObject github_contributions: JsonObject {
+                        property string colorMode: "github" // "github" | "theme"
+                        property bool showStats: true
+                        property bool showLegend: true
+                        property bool showLabels: true
+                        property bool highlightToday: true
+                    }
+                    property JsonObject github_contributions_2x1: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 200
+                        property real y: 200
+                        property int widgetSize: 100
+                    }
+                    property JsonObject github_contributions_1x2: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 200
+                        property real y: 200
+                        property int widgetSize: 100
+                    }
                     property JsonObject weather_hourly: JsonObject {
                         property bool enable: false
                         property string placementStrategy: "free"
@@ -4920,6 +5062,14 @@ Singleton {
                         property int blurStrength: 70
                         property bool artistChip: true
                     }
+                    property JsonObject media_lyrics: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 200
+                        property real y: 200
+                        property int widgetSize: 100
+                        property string colorVariant: "onSurface"
+                    }
                     property JsonObject compact_media: JsonObject {
                         property bool enable: false
                         property string placementStrategy: "free"
@@ -5127,6 +5277,8 @@ Singleton {
                 property string centeredBackground: "#000000"
                 property bool animateWallpaperChanges: true
                 property string wallpaperAnimation: ""
+                property string sandTransitionQuality: "auto" // auto | low | medium | high | full
+                property int sandTransitionDuration: 3600
                 property bool zoomOutEnabled: true  // master toggle for zoom-out animations
                 property bool useBackgroundOverviewAlways: false // keep overview background style permanently active on desktop
                 // Desktop shortcut icon scale (apps, folders, files). Fixed
@@ -5163,13 +5315,21 @@ Singleton {
                     property bool runningBadges: true // the dock's "open" dot under running apps
                     property bool notificationBadges: true // unread count from the app's notifications
                     property bool linkBadges: true // the shortcut arrow on linked (dropped) files and folders
+                    // How folders are drawn: the icon theme's folder, a Material shape
+                    // with a symbol, or the file manager's folder with its papers.
+                    property string folderArt: "fileManager" // theme | shapes | fileManager
+                    // Pictures inside a folder drawn on its icon (Dolphin's folder thumbnails).
+                    property bool folderPreviews: false
+                    // Folder symbols outlined at rest, filled on hover and selection.
+                    property bool outlineFolderSymbols: false
                     // The launch pad: sections of icons named by their entry name or
                     // path, each on a card at its own rectangle (x, y, width, height,
                     // set by dragging and resizing the card; a section without one
                     // gets one `groupColumns` cells wide under the lowest card), with
-                    // a caption over it; `shelf` draws the cards (the widgets' card
-                    // surface). Icons in no section - the arrivals strip - stay bare.
-                    property list<var> groups: [] // [{ "title": "Study", "items": ["M1 MCB", "Scrims"], "x": 8, "y": 110, "width": 264, "height": 191 }]
+                    // a caption over it; `shelf` draws the cards, tonal, each in a colour
+                    // family (`color`: primary | secondary | tertiary | neutral; none
+                    // = by position). Icons in no section - the arrivals strip - stay bare.
+                    property list<var> groups: [] // [{ "title": "Study", "items": ["M1 MCB", "Scrims"], "x": 8, "y": 110, "width": 264, "height": 191, "color": "tertiary" }]
                     property int groupColumns: 3
                     property bool shelf: false
                     // A soft shadow under every icon; hovering lifts the icon and
@@ -5244,6 +5404,7 @@ Singleton {
                 property bool wpeNoAutoMute: false
                 property bool wpeNoAudioProcessing: false
                 property int wpeFps: 30
+                property int wpeRecordDuration: 15
                 property string wpeScreenSpan: ""
                 property string wpeScaling: "default"
                 property bool wpeDisableMouse: false
@@ -5305,6 +5466,7 @@ Singleton {
                     property bool showPlayerSwitcher: true
                     property bool showSeekBar: true
                     property bool showVolumeSlider: true
+                    property string lyricsTranslationLanguage: ""
                     property int lyricsOffsetMs: 0 // offset in milliseconds for lyrics sync adjustment
                     property JsonObject backgroundAnimation: JsonObject {
                         property bool enable: true
@@ -6309,6 +6471,11 @@ Singleton {
 
             property JsonObject calendar: JsonObject {
                 property string locale: "en-GB"
+                property JsonObject dashboard: JsonObject {
+                    // Focus sessions at the start of linked events and habit
+                    // reminders, run by the shell's StudyAutomations.
+                    property bool automations: true
+                }
                 property JsonObject holidays: JsonObject {
                     property bool enable: true
                     // ISO 3166-1 alpha-2, or "auto" to derive it from the system locale
@@ -6678,6 +6845,19 @@ Singleton {
                 // Settings -> Hyprland shows only what a normal desktop needs until this is on.
                 // Everything the compositor can be told, and the prose explaining why, is behind it.
                 property bool advancedSettings: false
+
+                // Shell-owned bar behavior for Hyprland's scrolling layout.
+                property JsonObject layout: JsonObject {
+                    property JsonObject scrolling: JsonObject {
+                        property JsonObject workspace: JsonObject {
+                            // Options: merge, none
+                            // merge: stacked windows in one column share one split icon.
+                            // none (default; "Do not merge" in GUI): one normal
+                            // icon per window, as before column merging.
+                            property string columnIcons: "none"
+                        }
+                    }
+                }
             }
 
             property JsonObject idle: JsonObject {
@@ -6998,6 +7178,7 @@ Singleton {
 
             property JsonObject media: JsonObject {
                 property bool filterDuplicatePlayers: true
+                property bool showUntaggedMedia: true
                 property string priorityPlayer: ""
                 property bool preferMusicPlayers: false
                 property bool dynamicAlbumColors: true
@@ -7024,7 +7205,7 @@ Singleton {
                 property bool antiBurnIn: false // periodically shift widgets to prevent OLED burn-in
                 property int cursorHideDelay: 5 // seconds of no mouse movement before the cursor hides again
                 property int lockTimeout: 10 // minutes without input on the lock screen before it turns into the Always On Display; 0 = never
-                property string clockStyle: "widgets" // "widgets" (the lock's widgets in grey) | "flip" | "dial" | "expressive" | "dots" | "analog" | "info" (AodClockFace)
+                property string clockStyle: "widgets" // "widgets" (the lock's widgets in grey) | "flip" | "dial" | "expressive" | "dots" | "analog" | "info" | "almanac" | "petal" (AodClockFace)
             }
 
             property JsonObject osd: JsonObject {
@@ -7144,6 +7325,7 @@ Singleton {
              */
             property JsonObject notes: JsonObject {
                 property bool enable: true
+                property bool openFloating: true
                 /**
                  * The defaults a new note starts from, and the one timing the editor has.
                  *
@@ -7190,12 +7372,48 @@ Singleton {
             }
 
             /**
+             * Standalone Camera app (apps/camera.qml). Runs in its own qs -p process so
+             * QtMultimedia's FFmpeg backend and capture buffers never cost memory in the shell.
+             * Preferences live in `${Directories.appsState}/camera.json`.
+             */
+            property JsonObject cameraApp: JsonObject {
+                property bool enable: true
+                property bool openFloating: true
+            }
+
+            /**
              * Standalone File Manager app (apps/filemanager.qml). Runs in its own qs -p process so closing
              * it returns all memory to the OS. Preferences live in `${Directories.appsState}/filemanager.json`.
              */
+            // Icon-theme names shown instead of the shell apps' own icons; empty keeps them.
+            property JsonObject appIcons: JsonObject {
+                property string notes: ""
+                property string clock: ""
+                property string easyEffects: ""
+                property string usage: ""
+                property string modes: ""
+                property string email: ""
+                property string calendar: ""
+                property string gallery: ""
+                property string filemanager: ""
+                property string texteditor: ""
+                property string vitals: ""
+                property string weather: ""
+                property string calculator: ""
+            }
+
             property JsonObject fileManagerApp: JsonObject {
                 property bool enable: true
                 // Default: open as a centered floating window (1440x860).
+                property bool openFloating: true
+            }
+
+            /**
+             * Standalone Text Editor app (apps/texteditor.qml). Runs in its own qs -p process so closing
+             * it returns all memory to the OS. Preferences live in `${Directories.appsState}/texteditor.json`.
+             */
+            property JsonObject textEditorApp: JsonObject {
+                property bool enable: true
                 property bool openFloating: true
             }
 
@@ -7261,14 +7479,14 @@ Singleton {
             }
 
             /**
-             * Live draw on the desktop (Super+Alt+D). Only whether it exists and what the
-             * mouse does live out here; the pen's own preferences (pressure, smoothing,
-             * width, palette, workspace slide) are shared with the tablet family under
+             * Live draw preferences (Super+Alt+D on the desktop). Pen preferences
+             * (pressure, smoothing, width, palette, workspace slide) are shared under
              * `tablet.liveDraw`, and every one of them is edited from the drawing toolbar's
              * settings popup.
              */
             property JsonObject liveDraw: JsonObject {
                 property bool enable: true
+                property bool hideInkOnClose: false
                 /// How hard a mouse or a finger stroke is steadied, 0–100. The brush trails
                 /// the pointer on a short string, so the tremble of a hand on a mouse never
                 /// reaches the ink. A pen is never steadied this way: it is precise already.
@@ -7286,6 +7504,20 @@ Singleton {
                 /// change colour when the wallpaper does.
                 property string boardLight: "#f7f6f2"
                 property string boardDark: "#1f2124"
+            }
+
+            // Standalone ii Calculator (apps/calculator.qml).
+            property JsonObject calculatorApp: JsonObject {
+                property bool enable: true
+                property bool openFloating: true
+            }
+
+            /**
+             * Standalone ii Weather app (apps/weather.qml).
+             */
+            property JsonObject weatherApp: JsonObject {
+                property bool enable: true
+                property bool openFloating: true
             }
 
             /**
@@ -7318,14 +7550,44 @@ Singleton {
                     property int maxSnoozes: 3
                     property int shutdownGraceSeconds: 30
                 }
-                // Mirror the phone's next alarm over ADB (read-only).
+                // Mirror the phone's next alarm over ADB or ii link (read-only).
                 property JsonObject phoneAlarm: JsonObject {
                     property bool enable: true
                     property int pollMinutes: 10
+                    // Only accept alarms owned by known clock/alarm packages. Many Android apps
+                    // (Samsung Routines, TickTick, Tasker, reminders, calendars) call
+                    // AlarmManager.setAlarmClock() for exact wakeups that are not real alarms.
+                    property bool onlyClockApps: true
+                    // Packages treated as real alarm clock apps when onlyClockApps is enabled.
+                    property list<string> clockPackages: [
+                        "com.google.android.deskclock",
+                        "com.sec.android.app.clockpackage",
+                        "com.android.deskclock",
+                        "com.oneplus.deskclock",
+                        "com.coloros.alarmclock",
+                        "com.miui.clock",
+                        "com.huawei.deskclock",
+                        "com.hihonor.deskclock",
+                        "com.asus.deskclock",
+                        "com.lge.clock",
+                        "com.htc.android.worldclock",
+                        "com.sonyericsson.organizer",
+                        "com.motorola.deskclock",
+                        "com.android.bbk.clock",
+                        "com.vivo.alarmclock",
+                        "com.urbandroid.sleep",
+                        "droom.sleepIfUCan",
+                        "com.amdroidalarmclock.amdroid",
+                        "com.alarmclock.xtreme",
+                        "com.alarmclock.xtreme.free",
+                        "com.simplemobiletools.clock",
+                        "org.fossify.clock",
+                        "com.better.alarm"
+                    ]
                     // Notification app names that mean "the phone's alarm is ringing".
                     property list<string> clockApps: ["Clock", "Relógio", "Alarm", "Alarme", "com.google.android.deskclock", "com.sec.android.app.clockpackage"]
-                    // Packages whose alarm-clock alarms aren't alarms (automations that borrow the API).
-                    property list<string> ignorePackages: ["com.samsung.android.app.routines"]
+                    // Packages whose alarm-clock alarms aren't alarms (automations/reminders that borrow the API).
+                    property list<string> ignorePackages: ["com.samsung.android.app.routines", "com.ticktick.task"]
                 }
                 // The Reminders tab (Samsung Reminder's model). The list itself lives in
                 // $STATE/user/reminders.json; these are its preferences.
@@ -7454,6 +7716,8 @@ Singleton {
              * `iiTools.vitals.enable` is on and kept in ~/.local/state/quickshell/user/vitals.
              */
             property JsonObject vitals: JsonObject {
+                property bool enable: true
+                property bool openFloating: true
                 // Where steps come from: "auto" (Samsung, else Health Connect's top app),
                 // "health" (Health Connect's top app) or "phone" (the phone's own counter).
                 property string stepsFrom: "auto"

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 import copy
+import hashlib
 import json
 import os
+import subprocess
 import sys
 import glob
 import re
@@ -1290,7 +1292,7 @@ def stamp_widget_forks(data, monitor_sizes):
     A fork is keyed by connector name, and connector names repeat across
     machines: an author's eDP-1 fork lands on every importer's eDP-1, whatever
     its resolution, and a 1920x1080 layout on a 1536x864 laptop piles up. The
-    stamp is what lets merge() (and WidgetPlacement.resolve) map it over.
+    stamp lets WidgetPlacement.resolve map it over once the widget loads.
     """
     background = data.get('background')
     if not isinstance(background, dict) or not monitor_sizes:
@@ -1309,55 +1311,35 @@ def stamp_widget_forks(data, monitor_sizes):
                     forked['refHeight'] = size['height']
 
 
-def localize_widget_placements(merged, preset, monitor_sizes):
-    """Map a preset's per-monitor widget placements onto the importer's screens.
+def preserve_widget_references(preset):
+    """Keep source coordinates until QML can measure the actual widget.
 
-    Positions follow each axis; sizes follow the smaller factor, so the layout
-    keeps its proportions. A fork without a stamp (presets published before
-    stamp_widget_forks) is taken to be in the preset's referenceResolution.
-    Forks for screens the importer does not have keep their stamp: the shell
-    adapts them at runtime when it falls back to one.
+    Stamp older presets too, even for matching connectors. Otherwise a local
+    fork bypasses adaptation, or a later export labels it with the wrong size.
     """
-    preset_background = preset.get('background') if isinstance(preset, dict) else None
-    background = merged.get('background')
-    if (not monitor_sizes or not isinstance(preset_background, dict)
-            or not isinstance(preset_background.get('activeWidgets'), list)
-            or not isinstance(background, dict)):
+    background = preset.get('background')
+    if not isinstance(background, dict) or not isinstance(background.get('activeWidgets'), list):
         return
-    ref = preset_background.get('referenceResolution')
-    ref = ref if isinstance(ref, dict) else {}
-    default_w = ref.get('width') or 1920
-    default_h = ref.get('height') or 1080
-    for entry in background.get('activeWidgets') or []:
+    ref = background.get('referenceResolution')
+
+    def stamp(placement, fallback):
+        for key, axis, default in (('refWidth', 'width', 1920), ('refHeight', 'height', 1080)):
+            value = fallback.get(axis) if isinstance(fallback, dict) else None
+            current = placement.get(key)
+            if isinstance(current, (int, float)) and current > 0:
+                continue
+            placement[key] = value if isinstance(value, (int, float)) and value > 0 else default
+
+    for entry in background['activeWidgets']:
         if not isinstance(entry, dict):
             continue
-        entry_scale = entry.get('scale', 1.0)
-        desktop_forks = entry.get('positions') if isinstance(entry.get('positions'), dict) else {}
+        stamp(entry, ref)
         for key in ('positions', 'lockPositions'):
             forks = entry.get(key)
-            if not isinstance(forks, dict):
-                continue
-            for name, forked in forks.items():
-                size = monitor_sizes.get(name)
-                if not isinstance(forked, dict) or not size:
-                    continue
-                ref_w = forked.pop('refWidth', None) or default_w
-                ref_h = forked.pop('refHeight', None) or default_h
-                if not all(isinstance(v, (int, float)) and v > 0 for v in (ref_w, ref_h)):
-                    continue
-                if (ref_w, ref_h) == (size['width'], size['height']):
-                    continue
-                fx, fy = size['width'] / ref_w, size['height'] / ref_h
-                for axis, factor in (('x', fx), ('y', fy)):
-                    if isinstance(forked.get(axis), (int, float)):
-                        forked[axis] = int(round(forked[axis] * factor))
-                if isinstance(forked.get('scale'), (int, float)):
-                    forked['scale'] = round(forked['scale'] * min(fx, fy), 4)
-                elif key == 'positions' or name not in desktop_forks:
-                    # Without one of its own the fork shows entry.scale (or, on
-                    # the lock screen, this monitor's desktop fork, mapped above).
-                    if isinstance(entry_scale, (int, float)):
-                        forked['scale'] = round(entry_scale * min(fx, fy), 4)
+            if isinstance(forks, dict):
+                for fork in forks.values():
+                    if isinstance(fork, dict):
+                        stamp(fork, ref or {'width': entry['refWidth'], 'height': entry['refHeight']})
 
 
 def normalize_active_widgets(data):
@@ -1521,13 +1503,13 @@ def merge(preset_path, config_path, out_path, presets_dir=None, preset_name=None
     # them; it is the hand-edited and pre-blacklist files that need it, and
     # an apply is the last moment anything can still be dropped silently.
     preset = remove_secrets_and_userdata(preset)
+    preserve_widget_references(preset)
     merged = deep_merge(current, preset)
     restore_local_only(merged, current)
     restore_local_preferences(merged, load_local_preferences(config_path))
     resolve_asset_paths(merged, current, presets_dir, preset_name)
     apply_monitor_wallpapers(merged, preset, current, presets_dir, preset_name)
     resolve_photo_assets(merged, preset, current, presets_dir, preset_name)
-    localize_widget_placements(merged, preset, detect_monitor_sizes())
     carry_video_frame_time(merged, preset, current)
     # A screen-sized copy of the importer's previous video, not of this one;
     # switchwall publishes the right one when it switches.
@@ -1736,31 +1718,91 @@ def find_banner_fallback(presets_dir, preset_name):
             return filepath
     return None
 
+def _preset_thumbs_dir():
+    cache_home = os.environ.get('XDG_CACHE_HOME') or os.path.join(os.path.expanduser('~'), '.cache')
+    return os.path.join(cache_home, 'illogical-impulse', 'preset-thumbs')
+
+
+def preset_thumb_path(wall_path):
+    """Return the deterministic cached JPEG thumbnail path for a wallpaper file, or ''."""
+    if not wall_path:
+        return ''
+    try:
+        st = os.stat(wall_path)
+    except OSError:
+        return ''
+    key = hashlib.sha256(f"{wall_path}|{st.st_mtime_ns}|{st.st_size}".encode('utf-8', 'surrogateescape')).hexdigest()[:16]
+    return os.path.join(_preset_thumbs_dir(), f"{key}.jpg")
+
+
+def generate_thumbnail(src_path, dst_path=None):
+    """Create a compact (~25 KB, <=560px) JPEG thumbnail atomically."""
+    if not dst_path:
+        dst_path = preset_thumb_path(src_path)
+    if not dst_path or os.path.exists(dst_path):
+        return dst_path
+    os.makedirs(os.path.dirname(dst_path), exist_ok=True)
+    tmp_path = f"{dst_path}.{os.getpid()}.{os.urandom(4).hex()}.tmp"
+    try:
+        from PIL import Image, ImageOps
+        with Image.open(src_path) as im:
+            im = ImageOps.exif_transpose(im)
+            im.thumbnail((560, 560), Image.Resampling.LANCZOS)
+            if im.mode != 'RGB':
+                im = im.convert('RGB')
+            im.save(tmp_path, format='JPEG', quality=84, optimize=True)
+        os.replace(tmp_path, dst_path)
+        return dst_path
+    except Exception:
+        try:
+            if os.path.exists(tmp_path):
+                os.unlink(tmp_path)
+        except OSError:
+            pass
+        return ''
+
+
+def warm_thumbs(paths):
+    """Generate missing preset thumbnails in parallel."""
+    from concurrent.futures import ThreadPoolExecutor
+    seen = set()
+    unique = []
+    for p in paths:
+        if p and p not in seen and os.path.isfile(p):
+            seen.add(p)
+            unique.append(p)
+    if not unique:
+        return
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(generate_thumbnail, unique))
+
+
 def list_presets(presets_dir):
     home_dir = os.environ.get('HOME', '')
     if home_dir.endswith('/'):
         home_dir = home_dir[:-1]
-        
+
     pattern = os.path.join(presets_dir, "*.json")
     # Sort presets by name case-insensitively
     preset_files = sorted(glob.glob(pattern), key=lambda x: os.path.basename(x).lower())
+    missing_thumbs = []
     for json_path in preset_files:
         filename = os.path.basename(json_path)
         preset_name = os.path.splitext(filename)[0]
-        
+
         try:
             with open(json_path, 'r', encoding='utf-8') as f:
                 data = json.load(f)
         except Exception:
             continue
-            
+
         bg = data.get('background', {})
         wall_path = ''
         if isinstance(bg, dict):
             wall_path = bg.get('wallpaperPath', '')
             if wall_path:
                 wall_path = wall_path.replace('$HOME', home_dir)
-                
+
         original = wall_path
         if not wall_path or not os.path.exists(wall_path):
             fallback = find_wallpaper_fallback(presets_dir, preset_name)
@@ -1786,9 +1828,32 @@ def list_presets(presets_dir):
             modified = int(os.path.getmtime(json_path))
         except OSError:
             modified = 0
+
+        thumb_path = preset_thumb_path(wall_path) if wall_path else ''
+        if thumb_path and os.path.exists(thumb_path):
+            thumbnail = thumb_path
+        else:
+            thumbnail = ''
+            if wall_path:
+                missing_thumbs.append(wall_path)
+
         print(json.dumps({"name": preset_name, "wallpaper": wall_path,
+                          "thumbnail": thumbnail,
                           "configVersion": version, "video": video,
                           "screenWallpapers": screens, "modified": modified}))
+
+    sys.stdout.flush()
+    if missing_thumbs:
+        try:
+            subprocess.Popen(
+                [sys.executable, os.path.abspath(__file__), 'warm-thumbs', *missing_thumbs],
+                start_new_session=True,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        except Exception:
+            pass
 
 def main():
     if len(sys.argv) < 2:
@@ -1846,6 +1911,8 @@ def main():
         if len(sys.argv) < 3:
             sys.exit(1)
         list_presets(sys.argv[2])
+    elif action == 'warm-thumbs':
+        warm_thumbs(sys.argv[2:])
     else:
         sys.exit(1)
 
