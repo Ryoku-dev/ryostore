@@ -9174,14 +9174,6 @@
       "manifest": "manifest.json",
       "manifestSha256": "d336e1c3c4c9ed0543cbb5d1183c5fe9c96be438472399bdb19eead9b7d012d6",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": -15.09,
-          "gpuMB": -12.6,
-          "launchesPerMin": -24.0,
-          "pssMB": -82.8,
-          "wakeupsPerSec": -8847.8
-        },
-        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "Valentines",

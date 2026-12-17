@@ -1,9 +1,10 @@
 """Resource measurements: the tier rule, the committed record format and its checks.
 
-A record is `measurements/<id>.json`, written by `tools/measure.py` in a Ryoku desktop. Its
-`delta` is the item's cost over the Orpheus baseline; `tier` follows from the delta by
-`tier_for`. `tools/build.py` copies tier and delta into the registry and fails `--check` when a
-downloadable listed item has no current record.
+A record is `measurements/<id>.json`, written by `tools/measure.py` in the Store's Hyperion lab.
+Its `delta` is the item's cost over the Orpheus baseline; `tier` follows from the delta by
+`tier_for`. `tools/build.py` copies tier and delta into the registry when the record matches the
+item's version. A missing or older record is pending, not a failure: contributors never measure,
+and `tools/stable.py check` refuses to pin a version that has no record.
 """
 
 from __future__ import annotations
@@ -23,9 +24,12 @@ DELTA_KEYS = ("pssMB", "gpuMB", "cpuPct", "wakeupsPerSec", "launchesPerMin")
 MACHINE_KEYS = ("gpu", "outputs", "scale")
 REQUIRED_KEYS = {"id", "version", "measuredAt", "ryoku", "machine", "baseline", "delta", "leftoverProcesses", "tier"}
 OPTIONAL_KEYS = {"absolute", "window"}
+PENDING = "measurement pending"
 
 LIGHT = {"pssMB": 30.0, "cpuPct": 0.1, "launchesPerMin": 0.0}
 STANDARD = {"pssMB": 80.0, "cpuPct": 0.5, "launchesPerMin": 10.0}
+# measure.py's defaults, which the lab runs with; a shorter run is a try, not a record
+LAB_WINDOW = {"settleSeconds": 90, "sampleSeconds": 60, "lingerSeconds": 10}
 
 _SEMVER = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$")
 
@@ -146,6 +150,15 @@ def load(repo_root: Path, item_id: str) -> dict[str, Any] | None:
     validate(value, label)
     if value["id"] != item_id:
         raise MeasurementError(f"{label}:id: must equal the file name {item_id!r}")
+    absolute, window = value.get("absolute"), value.get("window")
+    if not isinstance(window, dict) or any(not _number(window.get(key)) or window[key] < floor for key, floor in LAB_WINDOW.items()):
+        raise MeasurementError(f"{label}:window: not a lab run; the lab samples for at least " + ", ".join(f"{key} {floor}" for key, floor in LAB_WINDOW.items()))
+    try:
+        derived = rounded_delta(absolute["item"], absolute["baseline"])
+    except (KeyError, TypeError, ValueError) as error:
+        raise MeasurementError(f"{label}:absolute: expected the item's and the baseline's sampled numbers") from error
+    if derived != value["delta"]:
+        raise MeasurementError(f"{label}:delta: does not follow from absolute; records are written by tools/measure.py, not by hand")
     return value
 
 
@@ -153,22 +166,24 @@ def problems(
     label: str, version: str, value: dict[str, Any] | None, *, required: bool,
     warnings: list[str] | None = None,
 ) -> list[str]:
-    """Missing or older records block downloadable listed items. Older optional records are
-    historical warnings; future versions and leftover processes always remain problems."""
+    """A missing or older record for a downloadable listed item is pending: a warning, never a
+    problem, since only the Store's lab measures. Future versions and leftover processes always
+    remain problems."""
     item_id = label.rsplit("/", 1)[-1]
     path = f"{DIRECTORY}/{item_id}.json"
-    rerun = "run python3 tools/measure.py in a Ryoku desktop and commit the record"
+    pending = f"{PENDING} for {label} {version}; the Store measures it in its lab before it goes stable, nothing to do here"
     if value is None:
-        return [f"{path}: missing measurement for {label}; {rerun}"] if required else []
+        if required and warnings is not None:
+            warnings.append(f"{path}: {pending}")
+        return []
     found: list[str] = []
     measured = _version_key(value["version"])
     current = _version_key(version)
-    if measured < current:
-        message = f"{path}: measured {label} {value['version']}, older than its version {version}; {rerun}"
+    if measured < current and warnings is not None:
         if required:
-            found.append(message)
-        elif warnings is not None:
-            warnings.append(f"{message}; historical record retained for a paused or unlisted candidate, not used for resource metadata")
+            warnings.append(f"{path}: {pending} (last measured {value['version']})")
+        else:
+            warnings.append(f"{path}: measured {label} {value['version']}, older than its version {version}; historical record retained for a paused or unlisted candidate, not used for resource metadata")
     elif measured > current:
         found.append(f"{path}: measured {label} {value['version']}, newer than its version {version}")
     if value["leftoverProcesses"]:
