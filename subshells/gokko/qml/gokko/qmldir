@@ -1,3 +1,5 @@
 module gokko
 singleton Runtime 1.0 runtime/Runtime.qml
 FaceHost 1.0 widgets/FaceHost.qml
+
+WidgetMaterial 1.0 widgets/WidgetMaterial.qml
