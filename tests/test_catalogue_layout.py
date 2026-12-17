@@ -17,10 +17,10 @@ spec.loader.exec_module(scaffold)
 
 
 class UnifiedCatalogueTests(unittest.TestCase):
-    def test_there_is_one_content_category_and_one_starter(self):
+    def test_there_is_one_content_category(self):
         self.assertEqual(CATEGORIES, ("subshells",))
         self.assertEqual(SHELL_CATEGORIES, {"subshells"})
-        self.assertEqual(sorted(p.name for p in (ROOT / "templates").iterdir()), ["subshell"])
+        self.assertEqual(sorted(p.name for p in (ROOT / "templates").iterdir()), ["subshell", "widget"])
         for name in ("barstyles", "profiles"):
             self.assertFalse((ROOT / name).exists(), name)
         self.assertFalse((ROOT / "docs/superpowers").exists())
@@ -34,7 +34,7 @@ class UnifiedCatalogueTests(unittest.TestCase):
             root = Path(directory)
             shutil.copytree(ROOT / "templates", root / "templates")
             shutil.copytree(ROOT / "schema", root / "schema")
-            item = scaffold.scaffold(root, "subshell", "a-bar", bar_only=True)
+            item = scaffold.scaffold(root, "subshell", "a-bar", only="bar")
             self.assertEqual(item, root / "subshells/a-bar")
             metadata = tomllib.loads((item / "item.toml").read_text())
             self.assertTrue(metadata["shell"]["componentsOnly"])
@@ -54,10 +54,11 @@ class UnifiedCatalogueTests(unittest.TestCase):
             root = Path(directory)
             shutil.copytree(ROOT / "templates", root / "templates")
             shutil.copytree(ROOT / "schema", root / "schema")
-            item = scaffold.scaffold(root, "subshell", "component", bar_only=True)
+            item = scaffold.scaffold(root, "subshell", "component", only="bar")
             path = item / "item.toml"
             original = path.read_text()
             for change in (
+                # an entry names the bar, so it goes when the bar does
                 lambda text: text.replace("standaloneBar = true", "standaloneBar = false"),
                 lambda text: text.replace("componentsOnly = true", 'componentsOnly = "yes"'),
                 lambda text: text + '\n[shell.preset]\nlauncher = "foreign"\n',

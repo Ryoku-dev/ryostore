@@ -1,0 +1,3 @@
+name = "Valentines Power Menu"
+description = "Poured liquid glass power card with five tactile Valen squircle action tiles."
+include = ["qml/assets/fonts", "qml/shaders"]

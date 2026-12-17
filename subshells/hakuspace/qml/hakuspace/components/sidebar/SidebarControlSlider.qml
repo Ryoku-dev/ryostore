@@ -78,10 +78,7 @@ Rectangle {
                     enabled: root.iconInteractive && root.available && root.hoverEnabled
                     hoverEnabled: true
                     cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
-                    onClicked: {
-                        SoundEffects.play("ui.click")
-                        root.iconClicked()
-                    }
+                    onClicked: root.iconClicked()
                 }
             }
 
@@ -127,10 +124,7 @@ Rectangle {
         focusPolicy: Qt.NoFocus
         activeFocusOnTab: false
         value: root.value
-        onMoved: {
-            SoundEffects.play("ui.slider.tick")
-            root.movedValue(value)
-        }
+        onMoved: root.movedValue(value)
 
         // Match SettingsSlider's track, joined fill, and inner circular grip.
         background: Rectangle {

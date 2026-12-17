@@ -322,7 +322,8 @@ def main(argv=None) -> int:
     parser.add_argument("item", nargs="?")
     parser.add_argument("paths", nargs="*", help="resolve: the resolved local files (or upstream paths)")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parents[3]))
-    parser.add_argument("--base", default="main")
+    # drafts go where every pull request goes; main is generated from stable.json
+    parser.add_argument("--base", default="unstable-dev")
     parser.add_argument("--cache", default=str(Path.home() / ".cache/ryostore-upstream"))
     parser.add_argument("--out", default="upstream-report")
     parser.add_argument("--json", action="store_true", help="list: print a JSON array (the workflow matrix)")

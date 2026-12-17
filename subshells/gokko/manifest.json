@@ -310,8 +310,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "9c34d01d82afe6a97cbfa0c60f3adbf9d4e5053ca877fe6a01988d050bc1a49d",
-      "size": 3917,
+      "sha256": "70b776724ca7f4fada4a95b41fc34a9ec60b8bfa48604917c85c865f5be94d82",
+      "size": 3928,
       "source": "item.toml"
     },
     {
@@ -1670,7 +1670,7 @@
   "id": "gokko",
   "parts": {
     "bar": {
-      "bytes": 5412978,
+      "bytes": 5412989,
       "files": [
         "qml/components/bar/gokko/Main.qml",
         "qml/gokko/runtime/Runtime.qml",
@@ -1746,7 +1746,7 @@
       ]
     },
     "clipboard/gokko-clipboard": {
-      "bytes": 5413624,
+      "bytes": 5413635,
       "files": [
         "qml/components/clipboard/gokko-clipboard/Main.qml",
         "qml/gokko/runtime/Runtime.qml",
@@ -1822,55 +1822,55 @@
       ]
     },
     "colorscheme/gokko-blue": {
-      "bytes": 1334678,
+      "bytes": 1334689,
       "files": [
         "data/colorschemes/gokko-blue.json"
       ]
     },
     "colorscheme/gokko-graphite": {
-      "bytes": 1334678,
+      "bytes": 1334689,
       "files": [
         "data/colorschemes/gokko-graphite.json"
       ]
     },
     "colorscheme/gokko-green": {
-      "bytes": 1334678,
+      "bytes": 1334689,
       "files": [
         "data/colorschemes/gokko-green.json"
       ]
     },
     "colorscheme/gokko-orange": {
-      "bytes": 1334678,
+      "bytes": 1334689,
       "files": [
         "data/colorschemes/gokko-orange.json"
       ]
     },
     "colorscheme/gokko-pink": {
-      "bytes": 1334678,
+      "bytes": 1334689,
       "files": [
         "data/colorschemes/gokko-pink.json"
       ]
     },
     "colorscheme/gokko-purple": {
-      "bytes": 1334678,
+      "bytes": 1334689,
       "files": [
         "data/colorschemes/gokko-purple.json"
       ]
     },
     "colorscheme/gokko-red": {
-      "bytes": 1334678,
+      "bytes": 1334689,
       "files": [
         "data/colorschemes/gokko-red.json"
       ]
     },
     "colorscheme/gokko-yellow": {
-      "bytes": 1334678,
+      "bytes": 1334689,
       "files": [
         "data/colorschemes/gokko-yellow.json"
       ]
     },
     "core": {
-      "bytes": 1334246,
+      "bytes": 1334257,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -1895,7 +1895,7 @@
       ]
     },
     "desktop": {
-      "bytes": 10084444,
+      "bytes": 10084455,
       "files": [
         "bin/gokko-icons.py",
         "data/KEYBINDINGS.md",
@@ -2088,7 +2088,7 @@
       ]
     },
     "desktopWidgets/gokko-widgets": {
-      "bytes": 5415171,
+      "bytes": 5415182,
       "files": [
         "qml/components/desktopWidgets/gokko-widgets/Widget.qml",
         "qml/components/desktopWidgets/gokko-widgets/roster.json",
@@ -2165,7 +2165,7 @@
       ]
     },
     "dock/gokko-dock": {
-      "bytes": 5413692,
+      "bytes": 5413703,
       "files": [
         "qml/components/dock/gokko-dock/Main.qml",
         "qml/gokko/runtime/Runtime.qml",
@@ -2241,7 +2241,7 @@
       ]
     },
     "launcher/gokko-spotlight": {
-      "bytes": 5414518,
+      "bytes": 5414529,
       "files": [
         "qml/components/launcher/gokko-spotlight/Main.qml",
         "qml/components/launcher/gokko-spotlight/Preview.qml",
@@ -2318,7 +2318,7 @@
       ]
     },
     "lockscreen/gokko-lock": {
-      "bytes": 2116043,
+      "bytes": 2116054,
       "files": [
         "qml/components/lockscreen/gokko-lock/Main.qml",
         "qml/maclock/ClockGlyph.qml",
@@ -2339,7 +2339,7 @@
       ]
     },
     "osd/gokko-osd": {
-      "bytes": 5413821,
+      "bytes": 5413832,
       "files": [
         "qml/components/osd/gokko-osd/Main.qml",
         "qml/gokko/runtime/Runtime.qml",
@@ -2415,7 +2415,7 @@
       ]
     },
     "overview/gokko-switcher": {
-      "bytes": 5413669,
+      "bytes": 5413680,
       "files": [
         "qml/components/overview/gokko-switcher/Main.qml",
         "qml/gokko/runtime/Runtime.qml",
@@ -2491,109 +2491,109 @@
       ]
     },
     "preset/gokko-blue": {
-      "bytes": 1334649,
+      "bytes": 1334660,
       "files": [
         "data/presets/gokko-blue.json"
       ]
     },
     "preset/gokko-blue-light": {
-      "bytes": 1334650,
+      "bytes": 1334661,
       "files": [
         "data/presets/gokko-blue-light.json"
       ]
     },
     "preset/gokko-default": {
-      "bytes": 1334578,
+      "bytes": 1334589,
       "files": [
         "data/presets/gokko-default.json"
       ]
     },
     "preset/gokko-graphite": {
-      "bytes": 1334653,
+      "bytes": 1334664,
       "files": [
         "data/presets/gokko-graphite.json"
       ]
     },
     "preset/gokko-graphite-light": {
-      "bytes": 1334654,
+      "bytes": 1334665,
       "files": [
         "data/presets/gokko-graphite-light.json"
       ]
     },
     "preset/gokko-green": {
-      "bytes": 1334650,
+      "bytes": 1334661,
       "files": [
         "data/presets/gokko-green.json"
       ]
     },
     "preset/gokko-green-light": {
-      "bytes": 1334651,
+      "bytes": 1334662,
       "files": [
         "data/presets/gokko-green-light.json"
       ]
     },
     "preset/gokko-orange": {
-      "bytes": 1334651,
+      "bytes": 1334662,
       "files": [
         "data/presets/gokko-orange.json"
       ]
     },
     "preset/gokko-orange-light": {
-      "bytes": 1334652,
+      "bytes": 1334663,
       "files": [
         "data/presets/gokko-orange-light.json"
       ]
     },
     "preset/gokko-pink": {
-      "bytes": 1334649,
+      "bytes": 1334660,
       "files": [
         "data/presets/gokko-pink.json"
       ]
     },
     "preset/gokko-pink-light": {
-      "bytes": 1334650,
+      "bytes": 1334661,
       "files": [
         "data/presets/gokko-pink-light.json"
       ]
     },
     "preset/gokko-purple": {
-      "bytes": 1334651,
+      "bytes": 1334662,
       "files": [
         "data/presets/gokko-purple.json"
       ]
     },
     "preset/gokko-purple-light": {
-      "bytes": 1334652,
+      "bytes": 1334663,
       "files": [
         "data/presets/gokko-purple-light.json"
       ]
     },
     "preset/gokko-red": {
-      "bytes": 1334648,
+      "bytes": 1334659,
       "files": [
         "data/presets/gokko-red.json"
       ]
     },
     "preset/gokko-red-light": {
-      "bytes": 1334649,
+      "bytes": 1334660,
       "files": [
         "data/presets/gokko-red-light.json"
       ]
     },
     "preset/gokko-yellow": {
-      "bytes": 1334651,
+      "bytes": 1334662,
       "files": [
         "data/presets/gokko-yellow.json"
       ]
     },
     "preset/gokko-yellow-light": {
-      "bytes": 1334652,
+      "bytes": 1334663,
       "files": [
         "data/presets/gokko-yellow-light.json"
       ]
     },
     "sidebar/gokko-control-center": {
-      "bytes": 5413985,
+      "bytes": 5413996,
       "files": [
         "qml/components/sidebar/gokko-control-center/Main.qml",
         "qml/gokko/runtime/Runtime.qml",
@@ -2669,7 +2669,7 @@
       ]
     },
     "wallpaperPicker/gokko-wallpapers": {
-      "bytes": 5413668,
+      "bytes": 5413679,
       "files": [
         "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml",
         "qml/gokko/runtime/Runtime.qml",

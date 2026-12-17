@@ -9,20 +9,6 @@ Item {
     // Share module order and preference gates between Top Bar and Taskbar.
     required property string screenName
     required property var ownerWindow
-    property bool chromeHostActive: false
-    property bool chromeHostShown: false
-    readonly property string chromeGroup: "status"
-    property int chromeRegistration: 0
-    readonly property string chromeHost: presentation === "fullBottom" ? "bottom" : "top"
-    Component.onCompleted: chromeRegistration = ChromeSettingsState.attach(root)
-    Component.onDestruction: ChromeSettingsState.detach(root)
-    function chromeEvidence(key) {
-        const module = key === "topbar.clock" ? clockModule : titleModule
-        return {policy: module.configuredVisibility, visible: module.visible,
-                available: key === "topbar.clock" || titleAvailable(), count: 0}
-    }
-    function titleAvailable() { return titleModule.activeTitle.length > 0 }
-
     property string presentation: "top"
     // Bounded bottom windows translate captured anchors into output coordinates once.
     readonly property real screenOffsetY: presentation === "fullBottom" && ownerWindow.screen ? ownerWindow.screen.height - ownerWindow.height : 0
@@ -116,9 +102,7 @@ Item {
             }
 
             TopModules.WindowTitle {
-                id: titleModule
-                readonly property bool configuredVisibility: ShellSettingsStore.showWindowTitle
-                visible: configuredVisibility
+                visible: ShellSettingsStore.showWindowTitle
                 anchors.verticalCenter: parent.verticalCenter
             }
 
@@ -284,9 +268,7 @@ Item {
             }
 
             TopModules.ClockGroup {
-                id: clockModule
-                readonly property bool configuredVisibility: ShellSettingsStore.showClock
-                visible: configuredVisibility
+                visible: ShellSettingsStore.showClock
             }
 
             TopModules.NotificationGroup {

@@ -13,7 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description="Inventory, announce and review contributed shortcuts")
     parser.add_argument("command", choices=("inventory", "announce", "check"))
     parser.add_argument("path", nargs="?")
-    parser.add_argument("--base", default="origin/main")
+    parser.add_argument("--base", default="origin/unstable-dev")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
     args = parser.parse_args()
     root = Path(args.root).resolve()
