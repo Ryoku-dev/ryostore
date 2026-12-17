@@ -52,8 +52,8 @@ Item {
             anchor {
                 window: root.QsWindow.window
                 adjustment: PopupAdjustment.Slide
-                rect.x: DockStyle.vertical ? DockStyle.popupSideEdge(root.QsWindow.window?.width ?? 0) : popup.center.x
-                rect.y: DockStyle.vertical ? popup.center.y : DockStyle.popupBottomEdge
+                rect.x: DockStyle.vertical ? (root.QsWindow.window?.popupOrigin.x ?? 0) : popup.center.x
+                rect.y: DockStyle.vertical ? popup.center.y : (root.QsWindow.window?.popupOrigin.y ?? 0)
                 rect.width: 1
                 rect.height: 1
                 edges: DockStyle.popupAwayEdge

@@ -13,12 +13,6 @@ Item {
 
     clip: true
 
-    property bool live: true
-    property bool useShaderBlur: false
-    property real shaderBlurMaxRadius: 15
-    property real shaderBlurSharpZone: 0.20
-    property real shaderBlurMaxAlpha: 1.0
-    property real rowHeightOverride: -1
     property real largeFontSize: Appearance.font.pixelSize.hugeass * 1.3
     property color activeColor: Appearance.colors.colPrimary
     property color textColor: Appearance.colors.colOnLayer0
@@ -36,7 +30,6 @@ Item {
     readonly property int visibleLineCount: halfVisibleLines * 2 + 1
     readonly property real layoutFontSize: largeFontSize * focusedFontSizeMultiplier
     readonly property real rowHeight: {
-        if (root.rowHeightOverride > 0) return root.rowHeightOverride;
         if (root.height <= 0) return layoutFontSize * 2.4;
         const target = (height / visibleLineCount) * (root.height < 460 ? 1.18 : 0.95);
         return Math.max(layoutFontSize * 2.2, Math.min(layoutFontSize * 3.6, target));
@@ -67,17 +60,19 @@ Item {
     NumberAnimation on shimmerPhase {
         // The host keeps every lyrics state loaded to cross-fade between them,
         // so the shimmer must stop paying for itself while hidden.
-        running: root.visible && root.live
+        running: root.visible
         loops: Animation.Infinite
         from: 0
         to: 1
         duration: root.shimmerDuration
     }
 
-    Component {
-        id: skeletonOpacityMaskEffect
+    Item {
+        id: skeletonColumn
 
-        OpacityMask {
+        anchors.fill: parent
+        layer.enabled: true
+        layer.effect: OpacityMask {
             maskSource: Rectangle {
                 width: skeletonColumn.width
                 height: skeletonColumn.height
@@ -89,31 +84,6 @@ Item {
                 }
             }
         }
-    }
-
-    Component {
-        id: skeletonShaderBlurEffect
-
-        ShaderEffect {
-            property var source
-            readonly property real sharpZone: root.shaderBlurSharpZone
-            readonly property real maxRadius: root.shaderBlurMaxRadius
-            readonly property real itemWidth: width
-            readonly property real itemHeight: height
-            readonly property real edgeFadeFraction: root.edgeFadeFraction
-            readonly property real focusReveal: 1.0
-            readonly property real maxBlurredAlpha: root.shaderBlurMaxAlpha
-            fragmentShader: Qt.resolvedUrl("shaders/lyricsBlur.frag.qsb")
-        }
-    }
-
-    Item {
-        id: skeletonColumn
-
-        anchors.fill: parent
-        layer.enabled: true
-        layer.smooth: true
-        layer.effect: root.useShaderBlur ? skeletonShaderBlurEffect : skeletonOpacityMaskEffect
 
         Repeater {
             model: root.visibleLineCount
@@ -134,7 +104,7 @@ Item {
 
                 Item {
                     anchors.fill: parent
-                    layer.enabled: !root.useShaderBlur
+                    layer.enabled: true
                     layer.smooth: true
                     layer.effect: MultiEffect {
                         blurEnabled: true

@@ -29,7 +29,7 @@ Item {
             implicitHeight: 440
             exclusiveZone: 0
             WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.namespace: "example-launcher"
+            WlrLayershell.namespace: "example-subshell-launcher"
             WlrLayershell.keyboardFocus: visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
             onVisibleChanged: if (visible) Qt.callLater(body.focusSearch)
             LauncherBody {

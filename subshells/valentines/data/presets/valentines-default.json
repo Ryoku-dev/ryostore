@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bar": "valentines",
+    "sidebar": "valentines-control",
+    "dock": "valentines-dock",
+    "launcher": "valentines-launcher",
+    "osd": "valentines-osd",
+    "notification": "valentines-notification",
+    "lockscreen": "valentines-lock",
+    "powerMenu": "valentines-power",
+    "cheatsheet": "valentines-cheatsheet",
+    "wallpaperPicker": "valentines-wallpapers",
+    "overview": "valentines-overview",
+    "polkit": "valentines-polkit",
+    "recording": "valentines-recording"
+  },
+  "settings": {}
+}

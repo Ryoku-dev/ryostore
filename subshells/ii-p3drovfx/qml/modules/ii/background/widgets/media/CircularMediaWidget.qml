@@ -3,7 +3,6 @@ import Quickshell.Io
 import Quickshell.Widgets
 import Quickshell.Services.Mpris
 import QtQuick
-import QtQuick.Window
 import QtQuick.Effects
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
@@ -325,41 +324,27 @@ AbstractBackgroundWidget {
                                 visible: false
                             }
 
-                            // Qt5Compat's ConicalGradient feeds its shader from a ShaderEffectSource
-                            // held as a property value, outside the visual tree: it never hears the
-                            // window go away and keeps the gradient rect pinned to the dead
-                            // QQuickWindow. The widgets surface is destroyed and rebuilt (Media Mode
-                            // exit, hideWhenFullscreen), and the next render of the new window
-                            // segfaulted in QQuickItemPrivate::dirty(). Tying the gradient's
-                            // lifetime to the window lets it die with it (see RingMedia.qml).
-                            Item {
+                            ConicalGradient {
                                 id: conicalMask
                                 anchors.fill: progressActiveOutline
+                                angle: -90
                                 visible: false
-
-                                Loader {
-                                    anchors.fill: parent
-                                    active: conicalMask.Window.window !== null
-                                    sourceComponent: ConicalGradient {
-                                        angle: -90
-                                        gradient: Gradient {
-                                            GradientStop {
-                                                position: 0.0
-                                                color: "white"
-                                            }
-                                            GradientStop {
-                                                position: root.progressValue
-                                                color: "white"
-                                            }
-                                            GradientStop {
-                                                position: root.progressValue + 0.0001
-                                                color: "transparent"
-                                            }
-                                            GradientStop {
-                                                position: 1.0
-                                                color: "transparent"
-                                            }
-                                        }
+                                gradient: Gradient {
+                                    GradientStop {
+                                        position: 0.0
+                                        color: "white"
+                                    }
+                                    GradientStop {
+                                        position: root.progressValue
+                                        color: "white"
+                                    }
+                                    GradientStop {
+                                        position: root.progressValue + 0.0001
+                                        color: "transparent"
+                                    }
+                                    GradientStop {
+                                        position: 1.0
+                                        color: "transparent"
                                     }
                                 }
                             }

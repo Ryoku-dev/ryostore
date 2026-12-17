@@ -1486,7 +1486,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "51d67fa3f2af85e7763aa46ad9dc64f6688557fb1e37056f9c34d62ef9f7c455",
+      "sha256": "2e4990cd0cc7204ac621560921f9e6665d6d9bbbf9a42e6199627c0cd82a820e",
       "size": 5814,
       "source": "item.toml"
     },
@@ -1547,11 +1547,19 @@
       "source": "qml/components/dock/end-4-pc-dock/Main.qml"
     },
     {
+      "destination": "qml/components/dock/end-4-pc-dock/Options.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5ada8038bbe7f9e368ccec36a817296a3a39af558ed57417777a06ca9d2f6537",
+      "size": 4538,
+      "source": "qml/components/dock/end-4-pc-dock/Options.qml"
+    },
+    {
       "destination": "qml/components/dock/end-4-pc-dock/component.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "802e8c03068bf66eee8b3d2fba27cff5f44e3bd83a215850169dda8967516684",
-      "size": 368,
+      "sha256": "a683455dfaadfdf8be3cb55c4ce4795210292f4e3c1bc39c78a99ce27fc8408a",
+      "size": 426,
       "source": "qml/components/dock/end-4-pc-dock/component.toml"
     },
     {
@@ -3038,8 +3046,8 @@
       "destination": "qml/end4pc/modules/common/widgets/DockContextMenu.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d9008b196482fa0ebdc3fbb075c7210e4cee0d08ebe710ee4e27d60b62364c3a",
-      "size": 13816,
+      "sha256": "803736c03e36303fd3d73bf5c85ab61c85805b9566df2702bdfb8cb42450fc17",
+      "size": 13933,
       "source": "qml/end4pc/modules/common/widgets/DockContextMenu.qml"
     },
     {
@@ -3062,16 +3070,16 @@
       "destination": "qml/end4pc/modules/common/widgets/DockTooltip.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e4775038196aa5fc7b6b5d275119d84b9774cc0308ec3948908e5866ddb2c6fd",
-      "size": 3369,
+      "sha256": "06fb5d44f673b496ddb21522b3926fe788b0e2f159aedeec4d2810d648028d76",
+      "size": 3371,
       "source": "qml/end4pc/modules/common/widgets/DockTooltip.qml"
     },
     {
       "destination": "qml/end4pc/modules/common/widgets/DragApps.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8551176a24c4e5de9efe6c8590da285578117a2fcaca84772a2563b74373c2fa",
-      "size": 29189,
+      "sha256": "08c688802b79648b84d49ff344f4d41f8fe16ab519bd4c064ad974388818a14a",
+      "size": 29185,
       "source": "qml/end4pc/modules/common/widgets/DragApps.qml"
     },
     {
@@ -5438,8 +5446,8 @@
       "destination": "qml/end4pc/modules/ii/dock/Dock.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "168256afbb27a1c90058e21ff85e90387167bb8fe8cacd6b05e3a8a4bf813cf6",
-      "size": 16818,
+      "sha256": "c071b04a81790c61d304a78bdb463f7a1f4c48e3120afb424e8d9d9e54df2cb5",
+      "size": 18969,
       "source": "qml/end4pc/modules/ii/dock/Dock.qml"
     },
     {
@@ -9166,7 +9174,7 @@
       ]
     },
     "desktop": {
-      "bytes": 11867603,
+      "bytes": 11874465,
       "files": [
         "adapters/qml/end4pc/compat/hyprland/qmldir",
         "adapters/qml/end4pc/modules/common/Directories.qml",
@@ -9356,6 +9364,7 @@
         "qml/components/desktopWidgets/end-4-pc/Widget.qml",
         "qml/components/desktopWidgets/end-4-pc/roster.json",
         "qml/components/dock/end-4-pc-dock/Main.qml",
+        "qml/components/dock/end-4-pc-dock/Options.qml",
         "qml/components/dock/end-4-pc-dock/component.toml",
         "qml/components/launcher/end-4-pc-overview/Main.qml",
         "qml/components/launcher/end-4-pc-overview/component.toml",
@@ -10443,9 +10452,10 @@
       ]
     },
     "dock/end-4-pc-dock": {
-      "bytes": 5252357,
+      "bytes": 5259161,
       "files": [
         "qml/components/dock/end-4-pc-dock/Main.qml",
+        "qml/components/dock/end-4-pc-dock/Options.qml",
         "qml/end4pc/GlobalStates.qml",
         "qml/end4pc/compat/hyprland/GlobalShortcut.qml",
         "qml/end4pc/compat/hyprland/Hyprland.qml",
@@ -13148,6 +13158,7 @@
           "entry": "qml/components/dock/end-4-pc-dock/Main.qml",
           "id": "end-4-pc-dock",
           "name": "end-4-PC dock",
+          "options": "qml/components/dock/end-4-pc-dock/Options.qml",
           "screenshots": []
         }
       ],
@@ -15528,5 +15539,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.3.0"
+  "version": "0.3.1"
 }

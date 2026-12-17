@@ -7,8 +7,12 @@ from pathlib import PurePosixPath
 import re
 from urllib.parse import unquote, urlsplit
 
+from .rices import PICTURES
+from .standards import PREVIEWS, REPO_PATTERN
 
-CUSTOMIZATION = {"clipboard", "desktop-widgets", "notifications", "quick-settings", "rices", "ryogami"}
+
+PROMISES = 3
+SHELVES = ("subshells", "rices")
 MAINTENANCE = {".github", "docs", "tools", "tests", "schema", "templates"}
 IMAGE_SUFFIXES = {".png", ".webp", ".jpg", ".jpeg"}
 
@@ -56,7 +60,7 @@ def repository_image(ref: str, repository: str, head: str) -> str | None:
     parts = PurePosixPath(path).parts
     if not path or path.startswith("/") or ".." in parts or "\\" in path or any(ord(c) < 32 for c in path):
         return None
-    if not parts or parts[0] not in {"subshells", "customization"} or PurePosixPath(path).suffix.lower() not in IMAGE_SUFFIXES:
+    if not parts or parts[0] not in SHELVES or PurePosixPath(path).suffix.lower() not in IMAGE_SUFFIXES:
         return None
     return path
 
@@ -94,9 +98,45 @@ def _filled(value: str) -> bool:
     return bool(value.strip()) and not re.search(r"\bTODO\b|replace me|fill (?:this|in)|<[^>]+>|^\.\.\.$", value, flags=re.I)
 
 
+def repo_section(body: str) -> tuple[str, str]:
+    """The author's repo and the commit the Store's copy was taken from."""
+    text = _sections(visible_text(body), []).get("repo", "")
+    commit = re.search(r"(?m)^Commit:[ \t]*`?([0-9a-f]{40})`?[ \t]*$", text)
+    return (text.splitlines() or [""])[0].strip().rstrip("/"), commit[1] if commit else ""
+
+
+def own_repo_problems(title: str, body: str, products: tuple[str, ...], repos: dict[str, str | None]) -> list[str]:
+    """`repos` holds each changed item's `repo`: a link, "" for a new item without one, None for an
+    item that was in the Store before additions had their own repos."""
+    looks = [product for product in products if product.startswith("rices/")]
+    if looks:
+        if len(products) > 1:
+            return ["Send one rice per pull request"]
+        return [] if re.fullmatch(r"\[ryoku-rice\] \S.*", title) else ["Title: start with [ryoku-rice] and then the name"]
+    problems = [f"{product}: every addition has its own repo; set repo in item.toml" for product in products if repos.get(product) == ""]
+    own = [product for product in products if repos.get(product)]
+    if not own:
+        return problems
+    if len(products) > 1:
+        return problems + ["Send one addition per pull request"]
+    repo = repos[own[0]]
+    match = REPO_PATTERN.fullmatch(repo)
+    if match is None:
+        return problems + ["item.toml: repo is not a ryoku-subshell, ryoku-widget or ryoku-other repo on GitHub"]
+    if not re.fullmatch(re.escape(f"[ryoku-{match['kind']}] ") + r"\S.*", title):
+        problems.append(f"Title: start with [ryoku-{match['kind']}] and then the name")
+    link, commit = repo_section(body)
+    if link.casefold() != repo.casefold():
+        problems.append("Repo: give the same link as repo in item.toml")
+    if not commit:
+        problems.append("Repo: add \"Commit: \" with the full commit the copy was taken from")
+    return problems
+
+
 def evaluate(
     body: str, head: str, author: str, changed_paths: list[str], *, official_allowed: bool = False,
     official_promotions: tuple[str, ...] = (), screenshot_ids: dict[str, str | None] | None = None,
+    title: str = "", repos: dict[str, str | None] | None = None,
 ) -> Decision:
     problems: list[str] = []
     products: set[str] = set()
@@ -104,20 +144,14 @@ def evaluate(
         parts = PurePosixPath(path).parts
         if ".." in parts or path.startswith("/") or "\\" in path or any(ord(c) < 32 for c in path):
             problems.append("Invalid changed-file path")
-        elif len(parts) >= 3 and parts[0] == "subshells":
+        elif len(parts) >= 3 and parts[0] in SHELVES:
             products.add("/".join(parts[:2]))
         elif len(parts) == 2 and parts[0] == "measurements" and re.fullmatch(r"[a-z][a-z0-9-]{1,30}\.json", parts[1]):
             products.add("subshells/" + PurePosixPath(parts[1]).stem)
-        elif parts and parts[0] == "customization":
-            if len(parts) >= 3 and parts[2] != ".gitkeep":
-                products.add("/".join(parts[:3]))
-                problems.append(f"{path}: this reserved category needs reviewed category support before accepting payloads")
-            elif len(parts) > 1 and parts[1] not in CUSTOMIZATION:
-                problems.append(f"{path}: unknown customization category")
-        elif parts and (parts[0] in MAINTENANCE or len(parts) == 1 and (path.endswith(".md") or path in {"LICENSE", "NOTICE", ".gitignore", ".gitattributes"}) or path == "subshells/registry.json"):
+        elif parts and (parts[0] in MAINTENANCE or len(parts) == 1 and (path.endswith(".md") or path in {"LICENSE", "NOTICE", ".gitignore", ".gitattributes"}) or len(parts) == 2 and parts[0] in SHELVES and parts[1] == "registry.json"):
             continue
         else:
-            problems.append(f"{path}: put products in a supported catalogue category")
+            problems.append(f"{path}: an addition goes in one folder, subshells/<id>/, and a rice in rices/<id>/")
     visible = visible_text(body)
     sections = _sections(visible, problems)
     requested = sections.get("classification", "").strip().casefold()
@@ -125,7 +159,7 @@ def evaluate(
         problems.append("Classification must be exactly community or official")
     origin = "official" if requested == "official" and official_allowed else "community"
     if requested == "official" and not official_allowed:
-        problems.append("Official status requires a maintainer's authorization; contributors start as community")
+        problems.append("Official status needs a Ryoku organization member or maintainer approval. Promoting a community item requires a maintainer.")
     if official_promotions and (not official_allowed or requested != "official"):
         problems.append("New official = true claims require an authorized Official contribution")
     content = _fields(sections.get("content declaration", ""), problems)
@@ -138,10 +172,12 @@ def evaluate(
     if content.get("extreme hate content", "").casefold() not in {"none", "review"}:
         problems.append("Content declaration needs Extreme hate content: none or review")
     if products:
-        for name in ("Community benefit", "Distinctiveness", "Default replacement"):
+        rice = any(product.startswith("rices/") for product in products)
+        needed = 1 + PICTURES[0] if rice else PREVIEWS
+        for name in ("What it looks like", "Wallpaper", "What it changes") if rice else ("What it does", "What it touches"):
             if not _filled(sections.get(name.casefold(), "")):
-                problems.append(f"Complete the {name} section with a concrete explanation")
-        refs = screenshot_references(sections.get("screenshots", ""))
+                problems.append(f"Fill in {name}")
+        refs = screenshot_references(sections.get("previews", ""))
         identities: set[str] = set()
         for ref in refs:
             if screenshot_ids is not None:
@@ -151,29 +187,18 @@ def evaluate(
             if identity:
                 identities.add(identity)
             else:
-                problems.append("Screenshots must be existing repository images pinned to this commit or GitHub image uploads")
-        if len(identities) < 4:
-            problems.append("Include at least four distinct screenshots in the PR Screenshots section")
-        machine = _fields(sections.get("machine testing", ""), problems)
-        if machine.get("commit") != head:
-            problems.append("Machine testing Commit must name the current commit SHA")
-        for field in ("Machine", "Commands", "Results", "Evidence", "Tester", "Reviewer"):
-            if not _filled(machine.get(field.casefold(), "")):
-                problems.append(f"Machine testing needs {field}")
-        evidence = urlsplit(machine.get("evidence", ""))
-        if evidence.scheme != "https" or not evidence.netloc:
-            problems.append("Evidence must link to accessible machine test logs or a review record over HTTPS")
-        tester, reviewer = machine.get("tester", ""), machine.get("reviewer", "")
-        if not re.fullmatch(r"@[A-Za-z0-9][A-Za-z0-9-]{0,38}", tester) or not re.fullmatch(r"@[A-Za-z0-9][A-Za-z0-9-]{0,38}", reviewer):
-            problems.append("Tester and Reviewer must name GitHub accounts")
-        if reviewer.casefold() in {tester.casefold(), "@" + author.casefold()}:
-            problems.append("Machine review must be independent of the author and tester")
-        settings = _fields(sections.get("settings impact", ""), problems)
-        mode = settings.get("mode")
-        if mode not in {"none", "opt-in"}:
-            problems.append("Settings impact Mode must be none or opt-in; forced overrides are not accepted")
-        required = ("Disclosure", "Uninstall") + (("Paths", "Toggle", "Restore", "Cleanup") if mode == "opt-in" else ())
-        for field in required:
-            if not _filled(settings.get(field.casefold(), "")):
-                problems.append(f"Settings impact needs {field}")
+                problems.append("Previews must be images in this pull request's newest commit, or GitHub image uploads")
+        if len(identities) < needed:
+            problems.append(f"Previews: show at least {needed} different pictures")
+        tested = _fields(sections.get("tested", ""), problems)
+        for field in ("Ryoku", "Machine", "Result"):
+            if not _filled(tested.get(field.casefold(), "")):
+                problems.append(f"Tested needs {field}")
+        promises = re.findall(r"(?m)^[-*][ \t]+\[([ xX])\]", sections.get("promises", ""))
+        if len(promises) < PROMISES or " " in promises:
+            problems.append(f"Tick all {PROMISES} promises")
+        repos = repos or {}
+        problems.extend(own_repo_problems(title, body, tuple(sorted(products)), repos))
+        if not rice and any(not repos.get(product) for product in products) and tested.get("commit") != head:
+            problems.append("Tested needs \"Commit: \" with this pull request's newest commit")
     return Decision(origin, tuple(sorted(products)), tuple(problems), adult, sensitive)

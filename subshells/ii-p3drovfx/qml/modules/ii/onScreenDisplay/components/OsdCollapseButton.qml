@@ -11,7 +11,6 @@ RippleButton {
 
     property bool isExpanded: false
     property bool hasExpandableIndicator: true
-    property bool isLeftPosition: false
     property real buttonHeight: 56
     property real expandedProgress: 0.0
     property bool showText: true
@@ -35,7 +34,7 @@ RippleButton {
 
         MaterialSymbol {
             id: collapseIcon
-            text: button.isLeftPosition ? "keyboard_arrow_right" : "keyboard_arrow_left"
+            text: "keyboard_arrow_left"
             color: Appearance.colors.colOnSecondaryContainer
             iconSize: 20
             Layout.alignment: Qt.AlignVCenter | ((button.showText && button.expandedProgress > 0.01) ? Qt.AlignLeft : Qt.AlignHCenter)
@@ -43,7 +42,7 @@ RippleButton {
             rotation: button.isExpanded ? 180 : 0
             Behavior on rotation {
                 NumberAnimation {
-                    duration: Math.round(250 * Appearance.animMultiplier)
+                    duration: 250
                     easing.type: Easing.InOutQuad
                 }
             }
