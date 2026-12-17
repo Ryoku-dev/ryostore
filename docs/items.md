@@ -414,7 +414,7 @@ Contributors never measure: only the Store's lab does, and it needs hardware mos
 
 `--check` still fails for a record that does not parse, names an item that is gone, was measured for a newer version than the item's, lists leftover processes, was sampled for less than the lab's window (settle 90 s, sample 60 s, linger 10 s), or whose `delta` does not follow from its `absolute` numbers.
 
-Malformed records, records for nonexistent items, records newer than their item's version, and leftover processes still fail the check. A plain build reports version and leftover-process problems as warnings. Unlisted items need no record.
+A plain build reports version and leftover-process problems as warnings. Unlisted items need no record.
 
 Records come from `tools/measure.py`, run inside a Ryoku desktop (a lab container, never a desktop someone is using) as the desktop user; [review.md](review.md#measuring-items) has the command. It selects Orpheus, then each installed item, with `ryoku-shell barstyle <id>`, waits until `shells.json` reports it active and in use, settles (90 s), and samples the `qs -c shell` process and its helper processes for a window (60 s): PSS from `smaps_rollup`, GPU memory (VRAM + GTT) from the DRM fdinfo, CPU from utime + stime, wakeups from context switches, and launches, the processes that appear under the shell or the daemon. Ten seconds after switching to the next item it lists every process the previous one started that is still running.
 

@@ -277,6 +277,17 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(build(self.root, [], check=True, notes=notes), [])
         self.assertRegex(notes[0], r"pending for subshells/thin-bar 0.1.0.*\(last measured 0.0.9\)")
 
+    def test_item_with_its_own_repo_is_pending_too(self) -> None:
+        # A community item from `ryostore submit` goes stable only once measured, so the lab's list names it.
+        toml = self.item / "item.toml"
+        toml.write_text(toml.read_text().replace("\npreview =", '\nrepo = "https://github.com/someone/ryoku-subshell-thin-bar"\nryoku = "2.0"\npreview =', 1))
+        write_measurement(self.root, "thin-bar", "0.0.9")
+        build(self.root, [], check=False)
+        notes: list[str] = []
+        self.assertEqual(build(self.root, [], check=True, notes=notes), [])
+        self.assertEqual(len(notes), 1)
+        self.assertRegex(notes[0], r"measurement pending for subshells/thin-bar 0.1.0.*\(last measured 0.0.9\)")
+
     def test_unlisted_and_paused_items_need_no_measurement(self) -> None:
         toml = self.item / "item.toml"
         original = toml.read_text()
