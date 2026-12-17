@@ -54,7 +54,7 @@ WINDOW_HORIZON_S = 8 * 24 * 3600
 # reader can offer 60/90/180/all-time views without touching OpenCode itself.
 AGGREGATE_HISTORY_DAYS = 730
 SESSION_ACTIVITY_TIMEOUT_MS = 30 * 60 * 1000
-SESSION_BUSY_TIMEOUT_MS = 6 * 60 * 1000
+SESSION_BUSY_TIMEOUT_MS = 6 * 60 * 60 * 1000
 
 
 def env_int(name: str, default: int) -> int:
@@ -457,8 +457,10 @@ def load_sessions(limit: int = 10) -> list[dict]:
                 "time_idle, time_busy, tokens_input, tokens_output, "
                 "tokens_reasoning, tokens_cache_write, cost "
                 "from session_v2 order by (time_busy > coalesce(time_idle,0) "
-                "and time_busy between ? and ?) desc, time_updated desc limit ?",
-                (now_ms - SESSION_BUSY_TIMEOUT_MS, now_ms, as_int(limit) or 10),
+                "and time_busy between ? and ? and time_updated between ? and ?) "
+                "desc, time_updated desc limit ?",
+                (now_ms - SESSION_BUSY_TIMEOUT_MS, now_ms,
+                 now_ms - SESSION_ACTIVITY_TIMEOUT_MS, now_ms, as_int(limit) or 10),
             ).fetchall()
     except sqlite3.Error:
         return []

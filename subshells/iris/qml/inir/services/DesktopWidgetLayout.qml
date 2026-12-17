@@ -247,10 +247,11 @@ Singleton {
     }
 
     // Settings changes the desktop default and clears per-output copies in one write.
+    // Stack-owned values stay shared: replace their override instead of splitting the pages.
     function setEverywhereMany(entries: var): void {
         const updates = ({})
         const records = root._normalizedRecords()
-        let cleared = false
+        let overridesChanged = false
         for (const [widget, values] of entries) {
             const path = root._basePath(widget)
             if (!path) continue
@@ -258,15 +259,21 @@ Singleton {
                 updates[path + "." + key] = values[key]
                 for (const record of records) {
                     if (root.isLockScope(record.output)) continue
-                    const holder = record.widgets[root._holder(record.output, widget, key)]
-                    if (holder && Object.prototype.hasOwnProperty.call(holder, key)) {
+                    const holderKey = root._holder(record.output, widget, key)
+                    const holder = record.widgets[holderKey]
+                    if (holderKey !== widget) {
+                        if (!holder || holder[key] !== values[key]) {
+                            record.widgets[holderKey] = Object.assign({}, holder ?? {}, { [key]: values[key] })
+                            overridesChanged = true
+                        }
+                    } else if (holder && Object.prototype.hasOwnProperty.call(holder, key)) {
                         delete holder[key]
-                        cleared = true
+                        overridesChanged = true
                     }
                 }
             }
         }
-        if (cleared) updates["background.widgets.outputOverrides"] = records
+        if (overridesChanged) updates["background.widgets.outputOverrides"] = records
         if (Object.keys(updates).length > 0) Config.setNestedValues(updates)
     }
 

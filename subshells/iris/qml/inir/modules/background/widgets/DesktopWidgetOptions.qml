@@ -63,6 +63,8 @@ QtObject {
         return own
     }
     function effective(widget: string, key: string, fallback: var): var {
+        if (key === "sizeClass")
+            return root.read({ widget: widget, key: key, fallback: fallback })
         const over = root.overlay(widget)
         return over[key] !== undefined ? over[key] : root.value(widget, key, fallback)
     }
