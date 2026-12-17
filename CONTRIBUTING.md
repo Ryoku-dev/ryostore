@@ -75,6 +75,8 @@ It checks the files, installs your work on this machine and opens the place wher
 
 It also lists what is left before you can submit. `--check` only checks. `--remove` takes it off again.
 
+It runs on any distribution with `python3`, `git` and ImageMagick; some items' own tests also use `node` and `jq`. QML is parsed when Qt 6's `qmlcachegen` is found. On NixOS point `RYOSTORE_QMLCACHEGEN` at it (it is in the `qtdeclarative` package's `libexec`).
+
 ### 3. Live with it
 
 Use it for a while. Try light and dark, all four styles, a second screen if you have one, and turn it on and off a few times. Then:
