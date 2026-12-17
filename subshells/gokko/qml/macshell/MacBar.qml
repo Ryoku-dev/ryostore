@@ -12,12 +12,8 @@
 //   layerrule  = blur, macspot          (Spotlight is its own layer; the bar itself needs no blur rule)
 //   layerrule  = noanim, macosd         (the volume / brightness popup is its own Overlay layer so it shows above fullscreen windows; optional)
 //   layerrule  = ignorealpha 0.05, macspot
-//   # the bar's background is its own layer ("macbarbg", under the bar): blur it with Hyprland like this
-//   layerrule  = blur, macbarbg
-//   layerrule  = ignorealpha 0.05, macbarbg
 // Hyprland (Lua):
 //   hl.layer_rule({ name = "macspot", match = { namespace = "macspot" }, blur = true, ignore_alpha = 0.05, no_anim = true })
-//   hl.layer_rule({ name = "macbarbg", match = { namespace = "macbarbg" }, blur = true, ignore_alpha = 0.05, no_anim = true })
 //
 // Optional tools used by the Control Center:
 //   nmcli (Wi-Fi / VPN / Ethernet), pactl (audio device routing), hyprctl (keyboard layouts), pw-dump (privacy dots),
@@ -343,8 +339,8 @@ Scope {
     property bool gamingAutoActive: false
     readonly property bool gaming: gamingMode || gamingAutoActive
     property bool ccMigGame: false            // one-time: add the Game Mode tile to an existing Control Center layout
-    property bool barGlass: true              // the bar strip itself is Liquid Glass (needs barStyle "liquid")
-    property real barBgOpacity: 0.10          // fill of the separate "macbarbg" layer (0 = layer hidden). Must stay above the layerrule's ignore_alpha (0.05) for Hyprland to blur it
+    property bool barGlass: false             // legacy setting retained for config compatibility
+    property real barBgOpacity: 0             // legacy setting retained for config compatibility
     property bool glassRealtime: false        // live-capture every window all the time; off by default now that popovers refract a screen snapshot       // keep every window capture live all the time (no wallpaper-first delay when a popover opens)
     // Animated wallpaper inside the Liquid Glass (bar, Dock, widgets, Settings): OFF by default. Off = no video decoder exists at all and the
     // glass refracts a still frame of the wallpaper (the wallpaper itself still plays through mpvpaper). On = the glass plays a small
@@ -1725,6 +1721,39 @@ Scope {
         visible: amount > 0.005
     }
 
+    component SpotWidgetGlass: Item {
+        id: material
+        required property Item frame
+        required property string output
+        property real cornerR: 24
+        readonly property point position: {
+            for (let item = material; item && item !== frame; item = item.parent) {
+                void item.x
+                void item.y
+                void item.scale
+                void item.width
+                void item.height
+            }
+            return mapToItem(frame, 0, 0)
+        }
+        readonly property real factor: Math.max(.01, mapToItem(frame, width, 0).x / Math.max(1, width) - position.x / Math.max(1, width))
+        Loader {
+            anchors.fill: parent
+            active: material.visible && material.opacity > .001 && width > 0 && height > 0
+            source: Qt.resolvedUrl("../gokko/widgets/WidgetMaterial.qml")
+            onLoaded: {
+                item.output = Qt.binding(() => material.output)
+                item.screenX = Qt.binding(() => material.position.x / material.factor)
+                item.screenY = Qt.binding(() => material.position.y / material.factor)
+                item.screenW = Qt.binding(() => material.frame.width / material.factor)
+                item.screenH = Qt.binding(() => material.frame.height / material.factor)
+                item.radiusPx = Qt.binding(() => material.cornerR)
+                item.effectsEnabled = Qt.binding(() => !root.gaming && material.GraphicsInfo.api !== GraphicsInfo.Software)
+                item.mode = Qt.binding(() => root.panelDarkMode ? "dark" : "light")
+            }
+        }
+    }
+
     component CCBtn: Item {
         id: b
         required property var t
@@ -1739,6 +1768,8 @@ Scope {
         signal clicked()
         property bool bounce: false
         property bool glass: true       // false: a flat circle instead of a Liquid Glass disc
+        property Item materialFrame: null
+        property string materialOutput: ""
         property bool matchMenuBorder: false // use the same outline primitive as Spotlight's search pill
         property bool plain: false      // icon only: no glass disc and no click area of its own (the tile is the button)
         property bool bare: false       // icon only but still clickable: no glass disc, no border, no background fill
@@ -1748,9 +1779,18 @@ Scope {
         width: circleBtn ? 21 : d; height: width
         scale: (bounce && bma.pressed) ? 0.88 : 1
         Behavior on scale { NumberAnimation { duration: 230; easing.type: Easing.OutBack; easing.overshoot: 3.2 } }
-        GGlass { visible: !b.plain && !b.bare && b.glass; anchors.fill: parent; gx: b.gx; cornerR: b.d / 2; thickness: 14; strengthMul: 0.6; shadowAmt: 0; flatInner: 1 }
-        CornerBorder { visible: !b.plain && !b.bare && b.glass && !b.matchMenuBorder; z: 2; anchors.fill: parent; cornerR: b.d / 2; dark: b.gx.dark; tint: b.gx.borderTint; amount: b.gx.borderAmount; lineW: 0.8 }
-        MenuBorder { visible: !b.plain && !b.bare && b.glass && b.matchMenuBorder; z: 2; anchors.fill: parent; cornerR: b.d / 2; dark: root.panelDarkMode; tint: root.menuBorderColor; amount: 1 }
+        GGlass { visible: !b.materialFrame && !b.plain && !b.bare && b.glass; anchors.fill: parent; gx: b.gx; cornerR: b.d / 2; thickness: 14; strengthMul: 0.6; shadowAmt: 0; flatInner: 1 }
+        CornerBorder { visible: !b.materialFrame && !b.plain && !b.bare && b.glass && !b.matchMenuBorder; z: 2; anchors.fill: parent; cornerR: b.d / 2; dark: b.gx.dark; tint: b.gx.borderTint; amount: b.gx.borderAmount; lineW: 0.8 }
+        MenuBorder { visible: !b.materialFrame && !b.plain && !b.bare && b.glass && b.matchMenuBorder; z: 2; anchors.fill: parent; cornerR: b.d / 2; dark: root.panelDarkMode; tint: root.menuBorderColor; amount: 1 }
+        Loader {
+            anchors.fill: parent
+            active: !!b.materialFrame && !b.plain && !b.bare && b.glass && b.visible
+            sourceComponent: SpotWidgetGlass {
+                frame: b.materialFrame
+                output: b.materialOutput
+                cornerR: b.d / 2
+            }
+        }
         Rectangle {
             visible: !b.bare
             anchors.fill: parent
@@ -4118,7 +4158,7 @@ Scope {
     }
     function resetSettings() {
         barEnabled = true;
-        darkMode = true; appearanceMode = "dark"; accent = "#0a84ff"; fontFamily = "Open Runde"; glassOpacity = 0.42; glassBlur = 5; barBgOpacity = 0.10; glassRealtime = false; liveWallGlass = false;
+        darkMode = true; appearanceMode = "dark"; accent = "#0a84ff"; fontFamily = "Open Runde"; glassOpacity = 0.42; glassBlur = 5; barBgOpacity = 0; barGlass = false; glassRealtime = false; liveWallGlass = false;
         barStyle = "liquid"; use24h = true; showDate = true; showSeconds = false; showBatteryPercent = true;
         showTray = true; showSearch = true;
         spotlightEnabled = true; ccEnabled = true; notificationsEnabled = true; clockAppEnabled = true; ccStyle = "tiles";
@@ -4910,37 +4950,6 @@ Scope {
             required property var modelData
             ScreenGeom { id: screenGeo; screen: perScreen.modelData }
 
-        // ═════════ the bar's background lives in its OWN layer (namespace "macbarbg") ═════════
-        // Hyprland blurs a whole layer or none of it, and the bar window also carries the popovers, so the bar strip is a separate
-        // layer just under the bar: it paints a translucent fill (Settings → Menu Bar → Bar background) and takes no input.
-        // Blur it with:  layerrule = blur, macbarbg   +   layerrule = ignorealpha 0.05, macbarbg
-        PanelWindow {
-            id: barBgWin
-            screen: perScreen.modelData
-            // Always mapped. Hyprland stacks layers of the same level by the time they were mapped, so a blur layer that was only
-            // shown once the opacity went above 0 got mapped AFTER the bar and ended up on top of it: its blur then covered the
-            // whole bar (icons and text included). Mapped from the start (declared before the bar) it stays under it. With the
-            // fill off it shrinks to 1 px and stays fully transparent, so nothing is blurred.
-            visible: true
-            readonly property bool fillOn: root.barEnabled && root.barBgOpacity > 0.001
-            anchors { left: true; right: true; top: true }
-            implicitHeight: fillOn ? root.barH : 1
-            color: "transparent"
-            exclusionMode: ExclusionMode.Ignore
-            mask: Region { }
-
-            WlrLayershell.namespace: "macbarbg"
-            // Top, not Bottom: on Bottom it sat under the windows, so it only ever blurred the wallpaper — over a
-            // window there was nothing behind it to blur. It is declared before the bar itself, so it stacks under it.
-            WlrLayershell.layer: WlrLayer.Top
-            WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-
-            Rectangle {
-                anchors.fill: parent
-                color: !barBgWin.fillOn ? "transparent" : Qt.rgba(0.10, 0.10, 0.11, root.barBgOpacity)
-            }
-        }
-
         PanelWindow {
             id: win
             property var modelData: perScreen.modelData
@@ -5233,7 +5242,7 @@ Scope {
                     sourceComponent: backdropComp
                     onLoaded: {
                         item.region = Qt.binding(function () { return ui.glassRect; });
-                        item.needed = Qt.binding(function () { return ui.anyVisible || root.barGlass || levelOsd.visible || ui.pop !== ""; });
+                        item.needed = Qt.binding(function () { return ui.anyVisible || levelOsd.visible || ui.pop !== ""; });
                     }
                 }
                 // ── Layered glass, cheaply: one snapshot of the WHOLE screen (wallpaper, widgets, every window and layer) ──
@@ -5455,7 +5464,7 @@ Scope {
                                     id: sv
                                     anchors.fill: parent
                                     placeholder: root.darkMode ? "#1e1e20" : "#f2f2f7"
-                                    glassOn: ui.anyVisible || root.barGlass || levelOsd.visible || spotWin.openish || swWin.visible || wpWin.visible
+                                    glassOn: ui.anyVisible || levelOsd.visible || spotWin.openish || swWin.visible || wpWin.visible
                                     want: gw.tl
                                     // While a screen recording / screen share runs the window captures sit out (root.captureQuiet). `hush` follows it
                                     // with a random 0.6 s spread, so dozens of captures never start or stop in the same instant (that burst, with a
@@ -5497,10 +5506,9 @@ Scope {
                                     }
                                     // single captures: hidden backdrops stay warm once a second (their window goes live the moment it opens);
                                     // while recording only a backdrop that is actually on screen refreshes, slowly
-                                    // Where glass is on screen (a popover, the OSD, Spotlight, the liquid bar strip) the picture refreshes at 4 Hz as
+                                    // Where glass is on screen (a popover, the OSD, Spotlight) the picture refreshes at 4 Hz as
                                     // before; windows that no glass is looking at stay warm at 0.7 Hz (their stream starts the moment glass opens).
                                     readonly property bool busy: ui.anyVisible || levelOsd.visible || spotWin.openish || swWin.visible || wpWin.visible
-                                                                 || (root.barGlass && gw.y < root.barH + 40)
                                     Timer {
                                         interval: sv.hush ? 1500 : (bd.hostShown ? (sv.busy ? 250 : 1500) : 1000); repeat: true
                                         running: !root.captureHeld && !sv.wantLive && sv.armed
@@ -5602,50 +5610,6 @@ Scope {
                     x: 0; y: 0
                     width: ui.width
                     height: (ui.pop !== "" && ui.pop !== "spot") ? ui.height : (root.barEnabled ? root.barH : 0)
-                }
-
-                // Liquid Glass menu bar strip: the bar itself refracts the live backdrop (wallpaper + windows), like the popovers.
-                // Settings → Menu Bar → "Liquid Glass bar". Sits under every bar item.
-                LGlass {
-                    id: barGlassStrip
-                    visible: root.barEnabled && root.barGlass && root.liquidActive
-                    x: 0; y: 0
-                    width: ui.width
-                    height: root.barH
-                    backdrop: ui.glassSrc
-                    shaderUrl: root.glassShaderUrl
-                    liquid: root.liquidActive
-                    dark: !root.barTextDark
-                    bx: 0; by: 0
-                    cornerR: 0
-                    tint: root.glassOpacity * 0.6
-                    thickness: 16
-                    strength: 0.9 * root.glassLiquid
-                    rim: root.glassRim
-                    grain: root.glassGrain
-                    blur: root.glassBlur
-                    debug: root.glassDebug
-                    onShaderError: root.glassState = "failed"
-                }
-
-                // Feather: when the bar is completely clear (no glass, no fill) a soft, small fade just behind it keeps the text readable.
-                Rectangle {
-                    id: barFeather
-                    readonly property bool wanted: root.barEnabled && !(root.barGlass && root.liquidActive) && root.barBgOpacity <= 0.001
-                    visible: opacity > 0.01
-                    opacity: wanted ? 1 : 0
-                    Behavior on opacity { NumberAnimation { duration: 200 } }
-                    x: 0; y: 0
-                    width: ui.width
-                    height: root.barH + 14
-                    readonly property color c: root.barTextDark ? Qt.rgba(1, 1, 1, 1) : Qt.rgba(0, 0, 0, 1)
-                    gradient: Gradient {
-                        GradientStop { position: 0.00; color: Qt.rgba(barFeather.c.r, barFeather.c.g, barFeather.c.b, 0.30) }
-                        GradientStop { position: 0.35; color: Qt.rgba(barFeather.c.r, barFeather.c.g, barFeather.c.b, 0.20) }
-                        GradientStop { position: 0.65; color: Qt.rgba(barFeather.c.r, barFeather.c.g, barFeather.c.b, 0.08) }
-                        GradientStop { position: 0.85; color: Qt.rgba(barFeather.c.r, barFeather.c.g, barFeather.c.b, 0.02) }
-                        GradientStop { position: 1.00; color: Qt.rgba(barFeather.c.r, barFeather.c.g, barFeather.c.b, 0.0) }
-                    }
                 }
 
                 // click-away layer (under the popovers and the bar)
@@ -7351,27 +7315,6 @@ Scope {
                             font.family: root.fontForWeight(Font.Normal, pp.fam); font.weight: (pp === ccPal ? Font.DemiBold : Font.Normal); font.pixelSize: 12
                         }
 
-                        Rectangle { width: parent.width; height: 1; color: pp.sep }
-                        Item {
-                            width: parent.width; height: 30
-                            Rectangle {
-                                anchors.fill: parent; radius: 12
-                                color: root.accent
-                                visible: wsa.containsMouse
-                            }
-                            Text {
-                                x: 10; anchors.verticalCenter: parent.verticalCenter
-                                text: I18n.tr("Wi-Fi Settings\u2026")
-                                color: wsa.containsMouse ? "white" : pp.fg
-                                font.family: root.fontForWeight(Font.Normal, pp.fam); font.weight: (pp === ccPal ? Font.DemiBold : Font.Normal); font.pixelSize: 13
-                            }
-                            MouseArea {
-                                id: wsa
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                onClicked: { ui.pop = ""; root.openSettings("wifi"); }
-                            }
-                        }
                     }
                 }
 
@@ -7660,27 +7603,6 @@ Scope {
                             font.family: root.fontForWeight(Font.Normal, pp.fam); font.weight: (pp === ccPal ? Font.DemiBold : Font.Normal); font.pixelSize: 12
                         }
 
-                        Rectangle { width: parent.width; height: 1; color: pp.sep }
-                        Item {
-                            width: parent.width; height: 30
-                            Rectangle {
-                                anchors.fill: parent; radius: 8
-                                color: root.accent
-                                visible: bsa.containsMouse
-                            }
-                            Text {
-                                x: 10; anchors.verticalCenter: parent.verticalCenter
-                                text: I18n.tr("Bluetooth Settings\u2026")
-                                color: bsa.containsMouse ? "white" : pp.fg
-                                font.family: root.fontForWeight(Font.Normal, pp.fam); font.weight: (pp === ccPal ? Font.DemiBold : Font.Normal); font.pixelSize: 13
-                            }
-                            MouseArea {
-                                id: bsa
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                onClicked: { ui.pop = ""; root.openSettings("bluetooth"); }
-                            }
-                        }
                     }
                 }
 
@@ -9524,7 +9446,7 @@ Scope {
 
                 Loader {
                     id: spotBackdrop
-                    active: root.liquidActive          // stays loaded (warm) so the window opens on ready-made frames
+                    active: false
                     sourceComponent: backdropComp
                     onLoaded: { item.hostShown = Qt.binding(function () { return !root.gaming; });
                                 item.region = Qt.binding(function () { return Qt.rect(spot.x - 128, spot.y - 128, spot.width + 256, spot.height + 256); }); }
@@ -9728,10 +9650,14 @@ Scope {
                             width: spot.joined ? spot.width : spot.width - 5 * 60
                             Behavior on width { NumberAnimation { duration: root.reduceMotion ? 0 : 200; easing.type: Easing.OutCubic } }
                             height: 48
-                            GGlass { anchors.fill: parent; gx: spg; cornerR: 24; thickness: 22; strengthMul: 1.0; shadowAmt: 0; flatInner: 1      // flatInner: no darker inner edge
-                                     opacity: spot.joined ? 0 : 1; Behavior on opacity { NumberAnimation { duration: root.reduceMotion ? 0 : 160; easing.type: Easing.OutCubic } } }
-                            MenuBorder { amount: 0.3; anchors.fill: parent; cornerR: 24; dark: root.panelDarkMode; tint: root.menuBorderColor
-                                         opacity: spot.joined ? 0 : 1; Behavior on opacity { NumberAnimation { duration: root.reduceMotion ? 0 : 160; easing.type: Easing.OutCubic } } }
+                            SpotWidgetGlass {
+                                anchors.fill: parent
+                                frame: spotRoot
+                                output: perScreen.modelData.name
+                                cornerR: 24
+                                opacity: spot.joined ? 0 : 1
+                                Behavior on opacity { NumberAnimation { duration: root.reduceMotion ? 0 : 160; easing.type: Easing.OutCubic } }
+                            }
                             Glyph {
                                 x: 18; anchors.verticalCenter: parent.verticalCenter
                                 width: 18; height: 18
@@ -9799,6 +9725,8 @@ Scope {
                                 required property var modelData
                                 required property int index
                                 t: pal; gx: spg
+                                materialFrame: spotRoot
+                                materialOutput: perScreen.modelData.name
                                 d: 48
                                 matchMenuBorder: true
                                 // entrance when Spotlight opens: fade + scale 0.88 -> 1 + rise 4 px, 24 ms stagger (never blocks clicks / keys)
@@ -9878,8 +9806,7 @@ Scope {
                         height: listTop + Math.min(items.length > 0 ? items.length : keep, maxRows) * 46 + pad
                         // expands / contracts downward only: the pill above never moves
                         Behavior on height { NumberAnimation { duration: root.reduceMotion ? 0 : 220; easing.type: Easing.OutCubic } }
-                        GGlass { anchors.fill: parent; gx: spg; cornerR: 32; thickness: 30; strengthMul: 1.0; shadowAmt: 0.14 }
-                        MenuBorder { amount: 0.3; anchors.fill: parent; cornerR: 32; dark: root.panelDarkMode; tint: root.menuBorderColor }
+                        SpotWidgetGlass { anchors.fill: parent; frame: spotRoot; output: perScreen.modelData.name; cornerR: 32 }
                         Item {
                             x: 8; y: resPanel.listTop
                             width: parent.width - 16
@@ -10011,8 +9938,7 @@ Scope {
                             : (ui.spQuery.trim() === "" && !root.clipLoading ? "Copy some text or an image and it will show up here" : ""))
                         height: 64 + (items.length > 0 ? shown * rowH + 14 : 118)
                         Behavior on height { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
-                        GGlass { anchors.fill: parent; gx: spg; cornerR: 32; thickness: 34; strengthMul: 1.0; shadowAmt: 0.22 }
-                        MenuBorder { amount: 0.3; anchors.fill: parent; cornerR: 32; dark: root.panelDarkMode; tint: root.menuBorderColor }
+                        SpotWidgetGlass { anchors.fill: parent; frame: spotRoot; output: perScreen.modelData.name; cornerR: 32 }
 
                         Item {
                             id: clipHeader
@@ -10225,8 +10151,7 @@ Scope {
                             y: 58
                             width: 250
                             height: 3 * 40 + 12
-                            GGlass { anchors.fill: parent; gx: spg; cornerR: 20; thickness: 26; strengthMul: 1.0; shadowAmt: 0.26 }
-                            MenuBorder { amount: 0.3; anchors.fill: parent; cornerR: 20; dark: root.panelDarkMode; tint: root.menuBorderColor }
+                            SpotWidgetGlass { anchors.fill: parent; frame: spotRoot; output: perScreen.modelData.name; cornerR: 20 }
                             Column {
                                 x: 6; y: 6
                                 width: parent.width - 12
@@ -10295,8 +10220,7 @@ Scope {
                         readonly property var items: ui.spMode === "emoji" ? ui.spResults : []
                         readonly property var cur: items[Math.min(ui.spSel, items.length - 1)]
                         height: 64 + 42 + gridRows * cell + 46
-                        GGlass { anchors.fill: parent; gx: spg; cornerR: 32; thickness: 34; strengthMul: 1.0; shadowAmt: 0.22 }
-                        MenuBorder { amount: 0.3; anchors.fill: parent; cornerR: 32; dark: root.panelDarkMode; tint: root.menuBorderColor }
+                        SpotWidgetGlass { anchors.fill: parent; frame: spotRoot; output: perScreen.modelData.name; cornerR: 32 }
 
                         Item {
                             x: 20
@@ -10481,8 +10405,7 @@ Scope {
                         }
                         width: spot.width
                         height: Math.min(64 + appsCol.height + 14, 520)
-                        GGlass { anchors.fill: parent; gx: spg; cornerR: 32; thickness: 34; strengthMul: 1.0; shadowAmt: 0.22 }
-                        MenuBorder { amount: 0.3; anchors.fill: parent; cornerR: 32; dark: root.panelDarkMode; tint: root.menuBorderColor }
+                        SpotWidgetGlass { anchors.fill: parent; frame: spotRoot; output: perScreen.modelData.name; cornerR: 32 }
 
                         Item {
                             id: appsHeader
