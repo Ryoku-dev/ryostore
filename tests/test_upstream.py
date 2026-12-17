@@ -6,9 +6,11 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from ryostore_tools.keybindings import RESERVED
+from ryostore_tools.upstream import cli
 from ryostore_tools.upstream.cli import derive_inputs, tracked_items, upstream_new
 from ryostore_tools.upstream.merge import merge_bytes, plan_update
 from ryostore_tools.upstream.model import CONFLICTS, LOCK, Integration, UpstreamError, conflict_problems
@@ -472,6 +474,14 @@ class UpstreamTests(unittest.TestCase):
             (item / "data/upstream/integration.json").write_text(json.dumps(config))
         (self.item / "item.toml").write_text('id = "test-shell"\n')
         self.assertEqual(tracked_items(self.root), ["tracked"])
+
+
+class UpstreamCliTests(unittest.TestCase):
+    def test_drafts_target_unstable_dev_unless_told_otherwise(self):
+        # main is generated from stable.json and refuses pull requests
+        with mock.patch.object(cli, "run", return_value=0) as run:
+            self.assertEqual(cli.main(["list"]), 0)
+        self.assertEqual(run.call_args.args[0].base, "unstable-dev")
 
 
 if __name__ == "__main__":

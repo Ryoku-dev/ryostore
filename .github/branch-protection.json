@@ -1,20 +1,55 @@
-{
-  "required_status_checks": {
-    "strict": true,
-    "checks": [
-      {"context": "screen", "app_id": 15368},
-      {"context": "check", "app_id": 15368},
-      {"context": "Ryostore submission standards", "app_id": 15368}
+[
+  {
+    "name": "unstable-dev reviews",
+    "target": "branch",
+    "enforcement": "active",
+    "conditions": {"ref_name": {"include": ["refs/heads/unstable-dev"], "exclude": []}},
+    "bypass_actors": [
+      {"actor_type": "OrganizationAdmin", "actor_id": 1, "bypass_mode": "always"},
+      {"actor_type": "RepositoryRole", "actor_id": 5, "bypass_mode": "always"},
+      {"actor_type": "Integration", "actor_id": 15368, "bypass_mode": "always"},
+      {"actor_type": "Integration", "actor_id": null, "bypass_mode": "always"}
+    ],
+    "rules": [
+      {"type": "pull_request", "parameters": {
+        "required_approving_review_count": 1,
+        "require_code_owner_review": true,
+        "dismiss_stale_reviews_on_push": true,
+        "require_last_push_approval": true,
+        "required_review_thread_resolution": true
+      }},
+      {"type": "required_status_checks", "parameters": {
+        "strict_required_status_checks_policy": true,
+        "required_status_checks": [
+          {"context": "screen", "integration_id": 15368},
+          {"context": "check", "integration_id": 15368},
+          {"context": "Ryostore submission standards", "integration_id": 15368}
+        ]
+      }}
     ]
   },
-  "enforce_admins": false,
-  "required_pull_request_reviews": {
-    "dismissal_restrictions": {},
-    "dismiss_stale_reviews": true,
-    "require_code_owner_reviews": true,
-    "required_approving_review_count": 1
+  {
+    "name": "main is generated",
+    "target": "branch",
+    "enforcement": "active",
+    "conditions": {"ref_name": {"include": ["refs/heads/main"], "exclude": []}},
+    "bypass_actors": [
+      {"actor_type": "OrganizationAdmin", "actor_id": 1, "bypass_mode": "always"},
+      {"actor_type": "Integration", "actor_id": null, "bypass_mode": "always"}
+    ],
+    "rules": [
+      {"type": "update"}
+    ]
   },
-  "restrictions": null,
-  "allow_force_pushes": false,
-  "allow_deletions": false
-}
+  {
+    "name": "Protect maintained branches",
+    "target": "branch",
+    "enforcement": "active",
+    "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH", "refs/heads/unstable-dev"], "exclude": []}},
+    "bypass_actors": [],
+    "rules": [
+      {"type": "deletion"},
+      {"type": "non_fast_forward"}
+    ]
+  }
+]

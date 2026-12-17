@@ -11,6 +11,8 @@ import Quickshell.Io
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Wayland
+import shell.modules.stage.frame
+import shell.services as ShellServices
 
 Scope {
     id: root
@@ -18,9 +20,23 @@ Scope {
     property bool barState: false
     property bool ready: false
 
+    // The editor and the dock menu must edit the same list, once per
+    // shared panel, even when several screens have a dock.
+    readonly property string designId: "end-4-pc-dock"
+    readonly property var pinnedApps: Config.options?.dock.pinnedApps ?? []
+    function setPinnedApps(ids) {
+        if (Config.ready)
+            Config.options.dock.pinnedApps = ids
+    }
+
     Component.onCompleted: {
+        ShellServices.Dock.designActions = root
         DockStyle.position = Config.options.dock.position
         barSettleTimer.start()
+    }
+    Component.onDestruction: {
+        if (ShellServices.Dock.designActions === root)
+            ShellServices.Dock.designActions = null
     }
 
     Timer {
@@ -74,7 +90,7 @@ Scope {
             property bool fullscreenOnThisMonitor: WM.fullscreenOnMonitor(monitor?.name)
 
             property bool reveal: {
-                if (dockContextMenu.isOpen)
+                if (frameLayer.framed || dockContextMenu.isOpen)
                     return true
                 if (fullscreenOnThisMonitor)
                     return Config.options?.dock.hoverToReveal && dockMouseArea.containsMouse
@@ -100,9 +116,10 @@ Scope {
                 left: dockRoot.hug && dockRoot.position === "left" ? -dockRoot.gap : 0
                 right: dockRoot.hug && dockRoot.position === "right" ? -dockRoot.gap : 0
             }
-            implicitWidth: dockRoot.vertical ? DockStyle.thickness : dockBackground.implicitWidth
-            implicitHeight: dockRoot.vertical ? dockBackground.implicitHeight : DockStyle.thickness + DockStyle.headroom
+            implicitWidth: dockRoot.vertical ? frameLayer.extent : dockBackground.implicitWidth
+            implicitHeight: dockRoot.vertical ? dockBackground.implicitHeight : frameLayer.extent
             WlrLayershell.namespace: "quickshell:dock"
+            WlrLayershell.layer: frameLayer.framed ? WlrLayer.Overlay : WlrLayer.Top
 
             Binding {
                 target: GlassLayers
@@ -118,9 +135,29 @@ Scope {
             }
             color: "transparent"
 
+            // One shared Dock owns a window per output. Only the edited output
+            // grows to follow the desktop card; the pinned zone stays put.
+            StageFramedLayer {
+                id: frameLayer
+                screenName: dockRoot.screen?.name ?? ""
+                edge: dockRoot.position
+                restThickness: DockStyle.thickness + (dockRoot.vertical ? 0 : DockStyle.headroom)
+                screenWidth: dockRoot.screen?.width ?? 0
+                screenHeight: dockRoot.screen?.height ?? 0
+                originX: dockRoot.anchors.left ? dockRoot.margins.left : screenWidth - dockRoot.width - dockRoot.margins.right
+                originY: dockRoot.anchors.top ? dockRoot.margins.top : screenHeight - dockRoot.height - dockRoot.margins.bottom
+            }
+
+            // The magnification strip sits immediately above the dock.
+            readonly property rect inputRect: frameLayer.maskRect(dockMouseArea.x, riseArea.y,
+                dockMouseArea.width, dockMouseArea.height + riseArea.height)
+            readonly property rect popupOrigin: frameLayer.maskRect(DockStyle.popupSideEdge(frameLayer.rest.width),
+                DockStyle.popupBottomEdge, 0, 0)
             mask: Region {
-                item: dockMouseArea
-                Region { item: riseArea }
+                x: Math.round(dockRoot.inputRect.x)
+                y: Math.round(dockRoot.inputRect.y)
+                width: Math.round(dockRoot.inputRect.width)
+                height: Math.round(dockRoot.inputRect.height)
             }
 
             readonly property bool magnifyHover: DockStyle.magnifying && (dockMouseArea.containsMouse || riseArea.containsMouse)
@@ -143,19 +180,21 @@ Scope {
 
             MouseArea {
                 id: riseArea
+                parent: frameLayer.rest
                 enabled: DockStyle.magnifying
                 hoverEnabled: true
                 acceptedButtons: Qt.NoButton
                 x: dockMouseArea.x
                 width: dockMouseArea.width
                 height: DockStyle.headroom * dockRoot.magnifyAmp
-                anchors.bottom: dockMouseArea.top
+                y: dockMouseArea.y - height
                 onPositionChanged: mouse => dockRoot.updatePointer(riseArea, mouse.x)
                 onEntered: dockRoot.updatePointer(riseArea, mouseX)
             }
 
             MouseArea {
                 id: dockMouseArea
+                parent: frameLayer.rest
                 hoverEnabled: true
                 onPositionChanged: mouse => dockRoot.updatePointer(dockMouseArea, mouse.x)
                 onEntered: dockRoot.updatePointer(dockMouseArea, mouseX)

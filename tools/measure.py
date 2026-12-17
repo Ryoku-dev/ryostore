@@ -67,6 +67,13 @@ def stat(pid: int) -> Stat | None:
         return None
 
 
+def _link(path: Path) -> str:
+    try:
+        return os.readlink(path)
+    except OSError:
+        return ""
+
+
 def argv(pid: int) -> list[str]:
     return [part for part in _read(PROC / str(pid) / "cmdline").split("\0") if part]
 
@@ -345,6 +352,8 @@ def machine_info(shell_pid: int) -> dict[str, Any]:
             name = run(["lspci", "-s", pdev], timeout=10).stdout.strip()
             gpu = f"{gpu}: {name.split(': ', 1)[-1]}" if name else gpu
         break
+    if gpu == "unknown" and any("/dev/nvidia" in target for target in map(_link, (PROC / str(shell_pid) / "fd").iterdir())):
+        gpu = "nvidia"  # its driver writes no fdinfo
     outputs: list[str] = []
     scale = 1.0
     if os.environ.get("NIRI_SOCKET") and shutil.which("niri"):

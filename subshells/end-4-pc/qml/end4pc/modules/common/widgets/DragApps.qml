@@ -399,12 +399,12 @@ Item {
                 : (Edges.Top | Edges.Right)
             edges: Edges.Top | Edges.Left
             // The card has an elevation margin around it, so shift by that to put
-            // its visible edge on DockStyle.popupSideEdge / popupBottomEdge.
+            // its visible edge on the dock's transformed popup origin.
             rect.x: DockStyle.vertical
-                ? DockStyle.popupSideEdge(root.QsWindow.window?.width ?? 0)
+                ? (root.QsWindow.window?.popupOrigin.x ?? 0)
                     + (DockStyle.position === "left" ? -1 : 1) * Appearance.sizes.elevationMargin
                 : 0
-            rect.y: DockStyle.vertical ? 0 : DockStyle.popupBottomEdge + Appearance.sizes.elevationMargin
+            rect.y: DockStyle.vertical ? 0 : (root.QsWindow.window?.popupOrigin.y ?? 0) + Appearance.sizes.elevationMargin
         }
 
         visible: body.opacity > 0
