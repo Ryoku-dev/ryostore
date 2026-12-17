@@ -35,7 +35,7 @@ To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 | `templates/` | the starters: a subshell (or one part of it, with `--only bar`, `dock` or `launcher`) and a widget |
 | `schema/item.schema.json` | schema for item metadata |
 | `schema/preset.schema.json` | schema for preset files, including the `system` block |
-| `tools/build.py` | validates items, writes manifests and registries; `--check` requires current generated files and measurements for downloadable items |
+| `tools/build.py` | validates items, writes manifests and registries; `--check` requires current generated files and valid measurement records, and lists items whose measurement is pending |
 | `tools/parts.py` | prints each item part's files and bytes and the loads the build could not follow, so an owner knows what to declare with `include` ([items.md](docs/items.md#parts)) |
 | `tools/contribute.py` | what `ryostore new`, `test` and `submit` run; Ryoku fetches it from here |
 | `tools/ryostore_tools/standards.py` | the rules in CONTRIBUTING.md a machine can check |

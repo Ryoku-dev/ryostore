@@ -410,7 +410,9 @@ The build adds `upstreamTracked: true` when `data/upstream/integration.json` dec
 
 ## Resource measurements
 
-Every listed subshell whose downloads are not paused, except one with its own `repo`, has a committed record `measurements/<id>.json`, measured for its current `version`. `tools/build.py --check` fails when a downloadable listed item's record is missing or was measured for an older version. Paused or unlisted candidates may retain older records as historical evidence: the check reports a warning and publishes no resource tier or delta from those records. Removing a pause requires a current measurement.
+Contributors never measure: only the Store's lab does, and it needs hardware most people do not have. A listed subshell whose downloads are not paused and whose record is missing or was measured for an older version is `measurement pending`: `tools/build.py --check` prints it last and passes, and the registry row has no `resourceTier` or `resourceDelta` until the lab's record for that version lands. Ryostore shows such an item without a cost. `tools/stable.py check` is the gate: a pin to stable needs a measurement at the pinned commit unless the pin is paused. Paused or unlisted candidates may retain older records as historical evidence: the check reports a warning and publishes no resource tier or delta from those records.
+
+`--check` still fails for a record that does not parse, names an item that is gone, was measured for a newer version than the item's, lists leftover processes, was sampled for less than the lab's window (settle 90 s, sample 60 s, linger 10 s), or whose `delta` does not follow from its `absolute` numbers.
 
 Malformed records, records for nonexistent items, records newer than their item's version, and leftover processes still fail the check. A plain build reports version and leftover-process problems as warnings. Unlisted items need no record.
 
@@ -427,7 +429,7 @@ Records come from `tools/measure.py`, run inside a Ryoku desktop (a lab containe
 | `tier` | from the delta: `light` (PSS <= 30 MB, CPU <= 0.1 %, no launches), `standard` (PSS <= 80 MB, CPU <= 0.5 %, <= 10 launches a minute) or `heavy`; the build recomputes it |
 | `absolute`, `window` | the sampled item and baseline numbers, and the settle, sample and linger seconds |
 
-Never edit a record by hand; measure again after every version bump.
+Never edit a record by hand; the lab measures again after every version bump.
 
 ## Rices
 

@@ -19,6 +19,7 @@ import tomllib
 from typing import Any
 from urllib.parse import urlencode
 
+from check_qml import local_compiler
 from measure import argv, machine_info
 from ryostore_tools.catalogue import CatalogueError, json_bytes, load_item
 from ryostore_tools import rices
@@ -173,11 +174,11 @@ def copy_item(folder: Path, target: Path) -> None:
         shutil.copy2(source, target / name, follow_symlinks=False)
 
 
-def qml_problems(item: Path) -> list[str]:
-    """Files Qt cannot parse. Nothing is run."""
-    compiler = next((path for path in (Path("/usr/lib/qt6/qmlcachegen"), Path("/usr/lib64/qt6/libexec/qmlcachegen"), Path("/usr/libexec/qt6/qmlcachegen")) if path.is_file()), None)
+def qml_problems(item: Path) -> list[str] | None:
+    """Files Qt cannot parse, or None when this machine has no QML compiler. Nothing is run."""
+    compiler = local_compiler()
     if compiler is None:
-        return []
+        return None
     found = []
     with tempfile.TemporaryDirectory() as temporary:
         for path in sorted((item / "qml").rglob("*.qml")):
@@ -207,6 +208,11 @@ class Checked:
         self.folder, self.metadata, self.id = folder, metadata, metadata["id"]
         self.item = root / "subshells" / self.id
         copy_item(folder, self.item)
+        # the Store's reviewed exceptions, so an item already in it is judged as CI judges it
+        allowlist = KIT / "tools/behaviour-allowlist.json"
+        if allowlist.is_file():
+            (root / "tools").mkdir(exist_ok=True)
+            shutil.copy2(allowlist, root / "tools" / allowlist.name)
         self.broken: list[str] = []
         self.todo: list[str] = []
         self.row: dict[str, Any] = {}
@@ -219,7 +225,9 @@ class Checked:
         self.row = built.registry_entry
         (self.item / "manifest.json").write_bytes(built.manifest_bytes)
         self.provides = json.loads(built.manifest_bytes)["shell"]["provides"]
-        self.broken = qml_problems(self.item) + own_tests(self.item)
+        parse = qml_problems(self.item)
+        self.parsed = parse is not None
+        self.broken = (parse or []) + own_tests(self.item)
         self.todo = standard_problems(self.item, self.provides) + self.taken()
         here = ryoku_version()
         if here and metadata.get("ryoku") and metadata["ryoku"] != here:
@@ -253,7 +261,11 @@ class Checked:
             for problem in self.broken:
                 say("fix", problem)
             return
-        say("ok", "it builds, every file parses, and the safety screen found nothing")
+        if self.parsed:
+            say("ok", "it builds, every file parses, and the safety screen found nothing")
+        else:
+            say("ok", "it builds and the safety screen found nothing")
+            say("note", "QML not parsed here: no qmlcachegen (install Qt's declarative tools or set RYOSTORE_QMLCACHEGEN); the Store's checks parse it")
         access = self.metadata.get("access", {})
         say("ok", "touches: " + (", ".join(ACCESS[key][0].lower() for key in ACCESS if key in access) or "nothing outside its own folder"))
         for problem in self.todo:

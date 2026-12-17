@@ -129,6 +129,36 @@ class ContributeTests(unittest.TestCase):
             with self.assertRaisesRegex(contribute.Stop, "has not been used"):
                 contribute.submit(checked)
 
+    def test_without_a_qml_compiler_it_does_not_claim_the_files_parse(self):
+        # NixOS keeps qmlcachegen in the store, so none of the usual paths exist there.
+        with mock.patch.object(contribute, "local_compiler", return_value=None):
+            checked = self.check(self.finished())
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                checked.report()
+        self.assertEqual(checked.broken, [])
+        self.assertNotIn("every file parses", out.getvalue())
+        self.assertIn("QML not parsed here", out.getvalue())
+        self.assertEqual(checked.todo, [])
+
+    def test_a_named_compiler_wins_and_nix_profiles_are_searched(self):
+        import check_qml
+        compiler = self.folder / "qmlcachegen"
+        compiler.write_text("#!/bin/sh\n")
+        with mock.patch.dict(os.environ, {"RYOSTORE_QMLCACHEGEN": str(compiler)}):
+            self.assertEqual(check_qml.local_compiler(), compiler)
+            self.assertEqual(check_qml.compiler(), compiler)
+        nix = self.folder / "home/.nix-profile/libexec/qmlcachegen"
+        nix.parent.mkdir(parents=True)
+        nix.write_text("#!/bin/sh\n")
+        with mock.patch.dict(os.environ, {"RYOSTORE_QMLCACHEGEN": "", "HOME": str(self.folder / "home")}), \
+                mock.patch.object(check_qml, "DISTRO_COMPILERS", ("/nonexistent/qmlcachegen", "~/.nix-profile/libexec/qmlcachegen")):
+            self.assertEqual(check_qml.local_compiler(), nix)
+
+    def test_an_item_already_in_the_store_gets_its_reviewed_exceptions(self):
+        # MacShell's clock timers are allowlisted for CI, so test --check must not call them broken.
+        checked = self.check(ROOT / "subshells/gokko")
+        self.assertFalse([line for line in checked.broken if "Timer" in line], checked.broken)
+
     def test_messages_instead_of_tracebacks(self):
         with contextlib.redirect_stderr(io.StringIO()) as errors:
             self.assertEqual(contribute.main(["test", str(self.folder)]), 1)

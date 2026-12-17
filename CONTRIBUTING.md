@@ -75,6 +75,8 @@ It checks the files, installs your work on this machine and opens the place wher
 
 It also lists what is left before you can submit. `--check` only checks. `--remove` takes it off again.
 
+It runs on any distribution with `python3`, `git` and ImageMagick; some items' own tests also use `node` and `jq`. QML is parsed when Qt 6's `qmlcachegen` is found. On NixOS point `RYOSTORE_QMLCACHEGEN` at it (it is in the `qtdeclarative` package's `libexec`).
+
 ### 3. Live with it
 
 Use it for a while. Try light and dark, all four styles, a second screen if you have one, and turn it on and off a few times. Then:
@@ -98,6 +100,7 @@ It goes to the `unstable-dev` branch. For an update, raise `version` and do the 
 ## After you submit
 
 - **Watch the checks.** They run by themselves and say what is wrong. Fixing them is your job.
+- **You never measure.** `measurement pending` in a check is the Store's job, not a failure. The Store measures every version in its own lab, so leave `measurements/` out of your pull request.
 - **If a check fails you have one week.** After that the pull request closes. You can always send it again.
 - **Reviews can take long.** People do them in their free time. Asking once is fine.
 

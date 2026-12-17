@@ -119,14 +119,44 @@ class RecordTests(unittest.TestCase):
 
     def test_problems_for_missing_stale_newer_and_leftovers(self) -> None:
         self.assertEqual(measurements.problems("subshells/x", "1.0.0", None, required=False), [])
-        self.assertRegex(measurements.problems("subshells/x", "1.0.0", None, required=True)[0], "missing measurement for subshells/x")
+        # contributors cannot measure, so a missing or older record is pending, never a problem
+        pending: list[str] = []
+        self.assertEqual(measurements.problems("subshells/x", "1.0.0", None, required=True, warnings=pending), [])
+        self.assertRegex(pending[0], "measurement pending for subshells/x 1.0.0; the Store measures it.*nothing to do here")
         record = json.loads(write_measurement(self.root, "x", "1.0.0").read_text())
         self.assertEqual(measurements.problems("subshells/x", "1.0.0", record, required=True), [])
-        self.assertRegex(measurements.problems("subshells/x", "1.0.1", record, required=True)[0], "older than its version 1.0.1")
+        pending = []
+        self.assertEqual(measurements.problems("subshells/x", "1.0.1", record, required=True, warnings=pending), [])
+        self.assertRegex(pending[0], r"measurement pending for subshells/x 1.0.1.*\(last measured 1.0.0\)")
+        self.assertNotRegex(pending[0], "measure.py")
         self.assertRegex(measurements.problems("subshells/x", "0.9.0", record, required=True)[0], "newer than its version 0.9.0")
         self.assertRegex(measurements.problems("subshells/x", "1.0.0-rc.1", record, required=True)[0], "newer than")
         leaked = json.loads(write_measurement(self.root, "x", "1.0.0", leftovers=["bluetoothctl show"]).read_text())
         self.assertRegex(measurements.problems("subshells/x", "1.0.0", leaked, required=True)[0], "left processes running.*bluetoothctl show")
+
+    def test_only_full_lab_runs_are_accepted_as_records(self) -> None:
+        path = write_measurement(self.root, "lab", "1.0.0", pssMB=20)
+        value = json.loads(path.read_text(encoding="utf-8"))
+        # A busy desktop and short windows gave Valentines a baseline of thousands of wakeups,
+        # so every delta came out negative and it was published as light.
+        short = {"settleSeconds": 20.0, "sampleSeconds": 20.0, "lingerSeconds": 5.0}
+        hand_edit = {**value, "delta": {**value["delta"], "pssMB": 2.0}}
+        for broken, pattern in (
+            ({**value, "window": short}, "window: not a lab run"),
+            ({key: value[key] for key in value if key != "window"}, "window: not a lab run"),
+            ({key: value[key] for key in value if key != "absolute"}, "absolute: expected"),
+            (hand_edit, "delta: does not follow from absolute"),
+        ):
+            path.write_text(json.dumps(broken), encoding="utf-8")
+            with self.assertRaisesRegex(MeasurementError, pattern):
+                measurements.load(self.root, "lab")
+        path.write_text(json.dumps(value), encoding="utf-8")
+        self.assertEqual(measurements.load(self.root, "lab"), value)
+
+    def test_committed_records_are_all_lab_runs(self) -> None:
+        for path in sorted((REPO_ROOT / measurements.DIRECTORY).glob("*.json")):
+            with self.subTest(path.name):
+                measurements.load(REPO_ROOT, path.stem)
 
 
 class MeasureSampleTests(unittest.TestCase):
@@ -229,19 +259,23 @@ class RegistryTests(unittest.TestCase):
         build(self.root, [], check=False)
         self.assertEqual(build(self.root, [], check=True), [])
 
-    def test_missing_or_stale_measurement_fails_check_only(self) -> None:
+    def test_missing_or_stale_measurement_is_pending_and_passes_check(self) -> None:
+        # A contributor on any distro gets through: the item is listed without a tier until the lab measures it.
         self.assertNotIn("metadata", self.row())
-        self.assertRegex(self.notes[0], "missing measurement for subshells/thin-bar")
+        self.assertEqual(self.notes, [])
         notes: list[str] = []
         build(self.root, [], check=False, notes=notes)
         self.assertEqual(len(notes), 1)
-        with self.assertRaisesRegex(CatalogueError, "missing measurement"):
-            build(self.root, [], check=True)
+        self.assertRegex(notes[0], "measurement pending for subshells/thin-bar 0.1.0")
+        notes = []
+        self.assertEqual(build(self.root, [], check=True, notes=notes), [])
+        self.assertRegex(notes[0], "measurement pending for subshells/thin-bar 0.1.0")
         write_measurement(self.root, "thin-bar", "0.0.9")
         self.assertNotIn("metadata", self.row())
         build(self.root, [], check=False)
-        with self.assertRaisesRegex(CatalogueError, "older than its version 0.1.0"):
-            build(self.root, [], check=True)
+        notes = []
+        self.assertEqual(build(self.root, [], check=True, notes=notes), [])
+        self.assertRegex(notes[0], r"pending for subshells/thin-bar 0.1.0.*\(last measured 0.0.9\)")
 
     def test_unlisted_and_paused_items_need_no_measurement(self) -> None:
         toml = self.item / "item.toml"
@@ -282,7 +316,7 @@ class RegistryTests(unittest.TestCase):
         self.assertRegex(notes[0], "older than its version 0.1.0.*historical")
         self.assertEqual(path.read_bytes(), original)
 
-    def test_unpausing_requires_a_current_measurement(self) -> None:
+    def test_unpausing_without_a_current_measurement_lists_it_without_a_tier(self) -> None:
         toml = self.item / "item.toml"
         original = toml.read_text()
         toml.write_text(original.replace("\npreview =", '\ndownloadPaused = true\ndownloadPauseReason = "Awaiting measurements."\npreview =', 1))
@@ -290,11 +324,16 @@ class RegistryTests(unittest.TestCase):
         build(self.root, [], check=False)
         toml.write_text(original)
         build(self.root, [], check=False)
-        with self.assertRaisesRegex(CatalogueError, "older than its version 0.1.0"):
-            build(self.root, [], check=True)
+        notes: list[str] = []
+        self.assertEqual(build(self.root, [], check=True, notes=notes), [])
+        self.assertRegex(notes[0], "measurement pending")
+        self.assertNotIn("metadata", self.row())
         write_measurement(self.root, "thin-bar", "0.1.0")
         build(self.root, [], check=False)
-        self.assertEqual(build(self.root, [], check=True), [])
+        notes = []
+        self.assertEqual(build(self.root, [], check=True, notes=notes), [])
+        self.assertEqual(notes, [])
+        self.assertEqual(self.row()["metadata"]["resourceTier"], "light")
 
     def test_optional_measurements_still_reject_future_versions_and_leftovers(self) -> None:
         toml = self.item / "item.toml"

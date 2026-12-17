@@ -120,13 +120,16 @@ class TemplateTests(TreeTest):
             self.tree.add(category, f"sample-{category}")
         written = build(self.root, [], check=False)
         self.assertIn(self.root / "subshells/registry.json", written)
-        # Listed items require a current measurement before --check passes.
-        with self.assertRaisesRegex(CatalogueError, "measurements/sample-subshells.json: missing measurement"):
-            build(self.root, [], check=True)
+        # A listed item without a measurement passes --check as pending; the lab's record adds its tier.
+        notes: list[str] = []
+        self.assertEqual(build(self.root, [], check=True, notes=notes), [])
+        self.assertIn("measurements/sample-subshells.json: measurement pending", "\n".join(notes))
         for item_id in ("sample-subshells",):
             write_measurement(self.root, item_id, "0.1.0")
         build(self.root, [], check=False)
-        self.assertEqual(build(self.root, [], check=True), [])
+        notes = []
+        self.assertEqual(build(self.root, [], check=True, notes=notes), [])
+        self.assertNotIn("measurement pending", "\n".join(notes))
 
     def test_manifest_and_registry_envelope(self) -> None:
         self.tree.add("subshells", "sample-bar")

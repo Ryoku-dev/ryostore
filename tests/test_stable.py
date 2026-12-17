@@ -57,7 +57,8 @@ class Store:
         self.rows[item_id] = {"id": item_id, "name": item_id.title(), "version": version, "path": f"subshells/{item_id}",
                               "author": "Someone", "summary": "A clock", "description": "Tells the time", "tags": ["time"],
                               "screenshots": [], "preview": "preview.png", "accent": "#ff8800",
-                              "manifest": "manifest.json", "manifestSha256": hashlib.sha256(raw).hexdigest()} | (row or {})
+                              "manifest": "manifest.json", "manifestSha256": hashlib.sha256(raw).hexdigest(),
+                              "metadata": {"resourceTier": "light"}} | (row or {})
         return self
 
     def drop(self, item_id: str):
@@ -145,8 +146,19 @@ class StableTests(unittest.TestCase):
         errors, _ = check(self.git, pins({"clock": {"commit": head, "version": "1.0.0"}}), head)
         for field in ("resourceTier", "parts.core", "accent", "provides.preset", "empty tag", "summary", "preview"):
             self.assertTrue(any(field in error for error in errors), (field, errors))
-        # a bar with no measurement is the one row the oldest app lets go without a tier
-        head = self.store.item("clock", "1.0.1", row={"metadata": {"standaloneBar": True}, "parts": {"bar": {"bytes": 1, "files": 1}}}).commit()
+        # a measured bar is valid in the oldest app's shape
+        head = self.store.item("clock", "1.0.1", row={"metadata": {"standaloneBar": True, "resourceTier": "light"}, "parts": {"bar": {"bytes": 1, "files": 1}}}).commit()
+        self.assertEqual(check(self.git, pins({"clock": {"commit": head, "version": "1.0.1"}}), head), ([], []))
+
+    def test_an_unmeasured_version_cannot_be_pinned_unless_paused(self):
+        # Pull requests leave measuring to the Store, so the stable pin is where it is required.
+        for metadata in ({}, {"standaloneBar": True}, {"componentsOnly": True}):
+            head = self.store.item("clock", "1.0.0", row={"metadata": metadata}).commit()
+            errors, _ = check(self.git, pins({"clock": {"commit": head, "version": "1.0.0"}}), head)
+            self.assertTrue(any("1.0.0 has no lab measurement at that commit" in error for error in errors), (metadata, errors))
+        paused = pins({"clock": {"commit": head, "version": "1.0.0", "paused": "waiting for the lab"}})
+        self.assertFalse([error for error in check(self.git, paused, head)[0] if "lab measurement" in error])
+        head = self.store.item("clock", "1.0.1", row={"metadata": {"componentsOnly": True, "resourceTier": "heavy"}}).commit()
         self.assertEqual(check(self.git, pins({"clock": {"commit": head, "version": "1.0.1"}}), head), ([], []))
 
     def test_paused_stops_installs_without_hiding_the_item(self):
