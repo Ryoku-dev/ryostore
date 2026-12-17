@@ -7301,7 +7301,7 @@
       "id": "python",
       "license": "AGPL-3.0-or-later",
       "manifest": "manifest.json",
-      "manifestSha256": "3d76fa5b26eaa331592e62c6650a552b0aa929fd8b11d683e0eca5f1adecb280",
+      "manifestSha256": "1318f827937b6e8284f1815ef346d20d0fe59c032444fa8dc53a45ccde1881ee",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 6.28,
@@ -7798,7 +7798,7 @@
           "name": "Zircon"
         },
         "desktop": {
-          "bytes": 87428777,
+          "bytes": 87428590,
           "files": 1187,
           "name": "Python"
         },
@@ -8926,7 +8926,7 @@
       "id": "tansu",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "88dc1bb288b75c723eb5dd9bc07fdcc7db5e19a04e6184793924eea09b8a45b4",
+      "manifestSha256": "93e14c60133d6ab340d33445bded79734dadc86a24fd41822a2bee84f4ea7891",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 0.0,
@@ -8958,7 +8958,7 @@
           "name": "Tansu Monochrome"
         },
         "desktop": {
-          "bytes": 47240893,
+          "bytes": 47240719,
           "files": 2232,
           "name": "Tansu"
         },

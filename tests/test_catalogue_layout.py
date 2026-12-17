@@ -43,6 +43,12 @@ class UnifiedCatalogueTests(unittest.TestCase):
             (folder / "d.sh").write_text("#!/bin/sh\n")
             self.assertEqual([line.split(":")[0] for line in interpreter_problems(folder)], ["a.sh", "b.py"])
 
+    def test_item_tests_do_not_require_a_measurement(self):
+        # Contributors never measure, so a version bump must not fail an item's own tests in CI.
+        for test in sorted((ROOT / "subshells").glob("*/tests/**/*.py")):
+            with self.subTest(test.relative_to(ROOT).as_posix()):
+                self.assertNotIn("measurements/", test.read_text(encoding="utf-8"))
+
     def test_bar_only_starter_is_a_component_in_the_same_catalogue(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
