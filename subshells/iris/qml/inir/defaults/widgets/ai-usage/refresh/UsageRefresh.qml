@@ -11,6 +11,8 @@ Singleton {
     property bool collectionReady: false
     property int watchers: 0
     readonly property bool refreshing: collector.running
+    property bool _cancelling: false
+    property bool _refreshAfterCancel: false
     signal collected(int exitCode)
 
     readonly property string collectorPath: decodeURIComponent(
@@ -25,12 +27,21 @@ Singleton {
         if (root.watchers === 0) {
             pollTimer.stop()
             retryTimer.stop()
+            root._refreshAfterCancel = false
+            if (collector.running) {
+                root._cancelling = true
+                collector.signal(15)
+            }
         } else if (!pollTimer.running) {
             pollTimer.start()
         }
     }
 
     function refresh(): void {
+        if (root._cancelling) {
+            root._refreshAfterCancel = root.watchers > 0
+            return
+        }
         if (collector.running) return
         retryTimer.stop()
         collector.running = true
@@ -41,7 +52,14 @@ Singleton {
         id: collector
         command: root.collectorCommand
         onExited: (exitCode, exitStatus) => {
-            if (exitCode === 0) root.collectionReady = true
+            if (root._cancelling) {
+                root._cancelling = false
+                const restart = root._refreshAfterCancel
+                root._refreshAfterCancel = false
+                if (restart && root.watchers > 0) Qt.callLater(root.refresh)
+                return
+            }
+            root.collectionReady = true
             if (exitCode === 75 && root.watchers > 0) retryTimer.restart()
             root.collected(exitCode)
         }

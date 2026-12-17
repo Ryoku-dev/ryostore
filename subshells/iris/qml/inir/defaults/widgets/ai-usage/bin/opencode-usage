@@ -34,7 +34,8 @@ import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
-rolling_period = runpy.run_path(str(Path(__file__).resolve().with_name("rolling-history.py")))["rolling_period"]
+_history = runpy.run_path(str(Path(__file__).resolve().with_name("rolling-history.py")))
+rolling_period = _history["rolling_period"]
 
 VERSION = "2.2.0"
 
@@ -51,7 +52,8 @@ WINDOW_HORIZON_S = 8 * 24 * 3600
 # The shared cache keeps the shell chip's 8-day window for its totals and model
 # rows; `_days` carries one bucket per day from the first recorded message so a
 # reader can offer 60/90/180/all-time views without touching OpenCode itself.
-HISTORY_DAYS = 730
+AGGREGATE_HISTORY_DAYS = 730
+BUSY_TIMEOUT_MS = 30 * 60 * 1000
 
 
 def env_int(name: str, default: int) -> int:
@@ -206,7 +208,7 @@ def load_sqlite_messages(cutoff_ms: int) -> list[dict]:
         for session_id, time_created, time_updated, raw, message_id in rows:
             try:
                 data = json.loads(raw or "{}")
-            except ValueError:
+            except (TypeError, ValueError):
                 continue
             rec = parse_message(data, str(session_id or ""))
             if rec is None:
@@ -319,7 +321,7 @@ def load_session_messages(cutoff_ms: int) -> list[dict]:
         for session_id, row_kind, row_time, raw, message_id in rows:
             try:
                 data = json.loads(raw or "{}")
-            except ValueError:
+            except (TypeError, ValueError):
                 continue
             rec = parse_v2_message(str(row_kind), data, str(session_id or ""), as_int(row_time))
             if rec is not None:
@@ -354,10 +356,12 @@ def balance_session(records: list[dict], agg: dict) -> None:
         target = as_int(agg.get(field))
         if target > base:
             records[latest][field] = int(records[latest].get(field, 0)) + (target - base)
+            records[latest]["_aggregate_residual"] = True
     base_cost = sum(float(row.get("cost", 0.0)) for row in records)
     target_cost = as_float(agg.get("cost"))
     if target_cost > base_cost:
         records[latest]["cost"] = float(records[latest].get("cost", 0.0)) + (target_cost - base_cost)
+        records[latest]["_aggregate_residual"] = True
     for row in records:
         row["total"] = int(row["input"]) + int(row["output"]) + int(row["reasoning"]) + int(row["cache_write"])
         row["total_with_cache_read"] = row["total"] + int(row["cache_read"])
@@ -397,7 +401,7 @@ def load_session_v2_aggregates(cutoff_ms: int, skip_session_ids: set | None = No
                 continue
             try:
                 m = json.loads(model_raw or "{}")
-            except ValueError:
+            except (TypeError, ValueError):
                 m = {}
             if not isinstance(m, dict):
                 continue
@@ -435,8 +439,8 @@ def load_session_v2_aggregates(cutoff_ms: int, skip_session_ids: set | None = No
 def load_sessions(limit: int = 10) -> list[dict]:
     """The latest sessions, for the Now card's live rows.
 
-    `running` is the store's own truth: a session still runs while its last
-    busy stamp is newer than its idle stamp, so no timer guess is made here.
+    Require current busy evidence: crashed clients can leave an unmatched
+    busy stamp behind indefinitely.
     """
     if not DB_FILE.exists():
         return []
@@ -444,14 +448,16 @@ def load_sessions(limit: int = 10) -> list[dict]:
         con = _connect_ro()
     except sqlite3.Error:
         return []
+    now_ms = int(time.time() * 1000)
     try:
         with con:
             rows = con.execute(
                 "select id, title, directory, time_created, time_updated, "
                 "time_idle, time_busy, tokens_input, tokens_output, "
                 "tokens_reasoning, tokens_cache_write, cost "
-                "from session_v2 order by (coalesce(time_busy,0)>coalesce(time_idle,0)) desc, time_updated desc limit ?",
-                (as_int(limit) or 10,),
+                "from session_v2 order by (time_busy > coalesce(time_idle,0) "
+                "and time_busy between ? and ?) desc, time_updated desc limit ?",
+                (now_ms - BUSY_TIMEOUT_MS, now_ms, as_int(limit) or 10),
             ).fetchall()
     except sqlite3.Error:
         return []
@@ -467,7 +473,7 @@ def load_sessions(limit: int = 10) -> list[dict]:
             "updated": as_int(updated),
             "tokens": as_int(inp) + as_int(output) + as_int(reasoning) + as_int(cw),
             "cost": round(as_float(cost), 4),
-            "running": as_int(busy) > as_int(idle),
+            "running": as_int(busy) > as_int(idle) and 0 <= now_ms - as_int(busy) <= BUSY_TIMEOUT_MS,
         })
     return out
 
@@ -508,9 +514,9 @@ def merge_message_stores(*stores: list[dict]) -> list[dict]:
     return rows
 
 
-def load_messages(horizon_s: float = WINDOW_HORIZON_S, now: float | None = None) -> list[dict]:
+def load_messages(horizon_s: float | None = WINDOW_HORIZON_S, now: float | None = None) -> list[dict]:
     now = time.time() if now is None else now
-    cutoff_s = now - horizon_s
+    cutoff_s = now - horizon_s if horizon_s is not None else 0
     cutoff_ms = int(cutoff_s * 1000)
     upper_ms = int(now * 1000)
     stores = [[row for row in store if cutoff_ms <= row["time"] <= upper_ms]
@@ -519,7 +525,9 @@ def load_messages(horizon_s: float = WINDOW_HORIZON_S, now: float | None = None)
     v2_sessions = {row["session_id"] for row in stores[0]}
     msgs = merge_message_stores(*stores)
     covered = {str(m.get("session_id") or "") for m in msgs if m.get("session_id")}
-    aggs = load_session_v2_aggregates(cutoff_ms)
+    # A recent aggregate alone cannot date an older session's missing requests.
+    aggregate_cutoff = max(cutoff_ms, int((now - AGGREGATE_HISTORY_DAYS * 86400) * 1000))
+    aggs = load_session_v2_aggregates(aggregate_cutoff)
     by_session: dict[str, list[dict]] = {}
     for msg in msgs:
         sid = str(msg.get("session_id") or "")
@@ -535,6 +543,7 @@ def load_messages(horizon_s: float = WINDOW_HORIZON_S, now: float | None = None)
         if rows and agg.get("_history_complete", False):
             balance_session(rows, agg)
         elif not rows and sid not in covered and agg.get("_history_complete", False):
+            agg["_aggregate_residual"] = True
             msgs.append(agg)
     msgs.sort(key=lambda m: m["time"])
     return msgs
@@ -637,36 +646,8 @@ def start_of_day(days_ago: int) -> int:
     return int(day.timestamp() * 1000)
 
 
-def hour_start_ms(ts_ms: int) -> int:
-    moment = datetime.fromtimestamp(ts_ms / 1000).replace(minute=0, second=0, microsecond=0)
-    return int(moment.timestamp() * 1000)
-
-
 def hour_history(msgs: list[dict], hours: int = 48) -> list[dict]:
-    """One bucket per clock hour, oldest first, the current hour last.
-
-    Today's view and the rolling 24-hour view both slice this list, so their
-    bars and their totals come from the same buckets.
-    """
-    current = hour_start_ms(int(time.time() * 1000))
-    start = current - (hours - 1) * 3600 * 1000
-    by_hour: dict[int, int] = {}
-    cache_by_hour: dict[int, int] = {}
-    for msg in msgs:
-        if msg["time"] < start:
-            continue
-        key = hour_start_ms(msg["time"])
-        by_hour[key] = by_hour.get(key, 0) + msg["total"]
-        cache_by_hour[key] = cache_by_hour.get(key, 0) + msg["cache_read"]
-    out = []
-    for i in range(hours - 1, -1, -1):
-        key = current - i * 3600 * 1000
-        out.append({
-            "start": key,
-            "tokens": int(by_hour.get(key, 0)),
-            "cacheRead": int(cache_by_hour.get(key, 0)),
-        })
-    return out
+    return _history["clock_hours"](msgs, time.time(), hours)
 
 
 def period_stats(msgs: list[dict], since_ms: int, limit: int = 8) -> dict:
@@ -778,7 +759,7 @@ def day_history(msgs: list[dict]) -> list[dict]:
     now = datetime.now().astimezone()
     today = now.date()
     first = datetime.fromtimestamp(min(m["time"] for m in msgs) / 1000).date()
-    span = max(1, min((today - first).days + 1, HISTORY_DAYS))
+    span = max(1, (today - first).days + 1)
     start = today - timedelta(days=span - 1)
     start_ms = int(datetime.combine(start, datetime.min.time()).astimezone().timestamp() * 1000)
     by_day: dict[str, int] = {}
@@ -803,14 +784,8 @@ def day_history(msgs: list[dict]) -> list[dict]:
     return out
 
 
-def merge_day_history(days: list[dict], previous: dict) -> list[dict]:
-    """Keep published day totals monotonic.
-
-    A session aggregate can be rewritten (compaction recount, migration) or a
-    residual can move to a newer message. Either way, a day that was already
-    shown must not lose tokens: history is append-only. Merge the new buckets
-    with the previous cache by date, keeping the larger value for each field.
-    """
+def merge_day_history(days: list[dict], previous: dict, covered: set[str]) -> list[dict]:
+    """Retain unavailable history, but replace slots covered by source data."""
     if not isinstance(previous, dict):
         return days
     old_days = previous.get("_days")
@@ -821,7 +796,7 @@ def merge_day_history(days: list[dict], previous: dict) -> list[dict]:
         if not isinstance(old, dict):
             continue
         date = str(old.get("date") or "")
-        if not date:
+        if not date or date in covered:
             continue
         current = by_date.get(date)
         if current is None:
@@ -832,47 +807,26 @@ def merge_day_history(days: list[dict], previous: dict) -> list[dict]:
                 "cost": as_float(old.get("cost")),
             }
         else:
-            current["tokens"] = max(as_int(current.get("tokens")),
-                                    as_int(old.get("tokens")))
-            current["cacheRead"] = max(as_int(current.get("cacheRead")),
-                                       as_int(old.get("cacheRead")))
-            current["cost"] = max(as_float(current.get("cost")),
-                                  as_float(old.get("cost")))
+            current.update(tokens=as_int(old.get("tokens")), cacheRead=as_int(old.get("cacheRead")),
+                           cost=as_float(old.get("cost")))
     return sorted(by_date.values(), key=lambda day: str(day["date"]))
 
 
-def merge_hour_history(hours: list[dict], previous: dict) -> list[dict]:
-    """Same append-only rule for the rolling 48-hour buckets.
-
-    Only buckets that are still inside the new window are merged, so the list
-    keeps its 48-hour length; an hour already shown never loses tokens.
-    """
+def merge_hour_history(hours: list[dict], previous: dict, covered: set[str]) -> list[dict]:
+    """Keep unavailable data only in clock-hour slots that still exist."""
     if not isinstance(previous, dict) or not hours:
         return hours
     old_hours = previous.get("_hours")
     if previous.get("_source") not in ("storage", "storage+v2", "stale") or not isinstance(old_hours, list):
         return hours
-    first = as_int(hours[0].get("start"))
-    last = as_int(hours[-1].get("start"))
     by_start: dict[int, dict] = {as_int(hour.get("start")): hour for hour in hours}
     for old in old_hours:
         if not isinstance(old, dict):
             continue
         start = as_int(old.get("start"))
-        if start < first or start > last:
-            continue
         current = by_start.get(start)
-        if current is None:
-            by_start[start] = {
-                "start": start,
-                "tokens": as_int(old.get("tokens")),
-                "cacheRead": as_int(old.get("cacheRead")),
-            }
-        else:
-            current["tokens"] = max(as_int(current.get("tokens")),
-                                    as_int(old.get("tokens")))
-            current["cacheRead"] = max(as_int(current.get("cacheRead")),
-                                       as_int(old.get("cacheRead")))
+        if current is not None and datetime.fromtimestamp(start / 1000).date().isoformat() not in covered:
+            current.update(tokens=as_int(old.get("tokens")), cacheRead=as_int(old.get("cacheRead")))
     return sorted(by_start.values(), key=lambda hour: as_int(hour["start"]))
 
 
@@ -923,7 +877,7 @@ def _run() -> None:
     now = time.time()
     # Read the long history once; the shared counters keep their 8-day window
     # so the shell's chips read exactly what they read before.
-    msgs_all = load_messages(HISTORY_DAYS * 24 * 3600, now=now)
+    msgs_all = load_messages(None, now=now)
     if not msgs_all:
         stale_last()
         return
@@ -943,10 +897,27 @@ def _run() -> None:
     model = newest_model(msgs)
     models = model_rows(msgs, today_ms)
     recent_days_list = recent_days(msgs)
-    # Read the published history before writing so a day never decreases.
     published = previous_cache()
-    days = merge_day_history(day_history(msgs_all), published)
-    hours = merge_hour_history(hour_history(msgs_all), published)
+    residual_days = {}
+    covered = set()
+    observed_sessions = set()
+    for message in msgs_all:
+        day = datetime.fromtimestamp(message["time"] / 1000).date().isoformat()
+        covered.add(day)
+        observed_sessions.add(message["session_id"])
+        if message.get("_aggregate_residual"):
+            residual_days[message["session_id"]] = day
+    previous_residuals = published.get("_residual_days") if isinstance(published, dict) else None
+    if isinstance(previous_residuals, dict):
+        for sid, day in previous_residuals.items():
+            if not isinstance(day, str):
+                continue
+            if sid in observed_sessions:
+                covered.add(day)
+            else:
+                residual_days[sid] = day
+    days = merge_day_history(day_history(msgs_all), published, covered)
+    hours = merge_hour_history(hour_history(msgs_all), published, covered)
 
     out = {
         "5h-utilization": f"{pct(tok_5h, LIMIT_5H):.4f}",
@@ -967,6 +938,7 @@ def _run() -> None:
         "_today_tokens_with_cache_read": tok_today_with_cache,
         "_recent_days": recent_days_list,
         "_days": days,
+        "_residual_days": residual_days,
         "_hours": hours,
         "_sessions": load_sessions(),
         "_periods": {

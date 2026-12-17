@@ -23,15 +23,32 @@ export PATH
 mkdir -p -- "$cache_dir"
 
 result=0
+child=
+cancelled=0
+trap 'cancelled=1; if [[ -n $child ]]; then kill -TERM "$child" 2>/dev/null || true; fi' TERM INT
+
+run_collector() {
+    if (( cancelled )); then exit 143; fi
+    "$@" &
+    child=$!
+    if (( cancelled )); then kill -TERM "$child" 2>/dev/null || true; fi
+    wait "$child" || result=$?
+    if (( cancelled )); then
+        wait "$child" 2>/dev/null || true
+        exit 143
+    fi
+    child=
+}
+
 if [[ -n ${1:-} ]] || command -v opencode >/dev/null 2>&1 \
         || [[ -d "$opencode_data/storage" || -f "$opencode_data/opencode.db" ]]; then
-    "$opencode_collector" --cache "$cache_dir/opencode-usage.json" || result=$?
+    run_collector "$opencode_collector" --cache "$cache_dir/opencode-usage.json"
 fi
 
 if command -v codex >/dev/null 2>&1 || [[ -d "$codex_data" ]]; then
     CODEX_USAGE_CACHE_FILE="$cache_dir/codex-usage.json" \
     CODEX_USAGE_ACTIVITY_FILE="$cache_dir/codex-usage-activity.json" \
-        "$bin_dir/codex-usage" || result=$?
+        run_collector "$bin_dir/codex-usage"
 fi
 
 claude_data="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
@@ -41,7 +58,7 @@ if [[ "${claude_data%/}" == "$HOME/.claude" ]]; then
 fi
 if [[ -d "$claude_data/projects" || -d "$claude_data/sessions" \
         || -f "$claude_data/.credentials.json" || -f "$claude_profile" ]]; then
-    "$bin_dir/claude-usage" --cache "$cache_dir/claude-usage.json" || result=$?
+    run_collector "$bin_dir/claude-usage" --cache "$cache_dir/claude-usage.json"
 fi
 
 exit "$result"

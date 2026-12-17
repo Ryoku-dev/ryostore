@@ -177,7 +177,7 @@ def parse_official(text, provider):
                     inp, out = map(dollars, cells[1:])
                     if inp is not None and out is not None and base["input"] > 0:
                         factor = inp / base["input"]
-                        fast = {key: val * factor for key, val in base.items() if key in FIELDS}
+                        fast = {key: val * factor for key, val in base.items() if key in FIELDS and val is not None}
                         fast.update(input=inp, output=out)
                         base.setdefault("service_tiers", {})["fast"] = fast
             continue
@@ -216,7 +216,7 @@ def parse_official(text, provider):
     if provider == "anthropic" and ("50 percent discount" in text or "50% discount" in text):
         for rate in result.values():
             def discounted(row):
-                values = {key: value / 2 for key, value in row.items() if key in FIELDS}
+                values = {key: value / 2 for key, value in row.items() if key in FIELDS and value is not None}
                 if row.get("tiers"):
                     values["tiers"] = [dict(discounted(tier), above=tier["above"]) for tier in row["tiers"]]
                 return values
@@ -258,12 +258,20 @@ def merge_models(base, incoming, *, preserve=False):
     return result
 
 
-def resolve_rate(prices, model, context_input=0, service_tier="standard"):
+def model_key(model):
     name = str(model).strip().lower()
     for prefix in ("openai/", "anthropic/", "openai:", "anthropic:"):
         if name.startswith(prefix):
-            name = name[len(prefix):]
-            break
+            return name[len(prefix):]
+    return name
+
+
+def standard_tier(service):
+    return "standard" if service in ("default", "auto", "", "standard") else service
+
+
+def resolve_rate(prices, model, context_input=0, service_tier="standard"):
+    name = model_key(model)
     rate = clean_rate(prices.get(name)) if isinstance(prices, dict) else None
     if rate is None:
         return None
@@ -328,12 +336,35 @@ def load_prices(provider, *, state_dir=None, now=None, disabled=False, force=Fal
     except (OSError, ValueError, TypeError):
         pass
     result = dict(baseline)
+    verified = {}
+
+    def record_verification(models, timestamp, saved=None):
+        for model, rate in models.items():
+            known = saved.get(model) if isinstance(saved, dict) else None
+            known = known if isinstance(known, dict) else {}
+            by_tier = verified.setdefault(model, {})
+            for tier in ("standard", *rate.get("service_tiers", {})):
+                stamp = known.get(tier, timestamp)
+                if type(stamp) not in (int, float) or not math.isfinite(stamp) or not 0 <= stamp <= now:
+                    stamp = timestamp
+                by_tier[tier] = stamp
+
+    record_verification(baseline["models"], min(now, baseline["fetched_at"]))
     if cached:
-        result.update(cached, models=merge_models(baseline["models"], clean_models(cached["models"])))
+        cached_models = clean_models(cached["models"])
+        result.update(cached, models=merge_models(baseline["models"], cached_models))
+        # Older cache files have only a catalog-level timestamp, which cannot
+        # prove when their individual retained rates were checked.
+        record_verification(cached_models, min(now, cached["fetched_at"], baseline["fetched_at"]),
+                            cached.get("verified_rates"))
+    result["verified_rates"] = verified
+    required = list(required)
     disabled = disabled or os.environ.get("AI_USAGE_DISABLE_PRICE_DOWNLOADS") == "1"
     age = now - result.get("fetched_at", 0)
     missing = any(resolve_rate(result["models"], *request) is None for request in required)
-    due = not cached or age >= REFRESH_SECONDS or force or missing
+    due = not cached or age >= REFRESH_SECONDS or force or missing or any(
+        now - verified.get(model_key(model), {}).get(standard_tier(tier), 0) >= REFRESH_SECONDS
+        for model, _, tier in required)
     if not disabled and due and now - cached.get("last_attempt", 0) >= RETRY_SECONDS:
         incoming, official = {}, {}
         with ThreadPoolExecutor(max_workers=2) as pool:
@@ -350,6 +381,8 @@ def load_prices(provider, *, state_dir=None, now=None, disabled=False, force=Fal
                     continue
         result["models"] = merge_models(result["models"], incoming)
         result["models"] = merge_models(result["models"], official)
+        record_verification(incoming, now)
+        record_verification(official, now)
         if incoming or official:
             result.update(fetched_at=now, source=OFFICIAL_URLS[provider] if official else CATALOG_URL)
         result["last_attempt"] = now
@@ -357,6 +390,11 @@ def load_prices(provider, *, state_dir=None, now=None, disabled=False, force=Fal
             atomic_write(path, result)
         except OSError:
             pass
-    result["stale"] = now - result.get("fetched_at", 0) >= REFRESH_SECONDS
-    result["price_date"] = datetime.fromtimestamp(result.get("fetched_at", 0), timezone.utc).strftime("%Y-%m-%d")
+    dates = [verified.get(model_key(model), {}).get(standard_tier(tier), 0)
+             for model, context, tier in required if resolve_rate(result["models"], model, context, tier) is not None]
+    if not required:
+        dates = [stamp for tiers in verified.values() for stamp in tiers.values()]
+    oldest = min(dates, default=result.get("fetched_at", 0))
+    result["stale"] = now - oldest >= REFRESH_SECONDS
+    result["price_date"] = datetime.fromtimestamp(oldest, timezone.utc).strftime("%Y-%m-%d")
     return result

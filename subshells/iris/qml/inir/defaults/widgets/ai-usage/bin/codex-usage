@@ -3,18 +3,19 @@
 OpenAI Codex quota for the Quickshell bar widget.
 
 Reads the authoritative rate limits the Codex CLI exposes via its local
-app-server JSON-RPC (account/rateLimits/read), falling back to the newest
-recorded session rollout. Codex can expose multiple independent limit buckets,
+app-server JSON-RPC (account/rateLimits/read). Codex can expose multiple independent limit buckets,
 so the cache stores bucket/window metadata instead of assuming Claude's fixed
 5h/7d model.
 """
 import fcntl, hashlib, json, math, os, select, shutil, signal, subprocess, sys, tempfile, time
 import urllib.request
 import runpy
+from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-rolling_period = runpy.run_path(str(Path(__file__).resolve().with_name("rolling-history.py")))["rolling_period"]
+_history = runpy.run_path(str(Path(__file__).resolve().with_name("rolling-history.py")))
+rolling_period = _history["rolling_period"]
 
 CODEX_HOME = Path(os.environ.get("CODEX_HOME") or (Path.home() / ".codex"))
 CACHE_FILE = Path(os.environ.get("CODEX_USAGE_CACHE_FILE") or (Path.home() / ".cache" / "ai-usage" / "codex-usage.json"))
@@ -205,16 +206,14 @@ def fetch_rpc() -> dict | None:
 
     limits = rate_limits_result.get("rateLimits") or {}
     by_limit = rate_limits_result.get("rateLimitsByLimitId")
-    primary = limits.get("primary") or {}
-    secondary = limits.get("secondary") or {}
-    if primary.get("usedPercent") is None and secondary.get("usedPercent") is None and not by_limit:
-        return None
-    return {
+    data = {
         "rateLimits": limits,
         "rateLimitsByLimitId": by_limit,
-        "plan": limits.get("planType") or account.get("planType") or account.get("type") or "",
+        "plan": (limits.get("planType") if isinstance(limits, dict) else None)
+                or account.get("planType") or account.get("type") or "",
         "source": "rpc",
     }
+    return data if normalize_buckets(data) else None
 
 
 def rpc_context() -> str | None:
@@ -244,9 +243,11 @@ def rpc_context() -> str | None:
 
 
 def cached_rpc() -> tuple[dict | None, bool]:
+    now = now_epoch()
     try:
         saved = json.loads(RPC_FILE.read_text())
-        age = now_epoch() - float(saved["checked_at"])
+        checked = float(saved["checked_at"])
+        age = now - checked
     except (OSError, ValueError, KeyError, TypeError):
         return None, False
     if not 0 <= age < RPC_COOLDOWN_SECS:
@@ -255,7 +256,12 @@ def cached_rpc() -> tuple[dict | None, bool]:
     if context is None or saved.get("context") != context:
         return None, False
     data = saved.get("data")
-    return (data if isinstance(data, dict) else None), True
+    if isinstance(data, dict):
+        if any(0 < window["reset"] <= now and window["reset"] >= checked
+               for bucket in normalize_buckets(data) for window in bucket["windows"]):
+            return None, False
+        return data, True
+    return None, True
 
 
 def throttled_rpc() -> dict | None:
@@ -275,60 +281,6 @@ def throttled_rpc() -> dict | None:
     except OSError:
         pass
     return data
-
-
-# -- fallback: newest canonical general-Codex snapshot from session rollouts --
-def fetch_rollout() -> dict | None:
-    roots = [CODEX_HOME / "sessions", CODEX_HOME / "archived_sessions"]
-    best = None
-    best_ts = 0.0
-
-    for root in roots:
-        if not root.exists():
-            continue
-        for path in root.rglob("*.jsonl"):
-            try:
-                with path.open(errors="replace") as fh:
-                    for raw in fh:
-                        if '"rate_limits"' not in raw:
-                            continue
-                        try:
-                            ev = json.loads(raw)
-                        except Exception:
-                            continue
-                        rl = (ev.get("payload") or {}).get("rate_limits")
-                        if not isinstance(rl, dict) or rl.get("limit_id") != "codex":
-                            continue
-                        ts = iso_epoch(str(ev.get("timestamp") or ""))
-                        if ts >= best_ts:
-                            best = rl
-                            best_ts = ts
-            except OSError:
-                continue
-
-    if not best:
-        return None
-
-    def conv(window):
-        if not isinstance(window, dict):
-            return {}
-        return {"usedPercent": window.get("used_percent"),
-                "windowDurationMins": window.get("window_minutes"),
-                "resetsAt": window.get("resets_at")}
-
-    snapshot = {
-        "limitId": best.get("limit_id") or best.get("limitId") or "codex",
-        "limitName": best.get("limit_name") or best.get("limitName"),
-        "planType": best.get("plan_type") or best.get("planType") or "",
-        "primary": conv(best.get("primary")),
-        "secondary": conv(best.get("secondary")),
-    }
-    return {
-        "rateLimits": snapshot,
-        "rateLimitsByLimitId": best.get("rate_limits_by_limit_id") or best.get("rateLimitsByLimitId"),
-        "plan": snapshot.get("planType") or "",
-        "source": "rollout",
-    }
 
 
 # -- light "today" token estimate from today's rollouts (per-call deltas) --
@@ -386,14 +338,14 @@ def normalize_window(kind: str, window: dict) -> dict | None:
     used = window_field(window, "usedPercent", "used_percent")
     minutes = as_int(window_field(window, "windowDurationMins", "window_minutes"))
     reset = as_int(window_field(window, "resetsAt", "resets_at"))
-    if used is None or minutes <= 0:
+    value = as_float(used, math.nan)
+    if isinstance(used, bool) or not math.isfinite(value) or not 0 <= value <= 100 or minutes <= 0:
         return None
-    util = max(0.0, min(1.0, as_float(used) / 100.0))
     return {
         "kind": kind,
         "minutes": minutes,
         "label": window_label(minutes),
-        "utilization": round(util, 6),
+        "utilization": round(value / 100.0, 6),
         "reset": reset,
     }
 
@@ -509,7 +461,7 @@ def valid_session_rate_limit_window(rate_limits: dict, window: dict, minutes: in
     event_ts = iso_epoch(timestamp)
     if event_ts <= 0 or reset <= event_ts:
         return False
-    if event_ts > now + EVENT_CLOCK_SKEW_SECS:
+    if event_ts > now:
         return False
     max_delta = minutes * 60 + RESET_PLAUSIBILITY_SLOP_SECS
     return reset - event_ts <= max_delta
@@ -518,7 +470,10 @@ def valid_session_rate_limit_window(rate_limits: dict, window: dict, minutes: in
 def session_rate_limit_candidates(rate_limits: dict, timestamp: str, now: float) -> list[dict]:
     candidates = []
     for key, legacy_minutes in (("primary", 300), ("secondary", 10080)):
-        window = dict(rate_limits.get(key) or {})
+        window = rate_limits.get(key)
+        if not isinstance(window, dict):
+            continue
+        window = dict(window)
         minutes = as_int(window.get("window_minutes") or legacy_minutes)
         if minutes <= 0:
             continue
@@ -734,7 +689,9 @@ def scan_activity(messages=None) -> tuple[int, int, dict[int, dict], list[dict]]
                             ev = json.loads(raw)
                         except Exception:
                             continue
-                        payload = ev.get("payload") or {}
+                        payload = ev.get("payload") if isinstance(ev, dict) else None
+                        if not isinstance(payload, dict):
+                            continue
                         if ev.get("type") == "session_meta":
                             session_id = str(payload.get("id") or payload.get("session_id") or session_id)
                             continue
@@ -744,6 +701,8 @@ def scan_activity(messages=None) -> tuple[int, int, dict[int, dict], list[dict]]
                         if ts <= 0:
                             continue
                         rate_limits = payload.get("rate_limits") or {}
+                        if not isinstance(rate_limits, dict):
+                            continue
                         for candidate in session_rate_limit_candidates(
                                 rate_limits, str(ev.get("timestamp") or ""), now):
                             upsert_rate_limit_event({
@@ -824,9 +783,6 @@ def scan_activity(messages=None) -> tuple[int, int, dict[int, dict], list[dict]]
     return recent, today, best_windows, recent_days_list
 
 
-HISTORY_DAYS = 95
-
-
 def fmt_tokens(value) -> str:
     value = as_int(value)
     if value >= 1_000_000:
@@ -885,6 +841,83 @@ def usage_record(identity: str, session_id: str, model: str, provider: str,
     }
 
 
+def valid_retained_record(identity: str, row, now_ms: int) -> bool:
+    if not isinstance(row, dict) or row.get("event_id") != identity:
+        return False
+    text_fields = ("session_id", "model_id", "provider_id", "service_tier")
+    counts = ("time", "input", "output", "reasoning", "cache_read", "cache_write",
+              "total", "total_with_cache_read", "pricing_input", "pricing_write")
+    return all(isinstance(row.get(key), str) for key in text_fields) \
+        and all(type(row.get(key)) is int and row[key] >= 0 for key in counts) \
+        and 0 < row["time"] <= now_ms and type(row.get("cost")) in (int, float) \
+        and math.isfinite(row["cost"])
+
+
+def record_signature(row: dict) -> tuple:
+    return (row["input"] + row["cache_read"] + row["cache_write"], row["cache_read"],
+            row["cache_write"], row["output"] + row["reasoning"], row["reasoning"])
+
+
+def saved_signature(value) -> tuple | None:
+    if isinstance(value, list) and len(value) == 5 and all(type(count) is int for count in value):
+        return tuple(value)
+    return None
+
+
+def retire_legacy_mirrors(records: dict) -> set:
+    """Reconcile mirrors across pages and refreshes, keeping distinct native IDs."""
+    snapshots = defaultdict(dict)
+    native_by_usage = defaultdict(deque)
+    matched = set()
+    retired = set()
+    ordered = sorted(records.values(), key=lambda row: row["time"])
+    for row in ordered:
+        if not row["event_id"].startswith("request:"):
+            continue
+        sid, turn = row["session_id"], str(row.get("turn_id") or "")
+        snapshot = saved_signature(row.get("thread_snapshot"))
+        if snapshot is not None:
+            snapshots[sid, snapshot].setdefault(turn, row["event_id"])
+        signature = record_signature(row)
+        for scope in (None, turn):
+            native_by_usage[sid, signature, scope, False].append(row)
+            if snapshot is None:
+                native_by_usage[sid, signature, scope, True].append(row)
+    legacy = [row for row in ordered if not row["event_id"].startswith("request:")]
+    # Reserve exact mirrors before consuming nearby candidates. A different
+    # legacy request can have the same size and timestamp within the window.
+    for row in legacy:
+        sid, turn = row["session_id"], str(row.get("turn_id") or "")
+        total = saved_signature(row.get("thread_snapshot"))
+        turns = snapshots.get((sid, total), {})
+        exact = (turns.get(turn) or turns.get("")) if turn else next(iter(turns.values()), None)
+        if exact:
+            matched.add(exact)
+            retired.add(row["event_id"])
+    for row in legacy:
+        identity = row["event_id"]
+        if identity in retired:
+            continue
+        sid, turn = row["session_id"], str(row.get("turn_id") or "")
+        total = saved_signature(row.get("thread_snapshot"))
+        signature = saved_signature(row.get("last_signature")) or record_signature(row)
+        stamp = row["time"]
+        candidates = []
+        for scope in (turn, "") if turn else (None,):
+            queue = native_by_usage.get((sid, signature, scope, total is not None))
+            while queue and (queue[0]["time"] < stamp - 30000 or queue[0]["event_id"] in matched):
+                queue.popleft()
+            if queue and queue[0]["time"] <= stamp + 30000:
+                candidates.append(queue[0])
+        if candidates:
+            mirror = min(candidates, key=lambda value: value["time"])
+            matched.add(mirror["event_id"])
+            retired.add(identity)
+    for identity in retired:
+        records.pop(identity)
+    return retired
+
+
 def session_names() -> dict[str, str]:
     """Read Codex's append-only name index anew so renames need no new turn."""
     names = {}
@@ -915,11 +948,10 @@ def history_records() -> tuple[list[dict], dict]:
     _RETIRED_USAGE_IDS = set()
     _RECONSTRUCTED_DATES = set()
     now = now_epoch()
-    cutoff = now - HISTORY_DAYS * 86400
     retained = load_activity_state().get("usageRecords")
     retained = retained if isinstance(retained, dict) else {}
     records = {key: dict(row) for key, row in retained.items()
-               if isinstance(row, dict) and cutoff * 1000 <= as_int(row.get("time")) <= now * 1000}
+               if valid_retained_record(key, row, int(now * 1000))}
     sessions = {}
     pages = []
     for root in (CODEX_HOME / "sessions", CODEX_HOME / "archived_sessions"):
@@ -927,8 +959,6 @@ def history_records() -> tuple[list[dict], dict]:
             continue
         for path in sorted(root.rglob("*.jsonl")):
             try:
-                if path.stat().st_mtime < cutoff:
-                    continue
                 rows = []
                 found_title = False
                 with path.open(errors="replace") as handle:
@@ -1056,7 +1086,8 @@ def history_records() -> tuple[list[dict], dict]:
             if stamp:
                 _RECONSTRUCTED_DATES.add(datetime.fromtimestamp(stamp).astimezone().strftime("%Y-%m-%d"))
             records.pop(identity, None)
-            info = payload.get("info") or {}
+            info = payload.get("info")
+            info = info if isinstance(info, dict) else {}
             cumulative = usage_components(info.get("total_token_usage"))
             last = usage_components(info.get("last_token_usage"))
             if cumulative is None:
@@ -1070,8 +1101,10 @@ def history_records() -> tuple[list[dict], dict]:
                              if baseline is not None else None)
             else:
                 before = previous or {key: 0 for key in cumulative}
-                delta = {key: cumulative[key] - before[key] if cumulative[key] >= before[key]
-                         else cumulative[key] for key in cumulative}
+                if any(cumulative[key] < before[key] for key in cumulative):
+                    delta = last if last is not None else cumulative
+                else:
+                    delta = {key: cumulative[key] - before[key] for key in cumulative}
             previous = cumulative or previous
             if inherited or not stamp or delta is None or not (delta["input_tokens"] + delta["output_tokens"]):
                 continue
@@ -1079,29 +1112,11 @@ def history_records() -> tuple[list[dict], dict]:
                 continue
             legacy.append((identity, stamp, delta, last, cumulative, model, provider, tier, current_turn))
 
-        matched = set()
         for identity, stamp, delta, last, cumulative, model_id, provider_id, service_tier, turn_id in legacy:
-            mirror = None
-            for index, (_, native_stamp, usage, thread_total, _) in enumerate(native):
-                if index in matched:
-                    continue
-                native_turn = native[index][4].get("turn_id")
-                if turn_id and native_turn and turn_id != native_turn:
-                    continue
-                same_last = usage_signature(last or delta) == usage_signature(usage)
-                same_snapshot = cumulative is not None and thread_total is not None \
-                    and usage_signature(cumulative) == usage_signature(thread_total)
-                # A matching thread snapshot is stronger than wall-clock
-                # proximity: real mirrors can be delayed by a minute or more.
-                if same_snapshot or (same_last and abs(stamp - native_stamp) <= 30):
-                    mirror = index
-                    break
-            if mirror is not None:
-                matched.add(mirror)
-                continue
             records[identity] = usage_record(identity, sid, model_id, provider_id,
-                                             service_tier, stamp, delta)
+                                              service_tier, stamp, delta)
             records[identity]["thread_snapshot"] = list(usage_signature(cumulative)) if cumulative is not None else None
+            records[identity]["last_signature"] = list(usage_signature(last or delta))
             records[identity]["turn_id"] = turn_id
         for identity, _, _, _, row in native:
             records[identity] = row
@@ -1118,22 +1133,9 @@ def history_records() -> tuple[list[dict], dict]:
         session["updated"] = max(session["updated"], updated)
         if lifecycle_ts >= session["_lifecycle_ts"] and lifecycle_running is not None:
             session["_lifecycle_ts"] = lifecycle_ts
-            session["_running_state"] = lifecycle_running
+            session["_running_state"] = lifecycle_running and path.is_relative_to(CODEX_HOME / "sessions")
 
-    # Active/archive or paginated files can split a native request from its
-    # cumulative mirror. Persist the strong snapshot alias across refreshes.
-    snapshots = {}
-    for identity, row in records.items():
-        if identity.startswith("request:") and row.get("thread_snapshot") is not None:
-            key = (row["session_id"], tuple(row["thread_snapshot"]))
-            snapshots.setdefault(key, []).append(row.get("turn_id", ""))
-    for identity, row in list(records.items()):
-        if identity.startswith("request:") or row.get("thread_snapshot") is None:
-            continue
-        key = (row["session_id"], tuple(row["thread_snapshot"]))
-        if any(not turn or not row.get("turn_id") or turn == row["turn_id"] for turn in snapshots.get(key, [])):
-            records.pop(identity)
-            _RETIRED_USAGE_IDS.add(identity)
+    _RETIRED_USAGE_IDS.update(retire_legacy_mirrors(records))
     messages = sorted((row for row in records.values() if 0 < row["time"] <= now * 1000),
                       key=lambda row: (row["time"], row["event_id"]))
     for message in messages:
@@ -1147,8 +1149,7 @@ def history_records() -> tuple[list[dict], dict]:
             session["title"] = str(session["directory"]).rstrip("/").rsplit("/", 1)[-1] or "Codex session"
         state = session.pop("_running_state")
         session.pop("_lifecycle_ts")
-        session["running"] = session["updated"] > 0 and now - session["updated"] < (1800 if state is not None else 600) \
-            and (state is None or bool(state))
+        session["running"] = bool(state) and 0 <= now - session["updated"] < 1800
     return messages, sessions
 
 
@@ -1254,7 +1255,7 @@ def history_days(messages: list[dict]) -> list[dict]:
         return []
     today = datetime.fromtimestamp(now_epoch()).astimezone().date()
     first = datetime.fromtimestamp(messages[0]["time"] / 1000).astimezone().date()
-    span = max(1, min((today - first).days + 1, HISTORY_DAYS))
+    span = max(1, (today - first).days + 1)
     start = today - timedelta(days=span - 1)
     start_ms = int(datetime.combine(start, datetime.min.time()).astimezone().timestamp() * 1000)
     by_day: dict[str, dict] = {}
@@ -1275,30 +1276,11 @@ def history_days(messages: list[dict]) -> list[dict]:
 
 
 def history_hours(messages: list[dict], hours: int = 48) -> list[dict]:
-    # Buckets are local clock hours: the widget builds its 24 slots from local
-    # midnight, so UTC-aligned keys never meet the chart in a half-hour zone.
-    now_local = datetime.fromtimestamp(now_epoch()).astimezone().replace(
-        minute=0, second=0, microsecond=0)
-    current = int(now_local.timestamp())
-    by_hour: dict[int, dict] = {}
-    for message in messages:
-        moment = datetime.fromtimestamp(message["time"] / 1000).astimezone().replace(
-            minute=0, second=0, microsecond=0)
-        bucket = int(moment.timestamp())
-        if bucket < current - (hours - 1) * 3600:
-            continue
-        row = by_hour.setdefault(bucket, {"tokens": 0, "cacheRead": 0})
-        row["tokens"] += message["total"]
-        row["cacheRead"] += message["cache_read"]
-    return [{
-        "start": int((current - offset * 3600) * 1000),
-        "tokens": int(by_hour.get(int(current - offset * 3600), {}).get("tokens", 0)),
-        "cacheRead": int(by_hour.get(int(current - offset * 3600), {}).get("cacheRead", 0)),
-    } for offset in range(hours - 1, -1, -1)]
+    return _history["clock_hours"](messages, now_epoch(), hours)
 
 
 def merge_published(key: str, fresh: list[dict], previous: dict) -> list[dict]:
-    """Keep published buckets monotonic: a day or hour never loses tokens."""
+    """Keep legacy cache totals only in slots not reconstructed from requests."""
     if not isinstance(previous, dict):
         return fresh
     old_rows = previous.get(key)
@@ -1324,6 +1306,7 @@ def merge_published(key: str, fresh: list[dict], previous: dict) -> list[dict]:
     covered = {datetime.fromtimestamp(as_int(row.get("time")) / 1000).astimezone().strftime("%Y-%m-%d")
                for row in (retained if isinstance(retained, dict) else {}).values()
                if isinstance(row, dict) and 0 < as_int(row.get("time")) <= now_epoch() * 1000} | _RECONSTRUCTED_DATES
+    today = datetime.fromtimestamp(now_epoch()).date()
     for old in old_rows:
         if not isinstance(old, dict):
             continue
@@ -1331,11 +1314,19 @@ def merge_published(key: str, fresh: list[dict], previous: dict) -> list[dict]:
         if not slot:
             continue
         current = merged.get(slot)
-        if current is None:
-            merged[slot] = dict(old)
+        if key == "_hours" and current is None:
             continue
         day = slot if key == "_days" else datetime.fromtimestamp(as_int(current.get(field)) / 1000).astimezone().strftime("%Y-%m-%d")
         if day in covered:
+            continue
+        if key == "_days":
+            try:
+                if datetime.strptime(day, "%Y-%m-%d").date() > today:
+                    continue
+            except ValueError:
+                continue
+        if current is None:
+            merged[slot] = dict(old)
             continue
         current["tokens"] = max(as_int(current.get("tokens")), as_int(old.get("tokens")))
         current["cacheRead"] = max(as_int(current.get("cacheRead")), as_int(old.get("cacheRead")))
@@ -1511,14 +1502,18 @@ def estimate_spending(messages: list[dict]) -> dict:
 
 
 def main():
-    data = fetch_env() or throttled_rpc() or fetch_rollout()
+    # Rollouts carry no account identity, so they cannot establish live quota.
+    data = fetch_env() or throttled_rpc()
     messages, sessions = history_records()
-    if not data and not messages:
+    if not data and not messages and not _RECONSTRUCTED_DATES:
         # keep the last numbers on screen, marked stale
         if CACHE_FILE.exists():
             try:
                 cur = json.loads(CACHE_FILE.read_text())
-                cur["_source"] = "stale"
+                cur.update(_source="stale", _plan="", _windows=[], windows=[], buckets=[],
+                           _quota_bucket="", _quota_window="", _limit_reached_type="", status="unknown")
+                for field in ("5h-utilization", "5h-reset", "7d-utilization", "7d-reset"):
+                    cur[field] = ""
                 atomic_write_json(CACHE_FILE, cur)
             except Exception:
                 pass
@@ -1527,7 +1522,12 @@ def main():
     data = data or {"source": "local", "plan": ""}
 
     buckets = normalize_buckets(data)
-    recent_tok, today_tok, session_windows, recent_days_list = scan_activity(messages)
+    now = now_epoch()
+    for bucket in buckets:
+        bucket["windows"] = [window for window in bucket["windows"]
+                             if window["reset"] == 0 or window["reset"] > now]
+    buckets = [bucket for bucket in buckets if bucket["windows"]]
+    recent_tok, today_tok, _, recent_days_list = scan_activity(messages)
     # Honour the selected snapshot as a whole. Filling its absent windows from
     # other session snapshots can restore quotas from a previous plan.
     general = general_bucket(buckets)
@@ -1590,6 +1590,10 @@ def main():
 
 
 if __name__ == "__main__":
+    def terminate(_signal, _frame):
+        raise SystemExit(143)
+
+    signal.signal(signal.SIGTERM, terminate)
     CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
     lock_fd = os.open(str(CACHE_FILE) + ".lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
     try:

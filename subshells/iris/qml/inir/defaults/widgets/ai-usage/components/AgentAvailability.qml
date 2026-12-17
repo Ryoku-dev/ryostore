@@ -1,9 +1,8 @@
 pragma ComponentBehavior: Bound
 
 // Which agents this machine has actually used. Every collector leaves
-// ~/.cache/ai-usage/<tool>-usage.json after collection, so the cache is the
-// whole answer: a file means the agent is worth offering in the menu, no file
-// means it never ran here.
+// ~/.cache/ai-usage/<tool>-usage.json after collection. Offer an agent only
+// when its cache contains a usable JSON object.
 //
 // A FileView on a missing path cannot watch for that path appearing later, so
 // the timer reloads all three. `ready` stays false until each FileView has
@@ -51,6 +50,19 @@ Item {
         root.probed()
     }
 
+    function usable(text: string): bool {
+        try {
+            const cache = JSON.parse(text)
+            if (!cache || typeof cache !== "object" || Array.isArray(cache)
+                    || Object.keys(cache).length === 0)
+                return false
+            return Object.values(cache._periods ?? {}).every(
+                period => period?.models == null || Array.isArray(period.models))
+        } catch (error) {
+            return false
+        }
+    }
+
     FileView {
         id: opencodeFile
         path: root.cacheDir + "/opencode-usage.json"
@@ -59,7 +71,7 @@ Item {
         printErrors: false
         onFileChanged: root.reloadAll()
         onLoaded: {
-            root._opencode = true
+            root._opencode = root.usable(opencodeFile.text())
             root._opencodeSeen = true
             root.publish()
         }
@@ -78,7 +90,7 @@ Item {
         printErrors: false
         onFileChanged: root.reloadAll()
         onLoaded: {
-            root._claude = true
+            root._claude = root.usable(claudeFile.text())
             root._claudeSeen = true
             root.publish()
         }
@@ -97,7 +109,7 @@ Item {
         printErrors: false
         onFileChanged: root.reloadAll()
         onLoaded: {
-            root._codex = true
+            root._codex = root.usable(codexFile.text())
             root._codexSeen = true
             root.publish()
         }
