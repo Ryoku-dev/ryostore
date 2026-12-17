@@ -354,7 +354,7 @@
     {
       "rule": "edition.distro_tool",
       "path": "subshells/tansu/tests/test_components.py",
-      "sha256": "4761ff97ac62c2d917a0979c588eb6f31107955e42e4a5b5fc0e862e9debd2e5",
+      "sha256": "c3ee045840ad04e3e35c58f4234b365d0a41344626778334d99751b3eee8bafc",
       "reason": "The component regression test rejects direct calls to edition-specific commands.",
       "expires": "2027-06-13"
     },

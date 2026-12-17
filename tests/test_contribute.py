@@ -159,6 +159,25 @@ class ContributeTests(unittest.TestCase):
         checked = self.check(ROOT / "subshells/gokko")
         self.assertFalse([line for line in checked.broken if "Timer" in line], checked.broken)
 
+    def test_an_item_already_in_the_store_is_held_to_what_ci_asks(self):
+        # CI skips the submission standards for an item that came before own repos, so test --check passes it too.
+        checked = self.check(ROOT / "subshells/gokko")
+        self.assertEqual(checked.broken, [])
+        self.assertEqual(checked.todo, [])
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            checked.report()
+        self.assertIn("pull request to the Store", out.getvalue())
+        # and submit says how such an item is updated instead of failing on the missing repo
+        with mock.patch.dict(os.environ, {"XDG_STATE_HOME": str(self.folder / "state")}):
+            contribute.write_json(contribute.record_path(checked.id), {"passed": True, "print": checked.print})
+            with mock.patch.object(contribute, "github_login", return_value="someone"), \
+                    self.assertRaisesRegex(contribute.Stop, "pull request to the Store"):
+                contribute.submit(checked)
+
+    def test_an_items_own_tests_find_the_store_tools(self):
+        # Caelestia's tests import ryostore_tools from the tools folder beside subshells/, as in CI.
+        self.assertEqual(self.check(ROOT / "subshells/caelestia").broken, [])
+
     def test_messages_instead_of_tracebacks(self):
         with contextlib.redirect_stderr(io.StringIO()) as errors:
             self.assertEqual(contribute.main(["test", str(self.folder)]), 1)
