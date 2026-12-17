@@ -1,45 +1,45 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.2,
-      "gpuMB": 143.9,
+      "cpuPct": 0.183,
+      "gpuMB": 123.2,
       "launchesPerMin": 2.0,
       "processes": 1,
-      "pssMB": 172.1,
+      "pssMB": 171.5,
       "unseenPidsPerMin": 0.0,
-      "wakeupsPerSec": 15.8
+      "wakeupsPerSec": 14.3
     },
     "item": {
-      "cpuPct": 0.15,
-      "gpuMB": 148.3,
+      "cpuPct": 0.217,
+      "gpuMB": 126.6,
       "launchesPerMin": 2.0,
       "processes": 1,
-      "pssMB": 240.0,
+      "pssMB": 176.0,
       "unseenPidsPerMin": 0.0,
-      "wakeupsPerSec": 11.8
+      "wakeupsPerSec": 12.2
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": -0.05,
-    "gpuMB": 4.4,
+    "cpuPct": 0.03,
+    "gpuMB": 3.4,
     "launchesPerMin": 0.0,
-    "pssMB": 67.9,
-    "wakeupsPerSec": -4.0
+    "pssMB": 4.5,
+    "wakeupsPerSec": -2.1
   },
   "id": "end-4-pc",
   "leftoverProcesses": [],
   "machine": {
     "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 (rev c1)",
     "outputs": [
-      "winit 1920x1080"
+      "winit 1280x800"
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-13T05:49:39+00:00",
-  "ryoku": "hub-design/tree-sidebar-v1-871-gef818772f-dirty",
-  "tier": "standard",
-  "version": "0.3.0",
+  "measuredAt": "2026-12-14T17:32:57-05:00",
+  "ryoku": "hub-design/tree-sidebar-v1-975-g970f55265-dirty",
+  "tier": "light",
+  "version": "0.3.1",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

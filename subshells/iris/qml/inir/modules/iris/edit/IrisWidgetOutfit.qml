@@ -356,6 +356,7 @@ Item {
                 }
             }
             PrismRound {
+                visible: !root.locked
                 anchors.verticalCenter: parent.verticalCenter
                 implicitWidth: PrismTheme.dp(30)
                 glyphSize: PrismTheme.dp(16)

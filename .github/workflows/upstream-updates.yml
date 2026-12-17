@@ -10,7 +10,7 @@ on:
         type: string
         default: all
       base:
-        description: Target branch (blank uses repository default)
+        description: Target branch (blank uses unstable-dev)
         type: string
         default: ''
 
@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: upstream-updates-${{ inputs.base || github.event.repository.default_branch }}
+  group: upstream-updates-${{ inputs.base || 'unstable-dev' }}
   cancel-in-progress: false
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       ONLY: ${{ inputs.item || 'all' }}
-      BASE: ${{ inputs.base || github.event.repository.default_branch }}
+      BASE: ${{ inputs.base || 'unstable-dev' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,7 +61,7 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       ITEM: ${{ matrix.item }}
-      BASE: ${{ inputs.base || github.event.repository.default_branch }}
+      BASE: ${{ inputs.base || 'unstable-dev' }}
     steps:
       - uses: actions/checkout@v4
         with:

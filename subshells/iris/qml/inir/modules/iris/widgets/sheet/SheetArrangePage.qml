@@ -73,8 +73,7 @@ ColumnLayout {
         SheetCaption {
             text: Translation.tr("Position")
             note: page.strategy === "free" ? Translation.tr("Free position")
-                : page.strategy === "leastBusy" ? Translation.tr("Quietest spot")
-                : page.strategy === "mostBusy" ? Translation.tr("Busiest spot") : ""
+                : page.strategy === "leastBusy" ? Translation.tr("Quietest spot") : ""
         }
         RowLayout {
             Layout.fillWidth: true
@@ -123,12 +122,6 @@ ColumnLayout {
                     chosen: page.strategy === "leastBusy"
                     onPicked: page.widget._setOutputValue("placementStrategy", "leastBusy")
                 }
-                Choice {
-                    glyph: "texture"
-                    label: Translation.tr("Busiest spot")
-                    chosen: page.strategy === "mostBusy"
-                    onPicked: page.widget._setOutputValue("placementStrategy", "mostBusy")
-                }
             }
         }
     }
@@ -176,7 +169,7 @@ ColumnLayout {
             onTapped: {
                 const widget = page.widget
                 const onLock = page.controls.onLock
-                page.controls.closeRequested()
+                page.controls.close()
                 if (onLock) widget._setOutputValue("enable", false)
                 else widget.takeAway()
             }

@@ -1,0 +1,15 @@
+Valentines — Quickshell Desktop Shell & Ryoku Subshell
+Copyright (C) 2026 dodo986 and contributors
+Licensed under GPL-3.0-only (see LICENSE).
+
+Third-party & upstream attributions:
+1. Valen (https://github.com/dodo986/valen, GPL-3.0-only):
+   - Design language, OKLCH tonal algorithm (Tonal.kt -> Tonal.js), Liquid Glass
+     rim refraction shader (LensShader -> lens_rim.frag), TagStrokes 18-stroke
+     vector path, motion spring constants, and 25-angle raymarched CRT TV
+     turntable frames (qml/assets/tv/tv_body_00..24.webp, tv_detail_00..24.webp).
+2. Fonts (SIL Open Font License 1.1):
+   - Bricolage Grotesque SemiBold (qml/assets/fonts/bricolage_semibold.ttf)
+   - Inter Regular / Medium / SemiBold (qml/assets/fonts/inter_*.ttf)
+3. Icons:
+   - Material Symbols Rounded (Apache-2.0, loaded from system font).

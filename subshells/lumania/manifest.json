@@ -54,8 +54,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "75f0fbdf530a0023ed6cb0c4901ecad00910612490f93efc7caee5eb209af768",
-      "size": 1522,
+      "sha256": "96806d4ab3f96f34fff7c0619db5ab3ab86d5d901dfc4a5492374650d446e6ca",
+      "size": 1533,
       "source": "item.toml"
     },
     {
@@ -398,7 +398,7 @@
   "id": "lumania",
   "parts": {
     "bar": {
-      "bytes": 252117,
+      "bytes": 252128,
       "files": [
         "qml/FrameConfig.qml",
         "qml/GlobalState.qml",
@@ -426,7 +426,7 @@
       ]
     },
     "core": {
-      "bytes": 12610,
+      "bytes": 12621,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -435,7 +435,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4776492,
+      "bytes": 4776503,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -485,7 +485,7 @@
       ]
     },
     "launcher/lumania-search": {
-      "bytes": 82121,
+      "bytes": 82132,
       "files": [
         "qml/FrameConfig.qml",
         "qml/GlobalState.qml",
@@ -498,7 +498,7 @@
       ]
     },
     "powerMenu/lumania-power": {
-      "bytes": 40047,
+      "bytes": 40058,
       "files": [
         "qml/FrameConfig.qml",
         "qml/GlobalState.qml",
@@ -509,13 +509,13 @@
       ]
     },
     "preset/lumania-default": {
-      "bytes": 12788,
+      "bytes": 12799,
       "files": [
         "data/presets/lumania-default.json"
       ]
     },
     "wallpaperPicker/lumania-wallpapers": {
-      "bytes": 57776,
+      "bytes": 57787,
       "files": [
         "qml/FrameConfig.qml",
         "qml/GlobalState.qml",

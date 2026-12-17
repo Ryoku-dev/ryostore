@@ -1,0 +1,3 @@
+name = "Valentines Dock"
+description = "Autohide liquid glass floating dock with Traveling Liquid Droplet focus, 4px marker running dashes, and optional Valen media strip."
+include = ["qml/assets/fonts", "qml/shaders"]
