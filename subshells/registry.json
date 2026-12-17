@@ -1707,7 +1707,7 @@
       "id": "gokko",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "970e24d61c64eee79b731c5fed3c1065d4476e6bfc3ddbf3251bcf8dffd9b598",
+      "manifestSha256": "6145578f743f186aae893ff2c369928e3770c8714a72c1f937692c132a2fac24",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 0.13,
@@ -1724,12 +1724,12 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 5412989,
+          "bytes": 5412979,
           "files": 91,
           "name": "Gokko"
         },
         "clipboard/gokko-clipboard": {
-          "bytes": 5413635,
+          "bytes": 5413625,
           "files": 91,
           "name": "Gokko Clipboard"
         },
@@ -1774,22 +1774,22 @@
           "name": "Yellow"
         },
         "desktop": {
-          "bytes": 10084455,
+          "bytes": 10084445,
           "files": 208,
           "name": "Gokko"
         },
         "desktopWidgets/gokko-widgets": {
-          "bytes": 5415182,
+          "bytes": 5415172,
           "files": 92,
           "name": "Gokko Widgets"
         },
         "dock/gokko-dock": {
-          "bytes": 5413703,
+          "bytes": 5413693,
           "files": 91,
           "name": "Gokko Dock"
         },
         "launcher/gokko-spotlight": {
-          "bytes": 5414529,
+          "bytes": 5414519,
           "files": 92,
           "name": "Gokko Spotlight"
         },
@@ -1799,12 +1799,12 @@
           "name": "Gokko Lock Screen"
         },
         "osd/gokko-osd": {
-          "bytes": 5413832,
+          "bytes": 5413822,
           "files": 91,
           "name": "Gokko Volume and Brightness"
         },
         "overview/gokko-switcher": {
-          "bytes": 5413680,
+          "bytes": 5413670,
           "files": 91,
           "name": "Gokko Window Switcher"
         },
@@ -1894,12 +1894,12 @@
           "name": "Yellow Light"
         },
         "sidebar/gokko-control-center": {
-          "bytes": 5413996,
+          "bytes": 5413986,
           "files": 91,
           "name": "Gokko Control Center"
         },
         "wallpaperPicker/gokko-wallpapers": {
-          "bytes": 5413679,
+          "bytes": 5413669,
           "files": 91,
           "name": "Gokko Wallpapers"
         }
