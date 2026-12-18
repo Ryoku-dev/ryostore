@@ -98,7 +98,9 @@ Singleton {
         "dock.monitor",
         "background.widgets.showOnlyOnSingleMonitor",
         "background.widgets.targetMonitor",
-        "background.monitorWallpapers",
+        // background.monitorWallpapers is NOT protected: presets_helper.py lets a preset
+        // carry it, and restoring a saved copy over a preset's empty list kept a dead
+        // wallpaper from an older preset on screen after every preset switch.
         "interactions.touchGestures.targetMonitor",
         "notifications.monitor.enable",
         "notifications.monitor.name",
@@ -392,12 +394,12 @@ Singleton {
     FileView {
         id: localPreferencesFileView
         path: root.filePath
-        // Written only by this singleton; no external editor or script owns
-        // it, so there is nothing to watch, and skipping the watcher is one
-        // less inotify registration on a file nobody else touches.
-        watchChanges: false
+        // Watched so the main shell picks up changes written by the standalone
+        // Settings app before reconcile() runs on the accompanying config.json reload.
+        watchChanges: true
         atomicWrites: true
         printErrors: false
+        onFileChanged: localPreferencesFileView.reload()
         onLoaded: {
             root.loadSaved();
             root.ready = true;

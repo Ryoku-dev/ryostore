@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
 import "../../../services"
+import "../../../services/maintenance"
 import "../../common"
 import "../../common/functions"
 import "../../common/widgets"

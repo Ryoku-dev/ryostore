@@ -294,10 +294,9 @@ AbstractWidget {
     }
 
     readonly property real lifecycleOpacity: root.entryProgress * root.exitProgress
-    // 0.92 → 1 on the way in, and 1 → 0.82 on the way out: enough to read as
-    // arriving and leaving without turning into a bounce. The way out is the
-    // larger of the two on purpose - it is over in half the time.
-    readonly property real lifecycleScale: (0.92 + 0.08 * root.entryProgress)
+    // 0.86 → 1 on the way in, and 1 → 0.82 on the way out: expressive enough to
+    // read cleanly as arriving alongside moving widgets without overshooting.
+    readonly property real lifecycleScale: (0.86 + 0.14 * root.entryProgress)
         * (0.82 + 0.18 * root.exitProgress)
 
     // The delegate hands the instance (the saved position) over only once its
@@ -312,7 +311,10 @@ AbstractWidget {
     }
     Timer {
         id: entryTimer
-        interval: Math.max(1, root.staggerDelay)
+        // At least 16ms so the newly loaded item paints at opacity 0 before
+        // entryProgress animates 0 -> 1 (avoids first-frame pop-in) and stays
+        // aligned with moving widgets' staggerTimer.
+        interval: Math.max(16, root.staggerDelay)
         running: !root.isPreview && !root.entryDone && !GlobalStates.presetHoldMotion
             && (root.widgetInstance !== null || root._instanceWaitExpired)
         repeat: false
@@ -511,7 +513,7 @@ AbstractWidget {
     readonly property var _widgetSizeConsumers: ({
         "android_search_bar": true, "at_a_glance": true,
         "todo_focus": true, "todo_board": true, "todo_column": true, "timer_pomodoro": true, "timer_stopwatch": true, "timer_countdown": true, "translator_widget": true, "water_glass": true, "phone_key": true, "phone_deck": true, "phone_tower": true, "send_drop": true, "session_grid": true,
-        "wellbeing_screen_ring": true, "wellbeing_limits": true, "wellbeing_bedtime": true, "wellbeing_vitals": true, "wellbeing_break": true, "wellbeing_day": true, "people_birthday": true, "people_birthdays": true, "people_holiday": true, "people_countdowns": true, "people_favorites": true, "home_devices": true,
+        "wellbeing_screen_ring": true, "wellbeing_limits": true, "wellbeing_bedtime": true, "wellbeing_vitals": true, "wellbeing_break": true, "wellbeing_day": true, "people_birthday": true, "people_birthdays": true, "people_holiday": true, "people_countdowns": true, "people_favorites": true, "home_devices": true, "github_contributions_2x1": true, "github_contributions_1x2": true,
         "weather_pattern": true, "weather_silhouette": true, "weather_strip": true, "weather_dial": true, "weather_monolith": true, "weather_daylight": true, "weather_ranges": true, "weather_ribbon": true, "weather_collage": true,
         "converter_2x1": true, "shelf_1x1": true, "shelf_2x1": true, "shelf_1x2": true, "favorites_1x1": true, "favorites_row": true, "search_pixel": true, "search_shortcuts": true,
         "calendar_date_banner": true, "calendar_date_shapes": true, "calendar_date_stack": true,
@@ -523,7 +525,7 @@ AbstractWidget {
         "clock_hour_shape": true, "clock_bloom": true, "clock_capsule": true, "clock_dome": true, "clock_totem": true,
         "clock_type_width": true, "compact_media": true, "concentric_clock": true,
         "grid_card_clock": true, "media_cd": true, "media_cover": true, "media_deck": true,
-        "media_halo": true, "media_poster": true, "month_clock": true,
+        "media_halo": true, "media_lyrics": true, "media_poster": true, "month_clock": true,
         "photo_1x1": true, "photo_plain_1x1": true, "photo_plain_1x2": true,
         "photo_plain_2x1": true, "resource_cpu_pill": true, "resource_disk_pill": true,
         "resource_columns": true, "resource_fill_cards": true, "resource_tiles": true, "resource_nothing_cpu": true,
@@ -885,7 +887,7 @@ AbstractWidget {
             if (root.exiting)
                 root.exitProgress = 0;
             if (root._pendingPosition) {
-                staggerTimer.interval = Math.max(1, root.staggerDelay);
+                staggerTimer.interval = Math.max(16, root.staggerDelay);
                 staggerTimer.restart();
             }
         }
@@ -931,7 +933,10 @@ AbstractWidget {
         if (lockLayoutActive && !visibleWhenLocked) return 0;
         return 1;
     }
-    opacity: lockOpacity * lifecycleOpacity
+    // Entry/exit opacity (`lifecycleOpacity`) is applied by WidgetDelegate's
+    // loader so subclasses that override `opacity` for lock visibility never
+    // bypass it and widgets that inherit it never double-multiply it.
+    opacity: lockOpacity
     Behavior on opacity {
         // See `exitProgress`: while the widget is leaving, that scalar is the
         // one animation of the movement and this one would only lag behind it.
