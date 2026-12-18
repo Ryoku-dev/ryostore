@@ -1137,20 +1137,20 @@
     },
     {
       "accent": "#7aa2f7",
-      "author": "pc trade and end4-pC contributors, end-4 and illogical-impulse contributors, Ryoku Team",
-      "description": "A faithful port of end-4-PC by pc trade, the maintained fork of end-4's illogical-impulse. Its bar, dock, overview search, clipboard, session menu, wallpaper selector, sidebar, notifications, OSD, polkit prompt, lock screen and desktop widgets are each selectable on their own; the complete subshell adds the left sidebar, overlay widgets, media controls, on-screen keyboard and its settings window.",
+      "author": "pc trade and end4-pC contributors, end-4 and illogical-impulse contributors",
+      "description": "A faithful port of end-4-PC by pc trade, the maintained fork of end-4's illogical-impulse. Its bar, dock, overview search, clipboard, session menu, wallpaper selector, sidebar, notifications, OSD, polkit prompt, lock screen and desktop widgets are each selectable on their own; the complete subshell adds the left sidebar, overlay widgets, media controls, on-screen keyboard and its settings window.\n\nPorted by the Ryoku team.",
       "id": "end-4-pc",
       "manifest": "manifest.json",
-      "manifestSha256": "ba997a8029e2927ae0cc166cfca63a5f267b1d6f35dbbec725580bc50b6e3f71",
+      "manifestSha256": "28b5c4b3183a491d97031a2d0330a616963b60d36430e94a36cc262f550179ef",
       "metadata": {
         "resourceDelta": {
-          "cpuPct": -0.05,
-          "gpuMB": 4.4,
+          "cpuPct": 0.03,
+          "gpuMB": 3.4,
           "launchesPerMin": 0.0,
-          "pssMB": 67.9,
-          "wakeupsPerSec": -4.0
+          "pssMB": 4.5,
+          "wakeupsPerSec": -2.1
         },
-        "resourceTier": "standard",
+        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "end-4-PC",
@@ -1158,242 +1158,242 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 5807017,
+          "bytes": 5807025,
           "files": 343,
           "name": "end-4-PC"
         },
         "clipboard/end-4-pc-clipboard": {
-          "bytes": 7093665,
+          "bytes": 7093673,
           "files": 248,
           "name": "end-4-PC clipboard"
         },
         "colorscheme/end-4-pc-catppuccin": {
-          "bytes": 4249582,
+          "bytes": 4249590,
           "files": 47,
           "name": "Catppuccin"
         },
         "colorscheme/end-4-pc-catppuccin-light": {
-          "bytes": 4249583,
+          "bytes": 4249591,
           "files": 47,
           "name": "Catppuccin Light"
         },
         "colorscheme/end-4-pc-dracula": {
-          "bytes": 4249582,
+          "bytes": 4249590,
           "files": 47,
           "name": "Dracula"
         },
         "colorscheme/end-4-pc-dracula-light": {
-          "bytes": 4249583,
+          "bytes": 4249591,
           "files": 47,
           "name": "Dracula Light"
         },
         "colorscheme/end-4-pc-everforest": {
-          "bytes": 4249582,
+          "bytes": 4249590,
           "files": 47,
           "name": "Everforest"
         },
         "colorscheme/end-4-pc-everforest-light": {
-          "bytes": 4249583,
+          "bytes": 4249591,
           "files": 47,
           "name": "Everforest Light"
         },
         "colorscheme/end-4-pc-gruvbox": {
-          "bytes": 4249582,
+          "bytes": 4249590,
           "files": 47,
           "name": "Gruvbox"
         },
         "colorscheme/end-4-pc-gruvbox-light": {
-          "bytes": 4249583,
+          "bytes": 4249591,
           "files": 47,
           "name": "Gruvbox Light"
         },
         "colorscheme/end-4-pc-nord": {
-          "bytes": 4249582,
+          "bytes": 4249590,
           "files": 47,
           "name": "Nord"
         },
         "colorscheme/end-4-pc-nord-light": {
-          "bytes": 4249583,
+          "bytes": 4249591,
           "files": 47,
           "name": "Nord Light"
         },
         "colorscheme/end-4-pc-onedark": {
-          "bytes": 4249582,
+          "bytes": 4249590,
           "files": 47,
           "name": "One Dark"
         },
         "colorscheme/end-4-pc-onedark-light": {
-          "bytes": 4249583,
+          "bytes": 4249591,
           "files": 47,
           "name": "One Dark Light"
         },
         "colorscheme/end-4-pc-rosepine": {
-          "bytes": 4249582,
+          "bytes": 4249590,
           "files": 47,
           "name": "Rosé Pine"
         },
         "colorscheme/end-4-pc-rosepine-light": {
-          "bytes": 4249583,
+          "bytes": 4249591,
           "files": 47,
           "name": "Rosé Pine Light"
         },
         "colorscheme/end-4-pc-tokyonight": {
-          "bytes": 4249582,
+          "bytes": 4249590,
           "files": 47,
           "name": "Tokyo Night"
         },
         "colorscheme/end-4-pc-tokyonight-light": {
-          "bytes": 4249583,
+          "bytes": 4249591,
           "files": 47,
           "name": "Tokyo Night Light"
         },
         "desktop": {
-          "bytes": 11867603,
-          "files": 1063,
+          "bytes": 11874473,
+          "files": 1064,
           "name": "end-4-PC"
         },
         "desktopWidgets/end-4-pc": {
-          "bytes": 5550922,
+          "bytes": 5550930,
           "files": 296,
           "name": "end-4-PC widgets"
         },
         "dock/end-4-pc-dock": {
-          "bytes": 5252357,
-          "files": 228,
+          "bytes": 5259169,
+          "files": 229,
           "name": "end-4-PC dock"
         },
         "launcher/end-4-pc-overview": {
-          "bytes": 7093620,
+          "bytes": 7093628,
           "files": 248,
           "name": "end-4-PC search"
         },
         "lockscreen/end-4-pc-lock": {
-          "bytes": 5230871,
+          "bytes": 5230879,
           "files": 229,
           "name": "end-4-PC lock screen"
         },
         "notification/end-4-pc-notificationpopup": {
-          "bytes": 5180484,
+          "bytes": 5180492,
           "files": 216,
           "name": "end-4-PC notifications"
         },
         "osd/end-4-pc-onscreendisplay": {
-          "bytes": 5141218,
+          "bytes": 5141226,
           "files": 206,
           "name": "end-4-PC OSD"
         },
         "overview/end-4-pc-overview": {
-          "bytes": 7093620,
+          "bytes": 7093628,
           "files": 248,
           "name": "end-4-PC overview"
         },
         "polkit/end-4-pc-polkit": {
-          "bytes": 5154517,
+          "bytes": 5154525,
           "files": 214,
           "name": "end-4-PC authentication"
         },
         "powerMenu/end-4-pc-sessionscreen": {
-          "bytes": 5157059,
+          "bytes": 5157067,
           "files": 208,
           "name": "end-4-PC session"
         },
         "preset/end-4-pc-catppuccin": {
-          "bytes": 4249739,
+          "bytes": 4249747,
           "files": 47,
           "name": "Catppuccin"
         },
         "preset/end-4-pc-catppuccin-light": {
-          "bytes": 4249746,
+          "bytes": 4249754,
           "files": 47,
           "name": "Catppuccin Light"
         },
         "preset/end-4-pc-default": {
-          "bytes": 4249659,
+          "bytes": 4249667,
           "files": 47,
           "name": "end-4-PC"
         },
         "preset/end-4-pc-dracula": {
-          "bytes": 4249736,
+          "bytes": 4249744,
           "files": 47,
           "name": "Dracula"
         },
         "preset/end-4-pc-dracula-light": {
-          "bytes": 4249743,
+          "bytes": 4249751,
           "files": 47,
           "name": "Dracula Light"
         },
         "preset/end-4-pc-everforest": {
-          "bytes": 4249739,
+          "bytes": 4249747,
           "files": 47,
           "name": "Everforest"
         },
         "preset/end-4-pc-everforest-light": {
-          "bytes": 4249746,
+          "bytes": 4249754,
           "files": 47,
           "name": "Everforest Light"
         },
         "preset/end-4-pc-gruvbox": {
-          "bytes": 4249736,
+          "bytes": 4249744,
           "files": 47,
           "name": "Gruvbox"
         },
         "preset/end-4-pc-gruvbox-light": {
-          "bytes": 4249743,
+          "bytes": 4249751,
           "files": 47,
           "name": "Gruvbox Light"
         },
         "preset/end-4-pc-nord": {
-          "bytes": 4249733,
+          "bytes": 4249741,
           "files": 47,
           "name": "Nord"
         },
         "preset/end-4-pc-nord-light": {
-          "bytes": 4249740,
+          "bytes": 4249748,
           "files": 47,
           "name": "Nord Light"
         },
         "preset/end-4-pc-onedark": {
-          "bytes": 4249736,
+          "bytes": 4249744,
           "files": 47,
           "name": "One Dark"
         },
         "preset/end-4-pc-onedark-light": {
-          "bytes": 4249743,
+          "bytes": 4249751,
           "files": 47,
           "name": "One Dark Light"
         },
         "preset/end-4-pc-rosepine": {
-          "bytes": 4249737,
+          "bytes": 4249745,
           "files": 47,
           "name": "Rosé Pine"
         },
         "preset/end-4-pc-rosepine-light": {
-          "bytes": 4249744,
+          "bytes": 4249752,
           "files": 47,
           "name": "Rosé Pine Light"
         },
         "preset/end-4-pc-tokyonight": {
-          "bytes": 4249739,
+          "bytes": 4249747,
           "files": 47,
           "name": "Tokyo Night"
         },
         "preset/end-4-pc-tokyonight-light": {
-          "bytes": 4249746,
+          "bytes": 4249754,
           "files": 47,
           "name": "Tokyo Night Light"
         },
         "settings/end-4-pc-settings": {
-          "bytes": 4290870,
+          "bytes": 4290878,
           "files": 47,
           "name": "end-4-PC"
         },
         "sidebar/end-4-pc-sidebarright": {
-          "bytes": 5824884,
+          "bytes": 5824892,
           "files": 400,
           "name": "end-4-PC sidebar"
         },
         "wallpaperPicker/end-4-pc-wallpaperselector": {
-          "bytes": 5325842,
+          "bytes": 5325850,
           "files": 243,
           "name": "end-4-PC wallpapers"
         }
@@ -1494,7 +1494,7 @@
       ],
       "upstream": "https://github.com/pctrade/end4-pC",
       "upstreamTracked": true,
-      "version": "0.3.0",
+      "version": "0.3.1",
       "widgets": {
         "end-4-pc": [
           {
@@ -1695,205 +1695,205 @@
     },
     {
       "accent": "#9db4fd",
-      "author": "Rickky (0-ss), aethctl, Ryoku Team",
-      "description": "Based on MacShell by Rickky (0-ss). Menu bar, Control Center, Dock, Spotlight, clipboard, window switcher, wallpaper picker, volume popup, lock screen and desktop widgets, each selectable on its own; the complete desktop adds its desktop icons.",
+      "author": "Rickky (0-ss)",
+      "description": "MacShell by Rickky (0-ss), with menu bar, Control Center, Dock, Spotlight, clipboard, window switcher, wallpaper picker, volume popup, lock screen and desktop widgets. Optional Enhanced Customization adds a configurable Dock, folders, Launchpad, hot corner and music widgets.\n\nPorted by aethctl and the Ryoku team.",
       "id": "gokko",
       "manifest": "manifest.json",
-      "manifestSha256": "0a5394ac3adae367272eb01b7eeefb2838a5201fcb8593410aa852b61a9d5a99",
+      "manifestSha256": "453e58e00a545264f3faf9782820dcd5f74d50ce41edf7e4450982bdc6e31b09",
       "metadata": {
         "resourceDelta": {
-          "cpuPct": 0.13,
-          "gpuMB": 70.1,
-          "launchesPerMin": 247.0,
-          "pssMB": 42.0,
-          "wakeupsPerSec": 9.8
+          "cpuPct": 0.08,
+          "gpuMB": 60.3,
+          "launchesPerMin": 174.0,
+          "pssMB": 41.7,
+          "wakeupsPerSec": 7.1
         },
         "resourceTier": "heavy",
         "standaloneBar": true
       },
-      "name": "Gokko",
+      "name": "MacShell",
       "official": true,
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 5412978,
-          "files": 91,
-          "name": "Gokko"
+          "bytes": 5968154,
+          "files": 163,
+          "name": "MacShell"
         },
         "clipboard/gokko-clipboard": {
-          "bytes": 5413624,
-          "files": 91,
-          "name": "Gokko Clipboard"
+          "bytes": 5968800,
+          "files": 163,
+          "name": "MacShell Clipboard"
         },
         "colorscheme/gokko-blue": {
-          "bytes": 1334678,
-          "files": 21,
+          "bytes": 1337294,
+          "files": 22,
           "name": "Blue"
         },
         "colorscheme/gokko-graphite": {
-          "bytes": 1334678,
-          "files": 21,
+          "bytes": 1337294,
+          "files": 22,
           "name": "Graphite"
         },
         "colorscheme/gokko-green": {
-          "bytes": 1334678,
-          "files": 21,
+          "bytes": 1337294,
+          "files": 22,
           "name": "Green"
         },
         "colorscheme/gokko-orange": {
-          "bytes": 1334678,
-          "files": 21,
+          "bytes": 1337294,
+          "files": 22,
           "name": "Orange"
         },
         "colorscheme/gokko-pink": {
-          "bytes": 1334678,
-          "files": 21,
+          "bytes": 1337294,
+          "files": 22,
           "name": "Pink"
         },
         "colorscheme/gokko-purple": {
-          "bytes": 1334678,
-          "files": 21,
+          "bytes": 1337294,
+          "files": 22,
           "name": "Purple"
         },
         "colorscheme/gokko-red": {
-          "bytes": 1334678,
-          "files": 21,
+          "bytes": 1337294,
+          "files": 22,
           "name": "Red"
         },
         "colorscheme/gokko-yellow": {
-          "bytes": 1334678,
-          "files": 21,
+          "bytes": 1337294,
+          "files": 22,
           "name": "Yellow"
         },
         "desktop": {
-          "bytes": 10084444,
-          "files": 208,
-          "name": "Gokko"
+          "bytes": 10885265,
+          "files": 299,
+          "name": "MacShell"
         },
         "desktopWidgets/gokko-widgets": {
-          "bytes": 5415171,
-          "files": 92,
-          "name": "Gokko Widgets"
+          "bytes": 5970347,
+          "files": 164,
+          "name": "MacShell Widgets"
         },
         "dock/gokko-dock": {
-          "bytes": 5413692,
-          "files": 91,
-          "name": "Gokko Dock"
+          "bytes": 5968868,
+          "files": 163,
+          "name": "MacShell Dock"
         },
         "launcher/gokko-spotlight": {
-          "bytes": 5414518,
-          "files": 92,
-          "name": "Gokko Spotlight"
+          "bytes": 5969694,
+          "files": 164,
+          "name": "MacShell Spotlight"
         },
         "lockscreen/gokko-lock": {
-          "bytes": 2116043,
-          "files": 36,
-          "name": "Gokko Lock Screen"
+          "bytes": 2118659,
+          "files": 37,
+          "name": "MacShell Lock Screen"
         },
         "osd/gokko-osd": {
-          "bytes": 5413821,
-          "files": 91,
-          "name": "Gokko Volume and Brightness"
+          "bytes": 5968997,
+          "files": 163,
+          "name": "MacShell Volume and Brightness"
         },
         "overview/gokko-switcher": {
-          "bytes": 5413669,
-          "files": 91,
-          "name": "Gokko Window Switcher"
+          "bytes": 5968845,
+          "files": 163,
+          "name": "MacShell Window Switcher"
         },
         "preset/gokko-blue": {
-          "bytes": 1334649,
-          "files": 21,
+          "bytes": 1337265,
+          "files": 22,
           "name": "Blue"
         },
         "preset/gokko-blue-light": {
-          "bytes": 1334650,
-          "files": 21,
+          "bytes": 1337266,
+          "files": 22,
           "name": "Blue Light"
         },
         "preset/gokko-default": {
-          "bytes": 1334578,
-          "files": 21,
-          "name": "Gokko"
+          "bytes": 1337194,
+          "files": 22,
+          "name": "MacShell"
         },
         "preset/gokko-graphite": {
-          "bytes": 1334653,
-          "files": 21,
+          "bytes": 1337269,
+          "files": 22,
           "name": "Graphite"
         },
         "preset/gokko-graphite-light": {
-          "bytes": 1334654,
-          "files": 21,
+          "bytes": 1337270,
+          "files": 22,
           "name": "Graphite Light"
         },
         "preset/gokko-green": {
-          "bytes": 1334650,
-          "files": 21,
+          "bytes": 1337266,
+          "files": 22,
           "name": "Green"
         },
         "preset/gokko-green-light": {
-          "bytes": 1334651,
-          "files": 21,
+          "bytes": 1337267,
+          "files": 22,
           "name": "Green Light"
         },
         "preset/gokko-orange": {
-          "bytes": 1334651,
-          "files": 21,
+          "bytes": 1337267,
+          "files": 22,
           "name": "Orange"
         },
         "preset/gokko-orange-light": {
-          "bytes": 1334652,
-          "files": 21,
+          "bytes": 1337268,
+          "files": 22,
           "name": "Orange Light"
         },
         "preset/gokko-pink": {
-          "bytes": 1334649,
-          "files": 21,
+          "bytes": 1337265,
+          "files": 22,
           "name": "Pink"
         },
         "preset/gokko-pink-light": {
-          "bytes": 1334650,
-          "files": 21,
+          "bytes": 1337266,
+          "files": 22,
           "name": "Pink Light"
         },
         "preset/gokko-purple": {
-          "bytes": 1334651,
-          "files": 21,
+          "bytes": 1337267,
+          "files": 22,
           "name": "Purple"
         },
         "preset/gokko-purple-light": {
-          "bytes": 1334652,
-          "files": 21,
+          "bytes": 1337268,
+          "files": 22,
           "name": "Purple Light"
         },
         "preset/gokko-red": {
-          "bytes": 1334648,
-          "files": 21,
+          "bytes": 1337264,
+          "files": 22,
           "name": "Red"
         },
         "preset/gokko-red-light": {
-          "bytes": 1334649,
-          "files": 21,
+          "bytes": 1337265,
+          "files": 22,
           "name": "Red Light"
         },
         "preset/gokko-yellow": {
-          "bytes": 1334651,
-          "files": 21,
+          "bytes": 1337267,
+          "files": 22,
           "name": "Yellow"
         },
         "preset/gokko-yellow-light": {
-          "bytes": 1334652,
-          "files": 21,
+          "bytes": 1337268,
+          "files": 22,
           "name": "Yellow Light"
         },
         "sidebar/gokko-control-center": {
-          "bytes": 5413985,
-          "files": 91,
-          "name": "Gokko Control Center"
+          "bytes": 5969161,
+          "files": 163,
+          "name": "MacShell Control Center"
         },
         "wallpaperPicker/gokko-wallpapers": {
-          "bytes": 5413668,
-          "files": 91,
-          "name": "Gokko Wallpapers"
+          "bytes": 5968844,
+          "files": 163,
+          "name": "MacShell Wallpapers"
         }
       },
       "path": "subshells/gokko",
@@ -1957,9 +1957,11 @@
         ]
       },
       "screenshots": [
-        "screenshots/subshell/desktop.png",
-        "screenshots/subshell/control-center.png",
-        "screenshots/subshell/widgets.png"
+        "screenshots/subshell/desktop.webp",
+        "screenshots/subshell/launchpad.webp",
+        "screenshots/subshell/settings.webp",
+        "screenshots/subshell/dock-presets.webp",
+        "screenshots/subshell/control-center.webp"
       ],
       "summary": "macOS-inspired Liquid Glass subshell",
       "surface": "#19171f",
@@ -1973,7 +1975,7 @@
       ],
       "upstream": "https://github.com/0-ss/MacShell",
       "upstreamTracked": true,
-      "version": "0.7.0",
+      "version": "0.7.1",
       "widgets": {
         "gokko-widgets": [
           {
@@ -9142,6 +9144,220 @@
             "icon": "graphic_eq",
             "id": "visualizer",
             "label": "Tansu Visualizer"
+          }
+        ]
+      }
+    },
+    {
+      "accent": "#e84c8b",
+      "author": "dodo986",
+      "description": "Valentines brings the Valen music player's design to your Wayland desktop as an official Ryoku subshell and standalone shell by dodo986: Liquid Glass bar, autohide dock, control center with connectivity bubble menus, notifications, VALEN-01 3D synthesizer app launcher, 3D iPod music deck, 3D CRT workspace overview, wallpaper picker, lock screen, power menu, shortcuts, and desktop widgets.",
+      "id": "valentines",
+      "manifest": "manifest.json",
+      "manifestSha256": "d336e1c3c4c9ed0543cbb5d1183c5fe9c96be438472399bdb19eead9b7d012d6",
+      "metadata": {
+        "resourceDelta": {
+          "cpuPct": -0.03,
+          "gpuMB": 28.4,
+          "launchesPerMin": 0.0,
+          "pssMB": -2.7,
+          "wakeupsPerSec": 0.9
+        },
+        "resourceTier": "light",
+        "standaloneBar": true
+      },
+      "name": "Valentines",
+      "official": true,
+      "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 3156388,
+          "files": 179,
+          "name": "Valentines"
+        },
+        "cheatsheet/valentines-cheatsheet": {
+          "bytes": 2528934,
+          "files": 130,
+          "name": "Valentines Keys Page"
+        },
+        "colorscheme/valentines-pink": {
+          "bytes": 2365532,
+          "files": 96,
+          "name": "Valentines Black & Pink"
+        },
+        "desktop": {
+          "bytes": 4271414,
+          "files": 248,
+          "name": "Valentines"
+        },
+        "desktopWidgets/valentines-widgets": {
+          "bytes": 2555345,
+          "files": 140,
+          "name": "Valentines Widgets"
+        },
+        "dock/valentines-dock": {
+          "bytes": 2603597,
+          "files": 140,
+          "name": "Valentines Dock"
+        },
+        "launcher/valentines-launcher": {
+          "bytes": 2616469,
+          "files": 139,
+          "name": "Valentines VALEN-01 3D Synthesizer"
+        },
+        "lockscreen/valentines-lock": {
+          "bytes": 2617086,
+          "files": 145,
+          "name": "Valentines Lock Screen"
+        },
+        "notification/valentines-notification": {
+          "bytes": 2540491,
+          "files": 132,
+          "name": "Valentines Notifications"
+        },
+        "osd/valentines-osd": {
+          "bytes": 2530148,
+          "files": 132,
+          "name": "Valentines OSD"
+        },
+        "overview/valentines-overview": {
+          "bytes": 2594208,
+          "files": 140,
+          "name": "Valentines Overview"
+        },
+        "polkit/valentines-polkit": {
+          "bytes": 2543691,
+          "files": 137,
+          "name": "Valentines Polkit"
+        },
+        "powerMenu/valentines-power": {
+          "bytes": 2551824,
+          "files": 136,
+          "name": "Valentines Power Menu"
+        },
+        "preset/valentines-default": {
+          "bytes": 2365217,
+          "files": 96,
+          "name": "Valentines"
+        },
+        "recording/valentines-recording": {
+          "bytes": 2520764,
+          "files": 131,
+          "name": "Valentines Recording Pill"
+        },
+        "settings/valentines-settings": {
+          "bytes": 2367050,
+          "files": 96,
+          "name": "Valentines"
+        },
+        "sidebar/valentines-control": {
+          "bytes": 2663769,
+          "files": 145,
+          "name": "Valentines Control Center"
+        },
+        "wallpaperPicker/valentines-wallpapers": {
+          "bytes": 2565952,
+          "files": 140,
+          "name": "Valentines Wallpapers"
+        }
+      },
+      "path": "subshells/valentines",
+      "preview": "preview.webp",
+      "provides": {
+        "cheatsheet": [
+          "valentines-cheatsheet"
+        ],
+        "colorscheme": [
+          "valentines-pink"
+        ],
+        "desktopWidgets": [
+          "valentines-widgets"
+        ],
+        "dock": [
+          "valentines-dock"
+        ],
+        "launcher": [
+          "valentines-launcher"
+        ],
+        "lockscreen": [
+          "valentines-lock"
+        ],
+        "notification": [
+          "valentines-notification"
+        ],
+        "osd": [
+          "valentines-osd"
+        ],
+        "overview": [
+          "valentines-overview"
+        ],
+        "polkit": [
+          "valentines-polkit"
+        ],
+        "powerMenu": [
+          "valentines-power"
+        ],
+        "preset": [
+          "valentines-default"
+        ],
+        "recording": [
+          "valentines-recording"
+        ],
+        "settings": [
+          "valentines-settings"
+        ],
+        "sidebar": [
+          "valentines-control"
+        ],
+        "wallpaperPicker": [
+          "valentines-wallpapers"
+        ]
+      },
+      "screenshots": [
+        "screenshots/synth-launcher.webp",
+        "screenshots/crt-overview.webp",
+        "screenshots/crt-settings.webp",
+        "screenshots/poster-wallpapers.webp",
+        "screenshots/notebook-cheatsheet.webp",
+        "screenshots/power-studio.webp"
+      ],
+      "summary": "Valen-inspired Wayland desktop shell and official Ryoku subshell by dodo986",
+      "surface": "#000000",
+      "tags": [
+        "subshell",
+        "top",
+        "glass",
+        "media",
+        "dock",
+        "lockscreen",
+        "widgets",
+        "wallpapers",
+        "matugen",
+        "valen"
+      ],
+      "upstream": "",
+      "version": "2.1.0",
+      "widgets": {
+        "valentines-widgets": [
+          {
+            "icon": "schedule",
+            "id": "clock",
+            "label": "Valentines Clock"
+          },
+          {
+            "icon": "music_note",
+            "id": "poster",
+            "label": "Valentines Poster"
+          },
+          {
+            "icon": "tv",
+            "id": "tv",
+            "label": "Valentines CRT TV"
+          },
+          {
+            "icon": "monitoring",
+            "id": "pulse",
+            "label": "Valentines Pulse"
           }
         ]
       }

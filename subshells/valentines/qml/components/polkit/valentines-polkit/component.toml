@@ -1,0 +1,3 @@
+name = "Valentines Polkit"
+description = "Poured liquid glass authentication card with LiquidWait verification ring."
+include = ["qml/assets/fonts", "qml/shaders"]

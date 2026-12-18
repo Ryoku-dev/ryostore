@@ -1,0 +1,3 @@
+name = "Valentines Keys Page"
+description = "Valen's ruled sound-notebook shortcuts page slapped onto the dimmed desktop and held with two warm tape strips."
+include = ["qml/assets/fonts", "qml/shaders"]

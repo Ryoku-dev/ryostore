@@ -1,0 +1,70 @@
+id = "valentines"
+name = "Valentines"
+version = "2.1.0"
+summary = "Valen-inspired Wayland desktop shell and official Ryoku subshell by dodo986"
+description = """Valentines brings the Valen music player's design to your Wayland desktop as an official Ryoku subshell and standalone shell by dodo986: Liquid Glass bar, autohide dock, control center with connectivity bubble menus, notifications, VALEN-01 3D synthesizer app launcher, 3D iPod music deck, 3D CRT workspace overview, wallpaper picker, lock screen, power menu, shortcuts, and desktop widgets."""
+license = "GPL-3.0-only"
+authors = ["dodo986"]
+tags = ["subshell", "top", "glass", "media", "dock", "lockscreen", "widgets", "wallpapers", "matugen", "valen"]
+origin = "ryoku-original"
+official = true
+accent = "#e84c8b"
+surface = "#000000"
+preview = "preview.webp"
+screenshots = [
+  "screenshots/synth-launcher.webp",
+  "screenshots/crt-overview.webp",
+  "screenshots/crt-settings.webp",
+  "screenshots/poster-wallpapers.webp",
+  "screenshots/notebook-cheatsheet.webp",
+  "screenshots/power-studio.webp",
+]
+
+[shell]
+entry = "qml/Scene.qml"
+barEntry = "qml/components/bar/valentines/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = ["notifications"]
+modules = []
+shared = ["qml/assets/fonts", "qml/assets/tv", "qml/assets/synth", "qml/shaders", "bin/resolve-wallpaper.sh"]
+barInclude = ["qml/assets/fonts", "qml/assets/tv", "qml/assets/synth", "qml/shaders", "bin/resolve-wallpaper.sh"]
+
+[shell.settings]
+ipc = "valentines"
+call = "settings"
+args = []
+requiresSubshell = false
+
+[[provides.launcher]]
+id = "valentines-launcher"
+name = "Valentines VALEN-01 3D Synthesizer"
+description = "Raymarched cartoony 3D Valen synthesizer app launcher with interactive fluted knobs, sculpted D-pad, live typing-reactive 10-white/7-black musical keybed, and embedded Valen OLED display."
+entry = "qml/components/launcher/valentines-launcher/Main.qml"
+preview = "qml/components/launcher/valentines-launcher/Preview.qml"
+include = ["qml/assets/fonts", "qml/assets/tv", "qml/assets/synth", "qml/shaders"]
+
+[[provides.preset]]
+id = "valentines-default"
+name = "Valentines"
+description = "The complete Valentines desktop: Black & Pink liquid glass bar, autohide dock, control center, launcher, lock screen, and all Valen surfaces."
+file = "data/presets/valentines-default.json"
+
+[[provides.settings]]
+id = "valentines-settings"
+name = "Valentines"
+file = "data/settings/valentines-settings.json"
+
+[[provides.colorscheme]]
+id = "valentines-pink"
+name = "Valentines Black & Pink"
+description = "Valen's default true-black wall with soft OKLCH pink primary and container tones."
+file = "data/colorschemes/valentines-pink.json"
+
+[[provides.desktopWidgets]]
+id = "valentines-widgets"
+name = "Valentines Widgets"
+description = "Valen desktop faces: Bricolage clock with marker drip, taped Now Playing poster, 3D raymarched CRT TV, and system pulse card."
+roster = "qml/components/desktopWidgets/valentines-widgets/roster.json"
+widget = "qml/components/desktopWidgets/valentines-widgets/Widget.qml"
+include = ["qml/assets/fonts", "qml/assets/tv", "qml/shaders"]
