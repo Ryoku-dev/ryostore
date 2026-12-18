@@ -10,8 +10,8 @@ Item {
 
     readonly property bool isVertical: widget ? widget.orientation === "vertical" : false
 
-    readonly property string timeStr: widget ? widget.timeStr : (typeof DateTime !== "undefined" ? DateTime.time : (isVertical ? "14:28" : "12:30"))
-    readonly property string dayStr: widget ? String(widget.dayStr) : (typeof DateTime !== "undefined" ? String(DateTime.day) : "18")
+    readonly property string timeStr: widget ? widget.timeStr : DateTime.time
+    readonly property string dayStr: widget ? String(widget.dayStr) : (String(DateTime.day))
     readonly property string dateStr: {
         if (widget && widget.dateStr !== undefined && widget.dateStr !== null && String(widget.dateStr) !== "") {
             return String(widget.dateStr).toUpperCase();
@@ -19,22 +19,20 @@ Item {
         if (widget && widget.dayStr && widget.monthStr) {
             return (String(widget.dayStr) + " " + String(widget.monthStr)).toUpperCase();
         }
-        if (typeof DateTime !== "undefined") {
-            if (DateTime.day !== undefined && DateTime.monthShort !== undefined) {
-                return (String(DateTime.day) + " " + String(DateTime.monthShort)).toUpperCase();
-            }
-            if (DateTime.fullDate) {
-                return String(DateTime.fullDate).toUpperCase();
-            }
+        if (DateTime.day !== undefined && DateTime.monthShort !== undefined) {
+            return (String(DateTime.day) + " " + String(DateTime.monthShort)).toUpperCase();
+        }
+        if (DateTime.fullDate) {
+            return String(DateTime.fullDate).toUpperCase();
         }
         return "18 SEP";
     }
 
     readonly property var sideTimeSegments: {
-        let h = (widget && widget.hourStr !== undefined && widget.hourStr !== "") ? String(widget.hourStr) : (typeof DateTime !== "undefined" && DateTime.hours ? String(DateTime.hours) : "14");
-        let m = (widget && widget.minuteStr !== undefined) ? String(widget.minuteStr) : (typeof DateTime !== "undefined" && DateTime.minutes ? String(DateTime.minutes) : "");
-        let sec = (widget && widget.secondStr !== undefined) ? String(widget.secondStr) : (typeof DateTime !== "undefined" && DateTime.seconds ? String(DateTime.seconds) : "");
-        let ap = (widget && widget.ampmStr !== undefined) ? String(widget.ampmStr) : (typeof DateTime !== "undefined" && DateTime.ampm ? String(DateTime.ampm) : "");
+        let h = (widget && widget.hourStr !== undefined && widget.hourStr !== "") ? String(widget.hourStr) : (DateTime.hours ? String(DateTime.hours) : "14");
+        let m = (widget && widget.minuteStr !== undefined) ? String(widget.minuteStr) : (DateTime.minutes ? String(DateTime.minutes) : "");
+        let sec = (widget && widget.secondStr !== undefined) ? String(widget.secondStr) : (DateTime.seconds ? String(DateTime.seconds) : "");
+        let ap = (widget && widget.ampmStr !== undefined) ? String(widget.ampmStr) : (DateTime.ampm ? String(DateTime.ampm) : "");
         let res = [];
         if (h !== "") res.push(h);
         if (m !== "") res.push(m);
@@ -220,24 +218,24 @@ Item {
                 spacing: widget ? widget.s(widget.isCompact ? 1.5 : 2) : 2
 
                 Repeater {
-                    model: badgeFaceRoot.sideTimeSegments
+                    model: badgeFaceRoot.sideTimeSegments.length
 
                     Row {
                         id: segmentRow
                         required property int index
-                        required property string modelData
+                        readonly property string segmentText: badgeFaceRoot.sideTimeSegments[index] || ""
                         anchors.horizontalCenter: parent.horizontalCenter
                         spacing: widget ? widget.s(widget.isCompact ? 2 : 2.5) : 2.5
 
                         Repeater {
-                            model: segmentRow.modelData.length
+                            model: segmentRow.segmentText.length
 
                             DotMatrixChar {
                                 required property int index
-                                character: segmentRow.modelData.charAt(index)
+                                character: segmentRow.segmentText.charAt(index)
                                 activeColor: {
                                     if (segmentRow.index === 0) return ThemeBackend.blue;
-                                    if (segmentRow.modelData === "AM" || segmentRow.modelData === "PM") return ThemeBackend.subtext0;
+                                    if (segmentRow.segmentText === "AM" || segmentRow.segmentText === "PM") return ThemeBackend.subtext0;
                                     return ThemeBackend.text;
                                 }
                             }
@@ -291,7 +289,7 @@ Item {
                 Text {
                     id: monthLabel
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: widget ? widget.monthStr : (typeof DateTime !== "undefined" ? DateTime.monthShort : "Sep")
+                    text: widget ? widget.monthStr : DateTime.monthShort
                     font.family: ThemeBackend.fontFamily
                     font.pixelSize: widget ? widget.s(widget.isCompact ? 7.5 : 8.5) : 8.5
                     font.weight: Font.Black
