@@ -364,7 +364,7 @@ Singleton {
     readonly property var lookup: ({})
     function searchIndex(): var {
         const key = Translation.languageCode
-        const catalogue = Translation.translations
+        const catalogue = Translation.catalogue
         const kept = root.lookup.index
         if (kept && kept.rows === root.rows && kept.pages === root.pages && kept.key === key && kept.catalogue === catalogue) return kept
         const both = text => (Translation.tr(text) + " " + text).toLowerCase()
