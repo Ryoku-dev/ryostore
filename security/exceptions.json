@@ -241,13 +241,6 @@
     },
     {
       "rule": "edition.distro_tool",
-      "path": "subshells/iris/qml/inir/modules/iris/settings/IrisOptions.qml",
-      "sha256": "35ce24a2d26f95c6aedc5deb8d4214163c00027e7d8ba887c977658ecd17aca0",
-      "reason": "This example update command is placeholder text in a settings field.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
       "path": "subshells/iris/qml/inir/scripts/capture-windows.sh",
       "sha256": "c4358cc5e46c74d9d6b0c42f3936119170ce02c7d39ec3a3a312458d29bfe7ea",
       "reason": "A bounded user-manager availability probe selects the supported capture path.",
