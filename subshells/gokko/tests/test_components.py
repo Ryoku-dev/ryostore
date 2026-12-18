@@ -13,23 +13,6 @@ class ComponentContract(unittest.TestCase):
         self.item = tomllib.loads((ITEM / "item.toml").read_text())
         self.integration = json.loads((ITEM / "data/upstream/integration.json").read_text())
 
-    def test_enhancement_is_owned_by_the_full_catalogue_bundle(self):
-        manifest = json.loads((ITEM / "manifest.json").read_text())
-        runtime = (ITEM / "qml/gokko/runtime/Runtime.qml").read_text()
-        self.assertIn('Qt.resolvedUrl("../enhanced/Enhanced.qml")', runtime)
-        self.assertNotIn("Shells.gokkoEnhancement", runtime)
-        module = ITEM / "qml/gokko/enhanced"
-        installed = set(manifest["parts"]["desktop"]["files"]) | set(manifest["parts"]["core"]["files"])
-        for file in module.iterdir():
-            if file.is_file():
-                self.assertTrue(str(file.relative_to(ITEM)) in installed, str(file.relative_to(ITEM)))
-            if file.suffix == ".qml":
-                self.assertNotIn('import "../../../', file.read_text())
-                self.assertNotIn('Bus.call("weather.city"', file.read_text())
-        self.assertIn("singleton CityWeather 1.0 CityWeather.qml", (module / "qmldir").read_text())
-        self.assertTrue((module / "LICENSE").is_file())
-        self.assertTrue((module / "LICENSE-MacShell").is_file())
-
     def test_every_part_has_its_entry(self):
         shell = self.item["shell"]
         self.assertNotEqual(shell["entry"], shell["barEntry"])
@@ -66,41 +49,6 @@ class ComponentContract(unittest.TestCase):
         host = (ITEM / "qml/macshell/ryoku/MacHost.qml").read_text()
         self.assertNotIn("nmcli", host)
         self.assertNotIn("bluetoothctl", host)
-
-    def test_settings_only_exposes_supported_pages(self):
-        dock = (ITEM / "qml/macshell/MacDock.qml").read_text()
-        sidebar = dock.split("readonly property var panes: [", 1)[1].split("readonly property var filtered:", 1)[0]
-        pages = re.findall(r'id: "([^"]+)"', sidebar)
-        self.assertEqual(pages, ["general", "appearance", "wallpaper", "displays", "dock",
-                                "menubar", "controlcenter", "notifications", "sound", "focus",
-                                "mouse", "trackpad", "apps", "about"])
-        about = dock.split("id: paneAbout", 1)[1]
-        self.assertNotIn('title: I18n.tr("Open configuration folder")', about)
-        self.assertNotIn('title: I18n.tr("Configuration")', about)
-        bar = (ITEM / "qml/macshell/MacBar.qml").read_text()
-        self.assertNotIn('root.openSettings("wifi")', bar)
-        self.assertNotIn('root.openSettings("bluetooth")', bar)
-        desktop = (ITEM / "qml/macshell/Desktop.qml").read_text()
-        self.assertNotIn('openPrefs("widgets")', desktop)
-
-    def test_shared_glass_backdrop_is_neutral_while_loading(self):
-        card = (ITEM / "qml/macshell/CardWidget.qml").read_text()
-        backdrop = card.split("id: backdrop", 1)[1].split("ShaderEffectSource", 1)[0]
-        self.assertIn('color: w.dark ? "#363636" : "#e5e5e5"', backdrop)
-        for colour in ("#2f6bff", "#b44cff", "#ff8a3d"):
-            self.assertNotIn(colour, backdrop)
-        self.assertIn("gl.recap(); settle.restart();", backdrop)
-
-    def test_menu_bar_has_no_background_surface(self):
-        bar = (ITEM / "qml/macshell/MacBar.qml").read_text()
-        self.assertNotIn("id: barGlassStrip", bar)
-        self.assertNotIn("id: barBgWin", bar)
-        self.assertNotIn("id: barFeather", bar)
-        self.assertNotIn("root.barGlass", bar)
-        self.assertIn('color: "transparent"', bar.split("id: barBg", 1)[1].split("MouseArea", 1)[0])
-        dock = (ITEM / "qml/macshell/MacDock.qml").read_text()
-        self.assertNotIn('title: I18n.tr("Liquid Glass bar")', dock)
-        self.assertNotIn('title: I18n.tr("Bar background")', dock)
 
     def test_upstream_files_never_name_the_compositor(self):
         banned = re.compile(r"^[ \t]*import[ \t]+Quickshell\.Hyprland\b|\bhyprctl\b|\bsystemctl\b", re.MULTILINE)

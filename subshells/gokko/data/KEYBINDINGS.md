@@ -50,24 +50,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | Upstream&#x27;s hardware-key table (volume, mute, brightness). Ryoku&#x27;s own keys drive them, and Ryoku&#x27;s OSD feeds Gokko&#x27;s popup while gokko-osd is selected. |
 | SUPER+L | not ported | excluded | Platform chord: Ryoku&#x27;s lock route draws MacLock&#x27;s lock screen while gokko-lock is selected. |
 | SUPER+L | not ported | excluded | Platform chord: Ryoku&#x27;s lock route draws MacLock&#x27;s lock screen while gokko-lock is selected. |
-| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| CTRL+SPACE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| CTRL+G | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| CTRL+COMMA | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 
 ## Upstream definitions
 
@@ -92,12 +74,12 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/gokko/runtime/Runtime.qml
 
-- L529 `IpcHandler {`; keys: dynamic (551f7514529f5471)
-- L539 `IpcHandler {`; keys: dynamic (c0259e5897bad061)
-- L546 `IpcHandler {`; keys: dynamic (460d68f395429a3b)
-- L552 `IpcHandler {`; keys: dynamic (cbbeafedd7604d30)
-- L564 `IpcHandler {`; keys: dynamic (08b6a037f8e12ce2)
-- L575 `IpcHandler {`; keys: dynamic (4b1df2b71e528eba)
+- L521 `IpcHandler {`; keys: dynamic (551f7514529f5471)
+- L531 `IpcHandler {`; keys: dynamic (c0259e5897bad061)
+- L538 `IpcHandler {`; keys: dynamic (460d68f395429a3b)
+- L544 `IpcHandler {`; keys: dynamic (cbbeafedd7604d30)
+- L556 `IpcHandler {`; keys: dynamic (08b6a037f8e12ce2)
+- L567 `IpcHandler {`; keys: dynamic (4b1df2b71e528eba)
 
 ### qml/macshell/AboutApp.qml
 
@@ -116,19 +98,19 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/macshell/MacBar.qml
 
-- L173 `+ &quot;, touchpad = { natural_scroll = &quot; + b(tpNatural) + &quot;, tap_to_click = &quot; + b(tpTap) + &quot;, disable_while_typing = &quot; + b(tpDwt)`; keys: dynamic (2ea9f24516c72d9c)
-- L2681 `+ &quot;fail() { m=$(printf &#x27;%s\\n&#x27; \&quot;$1\&quot; \| grep -iE &#x27;fail\|error\|not available\|timeout\|rejected\|canceled&#x27; \| tail -n1); &quot;`; keys: dynamic (775a5199a35fa8d3)
-- L3151 `IpcHandler {`; keys: dynamic (1909b6d4ea3cf927)
-- L3160 `IpcHandler {`; keys: dynamic (fcd52d020ee44026)
-- L3169 `IpcHandler {`; keys: dynamic (49144ca487375c0b)
-- L3837 `IpcHandler {`; keys: dynamic (ba54983b872c0de7)
-- L4782 `IpcHandler {`; keys: dynamic (be135260d8545e0a)
-- L4937 `IpcHandler {`; keys: dynamic (9166e5d65072e0ff)
+- L177 `+ &quot;, touchpad = { natural_scroll = &quot; + b(tpNatural) + &quot;, tap_to_click = &quot; + b(tpTap) + &quot;, disable_while_typing = &quot; + b(tpDwt)`; keys: dynamic (2ea9f24516c72d9c)
+- L2641 `+ &quot;fail() { m=$(printf &#x27;%s\\n&#x27; \&quot;$1\&quot; \| grep -iE &#x27;fail\|error\|not available\|timeout\|rejected\|canceled&#x27; \| tail -n1); &quot;`; keys: dynamic (775a5199a35fa8d3)
+- L3111 `IpcHandler {`; keys: dynamic (1909b6d4ea3cf927)
+- L3120 `IpcHandler {`; keys: dynamic (fcd52d020ee44026)
+- L3129 `IpcHandler {`; keys: dynamic (49144ca487375c0b)
+- L3797 `IpcHandler {`; keys: dynamic (ba54983b872c0de7)
+- L4742 `IpcHandler {`; keys: dynamic (be135260d8545e0a)
+- L4897 `IpcHandler {`; keys: dynamic (9166e5d65072e0ff)
 
 ### qml/macshell/MacDock.qml
 
-- L745 `Shortcut { sequences: [&quot;Escape&quot;, &quot;Ctrl+W&quot;]; onActivated: prefsWindow.visible = false }`; keys: ESCAPE / CTRL+W (ea8399142f8dd6b0)
-- L4455 `+ &quot;d=\&quot;${XDG_DATA_HOME:-$HOME/.local/share}/Trash\&quot;; &quot;`; keys: dynamic (b8a4ed6cb7cf93b4)
+- L746 `Shortcut { sequences: [&quot;Escape&quot;, &quot;Ctrl+W&quot;]; onActivated: prefsWindow.visible = false }`; keys: ESCAPE / CTRL+W (ea8399142f8dd6b0)
+- L4504 `+ &quot;d=\&quot;${XDG_DATA_HOME:-$HOME/.local/share}/Trash\&quot;; &quot;`; keys: dynamic (b8a4ed6cb7cf93b4)
 
 ### qml/macshell/MacWidgets.qml
 
@@ -136,33 +118,3 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L461 `+ &quot;if [ -n \&quot;$gp\&quot; ]; then jq -nc --arg p \&quot;$gp\&quot; &#x27;{plainLyrics:$p}&#x27;; &quot;`; keys: dynamic (2a37de494fe09919)
 - L462 `+ &quot;elif [ -n \&quot;$r\&quot; ]; then printf &#x27;%s&#x27; \&quot;$r\&quot;; else printf &#x27;{}&#x27;; fi&quot;,`; keys: dynamic (11b8a96f439a57a9)
 - L883 `IpcHandler {`; keys: dynamic (0c50c630b05b112b)
-
-### qml/gokko/enhanced/AppFolderTile.qml
-
-- L112 `Shortcut {sequence:&quot;Escape&quot;;onActivated:root.close()}`; keys: ESCAPE (174b97b2bf3d88c3)
-
-### qml/gokko/enhanced/Desktop.qml
-
-- L186 `Shortcut {`; keys: dynamic (618954db20aef292)
-- L187 `sequence: &quot;Ctrl+Space&quot;`; keys: CTRL+SPACE (3a5f8757d1185992)
-- L191 `Shortcut {`; keys: dynamic (8d6f9733b592953e)
-- L192 `sequence: &quot;Ctrl+G&quot;`; keys: CTRL+G (c605c6fac4c0c9db)
-- L196 `Shortcut {`; keys: dynamic (ffa8f52a876d7833)
-- L197 `sequence: &quot;Escape&quot;`; keys: ESCAPE (78b821e99c7318ce)
-- L200 `Shortcut {`; keys: dynamic (1efa4ee4939772b4)
-- L201 `sequence: &quot;Ctrl+,&quot;`; keys: CTRL+COMMA (17db6b2fdce6c8a1)
-- L204 `Shortcut {`; keys: dynamic (b50de9c46f0cabf6)
-- L205 `sequence: Preferences.get(&quot;keys&quot;) ? &quot;Alt+M&quot; : &quot;Ctrl+M&quot;`; keys: dynamic (56f46c82592769e9)
-- L208 `Shortcut {`; keys: dynamic (b10a7477a1be259c)
-- L209 `sequence: Preferences.get(&quot;keys&quot;) ? &quot;Alt+S&quot; : &quot;Ctrl+Tab&quot;`; keys: dynamic (c551bb716208884b)
-- L212 `Shortcut {`; keys: dynamic (d405d7851f8aa066)
-- L213 `sequence: Preferences.get(&quot;keys&quot;) ? &quot;Alt+Return&quot; : &quot;Ctrl+Return&quot;`; keys: dynamic (b45672e915087ad7)
-
-### qml/gokko/enhanced/Player.qml
-
-- L22 `Component.onDestruction:{Music.hold(owner,false);AudioBars.setActive(owner+&quot;-beats&quot;,false)}`; keys: COMPONENT.ONDESTRUCTION:{MUSIC.HOLD(OWNER,FALSE);AUDIOBARS.SETACTIVE(OWNER+&quot;-BEATS&quot;,FALSE)} (aaef3043e9f488e5)
-
-### qml/gokko/enhanced/Scene.qml
-
-- L105 `Shortcut {`; keys: dynamic (8118368d9f571771)
-- L106 `sequence: &quot;Escape&quot;`; keys: ESCAPE (4b8de8039528c4c3)

@@ -20,11 +20,6 @@ Singleton {
 
     // ── who uses which part (entries count themselves in and out) ──
     property int barUsers: 0
-    readonly property url enhancementSource: Qt.resolvedUrl("../enhanced/Enhanced.qml")
-    readonly property url widgetMaterialUrl: Qt.resolvedUrl("../widgets/WidgetMaterial.qml")
-    property bool restoreEnhancement: false
-    readonly property bool supportsEnhancement: fullUsers > 0 && Ryoku.Dock.design === "gokko-dock"
-        && !!String(enhancementSource)
     property int dockUsers: 0
     property int dockShown: 0
     property int launcherUsers: 0
@@ -341,10 +336,7 @@ Singleton {
         path: Quickshell.env("HOME") + "/.config/macdock/settings.json"
         blockLoading: true
         printErrors: false
-        onLoaded: {
-            runtime.heldDockSettings = runtime.held(text(), runtime.dockDefaults);
-            runtime.restoreEnhancement = runtime.held(text(), {enhancedCustomization:false}).enhancedCustomization === true;
-        }
+        onLoaded: runtime.heldDockSettings = runtime.held(text(), runtime.dockDefaults)
         onLoadFailed: runtime.heldDockSettings = runtime.held("{}", runtime.dockDefaults)
     }
 
@@ -492,7 +484,7 @@ Singleton {
     }
     Loader {
         id: dockLoader
-        active: runtime.dockUsers > 0 || runtime.settingsRequested || (runtime.supportsEnhancement && runtime.restoreEnhancement)
+        active: runtime.dockUsers > 0 || runtime.settingsRequested
         sourceComponent: MacDock { hub: runtime; bar: runtime.bar }
     }
     Loader {
@@ -579,8 +571,6 @@ Singleton {
 
     // The dock window MacDock made for one output, for the dock contract's `surface`.
     function dockSurfaceFor(name) {
-        if (runtime.dock?.enhancement)
-            return runtime.dock.enhancement.surfaceFor(name)
         const windows = runtime.dock ? runtime.dock.dockWindows || [] : [];
         for (let i = 0; i < windows.length; i++) {
             const w = windows[i];

@@ -480,150 +480,6 @@
       "reason": "Platform chord: Ryoku's lock route draws MacLock's lock screen while gokko-lock is selected.",
       "sourceId": "8b598a8087492e37",
       "status": "excluded"
-    },
-    {
-      "chord": "ESCAPE",
-      "command": [],
-      "id": "local-174b97b2bf3d88c3",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "174b97b2bf3d88c3",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-618954db20aef292",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "618954db20aef292",
-      "status": "excluded"
-    },
-    {
-      "chord": "CTRL+SPACE",
-      "command": [],
-      "id": "local-3a5f8757d1185992",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "3a5f8757d1185992",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-8d6f9733b592953e",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "8d6f9733b592953e",
-      "status": "excluded"
-    },
-    {
-      "chord": "CTRL+G",
-      "command": [],
-      "id": "local-c605c6fac4c0c9db",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "c605c6fac4c0c9db",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-ffa8f52a876d7833",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "ffa8f52a876d7833",
-      "status": "excluded"
-    },
-    {
-      "chord": "ESCAPE",
-      "command": [],
-      "id": "local-78b821e99c7318ce",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "78b821e99c7318ce",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-1efa4ee4939772b4",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "1efa4ee4939772b4",
-      "status": "excluded"
-    },
-    {
-      "chord": "CTRL+COMMA",
-      "command": [],
-      "id": "local-17db6b2fdce6c8a1",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "17db6b2fdce6c8a1",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-b50de9c46f0cabf6",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "b50de9c46f0cabf6",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-56f46c82592769e9",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "56f46c82592769e9",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-b10a7477a1be259c",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "b10a7477a1be259c",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-c551bb716208884b",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "c551bb716208884b",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-d405d7851f8aa066",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "d405d7851f8aa066",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-b45672e915087ad7",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "b45672e915087ad7",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-aaef3043e9f488e5",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "aaef3043e9f488e5",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-8118368d9f571771",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "8118368d9f571771",
-      "status": "excluded"
-    },
-    {
-      "chord": "ESCAPE",
-      "command": [],
-      "id": "local-4b8de8039528c4c3",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "4b8de8039528c4c3",
-      "status": "excluded"
     }
   ],
   "schema": 1,
@@ -721,7 +577,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "551f7514529f5471",
-          "line": 529,
+          "line": 521,
           "source": "qml/gokko/runtime/Runtime.qml",
           "target": "macshell-settings"
         },
@@ -729,7 +585,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "c0259e5897bad061",
-          "line": 539,
+          "line": 531,
           "source": "qml/gokko/runtime/Runtime.qml",
           "target": "macshell-clock"
         },
@@ -737,7 +593,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "460d68f395429a3b",
-          "line": 546,
+          "line": 538,
           "source": "qml/gokko/runtime/Runtime.qml",
           "target": "macshell-about"
         },
@@ -745,7 +601,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "cbbeafedd7604d30",
-          "line": 552,
+          "line": 544,
           "source": "qml/gokko/runtime/Runtime.qml",
           "target": "macshell-notifications"
         },
@@ -753,7 +609,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "08b6a037f8e12ce2",
-          "line": 564,
+          "line": 556,
           "source": "qml/gokko/runtime/Runtime.qml",
           "target": "macshell-gaming"
         },
@@ -761,13 +617,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "4b1df2b71e528eba",
-          "line": 575,
+          "line": 567,
           "source": "qml/gokko/runtime/Runtime.qml",
           "target": "macshell-glass"
         }
       ],
       "path": "qml/gokko/runtime/Runtime.qml",
-      "sha256": "bdd36a729d14d62dbfe8e634d934ac573021b701b138c380815cfdb50d1f74a9"
+      "sha256": "039591a0b8ff136be07aac6dfeb8c89c9b6963d45941ebc08f1511b0398d7444"
     },
     {
       "inventory": [
@@ -818,7 +674,7 @@
         }
       ],
       "path": "qml/macshell/Desktop.qml",
-      "sha256": "7985aa3faf3fd344158f414bd723342469676008bf10cf4b0855bf8b0ff7698a"
+      "sha256": "4a99a22c5db35cf4747a313a6d145827676880c9b57be7aee42e6a40d7a130f5"
     },
     {
       "inventory": [
@@ -839,21 +695,21 @@
           "chord": "",
           "definition": "+ \", touchpad = { natural_scroll = \" + b(tpNatural) + \", tap_to_click = \" + b(tpTap) + \", disable_while_typing = \" + b(tpDwt)",
           "id": "2ea9f24516c72d9c",
-          "line": 173,
+          "line": 177,
           "source": "qml/macshell/MacBar.qml"
         },
         {
           "chord": "",
           "definition": "+ \"fail() { m=$(printf '%s\\\\n' \\\"$1\\\" | grep -iE 'fail|error|not available|timeout|rejected|canceled' | tail -n1); \"",
           "id": "775a5199a35fa8d3",
-          "line": 2681,
+          "line": 2641,
           "source": "qml/macshell/MacBar.qml"
         },
         {
           "chord": "",
           "definition": "IpcHandler {",
           "id": "1909b6d4ea3cf927",
-          "line": 3151,
+          "line": 3111,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-controlcenter"
         },
@@ -861,7 +717,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "fcd52d020ee44026",
-          "line": 3160,
+          "line": 3120,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-hardware"
         },
@@ -869,7 +725,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "49144ca487375c0b",
-          "line": 3169,
+          "line": 3129,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-spotlight"
         },
@@ -877,7 +733,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "ba54983b872c0de7",
-          "line": 3837,
+          "line": 3797,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-screenshot"
         },
@@ -885,7 +741,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "be135260d8545e0a",
-          "line": 4782,
+          "line": 4742,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-wallpapers"
         },
@@ -893,13 +749,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "9166e5d65072e0ff",
-          "line": 4937,
+          "line": 4897,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-switcher"
         }
       ],
       "path": "qml/macshell/MacBar.qml",
-      "sha256": "17f8ca614cf32101502f06674967e12012fc646b6a982dd7c65f6b077d02a157"
+      "sha256": "0adf784bb923d043d8a71ed1d3c02deb8ce49f01b446d770e627bb37563ab1af"
     },
     {
       "inventory": [
@@ -911,19 +767,19 @@
           ],
           "definition": "Shortcut { sequences: [\"Escape\", \"Ctrl+W\"]; onActivated: prefsWindow.visible = false }",
           "id": "ea8399142f8dd6b0",
-          "line": 745,
+          "line": 746,
           "source": "qml/macshell/MacDock.qml"
         },
         {
           "chord": "",
           "definition": "+ \"d=\\\"${XDG_DATA_HOME:-$HOME/.local/share}/Trash\\\"; \"",
           "id": "b8a4ed6cb7cf93b4",
-          "line": 4455,
+          "line": 4504,
           "source": "qml/macshell/MacDock.qml"
         }
       ],
       "path": "qml/macshell/MacDock.qml",
-      "sha256": "2098d0329459b210d7b28749f071bc3dac4e2ec7ec85ea3026dc1e04ec13e240"
+      "sha256": "eeee36ba1e583a05fd6a66577b987309a791153c9ecdb6f51fb5ae4d34095ad6"
     },
     {
       "inventory": [
@@ -959,156 +815,6 @@
       ],
       "path": "qml/macshell/MacWidgets.qml",
       "sha256": "42e15fd89291a15cd4c45c321a5dee849444f77371dd24398a7b15bf4c1ac944"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "ESCAPE",
-          "definition": "Shortcut {sequence:\"Escape\";onActivated:root.close()}",
-          "id": "174b97b2bf3d88c3",
-          "line": 112,
-          "source": "qml/gokko/enhanced/AppFolderTile.qml"
-        }
-      ],
-      "path": "qml/gokko/enhanced/AppFolderTile.qml",
-      "sha256": "3e2193a43554534880058464dd1ab19719588f6068f8e9b9153958feb4c20d49"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "618954db20aef292",
-          "line": 186,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        },
-        {
-          "chord": "CTRL+SPACE",
-          "definition": "sequence: \"Ctrl+Space\"",
-          "id": "3a5f8757d1185992",
-          "line": 187,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        },
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "8d6f9733b592953e",
-          "line": 191,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        },
-        {
-          "chord": "CTRL+G",
-          "definition": "sequence: \"Ctrl+G\"",
-          "id": "c605c6fac4c0c9db",
-          "line": 192,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        },
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "ffa8f52a876d7833",
-          "line": 196,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        },
-        {
-          "chord": "ESCAPE",
-          "definition": "sequence: \"Escape\"",
-          "id": "78b821e99c7318ce",
-          "line": 197,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        },
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "1efa4ee4939772b4",
-          "line": 200,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        },
-        {
-          "chord": "CTRL+COMMA",
-          "definition": "sequence: \"Ctrl+,\"",
-          "id": "17db6b2fdce6c8a1",
-          "line": 201,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        },
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "b50de9c46f0cabf6",
-          "line": 204,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        },
-        {
-          "chord": "",
-          "definition": "sequence: Preferences.get(\"keys\") ? \"Alt+M\" : \"Ctrl+M\"",
-          "id": "56f46c82592769e9",
-          "line": 205,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        },
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "b10a7477a1be259c",
-          "line": 208,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        },
-        {
-          "chord": "",
-          "definition": "sequence: Preferences.get(\"keys\") ? \"Alt+S\" : \"Ctrl+Tab\"",
-          "id": "c551bb716208884b",
-          "line": 209,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        },
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "d405d7851f8aa066",
-          "line": 212,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        },
-        {
-          "chord": "",
-          "definition": "sequence: Preferences.get(\"keys\") ? \"Alt+Return\" : \"Ctrl+Return\"",
-          "id": "b45672e915087ad7",
-          "line": 213,
-          "source": "qml/gokko/enhanced/Desktop.qml"
-        }
-      ],
-      "path": "qml/gokko/enhanced/Desktop.qml",
-      "sha256": "f79c696408345e04a55e45fb119202fc4a83c70f25a2af8efc1fd1e7b0ebee8c"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "COMPONENT.ONDESTRUCTION:{MUSIC.HOLD(OWNER,FALSE);AUDIOBARS.SETACTIVE(OWNER+\"-BEATS\",FALSE)}",
-          "definition": "Component.onDestruction:{Music.hold(owner,false);AudioBars.setActive(owner+\"-beats\",false)}",
-          "id": "aaef3043e9f488e5",
-          "line": 22,
-          "source": "qml/gokko/enhanced/Player.qml"
-        }
-      ],
-      "path": "qml/gokko/enhanced/Player.qml",
-      "sha256": "cb0e484e11ee0b1a9493f4adce47ac25f3302e82947f306536d21edce6f3d4d4"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "8118368d9f571771",
-          "line": 105,
-          "source": "qml/gokko/enhanced/Scene.qml"
-        },
-        {
-          "chord": "ESCAPE",
-          "definition": "sequence: \"Escape\"",
-          "id": "4b8de8039528c4c3",
-          "line": 106,
-          "source": "qml/gokko/enhanced/Scene.qml"
-        }
-      ],
-      "path": "qml/gokko/enhanced/Scene.qml",
-      "sha256": "83cc2a013abb194168992d4c585aae1f4fe644aca3a0c4f4327724bdb3b3e3e7"
     }
   ]
 }

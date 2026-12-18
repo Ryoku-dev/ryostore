@@ -45,7 +45,7 @@ Item {
     readonly property bool isLarge: size === "large"
     // Small / Medium are slightly enlarged; Large shares the widened footprint without stretching its vertical content.
     readonly property real s: scaleF * (isSmall ? 168 / 158 : (isMedium ? 358 / 338 : 1.0))
-    property real radiusPx: 28 * s
+    readonly property real radiusPx: 28 * s
     readonly property bool glassOn: style === "liquid" && glassReady && !preview && wallUrl != ""
     width: (isSmall ? 158 : (isLarge ? 358 : 338)) * s
     height: (isLarge ? 354 : 168) * scaleF
@@ -129,7 +129,12 @@ Item {
                 height: w.height + 2 * (gl.padPx + gl.margin)
                 Rectangle {
                     anchors.fill: parent
-                    color: w.dark ? "#363636" : "#e5e5e5"
+                    gradient: Gradient {
+                        orientation: Gradient.Horizontal
+                        GradientStop { position: 0.0; color: "#2f6bff" }
+                        GradientStop { position: 0.5; color: "#b44cff" }
+                        GradientStop { position: 1.0; color: "#ff8a3d" }
+                    }
                 }
                 Image {
                     x: -(w.screenX - gl.padPx - gl.margin)
@@ -137,7 +142,7 @@ Item {
                     width: w.screenW
                     height: w.screenH
                     source: w.wallUrl
-                    onStatusChanged: if (status === Image.Ready) { gl.moving = true; gl.recap(); settle.restart(); }
+                    onStatusChanged: if (status === Image.Ready) { gl.moving = true; settle.restart(); }
                     fillMode: Image.PreserveAspectCrop
                     asynchronous: true
                     sourceSize.width: w.screenW

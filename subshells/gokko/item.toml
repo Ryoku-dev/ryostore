@@ -1,11 +1,10 @@
 id = "gokko"
-name = "MacShell"
-version = "0.7.1"
+name = "Gokko"
+version = "0.7.0"
 summary = "macOS-inspired Liquid Glass subshell"
-description = """MacShell by Rickky (0-ss), with menu bar, Control Center, Dock, Spotlight, clipboard, window switcher, wallpaper picker, volume popup, lock screen and desktop widgets. Optional Enhanced Customization adds a configurable Dock, folders, Launchpad, hot corner and music widgets."""
-license = "MIT AND GPL-3.0-only"
-authors = ["Rickky (0-ss)"]
-porters = ["aethctl", "Ryoku Team"]
+description = """Based on MacShell by Rickky (0-ss). Menu bar, Control Center, Dock, Spotlight, clipboard, window switcher, wallpaper picker, volume popup, lock screen and desktop widgets, each selectable on its own; the complete desktop adds its desktop icons."""
+license = "MIT"
+authors = ["Rickky (0-ss)", "aethctl", "Ryoku Team"]
 tags = ["subshell", "top", "macos", "liquid-glass", "dock", "widgets"]
 upstream = "https://github.com/0-ss/MacShell"
 origin = "upstream"
@@ -13,7 +12,7 @@ accent = "#9db4fd"
 surface = "#19171f"
 preview = "preview.webp"
 official = true
-screenshots = ["screenshots/subshell/desktop.webp", "screenshots/subshell/launchpad.webp", "screenshots/subshell/settings.webp", "screenshots/subshell/dock-presets.webp", "screenshots/subshell/control-center.webp"]
+screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/control-center.png", "screenshots/subshell/widgets.png"]
 
 [shell]
 entry = "qml/Scene.qml"
@@ -35,14 +34,14 @@ args = []
 
 [[provides.dock]]
 id = "gokko-dock"
-name = "MacShell Dock"
+name = "Gokko Dock"
 description = "MacShell's Dock with magnification, Liquid Glass and window previews."
 screenshots = ["screenshots/dock/desktop.png", "screenshots/dock/hover.png", "screenshots/dock/compact.png"]
 entry = "qml/components/dock/gokko-dock/Main.qml"
 
 [[provides.launcher]]
 id = "gokko-spotlight"
-name = "MacShell Spotlight"
+name = "Gokko Spotlight"
 description = "MacShell's Spotlight: apps, files, actions, clipboard and emoji."
 screenshots = ["screenshots/launcher/home.png", "screenshots/launcher/apps.png", "screenshots/launcher/emoji.png"]
 entry = "qml/components/launcher/gokko-spotlight/Main.qml"
@@ -50,49 +49,49 @@ preview = "qml/components/launcher/gokko-spotlight/Preview.qml"
 
 [[provides.clipboard]]
 id = "gokko-clipboard"
-name = "MacShell Clipboard"
+name = "Gokko Clipboard"
 description = "Spotlight opened on its clipboard history."
 entry = "qml/components/clipboard/gokko-clipboard/Main.qml"
 
 [[provides.sidebar]]
 id = "gokko-control-center"
-name = "MacShell Control Center"
+name = "Gokko Control Center"
 description = "MacShell's Control Center with its tiles, sliders and Now Playing."
 entry = "qml/components/sidebar/gokko-control-center/Main.qml"
 
 [[provides.wallpaperPicker]]
 id = "gokko-wallpapers"
-name = "MacShell Wallpapers"
+name = "Gokko Wallpapers"
 description = "MacShell's Liquid Glass wallpaper picker; Ryogami applies the choice."
 entry = "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml"
 
 [[provides.overview]]
 id = "gokko-switcher"
-name = "MacShell Window Switcher"
+name = "Gokko Window Switcher"
 description = "MacShell's app switcher: each press moves to the next app."
 entry = "qml/components/overview/gokko-switcher/Main.qml"
 
 [[provides.osd]]
 id = "gokko-osd"
-name = "MacShell Volume and Brightness"
+name = "Gokko Volume and Brightness"
 description = "MacShell's volume and brightness popup."
 entry = "qml/components/osd/gokko-osd/Main.qml"
 
 [[provides.lockscreen]]
 id = "gokko-lock"
-name = "MacShell Lock Screen"
+name = "Gokko Lock Screen"
 description = "MacLock's lock screen inside Ryoku's lock."
 entry = "qml/components/lockscreen/gokko-lock/Main.qml"
 
 [[provides.desktopWidgets]]
 id = "gokko-widgets"
-name = "MacShell Widgets"
+name = "Gokko Widgets"
 description = "MacShell's weather, calendar, clock, player and picture widgets."
 roster = "qml/components/desktopWidgets/gokko-widgets/roster.json"
 widget = "qml/components/desktopWidgets/gokko-widgets/Widget.qml"
 
 [[provides.preset]]
 id = "gokko-default"
-name = "MacShell"
-description = "Every MacShell part together."
+name = "Gokko"
+description = "Every Gokko part together, as MacShell runs."
 file = "data/presets/gokko-default.json"

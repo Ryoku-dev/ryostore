@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # open-folder.sh <dir>: opens a folder in a GRAPHICAL file manager.
 #   1. the system default for inode/directory, unless it is a terminal program (ranger, yazi, nnn, ... -> Terminal=true)
 #   2. any other registered FILE MANAGER (Categories=FileManager) that is not a terminal program

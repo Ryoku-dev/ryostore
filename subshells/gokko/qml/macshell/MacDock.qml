@@ -35,15 +35,6 @@ Scope {
 
     // shared helpers from shell.qml (window geometry poller, wallpaper lookup)
     property var hub: null
-    property bool enhancedCustomization: false
-    readonly property var enhancement: enhancedLoader.item
-    Loader {
-        id: enhancedLoader
-        active: root.settingsReady && root.enhancedCustomization && !!root.hub?.supportsEnhancement
-            && (root.dockEnabled || root.hub.dockUsers === 0)
-        source: active ? root.hub.enhancementSource : ""
-        onLoaded: item.runtime = root.hub
-    }
     property bool dockEnabled: true      // false = no Dock at all (settings window stays available)
     property bool settingsEnabled: true  // false = keep the System Settings window closed
     property bool desktopIcons: true     // show files, folders and .desktop shortcuts from the XDG Desktop directory
@@ -687,25 +678,35 @@ Scope {
 
         // grouped like macOS System Settings (sec = sidebar section; a gap is drawn between sections)
         readonly property var panes: [
+            // 1 · Connectivity
+            { id: "wifi",       sec: 1, name: "Wi-Fi",           wg: "wifi",       c1: "#3D9BFF", c2: "#0A6CFF", keys: "wireless network internet ssid join" },
+            { id: "bluetooth",  sec: 1, name: "Bluetooth",       wg: "bluetooth",  c1: "#3D9BFF", c2: "#0A6CFF", keys: "devices pair headphones mouse keyboard" },
+            { id: "network",    sec: 1, name: "Network",         wg: "ethernet",   c1: "#3D9BFF", c2: "#0A6CFF", keys: "ethernet ip address vpn tailscale connection" },
             // 2 · System
             { id: "general",    sec: 2, name: "General",         glyph: "behavior", c1: "#8E8E93", c2: "#636366", keys: "language shell enable disable dock menu bar panel show hide off on" },
             { id: "appearance", sec: 2, name: "Appearance",      glyph: "appearance", c1: "#3A3A3C", c2: "#1C1C1E", keys: "theme dark light auto mode accent color glass liquid apple style blur font spotlight top bar menus" },
             { id: "wallpaper",  sec: 2, name: "Wallpaper",       glyph: "wallpaper", c1: "#5AC8FA", c2: "#007AFF", keys: "wallpaper background picture image video animated live motion desktop dynamic" },
             { id: "displays",   sec: 2, name: "Displays",        wg: "sun",        c1: "#3D9BFF", c2: "#0A6CFF", keys: "brightness night shift monitor resolution refresh scale" },
+            { id: "battery",    sec: 2, name: "Battery",         wg: "bolt",       c1: "#4CD964", c2: "#28A745", keys: "power energy charge profile performance game mode gaming fullscreen" },
             // 3 · Desktop
             { id: "dock",       sec: 3, name: "Desktop & Dock",  glyph: "dock",     c1: "#2C2C2E", c2: "#1C1C1E", keys: "size icon magnification zoom spacing margin distance corner radius round square edge hide auto labels indicators bounce trash monitor preview app switcher alt tab" },
             { id: "menubar",    sec: 3, name: "Menu Bar",        glyph: "menubar",  c1: "#3D9BFF", c2: "#0A6CFF", keys: "panel bar height clock date seconds 24 hour battery tray search spotlight week monday style liquid bluetooth screenshots" },
             { id: "controlcenter", sec: 3, name: "Control Center", wg: "cc",       c1: "#8E8E93", c2: "#636366", keys: "modules tiles controls" },
+            { id: "widgets",    sec: 3, name: "Widgets",         glyph: "widgets",  c1: "#FF9F0A", c2: "#FF7A00", keys: "desktop widgets weather clock calendar player image photo add remove arrange edit size temperature fahrenheit celsius city location" },
             // 4 · Notifications & Sound
             { id: "notifications", sec: 4, name: "Notifications", wg: "bell",      c1: "#FF5E57", c2: "#E8342A", keys: "alerts banners popups do not disturb screenshot" },
             { id: "sound",      sec: 4, name: "Sound",           wg: "speaker",    c1: "#FF5E7E", c2: "#E8344F", keys: "volume output input microphone speakers headphones effects ui sounds" },
             { id: "focus",      sec: 4, name: "Focus",           wg: "moon",       c1: "#7D7AFF", c2: "#5856D6", keys: "do not disturb keep awake sleep" },
+            // 5 · Security & Accounts
+            { id: "lockscreen", sec: 5, name: "Lock Screen",     wg: "lock",       c1: "#3A3A3C", c2: "#1C1C1E", keys: "lock password album lyrics media clock" },
+            { id: "users",      sec: 5, name: "Users & Groups",  wg: "smile",      c1: "#3D9BFF", c2: "#0A6CFF", keys: "account user name picture avatar" },
             // 6 · Input
+            { id: "keyboard",   sec: 6, name: "Keyboard",        wg: "keyboard",   c1: "#A7A7AD", c2: "#7C7C82", keys: "repeat rate delay layout typing" },
             { id: "mouse",      sec: 6, name: "Mouse",           wg: "mouse",      c1: "#A7A7AD", c2: "#7C7C82", keys: "tracking speed scroll natural" },
             { id: "trackpad",   sec: 6, name: "Trackpad",        wg: "trackpad",   c1: "#A7A7AD", c2: "#7C7C82", keys: "tap click natural scroll touchpad gestures" },
             // 7 · Apps & About
             { id: "apps",       sec: 7, name: "Applications",    glyph: "apps",     c1: "#FFB340", c2: "#FF9500", keys: "pinned apps keep remove reset dock" },
-            { id: "about",      sec: 7, name: "About",           glyph: "about",    c1: "#A7A7AD", c2: "#7C7C82", keys: "reset macshell credits" }
+            { id: "about",      sec: 7, name: "About",           glyph: "about",    c1: "#A7A7AD", c2: "#7C7C82", keys: "version reset config folder macdock macbar macshell" }
         ]
 
         readonly property var filtered: {
@@ -1181,12 +1182,13 @@ Scope {
                     }
                 }
 
-                // Account summary
+                // account card (macOS: your name + picture at the top of the sidebar) → Users & Groups
                 Rectangle {
                     id: acct
                     x: 10; y: 90; width: parent.width - 20; height: 52; radius: 10
                     visible: prefsWindow.query === ""
-                    color: "transparent"
+                    readonly property int idx: { for (var i = 0; i < prefsWindow.panes.length; i++) if (prefsWindow.panes[i].id === "users") return i; return 0; }
+                    color: prefsWindow.cur === idx ? (prefsWindow.active ? pal.accent : pal.selInactive) : (acctMa.containsMouse ? pal.hover : "transparent")
                     Item {
                         id: acctPic
                         x: 6; anchors.verticalCenter: parent.verticalCenter; width: 38; height: 38
@@ -1200,9 +1202,10 @@ Scope {
                     }
                     Column {
                         x: 52; anchors.verticalCenter: parent.verticalCenter
-                        Text { text: root.userName; color: pal.text; font.family: root.fontForWeight(Font.DemiBold, pal.fam); font.pixelSize: 13; font.weight: Font.DemiBold }
-                        Text { text: I18n.tr("Local Account"); color: pal.text2; font.family: root.fontForWeight(Font.Normal, pal.fam); font.pixelSize: 11 }
+                        Text { text: root.userName; color: prefsWindow.cur === acct.idx && prefsWindow.active ? "white" : pal.text; font.family: root.fontForWeight(Font.DemiBold, pal.fam); font.pixelSize: 13; font.weight: Font.DemiBold }
+                        Text { text: I18n.tr("Local Account"); color: prefsWindow.cur === acct.idx && prefsWindow.active ? Qt.rgba(1, 1, 1, 0.8) : pal.text2; font.family: root.fontForWeight(Font.Normal, pal.fam); font.pixelSize: 11 }
                     }
+                    MouseArea { id: acctMa; anchors.fill: parent; hoverEnabled: true; onClicked: prefsWindow.go(acct.idx) }
                 }
 
                 // pane list (scrolls; sections separated by a gap, like System Settings)
@@ -1429,10 +1432,11 @@ Scope {
                     y: 58
                     width: flick.width - 44
                     sourceComponent: ({
+                        wifi: paneWifi, bluetooth: paneBt, network: paneNetwork, battery: paneBattery,
                         general: paneGeneral, appearance: paneAppearance, controlcenter: paneCC, dock: paneDesktopDock,
                         displays: paneDisplays, menubar: paneMenuBar, wallpaper: paneWallpaper,
                         notifications: paneNotif, sound: paneSound, focus: paneFocus,
-                        mouse: paneMouse, trackpad: paneTrackpad,
+                        widgets: paneWidgets, lockscreen: paneLock, users: paneUsers, keyboard: paneKeyboard, mouse: paneMouse, trackpad: paneTrackpad,
                         apps: paneApps, about: paneAbout
                     })[prefsWindow.panes[prefsWindow.cur].id]
                     onLoaded: fadeIn.restart()
@@ -1496,17 +1500,6 @@ Scope {
                         title: I18n.tr("Dock")
                         subtitle: I18n.tr("Show the Dock at the bottom of the screen")
                         SSwitch { t: pal; checked: root.dockEnabled; onToggled: v => root.dockEnabled = v }
-                    }
-                    SRow {
-                        t: pal
-                        visible: !!root.hub?.supportsEnhancement
-                        title: "Enhanced customization"
-                        subtitle: enhancedLoader.status === Loader.Error ? "Enhanced Dock unavailable. Using the standard Dock." : "Use a customizable Dock with Launchpad. Spotlight stays your launcher."
-                        SSwitch {
-                            t: pal
-                            checked: root.enhancedCustomization
-                            onToggled: v => root.enhancedCustomization = v
-                        }
                     }
                     SRow {
                         t: pal
@@ -1578,7 +1571,16 @@ Scope {
                             onPicked: i => { if (root.bar) root.bar.barStyle = (i === 1 ? "liquid" : "blur"); }
                         }
                     }
-
+                    SRow {
+                        t: pal
+                        title: I18n.tr("Liquid Glass bar")
+                        subtitle: I18n.tr("The menu bar strip itself is Liquid Glass, refracting the wallpaper and windows under it (needs Apple Liquid Glass style)")
+                        SSwitch {
+                            t: pal
+                            checked: root.bar ? root.bar.barGlass : true
+                            onToggled: v => { if (root.bar) root.bar.barGlass = v; }
+                        }
+                    }
                 }
 
                 SCard {
@@ -1694,6 +1696,23 @@ Scope {
                                 t: pal; text: I18n.tr("Clear")
                                 onClicked: { if (root.bar) root.bar.barCustomLogoPath = ""; }
                             }
+                        }
+                    }
+                }
+
+                SCard {
+                    t: pal
+                    SRow {
+                        t: pal
+                        title: I18n.tr("Bar background")
+                        subtitle: I18n.tr("A separate layer (macbarbg) so Hyprland can blur it. Needs: layerrule = blur, macbarbg")
+                        SSlider {
+                            t: pal
+                            from: 0; to: 0.6; stepSize: 0.01
+                            value: root.bar ? root.bar.barBgOpacity : 0.10
+                            leftLabel: I18n.tr("Hidden"); rightLabel: I18n.tr("Tinted")
+                            resetValue: 0.10
+                            onMoved: v => { if (root.bar) root.bar.barBgOpacity = v; }
                         }
                     }
                 }
@@ -4032,12 +4051,12 @@ Scope {
                     t: pal
                     Item {
                         width: parent.width
-                        height: 154
+                        height: 176
                         Image {
                             x: (parent.width - width) / 2
                             y: 16
                             width: 84; height: 84
-                            source: Qt.resolvedUrl("assets/ryoku-macshell-logo.png")
+                            source: Qt.resolvedUrl("assets/macshell-logo.png")
                             sourceSize.width: 256; sourceSize.height: 256
                             fillMode: Image.PreserveAspectFit
                             smooth: true; mipmap: true
@@ -4052,7 +4071,38 @@ Scope {
                             font.pixelSize: 21
                             font.weight: Font.DemiBold
                         }
+                        Text {
+                            y: 138
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
+                            text: I18n.tr("Version 0.5.3 \u2022 Hyprland \u2022 Quickshell")
+                            color: pal.text2
+                            font.family: root.fontForWeight(Font.Normal, pal.fam)
+                            font.pixelSize: 12
+                        }
+                    }
+                }
 
+                SCard {
+                    t: pal
+                    SRow {
+                        t: pal
+                        title: I18n.tr("Configuration")
+                        Text {
+                            text: "~/.config/macdock"
+                            color: pal.text2
+                            font.family: root.fontForWeight(Font.Normal, pal.fam)
+                            font.pixelSize: 13
+                        }
+                    }
+                    SRow {
+                        t: pal
+                        title: I18n.tr("Open configuration folder")
+                        SButton {
+                            t: pal
+                            text: I18n.tr("Open")
+                            onClicked: Quickshell.execDetached(["xdg-open", root.configDir])
+                        }
                     }
                 }
 
@@ -4098,13 +4148,15 @@ Scope {
                     t: pal
                     Repeater {
                         model: [
-                            { img: "assets/credits/aethctl.png", name: "aethctl", gh: "aethctl",
-                              role: "Creator of Enhanced Customization - Ryoku integration, Dock enhancements, widgets, Launchpad and Liquid Glass" }
+                            { img: "assets/credits/0-ss.jpg", name: "Rickky", gh: "0-ss",
+                              role: "Owner — the menu bar, the Dock, the Liquid Glass the widgets and more... The one who actually knew what he was doing" },
+                            { img: "assets/credits/vsoultann.png", name: "vSuol", gh: "vsoultann",
+                              role: "Contributors — improved the Settings app, and most of the bugs you would find" }
                         ]
                         delegate: Item {
                             id: cr
                             required property var modelData
-                            width: parent.width; height: Math.max(72, crText.implicitHeight + 24)
+                            width: parent.width; height: 72
                             Rectangle { visible: cr.y > 0.5; x: 14; width: parent.width - 14; height: 1; color: pal.sep }
                             Item {
                                 id: crPic
@@ -4122,7 +4174,6 @@ Scope {
                                 Rectangle { anchors.fill: parent; radius: width / 2; color: "transparent"; border.width: 1; border.color: pal.cardBorder }
                             }
                             Column {
-                                id: crText
                                 x: 70; anchors.verticalCenter: parent.verticalCenter
                                 width: parent.width - 70 - 90
                                 spacing: 2
@@ -4143,7 +4194,7 @@ Scope {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     topPadding: 4
-                    text: "Based on MacShell by Rickky, vSuol and contributors.\nAdapted for Ryoku."
+                    text: I18n.tr("Designed by Rick.\nRebuilt on Linux by two people who could not afford the Mac.")
                     color: pal.text3; font.family: root.fontForWeight(Font.Normal, pal.fam); font.pixelSize: 11
                 }
 
@@ -4236,8 +4287,8 @@ Scope {
             appearanceMode = bar.appearanceMode;
         }
         if (pane !== undefined && pane !== "") {
-            var index = prefsWindow.panes.findIndex(p => p.id === pane);
-            prefsWindow.go(index < 0 ? 0 : index);
+            for (var i = 0; i < prefsWindow.panes.length; i++)
+                if (prefsWindow.panes[i].id === pane) { prefsWindow.go(i); break; }
         }
         prefsWindow.visible = true;
         prefsWindow.requestActivate();
@@ -4255,7 +4306,6 @@ Scope {
     }
 
     function resetSettings() {
-        enhancedCustomization = false;
         dockEnabled = true;
         settingsEnabled = true;
         if (bar) {
@@ -4278,7 +4328,7 @@ Scope {
     }
 
     // ── settings persistence (~/.config/macdock/settings.json) ──
-    readonly property string settingsSig: [enhancedCustomization, dockEnabled, settingsEnabled, desktopIcons, desktopIconSize, iconSize, magnification, magnificationEnabled, spacing, margin,
+    readonly property string settingsSig: [dockEnabled, settingsEnabled, desktopIcons, desktopIconSize, iconSize, magnification, magnificationEnabled, spacing, margin,
         cornerRadius, darkMode, appearanceMode, glassOpacity, glassBlur, glassLiquid, dockStyle, wallpaperPath, String(accent), fontFamily, hideMode, hideDelay, monitor,
         showTrash, showLabels, showIndicators, bounceOnLaunch, showThumbs, windowCapture, glassLive, iconTint, iconTintColor, iconTintStrength].join("|")
     property bool settingsReady: false
@@ -4289,7 +4339,7 @@ Scope {
 
     function saveSettings() {
         var o = {
-            enhancedCustomization: enhancedCustomization, dockEnabled: dockEnabled, settingsEnabled: settingsEnabled, desktopIcons: desktopIcons, desktopIconSize: desktopIconSize, iconSize: iconSize, magnification: magnification, magnificationEnabled: magnificationEnabled,
+            dockEnabled: dockEnabled, settingsEnabled: settingsEnabled, desktopIcons: desktopIcons, desktopIconSize: desktopIconSize, iconSize: iconSize, magnification: magnification, magnificationEnabled: magnificationEnabled,
             spacing: spacing, margin: margin, cornerRadius: cornerRadius,
             darkMode: darkMode, appearanceMode: appearanceMode, glassOpacity: glassOpacity, dockStyle: dockStyle, wallpaperPath: wallpaperPath, glassDebug: glassDebug,
             glassRim: glassRim, glassGrain: glassGrain, glassLiquid: glassLiquid, glassBlur: glassBlur,
@@ -4305,7 +4355,6 @@ Scope {
 
     function applySettings(o) {
         if (!o || typeof o !== "object") return;
-        root.enhancedCustomization = o.enhancedCustomization === true;
         var keys = ["dockEnabled", "settingsEnabled", "desktopIcons", "desktopIconSize", "iconSize", "magnification", "magnificationEnabled", "spacing", "margin", "cornerRadius",
                     "darkMode", "appearanceMode", "glassOpacity", "dockStyle", "wallpaperPath", "glassDebug", "glassRim", "glassGrain", "glassLiquid", "glassBlur", "accent", "fontFamily", "hideMode", "hideDelay", "monitor",
                     "showTrash", "showLabels", "showIndicators", "bounceOnLaunch", "showThumbs", "windowCapture", "glassLive", "iconTint", "iconTintColor", "iconTintStrength"];
@@ -4396,9 +4445,9 @@ Scope {
     }
     // icon of a dock cell; the Trash switches to the "full" icon while there is something in it
     function cellIconSrc(it) {
-        if (it && it.special === "trash") {
-            const full = trashFull ? Quickshell.iconPath("user-trash-full", true) : "";
-            return full || Quickshell.iconPath("user-trash", true) || Qt.resolvedUrl("assets/trash.svg");
+        if (it && it.special === "trash" && trashFull) {
+            var p = Quickshell.iconPath("user-trash-full", true);
+            if (p !== "") return p;
         }
         return iconSrc(it ? it.icon : "");
     }
@@ -4847,7 +4896,7 @@ Scope {
 
     // live window geometry for the backdrop compositor (polled only while Liquid Glass is on)
     readonly property var glassClients: hub ? hub.glassClients : []
-    Binding { target: root.hub; property: "dockWantsGeo"; value: root.liquidActive && ((!root.enhancement && root.dockEnabled) || prefsWindow.visible) }
+    Binding { target: root.hub; property: "dockWantsGeo"; value: root.liquidActive && (root.dockEnabled || prefsWindow.visible) }
     // window captures are admitted by the shared gate in shell.qml (hub.tlFor): 0.2 s after a window appears, one every 110 ms
 
     // ── smart hide: which monitors have a non-floating window on their active workspace ──
@@ -4955,7 +5004,7 @@ Scope {
     readonly property var dockWindows: dockVariants.instances    // Ryoku: each output's Dock window, for the dock contract's `surface`
     Variants {
         id: dockVariants
-        model: (root.settingsReady && root.dockEnabled && !root.enhancement) ? Quickshell.screens : []
+        model: (root.settingsReady && root.dockEnabled) ? Quickshell.screens : []
 
         PanelWindow {
             id: win

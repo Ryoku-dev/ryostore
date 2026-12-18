@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # open-path.sh <path>: opens a file or folder from Spotlight.
 #   folder      -> the file manager
 #   *.AppImage  -> made executable if needed, then started (extract-and-run when FUSE is missing)
