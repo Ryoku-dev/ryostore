@@ -12,6 +12,9 @@ Rectangle {
     property bool externalHovered: false
     property bool externalPressed: false
     property bool selectedOverridesHover: false
+    property bool hoverScaleOnly: false
+    property string clickSound: "ui.click"
+    property string hoverSound: "ui.hover"
 
     property color idleColor: Theme.surface
     property color hoverColor: Theme.surfaceHi
@@ -19,6 +22,7 @@ Rectangle {
     property color selectedColor: Theme.accent
     property color focusColor: hoverColor
     property color disabledColor: idleColor
+    property color disabledSelectedColor: selectedColor
 
     property color foregroundColor: Theme.fg
     property color hoverForegroundColor: Theme.onAccentColor
@@ -26,6 +30,7 @@ Rectangle {
     property color selectedForegroundColor: Theme.onAccentColor
     property color focusForegroundColor: foregroundColor
     property color disabledForegroundColor: Theme.fgMuted
+    property color disabledSelectedForegroundColor: selectedForegroundColor
 
     property real hoverScaleDelta: 0.008
     property real pressScaleDelta: 0.030
@@ -38,24 +43,24 @@ Rectangle {
     property bool expandedVisual: false
     property real hoverFadeAmount: 0.0
     readonly property real horizontalScale: 1
-        + motion.hoverProgress * hoverXScaleDelta
+        + motion.hoverProgress * (hoverScaleOnly ? 0 : hoverXScaleDelta)
         - motion.pressProgress * pressXScaleDelta
     property real disabledOpacity: 0.45
 
     readonly property bool hovered: interactive ? hitArea.containsMouse : externalHovered
     readonly property bool pressed: interactive ? hitArea.pressed : externalPressed
     readonly property bool selectedWins: selected && selectedOverridesHover
-    readonly property color targetBackground: !enabled ? disabledColor
+    readonly property color targetBackground: !enabled ? (selected ? disabledSelectedColor : disabledColor)
         : pressed ? pressedColor
         : selectedWins ? selectedColor
-        : hovered ? hoverColor
+        : hovered && !hoverScaleOnly ? hoverColor
         : focused ? focusColor
         : selected ? selectedColor
         : idleColor
-    readonly property color targetForeground: !enabled ? disabledForegroundColor
+    readonly property color targetForeground: !enabled ? (selected ? disabledSelectedForegroundColor : disabledForegroundColor)
         : pressed ? pressedForegroundColor
         : selectedWins ? selectedForegroundColor
-        : hovered ? hoverForegroundColor
+        : hovered && !hoverScaleOnly ? hoverForegroundColor
         : focused ? focusForegroundColor
         : selected ? selectedForegroundColor
         : foregroundColor
@@ -111,7 +116,7 @@ Rectangle {
         radius: root.radius
         color: root.targetBackground
         opacity: Math.max(0, Math.min(1,
-            1 - root.hoverFadeAmount + motion.hoverProgress * root.hoverFadeAmount))
+            root.hoverScaleOnly ? 1 : 1 - root.hoverFadeAmount + motion.hoverProgress * root.hoverFadeAmount))
 
         // Animate background color transition across interactive states.
         Behavior on color {
@@ -157,7 +162,7 @@ Rectangle {
         selected: root.selected
         focused: root.focused
         available: root.enabled
-        hoverScaleDelta: root.hoverScaleDelta
+        hoverScaleDelta: root.hoverScaleOnly ? 0.05 : root.hoverScaleDelta
         pressScaleDelta: root.pressScaleDelta
         selectedScaleDelta: root.selectedScaleDelta
     }
@@ -180,6 +185,12 @@ Rectangle {
         enabled: root.interactive && root.enabled
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        onClicked: root.clicked()
+        onEntered: {
+            if (root.hoverSound.length > 0) SoundEffects.play(root.hoverSound)
+        }
+        onClicked: {
+            if (root.clickSound.length > 0) SoundEffects.play(root.clickSound)
+            root.clicked()
+        }
     }
 }

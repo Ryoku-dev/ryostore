@@ -69,6 +69,10 @@ QtObject {
     readonly property int hakuMenuOpenDuration: 360
     // Haku menu close duration.
     readonly property int hakuMenuCloseDuration: 308
+    // Haku menu expand open duration.
+    readonly property int hakuMenuExpandOpenDuration: 260
+    // Haku menu expand close duration.
+    readonly property int hakuMenuExpandCloseDuration: 210
     // Haku menu open curve.
     readonly property list<real> hakuMenuOpenCurve: [0.88, 1.31, 0.25, 0.98, 1, 1]
     // Haku menu close curve.
@@ -170,4 +174,7 @@ QtObject {
     readonly property int taskConfirmationMorphDuration: 400
     readonly property list<real> taskConfirmationMorphCurve: [0.22, 1.0, 0.36, 1.0, 1, 1]
     readonly property int taskBarFillDuration: 180
+
+    // Bottom-edge hover dwell delay (ms) before opening the Agent layer.
+    readonly property int agentTriggerDelayMs: 2000
 }
