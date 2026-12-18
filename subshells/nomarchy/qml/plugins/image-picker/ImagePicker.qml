@@ -470,7 +470,7 @@ Item {
       if (rows) {
         openBackgroundRows()
       } else {
-        Util.notify(Commons.I18n.t("theme.noBackground"))
+        Util.execDetached("omarchy-notification-send \"$(omarchy-i18n theme.noBackground)\" -t 2000")
       }
     } else if (changed && backgroundMode && opened) {
       if (rows) {
@@ -480,7 +480,7 @@ Item {
       } else {
         backgroundMode = false
         root.opened = false
-        Util.notify(Commons.I18n.t("theme.noBackground"))
+        Util.execDetached("omarchy-notification-send \"$(omarchy-i18n theme.noBackground)\" -t 2000")
       }
     }
   }

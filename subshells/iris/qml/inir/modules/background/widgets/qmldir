@@ -25,3 +25,8 @@ singleton DesktopWidgetRegistry 1.0 DesktopWidgetRegistry.qml
 WidgetShapePicker 1.0 WidgetShapePicker.qml
 
 WidgetInputMask 1.0 WidgetInputMask.qml
+WidgetLook 1.0 WidgetLook.qml
+WidgetPlate 1.0 WidgetPlate.qml
+singleton DesktopWidgetLook 1.0 DesktopWidgetLook.qml
+singleton DesktopWidgetOptions 1.0 DesktopWidgetOptions.qml
+OrganicEdgeConfig 1.0 OrganicEdgeConfig.js

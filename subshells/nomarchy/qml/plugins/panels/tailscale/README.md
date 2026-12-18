@@ -7,7 +7,7 @@ Native Omarchy bar widget for Tailscale.
 - Shows Tailscale connection state in the bar
 - Left click opens a keyboard-friendly panel
 - Right click toggles Tailscale on/off
-- Add, rename, and switch between Tailscale connections
+- Switch between available Tailscale connections when multiple are available
 - Browse machines from `tailscale status --json`
 - Copy a machine's Tailscale IP, host name, or DNS name
 - Send files to a machine with Taildrop, when the tailnet allows file sharing
@@ -22,7 +22,6 @@ Inside the panel:
 - `n`: copy selected peer name
 - `d`: copy selected peer DNS name
 - `s`: send files to selected peer
-- `a`: add a Tailscale account
 - `t`: toggle Tailscale
 - `r`: refresh status
 - `esc`: close

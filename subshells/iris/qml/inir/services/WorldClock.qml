@@ -85,6 +85,79 @@ Singleton {
     property bool _refreshQueued: false
     property string _offsetText: ""
 
+    // Faces ask for the zones they show, independent of the desktop World Clock widget.
+    property var _watchCounts: ({})
+    property var watchedOffsets: ({})
+    property bool _watchRunning: false
+    property bool _watchQueued: false
+    property var _watchKeys: []
+    property int _watchIndex: 0
+    property var _watchNext: ({})
+    property string _watchText: ""
+
+    function want(tz: string): void {
+        const zone = String(tz ?? "")
+        if (zone.length === 0) return
+        const next = Object.assign({}, root._watchCounts)
+        next[zone] = Number(next[zone] ?? 0) + 1
+        root._watchCounts = next
+        root._refreshWatched()
+    }
+    function release(tz: string): void {
+        const zone = String(tz ?? "")
+        if (!(zone in root._watchCounts)) return
+        const next = Object.assign({}, root._watchCounts)
+        if (Number(next[zone] ?? 0) <= 1) delete next[zone]
+        else next[zone] = Number(next[zone]) - 1
+        root._watchCounts = next
+        root._refreshWatched()
+    }
+    function offsetOf(tz: string): var {
+        const zone = String(tz ?? "")
+        if (Object.prototype.hasOwnProperty.call(root.watchedOffsets, zone))
+            return root.watchedOffsets[zone]
+        const index = Array.from(root.timezones).indexOf(zone)
+        return index >= 0 && index < root.offsetsMinutes.length ? root.offsetsMinutes[index] : undefined
+    }
+    function _refreshWatched(): void {
+        const keys = Object.keys(root._watchCounts)
+        if (keys.length === 0) { root.watchedOffsets = ({}); return }
+        if (root._watchRunning) { root._watchQueued = true; return }
+        root._watchRunning = true
+        root._watchQueued = false
+        root._watchKeys = keys
+        root._watchIndex = 0
+        root._watchNext = ({})
+        root._runWatchOffset()
+    }
+    function _runWatchOffset(): void {
+        if (root._watchIndex >= root._watchKeys.length) {
+            root.watchedOffsets = Object.assign({}, root._watchNext)
+            root._watchRunning = false
+            if (root._watchQueued) root._refreshWatched()
+            return
+        }
+        root._watchText = ""
+        watchProc.exec({ command: ["date", "+%z"], environment: ({ TZ: String(root._watchKeys[root._watchIndex] ?? "UTC") }) })
+    }
+    function _applyWatchOffset(): void {
+        const match = root._watchText.match(/^([+-])(\d{2})(\d{2})$/)
+        const offset = match ? (match[1] === "-" ? -1 : 1) * (parseInt(match[2]) * 60 + parseInt(match[3])) : 0
+        const next = Object.assign({}, root._watchNext)
+        next[String(root._watchKeys[root._watchIndex] ?? "UTC")] = offset
+        root._watchNext = next
+        root._watchIndex++
+        Qt.callLater(root._runWatchOffset)
+    }
+    Process {
+        id: watchProc
+        stdout: StdioCollector {
+            id: watchCollector
+            onStreamFinished: root._watchText = watchCollector.text.trim()
+        }
+        onExited: root._applyWatchOffset()
+    }
+
     function refreshOffsets(): void {
         if (!root.enabled)
             return;
@@ -137,9 +210,9 @@ Singleton {
 
     Timer {
         interval: 5 * 60 * 1000
-        running: root.enabled
+        running: root.enabled || Object.keys(root._watchCounts).length > 0
         repeat: true
-        onTriggered: root.refreshOffsets()
+        onTriggered: { root.refreshOffsets(); root._refreshWatched() }
     }
 
     Process {

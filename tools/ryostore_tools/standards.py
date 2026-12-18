@@ -52,6 +52,22 @@ ACCESS: dict[str, tuple[str, re.Pattern[str]]] = {
 }
 
 
+# NixOS has only /bin/sh and /usr/bin/env, so any other fixed interpreter path fails there
+FIXED_INTERPRETER = re.compile(rb"#![ \t]*(/(?:usr/)?bin/(bash|zsh|fish|python3?|node|perl))(?=[ \t\r\n]|$)")
+
+
+def interpreter_problems(item: Path) -> list[str]:
+    found = []
+    for path in sorted(item.rglob("*")):
+        if path.is_symlink() or not path.is_file() or ".git" in path.relative_to(item).parts:
+            continue
+        with path.open("rb") as file:
+            match = FIXED_INTERPRETER.match(file.readline(256))
+        if match:
+            found.append(f"{path.relative_to(item).as_posix()}:1: start it with #!/usr/bin/env {match[2].decode()}; {match[1].decode()} is missing on NixOS")
+    return found
+
+
 def access_text(access: dict[str, str]) -> str:
     """The lines the Store shows under an item's description."""
     if not access:
@@ -198,6 +214,7 @@ def problems(item: Path, provides: dict[str, Any] | None = None) -> list[str]:
     for path in sorted((item / "qml").rglob("*.qml")):
         where = path.relative_to(item).as_posix()
         found.extend(f"{where}: takes {chord}, which belongs to Ryoku" for chord in reserved_registrations(where, path.read_bytes()))
+    found.extend(interpreter_problems(item))
     found.extend(readme_problems(item))
     found.extend(preview_problems(item, metadata))
     return found

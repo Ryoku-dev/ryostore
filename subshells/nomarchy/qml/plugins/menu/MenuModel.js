@@ -40,9 +40,7 @@ function normalizeItem(id, raw) {
     when: value.when || "",
     checked: value.checked || "",
     disabled: value.disabled || "",
-    alt: value.alt || "",
-    ctrl: value.ctrl || "",
-    important: value.important === true
+    alt: value.alt || ""
   }
 }
 
@@ -113,7 +111,7 @@ function mergeMenuSources(defaultItems, userItems, rootLabel) {
   }
 
   if (!nextItems.root) {
-    nextItems.root = { id: "root", parent: "", kind: "menu", icon: "", iconFont: "", label: (typeof rootLabel === "string" && rootLabel) ? rootLabel : "Go", title: "", target: "", description: "", aliases: [], searchTerms: [], when: "", checked: "", disabled: "", action: "", provider: "", alt: "", ctrl: "", important: false }
+    nextItems.root = { id: "root", parent: "", kind: "menu", icon: "", iconFont: "", label: (typeof rootLabel === "string" && rootLabel) ? rootLabel : "Go", title: "", target: "", description: "", aliases: [], searchTerms: [], when: "", checked: "", disabled: "", action: "", provider: "", alt: "" }
     nextOrder.unshift("root")
   }
   for (var k3 = 0; k3 < nextOrder.length; k3++) nextItems[nextOrder[k3]].order = k3
@@ -281,17 +279,15 @@ function childCount(items, itemOrder, id) {
   return count
 }
 
-// `alt:` and `ctrl:` name another action entry that stands in for this row
-// while Alt or Ctrl is held: Reboot becomes Reboot to BIOS with Alt, and
-// Reboot into Tiny with Ctrl. The stand-in is an ordinary entry, so it
-// translates, searches, and routes like any other; it is only kept out of its
-// submenu's list, where it would duplicate the row it replaces. A stand-in
-// whose `when:` fails, or whose `disabled:` succeeds, leaves the row as it is.
-// `modifier` is "alt" (the default) or "ctrl".
-function altVariant(items, whenResults, disabledResults, entry, modifier) {
-  var ref = entry ? entry[modifier || "alt"] : ""
-  if (!ref) return null
-  var variant = item(items, ref)
+// `alt:` names another action entry that stands in for this row while
+// Alt is held: Reboot becomes Reboot to BIOS. The stand-in is an ordinary
+// entry, so it translates, searches, and routes like any other; it is only
+// kept out of its submenu's list, where it would duplicate the row it
+// replaces. A stand-in whose `when:` fails, or whose `disabled:` succeeds,
+// leaves the row as it is.
+function altVariant(items, whenResults, disabledResults, entry) {
+  if (!entry || !entry.alt) return null
+  var variant = item(items, entry.alt)
   if (!variant || variant.kind !== "action") return null
   if (variant.when && whenResults && whenResults[variant.id] === false) return null
   if (isDisabled(disabledResults, variant)) return null
@@ -305,12 +301,8 @@ function altVariantIds(items, itemOrder) {
   var order = Array.isArray(itemOrder) ? itemOrder : []
   for (var i = 0; i < order.length; i++) {
     var entry = item(items, order[i])
-    if (!entry) continue
-    var refs = [entry.alt, entry.ctrl]
-    for (var r = 0; r < refs.length; r++) {
-      var variant = refs[r] ? item(items, refs[r]) : null
-      if (variant && variant.kind === "action") ids[variant.id] = true
-    }
+    var variant = entry && entry.alt ? item(items, entry.alt) : null
+    if (variant && variant.kind === "action") ids[variant.id] = true
   }
   return ids
 }
@@ -383,15 +375,6 @@ function termInSearchWords(term, text) {
   return false
 }
 
-function termPrefixesWord(term, text) {
-  if (!term) return false
-  var words = String(text || "").toLowerCase().split(/\s+/)
-  for (var i = 0; i < words.length; i++) {
-    if (words[i].indexOf(term) === 0) return true
-  }
-  return false
-}
-
 function descriptionTextMatches(query, text) {
   var terms = String(query || "").toLowerCase().trim().split(/\s+/)
   for (var i = 0; i < terms.length; i++) {
@@ -430,10 +413,6 @@ function searchScore(items, entry, query) {
   // for Zen Browser) beats exact-labeled menu entries like Install > Zen.
   else if (entry.kind === "app" && label.split(/\s+/).indexOf(needle) >= 0) score = 0
   else if (label.indexOf(needle) === 0) score = 10
-  // "chro" in "Google Chrome" is a word prefix, not a label prefix, so it
-  // would otherwise score as a contains-match and lose to Setup > Chrome.
-  // Just under a label prefix, so "vi" still puts Vim above Document Viewer.
-  else if (entry.kind === "app" && termPrefixesWord(needle, label)) score = 12
   else if (label.indexOf(needle) >= 0) score = 30
   else if (nameText.indexOf(needle) >= 0) score = 40
   else if (descriptionTextMatches(needle, descriptionText)) score = 60
@@ -441,9 +420,6 @@ function searchScore(items, entry, query) {
   // App rows sort after all menu items, so they lose the tiebreak below to an
   // equal match. Outrank those, but stay inside the tier so better ones win.
   if (entry.kind === "app") score -= 5
-
-  // An important entry wins ties with equal matches, never a better match.
-  if (entry.important) score -= 1
 
   // Within a tier, a shallower entry wins ("abou" finds System > About before
   // Appearance > Branding > About); at equal depth a submenu beats an action.
@@ -495,7 +471,7 @@ var GUARD_READERS = [
   "omarchy-default-terminal",
   "omarchy-default-dictation",
   "omarchy-dns",
-  "omarchy-dock background",
+  "omarchy-dock backdrop",
   "omarchy-dock position",
   "omarchy-dock visibility",
   "omarchy-hyprland-corners",
@@ -503,9 +479,7 @@ var GUARD_READERS = [
   "omarchy-hyprland-workspace-layout-default",
   "omarchy-region",
   "omarchy-shell notifications isDnd",
-  "omarchy-toggle-nightlight --status",
-  "omarchy-voice voice --current",
-  "omarchy-voice effect --current"
+  "omarchy-toggle-nightlight --status"
 ]
 
 // Package and command presence account for most of what the guards ask. Keep
