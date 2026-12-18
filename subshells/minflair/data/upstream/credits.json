@@ -1,0 +1,376 @@
+{
+  "local": [
+    {
+      "author": "carlos",
+      "sha": "6d99622f80c3d5c32057029d2739de21038bb77c",
+      "subject": "[catalogue] Move Ryoku v2 and reviewed local ports to Ryostore"
+    },
+    {
+      "author": "carlos",
+      "sha": "4ec6c741772274812a4bb8d7beb5b6714b845878",
+      "subject": "Make every subshell's own theme picker apply its full themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "6be01ef4340865cd84e18a0948e198b88fdd31e2",
+      "subject": "Give every subshell its own recording UI, settings window and themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "4c20ec4e24ed3ec053cfafb5d126cf4ca39ce828",
+      "subject": "Open the measured items to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6394d3a796b7952b13182b2107d2759c162d6312",
+      "subject": "Let Ryoku pull each part of a subshell on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "afe1458e90202a5a22aa998ae46e81b18acda4bb",
+      "subject": "Review every changed shortcut in the item keybinding ledgers"
+    },
+    {
+      "author": "carlos",
+      "sha": "548c99ce7dd245809d91bfa1da567bc5793446ce",
+      "subject": "Record upstream lock and divergence for every tracked item"
+    },
+    {
+      "author": "carlos",
+      "sha": "81e08e0568b4bd4a0602991088ce2c7b9802dc36",
+      "subject": "Make every item part load in the lab and keep Ryoku's names its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
+      "subject": "Add faithful ports and offer every subshell part on its own"
+    }
+  ],
+  "schema": 1,
+  "upstream": [
+    {
+      "author": "Omar Obregon",
+      "sha": "0b78bda32875792b89c4e8e8257151ed92e52828",
+      "subject": "feat: make Niri and Hyprland selectable desktop components",
+      "url": "https://github.com/t4lentles5/minflair/commit/0b78bda32875792b89c4e8e8257151ed92e52828"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "c5cdb4e20abcac324314719ccd1e492512dd4dcd",
+      "subject": "feat: implement Niri and Hyprland compositor support with backend integration",
+      "url": "https://github.com/t4lentles5/minflair/commit/c5cdb4e20abcac324314719ccd1e492512dd4dcd"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "bfa1f943476ea44e4b8f1ef28c1eaca593dde393",
+      "subject": "feat: enhance Niri and Hyprland integration with improved workspace handling and event management",
+      "url": "https://github.com/t4lentles5/minflair/commit/bfa1f943476ea44e4b8f1ef28c1eaca593dde393"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "6c2b87cf11e3d2bb6bbdf6e8b664a6d491ca05d5",
+      "subject": "feat: update startup configuration to launch Minflair bar and enhance key bindings for the launcher",
+      "url": "https://github.com/t4lentles5/minflair/commit/6c2b87cf11e3d2bb6bbdf6e8b664a6d491ca05d5"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b4d94ccf05a2cbe7722d946e2c49ecafd16d4b48",
+      "subject": "feat: add FloatingOverlayStyle component and integrate with OverlayWindow; update widget loading logic in WidgetLoader and BarOverlayWindow",
+      "url": "https://github.com/t4lentles5/minflair/commit/b4d94ccf05a2cbe7722d946e2c49ecafd16d4b48"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "5d67e19f42e817cf4e6c4cb142bba1e3dae51233",
+      "subject": "feat: update Niri configuration to start additional services at startup and enhance clipboard and wallpaper selection hotkeys; add test for Niri-only installation retaining shared desktop packages",
+      "url": "https://github.com/t4lentles5/minflair/commit/5d67e19f42e817cf4e6c4cb142bba1e3dae51233"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "9f89d7c859fae79bcc8aba1bab6667dd07192b0f",
+      "subject": "feat: add swayidle configuration for session locking and idle management; enhance key bindings for power and screenshot menus",
+      "url": "https://github.com/t4lentles5/minflair/commit/9f89d7c859fae79bcc8aba1bab6667dd07192b0f"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "3b1f0aba8d4eb83ced81a4296069ab0081e51933",
+      "subject": "feat: enhance Niri integration with session locking, improved settings visibility, and updated screenshot handling",
+      "url": "https://github.com/t4lentles5/minflair/commit/3b1f0aba8d4eb83ced81a4296069ab0081e51933"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "d6f51bab5061f6d40f07dc0132bf8d456bad07a3",
+      "subject": "feat: add swayidle and swaylock to package installation; refactor test cases for improved readability",
+      "url": "https://github.com/t4lentles5/minflair/commit/d6f51bab5061f6d40f07dc0132bf8d456bad07a3"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "652d9d5f9cd811b9f02e64cd08f775dbf8c211c1",
+      "subject": "feat: add Niri keyboard shortcuts documentation and update keybinds handling in the Keybinds Cheat Sheet",
+      "url": "https://github.com/t4lentles5/minflair/commit/652d9d5f9cd811b9f02e64cd08f775dbf8c211c1"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b2079fc7f885f741a6f755f37dba45fc22333592",
+      "subject": "feat: Integrate Niri settings into Quickshell",
+      "url": "https://github.com/t4lentles5/minflair/commit/b2079fc7f885f741a6f755f37dba45fc22333592"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "efaf1d31638165827b4353f7dcb53055f50c464c",
+      "subject": "feat: enhance Niri recording capabilities with new commands and OCR support; update documentation and package requirements",
+      "url": "https://github.com/t4lentles5/minflair/commit/efaf1d31638165827b4353f7dcb53055f50c464c"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "d06e440822d0939c2466e4e881072313c08efc68",
+      "subject": "feat: add touchpad control and hardware key mappings; enhance session management in Niri",
+      "url": "https://github.com/t4lentles5/minflair/commit/d06e440822d0939c2466e4e881072313c08efc68"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "9f06f500262f9a14c65607057b89eb5a026b5817",
+      "subject": "feat: enhance night light functionality for Niri; adjust visibility in QuickSettings",
+      "url": "https://github.com/t4lentles5/minflair/commit/9f06f500262f9a14c65607057b89eb5a026b5817"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "613734659f50df5a22d40c83155a2f456ede6513",
+      "subject": "feat: update color picker functionality; replace command in keybinds and add pick-color script",
+      "url": "https://github.com/t4lentles5/minflair/commit/613734659f50df5a22d40c83155a2f456ede6513"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b65aa6dac868795fe04cd7be994bd85c27d9c2b5",
+      "subject": "feat: enhance Niri settings management; implement queued changes and improve theme application",
+      "url": "https://github.com/t4lentles5/minflair/commit/b65aa6dac868795fe04cd7be994bd85c27d9c2b5"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b8e38254155ed4f438b9fd7836717a4fc3c7cdb9",
+      "subject": "feat: refine layout configuration; adjust window gaps, focus ring colors, and shadow properties",
+      "url": "https://github.com/t4lentles5/minflair/commit/b8e38254155ed4f438b9fd7836717a4fc3c7cdb9"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "704ee3bdcb295c8059be6127bb7133633a38ac93",
+      "subject": "feat: update default column width for tiled windows; set to Niri's default half width",
+      "url": "https://github.com/t4lentles5/minflair/commit/704ee3bdcb295c8059be6127bb7133633a38ac93"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "3df5468599ea9050915d4a5250cbd66678511bb7",
+      "subject": "chore(release): prepare Minflair 2.5.0",
+      "url": "https://github.com/t4lentles5/minflair/commit/3df5468599ea9050915d4a5250cbd66678511bb7"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b6ccd69af44ed5cc06ca59075f31654c433ae6ab",
+      "subject": "fix(niri): install Xwayland support",
+      "url": "https://github.com/t4lentles5/minflair/commit/b6ccd69af44ed5cc06ca59075f31654c433ae6ab"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "493cb8e990cfa2721a98e522ace82d39376268fc",
+      "subject": "feat(niri): configure mouse, touchpad and cursor in Settings",
+      "url": "https://github.com/t4lentles5/minflair/commit/493cb8e990cfa2721a98e522ace82d39376268fc"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "497cf677e5ba2085776170ac9181ae092295c0af",
+      "subject": "feat(niri): add keyboard layout picker and lock key feedback",
+      "url": "https://github.com/t4lentles5/minflair/commit/497cf677e5ba2085776170ac9181ae092295c0af"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "00f8ff21ccbbce4520ddf151e14819303f5bf2db",
+      "subject": "feat(niri): integrate compositor and shell effects controls",
+      "url": "https://github.com/t4lentles5/minflair/commit/00f8ff21ccbbce4520ddf151e14819303f5bf2db"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "6eeab54810d13ea985daa0a05edfd8adf7ffff7b",
+      "subject": "feat(niri): apply gaming and power-saving compositor profiles",
+      "url": "https://github.com/t4lentles5/minflair/commit/6eeab54810d13ea985daa0a05edfd8adf7ffff7b"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "3f5e0c8265925e265ad5da0d7c6fc2d8bc41ce1b",
+      "subject": "feat(niri): add floating rules for apps and dialogs",
+      "url": "https://github.com/t4lentles5/minflair/commit/3f5e0c8265925e265ad5da0d7c6fc2d8bc41ce1b"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "5ca5724593f1a7342e18356a2e9a32e7ebdb4cbe",
+      "subject": "feat(niri): edit configured displays and outer gaps",
+      "url": "https://github.com/t4lentles5/minflair/commit/5ca5724593f1a7342e18356a2e9a32e7ebdb4cbe"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "1751160c0023c25006f7be2883069cb5973a91cd",
+      "subject": "fix(niri): let the compositor handle fullscreen and dismiss unfocused panels",
+      "url": "https://github.com/t4lentles5/minflair/commit/1751160c0023c25006f7be2883069cb5973a91cd"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "e9b7e730bed5b96f553963c4a40208db34669a95",
+      "subject": "fix(niri): capture all displays and play screenshot feedback",
+      "url": "https://github.com/t4lentles5/minflair/commit/e9b7e730bed5b96f553963c4a40208db34669a95"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "a99b837b7f42e3a490e4c3cf2ae94b241d5d9376",
+      "subject": "feat(niri): add a workspace scratchpad",
+      "url": "https://github.com/t4lentles5/minflair/commit/a99b837b7f42e3a490e4c3cf2ae94b241d5d9376"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "3d1a67edfc3cc174bf8556900cd160a37b7fa9fb",
+      "subject": "feat(niri): pin floating windows across workspaces",
+      "url": "https://github.com/t4lentles5/minflair/commit/3d1a67edfc3cc174bf8556900cd160a37b7fa9fb"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "9adc596ef869eb7ccbe9bf35a434181b494945c1",
+      "subject": "fix(niri): retain managed settings across updates",
+      "url": "https://github.com/t4lentles5/minflair/commit/9adc596ef869eb7ccbe9bf35a434181b494945c1"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "280bf2061ed4c7f82557d4e6af7af01b1026d992",
+      "subject": "docs(niri): document 2.5.0 integration and shortcuts",
+      "url": "https://github.com/t4lentles5/minflair/commit/280bf2061ed4c7f82557d4e6af7af01b1026d992"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "7febd080287e91a6570a7da6c97883cd2aed5103",
+      "subject": "fix(niri): confine blur to visible shell surfaces",
+      "url": "https://github.com/t4lentles5/minflair/commit/7febd080287e91a6570a7da6c97883cd2aed5103"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "c203117f1269cab83e35c992d96494097198c656",
+      "subject": "fix(niri): migrate existing fullscreen blur rules",
+      "url": "https://github.com/t4lentles5/minflair/commit/c203117f1269cab83e35c992d96494097198c656"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "01c997fcf4464f298377cb51097fd83ff9598c00",
+      "subject": "fix(niri): show when background blur is suspended",
+      "url": "https://github.com/t4lentles5/minflair/commit/01c997fcf4464f298377cb51097fd83ff9598c00"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "13fb05f38910068f26987168b48994ebb65b6bc9",
+      "subject": "fix(niri): read native KDL numbers and custom corner radii",
+      "url": "https://github.com/t4lentles5/minflair/commit/13fb05f38910068f26987168b48994ebb65b6bc9"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "dce92729ba45e56e219850b3808e74fb70306a5f",
+      "subject": "fix(niri): preserve per-application window rules",
+      "url": "https://github.com/t4lentles5/minflair/commit/dce92729ba45e56e219850b3808e74fb70306a5f"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "ab8c93a8d494f6c6c69ff3f2523a05fa3e6cd0bf",
+      "subject": "fix(niri): roll back failed compositor profile changes",
+      "url": "https://github.com/t4lentles5/minflair/commit/ab8c93a8d494f6c6c69ff3f2523a05fa3e6cd0bf"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "cccb00742655080f77dc3a6869b0ede4a1ea0718",
+      "subject": "fix(niri): import the blur region type in Convex",
+      "url": "https://github.com/t4lentles5/minflair/commit/cccb00742655080f77dc3a6869b0ede4a1ea0718"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b98a0b0f38fd7df6594b5f396281f89da61281a2",
+      "subject": "fix(niri): save full window opacity as a float",
+      "url": "https://github.com/t4lentles5/minflair/commit/b98a0b0f38fd7df6594b5f396281f89da61281a2"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "4d6d1a92ce4f1ebd65beea75c5a5e63c6038ecb3",
+      "subject": "feat(niri): share global opacity with Quickshell",
+      "url": "https://github.com/t4lentles5/minflair/commit/4d6d1a92ce4f1ebd65beea75c5a5e63c6038ecb3"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "c4dcaf4d67c8fabbc2a66aa184c4abfc726b04a6",
+      "subject": "fix(niri): launch tiled apps and the floating terminal in the right mode",
+      "url": "https://github.com/t4lentles5/minflair/commit/c4dcaf4d67c8fabbc2a66aa184c4abfc726b04a6"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "598d823b9a4032017935fa2b1ea153e6902ff69a",
+      "subject": "fix(niri): keep background effects inside Convex panels",
+      "url": "https://github.com/t4lentles5/minflair/commit/598d823b9a4032017935fa2b1ea153e6902ff69a"
+    },
+    {
+      "author": "t4lentles5",
+      "sha": "dfd587318cef80f5d739055a15db262e40ca5bef",
+      "subject": "Set GitHub Sponsors username in FUNDING.yml",
+      "url": "https://github.com/t4lentles5/minflair/commit/dfd587318cef80f5d739055a15db262e40ca5bef"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "59a36d831c575874dde962d416d5bc7ffb2a2956",
+      "subject": "feat(desktop): add welcome and update notices",
+      "url": "https://github.com/t4lentles5/minflair/commit/59a36d831c575874dde962d416d5bc7ffb2a2956"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "eceac35a5cce9979371713040e5ec0fffc95bcda",
+      "subject": "fix(niri): skip the shortcut overlay at login",
+      "url": "https://github.com/t4lentles5/minflair/commit/eceac35a5cce9979371713040e5ec0fffc95bcda"
+    },
+    {
+      "author": "t4lentles5",
+      "sha": "b9e6873cb8ec6bfa6131d68f183088ed85ea354c",
+      "subject": "Merge pull request #26 from t4lentles5/release-2.5.0",
+      "url": "https://github.com/t4lentles5/minflair/commit/b9e6873cb8ec6bfa6131d68f183088ed85ea354c"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "cc379ff678def0258a5485118690a4bfaebc50df",
+      "subject": "fix(update): load complete Quickshell configuration on first run",
+      "url": "https://github.com/t4lentles5/minflair/commit/cc379ff678def0258a5485118690a4bfaebc50df"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "2c8ff853e4ebac8898d6e953684e90274c5b0c2c",
+      "subject": "style(shell): normalize installer script formatting",
+      "url": "https://github.com/t4lentles5/minflair/commit/2c8ff853e4ebac8898d6e953684e90274c5b0c2c"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "09f759293d16672f9b822c987afdd52a24f4297a",
+      "subject": "fix(niri): show OSD on keyboard layout changes",
+      "url": "https://github.com/t4lentles5/minflair/commit/09f759293d16672f9b822c987afdd52a24f4297a"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "fec664303b710b28bcb04111e3cb4fc1b56e4d5c",
+      "subject": "fix(update): explicitly reload Quickshell on Niri",
+      "url": "https://github.com/t4lentles5/minflair/commit/fec664303b710b28bcb04111e3cb4fc1b56e4d5c"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b1e8945891aa3c4cbefa19f2e10bc23c8d957cb3",
+      "subject": "fix(niri): sync recording indicator with the first frame",
+      "url": "https://github.com/t4lentles5/minflair/commit/b1e8945891aa3c4cbefa19f2e10bc23c8d957cb3"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "a0a54657ab2db2838b437d71b6948bd982a7791d",
+      "subject": "fix(lsp): set rounded borders for hover and signature help handlers",
+      "url": "https://github.com/t4lentles5/minflair/commit/a0a54657ab2db2838b437d71b6948bd982a7791d"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "ac28d2657c29c64c06b1b5d1c4d9945cb8196b97",
+      "subject": "refactor(readme): update project description and feature list for clarity",
+      "url": "https://github.com/t4lentles5/minflair/commit/ac28d2657c29c64c06b1b5d1c4d9945cb8196b97"
+    }
+  ]
+}

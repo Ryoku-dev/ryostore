@@ -1,0 +1,1769 @@
+{
+  "acceptance": {
+    "measurements": "requires current record",
+    "native": "not run by updater",
+    "owner": "required"
+  },
+  "acceptedRevision": "ac28d2657c29c64c06b1b5d1c4d9945cb8196b97",
+  "adopted": [
+    "qml/Core/Components/SurfaceBlurRegion.qml",
+    "qml/Core/Windows/DeploymentNoticeContent.qml",
+    "qml/Modules/Bar/Components/PanelFocusGrab.qml",
+    "qml/Modules/Settings/Components/NiriSettings.qml"
+  ],
+  "automaticMerge": false,
+  "blockers": [],
+  "candidate": "ac28d2657c29c64c06b1b5d1c4d9945cb8196b97",
+  "changes": [
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream CI.",
+      "local": null,
+      "new": ".github/FUNDING.yml",
+      "old": ".github/FUNDING.yml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream changelog.",
+      "local": null,
+      "new": "CHANGELOG.md",
+      "old": "CHANGELOG.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: CLI build file.",
+      "local": null,
+      "new": "Cargo.lock",
+      "old": "Cargo.lock",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream readme; this item's README credits it.",
+      "local": null,
+      "new": "README.md",
+      "old": "README.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: The minflair CLI installer; Ryoku installs nothing from an item.",
+      "local": null,
+      "new": "cli/Cargo.toml",
+      "old": "cli/Cargo.toml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: The minflair CLI installer; Ryoku installs nothing from an item.",
+      "local": null,
+      "new": "cli/src/doctor.rs",
+      "old": "cli/src/doctor.rs",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: The minflair CLI installer; Ryoku installs nothing from an item.",
+      "local": null,
+      "new": "cli/src/install.rs",
+      "old": "cli/src/install.rs",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: The minflair CLI installer; Ryoku installs nothing from an item.",
+      "local": null,
+      "new": "cli/src/update.rs",
+      "old": "cli/src/update.rs",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: The minflair CLI installer; Ryoku installs nothing from an item.",
+      "local": null,
+      "new": "cli/tests/cli.rs",
+      "old": "cli/tests/cli.rs",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Compositor configuration and keymaps stay in Ryoku's provider catalogue.",
+      "local": null,
+      "new": "config/hypr/windowrules.lua",
+      "old": "config/hypr/windowrules.lua",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "config/niri/config.kdl",
+      "old": "config/niri/config.kdl",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "config/niri/hardware-keys.sh",
+      "old": "config/niri/hardware-keys.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "config/niri/pick-color.sh",
+      "old": "config/niri/pick-color.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "config/niri/swayidle.conf",
+      "old": "config/niri/swayidle.conf",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Dotfiles Ryoku does not install.",
+      "local": null,
+      "new": "config/nvim/lua/plugins/lsp.lua",
+      "old": "config/nvim/lua/plugins/lsp.lua",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Core/Components/AnimatedMinflair.qml",
+      "new": "config/quickshell/Core/Components/AnimatedMinflair.qml",
+      "old": "config/quickshell/Core/Components/AnimatedMinflair.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Core/Components/Card.qml",
+      "new": "config/quickshell/Core/Components/Card.qml",
+      "old": "config/quickshell/Core/Components/Card.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Core/Components/PageTransitionView.qml",
+      "new": "config/quickshell/Core/Components/PageTransitionView.qml",
+      "old": "config/quickshell/Core/Components/PageTransitionView.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/Core/Components/SurfaceBlurRegion.qml",
+      "new": "config/quickshell/Core/Components/SurfaceBlurRegion.qml",
+      "old": "config/quickshell/Core/Components/SurfaceBlurRegion.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Core/Components/ThemedShadow.qml",
+      "new": "config/quickshell/Core/Components/ThemedShadow.qml",
+      "old": "config/quickshell/Core/Components/ThemedShadow.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Core/Components/ThemedSlider.qml",
+      "new": "config/quickshell/Core/Components/ThemedSlider.qml",
+      "old": "config/quickshell/Core/Components/ThemedSlider.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Core/Components/ThemedText.qml",
+      "new": "config/quickshell/Core/Components/ThemedText.qml",
+      "old": "config/quickshell/Core/Components/ThemedText.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Core/Constants.qml",
+      "new": "config/quickshell/Core/Constants.qml",
+      "old": "config/quickshell/Core/Constants.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Core/Services/CompositorService.qml",
+      "new": "config/quickshell/Core/Services/CompositorService.qml",
+      "old": "config/quickshell/Core/Services/CompositorService.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Core/Services/Compositors/HyprlandBackend.qml",
+      "new": "config/quickshell/Core/Services/Compositors/HyprlandBackend.qml",
+      "old": "config/quickshell/Core/Services/Compositors/HyprlandBackend.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Core/Services/Compositors/HyprlandPanelFocusGrab.qml",
+      "new": "config/quickshell/Core/Services/Compositors/HyprlandPanelFocusGrab.qml",
+      "old": "config/quickshell/Core/Services/Compositors/HyprlandPanelFocusGrab.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Core/Services/Compositors/NiriBackend.qml",
+      "new": "config/quickshell/Core/Services/Compositors/NiriBackend.qml",
+      "old": "config/quickshell/Core/Services/Compositors/NiriBackend.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/Core/Services/DisplayProfileService.qml",
+      "new": "config/quickshell/Core/Services/DisplayProfileService.qml",
+      "old": "config/quickshell/Core/Services/DisplayProfileService.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/Core/Services/HyprlandService.qml",
+      "new": "config/quickshell/Core/Services/HyprlandService.qml",
+      "old": "config/quickshell/Core/Services/HyprlandService.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/Core/Services/RecorderService.qml",
+      "new": "config/quickshell/Core/Services/RecorderService.qml",
+      "old": "config/quickshell/Core/Services/RecorderService.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings",
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/Core/Services/SettingsService.qml",
+      "new": "config/quickshell/Core/Services/SettingsService.qml",
+      "old": "config/quickshell/Core/Services/SettingsService.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/Core/Services/SystemStats.qml",
+      "new": "config/quickshell/Core/Services/SystemStats.qml",
+      "old": "config/quickshell/Core/Services/SystemStats.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Core/Windows/AppWindow.qml",
+      "new": "config/quickshell/Core/Windows/AppWindow.qml",
+      "old": "config/quickshell/Core/Windows/AppWindow.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "shortcut review",
+      "local": "qml/Core/Windows/DeploymentNotice.qml",
+      "new": "config/quickshell/Core/Windows/DeploymentNotice.qml",
+      "old": "config/quickshell/Core/Windows/DeploymentNotice.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/Core/Windows/DeploymentNoticeContent.qml",
+      "new": "config/quickshell/Core/Windows/DeploymentNoticeContent.qml",
+      "old": "config/quickshell/Core/Windows/DeploymentNoticeContent.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/Core/Windows/OverlayStyles/FloatingOverlayStyle.qml",
+      "new": "config/quickshell/Core/Windows/OverlayStyles/FloatingOverlayStyle.qml",
+      "old": "config/quickshell/Core/Windows/OverlayStyles/FloatingOverlayStyle.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Core/Windows/OverlayStyles/IslandOverlayStyle.qml",
+      "new": "config/quickshell/Core/Windows/OverlayStyles/IslandOverlayStyle.qml",
+      "old": "config/quickshell/Core/Windows/OverlayStyles/IslandOverlayStyle.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Core/Windows/OverlayWindow.qml",
+      "new": "config/quickshell/Core/Windows/OverlayWindow.qml",
+      "old": "config/quickshell/Core/Windows/OverlayWindow.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Its loaders became separate Ryoku contributions (launcher, clipboard, wallpaper picker, keybinds, lock) and the bar entry.",
+      "local": null,
+      "new": "config/quickshell/Core/Windows/ShellModules.qml",
+      "old": "config/quickshell/Core/Windows/ShellModules.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Core/Windows/SidebarWindow.qml",
+      "new": "config/quickshell/Core/Windows/SidebarWindow.qml",
+      "old": "config/quickshell/Core/Windows/SidebarWindow.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Core/Windows/WidgetLoader.qml",
+      "new": "config/quickshell/Core/Windows/WidgetLoader.qml",
+      "old": "config/quickshell/Core/Windows/WidgetLoader.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Modules/Bar/BarOverlayWindow.qml",
+      "new": "config/quickshell/Modules/Bar/BarOverlayWindow.qml",
+      "old": "config/quickshell/Modules/Bar/BarOverlayWindow.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Components/MediaButton.qml",
+      "new": "config/quickshell/Modules/Bar/Components/MediaButton.qml",
+      "old": "config/quickshell/Modules/Bar/Components/MediaButton.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "adopted",
+      "local": "qml/Modules/Bar/Components/PanelFocusGrab.qml",
+      "new": "config/quickshell/Modules/Bar/Components/PanelFocusGrab.qml",
+      "old": "config/quickshell/Modules/Bar/Components/PanelFocusGrab.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Components/RecordingIndicator.qml",
+      "new": "config/quickshell/Modules/Bar/Components/RecordingIndicator.qml",
+      "old": "config/quickshell/Modules/Bar/Components/RecordingIndicator.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Modules/Bar/Components/Workspaces.qml",
+      "new": "config/quickshell/Modules/Bar/Components/Workspaces.qml",
+      "old": "config/quickshell/Modules/Bar/Components/Workspaces.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Styles/Convex/ConvexBar.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Convex/ConvexBar.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Convex/ConvexBar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Styles/Convex/ConvexBottomHost.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Convex/ConvexBottomHost.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Convex/ConvexBottomHost.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Styles/Convex/ConvexCenter.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Convex/ConvexCenter.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Convex/ConvexCenter.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar",
+        "desktop"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Modules/Bar/Styles/Convex/ConvexDesktop.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Convex/ConvexDesktop.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Convex/ConvexDesktop.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Styles/Convex/ConvexDrawerShape.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Convex/ConvexDrawerShape.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Convex/ConvexDrawerShape.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Styles/Convex/ConvexPanels.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Convex/ConvexPanels.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Convex/ConvexPanels.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Styles/Convex/ConvexRightHost.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Convex/ConvexRightHost.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Convex/ConvexRightHost.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Styles/Convex/ConvexShape.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Convex/ConvexShape.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Convex/ConvexShape.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Styles/Gaming/GamingOverlay.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Gaming/GamingOverlay.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Gaming/GamingOverlay.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Styles/Island/IslandBackground.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Island/IslandBackground.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Island/IslandBackground.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Styles/Island/IslandBar.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Island/IslandBar.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Island/IslandBar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Styles/Island/IslandCenterPill.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Island/IslandCenterPill.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Island/IslandCenterPill.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Styles/Island/IslandLeftPill.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Island/IslandLeftPill.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Island/IslandLeftPill.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Bar/Styles/Island/IslandRightPill.qml",
+      "new": "config/quickshell/Modules/Bar/Styles/Island/IslandRightPill.qml",
+      "old": "config/quickshell/Modules/Bar/Styles/Island/IslandRightPill.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/GameModeControl.qml",
+      "new": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/GameModeControl.qml",
+      "old": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/GameModeControl.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Dashboard/Dashboard.qml",
+      "new": "config/quickshell/Modules/Dashboard/Dashboard.qml",
+      "old": "config/quickshell/Modules/Dashboard/Dashboard.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+      "new": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+      "old": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Per-module helper scripts (Wi-Fi, Bluetooth, apps, browsers, keybinds, players, capture, socket openers); Ryoku services and verbs replace them.",
+      "local": null,
+      "new": "config/quickshell/Modules/KeybindsCheatSheet/scripts/parse_niri_keybinds.py",
+      "old": "config/quickshell/Modules/KeybindsCheatSheet/scripts/parse_niri_keybinds.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "launcher"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Modules/Launcher/LauncherContent.qml",
+      "new": "config/quickshell/Modules/Launcher/LauncherContent.qml",
+      "old": "config/quickshell/Modules/Launcher/LauncherContent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ran upstream's PAM helper and a socket; Ryoku's lock process authenticates.",
+      "local": null,
+      "new": "config/quickshell/Modules/LockScreen/Components/LockScreenIpcController.qml",
+      "old": "config/quickshell/Modules/LockScreen/Components/LockScreenIpcController.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: The session lock and PAM stay Ryoku's; the design is the minflair-lockscreen contribution.",
+      "local": null,
+      "new": "config/quickshell/Modules/LockScreen/LockScreen.qml",
+      "old": "config/quickshell/Modules/LockScreen/LockScreen.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Modules/PowerMenu/PowerMenuContent.qml",
+      "new": "config/quickshell/Modules/PowerMenu/PowerMenuContent.qml",
+      "old": "config/quickshell/Modules/PowerMenu/PowerMenuContent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Modules/ScreenCapture/ScreenCaptureContent.qml",
+      "new": "config/quickshell/Modules/ScreenCapture/ScreenCaptureContent.qml",
+      "old": "config/quickshell/Modules/ScreenCapture/ScreenCaptureContent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Per-module helper scripts (Wi-Fi, Bluetooth, apps, browsers, keybinds, players, capture, socket openers); Ryoku services and verbs replace them.",
+      "local": null,
+      "new": "config/quickshell/Modules/ScreenCapture/scripts/record_niri.py",
+      "old": "config/quickshell/Modules/ScreenCapture/scripts/record_niri.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Per-module helper scripts (Wi-Fi, Bluetooth, apps, browsers, keybinds, players, capture, socket openers); Ryoku services and verbs replace them.",
+      "local": null,
+      "new": "config/quickshell/Modules/ScreenCapture/scripts/screenshot.sh",
+      "old": "config/quickshell/Modules/ScreenCapture/scripts/screenshot.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "adopted",
+      "local": "qml/Modules/Settings/Components/NiriSettings.qml",
+      "new": "config/quickshell/Modules/Settings/Components/NiriSettings.qml",
+      "old": "config/quickshell/Modules/Settings/Components/NiriSettings.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Modules/Settings/EffectsSettings/EffectsSettings.qml",
+      "new": "config/quickshell/Modules/Settings/EffectsSettings/EffectsSettings.qml",
+      "old": "config/quickshell/Modules/Settings/EffectsSettings/EffectsSettings.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Modules/Settings/InputAndClipboardSettings/InputAndClipboardSettings.qml",
+      "new": "config/quickshell/Modules/Settings/InputAndClipboardSettings/InputAndClipboardSettings.qml",
+      "old": "config/quickshell/Modules/Settings/InputAndClipboardSettings/InputAndClipboardSettings.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Settings/MouseSettings/MouseSettings.qml",
+      "new": "config/quickshell/Modules/Settings/MouseSettings/MouseSettings.qml",
+      "old": "config/quickshell/Modules/Settings/MouseSettings/MouseSettings.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Settings/Settings.qml",
+      "new": "config/quickshell/Modules/Settings/Settings.qml",
+      "old": "config/quickshell/Modules/Settings/Settings.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Settings/WallpaperSettings/Components/WallpaperCropFrame.qml",
+      "new": "config/quickshell/Modules/Settings/WallpaperSettings/Components/WallpaperCropFrame.qml",
+      "old": "config/quickshell/Modules/Settings/WallpaperSettings/Components/WallpaperCropFrame.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+      "local": null,
+      "new": "config/quickshell/Scripts/system/deploy_quickshell.py",
+      "old": "config/quickshell/Scripts/system/deploy_quickshell.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+      "local": null,
+      "new": "config/quickshell/Scripts/system/deployment_notice.py",
+      "old": "config/quickshell/Scripts/system/deployment_notice.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+      "local": null,
+      "new": "config/quickshell/Scripts/system/get_system_info.py",
+      "old": "config/quickshell/Scripts/system/get_system_info.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+      "local": null,
+      "new": "config/quickshell/Scripts/system/lock-session.sh",
+      "old": "config/quickshell/Scripts/system/lock-session.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+      "local": null,
+      "new": "config/quickshell/Scripts/system/niri_kdl.py",
+      "old": "config/quickshell/Scripts/system/niri_kdl.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+      "local": null,
+      "new": "config/quickshell/Scripts/system/niri_profile.py",
+      "old": "config/quickshell/Scripts/system/niri_profile.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+      "local": null,
+      "new": "config/quickshell/Scripts/system/niri_scratchpad.py",
+      "old": "config/quickshell/Scripts/system/niri_scratchpad.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+      "local": null,
+      "new": "config/quickshell/Scripts/system/niri_settings.py",
+      "old": "config/quickshell/Scripts/system/niri_settings.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+      "local": null,
+      "new": "config/quickshell/Scripts/system/watch_keyboard_leds.py",
+      "old": "config/quickshell/Scripts/system/watch_keyboard_leds.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+      "local": null,
+      "new": "config/quickshell/Scripts/theme/apply_cursor.py",
+      "old": "config/quickshell/Scripts/theme/apply_cursor.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+      "local": null,
+      "new": "config/quickshell/Scripts/theme/apply_font.py",
+      "old": "config/quickshell/Scripts/theme/apply_font.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+      "local": null,
+      "new": "config/quickshell/Scripts/theme/apply_theme.py",
+      "old": "config/quickshell/Scripts/theme/apply_theme.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
+      "local": null,
+      "new": "config/quickshell/Scripts/theme/theme_appliers/niri.py",
+      "old": "config/quickshell/Scripts/theme/theme_appliers/niri.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer component manifest; Ryoku installs nothing from an item.",
+      "local": null,
+      "new": "config/quickshell/components.tsv",
+      "old": "config/quickshell/components.tsv",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "config/quickshell/preview-deployment.qml",
+      "old": "config/quickshell/preview-deployment.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "config/quickshell/shell.qml",
+      "old": "config/quickshell/shell.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream documentation; README.md credits it.",
+      "local": null,
+      "new": "docs/AUR.md",
+      "old": "docs/AUR.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream documentation; README.md credits it.",
+      "local": null,
+      "new": "docs/COMPONENTS.md",
+      "old": "docs/COMPONENTS.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream documentation; README.md credits it.",
+      "local": null,
+      "new": "docs/INSTALL.md",
+      "old": "docs/INSTALL.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream documentation; README.md credits it.",
+      "local": null,
+      "new": "docs/SETUP.md",
+      "old": "docs/SETUP.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer, bootstrap and updater scripts.",
+      "local": null,
+      "new": "install.sh",
+      "old": "install.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer library.",
+      "local": null,
+      "new": "lib/components.sh",
+      "old": "lib/components.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer package lists.",
+      "local": null,
+      "new": "packages.txt",
+      "old": "packages.txt",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: AUR packaging.",
+      "local": null,
+      "new": "packaging/aur/README.md",
+      "old": "packaging/aur/README.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: AUR packaging.",
+      "local": null,
+      "new": "packaging/aur/minflair-bin/.SRCINFO",
+      "old": "packaging/aur/minflair-bin/.SRCINFO",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: AUR packaging.",
+      "local": null,
+      "new": "packaging/aur/minflair-bin/PKGBUILD",
+      "old": "packaging/aur/minflair-bin/PKGBUILD",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: AUR packaging.",
+      "local": null,
+      "new": "packaging/aur/minflair-git/.SRCINFO",
+      "old": "packaging/aur/minflair-git/.SRCINFO",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: AUR packaging.",
+      "local": null,
+      "new": "packaging/aur/minflair-git/PKGBUILD",
+      "old": "packaging/aur/minflair-git/PKGBUILD",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: AUR packaging.",
+      "local": null,
+      "new": "packaging/aur/minflair/.SRCINFO",
+      "old": "packaging/aur/minflair/.SRCINFO",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: AUR packaging.",
+      "local": null,
+      "new": "packaging/aur/minflair/PKGBUILD",
+      "old": "packaging/aur/minflair/PKGBUILD",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer tests.",
+      "local": null,
+      "new": "tests/test_components.py",
+      "old": "tests/test_components.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer tests.",
+      "local": null,
+      "new": "tests/test_components_sh.py",
+      "old": "tests/test_components_sh.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer tests.",
+      "local": null,
+      "new": "tests/test_deploy_quickshell.py",
+      "old": "tests/test_deploy_quickshell.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer tests.",
+      "local": null,
+      "new": "tests/test_install_dry_run.py",
+      "old": "tests/test_install_dry_run.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer tests.",
+      "local": null,
+      "new": "tests/test_niri_profile.py",
+      "old": "tests/test_niri_profile.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Installer tests.",
+      "local": null,
+      "new": "tests/test_niri_settings.py",
+      "old": "tests/test_niri_settings.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer tests.",
+      "local": null,
+      "new": "tests/test_theme_gating.py",
+      "old": "tests/test_theme_gating.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Installer, bootstrap and updater scripts.",
+      "local": null,
+      "new": "update.sh",
+      "old": "update.sh",
+      "status": "M"
+    }
+  ],
+  "conflicts": [
+    {
+      "path": "config/quickshell/Core/Services/CompositorService.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/minflair\", \"check\": \"compositor\", \"file\": \"qml/Core/Services/CompositorService.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/Core/Services/CompositorService.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Services/Compositors/HyprlandBackend.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (import Quickshell.Hyprland); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/minflair\", \"check\": \"compositor\", \"file\": \"qml/Core/Services/Compositors/HyprlandBackend.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/Core/Services/Compositors/HyprlandBackend.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Services/Compositors/HyprlandPanelFocusGrab.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (import Quickshell.Hyprland); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/minflair\", \"check\": \"compositor\", \"file\": \"qml/Core/Services/Compositors/HyprlandPanelFocusGrab.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/Core/Services/Compositors/HyprlandPanelFocusGrab.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Services/Compositors/NiriBackend.qml",
+      "reason": "not allowed by the store's checks: calls niri directly (niri msg); declare requires.windowManager = \"niri\", gate the part that reaches it on niri and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/minflair\", \"check\": \"compositor\", \"file\": \"qml/Core/Services/Compositors/NiriBackend.qml\", \"key\": \"niri\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/Core/Services/Compositors/NiriBackend.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Windows/DeploymentNotice.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/Core/Windows/DeploymentNotice.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Windows/WidgetLoader.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Core/Windows/WidgetLoader.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/Bar/BarOverlayWindow.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/Bar/BarOverlayWindow.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/Bar/Components/Workspaces.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/Bar/Components/Workspaces.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexDesktop.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/Bar/Styles/Convex/ConvexDesktop.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/Launcher/LauncherContent.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/Launcher/LauncherContent.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/PowerMenu/PowerMenuContent.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/PowerMenu/PowerMenuContent.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/ScreenCapture/ScreenCaptureContent.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/ScreenCapture/ScreenCaptureContent.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/Settings/EffectsSettings/EffectsSettings.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/Settings/EffectsSettings/EffectsSettings.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/Settings/InputAndClipboardSettings/InputAndClipboardSettings.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/Settings/InputAndClipboardSettings/InputAndClipboardSettings.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Services/DisplayProfileService.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: appliedNiriProfile (used by qml/Modules/Settings/Components/NiriSettings.qml); applyNiriProfile (used by qml/Modules/ControlCenter/Widgets/QuickSettings/Components/GameModeControl.qml, qml/Modules/Settings/Components/NiriSettings.qml); niriProfileError (used by qml/Modules/ControlCenter/Widgets/QuickSettings/Components/GameModeControl.qml, qml/Modules/Settings/Components/NiriSettings.qml)",
+      "target": "qml/Core/Services/DisplayProfileService.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Services/SettingsService.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: niriShellAnimationSpeed (used by qml/Modules/Settings/Components/NiriSettings.qml); niriShellShadow (used by qml/Modules/Settings/Components/NiriSettings.qml); niriShellShadowRange (used by qml/Modules/Settings/Components/NiriSettings.qml); niriShellShadowSpread (used by qml/Modules/Settings/Components/NiriSettings.qml)",
+      "target": "qml/Core/Services/SettingsService.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Theme.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: saveScheme (used by qml/Modules/Settings/Components/NiriSettings.qml)",
+      "target": "qml/Core/Theme.qml"
+    }
+  ],
+  "disabled": false,
+  "keybindingChanges": [
+    {
+      "added": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "2d24c69db08caa64",
+          "line": 30,
+          "source": "config/quickshell/Core/Windows/DeploymentNotice.qml",
+          "target": "deploymentNotice"
+        }
+      ],
+      "components": [
+        "shared"
+      ],
+      "disposition": "shortcut review",
+      "local": "qml/Core/Windows/DeploymentNotice.qml",
+      "new": "config/quickshell/Core/Windows/DeploymentNotice.qml",
+      "old": "config/quickshell/Core/Windows/DeploymentNotice.qml",
+      "removed": [],
+      "status": "A"
+    },
+    {
+      "added": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "9a85b4f1742ad723",
+          "line": 85,
+          "source": "config/quickshell/Core/Windows/DeploymentNoticeContent.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "60ec6500ce301324",
+          "line": 87,
+          "source": "config/quickshell/Core/Windows/DeploymentNoticeContent.qml"
+        }
+      ],
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/Core/Windows/DeploymentNoticeContent.qml",
+      "new": "config/quickshell/Core/Windows/DeploymentNoticeContent.qml",
+      "old": "config/quickshell/Core/Windows/DeploymentNoticeContent.qml",
+      "removed": [],
+      "status": "A"
+    },
+    {
+      "added": [],
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "local": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+      "new": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+      "old": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+      "removed": [],
+      "status": "M"
+    },
+    {
+      "added": [],
+      "components": [
+        "settings"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/Modules/Settings/Settings.qml",
+      "new": "config/quickshell/Modules/Settings/Settings.qml",
+      "old": "config/quickshell/Modules/Settings/Settings.qml",
+      "removed": [],
+      "status": "M"
+    },
+    {
+      "added": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "3c2e50f87d28c743",
+          "line": 23,
+          "source": "config/quickshell/shell.qml",
+          "target": "widgets"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "a3faf875f09dac30",
+          "line": 39,
+          "source": "config/quickshell/shell.qml",
+          "target": "niriWindows"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "595f15f4372d6fc1",
+          "line": 47,
+          "source": "config/quickshell/shell.qml",
+          "target": "osd"
+        }
+      ],
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "config/quickshell/shell.qml",
+      "old": "config/quickshell/shell.qml",
+      "removed": [],
+      "status": "M"
+    }
+  ],
+  "localCommits": [
+    {
+      "author": "carlos",
+      "sha": "6d99622f80c3d5c32057029d2739de21038bb77c",
+      "subject": "[catalogue] Move Ryoku v2 and reviewed local ports to Ryostore"
+    },
+    {
+      "author": "carlos",
+      "sha": "4ec6c741772274812a4bb8d7beb5b6714b845878",
+      "subject": "Make every subshell's own theme picker apply its full themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "6be01ef4340865cd84e18a0948e198b88fdd31e2",
+      "subject": "Give every subshell its own recording UI, settings window and themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "4c20ec4e24ed3ec053cfafb5d126cf4ca39ce828",
+      "subject": "Open the measured items to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6394d3a796b7952b13182b2107d2759c162d6312",
+      "subject": "Let Ryoku pull each part of a subshell on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "afe1458e90202a5a22aa998ae46e81b18acda4bb",
+      "subject": "Review every changed shortcut in the item keybinding ledgers"
+    },
+    {
+      "author": "carlos",
+      "sha": "548c99ce7dd245809d91bfa1da567bc5793446ce",
+      "subject": "Record upstream lock and divergence for every tracked item"
+    },
+    {
+      "author": "carlos",
+      "sha": "81e08e0568b4bd4a0602991088ce2c7b9802dc36",
+      "subject": "Make every item part load in the lab and keep Ryoku's names its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
+      "subject": "Add faithful ports and offer every subshell part on its own"
+    }
+  ],
+  "new": [],
+  "previous": "0410b148eb8dc314ae428e2906251966839e0fb9",
+  "repository": "t4lentles5/minflair",
+  "schema": 2,
+  "todo": [],
+  "upstreamCommits": [
+    {
+      "author": "Omar Obregon",
+      "sha": "0b78bda32875792b89c4e8e8257151ed92e52828",
+      "subject": "feat: make Niri and Hyprland selectable desktop components",
+      "url": "https://github.com/t4lentles5/minflair/commit/0b78bda32875792b89c4e8e8257151ed92e52828"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "c5cdb4e20abcac324314719ccd1e492512dd4dcd",
+      "subject": "feat: implement Niri and Hyprland compositor support with backend integration",
+      "url": "https://github.com/t4lentles5/minflair/commit/c5cdb4e20abcac324314719ccd1e492512dd4dcd"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "bfa1f943476ea44e4b8f1ef28c1eaca593dde393",
+      "subject": "feat: enhance Niri and Hyprland integration with improved workspace handling and event management",
+      "url": "https://github.com/t4lentles5/minflair/commit/bfa1f943476ea44e4b8f1ef28c1eaca593dde393"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "6c2b87cf11e3d2bb6bbdf6e8b664a6d491ca05d5",
+      "subject": "feat: update startup configuration to launch Minflair bar and enhance key bindings for the launcher",
+      "url": "https://github.com/t4lentles5/minflair/commit/6c2b87cf11e3d2bb6bbdf6e8b664a6d491ca05d5"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b4d94ccf05a2cbe7722d946e2c49ecafd16d4b48",
+      "subject": "feat: add FloatingOverlayStyle component and integrate with OverlayWindow; update widget loading logic in WidgetLoader and BarOverlayWindow",
+      "url": "https://github.com/t4lentles5/minflair/commit/b4d94ccf05a2cbe7722d946e2c49ecafd16d4b48"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "5d67e19f42e817cf4e6c4cb142bba1e3dae51233",
+      "subject": "feat: update Niri configuration to start additional services at startup and enhance clipboard and wallpaper selection hotkeys; add test for Niri-only installation retaining shared desktop packages",
+      "url": "https://github.com/t4lentles5/minflair/commit/5d67e19f42e817cf4e6c4cb142bba1e3dae51233"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "9f89d7c859fae79bcc8aba1bab6667dd07192b0f",
+      "subject": "feat: add swayidle configuration for session locking and idle management; enhance key bindings for power and screenshot menus",
+      "url": "https://github.com/t4lentles5/minflair/commit/9f89d7c859fae79bcc8aba1bab6667dd07192b0f"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "3b1f0aba8d4eb83ced81a4296069ab0081e51933",
+      "subject": "feat: enhance Niri integration with session locking, improved settings visibility, and updated screenshot handling",
+      "url": "https://github.com/t4lentles5/minflair/commit/3b1f0aba8d4eb83ced81a4296069ab0081e51933"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "d6f51bab5061f6d40f07dc0132bf8d456bad07a3",
+      "subject": "feat: add swayidle and swaylock to package installation; refactor test cases for improved readability",
+      "url": "https://github.com/t4lentles5/minflair/commit/d6f51bab5061f6d40f07dc0132bf8d456bad07a3"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "652d9d5f9cd811b9f02e64cd08f775dbf8c211c1",
+      "subject": "feat: add Niri keyboard shortcuts documentation and update keybinds handling in the Keybinds Cheat Sheet",
+      "url": "https://github.com/t4lentles5/minflair/commit/652d9d5f9cd811b9f02e64cd08f775dbf8c211c1"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b2079fc7f885f741a6f755f37dba45fc22333592",
+      "subject": "feat: Integrate Niri settings into Quickshell",
+      "url": "https://github.com/t4lentles5/minflair/commit/b2079fc7f885f741a6f755f37dba45fc22333592"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "efaf1d31638165827b4353f7dcb53055f50c464c",
+      "subject": "feat: enhance Niri recording capabilities with new commands and OCR support; update documentation and package requirements",
+      "url": "https://github.com/t4lentles5/minflair/commit/efaf1d31638165827b4353f7dcb53055f50c464c"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "d06e440822d0939c2466e4e881072313c08efc68",
+      "subject": "feat: add touchpad control and hardware key mappings; enhance session management in Niri",
+      "url": "https://github.com/t4lentles5/minflair/commit/d06e440822d0939c2466e4e881072313c08efc68"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "9f06f500262f9a14c65607057b89eb5a026b5817",
+      "subject": "feat: enhance night light functionality for Niri; adjust visibility in QuickSettings",
+      "url": "https://github.com/t4lentles5/minflair/commit/9f06f500262f9a14c65607057b89eb5a026b5817"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "613734659f50df5a22d40c83155a2f456ede6513",
+      "subject": "feat: update color picker functionality; replace command in keybinds and add pick-color script",
+      "url": "https://github.com/t4lentles5/minflair/commit/613734659f50df5a22d40c83155a2f456ede6513"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b65aa6dac868795fe04cd7be994bd85c27d9c2b5",
+      "subject": "feat: enhance Niri settings management; implement queued changes and improve theme application",
+      "url": "https://github.com/t4lentles5/minflair/commit/b65aa6dac868795fe04cd7be994bd85c27d9c2b5"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b8e38254155ed4f438b9fd7836717a4fc3c7cdb9",
+      "subject": "feat: refine layout configuration; adjust window gaps, focus ring colors, and shadow properties",
+      "url": "https://github.com/t4lentles5/minflair/commit/b8e38254155ed4f438b9fd7836717a4fc3c7cdb9"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "704ee3bdcb295c8059be6127bb7133633a38ac93",
+      "subject": "feat: update default column width for tiled windows; set to Niri's default half width",
+      "url": "https://github.com/t4lentles5/minflair/commit/704ee3bdcb295c8059be6127bb7133633a38ac93"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "3df5468599ea9050915d4a5250cbd66678511bb7",
+      "subject": "chore(release): prepare Minflair 2.5.0",
+      "url": "https://github.com/t4lentles5/minflair/commit/3df5468599ea9050915d4a5250cbd66678511bb7"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b6ccd69af44ed5cc06ca59075f31654c433ae6ab",
+      "subject": "fix(niri): install Xwayland support",
+      "url": "https://github.com/t4lentles5/minflair/commit/b6ccd69af44ed5cc06ca59075f31654c433ae6ab"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "493cb8e990cfa2721a98e522ace82d39376268fc",
+      "subject": "feat(niri): configure mouse, touchpad and cursor in Settings",
+      "url": "https://github.com/t4lentles5/minflair/commit/493cb8e990cfa2721a98e522ace82d39376268fc"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "497cf677e5ba2085776170ac9181ae092295c0af",
+      "subject": "feat(niri): add keyboard layout picker and lock key feedback",
+      "url": "https://github.com/t4lentles5/minflair/commit/497cf677e5ba2085776170ac9181ae092295c0af"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "00f8ff21ccbbce4520ddf151e14819303f5bf2db",
+      "subject": "feat(niri): integrate compositor and shell effects controls",
+      "url": "https://github.com/t4lentles5/minflair/commit/00f8ff21ccbbce4520ddf151e14819303f5bf2db"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "6eeab54810d13ea985daa0a05edfd8adf7ffff7b",
+      "subject": "feat(niri): apply gaming and power-saving compositor profiles",
+      "url": "https://github.com/t4lentles5/minflair/commit/6eeab54810d13ea985daa0a05edfd8adf7ffff7b"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "3f5e0c8265925e265ad5da0d7c6fc2d8bc41ce1b",
+      "subject": "feat(niri): add floating rules for apps and dialogs",
+      "url": "https://github.com/t4lentles5/minflair/commit/3f5e0c8265925e265ad5da0d7c6fc2d8bc41ce1b"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "5ca5724593f1a7342e18356a2e9a32e7ebdb4cbe",
+      "subject": "feat(niri): edit configured displays and outer gaps",
+      "url": "https://github.com/t4lentles5/minflair/commit/5ca5724593f1a7342e18356a2e9a32e7ebdb4cbe"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "1751160c0023c25006f7be2883069cb5973a91cd",
+      "subject": "fix(niri): let the compositor handle fullscreen and dismiss unfocused panels",
+      "url": "https://github.com/t4lentles5/minflair/commit/1751160c0023c25006f7be2883069cb5973a91cd"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "e9b7e730bed5b96f553963c4a40208db34669a95",
+      "subject": "fix(niri): capture all displays and play screenshot feedback",
+      "url": "https://github.com/t4lentles5/minflair/commit/e9b7e730bed5b96f553963c4a40208db34669a95"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "a99b837b7f42e3a490e4c3cf2ae94b241d5d9376",
+      "subject": "feat(niri): add a workspace scratchpad",
+      "url": "https://github.com/t4lentles5/minflair/commit/a99b837b7f42e3a490e4c3cf2ae94b241d5d9376"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "3d1a67edfc3cc174bf8556900cd160a37b7fa9fb",
+      "subject": "feat(niri): pin floating windows across workspaces",
+      "url": "https://github.com/t4lentles5/minflair/commit/3d1a67edfc3cc174bf8556900cd160a37b7fa9fb"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "9adc596ef869eb7ccbe9bf35a434181b494945c1",
+      "subject": "fix(niri): retain managed settings across updates",
+      "url": "https://github.com/t4lentles5/minflair/commit/9adc596ef869eb7ccbe9bf35a434181b494945c1"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "280bf2061ed4c7f82557d4e6af7af01b1026d992",
+      "subject": "docs(niri): document 2.5.0 integration and shortcuts",
+      "url": "https://github.com/t4lentles5/minflair/commit/280bf2061ed4c7f82557d4e6af7af01b1026d992"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "7febd080287e91a6570a7da6c97883cd2aed5103",
+      "subject": "fix(niri): confine blur to visible shell surfaces",
+      "url": "https://github.com/t4lentles5/minflair/commit/7febd080287e91a6570a7da6c97883cd2aed5103"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "c203117f1269cab83e35c992d96494097198c656",
+      "subject": "fix(niri): migrate existing fullscreen blur rules",
+      "url": "https://github.com/t4lentles5/minflair/commit/c203117f1269cab83e35c992d96494097198c656"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "01c997fcf4464f298377cb51097fd83ff9598c00",
+      "subject": "fix(niri): show when background blur is suspended",
+      "url": "https://github.com/t4lentles5/minflair/commit/01c997fcf4464f298377cb51097fd83ff9598c00"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "13fb05f38910068f26987168b48994ebb65b6bc9",
+      "subject": "fix(niri): read native KDL numbers and custom corner radii",
+      "url": "https://github.com/t4lentles5/minflair/commit/13fb05f38910068f26987168b48994ebb65b6bc9"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "dce92729ba45e56e219850b3808e74fb70306a5f",
+      "subject": "fix(niri): preserve per-application window rules",
+      "url": "https://github.com/t4lentles5/minflair/commit/dce92729ba45e56e219850b3808e74fb70306a5f"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "ab8c93a8d494f6c6c69ff3f2523a05fa3e6cd0bf",
+      "subject": "fix(niri): roll back failed compositor profile changes",
+      "url": "https://github.com/t4lentles5/minflair/commit/ab8c93a8d494f6c6c69ff3f2523a05fa3e6cd0bf"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "cccb00742655080f77dc3a6869b0ede4a1ea0718",
+      "subject": "fix(niri): import the blur region type in Convex",
+      "url": "https://github.com/t4lentles5/minflair/commit/cccb00742655080f77dc3a6869b0ede4a1ea0718"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b98a0b0f38fd7df6594b5f396281f89da61281a2",
+      "subject": "fix(niri): save full window opacity as a float",
+      "url": "https://github.com/t4lentles5/minflair/commit/b98a0b0f38fd7df6594b5f396281f89da61281a2"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "4d6d1a92ce4f1ebd65beea75c5a5e63c6038ecb3",
+      "subject": "feat(niri): share global opacity with Quickshell",
+      "url": "https://github.com/t4lentles5/minflair/commit/4d6d1a92ce4f1ebd65beea75c5a5e63c6038ecb3"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "c4dcaf4d67c8fabbc2a66aa184c4abfc726b04a6",
+      "subject": "fix(niri): launch tiled apps and the floating terminal in the right mode",
+      "url": "https://github.com/t4lentles5/minflair/commit/c4dcaf4d67c8fabbc2a66aa184c4abfc726b04a6"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "598d823b9a4032017935fa2b1ea153e6902ff69a",
+      "subject": "fix(niri): keep background effects inside Convex panels",
+      "url": "https://github.com/t4lentles5/minflair/commit/598d823b9a4032017935fa2b1ea153e6902ff69a"
+    },
+    {
+      "author": "t4lentles5",
+      "sha": "dfd587318cef80f5d739055a15db262e40ca5bef",
+      "subject": "Set GitHub Sponsors username in FUNDING.yml",
+      "url": "https://github.com/t4lentles5/minflair/commit/dfd587318cef80f5d739055a15db262e40ca5bef"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "59a36d831c575874dde962d416d5bc7ffb2a2956",
+      "subject": "feat(desktop): add welcome and update notices",
+      "url": "https://github.com/t4lentles5/minflair/commit/59a36d831c575874dde962d416d5bc7ffb2a2956"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "eceac35a5cce9979371713040e5ec0fffc95bcda",
+      "subject": "fix(niri): skip the shortcut overlay at login",
+      "url": "https://github.com/t4lentles5/minflair/commit/eceac35a5cce9979371713040e5ec0fffc95bcda"
+    },
+    {
+      "author": "t4lentles5",
+      "sha": "b9e6873cb8ec6bfa6131d68f183088ed85ea354c",
+      "subject": "Merge pull request #26 from t4lentles5/release-2.5.0",
+      "url": "https://github.com/t4lentles5/minflair/commit/b9e6873cb8ec6bfa6131d68f183088ed85ea354c"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "cc379ff678def0258a5485118690a4bfaebc50df",
+      "subject": "fix(update): load complete Quickshell configuration on first run",
+      "url": "https://github.com/t4lentles5/minflair/commit/cc379ff678def0258a5485118690a4bfaebc50df"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "2c8ff853e4ebac8898d6e953684e90274c5b0c2c",
+      "subject": "style(shell): normalize installer script formatting",
+      "url": "https://github.com/t4lentles5/minflair/commit/2c8ff853e4ebac8898d6e953684e90274c5b0c2c"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "09f759293d16672f9b822c987afdd52a24f4297a",
+      "subject": "fix(niri): show OSD on keyboard layout changes",
+      "url": "https://github.com/t4lentles5/minflair/commit/09f759293d16672f9b822c987afdd52a24f4297a"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "fec664303b710b28bcb04111e3cb4fc1b56e4d5c",
+      "subject": "fix(update): explicitly reload Quickshell on Niri",
+      "url": "https://github.com/t4lentles5/minflair/commit/fec664303b710b28bcb04111e3cb4fc1b56e4d5c"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b1e8945891aa3c4cbefa19f2e10bc23c8d957cb3",
+      "subject": "fix(niri): sync recording indicator with the first frame",
+      "url": "https://github.com/t4lentles5/minflair/commit/b1e8945891aa3c4cbefa19f2e10bc23c8d957cb3"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "a0a54657ab2db2838b437d71b6948bd982a7791d",
+      "subject": "fix(lsp): set rounded borders for hover and signature help handlers",
+      "url": "https://github.com/t4lentles5/minflair/commit/a0a54657ab2db2838b437d71b6948bd982a7791d"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "ac28d2657c29c64c06b1b5d1c4d9945cb8196b97",
+      "subject": "refactor(readme): update project description and feature list for clarity",
+      "url": "https://github.com/t4lentles5/minflair/commit/ac28d2657c29c64c06b1b5d1c4d9945cb8196b97"
+    }
+  ],
+  "upstreams": [
+    {
+      "accepted": "ac28d2657c29c64c06b1b5d1c4d9945cb8196b97",
+      "candidate": "ac28d2657c29c64c06b1b5d1c4d9945cb8196b97",
+      "previous": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "repo": "t4lentles5/minflair"
+    }
+  ],
+  "warnings": [
+    "Upstream changed the source of Ryoku adapter qml/Core/Services/DisplayProfileService.qml: config/quickshell/Core/Services/DisplayProfileService.qml (Ryoku adapter: night light, keep-awake and game mode through Ryoku's Nightlight and Flags.)",
+    "Upstream changed the source of Ryoku adapter qml/Core/Services/HyprlandService.qml: config/quickshell/Core/Services/HyprlandService.qml (Ryoku adapter: compositor state through the Wm facade; compositor configuration is Hub's, look switches stay minflair's.)",
+    "Upstream changed the source of Ryoku adapter qml/Core/Services/RecorderService.qml: config/quickshell/Core/Services/RecorderService.qml (Ryoku adapter: recording state and control through Ryoku.Recorder.)",
+    "Upstream changed the source of Ryoku adapter qml/Core/Services/SettingsService.qml: config/quickshell/Core/Services/SettingsService.qml (Ryoku adapter: preferences in ~/.config/ryoku/subshells/minflair/settings.json (Hub's Subshell settings), legacy file migrated without touching it; fonts, cursor, layouts and scale read from Ryoku.)",
+    "Upstream changed the source of Ryoku adapter qml/Core/Services/SystemStats.qml: config/quickshell/Core/Services/SystemStats.qml (Ryoku adapter: readings from Ryoku.Sysinfo and StatsFeed, claimed only while shown.)",
+    "Upstream changed the source of Ryoku adapter qml/Core/Windows/OverlayStyles/FloatingOverlayStyle.qml: config/quickshell/Core/Windows/OverlayStyles/FloatingOverlayStyle.qml (Ryoku adapter: upstream's floating overlay style from fb80e9a, removed upstream in 0529875 while OverlayWindow still selects it; the parts Ryoku offers beside another bar open in it.)"
+  ]
+}
