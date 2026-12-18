@@ -57,6 +57,12 @@ import "../editMode"
 //   qs -c sekaipop ipc call calendarcard add "Rehearsal" 2026-10-23 14:00 event
 //                                                       (title, day, time or "", event | deadline)
 //   qs -c sekaipop ipc call calendarcard resetPosition   (if it ever ends up off-screen)
+//   qs -c sekaipop ipc call calendarcard size full|2x2|disc
+//
+// Three sizes: full (all of the above), 2 x 2 (the plate and the month, the footprint the
+// clock, user and weather cards share) and the disc (an 84 x 84 round plate with just
+// today's weekday and date, no housing). Step through them with the size key in Edit
+// Desktop, or pick one in Settings -> Desktop (docs/CALENDAR-CARD-DISC.md).
 
 Item {
     id: win
@@ -256,8 +262,11 @@ Item {
     readonly property string todayKey: EM.keyOf(win.today)
 
     // ===== the events =====
-    readonly property var events: CalendarCardService.events
-    readonly property var byDay: CalendarCardService.byDay
+    // Your own entries plus the read-only Google Calendar ones (services/GoogleCalendarService.qml,
+    // off until switched on in Settings -> General -> Google Calendar). The service keeps its own
+    // copy of the last answer, so they are there after a restart and offline.
+    readonly property var events: CalendarCardService.events.concat(GoogleCalendarService.entries)
+    readonly property var byDay: CM.mergeDays(CalendarCardService.byDay, GoogleCalendarService.entries)
     readonly property var summary: EM.monthSummary(win.events, win.viewYear, win.viewMonth, win.today)
     readonly property var comingUp: EM.upcoming(win.events, win.today, 80)
 
@@ -329,6 +338,10 @@ Item {
     function page(by) {
         win.monthShift = win.monthShift + by
     }
+
+    // The third size, the disc: just today's date. Saved with the size
+    // (CalendarCardService.tiny), so a reload keeps it.
+    readonly property bool tiny: CalendarCardService.tiny
 
     function goToday() {
         win.monthShift = 0
@@ -405,12 +418,18 @@ Item {
         win.closeForm()
     }
 
+    // Google Calendar's entries are read only (CalendarEventCard shows them no buttons); the
+    // three guards keep anything else that calls these from acting on one.
     function toggleDone(e) {
+        if (e.google)
+            return
         list.keepY = list.contentY
         CalendarCardService.setDone(e.id, !e.done)
     }
 
     function deleteEvent(e) {
+        if (e.google)
+            return
         list.keepY = list.contentY
         if (win.expandedId === e.id)
             win.expandedId = ""
@@ -596,12 +615,14 @@ Item {
                 // The 2 x 2 size (CalendarCardService.size) is the footprint the clock, user card
                 // and weather card share: 286 x 238 of content, 320 x 276 with the housing.
                 readonly property bool small: CalendarCardService.small
-                readonly property int contentW: card.small ? 286 : 312
-                readonly property int contentH: card.small ? 238 : col.implicitHeight
-                readonly property int inset: mt.borderWidth + mt.outerRingWidth + 10
+                readonly property bool tiny: win.tiny
+                readonly property int contentW: card.tiny ? 84 : (card.small ? 286 : 312)
+                readonly property int contentH: card.tiny ? 84 : (card.small ? 238 : col.implicitHeight)
+                // The disc has no housing around it, so no inset.
+                readonly property int inset: card.tiny ? 0 : mt.borderWidth + mt.outerRingWidth + 10
 
                 width: card.contentW + card.inset * 2
-                height: card.contentH + card.inset * 2 + mt.shadowOffset
+                height: card.contentH + card.inset * 2 + (card.tiny ? 4 : mt.shadowOffset)
 
                 scale: Math.max(0, win.reveal) * (win.placed ? 1 : 0)
                 opacity: win.reveal > 0.001 ? 1 : 0
@@ -622,6 +643,7 @@ Item {
                 // The housing: the same navy outline / pale ring / surface fill / hard
                 // shadow as the bar, the dock, the To-Do card and the clock.
                 Pill {
+                    visible: !card.tiny
                     anchors.fill: parent
                     cornerRadius: mt.radiusOuter
                     ringWidth: mt.borderWidth + mt.outerRingWidth
@@ -675,18 +697,68 @@ Item {
                     onPressed: card.forceActiveFocus()
                 }
 
-                // Edit Desktop: flip between FULL and 2 x 2 (only while the card is selected).
+                // Edit Desktop: step through FULL -> 2 x 2 -> DISC (only while the card is
+                // selected). There is no size key on the normal desktop (SizeKey.qml): the disc
+                // is also in Settings -> Desktop and `ipc call calendarcard size disc`.
                 SizeKey {
                     shown: chrome.selected
                     small: card.small
+                    icon: card.tiny ? "open_in_full" : (card.small ? "radio_button_unchecked" : "close_fullscreen")
+                    label: "SIZE  " + (card.tiny ? "DISC" : (card.small ? "2 x 2" : "FULL"))
                     onToggled: CalendarCardService.toggleSize()
+                }
+
+                // ===== the disc: just today's date =====
+                // The weekday over the day number on the same dark disc as the plate's
+                // "today" key. Nothing else: no content, no housing, nothing to click.
+                Item {
+                    id: tinyFace
+                    z: 2
+                    visible: card.tiny
+                    anchors.fill: parent
+
+                    Pill {
+                        id: tinyDisc
+                        x: 0
+                        y: 0
+                        width: parent.width
+                        height: parent.height - 4
+                        cornerRadius: width / 2
+                        ringWidth: mt.borderWidth + mt.whiteLine
+                        shadowDy: 4
+                        fillColor: mt.chipFill
+
+                        Column {
+                            anchors.centerIn: parent
+                            spacing: -4
+
+                            Text {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: CM.weekdayShort(win.today.getDay())
+                                color: mt.dark ? mt.accentMint : mt.chipInk
+                                font.family: mt.fontFamily
+                                font.pixelSize: 13
+                                font.weight: Font.ExtraBold
+                                font.styleName: mt.fontStyleBold
+                            }
+                            Text {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: String(win.today.getDate())
+                                color: mt.chipInk
+                                font.family: mt.fontFamily
+                                font.pixelSize: 36
+                                font.weight: Font.ExtraBold
+                                font.styleName: mt.fontStyleBold
+                            }
+                        }
+                    }
                 }
 
                 // ===== the content =====
                 Item {
                     id: content
                     z: 2
-                    visible: !card.small
+                    visible: !card.small && !card.tiny
                     x: card.inset
                     y: card.inset
                     width: card.contentW
@@ -1123,13 +1195,15 @@ Item {
                                             const p = EM.parseDate(win.selectedKey)
                                             return (p ? CM.longDay(p.y, p.m, p.d) + "  \u00b7  " : "") + "click a day to move it"
                                         }
+                                        if (GoogleCalendarService.syncError !== "")
+                                            return "Google: " + GoogleCalendarService.syncError
                                         const n = win.shownList.length
                                         if (win.selectedKey !== "")
                                             return CM.relative(win.selectedDiff) + "  \u00b7  "
                                                 + (n === 0 ? "nothing on" : n + (n === 1 ? " entry" : " entries"))
                                         return n === 0 ? "nothing yet" : n + (n === 1 ? " entry ahead" : " entries ahead")
                                     }
-                                    color: mt.pInkSub
+                                    color: (!win.forming && GoogleCalendarService.syncError !== "") ? win.alertInk : mt.pInkSub
                                     font.family: mt.fontFamily
                                     font.pixelSize: Math.round(10.5)
                                     font.weight: Font.DemiBold
@@ -1151,6 +1225,55 @@ Item {
                                     onClicked: {
                                         win.selectedKey = ""
                                         win.expandedId = ""
+                                    }
+                                }
+
+                                // Google Calendar refresh: the round arrow, spinning while it syncs.
+                                Rectangle {
+                                    id: gRefresh
+                                    visible: !win.forming && GoogleCalendarService.enabled
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: 30
+                                    height: 30
+                                    radius: 10
+                                    border.width: 2.5
+                                    border.color: mt.pLine
+                                    color: mt.chipFill
+                                    scale: gRefreshArea.pressed ? 0.9 : 1
+
+                                    Behavior on scale {
+                                        NumberAnimation { duration: 90 }
+                                    }
+
+                                    MaterialIcon {
+                                        id: gRefreshIcon
+                                        anchors.centerIn: parent
+                                        name: "sync"
+                                        size: 18
+                                        weight: 700
+                                        color: mt.chipInk
+
+                                        NumberAnimation {
+                                            target: gRefreshIcon
+                                            property: "rotation"
+                                            from: 0
+                                            to: 360
+                                            duration: 900
+                                            loops: Animation.Infinite
+                                            running: GoogleCalendarService.syncing
+                                            onRunningChanged: {
+                                                if (!running)
+                                                    gRefreshIcon.rotation = 0
+                                            }
+                                        }
+                                    }
+
+                                    MouseArea {
+                                        id: gRefreshArea
+                                        anchors.fill: parent
+                                        acceptedButtons: Qt.LeftButton
+                                        cursorShape: Qt.PointingHandCursor
+                                        onClicked: GoogleCalendarService.refresh()
                                     }
                                 }
 
@@ -1221,7 +1344,10 @@ Item {
                                     expanded: win.expandedId === modelData.id
                                     onToggled: win.expandedId = win.expandedId === modelData.id ? "" : modelData.id
                                     onDoneToggled: win.toggleDone(modelData)
-                                    onEditRequested: win.openForm(modelData.id, "")
+                                    onEditRequested: {
+                                        if (!modelData.google)
+                                            win.openForm(modelData.id, "")
+                                    }
                                     onDeleteRequested: win.deleteEvent(modelData)
                                 }
 
@@ -1462,7 +1588,7 @@ Item {
                     z: 2
                     x: card.inset
                     y: card.inset
-                    active: card.small
+                    active: card.small && !card.tiny
                     sourceComponent: miniFace
                 }
 

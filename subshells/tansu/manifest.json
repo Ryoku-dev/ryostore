@@ -83,6 +83,30 @@
       "source": "data/settings/tansu-settings.json"
     },
     {
+      "destination": "data/upstream/UPDATE.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c9d60ae11502d5bd0998ffcdb85bb88f185e1a39b80a59b248703499771c43ae",
+      "size": 30054,
+      "source": "data/upstream/UPDATE.md"
+    },
+    {
+      "destination": "data/upstream/conflicts.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9b6ad61a871a83c7db02804333ebc40c9a108ff469f62abe96764d977e10b3e6",
+      "size": 1620,
+      "source": "data/upstream/conflicts.json"
+    },
+    {
+      "destination": "data/upstream/credits.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ec2f0553d36f9feb17760d3a28d932bdc80bd4f1b89964bb1e4d646aefe3a3a6",
+      "size": 27808,
+      "source": "data/upstream/credits.json"
+    },
+    {
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
@@ -94,7 +118,7 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "3878d9fef725a82453acb65f60f2f562b78f93fb3da0a752cd81cfa41ffdfe48",
+      "sha256": "45c650168823b26811a2000f620d7ec6861a9a3cc32a2c906bf530ca29aee077",
       "size": 165541,
       "source": "data/upstream/integration.json"
     },
@@ -102,16 +126,24 @@
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "17596877aec5274aa877dea919bb1225f522a14d652fcfbafcd78b427e0a2845",
-      "size": 915303,
+      "sha256": "03dabd04f650e111affc9166542a17758038664994fceb5348e7a0fd8ec96930",
+      "size": 921965,
       "source": "data/upstream/lock.json"
+    },
+    {
+      "destination": "data/upstream/report.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6c5e2b287e84b363f1f667cf75501350948c6f3be4e61b1a8e9e42608e8c31ac",
+      "size": 67852,
+      "source": "data/upstream/report.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "d2da874b310b3e7ef329e3bbb721d4801a5a7c1d69d7de066ee75adf74c10181",
-      "size": 4182,
+      "sha256": "32da05bfc8ff7b4fbf39f75525c4ca0d57107b5ff5ae4aa9c391583b0d872cc7",
+      "size": 4291,
       "source": "item.toml"
     },
     {
@@ -13958,8 +13990,8 @@
       "destination": "qml/modules/common/ThemeSet.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d9c20c07506e4e9658038888a22e1ec5d468107672dd948ba7dd7428d43ee7e1",
-      "size": 24243,
+      "sha256": "b80f53f77d46ce4d2253dab651092144ce3ca22b2be24b8b41e6bf12daf6879c",
+      "size": 24701,
       "source": "qml/modules/common/ThemeSet.qml"
     },
     {
@@ -13969,6 +14001,14 @@
       "sha256": "0510fa1b7030c096fa91e0474a33351ec3467143daf1e2dc2615ded2988374fc",
       "size": 3098,
       "source": "qml/modules/common/functions/AppUsage.js"
+    },
+    {
+      "destination": "qml/modules/common/functions/AqiMath.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c752a223d1b40d082f9c4c96d3df1046e5529ac05c775216906bf245acad74e3",
+      "size": 7900,
+      "source": "qml/modules/common/functions/AqiMath.js"
     },
     {
       "destination": "qml/modules/common/functions/BatteryAlertMath.js",
@@ -13985,6 +14025,14 @@
       "sha256": "134f6b69d9c4dccf4ad7c87a03e19d406bb0d8e4225b51f7a30ced4157751283",
       "size": 2069,
       "source": "qml/modules/common/functions/ClipPins.js"
+    },
+    {
+      "destination": "qml/modules/common/functions/CustomPalettes.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dcc8b5255d35edf964bc2dbacf9edddb4145dca29c75c15167ab300763debe04",
+      "size": 13503,
+      "source": "qml/modules/common/functions/CustomPalettes.js"
     },
     {
       "destination": "qml/modules/common/functions/EditGridMath.js",
@@ -14033,6 +14081,14 @@
       "sha256": "6875a611dfc26f092b7753b8ce57222b58b40d896cefbf4859ff89ef0a8754c9",
       "size": 5158,
       "source": "qml/modules/common/functions/Framing.js"
+    },
+    {
+      "destination": "qml/modules/common/functions/HyprmonMath.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d2a218be9dfa390c8653eec195d7d3326acd937cbfc7a592df6f6bda8decc078",
+      "size": 13262,
+      "source": "qml/modules/common/functions/HyprmonMath.js"
     },
     {
       "destination": "qml/modules/common/functions/IconMap.js",
@@ -14169,6 +14225,14 @@
       "sha256": "90abc29b1a6fb622f6cd54fa478bed53e82592c54da20f566ce377646ba35dc4",
       "size": 4406,
       "source": "qml/modules/common/functions/ShelfMath.js"
+    },
+    {
+      "destination": "qml/modules/common/functions/ShellFont.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3eb97de6c2661f7198965bd5f0302a23faa4376703522a61ab690b49236d7d7b",
+      "size": 2827,
+      "source": "qml/modules/common/functions/ShellFont.js"
     },
     {
       "destination": "qml/modules/common/functions/WallhavenMath.js",
@@ -14411,11 +14475,19 @@
       "source": "qml/modules/tansu/bar/ActiveWindowKey.qml"
     },
     {
+      "destination": "qml/modules/tansu/bar/AqiPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2f7f694fa25bd6e8d599176055de062aab980724c6e4ae76e3bf9bbe299b36f8",
+      "size": 22972,
+      "source": "qml/modules/tansu/bar/AqiPanel.qml"
+    },
+    {
       "destination": "qml/modules/tansu/bar/Bar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "81704b84c23e2ee162f8f37b42bfc729c44d45541cba48f177fe1611e2c4d120",
-      "size": 52415,
+      "sha256": "c9fa62046d0473c2d55dafa993815a36c9c186b8e99f51bb80edc9c2cb8b71f0",
+      "size": 52650,
       "source": "qml/modules/tansu/bar/Bar.qml"
     },
     {
@@ -14446,24 +14518,32 @@
       "destination": "qml/modules/tansu/bar/BatteryPopup.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7a38a9668dc61240152a1d9270dae73947d263020af8b2b357a8ea9bc2783245",
-      "size": 27893,
+      "sha256": "12c65274bc6bfe51915b1622443c206245f6a3de225a0d5a78d6ae5c538c369b",
+      "size": 36936,
       "source": "qml/modules/tansu/bar/BatteryPopup.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/bar/BtDevices.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "080cfe35ae8384e2b8f963d1a4e266a582cff4ca5fdf3e51b18eec029ba84281",
+      "size": 4278,
+      "source": "qml/modules/tansu/bar/BtDevices.js"
     },
     {
       "destination": "qml/modules/tansu/bar/CalendarMath.js",
       "install": true,
       "mode": "0644",
-      "sha256": "50c22e3f472a2d3c09efc99e7c822dd8c1149558428cc29c6a84a84e0469580e",
-      "size": 5863,
+      "sha256": "8ef69251c0394f9abcab776a87ff0126982dafb45447d81f0f5eb88bc2d8dc9f",
+      "size": 16305,
       "source": "qml/modules/tansu/bar/CalendarMath.js"
     },
     {
       "destination": "qml/modules/tansu/bar/CalendarPopup.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f71d504a196b03655428195eb64be31e279bfcd16e57636f0c2b69623a231ddd",
-      "size": 33633,
+      "sha256": "61bd03050a30c8dc272af607d552cb4327902c32befcce820c3fde64734452c7",
+      "size": 41418,
       "source": "qml/modules/tansu/bar/CalendarPopup.qml"
     },
     {
@@ -14710,8 +14790,8 @@
       "destination": "qml/modules/tansu/bar/WeatherPopup.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "12ae560a4589dc76602bfc6f9c786742bcf5021ba19b0ef157dcf2a92d87762a",
-      "size": 46025,
+      "sha256": "51327f65a8bd15ac79a36b3bf1caf8f17a873805e44babac0c335e4bb66af26b",
+      "size": 47647,
       "source": "qml/modules/tansu/bar/WeatherPopup.qml"
     },
     {
@@ -14766,8 +14846,8 @@
       "destination": "qml/modules/tansu/desktopWidgets/CalendarCardWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7c74ba0fcab9bfe29eb5dfffb5e6923be775014304ec085cbcd63d7bbaae5b87",
-      "size": 83998,
+      "sha256": "7496ca63c67d2623aa1897ca0d9eae16fafc89262c3e5fa7e5a4f617eea276d8",
+      "size": 90899,
       "source": "qml/modules/tansu/desktopWidgets/CalendarCardWidget.qml"
     },
     {
@@ -14782,8 +14862,8 @@
       "destination": "qml/modules/tansu/desktopWidgets/CalendarEventCard.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5f5bf92ab244cfd0e97dc10f6c15fb1aad365f33d85d954bec6281097a54f592",
-      "size": 10189,
+      "sha256": "1b14a883e740f57ec306aa8db4111d372afbcc767dc60dce34d82d5806f78760",
+      "size": 11111,
       "source": "qml/modules/tansu/desktopWidgets/CalendarEventCard.qml"
     },
     {
@@ -14926,8 +15006,8 @@
       "destination": "qml/modules/tansu/desktopWidgets/WeatherCardWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6755b729c5b292b35d7937ce93fa01b37e762269b06064965933d031c8923746",
-      "size": 103695,
+      "sha256": "2e5c67fe90706311ab4779498d4be73137f6b9b4a0756ce6df5853f074fe0bc2",
+      "size": 123473,
       "source": "qml/modules/tansu/desktopWidgets/WeatherCardWidget.qml"
     },
     {
@@ -15254,8 +15334,8 @@
       "destination": "qml/modules/tansu/equalizer/PadScreen.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f0be93c8f75623de5cefa26ba8623a6f53fa6181b5414ad9251274a54b0dba69",
-      "size": 31055,
+      "sha256": "9fc901563fa1639e01f663f9980bf3afc7d458d9829caa4fb77bba6a1f119afb",
+      "size": 31098,
       "source": "qml/modules/tansu/equalizer/PadScreen.qml"
     },
     {
@@ -15862,8 +15942,8 @@
       "destination": "qml/modules/tansu/quickPanel/QuickPanelFace.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "78c6c175a3f29113dd3562f7969a348b02232b41861f083b04ebb3f339c3f3ec",
-      "size": 110367,
+      "sha256": "08971141e3e949fddc0bb9e4f4d8324002456b48cb16114b16bdf228f046c282",
+      "size": 110373,
       "source": "qml/modules/tansu/quickPanel/QuickPanelFace.qml"
     },
     {
@@ -16614,8 +16694,8 @@
       "destination": "qml/services/CalendarCardService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "fbf2ecd7a2db80ad9130fde2adcf510b9a207484bee38fd108361fb199a71246",
-      "size": 7893,
+      "sha256": "da1e4e98622081d5d1f5f77568622e5f8bccd77ee73bdb253478abed76cb2c38",
+      "size": 8973,
       "source": "qml/services/CalendarCardService.qml"
     },
     {
@@ -16729,6 +16809,14 @@
       "sha256": "299ab9fd14cd64351f076bb59d0686ca11eb1068a917ca4d1e218741663fbba1",
       "size": 1305,
       "source": "qml/services/GameModeService.qml"
+    },
+    {
+      "destination": "qml/services/GoogleCalendarService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0fe2fd77e8214ee35d47c4f93cd1a80f63f227c6cb0d8aa68def0ca67eb16ee3",
+      "size": 6043,
+      "source": "qml/services/GoogleCalendarService.qml"
     },
     {
       "destination": "qml/services/HookService.qml",
@@ -16878,8 +16966,8 @@
       "destination": "qml/services/PaletteService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "de07f88d425a351757be8d67bda60fe61646ba1f67883fa2fe0db512dbf59b08",
-      "size": 10870,
+      "sha256": "f011633ef48f1efe92f2ba8217a263e947df64437b369030727cd287c5cee61c",
+      "size": 12591,
       "source": "qml/services/PaletteService.qml"
     },
     {
@@ -16942,8 +17030,8 @@
       "destination": "qml/services/PresetWidgets.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7b44e3914bcda7071bb4225a580bcd906aefaa0ba171a7f3740c5366e93e3dd2",
-      "size": 7542,
+      "sha256": "4dea8d7b5142666285b489b9ad6c8e806d7e4ad9d4430fc3af518fa7c6692808",
+      "size": 7619,
       "source": "qml/services/PresetWidgets.qml"
     },
     {
@@ -17862,7 +17950,7 @@
   "id": "tansu",
   "parts": {
     "bar": {
-      "bytes": 4294457,
+      "bytes": 4363192,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -19562,6 +19650,7 @@
         "qml/modules/common/functions/OpenMeteo.js",
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PresetParts.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/functions/WeatherMath.js",
         "qml/modules/common/qmldir",
@@ -19581,11 +19670,13 @@
         "qml/modules/common/widgets/WheelScroll.qml",
         "qml/modules/common/widgets/qmldir",
         "qml/modules/tansu/bar/ActiveWindowKey.qml",
+        "qml/modules/tansu/bar/AqiPanel.qml",
         "qml/modules/tansu/bar/Bar.qml",
         "qml/modules/tansu/bar/BarTip.qml",
         "qml/modules/tansu/bar/BatteryIndicator.qml",
         "qml/modules/tansu/bar/BatteryMath.js",
         "qml/modules/tansu/bar/BatteryPopup.qml",
+        "qml/modules/tansu/bar/BtDevices.js",
         "qml/modules/tansu/bar/CalendarMath.js",
         "qml/modules/tansu/bar/CalendarPopup.qml",
         "qml/modules/tansu/bar/DateIndicator.qml",
@@ -19665,6 +19756,7 @@
         "qml/services/FilesStackService.qml",
         "qml/services/FocusService.qml",
         "qml/services/GameModeService.qml",
+        "qml/services/GoogleCalendarService.qml",
         "qml/services/HookService.qml",
         "qml/services/HyprlandData.qml",
         "qml/services/HyprlandSettings.qml",
@@ -19715,7 +19807,7 @@
       ]
     },
     "cheatsheet/tansu-cheatsheet": {
-      "bytes": 3703676,
+      "bytes": 3709948,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -21411,6 +21503,7 @@
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PresetParts.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/qmldir",
         "qml/modules/common/widgets/CorkBoard.qml",
@@ -21493,13 +21586,13 @@
       ]
     },
     "colorscheme/tansu-monochrome": {
-      "bytes": 142824,
+      "bytes": 142933,
       "files": [
         "data/colorschemes/tansu-monochrome.json"
       ]
     },
     "core": {
-      "bytes": 141978,
+      "bytes": 142087,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -21539,7 +21632,7 @@
       ]
     },
     "desktop": {
-      "bytes": 47240719,
+      "bytes": 47505722,
       "files": [
         "bin/migrate-settings",
         "data/KEYBINDINGS.md",
@@ -21548,9 +21641,13 @@
         "data/presets/tansu-default.json",
         "data/presets/tansu-monochrome.json",
         "data/settings/tansu-settings.json",
+        "data/upstream/UPDATE.md",
+        "data/upstream/conflicts.json",
+        "data/upstream/credits.json",
         "data/upstream/divergence.json",
         "data/upstream/integration.json",
         "data/upstream/lock.json",
+        "data/upstream/report.json",
         "preview.webp",
         "qml/Scene.qml",
         "qml/VERSION",
@@ -23283,14 +23380,17 @@
         "qml/modules/common/Theme.qml",
         "qml/modules/common/ThemeSet.qml",
         "qml/modules/common/functions/AppUsage.js",
+        "qml/modules/common/functions/AqiMath.js",
         "qml/modules/common/functions/BatteryAlertMath.js",
         "qml/modules/common/functions/ClipPins.js",
+        "qml/modules/common/functions/CustomPalettes.js",
         "qml/modules/common/functions/EditGridMath.js",
         "qml/modules/common/functions/EventMath.js",
         "qml/modules/common/functions/Extras.js",
         "qml/modules/common/functions/FlipMath.js",
         "qml/modules/common/functions/FocusMath.js",
         "qml/modules/common/functions/Framing.js",
+        "qml/modules/common/functions/HyprmonMath.js",
         "qml/modules/common/functions/IconMap.js",
         "qml/modules/common/functions/ImageMath.js",
         "qml/modules/common/functions/LoadGlyphs.js",
@@ -23308,6 +23408,7 @@
         "qml/modules/common/functions/ScreenThemes.js",
         "qml/modules/common/functions/ShelfDragMath.js",
         "qml/modules/common/functions/ShelfMath.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/functions/WeatherMath.js",
         "qml/modules/common/qmldir",
@@ -23338,11 +23439,13 @@
         "qml/modules/common/widgets/WheelScroll.qml",
         "qml/modules/common/widgets/qmldir",
         "qml/modules/tansu/bar/ActiveWindowKey.qml",
+        "qml/modules/tansu/bar/AqiPanel.qml",
         "qml/modules/tansu/bar/Bar.qml",
         "qml/modules/tansu/bar/BarTip.qml",
         "qml/modules/tansu/bar/BatteryIndicator.qml",
         "qml/modules/tansu/bar/BatteryMath.js",
         "qml/modules/tansu/bar/BatteryPopup.qml",
+        "qml/modules/tansu/bar/BtDevices.js",
         "qml/modules/tansu/bar/CalendarMath.js",
         "qml/modules/tansu/bar/CalendarPopup.qml",
         "qml/modules/tansu/bar/DateIndicator.qml",
@@ -23597,6 +23700,7 @@
         "qml/services/FilesStackService.qml",
         "qml/services/FocusService.qml",
         "qml/services/GameModeService.qml",
+        "qml/services/GoogleCalendarService.qml",
         "qml/services/HookService.qml",
         "qml/services/HyprlandData.qml",
         "qml/services/HyprlandSettings.qml",
@@ -23741,7 +23845,7 @@
       ]
     },
     "desktopWidgets/tansu-widgets": {
-      "bytes": 4612308,
+      "bytes": 4662666,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -25440,6 +25544,7 @@
         "qml/modules/common/functions/OpenMeteo.js",
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PresetParts.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/functions/WeatherMath.js",
         "qml/modules/common/qmldir",
@@ -25521,6 +25626,7 @@
         "qml/services/FilesStackService.qml",
         "qml/services/FocusService.qml",
         "qml/services/GameModeService.qml",
+        "qml/services/GoogleCalendarService.qml",
         "qml/services/HookService.qml",
         "qml/services/HyprlandData.qml",
         "qml/services/HyprlandSettings.qml",
@@ -25577,7 +25683,7 @@
       ]
     },
     "dock/tansu-dock": {
-      "bytes": 3994616,
+      "bytes": 4000888,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -27276,6 +27382,7 @@
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShelfMath.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/qmldir",
         "qml/modules/common/widgets/DotField.qml",
@@ -27385,7 +27492,7 @@
       ]
     },
     "launcher/tansu-phone": {
-      "bytes": 4012612,
+      "bytes": 4018884,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -29089,6 +29196,7 @@
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PhoneMath.js",
         "qml/modules/common/functions/PresetParts.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/qmldir",
         "qml/modules/common/widgets/FramedImage.qml",
@@ -29189,7 +29297,7 @@
       ]
     },
     "lockscreen/tansu-lock": {
-      "bytes": 3729759,
+      "bytes": 3736031,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -30886,6 +30994,7 @@
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PresetParts.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/qmldir",
         "qml/modules/common/widgets/MaterialIcon.qml",
@@ -30972,7 +31081,7 @@
       ]
     },
     "notification/tansu-notification": {
-      "bytes": 3628675,
+      "bytes": 3634947,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -32669,6 +32778,7 @@
         "qml/modules/common/functions/NotifyKinds.js",
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PresetParts.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/qmldir",
         "qml/modules/common/widgets/DiamondDot.qml",
@@ -32749,7 +32859,7 @@
       ]
     },
     "osd/tansu-osd": {
-      "bytes": 3622528,
+      "bytes": 3628800,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -34445,6 +34555,7 @@
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PresetParts.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/qmldir",
         "qml/modules/common/widgets/DotField.qml",
@@ -34525,7 +34636,7 @@
       ]
     },
     "overview/tansu-overview": {
-      "bytes": 1010894,
+      "bytes": 1017166,
       "files": [
         "bin/migrate-settings",
         "qml/compat/wm/Hyprland.qml",
@@ -34551,6 +34662,7 @@
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PresetParts.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/qmldir",
         "qml/modules/common/widgets/FilmStrip.qml",
@@ -34632,7 +34744,7 @@
       ]
     },
     "polkit/tansu-polkit": {
-      "bytes": 3609499,
+      "bytes": 3615771,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -36328,6 +36440,7 @@
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PresetParts.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/qmldir",
         "qml/modules/common/widgets/MaterialIcon.qml",
@@ -36405,7 +36518,7 @@
       ]
     },
     "powerMenu/tansu-power": {
-      "bytes": 3632684,
+      "bytes": 3638956,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -38101,6 +38214,7 @@
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PresetParts.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/qmldir",
         "qml/modules/common/widgets/MaterialIcon.qml",
@@ -38178,19 +38292,19 @@
       ]
     },
     "preset/tansu-default": {
-      "bytes": 142409,
+      "bytes": 142518,
       "files": [
         "data/presets/tansu-default.json"
       ]
     },
     "preset/tansu-monochrome": {
-      "bytes": 142564,
+      "bytes": 142673,
       "files": [
         "data/presets/tansu-monochrome.json"
       ]
     },
     "recording/tansu-recording": {
-      "bytes": 3602916,
+      "bytes": 3609188,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -39886,6 +40000,7 @@
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PresetParts.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/qmldir",
         "qml/modules/common/widgets/MaterialIcon.qml",
@@ -39962,13 +40077,13 @@
       ]
     },
     "settings/tansu-settings": {
-      "bytes": 150574,
+      "bytes": 150683,
       "files": [
         "data/settings/tansu-settings.json"
       ]
     },
     "wallpaperPicker/tansu-wallpapers": {
-      "bytes": 4245621,
+      "bytes": 4251893,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -41672,6 +41787,7 @@
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PhoneMath.js",
         "qml/modules/common/functions/PresetParts.js",
+        "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
         "qml/modules/common/qmldir",
         "qml/modules/common/widgets/DiamondDot.qml",
@@ -42733,5 +42849,5 @@
       "notifications"
     ]
   },
-  "version": "3.1.3"
+  "version": "3.1.4"
 }
