@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 [[ ${1:-} == --shell || $# == 0 ]] || { echo 'Usage: omarchy-battery-status [--shell]' >&2; exit 2; }
 device=$(upower -e 2>/dev/null | awk '/BAT/{print; exit}')

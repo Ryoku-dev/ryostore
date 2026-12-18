@@ -1,31 +1,31 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.25,
-      "gpuMB": 143.9,
+      "cpuPct": 0.033,
+      "gpuMB": 145.8,
       "launchesPerMin": 2.0,
       "processes": 1,
-      "pssMB": 237.8,
-      "unseenPidsPerMin": 0.0,
-      "wakeupsPerSec": 15.2
+      "pssMB": 321.5,
+      "unseenPidsPerMin": 1.0,
+      "wakeupsPerSec": 7.9
     },
     "item": {
       "cpuPct": 0.233,
-      "gpuMB": 252.9,
-      "launchesPerMin": 10.0,
+      "gpuMB": 234.8,
+      "launchesPerMin": 95.0,
       "processes": 2,
-      "pssMB": 434.1,
-      "unseenPidsPerMin": 0.0,
-      "wakeupsPerSec": 17.7
+      "pssMB": 499.1,
+      "unseenPidsPerMin": 126.0,
+      "wakeupsPerSec": 10.3
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": -0.02,
-    "gpuMB": 109.0,
-    "launchesPerMin": 8.0,
-    "pssMB": 196.3,
-    "wakeupsPerSec": 2.5
+    "cpuPct": 0.2,
+    "gpuMB": 89.0,
+    "launchesPerMin": 93.0,
+    "pssMB": 177.6,
+    "wakeupsPerSec": 2.4
   },
   "id": "iris",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-13T05:45:56+00:00",
-  "ryoku": "hub-design/tree-sidebar-v1-871-gef818772f-dirty",
+  "measuredAt": "2026-12-17T20:14:28-05:00",
+  "ryoku": "1:2.0.0.r7711.g7cd76f7-5",
   "tier": "heavy",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

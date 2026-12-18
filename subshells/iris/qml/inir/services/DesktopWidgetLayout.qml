@@ -246,6 +246,41 @@ Singleton {
         return root.setValue(outputName, widgetKey, "enable", Boolean(enabled))
     }
 
+    // Settings changes the desktop default and clears per-output copies in one write.
+    // Stack-owned values stay shared: replace their override instead of splitting the pages.
+    function setEverywhereMany(entries: var): void {
+        const updates = ({})
+        const records = root._normalizedRecords()
+        let overridesChanged = false
+        for (const [widget, values] of entries) {
+            const path = root._basePath(widget)
+            if (!path) continue
+            for (const key of Object.keys(values)) {
+                updates[path + "." + key] = values[key]
+                for (const record of records) {
+                    if (root.isLockScope(record.output)) continue
+                    const holderKey = root._holder(record.output, widget, key)
+                    const holder = record.widgets[holderKey]
+                    if (holderKey !== widget) {
+                        if (!holder || holder[key] !== values[key]) {
+                            record.widgets[holderKey] = Object.assign({}, holder ?? {}, { [key]: values[key] })
+                            overridesChanged = true
+                        }
+                    } else if (holder && Object.prototype.hasOwnProperty.call(holder, key)) {
+                        delete holder[key]
+                        overridesChanged = true
+                    }
+                }
+            }
+        }
+        if (overridesChanged) updates["background.widgets.outputOverrides"] = records
+        if (Object.keys(updates).length > 0) Config.setNestedValues(updates)
+    }
+
+    function setEverywhere(widget: string, values: var): void {
+        root.setEverywhereMany([[widget, values]])
+    }
+
     function initializeOutputLayout(outputName, width, height, widgetValues, leaving): bool {
         const output = root._outputName(outputName)
         const outputWidth = Math.max(0, Math.round(Number(width) || 0))

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # NetworkManager dispatcher hook: reset the TCP connections a VPN change black-holes.
 #
 # When a VPN comes up, goes down or switches server, connections opened before the change
