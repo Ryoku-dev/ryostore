@@ -7,7 +7,7 @@ what each check does, and how to run an item natively.
 
 `.github/workflows/check.yml` runs on every push and pull request:
 
-1. `python3 tools/build.py --check`: validates every item and every rice, and fails when a committed `manifest.json` or `registry.json` differs from what the build would write, or when a downloadable listed item's resource measurement is missing or stale ([items.md](items.md#resource-measurements)). Older records for paused or unlisted candidates produce warnings and no resource metadata.
+1. `python3 tools/build.py --check`: validates every item and every rice, and fails when a committed `manifest.json` or `registry.json` differs from what the build would write, or when a measurement record is invalid ([items.md](items.md#resource-measurements)). A missing or older record for a downloadable item is printed as `measurement pending` and does not fail: measuring is the Store's job. Older records for paused or unlisted candidates produce warnings and no resource metadata.
 2. `python3 -m unittest discover -s tests -p 'test_*.py'`: the tooling tests.
 3. `python3 tools/test.py`: every item's own tests.
 4. `qmllint` on changed `.qml` files; only parser errors (`Expected token`, `Unexpected token`, `Syntax error`) fail, because items import modules the runner does not have.
@@ -20,7 +20,7 @@ what each check does, and how to run an item natively.
 - the import gate ([shells.md](shells.md#imports)): module imports are platform, own or declared modules, `qs` is never used, relative imports and `.js` includes stay inside the item, and an unqualified `shell.services` import does not collide with a local type;
 - the security screen: no symlinks or special files, no compiled executables, no private keys or tokens, no privilege escalation in shell scripts, file count and size limits;
 - the behaviour checks below, for subshells;
-- `measurements/<id>.json`: a valid record whose tier matches its delta, measured for the item's current version, with no leftover processes; required for every listed item whose downloads are not paused, and no record without an item.
+- `measurements/<id>.json`: a full lab run whose tier matches its delta and whose delta matches its absolute numbers, not newer than the item, with no leftover processes, and no record without an item. A missing or older one is pending, and `tools/stable.py check` refuses a stable pin without one.
 
 Every message names the file and the field or line.
 
@@ -44,7 +44,7 @@ Use the Wm facade instead of a compositor, gate the Timer on what makes it neede
 
 ## Measuring items
 
-A maintainer measures in the Hyperion lab after any version bump. The lab is a container with the released Ryoku desktop; [tools/lab/README.md](../tools/lab/README.md) covers building, using and removing it. From this checkout, on the host:
+Contributors never measure. A maintainer measures in the Hyperion lab after a version bump lands, and at the latest before pinning it to stable: the `measurement pending` lines at the end of `python3 tools/build.py --check` are the list. The lab is a container with the released Ryoku desktop; [tools/lab/README.md](../tools/lab/README.md) covers building, using and removing it. From this checkout, on the host:
 
 ```sh
 sudo tools/lab/lab build      # once, and to update Ryoku
@@ -86,7 +86,7 @@ switches after selecting a foreign bar. Inspect ordinary surfaces in all four
 live styles and both light/dark palettes.
 
 Keep native evidence, resource certification and owner acceptance distinct.
-Paused or unlisted candidates do not need a measurement to remain in the source
-catalogue; downloadable releases do. Existing stale measurement records are
+No item needs a measurement to be listed on unstable-dev; a stable pin does,
+unless it is paused. Existing stale measurement records are
 historical, never evidence for a bumped version. No review may rename an old
 record to make a release gate pass.

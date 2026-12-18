@@ -74,7 +74,7 @@ HyperionShape.StyleRect {
 
                 Loader {
                     anchors.fill: parent
-                    active: Festive.decorations && slidersBox.panel.visible
+                    active: Festive.decorations
                     sourceComponent: Component {
                         SystemPanelControlGlow {
                             panel: slidersBox.panel
@@ -129,7 +129,7 @@ HyperionShape.StyleRect {
 
                 Loader {
                     anchors.fill: parent
-                    active: Festive.decorations && slidersBox.panel.visible
+                    active: Festive.decorations
                     sourceComponent: Component {
                         SystemPanelSliderChristmasDecor {
                             panel: slidersBox.panel
@@ -170,7 +170,7 @@ HyperionShape.StyleRect {
 
                 Loader {
                     anchors.fill: parent
-                    active: Festive.decorations && slidersBox.panel.visible
+                    active: Festive.decorations
                     sourceComponent: Component {
                         SystemPanelControlGlow {
                             panel: slidersBox.panel
@@ -223,7 +223,7 @@ HyperionShape.StyleRect {
 
                 Loader {
                     anchors.fill: parent
-                    active: Festive.decorations && slidersBox.panel.visible
+                    active: Festive.decorations
                     sourceComponent: Component {
                         SystemPanelSliderChristmasDecor {
                             panel: slidersBox.panel

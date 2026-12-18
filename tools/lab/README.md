@@ -5,8 +5,10 @@ measured, tried and photographed away from a desktop someone is using. It instal
 testing repository, which is what users run, and starts the shipped `ryoku-shell.service` (the daemon
 and its `qs -c shell`) in niri, on headless weston, on the real GPU at 1920x1080.
 
-You need an Arch or Ryoku host with `arch-install-scripts`, an AMD or Intel GPU and 10 GB free in
-`/var/lib`. Run every command as root from a Store checkout.
+It is for Store maintainers. Contributors never measure: a missing measurement is only pending in
+their pull request, and the lab measures the version before it goes stable. You need an Arch or
+Ryoku host with `arch-install-scripts`, an AMD or Intel GPU and 10 GB free in `/var/lib`. Run every
+command as root from a Store checkout.
 
 ## Use it
 

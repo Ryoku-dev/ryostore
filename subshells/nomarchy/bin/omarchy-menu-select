@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Omarchy menu selection, adapted to the Nomarchy host.
 set -euo pipefail
 (($#)) || { echo 'Usage: omarchy-menu-select <prompt> [option...] [-- menu args...]' >&2; exit 1; }

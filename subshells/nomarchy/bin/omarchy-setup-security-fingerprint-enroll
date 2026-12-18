@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # omarchy:summary=Enroll one finger and set up fingerprint authentication, reporting progress as events
 # omarchy:args=status | enroll <finger> | demo <finger> | demo-fail <finger>

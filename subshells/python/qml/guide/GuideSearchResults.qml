@@ -61,20 +61,17 @@ Flickable {
             anchors.rightMargin: headerRoot.rightPad
             spacing: headerRoot.rowSpacing
 
-            Text {
+            IconButton {
+                enabled: false
+                size: headerRoot.iconSize
                 Layout.preferredWidth: headerRoot.iconSize
                 Layout.preferredHeight: headerRoot.iconSize
                 Layout.alignment: Qt.AlignVCenter
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-                text: headerRoot.icon || "󰒓"
-                font.family: ThemeBackend.iconFont
-                font.pixelSize: headerRoot.iconFontSize
-                color: {
-                    let tc = ThemeBackend.subtext0;
-                    return (ThemeBackend.liquidGlass && (0.2126 * tc.r + 0.7152 * tc.g + 0.0722 * tc.b) < 0.5) ? ThemeBackend.text : tc;
-                }
-                opacity: 0.5
+                cornerRadius: ThemeBackend.borderRadius
+                buttonIcon: headerRoot.icon || "󰒓"
+                iconFontSize: headerRoot.iconFontSize
+                accentColor: "transparent"
+                textColor: ThemeBackend.subtext0
             }
 
             Text {
@@ -117,8 +114,6 @@ Flickable {
             }
         }
 
-        readonly property string descText: popup.resolveI18nText(itemRow.modelData ? (itemRow.modelData.desc || "") : "")
-
         Layout.fillWidth: true
         implicitHeight: (itemRow.modelData && itemRow.modelData.desc) ? popup.s(48) : popup.s(38)
         radius: ThemeBackend.borderRadius
@@ -160,20 +155,17 @@ Flickable {
 
             Behavior on anchors.leftMargin { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
 
-            Text {
+            IconButton {
+                enabled: false
+                size: popup.s(28)
                 Layout.preferredWidth: popup.s(28)
                 Layout.preferredHeight: popup.s(28)
                 Layout.alignment: Qt.AlignVCenter
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-                text: itemRow.modelData.icon || "󰒓"
-                font.family: ThemeBackend.iconFont
-                font.pixelSize: popup.s(14)
-                color: {
-                    let tc = itemRow.isSelected ? ThemeBackend.mauve : ThemeBackend.subtext0;
-                    return (ThemeBackend.liquidGlass && (0.2126 * tc.r + 0.7152 * tc.g + 0.0722 * tc.b) < 0.5) ? ThemeBackend.text : tc;
-                }
-                opacity: 0.5
+                cornerRadius: ThemeBackend.borderRadius
+                buttonIcon: itemRow.modelData.icon || "󰒓"
+                iconFontSize: popup.s(14)
+                accentColor: "transparent"
+                textColor: itemRow.isSelected ? ThemeBackend.mauve : ThemeBackend.subtext0
             }
 
             ColumnLayout {
@@ -195,9 +187,9 @@ Flickable {
 
                 Text {
                     Layout.fillWidth: true
-                    text: popup.highlightSearchText(itemRow.descText, itemRow.isSelected)
+                    text: popup.highlightSearchText(popup.resolveI18nText(itemRow.modelData.desc || ""), itemRow.isSelected)
                     textFormat: Text.StyledText
-                    visible: itemRow.descText !== ""
+                    visible: popup.resolveI18nText(itemRow.modelData.desc || "") !== ""
                     font.family: ThemeBackend.fontFamily
                     font.pixelSize: popup.s(10)
                     color: ThemeBackend.subtext0
@@ -261,7 +253,7 @@ Flickable {
 
         Repeater {
             id: searchTabsRepeater
-            model: searchResultsFlickable.visible ? popup.groupedSearchResults : []
+            model: popup.groupedSearchResults
             delegate: ColumnLayout {
                 id: tabGroup
                 required property var modelData

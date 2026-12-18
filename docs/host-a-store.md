@@ -121,15 +121,14 @@ Fork this repository and delete the items you do not ship, together with their `
 
 ```sh
 python3 tools/build.py              # validates every item, writes manifest.json and registry.json
-python3 tools/build.py --check      # fails when a generated file is stale or a measurement is missing
+python3 tools/build.py --check      # fails when a generated file is stale or a measurement record is invalid
 ```
 
-A plain build prints measurement problems as warnings and still writes the
-registry. An item without a current measurement gets no resource tier in
-Ryostore. Use `--check` as the release gate: listed, downloadable items require
-current measurements. A missing record is allowed for a paused candidate;
-an existing record for an older version is still reported as stale. Keep the
-historical record and measure the new version before releasing it.
+An item without a current measurement is printed as `measurement pending`
+and gets no resource tier in Ryostore; neither build fails for it. The release
+gate is `python3 tools/stable.py check`: a stable pin needs a measurement at the
+pinned commit unless it is paused. Keep the historical record and measure the
+new version before pinning it.
 
 Add `ryostore.json` at the root with `"categories": ["subshells"]`.
 The build writes only `subshells/registry.json`.

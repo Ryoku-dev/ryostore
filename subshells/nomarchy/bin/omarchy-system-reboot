@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # omarchy:summary=Restart the computer
 # Ryoku: the power action is Ryoku's (`ryoku-host power`); Nomarchy's host
