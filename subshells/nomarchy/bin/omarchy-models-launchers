@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # omarchy:summary=Give each local model that is set up a launcher of its own, and take away those of models removed
 # omarchy:hidden=true

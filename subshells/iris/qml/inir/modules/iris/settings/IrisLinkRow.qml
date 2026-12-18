@@ -27,7 +27,7 @@ MouseArea {
         anchors.fill: parent
         anchors.margins: 3 * IrisStyle.settingsDensity
         radius: IrisStyle.concentric(IrisStyle.radiusTile, plate.anchors.margins, IrisStyle.radiusRow)
-        color: root.containsMouse ? IrisStyle.quietHover : "transparent"
+        color: root.containsMouse ? IrisStyle.fillQuiet : "transparent"
         Behavior on color {
             enabled: IrisStyle.motionEnabled
             ColorAnimation { duration: IrisStyle.duration(110) }
@@ -90,10 +90,12 @@ MouseArea {
         iconSize: Math.round(18 * IrisStyle.settingsDensity)
         color: IrisStyle.textTertiary
     }
-    IrisHairline {
+    Rectangle {
         anchors.left: label.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
+        height: 1
         visible: !root.last
+        color: IrisStyle.hairline
     }
 }

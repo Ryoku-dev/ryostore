@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import inir.modules.common
+import inir.services
 
 QtObject {
     id: root
@@ -11,6 +12,23 @@ QtObject {
     // stay in the config. Choosing a design moves every widget onto it and keeps the exceptions it
     // cleared in `background.widgets.designUndo`, so the change can be taken back.
     readonly property string family: Config.options?.panelFamily ?? "ii"
+    readonly property var spec: Plugins.manifests[root.family]?.widgetDesign
+        ?? (root.family === "iris"
+            ? { key: "iris.design", face: "iris", faceLabel: "Shima" }
+            : { key: "design" })
+    readonly property string faceDesign: root.spec.face ?? ""
+    readonly property var faceDesigns: root.spec.faces ?? []
+    function faceDesignOf(design: string): var {
+        return root.faceDesigns.find(entry => entry.value === design) ?? null
+    }
+    function partOf(widget: string, design: string): string {
+        if (widget.startsWith("custom.")) return DesktopWidgetRegistry.customFace(widget, design)
+        const face = DesktopWidgetRegistry.entry(widget)?.face ?? ""
+        const part = design === root.faceDesign ? "widgetFace" : root.faceDesignOf(design)?.part
+        return part && face ? Plugins.part(root.family, part + "." + face) : ""
+    }
+    function drawsIn(widget: string, design: string): bool { return root.partOf(widget, design).length > 0 }
+
     readonly property string shared: Config.options?.background?.widgets?.design ?? "individual"
     readonly property var irisDesigns: ["iris", "material", "instrument", "readout"]
     property var worn: ({})
@@ -95,12 +113,37 @@ QtObject {
     readonly property var undoList: Config.options?.background?.widgets?.designUndo ?? []
     readonly property bool canUndo: root.undoList.length > 0
 
-    function _clearExceptions(list): var {
+    // Every widget's own value for these keys, globally and per output; IrisWidgetLook reads its surfaces with it.
+    function scan(keys: var, isOwn: var): var {
+        void Config.revision
+        const found = []
+        const base = Config.options?.background?.widgets ?? {}
+        const widgets = Object.keys(base).filter(widget => widget !== "custom" && base[widget]
+            && typeof base[widget] === "object" && !Array.isArray(base[widget]))
+            .concat(Object.keys(base.custom ?? {}).map(id => "custom." + id))
+        for (const widget of widgets) {
+            for (const key of keys) {
+                const value = Config.getNestedValue("background.widgets." + widget + "." + key, undefined)
+                if (isOwn(key, value)) found.push({ output: "", widget: widget, key: key, value: value })
+            }
+        }
+        for (const record of (base.outputOverrides ?? [])) {
+            const widgets = record?.widgets ?? {}
+            for (const widget of Object.keys(widgets)) {
+                for (const key of keys) {
+                    const value = widgets[widget]?.[key]
+                    if (isOwn(key, value)) found.push({ output: String(record.output), widget: widget, key: key, value: value })
+                }
+            }
+        }
+        return found
+    }
+    function cleared(list: var, reset: var): var {
         const records = JSON.parse(JSON.stringify(Config.options?.background?.widgets?.outputOverrides ?? []))
         const updates = ({})
         for (const entry of list) {
             if (entry.output === "") {
-                updates["background.widgets." + entry.widget + "." + entry.key] = "auto"
+                updates["background.widgets." + entry.widget + "." + entry.key] = reset(entry.key)
                 continue
             }
             for (const record of records) {
@@ -111,6 +154,9 @@ QtObject {
         if (list.some(entry => entry.output !== ""))
             updates["background.widgets.outputOverrides"] = records
         return updates
+    }
+    function _clearExceptions(list): var {
+        return root.cleared(list, () => "auto")
     }
 
     function apply(design: string): string {

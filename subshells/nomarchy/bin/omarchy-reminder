@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 umask 077
 runtime=${XDG_RUNTIME_DIR:-/tmp}/omarchy-reminders

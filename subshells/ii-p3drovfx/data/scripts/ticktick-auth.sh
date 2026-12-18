@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # TickTick OAuth2 Token Helper
 # Este script ajuda a obter o access_token do TickTick
 #

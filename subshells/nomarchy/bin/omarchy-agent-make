@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # omarchy:summary=Have an agent make a new theme, plugin, app, or game
 # omarchy:args=[--agent <id> | --provider <id> | --local-model <model>] <theme|plugin|app|game>

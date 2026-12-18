@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # omarchy:summary=Give an installed agent harness a launcher of its own beside Agent
 # omarchy:args=<agent>

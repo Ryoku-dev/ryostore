@@ -1,5 +1,6 @@
 """Public modular boundaries; native behavior is exercised by native_check.py."""
 from pathlib import Path
+import re
 import tomllib
 import unittest
 
@@ -62,5 +63,32 @@ class ModularContract(unittest.TestCase):
         self.assertIn('fieldBacked: root.fieldBacked', source)
         host = (ITEM / 'qml/inir/modules/iris/dock/IrisDockSurface.qml').read_text()
         self.assertIn('fieldBacked: RyokuRuntime.barActive', host)
+
+
+    def test_widget_pieces_and_their_calls_exist(self):
+        # Shima 3.0.0 called four widget files it never shipped, and members of these singletons that did not exist.
+        qml = ITEM / 'qml'
+        widgets = qml / 'inir/modules/background/widgets'
+        for line in (widgets / 'qmldir').read_text().splitlines()[1:]:
+            if line.strip():
+                self.assertTrue((widgets / line.split()[-1]).is_file(), line)
+        owners = {
+            'DesktopWidgetOptions': widgets / 'DesktopWidgetOptions.qml',
+            'DesktopWidgetLook': widgets / 'DesktopWidgetLook.qml',
+            'DesktopWidgetDesign': widgets / 'DesktopWidgetDesign.qml',
+            'DesktopWidgetLayout': qml / 'inir/services/DesktopWidgetLayout.qml',
+            'WorldClock': qml / 'inir/services/WorldClock.qml',
+            'Translation': qml / 'inir/services/Translation.qml',
+            'IconThemeService': qml / 'inir/services/IconThemeService.qml',
+        }
+        declared = {name: set(re.findall(r'(?:function|signal|property\s+[\w<>.]+)\s+(\w+)', path.read_text()))
+                    for name, path in owners.items()}
+        pattern = re.compile(r'(?<![\w.])(' + '|'.join(owners) + r')\.([a-z_]\w*)\b(?!\.qml)')
+        missing = set()
+        for path in qml.rglob('*.qml'):
+            for name, member in pattern.findall(path.read_text(errors='ignore')):
+                if path != owners[name] and member not in declared[name] and not member.endswith('Changed'):
+                    missing.add(f'{path.relative_to(ITEM)}: {name}.{member}')
+        self.assertEqual(sorted(missing), [])
 
 if __name__ == '__main__': unittest.main()

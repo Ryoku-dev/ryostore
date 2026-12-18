@@ -245,6 +245,8 @@ class Gate:
         member_can_classify = pr.get("author_association") == "MEMBER"
         if STABLE_FILE in paths:
             missing.append(f"{STABLE_FILE}: promote items in a pull request of their own")
+        if any(path.startswith("measurements/") for path in paths) and not self.maintainer(author):
+            missing.append("measurements/: leave it out, the Store measures every version in its own lab")
         for product in preliminary.products:
             if product.startswith("rices/"):
                 missing.extend(self.rice_owner_problems(product, head_repo, head, base, author))

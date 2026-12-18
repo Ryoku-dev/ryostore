@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 STATE_FILE="$HOME/.local/state/quickshell/user/generated/screenshare/apps.txt"
 LOCK_FILE="${STATE_FILE}.lock"

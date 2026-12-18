@@ -74,71 +74,67 @@ IrisWidgetFace {
         FaceHours { face: root; Layout.fillWidth: true }
     }
 
-    Loader {
+    ColumnLayout {
         anchors.fill: parent
-        active: !root.on
-        sourceComponent: ColumnLayout {
-            spacing: root.dp(8)
+        visible: !root.on
+        spacing: root.dp(8)
 
-            FaceHeader {
-                face: root
-                Layout.fillWidth: true
-                glyph: "hourglass_bottom"
-                text: Translation.tr("Screen Time")
-                tint: root.tint
-            }
-            Item { Layout.fillHeight: true }
-            FaceText {
-                face: root
-                Layout.fillWidth: true
-                text: IrisFaceData.unwidowed(Translation.tr("See where your day goes"))
-                size: root.small ? 13 : 14
-                weight: Font.DemiBold
-                wrapMode: Text.Wrap
-                maximumLineCount: 2
-            }
-            FaceChoice {
-                icon: "toggle_on"
-                label: Translation.tr("Turn on")
-                onClicked: Config.setNestedValue("screenTime.enable", true)
-            }
+        FaceHeader {
+            face: root
+            Layout.fillWidth: true
+            glyph: "hourglass_bottom"
+            text: Translation.tr("Screen Time")
+            tint: root.tint
+        }
+        Item { Layout.fillHeight: true }
+        FaceText {
+            face: root
+            Layout.fillWidth: true
+            text: IrisFaceData.unwidowed(Translation.tr("See where your day goes"))
+            size: root.small ? 13 : 14
+            weight: Font.DemiBold
+            wrapMode: Text.Wrap
+            maximumLineCount: 2
+        }
+        FaceChoice {
+            icon: "toggle_on"
+            label: Translation.tr("Turn on")
+            onClicked: Config.setNestedValue("screenTime.enable", true)
         }
     }
 
-    Loader {
+    ColumnLayout {
         anchors.fill: parent
-        active: root.on && root.idle
-        sourceComponent: ColumnLayout {
-            spacing: root.dp(8)
+        visible: root.on && root.idle
+        spacing: root.dp(8)
 
-            FaceHeader {
+        FaceHeader {
+            face: root
+            Layout.fillWidth: true
+            glyph: "hourglass_bottom"
+            text: Translation.tr("Screen Time")
+            trailing: root.small ? "" : Translation.tr("Today")
+            tint: root.tint
+        }
+        Item {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            FaceBlank {
                 face: root
-                Layout.fillWidth: true
-                glyph: "hourglass_bottom"
-                text: Translation.tr("Screen Time")
-                trailing: root.small ? "" : Translation.tr("Today")
+                // Large has room to lose it in: there it waits right under its head, where the first row would be.
+                y: root.large ? root.dp(24) : Math.round((parent.height - height) / 2)
+                width: parent.width
+                glyph: "hourglass_empty"
                 tint: root.tint
-            }
-            Item {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                FaceBlank {
-                    face: root
-                    // Large has room to lose it in: there it waits right under its head, where the first row would be.
-                    y: root.large ? root.dp(24) : Math.round((parent.height - height) / 2)
-                    width: parent.width
-                    glyph: "hourglass_empty"
-                    tint: root.tint
-                    title: Translation.tr("Nothing yet today")
-                    detail: Translation.tr("Your hours show up here as you use the computer")
-                }
+                title: Translation.tr("Nothing yet today")
+                detail: Translation.tr("Your hours show up here as you use the computer")
             }
         }
     }
 
     // Ribbon: the day as one strip of 24 hours, each hour the colour of the app that held it, an unbroken run where one
     // app held on. It shows what the curve can't: which part of the day went where.
-    readonly property var ribbonTints: [root.accent, root.accent2, root.highlight, root.inkSecondary]
+    readonly property var ribbonTints: [root.accent, root.warm, root.accent2, root.highlight]
     function ribbonTint(rank: int): color {
         return rank < root.ribbonTints.length ? root.ribbonTints[rank] : root.inkTertiary
     }
@@ -306,181 +302,179 @@ IrisWidgetFace {
         }
     }
 
-    Loader {
+    ColumnLayout {
         anchors.fill: parent
-        active: root.on && !root.idle && !root.ribbonStyle
-        sourceComponent: ColumnLayout {
-            spacing: root.dp(root.small ? 2 : 6)
+        visible: root.on && !root.idle && !root.ribbonStyle
+        spacing: root.dp(root.small ? 2 : 6)
 
-            FaceHeader {
-                face: root
-                Layout.fillWidth: true
-                glyph: "hourglass_bottom"
-                text: Translation.tr("Screen Time")
-                trailing: root.small ? "" : Translation.tr("Today")
-                tint: root.tint
-            }
+        FaceHeader {
+            face: root
+            Layout.fillWidth: true
+            glyph: "hourglass_bottom"
+            text: Translation.tr("Screen Time")
+            trailing: root.small ? "" : Translation.tr("Today")
+            tint: root.tint
+        }
 
-            RowLayout {
-                Layout.fillWidth: true
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            spacing: root.dp(16)
+
+            ColumnLayout {
                 Layout.fillHeight: true
-                spacing: root.dp(16)
+                Layout.fillWidth: root.small
+                // As wide as today's total, so "13h 46m" is never cut; the bars take the rest.
+                Layout.preferredWidth: root.medium ? Math.max(root.dp(96), totalFigure.implicitWidth) : -1
+                visible: !root.large
+                spacing: root.dp(2)
 
-                ColumnLayout {
-                    Layout.fillHeight: true
-                    Layout.fillWidth: root.small
-                    // As wide as today's total, so "13h 46m" is never cut; the bars take the rest.
-                    Layout.preferredWidth: root.medium ? Math.max(root.dp(96), totalFigure.implicitWidth) : -1
-                    visible: !root.large
-                    spacing: root.dp(2)
-
-                    Item { Layout.fillHeight: true }
-                    FaceFigure {
-                        id: totalFigure
-                        face: root
-                        Layout.fillWidth: true
-                        text: root.shortDuration(root.total)
-                        size: root.small ? 32 : 30
-                        elide: Text.ElideRight
-                    }
-                    RowLayout {
-                        Layout.fillHeight: false
-                        visible: root.small && root.topApps.length > 0
-                        Layout.fillWidth: true
-                        spacing: root.dp(6)
-                        AppIcon { app: root.topApps[0] ?? null }
-                        FaceText {
-                            face: root
-                            Layout.fillWidth: true
-                            text: root.topApps[0]?.name ?? ""
-                            color: root.inkSecondary
-                            size: 12
-                        }
-                    }
+                Item { Layout.fillHeight: true }
+                FaceFigure {
+                    id: totalFigure
+                    face: root
+                    Layout.fillWidth: true
+                    text: root.shortDuration(root.total)
+                    size: root.small ? 32 : 30
+                    elide: Text.ElideRight
+                }
+                RowLayout {
+                    Layout.fillHeight: false
+                    visible: root.small && root.topApps.length > 0
+                    Layout.fillWidth: true
+                    spacing: root.dp(6)
+                    AppIcon { app: root.topApps[0] ?? null }
                     FaceText {
                         face: root
-                        visible: root.medium && ScreenTime.currentAppName.length > 0
                         Layout.fillWidth: true
-                        text: Translation.tr("Now: %1").arg(ScreenTime.currentAppName)
-                        color: root.inkTertiary
-                        size: 11.5
+                        text: root.topApps[0]?.name ?? ""
+                        color: root.inkSecondary
+                        size: 12
                     }
                 }
-
-                ColumnLayout {
-                    visible: root.medium
+                FaceText {
+                    face: root
+                    visible: root.medium && ScreenTime.currentAppName.length > 0
                     Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    spacing: root.dp(10)
+                    text: Translation.tr("Now: %1").arg(ScreenTime.currentAppName)
+                    color: root.inkTertiary
+                    size: 11.5
+                }
+            }
 
-                    Item { Layout.fillHeight: true }
-                    HourBars {
-                        Layout.fillHeight: false
-                        Layout.fillWidth: true
-                        barHeight: root.dp(40)
-                    }
-                    RowLayout {
-                        Layout.fillHeight: false
-                        Layout.fillWidth: true
-                        spacing: root.dp(10)
-                        Repeater {
-                            model: root.topApps
-                            RowLayout {
-                                id: chip
-                                required property var modelData
+            ColumnLayout {
+                visible: root.medium
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                spacing: root.dp(10)
+
+                Item { Layout.fillHeight: true }
+                HourBars {
+                    Layout.fillHeight: false
+                    Layout.fillWidth: true
+                    barHeight: root.dp(40)
+                }
+                RowLayout {
+                    Layout.fillHeight: false
+                    Layout.fillWidth: true
+                    spacing: root.dp(10)
+                    Repeater {
+                        model: root.topApps
+                        RowLayout {
+                            id: chip
+                            required property var modelData
+                            Layout.fillWidth: true
+                            spacing: root.dp(4)
+                            AppIcon { app: chip.modelData }
+                            FaceText {
+                                face: root
                                 Layout.fillWidth: true
-                                spacing: root.dp(4)
-                                AppIcon { app: chip.modelData }
+                                text: root.shortDuration(chip.modelData.seconds)
+                                color: root.inkSecondary
+                                font.family: root.fontNumbers
+                                font.features: ({ "tnum": 1 })
+                                size: 11.5
+                            }
+                        }
+                    }
+                }
+            }
+
+            ColumnLayout {
+                visible: root.large
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                spacing: root.dp(8)
+
+                RowLayout {
+                    Layout.fillHeight: false
+                    Layout.fillWidth: true
+                    FaceFigure {
+                        face: root
+                        text: root.duration(root.total)
+                        size: 34
+                    }
+                    Item { Layout.fillWidth: true }
+                }
+                HourBars {
+                    Layout.fillHeight: false
+                    Layout.fillWidth: true
+                    barHeight: root.dp(64)
+                }
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.topMargin: root.dp(4)
+                    implicitHeight: 1
+                    color: root.hairline
+                }
+                Repeater {
+                    model: root.topApps
+                    RowLayout {
+                        id: appRow
+                        required property var modelData
+                        Layout.fillWidth: true
+                        Layout.fillHeight: false
+                        spacing: root.dp(10)
+                        AppIcon { app: appRow.modelData; implicitSize: root.dp(22) }
+                        ColumnLayout {
+                            Layout.fillHeight: false
+                            Layout.fillWidth: true
+                            spacing: root.dp(3)
+                            RowLayout {
+                                Layout.fillHeight: false
+                                Layout.fillWidth: true
                                 FaceText {
                                     face: root
                                     Layout.fillWidth: true
-                                    text: root.shortDuration(chip.modelData.seconds)
+                                    text: appRow.modelData.name
+                                    size: 12.5
+                                    weight: Font.DemiBold
+                                }
+                                FaceText {
+                                    face: root
+                                    text: root.shortDuration(appRow.modelData.seconds)
                                     color: root.inkSecondary
                                     font.family: root.fontNumbers
                                     font.features: ({ "tnum": 1 })
                                     size: 11.5
                                 }
                             }
-                        }
-                    }
-                }
-
-                ColumnLayout {
-                    visible: root.large
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    spacing: root.dp(8)
-
-                    RowLayout {
-                        Layout.fillHeight: false
-                        Layout.fillWidth: true
-                        FaceFigure {
-                            face: root
-                            text: root.duration(root.total)
-                            size: 34
-                        }
-                        Item { Layout.fillWidth: true }
-                    }
-                    HourBars {
-                        Layout.fillHeight: false
-                        Layout.fillWidth: true
-                        barHeight: root.dp(64)
-                    }
-                    Rectangle {
-                        Layout.fillWidth: true
-                        Layout.topMargin: root.dp(4)
-                        implicitHeight: 1
-                        color: root.hairline
-                    }
-                    Repeater {
-                        model: root.topApps
-                        RowLayout {
-                            id: appRow
-                            required property var modelData
-                            Layout.fillWidth: true
-                            Layout.fillHeight: false
-                            spacing: root.dp(10)
-                            AppIcon { app: appRow.modelData; implicitSize: root.dp(22) }
-                            ColumnLayout {
-                                Layout.fillHeight: false
+                            Rectangle {
                                 Layout.fillWidth: true
-                                spacing: root.dp(3)
-                                RowLayout {
-                                    Layout.fillHeight: false
-                                    Layout.fillWidth: true
-                                    FaceText {
-                                        face: root
-                                        Layout.fillWidth: true
-                                        text: appRow.modelData.name
-                                        size: 12.5
-                                        weight: Font.DemiBold
-                                    }
-                                    FaceText {
-                                        face: root
-                                        text: root.shortDuration(appRow.modelData.seconds)
-                                        color: root.inkSecondary
-                                        font.family: root.fontNumbers
-                                        font.features: ({ "tnum": 1 })
-                                        size: 11.5
-                                    }
-                                }
+                                implicitHeight: root.dp(4)
+                                radius: IrisStyle.capsule(height)
+                                color: root.fill
                                 Rectangle {
-                                    Layout.fillWidth: true
-                                    implicitHeight: root.dp(4)
+                                    width: parent.width * Math.min(1, appRow.modelData.seconds / Math.max(1, root.topApps[0]?.seconds ?? 1))
+                                    height: parent.height
                                     radius: IrisStyle.capsule(height)
-                                    color: root.fill
-                                    Rectangle {
-                                        width: parent.width * Math.min(1, appRow.modelData.seconds / Math.max(1, root.topApps[0]?.seconds ?? 1))
-                                        height: parent.height
-                                        radius: IrisStyle.capsule(height)
-                                        color: root.accent
-                                    }
+                                    color: root.accent
                                 }
                             }
                         }
                     }
-                    Item { Layout.fillHeight: true }
                 }
+                Item { Layout.fillHeight: true }
             }
         }
     }
