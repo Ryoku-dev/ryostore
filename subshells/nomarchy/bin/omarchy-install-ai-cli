@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # omarchy:summary=Install a coding agent's CLI
 # omarchy:args=[--check|--package] <agent>

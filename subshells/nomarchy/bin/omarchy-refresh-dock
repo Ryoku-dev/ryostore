@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # omarchy:summary=Reset the dock to the Omarchy default settings and pinned apps (backs up your shell.json).
 

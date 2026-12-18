@@ -1,48 +1,48 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 15.943,
-      "gpuMB": 250.9,
-      "launchesPerMin": 27.0,
-      "processes": 4,
-      "pssMB": 422.9,
-      "unseenPidsPerMin": 644.7,
-      "wakeupsPerSec": 8969.0
+      "cpuPct": 0.083,
+      "gpuMB": 143.8,
+      "launchesPerMin": 2.0,
+      "processes": 1,
+      "pssMB": 254.4,
+      "unseenPidsPerMin": 1.0,
+      "wakeupsPerSec": 7.7
     },
     "item": {
-      "cpuPct": 0.85,
-      "gpuMB": 238.3,
-      "launchesPerMin": 3.0,
-      "processes": 3,
-      "pssMB": 340.1,
-      "unseenPidsPerMin": 3.0,
-      "wakeupsPerSec": 121.2
+      "cpuPct": 0.05,
+      "gpuMB": 172.2,
+      "launchesPerMin": 2.0,
+      "processes": 4,
+      "pssMB": 251.7,
+      "unseenPidsPerMin": 1.0,
+      "wakeupsPerSec": 8.6
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": -15.09,
-    "gpuMB": -12.6,
-    "launchesPerMin": -24.0,
-    "pssMB": -82.8,
-    "wakeupsPerSec": -8847.8
+    "cpuPct": -0.03,
+    "gpuMB": 28.4,
+    "launchesPerMin": 0.0,
+    "pssMB": -2.7,
+    "wakeupsPerSec": 0.9
   },
   "id": "valentines",
   "leftoverProcesses": [],
   "machine": {
-    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Navi 22 [Radeon RX 6700/6700 XT/6750 XT / 6800M/6850M XT] (rev c1)",
+    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 (rev c1)",
     "outputs": [
-      "HDMI-A-1 1920x1080"
+      "winit 1920x1080"
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-16T20:53:12+03:00",
-  "ryoku": "v2.0.0",
+  "measuredAt": "2026-12-17T20:09:08-05:00",
+  "ryoku": "1:2.0.0.r7711.g7cd76f7-5",
   "tier": "light",
   "version": "2.1.0",
   "window": {
-    "lingerSeconds": 5.0,
-    "sampleSeconds": 20.0,
-    "settleSeconds": 20.0
+    "lingerSeconds": 10,
+    "sampleSeconds": 60,
+    "settleSeconds": 90
   }
 }

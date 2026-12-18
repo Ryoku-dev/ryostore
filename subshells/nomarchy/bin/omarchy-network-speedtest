@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 direction=${1:-}; [[ $direction == down || $direction == up ]] || { echo 'Usage: omarchy-network-speedtest down|up' >&2; exit 2; }
 iface=$(ip route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++)if($i=="dev"){print $(i+1);exit}}')

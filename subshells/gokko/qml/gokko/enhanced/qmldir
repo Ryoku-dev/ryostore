@@ -1,0 +1,64 @@
+module gokko.enhanced
+AppFolderTile 1.0 AppFolderTile.qml
+AppTile 1.0 AppTile.qml
+ArtworkPalette 1.0 ArtworkPalette.qml
+Backdrop 1.0 Backdrop.qml
+BeatsEdge 1.0 BeatsEdge.qml
+Chip 1.0 Chip.qml
+singleton Chronometer 1.0 Chronometer.qml
+singleton CityWeather 1.0 CityWeather.qml
+Desktop 1.0 Desktop.qml
+DesktopWidgets 1.0 DesktopWidgets.qml
+DigitalClock 1.0 DigitalClock.qml
+DockInspector 1.0 DockInspector.qml
+DockSettings 1.0 DockSettings.qml
+DockStudio 1.0 DockStudio.qml
+DockTile 1.0 DockTile.qml
+Editor 1.0 Editor.qml
+Enhanced 1.0 Enhanced.qml
+Field 1.0 Field.qml
+FoldedLight 1.0 FoldedLight.qml
+FolderEditor 1.0 FolderEditor.qml
+GlassComboBox 1.0 GlassComboBox.qml
+GlassMenu 1.0 GlassMenu.qml
+GlassPanel 1.0 GlassPanel.qml
+HorizonWeather 1.0 HorizonWeather.qml
+singleton Host 1.0 Host.qml
+Instrument 1.0 Instrument.qml
+LabelText 1.0 LabelText.qml
+LaunchGrid 1.0 LaunchGrid.qml
+LaunchMusic 1.0 LaunchMusic.qml
+LaunchPanel 1.0 LaunchPanel.qml
+LaunchWidget 1.0 LaunchWidget.qml
+Launcher 1.0 Launcher.qml
+LiveActivity 1.0 LiveActivity.qml
+ModuleEditor 1.0 ModuleEditor.qml
+ModuleGrip 1.0 ModuleGrip.qml
+MusicTransport 1.0 MusicTransport.qml
+NotchSettings 1.0 NotchSettings.qml
+NumeralClock 1.0 NumeralClock.qml
+ParticlesView 1.0 ParticlesView.qml
+Plate 1.0 Plate.qml
+PlaybackButton 1.0 PlaybackButton.qml
+Player 1.0 Player.qml
+Pocket 1.0 Pocket.qml
+PortraitMusic 1.0 PortraitMusic.qml
+singleton Preferences 1.0 Preferences.qml
+RangeControl 1.0 RangeControl.qml
+singleton Samples 1.0 Samples.qml
+Scene 1.0 Scene.qml
+SearchFiles 1.0 SearchFiles.qml
+SettingsBody 1.0 SettingsBody.qml
+ShapeButton 1.0 ShapeButton.qml
+Shelf 1.0 Shelf.qml
+StyledModule 1.0 StyledModule.qml
+Symbol 1.0 Symbol.qml
+TimerDial 1.0 TimerDial.qml
+Tonearm 1.0 Tonearm.qml
+VinylRecord 1.0 VinylRecord.qml
+Wallpaper 1.0 Wallpaper.qml
+WallpaperFrame 1.0 WallpaperFrame.qml
+WeatherFace 1.0 WeatherFace.qml
+WidgetAppearance 1.0 WidgetAppearance.qml
+WidgetCard 1.0 WidgetCard.qml
+WidgetRow 1.0 WidgetRow.qml

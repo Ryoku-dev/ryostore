@@ -254,6 +254,9 @@ def check(git: Git, pins: dict, head: str, previous: str | None = None) -> tuple
             errors.extend(file_problems(git, commit, label, manifest))
             if category == "subshells":
                 errors.extend(f"{where}: {problem}" for problem in client_problems(stable_row(category, pinned_row(row, pin)), manifest))
+                # Contributors never measure, so this is where an unmeasured version stops.
+                if not pinned_row(row, pin).get("downloadPaused") and not (row.get("metadata") or {}).get("resourceTier"):
+                    errors.append(f"{where}: {pin['version']} has no lab measurement at that commit; measure it, then pin the commit that adds the record")
             if git.show(head, f"{label}/item.toml") is None:
                 warnings.append(f"{label}: gone from unstable-dev; stable keeps {pin['version']} until the pin is removed")
             old = old_rows.get(category, {}).get(item_id)

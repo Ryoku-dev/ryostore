@@ -1,5 +1,4 @@
 """Public packaging boundaries that keep Python's designs mixable."""
-import json
 import pathlib
 import tomllib
 import unittest
@@ -26,10 +25,8 @@ class ComponentContracts(unittest.TestCase):
             provided = next(p for p in self.item["provides"][kind] if p["id"] == selected)
             self.assertTrue((ITEM / provided["entry"]).is_file())
 
-    def test_downloads_open_on_a_current_measurement(self):
+    def test_downloads_are_open(self):
         self.assertNotIn("downloadPaused", self.item)
-        record = json.loads((ITEM.parents[1] / "measurements/python.json").read_text())
-        self.assertEqual(record["version"], self.item["version"])
 
 
 if __name__ == "__main__":

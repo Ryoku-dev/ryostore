@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 device=$(LC_ALL=C nmcli -t -f DEVICE,TYPE,STATE device status | awk -F: '$2=="wifi"&&$3~/^connected/{print $1;exit}')
 [[ -n $device ]] || { echo 'No connected Wi-Fi device' >&2; exit 1; }

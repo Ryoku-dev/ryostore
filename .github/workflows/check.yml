@@ -37,7 +37,8 @@ jobs:
           if [[ -n "$BASE_REF" ]]; then head="origin/$BASE_REF"; fi
           python3 tools/stable.py check --head "$head"
       - name: Install ImageMagick
-        run: command -v convert magick > /dev/null || sudo apt-get install -qq -y imagemagick
+        if: always()
+        run: command -v magick > /dev/null || command -v convert > /dev/null || sudo apt-get install -qq -y imagemagick
       - name: Test catalogue tooling
         if: always()
         run: python3 -m unittest discover -s tests -p 'test_*.py'

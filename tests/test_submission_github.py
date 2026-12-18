@@ -403,6 +403,13 @@ class GateTests(unittest.TestCase):
         api.author_tree = None
         self.assertTrue(any("not public" in p for p in self.run_gate(api).problems))
 
+    def test_only_maintainers_commit_measurements(self):
+        files = [{"filename": "subshells/clock/qml/Main.qml", "status": "modified"}, {"filename": "measurements/clock.json", "status": "added"}]
+        self.assertIn("measurements/: leave it out, the Store measures every version in its own lab", self.run_gate(API(files=files)).problems)
+        api = API(files=files)
+        api.pr["user"]["login"] = "maintainer"
+        self.assertFalse(any("measurements/" in p for p in self.run_gate(api).problems))
+
     def test_a_new_item_needs_its_own_repo(self):
         api = API()
         api.head_toml, api.base_toml = 'id = "clock"\n', None
