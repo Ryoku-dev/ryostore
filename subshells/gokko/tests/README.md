@@ -50,3 +50,27 @@ the volume popup, the Dock and its settings window, the desktop widgets and the
 lock screen. Then mix each part with Ryoku's own and remove the item.
 
 `capture-wallpaper.svg` is the neutral backdrop the previous captures used.
+
+
+## Bundled Enhanced Customization
+
+All enhanced QML, assets, shaders, preferences and helper code are in
+`qml/gokko/enhanced/`. Run from this package directory:
+
+```sh
+node --test tests/enhanced.test.mjs
+python3 -m unittest discover -s tests -p 'test_*.py'
+python3 tests/enhanced-install.py /path/to/unmodified/ryoku/shell/quickshell/shell /path/to/ryostore-content
+```
+
+The install test refuses a core with the old standalone or enhanced module
+present. It exercises store installation, module resolution, switching and
+recovery, keeping the saved preferences intact.
+
+On 2026-12-13, the installed package was additionally exercised in isolated
+hardware-accelerated Umbriel with Ryoku QML from pre-enhancement commit
+`7561099c2`. Enhanced Customization loaded directly from the installed
+catalogue, with hot-corner, Dock-button and Both modes, Spotlight search and
+disable/recovery verified. A controlled Open-Meteo fixture verified custom-city
+forecast parsing and cache reuse. This is not exhaustive compositor or live
+weather-network validation.

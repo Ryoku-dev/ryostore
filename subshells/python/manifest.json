@@ -9486,8 +9486,8 @@
       "destination": "tests/test_contract.py",
       "install": true,
       "mode": "0644",
-      "sha256": "82fee578b3c925fc780c4e58cd51153bca25498b6bbc905bd19751bfe8214706",
-      "size": 1458,
+      "sha256": "413023e31e119190d57fd249b6cc4e56b55874a578ece1a8bdf468316d9ff35c",
+      "size": 1271,
       "source": "tests/test_contract.py"
     },
     {
@@ -11337,7 +11337,7 @@
       ]
     },
     "desktop": {
-      "bytes": 87428777,
+      "bytes": 87428590,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/python-alexandrite.json",

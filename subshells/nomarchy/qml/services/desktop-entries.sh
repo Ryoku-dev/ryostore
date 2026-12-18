@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Reads what the shell needs from desktop entries beyond what Quickshell
 # parses, one line per finding:

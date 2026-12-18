@@ -19,6 +19,7 @@ import tomllib
 from typing import Any
 from urllib.parse import urlencode
 
+from check_qml import local_compiler
 from measure import argv, machine_info
 from ryostore_tools.catalogue import CatalogueError, json_bytes, load_item
 from ryostore_tools import rices
@@ -173,11 +174,11 @@ def copy_item(folder: Path, target: Path) -> None:
         shutil.copy2(source, target / name, follow_symlinks=False)
 
 
-def qml_problems(item: Path) -> list[str]:
-    """Files Qt cannot parse. Nothing is run."""
-    compiler = next((path for path in (Path("/usr/lib/qt6/qmlcachegen"), Path("/usr/lib64/qt6/libexec/qmlcachegen"), Path("/usr/libexec/qt6/qmlcachegen")) if path.is_file()), None)
+def qml_problems(item: Path) -> list[str] | None:
+    """Files Qt cannot parse, or None when this machine has no QML compiler. Nothing is run."""
+    compiler = local_compiler()
     if compiler is None:
-        return []
+        return None
     found = []
     with tempfile.TemporaryDirectory() as temporary:
         for path in sorted((item / "qml").rglob("*.qml")):
@@ -207,9 +208,12 @@ class Checked:
         self.folder, self.metadata, self.id = folder, metadata, metadata["id"]
         self.item = root / "subshells" / self.id
         copy_item(folder, self.item)
+        # the Store's tools beside the item, as in CI: its reviewed exceptions, and the modules an item's own tests import
+        (root / "tools").symlink_to(KIT / "tools", target_is_directory=True)
         self.broken: list[str] = []
         self.todo: list[str] = []
         self.row: dict[str, Any] = {}
+        self.in_store = False
         prefix = f"subshells/{self.id}/"
         try:
             built = load_item(root, "subshells", self.item)
@@ -219,8 +223,14 @@ class Checked:
         self.row = built.registry_entry
         (self.item / "manifest.json").write_bytes(built.manifest_bytes)
         self.provides = json.loads(built.manifest_bytes)["shell"]["provides"]
-        self.broken = qml_problems(self.item) + own_tests(self.item)
-        self.todo = standard_problems(self.item, self.provides) + self.taken()
+        parse = qml_problems(self.item)
+        self.parsed = parse is not None
+        self.broken = (parse or []) + own_tests(self.item)
+        # CI skips the standards for an item that was in the Store before additions had their own repo
+        self.in_store = not metadata.get("repo") and any(
+            row["id"] == self.id and row.get("upstream") == self.row["upstream"]
+            for row in read_json(KIT / "subshells/registry.json").get("subshells", []))
+        self.todo = ([] if self.in_store else standard_problems(self.item, self.provides)) + self.taken()
         here = ryoku_version()
         if here and metadata.get("ryoku") and metadata["ryoku"] != here:
             self.todo.append(f"item.toml: ryoku says {metadata['ryoku']}, and this machine runs {here}")
@@ -253,12 +263,18 @@ class Checked:
             for problem in self.broken:
                 say("fix", problem)
             return
-        say("ok", "it builds, every file parses, and the safety screen found nothing")
+        if self.parsed:
+            say("ok", "it builds, every file parses, and the safety screen found nothing")
+        else:
+            say("ok", "it builds and the safety screen found nothing")
+            say("note", "QML not parsed here: no qmlcachegen (install Qt's declarative tools or set RYOSTORE_QMLCACHEGEN); the Store's checks parse it")
         access = self.metadata.get("access", {})
         say("ok", "touches: " + (", ".join(ACCESS[key][0].lower() for key in ACCESS if key in access) or "nothing outside its own folder"))
         for problem in self.todo:
             say("todo", problem)
-        if not self.todo:
+        if self.in_store:
+            say("note", "already in the Store without its own repo: update it with a pull request to the Store; the checks there skip the submission standards for it")
+        elif not self.todo:
             say("ok", "README, description and previews are ready")
 
 
@@ -507,6 +523,8 @@ def submit(checked: Checked) -> None:
     record = read_json(record_path(checked.id))
     if checked.broken or checked.todo:
         raise Stop("Finish the list above first.")
+    if checked.in_store:
+        raise Stop(f"{checked.metadata.get('name', checked.id)} has no repo of its own: change it in a pull request to the Store, not with ryostore submit.")
     if not record.get("passed") or record.get("print") != checked.print:
         raise Stop(f"This version has not been used on this machine yet. Run ryostore test {quoted(checked.folder)}, use it, then add --done.")
     login = github_login()

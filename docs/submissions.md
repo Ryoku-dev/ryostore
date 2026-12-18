@@ -28,7 +28,7 @@ They cannot tell whether the pictures are honest, the idea is good, or the autho
 
 A pull request changes one addition. Items that were here before additions had their own repo have no `repo` in `item.toml`; their pull requests name the tested commit under `Tested` instead.
 
-Resource measurements are the Store's job and can come later: see [items.md](items.md#resource-measurements). `listed = false` hides an item, and `downloadPaused = true` with a `downloadPauseReason` shows it without offering the download.
+Resource measurements are the Store's job, never the contributor's: a missing or older record is only a `measurement pending` line in the check, never a failure, and a pull request should leave `measurements/` alone (the submission gate refuses it from anyone without write access). A maintainer measures the new version in the Store's lab before it is pinned to stable; see [items.md](items.md#resource-measurements). `listed = false` hides an item, and `downloadPaused = true` with a `downloadPauseReason` shows it without offering the download.
 
 ## One week to fix a failing check
 
