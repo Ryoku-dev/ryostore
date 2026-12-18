@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # recent-files.sh [N]: prints the N most recent files / folders of the user, newest first, one per line:
 #   <epoch>\t<f|d>\t<absolute path>
 # Sources: recently used files of GTK/Qt apps (recently-used.xbel) + whatever changed lately in Downloads, Documents,

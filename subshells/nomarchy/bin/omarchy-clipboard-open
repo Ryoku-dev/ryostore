@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 [[ ${1:-} == --history-index && ${2:-} =~ ^[0-9]+$ ]] || { echo 'Usage: omarchy-clipboard-open --history-index INDEX' >&2; exit 2; }
 file=${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/subshells/nomarchy/clipboard-history.json

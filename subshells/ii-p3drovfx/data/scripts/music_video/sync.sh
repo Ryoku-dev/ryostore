@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # music_video_sync.sh <socket_path>
 SOCKET="$1"
 

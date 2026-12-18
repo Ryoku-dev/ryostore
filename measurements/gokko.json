@@ -1,31 +1,31 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.183,
-      "gpuMB": 143.9,
+      "cpuPct": 0.067,
+      "gpuMB": 137.8,
       "launchesPerMin": 2.0,
       "processes": 1,
-      "pssMB": 157.5,
-      "unseenPidsPerMin": 0.0,
-      "wakeupsPerSec": 11.7
+      "pssMB": 243.4,
+      "unseenPidsPerMin": 1.0,
+      "wakeupsPerSec": 8.0
     },
     "item": {
-      "cpuPct": 0.317,
-      "gpuMB": 214.0,
-      "launchesPerMin": 249.0,
-      "processes": 3,
-      "pssMB": 199.5,
-      "unseenPidsPerMin": 115.0,
-      "wakeupsPerSec": 21.5
+      "cpuPct": 0.15,
+      "gpuMB": 198.1,
+      "launchesPerMin": 176.0,
+      "processes": 1,
+      "pssMB": 285.1,
+      "unseenPidsPerMin": 172.0,
+      "wakeupsPerSec": 15.1
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.13,
-    "gpuMB": 70.1,
-    "launchesPerMin": 247.0,
-    "pssMB": 42.0,
-    "wakeupsPerSec": 9.8
+    "cpuPct": 0.08,
+    "gpuMB": 60.3,
+    "launchesPerMin": 174.0,
+    "pssMB": 41.7,
+    "wakeupsPerSec": 7.1
   },
   "id": "gokko",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-13T05:41:35+00:00",
-  "ryoku": "hub-design/tree-sidebar-v1-871-gef818772f-dirty",
+  "measuredAt": "2026-12-17T20:03:49-05:00",
+  "ryoku": "1:2.0.0.r7711.g7cd76f7-5",
   "tier": "heavy",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,
