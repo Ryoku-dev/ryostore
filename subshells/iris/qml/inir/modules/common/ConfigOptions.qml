@@ -5,8 +5,9 @@ import Quickshell.Io
 // one of these.
 JsonAdapter {
     // Panel system
-    property list<string> enabledPanels: ["iiBar", "iiBackground", "iiBackdrop", "iiCheatsheet", "iiControlPanel", "iiDock", "iiLock", "iiMediaControls", "iiNotificationPopup", "iiOnScreenDisplay", "iiOnScreenKeyboard", "iiOverlay", "iiOverview", "iiPolkit", "iiRegionSelector", "iiScreenCorners", "iiSessionScreen", "iiSidebarLeft", "iiSidebarRight", "iiTilingOverlay", "iiVerticalBar", "iiWallpaperSelector", "iiWallpaperLauncher", "iiCoverflowSelector", "iiClipboard", "iiShellUpdate", "iiDashboard", "iiMascotCompanion"]
+    property list<string> enabledPanels: ["iiBar", "iiBackground", "iiBackdrop", "iiCheatsheet", "iiControlPanel", "iiDock", "iiLock", "iiMediaControls", "iiNotificationPopup", "iiOnScreenDisplay", "iiOnScreenKeyboard", "iiOverlay", "iiOverview", "iiPolkit", "iiRegionSelector", "iiScreenCorners", "iiSessionScreen", "iiSidebarLeft", "iiSidebarRight", "iiTilingOverlay", "iiVerticalBar", "iiWallpaperSelector", "iiWallpaperLauncher", "iiCoverflowSelector", "iiClipboard", "iiShellUpdate", "iiDashboard", "iiBootGreeting", "iiMascotCompanion"]
     property list<string> knownPanels: [] // Tracks panels the user has seen; used to distinguish "user disabled" from "new in update"
+    property int factoryPanels: 0 // The last step of ConfigMigrations' factoryPanelSteps this file took
     property string panelFamily: "ii" // an installed family's id (Plugins.families)
     property bool familyTransitionAnimation: true // Show animated overlay when switching families
     property list<string> familyCycle: ["ii", "waffle", "iris"] // Families the switch shortcut (panelFamily cycle) walks through
@@ -135,7 +136,7 @@ JsonAdapter {
         property JsonObject chaos: JsonObject {
             property bool enable: false // Chaos mode: she may run across the desktop and mess with widgets/panels
             property bool allowRearrange: false // Let her actually relocate widgets (otherwise everything bounces back)
-            property bool sfx: true // Impact foley from the freedesktop sound theme during chaos
+            property bool sfx: true // Impact foley from the sound pack during chaos
             property bool systemEvents: true // Rare romps reacting to low battery, notification pileup, or late-night hours
             property string artStyle: "jrpg"
             property int intervalMinutes: 45
@@ -156,6 +157,21 @@ JsonAdapter {
             property string nightStart: "18:00"
         }
         property bool softenColors: true
+        property bool imageDust: false // surfaces come apart into glyphs under the pointer (modules/common/glyph)
+        property JsonObject glyph: JsonObject {
+            property string hand: "auto" // auto (each family's own), type, dash, coin, tile, dust
+            property real reach: 1.0
+            property real intensity: 1.0
+            property real trail: 1.0
+            property real size: 1.0
+            property bool pictures: true
+            property bool artwork: true
+            property bool gallery: true
+            property bool settings: true
+            property bool lights: true
+            property bool lockScreen: true
+            property bool desktop: false
+        }
         property JsonObject customTheme: JsonObject {
             property bool darkmode: true
             property string m3background: "#282828"
@@ -213,6 +229,18 @@ JsonAdapter {
             property string m3onSuccessContainer: "#d5c4a1"
         }
         property int fakeScreenRounding: 2 // 0: None | 1: Always | 2: When not fullscreen
+        property JsonObject liquid: JsonObject { // the Liquid glass, in any family (LiquidStyle.qml)
+            property int blur: 13          // px, 0-64: three sigmas
+            property int tint: 0           // %, 0-95: the glass's own colour over what is behind (0 = the scheme's)
+            property int bevel: 64         // px, 4-160: how far in from the rim the lens reaches
+            property int depth: 210        // px, 0-400: how far the rim throws its picture
+            property int ior: 152          // refractive index, hundredths, 100-250
+            property int dispersion: 40    // %, 0-100: the colour split at the rim
+            property int bulge: 5          // %, 0-20: the lens's dome
+            property int adapt: 35         // %, 0-100: thickens the tint over a clashing background
+            property int rim: 100          // %, 0-200: the hairline on the rim
+            property string behind: "wallpaper" // wallpaper (refracted) | compositor (its blur, tinted)
+        }
         property JsonObject wallpaperTheming: JsonObject {
             // Auto-pick the light/dark scheme from the wallpaper's brightness
             // on each wallpaper change, so UI text stays readable. Opt-in;
@@ -301,6 +329,7 @@ JsonAdapter {
             property string type: "auto" // Allowed: auto, scheme-content, scheme-expressive, scheme-fidelity, scheme-fruit-salad, scheme-monochrome, scheme-neutral, scheme-rainbow, scheme-tonal-spot
             property string accentColor: "" // Seed color hex for scheme variant (e.g. "#ab1234"), empty = use theme primary
             property string harmony: "accent" // accent = secondary and tertiary stay beside the accent's hue; scheme = as generated
+            property bool swapAccents: false // the accent and the tertiary trade roles in the shell; apps keep the scheme
         }
         property JsonObject typography: JsonObject {
             property string mainFont: "Google Sans Flex"
@@ -361,6 +390,7 @@ JsonAdapter {
     }
 
     property JsonObject idle: JsonObject {
+        property int restTimeout: 0 // seconds, 0 = disabled: the family's rest screen (a calm clock) before the screen goes off
         property int screenOffTimeout: 300 // seconds, 0 = disabled
         property int lockTimeout: 600 // seconds, 0 = disabled
         property int suspendTimeout: 0 // seconds, 0 = disabled
@@ -475,6 +505,10 @@ JsonAdapter {
             // output-qualified ("OUTPUT::configEntryName") so each screen
             // keeps its own overlap order after edit mode closes/restarts.
             property list<string> layerOrder: []
+            property list<var> familyLayerOrders: []
+            // Which widgets each family has out: [{ family, widgets: { key: bool } }], over every widget's own `enable`.
+            property list<var> familyEnables: []
+            property int familyDesktops: 0 // The last step of ConfigMigrations' family desktops this file took
             // iRiS widget stacks: [{ id, members: [widget keys], rotate, interval (seconds) }].
             // A stack's place and look live in outputOverrides under "stack:<id>".
             property list<var> stacks: []
@@ -547,6 +581,7 @@ JsonAdapter {
                     property bool enable: false
                     property string text: ""
                 }
+                property string shape: "Cookie9Sided"
             }
             property JsonObject weather: JsonObject {
                 property bool enable: false
@@ -1098,6 +1133,7 @@ JsonAdapter {
                 property real cornerRadius: -1
                 property string colorMode: "auto"
                 property string style: "ring"
+                property string span: "day"
                 property bool comet: true
                 property bool showIcon: true
                 property bool showDate: true
@@ -1154,8 +1190,26 @@ JsonAdapter {
                 property bool enable: false
                 property bool locked: false
                 property string placementStrategy: "free"
+                property string style: "shapes"
+                property string set: "connect"
                 property int widgetScale: 100
+                property int widgetOpacity: 100
+                property bool showBackground: false
+                property bool useBlur: false
+                property bool showBorder: false
+                property real backgroundOpacity: 0.16
+                property real borderWidth: 1
+                property real borderOpacity: 0.20
                 property real cornerRadius: -1
+                property string colorMode: "auto"
+                property JsonObject palette: JsonObject {
+                    property string primary: "primary"
+                    property string secondary: "secondary"
+                    property string tertiary: "tertiary"
+                    property string signal: "signal"
+                    property string surface: "surface"
+                }
+                property int dim: 0
                 property real x: 120
                 property real y: 420
                 property string sizeClass: ""
@@ -1180,8 +1234,26 @@ JsonAdapter {
                 property bool enable: false
                 property bool locked: false
                 property string placementStrategy: "free"
+                property string style: "swatches"
+                property bool showHex: true
                 property int widgetScale: 100
+                property int widgetOpacity: 100
+                property bool showBackground: true
+                property bool useBlur: false
+                property bool showBorder: true
+                property real backgroundOpacity: 0.16
+                property real borderWidth: 1
+                property real borderOpacity: 0.20
                 property real cornerRadius: -1
+                property string colorMode: "auto"
+                property JsonObject palette: JsonObject {
+                    property string primary: "primary"
+                    property string secondary: "secondary"
+                    property string tertiary: "tertiary"
+                    property string signal: "signal"
+                    property string surface: "surface"
+                }
+                property int dim: 0
                 property real x: 120
                 property real y: 600
                 property string sizeClass: ""
@@ -1193,8 +1265,28 @@ JsonAdapter {
                 property bool enable: false
                 property bool locked: false
                 property string placementStrategy: "free"
+                property string style: "words"
+                property bool outline: true
+                property string lines: "two"
+                property bool idleFade: true
                 property int widgetScale: 100
+                property int widgetOpacity: 100
+                property bool showBackground: false
+                property bool useBlur: false
+                property bool showBorder: false
+                property real backgroundOpacity: 0.16
+                property real borderWidth: 1
+                property real borderOpacity: 0.20
                 property real cornerRadius: -1
+                property string colorMode: "auto"
+                property JsonObject palette: JsonObject {
+                    property string primary: "primary"
+                    property string secondary: "secondary"
+                    property string tertiary: "tertiary"
+                    property string signal: "signal"
+                    property string surface: "surface"
+                }
+                property int dim: 0
                 property real x: 520
                 property real y: 600
                 property string sizeClass: ""
@@ -1524,33 +1616,42 @@ JsonAdapter {
             property int dim: 0 // 0-100 percentage (base overlay)
             property int dynamicDim: 0 // Extra dim when there are windows on the current workspace (0-100)
             // The wallpaper (still, GIF or video) drawn as glowing glyphs. Every key after `look` is an option of
-            // widgets/GlyphArt.js (percent where it says so); choosing a look writes the ones a look decides.
+            // glyph/GlyphArt.js (percent where it says so); choosing a look writes the ones a look decides.
             property JsonObject glyphs: JsonObject {
                 property bool enable: false
+                property string mode: "classic"
+                property string pattern: "auto"
+                property int breezeStrength: 85
+                property int breezeWidth: 45
+                property int breezeSize: 100
+                property int breezeSpeed: 100
                 property string source: "wallpaper" // wallpaper, word, or a built-in subject (iris, planet, jelly, helix, knot, heart, crystal, amphora, mushroom)
                 property string word: ""
                 property string look: "signal"
                 property string charset: "signal" // signal, ascii, dense, dots, blocks, lines, digits, binary, custom
                 property string custom: " .oO0@#"
-                property int cell: 5 // a glyph's width in px, 5-28
+                property int cell: 4 // a glyph's requested width in px, 2-28
                 property int strokes: 0
-                property int shimmer: 30
-                property int rain: 65
+                property int shimmer: 0
+                property int rain: 0
                 property bool outline: true
                 property string palette: "source" // source, theme, custom, or a palette of GlyphArt.js
                 property string c1: "#3a1c8f"
                 property string c2: "#ff5fd2"
                 property string c3: "#fff3b0"
                 property string back: "#020205"
-                property int sat: 150
+                property int sat: 115
+                property int fidelity: 65
                 property int contrast: 115
                 property int hue: 0 // degrees
                 property int rainbow: 0
                 property int drift: 0
-                property int glow: 60
+                property int glow: 40
+                property int glowSpread: 85
+                property int vignette: 35
                 property int scan: 0
-                property int grain: 30
-                property int fringe: 30
+                property int grain: 10
+                property int fringe: 0
                 property int curve: 0
                 property int glitch: 0
                 property bool paper: false
@@ -1558,12 +1659,14 @@ JsonAdapter {
                 property string subject: "auto" // the background: auto, none, dark, light
                 property int cut: 16
                 property bool invert: false
-                property bool motion: true // off, the picture is drawn once and nothing runs
-                property string intro: "type" // off, grow, scan, type, centre, dissolve
-                property int speed: 50
-                property bool sway: true
+                property bool motion: false // off, the picture is drawn once and nothing runs
+                property string intro: "scan" // off, grow, scan, type, centre, dissolve
+                property int speed: 100
+                property int frameRate: 20
+                property bool smoothLoop: false
+                property bool sway: false
                 property bool camera: false
-                property bool pulse: true
+                property bool pulse: false
                 property bool turn: true
             }
             property JsonObject ripple: JsonObject {
@@ -1646,9 +1749,10 @@ JsonAdapter {
             property bool enable: true
             // awww-native names plus shared internal QML/shader transitions.
             // Shader assets are transient overlays; awww remains the final static renderer.
-            property string type: "random"
+            property string type: "crossfade"
             property string direction: "right"
-            property int duration: 800 // ms
+            property int duration: 0
+            property int factoryLook: 3
             property list<var> bezier: [0.54, 0.0, 0.34, 0.99]
         }
         property bool hideUpscaleNotification: false
@@ -1752,6 +1856,9 @@ JsonAdapter {
         }
         property string loginScreen: "auto" // SDDM look: "auto" (the family's own, plugin.json `loginScreen`, else classic), "classic" or a family's look
         property string loginStyle: "lens" // the iRiS login's composition: "cover", "frame" or "lens"
+        property var loginDesigns: ({}) // explicitly applied greeter layouts
+        property var loginDrafts: ({}) // private preview drafts, not exported
+        property list<var> loginPresets: [] // named login layouts
         property bool enableAnimation: false // Play video/GIF wallpapers on lock screen (default: show first frame)
     }
 
@@ -2191,13 +2298,17 @@ JsonAdapter {
         property bool battery: false
         property bool timer: false
         property bool pomodoro: false
-        property string theme: "freedesktop"
-        property bool notifications: true
+        property string pack: "orbit"
+        property int steps: 0 // The last step of ConfigMigrations' sound steps this file took
+        property bool notifications: false
         property real volume: 0.5
+        property bool session: false // the desktop arriving, locking and unlocking
+        property bool ui: false // panels opening and closing, selection, switches, volume, screenshots, devices
+        property real uiVolume: 0.6
         property JsonObject events: JsonObject {
-            // Per-event override: "" = theme default; a bare name
-            // plays that sound from the current theme; an absolute
-            // path (or file://) plays the file directly
+            // Per-event choice: "" = the pack in use; a pack's name
+            // plays that pack's sound; an absolute path (or file://)
+            // plays the file directly
             property string notification: ""
             property string notificationCritical: ""
             property string batteryLow: ""
@@ -2207,6 +2318,20 @@ JsonAdapter {
             property string powerUnplug: ""
             property string pomodoroDone: ""
             property string timerDone: ""
+            property string boot: ""
+            property string login: ""
+            property string lock: ""
+            property string open: ""
+            property string close: ""
+            property string navigate: ""
+            property string select: ""
+            property string toggleOn: ""
+            property string toggleOff: ""
+            property string volume: ""
+            property string screenshot: ""
+            property string error: ""
+            property string deviceAdded: ""
+            property string deviceRemoved: ""
         }
     }
 
@@ -2234,6 +2359,7 @@ JsonAdapter {
         property string targetMonitor: ""
         property string style: "grid" // "grid" | "coverflow" | "launcher"
         property string coverflowView: "gallery" // "gallery" | "skew"
+        property list<string> pinnedFolders: []
     }
 
     property JsonObject screenRecord: JsonObject {
@@ -2244,10 +2370,13 @@ JsonAdapter {
         property bool showNotifications: true
         property string savePath: "" // Empty = use XDG Videos or ~/Videos
         property string qualityPreset: "balanced"
-        property string videoCodec: "libx264"
+        property int recorderBackendVersion: 0
+        property string videoCodec: "auto"
+        property string videoQuality: "high"
+        property string bitrateMode: "qp"
+        property string frameRateMode: "vfr"
         property string audioCodec: "aac"
         property string accelerationMode: "auto"
-        property string hardwareDevice: "/dev/dri/renderD128"
         property int fps: 60
         property int videoBitrateKbps: 12000
         property int audioBitrateKbps: 192
@@ -2255,12 +2384,7 @@ JsonAdapter {
         property string audioSource: "" // Legacy single-source override; retained for existing configs
         property string systemAudioSource: "" // Empty = default sink monitor
         property string microphoneSource: "" // Empty = default non-monitor source
-        property string audioBackend: ""
-        property int audioSampleRate: 48000
         property string pixelFormat: "yuv420p"
-        property string preset: "veryfast"
-        property int crf: 21
-        property string vaapiFilter: "scale_vaapi=format=nv12:out_range=full"
         property bool enableFallback: true
         property string recordingNameFormat: "recording_%Y-%m-%d_%H.%M.%S" // date(1) format for recording filenames (without extension)
         property JsonObject discordCompress: JsonObject {
@@ -2329,7 +2453,7 @@ JsonAdapter {
         property bool openTerminalOnUpdate: true
     }
     property JsonObject bootGreeting: JsonObject {
-        property bool enable: false
+        property bool enable: true
         property int autoDismissDelay: 5000
         property bool showWeather: true
         property bool showDate: true
@@ -2396,6 +2520,8 @@ JsonAdapter {
     property JsonObject wallhaven: JsonObject {
         // Enable/disable the Wallpapers tab in the left sidebar
         property bool enable: true
+        // The online sources the Material, Waffle and NiHiL pickers list ("live" is MotionBGs, as in iRiS)
+        property list<string> sources: ["wallhaven", "live"]
         // Default page size for API search
         property int limit: 24
         property string fitMode: "auto" // "auto" | "native" | "aspect" | "any"
@@ -2427,7 +2553,6 @@ JsonAdapter {
         property string cookiesPath: ""
         property bool useManualCookies: false
         property bool connected: false
-        property string resolvedBrowserArg: ""
         property string audioQuality: "best"
         property bool normalizeVolume: true   // EBU R128 loudness normalization (YouTube-style, ~-14 LUFS)
         property bool verbose: false
@@ -2458,6 +2583,8 @@ JsonAdapter {
     property JsonObject iris
 
     property JsonObject waffles
+
+    property JsonObject nihil
 
     property JsonObject material
     property JsonObject workSafety: JsonObject {

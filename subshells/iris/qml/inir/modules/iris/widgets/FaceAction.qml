@@ -22,10 +22,8 @@ Rectangle {
     implicitWidth: root.face.dp(32)
     implicitHeight: implicitWidth
     radius: IrisStyle.capsule(height)
-    color: hover.hovered ? (root.danger ? IrisStyle.tintFill(root.face.danger) : root.face.fillHover) : root.face.fill
-    scale: tap.pressed ? IrisStyle.pressScale(0.94) : 1
+    color: tap.pressed ? root.face.fillActive : hover.hovered || root.activeFocus ? (root.danger ? IrisStyle.tintFill(root.face.danger) : root.face.fillHover) : root.face.fill
     Behavior on color { ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
-    Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
 
     Row {
         id: keyRow
@@ -54,4 +52,8 @@ Rectangle {
     TapHandler { id: tap; gesturePolicy: TapHandler.WithinBounds; onTapped: root.activated() }
     Accessible.role: Accessible.Button
     Accessible.name: root.name
+    activeFocusOnTab: enabled
+    Keys.onSpacePressed: root.activated()
+    Keys.onReturnPressed: root.activated()
+    Accessible.onPressAction: root.activated()
 }
