@@ -1709,6 +1709,14 @@
       "manifest": "manifest.json",
       "manifestSha256": "453e58e00a545264f3faf9782820dcd5f74d50ce41edf7e4450982bdc6e31b09",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.08,
+          "gpuMB": 60.3,
+          "launchesPerMin": 174.0,
+          "pssMB": 41.7,
+          "wakeupsPerSec": 7.1
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "MacShell",
@@ -5169,6 +5177,14 @@
       "manifest": "manifest.json",
       "manifestSha256": "85464e72f7397ba824b16e68137eaee8f6f9a44e9a55fdd7e43186ddba1377e9",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.2,
+          "gpuMB": 89.0,
+          "launchesPerMin": 93.0,
+          "pssMB": 177.6,
+          "wakeupsPerSec": 2.4
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Shima",
@@ -9166,6 +9182,14 @@
       "manifest": "manifest.json",
       "manifestSha256": "d336e1c3c4c9ed0543cbb5d1183c5fe9c96be438472399bdb19eead9b7d012d6",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": -0.03,
+          "gpuMB": 28.4,
+          "launchesPerMin": 0.0,
+          "pssMB": -2.7,
+          "wakeupsPerSec": 0.9
+        },
+        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "Valentines",
