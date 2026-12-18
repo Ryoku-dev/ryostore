@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 target=${1:-${XDG_CACHE_HOME:-$HOME/.cache}/omarchy}; [[ -d $target || ! -e $target ]] || { echo 'Usage: omarchy-disk-speedtest [target-dir]' >&2; exit 2; }
 mkdir -p "$target"

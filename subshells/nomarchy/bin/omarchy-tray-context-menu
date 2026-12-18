@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # omarchy:summary=Open a tray item's own context menu at the pointer
 # omarchy:args=<item-id>
