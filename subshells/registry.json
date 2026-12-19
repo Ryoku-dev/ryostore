@@ -9156,16 +9156,8 @@
       "id": "valentines",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "d336e1c3c4c9ed0543cbb5d1183c5fe9c96be438472399bdb19eead9b7d012d6",
+      "manifestSha256": "281139a2e8eba1fb9c6744659aad5648b99fe27ac9d672e74f1ffc54820719a5",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": -0.03,
-          "gpuMB": 28.4,
-          "launchesPerMin": 0.0,
-          "pssMB": -2.7,
-          "wakeupsPerSec": 0.9
-        },
-        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "Valentines",
@@ -9173,92 +9165,92 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 3156388,
+          "bytes": 3180004,
           "files": 179,
           "name": "Valentines"
         },
         "cheatsheet/valentines-cheatsheet": {
-          "bytes": 2528934,
+          "bytes": 2547019,
           "files": 130,
           "name": "Valentines Keys Page"
         },
         "colorscheme/valentines-pink": {
-          "bytes": 2365532,
+          "bytes": 2365983,
           "files": 96,
           "name": "Valentines Black & Pink"
         },
         "desktop": {
-          "bytes": 4271414,
+          "bytes": 4296924,
           "files": 248,
           "name": "Valentines"
         },
         "desktopWidgets/valentines-widgets": {
-          "bytes": 2555345,
+          "bytes": 2574439,
           "files": 140,
           "name": "Valentines Widgets"
         },
         "dock/valentines-dock": {
-          "bytes": 2603597,
+          "bytes": 2623893,
           "files": 140,
           "name": "Valentines Dock"
         },
         "launcher/valentines-launcher": {
-          "bytes": 2616469,
+          "bytes": 2634643,
           "files": 139,
           "name": "Valentines VALEN-01 3D Synthesizer"
         },
         "lockscreen/valentines-lock": {
-          "bytes": 2617086,
+          "bytes": 2637700,
           "files": 145,
           "name": "Valentines Lock Screen"
         },
         "notification/valentines-notification": {
-          "bytes": 2540491,
+          "bytes": 2560450,
           "files": 132,
           "name": "Valentines Notifications"
         },
         "osd/valentines-osd": {
-          "bytes": 2530148,
+          "bytes": 2550027,
           "files": 132,
           "name": "Valentines OSD"
         },
         "overview/valentines-overview": {
-          "bytes": 2594208,
+          "bytes": 2614303,
           "files": 140,
           "name": "Valentines Overview"
         },
         "polkit/valentines-polkit": {
-          "bytes": 2543691,
+          "bytes": 2563759,
           "files": 137,
           "name": "Valentines Polkit"
         },
         "powerMenu/valentines-power": {
-          "bytes": 2551824,
+          "bytes": 2571992,
           "files": 136,
           "name": "Valentines Power Menu"
         },
         "preset/valentines-default": {
-          "bytes": 2365217,
+          "bytes": 2365668,
           "files": 96,
           "name": "Valentines"
         },
         "recording/valentines-recording": {
-          "bytes": 2520764,
+          "bytes": 2540828,
           "files": 131,
           "name": "Valentines Recording Pill"
         },
         "settings/valentines-settings": {
-          "bytes": 2367050,
+          "bytes": 2367501,
           "files": 96,
           "name": "Valentines"
         },
         "sidebar/valentines-control": {
-          "bytes": 2663769,
+          "bytes": 2686980,
           "files": 145,
           "name": "Valentines Control Center"
         },
         "wallpaperPicker/valentines-wallpapers": {
-          "bytes": 2565952,
+          "bytes": 2586101,
           "files": 140,
           "name": "Valentines Wallpapers"
         }
@@ -9338,7 +9330,7 @@
         "valen"
       ],
       "upstream": "",
-      "version": "2.1.0",
+      "version": "2.1.2",
       "widgets": {
         "valentines-widgets": [
           {

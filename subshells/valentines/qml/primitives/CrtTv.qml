@@ -47,7 +47,7 @@ Item {
     ]
 
     property real _swayTime: 0
-    property real _tubeOpen: (!tubeFlashOnMount || Motion.reducedMotion) ? 1.0 : 0.0
+    property real _tubeOpen: 1.0
     property real _staticBurst: 0.0
     property int _staticSeed: 0
 
@@ -138,7 +138,10 @@ Item {
     }
 
     Component.onCompleted: {
-        if (tubeFlashOnMount && !Motion.reducedMotion) tubeAnim.restart();
+        if (tubeFlashOnMount && !Motion.reducedMotion) {
+            _tubeOpen = 0.0;
+            tubeAnim.restart();
+        }
     }
 
     Item {

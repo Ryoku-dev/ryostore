@@ -11,6 +11,9 @@ Singleton {
     readonly property string configDir: (Quickshell.env("XDG_CONFIG_HOME")
         || (Quickshell.env("HOME") + "/.config")) + "/valentines"
     readonly property string configPath: configDir + "/settings.json"
+    readonly property string ryokuConfigDir: (Quickshell.env("XDG_CONFIG_HOME")
+        || (Quickshell.env("HOME") + "/.config")) + "/ryoku/subshells/valentines"
+    readonly property string ryokuConfigPath: ryokuConfigDir + "/settings.json"
 
     property string colorMode: "matugen"
     property string customSeed: "#5AC48A"
@@ -295,14 +298,27 @@ Singleton {
         interval: 220
         repeat: false
         onTriggered: {
-            mkdirProc.command = ["mkdir", "-p", settings.configDir];
+            mkdirProc.command = Runtime.isRyoku
+                ? ["mkdir", "-p", settings.configDir, settings.ryokuConfigDir]
+                : ["mkdir", "-p", settings.configDir];
             mkdirProc.running = true;
         }
     }
 
     readonly property Process _mkdirProc: Process {
         id: mkdirProc
-        onExited: configFile.setText(settings.serialize())
+        onExited: {
+            var raw = settings.serialize();
+            configFile.setText(raw);
+            if (Runtime.isRyoku) ryokuConfigFile.setText(raw);
+        }
+    }
+
+    function syncRyokuSettings() {
+        if (!Runtime.isRyoku) return;
+        ryokuConfigFile.reload();
+        var raw = ryokuConfigFile.text();
+        if (raw && raw.trim().length > 0) _loadFromJson(raw);
     }
 
     readonly property FileView _configFile: FileView {
@@ -318,5 +334,15 @@ Singleton {
             Motion.reducedMotion = settings.reducedMotion;
         }
         onFileChanged: reload()
+    }
+
+    readonly property FileView _ryokuConfigFile: FileView {
+        id: ryokuConfigFile
+        path: settings.ryokuConfigPath
+        blockLoading: true
+        watchChanges: true
+        printErrors: false
+        onLoaded: if (Runtime.isRyoku) settings._loadFromJson(text())
+        onFileChanged: if (Runtime.isRyoku) reload()
     }
 }

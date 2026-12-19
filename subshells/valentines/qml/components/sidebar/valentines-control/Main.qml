@@ -13,7 +13,10 @@ Item {
     property real availableWidth: 0
     property real availableHeight: 0
     readonly property string placement: "right"
-    readonly property bool open: Runtime.controlCenterOpen
+    readonly property bool _isTarget: !Runtime.targetScreen || !sidebar.screen
+        || (!!Runtime.targetScreen.name && !!sidebar.screen.name && Runtime.targetScreen.name === sidebar.screen.name)
+    readonly property bool open: sidebar.active || (Runtime.controlCenterOpen && sidebar._isTarget)
+    property bool _closing: false
 
     signal closeRequested()
 
@@ -23,25 +26,44 @@ Item {
     RyokuAdapter {}
 
     Component.onCompleted: Runtime.controlHostedExternally = true
-    Component.onDestruction: Runtime.controlHostedExternally = false
+    Component.onDestruction: {
+        if (sidebar._isTarget && Runtime.controlCenterOpen) Runtime.controlCenterOpen = false;
+        Runtime.controlHostedExternally = false;
+    }
 
     onActiveChanged: {
         if (active) {
-            Runtime.targetScreen = screen || Runtime.targetScreen;
+            sidebar._closing = false;
+            if (sidebar.screen) Runtime.targetScreen = sidebar.screen;
             Runtime.controlCenterOpen = true;
-        } else if (Runtime.controlCenterOpen) {
+        } else if (sidebar.open && sidebar._isTarget) {
+            sidebar._closing = true;
             Runtime.controlCenterOpen = false;
         }
     }
 
     onOpenChanged: {
-        if (sidebar.active && !sidebar.open) sidebar.closeRequested();
+        if (sidebar.open) {
+            sidebar._closing = false;
+        } else if (sidebar.active) {
+            sidebar.closeRequested();
+        }
     }
 
     LazyLoader {
-        active: sidebar.open
+        active: sidebar.open || sidebar._closing
         ControlCenterPanel {
             targetScreen: sidebar.screen || Runtime.targetScreen
+            openRequested: sidebar.open
+            onCloseRequested: {
+                sidebar._closing = true;
+                if (sidebar._isTarget) Runtime.controlCenterOpen = false;
+                if (sidebar.active) sidebar.closeRequested();
+            }
+            onExitFinished: {
+                sidebar._closing = false;
+                if (sidebar._isTarget && !sidebar.active) Runtime.controlCenterOpen = false;
+            }
         }
     }
 }

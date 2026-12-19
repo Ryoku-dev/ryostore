@@ -12,6 +12,29 @@ Singleton {
     property bool overviewHostedExternally: false
     property bool controlHostedExternally: false
     property var targetScreen: Quickshell.screens.length > 0 ? Quickshell.screens[0] : null
+    readonly property var _screensList: Quickshell.screens
+
+    on_ScreensListChanged: {
+        var list = Quickshell.screens || [];
+        if (list.length === 0) {
+            targetScreen = null;
+            closeAllPopouts();
+            return;
+        }
+        var found = false;
+        if (targetScreen) {
+            for (var i = 0; i < list.length; ++i) {
+                if (list[i] === targetScreen || (list[i] && targetScreen.name && list[i].name === targetScreen.name)) {
+                    targetScreen = list[i];
+                    found = true;
+                    break;
+                }
+            }
+        }
+        if (!found) {
+            targetScreen = list[0];
+        }
+    }
     property real barCenterWidth: 320
     property real barRightX: 0
     property real barRightWidth: 280
@@ -74,7 +97,7 @@ Singleton {
     }
 
     function toggleDockMenu(item, screen, anchorX, dockX, dockW) {
-        var sameScreen = !screen || !targetScreen || screen.name === targetScreen.name;
+        var sameScreen = !screen || !targetScreen || (!!screen.name && !!targetScreen.name && screen.name === targetScreen.name);
         if (dockMenuOpen && sameScreen && dockMenuItem === (item || null)) {
             dockMenuOpen = false;
             return;
