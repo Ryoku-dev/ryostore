@@ -1,4 +1,29 @@
 {
-  "rices": [],
+  "rices": [
+    {
+      "accent": "#9fc7fb",
+      "author": "Coolguy0405",
+      "description": "A Luminating Black hole encapsulating your desktop. Black and white monochrome and minimal\n\nWallpaper: Fraxity - Coolguy0405\n\nChanges your colours, windows, bar and shell, launcher, desktop widgets, terminal prompt, wallpaper and lock screen. Never your keys, window rules or startup programs. You can undo it.",
+      "id": "the-black-hole",
+      "manifest": "manifest.json",
+      "manifestSha256": "5d176bb1a1533efcbf94130a8a79ce9ec00b8e01bfc6a8a835f4a77226f54d0c",
+      "name": "The Black Hole",
+      "official": false,
+      "path": "rices/the-black-hole",
+      "preview": "preview.webp",
+      "screenshots": [
+        "screenshots/1.webp",
+        "screenshots/2.webp",
+        "screenshots/3.webp"
+      ],
+      "summary": "A Luminating Black hole encapsulating your desktop.",
+      "surface": "#0b0d0f",
+      "tags": [
+        "lithic"
+      ],
+      "upstream": "https://github.com/Coolguy0405",
+      "version": "1.0.0"
+    }
+  ],
   "schema": 1
 }

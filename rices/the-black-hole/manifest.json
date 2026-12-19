@@ -1,0 +1,81 @@
+{
+  "category": "rices",
+  "destination": "ryoku/rices/the-black-hole",
+  "files": [
+    {
+      "destination": "emblem.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "45c221c0d84f5de15947af42d4e3438538e2e69ec7057340c586a46f19968b08",
+      "size": 200478,
+      "source": "emblem.png"
+    },
+    {
+      "destination": "item.toml",
+      "install": false,
+      "mode": "0644",
+      "sha256": "ba81d1770cd284ccc728770b7cfba4bd32cd6db2a12fa3284bfba0be0d7cbcd9",
+      "size": 370,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1f381481c16110ed58ba2142e60b0bbc60683033b620e3683f15c4df4a458777",
+      "size": 235908,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "profilehero.gif",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8f9f85c590883e17f27eb3bcde7950fcee45212222b7d8499345d55fce6e569a",
+      "size": 128785,
+      "source": "profilehero.gif"
+    },
+    {
+      "destination": "rice.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "770ede4781108ef1cb6cbb5440063574536232bb14a6b46a6a0834ba4fbb0485",
+      "size": 106989,
+      "source": "rice.json"
+    },
+    {
+      "destination": "screenshots/1.webp",
+      "install": false,
+      "mode": "0644",
+      "sha256": "3ee89bf4f6f1590f59f33220ddb3ed30b757ea277782f4d40d360e9b7528c753",
+      "size": 228376,
+      "source": "screenshots/1.webp"
+    },
+    {
+      "destination": "screenshots/2.webp",
+      "install": false,
+      "mode": "0644",
+      "sha256": "e22d5eb783bb2a4602b31336ab14752b84977c3a373d5ab51387f85cb845c024",
+      "size": 236306,
+      "source": "screenshots/2.webp"
+    },
+    {
+      "destination": "screenshots/3.webp",
+      "install": false,
+      "mode": "0644",
+      "sha256": "34f1a8230ed67449e82b43113c053698b960545a5afa32707bb92b11b2c3b33a",
+      "size": 236888,
+      "source": "screenshots/3.webp"
+    },
+    {
+      "destination": "wall.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ed211e4e7f9cd5848f858da68a8cf37fb285ee85b35c5e35eef7edb2d1c53db5",
+      "size": 780230,
+      "source": "wall.webp"
+    }
+  ],
+  "id": "the-black-hole",
+  "schema": 1,
+  "version": "1.0.0"
+}
