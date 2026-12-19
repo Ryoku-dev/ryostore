@@ -2010,19 +2010,13 @@
       "accent": "#7aa2f7",
       "author": "Hakuimaku",
       "description": "The Quickshell (Hikai) side of HakuSpace: a monochrome, accent-led bar with flared panels, HakuMenu, a dock, navigation dashboard and lock screen, wearing Ryoku's colours. Every part is offered on its own, and its accent presets come as colour schemes.\n\nPorted by the Ryoku team.",
+      "downloadPauseReason": "Upstream update awaits native, resource and owner acceptance.",
+      "downloadPaused": true,
       "id": "hakuspace",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "c78d94496b3a8c9ff84c80bf74b66c103edfe48db9fda06ea607fb26b65e6928",
+      "manifestSha256": "2a970cc4ec6cecdc6ff53ce90da086b99f0c1626cd4a5c865d68a35fdcaf31f9",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.12,
-          "gpuMB": 49.8,
-          "launchesPerMin": 0.0,
-          "pssMB": 40.7,
-          "wakeupsPerSec": 10.7
-        },
-        "resourceTier": "standard",
         "standaloneBar": true
       },
       "name": "HakuSpace",
@@ -2030,177 +2024,177 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 1273447,
-          "files": 182,
+          "bytes": 1367271,
+          "files": 185,
           "name": "HakuSpace"
         },
         "clipboard/hakuspace-clipboard": {
-          "bytes": 766832,
-          "files": 121,
+          "bytes": 814300,
+          "files": 124,
           "name": "HakuSpace Clipboard"
         },
         "colorscheme/hakuspace-green": {
-          "bytes": 392217,
-          "files": 76,
+          "bytes": 416252,
+          "files": 78,
           "name": "HakuSpace Green"
         },
         "colorscheme/hakuspace-grey": {
-          "bytes": 392217,
-          "files": 76,
+          "bytes": 416252,
+          "files": 78,
           "name": "HakuSpace Grey"
         },
         "colorscheme/hakuspace-peach": {
-          "bytes": 392217,
-          "files": 76,
+          "bytes": 416252,
+          "files": 78,
           "name": "HakuSpace Peach"
         },
         "colorscheme/hakuspace-pink": {
-          "bytes": 392217,
-          "files": 76,
+          "bytes": 416252,
+          "files": 78,
           "name": "HakuSpace Pink"
         },
         "colorscheme/hakuspace-slate-blue": {
-          "bytes": 392217,
-          "files": 76,
+          "bytes": 416252,
+          "files": 78,
           "name": "HakuSpace Slate Blue"
         },
         "colorscheme/hakuspace-white": {
-          "bytes": 392217,
-          "files": 76,
+          "bytes": 416252,
+          "files": 78,
           "name": "HakuSpace White"
         },
         "colorscheme/hakuspace-yellow": {
-          "bytes": 392217,
-          "files": 76,
+          "bytes": 416252,
+          "files": 78,
           "name": "HakuSpace Yellow"
         },
         "desktop": {
-          "bytes": 2714878,
-          "files": 324,
+          "bytes": 4303857,
+          "files": 399,
           "name": "HakuSpace"
         },
         "dock/hakuspace-dock": {
-          "bytes": 487661,
-          "files": 94,
+          "bytes": 498698,
+          "files": 91,
           "name": "HakuSpace Dockbar"
         },
         "launcher/hakuspace-hakumenu": {
-          "bytes": 967180,
-          "files": 138,
+          "bytes": 1025797,
+          "files": 143,
           "name": "HakuMenu"
         },
         "lockscreen/hakuspace-lock": {
-          "bytes": 454366,
-          "files": 84,
+          "bytes": 478401,
+          "files": 86,
           "name": "HakuSpace Lock"
         },
         "notification/hakuspace-notification": {
-          "bytes": 398842,
-          "files": 78,
+          "bytes": 422877,
+          "files": 80,
           "name": "HakuSpace Notifications"
         },
         "osd/hakuspace-osd": {
-          "bytes": 396172,
-          "files": 76,
+          "bytes": 420207,
+          "files": 78,
           "name": "HakuSpace OSD"
         },
         "overview/hakuspace-windows": {
-          "bytes": 411737,
-          "files": 83,
+          "bytes": 445354,
+          "files": 85,
           "name": "HakuSpace Window Navigator"
         },
         "powerMenu/hakuspace-power": {
-          "bytes": 766820,
-          "files": 121,
+          "bytes": 814288,
+          "files": 124,
           "name": "HakuSpace Power"
         },
         "preset/hakuspace-default": {
-          "bytes": 391811,
-          "files": 76,
+          "bytes": 415846,
+          "files": 78,
           "name": "HakuSpace"
         },
         "preset/hakuspace-green": {
-          "bytes": 391943,
-          "files": 76,
+          "bytes": 415978,
+          "files": 78,
           "name": "HakuSpace Green"
         },
         "preset/hakuspace-green-light": {
-          "bytes": 391944,
-          "files": 76,
+          "bytes": 415979,
+          "files": 78,
           "name": "HakuSpace Green Light"
         },
         "preset/hakuspace-grey": {
-          "bytes": 391942,
-          "files": 76,
+          "bytes": 415977,
+          "files": 78,
           "name": "HakuSpace Grey"
         },
         "preset/hakuspace-grey-light": {
-          "bytes": 391943,
-          "files": 76,
+          "bytes": 415978,
+          "files": 78,
           "name": "HakuSpace Grey Light"
         },
         "preset/hakuspace-peach": {
-          "bytes": 391943,
-          "files": 76,
+          "bytes": 415978,
+          "files": 78,
           "name": "HakuSpace Peach"
         },
         "preset/hakuspace-peach-light": {
-          "bytes": 391944,
-          "files": 76,
+          "bytes": 415979,
+          "files": 78,
           "name": "HakuSpace Peach Light"
         },
         "preset/hakuspace-pink": {
-          "bytes": 391942,
-          "files": 76,
+          "bytes": 415977,
+          "files": 78,
           "name": "HakuSpace Pink"
         },
         "preset/hakuspace-pink-light": {
-          "bytes": 391943,
-          "files": 76,
+          "bytes": 415978,
+          "files": 78,
           "name": "HakuSpace Pink Light"
         },
         "preset/hakuspace-slate-blue": {
-          "bytes": 391948,
-          "files": 76,
+          "bytes": 415983,
+          "files": 78,
           "name": "HakuSpace Slate Blue"
         },
         "preset/hakuspace-slate-blue-light": {
-          "bytes": 391949,
-          "files": 76,
+          "bytes": 415984,
+          "files": 78,
           "name": "HakuSpace Slate Blue Light"
         },
         "preset/hakuspace-white": {
-          "bytes": 391943,
-          "files": 76,
+          "bytes": 415978,
+          "files": 78,
           "name": "HakuSpace White"
         },
         "preset/hakuspace-white-light": {
-          "bytes": 391944,
-          "files": 76,
+          "bytes": 415979,
+          "files": 78,
           "name": "HakuSpace White Light"
         },
         "preset/hakuspace-yellow": {
-          "bytes": 391944,
-          "files": 76,
+          "bytes": 415979,
+          "files": 78,
           "name": "HakuSpace Yellow"
         },
         "preset/hakuspace-yellow-light": {
-          "bytes": 391945,
-          "files": 76,
+          "bytes": 415980,
+          "files": 78,
           "name": "HakuSpace Yellow Light"
         },
         "settings/hakuspace-settings": {
-          "bytes": 401685,
-          "files": 76,
+          "bytes": 425720,
+          "files": 78,
           "name": "HakuSpace"
         },
         "sidebar/hakuspace-sidebar": {
-          "bytes": 426410,
+          "bytes": 441932,
           "files": 80,
           "name": "HakuSpace Control Center"
         },
         "wallpaperPicker/hakuspace-wallpaper": {
-          "bytes": 603114,
+          "bytes": 618573,
           "files": 101,
           "name": "HakuSpace Wallpapers"
         }
@@ -2283,7 +2277,7 @@
       ],
       "upstream": "https://github.com/hakuimaku/hakuspace",
       "upstreamTracked": true,
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "accent": "#cbc4cb",

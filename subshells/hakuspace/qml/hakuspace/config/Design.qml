@@ -17,6 +17,36 @@ QtObject {
     // Fallback borderWidth before generated theme overrides.
     readonly property int defaultBorderWidth: 0
 
+    // Workarea edge emphasis (border and shadow where shell chrome meets workarea).
+    readonly property int workareaBorderWidth: 1
+    readonly property real workareaBorderDarkOpacity: 0.14
+    readonly property real workareaBorderLightOpacity: 0.14
+    readonly property color workareaShadowColorDark: "#000000"
+    readonly property color workareaShadowColorLight: "#000000"
+    readonly property real workareaShadowDarkOpacity: 0.42
+    readonly property real workareaShadowLightOpacity: 0.18
+    readonly property real workareaShadowDepth: 14
+    readonly property real workareaShadowBlur: 0.55
+    readonly property int workareaShadowMargin: 16
+
+    // Shared tooltip policy tokens (workarea status-bar flare vs in-layer floating bubble).
+    readonly property int tooltipShowDelayMs: 400
+    readonly property int tooltipGraceDelayMs: 120
+    readonly property int tooltipWarmDelayMs: 300
+    readonly property int workareaTooltipAreaHeight: 220
+    readonly property int workareaTooltipMaxWidth: 500
+    readonly property int workareaTooltipPaddingX: 22
+    readonly property int workareaTooltipPaddingY: 12
+    readonly property int workareaTooltipMenuPaddingY: 8
+    readonly property int floatingTooltipMaxWidth: 400
+    readonly property int floatingTooltipMinWidth: 48
+    readonly property int floatingTooltipPaddingX: 12
+    readonly property int floatingTooltipPaddingY: 8
+    readonly property int floatingTooltipOffset: 6
+    readonly property int floatingTooltipBorderWidth: 1
+    readonly property real floatingTooltipBorderDarkOpacity: 0.14
+    readonly property real floatingTooltipBorderLightOpacity: 0.12
+
     // Fallback gap before generated theme overrides.
     readonly property int defaultGap: 4
 
@@ -229,6 +259,8 @@ QtObject {
     readonly property real hakuMenuThemeWidthRatio: 0.36
     readonly property real hakuMenuMaxWidthRatio: 0.42
     readonly property real hakuMenuHeightRatio: 0.42
+    readonly property real controlCenterWidthRatio: 0.45
+    readonly property real controlCenterHeightRatio: 0.44
     readonly property real taskManagerMiniWidthRatio: 0.43
     readonly property real taskManagerMiniHeightRatio: 0.398
     readonly property real taskManagerMiniLeftColumnRatio: 0.34
@@ -282,4 +314,16 @@ QtObject {
     readonly property int actionLayerPowerSpacing: 16
     readonly property int actionLayerPowerTileSpacing: 10
     readonly property real actionLayerPowerIconFactor: 3.1
+
+    // Agent layer bottom-edge trigger and panel layout geometry.
+    readonly property real agentTriggerWidthRatio: 0.20
+    readonly property int agentTriggerHeight: 4
+    readonly property real agentPanelWidthRatio: 0.504
+    readonly property real agentPanelHeightRatio: 0.55
+    readonly property real agentPanelMinWidth: 540
+    readonly property real agentPanelMinHeight: 380
+    // Window titlebar traffic-light button colors (Kitty Gruvbox palette).
+    readonly property color windowCloseColor: "#fb4934"
+    readonly property color windowMinimizeColor: "#fabd2f"
+    readonly property color windowMaximizeColor: "#b8bb26"
 }
