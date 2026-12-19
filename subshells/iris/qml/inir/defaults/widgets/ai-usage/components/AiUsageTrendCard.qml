@@ -58,11 +58,22 @@ AiUsageGlassCard {
                 id: periodText
                 width: periodLabelText.implicitWidth
                 height: periodLabelText.implicitHeight
+                activeFocusOnTab: true
+                Accessible.role: Accessible.Button
+                Accessible.name: page.periodLabel
+                Accessible.onPressAction: periodText.activate()
+                Keys.onReturnPressed: periodText.activate()
+                Keys.onEnterPressed: periodText.activate()
+                Keys.onSpacePressed: periodText.activate()
+                function activate(): void {
+                    if (!card.expanded) card.expanded = true
+                    else card.periodMenuRequested(periodText)
+                }
                 IrisText {
                     id: periodLabelText
                     anchors.centerIn: parent
                     role: IrisText.Meta
-                    color: card.expanded && periodArea.containsMouse
+                    color: periodText.activeFocus || (card.expanded && periodArea.containsMouse)
                         ? IrisStyle.accent : IrisStyle.muted
                     font.pixelSize: Math.round(10 * IrisStyle.density)
                     text: page.periodLabel
@@ -74,11 +85,8 @@ AiUsageGlassCard {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
-                        if (!card.expanded) {
-                            card.expanded = true
-                            return
-                        }
-                        card.periodMenuRequested(periodText)
+                        periodText.forceActiveFocus(Qt.MouseFocusReason)
+                        periodText.activate()
                     }
                 }
             }

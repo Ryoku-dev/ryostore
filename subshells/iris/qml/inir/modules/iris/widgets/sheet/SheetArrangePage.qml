@@ -82,7 +82,7 @@ ColumnLayout {
                 columns: 3
                 spacing: PrismTheme.dp(4)
                 Repeater {
-                    model: page.widget.placement.zones
+                    model: page.widget._snapZones
                     Rectangle {
                         id: zone
                         required property string modelData
@@ -98,7 +98,7 @@ ColumnLayout {
                             iconSize: PrismTheme.dp(16)
                             color: zone.chosen ? PrismTheme.inkSolid : zoneArea.containsMouse ? PrismTheme.ink : PrismTheme.ink2
                         }
-                        MouseArea { id: zoneArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: page.widget.placement.snapToZone(zone.modelData) }
+                        MouseArea { id: zoneArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: page.widget.snapToZone(zone.modelData) }
                         Accessible.role: Accessible.RadioButton
                         Accessible.name: zone.modelData
                         Accessible.checked: zone.chosen
@@ -170,8 +170,8 @@ ColumnLayout {
                 const widget = page.widget
                 const onLock = page.controls.onLock
                 page.controls.close()
-                if (onLock) widget._setOutputValue("enable", false)
-                else widget.takeAway()
+                if (!onLock) DesktopWidgetStacks.leave(widget.configEntryName)
+                widget._setOutputValue("enable", false)
             }
         }
     }

@@ -19,11 +19,12 @@ AbstractBackgroundWidget {
     readonly property string tool: CustomWidgets.getConfigValue("ai-usage", "tool", "opencode")
     readonly property var labels: ({ opencode: "OpenCode", claude: "Claude", codex: "Codex" })
     readonly property string activeTool: {
-        if (!availability.ready || !usage.collectionReady) return root.tool
+        if (!availability.ready) return root.tool
         const available = ["opencode", "codex", "claude"].filter(tool => availability[tool])
         return available.includes(root.tool) ? root.tool : String(available[0] ?? "opencode")
     }
     readonly property string toolLabel: root.labels[root.activeTool] ?? root.activeTool
+    readonly property bool dataReady: !usage.switching && usage.loadedTool === root.activeTool
 
     implicitWidth: Math.round(172 * scaleFactor)
     implicitHeight: Math.round(64 * scaleFactor)
@@ -75,9 +76,10 @@ AbstractBackgroundWidget {
         }
 
         StyledText {
-            text: !usage.has ? "-"
+            text: !usage.has || !root.dataReady ? "-"
                 : usage.hasPlan && usage.windows.length > 0
                     ? usage.windows[0].pct + "% · " + usage.windows[0].label
+                        + (usage.quotaLastKnown ? " · " + Translation.tr("Last known") : "")
                     : Translation.tr("%1 tokens today").arg(usage.kmg(usage.today))
             font {
                 pixelSize: Math.round(Appearance.font.pixelSize.large * root.scaleFactor)
@@ -93,7 +95,7 @@ AbstractBackgroundWidget {
             height: Math.round(4 * root.scaleFactor)
             radius: height / 2
             color: ColorUtils.applyAlpha(root.colText, 0.15)
-            visible: usage.has && usage.hasPlan && usage.windows.length > 0
+            visible: root.dataReady && usage.has && usage.hasPlan && usage.windows.length > 0
             Rectangle {
                 width: parent.width * (usage.windows[0]?.pct ?? 0) / 100
                 height: parent.height

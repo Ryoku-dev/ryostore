@@ -51,8 +51,10 @@ def _event(message):
     if not _count(values["output"]):
         return None
     for name in SPLITS:
-        values[name] = message.get(name, 0 if values["cache_write"] == 0 else None)
-        if values["cache_write"] == 0 and values[name] is None:
+        values[name] = message.get(name)
+    for name, other in (SPLITS, SPLITS[::-1]):
+        if values[name] is None and (values["cache_write"] == 0
+                                     or values[other] == values["cache_write"]):
             values[name] = 0
     split_known = all(_count(values[name]) for name in SPLITS) \
         and sum(values[name] for name in SPLITS) == values["cache_write"]
@@ -163,6 +165,7 @@ def estimate_spending(messages, *, state_dir=None, now=None):
                    scope="local-history", token_only=True, charges=False,
                    source=PRICE_SOURCE, verified_at=VERIFIED_TIMESTAMP, price_date="")
     canonical, identities, costs, invalid = {}, {}, {}, 0
+    learned = {}
     for message in messages:
         parsed = _event(message)
         if parsed is None:
@@ -177,6 +180,10 @@ def estimate_spending(messages, *, state_dir=None, now=None):
             continue
         identities[key] = identity
         costs[identity] = None
+        for alias in message.get("legacy_event_ids", ()):
+            if isinstance(alias, str):
+                learned.setdefault(event["date"][:7], {}).setdefault(
+                    hashlib.sha256(alias.encode()).hexdigest(), set()).add(key)
         if key in canonical:
             # Defensive dedup for callers that pass cumulative block snapshots.
             old = canonical[key]
@@ -216,6 +223,24 @@ def estimate_spending(messages, *, state_dir=None, now=None):
                     summary["state_error"] = "unreadable-ledger"
                 continue
             days, events = ledger["days"], ledger["events"]
+            aliases = ledger.get("eventAliases")
+            aliases = aliases if isinstance(aliases, dict) else {}
+            for alias, targets in learned.get(key, {}).items():
+                if alias in aliases and isinstance(aliases[alias], str):
+                    targets.add(aliases[alias])
+                aliases[alias] = next(iter(targets)) if len(targets) == 1 else None
+            for alias, target in aliases.items():
+                if not isinstance(target, str) or alias == target:
+                    continue
+                if target in rows:
+                    old = events.pop(alias, None)
+                    if old is not None:
+                        rows[target]["date"] = min(old["date"], rows[target]["date"])
+                if alias in rows and (target in rows or target in events):
+                    rows.pop(alias)
+                    if target not in identities:
+                        identities[target] = identities[alias]
+            ledger["eventAliases"] = aliases
             if key == month:
                 snapshot = days.setdefault(today, {})
                 if VERIFIED_AT <= today:

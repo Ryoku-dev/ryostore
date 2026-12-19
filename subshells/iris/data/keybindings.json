@@ -4773,79 +4773,79 @@
     {
       "inventory": [
         {
-          "chord": "",
-          "definition": "Shortcut {",
           "id": "0f18e7af43f1abe2",
-          "line": 699,
-          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml",
+          "line": 701,
+          "chord": "",
+          "definition": "Shortcut {"
         },
         {
-          "chord": "ESCAPE",
-          "definition": "sequence: \"Escape\"",
           "id": "94293e7e01bcbe78",
-          "line": 700,
-          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml",
+          "line": 702,
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\""
         },
         {
-          "chord": "CTRL+F",
-          "definition": "Shortcut { sequence: \"Ctrl+F\"; enabled: GlobalStates.settingsOverlayOpen; onActivated: searchField.forceActiveFocus() }",
           "id": "1ea66530a561e863",
-          "line": 713,
-          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
-        },
-        {
-          "chord": "CTRL+Z",
-          "definition": "Shortcut { sequences: [\"Ctrl+Z\"]; enabled: GlobalStates.settingsOverlayOpen && IrisOptions.canUndo; onActivated: IrisOptions.undo() }",
-          "id": "c35d9b69c9c22c57",
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml",
           "line": 715,
-          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+          "chord": "CTRL+F",
+          "definition": "Shortcut { sequence: \"Ctrl+F\"; enabled: GlobalStates.settingsOverlayOpen; onActivated: searchField.forceActiveFocus() }"
         },
         {
+          "id": "c35d9b69c9c22c57",
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml",
+          "line": 717,
+          "chord": "CTRL+Z",
+          "definition": "Shortcut { sequences: [\"Ctrl+Z\"]; enabled: GlobalStates.settingsOverlayOpen && IrisOptions.canUndo; onActivated: IrisOptions.undo() }"
+        },
+        {
+          "id": "40983ad3e0548c18",
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml",
+          "line": 718,
           "chord": "CTRL+SHIFT+Z",
+          "definition": "Shortcut { sequences: [\"Ctrl+Shift+Z\", \"Ctrl+Y\"]; enabled: GlobalStates.settingsOverlayOpen && IrisOptions.canRedo; onActivated: IrisOptions.redo() }",
           "chords": [
             "CTRL+SHIFT+Z",
             "CTRL+Y"
-          ],
-          "definition": "Shortcut { sequences: [\"Ctrl+Shift+Z\", \"Ctrl+Y\"]; enabled: GlobalStates.settingsOverlayOpen && IrisOptions.canRedo; onActivated: IrisOptions.redo() }",
-          "id": "40983ad3e0548c18",
-          "line": 716,
-          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+          ]
         },
         {
-          "chord": "CTRL+DOWN",
-          "definition": "Shortcut { sequence: \"Ctrl+Down\"; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(1) }",
           "id": "54b1b8e836945818",
-          "line": 770,
-          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml",
+          "line": 772,
+          "chord": "CTRL+DOWN",
+          "definition": "Shortcut { sequence: \"Ctrl+Down\"; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(1) }"
         },
         {
-          "chord": "CTRL+UP",
-          "definition": "Shortcut { sequence: \"Ctrl+Up\"; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(-1) }",
           "id": "4bb6eb6a81a3b1a9",
-          "line": 771,
-          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml",
+          "line": 773,
+          "chord": "CTRL+UP",
+          "definition": "Shortcut { sequence: \"Ctrl+Up\"; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(-1) }"
         },
         {
+          "id": "51e313500ca617bc",
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml",
+          "line": 774,
           "chord": "ALT+LEFT",
+          "definition": "Shortcut { sequences: [\"Alt+Left\", \"Ctrl+[\"]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goBack() }",
           "chords": [
             "ALT+LEFT",
             "CTRL+["
-          ],
-          "definition": "Shortcut { sequences: [\"Alt+Left\", \"Ctrl+[\"]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goBack() }",
-          "id": "51e313500ca617bc",
-          "line": 772,
-          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+          ]
         },
         {
-          "chord": "ALT+RIGHT",
-          "definition": "Shortcut { sequences: [\"Alt+Right\", \"Ctrl+]\"]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goForward() }",
           "id": "95cb0613606046f9",
-          "line": 773,
-          "source": "qml/inir/modules/iris/settings/IrisSettings.qml"
+          "source": "qml/inir/modules/iris/settings/IrisSettings.qml",
+          "line": 775,
+          "chord": "ALT+RIGHT",
+          "definition": "Shortcut { sequences: [\"Alt+Right\", \"Ctrl+]\"]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goForward() }"
         }
       ],
       "path": "qml/inir/modules/iris/settings/IrisSettings.qml",
-      "sha256": "9fe6e980beb6a9a119b142c2b15e0bbe0d665661179f584e76bd0abe0b553f6e"
+      "sha256": "b2324a889d9a54a3a23334c190c358ce7d70abeb0da159a8542822782f6e8beb"
     },
     {
       "inventory": [

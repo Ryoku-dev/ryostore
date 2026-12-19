@@ -128,16 +128,14 @@ Singleton {
         const presets = record && record.provides ? Array.from(record.provides.preset ?? []) : []
         return presets.some(row => row && row.id === id) ? id : ""
     }
-    // What choosing a theme does, as the person set it: the whole theme, or its colours. The whole theme also
-    // goes through Ryoku (`ryoku-shell shells apply iris <preset>`), so the parts it names switch too.
+    // What choosing a theme does, as the person set it: the whole theme, or its colours. The theme writes the
+    // same settings its preset names, so applying it from Settings does not need a second Store apply and reload.
     function choose(theme: var): void {
         if (root.coloursOnly) root.applyColours(theme)
         else root.wear(theme)
     }
     function wear(theme: var): void {
         root.apply(theme)
-        const preset = root.presetFor(theme)
-        if (preset.length > 0) Quickshell.execDetached(["ryoku-shell", "shells", "apply", "iris", preset])
     }
     function find(id: string): var {
         return root.all.find(theme => theme.id === id) ?? null

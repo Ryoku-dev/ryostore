@@ -212,10 +212,12 @@ Item {
     // Every row's words by where they sit (translated and English), built the first time a search runs after the rows or
     // the language changed. As a binding it was rebuilt with the rows on every colour change, Settings closed or not.
     // Filled in place, never reassigned: a write here would wake the very binding (matches) that asked for it.
-    readonly property var searchCache: ({ rows: null, language: "", index: [], areaWords: new Set() })
+    readonly property var searchCache: ({ rows: null, language: "", catalogue: null, index: [], areaWords: new Set() })
     function searchIndex(): var {
         const rows = root.specifications, language = Translation.languageCode
-        if (root.searchCache.rows === rows && root.searchCache.language === language) return root.searchCache.index
+        const catalogue = Translation.catalogue
+        if (root.searchCache.rows === rows && root.searchCache.language === language
+                && root.searchCache.catalogue === catalogue) return root.searchCache.index
         const index = rows.filter(spec => !spec.mirror).map(spec => {
             const section = IrisOptions.sectionById(spec.section)
             const sectionTitle = Translation.tr(section.title)
@@ -230,7 +232,7 @@ Item {
         // Every word an area's title is made of: a query that names an area keeps the rows of other areas behind its own.
         const areaWords = new Set()
         for (const entry of index) for (const word of entry.fields.section) areaWords.add(word)
-        Object.assign(root.searchCache, { rows: rows, language: language, index: index, areaWords: areaWords })
+        Object.assign(root.searchCache, { rows: rows, language: language, catalogue: catalogue, index: index, areaWords: areaWords })
         return index
     }
     // What people mean first (IrisSearch.intent: filler words out, the words Settings uses for theirs, the area they

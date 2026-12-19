@@ -21,17 +21,28 @@ Item {
     width: parent ? parent.width : 0
     height: Math.max(Math.round(24 * IrisStyle.density), titleText.implicitHeight,
         accessoryRow.implicitHeight, chevronIcon.implicitHeight)
+    activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: header.title
+    Accessible.onPressAction: header.toggled()
+    Keys.onReturnPressed: header.toggled()
+    Keys.onEnterPressed: header.toggled()
+    Keys.onSpacePressed: header.toggled()
 
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        onClicked: header.toggled()
+        onClicked: {
+            header.forceActiveFocus(Qt.MouseFocusReason)
+            header.toggled()
+        }
     }
     IrisText {
         id: titleText
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
         text: header.title
+        color: header.activeFocus ? IrisStyle.accent : IrisStyle.text
         font.pixelSize: Math.round(12 * IrisStyle.density)
         font.weight: IrisStyle.weight(Font.DemiBold)
     }

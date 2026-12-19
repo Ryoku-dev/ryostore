@@ -19,7 +19,10 @@ AiUsageGlassCard {
     radius: page.radius
     implicitHeight: body.implicitHeight + 2 * page.pad
 
-    readonly property string todayKey: Qt.formatDate(new Date(), "yyyy-MM-dd")
+    readonly property string todayKey: {
+        usage.tick
+        return Qt.formatDate(new Date(), "yyyy-MM-dd")
+    }
     readonly property int cellSize: Math.max(7, Math.round(11 * IrisStyle.density))
     readonly property int cellGap: Math.max(2, Math.round(3 * IrisStyle.density))
     readonly property int cellRadius: Math.max(2, Math.round(3 * IrisStyle.density))
@@ -38,8 +41,7 @@ AiUsageGlassCard {
         const byDate = ({})
         for (const day of days)
             byDate[String(day?.date ?? "")] = card.dayWeight(day)
-        const today = new Date()
-        today.setHours(12, 0, 0, 0)
+        const today = new Date(card.todayKey + "T12:00:00")
         const start = new Date(today.getTime())
         start.setDate(start.getDate() - 62)
         const cursor = new Date(start.getTime())
@@ -89,8 +91,7 @@ AiUsageGlassCard {
         const byDate = ({})
         for (const day of days)
             byDate[String(day?.date ?? "")] = card.dayWeight(day)
-        const cursor = new Date()
-        cursor.setHours(12, 0, 0, 0)
+        const cursor = new Date(card.todayKey + "T12:00:00")
         if (!(Number(byDate[Qt.formatDate(cursor, "yyyy-MM-dd")] ?? 0) > 0))
             cursor.setDate(cursor.getDate() - 1)
         let count = 0

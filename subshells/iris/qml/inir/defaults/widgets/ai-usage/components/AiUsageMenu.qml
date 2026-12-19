@@ -20,6 +20,7 @@ IrisSurface {
     property real menuWidth: 172
     property int rowHeight: Math.round(30 * IrisStyle.density)
     property bool boldCurrent: true
+    property Item returnFocus: null
     property string _hoveredValue: ""
     readonly property int highlightedIndex: {
         const hovered = root.options.findIndex(option => String(option?.value ?? "") === root._hoveredValue)
@@ -27,7 +28,45 @@ IrisSurface {
             : root.options.findIndex(option => String(option?.value ?? "") === root.currentValue)
     }
     signal picked(string value)
-    onOpenChanged: root._hoveredValue = ""
+    onOpenChanged: {
+        root._hoveredValue = ""
+        if (root.open)
+            root.forceActiveFocus(Qt.PopupFocusReason)
+        else if (root.returnFocus?.visible && root.returnFocus.enabled)
+            root.returnFocus.forceActiveFocus(Qt.PopupFocusReason)
+    }
+    Accessible.role: Accessible.List
+
+    function pick(index: int): void {
+        if (index < 0 || index >= root.options.length) return
+        root.open = false
+        root.picked(String(root.options[index].value))
+    }
+
+    Keys.onPressed: event => {
+        if (!root.open) return
+        const size = root.options.length
+        if (event.key === Qt.Key_Escape) {
+            root.open = false
+        } else if (event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
+            const forward = event.key === Qt.Key_Tab && !(event.modifiers & Qt.ShiftModifier)
+            const next = root.returnFocus?.nextItemInFocusChain(forward)
+            root.open = false
+            if (next) next.forceActiveFocus(forward ? Qt.TabFocusReason : Qt.BacktabFocusReason)
+        } else if (size > 0 && (event.key === Qt.Key_Down || event.key === Qt.Key_Up
+                                || event.key === Qt.Key_Home || event.key === Qt.Key_End)) {
+            const current = root.highlightedIndex
+            let index = event.key === Qt.Key_Home ? 0 : size - 1
+            if (event.key === Qt.Key_Down) index = (current + 1) % size
+            if (event.key === Qt.Key_Up && current >= 0) index = (current + size - 1) % size
+            root._hoveredValue = String(root.options[index].value)
+        } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+            root.pick(Math.max(0, root.highlightedIndex))
+        } else {
+            return
+        }
+        event.accepted = true
+    }
 
     visible: root.open
     raised: true
@@ -35,14 +74,6 @@ IrisSurface {
     width: Math.round(root.menuWidth * IrisStyle.density)
     height: column.implicitHeight + 2 * Math.round(6 * IrisStyle.density)
     radius: IrisStyle.radiusTile
-
-    Rectangle {
-        anchors.fill: parent
-        radius: root.radius
-        color: "transparent"
-        border.width: 1
-        border.color: IrisStyle.borderStrong
-    }
 
     // One background serves hover and selection. Independent row fills could
     // touch and merge when the selected row sat beside the hovered row.
@@ -68,9 +99,13 @@ IrisSurface {
             Item {
                 id: row
                 required property var modelData
+                required property int index
                 width: column.width
                 height: root.rowHeight
                 readonly property bool current: String(modelData?.value ?? "") === root.currentValue
+                Accessible.role: Accessible.ListItem
+                Accessible.name: String(row.modelData?.label ?? "")
+                Accessible.onPressAction: root.pick(row.index)
 
                 IrisText {
                     anchors.left: parent.left
@@ -101,10 +136,7 @@ IrisSurface {
                         if (root._hoveredValue === String(row.modelData?.value ?? ""))
                             root._hoveredValue = ""
                     }
-                    onClicked: {
-                        root.open = false
-                        root.picked(String(row.modelData?.value ?? ""))
-                    }
+                     onClicked: root.pick(row.index)
                 }
             }
         }

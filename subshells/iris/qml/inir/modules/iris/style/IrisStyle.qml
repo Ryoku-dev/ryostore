@@ -56,7 +56,7 @@ QtObject {
     readonly property string structuralKey: JSON.stringify(root.structuralSource)
     property var structure: root.structuralSource
     property real recomposeValue: 1
-    readonly property real recompose: root.recomposeValue
+    readonly property real recompose: root.recomposeValue ?? 1
     function structuralValue(path: string, fallback: var): var {
         const value = root.structure?.[path]
         return value === undefined || value === null ? fallback : value

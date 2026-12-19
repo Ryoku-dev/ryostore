@@ -88,6 +88,28 @@ Singleton {
         _scanProcess.running = true;
     }
 
+    function _faces(manifest: var, load: string): var {
+        const faces = ({});
+        for (const family of Object.keys(manifest)) {
+            const face = manifest[family];
+            if (!face || typeof face !== "object") continue;
+            const main = typeof face.main === "string" ? face.main.trim() : "";
+            const desktop = ({});
+            for (const design of Object.keys(face.desktop ?? {})) {
+                const file = face.desktop[design];
+                if (typeof file === "string" && file.trim().length > 0)
+                    desktop[design] = Qt.resolvedUrl(`file://${load}/${file.trim()}`).toString();
+            }
+            if (main.length > 0 || Object.keys(desktop).length > 0)
+                faces[family] = {
+                    path: main.length > 0 ? Qt.resolvedUrl(`file://${load}/${main}`).toString() : "",
+                    slots: Array.isArray(face.slots) ? face.slots : [],
+                    desktop: desktop
+                };
+        }
+        return faces;
+    }
+
     // Single process that finds and reads all manifests, outputs JSON array
     Process {
         id: _scanProcess
@@ -137,9 +159,8 @@ Singleton {
                 if (warnings.length > 0)
                     console.warn("[CustomWidgets]", warnings.join("; "));
                 const qmlFile = m.main || (entry.id.charAt(0).toUpperCase() + entry.id.slice(1) + ".qml");
-                const iris = m.iris && typeof m.iris === "object" ? m.iris : {};
-                const irisFile = typeof iris.main === "string" ? iris.main.trim() : "";
                 const load = entry.load || entry.dir;
+                const faces = root._faces(m, load);
                 result.push({
                     id: entry.id,
                     name: m.name || entry.id,
@@ -149,8 +170,16 @@ Singleton {
                     description: m.description || "",
                     category: m.category || "",
                     qmlPath: `file://${load}/${qmlFile}`,
-                    irisQmlPath: irisFile.length > 0 ? `file://${load}/${irisFile}` : "",
-                    irisSlots: Array.isArray(iris.slots) ? iris.slots : [],
+                    irisQmlPath: faces.iris?.path ?? "",
+                    irisSlots: faces.iris?.slots ?? [],
+                    faces: faces,
+                    options: Array.isArray(m.options) ? m.options : [],
+                    sizes: Array.isArray(m.sizes) ? m.sizes : [],
+                    conditions: m.conditions ?? {},
+                    bare: m.bare === true,
+                    plate: m.plate !== false,
+                    defaultOn: m.defaultOn === true,
+                    group: m.group || m.name || entry.id,
                     dirPath: entry.dir,
                     configKeys: m.configKeys || {},
                     resizableAxes: m.resizableAxes || {},
@@ -189,7 +218,7 @@ Singleton {
 
     function _widgetDefaults(widget: var, index: int): var {
         let defaults = {
-            enable: false,
+            enable: widget.defaultOn,
             placementStrategy: "free",
             x: 240 + index * 36,
             y: 240 + index * 28,
