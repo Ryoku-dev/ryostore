@@ -30,7 +30,7 @@ Item {
     signal closeRequested()
 
     implicitWidth: 430
-    implicitHeight: 474
+    implicitHeight: 566
 
     property string pendingAction: ""
     readonly property var sink: Ryoku.Audio.sink
@@ -128,7 +128,7 @@ Item {
         id: panel
 
         width: 430
-        height: 474
+        height: 566
 
         color: shell.background
         radius: shell.panelRadius
@@ -333,7 +333,7 @@ Item {
 
             GridLayout {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 176
+                Layout.preferredHeight: 268
                 columns: 2
                 rowSpacing: 8
                 columnSpacing: 8
@@ -575,6 +575,127 @@ Item {
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
                         onClicked: Ryoku.Flags.dnd = !Ryoku.Flags.dnd
+                    }
+}
+
+                Rectangle {
+                    id: autoHideTile
+
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    radius: shell.cardRadius
+                    color: shell.barAutoHide
+                        ? shell.uiPalette[2]
+                        : (autoHideTileMouse.containsMouse ? shell.surfaceHover : shell.surface)
+                    border.width: shell.barAutoHide ? 0 : shell.borderWidth
+                    border.color: shell.border
+
+                    RowLayout {
+                        anchors {
+                            fill: parent
+                            margins: 13
+                        }
+                        spacing: 10
+
+                        Text {
+                            text: "\u25D0"
+                            color: shell.barAutoHide ? shell.ink : shell.text
+                            font.family: shell.fontFamily
+                            font.pixelSize: Math.round(20 * shell.fontScale)
+                        }
+
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 2
+
+                            Text {
+                                text: "AUTO-HIDE"
+                                color: shell.barAutoHide ? shell.ink : shell.textStrong
+                                font.family: shell.fontFamily
+                                font.pixelSize: Math.round(11 * shell.fontScale)
+                                font.weight: Font.Black
+                            }
+
+                            Text {
+                                text: shell.barAutoHide ? "Enabled" : "Disabled"
+                                color: shell.barAutoHide ? shell.ink : shell.muted
+                                opacity: 0.78
+                                font.family: shell.fontFamily
+                                font.pixelSize: Math.round(8 * shell.fontScale)
+                                font.weight: Font.Bold
+                            }
+                        }
+                    }
+
+                    MouseArea {
+                        id: autoHideTileMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: {
+                            shell.settingsStore.barAutoHide = !shell.settingsStore.barAutoHide
+                            shell.settingsStore.scheduleSave()
+                        }
+                    }
+                }
+
+                Rectangle {
+                    id: barEdgeTile
+
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    radius: shell.cardRadius
+                    color: barEdgeTileMouse.containsMouse ? shell.surfaceHover : shell.surface
+                    border.width: shell.borderWidth
+                    border.color: shell.border
+
+                    RowLayout {
+                        anchors {
+                            fill: parent
+                            margins: 13
+                        }
+                        spacing: 10
+
+                        Text {
+                            text: shell.barPosition === "TOP" ? "\u25B2" : "\u25BC"
+                            color: shell.text
+                            font.family: shell.fontFamily
+                            font.pixelSize: Math.round(20 * shell.fontScale)
+                        }
+
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 2
+
+                            Text {
+                                text: "BAR EDGE"
+                                color: shell.textStrong
+                                font.family: shell.fontFamily
+                                font.pixelSize: Math.round(11 * shell.fontScale)
+                                font.weight: Font.Black
+                            }
+
+                            Text {
+                                text: shell.barPosition === "TOP" ? "Top" : "Bottom"
+                                color: shell.muted
+                                opacity: 0.78
+                                font.family: shell.fontFamily
+                                font.pixelSize: Math.round(8 * shell.fontScale)
+                                font.weight: Font.Bold
+                            }
+                        }
+                    }
+
+                    MouseArea {
+                        id: barEdgeTileMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: {
+                            shell.settingsStore.barPosition =
+                                shell.barPosition === "TOP" ? "BOTTOM" : "TOP"
+                            shell.settingsStore.scheduleSave()
+                        }
                     }
                 }
             }
