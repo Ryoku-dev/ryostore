@@ -6347,6 +6347,64 @@
       "version": "1.3.0"
     },
     {
+      "accent": "#7aa2f7",
+      "author": "steve",
+      "description": "A desktop clock in the spirit of a block game's title screen: large pixel time with a hard one-pixel shadow and the date underneath, straight on your wallpaper. Show the time alone, with the date, or with seconds, at any size, in any colour.",
+      "id": "minecraft-clock",
+      "license": "MIT",
+      "manifest": "manifest.json",
+      "manifestSha256": "d8e286fb55d7ba15b19acce9e9720f5155ced32ac4332d3ec46463fa4bf99218",
+      "metadata": {
+        "componentsOnly": true
+      },
+      "name": "Minecraft Clock",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "desktop": {
+          "bytes": 117842,
+          "files": 13,
+          "name": "Minecraft Clock"
+        },
+        "desktopWidgets/minecraft-clock": {
+          "bytes": 10608,
+          "files": 8,
+          "name": "Minecraft Clock"
+        }
+      },
+      "path": "subshells/minecraft-clock",
+      "preview": "preview.webp",
+      "provides": {
+        "desktopWidgets": [
+          "minecraft-clock"
+        ]
+      },
+      "screenshots": [
+        "screenshots/cavern.webp",
+        "screenshots/dusk.webp",
+        "screenshots/meadow.webp",
+        "screenshots/seconds.webp"
+      ],
+      "summary": "A big blocky pixel clock with a hard shadow and no card",
+      "surface": "#101010",
+      "tags": [
+        "widget",
+        "clock",
+        "pixel"
+      ],
+      "upstream": "https://github.com/SpaceCrafter29/ryoku-widget-minecraft-clock",
+      "version": "0.3.1",
+      "widgets": {
+        "minecraft-clock": [
+          {
+            "icon": "schedule",
+            "id": "clock",
+            "label": "Minecraft Clock"
+          }
+        ]
+      }
+    },
+    {
       "accent": "#a77ef5",
       "author": "t4lentles5 (Omar Obregon)",
       "description": "Based on Minflair by t4lentles5 (https://github.com/t4lentles5/minflair). Two bar styles: Convex, an organic curved frame, and Island, a floating pill that grows into its panels, plus a gaming bar for game mode. The dashboard, music, calendar, system usage, notification center, screen capture and control center unfold from the bar. Its launcher, clipboard, wallpaper carousel, power menu, control center, keybind sheet, lock screen, notification banner, OSD and recording pill are each offered on their own, and its settings window and Pomodoro come with the full subshell. Colours follow Ryoku's palette; compositor, wallpaper and system work goes through Ryoku.\n\nPorted by the Ryoku team.",

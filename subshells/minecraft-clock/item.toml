@@ -1,0 +1,24 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "minecraft-clock"
+name = "Minecraft Clock"
+version = "0.3.1"
+summary = "A big blocky pixel clock with a hard shadow and no card"
+description = "A desktop clock in the spirit of a block game's title screen: large pixel time with a hard one-pixel shadow and the date underneath, straight on your wallpaper. Show the time alone, with the date, or with seconds, at any size, in any colour."
+license = "MIT"
+authors = ["steve"]
+tags = ["widget", "clock", "pixel"]
+origin = "ryoku-original"
+repo = "https://github.com/SpaceCrafter29/ryoku-widget-minecraft-clock"
+ryoku = "2.0"
+preview = "preview.webp"
+screenshots = ["screenshots/cavern.webp", "screenshots/dusk.webp", "screenshots/meadow.webp", "screenshots/seconds.webp"]
+
+[shell]
+componentsOnly = true
+
+[[provides.desktopWidgets]]
+id = "minecraft-clock"
+name = "Minecraft Clock"
+roster = "qml/components/desktopWidgets/minecraft-clock/roster.json"
+widget = "qml/components/desktopWidgets/minecraft-clock/Widget.qml"
