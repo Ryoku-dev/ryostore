@@ -19,6 +19,8 @@ PreviewScene {
     lowest: Math.round(230 * gameRoot.d)
     subject: Qt.rect(banner.x, banner.y, banner.width, banner.height)
     readonly property bool auto: gameRoot.opt("gameMode.autoDetect", true) === true
+    // The scene is a fullscreen game, so auto-detect turns game mode on here; the hold
+    // needs both the switch and an active game mode, matching the real banners.
     readonly property bool holds: gameRoot.auto && gameRoot.opt("gameMode.suppressNotifications", true) === true
     readonly property bool banners: gameRoot.opt("iris.notifications.fullscreen", true) === true && !gameRoot.holds
     readonly property string pill: String(gameRoot.opt("iris.osd.fullscreen", "show"))

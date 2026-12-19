@@ -22,7 +22,10 @@ Item {
     readonly property string irisPlace: "notifications"
     property var screenData: null
     readonly property string screenName: root.screenData?.name ?? ""
-    readonly property bool fullscreenHere: GameMode.hasFullscreenOnOutput(root.screenName) && !WorkspaceService.inOverview
+    // The island always yields over a fullscreen window to the popup, which owns the
+    // iris.notifications.fullscreen switch. Game mode's hold covers both surfaces.
+    readonly property bool fullscreenHere: !WorkspaceService.inOverview
+        && (GameMode.hasFullscreenOnOutput(root.screenName) || (GameMode.suppressNotifications && GameMode.active))
     // Customize owns the Island's surroundings while it is open, the wallpaper picker its whole screen and the toolbar
     // a banner landed on: banners wait, and still land in Today.
     readonly property bool present: root.screenName === (GlobalStates.focusedScreen?.name ?? "") && !root.fullscreenHere
