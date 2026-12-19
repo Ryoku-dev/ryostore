@@ -865,15 +865,15 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/modules/iris/settings/IrisSettings.qml
 
-- L699 `Shortcut {`; keys: dynamic (0f18e7af43f1abe2)
-- L700 `sequence: &quot;Escape&quot;`; keys: ESCAPE (94293e7e01bcbe78)
-- L713 `Shortcut { sequence: &quot;Ctrl+F&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: searchField.forceActiveFocus() }`; keys: CTRL+F (1ea66530a561e863)
-- L715 `Shortcut { sequences: [&quot;Ctrl+Z&quot;]; enabled: GlobalStates.settingsOverlayOpen &amp;&amp; IrisOptions.canUndo; onActivated: IrisOptions.undo() }`; keys: CTRL+Z (c35d9b69c9c22c57)
-- L716 `Shortcut { sequences: [&quot;Ctrl+Shift+Z&quot;, &quot;Ctrl+Y&quot;]; enabled: GlobalStates.settingsOverlayOpen &amp;&amp; IrisOptions.canRedo; onActivated: IrisOptions.redo() }`; keys: CTRL+SHIFT+Z / CTRL+Y (40983ad3e0548c18)
-- L770 `Shortcut { sequence: &quot;Ctrl+Down&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(1) }`; keys: CTRL+DOWN (54b1b8e836945818)
-- L771 `Shortcut { sequence: &quot;Ctrl+Up&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(-1) }`; keys: CTRL+UP (4bb6eb6a81a3b1a9)
-- L772 `Shortcut { sequences: [&quot;Alt+Left&quot;, &quot;Ctrl+[&quot;]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goBack() }`; keys: ALT+LEFT / CTRL+[ (51e313500ca617bc)
-- L773 `Shortcut { sequences: [&quot;Alt+Right&quot;, &quot;Ctrl+]&quot;]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goForward() }`; keys: ALT+RIGHT (95cb0613606046f9)
+- L701 `Shortcut {`; keys: dynamic (0f18e7af43f1abe2)
+- L702 `sequence: &quot;Escape&quot;`; keys: ESCAPE (94293e7e01bcbe78)
+- L715 `Shortcut { sequence: &quot;Ctrl+F&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: searchField.forceActiveFocus() }`; keys: CTRL+F (1ea66530a561e863)
+- L717 `Shortcut { sequences: [&quot;Ctrl+Z&quot;]; enabled: GlobalStates.settingsOverlayOpen &amp;&amp; IrisOptions.canUndo; onActivated: IrisOptions.undo() }`; keys: CTRL+Z (c35d9b69c9c22c57)
+- L718 `Shortcut { sequences: [&quot;Ctrl+Shift+Z&quot;, &quot;Ctrl+Y&quot;]; enabled: GlobalStates.settingsOverlayOpen &amp;&amp; IrisOptions.canRedo; onActivated: IrisOptions.redo() }`; keys: CTRL+SHIFT+Z / CTRL+Y (40983ad3e0548c18)
+- L772 `Shortcut { sequence: &quot;Ctrl+Down&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(1) }`; keys: CTRL+DOWN (54b1b8e836945818)
+- L773 `Shortcut { sequence: &quot;Ctrl+Up&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(-1) }`; keys: CTRL+UP (4bb6eb6a81a3b1a9)
+- L774 `Shortcut { sequences: [&quot;Alt+Left&quot;, &quot;Ctrl+[&quot;]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goBack() }`; keys: ALT+LEFT / CTRL+[ (51e313500ca617bc)
+- L775 `Shortcut { sequences: [&quot;Alt+Right&quot;, &quot;Ctrl+]&quot;]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goForward() }`; keys: ALT+RIGHT (95cb0613606046f9)
 
 ### qml/inir/modules/iris/sidebar/IrisSidebar.qml
 
