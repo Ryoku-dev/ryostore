@@ -72,7 +72,6 @@ Item {
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onEntered: {
             root.hovered = true
-            SoundEffects.play("ui.hover")
             hoverTooltip.active = true
         }
         onExited: {

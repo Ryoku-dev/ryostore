@@ -1,30 +1,30 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.033,
-      "gpuMB": 145.8,
+      "cpuPct": 0.117,
+      "gpuMB": 135.8,
       "launchesPerMin": 2.0,
       "processes": 1,
-      "pssMB": 321.5,
+      "pssMB": 293.7,
       "unseenPidsPerMin": 1.0,
-      "wakeupsPerSec": 7.9
+      "wakeupsPerSec": 8.2
     },
     "item": {
-      "cpuPct": 0.233,
-      "gpuMB": 234.8,
-      "launchesPerMin": 95.0,
+      "cpuPct": 0.15,
+      "gpuMB": 230.8,
+      "launchesPerMin": 99.0,
       "processes": 2,
-      "pssMB": 499.1,
-      "unseenPidsPerMin": 126.0,
-      "wakeupsPerSec": 10.3
+      "pssMB": 468.4,
+      "unseenPidsPerMin": 118.0,
+      "wakeupsPerSec": 10.6
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.2,
-    "gpuMB": 89.0,
-    "launchesPerMin": 93.0,
-    "pssMB": 177.6,
+    "cpuPct": 0.03,
+    "gpuMB": 95.0,
+    "launchesPerMin": 97.0,
+    "pssMB": 174.7,
     "wakeupsPerSec": 2.4
   },
   "id": "iris",
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-17T20:14:28-05:00",
+  "measuredAt": "2026-12-18T10:18:12-05:00",
   "ryoku": "1:2.0.0.r7711.g7cd76f7-5",
   "tier": "heavy",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

@@ -28,30 +28,15 @@ PanelWindow {
     visible: ownsSession || reveal > 0
     mask: Region { item: root.ownsSession ? inputSurface : null }
 
-    Timer {
-        id: activateFallback
-        interval: 45
-        repeat: false
-        onTriggered: WindowNavigator.activatePending()
-    }
-
     // Reverse the fade continuously when reopening during dismissal.
     onOwnsSessionChanged: {
         if (ownsSession) {
-            activateFallback.stop()
             pointerNavigation = false
             lastPointer = Qt.point(-1, -1)
             visualMode = WindowNavigator.mode
             reveal = 1
             inputSurface.forceActiveFocus()
-        } else {
-            reveal = 0
-            if (WindowNavigator.pendingAddress) {
-                var win = root.contentItem.Window.window
-                if (!win || !win.active) Qt.callLater(WindowNavigator.activatePending)
-                else activateFallback.restart()
-            }
-        }
+        } else reveal = 0
     }
     onRevealChanged: {
         if (reveal === 0 && !ownsSession) WindowNavigator.finishClose(modelData.name)
@@ -60,10 +45,8 @@ PanelWindow {
     Connections {
         target: root.contentItem.Window.window
         function onActiveChanged() {
-            if (!root.ownsSession && !root.contentItem.Window.window.active) {
-                activateFallback.stop()
+            if (!root.ownsSession && !root.contentItem.Window.window.active)
                 WindowNavigator.activatePending()
-            }
         }
     }
     onVisibleChanged: if (!visible) Qt.callLater(function() {

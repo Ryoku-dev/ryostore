@@ -18,21 +18,18 @@ FocusScope {
     readonly property string tabStyle: ShellSettingsStore.hakuMenuTabStyle === "pill" ? "pill" : "underline"
     readonly property bool underlineStyle: tabStyle === "underline"
     readonly property bool pillStyle: tabStyle === "pill"
-    readonly property int tabIndex: UiState.hakuPanelTabs.indexOf(tab)
-    readonly property bool controlTab: tab === "controlCenter"
     readonly property bool taskManagerTab: tab === "taskManager"
     readonly property bool reducedMotion: Quickshell.env("HAKUSPACE_REDUCED_MOTION") === "1"
     readonly property int switchDuration: reducedMotion ? 0 : HAnimation.hakuMenuResizeDuration
     readonly property real slideOffset: reducedMotion ? 0 : 72
     // Load on first visit and retain UI state until the host finishes closing.
     property bool miniLoaded: false
-    readonly property ControlCenter controlCenter: controlLoader.item as ControlCenter
     readonly property alias mini: miniLoader.item
     // Include the root tabs and insets when sizing the embedded dashboard.
     readonly property real miniHeight: tabs.y + tabs.height + Theme.spaceSm + 8 + Theme.hakuMenuBottomPadding
         + (mini ? mini.content.implicitHeight : 0)
     // Carry the General editor's preferred size through the root tab header.
-    readonly property real editorHeight: tab === "hakumenu" && menu.editorHeight > 0
+    readonly property real editorHeight: menu.editorHeight > 0
         ? tabs.y + tabs.height - Theme.pad + menu.editorHeight : 0
     signal keyboardActivity()
     signal wallpaperRequested()
@@ -43,13 +40,10 @@ FocusScope {
         if (!panelOpen || !interactionOwned) return
         if (tab === "taskManager") {
             if (miniLoader.item) miniLoader.item.forcePrimaryFocus()
-        } else if (controlTab) {
-            if (controlCenter) controlCenter.forceFocus()
         } else menu.forceSearchFocus()
     }
     function clearPrimaryFocus() {
         menu.clearSearchFocus()
-        if (controlCenter) controlCenter.focus = false
         if (miniLoader.item) miniLoader.item.clearPrimaryFocus()
     }
     // Retain each page's query and submode across root navigation.
@@ -64,42 +58,19 @@ FocusScope {
         if (interactionOwned) Qt.callLater(forcePrimaryFocus)
         else clearPrimaryFocus()
     }
-    readonly property string visualGroup: "menu"
-    property string screenName: ""
-    readonly property bool visualMounted: panelOpen && visible
-    readonly property bool visualIdle: !interactionOwned
-    property int chromeRegistration: 0
-
-    function visualData() {
-        return {host: bottomAttached ? "bottom" : "menu", shown: panelOpen && visible,
-            style: tabStyle, page: taskManagerTab ? "performance" : controlTab ? "controlCenter" : "menu",
-            underline: bottomDivider.visible, pill: tabSelectionPill.targetIndex >= 0,
-            indicator_width: tabSelectionPill.width, indicator_height: tabSelectionPill.height}
-    }
-    Component.onCompleted: {
-        syncPage()
-        chromeRegistration = ChromeSettingsState.attach(root)
-    }
-    Component.onDestruction: ChromeSettingsState.detach(root)
-    function movePage(delta, wrap) {
-        var count = UiState.hakuPanelTabs.length
-        var next = tabIndex + delta
-        if (wrap) next = (next + count) % count
-        if (next >= 0 && next < count) UiState.setHakuPanelTab(UiState.hakuPanelTabs[next])
-    }
-
+    Component.onCompleted: syncPage()
     Keys.priority: Keys.AfterItem
     Keys.onPressed: event => {
         keyboardActivity()
         if (event.modifiers & Qt.ControlModifier) {
             if (event.key === Qt.Key_Tab) {
-                root.movePage(1, true)
+                UiState.setHakuPanelTab(taskManagerTab ? "hakumenu" : "taskManager")
                 event.accepted = true
             } else if (event.key === Qt.Key_Left) {
-                root.movePage(-1, false)
+                UiState.setHakuPanelTab("hakumenu")
                 event.accepted = true
             } else if (event.key === Qt.Key_Right) {
-                root.movePage(1, false)
+                UiState.setHakuPanelTab("taskManager")
                 event.accepted = true
             }
         }
@@ -109,14 +80,14 @@ FocusScope {
         event.accepted = true
     }
 
-    // Match root navigation before a page consumes arrow keys in its search.
+    // Match root navigation before either page consumes arrow keys in its search.
     Shortcut {
         sequences: ["Ctrl+Left", "Alt+Left"]
         context: Qt.WindowShortcut
         enabled: root.panelOpen && root.interactionOwned
         onActivated: {
             root.keyboardActivity()
-            root.movePage(-1, false)
+            UiState.setHakuPanelTab("hakumenu")
         }
     }
     Shortcut {
@@ -125,7 +96,7 @@ FocusScope {
         enabled: root.panelOpen && root.interactionOwned
         onActivated: {
             root.keyboardActivity()
-            root.movePage(1, false)
+            UiState.setHakuPanelTab("taskManager")
         }
     }
 
@@ -171,12 +142,12 @@ FocusScope {
                 id: tabSelectionPill
                 z: 0
                 coordinateSpace: lane
-                targetIndex: root.pillStyle ? root.tabIndex : -1
-                slotCount: root.pillStyle ? tabRepeater.count : 0
+                targetIndex: root.pillStyle ? (root.taskManagerTab ? 1 : 0) : -1
+                slotCount: root.pillStyle ? 2 : 0
                 slotSpacing: Theme.gap
                 targetItem: {
                     if (root.pillStyle || tabRepeater.count <= 0) return null
-                    var activeTab = tabRepeater.itemAt(root.tabIndex)
+                    var activeTab = tabRepeater.itemAt(root.taskManagerTab ? 1 : 0)
                     return activeTab ? activeTab.underlineTarget : null
                 }
                 normalColor: Theme.accent
@@ -184,20 +155,19 @@ FocusScope {
             }
             Repeater {
                 id: tabRepeater
-                model: ["Menu", "Hub", "Performance"]
+                // Menu: Haku Menu, Performance: Task Manager
+                model: ["Menu", "Performance"]
                 Motion.MorphButton {
                     id: tabButton
                     required property string modelData
                     required property int index
-                    readonly property string tabIcon: index === 0 ? Catalog.taskManagerIcons.menu
-                        : index === 1 ? "󰀻" : Catalog.taskManagerIcons.overview
                     readonly property alias underlineTarget: underlineAnchor
                     z: 1
                     x: index * (width + Theme.gap)
-                    width: Math.max(0, (lane.width - Theme.gap * (tabRepeater.count - 1)) / tabRepeater.count)
+                    width: Math.max(0, (lane.width - Theme.gap) / 2)
                     height: root.underlineStyle ? lane.height + 8 : lane.height
                     radius: Theme.radius
-                    selected: root.tabIndex === index
+                    selected: root.taskManagerTab === (index === 1)
                     selectedOverridesHover: root.pillStyle
                     idleColor: "transparent"
                     hoverColor: "transparent"
@@ -215,7 +185,7 @@ FocusScope {
                     Accessible.selected: selected
                     onClicked: {
                         root.keyboardActivity()
-                        UiState.setHakuPanelTab(UiState.hakuPanelTabs[index])
+                        UiState.setHakuPanelTab(index === 0 ? "hakumenu" : "taskManager")
                         root.forcePrimaryFocus()
                     }
                     Keys.onReturnPressed: clicked()
@@ -240,7 +210,7 @@ FocusScope {
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             height: font.pixelSize
-                            text: tabButton.tabIcon
+                            text: tabButton.index === 0 ? Catalog.taskManagerIcons.menu : Catalog.taskManagerIcons.overview
                             color: tabButton.foreground
                             font.family: Theme.iconFontFamily
                             font.pixelSize: Math.round(Theme.fontSize * 1.7)
@@ -269,7 +239,7 @@ FocusScope {
                         spacing: Theme.spaceSm
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
-                            text: tabButton.tabIcon
+                            text: tabButton.index === 0 ? Catalog.taskManagerIcons.menu : Catalog.taskManagerIcons.overview
                             color: tabButton.foreground
                             font.family: Theme.iconFontFamily
                             font.pixelSize: Math.round(Theme.fontSize * 1.45)
@@ -297,45 +267,20 @@ FocusScope {
     HakuMenuContent {
         id: menu
         anchors { top: tabs.bottom; topMargin: -Theme.pad; left: parent.left; right: parent.right; bottom: parent.bottom }
-        panelOpen: root.panelOpen && root.tab === "hakumenu"
+        panelOpen: root.panelOpen && !root.taskManagerTab
         focusOnOpen: false
         mode: root.mode
         query: root.query
         enabled: panelOpen
-        opacity: root.tab === "hakumenu" ? 1 : 0
+        opacity: root.taskManagerTab ? 0 : 1
         visible: opacity > 0
         transform: Translate {
-            x: root.tab === "hakumenu" ? 0 : -root.slideOffset
+            x: root.taskManagerTab ? -root.slideOffset : 0
             Behavior on x { NumberAnimation { duration: root.switchDuration; easing.bezierCurve: HAnimation.hakuMenuResizeCurve } }
         }
         onKeyboardActivity: root.keyboardActivity()
         onWallpaperRequested: root.wallpaperRequested()
         Behavior on opacity { NumberAnimation { duration: root.switchDuration; easing.bezierCurve: HAnimation.hakuMenuResizeCurve } }
-    }
-
-    Loader {
-        id: controlLoader
-        anchors.fill: miniLoader
-        opacity: active ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: root.switchDuration; easing.bezierCurve: HAnimation.hakuMenuResizeCurve } }
-        active: root.panelOpen && root.controlTab
-        focus: active && root.interactionOwned
-        sourceComponent: ControlCenter {
-            onCloseRequested: UiState.closeHakuMenu()
-            onActionRequested: key => {
-                if (key === "settings") UiState.openSettings(root.screenName)
-                else if (key === "wallpaper") UiState.openWallpaperWorkspace(root.screenName)
-            }
-            onPowerActionRequested: id => {
-                if (id === "logout") {
-                    UiState.openActionMenu(root.screenName, "exit")
-                    return
-                }
-                if (["suspend", "reboot", "poweroff", "hibernate", "lock"].indexOf(id) < 0) return
-                UiState.closeHakuMenu()
-                Qt.callLater(function() { Quickshell.execDetached([Env.binDir + "/power_ctl.sh", id]) })
-            }
-        }
     }
 
     Loader {

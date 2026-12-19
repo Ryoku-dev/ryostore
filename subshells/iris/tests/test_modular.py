@@ -80,6 +80,7 @@ class ModularContract(unittest.TestCase):
             'WorldClock': qml / 'inir/services/WorldClock.qml',
             'Translation': qml / 'inir/services/Translation.qml',
             'IconThemeService': qml / 'inir/services/IconThemeService.qml',
+            'MprisController': qml / 'inir/services/MprisController.qml',
         }
         declared = {name: set(re.findall(r'(?:function|signal|property\s+[\w<>.]+)\s+(\w+)', path.read_text()))
                     for name, path in owners.items()}
@@ -89,6 +90,48 @@ class ModularContract(unittest.TestCase):
             for name, member in pattern.findall(path.read_text(errors='ignore')):
                 if path != owners[name] and member not in declared[name] and not member.endswith('Changed'):
                     missing.add(f'{path.relative_to(ITEM)}: {name}.{member}')
+        self.assertEqual(sorted(missing), [])
+
+    def test_widget_editor_reads_members_every_widget_has(self):
+        # Shima 3.0.1's widget sheet called upstream member names the ported widget base never had: empty sizes,
+        # dead sliders and a Remove that did nothing.
+        qml = ITEM / 'qml/inir'
+        base = (qml / 'modules/background/widgets/AbstractBackgroundWidget.qml').read_text()
+        declared = set(re.findall(r'(?:function|signal|property\s+[\w<>.]+)\s+(\w+)', base
+                                  + (qml / 'modules/common/widgets/widgetCanvas/AbstractWidget.qml').read_text()))
+        declared |= {'x', 'y', 'width', 'height'}
+        # ponytail: upstream outfit extras (hover ring, plate key) the port leaves off; each read is optional-chained.
+        declared |= {'editHovered', 'plateOffered', 'platedNow', 'quickControlsOpen', 'setPlate'}
+        placement = re.search(r'property var placement: \(\{(.*?)\}\)', base, re.S)
+        zones = set(re.findall(r'(\w+):', placement.group(1))) if placement else set()
+        editors = [*(qml / 'modules/iris/widgets/sheet').glob('*.qml'), *(qml / 'modules/iris/edit').glob('*.qml'),
+                   qml / 'modules/iris/widgets/IrisWidgetControls.qml']
+        missing = set()
+        for path in editors:
+            text = path.read_text()
+            for member in re.findall(r'(?<!\w)(?:widget|drawer)\??\.(\w+)', text):
+                if member not in declared:
+                    missing.add(f'{path.name}: {member}')
+            for member in re.findall(r'widget\??\.placement\??\.(\w+)', text):
+                if member not in zones:
+                    missing.add(f'{path.name}: placement.{member}')
+        self.assertEqual(sorted(missing), [])
+
+    def test_island_modules_and_saved_state_exist(self):
+        qml = ITEM / 'qml/inir'
+        built = set(re.findall(r'^\s*(\w+):', (qml / 'services/CustomWidgets.qml').read_text(), re.M))
+        module = (qml / 'modules/iris/bar/IrisCustomModule.qml').read_text()
+        self.assertEqual(sorted(set(re.findall(r'root\.entry\??\.(\w+)', module)) - built), [])
+        options = (qml / 'modules/iris/settings/IrisOptions.qml').read_text()
+        self.assertNotIn('faces?.iris', options)
+        # A bundle choice's null leaves that key alone, so it must not have to match for the choice to show as current.
+        self.assertRegex(options, r'value === null \|\| value === undefined\s*\|\| root\.same\(String\(value\), now\[index\]\)')
+        states = set(re.findall(r'property\s+[\w<>.]+\s+(\w+)', (qml / 'modules/common/Persistent.qml').read_text()))
+        missing = set()
+        for path in qml.rglob('*.qml'):
+            for key in re.findall(r'Persistent\.states\.(\w+)', path.read_text(errors='ignore')):
+                if key not in states:
+                    missing.add(f'{path.relative_to(ITEM)}: {key}')
         self.assertEqual(sorted(missing), [])
 
 if __name__ == '__main__': unittest.main()
