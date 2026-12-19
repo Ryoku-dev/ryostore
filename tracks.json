@@ -1,5 +1,5 @@
 {
-  "from": "91ff6f010deb4224d2d79a5b76724659514b5d20",
+  "from": "58a1d2406e37a606216f970c8d6d7fbae2121dff",
   "rices": [],
   "schema": 2,
   "subshells": [
@@ -9481,7 +9481,7 @@
         }
       },
       "unstable": {
-        "commit": "91ff6f010deb4224d2d79a5b76724659514b5d20",
+        "commit": "58a1d2406e37a606216f970c8d6d7fbae2121dff",
         "row": {
           "accent": "#9ecaff",
           "author": "P3DROVFX, Scrimas, vaguesyntax, end-4",
@@ -9489,7 +9489,7 @@
           "id": "imi",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "9f0c81705dff26e4f7d0f56cd014d8cd06207542cc41043a8d584a6d6ca84b0c",
+          "manifestSha256": "0144d8ad5e54c74145c9a96e12e625abdf75a00e643a6a859f6429ab7a680230",
           "metadata": {
             "standaloneBar": true
           },
