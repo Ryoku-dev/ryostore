@@ -26,12 +26,12 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
-    property real lift: Motion.reducedMotion ? 0 : 120
-    property real tiltIn: Motion.reducedMotion ? 0 : 1.0
-    property real bodyScale: Motion.reducedMotion ? 1.0 : 0.90
-    property real bodyOpacity: Motion.reducedMotion ? 1.0 : 0.0
-    property real scrimAlpha: Motion.reducedMotion ? 1.0 : 0.0
-    property real tubeOpen: Motion.reducedMotion ? 1.0 : 0.04
+    property real lift: 0
+    property real tiltIn: 0
+    property real bodyScale: 1.0
+    property real bodyOpacity: 1.0
+    property real scrimAlpha: 1.0
+    property real tubeOpen: 1.0
     property bool isClosing: false
     property bool _exitEmitted: false
     property real _exitFade: 1.0
@@ -93,6 +93,7 @@ PanelWindow {
         _exitFade = 1.0;
         if (synthBody.screenItem) synthBody.screenItem.reset();
         if (!Motion.reducedMotion) {
+            lift = 120; tiltIn = 1.0; bodyScale = 0.90; bodyOpacity = 0.0; scrimAlpha = 0.0; tubeOpen = 0.04;
             enterAnim.restart();
             pourKickTimer.restart();
         } else {

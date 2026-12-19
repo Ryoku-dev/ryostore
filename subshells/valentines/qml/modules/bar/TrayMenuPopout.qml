@@ -30,8 +30,8 @@ PanelWindow {
     property bool _closing: false
     property bool _exitEmitted: false
     property real _exitFade: 1.0
-    property real _across: Motion.reducedMotion ? 1.0 : 0.0
-    property real _down: Motion.reducedMotion ? 1.0 : 0.0
+    property real _across: 1.0
+    property real _down: 1.0
     property real _paint: 0.0
     property real _paintSeed: 3.17
     property real _pageSlide: 1.0
@@ -232,7 +232,7 @@ PanelWindow {
         id: acrossSpring
         stiffness: Motion.springMenuPourAcross.stiffness
         dampingRatio: Motion.springMenuPourAcross.dampingRatio
-        value: Motion.reducedMotion ? 1.0 : 0.0
+        value: 1.0
         target: 1.0
         onValueChanged: {
             trayWin._across = value;
@@ -244,7 +244,7 @@ PanelWindow {
         id: downSpring
         stiffness: Motion.springMenuPourDown.stiffness
         dampingRatio: Motion.springMenuPourDown.dampingRatio
-        value: Motion.reducedMotion ? 1.0 : 0.0
+        value: 1.0
         target: 0.0
         onValueChanged: {
             trayWin._down = value;
@@ -303,9 +303,18 @@ PanelWindow {
         _exitFade = 1.0;
         resetStack();
         if (Motion.reducedMotion) {
+            acrossSpring.snapTo(1.0);
+            downSpring.snapTo(1.0);
+            acrossSpring.target = 1.0;
+            downSpring.target = 1.0;
             _across = 1.0;
             _down = 1.0;
         } else {
+            downSpring.snapTo(0.0);
+            downSpring.target = 0.0;
+            _across = 0.0;
+            _down = 0.0;
+            acrossSpring.impulse(0.0, 1.0, 0.0);
             downStagger.restart();
             pourAnim.restart();
         }
