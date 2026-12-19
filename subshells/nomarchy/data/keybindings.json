@@ -2706,6 +2706,88 @@
       "inventory": [
         {
           "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "794b25910b67a28a",
+          "line": 1835,
+          "name": "modelData.name",
+          "source": "shell/shell.qml"
+        }
+      ],
+      "path": "shell/shell.qml",
+      "sha256": "3874b51c696ae8968345308395c7a0b4788d7e58cf724d0f3a54d30aeb8bae47"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ (if $section == \"\" then {} else {section: $section} end)",
+          "id": "38cee3b4fefc858f",
+          "line": 151,
+          "source": "bin/omarchy-bar"
+        },
+        {
+          "chord": "",
+          "definition": "+ (if $index == \"\" then {} else {index: ($index | tonumber)} end)",
+          "id": "21214da69bc4b992",
+          "line": 152,
+          "source": "bin/omarchy-bar"
+        },
+        {
+          "chord": "",
+          "definition": "+ (if $before == \"\" then {} else {before: $before} end)",
+          "id": "7829f0bf247dbc82",
+          "line": 153,
+          "source": "bin/omarchy-bar"
+        },
+        {
+          "chord": "",
+          "definition": "+ (if $after == \"\" then {} else {after: $after} end)",
+          "id": "e6f2d7edfdb86095",
+          "line": 154,
+          "source": "bin/omarchy-bar"
+        },
+        {
+          "chord": "",
+          "definition": "+ (if $fromSection == \"\" then {} else {fromSection: $fromSection} end)",
+          "id": "7eb8fd41683b7132",
+          "line": 155,
+          "source": "bin/omarchy-bar"
+        },
+        {
+          "chord": "",
+          "definition": "+ (if $fromIndex == \"\" then {} else {fromIndex: ($fromIndex | tonumber)} end)",
+          "id": "c0ce01d9d1d43996",
+          "line": 156,
+          "source": "bin/omarchy-bar"
+        },
+        {
+          "chord": "",
+          "definition": "+ [{id: \\$widget.id}]",
+          "id": "beb3030f582495ea",
+          "line": 206,
+          "source": "bin/omarchy-bar"
+        }
+      ],
+      "path": "bin/omarchy-bar",
+      "sha256": "bcfefcf3a7c952afe5a25e766e97f186d93137b01debd18a1b976c74b97b775a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "FUNCTION(KEYS+BIND_DISPATCHER",
+          "definition": "bind = function(keys, bind_dispatcher, opts)",
+          "id": "0a4bc511991e1c04",
+          "line": 333,
+          "source": "bin/omarchy-menu-keybindings"
+        }
+      ],
+      "path": "bin/omarchy-menu-keybindings",
+      "sha256": "a89f901234202dd39e3083c9d0153de3cf745d5aed0a2b48aaf8cd19c772d4b2"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
           "definition": "+ (if ($width | length) > 0 then { width: ($width | tonumber? // 0 | trunc) } else {} end)",
           "id": "68f2c93564a56ca8",
           "line": 137,
@@ -2721,6 +2803,40 @@
       ],
       "path": "bin/omarchy-menu-select",
       "sha256": "ddeb39f81b81d6a56df0f84416fb6fb5d289830279c3bf093d798ec95261c2fb"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ (if $section == \"\" then {} else {section: $section} end)",
+          "id": "6e235998a6bf1d70",
+          "line": 79,
+          "source": "bin/omarchy-plugin-enable"
+        },
+        {
+          "chord": "",
+          "definition": "+ (if $index == \"\" then {} else {index: ($index | tonumber)} end)",
+          "id": "7c444a524fc52c95",
+          "line": 80,
+          "source": "bin/omarchy-plugin-enable"
+        },
+        {
+          "chord": "",
+          "definition": "+ (if $before == \"\" then {} else {before: $before} end)",
+          "id": "356c8d0d19bba0f8",
+          "line": 81,
+          "source": "bin/omarchy-plugin-enable"
+        },
+        {
+          "chord": "",
+          "definition": "+ (if $after == \"\" then {} else {after: $after} end)",
+          "id": "baf5b41fcf3cad9f",
+          "line": 82,
+          "source": "bin/omarchy-plugin-enable"
+        }
+      ],
+      "path": "bin/omarchy-plugin-enable",
+      "sha256": "e8e176daf0ead11b5f5f8e6b0de319c3875335eaf5face41f1bb678779526b1a"
     },
     {
       "inventory": [],
@@ -2889,6 +3005,19 @@
     {
       "inventory": [
         {
+          "chord": "ALT+SPACE",
+          "definition": "o.bind(\"ALT + SPACE\", \"Toggle dictation\", \"omarchy-dictation toggle\")",
+          "id": "629bcca6ecf37fa1",
+          "line": 29,
+          "source": "default/hypr/bindings/dictation.lua"
+        }
+      ],
+      "path": "default/hypr/bindings/dictation.lua",
+      "sha256": "a7a2b8257d182bbb2e2e17b2e95fe0b62acd636053e57eb9dd46c25d29aa9f9c"
+    },
+    {
+      "inventory": [
+        {
           "chord": "SUPER+I",
           "definition": "o.bind(\"SUPER + I\", \"Switch input language\", \"omarchy-input-method cycle\")",
           "id": "4ea2f440b694eeb6",
@@ -2925,6 +3054,222 @@
       ],
       "path": "default/hypr/bindings/jis.lua",
       "sha256": "0e31c955ea2703b8a6f731ba2911065c3bbb0eec2244706d9cded221e6f95043"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "XF86AUDIORAISEVOLUME",
+          "definition": "o.bind(\"XF86AudioRaiseVolume\", \"Volume up\", { audio = \"raise\" }, { locked = true, repeating = true })",
+          "id": "7a4d9576f4d0cfa6",
+          "line": 2,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86AUDIOLOWERVOLUME",
+          "definition": "o.bind(\"XF86AudioLowerVolume\", \"Volume down\", { audio = \"lower\" }, { locked = true, repeating = true })",
+          "id": "3c1f979ce03eaac2",
+          "line": 3,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86AUDIOMUTE",
+          "definition": "o.bind(\"XF86AudioMute\", \"Mute\", { audio = \"mute-toggle\" }, { locked = true })",
+          "id": "318d58da2fbad07d",
+          "line": 4,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86AUDIOMICMUTE",
+          "definition": "o.bind(\"XF86AudioMicMute\", \"Mute microphone\", \"omarchy-audio-input-mute\", { locked = true })",
+          "id": "33749835455da2c1",
+          "line": 5,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86MONBRIGHTNESSUP",
+          "definition": "o.bind(\"XF86MonBrightnessUp\", \"Brightness up\", { brightness = \"raise\" }, { locked = true, repeating = true })",
+          "id": "c33d074c1df8b720",
+          "line": 6,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86MONBRIGHTNESSDOWN",
+          "definition": "o.bind(\"XF86MonBrightnessDown\", \"Brightness down\", { brightness = \"lower\" }, { locked = true, repeating = true })",
+          "id": "da533c2d66d54974",
+          "line": 7,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "SHIFT+XF86MONBRIGHTNESSUP",
+          "definition": "o.bind(\"SHIFT + XF86MonBrightnessUp\", \"Brightness maximum\", \"omarchy-brightness-display 100%\", { locked = true, repeating = true })",
+          "id": "d5ea370f8269c5b0",
+          "line": 8,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "SHIFT+XF86MONBRIGHTNESSDOWN",
+          "definition": "o.bind(\"SHIFT + XF86MonBrightnessDown\", \"Brightness minimum\", \"omarchy-brightness-display 1%\", { locked = true, repeating = true })",
+          "id": "48a8cc3591a4470b",
+          "line": 9,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86KBDBRIGHTNESSUP",
+          "definition": "o.bind(\"XF86KbdBrightnessUp\", \"Keyboard brightness up\", \"omarchy-brightness-keyboard up\", { locked = true, repeating = true })",
+          "id": "9fbba9565070d1e8",
+          "line": 10,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86KBDBRIGHTNESSDOWN",
+          "definition": "o.bind(\"XF86KbdBrightnessDown\", \"Keyboard brightness down\", \"omarchy-brightness-keyboard down\", { locked = true, repeating = true })",
+          "id": "378b50d17b9ce88e",
+          "line": 11,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "CTRL+XF86MONBRIGHTNESSDOWN",
+          "definition": "o.bind(\"CTRL + XF86MonBrightnessDown\", \"Keyboard brightness down\", \"omarchy-brightness-keyboard down\", { locked = true, repeating = true })",
+          "id": "206c5f63c6c539b7",
+          "line": 15,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "CTRL+XF86MONBRIGHTNESSUP",
+          "definition": "o.bind(\"CTRL + XF86MonBrightnessUp\", \"Keyboard brightness up\", \"omarchy-brightness-keyboard up\", { locked = true, repeating = true })",
+          "id": "eb2b76a5b7125cb8",
+          "line": 16,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86KBDLIGHTONOFF",
+          "definition": "o.bind(\"XF86KbdLightOnOff\", \"Keyboard backlight cycle\", \"omarchy-brightness-keyboard cycle\", { locked = true })",
+          "id": "69102c096bcb56e9",
+          "line": 17,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86TOUCHPADTOGGLE",
+          "definition": "o.bind(\"XF86TouchpadToggle\", \"Toggle touchpad\", \"omarchy-device-touchpad\", { locked = true })",
+          "id": "e8efd592595dcd6e",
+          "line": 18,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86TOUCHPADON",
+          "definition": "o.bind(\"XF86TouchpadOn\", \"Enable touchpad\", \"omarchy-device-touchpad on\", { locked = true })",
+          "id": "61fc7fad64982d01",
+          "line": 19,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86TOUCHPADOFF",
+          "definition": "o.bind(\"XF86TouchpadOff\", \"Disable touchpad\", \"omarchy-device-touchpad off\", { locked = true })",
+          "id": "379e7647b5ade5e0",
+          "line": 20,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "ALT+XF86AUDIORAISEVOLUME",
+          "definition": "o.bind(\"ALT + XF86AudioRaiseVolume\", \"Volume up precise\", \"omarchy-audio-output-volume +1\", { locked = true, repeating = true })",
+          "id": "db9d8cff1d11dcf4",
+          "line": 23,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "ALT+XF86AUDIOLOWERVOLUME",
+          "definition": "o.bind(\"ALT + XF86AudioLowerVolume\", \"Volume down precise\", \"omarchy-audio-output-volume -1\", { locked = true, repeating = true })",
+          "id": "8bcba0c9231d11a8",
+          "line": 24,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "ALT+XF86MONBRIGHTNESSUP",
+          "definition": "o.bind(\"ALT + XF86MonBrightnessUp\", \"Brightness up precise\", \"omarchy-brightness-display +1%\", { locked = true, repeating = true })",
+          "id": "205ba71f02828deb",
+          "line": 25,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "ALT+XF86MONBRIGHTNESSDOWN",
+          "definition": "o.bind(\"ALT + XF86MonBrightnessDown\", \"Brightness down precise\", \"omarchy-brightness-display 1%-\", { locked = true, repeating = true })",
+          "id": "354215d7b6709e95",
+          "line": 26,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86AUDIONEXT",
+          "definition": "o.bind(\"XF86AudioNext\", \"Next track\", { ipc = \"media.next\" }, { locked = true })",
+          "id": "3ea834446b7fc2b8",
+          "line": 29,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "ALT+XF86AUDIOPLAY",
+          "definition": "o.bind(\"ALT + XF86AudioPlay\", \"Next track\", { ipc = \"media.next\" }, { locked = true })",
+          "id": "1a8b5e9fba6cfdf6",
+          "line": 30,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86AUDIOPAUSE",
+          "definition": "o.bind(\"XF86AudioPause\", \"Pause\", { ipc = \"media.playPause\" }, { locked = true })",
+          "id": "1861f18466cee8bc",
+          "line": 31,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86AUDIOPLAY",
+          "definition": "o.bind(\"XF86AudioPlay\", \"Play\", { ipc = \"media.playPause\" }, { locked = true })",
+          "id": "e3359e57005be109",
+          "line": 32,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86AUDIOPREV",
+          "definition": "o.bind(\"XF86AudioPrev\", \"Previous track\", { ipc = \"media.previous\" }, { locked = true })",
+          "id": "58bd4d8e92eb8bf6",
+          "line": 33,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "ALT+SHIFT+XF86AUDIOPLAY",
+          "definition": "o.bind(\"ALT + SHIFT + XF86AudioPlay\", \"Previous track\", { ipc = \"media.previous\" }, { locked = true })",
+          "id": "267ca56458388d90",
+          "line": 34,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86EJECT",
+          "definition": "o.bind(\"XF86Eject\", \"Eject media\", \"eject\", { locked = true })",
+          "id": "6b867ace146945b0",
+          "line": 35,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "SHIFT+XF86AUDIOMUTE",
+          "definition": "o.bind(\"SHIFT + XF86AudioMute\", \"Switch audio output\", \"omarchy-audio-output-switch\", { locked = true })",
+          "id": "f278220737d8c9c9",
+          "line": 37,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "SHIFT+XF86AUDIOPAUSE",
+          "definition": "o.bind(\"SHIFT + XF86AudioPause\", \"Switch media source\", \"omarchy-audio-source-switch\", { locked = true })",
+          "id": "caf9f196a74a06a5",
+          "line": 38,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "SHIFT+XF86AUDIOPLAY",
+          "definition": "o.bind(\"SHIFT + XF86AudioPlay\", \"Switch media source\", \"omarchy-audio-source-switch\", { locked = true })",
+          "id": "c02910c1ffbdcd05",
+          "line": 39,
+          "source": "default/hypr/bindings/media.lua"
+        }
+      ],
+      "path": "default/hypr/bindings/media.lua",
+      "sha256": "2272d441cd8f30c5e8ac40cfa3cff5cb5ada170ecf8069c2870e7dcb1df3ae78"
     },
     {
       "inventory": [
@@ -3072,6 +3417,1012 @@
       "sha256": "e207aec8930ecd6191a11495662c0dc620dd2862ee0aad1eb3558fd3b65cabab"
     },
     {
+      "inventory": [
+        {
+          "chord": "SUPER+W",
+          "definition": "o.bind(\"SUPER + W\", \"Close window\", hl.dsp.window.close())",
+          "id": "1a4335278561b398",
+          "line": 3,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+Q",
+          "definition": "o.bind(\"SUPER + Q\", \"Close window\", hl.dsp.window.close())",
+          "id": "0a21d0271c0e839b",
+          "line": 4,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "CTRL+ALT+DELETE",
+          "definition": "o.bind(\"CTRL + ALT + DELETE\", \"Close all windows\", \"omarchy-hyprland-window-close-all\")",
+          "id": "d74df5a43a943a85",
+          "line": 5,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+J",
+          "definition": "o.bind(\"SUPER + J\", \"Toggle window split\", hl.dsp.layout(\"togglesplit\"))",
+          "id": "c2f3f28ce80dfd20",
+          "line": 7,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+T",
+          "definition": "o.bind(\"SUPER + T\", \"Toggle window floating/tiling\", hl.dsp.window.float({ action = \"toggle\" }))",
+          "id": "faa8ab3cdaa82331",
+          "line": 8,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+F",
+          "definition": "o.bind(\"SUPER + F\", \"Full screen\", hl.dsp.window.fullscreen({ mode = \"fullscreen\" }))",
+          "id": "e2863d2507b736c6",
+          "line": 9,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+F",
+          "definition": "o.bind(\"SUPER + CTRL + F\", \"Tiled full screen\", \"omarchy-hyprland-window-tiled-fullscreen-toggle\")",
+          "id": "fffe264f3436486c",
+          "line": 10,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+F",
+          "definition": "o.bind(\"SUPER + ALT + F\", \"Full width\", hl.dsp.window.fullscreen({ mode = \"maximized\" }))",
+          "id": "9f99c03a8601d229",
+          "line": 11,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+O",
+          "definition": "o.bind(\"SUPER + O\", \"Pop window out (float & pin)\", \"omarchy-hyprland-window-pop\")",
+          "id": "80fab1e5e7762edf",
+          "line": 12,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+HOME",
+          "definition": "o.bind(\"SUPER + ALT + Home\", \"Save window width\", \"omarchy-hyprland-window-width save\")",
+          "id": "0634d77f3d40e2f6",
+          "line": 13,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+HOME",
+          "definition": "o.bind(\"SUPER + Home\", \"Restore window width\", \"omarchy-hyprland-window-width restore\")",
+          "id": "1ab1530411062e5c",
+          "line": 14,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+L",
+          "definition": "o.bind(\"SUPER + L\", \"Cycle workspace layout\", \"omarchy-hyprland-workspace-layout-toggle\")",
+          "id": "3d6da27a9bf1c5e7",
+          "line": 15,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+L",
+          "definition": "o.bind(\"SUPER + ALT + L\", \"Cycle workspace layout back\", \"omarchy-hyprland-workspace-layout-toggle back\")",
+          "id": "192bca05e31812d4",
+          "line": 16,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "XF86DISPLAY",
+          "definition": "o.bind(\"XF86Display\", \"Cycle workspace layout\", \"omarchy-hyprland-workspace-layout-toggle\")",
+          "id": "7b29781a1d18316b",
+          "line": 17,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+LEFT",
+          "definition": "o.bind(\"SUPER + LEFT\", \"Focus on left window\", hl.dsp.focus({ direction = \"l\" }))",
+          "id": "9c5e63d3d5b6f7af",
+          "line": 19,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+RIGHT",
+          "definition": "o.bind(\"SUPER + RIGHT\", \"Focus on right window\", hl.dsp.focus({ direction = \"r\" }))",
+          "id": "9b253ab58201ac08",
+          "line": 20,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+UP",
+          "definition": "o.bind(\"SUPER + UP\", \"Focus on above window\", hl.dsp.focus({ direction = \"u\" }))",
+          "id": "5922744cbb3a91e0",
+          "line": 21,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+DOWN",
+          "definition": "o.bind(\"SUPER + DOWN\", \"Focus on below window\", hl.dsp.focus({ direction = \"d\" }))",
+          "id": "5a343a163fe21aa9",
+          "line": 22,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER",
+          "definition": "o.bind(\"SUPER + \" .. key, \"Switch to workspace \" .. workspace, o.workspaces.focus(workspace))",
+          "id": "404bd5eb4a7c14eb",
+          "line": 27,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT",
+          "definition": "o.bind(\"SUPER + SHIFT + \" .. key, \"Move window to workspace \" .. workspace, o.workspaces.move_window(workspace))",
+          "id": "379216df7fb7eedc",
+          "line": 28,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT",
+          "definition": "o.bind(\"SUPER + SHIFT + ALT + \" .. key, \"Move window silently to workspace \" .. workspace, o.workspaces.move_window(workspace, false))",
+          "id": "2215d064bd70583c",
+          "line": 29,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+S",
+          "definition": "o.bind(\"SUPER + S\", \"Toggle scratchpad\", hl.dsp.workspace.toggle_special(\"scratchpad\"))",
+          "id": "cce2144d4eaa8ade",
+          "line": 32,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+S",
+          "definition": "o.bind(\"SUPER + ALT + S\", \"Move window to scratchpad\", hl.dsp.window.move({ workspace = \"special:scratchpad\", follow = false }))",
+          "id": "246d8699f19080ef",
+          "line": 33,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CODE:49",
+          "definition": "o.bind(\"SUPER + code:49\", \"Toggle Quake console\", hl.dsp.workspace.toggle_special(\"qconsole\"))",
+          "id": "24060bdfb97cac43",
+          "line": 34,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+M",
+          "definition": "o.bind(\"SUPER + M\", \"Minimize window to the dock\", \"omarchy-hyprland-window-minimize\")",
+          "id": "ad10166e89de0461",
+          "line": 35,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+CODE:49",
+          "definition": "o.bind(\"SUPER + SHIFT + code:49\", \"Move window to Quake console\", hl.dsp.window.move({ workspace = \"special:qconsole\", follow = false }))",
+          "id": "0b9b67b8a53c5d20",
+          "line": 36,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+TAB",
+          "definition": "o.bind(\"SUPER + TAB\", \"Next workspace\", hl.dsp.focus({ workspace = \"m+1\" }))",
+          "id": "ee3354f32e74cdcc",
+          "line": 38,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+TAB",
+          "definition": "o.bind(\"SUPER + SHIFT + TAB\", \"Previous workspace\", hl.dsp.focus({ workspace = \"m-1\" }))",
+          "id": "ce5b2a496fd53ca9",
+          "line": 39,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+TAB",
+          "definition": "o.bind(\"SUPER + CTRL + TAB\", \"Former workspace\", hl.dsp.focus({ workspace = \"previous_per_monitor\" }))",
+          "id": "51f17f22b1f97afb",
+          "line": 40,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+LEFT",
+          "definition": "o.bind(\"SUPER + SHIFT + ALT + LEFT\", \"Move workspace to left monitor\", o.workspaces.move_to_monitor(\"l\"))",
+          "id": "d1dcb853c5bd1ed1",
+          "line": 42,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+RIGHT",
+          "definition": "o.bind(\"SUPER + SHIFT + ALT + RIGHT\", \"Move workspace to right monitor\", o.workspaces.move_to_monitor(\"r\"))",
+          "id": "2e3d721133f24cd8",
+          "line": 43,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+UP",
+          "definition": "o.bind(\"SUPER + SHIFT + ALT + UP\", \"Move workspace to up monitor\", o.workspaces.move_to_monitor(\"u\"))",
+          "id": "476d3ab94a0d773c",
+          "line": 44,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+DOWN",
+          "definition": "o.bind(\"SUPER + SHIFT + ALT + DOWN\", \"Move workspace to down monitor\", o.workspaces.move_to_monitor(\"d\"))",
+          "id": "70cdec5555b4c189",
+          "line": 45,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+LEFT",
+          "definition": "o.bind(\"SUPER + SHIFT + CTRL + LEFT\", \"Move window to left monitor\", o.workspaces.move_window_to_monitor(\"l\"))",
+          "id": "9b1a51dd28c20c83",
+          "line": 47,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+RIGHT",
+          "definition": "o.bind(\"SUPER + SHIFT + CTRL + RIGHT\", \"Move window to right monitor\", o.workspaces.move_window_to_monitor(\"r\"))",
+          "id": "938f77824c61c060",
+          "line": 48,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+UP",
+          "definition": "o.bind(\"SUPER + SHIFT + CTRL + UP\", \"Move window to up monitor\", o.workspaces.move_window_to_monitor(\"u\"))",
+          "id": "33e14a6ffd017337",
+          "line": 49,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+DOWN",
+          "definition": "o.bind(\"SUPER + SHIFT + CTRL + DOWN\", \"Move window to down monitor\", o.workspaces.move_window_to_monitor(\"d\"))",
+          "id": "59d370d3091f3332",
+          "line": 50,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+LEFT",
+          "definition": "o.bind(\"SUPER + SHIFT + LEFT\", \"Swap window to the left\", hl.dsp.window.swap({ direction = \"l\" }))",
+          "id": "b3672639ec840af5",
+          "line": 52,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+RIGHT",
+          "definition": "o.bind(\"SUPER + SHIFT + RIGHT\", \"Swap window to the right\", hl.dsp.window.swap({ direction = \"r\" }))",
+          "id": "476e1d0d86618e7f",
+          "line": 53,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+UP",
+          "definition": "o.bind(\"SUPER + SHIFT + UP\", \"Swap window up\", hl.dsp.window.swap({ direction = \"u\" }))",
+          "id": "08cbbdec34700a76",
+          "line": 54,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+DOWN",
+          "definition": "o.bind(\"SUPER + SHIFT + DOWN\", \"Swap window down\", hl.dsp.window.swap({ direction = \"d\" }))",
+          "id": "a1a5e17b698009b8",
+          "line": 55,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "ALT+SHIFT+TAB",
+          "definition": "o.bind(\"ALT + SHIFT + TAB\", \"Reveal active window on top\", hl.dsp.window.alter_zorder({ mode = \"bottom\" }))",
+          "id": "0619a029e6eb0fb0",
+          "line": 59,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "ALT+TAB",
+          "definition": "o.bind(\"ALT + TAB\", \"Focus on next window\", hl.dsp.window.cycle_next())",
+          "id": "78add6aff185774b",
+          "line": 60,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "ALT+SHIFT+TAB",
+          "definition": "o.bind(\"ALT + SHIFT + TAB\", \"Focus on previous window\", hl.dsp.window.cycle_next({ next = false }))",
+          "id": "888f3b0d26a19b6f",
+          "line": 61,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "ALT+TAB",
+          "definition": "o.bind(\"ALT + TAB\", \"Reveal active window on top\", hl.dsp.window.bring_to_top())",
+          "id": "a844dba024756ad1",
+          "line": 62,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "CTRL+ALT+TAB",
+          "definition": "o.bind(\"CTRL + ALT + TAB\", \"Focus on next monitor\", hl.dsp.focus({ monitor = \"+1\" }))",
+          "id": "a3aff6c8016c3c42",
+          "line": 64,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "CTRL+ALT+SHIFT+TAB",
+          "definition": "o.bind(\"CTRL + ALT + SHIFT + TAB\", \"Focus on previous monitor\", hl.dsp.focus({ monitor = \"-1\" }))",
+          "id": "4fbeaa418bcedbc1",
+          "line": 65,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CODE:20",
+          "definition": "o.bind(\"SUPER + code:20\", \"Expand window left\", hl.dsp.window.resize({ x = -100, y = 0, relative = true }))",
+          "id": "298b62a6b1d670e2",
+          "line": 67,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CODE:21",
+          "definition": "o.bind(\"SUPER + code:21\", \"Shrink window left\", hl.dsp.window.resize({ x = 100, y = 0, relative = true }))",
+          "id": "9b1243637661fb18",
+          "line": 68,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+CODE:20",
+          "definition": "o.bind(\"SUPER + SHIFT + code:20\", \"Shrink window up\", hl.dsp.window.resize({ x = 0, y = -100, relative = true }))",
+          "id": "e5524fc508da39ce",
+          "line": 69,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+CODE:21",
+          "definition": "o.bind(\"SUPER + SHIFT + code:21\", \"Expand window down\", hl.dsp.window.resize({ x = 0, y = 100, relative = true }))",
+          "id": "314c744093743d95",
+          "line": 70,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+CODE:20",
+          "definition": "o.bind(\"SUPER + ALT + code:20\", \"Expand window left a little\", hl.dsp.window.resize({ x = -25, y = 0, relative = true }))",
+          "id": "94af8144fa34200d",
+          "line": 72,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+CODE:21",
+          "definition": "o.bind(\"SUPER + ALT + code:21\", \"Shrink window left a little\", hl.dsp.window.resize({ x = 25, y = 0, relative = true }))",
+          "id": "7425f7611f0eaef2",
+          "line": 73,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+CODE:20",
+          "definition": "o.bind(\"SUPER + SHIFT + ALT + code:20\", \"Shrink window up a little\", hl.dsp.window.resize({ x = 0, y = -25, relative = true }))",
+          "id": "d0aee7384c473d07",
+          "line": 74,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+CODE:21",
+          "definition": "o.bind(\"SUPER + SHIFT + ALT + code:21\", \"Expand window down a little\", hl.dsp.window.resize({ x = 0, y = 25, relative = true }))",
+          "id": "177a5230f2943963",
+          "line": 75,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+CODE:20",
+          "definition": "o.bind(\"SUPER + CTRL + code:20\", \"Expand window left a lot\", hl.dsp.window.resize({ x = -300, y = 0, relative = true }))",
+          "id": "c64fd777a3033f98",
+          "line": 77,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+CODE:21",
+          "definition": "o.bind(\"SUPER + CTRL + code:21\", \"Shrink window left a lot\", hl.dsp.window.resize({ x = 300, y = 0, relative = true }))",
+          "id": "4bfcbd0427fb499f",
+          "line": 78,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+CODE:20",
+          "definition": "o.bind(\"SUPER + CTRL + SHIFT + code:20\", \"Shrink window up a lot\", hl.dsp.window.resize({ x = 0, y = -300, relative = true }))",
+          "id": "3d50de1ade5c281d",
+          "line": 79,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+CODE:21",
+          "definition": "o.bind(\"SUPER + CTRL + SHIFT + code:21\", \"Expand window down a lot\", hl.dsp.window.resize({ x = 0, y = 300, relative = true }))",
+          "id": "bbaee60bf4080edc",
+          "line": 80,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE_DOWN",
+          "definition": "o.bind(\"SUPER + mouse_down\", \"Scroll active workspace forward\", hl.dsp.focus({ workspace = \"m+1\" }))",
+          "id": "f8966ffeacfcfb63",
+          "line": 82,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE_UP",
+          "definition": "o.bind(\"SUPER + mouse_up\", \"Scroll active workspace backward\", hl.dsp.focus({ workspace = \"m-1\" }))",
+          "id": "6622c6a667d7dca1",
+          "line": 83,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE:272",
+          "definition": "o.bind(\"SUPER + mouse:272\", \"Move window\", hl.dsp.window.drag(), { mouse = true })",
+          "id": "af6b62739011f9dc",
+          "line": 85,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+MOUSE:273",
+          "definition": "o.bind(\"SUPER + mouse:273\", \"Resize window\", hl.dsp.window.resize(), { mouse = true })",
+          "id": "9b6346772da279b9",
+          "line": 86,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+G",
+          "definition": "o.bind(\"SUPER + G\", \"Toggle window grouping\", hl.dsp.group.toggle())",
+          "id": "f370ec5adbc08e6d",
+          "line": 88,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+G",
+          "definition": "o.bind(\"SUPER + ALT + G\", \"Move active window out of group\", hl.dsp.window.move({ out_of_group = true }))",
+          "id": "f8d5c40879d419f4",
+          "line": 89,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+LEFT",
+          "definition": "o.bind(\"SUPER + ALT + LEFT\", \"Move window to group on left\", hl.dsp.window.move({ into_group = \"l\" }))",
+          "id": "bf772c637c30c234",
+          "line": 91,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+RIGHT",
+          "definition": "o.bind(\"SUPER + ALT + RIGHT\", \"Move window to group on right\", hl.dsp.window.move({ into_group = \"r\" }))",
+          "id": "e25fe713652ff35d",
+          "line": 92,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+UP",
+          "definition": "o.bind(\"SUPER + ALT + UP\", \"Move window to group on top\", hl.dsp.window.move({ into_group = \"u\" }))",
+          "id": "34efa17cd97c35d6",
+          "line": 93,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+DOWN",
+          "definition": "o.bind(\"SUPER + ALT + DOWN\", \"Move window to group on bottom\", hl.dsp.window.move({ into_group = \"d\" }))",
+          "id": "21b3e931b8ebabf0",
+          "line": 94,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+TAB",
+          "definition": "o.bind(\"SUPER + ALT + TAB\", \"Next window in group\", hl.dsp.group.next())",
+          "id": "d7ad3005853d61b9",
+          "line": 96,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+TAB",
+          "definition": "o.bind(\"SUPER + ALT + SHIFT + TAB\", \"Previous window in group\", hl.dsp.group.prev())",
+          "id": "3804d04ca7f639e6",
+          "line": 97,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+LEFT",
+          "definition": "o.bind(\"SUPER + CTRL + LEFT\", \"Move grouped window focus left\", hl.dsp.group.prev())",
+          "id": "25ea7ccff84c58d5",
+          "line": 99,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+RIGHT",
+          "definition": "o.bind(\"SUPER + CTRL + RIGHT\", \"Move grouped window focus right\", hl.dsp.group.next())",
+          "id": "5977d27fe5a514e4",
+          "line": 100,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+MOUSE_DOWN",
+          "definition": "o.bind(\"SUPER + ALT + mouse_down\", \"Next window in group\", hl.dsp.group.next())",
+          "id": "d19113fe1ae8c141",
+          "line": 102,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+MOUSE_UP",
+          "definition": "o.bind(\"SUPER + ALT + mouse_up\", \"Previous window in group\", hl.dsp.group.prev())",
+          "id": "ae9def5e547a2b54",
+          "line": 103,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT+CODE:",
+          "definition": "o.bind(\"SUPER + ALT + code:\" .. tostring(index + 9), \"Switch to group window \" .. index, hl.dsp.group.active({ index = index }))",
+          "id": "bb2d1feec09b62fc",
+          "line": 106,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER",
+          "definition": "o.bind(\"SUPER + \" .. slash, \"Monitor scaling up\", \"omarchy-hyprland-monitor-scaling up\")",
+          "id": "7b34854972e50041",
+          "line": 110,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
+          "chord": "SUPER+ALT",
+          "definition": "o.bind(\"SUPER + ALT + \" .. slash, \"Monitor scaling down\", \"omarchy-hyprland-monitor-scaling down\")",
+          "id": "8f0cafca3a8d4ff3",
+          "line": 111,
+          "source": "default/hypr/bindings/tiling.lua"
+        }
+      ],
+      "path": "default/hypr/bindings/tiling.lua",
+      "sha256": "49865ada0fc876d8901356667ecc690eb59b54e2e63418e1b3d41292531df6ab"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+SPACE",
+          "definition": "o.bind(\"SUPER + SPACE\", \"Omarchy menu\", { menu = \"root\" })",
+          "id": "1286dda7dd0eb0c4",
+          "line": 3,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SPACE",
+          "definition": "o.bind(\"SUPER + ALT + SPACE\", \"Apps\", { ipc = \"omarchy.dock.apps\" })",
+          "id": "e04903e7502d9f92",
+          "line": 4,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+E",
+          "definition": "o.bind(\"SUPER + CTRL + E\", \"Emojis\", { panel = \"omarchy.emojis\" })",
+          "id": "ebc999ae46ebd8cd",
+          "line": 5,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+C",
+          "definition": "o.bind(\"SUPER + CTRL + C\", \"Capture menu\", { menu = \"capture\" })",
+          "id": "9c7f6d00039ea7d1",
+          "line": 6,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+O",
+          "definition": "o.bind(\"SUPER + CTRL + O\", \"Toggle menu\", { menu = \"toggle\" })",
+          "id": "4cde61563bbec61c",
+          "line": 7,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+H",
+          "definition": "o.bind(\"SUPER + CTRL + H\", \"Hardware menu\", { menu = \"hardware\" })",
+          "id": "e3bdc6bb95d10c7f",
+          "line": 8,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+CODE:201",
+          "definition": "o.bind(\"SUPER + SHIFT + code:201\", \"Omarchy menu\", { menu = \"root\" })",
+          "id": "98b850f74b3fce35",
+          "line": 9,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ESCAPE",
+          "definition": "o.bind(\"SUPER + ESCAPE\", \"System menu\", { menu = \"system\" })",
+          "id": "0d5092fd2aa2bab7",
+          "line": 10,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "XF86POWEROFF",
+          "definition": "o.bind(\"XF86PowerOff\", \"Power menu\", { menu = \"system\" }, { locked = true })",
+          "id": "36dd5f226c3c60eb",
+          "line": 11,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+K",
+          "definition": "o.bind(\"SUPER + K\", \"Keybindings\", { menu = \"learn.keybindings\" })",
+          "id": "13ecde4136de3c24",
+          "line": 12,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ALT+K",
+          "definition": "o.bind(\"SUPER + ALT + K\", \"Tmux keybindings\", \"omarchy-menu-tmux-keybindings\")",
+          "id": "e8fb76e5852c4c0a",
+          "line": 13,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+K",
+          "definition": "o.bind(\"SUPER + CTRL + K\", \"Herdr keybindings\", \"omarchy-menu-herdr-keybindings\")",
+          "id": "a5aa0bc68dd8d47f",
+          "line": 14,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SPACE",
+          "definition": "o.bind(\"SUPER + CTRL + SPACE\", \"Background switcher\", { menu = \"background\" })",
+          "id": "801fc6ff455a40ee",
+          "line": 16,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+W",
+          "definition": "o.bind(\"SUPER + CTRL + W\", \"Background switcher\", { menu = \"background\" })",
+          "id": "733ad156c8fabec3",
+          "line": 17,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+SPACE",
+          "definition": "o.bind(\"SUPER + SHIFT + CTRL + SPACE\", \"Theme menu\", { menu = \"theme\" })",
+          "id": "b3aa1399c6ae428b",
+          "line": 18,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+T",
+          "definition": "o.bind(\"SUPER + CTRL + T\", \"Theme menu\", { menu = \"theme\" })",
+          "id": "97169545017ee2a2",
+          "line": 19,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+BACKSPACE",
+          "definition": "o.bind(\"SUPER + BACKSPACE\", \"Toggle transparency on a window\", \"omarchy-hyprland-window-transparency-toggle\")",
+          "id": "a17da8a0184c7998",
+          "line": 20,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+BACKSPACE",
+          "definition": "o.bind(\"SUPER + SHIFT + BACKSPACE\", \"Toggle window gaps\", \"omarchy-hyprland-window-gaps-toggle\")",
+          "id": "534303e6e017beb5",
+          "line": 21,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+BACKSPACE",
+          "definition": "o.bind(\"SUPER + CTRL + BACKSPACE\", \"Toggle single-window square aspect\", \"omarchy-hyprland-window-single-square-aspect-toggle\")",
+          "id": "9a5fdf973763f43e",
+          "line": 22,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+COMMA",
+          "definition": "o.bind(\"SUPER + comma\", \"Dismiss, invoke, or focus last notification\", { ipc = \"notifications.act\" })",
+          "id": "68309b799a740629",
+          "line": 26,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+COMMA",
+          "definition": "o.bind(\"SUPER + SHIFT + comma\", \"Dismiss all notifications\", { ipc = \"notifications.dismissAll\" })",
+          "id": "3ee39ca827ef6c13",
+          "line": 27,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+COMMA",
+          "definition": "o.bind(\"SUPER + CTRL + comma\", \"Control notifications with the keyboard\", { ipc = \"notifications.keyboard\" })",
+          "id": "020267d53cf59a3c",
+          "line": 28,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ALT+COMMA",
+          "definition": "o.bind(\"SUPER + ALT + comma\", \"Dismiss last notification\", { ipc = \"notifications.dismissOne\" })",
+          "id": "0189296187f09859",
+          "line": 29,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ALT+SHIFT+COMMA",
+          "definition": "o.bind(\"SUPER + SHIFT + ALT + comma\", \"Open notification history\", { ipc = \"notifications.showHistory\" })",
+          "id": "67a31a73b2f1fa05",
+          "line": 30,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+COMMA",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + comma\", \"Toggle silencing notifications\", { ipc = \"notifications.toggleDnd\" })",
+          "id": "cdf6ec1ebfec5fd2",
+          "line": 31,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+DELETE",
+          "definition": "o.bind(\"SUPER + CTRL + Delete\", \"Toggle laptop display\", \"omarchy-hyprland-monitor-internal toggle\")",
+          "id": "51b69480612e2048",
+          "line": 34,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+DELETE",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + Delete\", \"Toggle laptop display mirroring\", \"omarchy-hyprland-monitor-internal-mirror toggle\")",
+          "id": "8f3e69cb7a2ba6a1",
+          "line": 35,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:ON:LID SWITCH",
+          "definition": "o.bind(\"switch:on:Lid Switch\", nil, \"omarchy-system-lid-close\", { locked = true })",
+          "id": "709c5de92626b19e",
+          "line": 36,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:OFF:LID SWITCH",
+          "definition": "o.bind(\"switch:off:Lid Switch\", nil, \"omarchy-system-lid-open\", { locked = true })",
+          "id": "94503e99b3c86a07",
+          "line": 37,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:ON:APPLE SMC POWER/LID EVENTS",
+          "definition": "o.bind(\"switch:on:Apple SMC power/lid events\", nil, \"omarchy-system-lid-close\", { locked = true })",
+          "id": "6e95f0ac315750b8",
+          "line": 39,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:OFF:APPLE SMC POWER/LID EVENTS",
+          "definition": "o.bind(\"switch:off:Apple SMC power/lid events\", nil, \"omarchy-system-lid-open\", { locked = true })",
+          "id": "605a948b8287b66b",
+          "line": 40,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:ON:CROS_EC_BUTTONS",
+          "definition": "o.bind(\"switch:on:cros_ec_buttons\", nil, \"omarchy-system-lid-close\", { locked = true })",
+          "id": "4ae30c02540cb0c2",
+          "line": 42,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:OFF:CROS_EC_BUTTONS",
+          "definition": "o.bind(\"switch:off:cros_ec_buttons\", nil, \"omarchy-system-lid-open\", { locked = true })",
+          "id": "e9abffc1bc1c174b",
+          "line": 43,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "PRINT",
+          "definition": "o.bind(\"PRINT\", \"Screenshot\", \"omarchy-capture-screenshot\")",
+          "id": "2b33bcf65f4836f6",
+          "line": 45,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+C",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + C\", \"Screenshot\", \"omarchy-capture-screenshot\")",
+          "id": "5b504739d2c7a25a",
+          "line": 46,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+SHIFT+C",
+          "definition": "o.bind(\"SUPER + SHIFT + CTRL + ALT + C\", \"Screenrecording with no audio\", \"omarchy-capture-screenrecording\")",
+          "id": "6d99345643a2b575",
+          "line": 47,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "ALT+PRINT",
+          "definition": "o.bind(\"ALT + PRINT\", \"Screenrecording\", \"omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord\")",
+          "id": "9c14d9df972d04b6",
+          "line": 48,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ALT+CODE:34",
+          "definition": "o.bind(\"SUPER + ALT + code:34\", \"Make webcam overlay smaller\", \"omarchy-capture-webcam-resize smaller\")",
+          "id": "c1bbd187be94171d",
+          "line": 49,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+ALT+CODE:35",
+          "definition": "o.bind(\"SUPER + ALT + code:35\", \"Make webcam overlay larger\", \"omarchy-capture-webcam-resize larger\")",
+          "id": "2f7e90b641c5a04f",
+          "line": 50,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+PRINT",
+          "definition": "o.bind(\"SUPER + PRINT\", \"Color picker\", \"pkill hyprpicker || hyprpicker -a\")",
+          "id": "1a4c0f72de42dbd2",
+          "line": 51,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+PRINT",
+          "definition": "o.bind(\"SUPER + CTRL + PRINT\", \"Extract text (OCR) from screenshot\", \"omarchy-capture-text\")",
+          "id": "363dff0050412e35",
+          "line": 52,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "OMARCHY-CAPTURE-REGION",
+          "definition": "selection_binds[keys] = hl.bind(keys, hl.dsp.exec_cmd(\"omarchy-capture-region \" .. mode))",
+          "id": "4485a41bf34401d9",
+          "line": 85,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+S",
+          "definition": "o.bind(\"SUPER + CTRL + S\", \"Share\", { menu = \"share\" })",
+          "id": "19d702a631c2a6a7",
+          "line": 106,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL",
+          "definition": "o.bind(\"SUPER + CTRL + \" .. keyboard.key(\"PERIOD\"), \"Transcode\", \"omarchy-transcode\")",
+          "id": "348633611e7d4cee",
+          "line": 108,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+R",
+          "definition": "o.bind(\"SUPER + CTRL + R\", \"Set reminder\", { menu = \"reminder-set\" })",
+          "id": "fd754672dba9cede",
+          "line": 110,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+R",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + R\", \"Show reminders\", \"omarchy-reminder show\")",
+          "id": "cd7b50f39a071b6a",
+          "line": 111,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+R",
+          "definition": "o.bind(\"SUPER + SHIFT + CTRL + R\", \"Clear reminders\", \"omarchy-reminder clear\")",
+          "id": "bb08ef315914f37c",
+          "line": 112,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+T",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + T\", \"Show time\", \"omarchy-notification-time\")",
+          "id": "862a3866519d440e",
+          "line": 114,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+B",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + B\", \"Show battery remaining\", \"omarchy-notification-battery\")",
+          "id": "19552795d2cdbae7",
+          "line": 115,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+W",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + W\", \"Toggle weather\", \"omarchy-notification-weather\")",
+          "id": "72a10bae2d9d296f",
+          "line": 116,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+SHIFT+A",
+          "definition": "o.bind(\"SUPER + SHIFT + CTRL + A\", \"Agent\", \"omarchy-agent --pick\")",
+          "id": "1726d0e7d5092dcf",
+          "line": 118,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+A",
+          "definition": "o.bind(\"SUPER + CTRL + A\", \"Audio\", { panel = \"omarchy.audio\" })",
+          "id": "6d913c9d5c516909",
+          "line": 119,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+B",
+          "definition": "o.bind(\"SUPER + CTRL + B\", \"Bluetooth\", { panel = \"omarchy.bluetooth\" })",
+          "id": "7166bf18eaa0ce5f",
+          "line": 120,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+D",
+          "definition": "o.bind(\"SUPER + CTRL + D\", \"Display\", { panel = \"omarchy.monitor\" })",
+          "id": "51b8c1af99fdfc40",
+          "line": 121,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+D",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + D\", \"Calendar\", { panel = \"omarchy.clock\" })",
+          "id": "d11bfc05e6301369",
+          "line": 122,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+E",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + E\", \"World clock\", { panel = \"omarchy.elsewhen\" })",
+          "id": "a4ee5949b938eb4c",
+          "line": 123,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+N",
+          "definition": "o.bind(\"SUPER + CTRL + N\", \"Network\", { panel = \"omarchy.network\" })",
+          "id": "e0639a2bc2ba2b48",
+          "line": 124,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+P",
+          "definition": "o.bind(\"SUPER + CTRL + P\", \"Power\", { panel = \"omarchy.power\" })",
+          "id": "9210b1a32fb22af0",
+          "line": 125,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+X",
+          "definition": "o.bind(\"SUPER + CTRL + X\", \"Agents\", { panel = \"omarchy.agents\" })",
+          "id": "282e6d8e8d5905ea",
+          "line": 126,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+T",
+          "definition": "o.bind(\"SUPER + SHIFT + T\", \"Activity\", { tui = \"btop\" })",
+          "id": "9d97ca3a8c38b743",
+          "line": 127,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "",
+          "definition": "o.bind(",
+          "id": "9503f18efaf81ec7",
+          "line": 134,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+Z",
+          "definition": "o.bind(\"SUPER + CTRL + Z\", \"Zoom in\", function()",
+          "id": "5b009772d0cd76d9",
+          "line": 141,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+ALT+Z",
+          "definition": "o.bind(\"SUPER + CTRL + ALT + Z\", \"Reset zoom\", function()",
+          "id": "2a1c201a241b093b",
+          "line": 146,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+CTRL+L",
+          "definition": "o.bind(\"SUPER + CTRL + L\", \"Lock system\", \"omarchy-system-lock\")",
+          "id": "a8061b2ee9ae664a",
+          "line": 150,
+          "source": "default/hypr/bindings/utilities.lua"
+        }
+      ],
+      "path": "default/hypr/bindings/utilities.lua",
+      "sha256": "22521897abb36d655bf4eceb8c28400bc6141be777608263dd7d8175f3e4b1b2"
+    },
+    {
       "inventory": [],
       "path": "default/omarchy/shortcuts",
       "sha256": "e8531e294eeac3ad78ec80c31e08a86589e0bd615d1dd453f21f70050ed34f19"
@@ -3122,6 +4473,11 @@
     },
     {
       "inventory": [],
+      "path": "shell/Commons/Util.qml",
+      "sha256": "7af23c9e3b0aa5cae7cd01f9b4faf11457448b8c050440150510ee48b87d057f"
+    },
+    {
+      "inventory": [],
       "path": "shell/Ui/BarWidget.qml",
       "sha256": "a2252469e95691df10c0f587751e63945c20cb700ad6a4c688ff83e6c6c388a8"
     },
@@ -3157,6 +4513,21 @@
     },
     {
       "inventory": [],
+      "path": "shell/plugins/agents/Panel.qml",
+      "sha256": "bfaabe068f73ac79c71911d8c1974b6dffb6e15f2d970a59fe6bc882def702fa"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/bar/Bar.qml",
+      "sha256": "c6de96efd2f7f52fe64e83c580a37b80a9f209560a3d6d0012f3c77d472986dd"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/bar/widgets/Indicators.qml",
+      "sha256": "664dafd0453ec2391bd57c8cf89c2f1b7c0e7cbcdf36b9d5b7db9a80948024cc"
+    },
+    {
+      "inventory": [],
       "path": "shell/plugins/bar/widgets/Microphone.qml",
       "sha256": "4d314cdcce9fb58df7c801a8d01561057671b3c7a3b8591eecc32ce7e6787330"
     },
@@ -3177,6 +4548,163 @@
     },
     {
       "inventory": [],
+      "path": "shell/plugins/image-picker/ImagePicker.qml",
+      "sha256": "93fa643c7d7bd49cb7c18b35d7ab76ef44ecc3d95b73690889d9cbcc97cd0d09"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/menu/Menu.qml",
+      "sha256": "91904f29dc94ed226506883ea9430c9fc0ac9cfd4b0e0e4eb676f649675e5c0e"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \" | awk '/^[A-Za-z]/ { provides = ($0 ~ /^Provides/); sub(/^[^:]*: /, \\\"\\\") }\"",
+          "id": "4bbb08cc7bf9af93",
+          "line": 524,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ ' provides && $0 != \"None\" { n = split($0, p, \" \");'",
+          "id": "3a781b03a59c9e47",
+          "line": 525,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ ' for (i = 1; i <= n; i++) { sub(/[<>=].*/, \"\", p[i]); print p[i] } }\\' && echo /; } 2>/dev/null'",
+          "id": "513724df2a00aee7",
+          "line": 526,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ '__omarchy_pkg_db=${__omarchy_pkg_db%/}\\n'",
+          "id": "494ac04a60845434",
+          "line": 530,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ '__omarchy_pkg_cache=${XDG_RUNTIME_DIR:+$XDG_RUNTIME_DIR/omarchy-menu-packages}\\n'",
+          "id": "ff35fd92194208c4",
+          "line": 531,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ ' && { IFS= read -r __omarchy_pkg_line && [[ $__omarchy_pkg_line == \"$__omarchy_pkg_stamp\" ]]'",
+          "id": "48a72bf461c7fd60",
+          "line": 536,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ '  if ((${#__omarchy_pkg_names[@]})) && [[ ${__omarchy_pkg_names[-1]} == \"/\" ]]; then unset \"__omarchy_pkg_names[-1]\"; else __omarchy_pkg_stamp=\"\"; fi\\n'",
+          "id": "518851b4fdd52bcb",
+          "line": 542,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ '    { printf \"%s\\\\n\" \"$__omarchy_pkg_stamp\" \"${__omarchy_pkg_names[@]}\" >\"$__omarchy_pkg_cache.$$\"'",
+          "id": "d77be2e1dde0f255",
+          "line": 545,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ 'for __omarchy_pkg in \"${__omarchy_pkg_names[@]}\"; do __omarchy_pkgs[$__omarchy_pkg]=1; done\\n'",
+          "id": "6a9786547c4e157b",
+          "line": 555,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ '__omarchy_pkg_has() { [[ -n ${__omarchy_pkgs[$1]-} ]] && return 0; '",
+          "id": "268805152a425816",
+          "line": 556,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ '[[ $1 == *[\\\\<\\\\>=]* ]] && { pacman -Q \"$1\" &>/dev/null; return; }; return 1; }\\n'",
+          "id": "b11011b241c16637",
+          "line": 557,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ 'omarchy-pkg-present() { local p; for p in \"$@\"; do __omarchy_pkg_has \"$p\" || return 1; done; return 0; }\\n'",
+          "id": "12c0d1fa72b875cc",
+          "line": 558,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ 'omarchy-pkg-missing() { local p; for p in \"$@\"; do __omarchy_pkg_has \"$p\" || return 0; done; return 1; }\\n'",
+          "id": "ccbce302c72f33fc",
+          "line": 559,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ 'omarchy-cmd-present() { local c; for c in \"$@\"; do command -v \"$c\" &>/dev/null || return 1; done; return 0; }\\n'",
+          "id": "b633dec23616a4bd",
+          "line": 560,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ 'omarchy-cmd-missing() { local c; for c in \"$@\"; do command -v \"$c\" &>/dev/null || return 0; done; return 1; }\\n'",
+          "id": "3c4a5c88c9f71c74",
+          "line": 561,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"exec {\" + fd + \"}<&-\\n\"",
+          "id": "eef6bc1fbf4cf264",
+          "line": 590,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ value + \"=${\" + value + \"%\\\"${\" + value + \"##*[!$'\\\\n']}\\\"}\\n\"",
+          "id": "a42f0c6cf16bcab4",
+          "line": 591,
+          "source": "shell/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ 'for __omarchy_group in \"${__omarchy_groups[@]}\"; do wait \"$__omarchy_group\" || __omarchy_failed=1; done\\n'",
+          "id": "8bfb51fb1296b898",
+          "line": 658,
+          "source": "shell/plugins/menu/MenuModel.js"
+        }
+      ],
+      "path": "shell/plugins/menu/MenuModel.js",
+      "sha256": "7292024819c55997e625097d63ba0290127899fc872f5dc71187aa65b5064086"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/notifications/Service.qml",
+      "sha256": "d299624a7747741f424ad209b343373a9a5f33cf5b28cd453a4338e26cb271ac"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/panels/audio/Panel.qml",
+      "sha256": "3bb0136816b7e5fde816995d7f283876aaac5fbe0ffae9036c71ea11d8b7d331"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/panels/bluetooth/Panel.qml",
+      "sha256": "0759e84f856b11ea77cda83f67f5f6789d5b82ac0dd6a2dc00f156b393c80513"
+    },
+    {
+      "inventory": [],
       "path": "shell/plugins/panels/elsewhen/Globe.qml",
       "sha256": "297a35236e928aefb837b197e673b81a7268834368653019f4fb93863d7d2943"
     },
@@ -3186,9 +4714,123 @@
       "sha256": "83820872f03eba4c0e54bab2dd5636eeb66413aaa6dd261a33bdbeea52f42195"
     },
     {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \"&latitude=\" + points.map(function(p) { return p.lat }).join(\",\")",
+          "id": "6cf39c8047e3314e",
+          "line": 962,
+          "source": "shell/plugins/panels/elsewhen/Model.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"&longitude=\" + points.map(function(p) { return p.lon }).join(\",\")",
+          "id": "06065b26163a82b4",
+          "line": 963,
+          "source": "shell/plugins/panels/elsewhen/Model.js"
+        }
+      ],
+      "path": "shell/plugins/panels/elsewhen/Model.js",
+      "sha256": "669cbfe9b28e65bea3673a003f771c1130a9ff0a8df1767dd385cf381f864c84"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/panels/elsewhen/Panel.qml",
+      "sha256": "7f880865ecf2ffd0de5c7d167b2c09f5716b992affe27ff6e4fc223f9580a32e"
+    },
+    {
       "inventory": [],
       "path": "shell/plugins/panels/monitor/Panel.qml",
       "sha256": "f7eb5f385b2f1fc98dd69330b561096421b4590fe80463108fdf4f3253d7da32"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/panels/network/Panel.qml",
+      "sha256": "1956d6c14a2ced842dc71b6c057bf58503d922e7d2a414e58d3b0ddf1d316558"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/panels/tailscale/Panel.qml",
+      "sha256": "4437bf4923448c67d60d0185c26f9e85234e0c22e2b5a26f66bae56db7867a83"
+    },
+    {
+      "inventory": [],
+      "path": "shell/plugins/services/media/Service.qml",
+      "sha256": "121ad89f40eb9beb2163fd59c9c735a7be4fde1254139f8361005ce9b76cb3e5"
+    },
+    {
+      "inventory": [],
+      "path": "shell/services/AppLibrary.qml",
+      "sha256": "fde7c92b8e07f93f8d4d393d60a61b9530ee2339b9a235767081410d485544da"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \"emit_manifest() { local kind=\\\"$1\\\"; local manifest=\\\"$2\\\"; local sub; local -a lines=(); \"",
+          "id": "6ee3c4368d9d26f0",
+          "line": 784,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"  if [[ ${manifest##*/} == \\\"manifest.json\\\" ]]; then sub=\\\"${manifest%/manifest.json}\\\"; else sub=\\\"${manifest%/*}\\\"; fi; \"",
+          "id": "38c98a4cbac53a50",
+          "line": 786,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"  sub=\\\"${sub%/}\\\"; \"",
+          "id": "136bf938443412ef",
+          "line": 787,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"  printf '===%s::%d::%s===\\\\n' \\\"$kind\\\" \\\"${#lines[@]}\\\" \\\"$sub\\\"; \"",
+          "id": "722736373f6466ab",
+          "line": 790,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"  if (( ${#lines[@]} > 0 )); then printf '%s\\\\n' \\\"${lines[@]}\\\"; fi; \"",
+          "id": "0a7ac59d6ddfddc8",
+          "line": 791,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"scan_firstparty() { local dir=\\\"$1\\\"; \"",
+          "id": "27c5cab896dff2d0",
+          "line": 794,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"scan_thirdparty() { local dir=\\\"$1\\\"; \"",
+          "id": "f210f01a2611ec86",
+          "line": 798,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"    [[ -f ${sub}manifest.json ]] || continue; \"",
+          "id": "bea2a74eb2cc7078",
+          "line": 801,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"    emit_manifest thirdparty \\\"${sub}manifest.json\\\"; \"",
+          "id": "31e02aa1e8f43937",
+          "line": 802,
+          "source": "shell/services/PluginRegistry.qml"
+        }
+      ],
+      "path": "shell/services/PluginRegistry.qml",
+      "sha256": "d1a7b5c76ba9f55aa30d5a270679d7a36dd896853e2e72982c24ff9c0abecc70"
     },
     {
       "inventory": [
@@ -3604,1633 +5246,6 @@
       ],
       "path": "qml/services/PluginRegistry.qml",
       "sha256": "c7c6839ece83a0abf9c9b49352296de45429b299ebf4f116d36c6d854a2d03a5"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "+ (if $section == \"\" then {} else {section: $section} end)",
-          "id": "38cee3b4fefc858f",
-          "line": 151,
-          "source": "bin/omarchy-bar"
-        },
-        {
-          "chord": "",
-          "definition": "+ (if $index == \"\" then {} else {index: ($index | tonumber)} end)",
-          "id": "21214da69bc4b992",
-          "line": 152,
-          "source": "bin/omarchy-bar"
-        },
-        {
-          "chord": "",
-          "definition": "+ (if $before == \"\" then {} else {before: $before} end)",
-          "id": "7829f0bf247dbc82",
-          "line": 153,
-          "source": "bin/omarchy-bar"
-        },
-        {
-          "chord": "",
-          "definition": "+ (if $after == \"\" then {} else {after: $after} end)",
-          "id": "e6f2d7edfdb86095",
-          "line": 154,
-          "source": "bin/omarchy-bar"
-        },
-        {
-          "chord": "",
-          "definition": "+ (if $fromSection == \"\" then {} else {fromSection: $fromSection} end)",
-          "id": "7eb8fd41683b7132",
-          "line": 155,
-          "source": "bin/omarchy-bar"
-        },
-        {
-          "chord": "",
-          "definition": "+ (if $fromIndex == \"\" then {} else {fromIndex: ($fromIndex | tonumber)} end)",
-          "id": "c0ce01d9d1d43996",
-          "line": 156,
-          "source": "bin/omarchy-bar"
-        },
-        {
-          "chord": "",
-          "definition": "+ [{id: \\$widget.id}]",
-          "id": "beb3030f582495ea",
-          "line": 205,
-          "source": "bin/omarchy-bar"
-        }
-      ],
-      "path": "bin/omarchy-bar",
-      "sha256": "4184cd43b4b1144eaafb7f96008c5a50219edc3e4325636be596ca597c382a41"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "FUNCTION(KEYS+BIND_DISPATCHER",
-          "definition": "bind = function(keys, bind_dispatcher, opts)",
-          "id": "0a4bc511991e1c04",
-          "line": 333,
-          "source": "bin/omarchy-menu-keybindings"
-        }
-      ],
-      "path": "bin/omarchy-menu-keybindings",
-      "sha256": "c7c0105f667cbf660445932d6afe782e774aed7b552fd072abca49f34a8e99fb"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "+ (if $section == \"\" then {} else {section: $section} end)",
-          "id": "6e235998a6bf1d70",
-          "line": 79,
-          "source": "bin/omarchy-plugin-enable"
-        },
-        {
-          "chord": "",
-          "definition": "+ (if $index == \"\" then {} else {index: ($index | tonumber)} end)",
-          "id": "7c444a524fc52c95",
-          "line": 80,
-          "source": "bin/omarchy-plugin-enable"
-        },
-        {
-          "chord": "",
-          "definition": "+ (if $before == \"\" then {} else {before: $before} end)",
-          "id": "356c8d0d19bba0f8",
-          "line": 81,
-          "source": "bin/omarchy-plugin-enable"
-        },
-        {
-          "chord": "",
-          "definition": "+ (if $after == \"\" then {} else {after: $after} end)",
-          "id": "baf5b41fcf3cad9f",
-          "line": 82,
-          "source": "bin/omarchy-plugin-enable"
-        }
-      ],
-      "path": "bin/omarchy-plugin-enable",
-      "sha256": "8a13139c614f22478239f02b28f974ec1fefdf51827f8fcb6f67f11b5359c5ef"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "ALT+SPACE",
-          "definition": "o.bind(\"ALT + SPACE\", \"Toggle dictation\", \"omarchy-dictation toggle\")",
-          "id": "629bcca6ecf37fa1",
-          "line": 34,
-          "source": "default/hypr/bindings/dictation.lua"
-        }
-      ],
-      "path": "default/hypr/bindings/dictation.lua",
-      "sha256": "2d104d9f1174b8806840fa7f6863eee4931f0417cf571c12a9ffd3139a68b131"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "XF86AUDIORAISEVOLUME",
-          "definition": "o.bind(\"XF86AudioRaiseVolume\", \"Volume up\", { audio = \"raise\" }, { locked = true, repeating = true })",
-          "id": "7a4d9576f4d0cfa6",
-          "line": 2,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86AUDIOLOWERVOLUME",
-          "definition": "o.bind(\"XF86AudioLowerVolume\", \"Volume down\", { audio = \"lower\" }, { locked = true, repeating = true })",
-          "id": "3c1f979ce03eaac2",
-          "line": 3,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86AUDIOMUTE",
-          "definition": "o.bind(\"XF86AudioMute\", \"Mute\", { audio = \"mute-toggle\" }, { locked = true })",
-          "id": "318d58da2fbad07d",
-          "line": 4,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86AUDIOMICMUTE",
-          "definition": "o.bind(\"XF86AudioMicMute\", \"Mute microphone\", \"omarchy-audio-input-mute\", { locked = true })",
-          "id": "33749835455da2c1",
-          "line": 5,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86WEBCAM",
-          "definition": "o.bind(\"XF86WebCam\", \"Sync camera privacy\", \"omarchy-camera-privacy\", { locked = true, non_consuming = true })",
-          "id": "be4753a689b1966e",
-          "line": 6,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86CAMERAACCESSTOGGLE",
-          "definition": "o.bind(\"XF86CameraAccessToggle\", \"Sync camera privacy\", \"omarchy-camera-privacy\", { locked = true, non_consuming = true })",
-          "id": "a2c08f8f86274764",
-          "line": 7,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86MONBRIGHTNESSUP",
-          "definition": "o.bind(\"XF86MonBrightnessUp\", \"Brightness up\", { brightness = \"raise\" }, { locked = true, repeating = true })",
-          "id": "c33d074c1df8b720",
-          "line": 8,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86MONBRIGHTNESSDOWN",
-          "definition": "o.bind(\"XF86MonBrightnessDown\", \"Brightness down\", { brightness = \"lower\" }, { locked = true, repeating = true })",
-          "id": "da533c2d66d54974",
-          "line": 9,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "SHIFT+XF86MONBRIGHTNESSUP",
-          "definition": "o.bind(\"SHIFT + XF86MonBrightnessUp\", \"Brightness maximum\", \"omarchy-brightness-display 100%\", { locked = true, repeating = true })",
-          "id": "d5ea370f8269c5b0",
-          "line": 10,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "SHIFT+XF86MONBRIGHTNESSDOWN",
-          "definition": "o.bind(\"SHIFT + XF86MonBrightnessDown\", \"Brightness minimum\", \"omarchy-brightness-display 1%\", { locked = true, repeating = true })",
-          "id": "48a8cc3591a4470b",
-          "line": 11,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86KBDBRIGHTNESSUP",
-          "definition": "o.bind(\"XF86KbdBrightnessUp\", \"Keyboard brightness up\", \"omarchy-brightness-keyboard up\", { locked = true, repeating = true })",
-          "id": "9fbba9565070d1e8",
-          "line": 12,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86KBDBRIGHTNESSDOWN",
-          "definition": "o.bind(\"XF86KbdBrightnessDown\", \"Keyboard brightness down\", \"omarchy-brightness-keyboard down\", { locked = true, repeating = true })",
-          "id": "378b50d17b9ce88e",
-          "line": 13,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "CTRL+XF86MONBRIGHTNESSDOWN",
-          "definition": "o.bind(\"CTRL + XF86MonBrightnessDown\", \"Keyboard brightness down\", \"omarchy-brightness-keyboard down\", { locked = true, repeating = true })",
-          "id": "206c5f63c6c539b7",
-          "line": 17,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "CTRL+XF86MONBRIGHTNESSUP",
-          "definition": "o.bind(\"CTRL + XF86MonBrightnessUp\", \"Keyboard brightness up\", \"omarchy-brightness-keyboard up\", { locked = true, repeating = true })",
-          "id": "eb2b76a5b7125cb8",
-          "line": 18,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86KBDLIGHTONOFF",
-          "definition": "o.bind(\"XF86KbdLightOnOff\", \"Keyboard backlight cycle\", \"omarchy-brightness-keyboard cycle\", { locked = true })",
-          "id": "69102c096bcb56e9",
-          "line": 19,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86PERFORMANCEMODE",
-          "definition": "o.bind(\"XF86PerformanceMode\", \"Cycle power profile\", \"omarchy-powerprofiles-cycle\", { locked = true })",
-          "id": "b54f46866b71dd5a",
-          "line": 20,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86TOUCHPADTOGGLE",
-          "definition": "o.bind(\"XF86TouchpadToggle\", \"Toggle touchpad\", \"omarchy-device-touchpad\", { locked = true })",
-          "id": "e8efd592595dcd6e",
-          "line": 21,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86TOUCHPADON",
-          "definition": "o.bind(\"XF86TouchpadOn\", \"Enable touchpad\", \"omarchy-device-touchpad on\", { locked = true })",
-          "id": "61fc7fad64982d01",
-          "line": 22,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86TOUCHPADOFF",
-          "definition": "o.bind(\"XF86TouchpadOff\", \"Disable touchpad\", \"omarchy-device-touchpad off\", { locked = true })",
-          "id": "379e7647b5ade5e0",
-          "line": 23,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "ALT+XF86AUDIORAISEVOLUME",
-          "definition": "o.bind(\"ALT + XF86AudioRaiseVolume\", \"Volume up precise\", \"omarchy-audio-output-volume +1\", { locked = true, repeating = true })",
-          "id": "db9d8cff1d11dcf4",
-          "line": 26,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "ALT+XF86AUDIOLOWERVOLUME",
-          "definition": "o.bind(\"ALT + XF86AudioLowerVolume\", \"Volume down precise\", \"omarchy-audio-output-volume -1\", { locked = true, repeating = true })",
-          "id": "8bcba0c9231d11a8",
-          "line": 27,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "ALT+XF86MONBRIGHTNESSUP",
-          "definition": "o.bind(\"ALT + XF86MonBrightnessUp\", \"Brightness up precise\", \"omarchy-brightness-display +1%\", { locked = true, repeating = true })",
-          "id": "205ba71f02828deb",
-          "line": 28,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "ALT+XF86MONBRIGHTNESSDOWN",
-          "definition": "o.bind(\"ALT + XF86MonBrightnessDown\", \"Brightness down precise\", \"omarchy-brightness-display 1%-\", { locked = true, repeating = true })",
-          "id": "354215d7b6709e95",
-          "line": 29,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86AUDIONEXT",
-          "definition": "o.bind(\"XF86AudioNext\", \"Next track\", { ipc = \"media.next\" }, { locked = true })",
-          "id": "3ea834446b7fc2b8",
-          "line": 32,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "ALT+XF86AUDIOPLAY",
-          "definition": "o.bind(\"ALT + XF86AudioPlay\", \"Next track\", { ipc = \"media.next\" }, { locked = true })",
-          "id": "1a8b5e9fba6cfdf6",
-          "line": 33,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86AUDIOPAUSE",
-          "definition": "o.bind(\"XF86AudioPause\", \"Pause\", { ipc = \"media.playPause\" }, { locked = true })",
-          "id": "1861f18466cee8bc",
-          "line": 34,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86AUDIOPLAY",
-          "definition": "o.bind(\"XF86AudioPlay\", \"Play\", { ipc = \"media.playPause\" }, { locked = true })",
-          "id": "e3359e57005be109",
-          "line": 35,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86AUDIOPREV",
-          "definition": "o.bind(\"XF86AudioPrev\", \"Previous track\", { ipc = \"media.previous\" }, { locked = true })",
-          "id": "58bd4d8e92eb8bf6",
-          "line": 36,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "ALT+SHIFT+XF86AUDIOPLAY",
-          "definition": "o.bind(\"ALT + SHIFT + XF86AudioPlay\", \"Previous track\", { ipc = \"media.previous\" }, { locked = true })",
-          "id": "267ca56458388d90",
-          "line": 37,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "XF86EJECT",
-          "definition": "o.bind(\"XF86Eject\", \"Eject media\", \"eject\", { locked = true })",
-          "id": "6b867ace146945b0",
-          "line": 38,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "SHIFT+XF86AUDIOMUTE",
-          "definition": "o.bind(\"SHIFT + XF86AudioMute\", \"Switch audio output\", \"omarchy-audio-output-switch\", { locked = true })",
-          "id": "f278220737d8c9c9",
-          "line": 40,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "SHIFT+XF86AUDIOPAUSE",
-          "definition": "o.bind(\"SHIFT + XF86AudioPause\", \"Switch media source\", \"omarchy-audio-source-switch\", { locked = true })",
-          "id": "caf9f196a74a06a5",
-          "line": 41,
-          "source": "default/hypr/bindings/media.lua"
-        },
-        {
-          "chord": "SHIFT+XF86AUDIOPLAY",
-          "definition": "o.bind(\"SHIFT + XF86AudioPlay\", \"Switch media source\", \"omarchy-audio-source-switch\", { locked = true })",
-          "id": "c02910c1ffbdcd05",
-          "line": 42,
-          "source": "default/hypr/bindings/media.lua"
-        }
-      ],
-      "path": "default/hypr/bindings/media.lua",
-      "sha256": "312ecfb5532c4f49de99f25f84844fba49f30a2ec95d1f27a1d7add89e799aa3"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "SUPER+W",
-          "definition": "o.bind(\"SUPER + W\", \"Close window\", hl.dsp.window.close())",
-          "id": "1a4335278561b398",
-          "line": 3,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+Q",
-          "definition": "o.bind(\"SUPER + Q\", \"Close window\", hl.dsp.window.close())",
-          "id": "0a21d0271c0e839b",
-          "line": 4,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "CTRL+ALT+DELETE",
-          "definition": "o.bind(\"CTRL + ALT + DELETE\", \"Close all windows\", \"omarchy-hyprland-window-close-all\")",
-          "id": "d74df5a43a943a85",
-          "line": 5,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+J",
-          "definition": "o.bind(\"SUPER + J\", \"Toggle window split\", hl.dsp.layout(\"togglesplit\"))",
-          "id": "c2f3f28ce80dfd20",
-          "line": 7,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+T",
-          "definition": "o.bind(\"SUPER + T\", \"Toggle window floating/tiling\", hl.dsp.window.float({ action = \"toggle\" }))",
-          "id": "faa8ab3cdaa82331",
-          "line": 8,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+F",
-          "definition": "o.bind(\"SUPER + F\", \"Full screen\", hl.dsp.window.fullscreen({ mode = \"fullscreen\" }))",
-          "id": "e2863d2507b736c6",
-          "line": 9,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+F",
-          "definition": "o.bind(\"SUPER + CTRL + F\", \"Tiled full screen\", \"omarchy-hyprland-window-tiled-fullscreen-toggle\")",
-          "id": "fffe264f3436486c",
-          "line": 10,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+F",
-          "definition": "o.bind(\"SUPER + ALT + F\", \"Full width\", hl.dsp.window.fullscreen({ mode = \"maximized\" }))",
-          "id": "9f99c03a8601d229",
-          "line": 11,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+O",
-          "definition": "o.bind(\"SUPER + O\", \"Pop window out (float & pin)\", \"omarchy-hyprland-window-pop\")",
-          "id": "80fab1e5e7762edf",
-          "line": 12,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+HOME",
-          "definition": "o.bind(\"SUPER + ALT + Home\", \"Save window width\", \"omarchy-hyprland-window-width save\")",
-          "id": "0634d77f3d40e2f6",
-          "line": 13,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+HOME",
-          "definition": "o.bind(\"SUPER + Home\", \"Restore window width\", \"omarchy-hyprland-window-width restore\")",
-          "id": "1ab1530411062e5c",
-          "line": 14,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+L",
-          "definition": "o.bind(\"SUPER + L\", \"Cycle workspace layout\", \"omarchy-hyprland-workspace-layout-toggle\")",
-          "id": "3d6da27a9bf1c5e7",
-          "line": 15,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+L",
-          "definition": "o.bind(\"SUPER + ALT + L\", \"Cycle workspace layout back\", \"omarchy-hyprland-workspace-layout-toggle back\")",
-          "id": "192bca05e31812d4",
-          "line": 16,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "XF86DISPLAY",
-          "definition": "o.bind(\"XF86Display\", \"Cycle workspace layout\", \"omarchy-hyprland-workspace-layout-toggle\")",
-          "id": "7b29781a1d18316b",
-          "line": 17,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+LEFT",
-          "definition": "o.bind(\"SUPER + LEFT\", \"Focus on left window\", hl.dsp.focus({ direction = \"l\" }))",
-          "id": "9c5e63d3d5b6f7af",
-          "line": 19,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+RIGHT",
-          "definition": "o.bind(\"SUPER + RIGHT\", \"Focus on right window\", hl.dsp.focus({ direction = \"r\" }))",
-          "id": "9b253ab58201ac08",
-          "line": 20,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+UP",
-          "definition": "o.bind(\"SUPER + UP\", \"Focus on above window\", hl.dsp.focus({ direction = \"u\" }))",
-          "id": "5922744cbb3a91e0",
-          "line": 21,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+DOWN",
-          "definition": "o.bind(\"SUPER + DOWN\", \"Focus on below window\", hl.dsp.focus({ direction = \"d\" }))",
-          "id": "5a343a163fe21aa9",
-          "line": 22,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER",
-          "definition": "o.bind(\"SUPER + \" .. key, \"Switch to workspace \" .. workspace, o.workspaces.focus(workspace))",
-          "id": "404bd5eb4a7c14eb",
-          "line": 27,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT",
-          "definition": "o.bind(\"SUPER + SHIFT + \" .. key, \"Move window to workspace \" .. workspace, o.workspaces.move_window(workspace))",
-          "id": "379216df7fb7eedc",
-          "line": 28,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+SHIFT",
-          "definition": "o.bind(\"SUPER + SHIFT + ALT + \" .. key, \"Move window silently to workspace \" .. workspace, o.workspaces.move_window(workspace, false))",
-          "id": "2215d064bd70583c",
-          "line": 29,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+S",
-          "definition": "o.bind(\"SUPER + S\", \"Toggle scratchpad\", hl.dsp.workspace.toggle_special(\"scratchpad\"))",
-          "id": "cce2144d4eaa8ade",
-          "line": 32,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+S",
-          "definition": "o.bind(\"SUPER + ALT + S\", \"Move window to scratchpad\", hl.dsp.window.move({ workspace = \"special:scratchpad\", follow = false }))",
-          "id": "246d8699f19080ef",
-          "line": 33,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+U",
-          "definition": "o.bind(\"SUPER + U\", \"Toggle agent workspace\", hl.dsp.workspace.toggle_special(\"agent\"))",
-          "id": "06f1374bdc387c04",
-          "line": 34,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CODE:49",
-          "definition": "o.bind(\"SUPER + code:49\", \"Toggle Quake console\", hl.dsp.workspace.toggle_special(\"qconsole\"))",
-          "id": "24060bdfb97cac43",
-          "line": 35,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+M",
-          "definition": "o.bind(\"SUPER + M\", \"Minimize window to the dock\", \"omarchy-hyprland-window-minimize\")",
-          "id": "ad10166e89de0461",
-          "line": 36,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+CODE:49",
-          "definition": "o.bind(\"SUPER + SHIFT + code:49\", \"Move window to Quake console\", hl.dsp.window.move({ workspace = \"special:qconsole\", follow = false }))",
-          "id": "0b9b67b8a53c5d20",
-          "line": 37,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+TAB",
-          "definition": "o.bind(\"SUPER + TAB\", \"Next workspace\", hl.dsp.focus({ workspace = \"m+1\" }))",
-          "id": "ee3354f32e74cdcc",
-          "line": 39,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+TAB",
-          "definition": "o.bind(\"SUPER + SHIFT + TAB\", \"Previous workspace\", hl.dsp.focus({ workspace = \"m-1\" }))",
-          "id": "ce5b2a496fd53ca9",
-          "line": 40,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+TAB",
-          "definition": "o.bind(\"SUPER + CTRL + TAB\", \"Former workspace\", hl.dsp.focus({ workspace = \"previous_per_monitor\" }))",
-          "id": "51f17f22b1f97afb",
-          "line": 41,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+SHIFT+LEFT",
-          "definition": "o.bind(\"SUPER + SHIFT + ALT + LEFT\", \"Move workspace to left monitor\", o.workspaces.move_to_monitor(\"l\"))",
-          "id": "d1dcb853c5bd1ed1",
-          "line": 43,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+SHIFT+RIGHT",
-          "definition": "o.bind(\"SUPER + SHIFT + ALT + RIGHT\", \"Move workspace to right monitor\", o.workspaces.move_to_monitor(\"r\"))",
-          "id": "2e3d721133f24cd8",
-          "line": 44,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+SHIFT+UP",
-          "definition": "o.bind(\"SUPER + SHIFT + ALT + UP\", \"Move workspace to up monitor\", o.workspaces.move_to_monitor(\"u\"))",
-          "id": "476d3ab94a0d773c",
-          "line": 45,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+SHIFT+DOWN",
-          "definition": "o.bind(\"SUPER + SHIFT + ALT + DOWN\", \"Move workspace to down monitor\", o.workspaces.move_to_monitor(\"d\"))",
-          "id": "70cdec5555b4c189",
-          "line": 46,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+LEFT",
-          "definition": "o.bind(\"SUPER + SHIFT + CTRL + LEFT\", \"Move window to left monitor\", o.workspaces.move_window_to_monitor(\"l\"))",
-          "id": "9b1a51dd28c20c83",
-          "line": 48,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+RIGHT",
-          "definition": "o.bind(\"SUPER + SHIFT + CTRL + RIGHT\", \"Move window to right monitor\", o.workspaces.move_window_to_monitor(\"r\"))",
-          "id": "938f77824c61c060",
-          "line": 49,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+UP",
-          "definition": "o.bind(\"SUPER + SHIFT + CTRL + UP\", \"Move window to up monitor\", o.workspaces.move_window_to_monitor(\"u\"))",
-          "id": "33e14a6ffd017337",
-          "line": 50,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+DOWN",
-          "definition": "o.bind(\"SUPER + SHIFT + CTRL + DOWN\", \"Move window to down monitor\", o.workspaces.move_window_to_monitor(\"d\"))",
-          "id": "59d370d3091f3332",
-          "line": 51,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+LEFT",
-          "definition": "o.bind(\"SUPER + SHIFT + LEFT\", \"Swap window to the left\", hl.dsp.window.swap({ direction = \"l\" }))",
-          "id": "b3672639ec840af5",
-          "line": 53,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+RIGHT",
-          "definition": "o.bind(\"SUPER + SHIFT + RIGHT\", \"Swap window to the right\", hl.dsp.window.swap({ direction = \"r\" }))",
-          "id": "476e1d0d86618e7f",
-          "line": 54,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+UP",
-          "definition": "o.bind(\"SUPER + SHIFT + UP\", \"Swap window up\", hl.dsp.window.swap({ direction = \"u\" }))",
-          "id": "08cbbdec34700a76",
-          "line": 55,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+DOWN",
-          "definition": "o.bind(\"SUPER + SHIFT + DOWN\", \"Swap window down\", hl.dsp.window.swap({ direction = \"d\" }))",
-          "id": "a1a5e17b698009b8",
-          "line": 56,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "ALT+SHIFT+TAB",
-          "definition": "o.bind(\"ALT + SHIFT + TAB\", \"Reveal active window on top\", hl.dsp.window.alter_zorder({ mode = \"bottom\" }))",
-          "id": "0619a029e6eb0fb0",
-          "line": 60,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "ALT+TAB",
-          "definition": "o.bind(\"ALT + TAB\", \"Focus on next window\", hl.dsp.window.cycle_next())",
-          "id": "78add6aff185774b",
-          "line": 61,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "ALT+SHIFT+TAB",
-          "definition": "o.bind(\"ALT + SHIFT + TAB\", \"Focus on previous window\", hl.dsp.window.cycle_next({ next = false }))",
-          "id": "888f3b0d26a19b6f",
-          "line": 62,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "ALT+TAB",
-          "definition": "o.bind(\"ALT + TAB\", \"Reveal active window on top\", hl.dsp.window.bring_to_top())",
-          "id": "a844dba024756ad1",
-          "line": 63,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "CTRL+ALT+TAB",
-          "definition": "o.bind(\"CTRL + ALT + TAB\", \"Focus on next monitor\", hl.dsp.focus({ monitor = \"+1\" }))",
-          "id": "a3aff6c8016c3c42",
-          "line": 65,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "CTRL+ALT+SHIFT+TAB",
-          "definition": "o.bind(\"CTRL + ALT + SHIFT + TAB\", \"Focus on previous monitor\", hl.dsp.focus({ monitor = \"-1\" }))",
-          "id": "4fbeaa418bcedbc1",
-          "line": 66,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CODE:20",
-          "definition": "o.bind(\"SUPER + code:20\", \"Expand window left\", hl.dsp.window.resize({ x = -100, y = 0, relative = true }))",
-          "id": "298b62a6b1d670e2",
-          "line": 68,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CODE:21",
-          "definition": "o.bind(\"SUPER + code:21\", \"Shrink window left\", hl.dsp.window.resize({ x = 100, y = 0, relative = true }))",
-          "id": "9b1243637661fb18",
-          "line": 69,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+CODE:20",
-          "definition": "o.bind(\"SUPER + SHIFT + code:20\", \"Shrink window up\", hl.dsp.window.resize({ x = 0, y = -100, relative = true }))",
-          "id": "e5524fc508da39ce",
-          "line": 70,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+CODE:21",
-          "definition": "o.bind(\"SUPER + SHIFT + code:21\", \"Expand window down\", hl.dsp.window.resize({ x = 0, y = 100, relative = true }))",
-          "id": "314c744093743d95",
-          "line": 71,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+CODE:20",
-          "definition": "o.bind(\"SUPER + ALT + code:20\", \"Expand window left a little\", hl.dsp.window.resize({ x = -25, y = 0, relative = true }))",
-          "id": "94af8144fa34200d",
-          "line": 73,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+CODE:21",
-          "definition": "o.bind(\"SUPER + ALT + code:21\", \"Shrink window left a little\", hl.dsp.window.resize({ x = 25, y = 0, relative = true }))",
-          "id": "7425f7611f0eaef2",
-          "line": 74,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+SHIFT+CODE:20",
-          "definition": "o.bind(\"SUPER + SHIFT + ALT + code:20\", \"Shrink window up a little\", hl.dsp.window.resize({ x = 0, y = -25, relative = true }))",
-          "id": "d0aee7384c473d07",
-          "line": 75,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+SHIFT+CODE:21",
-          "definition": "o.bind(\"SUPER + SHIFT + ALT + code:21\", \"Expand window down a little\", hl.dsp.window.resize({ x = 0, y = 25, relative = true }))",
-          "id": "177a5230f2943963",
-          "line": 76,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+CODE:20",
-          "definition": "o.bind(\"SUPER + CTRL + code:20\", \"Expand window left a lot\", hl.dsp.window.resize({ x = -300, y = 0, relative = true }))",
-          "id": "c64fd777a3033f98",
-          "line": 78,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+CODE:21",
-          "definition": "o.bind(\"SUPER + CTRL + code:21\", \"Shrink window left a lot\", hl.dsp.window.resize({ x = 300, y = 0, relative = true }))",
-          "id": "4bfcbd0427fb499f",
-          "line": 79,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+CODE:20",
-          "definition": "o.bind(\"SUPER + CTRL + SHIFT + code:20\", \"Shrink window up a lot\", hl.dsp.window.resize({ x = 0, y = -300, relative = true }))",
-          "id": "3d50de1ade5c281d",
-          "line": 80,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+CODE:21",
-          "definition": "o.bind(\"SUPER + CTRL + SHIFT + code:21\", \"Expand window down a lot\", hl.dsp.window.resize({ x = 0, y = 300, relative = true }))",
-          "id": "bbaee60bf4080edc",
-          "line": 81,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+MOUSE_DOWN",
-          "definition": "o.bind(\"SUPER + mouse_down\", \"Scroll active workspace forward\", hl.dsp.focus({ workspace = \"m+1\" }))",
-          "id": "f8966ffeacfcfb63",
-          "line": 83,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+MOUSE_UP",
-          "definition": "o.bind(\"SUPER + mouse_up\", \"Scroll active workspace backward\", hl.dsp.focus({ workspace = \"m-1\" }))",
-          "id": "6622c6a667d7dca1",
-          "line": 84,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+MOUSE:272",
-          "definition": "o.bind(\"SUPER + mouse:272\", \"Move window\", hl.dsp.window.drag(), { mouse = true })",
-          "id": "af6b62739011f9dc",
-          "line": 86,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+MOUSE:273",
-          "definition": "o.bind(\"SUPER + mouse:273\", \"Resize window\", hl.dsp.window.resize(), { mouse = true })",
-          "id": "9b6346772da279b9",
-          "line": 87,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+G",
-          "definition": "o.bind(\"SUPER + G\", \"Toggle window grouping\", hl.dsp.group.toggle())",
-          "id": "f370ec5adbc08e6d",
-          "line": 89,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+G",
-          "definition": "o.bind(\"SUPER + ALT + G\", \"Move active window out of group\", hl.dsp.window.move({ out_of_group = true }))",
-          "id": "f8d5c40879d419f4",
-          "line": 90,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+LEFT",
-          "definition": "o.bind(\"SUPER + ALT + LEFT\", \"Move window to group on left\", hl.dsp.window.move({ into_group = \"l\" }))",
-          "id": "bf772c637c30c234",
-          "line": 92,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+RIGHT",
-          "definition": "o.bind(\"SUPER + ALT + RIGHT\", \"Move window to group on right\", hl.dsp.window.move({ into_group = \"r\" }))",
-          "id": "e25fe713652ff35d",
-          "line": 93,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+UP",
-          "definition": "o.bind(\"SUPER + ALT + UP\", \"Move window to group on top\", hl.dsp.window.move({ into_group = \"u\" }))",
-          "id": "34efa17cd97c35d6",
-          "line": 94,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+DOWN",
-          "definition": "o.bind(\"SUPER + ALT + DOWN\", \"Move window to group on bottom\", hl.dsp.window.move({ into_group = \"d\" }))",
-          "id": "21b3e931b8ebabf0",
-          "line": 95,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+TAB",
-          "definition": "o.bind(\"SUPER + ALT + TAB\", \"Next window in group\", hl.dsp.group.next())",
-          "id": "d7ad3005853d61b9",
-          "line": 97,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+SHIFT+TAB",
-          "definition": "o.bind(\"SUPER + ALT + SHIFT + TAB\", \"Previous window in group\", hl.dsp.group.prev())",
-          "id": "3804d04ca7f639e6",
-          "line": 98,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+LEFT",
-          "definition": "o.bind(\"SUPER + CTRL + LEFT\", \"Move grouped window focus left\", hl.dsp.group.prev())",
-          "id": "25ea7ccff84c58d5",
-          "line": 100,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+RIGHT",
-          "definition": "o.bind(\"SUPER + CTRL + RIGHT\", \"Move grouped window focus right\", hl.dsp.group.next())",
-          "id": "5977d27fe5a514e4",
-          "line": 101,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+MOUSE_DOWN",
-          "definition": "o.bind(\"SUPER + ALT + mouse_down\", \"Next window in group\", hl.dsp.group.next())",
-          "id": "d19113fe1ae8c141",
-          "line": 103,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+MOUSE_UP",
-          "definition": "o.bind(\"SUPER + ALT + mouse_up\", \"Previous window in group\", hl.dsp.group.prev())",
-          "id": "ae9def5e547a2b54",
-          "line": 104,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT+CODE:",
-          "definition": "o.bind(\"SUPER + ALT + code:\" .. tostring(index + 9), \"Switch to group window \" .. index, hl.dsp.group.active({ index = index }))",
-          "id": "bb2d1feec09b62fc",
-          "line": 107,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER",
-          "definition": "o.bind(\"SUPER + \" .. slash, \"Monitor scaling up\", \"omarchy-hyprland-monitor-scaling up\")",
-          "id": "7b34854972e50041",
-          "line": 111,
-          "source": "default/hypr/bindings/tiling.lua"
-        },
-        {
-          "chord": "SUPER+ALT",
-          "definition": "o.bind(\"SUPER + ALT + \" .. slash, \"Monitor scaling down\", \"omarchy-hyprland-monitor-scaling down\")",
-          "id": "8f0cafca3a8d4ff3",
-          "line": 112,
-          "source": "default/hypr/bindings/tiling.lua"
-        }
-      ],
-      "path": "default/hypr/bindings/tiling.lua",
-      "sha256": "30b740eb2f1c1e7ecc4d5b8855ea7d2181326111ba4b0352bf01623cf3a70c82"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "SUPER+SPACE",
-          "definition": "o.bind(\"SUPER + SPACE\", \"Omarchy menu\", { menu = \"root\" })",
-          "id": "1286dda7dd0eb0c4",
-          "line": 3,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ALT+SPACE",
-          "definition": "o.bind(\"SUPER + ALT + SPACE\", \"Apps\", { ipc = \"omarchy.dock.apps\" })",
-          "id": "e04903e7502d9f92",
-          "line": 4,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+D",
-          "definition": "o.bind(\"SUPER + D\", \"Agent dialogue\", \"omarchy-voice toggle\")",
-          "id": "e89d857cc1599b5d",
-          "line": 5,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+E",
-          "definition": "o.bind(\"SUPER + CTRL + E\", \"Emojis\", { panel = \"omarchy.emojis\" })",
-          "id": "ebc999ae46ebd8cd",
-          "line": 6,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+C",
-          "definition": "o.bind(\"SUPER + CTRL + C\", \"Capture menu\", { menu = \"capture\" })",
-          "id": "9c7f6d00039ea7d1",
-          "line": 7,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+O",
-          "definition": "o.bind(\"SUPER + CTRL + O\", \"Toggle menu\", { menu = \"toggle\" })",
-          "id": "4cde61563bbec61c",
-          "line": 8,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+H",
-          "definition": "o.bind(\"SUPER + CTRL + H\", \"Hardware menu\", { menu = \"hardware\" })",
-          "id": "e3bdc6bb95d10c7f",
-          "line": 9,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+CODE:201",
-          "definition": "o.bind(\"SUPER + SHIFT + code:201\", \"Omarchy menu\", { menu = \"root\" })",
-          "id": "98b850f74b3fce35",
-          "line": 10,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ESCAPE",
-          "definition": "o.bind(\"SUPER + ESCAPE\", \"System menu\", { menu = \"system\" })",
-          "id": "0d5092fd2aa2bab7",
-          "line": 11,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "XF86POWEROFF",
-          "definition": "o.bind(\"XF86PowerOff\", \"Power menu\", { menu = \"system\" })",
-          "id": "30381e88fd61ebd4",
-          "line": 15,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+K",
-          "definition": "o.bind(\"SUPER + K\", \"Keybindings\", { menu = \"learn.keybindings\" })",
-          "id": "13ecde4136de3c24",
-          "line": 16,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ALT+K",
-          "definition": "o.bind(\"SUPER + ALT + K\", \"Tmux keybindings\", \"omarchy-menu-tmux-keybindings\")",
-          "id": "e8fb76e5852c4c0a",
-          "line": 17,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+K",
-          "definition": "o.bind(\"SUPER + CTRL + K\", \"Herdr keybindings\", \"omarchy-menu-herdr-keybindings\")",
-          "id": "a5aa0bc68dd8d47f",
-          "line": 18,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SPACE",
-          "definition": "o.bind(\"SUPER + CTRL + SPACE\", \"Background switcher\", { menu = \"background\" })",
-          "id": "801fc6ff455a40ee",
-          "line": 20,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+W",
-          "definition": "o.bind(\"SUPER + CTRL + W\", \"Background switcher\", { menu = \"background\" })",
-          "id": "733ad156c8fabec3",
-          "line": 21,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+SPACE",
-          "definition": "o.bind(\"SUPER + SHIFT + CTRL + SPACE\", \"Theme menu\", { menu = \"theme\" })",
-          "id": "b3aa1399c6ae428b",
-          "line": 22,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+T",
-          "definition": "o.bind(\"SUPER + CTRL + T\", \"Theme menu\", { menu = \"theme\" })",
-          "id": "97169545017ee2a2",
-          "line": 23,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+BACKSPACE",
-          "definition": "o.bind(\"SUPER + BACKSPACE\", \"Toggle transparency on a window\", \"omarchy-hyprland-window-transparency-toggle\")",
-          "id": "a17da8a0184c7998",
-          "line": 24,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+BACKSPACE",
-          "definition": "o.bind(\"SUPER + SHIFT + BACKSPACE\", \"Toggle window gaps\", \"omarchy-hyprland-window-gaps-toggle\")",
-          "id": "534303e6e017beb5",
-          "line": 25,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+BACKSPACE",
-          "definition": "o.bind(\"SUPER + CTRL + BACKSPACE\", \"Toggle single-window square aspect\", \"omarchy-hyprland-window-single-square-aspect-toggle\")",
-          "id": "9a5fdf973763f43e",
-          "line": 26,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+COMMA",
-          "definition": "o.bind(\"SUPER + comma\", \"Dismiss, invoke, or focus last notification\", { ipc = \"notifications.act\" })",
-          "id": "68309b799a740629",
-          "line": 30,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+COMMA",
-          "definition": "o.bind(\"SUPER + SHIFT + comma\", \"Dismiss all notifications\", { ipc = \"notifications.dismissAll\" })",
-          "id": "3ee39ca827ef6c13",
-          "line": 31,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+COMMA",
-          "definition": "o.bind(\"SUPER + CTRL + comma\", \"Control notifications with the keyboard\", { ipc = \"notifications.keyboard\" })",
-          "id": "020267d53cf59a3c",
-          "line": 32,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ALT+COMMA",
-          "definition": "o.bind(\"SUPER + ALT + comma\", \"Dismiss last notification\", { ipc = \"notifications.dismissOne\" })",
-          "id": "0189296187f09859",
-          "line": 33,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ALT+SHIFT+COMMA",
-          "definition": "o.bind(\"SUPER + SHIFT + ALT + comma\", \"Open notification history\", { ipc = \"notifications.showHistory\" })",
-          "id": "67a31a73b2f1fa05",
-          "line": 34,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+COMMA",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + comma\", \"Toggle silencing notifications\", { ipc = \"notifications.toggleDnd\" })",
-          "id": "cdf6ec1ebfec5fd2",
-          "line": 35,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+DELETE",
-          "definition": "o.bind(\"SUPER + CTRL + Delete\", \"Toggle laptop display\", \"omarchy-hyprland-monitor-internal toggle\")",
-          "id": "51b69480612e2048",
-          "line": 38,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+DELETE",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + Delete\", \"Toggle laptop display mirroring\", \"omarchy-hyprland-monitor-internal-mirror toggle\")",
-          "id": "8f3e69cb7a2ba6a1",
-          "line": 39,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:ON:LID SWITCH",
-          "definition": "o.bind(\"switch:on:Lid Switch\", nil, \"omarchy-system-lid-close\", { locked = true })",
-          "id": "709c5de92626b19e",
-          "line": 40,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:OFF:LID SWITCH",
-          "definition": "o.bind(\"switch:off:Lid Switch\", nil, \"omarchy-system-lid-open\", { locked = true })",
-          "id": "94503e99b3c86a07",
-          "line": 41,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:ON:APPLE SMC POWER/LID EVENTS",
-          "definition": "o.bind(\"switch:on:Apple SMC power/lid events\", nil, \"omarchy-system-lid-close\", { locked = true })",
-          "id": "6e95f0ac315750b8",
-          "line": 43,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:OFF:APPLE SMC POWER/LID EVENTS",
-          "definition": "o.bind(\"switch:off:Apple SMC power/lid events\", nil, \"omarchy-system-lid-open\", { locked = true })",
-          "id": "605a948b8287b66b",
-          "line": 44,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:ON:CROS_EC_BUTTONS",
-          "definition": "o.bind(\"switch:on:cros_ec_buttons\", nil, \"omarchy-system-lid-close\", { locked = true })",
-          "id": "4ae30c02540cb0c2",
-          "line": 46,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:OFF:CROS_EC_BUTTONS",
-          "definition": "o.bind(\"switch:off:cros_ec_buttons\", nil, \"omarchy-system-lid-open\", { locked = true })",
-          "id": "e9abffc1bc1c174b",
-          "line": 47,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:ON:GPIO-KEYS",
-          "definition": "o.bind(\"switch:on:gpio-keys\", nil, \"omarchy-system-lid-close\", { locked = true })",
-          "id": "080fe49afb8e3074",
-          "line": 49,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SWITCH:OFF:GPIO-KEYS",
-          "definition": "o.bind(\"switch:off:gpio-keys\", nil, \"omarchy-system-lid-open\", { locked = true })",
-          "id": "27fbd0525e6db478",
-          "line": 50,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "PRINT",
-          "definition": "o.bind(\"PRINT\", \"Screenshot\", \"omarchy-capture-screenshot\")",
-          "id": "2b33bcf65f4836f6",
-          "line": 52,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+C",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + C\", \"Screenshot\", \"omarchy-capture-screenshot\")",
-          "id": "5b504739d2c7a25a",
-          "line": 53,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+SHIFT+C",
-          "definition": "o.bind(\"SUPER + SHIFT + CTRL + ALT + C\", \"Screenrecording with no audio\", \"omarchy-capture-screenrecording\")",
-          "id": "6d99345643a2b575",
-          "line": 54,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "ALT+PRINT",
-          "definition": "o.bind(\"ALT + PRINT\", \"Screenrecording\", \"omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord\")",
-          "id": "9c14d9df972d04b6",
-          "line": 55,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ALT+CODE:34",
-          "definition": "o.bind(\"SUPER + ALT + code:34\", \"Make webcam overlay smaller\", \"omarchy-capture-webcam-resize smaller\")",
-          "id": "c1bbd187be94171d",
-          "line": 56,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+ALT+CODE:35",
-          "definition": "o.bind(\"SUPER + ALT + code:35\", \"Make webcam overlay larger\", \"omarchy-capture-webcam-resize larger\")",
-          "id": "2f7e90b641c5a04f",
-          "line": 57,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+PRINT",
-          "definition": "o.bind(\"SUPER + PRINT\", \"Color picker\", \"omarchy-capture-color\")",
-          "id": "7760851899b42187",
-          "line": 58,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+PRINT",
-          "definition": "o.bind(\"SUPER + CTRL + PRINT\", \"Extract text (OCR) from screenshot\", \"omarchy-capture-text\")",
-          "id": "363dff0050412e35",
-          "line": 59,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "OMARCHY-CAPTURE-REGION",
-          "definition": "selection_binds[keys] = hl.bind(keys, hl.dsp.exec_cmd(\"omarchy-capture-region \" .. mode))",
-          "id": "4485a41bf34401d9",
-          "line": 92,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+S",
-          "definition": "o.bind(\"SUPER + CTRL + S\", \"Share\", { menu = \"share\" })",
-          "id": "19d702a631c2a6a7",
-          "line": 113,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL",
-          "definition": "o.bind(\"SUPER + CTRL + \" .. keyboard.key(\"PERIOD\"), \"Transcode\", \"omarchy-transcode\")",
-          "id": "348633611e7d4cee",
-          "line": 115,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+R",
-          "definition": "o.bind(\"SUPER + CTRL + R\", \"Set reminder\", { menu = \"reminder-set\" })",
-          "id": "fd754672dba9cede",
-          "line": 117,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+R",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + R\", \"Show reminders\", \"omarchy-reminder show\")",
-          "id": "cd7b50f39a071b6a",
-          "line": 118,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+R",
-          "definition": "o.bind(\"SUPER + SHIFT + CTRL + R\", \"Clear reminders\", \"omarchy-reminder clear\")",
-          "id": "bb08ef315914f37c",
-          "line": 119,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+T",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + T\", \"Show time\", \"omarchy-notification-time\")",
-          "id": "862a3866519d440e",
-          "line": 121,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+B",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + B\", \"Show battery remaining\", \"omarchy-notification-battery\")",
-          "id": "19552795d2cdbae7",
-          "line": 122,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+W",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + W\", \"Toggle weather\", \"omarchy-notification-weather\")",
-          "id": "72a10bae2d9d296f",
-          "line": 123,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+SHIFT+A",
-          "definition": "o.bind(\"SUPER + SHIFT + CTRL + A\", \"Agent\", \"omarchy-agent --pick\")",
-          "id": "1726d0e7d5092dcf",
-          "line": 125,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+A",
-          "definition": "o.bind(\"SUPER + CTRL + A\", \"Audio\", { panel = \"omarchy.audio\" })",
-          "id": "6d913c9d5c516909",
-          "line": 126,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+B",
-          "definition": "o.bind(\"SUPER + CTRL + B\", \"Bluetooth\", { panel = \"omarchy.bluetooth\" })",
-          "id": "7166bf18eaa0ce5f",
-          "line": 127,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+D",
-          "definition": "o.bind(\"SUPER + CTRL + D\", \"Display\", { panel = \"omarchy.monitor\" })",
-          "id": "51b8c1af99fdfc40",
-          "line": 128,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+D",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + D\", \"Calendar\", { panel = \"omarchy.clock\" })",
-          "id": "d11bfc05e6301369",
-          "line": 129,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+E",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + E\", \"World clock\", { panel = \"omarchy.elsewhen\" })",
-          "id": "a4ee5949b938eb4c",
-          "line": 130,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+N",
-          "definition": "o.bind(\"SUPER + CTRL + N\", \"Network\", { panel = \"omarchy.network\" })",
-          "id": "e0639a2bc2ba2b48",
-          "line": 131,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+P",
-          "definition": "o.bind(\"SUPER + CTRL + P\", \"Power\", { panel = \"omarchy.power\" })",
-          "id": "9210b1a32fb22af0",
-          "line": 132,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+X",
-          "definition": "o.bind(\"SUPER + CTRL + X\", \"Agents\", { panel = \"omarchy.agents\" })",
-          "id": "282e6d8e8d5905ea",
-          "line": 133,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+SHIFT+T",
-          "definition": "o.bind(\"SUPER + SHIFT + T\", \"Activity\", { tui = \"btop\" })",
-          "id": "9d97ca3a8c38b743",
-          "line": 134,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "",
-          "definition": "o.bind(",
-          "id": "9503f18efaf81ec7",
-          "line": 141,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+Z",
-          "definition": "o.bind(\"SUPER + CTRL + Z\", \"Zoom in\", function()",
-          "id": "5b009772d0cd76d9",
-          "line": 148,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+ALT+Z",
-          "definition": "o.bind(\"SUPER + CTRL + ALT + Z\", \"Reset zoom\", function()",
-          "id": "2a1c201a241b093b",
-          "line": 153,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
-          "chord": "SUPER+CTRL+L",
-          "definition": "o.bind(\"SUPER + CTRL + L\", \"Lock system\", \"omarchy-system-lock\")",
-          "id": "a8061b2ee9ae664a",
-          "line": 157,
-          "source": "default/hypr/bindings/utilities.lua"
-        }
-      ],
-      "path": "default/hypr/bindings/utilities.lua",
-      "sha256": "f1339b061f8dbbb3a95f80bf986583188307b7024d16db5e22c1addab8749f6b"
-    },
-    {
-      "inventory": [],
-      "path": "shell/Commons/Util.qml",
-      "sha256": "889658b99b49aace6c6d52fb331eadd000731d6267fa43e3c7003ad020b41d36"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/agents/Panel.qml",
-      "sha256": "52771076440f9e41f5e0caae34aa44be30acd93a57f78fbb0e33c619f4bb5076"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/bar/Bar.qml",
-      "sha256": "dadbd0c47eee29057df841a28fc12046b734d1cfe9bf7031c9e38ca88e7437b9"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/bar/widgets/Indicators.qml",
-      "sha256": "3d649a141611ace867fe161213f26cc8bc6ee86c73945c29ccc3b0056d2db6ed"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/image-picker/ImagePicker.qml",
-      "sha256": "7ce433c11250724d5aa9d465d7f230d12d118b87b38cc0d656d8bd160c373f72"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/menu/Menu.qml",
-      "sha256": "8e4cd11bdbdab78a225bb359169abfee2dd2dfbb6849ff80448c0b028a450a1a"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "+ \" | awk '/^[A-Za-z]/ { provides = ($0 ~ /^Provides/); sub(/^[^:]*: /, \\\"\\\") }\"",
-          "id": "4bbb08cc7bf9af93",
-          "line": 550,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ ' provides && $0 != \"None\" { n = split($0, p, \" \");'",
-          "id": "3a781b03a59c9e47",
-          "line": 551,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ ' for (i = 1; i <= n; i++) { sub(/[<>=].*/, \"\", p[i]); print p[i] } }\\' && echo /; } 2>/dev/null'",
-          "id": "513724df2a00aee7",
-          "line": 552,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ '__omarchy_pkg_db=${__omarchy_pkg_db%/}\\n'",
-          "id": "494ac04a60845434",
-          "line": 556,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ '__omarchy_pkg_cache=${XDG_RUNTIME_DIR:+$XDG_RUNTIME_DIR/omarchy-menu-packages}\\n'",
-          "id": "ff35fd92194208c4",
-          "line": 557,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ ' && { IFS= read -r __omarchy_pkg_line && [[ $__omarchy_pkg_line == \"$__omarchy_pkg_stamp\" ]]'",
-          "id": "48a72bf461c7fd60",
-          "line": 562,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ '  if ((${#__omarchy_pkg_names[@]})) && [[ ${__omarchy_pkg_names[-1]} == \"/\" ]]; then unset \"__omarchy_pkg_names[-1]\"; else __omarchy_pkg_stamp=\"\"; fi\\n'",
-          "id": "518851b4fdd52bcb",
-          "line": 568,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ '    { printf \"%s\\\\n\" \"$__omarchy_pkg_stamp\" \"${__omarchy_pkg_names[@]}\" >\"$__omarchy_pkg_cache.$$\"'",
-          "id": "d77be2e1dde0f255",
-          "line": 571,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ 'for __omarchy_pkg in \"${__omarchy_pkg_names[@]}\"; do __omarchy_pkgs[$__omarchy_pkg]=1; done\\n'",
-          "id": "6a9786547c4e157b",
-          "line": 581,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ '__omarchy_pkg_has() { [[ -n ${__omarchy_pkgs[$1]-} ]] && return 0; '",
-          "id": "268805152a425816",
-          "line": 582,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ '[[ $1 == *[\\\\<\\\\>=]* ]] && { pacman -Q \"$1\" &>/dev/null; return; }; return 1; }\\n'",
-          "id": "b11011b241c16637",
-          "line": 583,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ 'omarchy-pkg-present() { local p; for p in \"$@\"; do __omarchy_pkg_has \"$p\" || return 1; done; return 0; }\\n'",
-          "id": "12c0d1fa72b875cc",
-          "line": 584,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ 'omarchy-pkg-missing() { local p; for p in \"$@\"; do __omarchy_pkg_has \"$p\" || return 0; done; return 1; }\\n'",
-          "id": "ccbce302c72f33fc",
-          "line": 585,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ 'omarchy-cmd-present() { local c; for c in \"$@\"; do command -v \"$c\" &>/dev/null || return 1; done; return 0; }\\n'",
-          "id": "b633dec23616a4bd",
-          "line": 586,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ 'omarchy-cmd-missing() { local c; for c in \"$@\"; do command -v \"$c\" &>/dev/null || return 0; done; return 1; }\\n'",
-          "id": "3c4a5c88c9f71c74",
-          "line": 587,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"exec {\" + fd + \"}<&-\\n\"",
-          "id": "eef6bc1fbf4cf264",
-          "line": 616,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ value + \"=${\" + value + \"%\\\"${\" + value + \"##*[!$'\\\\n']}\\\"}\\n\"",
-          "id": "a42f0c6cf16bcab4",
-          "line": 617,
-          "source": "shell/plugins/menu/MenuModel.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ 'for __omarchy_group in \"${__omarchy_groups[@]}\"; do wait \"$__omarchy_group\" || __omarchy_failed=1; done\\n'",
-          "id": "8bfb51fb1296b898",
-          "line": 684,
-          "source": "shell/plugins/menu/MenuModel.js"
-        }
-      ],
-      "path": "shell/plugins/menu/MenuModel.js",
-      "sha256": "5f40e079e4e1828a0597989eafcfd31b78d39402a690bd81bc46350a041f030e"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/notifications/Service.qml",
-      "sha256": "ad62ac4369cdbe5c404ab7d205bc789baf142c3d44da5c61675a0afcdc14d185"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/panels/audio/Panel.qml",
-      "sha256": "f3d92e579842961be381d3467df20c9281fb691aec9df4a1c99e8d8f132b3a05"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/panels/bluetooth/Panel.qml",
-      "sha256": "afe356faf03126e86d5792eab6fa648d0dc11d49c56574c0be3123ee4b9d85e5"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "+ \"&latitude=\" + points.map(function(p) { return p.lat }).join(\",\")",
-          "id": "6cf39c8047e3314e",
-          "line": 970,
-          "source": "shell/plugins/panels/elsewhen/Model.js"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"&longitude=\" + points.map(function(p) { return p.lon }).join(\",\")",
-          "id": "06065b26163a82b4",
-          "line": 971,
-          "source": "shell/plugins/panels/elsewhen/Model.js"
-        }
-      ],
-      "path": "shell/plugins/panels/elsewhen/Model.js",
-      "sha256": "58daf3700f388c9fe9c7c6c3c22769ff00d40a6ebe12615e85de601dc80c4467"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/panels/elsewhen/Panel.qml",
-      "sha256": "f0f5fff116cb4cc144971afa50c84901e97c67896109705e56d2d53bc1eec94d"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/panels/network/Panel.qml",
-      "sha256": "b700b7acb7bad10ebf8946360942d912f1aaad832aac8e3e24583280698c3e11"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/panels/tailscale/Panel.qml",
-      "sha256": "e7bca26278f57b6e9c09133b81601aaf485f7016585bdd5b5e5827deea229513"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/services/media/Service.qml",
-      "sha256": "23e4c4fcd4d99fdac20cd812e5b61e2160b14f500f99416550f00c54c4460a0a"
-    },
-    {
-      "inventory": [],
-      "path": "shell/services/AppLibrary.qml",
-      "sha256": "d8ee4be7f0f9c1b1502b1420ee37368b8a0d3b1f28b2ef8df5253b795eddf710"
-    },
-    {
-      "inventory": [],
-      "path": "shell/services/PluginRegistry.qml",
-      "sha256": "cd6449f4bd5410ad4d786a5462f2c9c9dac5d0160e40b59c3d4954387262988e"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "GlobalShortcut {",
-          "id": "794b25910b67a28a",
-          "line": 1918,
-          "name": "modelData.name",
-          "source": "shell/shell.qml"
-        }
-      ],
-      "path": "shell/shell.qml",
-      "sha256": "d13f15000ad667efca06a6b48c1ad4d8dbe6176e4250023004bbeb4add66a624"
     }
   ]
 }

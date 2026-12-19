@@ -207,5 +207,26 @@ class CategoryMoveShortcutTests(unittest.TestCase):
             self.assertIn("add data/keybindings.json", "\n".join(contribution_problems(root, base)))
 
 
+class CatalogueLedgerTests(unittest.TestCase):
+    def test_shipped_qml_ledger_entries_match_their_files(self):
+        # The CI check reads committed history only, so a QML edit committed
+        # without its ledger update passes locally and fails in CI. Compare
+        # every shipped QML source in every ledger against the working tree.
+        import hashlib
+        import json
+        root = Path(__file__).resolve().parents[1]
+        stale = []
+        for ledger_path in sorted((root / "subshells").glob("*/data/keybindings.json")):
+            item = ledger_path.parent.parent
+            for source in json.loads(ledger_path.read_text())["sources"]:
+                file = item / source["path"]
+                if not source["path"].endswith(".qml") or not file.is_file():
+                    continue
+                data = file.read_bytes()
+                if source["sha256"] != hashlib.sha256(data).hexdigest() or source["inventory"] != binding_inventory(source["path"], data):
+                    stale.append(f"{item.name}: {source['path']}")
+        self.assertEqual(stale, [], "stale ledger entries; update data/keybindings.json, announce and rebuild")
+
+
 if __name__ == "__main__":
     unittest.main()
