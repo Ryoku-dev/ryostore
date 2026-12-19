@@ -12,7 +12,23 @@ Singleton {
     function trimFileProtocol(str) {
         let s = str;
         if (typeof s !== "string") s = str.toString(); // Convert to string if it's an url or whatever
-        return s.replace(/^file:\/\//, "").replace(/^file:/, "");
+        if (!s.startsWith("file:")) return s;
+        return s.replace(/^file:\/\//, "").replace(/^file:/, "")
+            // QUrl's pretty-decoded form keeps reserved characters and ASCII
+            // controls escaped. Decode once, including literal percent signs.
+            .replace(/%(23|25|3F|0[1-9A-F]|1[0-9A-F]|7F)/gi, code => decodeURIComponent(code));
+    }
+
+    /**
+     * The URL of a file path: `#`, `?` and `%` in its name would end or change the path of the URL.
+     * A value that already is a URL comes back as it is.
+     * @param {string} str
+     * @returns {string}
+     */
+    function fileUrl(str) {
+        const s = String(str ?? "");
+        if (!s.startsWith("/")) return s;
+        return "file://" + s.replace(/[%#?\u0001-\u001f\u007f]/g, encodeURIComponent);
     }
 
     /**

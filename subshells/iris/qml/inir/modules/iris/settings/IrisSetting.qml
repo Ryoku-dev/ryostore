@@ -40,6 +40,8 @@ Item {
     // (a white card on lacquer), and its name stays in the ink.
     // The Settings layout that hosts this row (Folio): its controls take that voice.
     property string voice: ""
+    property bool desktopEditor: false
+    property bool draftOnly: false
     readonly property bool platePick: IrisStyle.plateSelection
     function pickFill(selected: bool, hovered: bool): color {
         if (selected && root.platePick)
@@ -59,15 +61,20 @@ Item {
         const pick = root.choices.find(entry => String(entry.value) === String(root.value))
         return pick?.detail ? Translation.tr(String(pick.detail)) : ""
     }
-    function commit(next: var): void { IrisOptions.commit(root.spec, next) }
+    function commit(next: var): void {
+        if (root.draftOnly) { root.spec.set(next); return }
+        if (root.desktopEditor && root.spec.path) DesktopEditHistory.trackBasePaths([root.spec.path])
+        IrisOptions.commit(root.spec, next)
+    }
     // A range shows the drag's own value while it moves. Its consumers see it live (Config.previewNestedValue: no
     // revision, no file write); the drag writes once, on release. A value the palette solver or Niri reads is not
     // previewed at all: each step would solve and recolour the whole shell, or rewrite Niri's config.
     property real dragValue: NaN
     readonly property var shownValue: Number.isFinite(root.dragValue) ? root.dragValue : root.value
     readonly property bool livePath: !root.spec.comp && !root.spec.bundle && String(root.spec.path ?? "").length > 0
-        && !/^iris\.appearance\.tune\.|^iris\.widgets\.vibrance$|^appearance\./.test(String(root.spec.path))
+        && !/^iris\.appearance\.tune\.|^iris\.appearance\.intensity$|^appearance\./.test(String(root.spec.path))
     function previewDrag(): void {
+        if (root.draftOnly && Number.isFinite(root.dragValue)) { root.spec.set(root.dragValue); return }
         // The island's Undo goes back to the value before the drag, not to one of its steps.
         if (Number.isFinite(root.dragValue) && root.livePath) { IrisOptions.hold(root.spec); Config.previewNestedValue(root.spec.path, root.dragValue) }
     }
@@ -492,7 +499,7 @@ Item {
                             width: Math.min(parent.width, (figure.editing ? parent.width : figureText.contentWidth)) + Math.round(12 * root.d)
                             height: parent.height
                             radius: IrisStyle.radiusChip
-                            color: figure.editing ? IrisStyle.fill : figureHover.hovered ? IrisStyle.fillQuiet : "transparent"
+                            color: figure.editing ? IrisStyle.fill : figureHover.hovered ? IrisStyle.quietHover : "transparent"
                             border.width: figure.editing ? 1 : 0
                             border.color: IrisStyle.tintBorder(IrisStyle.accent)
                             Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
@@ -692,14 +699,12 @@ Item {
         }
     }
 
-    Rectangle {
+    IrisHairline {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.leftMargin: 16 * root.d
-        height: 1
         visible: !root.last
-        color: IrisStyle.hairline
     }
 
     Component {
@@ -1048,10 +1053,24 @@ Item {
         Item {
             id: faces
             readonly property real gap: Math.round(10 * root.d)
-            readonly property int columns: width >= 640 * root.d ? 3 : width >= 400 * root.d ? 2 : 1
+            readonly property int columns: width >= 640 * root.d * Math.max(1, IrisStyle.typeScale) ? 3 : width >= 400 * root.d * Math.max(1, IrisStyle.typeScale) ? 2 : 1
             readonly property real cardWidth: Math.floor((width - (faces.columns - 1) * faces.gap) / faces.columns)
-            readonly property real cardHeight: Math.round(138 * root.d)
-            implicitHeight: Math.ceil(root.choices.length / faces.columns) * (faces.cardHeight + faces.gap) - faces.gap
+            property int generation: 0
+            readonly property var rowHeights: {
+                faces.generation
+                const rows = []
+                for (let i = 0; i < faceCards.count; i++) {
+                    const row = Math.floor(i / faces.columns)
+                    rows[row] = Math.max(rows[row] ?? 0, Math.round(77 * root.d + (faceCards.itemAt(i)?.captionHeight ?? Math.round(45 * root.d))))
+                }
+                return rows
+            }
+            function rowOffset(row: int): real {
+                let y = 0
+                for (let i = 0; i < row; i++) y += (faces.rowHeights[i] ?? 0) + faces.gap
+                return y
+            }
+            implicitHeight: Math.max(0, faces.rowOffset(faces.rowHeights.length) - faces.gap)
             // What a face reads of the Island, at a preview's size.
             QtObject {
                 id: sample
@@ -1079,25 +1098,34 @@ Item {
                 }
             }
             Repeater {
+                id: faceCards
                 model: root.choices
+                onItemAdded: faces.generation++
+                onItemRemoved: faces.generation++
                 Item {
                     id: faceCard
                     required property var modelData
                     required property int index
                     readonly property bool selected: root.value === faceCard.modelData.value
                     x: (faceCard.index % faces.columns) * (faces.cardWidth + faces.gap)
-                    y: Math.floor(faceCard.index / faces.columns) * (faces.cardHeight + faces.gap)
+                    y: faces.rowOffset(Math.floor(faceCard.index / faces.columns))
                     width: faces.cardWidth
-                    height: faces.cardHeight
-                    scale: faceTap.pressed ? IrisStyle.pressScale(0.98) : 1
-                    Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
+                    height: faces.rowHeights[Math.floor(faceCard.index / faces.columns)] ?? Math.round(128 * root.d)
+                    readonly property real captionHeight: captions.implicitHeight
+                    activeFocusOnTab: true
+                    Keys.onReturnPressed: root.commit(faceCard.modelData.value)
+                    Keys.onSpacePressed: root.commit(faceCard.modelData.value)
+                    Accessible.onPressAction: root.commit(faceCard.modelData.value)
                     Accessible.role: Accessible.RadioButton
                     Accessible.name: Translation.tr(root.spec.label) + ": " + Translation.tr(faceCard.modelData.label)
                     Accessible.checked: faceCard.selected
-                    Rectangle {
+                    IrisPlate {
                         anchors.fill: parent
                         radius: IrisStyle.radiusTile
-                        color: faceCard.selected ? IrisStyle.tintFill(IrisStyle.accent) : faceHover.hovered ? IrisStyle.fill : IrisStyle.fillQuiet
+                        lit: faceCard.selected
+                        color: faceTap.pressed ? IrisStyle.fillActive : faceCard.selected && faceHover.hovered ? IrisStyle.tintFillHover(IrisStyle.accent) : root.pickFill(faceCard.selected, faceHover.hovered)
+                        border.width: faceCard.activeFocus ? Math.max(1, Math.round(root.d)) : 0
+                        border.color: IrisStyle.accent
                         Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
                     }
                     ClippingRectangle {
@@ -1105,15 +1133,15 @@ Item {
                         x: Math.round(7 * root.d)
                         y: Math.round(7 * root.d)
                         width: parent.width - 2 * x
-                        height: Math.round(66 * root.d)
+                        height: Math.round(52 * root.d)
                         radius: IrisStyle.concentric(IrisStyle.radiusTile, x, IrisStyle.radiusRow)
                         color: IrisStyle.surfaceHighOpaque
                         Rectangle {
                             id: body
                             readonly property real want: (faceLoader.item?.contentWidth ?? 120 * root.d) + Math.round(26 * root.d)
                             anchors.horizontalCenter: parent.horizontalCenter
-                            y: Math.round(10 * root.d)
-                            width: Math.min(screen.width - Math.round(16 * root.d), body.want)
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: Math.min(screen.width - Math.round(12 * root.d), body.want)
                             height: sample.compactHeight
                             radius: height / 2
                             color: IrisStyle.bodySurface
@@ -1132,19 +1160,38 @@ Item {
                         }
                     }
                     Column {
+                        id: captions
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.top: screen.bottom
                         anchors.margins: Math.round(10 * root.d)
                         anchors.topMargin: Math.round(8 * root.d)
                         spacing: Math.round(1 * root.d)
-                        IrisText {
+                        Item {
                             width: parent.width
-                            text: Translation.tr(faceCard.modelData.label)
-                            color: faceCard.selected ? IrisStyle.accent : IrisStyle.text
-                            font.pixelSize: IrisStyle.typeLabel
-                            font.weight: IrisStyle.weight(Font.DemiBold)
-                            elide: Text.ElideRight
+                            implicitHeight: faceName.implicitHeight + Math.round(6 * root.d)
+                            IrisPlate {
+                                anchors.left: parent.left
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: Math.min(parent.width, faceName.implicitWidth + Math.round(18 * root.d))
+                                height: parent.height
+                                radius: IrisStyle.capsule(height)
+                                lit: faceCard.selected
+                                color: faceCard.selected ? IrisStyle.tintFillHover(IrisStyle.accent) : "transparent"
+                                Behavior on color { ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
+                            }
+                            IrisText {
+                                id: faceName
+                                anchors.left: parent.left
+                                anchors.leftMargin: Math.round(9 * root.d)
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: Math.max(0, parent.width - Math.round(18 * root.d))
+                                text: Translation.tr(faceCard.modelData.label)
+                                color: IrisStyle.text
+                                font.pixelSize: IrisStyle.typeLabel
+                                font.weight: IrisStyle.weight(Font.DemiBold)
+                                wrapMode: Text.WordWrap
+                            }
                         }
                         IrisText {
                             width: parent.width
@@ -1152,9 +1199,17 @@ Item {
                             color: IrisStyle.textTertiary
                             font.pixelSize: IrisStyle.typeFootnote
                             wrapMode: Text.WordWrap
-                            maximumLineCount: 2
-                            elide: Text.ElideRight
+
                         }
+                    }
+                    MaterialSymbol {
+                        anchors.top: screen.top
+                        anchors.right: screen.right
+                        anchors.margins: Math.round(6 * root.d)
+                        visible: faceCard.selected
+                        text: "check_circle"
+                        iconSize: Math.round(16 * root.d)
+                        color: IrisStyle.accent
                     }
                     HoverHandler { id: faceHover; cursorShape: Qt.PointingHandCursor }
                     TapHandler { id: faceTap; onTapped: root.commit(faceCard.modelData.value) }
@@ -1173,9 +1228,11 @@ Item {
             // Thumbnails, not posters: spread over the row they ate a third of Style (his 10-30).
             // The installed Designs, then one card that opens the Hub on its Designs.
             readonly property int cards: root.choices.length + 1
+            readonly property int columns: root.desktopEditor ? Math.min(designs.cards, Math.max(1, Math.floor((width + gap) / (132 * root.d + gap)))) : designs.cards
             readonly property real cardWidth: Math.min(Math.round(216 * root.d),
-                Math.floor((width - (designs.cards - 1) * designs.gap) / Math.max(1, designs.cards)))
-            implicitHeight: Math.round(designs.cardWidth * 0.56)
+                Math.floor((width - (designs.columns - 1) * designs.gap) / designs.columns))
+            readonly property real cardHeight: Math.round(designs.cardWidth * 0.56)
+            implicitHeight: Math.ceil(designs.cards / designs.columns) * (designs.cardHeight + designs.gap) - designs.gap
 
             Repeater {
                 model: root.choices
@@ -1184,9 +1241,10 @@ Item {
                     required property var modelData
                     required property int index
                     readonly property bool selected: root.value === designCard.modelData.value
-                    x: designCard.index * (designs.cardWidth + designs.gap)
+                    x: designCard.index % designs.columns * (designs.cardWidth + designs.gap)
+                    y: Math.floor(designCard.index / designs.columns) * (designs.cardHeight + designs.gap)
                     width: designs.cardWidth
-                    height: Math.round(designCard.width * 0.56)
+                    height: designs.cardHeight
                     scale: designTap.pressed ? IrisStyle.pressScale(0.98) : 1
                     Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
                     Accessible.role: Accessible.RadioButton
@@ -1241,9 +1299,10 @@ Item {
             }
             Item {
                 id: moreCard
-                x: root.choices.length * (designs.cardWidth + designs.gap)
+                x: root.choices.length % designs.columns * (designs.cardWidth + designs.gap)
+                y: Math.floor(root.choices.length / designs.columns) * (designs.cardHeight + designs.gap)
                 width: designs.cardWidth
-                height: Math.round(moreCard.width * 0.56)
+                height: designs.cardHeight
                 scale: moreTap.pressed ? IrisStyle.pressScale(0.98) : 1
                 Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
                 Accessible.role: Accessible.Button

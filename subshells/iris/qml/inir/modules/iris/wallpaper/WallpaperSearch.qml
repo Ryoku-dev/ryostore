@@ -106,6 +106,7 @@ Rectangle {
         font.pixelSize: IrisStyle.typeLabel
         clip: true
         focus: true
+        Component.onCompleted: field.text = root.engine.query
         onTextChanged: root.engine.setQuery(field.text.trim().length === 0 ? "" : field.text.trim())
         Keys.onPressed: event => {
             if (event.key === Qt.Key_Escape && field.text.length > 0) { field.text = ""; event.accepted = true; return }

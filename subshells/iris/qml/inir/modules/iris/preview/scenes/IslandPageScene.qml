@@ -289,7 +289,7 @@ PreviewScene {
                                 title: ({ profile: SystemInfo.displayName || SystemInfo.username || Translation.tr("You"),
                                     context: pageRoot.lastWindow?.title || Translation.tr("Current app"),
                                     workspaces: Translation.tr("Workspaces"), agenda: Translation.tr("Up next"), modules: Translation.tr("Modules") })[desktopBlock.modelData] ?? ""
-                                detail: ({ profile: Translation.tr("Up %1").arg(DateTime.uptime), context: AppSearch.lookupDesktopEntry(pageRoot.lastWindow?.app_id ?? "")?.name || Translation.tr("Workspace"), workspaces: Translation.tr("Tap one to go there"),
+                                detail: ({ profile: Translation.tr("Up %1").arg((DateTime.uptimeDisplay ?? DateTime.uptime)), context: AppSearch.lookupDesktopEntry(pageRoot.lastWindow?.app_id ?? "")?.name || Translation.tr("Workspace"), workspaces: Translation.tr("Tap one to go there"),
                                     agenda: Translation.tr("This week is clear"), modules: Translation.tr("Your desktop widgets") })[desktopBlock.modelData] ?? ""
                             }
                         }

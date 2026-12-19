@@ -4,6 +4,7 @@ import QtQuick
 import shell.barkit as PlatformShape
 import Quickshell.Widgets
 import inir.services
+import inir.services.deferred
 import inir.modules.common
 import inir.modules.common.functions
 import inir.modules.common.widgets
@@ -32,7 +33,9 @@ Flickable {
     WheelHandler {
         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         onWheel: event => {
-            const delta = event.pixelDelta.x || event.pixelDelta.y || (event.angleDelta.y || event.angleDelta.x) / 2
+            // A touchpad (in phases) by its pixels; a wheel by its notches: Qt on Wayland gives a notch 15 px too.
+            const delta = event.phase !== Qt.NoScrollPhase && (event.pixelDelta.x || event.pixelDelta.y)
+                ? (event.pixelDelta.x || event.pixelDelta.y) : (event.angleDelta.y || event.angleDelta.x) / 2
             root.contentX = Math.max(0, Math.min(Math.max(0, root.contentWidth - root.width), root.contentX - delta))
         }
     }
@@ -194,7 +197,7 @@ Flickable {
                 id: seriesChip
                 required property var modelData
                 anchors.verticalCenter: strip.verticalCenter
-                artwork: String(seriesChip.modelData.imageSmall ?? "")
+                artwork: typeof AnimeService.coverSource === "function" ? AnimeService.coverSource(String(seriesChip.modelData.imageSmall || seriesChip.modelData.image || "")) : ""
                 label: root.engine.seriesLabel(seriesChip.modelData)
                 labelCap: Math.round(170 * root.d)
                 selected: root.engine.series?.id === seriesChip.modelData.id

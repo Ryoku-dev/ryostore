@@ -20,6 +20,7 @@ Grid {
     readonly property var items: SystemTray.items.values.filter(item => item && item.id
         && (!(Config.options?.iris?.tray?.hidePassive ?? false) || item.status !== Status.Passive))
     signal cellHover(bool on)
+    signal menuShown(bool on)
 
     columns: root.vertical ? 1 : Math.max(1, root.items.length)
     spacing: Math.round(4 * IrisStyle.density)
@@ -53,7 +54,10 @@ Grid {
                 cursorShape: Qt.PointingHandCursor
                 onHoveredChanged: root.cellHover(hover.hovered)
             }
-            Component.onDestruction: if (hover.hovered) root.cellHover(false)
+            Component.onDestruction: {
+                if (hover.hovered) root.cellHover(false)
+                if (menu.opened) root.menuShown(false)
+            }
             IrisBubbleGrip {
                 id: grip
                 anchors.fill: parent
@@ -65,13 +69,17 @@ Grid {
                 holdLifts: !IrisState.edit
                 pullDistance: IrisState.edit ? 6 * IrisStyle.density : 0
                 onTapped: {
-                    if (IrisState.edit) return
+                    if (IrisState.edit) {
+                        IrisState.editSelection = IrisState.editSelection === "extra-tray" ? "" : "extra-tray"
+                        return
+                    }
                     cell.primary()
                 }
             }
             MouseArea {
                 id: clicks
                 anchors.fill: parent
+                enabled: !(root.draggable && IrisState.edit)
                 acceptedButtons: root.draggable ? Qt.RightButton | Qt.MiddleButton : Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
                 onClicked: event => {
                     const item = cell.modelData
@@ -82,6 +90,7 @@ Grid {
                 }
             }
             WheelHandler {
+                enabled: !(root.draggable && IrisState.edit)
                 acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                 onWheel: event => cell.modelData?.scroll(event.angleDelta.y || event.angleDelta.x, event.angleDelta.y === 0)
             }
@@ -92,6 +101,7 @@ Grid {
                 opensToward: root.menuToward
                 title: String(cell.modelData?.tooltipTitle || cell.modelData?.title || cell.modelData?.id || "")
                 icon: cell.modelData ? TrayService.getSafeIcon(cell.modelData) : ""
+                onOpenedChanged: root.menuShown(menu.opened)
             }
             Accessible.role: Accessible.Button
             Accessible.name: String(cell.modelData?.tooltipTitle || cell.modelData?.title || cell.modelData?.id || "")

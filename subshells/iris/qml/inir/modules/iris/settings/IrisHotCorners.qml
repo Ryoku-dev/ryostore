@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import inir
 import Quickshell
 import inir.services
 import inir.modules.common
@@ -83,14 +84,12 @@ Column {
                 anchors.margins: Math.max(2, Math.round(3 * root.d))
                 clip: true
 
-                Image {
+                IrisWallpaperView {
+                    reuseBackdrop: true
                     anchors.fill: parent
-                    source: Wallpapers.effectiveWallpaperUrl
-                    sourceSize.width: Math.round(480 * root.d)
-                    fillMode: Image.PreserveAspectCrop
-                    asynchronous: true
-                    cache: true
-                    smooth: true
+                    screen: GlobalStates.focusedScreen
+                    live: false
+                    decodeSize: Qt.size(Math.round(480 * root.d), 0)
                 }
                 // The wallpaper steps back so the four corners are what is read.
                 Rectangle {
