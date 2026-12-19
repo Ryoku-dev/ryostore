@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Widgets
 import "../../services"
 import "../../modules/common"
 import "../../../modules/common/functions"
@@ -18,7 +17,7 @@ import "../FileManagerFormat.js" as Fmt
  * live date, real free disk space + active transfers summary, global search form,
  * quick navigation pills (Downloads/Pictures/Projects), and Customize Home button.
  */
-ClippingRectangle {
+Rectangle {
     id: root
 
     required property var store
@@ -39,7 +38,7 @@ ClippingRectangle {
         const list = FileManagerService.roots ?? [];
         for (let i = 0; i < list.length; i++) {
             const r = list[i];
-            if (r.type === "disk" && r.mounted !== false && Number(r.total ?? 0) > 0)
+            if (r.type === "disk")
                 sum += Math.max(0, Number(r.total ?? 0) - Number(r.used ?? 0));
         }
         return sum;
@@ -59,6 +58,7 @@ ClippingRectangle {
 
     radius: 28
     color: FileManagerStyle.colPrimaryContainer
+    clip: true
 
     // Decorative clipped M3E shape ornaments
     MaterialShape {
@@ -177,7 +177,6 @@ ClippingRectangle {
                     TextInput {
                         id: heroSearch
                         Layout.fillWidth: true
-                        Layout.fillHeight: true
                         verticalAlignment: TextInput.AlignVCenter
                         color: FileManagerStyle.colOnPrimaryContainer
                         selectionColor: FileManagerStyle.colPrimary
@@ -186,10 +185,6 @@ ClippingRectangle {
                         font.pixelSize: 14
                         font.weight: Font.Medium
                         clip: true
-
-                        HoverHandler {
-                            cursorShape: Qt.IBeamCursor
-                        }
 
                         onAccepted: {
                             const q = text.trim();

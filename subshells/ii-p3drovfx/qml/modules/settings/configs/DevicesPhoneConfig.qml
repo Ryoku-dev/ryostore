@@ -308,6 +308,7 @@ Item {
         id: subPageOverlay
         anchors.fill: parent
         z: 10
+        asynchronous: false
     }
 
     component HeroStatusPill: Rectangle {

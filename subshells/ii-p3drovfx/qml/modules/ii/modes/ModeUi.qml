@@ -235,10 +235,6 @@ Singleton {
                 ? Translation.tr("%1 focused").arg(what)
                 : Translation.tr("%1 running").arg(what);
         }
-        case "process": {
-            const names = root.listText(t.names);
-            return names.length ? Translation.tr("%1 running").arg(names) : Translation.tr("Program (none chosen)");
-        }
         case "game":
             return t.when === "focused" ? Translation.tr("A game is focused") : Translation.tr("A game is running");
         case "battery": {
@@ -476,7 +472,7 @@ Singleton {
     function modeStatus(m) {
         if (!m)
             return "";
-        if (Modes.activeIds.includes(m.id)) {
+        if (Modes.activeModeId === m.id) {
             if (Modes.activeEndsAt > 0)
                 return Translation.tr("On · ends %1").arg(root.clock(Modes.activeEndsAt));
             return Translation.tr("On · since %1").arg(root.clock(Modes.activeSince));
@@ -493,7 +489,7 @@ Singleton {
     function modeHeaderStatus(m) {
         if (!m)
             return "";
-        if (Modes.activeIds.includes(m.id)) {
+        if (Modes.activeModeId === m.id) {
             const since = root.clock(Modes.activeSince);
             const by = Modes.sourceText(Modes.activeSource);
             const base = Translation.tr("Started %1 · %2").arg(by).arg(since);

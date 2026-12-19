@@ -65,8 +65,8 @@ WindowDialog {
         dialog.capturing = true;
         dialog.captureError = "";
         // The settings window is in front of everything worth photographing.
-        // Suspending for screenshot hides the window without closing the app.
-        GlobalStates.settingsSuspendedForScreenshot = true;
+        // Hiding it keeps the page and this dialog alive — the window is only
+        // unloaded seconds later, and reopening stops that timer.
         GlobalStates.settingsOpen = false;
         captureDelay.restart();
     }
@@ -101,7 +101,6 @@ WindowDialog {
         onExited: (code, status) => {
             dialog.capturing = false;
             GlobalStates.settingsOpen = true;
-            GlobalStates.settingsSuspendedForScreenshot = false;
             if (code !== 0) {
                 dialog.captureError = Translation.tr("The screenshot could not be taken. Is grim installed?");
                 return;

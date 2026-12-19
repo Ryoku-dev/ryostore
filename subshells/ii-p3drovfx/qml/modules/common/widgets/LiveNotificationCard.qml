@@ -58,7 +58,7 @@ ColumnLayout {
             MaterialSymbol {
                 anchors.centerIn: parent
                 visible: appIconImage.status !== Image.Ready
-                text: root.live?.iconName || "smartphone"
+                text: "smartphone"
                 iconSize: 22 * root.zoom
                 color: root.colFg
             }
@@ -245,26 +245,15 @@ ColumnLayout {
         visible: (root.live?.indeterminate ?? false) && root.visible
     }
 
-    // A phone relay opens on the phone; a shell job may bring its own action
-    // (`actionLabel`, `actionIcon`, `onAction`); anything else has no button.
-    readonly property bool _phoneRelay: (root.live?.publicId ?? "") !== ""
-    readonly property bool _ownAction: (root.live?.actionLabel ?? "") !== "" && typeof root.live?.onAction === "function"
-
     RippleButton {
         Layout.alignment: Qt.AlignRight
-        visible: root._phoneRelay || root._ownAction
         implicitHeight: 34 * root.zoom
         implicitWidth: openRow.implicitWidth + 28 * root.zoom
         buttonRadius: Appearance.rounding.full
         colBackground: root.colAccent
         colBackgroundHover: Appearance.colors.colPrimaryHover
         colRipple: Appearance.colors.colPrimaryActive
-        onClicked: {
-            if (root._phoneRelay)
-                KdeConnectService.openNotificationIntent(root.live.publicId);
-            else if (root._ownAction)
-                root.live.onAction();
-        }
+        onClicked: KdeConnectService.openNotificationIntent(root.live?.publicId ?? "")
 
         Row {
             id: openRow
@@ -273,14 +262,14 @@ ColumnLayout {
 
             MaterialSymbol {
                 anchors.verticalCenter: parent.verticalCenter
-                text: root._phoneRelay ? "open_in_new" : (root.live?.actionIcon || "open_in_new")
+                text: "open_in_new"
                 iconSize: 16 * root.zoom
                 color: root.colOnAccent
             }
 
             StyledText {
                 anchors.verticalCenter: parent.verticalCenter
-                text: root._phoneRelay ? Translation.tr("Open on phone") : (root.live?.actionLabel ?? "")
+                text: Translation.tr("Open on phone")
                 font.pixelSize: Appearance.font.pixelSize.smaller * root.zoom
                 font.weight: Font.DemiBold
                 color: root.colOnAccent

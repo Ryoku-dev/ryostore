@@ -25,16 +25,6 @@ ContentPage {
     id: root
     forceWidth: false
 
-    // Sub-pages belong to NetworkConfig so the tab bar slides away cleanly.
-    signal openSubPage(url page)
-
-    function openEarbudsSettings(mac: string): void {
-        if (!mac || mac.length === 0)
-            return;
-        EarbudsControlService.activeSettingsMac = mac;
-        root.openSubPage(Qt.resolvedUrl("BudsLinkDeviceSettingsPage.qml"));
-    }
-
     // Settings can stay loaded, hidden, after it is closed; discovery only
     // runs while the window is actually open.
     readonly property bool discoveryWanted: GlobalStates.settingsOpen
@@ -221,7 +211,6 @@ ContentPage {
                 delegate: BluetoothConnectedDeviceDelegate {
                     isFirst: index === 0
                     isLast: index === connectedRepeater.count - 1
-                    onOpenHardwareSettings: mac => root.openEarbudsSettings(mac)
                 }
             }
         }

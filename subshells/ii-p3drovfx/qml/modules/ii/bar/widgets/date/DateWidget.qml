@@ -25,12 +25,8 @@ Item {
     readonly property string dayPart: DateTime.dayOfMonthPadded
     readonly property string monthPart: DateTime.monthNumberPadded
 
-    // Tight: the side inset is the bar's (BarWidgetRegistry.widgetInset).
-    implicitWidth: root.vertical ? Appearance.sizes.verticalBarWidth : content.implicitWidth
+    implicitWidth: root.vertical ? Appearance.sizes.verticalBarWidth : content.implicitWidth + 10
     implicitHeight: root.vertical ? content.implicitHeight : Appearance.sizes.baseBarHeight
-    // Blank ends along a vertical bar (text line spacing above/below the ink).
-    readonly property real barBearingTop: Appearance.font.pixelSize.small * 0.2
-    readonly property real barBearingBottom: barBearingTop
 
     Item {
         // Boundaries for the date numbers. Kept slightly taller than wide so

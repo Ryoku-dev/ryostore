@@ -412,9 +412,7 @@ Item {
     readonly property bool canExpand: IslandRegistry.hasExpanded(bubble.shownId)
 
     /** Hover time before a bubble opens: the island's own, hold to reveal included. */
-    readonly property int dwellMs: bubble.skipsHold ? IslandPolicy.hoverExpandDelayMs : IslandPolicy.revealDwellMs
-    /** A card with buttons opens without the hold; see IslandRegistry.skipsHoldReveal. */
-    readonly property bool skipsHold: IslandRegistry.skipsHoldReveal(bubble.shownId)
+    readonly property int dwellMs: IslandPolicy.revealDwellMs
 
     /**
      * The hold, answered.
@@ -1029,7 +1027,7 @@ Item {
                 if (hover.hovered) {
                     graceTimer.stop();
                     if (!bubble.isExpanded) {
-                        bubble.holdPending = bubble.mayExpand && bubble.canExpand && !bubble.skipsHold;
+                        bubble.holdPending = bubble.mayExpand && bubble.canExpand;
                         dwellTimer.restart();
                     }
                 } else {
