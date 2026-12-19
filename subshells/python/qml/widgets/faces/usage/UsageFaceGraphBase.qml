@@ -7,7 +7,6 @@ Item {
     anchors.fill: parent
 
     property bool previewMode: false
-    property real surfaceOpacity: 1.0
     property string type: ""
     property string metric: type !== "" ? type : "cpu"
 
@@ -23,7 +22,7 @@ Item {
     property bool ryokuBare: false
 
     property bool compactMode: root.height < Scaler.s(100) || root.width < Scaler.s(140)
-    readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
+    readonly property bool christmasRunning: Festive.decorations && root.visible
     readonly property real cardRadius: root.compactMode ? Scaler.s(Math.max(0, ThemeBackend.clampedBorderRadius - 2)) : Scaler.s(ThemeBackend.clampedBorderRadius)
     readonly property int decorSeed: root.metric === "ram" ? 227 : (root.metric === "temp" ? 257 : 211)
 
@@ -37,7 +36,7 @@ Item {
         acquire: "acquireHistory"
         release: "releaseHistory"
         acquireArg: root.sampleInterval
-        wanted: root.visible && !root.previewMode
+        wanted: root.visible
     }
 
     function lastOf(list) {
@@ -58,39 +57,8 @@ Item {
     }
 
     readonly property real rawDisplay: root.lastOf(root.statsSamples)
-    property real animDisplay: 0
-
-    function formatDisplay(v) {
-        if (root.metric === "ram") return v.toFixed(1) + "G";
-        if (root.metric === "temp") return Math.round(v) + "°";
-        return Math.round(v) + "%";
-    }
-
-    NumberAnimation {
-        id: displayAnim
-        target: root
-        property: "animDisplay"
-        duration: 800
-        easing.type: Easing.OutQuint
-    }
-
-    onRawDisplayChanged: {
-        displayAnim.stop();
-        if (!root.visible || root.formatDisplay(root.animDisplay) === root.formatDisplay(root.rawDisplay)) {
-            root.animDisplay = root.rawDisplay;
-            return;
-        }
-        displayAnim.from = root.animDisplay;
-        displayAnim.to = root.rawDisplay;
-        displayAnim.start();
-    }
-
-    onAnimDisplayChanged: {
-        if (displayAnim.running && root.formatDisplay(root.animDisplay) === root.formatDisplay(root.rawDisplay))
-            displayAnim.complete();
-    }
-
-    Component.onCompleted: root.animDisplay = root.rawDisplay
+    property real animDisplay: rawDisplay
+    Behavior on animDisplay { enabled: root.visible; NumberAnimation { duration: 800; easing.type: Easing.OutQuint } }
 
     readonly property color metricColor: {
         if (Festive.decorations) {
@@ -109,14 +77,17 @@ Item {
         return I18n.t("quickactions.systemusage.cpu");
     }
 
-    readonly property string metricValueText: root.formatDisplay(root.animDisplay)
+    readonly property string metricValueText: {
+        if (root.metric === "ram") return root.animDisplay.toFixed(1) + "G";
+        if (root.metric === "temp") return Math.round(root.animDisplay) + "°";
+        return Math.round(root.animDisplay) + "%";
+    }
 
     SystemUsageGraph {
         anchors.fill: parent
         blurred: !root.ryokuBare
         colorBase: root.ryokuBare ? "transparent" : ThemeBackend.surface0
         bgOpacity: ThemeBackend.elementOpacity
-        surfaceOpacity: root.surfaceOpacity
         history: root.samples.map(v => v / 100)
         statsSource: root.statsSamples
         formatValue: root.metric === "ram"
@@ -126,7 +97,7 @@ Item {
         title: root.metricTitle
         valueText: root.metricValueText
         sampleInterval: root.sampleInterval * 1000
-        isLive: root.visible && !root.previewMode
+        isLive: root.visible
         compact: root.compactMode
         scaleFunc: Scaler.s
     }
