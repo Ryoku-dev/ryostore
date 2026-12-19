@@ -278,8 +278,8 @@
       "destination": "data/presets/chroma-default.json",
       "install": true,
       "mode": "0644",
-      "sha256": "cb2112279cf4c6d300fc6e384b2b74ed40dd0dcf9030e1bbc2b34fb7092086a1",
-      "size": 270,
+      "sha256": "62c8bacf80a5c30d69527459840b9ec528ca9dd2191b20d90b85cc1ccffbaf6a",
+      "size": 230,
       "source": "data/presets/chroma-default.json"
     },
     {
@@ -454,7 +454,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "3143e2f5b4d93206c30b62f8a190e460a9146352099d5031555b1e198c05a6c7",
+      "sha256": "072aed1a9cd18ea87bb2d6c4cc17390a797aabe18653c0e326e626c822bd0503",
       "size": 11465,
       "source": "item.toml"
     },
@@ -1086,8 +1086,8 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "08c6445301cdf4437504319fc09630a1c0319a06d03afbc98110b28d78fb60c9",
-      "size": 3188,
+      "sha256": "5cac48e3358c12417e9ce7ef0a746cb6466243e7e5fdae2cb13a911e3f5f5762",
+      "size": 3357,
       "source": "tests/test_components.py"
     }
   ],
@@ -1310,7 +1310,7 @@
       ]
     },
     "desktop": {
-      "bytes": 3699646,
+      "bytes": 3699775,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/chroma-aqua-circuit.json",
@@ -1536,7 +1536,7 @@
       ]
     },
     "preset/chroma-default": {
-      "bytes": 20350,
+      "bytes": 20310,
       "files": [
         "data/presets/chroma-default.json"
       ]
@@ -2460,7 +2460,6 @@
             "components": {
               "bar": "chroma",
               "clipboard": "chroma-clipboard",
-              "desktopWidgets": "chroma-widgets",
               "launcher": "chroma-launcher",
               "notification": "chroma-toast",
               "osd": "chroma-osd",
@@ -2828,5 +2827,5 @@
     "settingsWindow": "qml/settings/Main.qml",
     "standaloneBar": true
   },
-  "version": "1.4.0"
+  "version": "1.4.1"
 }

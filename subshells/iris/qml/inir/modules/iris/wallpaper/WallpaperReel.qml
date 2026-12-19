@@ -45,65 +45,49 @@ Item {
         anchors.margins: root.pad
         spacing: root.gap
 
-        GridLayout {
+        RowLayout {
             Layout.fillWidth: true
-            columns: root.bodyWidth - 2 * root.pad < Math.max(Math.round(84 * root.d) * sources.options.length + 2 * sources.inset, sources.fitWidth) + 690 * root.d ? 1 : 2
-            columnSpacing: Math.round(8 * root.d)
-            rowSpacing: Math.round(8 * root.d)
+            spacing: Math.round(8 * root.d)
             IrisSegmented {
                 id: sources
                 Layout.preferredHeight: Math.round(36 * root.d)
                 Layout.preferredWidth: Math.max(Math.round(84 * root.d) * options.length + 2 * inset, fitWidth)
-                // Many sources share the row instead of pushing the tools and Apply past the edge.
-                Layout.maximumWidth: column.width
                 accessibleName: Translation.tr("Source")
                 options: root.engine.sources.map(entry => ({ value: entry.id, label: entry.label }))
                 current: root.engine.source
                 onPicked: value => root.engine.setSource(value, "")
             }
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: Math.round(8 * root.d)
-                WallpaperSearch {
-                    id: search
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    Layout.preferredWidth: Math.round(300 * root.d)
-                    engine: root.engine
-                    navigate: event => root.navigate(event)
-                }
-                WallpaperOrder { engine: root.engine }
-                WallpaperGlyphButton {
-                    visible: root.engine.onlineEnabled
-                    glyph: "travel_explore"
-                    Accessible.name: Translation.tr("Online wallpapers")
-                    onClicked: Wallhaven.openBrowser(root.engine.online ? root.engine.provider : "wallhaven",
-                        root.engine.online ? root.engine.query : "", root.engine.targetMonitor, root.engine.selectionTarget)
-                }
-                WallpaperGlyphButton {
-                    visible: root.engine.online && (root.engine.filtersShaped || root.engine.ranged)
-                    glyph: "tune"
-                    implicitWidth: Math.round(36 * root.d)
-                    selected: root.host.filtersOpen || root.engine.filtersOn > 0
-                    Accessible.name: Translation.tr("Filters")
-                    onClicked: root.host.filtersOpen = !root.host.filtersOpen
-                }
-                WallpaperGlyphButton {
-                    glyph: root.engine.online ? "refresh" : "shuffle"
-                    implicitWidth: Math.round(36 * root.d)
-                    enabled: root.engine.online || root.engine.count > 0
-                    Accessible.name: root.engine.online ? Translation.tr("Refresh") : Translation.tr("Random wallpaper")
-                    onClicked: root.engine.online ? root.engine.searchOnline(1, true) : root.engine.shuffle()
-                }
-                WallpaperGlyphButton {
-                    glyph: "grid_on"
-                    implicitWidth: Math.round(36 * root.d)
-                    selected: Wallpapers.glyphs
-                    Accessible.name: Translation.tr("Draw the wallpaper as glyphs")
-                    onClicked: Config.setNestedValue("background.effects.glyphs.enable", !Wallpapers.glyphs)
-                }
-                WallpaperLayoutSwitch { layout: "reel" }
+            Item { Layout.fillWidth: true }
+            WallpaperSearch {
+                id: search
+                Layout.preferredWidth: Math.round(300 * root.d)
+                engine: root.engine
+                navigate: event => root.navigate(event)
             }
+            WallpaperOrder { engine: root.engine }
+            WallpaperGlyphButton {
+                visible: root.engine.online && (root.engine.filtersShaped || root.engine.ranged)
+                glyph: "tune"
+                implicitWidth: Math.round(36 * root.d)
+                selected: root.host.filtersOpen || root.engine.filtersOn > 0
+                Accessible.name: Translation.tr("Filters")
+                onClicked: root.host.filtersOpen = !root.host.filtersOpen
+            }
+            WallpaperGlyphButton {
+                glyph: root.engine.online ? "refresh" : "shuffle"
+                implicitWidth: Math.round(36 * root.d)
+                enabled: root.engine.online || root.engine.count > 0
+                Accessible.name: root.engine.online ? Translation.tr("Refresh") : Translation.tr("Random wallpaper")
+                onClicked: root.engine.online ? root.engine.searchOnline(1, true) : root.engine.shuffle()
+            }
+            WallpaperGlyphButton {
+                glyph: "grid_on"
+                implicitWidth: Math.round(36 * root.d)
+                selected: Wallpapers.glyphs
+                Accessible.name: Translation.tr("Draw the wallpaper as glyphs")
+                onClicked: Config.setNestedValue("background.effects.glyphs.enable", !Wallpapers.glyphs)
+            }
+            WallpaperLayoutSwitch { layout: "reel" }
         }
 
         WallpaperContext {
@@ -161,11 +145,9 @@ Item {
             }
         }
 
-        GridLayout {
+        RowLayout {
             Layout.fillWidth: true
-            columns: root.bodyWidth < 1100 * root.d ? 1 : 2
-            columnSpacing: Math.round(16 * root.d)
-            rowSpacing: Math.round(8 * root.d)
+            spacing: Math.round(16 * root.d)
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: Math.round(4 * root.d)
@@ -191,20 +173,16 @@ Item {
                     elide: Text.ElideRight
                 }
             }
-            RowLayout {
-                Layout.alignment: Qt.AlignRight
-                spacing: Math.round(8 * root.d)
-                WallpaperGlyphButton {
-                    glyph: "info"
-                    implicitWidth: Math.round(36 * root.d)
-                    filled: root.host.detailsOpen
-                    selected: root.host.detailsOpen
-                    enabled: root.engine.selected !== null
-                    Accessible.name: Translation.tr("Details")
-                    onClicked: root.host.detailsOpen = !root.host.detailsOpen
-                }
-                WallpaperActions { engine: root.engine }
+            WallpaperGlyphButton {
+                glyph: "info"
+                implicitWidth: Math.round(36 * root.d)
+                filled: root.host.detailsOpen
+                selected: root.host.detailsOpen
+                enabled: root.engine.selected !== null
+                Accessible.name: Translation.tr("Details")
+                onClicked: root.host.detailsOpen = !root.host.detailsOpen
             }
+            WallpaperActions { engine: root.engine }
         }
 
         WallpaperDetails {
