@@ -40,12 +40,82 @@ Scope {
             margins {
                 left: shell.barOuterMargin
                 right: shell.barOuterMargin
-                top: shell.barPosition === "TOP" ? shell.barOuterMargin : 0
-                bottom: shell.barPosition === "BOTTOM" ? shell.barOuterMargin : 0
+                top: 0
+                bottom: 0
             }
 
-            implicitHeight: shell.barHeight
-            exclusiveZone: shell.barHeight + shell.barOuterMargin
+            // The window covers the bar plus its outer gap, so the bar can slide
+            // inside it. With auto-hide off it looks exactly as before.
+            implicitHeight: shell.barHeight + shell.barOuterMargin
+            exclusiveZone: shell.barAutoHide ? 0 : shell.barHeight + shell.barOuterMargin
+
+            // ---- auto-hide ----
+            readonly property bool atTop: shell.barPosition === "TOP"
+            readonly property int peek: 2
+            readonly property int triggerHeight: 4
+            property bool revealed: true
+            readonly property bool popupOpen:
+                shell.drawerOpen
+                || shell.notificationCenterOpen
+                || shell.themePanelOpen
+                || shell.controlCenterOpen
+                || shell.launcherOpen
+                || shell.clipboardOpen
+            readonly property bool barShown:
+                !shell.barAutoHide || revealed || popupOpen
+
+            // Only the visible bar (or a thin edge strip while hidden) takes input.
+            mask: Region { item: hoverZone }
+
+            Item {
+                id: hoverZone
+                width: parent.width
+                height: barWindow.barShown ? barWindow.height : barWindow.triggerHeight
+                y: barWindow.atTop ? 0 : barWindow.height - height
+            }
+
+            Timer {
+                id: hideTimer
+                interval: 350
+                onTriggered: barWindow.revealed = false
+            }
+
+            HoverHandler {
+                id: barHover
+                onHoveredChanged: {
+                    if (!shell.barAutoHide)
+                        return
+                    if (hovered) {
+                        hideTimer.stop()
+                        barWindow.revealed = true
+                    } else {
+                        hideTimer.restart()
+                    }
+                }
+            }
+
+            onPopupOpenChanged: {
+                if (!popupOpen && shell.barAutoHide && !barHover.hovered)
+                    hideTimer.restart()
+            }
+
+            Connections {
+                target: shell
+
+                function onBarAutoHideChanged() {
+                    if (shell.barAutoHide) {
+                        hideTimer.restart()
+                    } else {
+                        hideTimer.stop()
+                        barWindow.revealed = true
+                    }
+                }
+            }
+
+            Component.onCompleted: {
+                if (shell.barAutoHide)
+                    hideTimer.restart()
+            }
             aboveWindows: true
             color: "transparent"
 
@@ -67,6 +137,25 @@ Scope {
                         - gapsBeforeMedia * shell.barGap
                     )
                     : 12
+
+            Item {
+                id: slide
+
+                width: parent.width
+                height: shell.barHeight
+
+                y: barWindow.barShown
+                    ? (barWindow.atTop ? shell.barOuterMargin : 0)
+                    : (barWindow.atTop
+                        ? -shell.barHeight + barWindow.peek
+                        : barWindow.height - barWindow.peek)
+
+                Behavior on y {
+                    NumberAnimation {
+                        duration: shell.animationDuration
+                        easing.type: Easing.OutCubic
+                    }
+                }
 
             Rectangle {
                 id: barBackdrop
@@ -783,6 +872,7 @@ Scope {
                     }
                 }
             }
-        }
-    }
+}
+}
+}
 }
