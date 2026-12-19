@@ -265,7 +265,7 @@ Item {
                         visible: iconDriver.shownNetworkKind === "hotspot"
                         iconSize: root.iconPixelSize
                         color: netWrapper.toggled ? widgetPalette.colBackground : Appearance.colors.colOnLayer0
-                        active: NetworkState.accessPointMode
+                        active: Hotspot.running
                     }
     
                     WifiIcon {

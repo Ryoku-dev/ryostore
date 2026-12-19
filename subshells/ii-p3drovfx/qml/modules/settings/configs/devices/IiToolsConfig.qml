@@ -39,7 +39,7 @@ Item {
             o.media.enable, o.pcMedia.enable, o.files.enable, o.gallery.enable, o.camera.enable, o.mic.enable, o.touchpad.enable, o.draw.enable, o.present.enable, o.screen.enable,
             o.perf.enable, o.phoneData.enable, o.calendar.enable, o.screenshots.enable, o.clipboard.enable,
             o.share.enable, o.notifications.enable, o.calls.enable, o.callAudio.enable, o.wallpaper.enable, o.look.enable,
-            o.deck.enable, o.wol.enable, o.tailscale.enable
+            o.deck.enable, o.wol.enable, o.tailscale.enable, o.usb.enable
         ];
     }
     readonly property int enabledModuleCount: moduleFlags.filter(Boolean).length
@@ -210,7 +210,7 @@ Item {
                         if (IiLinkService.phoneConnected)
                             return Translation.tr("Connected to %1").arg(IiLinkService.connectedList.map(c => c.name || c.model).join(", "));
                         if (IiLinkService.hasPeers)
-                            return Translation.tr("Paired · listening for your phone on LAN or Tailscale.");
+                            return Translation.tr("Paired · listening for your phone on LAN, USB or Tailscale.");
                         return Translation.tr("Encrypted local TLS bridge for live updates, remote control, clipboard, media, and calls.");
                     }
                 }
@@ -393,17 +393,20 @@ fi`]
         }
 
         // ── Featured Stream Deck & Commands workspace ───────────────────
-        DeckCommandsSection {
-            Layout.fillWidth: true
+        LazyBlock {
             Layout.topMargin: 6
+            placeholderHeight: 220
+            DeckCommandsSection {}
         }
 
         // ── Sync integrations (6 tiles via explicit-height Flow) ────────
-        AppSettingsSection {
+        LazyBlock {
             Layout.topMargin: 6
-            symbol: "sync"
-            title: Translation.tr("Phone sync")
-            description: Translation.tr("Live updates, notifications, calls and their audio, battery status, and screenshots.")
+            placeholderHeight: 820
+            AppSettingsSection {
+                symbol: "sync"
+                title: Translation.tr("Phone sync")
+                description: Translation.tr("Live updates, notifications, calls and their audio, battery status, and screenshots.")
 
             Item {
                 id: syncTilesBox
@@ -810,19 +813,24 @@ fi`]
                     }
                 }
             }
+            }
         }
 
         // ── Phone calendar ──────────────────────────────────────────────
-        PhoneCalendarSettings {
+        LazyBlock {
             Layout.topMargin: 6
+            placeholderHeight: 220
+            PhoneCalendarSettings {}
         }
 
         // ── Control, media & sharing (12 tiles via explicit-height Flow) ─
-        AppSettingsSection {
+        LazyBlock {
             Layout.topMargin: 6
-            symbol: "tune"
-            title: Translation.tr("Control, media & sharing")
-            description: Translation.tr("Remote input, media transport, shared storage, stream deck, Wake-on-LAN, and access away from home.")
+            placeholderHeight: 1100
+            AppSettingsSection {
+                symbol: "tune"
+                title: Translation.tr("Control, media & sharing")
+                description: Translation.tr("Remote input, media transport, shared storage, stream deck, Wake-on-LAN, access away from home, and the USB cable.")
 
             Item {
                 id: controlTilesBox
@@ -1110,6 +1118,28 @@ fi`]
                         checked: Config.options.iiTools.tailscale.enable
                         onToggled: value => Config.options.iiTools.tailscale.enable = value
                     }
+
+                    ColorsFeatureTile {
+                        width: controlTilesBox.tileWidth
+                        height: 152
+                        symbol: "usb"
+                        shapeOn: MaterialShape.Shape.Cookie6Sided
+                        shapeOff: MaterialShape.Shape.Circle
+                        title: Translation.tr("USB cable")
+                        summary: !Config.options.iiTools.usb.enable
+                            ? Translation.tr("Use the link over a USB cable, with no network")
+                            : IiLinkUsbService.state === "ready"
+                            ? Translation.tr("Linked over USB")
+                            : IiLinkUsbService.state === "unauthorized"
+                            ? Translation.tr("Allow USB debugging for this PC on the phone")
+                            : IiLinkUsbService.state === "noApp"
+                            ? Translation.tr("ii tools is not installed on the plugged phone")
+                            : IiLinkUsbService.state === "noAdb"
+                            ? Translation.tr("Install adb (android-tools) on this PC")
+                            : Translation.tr("Plug the phone in with USB debugging on")
+                        checked: Config.options.iiTools.usb.enable
+                        onToggled: value => Config.options.iiTools.usb.enable = value
+                    }
                 }
             }
 
@@ -1131,6 +1161,17 @@ fi`]
                 description: Translation.tr("Browse cliphist entries from the phone and pull older text or images (blocked while locked)")
                 checked: Config.options.iiTools.clipboard.history
                 onToggled: value => Config.options.iiTools.clipboard.history = value
+            }
+
+            AppToggleRow {
+                Layout.topMargin: 4
+                visible: Config.options.iiTools.gallery.enable
+                symbol: "shelves"
+                title: Translation.tr("Phone media in Drop Shelf")
+                description: Translation.tr("Show the phone's recent photos and videos in the dock and desktop Drop Shelf")
+                help: Translation.tr("Shared with the Shelf settings. Off: the phone's photos and videos stay only in the Gallery tab and are not synced to the shelf.")
+                checked: Config.options.dock.utilities.shelf.phoneRecents
+                onToggled: value => Config.options.dock.utilities.shelf.phoneRecents = value
             }
 
             AppToggleRow {
@@ -1256,14 +1297,17 @@ fi`]
                     ? Translation.tr("PipeWire webcam output needs FFmpeg with H.264 decoding and GStreamer's PipeWire plugins. See the Phone sidebar's Webcam card for copyable commands.")
                     : Translation.tr("Virtual camera output needs FFmpeg with H.264 decoding and the v4l2loopback kernel module. See the Phone sidebar's Webcam card for copyable commands.")
             }
+            }
         }
 
         // ── Other PCs (PC link) ─────────────────────────────────────────
-        AppSettingsSection {
+        LazyBlock {
             Layout.topMargin: 6
-            symbol: "devices"
-            title: Translation.tr("Other PCs")
-            description: Translation.tr("PCs linked straight to this one, without the phone in between. Link them once from the ii tools app: Your PCs → Link.")
+            placeholderHeight: 280
+            AppSettingsSection {
+                symbol: "devices"
+                title: Translation.tr("Other PCs")
+                description: Translation.tr("PCs linked straight to this one, without the phone in between. Link them once from the ii tools app: Your PCs → Link.")
 
             AppToggleRow {
                 symbol: "lan"
@@ -1452,13 +1496,16 @@ fi`]
                     pc: modelData
                 }
             }
+            }
         }
 
         // ── Do Not Disturb ──────────────────────────────────────────────
-        AppSettingsSection {
+        LazyBlock {
             Layout.topMargin: 6
-            symbol: "do_not_disturb_on"
-            title: Translation.tr("Do Not Disturb")
+            placeholderHeight: 260
+            AppSettingsSection {
+                symbol: "do_not_disturb_on"
+                title: Translation.tr("Do Not Disturb")
 
             AppToggleRow {
                 symbol: "sync"
@@ -1524,14 +1571,18 @@ fi`]
                     .concat(Modes.modes.map(m => ({ label: m.name, icon: m.icon || "tune", value: m.id })))
                 onSelected: newValue => Config.options.iiTools.dnd.phoneTurnsOn = newValue
             }
+            }
         }
 
         // ── Connection & diagnostics ────────────────────────────────────
-        AppSettingsSection {
+        LazyBlock {
+            id: diagBlock
             Layout.topMargin: 6
-            symbol: "monitor_heart"
-            title: Translation.tr("Connection & diagnostics")
-            description: Translation.tr("Local TLS verified by pairing fingerprint; works over LAN and Tailscale.")
+            placeholderHeight: 360
+            AppSettingsSection {
+                symbol: "monitor_heart"
+                title: Translation.tr("Connection & diagnostics")
+                description: Translation.tr("Local TLS verified by pairing fingerprint; works over LAN and Tailscale.")
 
             AppStepperRow {
                 symbol: "settings_ethernet"
@@ -1592,6 +1643,7 @@ fi`]
                     text: IiLinkService.fingerprint !== "" ? IiLinkService.fingerprint.match(/.{1,4}/g).slice(0, 8).join(" ") + " …" : "—"
                 }
             }
+            }
         }
     }
 
@@ -1603,7 +1655,7 @@ fi`]
         interval: 2000
         repeat: true
         triggeredOnStart: true
-        running: root.visible && IiLinkService.running && IiLinkService.helperPid > 0
+        running: diagBlock.built && root.visible && IiLinkService.running && IiLinkService.helperPid > 0
         onTriggered: {
             statsProc.running = false;
             statsProc.running = true;
@@ -1779,7 +1831,7 @@ fi`]
                             if (pairBanner.online)
                                 return Translation.tr("Connected over the encrypted ii link. Pair another phone any time.");
                             if (pairBanner.peerCount > 0)
-                                return Translation.tr("Waiting for a paired phone on your network or Tailscale.");
+                                return Translation.tr("Waiting for a paired phone on your network, a USB cable or Tailscale.");
                             return Translation.tr("Install ii tools on an Android 12+ phone, then pair it with a QR code. Its certificate is pinned on the first connection.");
                         }
                     }
@@ -1900,7 +1952,9 @@ fi`]
                     font.pixelSize: Appearance.font.pixelSize.smaller
                     color: Appearance.colors.colSubtext
                     text: devRow.online
-                        ? [IiLinkService.isTailnet(devRow.conn.addr)
+                        ? [IiLinkService.isLoopback(devRow.conn.addr)
+                            ? Translation.tr("Connected over USB")
+                            : IiLinkService.isTailnet(devRow.conn.addr)
                             ? Translation.tr("Connected via Tailscale · %1").arg(devRow.conn.addr)
                             : Translation.tr("Connected · %1").arg(devRow.conn.addr)].concat(devRow.statusParts).join(" · ")
                         : Translation.tr("Last seen %1").arg(devRow.device?.lastSeen ? new Date(devRow.device.lastSeen).toLocaleString(Qt.locale(), Locale.ShortFormat) : "—")
@@ -2166,7 +2220,7 @@ fi`]
                     wrapMode: Text.WordWrap
                     color: Appearance.colors.colSubtext
                     font.pixelSize: Appearance.font.pixelSize.small
-                    text: Translation.tr("Open ii tools on your phone and press Scan QR code on the home, on the same network or Tailscale. No app yet? Get it from github.com/P3DROVFX/ii-tools.")
+                    text: Translation.tr("Open ii tools on your phone and press Scan QR code on the home, on the same network, Tailscale, or a USB cable with USB debugging on. No app yet? Get it from github.com/P3DROVFX/ii-tools.")
                 }
                 StyledText {
                     visible: panel.pairing !== null

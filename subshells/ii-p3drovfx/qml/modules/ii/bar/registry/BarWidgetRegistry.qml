@@ -170,6 +170,14 @@ Singleton {
     }
 
     // Returns true when the widget's BarGroup should have zero padding.
+    /**
+     * The one side inset every default-style widget keeps, px. Widgets used to add
+     * their own (+10, +16, +25, a fixed 42 px button), so the gaps between them were
+     * all different; now each draws tight and this inset plus the bar's
+     * `widgetSpacing` is the gap between any two.
+     */
+    readonly property int widgetInset: 4
+
     function isPaddingless(widgetId, isExpressive) {
         if (isExpressive && widgetId !== "workspaces") return true;
         if (widgetId === "dashboard_panel_button") return true;
@@ -245,7 +253,7 @@ Singleton {
         case "bluetooth_devices":
             if (isExp) return ({ url: "widgets/bluetooth/ExpressiveBluetoothDevices.qml", props: "vertical" });
             if (style === "sculpt") return ({ url: "widgets/bluetooth/SculptBluetoothDevices.qml", props: "vertical" });
-            return isVert ? ({ url: "../verticalBar/VerticalBluetoothDevicesWidget.qml", props: "none" }) : ({ url: "widgets/bluetooth/BluetoothDevicesWidget.qml", props: "vertical" });
+            return ({ url: "widgets/bluetooth/BluetoothDevicesWidget.qml", props: "vertical" });
         case "sports":
             if (isExp) return ({ url: "widgets/sports/ExpressiveSports.qml", props: "vertical" });
             return ({ url: "widgets/sports/Sports.qml", props: "vertical" });
