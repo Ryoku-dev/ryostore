@@ -67,7 +67,9 @@ Singleton {
             const base = id.split("#")[0];
             if (base === "settings") GlobalStates.openSettings();
             if (!root.subshellActive) return;
-            if (base === "sidebar-left") GlobalStates.toggleLeftSidebar(monitor);
+            // sidebar-left is Super+Esc, Ryoku's quick settings route. Answering
+            // it too opened Imi's left sidebar beside Ryoku's panel; Imi's own
+            // route is the sidebarLeft IPC target.
             if (base === "sidebar-right" || base === "dashboard") GlobalStates.toggleRightSidebar(monitor);
             if (base === "session") GlobalStates.sessionOpen = !GlobalStates.sessionOpen;
         }

@@ -3946,13 +3946,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "2b163cd768d629fe",
-          "line": 1579,
+          "line": 1588,
           "source": "qml/inir/services/MprisController.qml",
           "target": "mpris"
         }
       ],
       "path": "qml/inir/services/MprisController.qml",
-      "sha256": "adfef3cc7d6bc80b5b084c7e3ef27a70d234e8a07511b8aab2624b07a73ec4ce"
+      "sha256": "7b7183a35cbcda44aa5db647131eaccfb547222a285dd8f8dce1b9796abffefb"
     },
     {
       "inventory": [],

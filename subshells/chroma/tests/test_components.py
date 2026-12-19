@@ -57,6 +57,9 @@ class ComponentContract(unittest.TestCase):
                 continue
             self.assertNotIn(kind, parts)
             parts[kind] = ident
+        # Widget sets are switched on per widget, not by a preset: Ryoku
+        # refuses the whole preset when it names one.
+        parts.pop("desktopWidgets", None)
         self.assertEqual(preset["components"], parts)
         self.assertEqual(preset["settings"], {})
         self.assertNotIn("componentsOnly", metadata["shell"])
