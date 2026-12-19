@@ -43,12 +43,16 @@ VIDEO = {".mp4", ".mov", ".webm", ".mkv"}
 # the look. Anchors and colours of, say, an email widget end in another word and stay.
 PRIVATE = {
     "location", "city", "country", "address", "latitude", "longitude", "lat", "lon", "lng", "timezone", "locale", "language", "translator",
-    "email", "username", "password", "token", "secret", "key", "credentials", "account", "accounts",
+    "email", "username", "password", "token", "secret", "key", "credentials", "account", "accounts", "history",
     "command", "commands", "cmd", "exec", "script", "args", "argv", "env", "apps", "terminal", "launch",
     "path", "paths", "dir", "directory", "folder", "file", "url", "uri", "endpoint", "hostname", "ip", "agent", "networking", "search",
 }
 # unless the whole setting is one of these
 LOOKS = {("ryogami", "launch"), ("ryogami", "components", "wallpaperSelector", "lastAppliedKey")}
+# Whole shell blocks that are the author's machine, never the look: their agent chats and access,
+# phone bridge, sounds, battery alerts and audio devices. Applying one would overwrite the
+# recipient's own settings, so a rice may not carry them at all.
+PRIVATE_SHELL = {"oni", "phone", "sounds", "batteryAlerts", "audio"}
 UNSAFE_TEXT = re.compile(r"^\s*[/~]|^file:|://|[`\x00-\x1f]|\$\(|[\w.+-]+@[\w-]+\.\w|\b\d{1,3}(?:\.\d{1,3}){3}\b")
 RUNS_COMMANDS = re.compile(r"\"command(?:-raw)?\"", re.IGNORECASE)
 
@@ -142,6 +146,9 @@ def problems(directory: Path, about: dict[str, Any], rice: dict[str, Any]) -> li
         return [*found, "rice.json: not a rice saved by Ryoku"]
     found.extend(f"rice.json: {key} does not belong in the Store" for key in rice if key not in RICE_KEYS)
     found.extend(f"rice.json: {name} is private or could run something" for name in clean(rice["look"])[1])
+    shell = rice["look"].get("shell")
+    if isinstance(shell, dict):
+        found.extend(f"rice.json: look.shell.{key} is private or could run something" for key in shell if key in PRIVATE_SHELL)
     loaded = assets(rice)
     found.extend(f"rice.json: {name!r} is not a plain file name" for name in sorted(map(str, loaded)) if not ASSET_PATTERN.fullmatch(str(name)))
     pictures = []

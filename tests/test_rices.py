@@ -1,3 +1,6 @@
+# pyright: reportMissingImports=false
+# ruff: noqa: E402
+# The imports below resolve at runtime: sys.path.insert adds tools/ before them.
 """A saved look becomes a rice the Store can hold, with nothing private or runnable in it."""
 
 from __future__ import annotations
@@ -6,12 +9,12 @@ import argparse
 import contextlib
 import io
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 from urllib.parse import parse_qs, urlsplit
 
@@ -102,6 +105,18 @@ class RiceTests(unittest.TestCase):
         (item / "screenshots/1.webp").write_bytes((item / "preview.webp").read_bytes())
         with self.assertRaisesRegex(rices.RiceError, "the same picture as preview.webp"):
             rices.build_rice(item)
+
+    def test_the_store_refuses_the_authors_own_shell_settings(self):
+        item, _ = self.pack()
+        about, rice = rices.load(item)
+        blocks = {"oni": {"history": ["testing hello?"], "fullAccess": True, "on": True},
+                  "phone": {"enabled": False}, "sounds": {"volume": 40}, "batteryAlerts": {"low": 20}, "audio": {"device": "alsa_output"}}
+        dirty = rice | {"look": rice["look"] | {"shell": rice["look"]["shell"] | blocks}}
+        found = rices.problems(item, about, dirty)
+        for key in blocks:
+            self.assertIn(f"rice.json: look.shell.{key} is private or could run something", found)
+        self.assertIn("shell.oni.history", rices.clean(dirty["look"])[1])
+        self.assertEqual(rices.problems(item, about, rice), [])
 
     def test_the_catalogue_builds_and_checks_rices(self):
         root = self.home / "store"
