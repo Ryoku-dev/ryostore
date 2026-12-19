@@ -2275,6 +2275,25 @@ AbstractWidget {
         root.commitIrisValue("widgetScale", percent)
         _irisSizeSettle.restart()
     }
+    // The widget sheet and edit outfit use upstream iNiR 3's names for the members above; these keep them working
+    // without renaming every caller, so later upstream syncs stay close.
+    readonly property var sizeChoices: root.irisSizeChoices
+    readonly property var sizeLabels: root.irisSizeLabels
+    readonly property bool familyFaced: root.irisFaced
+    readonly property string displayName: DesktopWidgetRegistry.displayName(root.configEntryName)
+    property var ownControlKeys: []
+    property Component ownControls: null
+    readonly property var placement: ({ zones: root._snapZones, snapToZone: zone => root.snapToZone(zone),
+        safeTop: root._safeTop, safeBottom: root._safeBottom })
+    function commitSize(size: string): void { root.commitIrisSize(size) }
+    function previewValue(key: string, value: var): void { root.previewIrisValue(key, value) }
+    function commitValue(key: string, value: var): void { root.commitIrisValue(key, value) }
+    function previewScale(percent: int): void { root.previewIrisScale(percent) }
+    function settlePreview(): void { _irisPreviewSettle.restart() }
+    function takeAway(): void {
+        DesktopWidgetStacks.leave(root.configEntryName)
+        root._setOutputValue("enable", false)
+    }
 
     Loader {
         id: irisFaceLoader

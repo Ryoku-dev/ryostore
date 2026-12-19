@@ -440,8 +440,9 @@ def load_session_v2_aggregates(cutoff_ms: int, skip_session_ids: set | None = No
 def load_sessions(limit: int = 10) -> list[dict]:
     """The latest sessions, for the Now card's live rows.
 
-    Require current busy evidence: crashed clients can leave an unmatched
-    busy stamp behind indefinitely.
+    Require current busy and activity evidence: crashed clients can leave an
+    unmatched busy stamp behind indefinitely, and a stale busy stamp alone is
+    not proof that an unfinished turn is still running.
     """
     if not DB_FILE.exists():
         return []

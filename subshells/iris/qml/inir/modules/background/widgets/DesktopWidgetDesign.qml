@@ -140,6 +140,9 @@ QtObject {
             updates["background.widgets.outputOverrides"] = records
         return updates
     }
+    function _clearExceptions(list): var {
+        return root.cleared(list, () => "auto")
+    }
 
     function apply(design: string): string {
         const name = design === "individual" && root.family === "iris" ? "material" : design
