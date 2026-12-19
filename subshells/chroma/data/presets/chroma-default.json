@@ -5,8 +5,7 @@
     "clipboard": "chroma-clipboard",
     "sidebar": "chroma-control",
     "osd": "chroma-osd",
-    "notification": "chroma-toast",
-    "desktopWidgets": "chroma-widgets"
+    "notification": "chroma-toast"
   },
   "settings": {}
 }
