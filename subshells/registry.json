@@ -9278,16 +9278,8 @@
       "id": "valentines",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "281139a2e8eba1fb9c6744659aad5648b99fe27ac9d672e74f1ffc54820719a5",
+      "manifestSha256": "1f4204694c100e28a5d53a3965b932a668f3249dd16be1e993ca758939ff3b83",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.0,
-          "gpuMB": 30.4,
-          "launchesPerMin": 0.0,
-          "pssMB": -23.1,
-          "wakeupsPerSec": 0.5
-        },
-        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "Valentines",
@@ -9295,7 +9287,7 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 3180004,
+          "bytes": 3176373,
           "files": 179,
           "name": "Valentines"
         },
@@ -9310,7 +9302,7 @@
           "name": "Valentines Black & Pink"
         },
         "desktop": {
-          "bytes": 4296924,
+          "bytes": 4293293,
           "files": 248,
           "name": "Valentines"
         },
@@ -9460,7 +9452,7 @@
         "valen"
       ],
       "upstream": "",
-      "version": "2.1.2",
+      "version": "2.1.3",
       "widgets": {
         "valentines-widgets": [
           {

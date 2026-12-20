@@ -54,8 +54,8 @@ PanelWindow {
     readonly property bool isUnified: Settings.barLayout === "unified"
     readonly property real pillH: Dimens.barHeight
     readonly property real barEdgeY: isBottom
-        ? (height - Dimens.chromeInset - pillH)
-        : (Dimens.chromeInset + pillH)
+        ? (height - Dimens.chromeInset - pillH - Dimens.step1)
+        : (Dimens.chromeInset + pillH + Dimens.step1)
 
     readonly property real barLeftX: isUnified
         ? Dimens.chromeInset
@@ -65,9 +65,6 @@ PanelWindow {
         : Math.max(220, Runtime.barRightWidth)
     readonly property real barRightEdgeX: barLeftX + barSpanW
 
-    readonly property real barOverlap: 4
-    readonly property real filletPad: 56
-    readonly property real overshootPad: 22
     readonly property real wantW: 288
     readonly property real neckW: Math.min(120, wantW * 0.52)
 
@@ -110,16 +107,7 @@ PanelWindow {
     readonly property real cardX: Math.round(targetCardX + (liveW - cardW) * 0.5)
     readonly property real bodyAbsY: isBottom ? (barEdgeY - bodyH) : barEdgeY
     readonly property real cardR: Math.min(bodyH * 0.5, 14 + 18 * Math.min(1.0, d))
-    readonly property real liveFillet: 22.0 * Math.min(1.0, Math.max(0.0, d * 2.2))
     readonly property real contentReveal: Math.max(0.0, Math.min(1.0, (pourMin - 0.18) / 0.58))
-
-    readonly property real glassBoxW: liveW + filletPad * 2
-    readonly property real glassBoxH: liveBodyH + barOverlap + overshootPad
-    readonly property real glassBoxX: targetCardX - filletPad
-    readonly property real glassBoxY: isBottom
-        ? (barEdgeY + barOverlap - glassBoxH)
-        : (barEdgeY - barOverlap)
-    readonly property real barLocalY: isBottom ? (glassBoxH - barOverlap) : barOverlap
 
     readonly property real dripMax: 84
     readonly property bool _paintActive: !Motion.reducedMotion && _paint > 0.001 && _paint < 0.999
@@ -349,10 +337,10 @@ PanelWindow {
 
     GlassSurface {
         id: glassCard
-        x: trayWin.glassBoxX
-        y: trayWin.glassBoxY
-        width: trayWin.glassBoxW
-        height: trayWin.glassBoxH
+        x: trayWin.cardX
+        y: trayWin.bodyAbsY
+        width: trayWin.cardW
+        height: trayWin.bodyH
         radius: trayWin.cardR
         opacity: Math.min(1.0, Math.max(trayWin._across, trayWin._down) * 8.0) * trayWin._exitFade
         backdrop: trayBackdrop
@@ -360,41 +348,16 @@ PanelWindow {
         screenY: y
         magnifyMul: 0.14
         blurRadius: Math.max(8, Settings.glassBlurRadius)
-        tintStrength: Math.min(0.42, Settings.glassTint + 0.06)
+        tintStrength: Math.max(ValenPalette.glassVeil.a, Settings.glassTint)
         rimStrength: Math.max(0.84, Settings.glassRim)
         sweepKey: trayWin.currentTitle
 
-        necked: true
-        filletRadius: trayWin.liveFillet
-        neckRadius: Dimens.barHeight * 0.5
-
-        bodyBox: {
-            var bx = (width - trayWin.cardW) * 0.5;
-            var tuck = 14;
-            if (trayWin.isBottom)
-                return Qt.vector4d(bx, trayWin.barLocalY - trayWin.bodyH, trayWin.cardW, trayWin.bodyH + tuck);
-            return Qt.vector4d(bx, trayWin.barLocalY - tuck, trayWin.cardW, trayWin.bodyH + tuck);
-        }
-
-        neckBox: {
-            var nx = trayWin.barLeftX - x;
-            if (trayWin.isBottom)
-                return Qt.vector4d(nx, trayWin.barLocalY, trayWin.barSpanW, trayWin.pillH);
-            return Qt.vector4d(nx, trayWin.barLocalY - trayWin.pillH, trayWin.barSpanW, trayWin.pillH);
-        }
-
         MouseArea {
-            x: (glassCard.width - trayWin.cardW) * 0.5
-            y: trayWin.isBottom ? (trayWin.barLocalY - trayWin.bodyH) : trayWin.barLocalY
-            width: trayWin.cardW
-            height: trayWin.bodyH
+            anchors.fill: parent
         }
 
         Item {
-            x: (glassCard.width - trayWin.cardW) * 0.5
-            y: trayWin.isBottom ? (trayWin.barLocalY - trayWin.bodyH) : trayWin.barLocalY
-            width: trayWin.cardW
-            height: trayWin.bodyH
+            anchors.fill: parent
             clip: true
 
             Item {
