@@ -1861,88 +1861,6 @@
       "sha256": "85a8bbca5ca133eb4116aeb79b3eee044799ad467787ab005d8008a28cd6ae8a"
     },
     {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "0fca8e204bab97e4",
-          "line": 243,
-          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
-        },
-        {
-          "chord": "/",
-          "definition": "sequence: \"/\"",
-          "id": "62cf04b84e7465ee",
-          "line": 244,
-          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
-        },
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "12a2c333f4b4ca2b",
-          "line": 253,
-          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
-        },
-        {
-          "chord": "CTRL+TAB",
-          "definition": "sequence: \"Ctrl+Tab\"",
-          "id": "4d038f9cb16a1433",
-          "line": 254,
-          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
-        },
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "9ece6487d9d21a5a",
-          "line": 269,
-          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
-        },
-        {
-          "chord": "CTRL+SHIFT+TAB",
-          "definition": "sequence: \"Ctrl+Shift+Tab\"",
-          "id": "3fc0c8499ab55146",
-          "line": 270,
-          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
-        }
-      ],
-      "path": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
-      "sha256": "e965a339b68ba59985344de713390d3363777bd720f07c378b83dc69c6158dd0"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "295b9c61bd63586d",
-          "line": 145,
-          "source": "config/quickshell/Modules/Settings/Settings.qml"
-        },
-        {
-          "chord": "CTRL+TAB",
-          "definition": "sequence: \"Ctrl+Tab\"",
-          "id": "4d059dddafc8b963",
-          "line": 146,
-          "source": "config/quickshell/Modules/Settings/Settings.qml"
-        },
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "ded26dc9a3e35891",
-          "line": 158,
-          "source": "config/quickshell/Modules/Settings/Settings.qml"
-        },
-        {
-          "chord": "CTRL+SHIFT+TAB",
-          "definition": "sequence: \"Ctrl+Shift+Tab\"",
-          "id": "39060fb3f759db7c",
-          "line": 159,
-          "source": "config/quickshell/Modules/Settings/Settings.qml"
-        }
-      ],
-      "path": "config/quickshell/Modules/Settings/Settings.qml",
-      "sha256": "26292f2c0acc60eefedfc97002f1ac55570468ac7ebffcbc3e27562bd816cda7"
-    },
-    {
       "inventory": [],
       "path": "config/quickshell/shell.qml",
       "sha256": "5a8516fc9a9203d159466ec890d2237445dfcf1e81bc12e30e5a3520b4efa803"
@@ -2042,6 +1960,108 @@
       ],
       "path": "qml/components/bar/minflair/Main.qml",
       "sha256": "282d735378a023431a77fda60a7281ea37dcb2598b5190e55a97b45de4a76422"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "9a85b4f1742ad723",
+          "line": 85,
+          "source": "config/quickshell/Core/Windows/DeploymentNoticeContent.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "60ec6500ce301324",
+          "line": 87,
+          "source": "config/quickshell/Core/Windows/DeploymentNoticeContent.qml"
+        }
+      ],
+      "path": "config/quickshell/Core/Windows/DeploymentNoticeContent.qml",
+      "sha256": "0dd9ce15ae0db9f545d06e7396f9c78b498b83269ca1afa4769a6574ba27caa0"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "0fca8e204bab97e4",
+          "line": 246,
+          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "/",
+          "definition": "sequence: \"/\"",
+          "id": "62cf04b84e7465ee",
+          "line": 247,
+          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "12a2c333f4b4ca2b",
+          "line": 256,
+          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "definition": "sequence: \"Ctrl+Tab\"",
+          "id": "4d038f9cb16a1433",
+          "line": 257,
+          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "9ece6487d9d21a5a",
+          "line": 272,
+          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "definition": "sequence: \"Ctrl+Shift+Tab\"",
+          "id": "3fc0c8499ab55146",
+          "line": 273,
+          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        }
+      ],
+      "path": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+      "sha256": "ee4d50c1b6358692974f23bfc2b47bcb97a2dc435db4ed40cb0c25dceaeb578a"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "295b9c61bd63586d",
+          "line": 145,
+          "source": "config/quickshell/Modules/Settings/Settings.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "definition": "sequence: \"Ctrl+Tab\"",
+          "id": "4d059dddafc8b963",
+          "line": 146,
+          "source": "config/quickshell/Modules/Settings/Settings.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "ded26dc9a3e35891",
+          "line": 158,
+          "source": "config/quickshell/Modules/Settings/Settings.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "definition": "sequence: \"Ctrl+Shift+Tab\"",
+          "id": "39060fb3f759db7c",
+          "line": 159,
+          "source": "config/quickshell/Modules/Settings/Settings.qml"
+        }
+      ],
+      "path": "config/quickshell/Modules/Settings/Settings.qml",
+      "sha256": "e7942e9f304c9e04da96600873e0794a03bf55901cd185a26c9023e595f987ee"
     }
   ]
 }
