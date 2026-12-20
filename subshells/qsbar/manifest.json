@@ -14,8 +14,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "bd13304bc63308fb4f3dbe5cd8ffaa25e8a79e6596d61cbba957ec6a4920050e",
-      "size": 2097,
+      "sha256": "cb62802ccc9c1784c1531972230fc3c42388cd402e46bba06b11473b5bc1d453",
+      "size": 2322,
       "source": "PROVENANCE.txt"
     },
     {
@@ -54,7 +54,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "8e0873b6b1345196ac0f98ad63c98386a91838a0fa4bb6e4610fca60e7975d91",
+      "sha256": "2e9e26ea3c811711e2ff7493e1eab543eb16deac1f7327b4ee06c7bb5c27d582",
       "size": 1403,
       "source": "item.toml"
     },
@@ -214,8 +214,8 @@
       "destination": "qml/components/DnsProviderSection.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7ffaf1c800572b92ddb9ee637e1b7fff85a146ab5ccd1c21857ca82dc8279f73",
-      "size": 8847,
+      "sha256": "cb657ee0594757b8b94beed684787f114aa6ca78c0a6e7a12fb1e010657c8184",
+      "size": 9182,
       "source": "qml/components/DnsProviderSection.qml"
     },
     {
@@ -1070,8 +1070,8 @@
       "destination": "qml/panels/MprisPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cfa829e25abb94b60383b8d6afaf1983b6dcb8374f70a16d4ece3fcb04526346",
-      "size": 41835,
+      "sha256": "2f2357412dcca589b82be64e4ecc03b33c0de650266bf1af6b24ad9de012d1fc",
+      "size": 41925,
       "source": "qml/panels/MprisPanel.qml"
     },
     {
@@ -1166,8 +1166,8 @@
       "destination": "qml/panels/VolumePanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1752aaecbd198839429e8e633c7c47c33a240291aaf21c5c3d6b44479bfb46a4",
-      "size": 31519,
+      "sha256": "51cc0072e58b400f0a5d04bc92a122e7f3afb4c31fef62351cbf0909f168627d",
+      "size": 31672,
       "source": "qml/panels/VolumePanel.qml"
     },
     {
@@ -1342,7 +1342,7 @@
   "id": "qsbar",
   "parts": {
     "bar": {
-      "bytes": 1512937,
+      "bytes": 1513740,
       "files": [
         "qml/BarPlugins.qml",
         "qml/BarSlot.qml",
@@ -1477,7 +1477,7 @@
       ]
     },
     "core": {
-      "bytes": 15426,
+      "bytes": 15651,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -1486,7 +1486,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4962808,
+      "bytes": 4963611,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -1654,13 +1654,13 @@
       ]
     },
     "preset/qsbar-default": {
-      "bytes": 15528,
+      "bytes": 15753,
       "files": [
         "data/presets/qsbar-default.json"
       ]
     },
     "wallpaperPicker/qsbar-picker": {
-      "bytes": 133508,
+      "bytes": 133733,
       "files": [
         "qml/components/wallpaperPicker/qsbar-picker/Main.qml",
         "qml/core/PickerRequest.qml",
@@ -1726,5 +1726,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.4.0"
+  "version": "1.4.1"
 }
