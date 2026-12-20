@@ -80,6 +80,9 @@ def clean(look: Any, hide: re.Pattern[str] | None = None, at: tuple[str, ...] = 
         kept, dropped = {}, []
         for key, value in look.items():
             here = (*at, key)
+            if at == ("shell",) and key in PRIVATE_SHELL:
+                dropped.append(".".join(here))
+                continue
             if not isinstance(value, bool) and value not in (None, "", [], {}) and last_word(key) in PRIVATE and here not in LOOKS:
                 dropped.append(".".join(here))
                 continue
@@ -145,10 +148,7 @@ def problems(directory: Path, about: dict[str, Any], rice: dict[str, Any]) -> li
     if rice.get("schema") != 1 or any(not isinstance(rice.get(key), kind) for key, kind in shape.items()):
         return [*found, "rice.json: not a rice saved by Ryoku"]
     found.extend(f"rice.json: {key} does not belong in the Store" for key in rice if key not in RICE_KEYS)
-    found.extend(f"rice.json: {name} is private or could run something" for name in clean(rice["look"])[1])
-    shell = rice["look"].get("shell")
-    if isinstance(shell, dict):
-        found.extend(f"rice.json: look.shell.{key} is private or could run something" for key in shell if key in PRIVATE_SHELL)
+    found.extend(f"rice.json: look.{name} is private or could run something" for name in clean(rice["look"])[1])
     loaded = assets(rice)
     found.extend(f"rice.json: {name!r} is not a plain file name" for name in sorted(map(str, loaded)) if not ASSET_PATTERN.fullmatch(str(name)))
     pictures = []

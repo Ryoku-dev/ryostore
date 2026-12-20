@@ -72,9 +72,6 @@
       }
     },
     "shell": {
-      "audio": {
-        "volumeStep": 5
-      },
       "barStyle": "ricelin",
       "bars": {
         "bottom_bar": {
@@ -131,13 +128,6 @@
             "icon": "Arch"
           }
         }
-      },
-      "batteryAlerts": {
-        "criticalEnabled": true,
-        "criticalPercent": 10,
-        "enabled": true,
-        "warningEnabled": true,
-        "warningPercent": 25
       },
       "controls": {
         "edgeGap": 12,
@@ -389,155 +379,7 @@
         "popup_window_margins": 0,
         "show_images": false
       },
-      "oni": {
-        "fullAccess": true,
-        "harness": "opencode",
-        "harnesses": [
-          {
-            "acp": true,
-            "id": "omp",
-            "name": "omp",
-            "recommended": true
-          },
-          {
-            "id": "pi",
-            "name": "Pi Coding Agent"
-          },
-          {
-            "id": "codex",
-            "name": "Codex"
-          },
-          {
-            "id": "claude",
-            "name": "Claude Code"
-          },
-          {
-            "acp": true,
-            "id": "hermes",
-            "name": "Hermes",
-            "runAcp": true
-          },
-          {
-            "acp": true,
-            "id": "opencode",
-            "name": "OpenCode",
-            "runAcp": true
-          }
-        ],
-        "history": [
-          "testing hello?",
-          "testing hello/",
-          "hello? can you hear me?",
-          "hello testing?"
-        ],
-        "model": "opencode/big-pickle",
-        "on": true,
-        "provider": "",
-        "thinking": "",
-        "voiceCommand": true
-      },
-      "phone": {
-        "alarm": {
-          "clockApps": [],
-          "enabled": true,
-          "ignorePackages": [],
-          "pollMinutes": 10
-        },
-        "contacts": {
-          "enabled": true,
-          "hideUnnamed": true
-        },
-        "desktopNotifications": true,
-        "enabled": false,
-        "microphone": {
-          "micGain": 100,
-          "monitor": false,
-          "setDefault": false
-        },
-        "scrcpy": {
-          "appMode": {
-            "autoUnlock": true,
-            "displayDpi": 240,
-            "displayHeight": 960,
-            "displayWidth": 1280,
-            "flexDisplay": false,
-            "onSessionEnd": "home",
-            "showAppIcons": true
-          },
-          "audio": true,
-          "autoResume": true,
-          "autoWirelessIp": true,
-          "clipboardSync": true,
-          "keyboardMode": "uhid",
-          "maxFps": 60,
-          "maxSize": 0,
-          "pinAdbPort": false,
-          "recording": {
-            "folder": ""
-          },
-          "showTouches": false,
-          "stayAwake": true,
-          "turnScreenOff": false,
-          "useWireless": false,
-          "videoBitRate": "8M",
-          "wirelessIp": "",
-          "wirelessPort": 5555
-        },
-        "webcam": {
-          "cameraFacing": "back",
-          "fps": 30,
-          "height": 720,
-          "videoDevice": "",
-          "width": 1280
-        }
-      },
       "showJapaneseGloss": true,
-      "sounds": {
-        "enabled": true,
-        "events": {
-          "battery-full": {
-            "enabled": true,
-            "file": ""
-          },
-          "battery-low": {
-            "enabled": true,
-            "file": ""
-          },
-          "device-added": {
-            "enabled": false,
-            "file": ""
-          },
-          "device-removed": {
-            "enabled": false,
-            "file": ""
-          },
-          "notification": {
-            "enabled": true,
-            "file": ""
-          },
-          "notification-critical": {
-            "enabled": true,
-            "file": ""
-          },
-          "power-plug": {
-            "enabled": true,
-            "file": ""
-          },
-          "power-unplug": {
-            "enabled": true,
-            "file": ""
-          },
-          "shutter": {
-            "enabled": true,
-            "file": ""
-          },
-          "volume-change": {
-            "enabled": true,
-            "file": ""
-          }
-        },
-        "volume": 100
-      },
       "subshell": "dynamic-island",
       "theme": {
         "attributes": {

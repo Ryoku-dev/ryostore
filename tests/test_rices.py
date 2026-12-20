@@ -115,7 +115,14 @@ class RiceTests(unittest.TestCase):
         found = rices.problems(item, about, dirty)
         for key in blocks:
             self.assertIn(f"rice.json: look.shell.{key} is private or could run something", found)
-        self.assertIn("shell.oni.history", rices.clean(dirty["look"])[1])
+        self.rice["look"]["shell"].update(blocks)
+        self.write()
+        packed, left = self.pack()
+        shell = json.loads((packed / "rice.json").read_text())["look"]["shell"]
+        for key in blocks:
+            self.assertNotIn(key, shell)
+            self.assertIn(f"shell.{key}", left)
+        self.assertIn("theme", shell)
         self.assertEqual(rices.problems(item, about, rice), [])
 
     def test_the_catalogue_builds_and_checks_rices(self):

@@ -14,7 +14,7 @@
       "destination": "item.toml",
       "install": false,
       "mode": "0644",
-      "sha256": "ba81d1770cd284ccc728770b7cfba4bd32cd6db2a12fa3284bfba0be0d7cbcd9",
+      "sha256": "4655b1447e7f607179e7ffbdd40b85c65c933c550eb49cf749d5f668ce9b1ba8",
       "size": 370,
       "source": "item.toml"
     },
@@ -38,8 +38,8 @@
       "destination": "rice.json",
       "install": true,
       "mode": "0644",
-      "sha256": "770ede4781108ef1cb6cbb5440063574536232bb14a6b46a6a0834ba4fbb0485",
-      "size": 106989,
+      "sha256": "ab2abb91aaeada168d1b99e667e9fb2d712447e52db894fcbfe4683f99db0b30",
+      "size": 103225,
       "source": "rice.json"
     },
     {
@@ -77,5 +77,5 @@
   ],
   "id": "the-black-hole",
   "schema": 1,
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
