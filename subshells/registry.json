@@ -9509,6 +9509,49 @@
           }
         ]
       }
+    },
+    {
+      "accent": "#7aa2f7",
+      "author": "steve",
+      "description": "A single floating bar that stays in balance. The control center and your workspaces sit on the left, the time and date in the middle, and music, AI usage, CPU temperature and battery on the right. Click a reading for more: the limits and tokens of the last days, CPU usage and temperature as a graph, or how long the battery lasts and the power mode. Parts without anything to show disappear. It takes its colors, font and corners from Ryoku, so it suits every wallpaper.\n\nWhat it touches\nRuns other programs: In a Wayfire session it runs Ryoku's own ryoku-wm-wayfire to read and switch workspaces, because the shell does not follow Wayfire. On other compositors it runs nothing.",
+      "id": "waage",
+      "license": "MIT",
+      "manifest": "manifest.json",
+      "manifestSha256": "e0c413db0e82c144c450a0842d047c58d1ced0861d6b315535944630847ffda8",
+      "metadata": {
+        "componentsOnly": true,
+        "standaloneBar": true
+      },
+      "name": "Waage",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 36377,
+          "files": 5,
+          "name": "Waage"
+        },
+        "desktop": {
+          "bytes": 1227969,
+          "files": 10,
+          "name": "Waage"
+        }
+      },
+      "path": "subshells/waage",
+      "preview": "preview.webp",
+      "screenshots": [
+        "screenshots/dark.webp",
+        "screenshots/light.webp",
+        "screenshots/window.webp",
+        "screenshots/battery.webp"
+      ],
+      "summary": "One centered bar in balance: places, time, state",
+      "surface": "#101010",
+      "tags": [
+        "bar"
+      ],
+      "upstream": "https://github.com/SpaceCrafter29/ryoku-other-waage",
+      "version": "0.3.5"
     }
   ]
 }
