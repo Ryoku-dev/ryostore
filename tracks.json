@@ -1,18 +1,18 @@
 {
-  "from": "b4887b5250c2ff0ad713c4b40075ea1c5a066a7e",
+  "from": "03522d4c3c1c3a3823465375edac627d8e06ab1e",
   "rices": [
     {
       "id": "the-black-hole",
       "stable": null,
       "unstable": {
-        "commit": "73a20ca121f581e56941cd84e674f79d18aa9fa1",
+        "commit": "bab50291ea50af002550c8d0eca2460e86d81031",
         "row": {
           "accent": "#9fc7fb",
           "author": "Coolguy0405",
           "description": "A Luminating Black hole encapsulating your desktop. Black and white monochrome and minimal\n\nWallpaper: Fraxity - Coolguy0405\n\nChanges your colours, windows, bar and shell, launcher, desktop widgets, terminal prompt, wallpaper and lock screen. Never your keys, window rules or startup programs. You can undo it.",
           "id": "the-black-hole",
           "manifest": "manifest.json",
-          "manifestSha256": "5d176bb1a1533efcbf94130a8a79ce9ec00b8e01bfc6a8a835f4a77226f54d0c",
+          "manifestSha256": "eea23f542591c989dcc5fc557ec1d81fbbcf338ed47525550e011c6ef4afb987",
           "name": "The Black Hole",
           "official": false,
           "path": "rices/the-black-hole",
@@ -28,7 +28,7 @@
             "lithic"
           ],
           "upstream": "https://github.com/Coolguy0405",
-          "version": "1.0.0"
+          "version": "1.0.1"
         }
       }
     }
@@ -1703,7 +1703,7 @@
         }
       },
       "unstable": {
-        "commit": "91ff6f010deb4224d2d79a5b76724659514b5d20",
+        "commit": "03522d4c3c1c3a3823465375edac627d8e06ab1e",
         "row": {
           "accent": "#9bd8f5",
           "author": "aethctl",
@@ -1711,7 +1711,7 @@
           "id": "chroma",
           "license": "MIT",
           "manifest": "manifest.json",
-          "manifestSha256": "795e4b0a6264fa76514f9f2805ed924d41aa037f61512859f82315ffe63660db",
+          "manifestSha256": "bac6d0185b89a074eba1c945c05e1a2440c19639dbcf193f478d978b11bd4864",
           "metadata": {
             "standaloneBar": true
           },
@@ -1720,12 +1720,12 @@
           "origin": "upstream",
           "parts": {
             "bar": {
-              "bytes": 492501,
+              "bytes": 492362,
               "files": 43,
               "name": "Chroma"
             },
             "clipboard/chroma-clipboard": {
-              "bytes": 146740,
+              "bytes": 146670,
               "files": 12,
               "name": "CHROMA Clipboard"
             },
@@ -1855,27 +1855,27 @@
               "name": "Chroma Voltage"
             },
             "desktop": {
-              "bytes": 3699775,
+              "bytes": 3700051,
               "files": 136,
               "name": "Chroma"
             },
             "desktopWidgets/chroma-widgets": {
-              "bytes": 151928,
+              "bytes": 151858,
               "files": 25,
               "name": "Chroma Widgets"
             },
             "launcher/chroma-launcher": {
-              "bytes": 127220,
+              "bytes": 127150,
               "files": 12,
               "name": "CHROMA Launcher"
             },
             "notification/chroma-toast": {
-              "bytes": 113360,
+              "bytes": 113290,
               "files": 12,
               "name": "CHROMA Toasts"
             },
             "osd/chroma-osd": {
-              "bytes": 111592,
+              "bytes": 111522,
               "files": 12,
               "name": "CHROMA OSD"
             },
@@ -2010,7 +2010,7 @@
               "name": "Chroma Voltage"
             },
             "sidebar/chroma-control": {
-              "bytes": 133954,
+              "bytes": 133884,
               "files": 12,
               "name": "CHROMA Control"
             }
@@ -2108,7 +2108,7 @@
             "workspaces"
           ],
           "upstream": "https://github.com/aethctl/chroma-shell",
-          "version": "1.4.1",
+          "version": "1.4.2",
           "widgets": {
             "chroma-widgets": [
               {
