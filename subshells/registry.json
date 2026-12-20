@@ -5177,6 +5177,14 @@
       "manifest": "manifest.json",
       "manifestSha256": "1d911e3b3244e9310dc6d6b395acde6dfb79e84353f31d778df21d4d8e8c424f",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": -0.02,
+          "gpuMB": 110.9,
+          "launchesPerMin": 78.0,
+          "pssMB": 161.2,
+          "wakeupsPerSec": 2.8
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Shima",
