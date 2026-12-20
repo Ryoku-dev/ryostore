@@ -1,31 +1,31 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.25,
-      "gpuMB": 145.9,
+      "cpuPct": 0.067,
+      "gpuMB": 139.9,
       "launchesPerMin": 2.0,
       "processes": 1,
-      "pssMB": 161.2,
-      "unseenPidsPerMin": 0.0,
-      "wakeupsPerSec": 16.7
+      "pssMB": 222.8,
+      "unseenPidsPerMin": 1.0,
+      "wakeupsPerSec": 8.0
     },
     "item": {
-      "cpuPct": 0.783,
-      "gpuMB": 174.1,
-      "launchesPerMin": 182.0,
+      "cpuPct": 0.767,
+      "gpuMB": 184.6,
+      "launchesPerMin": 43.0,
       "processes": 1,
-      "pssMB": 224.1,
-      "unseenPidsPerMin": 13.0,
-      "wakeupsPerSec": 61.4
+      "pssMB": 315.8,
+      "unseenPidsPerMin": 5.0,
+      "wakeupsPerSec": 71.2
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.53,
-    "gpuMB": 28.2,
-    "launchesPerMin": 180.0,
-    "pssMB": 62.9,
-    "wakeupsPerSec": 44.7
+    "cpuPct": 0.7,
+    "gpuMB": 44.7,
+    "launchesPerMin": 41.0,
+    "pssMB": 93.0,
+    "wakeupsPerSec": 63.2
   },
   "id": "qsbar",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-13T05:45:52+00:00",
-  "ryoku": "hub-design/tree-sidebar-v1-871-gef818772f-dirty",
+  "measuredAt": "2026-12-19T20:34:33-05:00",
+  "ryoku": "1:2.0.0.r7711.g7cd76f7-5",
   "tier": "heavy",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

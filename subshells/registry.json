@@ -8728,6 +8728,14 @@
       "manifest": "manifest.json",
       "manifestSha256": "824dbe95961700ba7dd7393eee6ed7861f7774b3de7baea5ec478a825fba25e7",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.7,
+          "gpuMB": 44.7,
+          "launchesPerMin": 41.0,
+          "pssMB": 93.0,
+          "wakeupsPerSec": 63.2
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "QS Bar",
