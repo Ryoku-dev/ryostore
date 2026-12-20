@@ -1,45 +1,46 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.217,
-      "gpuMB": 157.3,
+      "cpuPct": 0.167,
+      "gpuMB": 227.8,
       "launchesPerMin": 2.0,
-      "processes": 2,
-      "pssMB": 855.1,
-      "unseenPidsPerMin": 0.0,
-      "wakeupsPerSec": 14.9
+      "processes": 1,
+      "pssMB": 303.5,
+      "unseenPidsPerMin": 1.0,
+      "wakeupsPerSec": 22.8
     },
     "item": {
-      "cpuPct": 0.217,
-      "gpuMB": 148.1,
-      "launchesPerMin": 23.0,
+      "cpuPct": 0.167,
+      "gpuMB": 225.5,
+      "launchesPerMin": 3.0,
       "processes": 1,
-      "pssMB": 939.0,
-      "unseenPidsPerMin": 3.0,
-      "wakeupsPerSec": 21.5
+      "pssMB": 395.8,
+      "unseenPidsPerMin": 7.0,
+      "wakeupsPerSec": 27.4
     }
   },
   "baseline": "orpheus",
   "delta": {
     "cpuPct": 0.0,
-    "gpuMB": -9.2,
-    "launchesPerMin": 21.0,
-    "pssMB": 83.9,
-    "wakeupsPerSec": 6.6
+    "gpuMB": -2.3,
+    "launchesPerMin": 1.0,
+    "pssMB": 92.3,
+    "wakeupsPerSec": 4.6
   },
   "id": "imi",
   "leftoverProcesses": [],
   "machine": {
-    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 (rev c1)",
+    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 [Radeon 740M / 760M / 780M Graphics] (rev c1)",
     "outputs": [
-      "WAYLAND-1 1920x1080"
+      "WAYLAND-1 1280x720",
+      "HEADLESS-2 1920x1080"
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-13T05:43:45+00:00",
-  "ryoku": "hub-design/tree-sidebar-v1-871-gef818772f-dirty",
+  "measuredAt": "2026-12-19T19:28:59-05:00",
+  "ryoku": "1:2.0.4.r7791.ga541903-5",
   "tier": "heavy",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

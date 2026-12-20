@@ -566,12 +566,12 @@ PanelWindow {
                 Row {
                     width: parent.width
                     visible: netPanel.mode === "wifi"
-                    UiText { text: I18n.tr("SSID"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.4 }
-                    UiText { text: netPanel.ssid; color: root.ink; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.6; elide: Text.ElideRight }
+                    UiText { text: I18n.tr("SSID"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.5 }
+                    UiText { text: netPanel.ssid; color: root.ink; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.5; elide: Text.ElideRight }
                 }
                 Row {
                     width: parent.width
-                    UiText { text: I18n.tr("Type"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.4 }
+                    UiText { text: I18n.tr("Type"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.5 }
                     UiText {
                         text: netPanel.mode === "wifi" ? I18n.tr("Wi-Fi") : (netPanel.mode === "ethernet" ? I18n.tr("Ethernet") : "-")
                         color: root.ink; font.family: root.mono; font.pixelSize: 11
@@ -580,25 +580,25 @@ PanelWindow {
                 Row {
                     width: parent.width
                     visible: netPanel.iface !== ""
-                    UiText { text: I18n.tr("Interface"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.4 }
+                    UiText { text: I18n.tr("Interface"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.5 }
                     UiText { text: netPanel.iface; color: root.ink; font.family: root.mono; font.pixelSize: 11 }
                 }
                 Row {
                     width: parent.width
                     visible: netPanel.ipAddr !== ""
-                    UiText { text: "IP"; color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.4 }
+                    UiText { text: "IP"; color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.5 }
                     UiText { text: netPanel.ipAddr; color: root.ink; font.family: root.mono; font.pixelSize: 11 }
                 }
                 Row {
                     width: parent.width
                     visible: netPanel.mode === "wifi" && netPanel.freq !== ""
-                    UiText { text: I18n.tr("Frequency"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.4 }
+                    UiText { text: I18n.tr("Frequency"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.5 }
                     UiText { text: netPanel.freq; color: root.ink; font.family: root.mono; font.pixelSize: 11 }
                 }
                 Row {
                     width: parent.width
                     visible: netPanel.linkSpeed !== ""
-                    UiText { text: I18n.tr("Link speed"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.4 }
+                    UiText { text: I18n.tr("Link speed"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.5 }
                     UiText { text: netPanel.linkSpeed; color: root.ink; font.family: root.mono; font.pixelSize: 11 }
                 }
             }
@@ -627,7 +627,7 @@ PanelWindow {
                     Style.StyleRect {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
-                        width: 54
+                        width: Math.max(54, speedTestLabel.implicitWidth + 16)
                         height: 22
                         radius: root.panelButtonRadius
                         color: speedTestMa.containsMouse ? root.fillHover : root.fillIdle
@@ -636,6 +636,7 @@ PanelWindow {
                         Behavior on color { ColorAnimation { duration: 120 } }
 
                         UiText {
+                            id: speedTestLabel
                             anchors.centerIn: parent
                             text: speedTest.running ? I18n.tr("stop") : I18n.tr("start")
                             color: speedTestMa.enabled ? root.seal : root.sumi
@@ -665,8 +666,8 @@ PanelWindow {
                 Row {
                     width: parent.width
                     visible: netPanel.speedDetailsVisible
-                    UiText { text: I18n.tr("Edge"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.4 }
-                    UiText { text: netPanel.edgeText(); color: root.ink; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.6; elide: Text.ElideRight }
+                    UiText { text: I18n.tr("Edge"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.5 }
+                    UiText { text: netPanel.edgeText(); color: root.ink; font.family: root.mono; font.pixelSize: 11; width: parent.width * 0.5; elide: Text.ElideRight }
                 }
                 Item {
                     width: parent.width; height: 16
@@ -675,7 +676,7 @@ PanelWindow {
                         id: pingLabel
                         anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
                         text: I18n.tr("Ping"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11
-                        width: parent.width * 0.4
+                        width: parent.width * 0.5
                     }
                     UiText {
                         anchors.left: pingLabel.right; anchors.right: pingCheck.left; anchors.rightMargin: 6
@@ -697,7 +698,7 @@ PanelWindow {
                         id: dlLabel
                         anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
                         text: I18n.tr("Download"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11
-                        width: parent.width * 0.4
+                        width: parent.width * 0.5
                     }
                     UiText {
                         anchors.left: dlLabel.right; anchors.right: dlCheck.left; anchors.rightMargin: 6
@@ -720,7 +721,7 @@ PanelWindow {
                         id: ulLabel
                         anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
                         text: I18n.tr("Upload"); color: root.sumiHi; font.family: root.mono; font.pixelSize: 11
-                        width: parent.width * 0.4
+                        width: parent.width * 0.5
                     }
                     UiText {
                         anchors.left: ulLabel.right; anchors.right: ulCheck.left; anchors.rightMargin: 6
@@ -779,7 +780,7 @@ PanelWindow {
                 }
                 Style.StyleRect {
                     anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                    width: 50; height: 22; radius: 11
+                    width: Math.max(50, wifiToggleLabel.implicitWidth + 18); height: 22; radius: 11
                     color: !netPanel.wifiBlocked ? root.fillActive
                                                  : wifiToggleMa.containsMouse ? root.fillHover
                                                  : root.fillIdle
@@ -787,6 +788,7 @@ PanelWindow {
                     border.width: 1
                     Behavior on color { ColorAnimation { duration: 120 } }
                     UiText {
+                        id: wifiToggleLabel
                         anchors.centerIn: parent
                         text: netPanel.wifiBlocked ? I18n.tr("OFF") : I18n.tr("ON")
                         color: !netPanel.wifiBlocked ? root.seal : root.sumi
@@ -923,9 +925,11 @@ PanelWindow {
 
                                 Row {
                                     anchors.left: parent.left; anchors.leftMargin: 8
+                                    anchors.right: rightInfo.left; anchors.rightMargin: 6
                                     anchors.verticalCenter: parent.verticalCenter
                                     spacing: 6
                                     IconText {
+                                        id: secGlyph
                                         text: modelData.sec === "open" ? "\uE898" : "\uE897"
                                         font.pixelSize: 12
                                         color: root.sumiHi
@@ -936,10 +940,16 @@ PanelWindow {
                                         color: (nma.containsMouse || modelData.conn) ? root.seal : root.ink
                                         font.family: root.mono; font.pixelSize: 11
                                         font.weight: modelData.conn ? Font.Medium : Font.Normal
-                                        width: modelData.conn ? 116 : 170; elide: Text.ElideRight
+                                        // take the width the glyph, the "· Connected" tag and the
+                                        // right-hand info leave; a fixed width ran under longer
+                                        // translations of "saved" and "profile"
+                                        width: Math.max(0, parent.width - secGlyph.implicitWidth - 6
+                                            - (modelData.conn ? connTag.implicitWidth + 6 : 0))
+                                        elide: Text.ElideRight
                                         anchors.verticalCenter: parent.verticalCenter
                                     }
                                     UiText {
+                                        id: connTag
                                         visible: modelData.conn
                                         text: I18n.tr("· Connected")
                                         color: root.seal
@@ -949,6 +959,7 @@ PanelWindow {
                                 }
 
                                 Row {
+                                    id: rightInfo
                                     anchors.right: detailButton.left; anchors.rightMargin: 4
                                     anchors.verticalCenter: parent.verticalCenter
                                     spacing: 8

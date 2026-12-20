@@ -158,7 +158,8 @@ void main()
 
     vec4 b4     = blurredDisp(ps, disp, dispersion * 0.65, rad);
     float aBase = clamp(b4.a, 0.0, 1.0);
-    vec3 col    = b4.rgb / max(aBase, 1e-3);
+    vec3 bgRgb  = aBase > 1e-3 ? (b4.rgb / aBase) : tintColor.rgb;
+    vec3 col    = mix(tintColor.rgb, bgRgb, aBase);
 
     float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
     col = mix(vec3(lum), col, saturation);
@@ -207,7 +208,7 @@ void main()
     col += gn * grain;
     col = clamp(col, 0.0, 1.0);
 
-    float outA = cov * aBase + (1.0 - cov) * shadow;
-    vec3 outRgb = col * cov * aBase;
+    float outA = cov + (1.0 - cov) * shadow;
+    vec3 outRgb = col * cov;
     fragColor = vec4(outRgb, outA) * qt_Opacity;
 }

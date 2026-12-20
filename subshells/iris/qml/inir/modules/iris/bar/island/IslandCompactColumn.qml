@@ -70,7 +70,7 @@ Item {
             width: Math.round(24 * column.d)
             height: width
             source: MediaArtwork.displaySource
-            circular: IrisStyle.coverRound
+            circular: Config.options?.iris?.player?.roundCover ?? false
             radius: circular ? width / 2 : 6 * column.d
         }
         IrisVisualizer {

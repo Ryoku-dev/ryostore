@@ -8,6 +8,14 @@ ITEM = Path(__file__).resolve().parents[1]
 
 
 class ComponentContract(unittest.TestCase):
+    def test_unset_xdg_paths_fall_back_to_home(self):
+        for name, variable, suffix in [
+            ("SettingsStore.qml", "XDG_CONFIG_HOME", ".config"),
+            ("settings/pages/ConfigPage.qml", "XDG_STATE_HOME", ".local/state"),
+        ]:
+            qml = (ITEM / "qml/chroma" / name).read_text()
+            self.assertIn(f'Quickshell.env("{variable}") || Quickshell.env("HOME") + "/{suffix}"', qml)
+
     def test_focused_bar_entry(self):
         metadata = tomllib.loads((ITEM / "item.toml").read_text())
         shell = metadata["shell"]

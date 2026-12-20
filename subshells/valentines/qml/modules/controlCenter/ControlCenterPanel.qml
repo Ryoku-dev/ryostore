@@ -23,16 +23,22 @@ PanelWindow {
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.namespace: "valentines:control-center"
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: openRequested
+    WlrLayershell.keyboardFocus: (openRequested && !_closing)
         ? (bubbleMenu._pwdSsid.length > 0 ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.OnDemand)
         : WlrKeyboardFocus.None
+
+    mask: Region {
+        item: ccWin._closing ? emptyMask : fullMask
+    }
+    Item { id: fullMask; anchors.fill: parent }
+    Item { id: emptyMask; width: 0; height: 0 }
 
     property int _tvChannel: 0
     property bool _closing: false
     property bool _exitEmitted: false
     property real _exitFade: 1.0
-    property real _across: Motion.reducedMotion ? 1.0 : 0.0
-    property real _down: Motion.reducedMotion ? 1.0 : 0.0
+    property real _across: 1.0
+    property real _down: 1.0
     property real _settle: 0.0
 
     function _finishExit() {
@@ -95,8 +101,8 @@ PanelWindow {
         id: acrossSpring
         stiffness: Motion.springMenuPourAcross.stiffness
         dampingRatio: Motion.springMenuPourAcross.dampingRatio
-        value: Motion.reducedMotion ? 1.0 : 0.0
-        target: Motion.reducedMotion ? 1.0 : 1.0
+        value: 1.0
+        target: 1.0
         onValueChanged: {
             ccWin._across = value;
             if (ccWin._closing && value <= 0.03 && ccWin._down <= 0.03) ccWin._finishExit();
@@ -107,7 +113,7 @@ PanelWindow {
         id: downSpring
         stiffness: Motion.springMenuPourDown.stiffness
         dampingRatio: Motion.springMenuPourDown.dampingRatio
-        value: Motion.reducedMotion ? 1.0 : 0.0
+        value: 1.0
         target: 0.0
         onValueChanged: {
             ccWin._down = value;
@@ -154,11 +160,18 @@ PanelWindow {
         BluetoothService.refresh();
         BrightnessService.refresh();
         if (!Motion.reducedMotion) {
+            downSpring.snapTo(0.0);
+            downSpring.target = 0.0;
+            _across = 0.0;
+            _down = 0.0;
+            acrossSpring.impulse(0.0, 1.0, 0.0);
             downStagger.restart();
             settleDelay.restart();
         } else {
             acrossSpring.snapTo(1.0);
             downSpring.snapTo(1.0);
+            acrossSpring.target = 1.0;
+            downSpring.target = 1.0;
             _across = 1.0;
             _down = 1.0;
         }
@@ -894,45 +907,62 @@ PanelWindow {
                                                 Layout.fillWidth: true
                                                 spacing: 2
 
-                                                RowLayout {
+                                                MouseArea {
                                                     Layout.fillWidth: true
-                                                    Text {
-                                                        text: histRow.modelData.appName || "System"
-                                                        color: ValenPalette.primary
-                                                        font.family: Type.uiFamily
-                                                        font.weight: Font.DemiBold
-                                                        font.pixelSize: 11
+                                                    implicitHeight: histTextCol.implicitHeight
+                                                    cursorShape: Qt.PointingHandCursor
+                                                    onClicked: {
+                                                        NotificationService.activate(histRow.modelData.id);
+                                                        ccWin.beginClose();
                                                     }
-                                                    Item { Layout.fillWidth: true }
-                                                    Text {
-                                                        text: histRow.modelData.time || ""
-                                                        color: ValenPalette.text3
-                                                        font.family: Type.uiMediumFamily
-                                                        font.pixelSize: 11
-                                                        font.features: Type.tabularFeatures
+
+                                                    ColumnLayout {
+                                                        id: histTextCol
+                                                        anchors.left: parent.left
+                                                        anchors.right: parent.right
+                                                        spacing: 2
+
+                                                        RowLayout {
+                                                            Layout.fillWidth: true
+                                                            Text {
+                                                                text: histRow.modelData.appName || "System"
+                                                                color: ValenPalette.primary
+                                                                font.family: Type.uiFamily
+                                                                font.weight: Font.DemiBold
+                                                                font.pixelSize: 11
+                                                            }
+                                                            Item { Layout.fillWidth: true }
+                                                            Text {
+                                                                text: histRow.modelData.time || ""
+                                                                color: ValenPalette.text3
+                                                                font.family: Type.uiMediumFamily
+                                                                font.pixelSize: 11
+                                                                font.features: Type.tabularFeatures
+                                                            }
+                                                        }
+
+                                                        Text {
+                                                            Layout.fillWidth: true
+                                                            text: histRow.modelData.summary || ""
+                                                            color: ValenPalette.text
+                                                            font.family: Type.uiFamily
+                                                            font.weight: Font.DemiBold
+                                                            font.pixelSize: 13
+                                                            elide: Text.ElideRight
+                                                        }
+
+                                                        Text {
+                                                            visible: String(histRow.modelData.body || "").length > 0
+                                                            Layout.fillWidth: true
+                                                            text: histRow.modelData.body || ""
+                                                            color: ValenPalette.text2
+                                                            font.family: Type.uiMediumFamily
+                                                            font.pixelSize: 12
+                                                            wrapMode: Text.WordWrap
+                                                            maximumLineCount: 2
+                                                            elide: Text.ElideRight
+                                                        }
                                                     }
-                                                }
-
-                                                Text {
-                                                    Layout.fillWidth: true
-                                                    text: histRow.modelData.summary || ""
-                                                    color: ValenPalette.text
-                                                    font.family: Type.uiFamily
-                                                    font.weight: Font.DemiBold
-                                                    font.pixelSize: 13
-                                                    elide: Text.ElideRight
-                                                }
-
-                                                Text {
-                                                    visible: String(histRow.modelData.body || "").length > 0
-                                                    Layout.fillWidth: true
-                                                    text: histRow.modelData.body || ""
-                                                    color: ValenPalette.text2
-                                                    font.family: Type.uiMediumFamily
-                                                    font.pixelSize: 12
-                                                    wrapMode: Text.WordWrap
-                                                    maximumLineCount: 2
-                                                    elide: Text.ElideRight
                                                 }
 
                                                 Flow {
@@ -949,7 +979,12 @@ PanelWindow {
                                                             height: 24
                                                             radius: 12
                                                             baseColor: ValenPalette.fillStrong
-                                                            onClicked: NotificationService.invokeAction(histRow.modelData.id, modelData)
+                                                            onClicked: {
+                                                                var focused = NotificationService.invokeAction(histRow.modelData.id, modelData);
+                                                                if (focused || NotificationService._shouldFocusForAction(modelData)) {
+                                                                    ccWin.beginClose();
+                                                                }
+                                                            }
                                                             Text {
                                                                 id: actLbl
                                                                 anchors.centerIn: parent

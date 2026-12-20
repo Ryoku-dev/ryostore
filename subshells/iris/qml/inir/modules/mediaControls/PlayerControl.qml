@@ -20,10 +20,6 @@ Item {
     required property MprisPlayer player
     required property list<real> visualizerPoints
     property string outputName: ""
-    // The host window blurs what is behind the card itself (it hands blurSurface to its blur region).
-    property bool nativeBlur: false
-    readonly property Item blurSurface: card
-    readonly property bool wallpaperGlass: Appearance.auroraEverywhere && !Appearance.inirEverywhere && !root.nativeBlur
     property real radius: Appearance.angelEverywhere ? Appearance.angel.roundingNormal : Appearance.rounding.large
     // Track-change slide direction: +1 next/forward (new content enters from the
     // right), -1 previous (enters from the left). Set by the prev/next handlers
@@ -172,8 +168,7 @@ Item {
             enabled: Appearance.animationsEnabled
             NumberAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
         }
-        color: root.nativeBlur ? Appearance.glassTint(blendedColors?.colLayer0 ?? Appearance.colors.colLayer0, true)
-             : Appearance.zzzEverywhere ? Appearance.zzz.bg0
+        color: Appearance.zzzEverywhere ? Appearance.zzz.bg0
              : Appearance.angelEverywhere ? "transparent"
              : Appearance.inirEverywhere ? root.inirLayer1
              : Appearance.auroraEverywhere ? "transparent"
@@ -183,7 +178,7 @@ Item {
             ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
         }
         border.width: Appearance.zzzEverywhere ? Appearance.zzz.borderThick
-                    : (Appearance.angelEverywhere || Appearance.inirEverywhere || Appearance.auroraEverywhere || root.nativeBlur) ? 1 : 0
+                    : (Appearance.angelEverywhere || Appearance.inirEverywhere || Appearance.auroraEverywhere) ? 1 : 0
         Behavior on border.width {
             enabled: Appearance.animationsEnabled
             NumberAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
@@ -191,7 +186,8 @@ Item {
         border.color: Appearance.zzzEverywhere ? Appearance.zzz.hairlineStrong
                     : Appearance.angelEverywhere ? Appearance.angel.colBorder
                     : Appearance.inirEverywhere ? Appearance.inir.colBorder
-                    : Appearance.glassBorder(Appearance.auroraEverywhere ? Appearance.aurora.colTooltipBorder : "transparent", root.nativeBlur)
+                    : Appearance.auroraEverywhere ? Appearance.aurora.colTooltipBorder
+                    : "transparent"
         Behavior on border.color {
             enabled: Appearance.animationsEnabled
             ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
@@ -210,7 +206,7 @@ Item {
             y: -root.screenY - (card.y + (root.height - card.height) / 2)
             width: Quickshell.screens[0]?.width ?? 1920
             height: Quickshell.screens[0]?.height ?? 1080
-            visible: root.wallpaperGlass
+            visible: Appearance.auroraEverywhere && !Appearance.inirEverywhere
             source: visible ? Wallpapers.effectiveWallpaperUrl : ""
             fillMode: Image.PreserveAspectCrop
             cache: true
@@ -220,7 +216,7 @@ Item {
             mipmap: true
             asynchronous: true
 
-            layer.enabled: Appearance.effectsEnabled && root.wallpaperGlass
+            layer.enabled: Appearance.effectsEnabled && Appearance.auroraEverywhere && !Appearance.inirEverywhere
             layer.effect: MultiEffect {
                 source: auroraWallpaper
                 anchors.fill: source
@@ -236,7 +232,7 @@ Item {
         // Aurora tint overlay
         Rectangle {
             anchors.fill: parent
-            visible: root.wallpaperGlass
+            visible: Appearance.auroraEverywhere && !Appearance.inirEverywhere
             color: Appearance.angelEverywhere
                 ? ColorUtils.transparentize(blendedColors?.colLayer0 ?? Appearance.colors.colLayer0Base, Appearance.angel.overlayOpacity)
                 : ColorUtils.transparentize(blendedColors?.colLayer0 ?? Appearance.colors.colLayer0Base, Appearance.aurora.popupTransparentize)

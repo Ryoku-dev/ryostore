@@ -41,7 +41,11 @@ Item {
 
     default property alias contentData: contentHost.data
 
-    readonly property bool realGlassActive: !passthrough && blurEnabled && backdrop !== null && backdrop.ready && backdrop.surfaceItem !== null && visible && !Motion.reducedMotion && width > 4 && height > 4
+    readonly property bool _sameBackdropWindow: backdrop !== null
+        && backdrop.surfaceItem !== null
+        && root.Window.window !== null
+        && backdrop.surfaceItem.Window.window === root.Window.window
+    readonly property bool realGlassActive: !passthrough && blurEnabled && backdrop !== null && backdrop.ready && _sameBackdropWindow && visible && !Motion.reducedMotion && width > 4 && height > 4
     readonly property real effectiveRadius: Math.min(radius, Math.min(width, height) * 0.5)
 
     readonly property color veilColor: {
@@ -156,10 +160,11 @@ Item {
 
             ShaderEffectSource {
                 id: bsrc
-                sourceItem: root.backdrop ? root.backdrop.surfaceItem : null
+                sourceItem: root._sameBackdropWindow ? root.backdrop.surfaceItem : null
                 hideSource: false
-                live: root.visible && root.realGlassActive
+                live: root.visible && root.realGlassActive && sourceItem !== null
                 visible: false
+                onSourceItemChanged: if (sourceItem) scheduleUpdate()
                 sourceRect: Qt.rect(
                     lg.ePad + root.screenX - (lg.p + lg.m),
                     lg.ePad + root.screenY - (lg.p + lg.m),
@@ -187,10 +192,25 @@ Item {
             ShaderEffectSource {
                 id: bblur
                 sourceItem: bblurFx
-                live: root.visible && root.realGlassActive
+                live: root.visible && root.realGlassActive && bsrc.sourceItem !== null
                 mipmap: true
                 smooth: true
                 visible: false
+            }
+
+            Component.onCompleted: {
+                if (bsrc.sourceItem) bsrc.scheduleUpdate();
+                bblur.scheduleUpdate();
+            }
+
+            Timer {
+                interval: 60
+                running: root.realGlassActive && bsrc.sourceItem !== null
+                repeat: false
+                onTriggered: {
+                    if (bsrc.sourceItem) bsrc.scheduleUpdate();
+                    bblur.scheduleUpdate();
+                }
             }
 
             ShaderEffect {

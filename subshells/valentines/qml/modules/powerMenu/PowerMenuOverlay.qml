@@ -253,13 +253,17 @@ PanelWindow {
                         }
                         onClicked: powerWin.trigger(modelData.id)
 
-                        property real _popY: Motion.reducedMotion ? 0 : 18
-                        property real _popAlpha: Motion.reducedMotion ? 1 : 0
+                        property real _popY: 0
+                        property real _popAlpha: 1
                         transform: Translate { y: tile._popY }
                         opacity: tile._popAlpha
 
                         Component.onCompleted: {
-                            if (!Motion.reducedMotion) popAnim.restart();
+                            if (!Motion.reducedMotion) {
+                                _popY = 18;
+                                _popAlpha = 0;
+                                popAnim.restart();
+                            }
                         }
                         SequentialAnimation {
                             id: popAnim

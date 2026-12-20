@@ -87,5 +87,34 @@ class PresetKindTests(unittest.TestCase):
         self.assertEqual(unselectable_components({"components": {"bar": "x", "launcher": "x", "sidebar": "x"}}), [])
 
 
+class QSBarTranslationTests(unittest.TestCase):
+    qml = REPO_ROOT / "subshells/qsbar/qml"
+
+    def test_boost_label_leaves_the_state_visible(self):
+        volume = (self.qml / "panels/VolumePanel.qml").read_text()
+        label = volume.split("id: boostTile", 1)[1].split("UiText {", 2)[1]
+        self.assertIn("anchors.right: boostState.left", label)
+        self.assertIn("elide: Text.ElideRight", label)
+
+    def test_equalizer_toggle_grows_for_translated_states(self):
+        media = (self.qml / "panels/MprisPanel.qml").read_text()
+        toggle = media.split("id: eqToggle\n", 1)[1].split("UiText {", 1)[0]
+        self.assertIn("eqToggleLabel.implicitWidth", toggle)
+
+    def test_dns_label_fits_its_button(self):
+        dns = (self.qml / "components/DnsProviderSection.qml").read_text()
+        label = dns.split("id: providerButton", 1)[1].split("UiText {", 1)[1].split("}", 1)[0]
+        self.assertIn("width: parent.width", label)
+        self.assertIn("fontSizeMode: Text.HorizontalFit", label)
+        self.assertIn("elide: Text.ElideRight", label)
+
+    def test_network_names_leave_room_for_status_and_controls(self):
+        network = (self.qml / "panels/NetworkPanel.qml").read_text()
+        self.assertIn("anchors.right: rightInfo.left", network)
+        self.assertIn("connTag.implicitWidth", network)
+        for label in ("speedTestLabel", "wifiToggleLabel"):
+            self.assertIn(label + ".implicitWidth", network)
+
+
 if __name__ == "__main__":
     unittest.main()

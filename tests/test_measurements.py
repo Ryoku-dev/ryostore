@@ -8,6 +8,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -215,6 +216,29 @@ class MeasureSampleTests(unittest.TestCase):
         self.assertFalse(measure.is_shell(["qs", "-c", "hub"]))
         self.assertTrue(measure.is_daemon(["/usr/bin/ryoku-shell", "daemon"]))
         self.assertFalse(measure.is_daemon(["ryoku-shell", "barstyle", "x"]))
+
+    def test_measure_widget_on_orpheus_and_restore_after_failure(self) -> None:
+        widget = {"id": "clock", "componentsOnly": True, "inUse": True, "prepared": True,
+                  "provides": {"desktopWidgets": [{"roster": [{"prefix": "retroClock"}]}]}}
+        index = {"active": "orpheus", "items": [widget]}
+        self.assertTrue(measure.active_and_in_use(index, "clock"))
+        self.assertFalse(measure.active_and_in_use(index | {"active": "other"}, "clock"))
+        self.assertFalse(measure.active_and_in_use(index | {"items": [widget | {"prepared": False}]}, "clock"))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "widgets.json"
+            saved = '{"contributed":{"otherEnabled":true}}'
+            path.write_text(saved)
+            with mock.patch.object(measure, "in_container", return_value=True), mock.patch.object(measure, "run") as run:
+                run.return_value.returncode = 0
+                with self.assertRaisesRegex(RuntimeError, "sample failed"), measure.enable_widgets(widget, path):
+                    self.assertEqual(json.loads(path.read_text())["contributed"], {"otherEnabled": True, "retroClockEnabled": True})
+                    raise RuntimeError("sample failed")
+                self.assertEqual(path.read_text(), saved)
+                self.assertEqual(run.call_count, 2)
+            with (mock.patch.object(measure, "in_container", return_value=False),
+                  self.assertRaises(RuntimeError), measure.enable_widgets(widget, path)):
+                self.fail("must never write the host widget config")
+            self.assertEqual(path.read_text(), saved)
 
     def test_active_and_in_use(self) -> None:
         index = {"active": "sumi", "items": [{"id": "sumi", "inUse": True}, {"id": "obi", "inUse": False}]}

@@ -57,6 +57,8 @@ python3 tools/build.py && python3 tools/build.py --check
 
 `lab measure` runs `tools/measure.py` once per item with no other Store item installed, because the shell's memory grows with everything that is installed. One item takes about six minutes with its Orpheus baseline (`--settle 90 --window 60 --linger 10`). `measure.py` refuses to run outside a container unless given `--allow-host`, and restores the bar style that was active.
 
+For an item that provides only desktop widgets, start with its widgets off. The lab keeps Orpheus as the bar, turns the widgets on, waits for the Store to report the item prepared and in use, and restores the previous widget settings after sampling. This only runs inside the container.
+
 An item whose `requires.windowManager` names one compositor is measured in a session of that compositor, against Orpheus in the same session: the Store does not install it anywhere else, so a niri session would keep measuring an older version. The lab runs niri only, so an item that requires Hyprland as a whole (Imi today) still needs a Hyprland session of its own.
 
 PSS readings move by up to about 15 MB between identical runs, so an item measured near a tier boundary (30 or 80 MB) can change tier from one run to the next without changing.

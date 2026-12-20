@@ -12,11 +12,11 @@ ColumnLayout {
 
     property bool outputs: true
     property bool inputs: true
-    property bool headings: root.outputs && root.inputs
+    readonly property bool headings: root.outputs && root.inputs
     readonly property real d: IrisStyle.density
     // Its rows' corner: the plate it lies in sets it, so the rows stay concentric with that plate.
     property real rowRadius: IrisStyle.radiusTile
-    spacing: Math.round(6 * root.d)
+    spacing: 2 * root.d
 
     Repeater {
         model: [
@@ -44,12 +44,8 @@ ColumnLayout {
                     readonly property bool input: deviceGroup.modelData.input
                     readonly property bool current: (deviceRow.input ? Audio.source?.id : Audio.defaultSink?.id) === deviceRow.modelData?.id
                     Layout.fillWidth: true
-                    quiet: !deviceRow.current
-                    selected: deviceRow.current
-                    implicitHeight: Math.round(46 * root.d)
-                    Accessible.name: Audio.friendlyDeviceName(deviceRow.modelData)
-                    Accessible.role: Accessible.RadioButton
-                    Accessible.checked: deviceRow.current
+                    quiet: true
+                    implicitHeight: Math.round(36 * root.d)
                     buttonRadius: root.rowRadius
                     onClicked: {
                         if (deviceRow.input) Audio.setDefaultSource(deviceRow.modelData)
@@ -64,21 +60,19 @@ ColumnLayout {
                             text: deviceRow.input ? "mic"
                                 : IrisStyle.soundDeviceGlyph(deviceRow.modelData, false)
                             iconSize: Math.round(18 * root.d)
-                            color: deviceRow.foreground
+                            color: deviceRow.current ? IrisStyle.accent : IrisStyle.subtext
                         }
                         IrisText {
                             Layout.fillWidth: true
                             text: Audio.friendlyDeviceName(deviceRow.modelData)
                             elide: Text.ElideRight
                             font.pixelSize: IrisStyle.typeLabel
-                            color: deviceRow.foreground
-                            font.weight: IrisStyle.weight(deviceRow.current ? Font.DemiBold : Font.Medium)
                         }
                         MaterialSymbol {
                             visible: deviceRow.current
                             text: "check"
                             iconSize: Math.round(18 * root.d)
-                            color: deviceRow.foreground
+                            color: IrisStyle.accent
                         }
                     }
                 }
