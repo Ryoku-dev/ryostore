@@ -18,8 +18,8 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/Scene.qml
 
-- L138 `IpcHandler {`; keys: dynamic (c0237aaaf81f6e15)
+- L139 `IpcHandler {`; keys: dynamic (c0237aaaf81f6e15)
 
 ### qml/components/bar/valentines/Main.qml
 
-- L117 `sourceComponent: IpcHandler {`; keys: dynamic (b8b96aa0db33253e)
+- L118 `sourceComponent: IpcHandler {`; keys: dynamic (b8b96aa0db33253e)

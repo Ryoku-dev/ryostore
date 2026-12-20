@@ -145,11 +145,13 @@ PanelWindow {
         return out;
     }
 
-    property real _backdropReveal: Motion.reducedMotion ? 1.0 : 0.65
-    property real _enter: Motion.reducedMotion ? 1.0 : 0.0
+    property real _backdropReveal: 1.0
+    property real _enter: 1.0
     Component.onCompleted: {
         _syncInitialFocus();
         if (!Motion.reducedMotion) {
+            _backdropReveal = 0.65;
+            _enter = 0.0;
             blurEnterAnim.restart();
             enterAnim.restart();
         }

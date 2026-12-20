@@ -10,6 +10,7 @@ Item {
     property bool showHighlight: true
     property color baseColor: "transparent"
     property int acceptedButtons: Qt.LeftButton
+    property bool acceptWheel: false
     readonly property bool hovered: enabled && mouse.containsMouse
     readonly property bool pressed: enabled && mouse.pressed
 
@@ -74,7 +75,12 @@ Item {
             else root.clicked(ev);
         }
         onWheel: (ev) => {
-            root.wheelDelta(ev.angleDelta.y);
+            if (root.acceptWheel) {
+                ev.accepted = true;
+                root.wheelDelta(ev.angleDelta.y);
+            } else {
+                ev.accepted = false;
+            }
         }
     }
 }

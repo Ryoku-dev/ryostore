@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Ryoku.Ui.Singletons
 import shell.services as Ryoku
+import "LogoAction.js" as LogoAction
 
 Item {
     id: rootMod
@@ -10,7 +11,8 @@ Item {
     implicitWidth: logo.implicitWidth + logoPadding
     implicitHeight: 28
 
-    readonly property string tooltipText: Ryoku.Config.launcherTarget === "quick" ? I18n.tr("Quick settings") : I18n.tr("Control center")
+    readonly property string action: LogoAction.selected(Ryoku.Config.qsbar)
+    readonly property string tooltipText: I18n.tr(LogoAction.labels[action])
     readonly property real logoPadding: 12
     readonly property color contentColor: root.widgetContentColor("G1", root.seal)
 
@@ -121,7 +123,7 @@ Item {
         onExited:  { tip.hide() }
         onClicked: {
             tip.hide()
-            Ryoku.ShellState.requestSurfaceActive("launcher", undefined)
+            LogoAction.open(rootMod.action, rootMod.root, Bus, Ryoku.ShellState)
         }
     }
 }

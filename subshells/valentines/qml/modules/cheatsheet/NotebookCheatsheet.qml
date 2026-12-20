@@ -57,13 +57,19 @@ PanelWindow {
         closeRequested();
     }
 
-    property real _slapScale: Motion.reducedMotion ? 1.0 : Motion.slapScale
-    property real _slapRot: Motion.reducedMotion ? 1.2 : 3.4
-    property real _tapeAlpha: Motion.reducedMotion ? 1.0 : 0.0
-    property real _roomAlpha: Motion.reducedMotion ? 1.0 : 0.0
+    property real _slapScale: 1.0
+    property real _slapRot: 1.2
+    property real _tapeAlpha: 1.0
+    property real _roomAlpha: 1.0
 
     Component.onCompleted: {
-        if (!Motion.reducedMotion) slapSeq.restart();
+        if (!Motion.reducedMotion) {
+            _slapScale = Motion.slapScale;
+            _slapRot = 3.4;
+            _tapeAlpha = 0.0;
+            _roomAlpha = 0.0;
+            slapSeq.restart();
+        }
     }
 
     SequentialAnimation {

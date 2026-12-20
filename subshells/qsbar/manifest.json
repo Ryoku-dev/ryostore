@@ -14,16 +14,16 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "bd13304bc63308fb4f3dbe5cd8ffaa25e8a79e6596d61cbba957ec6a4920050e",
-      "size": 2097,
+      "sha256": "2245a2ec20f962a715c61ca3cad55519be2fea27a335bbb89a0adf3377ecfb93",
+      "size": 2590,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "71e23ecab11e2c68460e05031a33d597e2f9c0c5928a1013795550cec4b6d52d",
-      "size": 10856,
+      "sha256": "0799186990d00eb86a12c6485759df4218688dc6cb2af5925516c69efe0c6549",
+      "size": 10988,
       "source": "README.md"
     },
     {
@@ -54,7 +54,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "8e0873b6b1345196ac0f98ad63c98386a91838a0fa4bb6e4610fca60e7975d91",
+      "sha256": "9cb872c0beb536dbaf81e53e0b4fb992b4b194eb33c924613db676d79257d19f",
       "size": 1403,
       "source": "item.toml"
     },
@@ -214,8 +214,8 @@
       "destination": "qml/components/DnsProviderSection.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7ffaf1c800572b92ddb9ee637e1b7fff85a146ab5ccd1c21857ca82dc8279f73",
-      "size": 8847,
+      "sha256": "cb657ee0594757b8b94beed684787f114aa6ca78c0a6e7a12fb1e010657c8184",
+      "size": 9182,
       "source": "qml/components/DnsProviderSection.qml"
     },
     {
@@ -374,8 +374,8 @@
       "destination": "qml/controlcenter/kit/Routes.js",
       "install": true,
       "mode": "0644",
-      "sha256": "946b5a3a63cdabeb17551995540b11d936af51a1050520e4246a6d83f7d82c93",
-      "size": 4381,
+      "sha256": "9985d369963f5e1dfeeb2fbc0f3dfcfb021f932bc1079de8e94152ae51265fec",
+      "size": 4407,
       "source": "qml/controlcenter/kit/Routes.js"
     },
     {
@@ -430,8 +430,8 @@
       "destination": "qml/controlcenter/routes/IdentityRoute.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "403a6783c9b1471a7a83281954ccf876d4e479e89222f94916b4cf2863009be0",
-      "size": 17820,
+      "sha256": "dab0efe8a7bf5946183c4d4963ebc6d273f308d592d2d9694b8882363ac6cd9d",
+      "size": 18548,
       "source": "qml/controlcenter/routes/IdentityRoute.qml"
     },
     {
@@ -510,8 +510,8 @@
       "destination": "qml/core/widgets.json",
       "install": true,
       "mode": "0644",
-      "sha256": "9ae8328656f8f0c1a77c92c5d39a46c2d94038abada57bfe0efff2190c69eabc",
-      "size": 3232,
+      "sha256": "130368ab92256cf48e88e1facd8736c20c3a0759f2ae0e10dbb6027e4d805644",
+      "size": 3207,
       "source": "qml/core/widgets.json"
     },
     {
@@ -662,8 +662,8 @@
       "destination": "qml/modules/LauncherWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "08fd4d3ccc7be7bd739dc517767e989b2889369f4fcb77c102d9254153a46915",
-      "size": 5085,
+      "sha256": "26fd2f65bb655c2c1da3e530c7c106910921313791069da922c3a6c1f503cd61",
+      "size": 5146,
       "source": "qml/modules/LauncherWidget.qml"
     },
     {
@@ -673,6 +673,14 @@
       "sha256": "269da458358a75127319f66a2835036c9e847a565bc9ca5017e0063a3d0ce16b",
       "size": 2693,
       "source": "qml/modules/LayoutWidget.qml"
+    },
+    {
+      "destination": "qml/modules/LogoAction.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ab82ebed1a9b854b03a6fccb46f5250562f79e277030388eb23fa1b6a6520f1d",
+      "size": 482,
+      "source": "qml/modules/LogoAction.js"
     },
     {
       "destination": "qml/modules/MediaBrowserWidget.qml",
@@ -1070,8 +1078,8 @@
       "destination": "qml/panels/MprisPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cfa829e25abb94b60383b8d6afaf1983b6dcb8374f70a16d4ece3fcb04526346",
-      "size": 41835,
+      "sha256": "2f2357412dcca589b82be64e4ecc03b33c0de650266bf1af6b24ad9de012d1fc",
+      "size": 41925,
       "source": "qml/panels/MprisPanel.qml"
     },
     {
@@ -1086,8 +1094,8 @@
       "destination": "qml/panels/NetworkPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0dd5a8d54857c446a80f02a8d52a360adbd761ccc964967624dd54f12d020c6c",
-      "size": 80425,
+      "sha256": "cb5aab094285f873ef22575d05f605c4d4665b8710510a98578d67eccd710c0c",
+      "size": 81292,
       "source": "qml/panels/NetworkPanel.qml"
     },
     {
@@ -1166,8 +1174,8 @@
       "destination": "qml/panels/VolumePanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1752aaecbd198839429e8e633c7c47c33a240291aaf21c5c3d6b44479bfb46a4",
-      "size": 31519,
+      "sha256": "51cc0072e58b400f0a5d04bc92a122e7f3afb4c31fef62351cbf0909f168627d",
+      "size": 31672,
       "source": "qml/panels/VolumePanel.qml"
     },
     {
@@ -1267,6 +1275,14 @@
       "source": "screenshots/settings.webp"
     },
     {
+      "destination": "tests/LogoAction.test.mjs",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a564d41ac3435277411c8135defdb1229ae71a671e2aa6c41500822fa656f59",
+      "size": 861,
+      "source": "tests/LogoAction.test.mjs"
+    },
+    {
       "destination": "tests/VALIDATION.md",
       "install": true,
       "mode": "0644",
@@ -1342,7 +1358,7 @@
   "id": "qsbar",
   "parts": {
     "bar": {
-      "bytes": 1512937,
+      "bytes": 1516279,
       "files": [
         "qml/BarPlugins.qml",
         "qml/BarSlot.qml",
@@ -1411,6 +1427,7 @@
         "qml/modules/IdleWidget.qml",
         "qml/modules/LauncherWidget.qml",
         "qml/modules/LayoutWidget.qml",
+        "qml/modules/LogoAction.js",
         "qml/modules/MediaBrowserWidget.qml",
         "qml/modules/MemoryWidget.qml",
         "qml/modules/MprisArtwork.qml",
@@ -1477,7 +1494,7 @@
       ]
     },
     "core": {
-      "bytes": 15426,
+      "bytes": 16051,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -1486,7 +1503,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4962808,
+      "bytes": 4967011,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -1568,6 +1585,7 @@
         "qml/modules/IdleWidget.qml",
         "qml/modules/LauncherWidget.qml",
         "qml/modules/LayoutWidget.qml",
+        "qml/modules/LogoAction.js",
         "qml/modules/MediaBrowserWidget.qml",
         "qml/modules/MemoryWidget.qml",
         "qml/modules/MprisArtwork.qml",
@@ -1642,6 +1660,7 @@
         "screenshots/desktop.webp",
         "screenshots/layout.webp",
         "screenshots/settings.webp",
+        "tests/LogoAction.test.mjs",
         "tests/VALIDATION.md",
         "tests/WorkspaceIsolation.test.mjs",
         "tests/install_check.py",
@@ -1654,13 +1673,13 @@
       ]
     },
     "preset/qsbar-default": {
-      "bytes": 15528,
+      "bytes": 16153,
       "files": [
         "data/presets/qsbar-default.json"
       ]
     },
     "wallpaperPicker/qsbar-picker": {
-      "bytes": 133508,
+      "bytes": 134133,
       "files": [
         "qml/components/wallpaperPicker/qsbar-picker/Main.qml",
         "qml/core/PickerRequest.qml",
@@ -1726,5 +1745,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.4.0"
+  "version": "1.4.2"
 }
