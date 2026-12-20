@@ -14,8 +14,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "2245a2ec20f962a715c61ca3cad55519be2fea27a335bbb89a0adf3377ecfb93",
-      "size": 2590,
+      "sha256": "086e0077ec0c653277a14ce2b4b2dc33c6eb642e54c032933b856db58a59d19a",
+      "size": 2936,
       "source": "PROVENANCE.txt"
     },
     {
@@ -54,7 +54,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "9cb872c0beb536dbaf81e53e0b4fb992b4b194eb33c924613db676d79257d19f",
+      "sha256": "ff26c6f0f4ab3874fad6cb0e308332e24ab987d25103e724a8210941fe1093c4",
       "size": 1403,
       "source": "item.toml"
     },
@@ -950,8 +950,8 @@
       "destination": "qml/panels/AiUsagePanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "bb097673c8a408652dc3a43fcbb2235f3b2b89a7aa8114ad7781994f984a575b",
-      "size": 23627,
+      "sha256": "f67d0e3a8541750ae05f7889098d1912d76ac1b6a3ad86de555111293e37007e",
+      "size": 27991,
       "source": "qml/panels/AiUsagePanel.qml"
     },
     {
@@ -1358,7 +1358,7 @@
   "id": "qsbar",
   "parts": {
     "bar": {
-      "bytes": 1516279,
+      "bytes": 1520989,
       "files": [
         "qml/BarPlugins.qml",
         "qml/BarSlot.qml",
@@ -1494,7 +1494,7 @@
       ]
     },
     "core": {
-      "bytes": 16051,
+      "bytes": 16397,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -1503,7 +1503,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4967011,
+      "bytes": 4971721,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -1673,13 +1673,13 @@
       ]
     },
     "preset/qsbar-default": {
-      "bytes": 16153,
+      "bytes": 16499,
       "files": [
         "data/presets/qsbar-default.json"
       ]
     },
     "wallpaperPicker/qsbar-picker": {
-      "bytes": 134133,
+      "bytes": 134479,
       "files": [
         "qml/components/wallpaperPicker/qsbar-picker/Main.qml",
         "qml/core/PickerRequest.qml",
@@ -1745,5 +1745,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.4.2"
+  "version": "1.5.0"
 }
