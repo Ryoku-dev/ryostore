@@ -29,3 +29,8 @@ recorder (shell.services Recorder) for its state and clock and stops through
 it, instead of probing gsr-cli and reading recorder-status.json itself. The bar
 draws the recording state, so it owns `recording` and Ryoku's island stays
 closed.
+
+1.4.1 (2026-12-19) network panel labels: the detail rows split label and value
+half and half, the speed-test button and the Wi-Fi toggle grow with their
+label, and a network name fills the room the tags leave instead of running
+under the saved/profile marks.
