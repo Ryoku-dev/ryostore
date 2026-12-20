@@ -25,10 +25,10 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
-    property real lift: Motion.reducedMotion ? 0 : 480
-    property real tilt: Motion.reducedMotion ? 0 : 1.0
-    property real scrimAlpha: Motion.reducedMotion ? 1.0 : 0.0
-    property real backlight: Motion.reducedMotion ? 1.0 : 0.0
+    property real lift: 0
+    property real tilt: 0
+    property real scrimAlpha: 1.0
+    property real backlight: 1.0
     property bool landscapeFlipped: false
     property real flipProgress: 0.0
     property bool isClosing: false
@@ -100,6 +100,7 @@ PanelWindow {
         _exitFade = 1.0;
         ipodBody.screenItem.reset();
         if (!Motion.reducedMotion) {
+            lift = 480; tilt = 1.0; scrimAlpha = 0.0; backlight = 0.0;
             enterAnim.restart();
         } else {
             lift = 0; tilt = 0; scrimAlpha = 1; backlight = 1;

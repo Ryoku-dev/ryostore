@@ -256,7 +256,7 @@
     {
       "rule": "edition.distro_tool",
       "path": "subshells/iris/qml/inir/services/GameMode.qml",
-      "sha256": "61647e5d3e2079285bd472099bb5f0f2dec848f471809c256274e1824229c179",
+      "sha256": "596b87769692a08dbf3dc5296781f0b07fa008de6d2aa799c0a8a8ee71438a4f",
       "reason": "The game switch records whether an active user overlay was stopped, and restores only that user service.",
       "expires": "2027-06-13"
     },

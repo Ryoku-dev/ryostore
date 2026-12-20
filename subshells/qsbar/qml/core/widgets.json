@@ -1,6 +1,6 @@
 [
   { "id": "launcher",   "gid": "G1",  "label": "Launcher",        "gloss": "起動", "category": "Bar",
-    "desc": "The mark that opens the launcher and this panel. Choose it in Identity." },
+    "desc": "Choose the logo and what it opens in Identity." },
   { "id": "workspaces", "gid": "G2",  "label": "Workspaces",      "gloss": "間",   "category": "Bar",
     "desc": "The workspace row. Its count and marker are set in Identity.",
     "settings": [

@@ -407,7 +407,6 @@ JsonAdapter {
         property bool disableEffects: false
         property bool disableVisualizers: true
         property bool disableNiriAnimations: false
-        property bool disableReloadToasts: true
         property bool disableDiscoverOverlay: true // Only where discover-overlay is installed
         property bool suppressNotifications: true // Hide notification popups during GameMode
         property bool minimalMode: true // Make panels transparent/minimal during GameMode

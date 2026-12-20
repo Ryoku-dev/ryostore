@@ -58,7 +58,7 @@ Item {
         [238.45, 321.52, 441.30, 308.23, 439.80, 493.98, 239.56, 525.81]
     ]
 
-    property real _tubeOpen: Motion.reducedMotion ? 1.0 : 0.03
+    property real _tubeOpen: 1.0
     property real _staticBurst: 0.0
     property int _staticSeed: 0
     property int _knobHighlightIdx: -1
@@ -78,7 +78,10 @@ Item {
     }
 
     Component.onCompleted: {
-        if (!Motion.reducedMotion) powerSeq.restart();
+        if (!Motion.reducedMotion) {
+            _tubeOpen = 0.03;
+            powerSeq.restart();
+        }
     }
 
     SequentialAnimation {

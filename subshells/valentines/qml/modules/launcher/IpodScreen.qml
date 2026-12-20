@@ -1013,7 +1013,7 @@ ClippingRectangle {
                             PaintRail {
                                 Layout.fillWidth: true
                                 value: MediaService.progress
-                                interactive: MediaService.canSeek
+                                interactive: MediaService.canSeek && MediaService.length > 0
                                 backdropColor: ValenPalette.background
                                 onCommitted: (f) => MediaService.seekFraction(f)
                             }
@@ -1029,7 +1029,9 @@ ClippingRectangle {
                                 }
                                 Item { Layout.fillWidth: true }
                                 Text {
-                                    text: "-" + MediaService.formatTime(Math.max(0, MediaService.length - MediaService.position))
+                                    text: MediaService.length > 0
+                                        ? ("-" + MediaService.formatTime(Math.max(0, MediaService.length - MediaService.position)))
+                                        : "--:--"
                                     color: ValenPalette.text2
                                     font.family: Type.uiMediumFamily
                                     font.pixelSize: 11

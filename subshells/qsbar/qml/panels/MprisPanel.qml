@@ -635,7 +635,7 @@ PanelWindow {
                     Style.StyleRect {
                         id: eqToggle
                         anchors.verticalCenter: parent.verticalCenter
-                        width: 44; height: 20
+                        width: Math.max(44, eqToggleLabel.implicitWidth + 16); height: 20
                         radius: root.panelButtonRadius
                         color: Ryoku.Equalizer.on ? root.fillActive
                              : (eqToggleMa.containsMouse ? root.fillHover : root.fillIdle)
@@ -643,6 +643,7 @@ PanelWindow {
                         border.color: (Ryoku.Equalizer.on || eqToggleMa.containsMouse) ? root.seal : root.sep
                         Behavior on color { ColorAnimation { duration: 120 } }
                         UiText {
+                            id: eqToggleLabel
                             anchors.centerIn: parent
                             text: Ryoku.Equalizer.on ? I18n.tr("ON") : I18n.tr("OFF")
                             color: Ryoku.Equalizer.on ? root.seal : Qt.rgba(root.seal.r, root.seal.g, root.seal.b, 0.45)
