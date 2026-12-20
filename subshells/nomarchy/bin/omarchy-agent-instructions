@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # omarchy:summary=Link every agent harness's global instructions to ~/.agents/AGENTS.md
 # omarchy:args=[--edit] [harness...]

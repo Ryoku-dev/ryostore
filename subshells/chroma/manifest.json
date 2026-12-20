@@ -278,8 +278,8 @@
       "destination": "data/presets/chroma-default.json",
       "install": true,
       "mode": "0644",
-      "sha256": "cb2112279cf4c6d300fc6e384b2b74ed40dd0dcf9030e1bbc2b34fb7092086a1",
-      "size": 270,
+      "sha256": "62c8bacf80a5c30d69527459840b9ec528ca9dd2191b20d90b85cc1ccffbaf6a",
+      "size": 230,
       "source": "data/presets/chroma-default.json"
     },
     {
@@ -454,8 +454,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "054dba2fc0b5aa9a6496aeecf9b58ff932233a119716714c480986d29c969675",
-      "size": 11445,
+      "sha256": "75d5bd9118968cf1f483ac315dd8e8dccb284cd1681d8a31732e15e8c040bb9e",
+      "size": 11465,
       "source": "item.toml"
     },
     {
@@ -566,8 +566,8 @@
       "destination": "qml/chroma/SettingsStore.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8ec5be25f1b1b21eb3e1849c6979ce1e963f70ec9a5521c71abd87d280bc8ad5",
-      "size": 18731,
+      "sha256": "2a9b42d5f280e291b4249bc7afd008b590cdb50303750ae577ad3a7a3365bc4b",
+      "size": 18661,
       "source": "qml/chroma/SettingsStore.qml"
     },
     {
@@ -822,8 +822,8 @@
       "destination": "qml/chroma/settings/pages/ConfigPage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a885484a30fbfbe032c0770698023a91de5068fa7f0bc17313508f52e9de1517",
-      "size": 44073,
+      "sha256": "f162758c663fabd74646beafcf7755a383ff846b98f3f9b97eb5034a67ffb74e",
+      "size": 44004,
       "source": "qml/chroma/settings/pages/ConfigPage.qml"
     },
     {
@@ -1086,15 +1086,15 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "08c6445301cdf4437504319fc09630a1c0319a06d03afbc98110b28d78fb60c9",
-      "size": 3188,
+      "sha256": "eb12f51910e8037a9fa0689b7648643ff5cfff9519512793742ac2e441f5f788",
+      "size": 3772,
       "source": "tests/test_components.py"
     }
   ],
   "id": "chroma",
   "parts": {
     "bar": {
-      "bytes": 492481,
+      "bytes": 492362,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaBar.qml",
@@ -1138,7 +1138,7 @@
       ]
     },
     "clipboard/chroma-clipboard": {
-      "bytes": 146720,
+      "bytes": 146670,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaShell.qml",
@@ -1151,157 +1151,157 @@
       ]
     },
     "colorscheme/chroma-aqua-circuit": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-aqua-circuit.json"
       ]
     },
     "colorscheme/chroma-aurora": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-aurora.json"
       ]
     },
     "colorscheme/chroma-candy-static": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-candy-static.json"
       ]
     },
     "colorscheme/chroma-catppuccin-mocha": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-catppuccin-mocha.json"
       ]
     },
     "colorscheme/chroma-dracula": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-dracula.json"
       ]
     },
     "colorscheme/chroma-ember": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-ember.json"
       ]
     },
     "colorscheme/chroma-everforest-dark": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-everforest-dark.json"
       ]
     },
     "colorscheme/chroma-glacier": {
-      "bytes": 20485,
+      "bytes": 20505,
       "files": [
         "data/colorschemes/chroma-glacier.json"
       ]
     },
     "colorscheme/chroma-gruvbox-dark": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-gruvbox-dark.json"
       ]
     },
     "colorscheme/chroma-kanagawa": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-kanagawa.json"
       ]
     },
     "colorscheme/chroma-matrix": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-matrix.json"
       ]
     },
     "colorscheme/chroma-midnight-signal": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-midnight-signal.json"
       ]
     },
     "colorscheme/chroma-mono-dark": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-mono-dark.json"
       ]
     },
     "colorscheme/chroma-mono-light": {
-      "bytes": 20485,
+      "bytes": 20505,
       "files": [
         "data/colorschemes/chroma-mono-light.json"
       ]
     },
     "colorscheme/chroma-moonlight": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-moonlight.json"
       ]
     },
     "colorscheme/chroma-nord": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-nord.json"
       ]
     },
     "colorscheme/chroma-paperwave": {
-      "bytes": 20485,
+      "bytes": 20505,
       "files": [
         "data/colorschemes/chroma-paperwave.json"
       ]
     },
     "colorscheme/chroma-rose-pine": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-rose-pine.json"
       ]
     },
     "colorscheme/chroma-sakura-day": {
-      "bytes": 20485,
+      "bytes": 20505,
       "files": [
         "data/colorschemes/chroma-sakura-day.json"
       ]
     },
     "colorscheme/chroma-solar-flare": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-solar-flare.json"
       ]
     },
     "colorscheme/chroma-sunlight": {
-      "bytes": 20485,
+      "bytes": 20505,
       "files": [
         "data/colorschemes/chroma-sunlight.json"
       ]
     },
     "colorscheme/chroma-tokyo-night": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-tokyo-night.json"
       ]
     },
     "colorscheme/chroma-toxic": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-toxic.json"
       ]
     },
     "colorscheme/chroma-ultraviolet": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-ultraviolet.json"
       ]
     },
     "colorscheme/chroma-voltage": {
-      "bytes": 20484,
+      "bytes": 20504,
       "files": [
         "data/colorschemes/chroma-voltage.json"
       ]
     },
     "core": {
-      "bytes": 20060,
+      "bytes": 20080,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -1310,7 +1310,7 @@
       ]
     },
     "desktop": {
-      "bytes": 3699626,
+      "bytes": 3700051,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/chroma-aqua-circuit.json",
@@ -1447,7 +1447,7 @@
       ]
     },
     "desktopWidgets/chroma-widgets": {
-      "bytes": 151908,
+      "bytes": 151858,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaShell.qml",
@@ -1473,7 +1473,7 @@
       ]
     },
     "launcher/chroma-launcher": {
-      "bytes": 127200,
+      "bytes": 127150,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaLauncher.qml",
@@ -1486,7 +1486,7 @@
       ]
     },
     "notification/chroma-toast": {
-      "bytes": 113340,
+      "bytes": 113290,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaShell.qml",
@@ -1499,7 +1499,7 @@
       ]
     },
     "osd/chroma-osd": {
-      "bytes": 111572,
+      "bytes": 111522,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaOsd.qml",
@@ -1512,163 +1512,163 @@
       ]
     },
     "preset/chroma-aqua-circuit": {
-      "bytes": 20204,
+      "bytes": 20224,
       "files": [
         "data/presets/chroma-aqua-circuit.json"
       ]
     },
     "preset/chroma-aurora": {
-      "bytes": 20198,
+      "bytes": 20218,
       "files": [
         "data/presets/chroma-aurora.json"
       ]
     },
     "preset/chroma-candy-static": {
-      "bytes": 20204,
+      "bytes": 20224,
       "files": [
         "data/presets/chroma-candy-static.json"
       ]
     },
     "preset/chroma-catppuccin-mocha": {
-      "bytes": 20208,
+      "bytes": 20228,
       "files": [
         "data/presets/chroma-catppuccin-mocha.json"
       ]
     },
     "preset/chroma-default": {
-      "bytes": 20330,
+      "bytes": 20310,
       "files": [
         "data/presets/chroma-default.json"
       ]
     },
     "preset/chroma-dracula": {
-      "bytes": 20199,
+      "bytes": 20219,
       "files": [
         "data/presets/chroma-dracula.json"
       ]
     },
     "preset/chroma-ember": {
-      "bytes": 20197,
+      "bytes": 20217,
       "files": [
         "data/presets/chroma-ember.json"
       ]
     },
     "preset/chroma-everforest-dark": {
-      "bytes": 20207,
+      "bytes": 20227,
       "files": [
         "data/presets/chroma-everforest-dark.json"
       ]
     },
     "preset/chroma-glacier": {
-      "bytes": 20200,
+      "bytes": 20220,
       "files": [
         "data/presets/chroma-glacier.json"
       ]
     },
     "preset/chroma-gruvbox-dark": {
-      "bytes": 20204,
+      "bytes": 20224,
       "files": [
         "data/presets/chroma-gruvbox-dark.json"
       ]
     },
     "preset/chroma-kanagawa": {
-      "bytes": 20200,
+      "bytes": 20220,
       "files": [
         "data/presets/chroma-kanagawa.json"
       ]
     },
     "preset/chroma-matrix": {
-      "bytes": 20198,
+      "bytes": 20218,
       "files": [
         "data/presets/chroma-matrix.json"
       ]
     },
     "preset/chroma-midnight-signal": {
-      "bytes": 20207,
+      "bytes": 20227,
       "files": [
         "data/presets/chroma-midnight-signal.json"
       ]
     },
     "preset/chroma-mono-dark": {
-      "bytes": 20201,
+      "bytes": 20221,
       "files": [
         "data/presets/chroma-mono-dark.json"
       ]
     },
     "preset/chroma-mono-light": {
-      "bytes": 20203,
+      "bytes": 20223,
       "files": [
         "data/presets/chroma-mono-light.json"
       ]
     },
     "preset/chroma-moonlight": {
-      "bytes": 20201,
+      "bytes": 20221,
       "files": [
         "data/presets/chroma-moonlight.json"
       ]
     },
     "preset/chroma-nord": {
-      "bytes": 20196,
+      "bytes": 20216,
       "files": [
         "data/presets/chroma-nord.json"
       ]
     },
     "preset/chroma-paperwave": {
-      "bytes": 20202,
+      "bytes": 20222,
       "files": [
         "data/presets/chroma-paperwave.json"
       ]
     },
     "preset/chroma-rose-pine": {
-      "bytes": 20201,
+      "bytes": 20221,
       "files": [
         "data/presets/chroma-rose-pine.json"
       ]
     },
     "preset/chroma-sakura-day": {
-      "bytes": 20203,
+      "bytes": 20223,
       "files": [
         "data/presets/chroma-sakura-day.json"
       ]
     },
     "preset/chroma-solar-flare": {
-      "bytes": 20203,
+      "bytes": 20223,
       "files": [
         "data/presets/chroma-solar-flare.json"
       ]
     },
     "preset/chroma-sunlight": {
-      "bytes": 20201,
+      "bytes": 20221,
       "files": [
         "data/presets/chroma-sunlight.json"
       ]
     },
     "preset/chroma-tokyo-night": {
-      "bytes": 20203,
+      "bytes": 20223,
       "files": [
         "data/presets/chroma-tokyo-night.json"
       ]
     },
     "preset/chroma-toxic": {
-      "bytes": 20197,
+      "bytes": 20217,
       "files": [
         "data/presets/chroma-toxic.json"
       ]
     },
     "preset/chroma-ultraviolet": {
-      "bytes": 20203,
+      "bytes": 20223,
       "files": [
         "data/presets/chroma-ultraviolet.json"
       ]
     },
     "preset/chroma-voltage": {
-      "bytes": 20199,
+      "bytes": 20219,
       "files": [
         "data/presets/chroma-voltage.json"
       ]
     },
     "sidebar/chroma-control": {
-      "bytes": 133934,
+      "bytes": 133884,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaShell.qml",
@@ -2460,7 +2460,6 @@
             "components": {
               "bar": "chroma",
               "clipboard": "chroma-clipboard",
-              "desktopWidgets": "chroma-widgets",
               "launcher": "chroma-launcher",
               "notification": "chroma-toast",
               "osd": "chroma-osd",
@@ -2828,5 +2827,5 @@
     "settingsWindow": "qml/settings/Main.qml",
     "standaloneBar": true
   },
-  "version": "1.4.0"
+  "version": "1.4.2"
 }

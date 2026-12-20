@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # omarchy:summary=Print the layout of a workspace: dwindle, floating, or scrolling
 # omarchy:args=[workspace-id]

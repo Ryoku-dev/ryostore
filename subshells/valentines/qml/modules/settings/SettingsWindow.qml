@@ -36,7 +36,7 @@ PanelWindow {
         { id: "layout",     icon: "dock_to_bottom", title: "Layout",         state: (Settings.barLayout === "unified" ? "Unified" : "Islands") + (Settings.dockEnabled ? (Settings.dockAutohide ? " · Autohide" : " · Dock") : "") },
         { id: "hardware",   icon: "piano",          title: "Synth & iPod",   state: (Settings.ipodPlacement === "pocket" ? "Pocket" : "Center") + " · " + _finishLabel() },
         { id: "media",      icon: "music_note",     title: "Media & profile",state: Settings.userName + " · " + (Settings.lyricsEnabled ? "Lyrics on" : "Lyrics off") },
-        { id: "about",      icon: "favorite",       title: "About",          state: "Valentines 2.0" }
+        { id: "about",      icon: "favorite",       title: "About",          state: "Valentines 2.1.2" }
     ]
 
     function _colourLabel() {
@@ -1445,7 +1445,7 @@ PanelWindow {
                                             spacing: Dimens.step2
                                             PenMark { kind: "dash"; width: 12; height: 12; anchors.verticalCenter: parent.verticalCenter }
                                             Text {
-                                                text: "Version 2.0 · GPL-3.0-only · " + WmBridge.provider + (Runtime.isRyoku ? " (Ryoku)" : " (Standalone)")
+                                                text: "Version 2.1.2 · GPL-3.0-only · " + WmBridge.provider + (Runtime.isRyoku ? " (Ryoku)" : " (Standalone)")
                                                 color: ValenPalette.text3
                                                 font.family: Type.uiMediumFamily
                                                 font.pixelSize: 12

@@ -1,12 +1,13 @@
 id = "chroma"
 name = "Chroma"
-version = "1.4.0"
+version = "1.4.2"
 summary = "Matugen signal bar"
 description = "The CHROMA desktop ported to Ryoku: its signal bar with media drawer, notification rail and theme browser, the spotlight launcher, clipboard, control centre, OSD, notification toasts, desktop widgets and the full CHROMA settings application. Every part is selectable on its own."
 license = "MIT"
 authors = ["aethctl"]
 tags = ["top", "horizontal", "matugen", "media", "workspaces"]
 upstream = "https://github.com/aethctl/chroma-shell"
+origin = "upstream"
 accent = "#9bd8f5"
 surface = "#10191f"
 preview = "preview.webp"

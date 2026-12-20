@@ -89,12 +89,12 @@
   "sources": [
     {
       "path": "qml/Scene.qml",
-      "sha256": "6d096162f122861ab13cd9ea5b31ec26f3d5263e95dea36c98df7b70df1e0fdf",
+      "sha256": "844b0f2034257b81f49c3ee5d8c5dd4761358c44f841b2a83f32985e0e017158",
       "inventory": [
         {
           "id": "c0237aaaf81f6e15",
           "source": "qml/Scene.qml",
-          "line": 138,
+          "line": 139,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "root.primary ? \"valentines\" : \"\""
@@ -103,12 +103,12 @@
     },
     {
       "path": "qml/components/bar/valentines/Main.qml",
-      "sha256": "93f42868b4ce24e7fda0e02214b556654381b70198a16c63aa69458a3200dc5d",
+      "sha256": "920374c7bd5e71d9572c040677cdb625d6411045b4992355d2d220f734354b9d",
       "inventory": [
         {
           "id": "b8b96aa0db33253e",
           "source": "qml/components/bar/valentines/Main.qml",
-          "line": 117,
+          "line": 118,
           "chord": "",
           "definition": "sourceComponent: IpcHandler {",
           "target": "valentines"

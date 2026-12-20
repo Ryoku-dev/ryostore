@@ -43,9 +43,7 @@ Flickable {
         settings.configHome + "/ryoku/subshells/chroma"
     readonly property string snapshotsDir: configDir + "/snapshots"
     readonly property string stateDir:
-        (Quickshell.env("XDG_STATE_HOME").length > 0
-            ? Quickshell.env("XDG_STATE_HOME")
-            : Quickshell.env("HOME") + "/.local/state")
+        (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state")
         + "/ryoku/subshells/chroma"
     readonly property string logPath: stateDir + "/runtime.log"
     readonly property var item: Ryoku.Shells.item("chroma")

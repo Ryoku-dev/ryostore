@@ -62,7 +62,7 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "25beefe69ff6305c404585d79a2556c80c2aebf8872858d6f8533cd0184a13d4",
+      "sha256": "abf2a389de30daf3c3c8d8b455153a3257a29443721ac69d371920f17130e514",
       "size": 1531,
       "source": "data/KEYBINDINGS.md"
     },
@@ -78,7 +78,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "27d836502df4fe72d7d7d239d454e74c9c74fa204309a12837480bf7be3e100d",
+      "sha256": "850c4c7f24a784b437e6aea89b78c1f2f4e7787c38ae72c7e235cc50352568f6",
       "size": 2998,
       "source": "data/keybindings.json"
     },
@@ -102,7 +102,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "07219ddf184fcc7f7f4b70c4364ed6be672910948a124f5d75a7c5dea171368c",
+      "sha256": "366e3b11aa2cee744fe65413b6d9db715d239b8aac77d74fc0be78a47b037a03",
       "size": 3100,
       "source": "item.toml"
     },
@@ -118,8 +118,8 @@
       "destination": "qml/Scene.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6d096162f122861ab13cd9ea5b31ec26f3d5263e95dea36c98df7b70df1e0fdf",
-      "size": 7751,
+      "sha256": "844b0f2034257b81f49c3ee5d8c5dd4761358c44f841b2a83f32985e0e017158",
+      "size": 7811,
       "source": "qml/Scene.qml"
     },
     {
@@ -670,8 +670,8 @@
       "destination": "qml/components/bar/valentines/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "93f42868b4ce24e7fda0e02214b556654381b70198a16c63aa69458a3200dc5d",
-      "size": 6393,
+      "sha256": "920374c7bd5e71d9572c040677cdb625d6411045b4992355d2d220f734354b9d",
+      "size": 6453,
       "source": "qml/components/bar/valentines/Main.qml"
     },
     {
@@ -710,8 +710,8 @@
       "destination": "qml/components/dock/valentines-dock/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d40455c323d08dcd69b8205793950d8e9015c84dd496d8ff8df875a8c21de93e",
-      "size": 2172,
+      "sha256": "c9d96bcacb9874aba0cabd1bf53c15e7aa989afeafd4c92b61717268d1d4c009",
+      "size": 2556,
       "source": "qml/components/dock/valentines-dock/Main.qml"
     },
     {
@@ -742,8 +742,8 @@
       "destination": "qml/components/lockscreen/valentines-lock/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9be297f3cfd033a1d46feb96cd9c57509878033555a4c388d795e57af19225a8",
-      "size": 3977,
+      "sha256": "f309a2ea95bade3b320d718a51bc989a5aa1bdad4fb2d4c41f3cd4dbf3656d8a",
+      "size": 4219,
       "source": "qml/components/lockscreen/valentines-lock/Main.qml"
     },
     {
@@ -758,8 +758,8 @@
       "destination": "qml/components/notification/valentines-notification/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ca851f7214f80f0b83b4db676f7219a6cd5f75d844247d0f9397c343f80819a3",
-      "size": 3991,
+      "sha256": "1ffae70b3aee652c775195b12d558cd41989b71497e4b48c1c532804d00fc6db",
+      "size": 3780,
       "source": "qml/components/notification/valentines-notification/Main.qml"
     },
     {
@@ -854,8 +854,8 @@
       "destination": "qml/components/sidebar/valentines-control/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8ffdf92977767283a58f88f9e7ee52987c24568ab707958843b1a2848560f08f",
-      "size": 1194,
+      "sha256": "849244791c76d25525087cbe2972271274eb17e6de8f5d3ec27ca48c30b4aefe",
+      "size": 2208,
       "source": "qml/components/sidebar/valentines-control/Main.qml"
     },
     {
@@ -886,24 +886,24 @@
       "destination": "qml/modules/bar/StagePopout.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "67aaa669206aaade826c0390fab3f2170134f60d8d6578f3dca09469bf1c8615",
-      "size": 36079,
+      "sha256": "b132c468717af03b9af3943d672e1ec28df4369df8f26c6718818b2236f4f208",
+      "size": 36463,
       "source": "qml/modules/bar/StagePopout.qml"
     },
     {
       "destination": "qml/modules/bar/TopBar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e6ddc85f5e4ef2ab04d0490bc0518e195fb5f69cb98b41de71b587aa0e864447",
-      "size": 37900,
+      "sha256": "0dea96c0cb9ee538fb4134acb4ed5e4abc26f41f1aab37beb9345c9a5699f726",
+      "size": 38543,
       "source": "qml/modules/bar/TopBar.qml"
     },
     {
       "destination": "qml/modules/bar/TrayMenuPopout.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d20433489bcd2fb772f464f1e8064ea9107fc64c6287f455fa7745541ba0de79",
-      "size": 27355,
+      "sha256": "b75a00d4b1c233078c73af06c0d1244b4f4adf4f632e3680ef255a2c1863eb32",
+      "size": 27563,
       "source": "qml/modules/bar/TrayMenuPopout.qml"
     },
     {
@@ -918,8 +918,8 @@
       "destination": "qml/modules/cheatsheet/NotebookCheatsheet.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9c9c5bedd3be12b1f6c4b8e136b6f4a56e7bd9a53fd6aaf74a03c322183a2058",
-      "size": 16551,
+      "sha256": "841a11d60b0af6f01f9314a99c38052fff2ec9cdfa6f5a2f4054336de900222a",
+      "size": 16577,
       "source": "qml/modules/cheatsheet/NotebookCheatsheet.qml"
     },
     {
@@ -942,8 +942,8 @@
       "destination": "qml/modules/controlCenter/ControlCenterPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4171df35736d81f153b604a0f3ceb7f7984a111249b251cc56c2371e96edd174",
-      "size": 47083,
+      "sha256": "66888e84428120d362265fccbe1775c7f26cb58c2e182718fef40f539d43e0e1",
+      "size": 49211,
       "source": "qml/modules/controlCenter/ControlCenterPanel.qml"
     },
     {
@@ -958,16 +958,16 @@
       "destination": "qml/modules/dock/DockMenuPopout.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f4273c2bd7ebb83e97d967fddbce8e043044720d731442200fdaf18251a78c94",
-      "size": 23508,
+      "sha256": "e1ebe0e07bb025e0be1473a2518da34d232b1175921dc574700c11789c01c17e",
+      "size": 23716,
       "source": "qml/modules/dock/DockMenuPopout.qml"
     },
     {
       "destination": "qml/modules/dock/FloatingDock.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "91e7fd457a59fe6228509d706b57a376b4c2cd89cb7ad1014bbeaee633d36bf9",
-      "size": 30697,
+      "sha256": "3750b502642f76fbd88813d43b96670f30073c990e609c4ec267cb8a7c97e376",
+      "size": 30372,
       "source": "qml/modules/dock/FloatingDock.qml"
     },
     {
@@ -1006,24 +1006,24 @@
       "destination": "qml/modules/launcher/IpodScreen.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "625db26b42e3758ce553d747e733087214f5e4f9cf00672c61555d7e0fa38a82",
-      "size": 52041,
+      "sha256": "d92cfaec543cc7f4479996159205042bf46afeb17852d517d2f0989bd50b3f25",
+      "size": 52186,
       "source": "qml/modules/launcher/IpodScreen.qml"
     },
     {
       "destination": "qml/modules/launcher/IpodWheel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "74d2cc998db81d5a7f42c64ddc12611adb91d1c844523b4279affb518dcca179",
-      "size": 18119,
+      "sha256": "bd99e2d96eeb9aa0354db405d482bbe168d1d14aeaa1fa8dc6e1f0b96449b090",
+      "size": 18213,
       "source": "qml/modules/launcher/IpodWheel.qml"
     },
     {
       "destination": "qml/modules/launcher/LauncherOverlay.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c75bb4ebca25ea7b29bd1be5d44b2b3302c1a977ad6d397fd6fb262e4de62c04",
-      "size": 11454,
+      "sha256": "4e0cb47d566a00425ebfcc8fa5ff3449688bb6892a73ccceb4da033e242f3fa7",
+      "size": 11409,
       "source": "qml/modules/launcher/LauncherOverlay.qml"
     },
     {
@@ -1062,8 +1062,8 @@
       "destination": "qml/modules/launcher/SynthLauncherOverlay.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a2b88b42d6fc1651df85f8b32d81777a9e67a5a04bfd5752ef1ab29ba5f3fb95",
-      "size": 8594,
+      "sha256": "c664f37f3d10ce02c49ecad5266537d6a22f89a004e166bdec5b193fb9b2cfc4",
+      "size": 8528,
       "source": "qml/modules/launcher/SynthLauncherOverlay.qml"
     },
     {
@@ -1094,8 +1094,8 @@
       "destination": "qml/modules/lockscreen/LockScreenContent.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f2f92ca8834374f5deab49d0c06aba4b0fe08b2ffa387caa3ed640c51481552e",
-      "size": 39938,
+      "sha256": "e4a28567c3f2c171ec882b08d839e15beb290d804e9a667a334c247957d0d5d9",
+      "size": 40276,
       "source": "qml/modules/lockscreen/LockScreenContent.qml"
     },
     {
@@ -1118,16 +1118,16 @@
       "destination": "qml/modules/notifications/NotificationCard.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0be54183b1f3cf2bc5545ff5fe8a16e98d18cc83a5b38648cfa120a670090f82",
-      "size": 18122,
+      "sha256": "69142f07dc38b2bfd2f6e92cacc01ae6c8337fab18596df28d35058bf6dac507",
+      "size": 18228,
       "source": "qml/modules/notifications/NotificationCard.qml"
     },
     {
       "destination": "qml/modules/notifications/ToastStack.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a2b6a7d8707ac410a0e6df04f2623edecbef23b5ec636521748434ad16996602",
-      "size": 4531,
+      "sha256": "c1f99072b139bac146352a34b993a9454822584814c14d0bdd0aa15e1a9748f4",
+      "size": 4402,
       "source": "qml/modules/notifications/ToastStack.qml"
     },
     {
@@ -1158,16 +1158,16 @@
       "destination": "qml/modules/overview/CrtWorkspaceTv.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "636d6a2c6c1cc6b219cdfb152216b5c7c24f02ed923bd2d7cb05cf751e910456",
-      "size": 26478,
+      "sha256": "1271fcfa1832de72720df69291ba540f756b59120fcd2b5107269c60dd5acb16",
+      "size": 26502,
       "source": "qml/modules/overview/CrtWorkspaceTv.qml"
     },
     {
       "destination": "qml/modules/overview/WorkspaceOverview.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "78135919f7c7ed7307f876887dd54219ec70e34ed23e79a25ef1eaafab97c115",
-      "size": 22663,
+      "sha256": "ddd8fd7aa871ce3114844d73849162f4e0974315fcfc62170f7bdd874e6c41c5",
+      "size": 22666,
       "source": "qml/modules/overview/WorkspaceOverview.qml"
     },
     {
@@ -1198,8 +1198,8 @@
       "destination": "qml/modules/powerMenu/PowerMenuOverlay.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9bb9d46fae6b4d782b713db3715a269f867915c2c03fd3506c99e47667a3ed86",
-      "size": 17064,
+      "sha256": "d79dadc5eef494e2d22a8e72b0a87ae511444b6d80dca3b4e33b1003944d9944",
+      "size": 17164,
       "source": "qml/modules/powerMenu/PowerMenuOverlay.qml"
     },
     {
@@ -1230,8 +1230,8 @@
       "destination": "qml/modules/settings/SettingsWindow.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6813a1c65595e60b324800963764de5f1bb1212256b863688b61ed156f1ebb33",
-      "size": 85660,
+      "sha256": "5596b8b20f50e1c08c87c35e0e0831dc092b621c10f2a83e06cf42fd5f8c3c6b",
+      "size": 85664,
       "source": "qml/modules/settings/SettingsWindow.qml"
     },
     {
@@ -1246,8 +1246,8 @@
       "destination": "qml/modules/wallpaperPicker/PosterWallpaperPicker.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ca99e0e9722e00ffb3433a75f7072f336f5b2912c9d6b469c4eae31e96c50fe2",
-      "size": 14431,
+      "sha256": "fbdc254ba3b1c81926d2941e18b9ae2d9edf86393306cbc309f9bcb99f58f841",
+      "size": 14512,
       "source": "qml/modules/wallpaperPicker/PosterWallpaperPicker.qml"
     },
     {
@@ -1326,8 +1326,8 @@
       "destination": "qml/primitives/CrtTv.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "988b523fd740539d0a516d763e5a5859dbcc649368bd6dfd193d31b854dc5314",
-      "size": 11890,
+      "sha256": "9bb5e6f2fef9f0d2ffad007f53c6f9ccb74cad19857d5ebc2031556df324cc17",
+      "size": 11891,
       "source": "qml/primitives/CrtTv.qml"
     },
     {
@@ -1342,8 +1342,8 @@
       "destination": "qml/primitives/GlassSurface.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8be1a22a20210ab033ce180500d4843c192b66eb16bc8840ef9d7408e8bcf665",
-      "size": 10022,
+      "sha256": "16e9e908a583ac3b841db9eeadff2bb09a8daf56312f731f7707fd4f9137d7c1",
+      "size": 10836,
       "source": "qml/primitives/GlassSurface.qml"
     },
     {
@@ -1382,8 +1382,8 @@
       "destination": "qml/primitives/MarkerLine.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e6881d58fbc17b691b5f939a6ec728d868f046c5ebf497c54afe9fc007b240f3",
-      "size": 4188,
+      "sha256": "2a19ce842ed2c559db01c0e8e7d1f1c456c8f6080b6a62f31913002d20b0dbbd",
+      "size": 4192,
       "source": "qml/primitives/MarkerLine.qml"
     },
     {
@@ -1462,8 +1462,8 @@
       "destination": "qml/primitives/ValenBackdrop.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d712efcced50a5c997451aeead76643cc4ac4b1b912ddc7480df96afb871435c",
-      "size": 8288,
+      "sha256": "579afc08e380d17aeb3a7b216198b07f060458b6aa4bbd13f070b8c490135d04",
+      "size": 9263,
       "source": "qml/primitives/ValenBackdrop.qml"
     },
     {
@@ -1526,16 +1526,16 @@
       "destination": "qml/primitives/ValenTag.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "103668282ea8c37bf71ae096a9fe887df0ae802104b922421dc9fdaa67e880e1",
-      "size": 11614,
+      "sha256": "d4a95f2bebdd2071b58c82ee2de74cfe4f0d4e4ac72db2e7c15dad9dfc146aee",
+      "size": 11579,
       "source": "qml/primitives/ValenTag.qml"
     },
     {
       "destination": "qml/primitives/ValenTap.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0d23fda9de523cb8cab7b1be951713b98188eee0b220f5b36f6eaa1109a53ff7",
-      "size": 2299,
+      "sha256": "6be1a04ade41e147bd364c4fcf7b5ca2c8e8ecf4f31ca10f8bca45d2b7f83bc4",
+      "size": 2484,
       "source": "qml/primitives/ValenTap.qml"
     },
     {
@@ -1574,8 +1574,8 @@
       "destination": "qml/ryoku/RyokuAdapter.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1cfcc0f0b3d173b13903c36ab04570479a382b43ac3b8d3316cbfdec3e11303c",
-      "size": 2644,
+      "sha256": "112adc0842c54dd64aab75befd42506b9fa06491b4d0697190e918c93e206b3c",
+      "size": 2682,
       "source": "qml/ryoku/RyokuAdapter.qml"
     },
     {
@@ -1622,16 +1622,16 @@
       "destination": "qml/services/DockService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8a32d2a783c70b6d9b9b399fc4c45eccbe989389a45640d1efb1959d47c2fbf2",
-      "size": 4161,
+      "sha256": "baec4f0ff2f4ffd8ecfb46d02793cf7eb633aec5f8dd3a0a45c6b249b6502090",
+      "size": 4089,
       "source": "qml/services/DockService.qml"
     },
     {
       "destination": "qml/services/MediaService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6b426b752cbb2b52041bcb360782c5cc8b1dea49b3f495b5e632c139100fb28c",
-      "size": 7189,
+      "sha256": "885a94911e40ce062234f6b8fd67952181d718639fe1e31215a06b8897e8b084",
+      "size": 16533,
       "source": "qml/services/MediaService.qml"
     },
     {
@@ -1646,8 +1646,8 @@
       "destination": "qml/services/NotificationService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "400eefbb48d1cfc8aa81ff094835cf5bf54cce5c97feb1ba89e41095ab8cecbc",
-      "size": 8061,
+      "sha256": "37a6c2703609987f7364766ddf454047547a9358e4156f9340e03a668e87aefd",
+      "size": 14613,
       "source": "qml/services/NotificationService.qml"
     },
     {
@@ -1670,16 +1670,16 @@
       "destination": "qml/services/Runtime.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "aa8775844be33cfbce079bc791929b43388f3276fe9b520786b3d41059133524",
-      "size": 6334,
+      "sha256": "c04fd170f7de2b09b3d0da8f71d5783fac1548a47080064a7391ecd0a6072a25",
+      "size": 7085,
       "source": "qml/services/Runtime.qml"
     },
     {
       "destination": "qml/services/Settings.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8c48bfbb05de2516c2f1b908f6bdc46706feebcddce9b3e7876e4f92e90eed03",
-      "size": 13592,
+      "sha256": "168aa18286db604c9c9efe53f55842818bdbb25c194ac8b9938218594a46d0df",
+      "size": 14618,
       "source": "qml/services/Settings.qml"
     },
     {
@@ -1862,32 +1862,32 @@
       "destination": "qml/shaders/valen_liquidglass.frag",
       "install": true,
       "mode": "0644",
-      "sha256": "b326336ffceefb7f50a6ee1d2daf71150e0eb8b824f96397c7c853426b2fd802",
-      "size": 6076,
+      "sha256": "afa196c05ef5913e9fbe3850f02e2e45afc9b23893dde11cfc3be8876ad89042",
+      "size": 6134,
       "source": "qml/shaders/valen_liquidglass.frag"
     },
     {
       "destination": "qml/shaders/valen_liquidglass.frag.qsb",
       "install": true,
       "mode": "0644",
-      "sha256": "ccbd2066080562f49a0fa6aedae79aaabacdc4107c98b9cd4bd76436f5d605a6",
-      "size": 13827,
+      "sha256": "822a8e094569c16967cd64bffba7e1cb24cf93216a9864c3a72645cb205c6ffa",
+      "size": 13967,
       "source": "qml/shaders/valen_liquidglass.frag.qsb"
     },
     {
       "destination": "qml/shaders/valen_liquidglass_neck.frag",
       "install": true,
       "mode": "0644",
-      "sha256": "eb73f1b0d0e4b38233db152ec4607834c0c97cb9b731a82a2ded2da9c6a66f21",
-      "size": 7221,
+      "sha256": "f292f8e31df930942ddc4e2f595ccb0e2accef1c1c51049fd1b25b205451e9cb",
+      "size": 7279,
       "source": "qml/shaders/valen_liquidglass_neck.frag"
     },
     {
       "destination": "qml/shaders/valen_liquidglass_neck.frag.qsb",
       "install": true,
       "mode": "0644",
-      "sha256": "3065da44712020d58b9c67e1f2989b93c363bdc54efb2212d7f581b6d1c9b0e4",
-      "size": 17649,
+      "sha256": "98427a3c86d0fb1477a081c4670ad706d99a9374885e6e371336708c6c12d8b2",
+      "size": 17844,
       "source": "qml/shaders/valen_liquidglass_neck.frag.qsb"
     },
     {
@@ -1990,7 +1990,7 @@
   "id": "valentines",
   "parts": {
     "bar": {
-      "bytes": 3156388,
+      "bytes": 3180004,
       "files": [
         "qml/components/bar/valentines/Main.qml",
         "qml/modules/bar/StagePopout.qml",
@@ -2079,7 +2079,7 @@
       ]
     },
     "cheatsheet/valentines-cheatsheet": {
-      "bytes": 2528934,
+      "bytes": 2547019,
       "files": [
         "qml/components/cheatsheet/valentines-cheatsheet/Main.qml",
         "qml/modules/cheatsheet/NotebookCheatsheet.qml",
@@ -2119,13 +2119,13 @@
       ]
     },
     "colorscheme/valentines-pink": {
-      "bytes": 2365532,
+      "bytes": 2365983,
       "files": [
         "data/colorschemes/valentines-pink.json"
       ]
     },
     "core": {
-      "bytes": 2364686,
+      "bytes": 2365137,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -2225,7 +2225,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4271414,
+      "bytes": 4296924,
       "files": [
         "bin/build-shaders.sh",
         "bin/lint.sh",
@@ -2383,7 +2383,7 @@
       ]
     },
     "desktopWidgets/valentines-widgets": {
-      "bytes": 2555345,
+      "bytes": 2574439,
       "files": [
         "qml/components/desktopWidgets/valentines-widgets/Widget.qml",
         "qml/components/desktopWidgets/valentines-widgets/roster.json",
@@ -2433,7 +2433,7 @@
       ]
     },
     "dock/valentines-dock": {
-      "bytes": 2603597,
+      "bytes": 2623893,
       "files": [
         "qml/components/dock/valentines-dock/Main.qml",
         "qml/modules/dock/DockMenuPopout.qml",
@@ -2483,7 +2483,7 @@
       ]
     },
     "launcher/valentines-launcher": {
-      "bytes": 2616469,
+      "bytes": 2634643,
       "files": [
         "qml/components/launcher/valentines-launcher/Main.qml",
         "qml/components/launcher/valentines-launcher/Preview.qml",
@@ -2532,7 +2532,7 @@
       ]
     },
     "lockscreen/valentines-lock": {
-      "bytes": 2617086,
+      "bytes": 2637700,
       "files": [
         "qml/components/lockscreen/valentines-lock/Main.qml",
         "qml/modules/lockscreen/LockScreenContent.qml",
@@ -2587,7 +2587,7 @@
       ]
     },
     "notification/valentines-notification": {
-      "bytes": 2540491,
+      "bytes": 2560450,
       "files": [
         "qml/components/notification/valentines-notification/Main.qml",
         "qml/modules/notifications/NotificationCard.qml",
@@ -2629,7 +2629,7 @@
       ]
     },
     "osd/valentines-osd": {
-      "bytes": 2530148,
+      "bytes": 2550027,
       "files": [
         "qml/components/osd/valentines-osd/Main.qml",
         "qml/modules/osd/OsdCapsule.qml",
@@ -2671,7 +2671,7 @@
       ]
     },
     "overview/valentines-overview": {
-      "bytes": 2594208,
+      "bytes": 2614303,
       "files": [
         "qml/components/overview/valentines-overview/Main.qml",
         "qml/modules/overview/CrtWorkspaceTv.qml",
@@ -2721,7 +2721,7 @@
       ]
     },
     "polkit/valentines-polkit": {
-      "bytes": 2543691,
+      "bytes": 2563759,
       "files": [
         "qml/components/polkit/valentines-polkit/Main.qml",
         "qml/modules/polkit/PolkitAuthCard.qml",
@@ -2768,7 +2768,7 @@
       ]
     },
     "powerMenu/valentines-power": {
-      "bytes": 2551824,
+      "bytes": 2571992,
       "files": [
         "qml/components/powerMenu/valentines-power/Main.qml",
         "qml/modules/powerMenu/PowerMenuOverlay.qml",
@@ -2814,13 +2814,13 @@
       ]
     },
     "preset/valentines-default": {
-      "bytes": 2365217,
+      "bytes": 2365668,
       "files": [
         "data/presets/valentines-default.json"
       ]
     },
     "recording/valentines-recording": {
-      "bytes": 2520764,
+      "bytes": 2540828,
       "files": [
         "qml/components/recording/valentines-recording/Main.qml",
         "qml/modules/recording/RecordingPill.qml",
@@ -2861,13 +2861,13 @@
       ]
     },
     "settings/valentines-settings": {
-      "bytes": 2367050,
+      "bytes": 2367501,
       "files": [
         "data/settings/valentines-settings.json"
       ]
     },
     "sidebar/valentines-control": {
-      "bytes": 2663769,
+      "bytes": 2686980,
       "files": [
         "qml/components/sidebar/valentines-control/Main.qml",
         "qml/modules/controlCenter/ConnectivityBubbleMenu.qml",
@@ -2922,7 +2922,7 @@
       ]
     },
     "wallpaperPicker/valentines-wallpapers": {
-      "bytes": 2565952,
+      "bytes": 2586101,
       "files": [
         "qml/components/wallpaperPicker/valentines-wallpapers/Main.qml",
         "qml/modules/wallpaperPicker/PosterWallpaperPicker.qml",
@@ -3358,5 +3358,5 @@
     },
     "standaloneBar": true
   },
-  "version": "2.1.0"
+  "version": "2.1.2"
 }

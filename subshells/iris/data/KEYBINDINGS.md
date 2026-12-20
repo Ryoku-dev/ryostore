@@ -632,7 +632,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/services/MprisController.qml
 
-- L1579 `IpcHandler {`; keys: dynamic (2b163cd768d629fe)
+- L1588 `IpcHandler {`; keys: dynamic (2b163cd768d629fe)
 
 ### services/AppSearch.qml
 
@@ -941,7 +941,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/services/GameMode.qml
 
-- L117 `IpcHandler {`; keys: dynamic (9da3b4808763c275)
+- L116 `IpcHandler {`; keys: dynamic (9da3b4808763c275)
 
 ### qml/inir/services/GlobalActions.qml
 

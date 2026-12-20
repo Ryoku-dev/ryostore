@@ -100,9 +100,7 @@ PanelWindow {
                 screenX: toastWin.windowScreenX + tCard.x
                 screenY: toastWin.windowScreenY + stackCol.y + tCard.y
                 onActivated: {
-                    if (modelData.actions && modelData.actions.length > 0) {
-                        NotificationService.invokeAction(modelData.id, modelData.actions[0]);
-                    }
+                    NotificationService.activate(modelData.id);
                     NotificationService.closePopup(modelData.id);
                 }
                 onClosed: NotificationService.closePopup(modelData.id)

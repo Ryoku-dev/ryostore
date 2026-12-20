@@ -3946,13 +3946,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "2b163cd768d629fe",
-          "line": 1579,
+          "line": 1588,
           "source": "qml/inir/services/MprisController.qml",
           "target": "mpris"
         }
       ],
       "path": "qml/inir/services/MprisController.qml",
-      "sha256": "adfef3cc7d6bc80b5b084c7e3ef27a70d234e8a07511b8aab2624b07a73ec4ce"
+      "sha256": "7b7183a35cbcda44aa5db647131eaccfb547222a285dd8f8dce1b9796abffefb"
     },
     {
       "inventory": [],
@@ -5117,13 +5117,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "9da3b4808763c275",
-          "line": 117,
+          "line": 116,
           "source": "qml/inir/services/GameMode.qml",
           "target": "gamemode"
         }
       ],
       "path": "qml/inir/services/GameMode.qml",
-      "sha256": "61647e5d3e2079285bd472099bb5f0f2dec848f471809c256274e1824229c179"
+      "sha256": "596b87769692a08dbf3dc5296781f0b07fa008de6d2aa799c0a8a8ee71438a4f"
     },
     {
       "inventory": [
