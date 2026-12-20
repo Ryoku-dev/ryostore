@@ -72,9 +72,7 @@ Scope {
     property var hiddenApplications: []
 
     readonly property string configHome:
-        Quickshell.env("XDG_CONFIG_HOME").length > 0
-            ? Quickshell.env("XDG_CONFIG_HOME")
-            : Quickshell.env("HOME") + "/.config"
+        Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config"
 
     // Every CHROMA part reads one file and follows it live, so a change in
     // the settings window reaches the bar, launcher and widgets at once.

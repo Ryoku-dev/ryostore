@@ -613,7 +613,7 @@
       "id": "chroma",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "795e4b0a6264fa76514f9f2805ed924d41aa037f61512859f82315ffe63660db",
+      "manifestSha256": "bac6d0185b89a074eba1c945c05e1a2440c19639dbcf193f478d978b11bd4864",
       "metadata": {
         "standaloneBar": true
       },
@@ -622,12 +622,12 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 492501,
+          "bytes": 492362,
           "files": 43,
           "name": "Chroma"
         },
         "clipboard/chroma-clipboard": {
-          "bytes": 146740,
+          "bytes": 146670,
           "files": 12,
           "name": "CHROMA Clipboard"
         },
@@ -757,27 +757,27 @@
           "name": "Chroma Voltage"
         },
         "desktop": {
-          "bytes": 3699775,
+          "bytes": 3700051,
           "files": 136,
           "name": "Chroma"
         },
         "desktopWidgets/chroma-widgets": {
-          "bytes": 151928,
+          "bytes": 151858,
           "files": 25,
           "name": "Chroma Widgets"
         },
         "launcher/chroma-launcher": {
-          "bytes": 127220,
+          "bytes": 127150,
           "files": 12,
           "name": "CHROMA Launcher"
         },
         "notification/chroma-toast": {
-          "bytes": 113360,
+          "bytes": 113290,
           "files": 12,
           "name": "CHROMA Toasts"
         },
         "osd/chroma-osd": {
-          "bytes": 111592,
+          "bytes": 111522,
           "files": 12,
           "name": "CHROMA OSD"
         },
@@ -912,7 +912,7 @@
           "name": "Chroma Voltage"
         },
         "sidebar/chroma-control": {
-          "bytes": 133954,
+          "bytes": 133884,
           "files": 12,
           "name": "CHROMA Control"
         }
@@ -1010,7 +1010,7 @@
         "workspaces"
       ],
       "upstream": "https://github.com/aethctl/chroma-shell",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "widgets": {
         "chroma-widgets": [
           {
