@@ -1,0 +1,168 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/unelte-pro",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d2a84442510eb014d2e25372737c1cdcc1732bc61ece07c42ede0d65807b9c06",
+      "size": 1229,
+      "source": "README.md"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aaac81aea0c51106db260235c3e632a5e6cfdf7b558070f8993cae28b7c4ec6f",
+      "size": 1452,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c9c57ecf789e65c4868b95d2d4983e480a369c0719608e75342298e96dd959bd",
+      "size": 208608,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/unelte-pro/Widget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5d1a91868ad52f650ae37e8964fc669013e7e3c12d03f80d959e7a7aa991244a",
+      "size": 9693,
+      "source": "qml/components/desktopWidgets/unelte-pro/Widget.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/unelte-pro/roster.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e1d2e4d8eef68d12b7bd32d8267ca39e0574e9c941fbcd035572f48013ca5c0",
+      "size": 161,
+      "source": "qml/components/desktopWidgets/unelte-pro/roster.json"
+    },
+    {
+      "destination": "screenshots/01-lithic.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6e1335bf2abcd4a117cb88413701ec48d9829da742fe44185b744cd2d14456d9",
+      "size": 496072,
+      "source": "screenshots/01-lithic.webp"
+    },
+    {
+      "destination": "screenshots/02-material.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c10b9ef1420f1cd303a1d7c336202c0ac412792eafb94ad6475638999c5741f5",
+      "size": 496536,
+      "source": "screenshots/02-material.webp"
+    },
+    {
+      "destination": "screenshots/03-adwaita.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "070daa756b2781429fee0fb50c83567f86aea4074d5ecabb232b89558827d51d",
+      "size": 495728,
+      "source": "screenshots/03-adwaita.webp"
+    },
+    {
+      "destination": "screenshots/04-fluent.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "445ab9d22304dad74fd54601701bc8d9f26a05872b2238ab4d0f85ca0fd7b311",
+      "size": 496514,
+      "source": "screenshots/04-fluent.webp"
+    },
+    {
+      "destination": "screenshots/05-desktop.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bd7b68e90f2fb0d70c28ac775d81e5bd7dfc7bc4cf7f6b2defda12b0151ffd1e",
+      "size": 499186,
+      "source": "screenshots/05-desktop.webp"
+    }
+  ],
+  "id": "unelte-pro",
+  "parts": {
+    "core": {
+      "bytes": 37830,
+      "files": [
+        "LICENSE",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 2740328,
+      "files": [
+        "preview.webp",
+        "qml/components/desktopWidgets/unelte-pro/Widget.qml",
+        "qml/components/desktopWidgets/unelte-pro/roster.json",
+        "screenshots/01-lithic.webp",
+        "screenshots/02-material.webp",
+        "screenshots/03-adwaita.webp",
+        "screenshots/04-fluent.webp",
+        "screenshots/05-desktop.webp"
+      ]
+    },
+    "desktopWidgets/unelte-pro": {
+      "bytes": 47684,
+      "files": [
+        "qml/components/desktopWidgets/unelte-pro/Widget.qml",
+        "qml/components/desktopWidgets/unelte-pro/roster.json"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "componentsOnly": true,
+    "entry": "",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "desktopWidgets": [
+        {
+          "id": "unelte-pro",
+          "name": "Ryoku Unelte Pro",
+          "roster": "qml/components/desktopWidgets/unelte-pro/roster.json",
+          "rosterRecords": [
+            {
+              "icon": "speed",
+              "id": "panel",
+              "kind": "face",
+              "label": "Ryoku Unelte Pro",
+              "prefix": "uneltePro",
+              "sizes": [
+                "default",
+                "compact"
+              ],
+              "style": "original"
+            }
+          ],
+          "widget": "qml/components/desktopWidgets/unelte-pro/Widget.qml"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    }
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,33 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "unelte-pro"
+name = "Ryoku Unelte Pro"
+version = "0.1.0"
+summary = "Monitor hardware live (CPU, GPU, RAM, ventilatoare) și comutatoare rapide în limba română"
+description = "Widget desktop original din suita Ryoku Unelte Pro, în limba română: afișează în timp real procesorul, placa video, temperatura, ventilatorul, memoria RAM și stocarea, alături de butoane cu 1 click pentru Mod Joc, Rămâi Treaz, Lumină Noapte, profil GPU și agentul AI."
+license = "GPL-3.0-or-later"
+authors = ["calianconstantin70-dotcom"]
+tags = ["widget", "hardware", "gaming", "romanian"]
+origin = "ryoku-original"
+repo = "https://github.com/calianconstantin70-dotcom/ryoku-widget-unelte-pro"
+ryoku = "2.0"
+preview = "preview.webp"
+screenshots = [
+  "screenshots/01-lithic.webp",
+  "screenshots/02-material.webp",
+  "screenshots/03-adwaita.webp",
+  "screenshots/04-fluent.webp",
+  "screenshots/05-desktop.webp"
+]
+
+[access]
+commands = "La apăsare pe butoanele dedicate, poate deschide uneltele instalate ale utilizatorului (ryoku-amd, ryokucode) prin ryoku-open; metricile hardware se citesc nativ prin Ryoku Sysinfo și StatsFeed."
+
+[shell]
+componentsOnly = true
+
+[[provides.desktopWidgets]]
+id = "unelte-pro"
+name = "Ryoku Unelte Pro"
+roster = "qml/components/desktopWidgets/unelte-pro/roster.json"
+widget = "qml/components/desktopWidgets/unelte-pro/Widget.qml"

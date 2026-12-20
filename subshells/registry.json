@@ -9240,6 +9240,66 @@
       }
     },
     {
+      "accent": "#7aa2f7",
+      "author": "calianconstantin70-dotcom",
+      "description": "Widget desktop original din suita Ryoku Unelte Pro, în limba română: afișează în timp real procesorul, placa video, temperatura, ventilatorul, memoria RAM și stocarea, alături de butoane cu 1 click pentru Mod Joc, Rămâi Treaz, Lumină Noapte, profil GPU și agentul AI.\n\nWhat it touches\nRuns other programs: La apăsare pe butoanele dedicate, poate deschide uneltele instalate ale utilizatorului (ryoku-amd, ryokucode) prin ryoku-open; metricile hardware se citesc nativ prin Ryoku Sysinfo și StatsFeed.",
+      "id": "unelte-pro",
+      "license": "GPL-3.0-or-later",
+      "manifest": "manifest.json",
+      "manifestSha256": "008c7e3698215645b9908aa5f3ecd541de7b0d808e77feb173245a4569e48454",
+      "metadata": {
+        "componentsOnly": true
+      },
+      "name": "Ryoku Unelte Pro",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "desktop": {
+          "bytes": 2740328,
+          "files": 11,
+          "name": "Ryoku Unelte Pro"
+        },
+        "desktopWidgets/unelte-pro": {
+          "bytes": 47684,
+          "files": 5,
+          "name": "Ryoku Unelte Pro"
+        }
+      },
+      "path": "subshells/unelte-pro",
+      "preview": "preview.webp",
+      "provides": {
+        "desktopWidgets": [
+          "unelte-pro"
+        ]
+      },
+      "screenshots": [
+        "screenshots/01-lithic.webp",
+        "screenshots/02-material.webp",
+        "screenshots/03-adwaita.webp",
+        "screenshots/04-fluent.webp",
+        "screenshots/05-desktop.webp"
+      ],
+      "summary": "Monitor hardware live (CPU, GPU, RAM, ventilatoare) și comutatoare rapide în limba română",
+      "surface": "#101010",
+      "tags": [
+        "widget",
+        "hardware",
+        "gaming",
+        "romanian"
+      ],
+      "upstream": "https://github.com/calianconstantin70-dotcom/ryoku-widget-unelte-pro",
+      "version": "0.1.0",
+      "widgets": {
+        "unelte-pro": [
+          {
+            "icon": "speed",
+            "id": "panel",
+            "label": "Ryoku Unelte Pro"
+          }
+        ]
+      }
+    },
+    {
       "accent": "#e84c8b",
       "author": "dodo986",
       "description": "Valentines brings the Valen music player's design to your Wayland desktop as an official Ryoku subshell and standalone shell by dodo986: Liquid Glass bar, autohide dock, control center with connectivity bubble menus, notifications, VALEN-01 3D synthesizer app launcher, 3D iPod music deck, 3D CRT workspace overview, wallpaper picker, lock screen, power menu, shortcuts, and desktop widgets.",
