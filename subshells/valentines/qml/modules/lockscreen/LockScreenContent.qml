@@ -52,13 +52,24 @@ FocusScope {
         decorDelay.restart();
     }
 
+    property bool _alive: true
+    Component.onDestruction: _alive = false
+
+    function _focusPwd() {
+        Qt.callLater(() => {
+            if (root._alive && typeof pwdInput !== "undefined" && pwdInput) {
+                pwdInput.forceActiveFocus();
+            }
+        });
+    }
+
     function triggerFailure(msg) {
         if (msg && msg.length > 0) _localError = msg;
         pwdInput.text = "";
         if (!Motion.reducedMotion) {
             shakeSpring.impulse(0.0, 0.0, 320.0);
         }
-        Qt.callLater(() => pwdInput.forceActiveFocus());
+        root._focusPwd();
     }
 
     function submitCurrent() {
@@ -96,12 +107,12 @@ FocusScope {
         if (live) {
             now = new Date();
             replayPour();
-            Qt.callLater(() => pwdInput.forceActiveFocus());
+            root._focusPwd();
         }
     }
 
     onActiveFocusChanged: {
-        if (activeFocus) Qt.callLater(() => pwdInput.forceActiveFocus());
+        if (activeFocus) root._focusPwd();
     }
 
     onErrorNonceChanged: {
@@ -127,7 +138,7 @@ FocusScope {
         } else if (live) {
             replayPour();
         }
-        Qt.callLater(() => pwdInput.forceActiveFocus());
+        root._focusPwd();
     }
 
     Keys.onPressed: (event) => {
@@ -174,8 +185,15 @@ FocusScope {
         anchors.fill: parent
         visible: !root.useValenRoom && root.hasWallpaper
         opacity: _wallFade
-        property real _wallFade: Motion.reducedMotion ? 1.0 : 0.45
-        Component.onCompleted: if (!Motion.reducedMotion) _wallFade = 1.0
+        property real _wallFade: 1.0
+        Component.onCompleted: {
+            if (!Motion.reducedMotion) {
+                _wallFade = 0.45;
+                Qt.callLater(() => {
+                    if (root._alive && baseBlurredWall) baseBlurredWall._wallFade = 1.0;
+                });
+            }
+        }
         Behavior on _wallFade {
             NumberAnimation { duration: 180; easing.type: Easing.BezierSpline; easing.bezierCurve: Motion.curveStandard }
         }

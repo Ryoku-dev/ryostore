@@ -482,7 +482,10 @@ Item {
         }
 
         onWheel: (ev) => {
-            if (wheel.locked) return;
+            if (wheel.locked || ev.angleDelta.y === 0) {
+                ev.accepted = false;
+                return;
+            }
             var d = ev.angleDelta.y < 0 ? 1 : -1;
             wheel.flashDetent(d);
             wheel.step(d);

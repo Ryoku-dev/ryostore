@@ -29,3 +29,12 @@ recorder (shell.services Recorder) for its state and clock and stops through
 it, instead of probing gsr-cli and reading recorder-status.json itself. The bar
 draws the recording state, so it owns `recording` and Ryoku's island stays
 closed.
+
+1.4.1 (2026-12-19) translated labels: the volume boost row, the equalizer
+toggle and the DNS provider buttons fit longer translations (elide, grow with
+the label, or shrink to fit) instead of running under their neighbours.
+
+1.4.2 (2026-12-19) Ryoku added a choice of QS Bar Settings, Ryoku Hub or
+Search for the logo click in Identity. Existing setups keep Search.
+JuverDev's network panel changes from #264 keep translated details, saved
+network labels and controls clear of adjacent text.
