@@ -1,5 +1,5 @@
 {
-  "from": "b3d6e30e280d68cd372eef9a49ce2e0b85f40a3f",
+  "from": "6b4ba091b9e021a819ef8bb51d7530c6140227bd",
   "rices": [
     {
       "id": "the-black-hole",
@@ -17745,7 +17745,7 @@
         }
       },
       "unstable": {
-        "commit": "8e41880cb25dbc377d2dbbcfedeaf9ccdb79f69f",
+        "commit": "6b4ba091b9e021a819ef8bb51d7530c6140227bd",
         "row": {
           "accent": "#c4746e",
           "author": "HANCORE-linux",
@@ -17753,14 +17753,14 @@
           "id": "qsbar",
           "license": "MIT",
           "manifest": "manifest.json",
-          "manifestSha256": "824dbe95961700ba7dd7393eee6ed7861f7774b3de7baea5ec478a825fba25e7",
+          "manifestSha256": "8b024a3f61834581d676aebaea2bbcf5342a8f8376702a6b391e755fe0d0b4b5",
           "metadata": {
             "resourceDelta": {
-              "cpuPct": 0.7,
-              "gpuMB": 44.7,
-              "launchesPerMin": 41.0,
-              "pssMB": 93.0,
-              "wakeupsPerSec": 63.2
+              "cpuPct": 0.77,
+              "gpuMB": 36.3,
+              "launchesPerMin": 40.0,
+              "pssMB": 94.4,
+              "wakeupsPerSec": 57.7
             },
             "resourceTier": "heavy",
             "standaloneBar": true
@@ -17770,22 +17770,22 @@
           "origin": "upstream",
           "parts": {
             "bar": {
-              "bytes": 1513740,
-              "files": 134,
+              "bytes": 1516279,
+              "files": 135,
               "name": "QS Bar"
             },
             "desktop": {
-              "bytes": 4963611,
-              "files": 167,
+              "bytes": 4967011,
+              "files": 169,
               "name": "QS Bar"
             },
             "preset/qsbar-default": {
-              "bytes": 15753,
+              "bytes": 16153,
               "files": 5,
               "name": "QS Bar"
             },
             "wallpaperPicker/qsbar-picker": {
-              "bytes": 133733,
+              "bytes": 134133,
               "files": 13,
               "name": "QS Bar Picker"
             }
@@ -17815,7 +17815,7 @@
             "panels"
           ],
           "upstream": "https://github.com/HANCORE-linux/quickshell-dots",
-          "version": "1.4.1"
+          "version": "1.4.2"
         }
       }
     },
