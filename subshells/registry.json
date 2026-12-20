@@ -7377,7 +7377,15 @@
       "manifest": "manifest.json",
       "manifestSha256": "28dce1ec790baa0e4cb7df2579cd0a94a04235b69cf2dd5869f3aa03e804585d",
       "metadata": {
-        "componentsOnly": true
+        "componentsOnly": true,
+        "resourceDelta": {
+          "cpuPct": -0.02,
+          "gpuMB": 10.2,
+          "launchesPerMin": 0.0,
+          "pssMB": 13.3,
+          "wakeupsPerSec": -0.2
+        },
+        "resourceTier": "light"
       },
       "name": "Pill Dock",
       "official": false,
@@ -7425,6 +7433,14 @@
       "manifest": "manifest.json",
       "manifestSha256": "c99ee2fbb4a32562ba5edf63559019e1d58a4b0bd19214e88e40b7e335603f33",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 8.5,
+          "gpuMB": 10.5,
+          "launchesPerMin": 0.0,
+          "pssMB": 33.4,
+          "wakeupsPerSec": 906.9
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Python",
@@ -8768,6 +8784,14 @@
       "manifest": "manifest.json",
       "manifestSha256": "46b680f727e6bf6de29fe086a376dd4ec830e41090e4ed7038570d61f6bf9767",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.92,
+          "gpuMB": 25.8,
+          "launchesPerMin": 40.0,
+          "pssMB": 70.0,
+          "wakeupsPerSec": 66.0
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "QS Bar",
@@ -9280,6 +9304,14 @@
       "manifest": "manifest.json",
       "manifestSha256": "1f4204694c100e28a5d53a3965b932a668f3249dd16be1e993ca758939ff3b83",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": -0.02,
+          "gpuMB": 38.3,
+          "launchesPerMin": 0.0,
+          "pssMB": -7.2,
+          "wakeupsPerSec": -0.6
+        },
+        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "Valentines",
