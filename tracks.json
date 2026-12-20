@@ -1,5 +1,5 @@
 {
-  "from": "f23dba2c78bb0113fcb129660064e18f00f98526",
+  "from": "b3d6e30e280d68cd372eef9a49ce2e0b85f40a3f",
   "rices": [
     {
       "id": "the-black-hole",
@@ -17755,6 +17755,14 @@
           "manifest": "manifest.json",
           "manifestSha256": "824dbe95961700ba7dd7393eee6ed7861f7774b3de7baea5ec478a825fba25e7",
           "metadata": {
+            "resourceDelta": {
+              "cpuPct": 0.7,
+              "gpuMB": 44.7,
+              "launchesPerMin": 41.0,
+              "pssMB": 93.0,
+              "wakeupsPerSec": 63.2
+            },
+            "resourceTier": "heavy",
             "standaloneBar": true
           },
           "name": "QS Bar",
