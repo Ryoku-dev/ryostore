@@ -1,5 +1,5 @@
 {
-  "from": "923bcfe9426e93b56a2423b6eee6e7e79dbec604",
+  "from": "f23dba2c78bb0113fcb129660064e18f00f98526",
   "rices": [
     {
       "id": "the-black-hole",
@@ -17745,7 +17745,7 @@
         }
       },
       "unstable": {
-        "commit": "6d99622f80c3d5c32057029d2739de21038bb77c",
+        "commit": "8e41880cb25dbc377d2dbbcfedeaf9ccdb79f69f",
         "row": {
           "accent": "#c4746e",
           "author": "HANCORE-linux",
@@ -17753,16 +17753,8 @@
           "id": "qsbar",
           "license": "MIT",
           "manifest": "manifest.json",
-          "manifestSha256": "7c2427047ded2e6583023c42d69c1f38ee4171b9126810682148d289d3d84c32",
+          "manifestSha256": "824dbe95961700ba7dd7393eee6ed7861f7774b3de7baea5ec478a825fba25e7",
           "metadata": {
-            "resourceDelta": {
-              "cpuPct": 0.53,
-              "gpuMB": 28.2,
-              "launchesPerMin": 180.0,
-              "pssMB": 62.9,
-              "wakeupsPerSec": 44.7
-            },
-            "resourceTier": "heavy",
             "standaloneBar": true
           },
           "name": "QS Bar",
@@ -17770,22 +17762,22 @@
           "origin": "upstream",
           "parts": {
             "bar": {
-              "bytes": 1512937,
+              "bytes": 1513740,
               "files": 134,
               "name": "QS Bar"
             },
             "desktop": {
-              "bytes": 4962808,
+              "bytes": 4963611,
               "files": 167,
               "name": "QS Bar"
             },
             "preset/qsbar-default": {
-              "bytes": 15528,
+              "bytes": 15753,
               "files": 5,
               "name": "QS Bar"
             },
             "wallpaperPicker/qsbar-picker": {
-              "bytes": 133508,
+              "bytes": 133733,
               "files": 13,
               "name": "QS Bar Picker"
             }
@@ -17815,7 +17807,7 @@
             "panels"
           ],
           "upstream": "https://github.com/HANCORE-linux/quickshell-dots",
-          "version": "1.4.0"
+          "version": "1.4.1"
         }
       }
     },
