@@ -3,6 +3,7 @@ import shell.barkit as Style
 import QtQuick
 import "../kit"
 import "../../modules"
+import "../../modules/LogoAction.js" as LogoAction
 import Ryoku.Ui
 import Ryoku.Ui.Singletons
 
@@ -83,8 +84,23 @@ Item {
                     title: I18n.tr("Mark")
                     kana: "\u5370"
 
+                    SettingRow {
+                        width: parent.width
+                        label: I18n.tr("Clicking the logo opens")
+                        source: "shell.json"
+                        block: true
+                        Seg {
+                            options: ["settings", "hub", "search"]
+                            labels: LogoAction.labels
+                            current: LogoAction.selected(PlatformStyle.Config.qsbar)
+                            onChose: key => ShellSettings.patch("qsbar.logoAction", key)
+                        }
+                    }
+
+                    Item { width: 1; height: page.tk ? page.tk.gap : 12 }
+
                     Row {
-                    width: parent.width
+                        width: parent.width
                         spacing: page.tk ? page.tk.colGap : 16
 
                         Repeater {

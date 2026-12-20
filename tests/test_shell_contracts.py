@@ -108,6 +108,13 @@ class QSBarTranslationTests(unittest.TestCase):
         self.assertIn("fontSizeMode: Text.HorizontalFit", label)
         self.assertIn("elide: Text.ElideRight", label)
 
+    def test_network_names_leave_room_for_status_and_controls(self):
+        network = (self.qml / "panels/NetworkPanel.qml").read_text()
+        self.assertIn("anchors.right: rightInfo.left", network)
+        self.assertIn("connTag.implicitWidth", network)
+        for label in ("speedTestLabel", "wifiToggleLabel"):
+            self.assertIn(label + ".implicitWidth", network)
+
 
 if __name__ == "__main__":
     unittest.main()
