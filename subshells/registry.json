@@ -7369,6 +7369,54 @@
       "version": "0.3.0"
     },
     {
+      "accent": "#7aa2f7",
+      "author": "steve",
+      "description": "A dock that keeps to the essentials: your pinned and running apps in one floating pill, evenly spaced, with a quiet dot under whatever is running. Point at an icon and it grows and shows its name. Click the app you are in to minimize it, click again to bring it back. Rest on an app with several windows to pick one by its title. Right-click to pin or unpin, drag to change the order. Icons are evened out in size, and square ones get rounded corners. It works on all four screen edges.",
+      "id": "pill-dock",
+      "license": "MIT",
+      "manifest": "manifest.json",
+      "manifestSha256": "28dce1ec790baa0e4cb7df2579cd0a94a04235b69cf2dd5869f3aa03e804585d",
+      "metadata": {
+        "componentsOnly": true
+      },
+      "name": "Pill Dock",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "desktop": {
+          "bytes": 1624053,
+          "files": 12,
+          "name": "Pill Dock"
+        },
+        "dock/pill-dock": {
+          "bytes": 41587,
+          "files": 5,
+          "name": "Pill Dock"
+        }
+      },
+      "path": "subshells/pill-dock",
+      "preview": "preview.webp",
+      "provides": {
+        "dock": [
+          "pill-dock"
+        ]
+      },
+      "screenshots": [
+        "screenshots/names.webp",
+        "screenshots/left.webp",
+        "screenshots/top.webp",
+        "screenshots/right.webp",
+        "screenshots/menu.webp"
+      ],
+      "summary": "A floating pill of app icons with equal spacing",
+      "surface": "#101010",
+      "tags": [
+        "dock"
+      ],
+      "upstream": "https://github.com/SpaceCrafter29/ryoku-other-pill-dock",
+      "version": "0.3.1"
+    },
+    {
       "accent": "#cba6f7",
       "author": "ilyamiro",
       "description": "Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop faces to Ryoku while using Ryoku's compositor and system services. Its OSD, notification card, system panel and password prompt can each be chosen on their own.\n\nPorted by the Ryoku team.",
