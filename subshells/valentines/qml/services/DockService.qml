@@ -46,11 +46,9 @@ Singleton {
 
     function _matchesWindow(appId, windowAppId) {
         if (!appId || !windowAppId) return false;
-        if (sameId(appId, windowAppId)) return true;
-        var key = String(appId).toLowerCase();
-        var aid = String(windowAppId).toLowerCase();
-        return aid === key || aid.indexOf(key) >= 0
-            || (key.indexOf(aid) >= 0 && aid.length > 2);
+        // Exact canonical IDs only: substring matching could link unrelated apps
+        // and make focus/close actions affect the wrong windows.
+        return sameId(appId, windowAppId);
     }
 
     function isPinned(appId) {

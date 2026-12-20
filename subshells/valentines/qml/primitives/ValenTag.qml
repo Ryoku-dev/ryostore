@@ -16,8 +16,8 @@ Item {
     implicitWidth: initialOnly ? 26 : 132
     implicitHeight: Math.round(implicitWidth / aspectRatio)
 
-    property real _write: (!animate || Motion.reducedMotion) ? 1.0 : 0.0
-    property real _drip: (!animate || Motion.reducedMotion) ? 1.0 : 0.0
+    property real _write: 1.0
+    property real _drip: 1.0
     property real _hover: tagHover.hovered ? 1.0 : 0.0
 
     Behavior on _hover {
@@ -40,6 +40,8 @@ Item {
 
     Component.onCompleted: {
         if (animate && !Motion.reducedMotion) {
+            _write = 0.0;
+            _drip = 0.0;
             writeSeq.restart();
         } else {
             canvas.requestPaint();

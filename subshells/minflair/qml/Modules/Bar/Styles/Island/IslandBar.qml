@@ -7,10 +7,6 @@ import "../.."
 Item {
     id: islandBar
 
-    readonly property alias leftBlurItem: leftPill
-    readonly property alias centerBlurItem: centerPill
-    readonly property alias rightBlurItem: rightPill
-
     required property var notificationService
     property var mainPanelWidget: null
     readonly property string currentPanel: AppState.activeWidget
@@ -201,7 +197,7 @@ Item {
         leftPill.openProgress = 0;
         centerPill.openProgress = 0;
         rightPill.openProgress = 0;
-        if (!CompositorService.shellAnimationsEnabled)
+        if (!HyprlandService.enableAnimations)
             finishClosing();
 
     }

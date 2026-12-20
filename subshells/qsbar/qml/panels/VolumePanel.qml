@@ -272,12 +272,15 @@ PanelWindow {
                 Behavior on color { ColorAnimation { duration: 120 } }
                 UiText {
                     anchors.left: parent.left; anchors.leftMargin: 8
+                    anchors.right: boostState.left; anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
                     text: I18n.tr("BOOST ABOVE 100%")
                     color: root.seal
                     font.family: root.mono; font.pixelSize: 10; font.letterSpacing: 1
+                    elide: Text.ElideRight
                 }
                 UiText {
+                    id: boostState
                     anchors.right: parent.right; anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
                     text: boostTile.on ? I18n.tr("ON") : I18n.tr("OFF")

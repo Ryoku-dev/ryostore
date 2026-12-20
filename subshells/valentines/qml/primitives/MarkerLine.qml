@@ -13,8 +13,8 @@ Item {
     implicitWidth: 160
     implicitHeight: 16
 
-    property real _line: (!animate || Motion.reducedMotion) ? 1.0 : 0.0
-    property real _drip: (!animate || Motion.reducedMotion) ? 1.0 : 0.0
+    property real _line: 1.0
+    property real _drip: 1.0
 
     function draw() {
         if (Motion.reducedMotion) {
@@ -27,8 +27,13 @@ Item {
     }
 
     Component.onCompleted: {
-        if (animate && !Motion.reducedMotion) seq.restart();
-        else canvas.requestPaint();
+        if (animate && !Motion.reducedMotion) {
+            _line = 0.0;
+            _drip = 0.0;
+            seq.restart();
+        } else {
+            canvas.requestPaint();
+        }
     }
 
     SequentialAnimation {

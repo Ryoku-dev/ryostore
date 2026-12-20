@@ -1,0 +1,48 @@
+{
+  "absolute": {
+    "baseline": {
+      "cpuPct": 0.05,
+      "gpuMB": 148.3,
+      "launchesPerMin": 2.0,
+      "processes": 1,
+      "pssMB": 266.0,
+      "unseenPidsPerMin": 1.0,
+      "wakeupsPerSec": 7.8
+    },
+    "item": {
+      "cpuPct": 0.067,
+      "gpuMB": 178.4,
+      "launchesPerMin": 2.0,
+      "processes": 1,
+      "pssMB": 269.0,
+      "unseenPidsPerMin": 1.0,
+      "wakeupsPerSec": 8.0
+    }
+  },
+  "baseline": "orpheus",
+  "delta": {
+    "cpuPct": 0.02,
+    "gpuMB": 30.1,
+    "launchesPerMin": 0.0,
+    "pssMB": 3.0,
+    "wakeupsPerSec": 0.2
+  },
+  "id": "minecraft-clock",
+  "leftoverProcesses": [],
+  "machine": {
+    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 [Radeon 740M / 760M / 780M Graphics] (rev c1)",
+    "outputs": [
+      "winit 1920x1080"
+    ],
+    "scale": 1.0
+  },
+  "measuredAt": "2026-12-19T19:35:04-05:00",
+  "ryoku": "1:2.0.4.r7791.ga541903-5",
+  "tier": "light",
+  "version": "0.3.1",
+  "window": {
+    "lingerSeconds": 10,
+    "sampleSeconds": 60,
+    "settleSeconds": 90
+  }
+}

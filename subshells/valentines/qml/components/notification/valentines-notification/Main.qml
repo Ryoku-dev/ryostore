@@ -77,19 +77,16 @@ Item {
 
             onActivated: {
                 if (!root.notification) return;
-                var acts = root.notification.actions || [];
-                var defAct = null;
-                for (var i = 0; i < acts.length; ++i) {
-                    if (acts[i].identifier === "default") { defAct = acts[i]; break; }
-                }
-                if (defAct) defAct.invoke();
-                else Ryoku.Notifs.removePopup(root.notification);
+                NotificationService.activateRaw(root.notification);
+                Ryoku.Notifs.removePopup(root.notification);
             }
             onClosed: if (root.notification) Ryoku.Notifs.removePopup(root.notification)
             onDismissed: if (root.notification) Ryoku.Notifs.dismiss(root.notification)
             onActionInvoked: function(act) {
-                if (act && act.raw && typeof act.raw.invoke === "function") act.raw.invoke();
-                if (root.notification) Ryoku.Notifs.removePopup(root.notification);
+                if (root.notification) {
+                    NotificationService.invokeRawAction(root.notification, act);
+                    Ryoku.Notifs.removePopup(root.notification);
+                }
             }
         }
     }

@@ -114,9 +114,10 @@ the same route, so whichever wallpaper picker is selected answers; the mode they
 ask for reaches qsbar's own picker through `core/PickerRequest.qml`. A pick goes
 to Ryogami. The screenshot and video browsers stay bar popups.
 
-Launcher buttons request Ryoku's selected launcher through `ShellState`; this
-item never creates a sibling dock or launcher as a side effect. There is no
-extra Scene.
+In **QS Bar Settings → Identity → Mark**, choose what clicking the logo opens.
+**Search** uses your selected app launcher and is the default. You can also
+choose **QS Bar Settings** or **Ryoku Hub**. To get back to the choice from
+a terminal, run `ryoku-shell ipc call qsbar settings identity`.
 
 Colours follow the shared `shell.services.Theme` roles. Styled backgrounds use
 `shell.barkit.StyleRect`, whose logical cuts follow Lithic, Material, Adwaita or

@@ -33,6 +33,18 @@ Item {
 
     onTargetScreenChanged: _syncScreen()
     Component.onCompleted: _syncScreen()
+    onNeededChanged: if (needed) refreshTimer.restart()
+
+    Timer {
+        id: refreshTimer
+        interval: 40
+        repeat: false
+        onTriggered: {
+            if (backdropLoader.item && typeof backdropLoader.item.scheduleAll === "function") {
+                backdropLoader.item.scheduleAll();
+            }
+        }
+    }
 
     Connections {
         target: root.targetScreen
@@ -81,6 +93,17 @@ Item {
         active: root.needed && root.screenW > 0 && root.screenH > 0
         sourceComponent: Item {
             readonly property alias flatRootItem: flatRoot
+            function scheduleAll() {
+                flatSrc.scheduleUpdate();
+                mirrorLeft.scheduleUpdate();
+                mirrorRight.scheduleUpdate();
+                mirrorTop.scheduleUpdate();
+                mirrorBottom.scheduleUpdate();
+                flatKeep.scheduleUpdate();
+            }
+            Component.onCompleted: Qt.callLater(() => {
+                if (typeof flatSrc !== "undefined" && flatSrc) scheduleAll();
+            })
 
             Item {
                 id: bd
@@ -166,6 +189,7 @@ Item {
                 }
 
                 ShaderEffectSource {
+                    id: mirrorLeft
                     x: 0
                     y: root.edgePad
                     width: root.edgePad
@@ -178,6 +202,7 @@ Item {
                 }
 
                 ShaderEffectSource {
+                    id: mirrorRight
                     x: root.edgePad + root.screenW
                     y: root.edgePad
                     width: root.edgePad
@@ -190,6 +215,7 @@ Item {
                 }
 
                 ShaderEffectSource {
+                    id: mirrorTop
                     x: root.edgePad
                     y: 0
                     width: root.screenW
@@ -202,6 +228,7 @@ Item {
                 }
 
                 ShaderEffectSource {
+                    id: mirrorBottom
                     x: root.edgePad
                     y: root.edgePad + root.screenH
                     width: root.screenW
@@ -215,6 +242,7 @@ Item {
             }
 
             ShaderEffectSource {
+                id: flatKeep
                 sourceItem: flatRoot
                 hideSource: true
                 live: root.needed

@@ -9,7 +9,6 @@ Rectangle {
     property int cardRadius: Constants.sizeSm
     property bool useBorder: true
     property color borderColor: Theme.border
-    property int colorAnimationDuration: Constants.animFast
     default property alias content: innerContainer.data
 
     signal clicked(var mouse)
@@ -48,7 +47,7 @@ Rectangle {
 
     Behavior on color {
         ColorAnimation {
-            duration: root.colorAnimationDuration
+            duration: Constants.animFast
         }
 
     }

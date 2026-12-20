@@ -41,7 +41,7 @@ AppWindow {
         },
         "3": {
             "title": "Windows & Display",
-            "subtitle": CompositorService.isNiri ? "Window borders, gaps, and monitor settings" : "Window rules, borders, gaps, and monitor arrangements",
+            "subtitle": "Window rules, borders, gaps, and monitor arrangements",
             "category": "DESKTOP"
         },
         "4": {
@@ -78,7 +78,7 @@ AppWindow {
     onIsOpenChanged: {
         if (isOpen) {
             if (AppState.pendingSettingsTab !== -1) {
-                activeTab = navOrder.includes(AppState.pendingSettingsTab) ? AppState.pendingSettingsTab : navOrder[0];
+                activeTab = AppState.pendingSettingsTab;
                 AppState.pendingSettingsTab = -1;
             } else {
                 activeTab = 0;
@@ -189,28 +189,6 @@ AppWindow {
     Component {
         id: effectsComp
 
-        Loader {
-            anchors.fill: parent
-            sourceComponent: CompositorService.isNiri ? niriEffectsComp : hyprEffectsComp
-        }
-
-    }
-
-    Component {
-        id: niriEffectsComp
-
-        AppContainer {
-            NiriSettings {
-                section: "effects"
-            }
-
-        }
-
-    }
-
-    Component {
-        id: hyprEffectsComp
-
         EffectsSettings {
             anchors.fill: parent
         }
@@ -219,28 +197,6 @@ AppWindow {
 
     Component {
         id: windowComp
-
-        Loader {
-            anchors.fill: parent
-            sourceComponent: CompositorService.isNiri ? niriWindowsComp : hyprWindowsComp
-        }
-
-    }
-
-    Component {
-        id: niriWindowsComp
-
-        AppContainer {
-            NiriSettings {
-                section: "windows"
-            }
-
-        }
-
-    }
-
-    Component {
-        id: hyprWindowsComp
 
         WindowSettings {
             anchors.fill: parent

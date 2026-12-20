@@ -1,0 +1,190 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/minecraft-clock",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2aba4ed526d93f21eb2eb6b9006dcdf51f3d58b1c9851c67cad435cda80e941d",
+      "size": 1062,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "364dd3c4595caa908543a5fc4032a22fe13980a88fd6b4ddf7736e8d6093a842",
+      "size": 943,
+      "source": "README.md"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0f31378592a355b8d707becaf5308918652478f8b943622d7efa4746c3045aeb",
+      "size": 1060,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8faa353924c4322fac64955b31e762bae570a7a7f0c63d29896674544a713931",
+      "size": 21410,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/minecraft-clock/ClockFace.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0438a1d010a8d2475e26a0ff848107de9a50fcf42eeebb10047b0697db54ed6b",
+      "size": 1060,
+      "source": "qml/components/desktopWidgets/minecraft-clock/ClockFace.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/minecraft-clock/Glyphs.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "af7f10559e7fd546df24a6840c7c54950ba27e541cf7092bf3b4613588a08900",
+      "size": 2950,
+      "source": "qml/components/desktopWidgets/minecraft-clock/Glyphs.js"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/minecraft-clock/PixelText.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "da7d625daea36595fe8e0457e9c9a99dd69b29a2138b9c62027f41fb7f69295f",
+      "size": 2054,
+      "source": "qml/components/desktopWidgets/minecraft-clock/PixelText.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/minecraft-clock/Widget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a6b069bda68f2d35c76fae81e3e90f3e6504e0f9bd2ff8a9010c8f0c1738c25b",
+      "size": 1303,
+      "source": "qml/components/desktopWidgets/minecraft-clock/Widget.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/minecraft-clock/roster.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "93bb10c811a8cd05754d11d2726e84a27807a4290de3fc6e3a19570dad5a4e90",
+      "size": 176,
+      "source": "qml/components/desktopWidgets/minecraft-clock/roster.json"
+    },
+    {
+      "destination": "screenshots/cavern.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "19c41d5d423ac7cee07311af94bd556eafee5e531eeb1f6289a54ae11ed1af98",
+      "size": 18806,
+      "source": "screenshots/cavern.webp"
+    },
+    {
+      "destination": "screenshots/dusk.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "184c4fd4c5d86c54d3618777e216906191137aca303b813e093ee66776d71fee",
+      "size": 18732,
+      "source": "screenshots/dusk.webp"
+    },
+    {
+      "destination": "screenshots/meadow.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "acaa22d7b5eb932f2863cc3aecd534028c2ecd75f2cc42d4358cf74ce30e08ac",
+      "size": 25712,
+      "source": "screenshots/meadow.webp"
+    },
+    {
+      "destination": "screenshots/seconds.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "884a5345b7d7d4be44a065eefa00871c74163ebb6b3e0a34892d4221779fafb2",
+      "size": 22574,
+      "source": "screenshots/seconds.webp"
+    }
+  ],
+  "id": "minecraft-clock",
+  "parts": {
+    "core": {
+      "bytes": 3065,
+      "files": [
+        "LICENSE",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 117842,
+      "files": [
+        "preview.webp",
+        "qml/components/desktopWidgets/minecraft-clock/ClockFace.qml",
+        "qml/components/desktopWidgets/minecraft-clock/Glyphs.js",
+        "qml/components/desktopWidgets/minecraft-clock/PixelText.qml",
+        "qml/components/desktopWidgets/minecraft-clock/Widget.qml",
+        "qml/components/desktopWidgets/minecraft-clock/roster.json",
+        "screenshots/cavern.webp",
+        "screenshots/dusk.webp",
+        "screenshots/meadow.webp",
+        "screenshots/seconds.webp"
+      ]
+    },
+    "desktopWidgets/minecraft-clock": {
+      "bytes": 10608,
+      "files": [
+        "qml/components/desktopWidgets/minecraft-clock/ClockFace.qml",
+        "qml/components/desktopWidgets/minecraft-clock/Glyphs.js",
+        "qml/components/desktopWidgets/minecraft-clock/PixelText.qml",
+        "qml/components/desktopWidgets/minecraft-clock/Widget.qml",
+        "qml/components/desktopWidgets/minecraft-clock/roster.json"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "componentsOnly": true,
+    "entry": "",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "desktopWidgets": [
+        {
+          "id": "minecraft-clock",
+          "name": "Minecraft Clock",
+          "roster": "qml/components/desktopWidgets/minecraft-clock/roster.json",
+          "rosterRecords": [
+            {
+              "icon": "schedule",
+              "id": "clock",
+              "kind": "face",
+              "label": "Minecraft Clock",
+              "prefix": "minecraftClock",
+              "sizes": [
+                "default",
+                "time",
+                "seconds"
+              ],
+              "style": "original"
+            }
+          ],
+          "widget": "qml/components/desktopWidgets/minecraft-clock/Widget.qml"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    }
+  },
+  "version": "0.3.1"
+}
