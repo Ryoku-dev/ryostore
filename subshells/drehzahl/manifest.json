@@ -1,0 +1,134 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/drehzahl",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2aba4ed526d93f21eb2eb6b9006dcdf51f3d58b1c9851c67cad435cda80e941d",
+      "size": 1062,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "708cf23d6fae7a349adf11c6b8f263216b89005af92aac7071de93945f32d60c",
+      "size": 1247,
+      "source": "README.md"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "03b3c080371f9f5dc0b495889ddf993eba7e6d411ffb1e3095ba17f11473a758",
+      "size": 1212,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aa01d7c5d57a156d87e27fd3801d625b8067286267be5f298dbe2c7408af5f46",
+      "size": 91440,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/components/lockscreen/drehzahl/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e3484898100eca6258b790f4b39a77d5a5a3ba9c95b56564cac592e010a84e77",
+      "size": 11734,
+      "source": "qml/components/lockscreen/drehzahl/Main.qml"
+    },
+    {
+      "destination": "screenshots/light.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9866c97141cd36b9d1389b8c2edb5c269c9f3f5964c74f5f759e4aacb8453efa",
+      "size": 106654,
+      "source": "screenshots/light.webp"
+    },
+    {
+      "destination": "screenshots/long.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e9595fdbc4ca07795f5353df71273292dea7eda78c0669446f76165597c02bda",
+      "size": 92668,
+      "source": "screenshots/long.webp"
+    },
+    {
+      "destination": "screenshots/typing.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4f47a0f26c3b3cfb905e2a7422ff936bb5cd9aa2dcb893027d672e8241ac9da6",
+      "size": 61018,
+      "source": "screenshots/typing.webp"
+    },
+    {
+      "destination": "screenshots/wrong.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e90d78e2eb1b7c1fb08423a822867f08cd669179f7139e19a2e0799ad4fa9b98",
+      "size": 108236,
+      "source": "screenshots/wrong.webp"
+    }
+  ],
+  "id": "drehzahl",
+  "parts": {
+    "core": {
+      "bytes": 3521,
+      "files": [
+        "LICENSE",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 475271,
+      "files": [
+        "preview.webp",
+        "qml/components/lockscreen/drehzahl/Main.qml",
+        "screenshots/light.webp",
+        "screenshots/long.webp",
+        "screenshots/typing.webp",
+        "screenshots/wrong.webp"
+      ]
+    },
+    "lockscreen/drehzahl": {
+      "bytes": 15255,
+      "files": [
+        "qml/components/lockscreen/drehzahl/Main.qml"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "componentsOnly": true,
+    "entry": "",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "lockscreen": [
+        {
+          "entry": "qml/components/lockscreen/drehzahl/Main.qml",
+          "id": "drehzahl",
+          "name": "Drehzahl"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    }
+  },
+  "version": "0.1.1"
+}
