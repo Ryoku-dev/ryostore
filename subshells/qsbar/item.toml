@@ -1,6 +1,6 @@
 id = "qsbar"
 name = "QS Bar"
-version = "1.4.2"
+version = "1.5.0"
 summary = "Hancore's adaptable top bar"
 description = "Quickshell Rise's configurable horizontal bar, with five forms, draggable widgets, panels, plugin slots, and its own settings window on Ryoku's platform services. Its image picker is also selectable on its own as a wallpaper picker."
 license = "MIT"
@@ -15,6 +15,10 @@ official = true
 
 
 screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/settings.webp", "screenshots/layout.webp"]
+
+[access]
+network = "The network panel's hotspot section, when you turn it on, creates and starts a NetworkManager profile named Hotspot that shares the wired connection over Wi-Fi."
+commands = "The hotspot section runs nmcli, ip and iw to read and change that profile, and qrencode to draw its QR code."
 
 [shell]
 standaloneBar = true

@@ -14,8 +14,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "2245a2ec20f962a715c61ca3cad55519be2fea27a335bbb89a0adf3377ecfb93",
-      "size": 2590,
+      "sha256": "6d3018549a03e2ac18aba51ca38cab460362ee41b9484a975b951ab32375c87e",
+      "size": 2950,
       "source": "PROVENANCE.txt"
     },
     {
@@ -54,8 +54,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "9cb872c0beb536dbaf81e53e0b4fb992b4b194eb33c924613db676d79257d19f",
-      "size": 1403,
+      "sha256": "eb934fa927346f22471d61356d14881f6a329049ac135d2a98708fd1ec19955a",
+      "size": 1708,
       "source": "item.toml"
     },
     {
@@ -1003,6 +1003,14 @@
       "source": "qml/panels/GpuPanel.qml"
     },
     {
+      "destination": "qml/panels/HotspotSection.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d5a982445d3710c20db620195ebc653b456ad9ecaf98c01ed450fadc43d58f1c",
+      "size": 23699,
+      "source": "qml/panels/HotspotSection.qml"
+    },
+    {
       "destination": "qml/panels/ImageCarouselCarousel.qml",
       "install": true,
       "mode": "0644",
@@ -1094,8 +1102,8 @@
       "destination": "qml/panels/NetworkPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cb5aab094285f873ef22575d05f605c4d4665b8710510a98578d67eccd710c0c",
-      "size": 81292,
+      "sha256": "b0ef3e203c8eb878ba1aab59e8bdc17e74e704c095fcdac83c8372d249810367",
+      "size": 81942,
       "source": "qml/panels/NetworkPanel.qml"
     },
     {
@@ -1358,7 +1366,7 @@
   "id": "qsbar",
   "parts": {
     "bar": {
-      "bytes": 1516279,
+      "bytes": 1541293,
       "files": [
         "qml/BarPlugins.qml",
         "qml/BarSlot.qml",
@@ -1467,6 +1475,7 @@
         "qml/panels/CpuPanel.qml",
         "qml/panels/DashboardPopup.qml",
         "qml/panels/GpuPanel.qml",
+        "qml/panels/HotspotSection.qml",
         "qml/panels/ImagePickerModel.js",
         "qml/panels/MediaBrowserCarousel.qml",
         "qml/panels/MediaBrowserHearthstone.qml",
@@ -1494,7 +1503,7 @@
       ]
     },
     "core": {
-      "bytes": 16051,
+      "bytes": 16716,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -1503,7 +1512,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4967011,
+      "bytes": 4992025,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -1626,6 +1635,7 @@
         "qml/panels/CpuPanel.qml",
         "qml/panels/DashboardPopup.qml",
         "qml/panels/GpuPanel.qml",
+        "qml/panels/HotspotSection.qml",
         "qml/panels/ImageCarouselCarousel.qml",
         "qml/panels/ImageCarouselHearthstone.qml",
         "qml/panels/ImageCarouselPanel.qml",
@@ -1673,13 +1683,13 @@
       ]
     },
     "preset/qsbar-default": {
-      "bytes": 16153,
+      "bytes": 16818,
       "files": [
         "data/presets/qsbar-default.json"
       ]
     },
     "wallpaperPicker/qsbar-picker": {
-      "bytes": 134133,
+      "bytes": 134798,
       "files": [
         "qml/components/wallpaperPicker/qsbar-picker/Main.qml",
         "qml/core/PickerRequest.qml",
@@ -1745,5 +1755,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.4.2"
+  "version": "1.5.0"
 }

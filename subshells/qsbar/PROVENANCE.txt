@@ -38,3 +38,9 @@ the label, or shrink to fit) instead of running under their neighbours.
 Search for the logo click in Identity. Existing setups keep Search.
 JuverDev's network panel changes from #264 keep translated details, saved
 network labels and controls clear of adjacent text.
+
+1.5.0 (2026-12-19) hotspot: the network panel gains a Hotspot section
+(panels/HotspotSection.qml, loaded only with NetworkManager) that shares the
+wired connection over Wi-Fi through a NetworkManager AP profile named Hotspot:
+on/off, name, password, band, a QR code for phones (qrencode) and the
+connected devices. Nothing changes until the user turns it on.

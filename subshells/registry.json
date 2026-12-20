@@ -8722,20 +8722,12 @@
     {
       "accent": "#c4746e",
       "author": "HANCORE-linux",
-      "description": "Quickshell Rise's configurable horizontal bar, with five forms, draggable widgets, panels, plugin slots, and its own settings window on Ryoku's platform services. Its image picker is also selectable on its own as a wallpaper picker.\n\nPorted by the Ryoku team.",
+      "description": "Quickshell Rise's configurable horizontal bar, with five forms, draggable widgets, panels, plugin slots, and its own settings window on Ryoku's platform services. Its image picker is also selectable on its own as a wallpaper picker.\n\nPorted by the Ryoku team.\n\nWhat it touches\nNetwork: The network panel's hotspot section, when you turn it on, creates and starts a NetworkManager profile named Hotspot that shares the wired connection over Wi-Fi.\nRuns other programs: The hotspot section runs nmcli, ip and iw to read and change that profile, and qrencode to draw its QR code.",
       "id": "qsbar",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "8b024a3f61834581d676aebaea2bbcf5342a8f8376702a6b391e755fe0d0b4b5",
+      "manifestSha256": "7411f2f110dec3e7617e219b6de08507169717ee61b558a3bf8047814b58a48f",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.77,
-          "gpuMB": 36.3,
-          "launchesPerMin": 40.0,
-          "pssMB": 94.4,
-          "wakeupsPerSec": 57.7
-        },
-        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "QS Bar",
@@ -8743,22 +8735,22 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 1516279,
-          "files": 135,
+          "bytes": 1541293,
+          "files": 136,
           "name": "QS Bar"
         },
         "desktop": {
-          "bytes": 4967011,
-          "files": 169,
+          "bytes": 4992025,
+          "files": 170,
           "name": "QS Bar"
         },
         "preset/qsbar-default": {
-          "bytes": 16153,
+          "bytes": 16818,
           "files": 5,
           "name": "QS Bar"
         },
         "wallpaperPicker/qsbar-picker": {
-          "bytes": 134133,
+          "bytes": 134798,
           "files": 13,
           "name": "QS Bar Picker"
         }
@@ -8788,7 +8780,7 @@
         "panels"
       ],
       "upstream": "https://github.com/HANCORE-linux/quickshell-dots",
-      "version": "1.4.2"
+      "version": "1.5.0"
     },
     {
       "accent": "#5b9bff",

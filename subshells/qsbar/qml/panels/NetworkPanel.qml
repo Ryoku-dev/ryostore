@@ -766,6 +766,19 @@ PanelWindow {
                 buttonRadius: root.panelButtonRadius
             }
 
+            // ── hotspot ──
+            Rectangle { width: parent.width; height: 1; color: root.sep; visible: hotspotLoader.status === Loader.Ready }
+            Loader {
+                id: hotspotLoader
+                width: parent.width
+                active: root.useNM
+                onLoaded: {
+                    item.width = Qt.binding(function() { return hotspotLoader.width })
+                    item.panelOpen = Qt.binding(function() { return root.networkVisible })
+                }
+                Component.onCompleted: setSource("HotspotSection.qml", { theme: root, buttonRadius: root.panelButtonRadius })
+            }
+
             Rectangle { width: parent.width; height: 1; color: root.sep; visible: netPanel.hasWifi }
 
             // ── wifi radio toggle ──
