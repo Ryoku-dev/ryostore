@@ -28,12 +28,30 @@ happens (`~/Projects/ii-tools/tools/measure.sh` checks this).
 
 - **TCP `port`** (default 47210): TLS 1.3, then a WebSocket on path `/iilink/1`. Text
   frames carry JSON objects; frames up to 1 MiB, messages up to 8 MiB. The phone stays
-  connected in the background (unless the user turns that off) and pings every 60 s; a
-  socket silent for 200 s is dropped.
+  connected in the background (unless the user turns that off) and pings every 60 s. The
+  helper pings the phone every 60 s too: a sleeping phone's timers stop, so its own pings
+  stall, while the PC's wake it to answer. A socket silent for 200 s (pongs count) is
+  dropped.
 - **UDP `port`**: discovery. A datagram starting with `iilink?` gets
   `{"iilink":1,"port":N,"fp":"<sha256>","name":"<host>"}` back. mDNS is not used:
   Fedora's default firewall zone keeps 5353 closed, while high ports are open (as
   KDE Connect relies on).
+- **PC up**: the helper sends `iilink!` + the same JSON to UDP `port` of each paired
+  phone that is not connected (at the address it last connected from) and to the LAN
+  broadcast: at start (0, 3, 10, 30 and 90 s) and again after a resume. The app listens
+  there while it stays connected and retries that PC at once, instead of waiting out a
+  backoff that a sleeping phone stretches to many minutes.
+
+- **USB** (no network needed): while the helper runs, the shell (`IiLinkUsbService`) sets
+  `adb reverse tcp:<port> tcp:<port>` on each phone plugged in with USB debugging allowed
+  and the app installed, then sends it `am broadcast -a dev.ii.tools.USB_LINK -n
+  dev.ii.tools/.link.UsbNudge` (the receiver requires `DUMP`, which only adb's shell and
+  the system hold). On a cable with debugging on, the app tries `127.0.0.1:<port>` before
+  any other address, pairing included (a QR code may then carry no `h` at all); a PC
+  without the reverse refuses it at once. The same TLS and pinned fingerprint apply. The
+  helper sees the phone come from loopback and keeps its LAN address for the PC-up
+  announce. Anything the PC dials on the phone (the SFTP server of *files*) goes through
+  `adb forward tcp:0 tcp:<phone port>`.
 
 ## Pairing
 
@@ -455,9 +473,13 @@ reload. Whatever it made goes when the session ends.
 | phone → shell | `{"t":"screen","a":"draw"}` | The floating toolbar: focus the phone's output and toggle live draw there. |
 | phone → shell | `{"t":"screen","a":"pointer"}` | Cap `screenTools`. Warp the cursor to the centre of the session's output in layout coordinates (sent when entering trackpad mode). |
 | phone → shell | `{"t":"screen","a":"workspace","to":"next"\|"prev"\|<id>}` | Cap `screenTools`. Focus the session's output and switch to `m+1`, `m-1`, or workspace `<id>` (1–100) there. |
-| phone → shell | `{"t":"screen","a":"family","to":"tablet"\|"ii"\|…}` | Cap `screenTools`. Switch panel family (`PanelFamily.select`). The shell remembers the family it switched from and restores it when the session ends if the active family is still the one it switched to. |
+| phone → shell | `{"t":"screen","a":"family","to":"tablet"\|"ii"\|…\|"restore","float"?:bool}` | Cap `screenTools` (`float` with `screenWindows`). Switch panel family for the live session via an in-memory override (`PanelFamily.setSessionOverride`, leaving `Config.options.panelFamily` untouched so restarts return to the original family). When `float:true` on `"tablet"`, converts eligible tiled windows on the mirrored display to centered floating windows and restores them on exit/restore/output switch. |
+| phone → shell | `{"t":"screen","a":"floatWindows","on":bool}` | Cap `screenWindows`. Toggle temporary floating & centered windows on the mirrored display (restored to tiled when turned off or when the session ends). |
 | phone → shell | `{"t":"screen","a":"launcher"}` | Cap `screenTools`. Focus the session's output and toggle the current panel family's launcher (`tablet`: app drawer, `waffle`: Start menu, `ii`: overview/app drawer). |
-| shell → phone | `{"t":"screen","workspaces":[{"id","name","active","windows"}],"family":"ii"\|"tablet"\|…}` | Cap `screenTools`. Pushed when a session goes live and on change (coalesced ~100 ms): non-special workspaces on the session's output sorted by `id`, plus the active panel family. |
+| phone → shell | `{"t":"screen","a":"swipe","dir":"up"\|"down"}` | Cap `screenWindows`. State-aware vertical 3-finger swipe on the mirrored display: `"up"` closes Dashboard if open, else opens App Drawer/Overview; `"down"` closes App Drawer/Overview if open, else opens Dashboard. |
+| phone → shell | `{"t":"screen","a":"winDrag","phase":"start"\|"move"\|"end","seq":int,"dx"?:float,"dy"?:float}` | Cap `screenWindows`. 4-finger drag of the focused floating window on the mirrored display using accumulated normalized delta (`dx`, `dy`); replies `{"t":"screen","winDragErr":"tiled"}` if the focused window is tiled. |
+| phone → shell | `{"t":"screen","a":"focusWindow","addr":"0x…"}` | Cap `screenWindows`. Focuses the given Hyprland window (switching to its workspace if needed). |
+| shell → phone | `{"t":"screen","workspaces":[{"id","name","active","windows"}],"windows":[{"addr","cls","title","active","ws"}],"family":"ii"\|"tablet"\|…,"savedFamily":""\|"ii"\|…,"floatWindows":bool}` | Cap `screenTools`. Pushed when a session goes live and on change (coalesced ~100 ms): non-special workspaces on the session's output sorted by `id`, open normal windows (mirrored monitor first, recent focus order, up to 16), the active panel family, `savedFamily`, and `floatWindows`. |
 | shell → phone | `{"t":"screen","state":"starting"\|"ready"\|"live"\|"size"\|"stopped","transport"?,"port"?,"token"?,"w"?,"h"?,"mode"?,"output"?,"orient"?,"encoder"?,"reason"?}` | `ready` carries `transport` (`usb`: the port to connect to on 127.0.0.1; `wifi`: no port, open `/iilink/1/screen`), the one-time token, `mode`, `output`, `orient`, and `screens`; `w`×`h` is the picture. `size` updates `w`, `h`, `output` (and `orient` when present) after `switch`, `orient`, or `adjust`. |
 | shell → phone | `{"t":"screen","err":"disabled"\|"adb"\|"usb"\|"unauthorized"\|"busy"\|"encoder"\|"timeout"\|"output"\|"bind"\|"encoder_exit"\|"wireless"}` | `adb`: no adb on the PC; `usb`: the phone is not on USB with debugging; `unauthorized`: debugging not allowed for this PC; `wireless`: Wi-Fi asked for and `iiTools.screen.wireless` is off. |
 | phone → shell | `{"t":"screen","a":"stop"}` | Leaving the picture ends it. |
@@ -469,6 +491,8 @@ Helper ops: `{"op":"screen","a":"start","transport"?:"usb"|"ws","dev","sid","out
 `{"ev":"screenLive","dev","sid","encoder"}` (`nvenc`, `vaapi` or `x264`),
 `{"ev":"screenRate","dev","sid","bitrate"}` (bps, when adaptive bitrate or live quality changes the target) and
 `{"ev":"screenEnd","dev","sid","reason"}` (`stopped`, `closed`, `timeout`, `bad_arg`, `bind`, `encoder`, `encoder_exit`).
+
+Offline dictation in mirror and extend reuses the typed text frame (kind 2) on both transports. The phone recognizes speech locally and replaces line breaks and tabs with spaces before sending incremental text. A leading NUL in kind 2 marks a dictation fragment. Each fragment is an append, including any separating spaces. The phone retains the unfinished word and only sends the remaining suffix at the end. Legacy keyboards skip NUL as a control character. Current helpers paste the UTF-8 payload with a physical Ctrl+V instead of assigning sequential keycodes which XWayland clients may misinterpret. Ordinary keyboard frames remain unmarked. Audio stays on the phone. Cancelling stops future fragments without deleting text.
 
 On the USB socket (screen.rs): the phone sends the token and `\n`, then touch frames `[1][n]`
 and n × `[u8 id][u16 x][u16 y]` (every finger down, 0–65535 of the picture), typed text
@@ -495,8 +519,11 @@ On the Wi-Fi side WebSocket `/iilink/1/screen` (link's TLS port, `transport:"ws"
 - PC → phone binary: `[u8 kind][u64 pts µs BE][Annex-B H.264]` (same packet as USB without
   the `u32` length).
 - Phone → PC binary: the same `[1]`/`[2]`/`[3]` input frames as USB, one per WS message.
+- PC → phone text (immediately when an encoder goes live):
+  `{"t":"encoder","encoder":"nvenc"|"vaapi"|"x264","refresh":bool}` so the phone knows
+  whether intra refresh is active before the first frames arrive.
 - PC → phone text (every 1 s while live):
-  `{"t":"stats","bitrate":bps,"max":bps,"kbps":measured_out_kbps,"fps":frames_sent_last_s,"dropped":frames_dropped_last_s,"encoder":"nvenc"|"vaapi"|"x264","fec":pct|null,"cap":ms|null,"capmax":ms|null}`
+  `{"t":"stats","bitrate":bps,"max":bps,"kbps":measured_out_kbps,"fps":frames_sent_last_s,"dropped":frames_dropped_last_s,"encoder":"nvenc"|"vaapi"|"x264","refresh":bool,"fec":pct|null,"cap":ms|null,"capmax":ms|null}`
   (`cap`/`capmax`: capture → send, mean and max over the second, with ii-wf-recorder).
 - Phone → PC text:
   - `{"t":"ping","id":n}` → `{"t":"pong","id":n,"now":µs}` through the same ordered writer
@@ -505,7 +532,11 @@ On the Wi-Fi side WebSocket `/iilink/1/screen` (link's TLS port, `transport:"ws"
     and each frame's send → decoded latency (the phone logs it each second, tag `iiStream`).
   - `{"t":"quality","bitrate":bps,"adaptive":bool}` → live max (clamped 1–80 Mbit/s) and
     adaptive toggle; encoder restarts only if the target bitrate changes.
-  - `{"t":"idr"}` → restarts the encoder for a fresh key frame (at most once per 500 ms).
+  - `{"t":"idr","force"?:bool}` → restarts the encoder (or requests a key frame with
+    `ii-wf-recorder`) at most once per 500 ms. Ignored while intra refresh is active unless
+    `"force":true` (used when the phone never decoded a key frame or stalled).
+  - `{"t":"udp","on":false}` → immediately stops sending video/audio over UDP and falls
+    back to the WebSocket (used if UDP packets stop arriving while the PC is sending).
   - `{"t":"net","loss":pct,"lost":frames}` (UDP sessions, every 1 s) → the parity follows
     (below). With adaptive on, two seconds within 3 s that each lost ≥ 3 frames the parity
     couldn't rebuild lower the bitrate ×0.7 (UDP has no queue to back up, so this is its
@@ -589,7 +620,7 @@ the shell never sees them.
 | phone → helper | `{"t":"pad","a":"start","w":mm,"h":mm}` | The touchpad screen opened: a uinput multitouch touchpad of that size (40 units/mm, 5 slots, BTN_LEFT/RIGHT/MIDDLE) and a Wayland virtual keyboard. libinput then gives it the user's touchpad settings and gestures. Again on a resize. |
 | phone → helper | `{"t":"pad","f":[[id,x,y],…],"ts"?:ms}` | Every finger down, x and y in 0–1; `[]` when all are lifted. Moves go at most every 8 ms (the newest wins, and only the newest while the socket still has a backlog); a change of fingers and `[]` go at once. `ts` is the phone's uptime in ms: the helper replays frames at that cadence with a small adaptive delay (≤ 40 ms) instead of all at once when the network bunches them, drops stale moves when far behind (never a change of fingers), and splits a jump over 8 mm into steps so libinput does not discard it. Without `ts` (older apps) frames are written as they come. |
 | phone → helper | `{"t":"pad","btn":"left"\|"right"\|"middle","down":bool}` | The on-screen buttons. |
-| phone → helper | `{"t":"kbd","text":"…"}` | Typed as is, any character: each gets a keycode in the virtual keyboard's own keymap (as wtype does), so the PC's layout does not matter. |
+| phone → helper | `{"t":"kbd","text":"…"}` | Uses standard evdev codes and a US XKB map for printable ASCII, named keys and shortcuts. Unicode text uses temporary clipboard paste. A single worker orders text and edits per keyboard. |
 | phone → helper | `{"t":"kbd","key":"Return"\|"BackSpace"\|"Left"\|…\|"a","mods":["ctrl","alt","super","shift"]}` | A named key (XKB names from a fixed list) or one character, with modifiers. |
 | phone → helper | `{"t":"pad","a":"stop"}` | The screen closed; both devices go. Also when the phone disconnects. |
 | helper → phone | `{"t":"pad","err":"uinput"\|"keyboard"\|"disabled","msg"?}` | `uinput`: no write access to /dev/uinput (the `input` group); the keyboard still works. |

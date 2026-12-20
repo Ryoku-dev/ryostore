@@ -1,0 +1,1831 @@
+{
+  "local": [
+    {
+      "author": "carlos",
+      "sha": "6fccceee55c5a9379ec7ae92e292bc393b7cea2c",
+      "subject": "[subshells] Find bash and python through env so scripts run on NixOS"
+    },
+    {
+      "author": "carlos",
+      "sha": "8cf8641bac2b3b01ac910f09abd3ededf1b1a2ba",
+      "subject": "[catalogue] Credit upstream authors and recognize team submissions"
+    },
+    {
+      "author": "carlos",
+      "sha": "40f84c68588cea898bd8a017fe94c5e47c3ab3a5",
+      "subject": "[catalogue] Initialize the ii resource trigger once"
+    },
+    {
+      "author": "carlos",
+      "sha": "6d99622f80c3d5c32057029d2739de21038bb77c",
+      "subject": "[catalogue] Move Ryoku v2 and reviewed local ports to Ryostore"
+    },
+    {
+      "author": "carlos",
+      "sha": "b76003b5df0635f2c5db0b7c8830bc0c62482844",
+      "subject": "Check shortcut announcements by content, refresh four ledgers"
+    },
+    {
+      "author": "carlos",
+      "sha": "4ec6c741772274812a4bb8d7beb5b6714b845878",
+      "subject": "Make every subshell's own theme picker apply its full themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "6be01ef4340865cd84e18a0948e198b88fdd31e2",
+      "subject": "Give every subshell its own recording UI, settings window and themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "1b9c2544e1fc858981176ca440f221dec410fa7f",
+      "subject": "Open Imi and ii-p3drovfx to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6394d3a796b7952b13182b2107d2759c162d6312",
+      "subject": "Let Ryoku pull each part of a subshell on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "548c99ce7dd245809d91bfa1da567bc5793446ce",
+      "subject": "Record upstream lock and divergence for every tracked item"
+    },
+    {
+      "author": "carlos",
+      "sha": "81e08e0568b4bd4a0602991088ce2c7b9802dc36",
+      "subject": "Make every item part load in the lab and keep Ryoku's names its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
+      "subject": "Add faithful ports and offer every subshell part on its own"
+    }
+  ],
+  "schema": 1,
+  "upstream": [
+    {
+      "author": "P3DROVFX",
+      "sha": "16b8fe9ffe1a8b86dc52950941389b4a4659a45b",
+      "subject": "feat(file-manager): add git & github pages and services, commiting this the from file manager",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/16b8fe9ffe1a8b86dc52950941389b4a4659a45b"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "d5c7eb371ec0d0bb0d413a4a643dbdf444a45b24",
+      "subject": "fix(file-manager): fix paths breadcrumb alignment",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/d5c7eb371ec0d0bb0d413a4a643dbdf444a45b24"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "5787f39c249b642a398527551c12ceb5e059b7a8",
+      "subject": "fix(file-manager): fix some shits and find the triple",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/5787f39c249b642a398527551c12ceb5e059b7a8"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "dde45082672aa5f9ed1fd445d69fd42fcabce96c",
+      "subject": "fix(file-manager): fix drag and drop and extract",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/dde45082672aa5f9ed1fd445d69fd42fcabce96c"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "9c3833d7cb2ba9f93ea126718168221bf5df7514",
+      "subject": "feat(file-manager): add mouse/keyboard keybinds and change New FAB",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/9c3833d7cb2ba9f93ea126718168221bf5df7514"
+    },
+    {
+      "author": "ChickenSoupe",
+      "sha": "c2f1b6a89e3b21daaaeaafe911df8f143c11e285",
+      "subject": "feat(workspaces): Icon merge when under same scrolling column with toggleable setting",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c2f1b6a89e3b21daaaeaafe911df8f143c11e285"
+    },
+    {
+      "author": "ChickenSoupe",
+      "sha": "5f9402484bdff7be8b490881cbabc765346b6130",
+      "subject": "fix(settings): show column icon merge only for scrolling layout",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/5f9402484bdff7be8b490881cbabc765346b6130"
+    },
+    {
+      "author": "ChickenSoupe",
+      "sha": "d7b5a1c24c1aca59531ff642b022f92fb65f65b2",
+      "subject": "fix(settings): name the column icon section Icon Merge",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/d7b5a1c24c1aca59531ff642b022f92fb65f65b2"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "7e5cdff8f5b41b9f7e8599feaebe0df1df6e2c6b",
+      "subject": "feat(file-manager): add workspaces, games, smart folders and space lens page and reordening sidebar",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/7e5cdff8f5b41b9f7e8599feaebe0df1df6e2c6b"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "4597f296eba072da19587cf159a049d7382ba0dc",
+      "subject": "feat(file-manager): add portal integration, keybind, .desktop and default file manager insidde settings",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4597f296eba072da19587cf159a049d7382ba0dc"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "1d6a0abfb34c028557048280fb754d720b2d3ffe",
+      "subject": "feat(file-manager): add new icons, improve toolbar, improve UI/UX and animations, fix some bugs",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1d6a0abfb34c028557048280fb754d720b2d3ffe"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "24b98085593c88a065c2fa54d3659b8259768c77",
+      "subject": "feat(file-manager): improve workspaces and games hub, more keybinds, some fixes",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/24b98085593c88a065c2fa54d3659b8259768c77"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "626832b3fb29fb6acde7d7a1734ac102c785f252",
+      "subject": "feat(file-manager): add file manager propaganda, add his icon, some fixes",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/626832b3fb29fb6acde7d7a1734ac102c785f252"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "237b5b692fc1f3fa810cf6030663ee7e6b714a57",
+      "subject": "feat(gallery): add his own logo, fix gradient blur and fix folders opening",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/237b5b692fc1f3fa810cf6030663ee7e6b714a57"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "482c366027e7b5e52c5d10ee2eaec408daf3ad97",
+      "subject": "fix(booru): fix Danbooru API requests, mapping and preview downloads",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/482c366027e7b5e52c5d10ee2eaec408daf3ad97"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "7f5ba858a56225a1cbf9d8cdd74dfa9651440749",
+      "subject": "feat(booru): fix all providers, add API key management and M3E redesign",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/7f5ba858a56225a1cbf9d8cdd74dfa9651440749"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "caf9f8a79b3b495ecbf29a88c84fbefebf75db4d",
+      "subject": "perf(file-manager): fix and improve ram usage by removing variable fonts, adding lazy loading and others",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/caf9f8a79b3b495ecbf29a88c84fbefebf75db4d"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "de422368f834504846b5eefd47556f5bd702a74b",
+      "subject": "fix(lock): stop the lock blur from leaking a shader per frame",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/de422368f834504846b5eefd47556f5bd702a74b"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "2f7178911ca416cd2cf7b8d004e768b5ceea9477",
+      "subject": "fix(file-manager): fix open in terminal",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2f7178911ca416cd2cf7b8d004e768b5ceea9477"
+    },
+    {
+      "author": "yahya9090",
+      "sha": "1d28235e283201c3ea0a3c76c20840e0eff39f89",
+      "subject": "fix(calendar-app): read the phone calendar feed from the shell's cache",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1d28235e283201c3ea0a3c76c20840e0eff39f89"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "704e5080edee3748eadfbc8f25980b75bb53ff0e",
+      "subject": "fix(dynamic-island): pass required panelWindow via Loader.setSource for overview",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/704e5080edee3748eadfbc8f25980b75bb53ff0e"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "8a1bc38cef60d597dc5ac83c7f1dc68f2a37db56",
+      "subject": "fix(workspaces): merge scrolling columns in model and fix split icon edge cases",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8a1bc38cef60d597dc5ac83c7f1dc68f2a37db56"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "6736021b2c7b0219b621f5da67ee560d36cf1319",
+      "subject": "fix(calendar-app): fix phone settings status, peers parsing, and config writes",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6736021b2c7b0219b621f5da67ee560d36cf1319"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "6226e00dc6cbad12574b83d802b97ba9db18151c",
+      "subject": "Merge pull request #188 from ChickenSoupe/feat/scrolling-column-icon-merge",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6226e00dc6cbad12574b83d802b97ba9db18151c"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "07897ea3db18a239b992c0de61fa3c3a0c9266c7",
+      "subject": "Merge pull request #190 from yahya9090/fix/calendar-app-phone-feed",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/07897ea3db18a239b992c0de61fa3c3a0c9266c7"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "3e6fccd9c8224d9f039c9c205eba78c295b596fb",
+      "subject": "fix(ii-link): prevent Wi-Fi screen freezes with immediate encoder info, HEVC config mirroring, forced IDR and UDP fallback",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3e6fccd9c8224d9f039c9c205eba78c295b596fb"
+    },
+    {
+      "author": "alan7383",
+      "sha": "628417f32e18aa6b7fd295baead0525f9487ea6a",
+      "subject": "fix(profile): reload avatar when overwriting same profile image extension",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/628417f32e18aa6b7fd295baead0525f9487ea6a"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "bdb331bd4045649c4ecd42a9d0d8e27dfec34020",
+      "subject": "Merge pull request #191 from alan7383/fix/profile-avatar-reload",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/bdb331bd4045649c4ecd42a9d0d8e27dfec34020"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "f95ee6dfc4d740ce83743f7ea4f2eccfc7b91d4e",
+      "subject": "feat(widgets): create github contributions desktop widget under utility widgets",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f95ee6dfc4d740ce83743f7ea4f2eccfc7b91d4e"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "9f8ebb7257182e32b8ba6aa145e124997bc079d3",
+      "subject": "fix(booru): open post page when clicking image instead of direct file URL",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/9f8ebb7257182e32b8ba6aa145e124997bc079d3"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "36f2ae26fa529221f3c71c54468187bc7797059c",
+      "subject": "feat(wallpaper-engine): add a toggle to record wallpapers",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/36f2ae26fa529221f3c71c54468187bc7797059c"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "8e353aef73aea6abcde5f3c0e8db49410a5a2c8e",
+      "subject": "fix(file-manager): fix mount devices and change icons thumbnail in list view to their own art",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8e353aef73aea6abcde5f3c0e8db49410a5a2c8e"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "3f8c0f0976d2e035ed32a2e17be7d2b4cc754de4",
+      "subject": "feat(file-manager): add toggle to switch icons to material symbols instead of my artwork",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3f8c0f0976d2e035ed32a2e17be7d2b4cc754de4"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "c800ef1248e6834cff7a3772699e5c0da6e221ef",
+      "subject": "feat(file-manager): add \"open with\" inside context menu",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c800ef1248e6834cff7a3772699e5c0da6e221ef"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "7c82a609fb254d6bbb1c43d95ac4f453cc5d4923",
+      "subject": "feat(helpers): add `helpers build` command, keep local Rust builds on update",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/7c82a609fb254d6bbb1c43d95ac4f453cc5d4923"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "b5bf5230ee203fb35276eaddb6d1f42d459c9ba7",
+      "subject": "feat(setup): update finishes on the updater it fetched",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b5bf5230ee203fb35276eaddb6d1f42d459c9ba7"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "3e82382ded9e74abdd5194a24d68bf5048335bd7",
+      "subject": "fix(apps): make File Manager and Gallery window sizes adaptive",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3e82382ded9e74abdd5194a24d68bf5048335bd7"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "168e277ada124039bb035a8fc8006ac1ed211647",
+      "subject": "fix(dynamic-island): support leaderboard sports (F1, individual golf)",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/168e277ada124039bb035a8fc8006ac1ed211647"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "06ee048922d53eb6c58bfd8369314b9802b3b7ca",
+      "subject": "fix(live-draw): eliminate highlighter light strips while drawing",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/06ee048922d53eb6c58bfd8369314b9802b3b7ca"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "d3ceb493c9deda7d62d0adad7580dfa5df2f7447",
+      "subject": "fix(media): clear stale cover art and support untagged playing media",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/d3ceb493c9deda7d62d0adad7580dfa5df2f7447"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "4d215f3ef64207783657b6c6399d9c6ab62deac1",
+      "subject": "feat(notes): add latex support to notes app",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4d215f3ef64207783657b6c6399d9c6ab62deac1"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "a5995c066ff6ff60e5d5b3e095ab7f1e61a8f271",
+      "subject": "feat(apps): port Notes to individual app",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a5995c066ff6ff60e5d5b3e095ab7f1e61a8f271"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "95cb38b02895d6385280be2046c21c05e200b666",
+      "subject": "perf(file-manager): optimize launch time for file manager",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/95cb38b02895d6385280be2046c21c05e200b666"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "29ffb33a142beb9f4685eb5cb722c50411736992",
+      "subject": "perf(file-manager): make the search faster",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/29ffb33a142beb9f4685eb5cb722c50411736992"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "d0f420abdd079c5541fcd97340444c78bfcb814d",
+      "subject": "fix(zscroll): support mouse window resize",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/d0f420abdd079c5541fcd97340444c78bfcb814d"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "ec3335b39fb8bf656623eb64ac580770479fa3e9",
+      "subject": "fix(zscroll): handle splitratio and dead_acute bind",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ec3335b39fb8bf656623eb64ac580770479fa3e9"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "723c48645e3d28116f46d4ed1f346dee0454cde3",
+      "subject": "fix(file-manager): fix missing mounted devices and fs_helper fallback",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/723c48645e3d28116f46d4ed1f346dee0454cde3"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "daffc41cf3fc7aa49d5b87c3dfe0ea471195fd8d",
+      "subject": "feat(budsLink): add more toggles to control the earbuds in bluetooth page",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/daffc41cf3fc7aa49d5b87c3dfe0ea471195fd8d"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "de39ed9b67cfeb68c9b1ef9652e43a2ce39f91d5",
+      "subject": "feat(apps): add calendar, email and notes their own icon design",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/de39ed9b67cfeb68c9b1ef9652e43a2ce39f91d5"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "1cd8becf86cf913a6108e0b51e9cdeb7f48cdb15",
+      "subject": "fix(file-manager): fix transparency corner masks, fullscreen sizing, repos empty state, and close tooltip",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1cd8becf86cf913a6108e0b51e9cdeb7f48cdb15"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "6785d7f9c494bd436d054d358236fd758f5bb9e8",
+      "subject": "fix(iilink): stop sshfs askpass prompts on island",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6785d7f9c494bd436d054d358236fd758f5bb9e8"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "5110dae729cc60934d959f799d5f0fe617f7d9e3",
+      "subject": "feat(file-manager): support USB MTP/PTP/AFC device discovery, mounting, and fast browsing",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/5110dae729cc60934d959f799d5f0fe617f7d9e3"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "112bd06bf6b4749fc944e2955d775c6facf982ab",
+      "subject": "fix(file-manager): prevent MTP stalls from direct image reads, recursive du, and listDir cancellation",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/112bd06bf6b4749fc944e2955d775c6facf982ab"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "b53e9d818f7cf1e742802e5c50b529f461ab4d94",
+      "subject": "feat(AI): add support to llama.cpp in Ai Chat - Written by qwen4 35B running locally on my machine",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b53e9d818f7cf1e742802e5c50b529f461ab4d94"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "bf05964601cfa144634ff2c79f26d64e4af614ad",
+      "subject": "fix(setup): show C++ helper builds under their heading with a live spinner",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/bf05964601cfa144634ff2c79f26d64e4af614ad"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "f5b1ea4b4b40842f595fe976357f4153e3ff8781",
+      "subject": "perf(helpers): keep cargo's build cache across updates",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f5b1ea4b4b40842f595fe976357f4153e3ff8781"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "e0a132c59bec22d15376a62a961303d22be3c7fe",
+      "subject": "fix(helpers): hash build.rs, carry Cargo.lock, cap the build cache",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e0a132c59bec22d15376a62a961303d22be3c7fe"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "3720355f046ebaa3de44f157f9cd4d190fb844ba",
+      "subject": "revert(setup): stop carrying the Rust helpers' Cargo.lock across updates",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3720355f046ebaa3de44f157f9cd4d190fb844ba"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "e0053e2ddc0dc5c7495f2d174a2e1405f8e5e3ad",
+      "subject": "fix(setup): keep the Rust build and download lines moving",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e0053e2ddc0dc5c7495f2d174a2e1405f8e5e3ad"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "6247e2dc1911ceb876a8ba6476026229c64cab07",
+      "subject": "feat(helpers): download every Rust and C++ helper prebuilt",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6247e2dc1911ceb876a8ba6476026229c64cab07"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "fb764bee2d959bbd897510d64adfe58d5a55578a",
+      "subject": "ci(helpers): build every native helper in parallel and prune old releases",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/fb764bee2d959bbd897510d64adfe58d5a55578a"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "2bbe78a23b529779d604f182c1eef75a2a814360",
+      "subject": "feat(setup): download helpers first, build as the fallback",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2bbe78a23b529779d604f182c1eef75a2a814360"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "5c87b182192f6526bb2136cc15a6606302ca3d51",
+      "subject": "build(helpers): stop committing the C++ helper binaries",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/5c87b182192f6526bb2136cc15a6606302ca3d51"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "f2ea02e22fd2753b047a5e757b1bcd97eba1abe5",
+      "subject": "feat(helpers): RustHelperBuild installs the download first",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f2ea02e22fd2753b047a5e757b1bcd97eba1abe5"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "a27d32ccdcc87fc940dfb6c0a20e45a45ca4f265",
+      "subject": "docs(helpers): install downloads, build is the alternative",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a27d32ccdcc87fc940dfb6c0a20e45a45ca4f265"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "db9e7aee786ce290352e59b93b884c24c567f313",
+      "subject": "fix(helpers): a new download or build clears the other's verdict",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/db9e7aee786ce290352e59b93b884c24c567f313"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "1fb9287d51179cab615761382e729a48dbac10df",
+      "subject": "feat(settings): download the keyboard, gesture and tablet helpers",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1fb9287d51179cab615761382e729a48dbac10df"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "44ea8ce0bc89abb4f48a9b4f06519f69c2cbd5ba",
+      "subject": "feat(health,usage): download their helpers, build here as the alternative",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/44ea8ce0bc89abb4f48a9b4f06519f69c2cbd5ba"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "6dde8d5b1a64afa640600643280fa4c91912f400",
+      "subject": "feat(gallery,filemanager): download the C++ accelerators when needed",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6dde8d5b1a64afa640600643280fa4c91912f400"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "07acfb0290e9a169abf7b9f581f46e2b63d2b25a",
+      "subject": "i18n(helpers): strings for downloading the helpers (en_US, pt_BR)",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/07acfb0290e9a169abf7b9f581f46e2b63d2b25a"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "9cae458032e62a78528631990e9bf15e472186b6",
+      "subject": "fix(helpers): a cancelled root prompt does not fall back to a build",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/9cae458032e62a78528631990e9bf15e472186b6"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "18ec03eb0f2768c46719e38c2327c73c9ec58e95",
+      "subject": "fix(gallery,filemanager): a failed download keeps the working helper",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/18ec03eb0f2768c46719e38c2327c73c9ec58e95"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "698ecee4562014770d12814763e6f02719eb2220",
+      "subject": "fix(health): build health_watch on musl for its prebuilt",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/698ecee4562014770d12814763e6f02719eb2220"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "fd6a6e8f57c9dc6709077a4020716f0c3c08e06c",
+      "subject": "fix(widgets): fix broken nagasaki clock desktop widget",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/fd6a6e8f57c9dc6709077a4020716f0c3c08e06c"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "a1f499d07c7caa494ed579f6b0a87f4ff6f273ed",
+      "subject": "fix(island): URL-loaded files find their sibling types on stock Quickshell",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a1f499d07c7caa494ed579f6b0a87f4ff6f273ed"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "b3e77aaab85c8c85b812e007bf3ada8930f05bbd",
+      "subject": "fix(file-manager): fix github contributions tooltip position and track a project colors",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b3e77aaab85c8c85b812e007bf3ada8930f05bbd"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "7bce623147dc1be2de577442164cba18f73c85fe",
+      "subject": "feat(colors): group theme presets by colour",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/7bce623147dc1be2de577442164cba18f73c85fe"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "9b30dad6dc9bcda58abfc180e96eddfc3bbcabd2",
+      "subject": "fix(ci): helper prune skips a head without prebuilt helpers; manual runs can prune",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/9b30dad6dc9bcda58abfc180e96eddfc3bbcabd2"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "8e09b15d1ee1afac3a5d89c6c3cfcbbdb0537679",
+      "subject": "fix(file-manager): fix delete keybind and some other small fixes",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8e09b15d1ee1afac3a5d89c6c3cfcbbdb0537679"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "03c497bc10554e96455bc988129849771b09cefb",
+      "subject": "perf(presets): optimize presets switch",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/03c497bc10554e96455bc988129849771b09cefb"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "cab2a7ba96fd2adf79dd7cc3aa31dfd13a4dd406",
+      "subject": "perf(presets): persist presets thumbnail cache",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/cab2a7ba96fd2adf79dd7cc3aa31dfd13a4dd406"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "cca55b0577fcfbf1440eeb0352986e1e013f7aa3",
+      "subject": "perf(quickshell): add renderless exclusive zone and async panel incubation - Under Testing",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/cca55b0577fcfbf1440eeb0352986e1e013f7aa3"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "038cce203135cbea7d5a6b8a2815c75fb65618a4",
+      "subject": "feat(email): add personalized email design to amazon delivery",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/038cce203135cbea7d5a6b8a2815c75fb65618a4"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "61380298d0e950429a3b1b10157d2f2547808415",
+      "subject": "feat(email): add more adaptative emails, some UI fixes and pagination",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/61380298d0e950429a3b1b10157d2f2547808415"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "53fbfc04e542ccd28b115630521bb851f429df0b",
+      "subject": "refactor(calendar): remake the week and 3 days view of calendar app and refactor the drag engine",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/53fbfc04e542ccd28b115630521bb851f429df0b"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "bbf11b1bde58fc3e10af4c2b668b1df20214e8fa",
+      "subject": "ui(file-manager): adjus the colors of sidebar details and toolbar to be transparent too",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/bbf11b1bde58fc3e10af4c2b668b1df20214e8fa"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "8863598788431cb90d4ccc7e81e92bf4a08b3dc1",
+      "subject": "feat(widgets): add lyrics desktop widget, widget under media players",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8863598788431cb90d4ccc7e81e92bf4a08b3dc1"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "2e194217d649b68e10853c334c3436095d8412f8",
+      "subject": "perf(search): cap inline file search and stabilize connect drop mask",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2e194217d649b68e10853c334c3436095d8412f8"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "b13dcebe9f682bdf593c0979f2b7e5215bfe9a2c",
+      "subject": "refactor(osd): fix and refactor android OSD panel",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b13dcebe9f682bdf593c0979f2b7e5215bfe9a2c"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "4c488c705c1e977bbfcbd8164f6912ea8f833248",
+      "subject": "fix(workspaces): fix workspace map on 1 monitor",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4c488c705c1e977bbfcbd8164f6912ea8f833248"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "9a88d6fbfb459d84e638f593ac404d086a92784e",
+      "subject": "feat(wallpaper): add new wallpaper transitions - Shaders based from Skwd-wall",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/9a88d6fbfb459d84e638f593ac404d086a92784e"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "5290010547aeec506193c2fa39d970405b81170e",
+      "subject": "feat(windows): add liquid glass to ii-p3drovfx, toggles inside windows page in settings, needs to build plugin",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/5290010547aeec506193c2fa39d970405b81170e"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "13fcaf82b80e7fb76391a3327b1992a1715fa547",
+      "subject": "fix(glass): port hyprglass patch to 0.57.x of hyprland",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/13fcaf82b80e7fb76391a3327b1992a1715fa547"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "c11a943067a08e70419330e0b4544afd2857a3fa",
+      "subject": "fix(bar): fix bar auto-hide in connect mode with sidebars",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c11a943067a08e70419330e0b4544afd2857a3fa"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "678e35005cd44f30896ad98a402d52e4e7a46536",
+      "subject": "fix(dynamic-island): fix input mask size in connect mode",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/678e35005cd44f30896ad98a402d52e4e7a46536"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "c4af31be47e38e2ed62ce4ca071a1e9ac9e1d009",
+      "subject": "fix(search): fix shell app and frecency ranking",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c4af31be47e38e2ed62ce4ca071a1e9ac9e1d009"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "6c94bff99824ce24f80b857809d8e759a4d06600",
+      "subject": "fix(region-selector): fix google lens search",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6c94bff99824ce24f80b857809d8e759a4d06600"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "fd950db8901741af79e0638cdd300ecd4b633d15",
+      "subject": "fix(file-manager): fic conflict sheet design",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/fd950db8901741af79e0638cdd300ecd4b633d15"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "f846b891e3ac557c0549755a9c50d41e237f35a9",
+      "subject": "fix(dock): island surfaces find their icons when the dock loads",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f846b891e3ac557c0549755a9c50d41e237f35a9"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "3fbca492fff94011b7a46c1b06a54d3de7116319",
+      "subject": "fix(glass): liquid glass is off by default",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3fbca492fff94011b7a46c1b06a54d3de7116319"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "1084fc528a9be2c074a345c9d0381bef92bee4ec",
+      "subject": "fix(shell): fix quickshell crashes in settings and loader",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1084fc528a9be2c074a345c9d0381bef92bee4ec"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "448be7a1e1bca7a7c7b2bdbd9eb39b2a79faf331",
+      "subject": "fix(osd): fix shy android style osd hiding when mouse is close",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/448be7a1e1bca7a7c7b2bdbd9eb39b2a79faf331"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "c5f5d73757146b56066e729b8dd3096a7ce11641",
+      "subject": "fix(glass): eliminate edge mirror fold and smooth spectral dispersion",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c5f5d73757146b56066e729b8dd3096a7ce11641"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "7737aa86713e56570d5882b124822fc7b78ecb49",
+      "subject": "fix(glass): preserve mask antialiasing and refine directional specular rim",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/7737aa86713e56570d5882b124822fc7b78ecb49"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "8a95c1b895411481a022257d031825ca344bf48c",
+      "subject": "fix(shell,hypr): scope QSG_RENDER_LOOP=threaded to active NVIDIA sessions",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8a95c1b895411481a022257d031825ca344bf48c"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "6ace8574a666dbdf87c0fccb6fca0601f21a8bcb",
+      "subject": "fix(hypr): align NVIDIA GPU detection and AQ_DRM_DEVICES parsing with Aquamarine",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6ace8574a666dbdf87c0fccb6fca0601f21a8bcb"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "85c2976622c2ddef723b5f2e9392f54c9398ace5",
+      "subject": "Merge pull request #193 from TanishkMalik01/fix/scope-qsg-render-loop-to-nvidia",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/85c2976622c2ddef723b5f2e9392f54c9398ace5"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "a97f2cf8524aaa10f1d7055e4ae403f673e8af7c",
+      "subject": "perf(boot): defer QML outside the first frame",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a97f2cf8524aaa10f1d7055e4ae403f673e8af7c"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "3dbcaed94dd4e3f28923919349d42366140cc56d",
+      "subject": "feat(timer): persist stopwatch timer",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3dbcaed94dd4e3f28923919349d42366140cc56d"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "e18538f3c53414bc6fa9812fbfea8f9836c0b72c",
+      "subject": "fix(boot): ensure stock qs on local-qml install, carry root protected files, filter bar startup frame",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e18538f3c53414bc6fa9812fbfea8f9836c0b72c"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "5541e04e26589968c59e48a478ec310e88d2c7f6",
+      "subject": "perf(boot): prioritize the first wallpaper frame",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/5541e04e26589968c59e48a478ec310e88d2c7f6"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "3cf4bfe78e67bce8415f65cfac3f4bf5ff582e5e",
+      "subject": "perf(boot): split desktopTools/imageBrowsers services, defer overlays, and gate DesktopEntries",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3cf4bfe78e67bce8415f65cfac3f4bf5ff582e5e"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "8b885f6ff9af2d0396ba71a76ca8d33df07364ea",
+      "subject": "fix(clock): filter phone alarm mirror to clock packages",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8b885f6ff9af2d0396ba71a76ca8d33df07364ea"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "4ea373c9d4ffde20b9b187bb357b547b3dfbd398",
+      "subject": "fix(colors): fix custom palettes color generation for terminal, vscode and yazi",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4ea373c9d4ffde20b9b187bb357b547b3dfbd398"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "b4b5c8dd4d2cdb569616b9a69dc5f522fda0eb60",
+      "subject": "fix(hyprland): push palette colors live via hyprctl eval without config reload",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b4b5c8dd4d2cdb569616b9a69dc5f522fda0eb60"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "775b521d4f4743a976be516d96365b9ea44cbecc",
+      "subject": "fix(colors): fix custom palettes for vesktop and mpv",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/775b521d4f4743a976be516d96365b9ea44cbecc"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "b0251e30582d2af97818fa2741f18c5a2c77c2cb",
+      "subject": "fix(overview): overview opening after opening clipboard directly using scrolling layout",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b0251e30582d2af97818fa2741f18c5a2c77c2cb"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "f86293fea3d6f3d6c70c5621863b0641f18c470d",
+      "subject": "fix(displays): persist hyprmon rules by EDID desc",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f86293fea3d6f3d6c70c5621863b0641f18c470d"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "ee8f54a4c33137ae1146b831658919efd2296889",
+      "subject": "feat(media-mode): add lyrics translation to media mode",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ee8f54a4c33137ae1146b831658919efd2296889"
+    },
+    {
+      "author": "FelixStilllearning",
+      "sha": "f087bbd609b13ef6f07f60fa714322a4b2c93db4",
+      "subject": "fix(presets): stop protecting background.monitorWallpapers in LocalPreferences",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f087bbd609b13ef6f07f60fa714322a4b2c93db4"
+    },
+    {
+      "author": "FelixStilllearning",
+      "sha": "e888337cb02fa69a7c8ed2c55e6bc9c5bd915208",
+      "subject": "fix(resources): re-resolve AMD sysfs paths when GPU monitoring is re-enabled",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e888337cb02fa69a7c8ed2c55e6bc9c5bd915208"
+    },
+    {
+      "author": "FelixStilllearning",
+      "sha": "8c2f068ad858c7b0b3af7ef9436065be5f633e22",
+      "subject": "fix(wallpaper): clear per-monitor override when selecting wallpaper on single screen",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8c2f068ad858c7b0b3af7ef9436065be5f633e22"
+    },
+    {
+      "author": "FelixStilllearning",
+      "sha": "10b9940a57997ec4783221264d00734062fade5a",
+      "subject": "fix(wallpaper): clear activeShader when interrupting TransitionImage shader transition",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/10b9940a57997ec4783221264d00734062fade5a"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "580a6d6dc94ba201cff64166ef24747eb1acbb87",
+      "subject": "Merge pull request #195 from FelixStillLearning/fix/preset-monitor-wallpapers",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/580a6d6dc94ba201cff64166ef24747eb1acbb87"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "380571c87a53d14d18a4323e472bba9d1bfe6145",
+      "subject": "Merge pull request #196 from FelixStillLearning/fix/amd-gpu-re-enable-monitoring",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/380571c87a53d14d18a4323e472bba9d1bfe6145"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "f06940674e4c85641fee8cdd208cf93600969b78",
+      "subject": "Merge pull request #198 from FelixStillLearning/fix/transition-image-stale-shader",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f06940674e4c85641fee8cdd208cf93600969b78"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "09b9ec0f695d68d933f33ddd133e2600b9b9f05c",
+      "subject": "fix(wallpaper): centralize single-screen override cleanup in Wallpapers/WallpaperLayout",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/09b9ec0f695d68d933f33ddd133e2600b9b9f05c"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "749ff0b6354cb933eb4c05e53112801e6ed65e46",
+      "subject": "Merge pull request #197 from FelixStillLearning/fix/single-monitor-wallpaper-override",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/749ff0b6354cb933eb4c05e53112801e6ed65e46"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "ce9d4ac7f11fb7d4abb9df167f25f29d7f091f5d",
+      "subject": "feat(settings): prot settings to a individual shell process",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ce9d4ac7f11fb7d4abb9df167f25f29d7f091f5d"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "8c6ed7acb80ffae7fa5b967ae21d6fc801183504",
+      "subject": "perf(search): optimize search ram usage",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8c6ed7acb80ffae7fa5b967ae21d6fc801183504"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "47efae8ed434967c71f252d25070b227be2a9834",
+      "subject": "fix(dashboard): persist bottom group state in dashboard and remove calendar animation",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/47efae8ed434967c71f252d25070b227be2a9834"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "a4286385bfcb4d081dbef6766a76f45d4878f57e",
+      "subject": "perf(quickshell): persist filevfs and scanner cache; fix white flash on wallpaper startup",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a4286385bfcb4d081dbef6766a76f45d4878f57e"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "af6317b13f92d7f7a66034ff06ffc0c7404a3803",
+      "subject": "perf(quickshell): hold process spawns until the bar's first frame",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/af6317b13f92d7f7a66034ff06ffc0c7404a3803"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "e62cbfc8509b6d7ee49cd3b5bd88387cb5363794",
+      "subject": "perf(startup): read ahead the shell's pages at login, add a boot tracer",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e62cbfc8509b6d7ee49cd3b5bd88387cb5363794"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "2aef353e1778fd0f98c323a597be1a81219cb761",
+      "subject": "perf(health): list only the boots health_watch keeps",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2aef353e1778fd0f98c323a597be1a81219cb761"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "7f8e2e8d24fa663e05303f0b116b445abd823558",
+      "subject": "perf(hypr): start EasyEffects 10 s after the tray watcher",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/7f8e2e8d24fa663e05303f0b116b445abd823558"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "e3e535b5ef1310d452680ba0a61059b28437a278",
+      "subject": "fix(file-manager): fix issues with file manager xdg portal",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e3e535b5ef1310d452680ba0a61059b28437a278"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "a6190a2ba21a8e3e6a76974f07b60738f32a6ca1",
+      "subject": "feat(file-manager): send files to the phone from the context menu",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a6190a2ba21a8e3e6a76974f07b60738f32a6ca1"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "4759466c038ef2853594fa8213de5e39c82eb12b",
+      "subject": "fix(widgets): tie the circular media widget's ConicalGradient to its window",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4759466c038ef2853594fa8213de5e39c82eb12b"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "bd5449fea389a6f39a07023d29ee52d89ed83299",
+      "subject": "fix(file-manager): count subfolders in the Details folder size",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/bd5449fea389a6f39a07023d29ee52d89ed83299"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "3bb937c2b36dd4aab4aaf3bfcf43d6a8927caa9b",
+      "subject": "feat(quick-toggles): expressive face for the dashboard tool widgets",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3bb937c2b36dd4aab4aaf3bfcf43d6a8927caa9b"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "1cd2905b5b5a9409a690f1ac8436bd61d2de95d6",
+      "subject": "fix(menu): make grouped menu row corners concentric with the group",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1cd2905b5b5a9409a690f1ac8436bd61d2de95d6"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "5ade7efaea06caf924c92abe82fdab2d31adaced",
+      "subject": "feat(file-manager): reveal the unpin button on hover, add folder icons",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/5ade7efaea06caf924c92abe82fdab2d31adaced"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "37a70bbbbc83db481a46e739da5f7aeeb5b7067e",
+      "subject": "fix(background): latch the wallpaper window's first-map gate",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/37a70bbbbc83db481a46e739da5f7aeeb5b7067e"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "f0584d83fec0b5373cae3499c49136af21912d98",
+      "subject": "fix(desktop): keep the launch-pad section order across restarts",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f0584d83fec0b5373cae3499c49136af21912d98"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "88d6d0f8dc2d17c956a0edcf589e1785aa123d0e",
+      "subject": "fix(colors): stop regenerating wallpaper previews on every Colors page open",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/88d6d0f8dc2d17c956a0edcf589e1785aa123d0e"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "8b09f4b9ed0916b7aaa3f70218157855a4293d3b",
+      "subject": "perf(settings): show the window before loading the shell's types",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8b09f4b9ed0916b7aaa3f70218157855a4293d3b"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "241ecf54920505a4d254bd0fe8706f880016bec9",
+      "subject": "perf(settings): one pgrep per launch, one stat for wallpaper birth times",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/241ecf54920505a4d254bd0fe8706f880016bec9"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "cc1f45d709371664149706d412e654f4aa697d39",
+      "subject": "perf(settings): show the first page's last snapshot while the window builds",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/cc1f45d709371664149706d412e654f4aa697d39"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "e4bc450a60fca09810aa384d3037f36a84c002b4",
+      "subject": "perf(quickshell): seed Qt's import directory cache (patch 0015)",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e4bc450a60fca09810aa384d3037f36a84c002b4"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "5ac0c6dd40e1c0bc0b49435e5e1743eaa9bd7de5",
+      "subject": "perf(desktop): show the desktop folders ~1.6 s sooner at shell start",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/5ac0c6dd40e1c0bc0b49435e5e1743eaa9bd7de5"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "4955b10835680a559f9754160a11ca003e8fa969",
+      "subject": "perf(quickshell): one valuesChanged per ObjectModel diffUpdate (patch 0016)",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4955b10835680a559f9754160a11ca003e8fa969"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "be7af1e0fe19bb2e9d9dc30383a6178cc95ef919",
+      "subject": "perf(dock): build the dock at once so it appears with the desktop folders",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/be7af1e0fe19bb2e9d9dc30383a6178cc95ef919"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "10dfd11db13a9798f18cbdec8ed384209a6e9fd4",
+      "subject": "fix(settings): no flash when the opening snapshot hands over to the page",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/10dfd11db13a9798f18cbdec8ed384209a6e9fd4"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "e40732a10082bf501efe0f58730f4a9b40054de3",
+      "subject": "fix(tray): close the tray menu on a click outside it",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e40732a10082bf501efe0f58730f4a9b40054de3"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "1aa8317a098a231eb68a7e9a1722085d4efd9a91",
+      "subject": "fix(dynamic-island): write the full path for auxiliary bubble glance files",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1aa8317a098a231eb68a7e9a1722085d4efd9a91"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "ca93f0b369eeabee1ec30a37a1b5c9c375d1e4e1",
+      "subject": "fix(settings): strip duplicate QML2_IMPORT_PATH pragma and version cache",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ca93f0b369eeabee1ec30a37a1b5c9c375d1e4e1"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "ef8ab0486fa5656dac7ed9cb8925c5401f2bceeb",
+      "subject": "feat(live-draw): toggle to hide draws when closing live-draw",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ef8ab0486fa5656dac7ed9cb8925c5401f2bceeb"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "9af25e2ed2d852e74cf3b44ab9da9134c0a96a02",
+      "subject": "fix(network): keep the Wi-Fi connection while the hotspot runs",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/9af25e2ed2d852e74cf3b44ab9da9134c0a96a02"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "172318e9a098c5c3d812735a99ad92e35a70da1e",
+      "subject": "fix(ii-link): ping sleeping phones and announce the PC on start and resume",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/172318e9a098c5c3d812735a99ad92e35a70da1e"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "73bc72f2954600aad01559c20a1849d45d432759",
+      "subject": "feat(ii-link): link over a USB cable with adb reverse, no network needed",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/73bc72f2954600aad01559c20a1849d45d432759"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "f52da77cd064c16168a5ce9f88861f3c6914077b",
+      "subject": "feat(lock): log where each lock comes from, with its call stack",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f52da77cd064c16168a5ce9f88861f3c6914077b"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "e5f98c90509e600b6741462adc190cc3954a94dc",
+      "subject": "ui(settings): remove the file manager banner from updates and add a ii-tools banner in phone page",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e5f98c90509e600b6741462adc190cc3954a94dc"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "2cc3af624f72d9394e87da364f048dc58d30aeeb",
+      "subject": "ui(settings): redesign Windows with spacing presets and focused subpages",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2cc3af624f72d9394e87da364f048dc58d30aeeb"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "f06c248fd962d7440eb540740314d129e9ea3375",
+      "subject": "feat(aod): 2 new aod screen saver",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f06c248fd962d7440eb540740314d129e9ea3375"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "ab5f999bd2c421b1baab878a7e8ac69686477400",
+      "subject": "feat(search): add alias to programs directly from search",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ab5f999bd2c421b1baab878a7e8ac69686477400"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "f3b6ffd44a56d529fc5d791e68fdca68a20fc909",
+      "subject": "fix(iilink): turn the phone's DND off again when a mode ends",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f3b6ffd44a56d529fc5d791e68fdca68a20fc909"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "1b0c4708b27fb72b090f1f75b672ee528b891518",
+      "subject": "fix(settings): save bar position changes",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1b0c4708b27fb72b090f1f75b672ee528b891518"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "d50507683ea94ed0fe219499d13d7e42391d4ccf",
+      "subject": "fix(desktop): copy files from the context menu",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/d50507683ea94ed0fe219499d13d7e42391d4ccf"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "aa088f270c7d53738b3a4c0077bec08c6013b8ba",
+      "subject": "fix(cheatsheet): use opaque amino acid details",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/aa088f270c7d53738b3a4c0077bec08c6013b8ba"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "98d2c63d0bac599342c6005ab3748773a6e4c9c3",
+      "subject": "fix(settings): fix some load bugs and lags",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/98d2c63d0bac599342c6005ab3748773a6e4c9c3"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "a7f5b43566c978ae2ee4b744b06203ad121159ee",
+      "subject": "fix(network): route hotspot replies back to its clients under policy routing",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a7f5b43566c978ae2ee4b744b06203ad121159ee"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "5990d35f88559014ae97579d4b03f50b3aa5f283",
+      "subject": "fix(colors): keep kitty and Dolphin in sync with wallpapers and custom palettes",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/5990d35f88559014ae97579d4b03f50b3aa5f283"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "7a1a3f7ba458d433c672466eea49d31a1a5f1184",
+      "subject": "perf(quickshell-build): add renderless corner surfaces and idle file page release",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/7a1a3f7ba458d433c672466eea49d31a1a5f1184"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "8c6cdf3ad417097745d2a7d268a7e35dc0490c80",
+      "subject": "perf(corners): draw screen corners as strips or renderless surfaces",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8c6cdf3ad417097745d2a7d268a7e35dc0490c80"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "b93eca73ee59ce8d9149408eb884151a98ff16ad",
+      "subject": "docs(performance): document the Requiem RAM sweep and quickshell patches 0017/0018",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b93eca73ee59ce8d9149408eb884151a98ff16ad"
+    },
+    {
+      "author": "FelixStilllearning",
+      "sha": "f71ff7f74713bb0001ff3b0bb7e42253025f4e81",
+      "subject": "fix(wallpapers): follow symlinks when validating a folder",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f71ff7f74713bb0001ff3b0bb7e42253025f4e81"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "940ded32e586d7ad4979c27a4a387176a51f75e9",
+      "subject": "fix(dock): stop the magnification lens from jittering by a pixel",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/940ded32e586d7ad4979c27a4a387176a51f75e9"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "150589337266850ad102501a4bbeadde252772cc",
+      "subject": "fix(dock): keep the lens full over the magnified icons' tops",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/150589337266850ad102501a4bbeadde252772cc"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "1b03ca45602aed1fb3f0e4dd09755cfd5d3b39f7",
+      "subject": "fix(settings): match the dock lens preview to the dock",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1b03ca45602aed1fb3f0e4dd09755cfd5d3b39f7"
+    },
+    {
+      "author": "Yashwanth Karthik",
+      "sha": "a61fc5b97fe306e2a2d1018b237a6c9d1b20499a",
+      "subject": "filemanager: fix unmounted/Windows drive accounting and group home storage by physical drive",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a61fc5b97fe306e2a2d1018b237a6c9d1b20499a"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "c4a40063580653a3aee05261797c8356b2835c42",
+      "subject": "fix(quick-toggles): colour the GPU fill card from the wallpaper palette",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c4a40063580653a3aee05261797c8356b2835c42"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "43ff0c6b5bc1f33d2268b3d05a51dc1f8a56e1d9",
+      "subject": "feat(calendar): add Dashboard for tasks, study spaces and habits",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/43ff0c6b5bc1f33d2268b3d05a51dc1f8a56e1d9"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "62c07e6423c8879fcdef3a0fadf1a2017844585b",
+      "subject": "fix(calendar): restore month controls and unify section tabs",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/62c07e6423c8879fcdef3a0fadf1a2017844585b"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "b91e68a73a9ceae82ed159f30c74e608c8661c82",
+      "subject": "feat(calendar): integrate dashboard with more shell modules and allow more flexibility",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b91e68a73a9ceae82ed159f30c74e608c8661c82"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "03d82af61e1d1d1c1e84f3ff5c8439d25c04613f",
+      "subject": "fix(search): load the app list on first search and log search diagnostics",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/03d82af61e1d1d1c1e84f3ff5c8439d25c04613f"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "caae616be4e33a44d33be9e502f69997e47da572",
+      "subject": "feat(calendar): add per-space focus sessions and activity summaries",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/caae616be4e33a44d33be9e502f69997e47da572"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "c0886f16dc71c78400e715d844342f9e64833dea",
+      "subject": "fix(file-manager): fix list reordering in sidebar",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c0886f16dc71c78400e715d844342f9e64833dea"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "cfe3806e81ad8fb6ed1daa3ac2b212b09c61c0f6",
+      "subject": "fix(file-manager): mount ii-link phones from the overview and handle empty storage totals",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/cfe3806e81ad8fb6ed1daa3ac2b212b09c61c0f6"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "e843c2619c0476d48f1b48f4dd5902a14d86391b",
+      "subject": "feat(file-manager): group drives by physical disk with Btrfs subvolumes in the sidebar",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e843c2619c0476d48f1b48f4dd5902a14d86391b"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "e6a1e9fca48c6baf4d59d412e18f1b3491aea48e",
+      "subject": "Merge remote-tracking branch 'origin/dev' into fix/filemanager-windows-drive-reporting",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e6a1e9fca48c6baf4d59d412e18f1b3491aea48e"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "4e6172f1db91c4782aa728df6e46d3a60ee603c5",
+      "subject": "Merge pull request #206 from imyash0722/fix/filemanager-windows-drive-reporting",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4e6172f1db91c4782aa728df6e46d3a60ee603c5"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "c741274dc500b76a8d6e329c2c049090bb374219",
+      "subject": "fix(filemanager): apply the saved order to sidebar groups",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c741274dc500b76a8d6e329c2c049090bb374219"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "5f84407826b0a7a5df5990d28fba31f7b50ef1a1",
+      "subject": "fix(filemanager): run the entrance on every tile that fits the view",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/5f84407826b0a7a5df5990d28fba31f7b50ef1a1"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "02b4b69326dfdd6961904a04f94ba59f519f20d3",
+      "subject": "fix(setup): remove Rust helpers whose feature is off in config.json",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/02b4b69326dfdd6961904a04f94ba59f519f20d3"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "4ee9404ebf8873bd2c944f556cc4cc0c37fce712",
+      "subject": "fix(passwords): reliably clear copied secrets after clipboard timer",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4ee9404ebf8873bd2c944f556cc4cc0c37fce712"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "a332d88a995f450c53b4db702b5ee46f97a5dc3b",
+      "subject": "Merge pull request #204 from FelixStillLearning/fix/wallpaper-dir-symlink",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a332d88a995f450c53b4db702b5ee46f97a5dc3b"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "4d962d2d5947e901826340e5c1b776a6f5d083d2",
+      "subject": "fix(dock): match shell app icon colors to DynamicTheme",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4d962d2d5947e901826340e5c1b776a6f5d083d2"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "4cfef4c69a666383fd97be7ada6d06ee222ba392",
+      "subject": "fix(search): log desktop entry scan state with app list changes",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4cfef4c69a666383fd97be7ada6d06ee222ba392"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "4a94db5478d770750098903d7a1034d25cc4161c",
+      "subject": "fix(file-manager): hide sidebar rows when their list reaches QML as a sequence",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4a94db5478d770750098903d7a1034d25cc4161c"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "c727e60d14a21c7494614bacf48a669c44ae51b8",
+      "subject": "feat(settings): add System Health and ii Vitals cards to Apps & Overlays",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c727e60d14a21c7494614bacf48a669c44ae51b8"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "56455f300cee8f10377727d217eac7b444ad2922",
+      "subject": "feat(vitals): port vitals to individual app",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/56455f300cee8f10377727d217eac7b444ad2922"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "5fa690c0df01e3b3eec90d7da646c6029cc69c6b",
+      "subject": "feat(weather): create a Weather App to the shell",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/5fa690c0df01e3b3eec90d7da646c6029cc69c6b"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "11203df85836d3735590aa895f45f885095254ea",
+      "subject": "feat(modes): trigger a mode or routine when a program is running",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/11203df85836d3735590aa895f45f885095254ea"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "f0a0d268af5c94bc31f53febb326138e7a4c6bb1",
+      "subject": "fix(apps): fix background color for apps not working with transparency in light mode",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f0a0d268af5c94bc31f53febb326138e7a4c6bb1"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "8092d0ce282d03ba7cd8c1d17bc4726635b57ada",
+      "subject": "fix(search): missing import on search",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8092d0ce282d03ba7cd8c1d17bc4726635b57ada"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "aa1443444a540587a7d779aa1b599689ff1b8ed7",
+      "subject": "fix(weather): incremental map tile loading and layer pill hover",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/aa1443444a540587a7d779aa1b599689ff1b8ed7"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "314d6528130b6c50df9882ef26c6015bf7239086",
+      "subject": "feat(desktop): tonal section cards and folder art (shapes / file manager)",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/314d6528130b6c50df9882ef26c6015bf7239086"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "057429978f6ed497e185d56562283c87722fc22b",
+      "subject": "feat(desktop): folder art in the folder's menu and Details; folder previews switch",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/057429978f6ed497e185d56562283c87722fc22b"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "2ec701f846498f530d58384c94a8f6399c82b54e",
+      "subject": "fix(settings): link apps/ into the QML cache so Settings opens again",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2ec701f846498f530d58384c94a8f6399c82b54e"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "0dfa31356480deed6466e0db2eeae2ec02e6953e",
+      "subject": "fix(settings): make the app Open buttons call the shell correctly",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/0dfa31356480deed6466e0db2eeae2ec02e6953e"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "b6f7a8e804ec4155bd89e6f77600d3fe994d92ee",
+      "subject": "fix(filemanager): show the whole path when it fits and abbreviate home as ~",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b6f7a8e804ec4155bd89e6f77600d3fe994d92ee"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "a1690c5ead93dc93c109b80ecbfbb3e683b62111",
+      "subject": "feat(ii-link): paste live dictation and fix remote keyboard keycodes",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a1690c5ead93dc93c109b80ecbfbb3e683b62111"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "8c15b64a51a3d06415e23a208422056153b5408b",
+      "subject": "feat(iiLink): add mirror session family override, auto-float and window drag",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8c15b64a51a3d06415e23a208422056153b5408b"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "3c13428dcb89dd5498bc6415c5c62744c2bf90aa",
+      "subject": "feat(iiLink): publish open windows with icons and focusWindow for screen keyboard",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3c13428dcb89dd5498bc6415c5c62744c2bf90aa"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "bb2c5683444dead983e163f8e1d9ee87082765bf",
+      "subject": "feat(file-manager): add full support to fpt, ftps and ftpis and fix some UI problems",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/bb2c5683444dead983e163f8e1d9ee87082765bf"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "02b1264fb6e482ceb824227b0d3ac98f82c4a799",
+      "subject": "fix: fix the progress bar from dock pomodoro using high cpu and avoid recoloring icons when using media mode",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/02b1264fb6e482ceb824227b0d3ac98f82c4a799"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "042f02d596c3350cbd707a440080df0c4b70f06b",
+      "subject": "fix(file-manager): prevent stuck 0% live notifications on small transfers",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/042f02d596c3350cbd707a440080df0c4b70f06b"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "d1fa4a58fb0837df3e575941254a2c7fdb324894",
+      "subject": "fix(iiLink): require sshfs for phone storage and explain when it is missing",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/d1fa4a58fb0837df3e575941254a2c7fdb324894"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "92112b363958c2f9cd66b72c689fcdcedccb8f76",
+      "subject": "feat(desktop): outlined folder symbols that fill on hover, as an option",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/92112b363958c2f9cd66b72c689fcdcedccb8f76"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "775109b88ef27d81ba7f210e8a247892ea4dce02",
+      "subject": "fix(desktop): cross-fade folder symbols between outlined and filled",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/775109b88ef27d81ba7f210e8a247892ea4dce02"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "2b000efab8cdcfb8e89c9016be9a93d8482710a9",
+      "subject": "feat(desktop): folder symbols grow as they fill, instead of turning bold",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2b000efab8cdcfb8e89c9016be9a93d8482710a9"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "a41eebdb357589414938a6459cf0f063f5b029e6",
+      "subject": "feat(apps): add a text editor to the shell",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a41eebdb357589414938a6459cf0f063f5b029e6"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "802974d21f5a04519ab3cb37e31b5c97c7a5baec",
+      "subject": "feat(apps): add a calculator app to the shell",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/802974d21f5a04519ab3cb37e31b5c97c7a5baec"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "2479041abb51b126517ced6cffb0c2723078eb9f",
+      "subject": "fix(presets): preserve widget scale and adapt placement across displays",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2479041abb51b126517ced6cffb0c2723078eb9f"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "9de3d259a005e35610138c2304914a444b2af400",
+      "subject": "fix(glass): clamp monitor-edge sample padding",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/9de3d259a005e35610138c2304914a444b2af400"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "a8d98065369972d504fafc5cf16dff8555a43ca9",
+      "subject": "fix(file-manager): keep the revealed item above the selection bar",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a8d98065369972d504fafc5cf16dff8555a43ca9"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "8475ad23b3cb0b39872ae77171d6796a6a0a3d2a",
+      "subject": "fix(file-manager): drop corner pills from file tiles",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/8475ad23b3cb0b39872ae77171d6796a6a0a3d2a"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "1feeef1cb592726b2e3b6679b7fb63dac92eeb69",
+      "subject": "feat(file-manager): route right-click menus through the menu registry",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1feeef1cb592726b2e3b6679b7fb63dac92eeb69"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "ba1295ada3de722f9751c178e98d36d6c544337a",
+      "subject": "feat(file-manager): show what takes space in a folder from its status pill",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ba1295ada3de722f9751c178e98d36d6c544337a"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "e89e7d6a4a0c348a472a941b0a3c2e868f22f987",
+      "subject": "fix(file-manager): slide the details sheet and glide the grid with it",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e89e7d6a4a0c348a472a941b0a3c2e868f22f987"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "3e9f6490524f0b7e9c11d709276489b906f592b6",
+      "subject": "fix(file-manager): glide on every side sheet and rail push, fix details shortcuts",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3e9f6490524f0b7e9c11d709276489b906f592b6"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "b155a254b09391028b1e46ce96d1d69950f4eb63",
+      "subject": "feat(file-manager): allow a themed icon in place of the built-in logo",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b155a254b09391028b1e46ce96d1d69950f4eb63"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "7e468f00f602c29e073cd1bef40ceddfc8fd4a9b",
+      "subject": "feat(apps): allow themed icons for every shell app",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/7e468f00f602c29e073cd1bef40ceddfc8fd4a9b"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "3c8f1f518f698a0f1a225ac4e5fb43a7cd6600ec",
+      "subject": "fix(file-manager): keep the type-ahead pill clear of the status pill",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3c8f1f518f698a0f1a225ac4e5fb43a7cd6600ec"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "b91c7a30ab4931bbc1da22401331000387c996a7",
+      "subject": "fix(file-manager): stop the sidebar section binding loop",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b91c7a30ab4931bbc1da22401331000387c996a7"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "41b7fcc2fc756c7da38a42aaa9b44cad602a4986",
+      "subject": "fix(glass): resolve hyprglass build script path through symlinks",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/41b7fcc2fc756c7da38a42aaa9b44cad602a4986"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "445dbd484722c57516b829a7cb20289f8091ea40",
+      "subject": "feat(video-editor): show renders as a live notification and island progress bubble",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/445dbd484722c57516b829a7cb20289f8091ea40"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "281c2ce58dfe6dc6fcc1074f21a43cedcd815f27",
+      "subject": "feat(apps): add a camera app",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/281c2ce58dfe6dc6fcc1074f21a43cedcd815f27"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "3509c4f61363523b0dd9e704ff89803fc5cba7f9",
+      "subject": "feat(shelf): add phone media toggle to ii tools settings, dock, and desktop widget",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3509c4f61363523b0dd9e704ff89803fc5cba7f9"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "4dd62a542f4dba7fdaf8c2ea14ac6610c892f576",
+      "subject": "fix(file-manager): improve SMB mount diagnostics, share discovery, and mount matching",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4dd62a542f4dba7fdaf8c2ea14ac6610c892f576"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "03ade66922f6a0144de472cf92e91a7e0951706d",
+      "subject": "fix(ii-link): make the phone webcam usable in browsers, faster and steady on rotation",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/03ade66922f6a0144de472cf92e91a7e0951706d"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "dc947023587fba08392690441dc70519d29d3b3d",
+      "subject": "fix(quickshell-build): fix ~WlDmaBufferQSGTexture segfault under basic loop",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/dc947023587fba08392690441dc70519d29d3b3d"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "23955e891d158e8a339b403a4321e0bd78d28a98",
+      "subject": "fix(file-manager): clear the type-ahead query on folder change",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/23955e891d158e8a339b403a4321e0bd78d28a98"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "6045fdef257b463d57632b5b2ae6df064ac32dd1",
+      "subject": "feat(file-manager): let users rename saved network servers",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6045fdef257b463d57632b5b2ae6df064ac32dd1"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "ab618a316e4262bd581f2c5b9586335228012fea",
+      "subject": "fix(island): skip hold to reveal on popups with buttons",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ab618a316e4262bd581f2c5b9586335228012fea"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "704ba03bb05f7a7f9e93c014cc7ae3b98d162fe8",
+      "subject": "fix(bar,desktop): align the default notification bell; keep desktop marquee when widgets are locked",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/704ba03bb05f7a7f9e93c014cc7ae3b98d162fe8"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "ce7ef19c7451529f6d7feff6804437dcf86b6519",
+      "subject": "feat(desktop): put the widget and icon locks side by side",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ce7ef19c7451529f6d7feff6804437dcf86b6519"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "bda5a6c5138925d7ebdbd6e126b0da6b30dc7208",
+      "subject": "refactor(desktop): move both locks into the Icons & widgets page",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/bda5a6c5138925d7ebdbd6e126b0da6b30dc7208"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "03bcebde0fada1f46b1032ef0a5e672b48946927",
+      "subject": "feat(bar): even, adjustable spacing for default-style widgets",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/03bcebde0fada1f46b1032ef0a5e672b48946927"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "c896b59578d8b4e37552c40730d4e6c73f34e472",
+      "subject": "feat(bar): ring design for the default Bluetooth devices widget",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c896b59578d8b4e37552c40730d4e6c73f34e472"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "bccb16ab72300850e721cce9563609522d73bab5",
+      "subject": "perf(settings): defer heavy sections and async-load previews on slow subpages",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/bccb16ab72300850e721cce9563609522d73bab5"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "48996590cdabd3b4b72ea3dc8eb7ff34f4f01414",
+      "subject": "fix(settings): use valid HyprToggle properties in Hyprland Shortcuts tab",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/48996590cdabd3b4b72ea3dc8eb7ff34f4f01414"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "ece37c800804a369828a0f98143b24df56a597ef",
+      "subject": "fix(quick-toggles): fix quick toggles page loading lag",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ece37c800804a369828a0f98143b24df56a597ef"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "a7d312ac39db93a089c2334ba880b956c40239b7",
+      "subject": "perf(search): prewarm the overview and flush pending results on Enter",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a7d312ac39db93a089c2334ba880b956c40239b7"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "cdc51ac006cffa3a0dc7c7ef4b648458994bc796",
+      "subject": "feat(settings): redesign Sound & Alerts in Material 3 Expressive",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/cdc51ac006cffa3a0dc7c7ef4b648458994bc796"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "08fd0136a11373a5a00bc8d56d458f8eea632214",
+      "subject": "fix(widgets): keep desktop and lock widgets visible across local QML profiles and restored layouts",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/08fd0136a11373a5a00bc8d56d458f8eea632214"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "74837a7b7eedcf7faba71b28d0de05dc041a8c59",
+      "subject": "Merge remote-tracking branch 'origin/dev' into dev",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/74837a7b7eedcf7faba71b28d0de05dc041a8c59"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "cc05a56a41070f898370a14ab1c7549a6d88ed92",
+      "subject": "chore(ii-tools): set dnd sync with ii-tools false by default",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/cc05a56a41070f898370a14ab1c7549a6d88ed92"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "fc176245bf67ef5cccdd0db9c01247c1c8f875a3",
+      "subject": "Merge pull request #211 from TanishkMalik01/fix/quickshell-dmabuf-null-gl-context",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/fc176245bf67ef5cccdd0db9c01247c1c8f875a3"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "fbe655504dab132af1b233b08a32c6b2231eb588",
+      "subject": "feat(hyprland): home workspaces engine",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/fbe655504dab132af1b233b08a32c6b2231eb588"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "b387b42f4322513224943a2054475e768117b3e9",
+      "subject": "feat(workspaces): home workspaces config and service",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b387b42f4322513224943a2054475e768117b3e9"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "0250612fbf1c135a3650e7dde4590f4d2a573eee",
+      "subject": "feat(workspaces): end the home workspaces' quiet login on shell launches",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/0250612fbf1c135a3650e7dde4590f4d2a573eee"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "85291270a02eaa92a6361caf09705a6259e7161e",
+      "subject": "feat(workspaces): home workspaces in Settings -> Workspaces",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/85291270a02eaa92a6361caf09705a6259e7161e"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "45c9a747107ab57cb423df9c17168da8d67513f9",
+      "subject": "feat(workspaces): Ctrl+Shift+Super+P opens the focused app's home",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/45c9a747107ab57cb423df9c17168da8d67513f9"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "bcb48a8840cb94e8a51091c5fe1610f97eddc71d",
+      "subject": "feat(workspaces): a home app opened from an empty workspace stays there",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/bcb48a8840cb94e8a51091c5fe1610f97eddc71d"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "3d81ace6b8ba2410027c36106ab456ea52d42421",
+      "subject": "fix(hyprland): silent window moves use follow = false",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3d81ace6b8ba2410027c36106ab456ea52d42421"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "b9ef4e8600ca9c05913d5bcec99b29a12411ad0d",
+      "subject": "feat(workspaces): a notification click ends the home workspaces' quiet login",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b9ef4e8600ca9c05913d5bcec99b29a12411ad0d"
+    },
+    {
+      "author": "Berupor",
+      "sha": "2b973ee678914448880b6d50314127a58bf1c647",
+      "subject": "fix(ripple-button): fade before the click, which may destroy the button",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2b973ee678914448880b6d50314127a58bf1c647"
+    },
+    {
+      "author": "Berupor",
+      "sha": "34fda08179a658819bf058ea1317918f828404fd",
+      "subject": "fix(phone): footer pills fall back to the icon when the label does not fit",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/34fda08179a658819bf058ea1317918f828404fd"
+    },
+    {
+      "author": "Berupor",
+      "sha": "15537157acd08287630c419e6139cf3953d75ac4",
+      "subject": "fix(phone): follow the active device for the adb target and name",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/15537157acd08287630c419e6139cf3953d75ac4"
+    },
+    {
+      "author": "Berupor",
+      "sha": "1a2d869e008a69310a3bffcdfe8bb31f418adb2d",
+      "subject": "fix(phone): inset subpages like the main page, wrap scrcpy quick actions",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1a2d869e008a69310a3bffcdfe8bb31f418adb2d"
+    },
+    {
+      "author": "Berupor",
+      "sha": "d9c99732d4eed5a1c0cde6fad525710c7d42e6ae",
+      "subject": "fix(phone): drop the adb probe run that was killed",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/d9c99732d4eed5a1c0cde6fad525710c7d42e6ae"
+    },
+    {
+      "author": "Berupor",
+      "sha": "dfd9d747cbab4553d64a994a71e119ba3be80686",
+      "subject": "fix(search): accept every currency answer",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/dfd9d747cbab4553d64a994a71e119ba3be80686"
+    },
+    {
+      "author": "Berupor",
+      "sha": "cd560a21db3312ff66f93ef97a117d49fa697b82",
+      "subject": "fix(bar): room for 100% in the resources percentage",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/cd560a21db3312ff66f93ef97a117d49fa697b82"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "0ec24cd08c8c399a5e411c76e58cdaf8dbc10f18",
+      "subject": "Merge pull request #212 from Berupor/fix/phone-sidebar-layout",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/0ec24cd08c8c399a5e411c76e58cdaf8dbc10f18"
+    },
+    {
+      "author": "Berupor",
+      "sha": "ff1789df244d37b6b40ef14b3187c086c54bc2ed",
+      "subject": "fix(phone): drop superseded adb probe runs by generation, USB first",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ff1789df244d37b6b40ef14b3187c086c54bc2ed"
+    },
+    {
+      "author": "Berupor",
+      "sha": "6b64bda9db27b25cc028f1199d58260f0c6b3217",
+      "subject": "fix(search): keep negative currency answers",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6b64bda9db27b25cc028f1199d58260f0c6b3217"
+    },
+    {
+      "author": "Berupor",
+      "sha": "6223f6f4a4522982765ce9761da700874166e82e",
+      "subject": "fix(notifications): load phone app icons once the file arrives",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6223f6f4a4522982765ce9761da700874166e82e"
+    },
+    {
+      "author": "Berupor",
+      "sha": "4296a62ebc0bdfb4d7f1a88e4f633485971ebbef",
+      "subject": "fix(ripple-button): fade before the long-press action too",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4296a62ebc0bdfb4d7f1a88e4f633485971ebbef"
+    },
+    {
+      "author": "Berupor",
+      "sha": "92899069ca11f5f30061980a9c1125ba3963dc32",
+      "subject": "fix(ii-link): restore the usb reverse after the adb server restarts",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/92899069ca11f5f30061980a9c1125ba3963dc32"
+    },
+    {
+      "author": "Berupor",
+      "sha": "d374e88f7039cf3b096bf7dfc423a70dce0d604d",
+      "subject": "fix(quick-toggles): readable media tile text on light covers",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/d374e88f7039cf3b096bf7dfc423a70dce0d604d"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "5904a43f087093c67e7a69fcbb29a11405bdbb6d",
+      "subject": "fix(dynamic-island): use literal paths for resting slot files on stock Quickshell",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/5904a43f087093c67e7a69fcbb29a11405bdbb6d"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "3a7a5d8eb11796f1fcc7c3d4dfbd50af3420d8bd",
+      "subject": "fix(weather): lazily instantiate PositionSource only when GPS is enabled",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3a7a5d8eb11796f1fcc7c3d4dfbd50af3420d8bd"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "b8b70ae2c98048e1b2d58e730d5a1d61d5d89ff8",
+      "subject": "fix(kdeconnect): ignore ADB settings provider errors when reading device name",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b8b70ae2c98048e1b2d58e730d5a1d61d5d89ff8"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "f57451da706238e64dff3d26b7854f88f9f64602",
+      "subject": "fix(tooltip): own PopupToolTip content inside PopupWindow to prevent cross-window crash",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f57451da706238e64dff3d26b7854f88f9f64602"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "428cc90f21630500a02758b06efcb36f77b52d80",
+      "subject": "fix(bar): respect dashboardButton icon visibility toggles in default horizontal/vertical buttons",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/428cc90f21630500a02758b06efcb36f77b52d80"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "4c4ac103e52ec7f97e8df6f8207b525907768047",
+      "subject": "Merge pull request #213 from Berupor/fix/phone-adb-active-device",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4c4ac103e52ec7f97e8df6f8207b525907768047"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "9f9a1421c955fca280b2a51b3916e6a8ba4faadc",
+      "subject": "Merge pull request #215 from Berupor/fix/ripple-destroyed-button",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/9f9a1421c955fca280b2a51b3916e6a8ba4faadc"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "5d1f0ba03bc42e9e87e2fb5d549301d76c0b9afd",
+      "subject": "Merge pull request #217 from Berupor/fix/search-currency-answers",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/5d1f0ba03bc42e9e87e2fb5d549301d76c0b9afd"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "2d0cdb32a139ea3f6d94110793e5e877315dfce3",
+      "subject": "Merge pull request #218 from Berupor/fix/bar-resources-100",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2d0cdb32a139ea3f6d94110793e5e877315dfce3"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "e1ba4dd0e43bc38357643aed90a8430de6ef6a14",
+      "subject": "Merge pull request #220 from Berupor/fix/phone-notif-app-icon",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e1ba4dd0e43bc38357643aed90a8430de6ef6a14"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "9225cbe876a0b8e2432ca9d1e2ae654c3a36631a",
+      "subject": "Merge pull request #221 from Berupor/fix/ii-link-usb-adb-restart",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/9225cbe876a0b8e2432ca9d1e2ae654c3a36631a"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "117c2cca1db143bfbccdaf6ec2e98c3ffb316761",
+      "subject": "Merge pull request #222 from Berupor/fix/media-tile-text",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/117c2cca1db143bfbccdaf6ec2e98c3ffb316761"
+    }
+  ]
+}
