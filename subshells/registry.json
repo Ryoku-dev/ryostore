@@ -7375,16 +7375,8 @@
       "id": "python",
       "license": "AGPL-3.0-or-later",
       "manifest": "manifest.json",
-      "manifestSha256": "1318f827937b6e8284f1815ef346d20d0fe59c032444fa8dc53a45ccde1881ee",
+      "manifestSha256": "c99ee2fbb4a32562ba5edf63559019e1d58a4b0bd19214e88e40b7e335603f33",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 6.28,
-          "gpuMB": 0.5,
-          "launchesPerMin": 2.0,
-          "pssMB": 39.7,
-          "wakeupsPerSec": 882.9
-        },
-        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Python",
@@ -7392,12 +7384,12 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 70189175,
+          "bytes": 70189337,
           "files": 681,
           "name": "Python"
         },
         "clipboard/python-clipboard": {
-          "bytes": 70224219,
+          "bytes": 70224381,
           "files": 684,
           "name": "Python"
         },
@@ -7872,37 +7864,37 @@
           "name": "Zircon"
         },
         "desktop": {
-          "bytes": 87428590,
+          "bytes": 87428752,
           "files": 1187,
           "name": "Python"
         },
         "desktopWidgets/python": {
-          "bytes": 70175941,
+          "bytes": 70176103,
           "files": 703,
           "name": "python"
         },
         "dock/python": {
-          "bytes": 70123460,
+          "bytes": 70123622,
           "files": 675,
           "name": "Python"
         },
         "launcher/python": {
-          "bytes": 70598322,
+          "bytes": 70598484,
           "files": 689,
           "name": "Python"
         },
         "notification/python-notifications": {
-          "bytes": 70126537,
+          "bytes": 70126699,
           "files": 676,
           "name": "Python"
         },
         "osd/python-osd": {
-          "bytes": 70125381,
+          "bytes": 70125543,
           "files": 676,
           "name": "Python"
         },
         "polkit/python-polkit": {
-          "bytes": 70131547,
+          "bytes": 70131709,
           "files": 678,
           "name": "Python"
         },
@@ -8382,12 +8374,12 @@
           "name": "Zircon"
         },
         "sidebar/python-syspanel": {
-          "bytes": 70125496,
+          "bytes": 70125658,
           "files": 676,
           "name": "Python"
         },
         "wallpaperPicker/python-wallpapers": {
-          "bytes": 72468903,
+          "bytes": 72469065,
           "files": 701,
           "name": "Python Wallpapers"
         }
@@ -8633,7 +8625,7 @@
       ],
       "upstream": "https://github.com/ilyamiro/serpantinum",
       "upstreamTracked": true,
-      "version": "1.5.0",
+      "version": "1.5.1",
       "widgets": {
         "python": [
           {
