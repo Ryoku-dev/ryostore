@@ -1,5 +1,5 @@
 {
-  "from": "6c8a54c0fb1b50ece9885f14cea9ce0f6393d220",
+  "from": "6212f6151d5a52626b98e4aa47a38c3846cd7706",
   "rices": [
     {
       "id": "the-black-hole",
@@ -14958,6 +14958,61 @@
       }
     },
     {
+      "id": "pill-dock",
+      "stable": null,
+      "unstable": {
+        "commit": "dbe7a621d5e73bed99193de6184e907fd58ba20e",
+        "row": {
+          "accent": "#7aa2f7",
+          "author": "steve",
+          "description": "A dock that keeps to the essentials: your pinned and running apps in one floating pill, evenly spaced, with a quiet dot under whatever is running. Point at an icon and it grows and shows its name. Click the app you are in to minimize it, click again to bring it back. Rest on an app with several windows to pick one by its title. Right-click to pin or unpin, drag to change the order. Icons are evened out in size, and square ones get rounded corners. It works on all four screen edges.",
+          "id": "pill-dock",
+          "license": "MIT",
+          "manifest": "manifest.json",
+          "manifestSha256": "28dce1ec790baa0e4cb7df2579cd0a94a04235b69cf2dd5869f3aa03e804585d",
+          "metadata": {
+            "componentsOnly": true
+          },
+          "name": "Pill Dock",
+          "official": false,
+          "origin": "ryoku-original",
+          "parts": {
+            "desktop": {
+              "bytes": 1624053,
+              "files": 12,
+              "name": "Pill Dock"
+            },
+            "dock/pill-dock": {
+              "bytes": 41587,
+              "files": 5,
+              "name": "Pill Dock"
+            }
+          },
+          "path": "subshells/pill-dock",
+          "preview": "preview.webp",
+          "provides": {
+            "dock": [
+              "pill-dock"
+            ]
+          },
+          "screenshots": [
+            "screenshots/names.webp",
+            "screenshots/left.webp",
+            "screenshots/top.webp",
+            "screenshots/right.webp",
+            "screenshots/menu.webp"
+          ],
+          "summary": "A floating pill of app icons with equal spacing",
+          "surface": "#101010",
+          "tags": [
+            "dock"
+          ],
+          "upstream": "https://github.com/SpaceCrafter29/ryoku-other-pill-dock",
+          "version": "0.3.1"
+        }
+      }
+    },
+    {
       "id": "python",
       "stable": {
         "commit": "525a33be015150e1c7bd66900658384390101f83",
@@ -16314,7 +16369,7 @@
         }
       },
       "unstable": {
-        "commit": "daec354b68d16b0de11d3d452955203aa0c8a907",
+        "commit": "6248857d425343bf682d9b14076ac6c86efa644d",
         "row": {
           "accent": "#cba6f7",
           "author": "ilyamiro",
@@ -16322,16 +16377,8 @@
           "id": "python",
           "license": "AGPL-3.0-or-later",
           "manifest": "manifest.json",
-          "manifestSha256": "1318f827937b6e8284f1815ef346d20d0fe59c032444fa8dc53a45ccde1881ee",
+          "manifestSha256": "c99ee2fbb4a32562ba5edf63559019e1d58a4b0bd19214e88e40b7e335603f33",
           "metadata": {
-            "resourceDelta": {
-              "cpuPct": 6.28,
-              "gpuMB": 0.5,
-              "launchesPerMin": 2.0,
-              "pssMB": 39.7,
-              "wakeupsPerSec": 882.9
-            },
-            "resourceTier": "heavy",
             "standaloneBar": true
           },
           "name": "Python",
@@ -16339,12 +16386,12 @@
           "origin": "upstream",
           "parts": {
             "bar": {
-              "bytes": 70189175,
+              "bytes": 70189337,
               "files": 681,
               "name": "Python"
             },
             "clipboard/python-clipboard": {
-              "bytes": 70224219,
+              "bytes": 70224381,
               "files": 684,
               "name": "Python"
             },
@@ -16819,37 +16866,37 @@
               "name": "Zircon"
             },
             "desktop": {
-              "bytes": 87428590,
+              "bytes": 87428752,
               "files": 1187,
               "name": "Python"
             },
             "desktopWidgets/python": {
-              "bytes": 70175941,
+              "bytes": 70176103,
               "files": 703,
               "name": "python"
             },
             "dock/python": {
-              "bytes": 70123460,
+              "bytes": 70123622,
               "files": 675,
               "name": "Python"
             },
             "launcher/python": {
-              "bytes": 70598322,
+              "bytes": 70598484,
               "files": 689,
               "name": "Python"
             },
             "notification/python-notifications": {
-              "bytes": 70126537,
+              "bytes": 70126699,
               "files": 676,
               "name": "Python"
             },
             "osd/python-osd": {
-              "bytes": 70125381,
+              "bytes": 70125543,
               "files": 676,
               "name": "Python"
             },
             "polkit/python-polkit": {
-              "bytes": 70131547,
+              "bytes": 70131709,
               "files": 678,
               "name": "Python"
             },
@@ -17329,12 +17376,12 @@
               "name": "Zircon"
             },
             "sidebar/python-syspanel": {
-              "bytes": 70125496,
+              "bytes": 70125658,
               "files": 676,
               "name": "Python"
             },
             "wallpaperPicker/python-wallpapers": {
-              "bytes": 72468903,
+              "bytes": 72469065,
               "files": 701,
               "name": "Python Wallpapers"
             }
@@ -17580,7 +17627,7 @@
           ],
           "upstream": "https://github.com/ilyamiro/serpantinum",
           "upstreamTracked": true,
-          "version": "1.5.0",
+          "version": "1.5.1",
           "widgets": {
             "python": [
               {
@@ -17745,7 +17792,7 @@
         }
       },
       "unstable": {
-        "commit": "6b4ba091b9e021a819ef8bb51d7530c6140227bd",
+        "commit": "6ef685a082383a65cc538744aa20e8085a2dcc8c",
         "row": {
           "accent": "#c4746e",
           "author": "HANCORE-linux",
@@ -17753,16 +17800,8 @@
           "id": "qsbar",
           "license": "MIT",
           "manifest": "manifest.json",
-          "manifestSha256": "8b024a3f61834581d676aebaea2bbcf5342a8f8376702a6b391e755fe0d0b4b5",
+          "manifestSha256": "46b680f727e6bf6de29fe086a376dd4ec830e41090e4ed7038570d61f6bf9767",
           "metadata": {
-            "resourceDelta": {
-              "cpuPct": 0.77,
-              "gpuMB": 36.3,
-              "launchesPerMin": 40.0,
-              "pssMB": 94.4,
-              "wakeupsPerSec": 57.7
-            },
-            "resourceTier": "heavy",
             "standaloneBar": true
           },
           "name": "QS Bar",
@@ -17770,22 +17809,22 @@
           "origin": "upstream",
           "parts": {
             "bar": {
-              "bytes": 1516279,
+              "bytes": 1520989,
               "files": 135,
               "name": "QS Bar"
             },
             "desktop": {
-              "bytes": 4967011,
+              "bytes": 4971721,
               "files": 169,
               "name": "QS Bar"
             },
             "preset/qsbar-default": {
-              "bytes": 16153,
+              "bytes": 16499,
               "files": 5,
               "name": "QS Bar"
             },
             "wallpaperPicker/qsbar-picker": {
-              "bytes": 134133,
+              "bytes": 134479,
               "files": 13,
               "name": "QS Bar Picker"
             }
@@ -17815,7 +17854,7 @@
             "panels"
           ],
           "upstream": "https://github.com/HANCORE-linux/quickshell-dots",
-          "version": "1.4.2"
+          "version": "1.5.0"
         }
       }
     },
@@ -18965,7 +19004,7 @@
         }
       },
       "unstable": {
-        "commit": "34ed9d02a0c7368dc7b18f00527efd1c20a1bee6",
+        "commit": "6212f6151d5a52626b98e4aa47a38c3846cd7706",
         "row": {
           "accent": "#e84c8b",
           "author": "dodo986",
@@ -18973,16 +19012,8 @@
           "id": "valentines",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "281139a2e8eba1fb9c6744659aad5648b99fe27ac9d672e74f1ffc54820719a5",
+          "manifestSha256": "1f4204694c100e28a5d53a3965b932a668f3249dd16be1e993ca758939ff3b83",
           "metadata": {
-            "resourceDelta": {
-              "cpuPct": 0.0,
-              "gpuMB": 30.4,
-              "launchesPerMin": 0.0,
-              "pssMB": -23.1,
-              "wakeupsPerSec": 0.5
-            },
-            "resourceTier": "light",
             "standaloneBar": true
           },
           "name": "Valentines",
@@ -18990,7 +19021,7 @@
           "origin": "ryoku-original",
           "parts": {
             "bar": {
-              "bytes": 3180004,
+              "bytes": 3176373,
               "files": 179,
               "name": "Valentines"
             },
@@ -19005,7 +19036,7 @@
               "name": "Valentines Black & Pink"
             },
             "desktop": {
-              "bytes": 4296924,
+              "bytes": 4293293,
               "files": 248,
               "name": "Valentines"
             },
@@ -19155,7 +19186,7 @@
             "valen"
           ],
           "upstream": "",
-          "version": "2.1.2",
+          "version": "2.1.3",
           "widgets": {
             "valentines-widgets": [
               {
