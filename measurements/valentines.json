@@ -2,30 +2,30 @@
   "absolute": {
     "baseline": {
       "cpuPct": 0.083,
-      "gpuMB": 143.8,
+      "gpuMB": 135.8,
       "launchesPerMin": 2.0,
       "processes": 1,
-      "pssMB": 254.4,
-      "unseenPidsPerMin": 1.0,
-      "wakeupsPerSec": 7.7
+      "pssMB": 244.6,
+      "unseenPidsPerMin": 6.0,
+      "wakeupsPerSec": 8.0
     },
     "item": {
-      "cpuPct": 0.05,
-      "gpuMB": 172.2,
+      "cpuPct": 0.083,
+      "gpuMB": 166.2,
       "launchesPerMin": 2.0,
       "processes": 4,
-      "pssMB": 251.7,
-      "unseenPidsPerMin": 1.0,
-      "wakeupsPerSec": 8.6
+      "pssMB": 221.5,
+      "unseenPidsPerMin": 3.0,
+      "wakeupsPerSec": 8.5
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": -0.03,
-    "gpuMB": 28.4,
+    "cpuPct": 0.0,
+    "gpuMB": 30.4,
     "launchesPerMin": 0.0,
-    "pssMB": -2.7,
-    "wakeupsPerSec": 0.9
+    "pssMB": -23.1,
+    "wakeupsPerSec": 0.5
   },
   "id": "valentines",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-17T20:09:08-05:00",
+  "measuredAt": "2026-12-19T19:29:42-05:00",
   "ryoku": "1:2.0.0.r7711.g7cd76f7-5",
   "tier": "light",
-  "version": "2.1.0",
+  "version": "2.1.2",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

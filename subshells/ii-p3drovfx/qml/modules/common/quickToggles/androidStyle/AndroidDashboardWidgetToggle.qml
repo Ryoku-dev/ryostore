@@ -173,22 +173,11 @@ AndroidQuickToggleButton {
             : Translation.tr("Tap to start or pause. Hold to open timers.")
         icon: root.widgetIcon
         toggled: root.widgetActive
-        mainAction: () => root.expressive ? root.openFullTool() : root.triggerPrimary()
+        mainAction: () => root.triggerPrimary()
         altAction: () => root.openFullTool()
     }
 
     tall1x2OverrideComponent: widgetLayout
-    expressiveOverrideComponent: expressiveFace
-
-    Component {
-        id: expressiveFace
-        ExpressiveDashboardWidgetFace {
-            tile: root
-            kind: root.isCalendar ? "calendar" : root.isTasks ? "tasks" : root.isTimer ? "stopwatch"
-                : root.isCountdown ? "countdown" : "pomodoro"
-            openTool: () => root.openFullTool()
-        }
-    }
 
     Component {
         id: widgetLayout

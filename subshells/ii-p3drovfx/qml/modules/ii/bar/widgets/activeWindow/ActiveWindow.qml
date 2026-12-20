@@ -50,9 +50,8 @@ Item {
     property int currentDisplayedWsId: activeWsId
     property int slideSign: -1
 
-    implicitHeight: root.vertical && isFixedSize ? fixedSize : (root.vertical ? Math.max(incomingClassText.implicitWidth, incomingTitleText.implicitWidth) : Appearance.sizes.baseBarHeight)
-    // Tight: the side inset is the bar's (BarWidgetRegistry.widgetInset).
-    implicitWidth: !root.vertical && isFixedSize ? fixedSize : (root.vertical ? Appearance.sizes.verticalBarWidth : Math.min(Math.max(incomingClassText.implicitWidth, incomingTitleText.implicitWidth), maxSize))
+    implicitHeight: root.vertical && isFixedSize ? fixedSize : (root.vertical ? Math.max(incomingClassText.implicitWidth, incomingTitleText.implicitWidth) + 20 : Appearance.sizes.baseBarHeight)
+    implicitWidth: !root.vertical && isFixedSize ? fixedSize : (root.vertical ? Appearance.sizes.verticalBarWidth : Math.min(Math.max(incomingClassText.implicitWidth, incomingTitleText.implicitWidth) + 20, maxSize))
     clip: true
 
     property bool containsMouse: mouseArea.containsMouse
@@ -241,7 +240,7 @@ Item {
 
             StyledText {
                 id: incomingClassText
-                Layout.leftMargin: 0
+                Layout.leftMargin: 6
                 visible: !root.vertical
                 Layout.fillWidth: true
                 font.pixelSize: Appearance.font.pixelSize.smaller
@@ -252,7 +251,7 @@ Item {
 
             StyledText {
                 id: incomingTitleText
-                Layout.leftMargin: 0
+                Layout.leftMargin: root.vertical ? 0 : 6
                 Layout.fillWidth: true
                 font.pixelSize: Appearance.font.pixelSize.small
                 color: Appearance.colors.colOnLayer0
@@ -283,7 +282,7 @@ Item {
 
             StyledText {
                 id: outgoingClassText
-                Layout.leftMargin: 0
+                Layout.leftMargin: 6
                 visible: !root.vertical
                 Layout.fillWidth: true
                 font.pixelSize: Appearance.font.pixelSize.smaller
@@ -294,7 +293,7 @@ Item {
 
             StyledText {
                 id: outgoingTitleText
-                Layout.leftMargin: 0
+                Layout.leftMargin: root.vertical ? 0 : 6
                 Layout.fillWidth: true
                 font.pixelSize: Appearance.font.pixelSize.small
                 color: Appearance.colors.colOnLayer0

@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import "../../../../services"
-import "../../../../services/maintenance"
 import "../../../common"
 import "../../../common/widgets"
 import "../../../../services/featureDeps"

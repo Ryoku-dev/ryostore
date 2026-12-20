@@ -100,7 +100,7 @@ Singleton {
     readonly property var toolCategories: ["Utility", "Network", "FileTransfer", "Development", "Office", "System", "Settings"]
 
     function isGameByDesktopEntry(cls) {
-        if (!cls || !PanelSchedule.afterFirstPaint)
+        if (!cls)
             return false;
         const cached = root.categoryCache[cls];
         if (cached !== undefined)

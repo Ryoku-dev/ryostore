@@ -1,6 +1,5 @@
 import "../../.."
 import "../../../services"
-import "../../../services/imageBrowsers"
 import "../../common"
 import "../../common/widgets"
 import "../../common/functions"

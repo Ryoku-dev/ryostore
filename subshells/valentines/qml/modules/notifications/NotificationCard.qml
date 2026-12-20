@@ -37,8 +37,8 @@ Item {
     property real _dragX: 0
     property bool _hovered: false
     property real _lifeFrac: 1.0
-    property real _pourW: Motion.reducedMotion ? 1.0 : 0.0
-    property real _pourH: Motion.reducedMotion ? 1.0 : 0.0
+    property real _pourW: 1.0
+    property real _pourH: 1.0
     property real _gulp: 0.0
 
     readonly property real pourMin: Math.min(_pourW, _pourH)
@@ -64,7 +64,7 @@ Item {
         id: pourWSpring
         stiffness: Motion.springMenuPourAcross.stiffness
         dampingRatio: Motion.springMenuPourAcross.dampingRatio
-        value: Motion.reducedMotion ? 1.0 : 0.0
+        value: 1.0
         target: 1.0
         onValueChanged: root._pourW = value
     }
@@ -73,7 +73,7 @@ Item {
         id: pourHSpring
         stiffness: Motion.springBloom.stiffness
         dampingRatio: Motion.springBloom.dampingRatio
-        value: Motion.reducedMotion ? 1.0 : 0.0
+        value: 1.0
         target: 1.0
         onValueChanged: root._pourH = value
     }
@@ -95,8 +95,14 @@ Item {
 
     Component.onCompleted: {
         if (!Motion.reducedMotion) {
+            _pourW = 0.0;
+            _pourH = 0.0;
+            pourWSpring.impulse(0.0, 1.0, 0.0);
+            pourHSpring.impulse(0.0, 1.0, 0.0);
             gulpDelay.restart();
         } else {
+            pourWSpring.snapTo(1.0);
+            pourHSpring.snapTo(1.0);
             _pourW = 1.0;
             _pourH = 1.0;
         }

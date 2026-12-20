@@ -2635,7 +2635,6 @@ function config() {
   "disableAnimations": false,
   "disableEffects": false,
   "disableVisualizers": true,
-  "disableReloadToasts": true,
   "disableDiscoverOverlay": true,
   "suppressNotifications": true,
   "minimalMode": false

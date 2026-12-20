@@ -13,9 +13,11 @@ PanelWindow {
 
     property var targetScreen: null
     property bool forceReveal: Runtime.dockForceReveal
+    property bool hostManaged: false
+    property bool hostVisible: true
     screen: targetScreen
 
-    visible: Settings.dockEnabled
+    visible: hostManaged ? hostVisible : Settings.dockEnabled
     color: "transparent"
 
     anchors {
@@ -41,9 +43,9 @@ PanelWindow {
         x: (dockWin.width - maskW) * 0.5
         width: maskW
         y: !dockWin._revealed
-            ? (dockWin.height - 6)
+            ? (dockWin.height - 8)
             : (previewHost.visible ? Math.max(0, previewHost.y - 8) : Math.max(0, dockGlass.y - 34))
-        height: Math.max(6, dockWin.height - y)
+        height: Math.max(8, dockWin.height - y)
     }
 
     ValenBackdrop {
@@ -55,9 +57,12 @@ PanelWindow {
     property bool _edgeHovered: false
     property bool _dockHovered: false
     property bool _previewHovered: false
+    property bool _holdRevealed: false
     property bool _menuOpen: Runtime.dockMenuOpen && !!Runtime.targetScreen
-        && !!dockWin.targetScreen && Runtime.targetScreen.name === dockWin.targetScreen.name
-    property bool _revealed: !Settings.dockAutohide || forceReveal || _edgeHovered || _dockHovered || _previewHovered || _menuOpen
+        && !!dockWin.targetScreen && !!Runtime.targetScreen.name && !!dockWin.targetScreen.name
+        && Runtime.targetScreen.name === dockWin.targetScreen.name
+    readonly property bool _wantReveal: !Settings.dockAutohide || forceReveal || _edgeHovered || _dockHovered || _previewHovered || _menuOpen
+    readonly property bool _revealed: _wantReveal || _holdRevealed
 
     property real _pointerX: -1000
     property bool _pointerOnStrip: false
@@ -114,10 +119,7 @@ PanelWindow {
         value: dockGlass.width
     }
 
-    on_EdgeHoveredChanged: _syncReveal()
-    on_DockHoveredChanged: _syncReveal()
-    on_PreviewHoveredChanged: _syncReveal()
-    onForceRevealChanged: _syncReveal()
+    on_WantRevealChanged: _syncReveal()
     on_MenuOpenChanged: {
         if (_menuOpen) {
             _previewItem = null;
@@ -151,9 +153,9 @@ PanelWindow {
     }
 
     function _syncReveal() {
-        if (!Settings.dockAutohide || forceReveal || _edgeHovered || _dockHovered || _previewHovered || _menuOpen) {
+        if (_wantReveal) {
             hideDelay.stop();
-            _revealed = true;
+            _holdRevealed = true;
         } else {
             hideDelay.restart();
         }
@@ -163,9 +165,8 @@ PanelWindow {
         id: hideDelay
         interval: 480
         onTriggered: {
-            if (!dockWin._edgeHovered && !dockWin._dockHovered && !dockWin._previewHovered
-                    && !dockWin._menuOpen && !dockWin.forceReveal && Settings.dockAutohide) {
-                dockWin._revealed = false;
+            if (!dockWin._wantReveal) {
+                dockWin._holdRevealed = false;
                 dockWin._previewItem = null;
             }
         }
@@ -195,12 +196,10 @@ PanelWindow {
         var out = [];
         var seen = {};
 
-        function matchWindows(key) {
+        function matchWindows(appId) {
             var res = [];
             for (var w = 0; w < wins.length; ++w) {
-                var aid = String(wins[w].appId || "").toLowerCase();
-                if (aid.length === 0) continue;
-                if (aid === key || aid.indexOf(key) >= 0 || (key.indexOf(aid) >= 0 && aid.length > 2)) {
+                if (DockService.sameId(appId, wins[w].appId)) {
                     res.push(wins[w]);
                 }
             }
@@ -208,12 +207,11 @@ PanelWindow {
         }
 
         for (var i = 0; i < pins.length; ++i) {
-            var pid = String(pins[i]);
-            var key = pid.toLowerCase();
-            if (key.length === 0) continue;
-            seen[key] = true;
+            var pid = String(pins[i] || "");
+            if (pid.length === 0) continue;
+            seen[pid] = true;
             var entry = AppService.findById(pid);
-            var mw = matchWindows(key);
+            var mw = matchWindows(pid);
             if (!entry && mw.length === 0) continue;
             var focusedWin = null;
             for (var f = 0; f < mw.length; ++f) { if (mw[f].focused) { focusedWin = mw[f]; break; } }
@@ -235,18 +233,17 @@ PanelWindow {
             var win = wins[j];
             var wid = String(win.appId || "");
             if (wid.length === 0) continue;
-            var wKey = wid.toLowerCase();
             var already = false;
             for (var k in seen) {
-                if (wKey === k || wKey.indexOf(k) >= 0 || (k.indexOf(wKey) >= 0 && wKey.length > 2)) {
+                if (DockService.sameId(k, wid)) {
                     already = true;
                     break;
                 }
             }
             if (already) continue;
-            seen[wKey] = true;
+            seen[wid] = true;
             var wEntry = AppService.findById(wid);
-            var wMatches = matchWindows(wKey);
+            var wMatches = matchWindows(wid);
             var wFoc = false;
             for (var wf = 0; wf < wMatches.length; ++wf) if (wMatches[wf].focused) wFoc = true;
             out.push({
@@ -270,7 +267,7 @@ PanelWindow {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         width: maskItem.width
-        height: dockWin._revealed ? (Dimens.chromeInset + 4) : 6
+        height: dockWin._revealed ? (Dimens.chromeInset + 4) : 8
         z: 50
 
         Rectangle {
@@ -419,7 +416,7 @@ PanelWindow {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Dimens.chromeInset
-        width: Math.min(dockRow.implicitWidth + 28, dockWin.width - 32)
+        width: Math.max(48, Math.min(dockRow.implicitWidth + 28, Math.max(48, dockWin.width - 32)))
         height: Dimens.dockHeight
         radius: 26
         dockStyle: true

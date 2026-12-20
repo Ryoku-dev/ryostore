@@ -4,7 +4,6 @@ import QtQuick
 import QtQuick.Shapes
 import "../../../../.."
 import "../../../../../services"
-import "../../../../../services/imageBrowsers"
 import "../../../../common"
 import "../../../../common/widgets"
 import "../../../../../services/phoneMicService"
@@ -109,7 +108,7 @@ Item {
         }
     }
     Connections {
-        target: PanelSchedule.afterFirstPaint && Config.options.policies.weeb !== 0 ? Booru : null
+        target: Config.options.policies.weeb !== 0 ? Booru : null
         function onResponseFinished() {
             if (GlobalStates.sidebarLeftOpen)
                 return;

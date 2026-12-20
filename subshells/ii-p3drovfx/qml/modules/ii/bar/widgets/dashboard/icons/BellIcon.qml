@@ -14,10 +14,6 @@ import QtQuick.Shapes
 AnimatedIcon {
     id: root
 
-    // Measured from a render (stroke included).
-    inkLeft: 3.8
-    inkRight: 20.65
-
     cueChannel: "notification"
 
     /** Silenced at rest: the glyph stays dimmed under the slash. */

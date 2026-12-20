@@ -19,7 +19,8 @@ Scope {
     id: root
     required property var modelData
 
-    readonly property bool primary: !!root.modelData && Quickshell.screens.length > 0
+    readonly property bool primary: !!root.modelData && !!root.modelData.name
+        && Quickshell.screens.length > 0 && !!Quickshell.screens[0]
         && root.modelData.name === Quickshell.screens[0].name
 
     property bool _ipodClosing: false

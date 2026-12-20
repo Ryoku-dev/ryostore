@@ -15,7 +15,8 @@ Scope {
     required property var modelData
     readonly property var surfaces: [bar]
 
-    readonly property bool primary: !!root.modelData && Quickshell.screens.length > 0
+    readonly property bool primary: !!root.modelData && !!root.modelData.name
+        && Quickshell.screens.length > 0 && !!Quickshell.screens[0]
         && root.modelData.name === Quickshell.screens[0].name
     readonly property bool ownOverlays: root.primary && !Runtime.sceneMounted
     property bool _ipodClosing: false
