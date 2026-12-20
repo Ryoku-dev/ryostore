@@ -1,5 +1,5 @@
 {
-  "from": "03522d4c3c1c3a3823465375edac627d8e06ab1e",
+  "from": "525a33be015150e1c7bd66900658384390101f83",
   "rices": [
     {
       "id": "the-black-hole",
@@ -1713,6 +1713,14 @@
           "manifest": "manifest.json",
           "manifestSha256": "bac6d0185b89a074eba1c945c05e1a2440c19639dbcf193f478d978b11bd4864",
           "metadata": {
+            "resourceDelta": {
+              "cpuPct": 0.87,
+              "gpuMB": -3.5,
+              "launchesPerMin": 0.0,
+              "pssMB": -12.7,
+              "wakeupsPerSec": 261.3
+            },
+            "resourceTier": "heavy",
             "standaloneBar": true
           },
           "name": "Chroma",
@@ -9523,6 +9531,14 @@
           "manifest": "manifest.json",
           "manifestSha256": "0144d8ad5e54c74145c9a96e12e625abdf75a00e643a6a859f6429ab7a680230",
           "metadata": {
+            "resourceDelta": {
+              "cpuPct": 0.0,
+              "gpuMB": -2.3,
+              "launchesPerMin": 1.0,
+              "pssMB": 92.3,
+              "wakeupsPerSec": 4.6
+            },
+            "resourceTier": "heavy",
             "standaloneBar": true
           },
           "name": "Imi",
@@ -11479,6 +11495,14 @@
           "manifest": "manifest.json",
           "manifestSha256": "7e3a33516833fedeb19a5120eb423e29833a3a2206f8568d1aed674328e7289d",
           "metadata": {
+            "resourceDelta": {
+              "cpuPct": 0.27,
+              "gpuMB": 92.9,
+              "launchesPerMin": 115.0,
+              "pssMB": 177.7,
+              "wakeupsPerSec": 0.4
+            },
+            "resourceTier": "heavy",
             "standaloneBar": true
           },
           "name": "Shima",
@@ -12868,7 +12892,15 @@
           "manifest": "manifest.json",
           "manifestSha256": "d8e286fb55d7ba15b19acce9e9720f5155ced32ac4332d3ec46463fa4bf99218",
           "metadata": {
-            "componentsOnly": true
+            "componentsOnly": true,
+            "resourceDelta": {
+              "cpuPct": 0.02,
+              "gpuMB": 30.1,
+              "launchesPerMin": 0.0,
+              "pssMB": 3.0,
+              "wakeupsPerSec": 0.2
+            },
+            "resourceTier": "light"
           },
           "name": "Minecraft Clock",
           "official": false,
@@ -18827,6 +18859,14 @@
           "manifest": "manifest.json",
           "manifestSha256": "281139a2e8eba1fb9c6744659aad5648b99fe27ac9d672e74f1ffc54820719a5",
           "metadata": {
+            "resourceDelta": {
+              "cpuPct": 0.0,
+              "gpuMB": 30.4,
+              "launchesPerMin": 0.0,
+              "pssMB": -23.1,
+              "wakeupsPerSec": 0.5
+            },
+            "resourceTier": "light",
             "standaloneBar": true
           },
           "name": "Valentines",
