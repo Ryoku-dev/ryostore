@@ -52,7 +52,6 @@ Singleton {
     readonly property bool disableAnimations: Config.options?.gameMode?.disableAnimations ?? true
     readonly property bool disableEffects: Config.options?.gameMode?.disableEffects ?? true
     readonly property bool disableVisualizers: Config.options?.gameMode?.disableVisualizers ?? true
-    readonly property bool disableReloadToasts: Config.options?.gameMode?.disableReloadToasts ?? true
     readonly property bool minimalMode: Config.options?.gameMode?.minimalMode ?? true
     readonly property bool visualizersSuppressed: active && disableVisualizers
     // Compositor-wide animation control belongs to the window manager's own

@@ -32,8 +32,8 @@ PanelWindow {
     property bool _closing: false
     property bool _exitEmitted: false
     property real _exitFade: 1.0
-    property real _across: Motion.reducedMotion ? 1.0 : 0.0
-    property real _down: Motion.reducedMotion ? 1.0 : 0.0
+    property real _across: 1.0
+    property real _down: 1.0
     property real _paint: 0.0
     property real _paintSeed: 1.73
     property real _trackSlide: 1.0
@@ -150,7 +150,7 @@ PanelWindow {
         id: acrossSpring
         stiffness: Motion.springMenuPourAcross.stiffness
         dampingRatio: Motion.springMenuPourAcross.dampingRatio
-        value: Motion.reducedMotion ? 1.0 : 0.0
+        value: 1.0
         target: 1.0
         onValueChanged: {
             stageWin._across = value;
@@ -162,7 +162,7 @@ PanelWindow {
         id: downSpring
         stiffness: Motion.springMenuPourDown.stiffness
         dampingRatio: Motion.springMenuPourDown.dampingRatio
-        value: Motion.reducedMotion ? 1.0 : 0.0
+        value: 1.0
         target: 0.0
         onValueChanged: {
             stageWin._down = value;
@@ -235,9 +235,18 @@ PanelWindow {
             _down = initialSmokeProgress;
             _paint = initialSmokeProgress;
         } else if (Motion.reducedMotion) {
+            acrossSpring.snapTo(1.0);
+            downSpring.snapTo(1.0);
+            acrossSpring.target = 1.0;
+            downSpring.target = 1.0;
             _across = 1.0;
             _down = 1.0;
         } else {
+            downSpring.snapTo(0.0);
+            downSpring.target = 0.0;
+            _across = 0.0;
+            _down = 0.0;
+            acrossSpring.impulse(0.0, 1.0, 0.0);
             downStagger.restart();
             pourAnim.restart();
             markDelay.restart();
@@ -604,15 +613,17 @@ PanelWindow {
                                     id: stageSeek
                                     Layout.fillWidth: true
                                     value: MediaService.progress
-                                    interactive: MediaService.canSeek
+                                    interactive: MediaService.canSeek && MediaService.length > 0
                                     backdropColor: ValenPalette.mediaGlassFill
-                                    badgeText: MediaService.formatTime(displayValue * MediaService.length)
+                                    badgeText: MediaService.length > 0 ? MediaService.formatTime(displayValue * MediaService.length) : ""
                                     onCommitted: (frac) => MediaService.seekFraction(frac)
                                     Layout.alignment: Qt.AlignVCenter
                                 }
 
                                 Text {
-                                    text: "-" + MediaService.formatTime(Math.max(0, MediaService.length - MediaService.position))
+                                    text: MediaService.length > 0
+                                        ? ("-" + MediaService.formatTime(Math.max(0, MediaService.length - MediaService.position)))
+                                        : "--:--"
                                     color: ValenPalette.text2
                                     font.family: Type.uiMediumFamily
                                     font.weight: Font.Medium

@@ -116,34 +116,6 @@ var actionMenuRecordModes = [
     }
 ]
 
-// Wired display projection modes resolved by display_share_ctl.py.
-var actionMenuDisplayShareModes = [
-    {
-        id: "pc-only",
-        icon: "󰌢",
-        label: "PC Screen Only",
-        secondary: "Primary display only"
-    },
-    {
-        id: "duplicate",
-        icon: "󰍺",
-        label: "Duplicate",
-        secondary: "Mirror primary display"
-    },
-    {
-        id: "extend",
-        icon: "󰍹",
-        label: "Extend",
-        secondary: "Extend across displays"
-    },
-    {
-        id: "second-only",
-        icon: "󰹑",
-        label: "Second Screen Only",
-        secondary: "External display only"
-    }
-]
-
 // Shell backends in their display order.
 var actionMenuShellBackends = [
     {
@@ -164,13 +136,14 @@ var actionMenuShellBackends = [
 
 // Utility rail tools in their display order.
 var sidebarTools = [
+    { key: "controlCenter", icon: "󰀻", label: "Control Center" },
     { key: "clipboard", icon: "󰅌", label: "Clipboard" },
     { key: "tempNote", icon: "󰏫", label: "Temp Note" },
     { key: "taskManager", icon: "", label: "Task Manager" }
 ]
 
-// Hub top-grid actions; availability and state remain runtime-owned.
-var controlCenterActions = [
+// Control Center top-grid actions; availability and state remain runtime-owned.
+var sidebarControlCenterActions = [
     { key: "wifi", icon: "󰤨", label: "Wi-Fi", toggle: true },
     { key: "bluetooth", icon: "󰂯", label: "Bluetooth", toggle: true },
     { key: "idleInhibit", icon: "󰈈", label: "Keep Awake", toggle: true },

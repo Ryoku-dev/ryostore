@@ -25,13 +25,9 @@ Item {
     readonly property int iconSize: ShellSettingsStore.dockIconSize
     readonly property real hoverPadding: iconSize * ShellSettingsStore.dockHoverScale / 200
     readonly property real headroom: ShellSettingsStore.dockHoverLift + hoverPadding * 2 + 4
-    readonly property bool triggerHoverActive: shown && !reorderKey && !!modelData
-        && UiState.agentTriggerScreenName === modelData.name && isFinite(UiState.agentTriggerPointerX)
-    readonly property real hoverX: triggerHoverActive
-        ? (UiState.agentTriggerPointerX - sideInset - viewport.x + viewport.contentX - items.x)
-        : (shown && !reorderKey
-            && pointerY >= height - bottomInset - targetHeight - headroom && pointerY <= height - bottomInset
-            ? pointerX - viewport.x + viewport.contentX - items.x : NaN)
+    readonly property real hoverX: shown && !reorderKey
+        && pointerY >= height - bottomInset - targetHeight - headroom && pointerY <= height - bottomInset
+        ? pointerX - viewport.x + viewport.contentX - items.x : NaN
     readonly property real contentWidth: items.implicitWidth
     readonly property real viewportWidth: viewport.width
     readonly property real tooltipHeight: tooltipLayer.surfaceHeight
@@ -45,7 +41,6 @@ Item {
     property string pinMessage: ""
     // Keep the shared pin order unchanged until a valid drop commits one move.
     property string reorderKey: ""
-    property Item hoveredPreviewIcon: null
     property string reorderPin: ""
     property string reorderTarget: ""
     property real reorderPointerX: 0
@@ -53,39 +48,9 @@ Item {
     property real reorderGrabX: 0
     property var reorderSnapshot: []
     property rect reorderMarker: Qt.rect(0, 0, 0, 0)
-    readonly property string screenName: modelData ? modelData.name : ""
-    readonly property string chromeHost: activationSource === "taskbar" ? "bottom" : "dock"
-    readonly property bool chromeHostActive: active
-    readonly property bool chromeHostShown: shown
-    readonly property string chromeGroup: "dock"
-    property int chromeRegistration: 0
-    readonly property string visualGroup: "dock"
-    readonly property bool visualMounted: active
-    readonly property bool visualIdle: !reorderKey && !terminationKey && !pinMessage && !pendingPin
-        && !viewport.moving && !inputLifetime.pointerInside && !inputLifetime.keyboardLease && !inputLifetime.externallyLeased
-        && !inputLifetime.animationLease && !inputLifetime.focusRestoreLease
-        && !(UiState.activePanel === "appMenu" && UiState.appMenu?.screenName === screenName)
-
-    function visualData() {
-        const first = appSlots.count > 0 ? appSlots.itemAt(0)?.visualIcon : null
-        const icon = first || (trashItem.configuredVisibility ? trashItem : deviceRepeater.itemAt(0))
-        if (!icon) return null
-        const geometry = icon.visualGeometry()
-        const hit = icon.mapToItem(hostWindow.contentItem, 0, geometry.pointer_y)
-        const region = safeRect
-        const covered = hit.x >= region.x - 1 && hit.y >= region.y - 1
-            && hit.x + geometry.pointer_width <= region.x + region.width + 1
-            && hit.y + geometry.pointer_height <= region.y + region.height + 1
-        return Object.assign(geometry, {host: chromeHost, shown: shown, lift: ShellSettingsStore.dockHoverLift,
-            scale: ShellSettingsStore.dockHoverScale, headroom: headroom, padding: hoverPadding,
-            viewport_width: viewport.width, viewport_height: viewport.height, mask_width: region.width,
-            mask_height: region.height, input_safe: covered})
-    }
-    readonly property bool devicesPolicy: ShellSettingsStore.dockShowDevices
-    readonly property var eligiblePlaces: SysStats.mounts.filter(function(mount) {
+    readonly property var places: ShellSettingsStore.dockShowDevices ? SysStats.mounts.filter(function(mount) {
         return mount.target && mount.target !== "/" && !/^\/(boot|home|usr|var|etc|nix)(\/|$)/.test(mount.target)
-    })
-    readonly property var places: devicesPolicy ? eligiblePlaces : []
+    }) : []
     readonly property bool tooltipsEnabled: shown && !suppressTooltips && !reorderKey && !pinMessage
         && !(UiState.activePanel === "appMenu" && !!UiState.appMenu && UiState.appMenu.screenName === root.modelData.name)
 
@@ -94,35 +59,16 @@ Item {
         syncStats()
         if (!active) {
             cancelTermination(); cancelReorder(); clearPinFeedback()
-            if (TooltipManager.ownsWindow(hostWindow)) TooltipManager.dismiss()
-            if (AppBarPreviewService.screenName === screenName) AppBarPreviewService.dismiss(false)
+            if (TooltipManager.activeBar === hostWindow) TooltipManager.dismiss()
         }
     }
-    onShownChanged: if (!shown) {
-        cancelTermination(); cancelReorder(); clearPinFeedback()
-        if (AppBarPreviewService.ownsOrPending(screenName)) AppBarPreviewService.dismiss(false)
-    }
-    onPointerXChanged: {
-        if (isNaN(pointerX) && AppBarPreviewService.ownsOrPending(screenName))
-            AppBarPreviewService.scheduleClose(screenName, "")
-    }
-    Component.onCompleted: {
-        syncStats()
-        chromeRegistration = ChromeSettingsState.attach(root)
-    }
-    Component.onDestruction: {
-        ChromeSettingsState.detach(root)
-        if (statsSubscribed) SysStats.releaseExtended()
-    }
-    function chromeEvidence(key) {
-        if (key === "dock.showTrash")
-            return {policy: trashItem.configuredVisibility, visible: trashItem.visible, available: true, count: 0}
-        return {policy: devicesPolicy, visible: deviceRepeater.count > 0 && shown,
-                available: true, count: deviceRepeater.count, eligible: eligiblePlaces.length}
-    }
-    // AppBar never acquires keyboard leases; keep interaction in pointer mode.
+    onShownChanged: if (!shown) { cancelTermination(); cancelReorder(); clearPinFeedback() }
+    Component.onCompleted: syncStats()
+    Component.onDestruction: if (statsSubscribed) SysStats.releaseExtended()
+    // Only actual key or pointer input changes the tooltip's interaction mode.
     function setInputMode(keyboard) {
-        root.inputLifetime.forcePointerMode()
+        if (keyboard) root.inputLifetime.beginKeyboardLease()
+        else root.inputLifetime.forcePointerMode()
     }
     // Translate the real scrolled icon from the bounded bottom window into output-local coordinates.
     function menuAnchor(item) {
@@ -168,7 +114,6 @@ Item {
     // Hold the autohide lease while a grabbed icon can leave the input envelope.
     function beginReorder(app, item, x, y) {
         if (!shown || !app || TaskbarPins.busy || (!app.pinned && app.type !== "system")) return
-        if (AppBarPreviewService.screenName === screenName) AppBarPreviewService.dismiss(false)
         clearPinFeedback()
         cancelTermination()
         reorderSnapshot = TaskbarPins.pins.map(function(pin) { return pin.id })
@@ -241,13 +186,6 @@ Item {
     }
     Timer { id: pinFeedbackTimer; interval: 2000; onTriggered: root.clearPinFeedback() }
     Connections {
-        target: root.hoveredPreviewIcon
-        function onIconRectChanged() {
-            if (root.hoveredPreviewIcon)
-                AppBarPreviewService.updateAnchorRect(root.menuAnchor(root.hoveredPreviewIcon))
-        }
-    }
-    Connections {
         target: DockApps
         function onTerminationFinished(key, result) {
             if (key !== root.terminationKey || !root.shown) return
@@ -261,6 +199,11 @@ Item {
     }
 
 
+    Base.TooltipLayer {
+        id: tooltipLayer
+        y: root.height - root.targetHeight
+        bottomAttached: true
+    }
     // Paint transient feedback above the lifted icons without taking pointer input.
     Rectangle {
         objectName: "dock-pin-feedback"
@@ -338,7 +281,6 @@ Item {
                 model: apps
                 delegate: Row {
                     id: appSlot
-                    readonly property alias visualIcon: appIcon
                     required property string modelData
                     readonly property var app: DockApps.renderedApps.find(function(value) { return value.key === appSlot.modelData })
                     spacing: 4
@@ -366,41 +308,9 @@ Item {
                         onRunningCountChanged: if (!runningCount && root.terminationKey === appSlot.modelData) root.cancelTermination()
                         onHoveredChanged: if (!hovered && root.terminationKey === appSlot.modelData) root.cancelTermination()
                         onDismissRequested: root.cancelTermination()
-                        onPreviewHoverChanged: hovered => {
-                            if (!appSlot.app || appSlot.app.type !== "app") return
-                            if (hovered) {
-                                var previewAllowed = root.active && root.shown && !root.reorderKey && !root.pinMessage
-                                    && !(UiState.activePanel === "appMenu" && !!UiState.appMenu && UiState.appMenu.screenName === root.screenName)
-                                    && !(UiState.activePanel === "hakumenu" && UiState.hakuMenuScreenName === root.screenName)
-                                    && !(UiState.activePanel === "agent" && UiState.agentScreenName === root.screenName)
-                                if (previewAllowed && appSlot.app.runningCount > 0) {
-                                    root.hoveredPreviewIcon = appIcon
-                                    AppBarPreviewService.requestOpen(appSlot.app, root.screenName, root.menuAnchor(appIcon))
-                                } else {
-                                    if (root.hoveredPreviewIcon === appIcon) root.hoveredPreviewIcon = null
-                                    AppBarPreviewService.scheduleClose(root.screenName, appSlot.app.key)
-                                }
-                            } else {
-                                if (root.hoveredPreviewIcon === appIcon) root.hoveredPreviewIcon = null
-                                AppBarPreviewService.scheduleClose(root.screenName, appSlot.app.key)
-                            }
-                        }
-                        onWheelCycled: delta => {
-                            if (!appSlot.app || !root.active || appSlot.app.type !== "app" || !appSlot.app.runningCount) return
-                            root.cancelTermination()
-                            if (AppBarPreviewService.screenName === root.screenName) AppBarPreviewService.dismiss(true)
-                            DockApps.cycleWindow(appSlot.app, delta)
-                        }
-                        onNewInstanceRequested: {
-                            if (!appSlot.app || !root.active || appSlot.app.type !== "app") return
-                            root.cancelTermination()
-                            if (AppBarPreviewService.screenName === root.screenName) AppBarPreviewService.dismiss(false)
-                            DockApps.launchNewInstance(appSlot.app)
-                        }
                         onActivated: {
                             if (!appSlot.app || !root.active) return
                             root.cancelTermination()
-                            if (AppBarPreviewService.screenName === root.screenName) AppBarPreviewService.dismiss(true)
                             if (appSlot.app.type === "system") UiState.toggleHakuMenu(root.modelData.name, "drun", root.activationSource,
                                 root.menuAnchor(appIcon))
                             else DockApps.activate(appSlot.app)
@@ -408,14 +318,10 @@ Item {
                         onContextMenuRequested: {
                             if (!appSlot.app || !root.active) return
                             root.cancelTermination()
-                            if (AppBarPreviewService.screenName === root.screenName) AppBarPreviewService.dismiss(false)
                             UiState.openAppMenu(appSlot.app, root.modelData.name, root.menuAnchor(appIcon))
                         }
                         onPinRequested: root.togglePin(appSlot.app)
-                        onTerminateRequested: {
-                            if (AppBarPreviewService.screenName === root.screenName) AppBarPreviewService.dismiss(false)
-                            root.terminate(appSlot.app)
-                        }
+                        onTerminateRequested: root.terminate(appSlot.app)
                     }
                     Rectangle {
                         width: 1
@@ -431,7 +337,6 @@ Item {
                 width: 1; height: root.iconSize * 0.6; y: 12; color: Theme.border
             }
             Repeater {
-                id: deviceRepeater
                 model: root.places
                 delegate: Dock.DockItem {
                     required property var modelData
@@ -446,9 +351,7 @@ Item {
                 }
             }
             Dock.DockItem {
-                id: trashItem
-                readonly property bool configuredVisibility: ShellSettingsStore.dockShowTrash
-                visible: configuredVisibility
+                visible: ShellSettingsStore.dockShowTrash
                 tooltipEnabled: root.tooltipsEnabled
                 keyboardMode: root.inputLifetime.keyboardLease
                 onInputModeRequested: keyboard => root.setInputMode(keyboard)

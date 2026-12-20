@@ -78,10 +78,17 @@ FocusScope {
         }
     }
 
+    property bool _alive: true
+    Component.onDestruction: _alive = false
+
     onActiveFocusChanged: {
-        if (activeFocus) Qt.callLater(() => content.focusInput());
+        if (activeFocus) Qt.callLater(() => {
+            if (root._alive && typeof content !== "undefined" && content) content.focusInput();
+        });
     }
-    Component.onCompleted: Qt.callLater(() => content.focusInput())
+    Component.onCompleted: Qt.callLater(() => {
+        if (root._alive && typeof content !== "undefined" && content) content.focusInput();
+    })
 
     LockScreenContent {
         id: content

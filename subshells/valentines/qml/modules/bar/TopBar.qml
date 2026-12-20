@@ -73,9 +73,12 @@ PanelWindow {
         onTriggered: barWin._updateClock()
     }
 
-    property real _barEnter: Motion.reducedMotion ? 1.0 : 0.0
+    property real _barEnter: 1.0
     Component.onCompleted: {
-        if (!Motion.reducedMotion) enterAnim.restart();
+        if (!Motion.reducedMotion) {
+            _barEnter = 0.0;
+            enterAnim.restart();
+        }
     }
     NumberAnimation {
         id: enterAnim
@@ -89,6 +92,17 @@ PanelWindow {
     }
 
     property real _winSlide: 1.0
+    Connections {
+        target: Motion
+        function onReducedMotionChanged() {
+            if (Motion.reducedMotion) {
+                enterAnim.stop();
+                barWin._barEnter = 1.0;
+                winSlideAnim.stop();
+                barWin._winSlide = 1.0;
+            }
+        }
+    }
     Connections {
         target: WmBridge
         function onActiveWindowTitleChanged() {
@@ -269,9 +283,11 @@ PanelWindow {
                                 width: Math.max(30, wsLbl.implicitWidth + 16)
                                 height: 28
                                 radius: Dimens.radiusPill
+                                acceptWheel: true
                                 showHighlight: !modelData.active
                                 onClicked: WmBridge.focusWorkspace(modelData.id, modelData.index)
                                 onWheelDelta: (dy) => {
+                                    if (dy === 0) return;
                                     var nextIdx = barWin.activeWsIndex + (dy < 0 ? 1 : -1);
                                     if (nextIdx >= 0 && nextIdx < barWin.outputWorkspaces.length) {
                                         var targetWs = barWin.outputWorkspaces[nextIdx];
@@ -459,6 +475,10 @@ PanelWindow {
                     else Runtime.toggleStage(barWin.screen);
                 }
                 onWheel: (ev) => {
+                    if (ev.angleDelta.y === 0) {
+                        ev.accepted = false;
+                        return;
+                    }
                     if (MediaService.hasPlayer) {
                         if (ev.angleDelta.y > 0) MediaService.previous();
                         else MediaService.next();
@@ -741,9 +761,10 @@ PanelWindow {
                     width: volRow.implicitWidth + 16
                     height: 32
                     radius: Dimens.radiusPill
+                    acceptWheel: true
                     onClicked: Runtime.toggleControlCenter(barWin.screen)
                     onMiddleClicked: AudioService.toggleMute()
-                    onWheelDelta: (dy) => AudioService.stepVolume(dy > 0 ? 0.05 : -0.05)
+                    onWheelDelta: (dy) => { if (dy !== 0) AudioService.stepVolume(dy > 0 ? 0.05 : -0.05); }
 
                     Row {
                         id: volRow

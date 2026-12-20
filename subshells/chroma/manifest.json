@@ -454,7 +454,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "072aed1a9cd18ea87bb2d6c4cc17390a797aabe18653c0e326e626c822bd0503",
+      "sha256": "75d5bd9118968cf1f483ac315dd8e8dccb284cd1681d8a31732e15e8c040bb9e",
       "size": 11465,
       "source": "item.toml"
     },
@@ -566,8 +566,8 @@
       "destination": "qml/chroma/SettingsStore.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8ec5be25f1b1b21eb3e1849c6979ce1e963f70ec9a5521c71abd87d280bc8ad5",
-      "size": 18731,
+      "sha256": "2a9b42d5f280e291b4249bc7afd008b590cdb50303750ae577ad3a7a3365bc4b",
+      "size": 18661,
       "source": "qml/chroma/SettingsStore.qml"
     },
     {
@@ -822,8 +822,8 @@
       "destination": "qml/chroma/settings/pages/ConfigPage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a885484a30fbfbe032c0770698023a91de5068fa7f0bc17313508f52e9de1517",
-      "size": 44073,
+      "sha256": "f162758c663fabd74646beafcf7755a383ff846b98f3f9b97eb5034a67ffb74e",
+      "size": 44004,
       "source": "qml/chroma/settings/pages/ConfigPage.qml"
     },
     {
@@ -1086,15 +1086,15 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "5cac48e3358c12417e9ce7ef0a746cb6466243e7e5fdae2cb13a911e3f5f5762",
-      "size": 3357,
+      "sha256": "eb12f51910e8037a9fa0689b7648643ff5cfff9519512793742ac2e441f5f788",
+      "size": 3772,
       "source": "tests/test_components.py"
     }
   ],
   "id": "chroma",
   "parts": {
     "bar": {
-      "bytes": 492501,
+      "bytes": 492362,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaBar.qml",
@@ -1138,7 +1138,7 @@
       ]
     },
     "clipboard/chroma-clipboard": {
-      "bytes": 146740,
+      "bytes": 146670,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaShell.qml",
@@ -1310,7 +1310,7 @@
       ]
     },
     "desktop": {
-      "bytes": 3699775,
+      "bytes": 3700051,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/chroma-aqua-circuit.json",
@@ -1447,7 +1447,7 @@
       ]
     },
     "desktopWidgets/chroma-widgets": {
-      "bytes": 151928,
+      "bytes": 151858,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaShell.qml",
@@ -1473,7 +1473,7 @@
       ]
     },
     "launcher/chroma-launcher": {
-      "bytes": 127220,
+      "bytes": 127150,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaLauncher.qml",
@@ -1486,7 +1486,7 @@
       ]
     },
     "notification/chroma-toast": {
-      "bytes": 113360,
+      "bytes": 113290,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaShell.qml",
@@ -1499,7 +1499,7 @@
       ]
     },
     "osd/chroma-osd": {
-      "bytes": 111592,
+      "bytes": 111522,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaOsd.qml",
@@ -1668,7 +1668,7 @@
       ]
     },
     "sidebar/chroma-control": {
-      "bytes": 133954,
+      "bytes": 133884,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaShell.qml",
@@ -2827,5 +2827,5 @@
     "settingsWindow": "qml/settings/Main.qml",
     "standaloneBar": true
   },
-  "version": "1.4.1"
+  "version": "1.4.2"
 }

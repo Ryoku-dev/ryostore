@@ -48,6 +48,7 @@ QtObject {
             Quickshell.execDetached(["ryoku-shell", "cheatsheet"]);
         };
         Motion.reducedMotion = Settings.reducedMotion || !!(Ryoku.Perf && Ryoku.Perf.reduceMotion);
+        Settings.syncRyokuSettings();
         adapter._syncWallpaper();
     }
 

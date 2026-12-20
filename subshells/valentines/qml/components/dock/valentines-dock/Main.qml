@@ -19,6 +19,7 @@ Item {
         target: Runtime
         function onDockMenuOpenChanged() {
             if (Runtime.dockMenuOpen && Runtime.targetScreen && root.screen
+                    && !!Runtime.targetScreen.name && !!root.screen.name
                     && Runtime.targetScreen.name === root.screen.name) {
                 root._dockMenuMounted = true;
             }
@@ -27,6 +28,7 @@ Item {
 
     Component.onDestruction: {
         if (Runtime.dockMenuOpen && Runtime.targetScreen && root.screen
+                && !!Runtime.targetScreen.name && !!root.screen.name
                 && Runtime.targetScreen.name === root.screen.name) {
             Runtime.dockMenuOpen = false;
         }
@@ -37,6 +39,8 @@ Item {
         active: (root.surfaceVisible || root.stageEditing) && !!root.screen
         sourceComponent: FloatingDock {
             targetScreen: root.screen
+            hostManaged: true
+            hostVisible: root.surfaceVisible || root.stageEditing
             forceReveal: root.stageEditing || Runtime.dockForceReveal
         }
     }
@@ -47,6 +51,7 @@ Item {
         DockMenuPopout {
             targetScreen: Runtime.targetScreen || root.screen
             openRequested: Runtime.dockMenuOpen && Runtime.targetScreen && root.screen
+                && !!Runtime.targetScreen.name && !!root.screen.name
                 && Runtime.targetScreen.name === root.screen.name
             dockMenuItem: Runtime.dockMenuItem
             anchorX: Runtime.dockMenuAnchorX
@@ -54,6 +59,7 @@ Item {
             dockW: Runtime.dockMenuDockW
             onCloseRequested: {
                 if (Runtime.dockMenuOpen && Runtime.targetScreen && root.screen
+                        && !!Runtime.targetScreen.name && !!root.screen.name
                         && Runtime.targetScreen.name === root.screen.name) {
                     Runtime.dockMenuOpen = false;
                 }

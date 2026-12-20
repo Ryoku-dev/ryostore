@@ -134,4 +134,47 @@ class ModularContract(unittest.TestCase):
                     missing.add(f'{path.relative_to(ITEM)}: {key}')
         self.assertEqual(sorted(missing), [])
 
+    def test_game_mode_switches_have_readers(self):
+        # ryoku#1171: "Hold notifications" and "Hide reload notices" fed GameMode properties nothing read,
+        # so the switches did nothing. Every gameMode switch in IrisOptions must reach a reader of its value.
+        qml = ITEM / 'qml/inir'
+        options = (qml / 'modules/iris/settings/IrisOptions.qml').read_text()
+        keys = re.findall(r'path: "gameMode\.(\w+)"', options)
+        self.assertIn('suppressNotifications', keys)
+        # Iris has no reload notices, so the dead switch and its declarations stay out.
+        for path in (qml / 'modules/iris/settings/IrisOptions.qml', qml / 'services/GameMode.qml',
+                     qml / 'modules/common/ConfigOptions.qml', qml / 'modules/common/IrisDefaults.js'):
+            self.assertNotIn('disableReloadToasts', path.read_text(), str(path))
+        missing = []
+        for key in keys:
+            read = re.compile(r'(?:gameMode|GameMode)\??\.' + key + r'\b')
+            internal = re.compile(r'root\.' + key + r'\b')
+            declaration = re.compile(r'property\s+bool\s+' + key + r'\s*:')
+            readers = []
+            for path in qml.rglob('*.qml'):
+                if path.name == 'IrisOptions.qml':
+                    continue
+                for line in path.read_text(errors='ignore').splitlines():
+                    # The declaration's own config read is not a consumer of the value.
+                    if path.name == 'GameMode.qml' and declaration.search(line):
+                        continue
+                    if read.search(line) or (path.name == 'GameMode.qml' and internal.search(line)):
+                        readers.append(path.name)
+                        break
+            if not readers:
+                missing.append(key)
+        self.assertEqual(missing, [])
+        # The island must honour the hold switch and manual game mode, and always yield over
+        # fullscreen to the popup: it must not read the popup's iris.notifications.fullscreen switch.
+        banners = (qml / 'modules/iris/notificationPopup/IrisBanners.qml').read_text()
+        hold = banners.split('fullscreenHere:')[1].split('readonly property bool present:')[0]
+        self.assertIn('GameMode.suppressNotifications', hold)
+        self.assertIn('GameMode.active', hold)
+        self.assertNotIn('options?.fullscreen', hold)
+        # The standalone popup shows banners over fullscreen, so the hold must reach it too.
+        panels = (qml / 'modules/iris/ShellIrisPanelsImpl.qml').read_text()
+        popup = panels.split('identifier: "irisNotificationPopup"')[1].split('component:')[0]
+        self.assertIn('GameMode.suppressNotifications', popup)
+        self.assertIn('GameMode.active', popup)
+
 if __name__ == '__main__': unittest.main()
