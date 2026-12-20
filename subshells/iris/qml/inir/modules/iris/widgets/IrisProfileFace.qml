@@ -25,7 +25,7 @@ IrisWidgetFace {
             : hour < 12 ? Translation.tr("Good morning")
             : hour < 19 ? Translation.tr("Good afternoon") : Translation.tr("Good evening")
     }
-    readonly property string uptime: Translation.tr("On for %1").arg(DateTime.uptime || "--")
+    readonly property string uptime: Translation.tr("On for %1").arg((DateTime.uptimeDisplay ?? DateTime.uptime) || "--")
 
     readonly property string shellName: String(Quickshell.env("SHELL") ?? "").split("/").pop() || "sh"
     readonly property string desktopName: IrisFaceData.capitalized(String(SystemInfo.desktopEnvironment || "Wayland").split(":")[0].toLowerCase())
@@ -169,7 +169,7 @@ IrisWidgetFace {
             Layout.fillHeight: false
             Layout.bottomMargin: root.dp(4)
             spacing: root.dp(8)
-            FaceFact { face: root; Layout.fillWidth: true; rule: false; glyph: "avg_pace"; label: Translation.tr("Uptime"); value: DateTime.uptime || "--" }
+            FaceFact { face: root; Layout.fillWidth: true; rule: false; glyph: "avg_pace"; label: Translation.tr("Uptime"); value: (DateTime.uptimeDisplay ?? DateTime.uptime) || "--" }
             FaceFact { face: root; Layout.fillWidth: true; glyph: "terminal"; label: Translation.tr("Shell"); value: root.shellName }
             FaceFact { face: root; Layout.fillWidth: true; glyph: "desktop_windows"; label: Translation.tr("Desktop"); value: root.desktopName }
             FaceFact {

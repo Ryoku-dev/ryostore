@@ -71,14 +71,14 @@ Item {
     property bool lane: false
     // A bar cell is its touch target; what it draws keeps the size of the bar's other marks.
     property real contentInset: 0
-    readonly property bool inline: root.lane && ["notifications", "weather", "calendar", "updates", "vitals"].includes(root.kind)
+    // The plate it lights keeps the bar's seat (above and below, and at its sides), which may differ from the marks' box.
+    property real plateInset: root.contentInset
+    property real plateSide: root.plateInset
+    readonly property bool inline: root.lane && (["notifications", "weather", "calendar", "updates", "vitals"].includes(root.kind) || root.kind === "visualizer" && !root.radialVisualizer)
     readonly property real laneWidth: root.inline ? Math.max(root.height, (faceLoader.item?.implicitWidth ?? 0) + 2 * Math.round(8 * root.d)) : root.height
     // What this piece opened (its card, its page, the Control Center) is showing: the plate stays lit, as a menu bar item does.
     property bool open: false
     property color tint: root.ink
-    property bool coverHidden: false
-    // The cover a media face draws, for the surfaces that carry it; null on every other kind.
-    readonly property Item artwork: root.kind === "media" ? (faceLoader.item?.cover ?? null) : null
 
     readonly property string timerKind: TimerService.pomodoroRunning ? "pomodoro"
         : TimerService.countdownRunning ? "countdown"
@@ -124,6 +124,12 @@ Item {
     component Ring: Shape {
         id: ring
         property real progress: 0
+        // In half-pixel steps of the rim: a song's position, read four times a second, moved it by a fraction of a
+        // pixel and redrew the whole chassis each time.
+        readonly property real level: {
+            const steps = Math.max(1, Math.ceil(8 * ring.width))
+            return Math.round(Math.max(0, Math.min(1, ring.progress)) * steps) / steps
+        }
         property color tint: root.ink
         property real stroke: Math.max(2, (root.edgeRings ? 2 : 2.5) * root.d)
         // The bubble's own outline, inset by the ring's margin and half its stroke so it runs parallel to the body.
@@ -151,13 +157,13 @@ Item {
         preferredRendererType: Shape.CurveRenderer
         // Traced on the edge, the level alone: a resting outline would frame the bubble as a box.
         ShapePath {
-            strokeColor: root.edgeRings && ring.progress > 0 ? ring.tint : "transparent"
+            strokeColor: root.edgeRings && ring.level > 0 ? ring.tint : "transparent"
             strokeWidth: root.edgeRings ? ring.stroke : 0
             fillColor: "transparent"
             joinStyle: ShapePath.MiterJoin
             capStyle: ShapePath.FlatCap
             // An empty list reaches PathPolyline as no value at all and warns: a lone point draws nothing.
-            PathPolyline { path: root.edgeRings && ring.progress > 0 ? ring.traced(ring.progress) : [Qt.point(0, 0)] }
+            PathPolyline { path: root.edgeRings && ring.level > 0 ? ring.traced(ring.level) : [Qt.point(0, 0)] }
         }
         ShapePath {
             strokeColor: root.edgeRings ? "transparent" : IrisStyle.trackOf(ring.tint)
@@ -171,7 +177,7 @@ Item {
         }
         ShapePath {
             strokeColor: root.edgeRings ? "transparent"
-                : IrisStyle.arcInk(ring.tint, Math.PI * (ring.width - ring.stroke) * Math.max(0, Math.min(1, ring.progress)), ring.stroke)
+                : IrisStyle.arcInk(ring.tint, Math.PI * (ring.width - ring.stroke) * ring.level, ring.stroke)
             strokeWidth: ring.stroke
             fillColor: "transparent"
             capStyle: ShapePath.RoundCap
@@ -179,7 +185,7 @@ Item {
                 centerX: ring.width / 2; centerY: ring.height / 2
                 radiusX: ring.width / 2 - ring.stroke / 2; radiusY: ring.width / 2 - ring.stroke / 2
                 startAngle: -90
-                sweepAngle: 360 * Math.max(0, Math.min(1, ring.progress))
+                sweepAngle: 360 * ring.level
             }
         }
     }
@@ -228,17 +234,6 @@ Item {
         : ColorUtils.applyAlpha(root.ink, 0)
     // In a bar the cell is the touch target; the plate keeps to the marks' own box, like the bar's other plates.
     Rectangle {
-        visible: (root.plated || root.bodyless)
-        anchors.fill: parent
-        anchors.topMargin: root.contentInset
-        anchors.bottomMargin: root.contentInset
-        anchors.leftMargin: root.inline ? 0 : root.contentInset
-        anchors.rightMargin: root.inline ? 0 : root.contentInset
-        radius: root.inline ? height / 2 : IrisStyle.pieceRadius(width)
-        color: root.plateColor
-        Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
-    }
-    Rectangle {
         anchors.fill: parent
         radius: IrisStyle.pieceRadius(width)
         color: IrisStyle.bodySurface
@@ -257,18 +252,28 @@ Item {
         border.color: ColorUtils.applyAlpha(root.kindTint, 0.9) // iris-literal: the kind's ring, a touch under full
     }
 
+    Rectangle {
+        visible: root.plated || root.bodyless || root.pressed || root.hovered || root.open
+        anchors.fill: parent
+        anchors.topMargin: root.plateInset
+        anchors.bottomMargin: root.plateInset
+        anchors.leftMargin: root.inline ? 0 : root.plateSide
+        anchors.rightMargin: root.inline ? 0 : root.plateSide
+        radius: root.inline ? height / 2 : Math.min(Math.min(width, height) / 2, IrisStyle.pieceRadius(Math.min(width, height)))
+        color: root.plateColor
+        Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+    }
+
     Item {
         anchors.fill: parent
         anchors.margins: root.contentInset
-        scale: root.pressed ? IrisStyle.pressScale(0.88) : root.hovered ? 1.06 : 1
-        Behavior on scale { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
 
         // One body per face, the one its kind shows: every face built all twenty-odd bodies hidden (757 objects for
         // the handful of faces at rest), and each hidden one still followed its readings.
         Loader {
             id: faceLoader
             anchors.fill: parent
-            sourceComponent: root.inline ? inlineBody : ({
+            sourceComponent: root.inline && root.kind !== "visualizer" ? inlineBody : ({
                 media: mediaBody, timer: timerBody, task: taskBody, record: recordBody, trayApp: trayAppBody,
                 app: appBody, controls: controlsBody, tools: toolsBody, tray: trayBody, sound: soundBody, mic: soundBody,
                 weather: weatherBody, calendar: calendarBody, clock: clockBody, battery: batteryBody, focus: focusBody,
@@ -362,11 +367,9 @@ Item {
         Component {
             id: mediaBody
             Item {
-                property alias cover: cover
                 IrisArtwork {
                     id: cover
                     visible: root.kind === "media"
-                    opacity: root.coverHidden ? 0 : 1
                     anchors.centerIn: parent
                     width: parent.width - 12 * root.d - 2 * root.platedInset
                     height: width
@@ -380,7 +383,7 @@ Item {
                     anchors.fill: cover
                     radius: root.edgeRings ? IrisStyle.pieceRadius(width) : width / 2
                     color: IrisStyle.veilStrong
-                    opacity: !root.playing && !root.coverHidden ? 1 : 0
+                    opacity: !root.playing ? 1 : 0
                     Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
                     Glyph {
                         anchors.centerIn: parent
@@ -392,8 +395,6 @@ Item {
                 Ring {
                     anchors.fill: parent
                     anchors.margins: 2 * root.d + root.platedInset
-                    opacity: root.coverHidden ? 0 : 1
-                    Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                     tint: root.tint
                     progress: root.mediaProgress
                 }
@@ -406,8 +407,6 @@ Item {
                     visible: !root.dotted && root.timerKind !== "stopwatch"
                     anchors.fill: parent
                     anchors.margins: 2 * root.d + root.platedInset
-                    opacity: root.coverHidden ? 0 : 1
-                    Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                     tint: root.highlight
                     progress: root.timerProgress
                 }
@@ -416,8 +415,6 @@ Item {
                     anchors.fill: parent
                     anchors.margins: 2 * root.d + root.platedInset
                     outlineRadius: root.edgeRings ? IrisStyle.concentric(IrisStyle.pieceRadius(root.width), (root.width - width) / 2, 2) : 0
-                    opacity: root.coverHidden ? 0 : 1
-                    Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                     fillColor: root.dotted ? root.ink : root.highlight
                     emptyColor: IrisStyle.unlit(root.ink)
                     value: root.timerProgress
@@ -930,7 +927,7 @@ Item {
                                 width: Math.max(2, 3 * root.d)
                                 height: width
                                 radius: IrisStyle.capsule(width)
-                                color: entry?.is_active ? root.faceAccent : root.inkFaint
+                                color: entry?.is_active ? root.faceAccent : entry?.is_urgent ? root.highlight : root.inkFaint
                             }
                         }
                     }
@@ -1047,6 +1044,7 @@ Item {
         Component {
             id: visualizerBody
             Item {
+                implicitWidth: spectrum.implicitWidth
                 ColorQuantizer {
                     id: vizArt
                     source: IrisStyle.visualizerColour === "art" ? MediaArtwork.displaySource : ""
@@ -1055,7 +1053,9 @@ Item {
                 }
                 IrisVisualizer {
                     anchors.centerIn: parent
+                    id: spectrum
                     running: root.playing
+                    scale: root.inline ? 1 : Math.min(1, parent.width / Math.max(1, implicitWidth))
                     // A ring fills the round face; a row sits in it at the height of the other marks.
                     barHeight: Math.round((root.radialVisualizer ? root.width - (8 + 4 * root.absorb) * root.d : 16 * root.d))
                     tint: root.legible(IrisStyle.visualizerTint(IrisStyle.artTintOf(vizArt.colors)), 3)
@@ -1083,7 +1083,8 @@ Item {
                 id: animeFace
                 anchors.fill: parent
                 readonly property var show: IrisPieces.animeNext
-                readonly property string cover: String(animeFace.show?.imageSmall ?? animeFace.show?.image ?? "")
+                readonly property string coverUrl: String(animeFace.show?.imageSmall || animeFace.show?.image || "")
+                readonly property string cover: typeof AnimeService.coverSource === "function" ? AnimeService.coverSource(coverUrl) : ""
                 readonly property real approach: animeFace.show ? IrisPieces.animeApproach(animeFace.show.airingAt) : 0
                 Component.onCompleted: AnimeService.fetchTopAiring()
                 Ring {
@@ -1101,12 +1102,13 @@ Item {
                     color: IrisStyle.fillQuiet
                     visible: animeFace.cover.length > 0
                     IrisImage {
+                        id: animeCover
                         anchors.fill: parent
                         source: animeFace.cover
                     }
                 }
                 Glyph {
-                    visible: animeFace.cover.length === 0
+                    visible: !animeCover.painted
                     anchors.centerIn: parent
                     text: "live_tv"
                     iconSize: 18 * root.d
@@ -1238,7 +1240,7 @@ Item {
         }
     }
 
-    ResourceUsageMonitor { target: root; active: root.kind === "vitals" }
+    ResourceUsageMonitor { target: root; active: root.kind === "vitals"; pausesUnderFullscreen: true }
 
     Accessible.role: Accessible.Button
     Accessible.name: root.kind === "controls" ? Translation.tr("Quick controls")

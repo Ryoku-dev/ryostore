@@ -15,6 +15,7 @@ IrisWidgetFace {
     readonly property bool analog: String(root.widget.familyOption("face", "analog")) === "analog"
     readonly property bool hourStyle: String(root.widget.familyOption("face", "analog")) === "hour"
     readonly property bool greetingStyle: String(root.widget.familyOption("face", "analog")) === "greeting"
+    readonly property bool posterStyle: String(root.widget.familyOption("face", "analog")) === "poster"
     readonly property bool seconds: Boolean(root.widget.familyOption("seconds", true))
     readonly property bool week: Boolean(root.widget.familyOption("week", true))
     readonly property var now: clock.date
@@ -26,7 +27,7 @@ IrisWidgetFace {
     readonly property string longDate: Translation.locale.toString(root.now, "d MMMM")
 
     // A Design may print its own clock (AIRISU's date stamp): the dial and the figures step aside for it.
-    designFace: root.hourStyle || root.greetingStyle ? "" : IrisDesign.skin("widgetClock")
+    designFace: root.hourStyle || root.greetingStyle || root.posterStyle ? "" : IrisDesign.skin("widgetClock")
     padding: root.analog && root.small ? root.dp(8) : root.edgePad
 
     SystemClock {
@@ -52,7 +53,7 @@ IrisWidgetFace {
 
     ColumnLayout {
         id: column
-        visible: (!root.analog || root.medium) && !root.designed && !root.hourStyle && !root.greetingStyle
+        visible: (!root.analog || root.medium) && !root.designed && !root.hourStyle && !root.greetingStyle && !root.posterStyle
         anchors.left: root.analog ? dial.right : parent.left
         anchors.leftMargin: root.analog ? root.dp(18) : 0
         anchors.right: parent.right
@@ -69,7 +70,7 @@ IrisWidgetFace {
             visible: root.small
             Layout.fillWidth: true
             text: root.weekday
-            color: root.highlight
+            color: root.accent
             size: root.small ? 13 : 14
             weight: Font.DemiBold
         }
@@ -100,7 +101,7 @@ IrisWidgetFace {
             pixelSize: root.px(root.small ? 42 : root.large ? 86 : 58)
             weight: root.figureWeight
             color: root.ink
-            separatorColor: root.highlight
+            separatorColor: root.accent
             family: root.fontNumbers
         }
         FaceText {
@@ -123,7 +124,7 @@ IrisWidgetFace {
     // Large: the week as the foot, under the dial or the big digits.
     ColumnLayout {
         id: footer
-        visible: root.large && !root.designed && root.week && !root.hourStyle
+        visible: root.large && !root.designed && root.week && !root.hourStyle && !root.posterStyle
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
@@ -140,6 +141,12 @@ IrisWidgetFace {
         anchors.fill: parent
         active: root.hourStyle
         sourceComponent: Component { HourView {} }
+    }
+
+    Loader {
+        anchors.fill: parent
+        active: root.posterStyle
+        sourceComponent: Component { StackedHour {} }
     }
 
     Loader {
@@ -222,7 +229,7 @@ IrisWidgetFace {
                     pixelSize: hour.figure
                     weight: root.figureWeight
                     color: root.ink
-                    separatorColor: root.highlight
+                    separatorColor: root.accent
                     family: root.fontNumbers
                 }
                 Item { visible: root.medium; Layout.fillWidth: true }
@@ -298,7 +305,7 @@ IrisWidgetFace {
                 id: minuteFigure
                 text: stack.parts[2]
                 size: stack.size / root.t
-                tone: root.highlight
+                tone: root.accent
                 rolls: false
                 face: root
             }
@@ -416,7 +423,8 @@ IrisWidgetFace {
                 Layout.fillWidth: true
                 implicitHeight: root.dp(20)
                 radius: height / 2
-                color: weekday.today ? (root.nothing ? root.signal : IrisStyle.accentFill) : "transparent"
+                readonly property color todayFill: root.nothing ? root.signal : root.accent
+                color: weekday.today ? weekday.todayFill : "transparent"
                 FaceText {
                     face: root
                     anchors.centerIn: parent
@@ -424,7 +432,7 @@ IrisWidgetFace {
                     text: Translation.locale.toString(new Date(2024, 0, 1 + weekday.index), "ddd").replace(/\./g, "").slice(0, 2)
                     size: 10.5
                     weight: weekday.today ? Font.DemiBold : Font.Medium
-                    color: weekday.today ? (root.nothing ? IrisStyle.onTintFor(root.signal) : IrisStyle.inkOnAccentFill)
+                    color: weekday.today ? root.onFill(weekday.todayFill)
                         : weekday.index >= 5 ? root.inkTertiary : root.inkSecondary
                 }
             }

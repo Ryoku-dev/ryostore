@@ -4,17 +4,16 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
 import inir.modules.common.functions
+import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir
 import inir.services
 import inir.modules.iris.components
 import inir.modules.iris.frame
 
-// Arranging widgets: what the desktop recedes over, and the card's edge. Loaded by the desktop (shared Background):
-// `under` lays the wallpaper softly blurred and dimmed behind the card with its shadow, `over` draws the card's hairline
-// and gives the desktop `cardMask`, the card's shape at full size, to cut its corners. The chassis recedes into the card
-// with the desktop (IrisBar), so the frame, the Island and the Dock on the card are the real ones; the edit window
-// (IrisEditDesk) loads `lit`, the rims of the bodies a carried widget meets, drawn over them.
+// Arranging widgets stage: instant-ready backdrop that softly fades in the blurred wallpaper
+// behind the shrunk live desktop card without ever holding frame 0, crisp card hairline edge
+// over it, and accent rims on bodies a carried widget snaps to.
 Item {
     id: root
 
@@ -22,10 +21,10 @@ Item {
     property string output: ""
     property var room: null
     property var card: ({ x: 0, y: 0, s: 1, p: 0 })
-    // The card's own still is still decoding: the real wallpaper keeps showing round the card meanwhile.
     property bool waiting: false
-    // The wallpaper's still, for the stage.
     property string still: ""
+    // Never block the entrance zoom on slow decodes; the blurred stage fades in smoothly once decoded.
+    readonly property bool ready: true
 
     readonly property real d: IrisStyle.density
     readonly property real p: Math.max(0, Math.min(1, root.card.p))
@@ -33,150 +32,146 @@ Item {
     readonly property real cardY: root.card.y
     readonly property real cardW: root.width * root.card.s
     readonly property real cardH: root.height * root.card.s
-    readonly property real cornerSize: IrisStyle.radiusPanel * root.p
+    readonly property real cornerSize: Math.round(IrisStyle.radiusPanel * root.p)
     readonly property color paper: IrisStyle.paper
 
-    // The stage: the person's own wallpaper, out of focus and a step darker (lighter in light), so the card reads as
-    // the thing in front. Decoded small and blurred once; nothing is drawn per frame but its opacity.
-    Item {
-        visible: root.side === "under"
+    // Immediate tinted scrim so frame 0 is smooth, layered under the async blurred wallpaper.
+    Rectangle {
         anchors.fill: parent
-        opacity: root.waiting ? 0 : Math.min(1, root.p * 1.6)
-        Rectangle { anchors.fill: parent; color: root.paper }
-        Image {
-            id: stageStill
+        visible: root.side === "under" && root.p > 0.001
+        color: ColorUtils.applyAlpha(root.paper, (IrisStyle.light ? 0.56 : 0.72) * root.p)
+    }
+
+    Loader {
+        id: under
+        anchors.fill: parent
+        active: root.side === "under" && root.p > 0.001
+        asynchronous: true
+        sourceComponent: Item {
             anchors.fill: parent
-            visible: false
-            source: root.side === "under" ? root.still : ""
-            sourceSize: Qt.size(Math.round(root.width / 3), Math.round(root.height / 3))
-            fillMode: Image.PreserveAspectCrop
-            asynchronous: true
-            cache: true
-        }
-        MultiEffect {
-            anchors.fill: parent
-            source: stageStill
-            visible: stageStill.status === Image.Ready
-            blurEnabled: true
-            blur: 1
-            blurMax: 40
-            saturation: -0.15
-            autoPaddingEnabled: false
-        }
-        Rectangle {
-            anchors.fill: parent
-            color: ColorUtils.applyAlpha(root.paper, IrisStyle.light ? 0.32 : 0.46) // iris-literal: the stage's dim over the blurred wallpaper
+            opacity: Math.min(1, root.p * 1.6)
+
+            // A pick in the wallpaper row fades the stage to the new still; the old one stays until it is decoded (set in
+            // place, the still emptied while it decoded and the stage flashed its bare scrim at every pick). Blurred as its
+            // own layer: a MultiEffect fed a hidden crossfader kept an empty texture once the slots swapped.
+            WallpaperCrossfader {
+                id: stageStill
+                anchors.fill: parent
+                visible: stageStill.ready
+                source: root.still
+                sourceSize: Qt.size(Math.max(160, Math.round(root.width / 4)), Math.max(90, Math.round(root.height / 4)))
+                fillMode: Image.PreserveAspectCrop
+                enableTransitions: true
+                transitionType: "crossfade"
+                transitionBaseDuration: 320
+                layer.enabled: true
+                layer.effect: MultiEffect {
+                    blurEnabled: true
+                    blur: 1
+                    blurMax: 36
+                    saturation: -0.15
+                    autoPaddingEnabled: false
+                }
+            }
+            Rectangle {
+                anchors.fill: parent
+                visible: stageStill.ready
+                color: ColorUtils.applyAlpha(root.paper, IrisStyle.light ? 0.32 : 0.46) // iris-literal: the stage still's paper wash, set by eye over the blurred wallpaper
+            }
+            IrisBodyShadow {
+                x: root.cardX
+                y: root.cardY + 10 * root.d * root.p
+                width: root.cardW
+                height: root.cardH
+                radius: root.cornerSize
+                blur: 42 * root.d
+                spread: -8 * root.d
+                color: ColorUtils.applyAlpha(IrisStyle.shadow, IrisStyle.shadow.a * root.p)
+            }
         }
     }
 
-    IrisBodyShadow {
-        visible: root.side === "under"
-        x: root.cardX
-        y: root.cardY + 10 * root.d * root.p
-        width: root.cardW
-        height: root.cardH
-        radius: root.cornerSize
-        blur: 42 * root.d
-        spread: -8 * root.d
-        color: ColorUtils.applyAlpha(IrisStyle.shadow, IrisStyle.shadow.a * root.p)
-    }
-
-    // The card's shape at the desktop's own size (it is shrunk with it).
+    // The card's shape at the desktop's own size (cut by CardPicture.frag).
     readonly property Item cardMask: root.side === "over" ? mask : null
-    // The card's corner in desktop px: the desktop's own shader draws the shape.
     readonly property real cardCorner: root.cornerSize / Math.max(0.2, root.card.s)
     Item {
         id: mask
-        visible: false
         width: root.width
         height: root.height
-        readonly property real r: root.cornerSize / Math.max(0.2, root.card.s)
+        visible: false
         Rectangle {
             anchors.fill: parent
-            radius: mask.r
-            antialiasing: true
+            radius: root.cardCorner
+            color: "#ffffff" // iris-literal: an opacity mask, only its alpha counts
         }
     }
 
     Rectangle {
-        visible: root.side === "over"
+        visible: root.side === "over" && root.p > 0.005
         x: root.cardX
         y: root.cardY
         width: root.cardW
         height: root.cardH
         radius: root.cornerSize
         color: "transparent"
-        border.width: IrisStyle.devicePx
-        border.color: ColorUtils.applyAlpha(IrisStyle.hairline, IrisStyle.hairline.a * root.p)
-        antialiasing: true
+        border.width: 1
+        border.color: ColorUtils.applyAlpha(IrisStyle.text, (IrisStyle.light ? 0.14 : 0.16) * root.p)
     }
 
-    // ── lit: the bodies a carried widget meets, their rims over the shrunk chassis ──
-    readonly property real hair: 1 / Math.max(0.2, root.card.s)
-    readonly property var bodies: root.side === "lit" ? DesktopArrange.bodiesOf(root.output) : []
+    // inside (shrunk with the desktop, desktop px): accent rims on the bar, island or dock a carried widget lines up with.
     readonly property var lit: {
-        const out = {}
-        if (root.side !== "lit" || DesktopArrange.dragOutput !== root.output || DesktopArrange.phase === "idle")
-            return out
+        const out = ({})
+        if (root.side !== "inside" || DesktopArrange.dragOutput !== root.output || DesktopArrange.phase === "idle") return out
         for (const line of DesktopArrange.slots)
             for (const id of (line?.ids ?? [])) out[id] = true
         for (const id in DesktopArrange.matched) out[id] = true
         return out
     }
-    // One outline for every shape: a capsule's ends are arcs, a smaller radius is the field's squircle (a quartic
-    // superellipse over 1.8409 r, apex where the circle's was).
     function outline(x: real, y: real, w: real, h: real, r: real): string {
         const half = Math.min(w, h) / 2
         if (r >= half - 0.5) {
-            const k = half
-            return w >= h
-                ? `M ${x + k} ${y} L ${x + w - k} ${y} A ${k} ${k} 0 0 1 ${x + w - k} ${y + h} L ${x + k} ${y + h} A ${k} ${k} 0 0 1 ${x + k} ${y} Z`
-                : `M ${x} ${y + k} A ${k} ${k} 0 0 1 ${x + w} ${y + k} L ${x + w} ${y + h - k} A ${k} ${k} 0 0 1 ${x} ${y + h - k} Z`
+            const c = Math.max(0, half)
+            return `M ${x + c} ${y} L ${x + w - c} ${y} A ${c} ${c} 0 0 1 ${x + w} ${y + c}`
+                + ` L ${x + w} ${y + h - c} A ${c} ${c} 0 0 1 ${x + w - c} ${y + h}`
+                + ` L ${x + c} ${y + h} A ${c} ${c} 0 0 1 ${x} ${y + h - c}`
+                + ` L ${x} ${y + c} A ${c} ${c} 0 0 1 ${x + c} ${y} Z`
         }
-        const R = Math.min(r * 1.8409, half)
-        if (R <= 0.5)
-            return `M ${x} ${y} L ${x + w} ${y} L ${x + w} ${y + h} L ${x} ${y + h} Z`
-        const pts = []
-        const corner = (cx, cy, from) => {
-            for (let i = 0; i <= 8; i++) {
-                const t = from + i / 8 * Math.PI / 2
-                const c = Math.cos(t), sn = Math.sin(t)
-                pts.push((cx + R * Math.sign(c) * Math.sqrt(Math.abs(c))).toFixed(2) + " " + (cy + R * Math.sign(sn) * Math.sqrt(Math.abs(sn))).toFixed(2))
-            }
-        }
-        corner(x + w - R, y + R, -Math.PI / 2)
-        corner(x + w - R, y + h - R, 0)
-        corner(x + R, y + h - R, Math.PI / 2)
-        corner(x + R, y + R, Math.PI)
-        return "M " + pts.join(" L ") + " Z"
+        const q = Math.min(r * 1.8409, half)
+        const s = q * 0.55228475
+        return `M ${x + q} ${y} L ${x + w - q} ${y}`
+            + ` C ${x + w - q + s} ${y} ${x + w} ${y + q - s} ${x + w} ${y + q}`
+            + ` L ${x + w} ${y + h - q}`
+            + ` C ${x + w} ${y + h - q + s} ${x + w - q + s} ${y + h} ${x + w - q} ${y + h}`
+            + ` L ${x + q} ${y + h}`
+            + ` C ${x + q - s} ${y + h} ${x} ${y + h - q + s} ${x} ${y + h - q}`
+            + ` L ${x} ${y + q}`
+            + ` C ${x} ${y + q - s} ${x + q - s} ${y} ${x + q} ${y} Z`
     }
-    Item {
-        visible: root.side === "lit"
-        width: root.width
-        height: root.height
-        transform: [
-            Scale { xScale: root.card.s; yScale: root.card.s },
-            Translate { x: root.card.x; y: root.card.y }
-        ]
-        Repeater {
-            model: root.bodies
-            delegate: Shape {
-                id: rim
-                required property var modelData
-                readonly property bool hot: Boolean(root.lit[rim.modelData.id])
-                x: rim.modelData.x
-                y: rim.modelData.y
-                width: rim.modelData.w
-                height: rim.modelData.h
-                opacity: rim.hot ? 1 : 0
-                visible: opacity > 0.01
+    readonly property real hair: 1 / Math.max(0.2, root.card.s)
+    Repeater {
+        model: root.side === "inside" ? DesktopArrange.bodiesOf(root.output) : []
+        delegate: Item {
+            id: rim
+            required property var modelData
+            readonly property bool on: Boolean(root.lit[rim.modelData.id])
+            // Around the body, not on it: the live bar, island or dock draws over its own place.
+            readonly property real out: 4 * root.hair
+            x: rim.modelData.x - rim.out
+            y: rim.modelData.y - rim.out
+            width: rim.modelData.w + 2 * rim.out
+            height: rim.modelData.h + 2 * rim.out
+            visible: rim.width > 0 && rim.height > 0 && (rim.on || rimShape.opacity > 0.005)
+            Shape {
+                id: rimShape
+                anchors.fill: parent
+                opacity: rim.on ? 1 : 0
                 Behavior on opacity { NumberAnimation { duration: 110; easing.type: IrisStyle.feedbackEasing } }
                 preferredRendererType: Shape.CurveRenderer
                 ShapePath {
-                    fillColor: ColorUtils.applyAlpha(IrisStyle.accent, 0.12) // iris-literal: a lit body's wash, under its accent rim
+                    fillColor: IrisStyle.tintFill(IrisStyle.accent)
                     strokeColor: IrisStyle.accent
                     strokeWidth: 2 * root.hair
-                    PathSvg { path: root.outline(0, 0, rim.width, rim.height, rim.modelData.radius ?? 0) }
+                    PathSvg { path: root.outline(0, 0, rim.width, rim.height, (rim.modelData.radius ?? 0) + rim.out) }
                 }
             }
         }

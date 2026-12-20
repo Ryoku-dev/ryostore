@@ -130,6 +130,9 @@ PanelWindow {
     IrisMorphSurface {
         id: frame
         open: IrisState.studioOpen
+        // An Overlay window over the chassis: a menu from one of its rows draws its own field over Studio.
+        overlay: true
+        chassisKey: "studio"
         motionSurface: "settings"
         radius: IrisStyle.surfaceRadius("settings", IrisStyle.radiusPanel)
         light: IrisStyle.surfaceLight("settings", IrisStyle.wallpaperLight)
@@ -273,14 +276,12 @@ PanelWindow {
                                 required property int index
                                 Layout.fillWidth: true
                                 spacing: Math.round(2 * root.d)
-                                Rectangle {
+                                IrisHairline {
                                     visible: railGroup.index > 0
                                     Layout.alignment: Qt.AlignHCenter
                                     Layout.topMargin: Math.round(4 * root.d)
                                     Layout.bottomMargin: Math.round(4 * root.d)
                                     implicitWidth: Math.round(24 * root.d)
-                                    implicitHeight: 1
-                                    color: IrisStyle.hairline
                                 }
                                 Repeater {
                                     model: railGroup.modelData
@@ -337,6 +338,9 @@ PanelWindow {
                             Layout.alignment: Qt.AlignTop
                             quiet: true
                             buttonRadius: IrisStyle.capsule(height)
+                            // The way back in the accent, as each changed row's dot: seen at once.
+                            foreground: skinned ? IrisStyle.text : IrisStyle.accent
+                            colBackgroundHover: skinned ? "transparent" : IrisStyle.tintFillHover(IrisStyle.accent)
                             text: Translation.tr("Reset %1").arg(changed)
                             Accessible.name: Translation.tr("Reset what changed here")
                             onClicked: root.resetArea()
@@ -402,14 +406,12 @@ PanelWindow {
                             width: flick.width
                             spacing: Math.round(14 * root.d)
 
-                            IrisText {
+                            IrisEmpty {
                                 visible: root.query.length > 0 && root.matches.length === 0
                                 Layout.fillWidth: true
                                 Layout.topMargin: Math.round(24 * root.d)
-                                horizontalAlignment: Text.AlignHCenter
+                                extent: Math.round(122 * root.d)
                                 text: Translation.tr("Nothing here matches “%1”. Try a shorter word, or look in All settings.").arg(root.query)
-                                color: IrisStyle.muted
-                                wrapMode: Text.WordWrap
                             }
 
                             GroupCard {
