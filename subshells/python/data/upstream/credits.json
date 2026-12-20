@@ -1,0 +1,1863 @@
+{
+  "local": [
+    {
+      "author": "carlos",
+      "sha": "daec354b68d16b0de11d3d452955203aa0c8a907",
+      "subject": "[subshells] Stop Tansu and Python tests requiring a measurement"
+    },
+    {
+      "author": "carlos",
+      "sha": "8cf8641bac2b3b01ac910f09abd3ededf1b1a2ba",
+      "subject": "[catalogue] Credit upstream authors and recognize team submissions"
+    },
+    {
+      "author": "carlos",
+      "sha": "6d99622f80c3d5c32057029d2739de21038bb77c",
+      "subject": "[catalogue] Move Ryoku v2 and reviewed local ports to Ryostore"
+    },
+    {
+      "author": "carlos",
+      "sha": "73d8c239484a079332050e2e4836a8e3fb23421d",
+      "subject": "Record the shortcut sources the upstream updates changed"
+    },
+    {
+      "author": "carlos",
+      "sha": "c587178974e52728f77137fd9880fb733c6b155c",
+      "subject": "Python: drop the updater's review report from the item"
+    },
+    {
+      "author": "carlos",
+      "sha": "faa50c52f2570c9ca8039799d308952882032987",
+      "subject": "Python: update to Serpantinum 492ed93f (2.6.4+)"
+    },
+    {
+      "author": "carlos",
+      "sha": "4ec6c741772274812a4bb8d7beb5b6714b845878",
+      "subject": "Make every subshell's own theme picker apply its full themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "6be01ef4340865cd84e18a0948e198b88fdd31e2",
+      "subject": "Give every subshell its own recording UI, settings window and themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "4c20ec4e24ed3ec053cfafb5d126cf4ca39ce828",
+      "subject": "Open the measured items to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6394d3a796b7952b13182b2107d2759c162d6312",
+      "subject": "Let Ryoku pull each part of a subshell on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "afe1458e90202a5a22aa998ae46e81b18acda4bb",
+      "subject": "Review every changed shortcut in the item keybinding ledgers"
+    },
+    {
+      "author": "carlos",
+      "sha": "548c99ce7dd245809d91bfa1da567bc5793446ce",
+      "subject": "Record upstream lock and divergence for every tracked item"
+    },
+    {
+      "author": "carlos",
+      "sha": "81e08e0568b4bd4a0602991088ce2c7b9802dc36",
+      "subject": "Make every item part load in the lab and keep Ryoku's names its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
+      "subject": "Add faithful ports and offer every subshell part on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "bebf0883e472042d25d4dc74371236f54bc821fb",
+      "subject": "Let items offer every part on its own and follow upstream per file"
+    },
+    {
+      "author": "carlos",
+      "sha": "ee113a416e3cf2e25e444ae4d20e40d7e13a347b",
+      "subject": "Bring Python and Shima desktop widgets up to upstream and Ryoku styles"
+    },
+    {
+      "author": "carlos",
+      "sha": "afb404c98522019e4a9c19834c7b28a3bf00f69d",
+      "subject": "Port the qsbar and Python bar fixes from Ryoku unstable"
+    },
+    {
+      "author": "carlos",
+      "sha": "7c6dfe7f009e2fbcd82448eb735574915023b7c3",
+      "subject": "[tooling] Add protected upstream subshell maintenance"
+    },
+    {
+      "author": "carlos",
+      "sha": "eb7cd8e894c8ba7bc3840ba2f153ea87f141b063",
+      "subject": "[ryoku] Modularize Hyperion subshells and desktop designs"
+    },
+    {
+      "author": "carlos",
+      "sha": "3ef8aa04646c89a03b7e7d8bc5c9279ad07440c2",
+      "subject": "[ryoku] Separate subshell bundles and appearance components"
+    },
+    {
+      "author": "carlos",
+      "sha": "25a88906016a701ddf49c350ab89f63f75dfcf5e",
+      "subject": "Load the moved Python launcher and dock icons from files"
+    },
+    {
+      "author": "carlos",
+      "sha": "48448d817c55e1aa6a5f6b90a7f7c538c4e8c470",
+      "subject": "Measure the updated Python, QS Bar and Shima items"
+    },
+    {
+      "author": "carlos",
+      "sha": "00a7d91d5593893c738a6b46c998be523730dd84",
+      "subject": "Follow the update notification choice in QS Bar and Python"
+    },
+    {
+      "author": "carlos",
+      "sha": "ae9d8bb3c8904b48509fba46e96e5ab5c8926f4e",
+      "subject": "Share Bluetooth discovery between Python's popups"
+    },
+    {
+      "author": "carlos",
+      "sha": "df5bd696990c8392412c15baba9fc606c5fd8c21",
+      "subject": "Load Python's theme icons from files"
+    },
+    {
+      "author": "carlos",
+      "sha": "968a2866d70db47ce52e2aeefe79d38637044ab8",
+      "subject": "Let Python's Matugen choice replace preset colours"
+    },
+    {
+      "author": "carlos",
+      "sha": "490a79a6d224196fc9bfb20b6f1e584f05dbae8d",
+      "subject": "Bring Python's media, blur and network fixes from unstable"
+    },
+    {
+      "author": "carlos",
+      "sha": "fe1c7e781198d28471e8060016abc6c718d76bce",
+      "subject": "Add the subshells"
+    }
+  ],
+  "schema": 1,
+  "upstream": [
+    {
+      "author": "ilyamiro",
+      "sha": "decff4a8f1a75095ed26449d7cc7ea2a9aeaa86a",
+      "subject": "feat(widgets): opacity slider fades only the widget background",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/decff4a8f1a75095ed26449d7cc7ea2a9aeaa86a"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "e1a1776fa254bd8b578341f3a13c84ae894dd86f",
+      "subject": "feat(bar): microphone module, circle volume style and ring thickness setting",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/e1a1776fa254bd8b578341f3a13c84ae894dd86f"
+    },
+    {
+      "author": "Goutham Krishna",
+      "sha": "755e159602b3b0cd30a7639841d5b58cfacdfcb5",
+      "subject": "fix(network): respect the selected tab when opening popup (#656)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/755e159602b3b0cd30a7639841d5b58cfacdfcb5"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "486675652260c9ea86056f23303b3092657fc3af",
+      "subject": "feat(bar): wave style for the volume and microphone modules",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/486675652260c9ea86056f23303b3092657fc3af"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "34dff0ffad425eeef6fb5289ba8c8e26173cd68d",
+      "subject": "feat(media): add mini bar style with accent pill, album art and playback time",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/34dff0ffad425eeef6fb5289ba8c8e26173cd68d"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f24267b60052690926173c6ee879568f0569f294",
+      "subject": "feat(bar): wellbeing screen time module with pill, text, circle and wave styles",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f24267b60052690926173c6ee879568f0569f294"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f6bfee59ba483aa66a7a6bc8d3650028fb3dcbb9",
+      "subject": "feat(bar): ring thickness setting for the wellbeing module",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f6bfee59ba483aa66a7a6bc8d3650028fb3dcbb9"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c3b15af7a9ef1d528a32fdc8e045891a4293352b",
+      "subject": "feat(bar): custom accent colors with a reusable color picker supporting hex, RGB and HSL",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c3b15af7a9ef1d528a32fdc8e045891a4293352b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d677af94639baebf778a7c1d88bfe271d6f257bc",
+      "subject": "perf(wallpaper): load cached thumbnails in grid and gallery cards and sharpen the selected gallery card",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d677af94639baebf778a7c1d88bfe271d6f257bc"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "39664d3a6e974c60466c3d4b39320ea105cc8d0f",
+      "subject": "fix(wallpaper): focus the first item when the current wallpaper is not in the wallpaper folder",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/39664d3a6e974c60466c3d4b39320ea105cc8d0f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f300b79bd44e6f58ff4ac008c74778e48d12b75f",
+      "subject": "feat(update): add update engine foundation with object store and versioned trees",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f300b79bd44e6f58ff4ac008c74778e48d12b75f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "fd9197b363167566c5daed8bcb1828e9d3ee05ed",
+      "subject": "feat(release): build and attach an update manifest to each release",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/fd9197b363167566c5daed8bcb1828e9d3ee05ed"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5fbbecea65c03a3db8fab6a2abb471cae6b3575f",
+      "subject": "feat(update): stage releases in the background with per-file downloads and tier detection",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5fbbecea65c03a3db8fab6a2abb471cae6b3575f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ac33d38efcd40a442fb45a50e7286ece2fc71d98",
+      "subject": "feat(update): activate updates at shell start with migrations, rollback and telemetry",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ac33d38efcd40a442fb45a50e7286ece2fc71d98"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b7194b564a242ee7f13ce7fba9e536c496b1f076",
+      "subject": "feat(install): deploy into versioned trees shared with the self-updater",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b7194b564a242ee7f13ce7fba9e536c496b1f076"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ca16ba7495ea01e999a7ef6bc88e633a4bfad502",
+      "subject": "feat(cli): add serpantinum update with check, status and rollback",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ca16ba7495ea01e999a7ef6bc88e633a4bfad502"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "3966073b826c030d8eaf0329cf1632113be3e5ad",
+      "subject": "feat(updater): show background update progress and restart to update in the shell",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/3966073b826c030d8eaf0329cf1632113be3e5ad"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "e21dd9133ad3d4feb5a9a4ccb030e8492d49f54f",
+      "subject": "docs: describe automatic updates and serpantinum update",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/e21dd9133ad3d4feb5a9a4ccb030e8492d49f54f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f9832361b48b0d3b87e36da7bb05fe62b54cf3c3",
+      "subject": "fix(update): detect external install kind from running tree before user base",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f9832361b48b0d3b87e36da7bb05fe62b54cf3c3"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "370dec0c040210de3662579a7a8b8a3eef09f9d9",
+      "subject": "fix(update): preserve rollback versions in check output and notification",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/370dec0c040210de3662579a7a8b8a3eef09f9d9"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6811a4e8e518e6f169962075a11d64770f22a022",
+      "subject": "fix(install): remove plain-file daemons on uninstall and report failed command links",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6811a4e8e518e6f169962075a11d64770f22a022"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "3aca33b1be3aa4fa09dd68e552e5be23ad49e79b",
+      "subject": "fix(update): skip the crash rollback when the session is ending",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/3aca33b1be3aa4fa09dd68e552e5be23ad49e79b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5dd591f1f109e6387e02517ac856c5deec95f136",
+      "subject": "fix(updater): repair command links, find a terminal for password prompts and shorten the download label",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5dd591f1f109e6387e02517ac856c5deec95f136"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "17205a690ca755541793ec5bfc43abeef27d5299",
+      "subject": "ci: attach the update manifest to each release",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/17205a690ca755541793ec5bfc43abeef27d5299"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "74f0a01c8ea3855f46683442eb07ee541182b51d",
+      "subject": "docs: describe command link repair, terminal fallback and logout handling",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/74f0a01c8ea3855f46683442eb07ee541182b51d"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "9b0bea29a673c8e367aa0b052a76075a440ee54c",
+      "subject": "fix(updater): close settings when repair opens the terminal",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/9b0bea29a673c8e367aa0b052a76075a440ee54c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "9dafd49158fa301cedbae40d58b4ebba91d83f60",
+      "subject": "fix(presets): render liquid glass correctly in captured widget previews",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/9dafd49158fa301cedbae40d58b4ebba91d83f60"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "811f4da460d3c9738827070f9bcf8ead0d798cfe",
+      "subject": "docs(telemetry): describe the update report and its method field",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/811f4da460d3c9738827070f9bcf8ead0d798cfe"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "039227833f3b1197b5929486e2a9c0f5d655ca3d",
+      "subject": "feat(presets): growth-aware trending score and a fresh picks sidebar for new presets with traction",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/039227833f3b1197b5929486e2a9c0f5d655ca3d"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5f669090484c2732f3cee8480ec8e1422d0d39fb",
+      "subject": "feat(presets): suggest newer and smaller growing presets outside the trending page",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5f669090484c2732f3cee8480ec8e1422d0d39fb"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c36e58b7460696c59dccbad878b92a9619717b7e",
+      "subject": "style(presets): wider gallery with five columns and full names and stats in suggestions",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c36e58b7460696c59dccbad878b92a9619717b7e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "e44809eb75e6a3b07d877280c442e39c6c3a87b6",
+      "subject": "style(presets): keep the suggestions panel pinned beside the whole page and show 8 entries",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/e44809eb75e6a3b07d877280c442e39c6c3a87b6"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5649794a1fe9143a03a5bcd30f38a1ed4b639852",
+      "subject": "fix(presets): put the suggestions panel back beside the preset rows and keep it in view while scrolling",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5649794a1fe9143a03a5bcd30f38a1ed4b639852"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "2482396b12e5cb180762619d47d813dce8676f9f",
+      "subject": "fix(presets): let the suggestions panel scroll with the preset list",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2482396b12e5cb180762619d47d813dce8676f9f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d694e2b0d8f49df26a0c8720bd72fe99c9d7091a",
+      "subject": "style(presets): show 10 suggestions",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d694e2b0d8f49df26a0c8720bd72fe99c9d7091a"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "95b5f805b0360bf1c79bb8a3733b61266c1f9af8",
+      "subject": "feat(presets): allow up to 10 images in shared presets and refuse sharing presets with more",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/95b5f805b0360bf1c79bb8a3733b61266c1f9af8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "fe972efd384432cb50333ff12896c9aa452afc70",
+      "subject": "feat(presets): rank suggestions by a steeply decaying recent activity score",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/fe972efd384432cb50333ff12896c9aa452afc70"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "0463e82c5c6407d7ca47ca321ab37ef9e2b44435",
+      "subject": "feat(widgets): uptime and calendar widgets and a cover variant for the music widget",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/0463e82c5c6407d7ca47ca321ab37ef9e2b44435"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "13bbb0d3fa575ea28a6bd85fbb688647ae42c177",
+      "subject": "feat(widgets): duplicate button in the widget redactor",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/13bbb0d3fa575ea28a6bd85fbb688647ae42c177"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "999cedd99709fd5f78a1d9549d5bca27eddb1bf8",
+      "subject": "feat(widgets): show visualizer toggle for the full and cover music widgets",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/999cedd99709fd5f78a1d9549d5bca27eddb1bf8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "29c7c01f283a7383df9682011ad2911553386798",
+      "subject": "feat(widgets): month variant for the calendar widget, restyled date header and week number",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/29c7c01f283a7383df9682011ad2911553386798"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "4795a40b26cee7186565d63733c6641cac706753",
+      "subject": "fix(i18n): add missing launcher layout, Gentoo and wallpaper pack translations",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/4795a40b26cee7186565d63733c6641cac706753"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d0b676a31fa56df1a23af243859731bee0fbfed8",
+      "subject": "fix(update): restart into the active tree after rollback from the CLI",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d0b676a31fa56df1a23af243859731bee0fbfed8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d38524202ea7d2dded3f1d37300b60d7a1b5d83c",
+      "subject": "fix(update): report up to date when the latest release has no manifest",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d38524202ea7d2dded3f1d37300b60d7a1b5d83c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ae8ebb2dcca75a52c1ddf28e002f72e4bccb8926",
+      "subject": "fix(config): turn do not disturb off by default",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ae8ebb2dcca75a52c1ddf28e002f72e4bccb8926"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "e4141c8707e00920bf4fa32c620924cf98da79d0",
+      "subject": "fix(whatsnew): skip the popup after rolling back to an older release",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/e4141c8707e00920bf4fa32c620924cf98da79d0"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "2d6d6fd22c061903972d18f4f44f0f2ef041bd81",
+      "subject": "feat(updater): leave updates to serpantinum update when automatic updates are off and restyle the rollback banner",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2d6d6fd22c061903972d18f4f44f0f2ef041bd81"
+    },
+    {
+      "author": "Illia Miroshnichenko",
+      "sha": "2b5bc7877f5125b62e483c28eb68eb0a7c3c2e04",
+      "subject": "Merge pull request #662 from ilyamiro/feat/self-update",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2b5bc7877f5125b62e483c28eb68eb0a7c3c2e04"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "4fcf722721cc5d7240f518fa531c5bbb77c5df72",
+      "subject": "feat(whatsnew): add 2.7.0 release notes",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/4fcf722721cc5d7240f518fa531c5bbb77c5df72"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "2a1613165bc09193a363442b43a0f94990af6246",
+      "subject": "chore: release 2.7.0",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2a1613165bc09193a363442b43a0f94990af6246"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "638e3e90ece4ba6fad2096d79909debc7def7f50",
+      "subject": "fix(updater): stop warning about missing status and last notified files",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/638e3e90ece4ba6fad2096d79909debc7def7f50"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f1b495758f071094994f606423def9e2180b8d3f",
+      "subject": "feat(widgets): restyle the full weather widget and fix the calendar wind unit",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f1b495758f071094994f606423def9e2180b8d3f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "a933ec34165a0e7b2dc13eebcd434773133da5ba",
+      "subject": "chore: update flake.lock",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/a933ec34165a0e7b2dc13eebcd434773133da5ba"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c98862a6877810f755b1a9efbfa4f96248cfcdba",
+      "subject": "fix(cli): ignore inherited SERPANTINUM_DIR from old or pruned install trees",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c98862a6877810f755b1a9efbfa4f96248cfcdba"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "25d71ca5ec26303122e090216eb64b390f8717b0",
+      "subject": "feat(widgets): add material weather face and restore the original full face",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/25d71ca5ec26303122e090216eb64b390f8717b0"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c66e1dce8f19ba6f97ec223414e0cc45179a06fb",
+      "subject": "style(widgets): give calendar week days the weather hour tile look",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c66e1dce8f19ba6f97ec223414e0cc45179a06fb"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c795653f1398832fc288ff614add74d166346796",
+      "subject": "fix(update): keep install trees the running shell still uses until it restarts",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c795653f1398832fc288ff614add74d166346796"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "907bd884395352a0e2f4af675d8fdb8e2dee2b23",
+      "subject": "style(widgets): enlarge and rebalance the calendar face header",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/907bd884395352a0e2f4af675d8fdb8e2dee2b23"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c50d4bff8fb335fc8661f138345870ac97692317",
+      "subject": "style(widgets): rebalance the cover music face seek bar and visualizer",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c50d4bff8fb335fc8661f138345870ac97692317"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "e50340b83dc7d6e1347c1ba6fc51049f242f7640",
+      "subject": "feat(widgets): add christmas decorations to calendar, uptime and cover music faces",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/e50340b83dc7d6e1347c1ba6fc51049f242f7640"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "da8319d5c555602557283b402fb9a3301827e6b1",
+      "subject": "style(widgets): give the material user face fuller christmas decorations",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/da8319d5c555602557283b402fb9a3301827e6b1"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d87c37dcacbb2df054404a6f4d35b502f9eb82f0",
+      "subject": "fix(bar): default the mic accent to mauve to match volume",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d87c37dcacbb2df054404a6f4d35b502f9eb82f0"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "504e786d86d614f267985121bdbdebe403ff41b1",
+      "subject": "fix(guide): take bar layout editor module colors from their default accents",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/504e786d86d614f267985121bdbdebe403ff41b1"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "feac3a769519ee4e8d95143da3c63b3fbe937c5e",
+      "subject": "fix(marquee): keep multi-line titles on a single line",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/feac3a769519ee4e8d95143da3c63b3fbe937c5e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f80e29a93a8e7688c1b988b9a0c3230f9ac393da",
+      "subject": "style(bar): give the wellbeing pill more horizontal padding",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f80e29a93a8e7688c1b988b9a0c3230f9ac393da"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "372c30cbf85f2275d70d66ac2782d357375de234",
+      "subject": "fix(bar): stop tray style previews from opening the real tray menu",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/372c30cbf85f2275d70d66ac2782d357375de234"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "825782c9b63fc77b5d6a1157a84d031b5c261a7b",
+      "subject": "perf(wallpaper): drop thumbnail generation and load original images in grid and gallery cards",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/825782c9b63fc77b5d6a1157a84d031b5c261a7b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "2d3cd9cce11f4e52631519af253f962f1fb86b92",
+      "subject": "chore(wallpaper): remove the leftover thumbnail cache when the picker opens",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2d3cd9cce11f4e52631519af253f962f1fb86b92"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "e55983fc21c56b34bfb6a3d8d62409cb09f2be63",
+      "subject": "feat(lock): duplicate, background-only opacity and arrow key nudging in the lockscreen editor",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/e55983fc21c56b34bfb6a3d8d62409cb09f2be63"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b35401cd0f031a49639e32254b2f0312897b9165",
+      "subject": "fix(widgets): hide the weather location in preset previews",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b35401cd0f031a49639e32254b2f0312897b9165"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "944531d718ae2cca4b2d4eab1527b375a2d31518",
+      "subject": "feat(presets): ship the preset's font when it isn't bundled with Serpantinum",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/944531d718ae2cca4b2d4eab1527b375a2d31518"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c54105d1088ad1d4cba3f6ffebcde1843d937bef",
+      "subject": "feat(widgets): add wellbeing desktop widget with default, compact, circle and week variants",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c54105d1088ad1d4cba3f6ffebcde1843d937bef"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "347df05ac4cabe38642606eb3a6f0911be3c9e30",
+      "subject": "fix(widgets): Pixel-style overlapping digits with equal row widths in the Material clock",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/347df05ac4cabe38642606eb3a6f0911be3c9e30"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "aad5da611c9b9ceb37f158330f566fa2cbecdfc3",
+      "subject": "feat(whatsnew): add 2.7.1 release notes",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/aad5da611c9b9ceb37f158330f566fa2cbecdfc3"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "dd2d9529ba0cd284124b58240cdc83bb2df9533f",
+      "subject": "chore: release 2.7.1",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/dd2d9529ba0cd284124b58240cdc83bb2df9533f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c40b5458811a005368c56277a3731ef1e830ca5c",
+      "subject": "fix(presets): bake the quickshell path into the preset link handler so it works outside the wrapper's PATH",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c40b5458811a005368c56277a3731ef1e830ca5c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "1ba6ec1a32ef7349f0fd9ee79b88f546a22565e7",
+      "subject": "feat(widgets): add compact variant for the GitHub widget",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/1ba6ec1a32ef7349f0fd9ee79b88f546a22565e7"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "2a10edabc6e21bf3767e798c121d71d4de2d591d",
+      "subject": "fix(widgets): refresh the Material clock cut-out when a 1 appears in a row",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2a10edabc6e21bf3767e798c121d71d4de2d591d"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "070e618abc9741930fc3ba22ae85f44298286a8c",
+      "subject": "fix(widgets): use the theme accent instead of the weather color in the Material weather face",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/070e618abc9741930fc3ba22ae85f44298286a8c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "433541b3d82b174d834699acbf2e00321ab9ae9c",
+      "subject": "fix(settings): keep the requested tab when the last-tab restore loads after first open",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/433541b3d82b174d834699acbf2e00321ab9ae9c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d3dff6d078eb739cb877ebb186e4bafe0444adc1",
+      "subject": "feat(presets): show more presets from the same author on the preset page",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d3dff6d078eb739cb877ebb186e4bafe0444adc1"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6a29962f5d1635148f702028d69c86dbd2560bf0",
+      "subject": "fix(widgets): show the Material clock in preset snapshots",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6a29962f5d1635148f702028d69c86dbd2560bf0"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "838617d5f445b1f65085bf454ad56fba4c5bbeca",
+      "subject": "style(widgets): add a drop shadow to the Material clock face",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/838617d5f445b1f65085bf454ad56fba4c5bbeca"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c991425dc372331f8848728af971aa2a65e0583a",
+      "subject": "feat(widgets): add a font size control to the simple lyrics face",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c991425dc372331f8848728af971aa2a65e0583a"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "3285d4e51de4a68a16b32e016b7af3b39b1aecca",
+      "subject": "feat(widgets): show the simple lyrics font size as a percentage",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/3285d4e51de4a68a16b32e016b7af3b39b1aecca"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b9624463ac672434392391cf012a4a448f411202",
+      "subject": "feat(widgets): add the font size control to the lyrics face",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b9624463ac672434392391cf012a4a448f411202"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "edd2232e5c7b265a8f2ccbb970035b68bb8d9e19",
+      "subject": "fix(wallpaper): skip search results whose full image can't be downloaded",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/edd2232e5c7b265a8f2ccbb970035b68bb8d9e19"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "1ea5a1f85b80c968399c49c2dfa2be0f63d5792b",
+      "subject": "feat(wallpaper): rename DuckDuckGo provider to web search and fall back to Bing when rate limited",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/1ea5a1f85b80c968399c49c2dfa2be0f63d5792b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c7b54a2490dd326fa2106266e24fde4eecd3079e",
+      "subject": "perf(presets): make preset saving non-blocking with async captures and incremental list updates",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c7b54a2490dd326fa2106266e24fde4eecd3079e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "30093e2c2319176f3e95ab580a5e5c6bf9fc5a1a",
+      "subject": "fix(lock): keep the editor chrome on the last selection while it fades out",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/30093e2c2319176f3e95ab580a5e5c6bf9fc5a1a"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "4839b5ea05e50aafa4ac2875ed04c112923aa81e",
+      "subject": "fix(presets): keep offscreen capture stages clipped and non-interactive",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/4839b5ea05e50aafa4ac2875ed04c112923aa81e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "489b7ede71fd3c5185f915b5809d665c09d5dcba",
+      "subject": "fix(buttons): let wheel events pass through click buttons to scrollable parents",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/489b7ede71fd3c5185f915b5809d665c09d5dcba"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "dc361a15b316b98f010904cc41a8f200c6adf34e",
+      "subject": "fix(presets): harden async preset captures, tab keep-alive, and lockscreen preview rendering",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/dc361a15b316b98f010904cc41a8f200c6adf34e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5a3021bf578321bbc3911fb962212ccfb87e3cad",
+      "subject": "fix(website): stop clipping card shadows in supported platforms and star history",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5a3021bf578321bbc3911fb962212ccfb87e3cad"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "888fda381f961dcceac9b3c22f3d1cd18732d8a8",
+      "subject": "fix(location): resolve localized city names and drop Unknown placeholders",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/888fda381f961dcceac9b3c22f3d1cd18732d8a8"
+    },
+    {
+      "author": "Mr_Model",
+      "sha": "b3494232417101326f79b1767aed108f276343b7",
+      "subject": "fix(weather): retry Open-Meteo through the public host when the API host is unreachable",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b3494232417101326f79b1767aed108f276343b7"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "33f1da3012bad13c71484cc171c1024df016874e",
+      "subject": "style(theme): redesign app issue popup with a tinted header and bottom-right actions",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/33f1da3012bad13c71484cc171c1024df016874e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "1d0e845f4494d2641ea2844e47b1fc2f1e612f69",
+      "subject": "style(theme): move app issue popup actions below the code block",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/1d0e845f4494d2641ea2844e47b1fc2f1e612f69"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "a6a8d4ffbb0d175f125407de21fae7f48f8896aa",
+      "subject": "perf(widgets): stop usage graph animations once further frames are invisible",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/a6a8d4ffbb0d175f125407de21fae7f48f8896aa"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c10795d95fc63f00b9f0cbae9f34876c03fc64d3",
+      "subject": "feat(website): add a My presets filter to the presets page",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c10795d95fc63f00b9f0cbae9f34876c03fc64d3"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "a517e9582ed5ad39e2f62bf14e331a97c72b08e2",
+      "subject": "chore(aur): bundle Ski 0.7.5",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/a517e9582ed5ad39e2f62bf14e331a97c72b08e2"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5722717ff488fe196a0b600ae73bfd88b46c98f6",
+      "subject": "chore(install): require Ski 0.7.5",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5722717ff488fe196a0b600ae73bfd88b46c98f6"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "0147367dac9aa810b45c1d83d347988b063f16b0",
+      "subject": "fix(update): take the fallback Ski requirement from the bundled PKGBUILD version",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/0147367dac9aa810b45c1d83d347988b063f16b0"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "1171dea606be03dfec5cad25757f8119f6d81559",
+      "subject": "fix(guide): truncate long preset names and drop the snake from the install popup",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/1171dea606be03dfec5cad25757f8119f6d81559"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b20a2c6ece71a187f5485e3a361d2fc8a692453e",
+      "subject": "chore: update flake.lock",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b20a2c6ece71a187f5485e3a361d2fc8a692453e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "4f67c682c2158c1af89717f6551b4e28a328635a",
+      "subject": "perf: stage preset application and reduce redundant updates",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/4f67c682c2158c1af89717f6551b4e28a328635a"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "4ef0ea2e008103beb93ac418e65fcd830b9c3f2f",
+      "subject": "perf(widgets): optimize widget redactor and desktop menu open",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/4ef0ea2e008103beb93ac418e65fcd830b9c3f2f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "a87d45e9dec70c327bccbf42c56cb26b07e8e3e5",
+      "subject": "fix(widgets): use a shared selection frame in the widget redactor",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/a87d45e9dec70c327bccbf42c56cb26b07e8e3e5"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "679f3e01d5706916969908cb51bce777f947e726",
+      "subject": "chore(aur): bundle Ski 0.7.6",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/679f3e01d5706916969908cb51bce777f947e726"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "561c22bf8ef79e7d4f45116b413ecaf35c3426be",
+      "subject": "chore(install): require Ski 0.7.6",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/561c22bf8ef79e7d4f45116b413ecaf35c3426be"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f4de0874cc6539f7968502d9e614c8492c20261f",
+      "subject": "fix(widgets): scale Material clock cut-out samples and ceil layer texture sizes",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f4de0874cc6539f7968502d9e614c8492c20261f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "251577765a7f7338472c29166a38d335aa04ece4",
+      "subject": "fix(presets): apply wallpaper before settings and suppress duplicate Matugen generation",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/251577765a7f7338472c29166a38d335aa04ece4"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "125bb2c8379d22dfd8ea8a1ffcc062df2dcfb4fe",
+      "subject": "feat(presets): mix new presets into trending with guaranteed views, faster decay and cheaper D1 reads",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/125bb2c8379d22dfd8ea8a1ffcc062df2dcfb4fe"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6de75a065c620993a9ed6686af7380c6f085f445",
+      "subject": "fix(presets): space new preset slots 3 to 6 cards apart at random",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6de75a065c620993a9ed6686af7380c6f085f445"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b19ba68828bc242ce358b33dbed663efa47288b0",
+      "subject": "fix(presets): place new preset slots every 3 to 6 cards",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b19ba68828bc242ce358b33dbed663efa47288b0"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "3b8f0f74a19c98c7cc16a81c4712b6bcbab2cbf8",
+      "subject": "feat(presets): serve the API from api.serpantinum.dev",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/3b8f0f74a19c98c7cc16a81c4712b6bcbab2cbf8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "7a2b78b300735642c0bd3b8c0535825d2e11e498",
+      "subject": "fix(website): keep presets on workers.dev until api.serpantinum.dev propagates",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/7a2b78b300735642c0bd3b8c0535825d2e11e498"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c37ec253c65269c615579fb78f45f1b852923d75",
+      "subject": "feat(presets): restore list and scroll when returning from a preset and keep the last row full",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c37ec253c65269c615579fb78f45f1b852923d75"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b96832f171c542a5f2c337947b299360cf26ded8",
+      "subject": "perf: fix gallery zero-height init lag and throttle festive animations",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b96832f171c542a5f2c337947b299360cf26ded8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "1dc3b821ad183ceb9cb740eb1bcc202e6dc8a97a",
+      "subject": "feat: add video widget face with video file picker",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/1dc3b821ad183ceb9cb740eb1bcc202e6dc8a97a"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6793b05726e62beb5a653427a762e55d1883dfc6",
+      "subject": "feat(bar): add bar dock module with settings and app picker popup",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6793b05726e62beb5a653427a762e55d1883dfc6"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "479b767faf46830ee7d340aa08d1eaba1596ad58",
+      "subject": "fix(bar): refine bar dock card layout and gate icon tiles on distinctPills",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/479b767faf46830ee7d340aa08d1eaba1596ad58"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c51b20cd09d39b4bb3ab4becd07769207691c3c2",
+      "subject": "feat(presets): move the site and shell to api.serpantinum.dev",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c51b20cd09d39b4bb3ab4becd07769207691c3c2"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d8990bab92916c9d921a5f4fd4381be6cff1b6f7",
+      "subject": "feat(whatsnew): add 2.7.2 release notes",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d8990bab92916c9d921a5f4fd4381be6cff1b6f7"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "9033d0355bf12d1bfda805ad45cfec5847bc75b4",
+      "subject": "chore: release 2.7.2",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/9033d0355bf12d1bfda805ad45cfec5847bc75b4"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "080005ae8f91417890b4ed3dd296016ae090b788",
+      "subject": "perf: consolidate widget host window and cut idle shader and spectrum redraws",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/080005ae8f91417890b4ed3dd296016ae090b788"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "80b4cc53541660312363597e82000394580c1c4e",
+      "subject": "fix: remove duplicate signal handlers in WallpaperBlur",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/80b4cc53541660312363597e82000394580c1c4e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d5aabf772619327d1f30f0cfb26787876bc00f69",
+      "subject": "perf(website): optimize front page rendering and snake pointer responsiveness",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d5aabf772619327d1f30f0cfb26787876bc00f69"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "815a90be090e86ecdae7a8e16520c9f3a7db7801",
+      "subject": "perf(presets): optimize preset view loading and preview delivery",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/815a90be090e86ecdae7a8e16520c9f3a7db7801"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "cd4422aaf423886604736ecf19f11a731eba29ea",
+      "subject": "feat(bar): add Prism shader look and style selector for focus module",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/cd4422aaf423886604736ecf19f11a731eba29ea"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c14c32432125ef76546b62253a037d79a3c15d1c",
+      "subject": "perf: reuse Matugen palettes across mode switches and batch Night Light toggles",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c14c32432125ef76546b62253a037d79a3c15d1c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c051852905dc0d74740462f07403d7745eef6375",
+      "subject": "fix(install): preserve symlinked config directories during deployment",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c051852905dc0d74740462f07403d7745eef6375"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "7be29b59b3500f67485365ce8707db0cdb5264a1",
+      "subject": "fix: resolve crossThickness binding loop in FocusFace",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/7be29b59b3500f67485365ce8707db0cdb5264a1"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6a802b4dc49b2860360f8c0177364f2ecf60d7c5",
+      "subject": "fix: silence missing current_widget FileView warnings in Bar and Main",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6a802b4dc49b2860360f8c0177364f2ecf60d7c5"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "081f58338198adf7fc28ad12e49ff1e072d38dc5",
+      "subject": "fix(guide): unload dock subsettings when dock is disabled",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/081f58338198adf7fc28ad12e49ff1e072d38dc5"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b927648a4211f30e53e123984be1714be4a776c8",
+      "subject": "fix(website): smooth snake stop deceleration and natural cursor lingering",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b927648a4211f30e53e123984be1714be4a776c8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "138b1d503d76c6276635c3fd33c609396405ee51",
+      "subject": "perf: optimize GuidePopup, all guide tabs, and shared controls for RAM and CPU",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/138b1d503d76c6276635c3fd33c609396405ee51"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "739eff333b7855b7d46ed4d26fe7cce67c5ef66f",
+      "subject": "fix: guard Dropdown search field refs now that it's loaded lazily",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/739eff333b7855b7d46ed4d26fe7cce67c5ef66f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "fcd54f78ebe3ed645e9596bf49495b8446791b36",
+      "subject": "perf(wallpaper): optimize WallpaperPicker and classic, grid, and gallery looks",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/fcd54f78ebe3ed645e9596bf49495b8446791b36"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6749da3c0569052d37577a6fbffbee803b27ea31",
+      "subject": "perf: optimize SystemPanel, NotificationBox, and shared blur/mask controls",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6749da3c0569052d37577a6fbffbee803b27ea31"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "cdcef2ff28e587abc2a79efdc56fd386471b4068",
+      "subject": "fix(nix): update serpantinum-gamma 0.7.1 cargoHash",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/cdcef2ff28e587abc2a79efdc56fd386471b4068"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c1453b3d841da49979001be3a7ee46e13f67cafa",
+      "subject": "perf(media): optimize MusicPopup, audio/lyrics components, and media scripts",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c1453b3d841da49979001be3a7ee46e13f67cafa"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "73fade2c3c61354de78d8a5b29cf43db35fea0a7",
+      "subject": "fix(daemon): filter noisy Quickshell D-Bus MPRIS and SNI watcher warnings",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/73fade2c3c61354de78d8a5b29cf43db35fea0a7"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "4303093e173b79acd49884dfbd8c6e66a11dd806",
+      "subject": "perf(presets): rebuild the new preset pool at most hourly",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/4303093e173b79acd49884dfbd8c6e66a11dd806"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "2622f997a59e8bd42fbb78eb31debecb9c4a3c2b",
+      "subject": "perf: optimize calendar popup, dashboard, and festive rendering",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2622f997a59e8bd42fbb78eb31debecb9c4a3c2b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "db8cd76e0183e262addceb147bec1978daf80520",
+      "subject": "perf(volume): optimize VolumePopup and shared slider/switch controls for RAM and CPU",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/db8cd76e0183e262addceb147bec1978daf80520"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "9e9bbd4767b1b687d2098925281156f48ef92276",
+      "subject": "perf(network): optimize NetworkPopup, shared button controls, and Bluetooth profile polling",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/9e9bbd4767b1b687d2098925281156f48ef92276"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "990d7b023e8e4f5637c1febf7f44917df3ab6b96",
+      "subject": "perf: optimize launcher views, glass shader culling, and search",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/990d7b023e8e4f5637c1febf7f44917df3ab6b96"
+    },
+    {
+      "author": "Miskat Ahmmed",
+      "sha": "2ae7ec9600a9851877e368d35cdb145ec7a028f2",
+      "subject": "fix(datetime): format hours in 12h mode when AM/PM is separated (#676)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2ae7ec9600a9851877e368d35cdb145ec7a028f2"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "9b8e046b447635cad6389f26dd19ad3a79035744",
+      "subject": "feat(wallpaper): allow drag scrolling in gallery picker style",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/9b8e046b447635cad6389f26dd19ad3a79035744"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "08e2996067321e6e31a6c096072b754f5d8d278f",
+      "subject": "feat(bar): drag to reorder bar dock apps in a dock-style editor",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/08e2996067321e6e31a6c096072b754f5d8d278f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ae296a302ef4aece5fef5b84d0b6bce56a8cbf86",
+      "subject": "perf: optimize widgets, widget redactor, and festive decor for RAM and CPU",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ae296a302ef4aece5fef5b84d0b6bce56a8cbf86"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "e8f69832b00a3f73eff205c7c8b150edfc4832bd",
+      "subject": "fix(visualizer): emit level changes so widget visualizers keep animating",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/e8f69832b00a3f73eff205c7c8b150edfc4832bd"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "aa989c32090918062aeae286ab0fa9b4d734f3e8",
+      "subject": "style(popouts): connect desktop and dock menu boxes into one surface",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/aa989c32090918062aeae286ab0fa9b4d734f3e8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "dc96206a0b8f583fc60bc29900757033b441ccf5",
+      "subject": "fix(wallpaper): let gallery card clicks reach cards after drag scrolling change",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/dc96206a0b8f583fc60bc29900757033b441ccf5"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "97cf2c524184327722ae4dc4b8ec643949c29a5b",
+      "subject": "chore(aur): bundle Ski 0.7.7",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/97cf2c524184327722ae4dc4b8ec643949c29a5b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "14ea25bda3d895c696cbc7f235ed5eb99a292bf8",
+      "subject": "chore(install): require Ski 0.7.7",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/14ea25bda3d895c696cbc7f235ed5eb99a292bf8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6890fb71a4597de00970fe0544a7d68b78b66e47",
+      "subject": "feat(presets): add author leaderboard with downloads, likes, and trending sorts",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6890fb71a4597de00970fe0544a7d68b78b66e47"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6fdc796130eb492a3c4653ff8b6342f441c1abd4",
+      "subject": "fix: avoid undefined Connections.target bindings for activeToplevel",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6fdc796130eb492a3c4653ff8b6342f441c1abd4"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "16a141eb7fef354ff78637f8199311547bde5e41",
+      "subject": "perf(presets-worker): lower author leaderboard cache and snapshot TTL to 2m",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/16a141eb7fef354ff78637f8199311547bde5e41"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "2a7b27ccfe43bf70c0c5d68ef8073a5f7fc2b8da",
+      "subject": "perf(presets): set 5m author leaderboard TTL and version-cached previews",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2a7b27ccfe43bf70c0c5d68ef8073a5f7fc2b8da"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "21bb79929aa3decf96f1fc72c5ffdd4bd45313e4",
+      "subject": "perf(workspaces): drive morph spin, springs, and shape morphs with pause-stepped motion",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/21bb79929aa3decf96f1fc72c5ffdd4bd45313e4"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c4c8279fb2f16ecd746943e6ec9233be6689d6f7",
+      "subject": "fix(mango): open launcher and popups on the focused monitor",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c4c8279fb2f16ecd746943e6ec9233be6689d6f7"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "9348a7cfa705e895a0fac876b00d57de0a94404b",
+      "subject": "chore: pin serpantinum-core 0.9.1",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/9348a7cfa705e895a0fac876b00d57de0a94404b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "0cd0f8326354471e6240b9b098b7c357d07b05ed",
+      "subject": "fix(guide): show 12h AM/PM and drop fake seconds in time style previews",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/0cd0f8326354471e6240b9b098b7c357d07b05ed"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "39faabbeea311b06889cb765a6de2d4b5fd381c7",
+      "subject": "chore: update flake.lock",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/39faabbeea311b06889cb765a6de2d4b5fd381c7"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c7b1eb5d829c5a2c421825cb8d7e2d1ff2b3e943",
+      "subject": "feat(website): add a changelog page grouped by release with commit links",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c7b1eb5d829c5a2c421825cb8d7e2d1ff2b3e943"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "241fd4d2055c1e7fc93cd1cbf9c00edf8abb97d3",
+      "subject": "fix(theme): rebuild font cache when cached paths are gone or from another install",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/241fd4d2055c1e7fc93cd1cbf9c00edf8abb97d3"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "3f23929930a1eba6e8f63ce7b2d8684263cf74e9",
+      "subject": "feat(website): label merge commits in the changelog",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/3f23929930a1eba6e8f63ce7b2d8684263cf74e9"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5bfbff828f6f18ad20e402720040ce98fb4b8d20",
+      "subject": "perf: optimize clipboard delegates, glass culling, and hidden-state reclamation",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5bfbff828f6f18ad20e402720040ce98fb4b8d20"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "4a2265fc539d313ae00959b7420f98a54e4d20ba",
+      "subject": "fix(install): skip enabling NetworkManager when another network service is active",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/4a2265fc539d313ae00959b7420f98a54e4d20ba"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "076820da687ab94ad2b78fd7abb2bedd6bb38328",
+      "subject": "docs(website): add FAQ page and link it from the homepage",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/076820da687ab94ad2b78fd7abb2bedd6bb38328"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d9c115a0d36b49854ca47a73b9893a48c91e951f",
+      "subject": "chore(github): add detailed bug report template linking the FAQ",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d9c115a0d36b49854ca47a73b9893a48c91e951f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d9d812d69da6dc073694fb44da439e5f12f3e694",
+      "subject": "chore: pin serpantinum-core 0.10.0",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d9d812d69da6dc073694fb44da439e5f12f3e694"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f1e2d09fce3bfbe359ea478b6d3ba89614d27db5",
+      "subject": "feat(bluetooth): integrate BlueZ pairing agent in shell and settings",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f1e2d09fce3bfbe359ea478b6d3ba89614d27db5"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "725d1331d8064dc042a32d87395cd46086ed4d64",
+      "subject": "fix(website): keep festive hero button styles when adding the FAQ note",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/725d1331d8064dc042a32d87395cd46086ed4d64"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ead92f31923d95eac52920f2faa621e8a99bd97e",
+      "subject": "feat(website): add package tabs to the changelog for core, audio and gamma",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ead92f31923d95eac52920f2faa621e8a99bd97e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "76755ed4ae57e1e02e0739be57c5fd9735be65c7",
+      "subject": "style(website): label changelog tabs with repository names",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/76755ed4ae57e1e02e0739be57c5fd9735be65c7"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "811cbec8fc7c04577b346edeff9f11dd4fe52ca7",
+      "subject": "fix(presets): pin the lockscreen panel and items to their edges or center when rescaling",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/811cbec8fc7c04577b346edeff9f11dd4fe52ca7"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "81297e91e32283a9312bd39a29d9463ad367db83",
+      "subject": "fix(music): defer art-ready layer toggles so DPR changes can't free items mid-walk (#682)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/81297e91e32283a9312bd39a29d9463ad367db83"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d0ea569a4b09c8ccb0f3c18c55d32f2821f00a47",
+      "subject": "fix(slider): break value bubble loader binding loop",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d0ea569a4b09c8ccb0f3c18c55d32f2821f00a47"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6733e3ee14c8c340e36761c956b5b7804aa68753",
+      "subject": "perf(installer): batch pacman installs and prefetch release downloads in the background",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6733e3ee14c8c340e36761c956b5b7804aa68753"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "e7adee4bdf887e59cf04ce52105ea9d63f5d78a1",
+      "subject": "fix(installer): harden prefetch fallbacks, self-update, multilib sync and TUI cleanup",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/e7adee4bdf887e59cf04ce52105ea9d63f5d78a1"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c9b61a22a0f6181fb4cbff65287021ddc17de399",
+      "subject": "chore(aur): bundle Ski 0.7.8",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c9b61a22a0f6181fb4cbff65287021ddc17de399"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "08a5d4248afe21bcc1f396875ff7e2df4073f096",
+      "subject": "chore(install): require Ski 0.7.8",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/08a5d4248afe21bcc1f396875ff7e2df4073f096"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b4bbbc5f158f3cfe94854b848d81db2129d7308f",
+      "subject": "fix(display): make monitor power toggle follow live compositor state",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b4bbbc5f158f3cfe94854b848d81db2129d7308f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "0b0567c709ec657780b500fc730631413835560d",
+      "subject": "perf(presets): open presets with one public request and prefetch on press",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/0b0567c709ec657780b500fc730631413835560d"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "be6b4d3ebb5b1227f2ee8d8533eeacddb99a0d6f",
+      "subject": "fix(volume): keep tab highlight in sync when switching tabs by click",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/be6b4d3ebb5b1227f2ee8d8533eeacddb99a0d6f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6686fad2bdb6405e82211bcf6ddb43c9564c6376",
+      "subject": "fix(presets): carry video widget clips through sharing and install",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6686fad2bdb6405e82211bcf6ddb43c9564c6376"
+    },
+    {
+      "author": "Diego Muñoz",
+      "sha": "ff07e4de5ee06a59486013479da54dba6d0a08b9",
+      "subject": "fix: resolve localized Pictures and Videos folders (#654)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ff07e4de5ee06a59486013479da54dba6d0a08b9"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "07d89913a3f235475e6cc3c5c9fd6015fca23714",
+      "subject": "fix(weather): merge bilingual CAP alerts into one notification in the system language (#688)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/07d89913a3f235475e6cc3c5c9fd6015fca23714"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5518c5727b31a967d1543fe7584c7beeb32262ec",
+      "subject": "feat(whatsnew): add 2.7.3 release notes",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5518c5727b31a967d1543fe7584c7beeb32262ec"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ab9f149ba9aae720e51079a04b3536f2c6c999cc",
+      "subject": "chore: release 2.7.3",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ab9f149ba9aae720e51079a04b3536f2c6c999cc"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ed338eed3fe4dda0df9ab3aa68139f4f0f3d827e",
+      "subject": "fix(theme): rerun matugen only when theme settings change, not on every config save",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ed338eed3fe4dda0df9ab3aa68139f4f0f3d827e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "56c938f3a8a80ba5002659d237027d7fafe8bc91",
+      "subject": "chore(aur): bundle Ski 0.7.9",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/56c938f3a8a80ba5002659d237027d7fafe8bc91"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5dff02f22ceb44b47f0f3d15fceac1083b9fa1be",
+      "subject": "chore(install): require Ski 0.7.9",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5dff02f22ceb44b47f0f3d15fceac1083b9fa1be"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "1964084ac923f781159627e45c2ab74032a26b21",
+      "subject": "perf(shell): fix stuck button flash, stop pixmap cache leaks, and gate idle timers, loaders and subscriptions",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/1964084ac923f781159627e45c2ab74032a26b21"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "7b11310b51178fd309b076faa1f4e315fd687077",
+      "subject": "perf(shell): debounce settings and audio pref writes, skip unchanged state writes, watch focus time instead of polling, and dedupe wallpaper matugen runs",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/7b11310b51178fd309b076faa1f4e315fd687077"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "9454ac8255a189c2aa5716df128822e74a6ffc75",
+      "subject": "perf(cli): fast-path hot subcommands and skip needless update-check fsyncs and status rewrites",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/9454ac8255a189c2aa5716df128822e74a6ffc75"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c66a844c4f721fc3028e56fe56ae2d7467e311c7",
+      "subject": "fix(update): fetch Ski past GitHub API rate limits and stop calling a blocked update ready",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c66a844c4f721fc3028e56fe56ae2d7467e311c7"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "24d2f4b53a11920d1767c2169f19938fdbd95b3d",
+      "subject": "fix(daemon): keep one daemon across update restarts and reloads by never deleting a held lock (#690)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/24d2f4b53a11920d1767c2169f19938fdbd95b3d"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f4c55b5489511e231bd981c29e36a92a8545ddd0",
+      "subject": "fix(daemon): move the lock and pid files to XDG_RUNTIME_DIR and take over from daemons that still use /tmp",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f4c55b5489511e231bd981c29e36a92a8545ddd0"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "4b92d77bc24466a342b34d102403080101b87824",
+      "subject": "fix(wallpapers): install into the saved wallpaper dir, list localized XDG picture dirs, and stop counting failed copies",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/4b92d77bc24466a342b34d102403080101b87824"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "039c659c80720114aaf70b7999eefeb23732ee75",
+      "subject": "fix(widgets): apply downloaded presets and open the widget editor on the focused monitor instead of the first one",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/039c659c80720114aaf70b7999eefeb23732ee75"
+    },
+    {
+      "author": "Miskat Ahmmed",
+      "sha": "b03268b2065e9be977dc453905f49a3d468c0508",
+      "subject": "feat(i18n): add Bangla translation (#689)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b03268b2065e9be977dc453905f49a3d468c0508"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b68f9ae24b1e70838279309c1b081b85506619c8",
+      "subject": "fix(i18n): add missing Bangla update requirements string",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b68f9ae24b1e70838279309c1b081b85506619c8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "046167fbc91c6c34a2c9dcd126e2a8518174dfac",
+      "subject": "fix(lyrics): replace the WeakMap word cache that segfaulted Qt 6.12 on word-synced lyrics (#691)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/046167fbc91c6c34a2c9dcd126e2a8518174dfac"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "de647faf1d3fa26121574239d53c17504bc994e9",
+      "subject": "perf(shell): gate idle loaders, timers and subscriptions, drop redundant repaints and spawns, and cheapen festive shaders",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/de647faf1d3fa26121574239d53c17504bc994e9"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ce378a85d62f2cef13c81ba8ccd39b93aa8da2a1",
+      "subject": "perf(scripts): cache the update manifest, move temp files to the runtime dir, and cut weather, theming and migration overhead",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ce378a85d62f2cef13c81ba8ccd39b93aa8da2a1"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "eb5fa2ab43673795c45883b8301273be7c5d4616",
+      "subject": "fix(wellbeing): retry reading focus time after the state file disappears instead of staying at 0",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/eb5fa2ab43673795c45883b8301273be7c5d4616"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "fd39af5c29495c5954ee5c5830a9080fd6b78f42",
+      "subject": "fix(tests): sandbox XDG_RUNTIME_DIR in installer integration tests so uninstall stops wiping the live run dir",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/fd39af5c29495c5954ee5c5830a9080fd6b78f42"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "1becfd21ee50e81f3934cd9779059e1611ef5463",
+      "subject": "perf(cli): cut command dispatch latency 2-4x with fork-free path resolution, a wider fast path, lock-marker suspend wait and fewer jq calls",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/1becfd21ee50e81f3934cd9779059e1611ef5463"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "cee7bc5ce8f556e587688ec946618e9f9e53e5d2",
+      "subject": "perf(lock): cut shatter, burn and christmas intro shader cost up to 2.4x with a coherent shard flow, 3x3 shard search and lighter noise",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/cee7bc5ce8f556e587688ec946618e9f9e53e5d2"
+    },
+    {
+      "author": "Sergi122",
+      "sha": "df95dc7527c283f212e57776bcc69b0c656626b4",
+      "subject": "fix(lyrics): no spaces between CJK syllables in word-timed lines (#693)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/df95dc7527c283f212e57776bcc69b0c656626b4"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "4549f4878be354d4412d7a90a5c8e9089bd47f5c",
+      "subject": "fix(screenshot): let the shell open the folder or settings from toast clicks so unclicked toasts no longer leave processes running (#698)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/4549f4878be354d4412d7a90a5c8e9089bd47f5c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5d0c46b5527e98b50d6deb43f48a7a31df85cd08",
+      "subject": "refactor(lyrics): search and parse lyrics with serpantinum-core lyrics instead of in QML",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5d0c46b5527e98b50d6deb43f48a7a31df85cd08"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "afdcb674e65b574dab1ea823039cfa93bcce9f1e",
+      "subject": "chore: pin serpantinum-core 0.11.0",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/afdcb674e65b574dab1ea823039cfa93bcce9f1e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "3fa8acfdb74bef45d111305e0a64c6d58383bdc8",
+      "subject": "chore: pin serpantinum-core 0.11.1",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/3fa8acfdb74bef45d111305e0a64c6d58383bdc8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "a47fcfc37db72879e35eb79a4ddad23c312a5804",
+      "subject": "fix(umbriel): switch workspaces by --index on Umbriel 1.0",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/a47fcfc37db72879e35eb79a4ddad23c312a5804"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5904e1d15d5376329b24858268ca9f955396c91e",
+      "subject": "fix(install): install Umbriel from Arch extra instead of umbriel-git",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5904e1d15d5376329b24858268ca9f955396c91e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "eb32832aff4809c3a1ad6391b68f8fa80a29d1b0",
+      "subject": "docs: drop the Umbriel note from the Arch section",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/eb32832aff4809c3a1ad6391b68f8fa80a29d1b0"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "2231186f735d83b5544f7cdeb72951d52e7161b3",
+      "subject": "fix(glass): track ancestor movement so liquid glass follows the wallpaper behind it",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2231186f735d83b5544f7cdeb72951d52e7161b3"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "444293834e726a585afd88146ba4c5b06c7afc2b",
+      "subject": "fix(website): keep author sort labels inside their buttons on mobile",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/444293834e726a585afd88146ba4c5b06c7afc2b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5a3afd1c5e4c8f1866654bb2be673d77fdd3af98",
+      "subject": "chore(aur): bundle Ski 0.7.10",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5a3afd1c5e4c8f1866654bb2be673d77fdd3af98"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "7c1f7718f4b0e4dd8e34884d9577dadeb168295c",
+      "subject": "chore(install): require Ski 0.7.10",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/7c1f7718f4b0e4dd8e34884d9577dadeb168295c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6be6a1b5ee2f8e1fa058cb8a4a4a6ddaf189a9c4",
+      "subject": "fix(calendar): keep hour pills on their slots so the strip doesn't flash a stale highlight",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6be6a1b5ee2f8e1fa058cb8a4a4a6ddaf189a9c4"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "89d0f749d21d2a638e3bc85b7afe9e25a601195a",
+      "subject": "chore(github): bump bug report version placeholder to 2.7.3",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/89d0f749d21d2a638e3bc85b7afe9e25a601195a"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "8be78455a9728ca34de932cd47f63b2407488c91",
+      "subject": "fix(tray): position icons by x/y so an alignment flip can't freeze the row width (#701)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/8be78455a9728ca34de932cd47f63b2407488c91"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "3e0924e7fe6b41e237db1021ef462d7fe82877f0",
+      "subject": "chore(aur): bundle Ski 0.7.11",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/3e0924e7fe6b41e237db1021ef462d7fe82877f0"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "3820641e3088358640eb3270d35867056207ff1f",
+      "subject": "chore(install): require Ski 0.7.11",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/3820641e3088358640eb3270d35867056207ff1f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "49197a4f4374983118da7078d823a9b22203ec59",
+      "subject": "fix(christmas): drop integer min/max from festive bulbs shader so NVIDIA's GLSL 1.20 path compiles instead of leaking (#704)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/49197a4f4374983118da7078d823a9b22203ec59"
+    },
+    {
+      "author": "Pedro Lourenço Silva",
+      "sha": "f231d6a188322b7948c0927d3fc7cc95719f4eba",
+      "subject": "fix(wallpaper): make the grid scrollbar draggable (#702)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f231d6a188322b7948c0927d3fc7cc95719f4eba"
+    },
+    {
+      "author": "Miskat Ahmmed",
+      "sha": "c8bbce942bd95b4e7fbe949bcebb3d338633e234",
+      "subject": "perf(bar): lazy-load xmas subtree and gate timelines on visibility in ActionsFace (#706)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c8bbce942bd95b4e7fbe949bcebb3d338633e234"
+    },
+    {
+      "author": "Miskat Ahmmed",
+      "sha": "bd8f78019be0d792b54180287607f02297a7d5fd",
+      "subject": "perf(bar): pause recording pulse animation when InfoFace is hidden (#707)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/bd8f78019be0d792b54180287607f02297a7d5fd"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "faf08b590b448efc32e54ae5532d9dc7d1f37c9c",
+      "subject": "perf(bar): pause christmas menu animations while the bar is auto-hidden",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/faf08b590b448efc32e54ae5532d9dc7d1f37c9c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "bc6ee9252db59cbbda7c4f3471fff1d77224135a",
+      "subject": "perf(bar): pause all festive animations once the bar is fully hidden",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/bc6ee9252db59cbbda7c4f3471fff1d77224135a"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c0d7d721649dcaccd8be00525ecf0446431898fc",
+      "subject": "fix(updater): load lazy state files so builds get confirmed and background checks run again",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c0d7d721649dcaccd8be00525ecf0446431898fc"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "22cc9021e76093ae4a589bea46a2d6512a986db2",
+      "subject": "fix(update): stop counting deliberate stops as failed starts and name commits and exit codes in rollbacks",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/22cc9021e76093ae4a589bea46a2d6512a986db2"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "3d11d84f19c038428ff60a4112912b545fd00373",
+      "subject": "fix(shell): load the first-launch and what's new markers so both run on startup again",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/3d11d84f19c038428ff60a4112912b545fd00373"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ab90c77ddab864b1f3a0c68bd19b323ed190e41b",
+      "subject": "fix(shell): skip the first launch on installs that were already used but never got its marker",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ab90c77ddab864b1f3a0c68bd19b323ed190e41b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "afeceb627b7420a635d6e830416f2ef57985b9ae",
+      "subject": "chore(tests): remove the EasyEffects migration test",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/afeceb627b7420a635d6e830416f2ef57985b9ae"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "1d2955af81cb4dfb320d4fa5116352b46544db2f",
+      "subject": "chore(audio): remove the EasyEffects migration",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/1d2955af81cb4dfb320d4fa5116352b46544db2f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "64ecf9cf1c1aa80e7d01d8449f68aaa2ce37c320",
+      "subject": "fix(lock): lock once per request, clean up freeze screenshots and relock after an unlock that was interrupted by a lock request",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/64ecf9cf1c1aa80e7d01d8449f68aaa2ce37c320"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d4d79d6afefd9b7483fa452e11b0569c223f7f01",
+      "subject": "perf(lock): decode the freeze screenshot once per monitor",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d4d79d6afefd9b7483fa452e11b0569c223f7f01"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c3d8c07f6910c47d5f68f6aa3adc71e386af6fc9",
+      "subject": "fix(lock): shrink the lock panel to fit portrait and small screens",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c3d8c07f6910c47d5f68f6aa3adc71e386af6fc9"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c30a8065c1afc85c7644e9ed97ce9f7da68d1d81",
+      "subject": "perf(notifications): cap the history at 150 and stop serializing live notifications",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c30a8065c1afc85c7644e9ed97ce9f7da68d1d81"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f90a9029fabe2eadf272687a8b690361234e0170",
+      "subject": "feat(website): add hand-drawn Christmas decorations to the homepage logo",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f90a9029fabe2eadf272687a8b690361234e0170"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "35ee8f4a9ef8b9931ab71cafa74d6393a047ab23",
+      "subject": "docs: add Trendshift and GitHub stats badges to README",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/35ee8f4a9ef8b9931ab71cafa74d6393a047ab23"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "9cb4cf849b269439e0256084cd0f0fcf41974f99",
+      "subject": "docs: move and resize README badges below banner",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/9cb4cf849b269439e0256084cd0f0fcf41974f99"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "0185f6a4755fda0ee3285c031dd0961a37e6631d",
+      "subject": "docs: move Ko-fi button above banner and center Trendshift badge",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/0185f6a4755fda0ee3285c031dd0961a37e6631d"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ed6be0e13e76f00a711c8155841cdafc5c5be109",
+      "subject": "docs: restore Ko-fi button to native size in README",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ed6be0e13e76f00a711c8155841cdafc5c5be109"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "842737d1f476f3471a17669d36b09446060475a9",
+      "subject": "feat: add timer, stopwatch and pomodoro CLI commands",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/842737d1f476f3471a17669d36b09446060475a9"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d257ed0c00f2a67cf178e89a9826e2125f9db59f",
+      "subject": "fix(sysinfo): scale disk sizes past 1 TB (#713)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d257ed0c00f2a67cf178e89a9826e2125f9db59f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "38c41759159e835ac39914343722b67262b1f252",
+      "subject": "refactor(lock): remove unused disk label properties",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/38c41759159e835ac39914343722b67262b1f252"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "74971c47b6f54b70704d7f9676e30e3119d54789",
+      "subject": "fix(bar): position workspaces and focus content by x/y so switching bar sides can't freeze their size (#714)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/74971c47b6f54b70704d7f9676e30e3119d54789"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "2b42afd5bd96e2195909563708d1beb1069e3488",
+      "subject": "chore(aur): bundle Ski 0.7.12",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2b42afd5bd96e2195909563708d1beb1069e3488"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c5153cce0b817202e7d898a2d54d49a459451609",
+      "subject": "chore(install): require Ski 0.7.12",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c5153cce0b817202e7d898a2d54d49a459451609"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ebee1a0112e58d57635f2c5040cc4cb8789bc2ee",
+      "subject": "chore: pin serpantinum-audio 0.4.2",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ebee1a0112e58d57635f2c5040cc4cb8789bc2ee"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "179d16582f9554cf434f20f2e940bee7e9f132b8",
+      "subject": "fix(eq): stop only the channel test process the script started",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/179d16582f9554cf434f20f2e940bee7e9f132b8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "1ffcdfd26ebe586b63292eebc5884b5b44d1e7e1",
+      "subject": "feat(cli): add translated --help to every command that never runs the command",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/1ffcdfd26ebe586b63292eebc5884b5b44d1e7e1"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "8d9c1e3cf71621e6291d764cd2f2def939d98866",
+      "subject": "fix(presets): make the video wallpaper still in the shell when sharing instead of decoding it in the browser",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/8d9c1e3cf71621e6291d764cd2f2def939d98866"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "cf66e3a8326ae3c5b6f787865c88747eed730b6c",
+      "subject": "fix(brightness): hide the slider when no display can be controlled",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/cf66e3a8326ae3c5b6f787865c88747eed730b6c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b9e7c9bd046b0a58a76e86ed9ff0b7379503abde",
+      "subject": "fix(notifications): take over from mako, dunst and other standalone daemons while the shell runs",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b9e7c9bd046b0a58a76e86ed9ff0b7379503abde"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "70b3a6d14330db6af269db08700200fb621fd086",
+      "subject": "fix(install): keep the keyboard layouts in use when writing compositor configs",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/70b3a6d14330db6af269db08700200fb621fd086"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f4c34d63789d4b4217cdb3e71fa61d0015cbc397",
+      "subject": "chore: pin serpantinum-core 0.12.0",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f4c34d63789d4b4217cdb3e71fa61d0015cbc397"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "71513f2e4fa5180a0f38d798d8b20f08ae6ea660",
+      "subject": "fix(suspend): wait for the lock screen and refuse to suspend if it never appears",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/71513f2e4fa5180a0f38d798d8b20f08ae6ea660"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6464ca82acb89a992408e7d922a9b501e19eeeed",
+      "subject": "fix(screenshot): never overwrite captures taken in the same second and use a private temp file",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6464ca82acb89a992408e7d922a9b501e19eeeed"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "44e34e354d197c81ab5e7d937f9651e851fe6b91",
+      "subject": "fix(shell): pass runtime values to shell commands as arguments instead of splicing them into scripts",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/44e34e354d197c81ab5e7d937f9651e851fe6b91"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ddffad1ee89ad8897af726847ef8fa18c548c235",
+      "subject": "fix(i18n): add 28 missing translation keys to every language and drop unused Serbian extras",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ddffad1ee89ad8897af726847ef8fa18c548c235"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "a45b98fe00406279df13c3262fcfb5f5810b7c1f",
+      "subject": "refactor(power): share one fallback chain between poweroff and reboot",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/a45b98fe00406279df13c3262fcfb5f5810b7c1f"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f9294c18f383b9a46d5903806693dacd73b604d6",
+      "subject": "refactor(shell): build compositor output and network actions as argv and drop unused shell helpers",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f9294c18f383b9a46d5903806693dacd73b604d6"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "95351e9d19e286be9477e685e384c0baf973f688",
+      "subject": "fix(scripts): catch specific exceptions and report unexpected failures instead of swallowing everything",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/95351e9d19e286be9477e685e384c0baf973f688"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f75da75d8644900eaec527c867940b4a4cf685a2",
+      "subject": "refactor(shell): drop typeof guards on singletons, log swallowed errors and play sounds without a shell",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f75da75d8644900eaec527c867940b4a4cf685a2"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "4b2aa73ba6ec1cf39f1deed0e33473ae413b48bd",
+      "subject": "fix(wallpaper): retry DDG requests that fail with a ValueError like before",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/4b2aa73ba6ec1cf39f1deed0e33473ae413b48bd"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "f2eae69acaa52d8ebc363220c6df0821f3945433",
+      "subject": "fix(screenshot): fall back to the old temp path when mktemp is unavailable",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/f2eae69acaa52d8ebc363220c6df0821f3945433"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d9ba9484867a77888eec08afe3094a4e20131ad5",
+      "subject": "feat(whatsnew): add 2.7.4 release notes",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d9ba9484867a77888eec08afe3094a4e20131ad5"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "1ef8f80b86c7c11413aaea291e3cceaefe6d51bf",
+      "subject": "chore: release 2.7.4",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/1ef8f80b86c7c11413aaea291e3cceaefe6d51bf"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b14d80dfcaf8dccf0aa2c36815f9f84c9c56d1bf",
+      "subject": "fix(theme): give terminals the theme's real ANSI hues instead of Material roles (#721)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b14d80dfcaf8dccf0aa2c36815f9f84c9c56d1bf"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "dafea80c7ed842b15608f285de28719e4db2335a",
+      "subject": "fix(lock): scale text widgets by height so a wider battery label doesn't shrink them",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/dafea80c7ed842b15608f285de28719e4db2335a"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "54689a450aeaafc9f25d16ab9d41d576c8a6e9ea",
+      "subject": "fix(theme): fill in the empty Nightfox theme with its upstream palette",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/54689a450aeaafc9f25d16ab9d41d576c8a6e9ea"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "1d66ea8a6c1ad083c06436241842225063590608",
+      "subject": "chore: update flake.lock",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/1d66ea8a6c1ad083c06436241842225063590608"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "80d551ca4f07b76300d90be3730960fdf8502188",
+      "subject": "style(network): remove the floating background orbs from the network popup",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/80d551ca4f07b76300d90be3730960fdf8502188"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b38aeb4f06a1dcebd2453ca324b607ba84cb47f9",
+      "subject": "style(calendar): remove the big background weather icon from the calendar popup",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b38aeb4f06a1dcebd2453ca324b607ba84cb47f9"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "a28f958f50d1244a6b66b4b9d8c105a521a0bd46",
+      "subject": "style(calendar): remove the floating background blobs from the calendar popup",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/a28f958f50d1244a6b66b4b9d8c105a521a0bd46"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5b3bbf202c471d2d0415461462e74dd9ae45b8cd",
+      "subject": "fix(presets): quote preset link handler Exec arguments only when needed so openers that keep the quotes can run it (#728)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5b3bbf202c471d2d0415461462e74dd9ae45b8cd"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "98d5178f0efb9a4007ee8ef970572de144919ce6",
+      "subject": "fix(network): keep the core shadow enabled while it fades so power-off doesn't crop it into a square",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/98d5178f0efb9a4007ee8ef970572de144919ce6"
+    }
+  ]
+}
