@@ -38,3 +38,9 @@ the label, or shrink to fit) instead of running under their neighbours.
 Search for the logo click in Identity. Existing setups keep Search.
 JuverDev's network panel changes from #264 keep translated details, saved
 network labels and controls clear of adjacent text.
+
+1.5.0 (2026-12-19) AI usage panel: every provider with data gets a card, and
+each card has an on-bar switch (root.toggleAiTool) to show or hide its chip on
+the bar. Each extra limit window draws its own meter; long names elide; the
+OpenCode token line no longer draws over the model name; "resets in" is left
+out once the reset time has passed.
