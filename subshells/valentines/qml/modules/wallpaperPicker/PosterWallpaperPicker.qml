@@ -56,13 +56,18 @@ PanelWindow {
     Component.onCompleted: {
         WallpaperService.scan();
         if (!Motion.reducedMotion) {
+            _backdropReveal = 0.65;
+            _enter = 0.0;
             blurEnterAnim.restart();
             enterAnim.restart();
+        } else {
+            _backdropReveal = 1.0;
+            _enter = 1.0;
         }
     }
 
-    property real _backdropReveal: Motion.reducedMotion ? 1.0 : 0.65
-    property real _enter: Motion.reducedMotion ? 1.0 : 0.0
+    property real _backdropReveal: 1.0
+    property real _enter: 1.0
     NumberAnimation {
         id: blurEnterAnim
         target: wallWin; property: "_backdropReveal"

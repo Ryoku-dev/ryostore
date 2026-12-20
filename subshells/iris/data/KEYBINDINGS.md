@@ -941,7 +941,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/services/GameMode.qml
 
-- L117 `IpcHandler {`; keys: dynamic (9da3b4808763c275)
+- L116 `IpcHandler {`; keys: dynamic (9da3b4808763c275)
 
 ### qml/inir/services/GlobalActions.qml
 

@@ -156,7 +156,10 @@ Item {
         identifier: "irisNotificationPopup"
         open: (Notifications.popupList?.length ?? 0) > 0
         closeGraceMs: IrisStyle.settleDuration * 2 + 160
+        // Game mode's hold must reach the popup too, or a held game would still show
+        // banners here while the island stays hidden.
         extraCondition: (Config.options?.iris?.modules?.notificationPopup ?? true)
+            && !(GameMode.suppressNotifications && GameMode.active)
             && (!RyokuRuntime.barActive || !(Config.options?.enabledPanels ?? []).includes("irisBar")
                 || (GameMode.hasFullscreenOnOutput(GlobalStates.focusedScreen?.name ?? "") && !CompositorService.overviewOpen
                     && (Config.options?.iris?.notifications?.fullscreen ?? true)))

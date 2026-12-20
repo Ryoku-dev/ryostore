@@ -30,7 +30,7 @@ PanelWindow {
         right: true
     }
 
-    function s(val) { return Scaler.s(val); }
+    function s(val) { return (typeof Scaler !== "undefined") ? Scaler.s(val) : val; }
 
     readonly property color briColor: Qt.lighter(ThemeBackend.mauve, 1.1)
     readonly property color volColor: Qt.lighter(ThemeBackend.sapphire, 1.5)
@@ -175,7 +175,7 @@ PanelWindow {
     property int configRevision: 0
 
     Connections {
-        target: Config
+        target: (typeof Config !== "undefined") ? Config : null
         function onSettingsLoaded() {
             OsdController.hide();
             osdWindow.configRevision++;
@@ -195,9 +195,9 @@ PanelWindow {
 
     property var osdSettings: {
         let dummy = configRevision;
-        let s = Config.rawSettings ? Config.rawSettings["osd"] : undefined;
+        let s = (typeof Config !== "undefined" && Config.rawSettings) ? Config.rawSettings["osd"] : undefined;
         if (s !== undefined && s !== null) return s;
-        if (typeof Config.getSetting === "function") {
+        if (typeof Config !== "undefined" && typeof Config.getSetting === "function") {
             return Config.getSetting("osd", defaultOsdSettings);
         }
         return defaultOsdSettings;

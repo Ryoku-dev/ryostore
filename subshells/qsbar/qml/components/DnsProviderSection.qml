@@ -141,10 +141,16 @@ Column {
 
                 UiText {
                     anchors.centerIn: parent
+                    width: parent.width - 6
+                    horizontalAlignment: Text.AlignHCenter
                     text: I18n.tr(providerButton.modelData.label)
                     color: providerButton.active ? section.theme.seal : section.theme.ink
                     font.family: section.theme.mono
                     font.pixelSize: 9
+                    // «Personalizado» is wider than a quarter of the row: shrink, then elide
+                    fontSizeMode: Text.HorizontalFit
+                    minimumPixelSize: 7
+                    elide: Text.ElideRight
                 }
 
                 MouseArea {
