@@ -13441,11 +13441,11 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/common/ThemeSet.qml": {
-      "blob": "eba983dd4e81bb7c72a138f1b94a99fdb5713423",
+      "blob": "7b5b02cd380b9a1aa81ddb9953f1c5d1cf08331d",
       "path": "sekaipop/modules/common/ThemeSet.qml",
-      "sha256": "e727cf11c947d03bfe3ccf7208534ed3513a3428edbdfa138a7f2ba3982a4145",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "b80f53f77d46ce4d2253dab651092144ce3ca22b2be24b8b41e6bf12daf6879c",
+      "sha256": "3855614831e31bd1e46668d2610f3b115fdeff404d95b8a74ed1448e3cad14de",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "d9c20c07506e4e9658038888a22e1ec5d468107672dd948ba7dd7428d43ee7e1",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/common/functions/AppUsage.js": {
@@ -13454,14 +13454,6 @@
       "sha256": "0510fa1b7030c096fa91e0474a33351ec3467143daf1e2dc2615ded2988374fc",
       "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
       "transformed": "0510fa1b7030c096fa91e0474a33351ec3467143daf1e2dc2615ded2988374fc",
-      "upstream": "Blapples/SekaiPop"
-    },
-    "qml/modules/common/functions/AqiMath.js": {
-      "blob": "99ad6c155d9348001437c34fdfdcfdec7f0b101b",
-      "path": "sekaipop/modules/common/functions/AqiMath.js",
-      "sha256": "c752a223d1b40d082f9c4c96d3df1046e5529ac05c775216906bf245acad74e3",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "c752a223d1b40d082f9c4c96d3df1046e5529ac05c775216906bf245acad74e3",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/common/functions/BatteryAlertMath.js": {
@@ -13478,14 +13470,6 @@
       "sha256": "134f6b69d9c4dccf4ad7c87a03e19d406bb0d8e4225b51f7a30ced4157751283",
       "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
       "transformed": "134f6b69d9c4dccf4ad7c87a03e19d406bb0d8e4225b51f7a30ced4157751283",
-      "upstream": "Blapples/SekaiPop"
-    },
-    "qml/modules/common/functions/CustomPalettes.js": {
-      "blob": "0faa2e5666bdd9fcdeb08ffe3158953417eaca7b",
-      "path": "sekaipop/modules/common/functions/CustomPalettes.js",
-      "sha256": "dcc8b5255d35edf964bc2dbacf9edddb4145dca29c75c15167ab300763debe04",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "dcc8b5255d35edf964bc2dbacf9edddb4145dca29c75c15167ab300763debe04",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/common/functions/EditGridMath.js": {
@@ -13534,14 +13518,6 @@
       "sha256": "6875a611dfc26f092b7753b8ce57222b58b40d896cefbf4859ff89ef0a8754c9",
       "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
       "transformed": "6875a611dfc26f092b7753b8ce57222b58b40d896cefbf4859ff89ef0a8754c9",
-      "upstream": "Blapples/SekaiPop"
-    },
-    "qml/modules/common/functions/HyprmonMath.js": {
-      "blob": "6ea3f1eeac1209cd6a8d0a0445f235123c04ba0d",
-      "path": "sekaipop/modules/common/functions/HyprmonMath.js",
-      "sha256": "d2a218be9dfa390c8653eec195d7d3326acd937cbfc7a592df6f6bda8decc078",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "d2a218be9dfa390c8653eec195d7d3326acd937cbfc7a592df6f6bda8decc078",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/common/functions/IconMap.js": {
@@ -13678,14 +13654,6 @@
       "sha256": "90abc29b1a6fb622f6cd54fa478bed53e82592c54da20f566ce377646ba35dc4",
       "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
       "transformed": "90abc29b1a6fb622f6cd54fa478bed53e82592c54da20f566ce377646ba35dc4",
-      "upstream": "Blapples/SekaiPop"
-    },
-    "qml/modules/common/functions/ShellFont.js": {
-      "blob": "c79eb7eb8affec47ffff2e71358c2e455920d540",
-      "path": "sekaipop/modules/common/functions/ShellFont.js",
-      "sha256": "3eb97de6c2661f7198965bd5f0302a23faa4376703522a61ab690b49236d7d7b",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "3eb97de6c2661f7198965bd5f0302a23faa4376703522a61ab690b49236d7d7b",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/common/functions/WallhavenMath.js": {
@@ -13912,20 +13880,12 @@
       "transformed": "ff6fe0daad87e2bebedea4584aa8883629bfbbcd77b5b1f80aa9f36fadfe02ab",
       "upstream": "Blapples/SekaiPop"
     },
-    "qml/modules/tansu/bar/AqiPanel.qml": {
-      "blob": "53981f233ff01123c7c4480afcac455c064f1bdd",
-      "path": "sekaipop/modules/sekai/bar/AqiPanel.qml",
-      "sha256": "40142ae85b25a8921bea6f4f60b3ee181c76647a4b039f46ff8eff748292fd10",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "2f7f694fa25bd6e8d599176055de062aab980724c6e4ae76e3bf9bbe299b36f8",
-      "upstream": "Blapples/SekaiPop"
-    },
     "qml/modules/tansu/bar/Bar.qml": {
-      "blob": "c26cd137f8040827ca9c53b2ab941b4befa4f5fb",
+      "blob": "b22c22e8d942577dbca838f04e939b451886f5a9",
       "path": "sekaipop/modules/sekai/bar/Bar.qml",
-      "sha256": "f7b7b4c8421fdee98d38062166f7061ef01e4ae4f8a0bab75a0faa0a672e972c",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "b923ff961e71fab245a06521e79da448f38f15189e2d7811dd736e71eb4420c5",
+      "sha256": "ec2399e7227669ecc0ea79fcc2c454f345abc52a52d6560a1e8090016c32c91f",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "434f1f916dc3bcc1f54824dd288c48cd2c1e55def48ce4d0963ce1a0ca44958e",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/bar/BarTip.qml": {
@@ -13953,35 +13913,27 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/bar/BatteryPopup.qml": {
-      "blob": "0df31215de5f9041c5fc12e54b21fb54ff8b7662",
+      "blob": "40592407cb4571349a4c5654ac2ffff7bc77a834",
       "path": "sekaipop/modules/sekai/bar/BatteryPopup.qml",
-      "sha256": "03402b2035b74c9ef3160ba7dfb8c1844cd49a2fee099ce315b2f922c98b26cf",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "12c65274bc6bfe51915b1622443c206245f6a3de225a0d5a78d6ae5c538c369b",
-      "upstream": "Blapples/SekaiPop"
-    },
-    "qml/modules/tansu/bar/BtDevices.js": {
-      "blob": "cef4a4c74f99cc89189c8604f3cc2c815229803e",
-      "path": "sekaipop/modules/sekai/bar/BtDevices.js",
-      "sha256": "080cfe35ae8384e2b8f963d1a4e266a582cff4ca5fdf3e51b18eec029ba84281",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "080cfe35ae8384e2b8f963d1a4e266a582cff4ca5fdf3e51b18eec029ba84281",
+      "sha256": "fd71bfb4f75b8ce4058600831ddf0a36418c050ca479f316be3840b6a52d95e7",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "7a38a9668dc61240152a1d9270dae73947d263020af8b2b357a8ea9bc2783245",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/bar/CalendarMath.js": {
-      "blob": "420b0685481e0cbfbf30266c4d87bdef97744929",
+      "blob": "0492db9b67ba8fba5df2507dfa02b8421840395c",
       "path": "sekaipop/modules/sekai/bar/CalendarMath.js",
-      "sha256": "8ef69251c0394f9abcab776a87ff0126982dafb45447d81f0f5eb88bc2d8dc9f",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "8ef69251c0394f9abcab776a87ff0126982dafb45447d81f0f5eb88bc2d8dc9f",
+      "sha256": "50c22e3f472a2d3c09efc99e7c822dd8c1149558428cc29c6a84a84e0469580e",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "50c22e3f472a2d3c09efc99e7c822dd8c1149558428cc29c6a84a84e0469580e",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/bar/CalendarPopup.qml": {
-      "blob": "19a5c9090ddc12ca47c12ee3f4a1dd779fb1f15c",
+      "blob": "808c34a0c00873639daa6fe43e6829efa2707985",
       "path": "sekaipop/modules/sekai/bar/CalendarPopup.qml",
-      "sha256": "09b92c784ae31c780ba1dd2d098ac706521fc5a1e7a5ef19fa30b333397e9280",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "61bd03050a30c8dc272af607d552cb4327902c32befcce820c3fde64734452c7",
+      "sha256": "38bcce8784105046779f80d907437fba6fc5a99df83bc54c77b1a836ec5055a0",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "f71d504a196b03655428195eb64be31e279bfcd16e57636f0c2b69623a231ddd",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/bar/DateIndicator.qml": {
@@ -14225,11 +14177,11 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/bar/WeatherPopup.qml": {
-      "blob": "05592fcfdb151e52f8ad25648f1916a5fafd0f58",
+      "blob": "8bac062c259eaf72b7a60fd1100cb0b4f9e0321e",
       "path": "sekaipop/modules/sekai/bar/WeatherPopup.qml",
-      "sha256": "8c0a4235fc425dcd29e5e0c47b62bf93083fb9df6d0c4c0a1e1c9c92ced4dae7",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "51327f65a8bd15ac79a36b3bf1caf8f17a873805e44babac0c335e4bb66af26b",
+      "sha256": "9509b8aa96c1a42cbe0a4643f7b224b925f85045c50220a9f5813bb811456530",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "12ae560a4589dc76602bfc6f9c786742bcf5021ba19b0ef157dcf2a92d87762a",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/bar/WorkspaceBadges.qml": {
@@ -14265,11 +14217,11 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/desktopWidgets/CalendarCardWidget.qml": {
-      "blob": "5c5ee3a22817edfbca0b5bcf631d0fc56b141a6c",
+      "blob": "18ddc75b9b6b92413c06122a2e5bb4b444afc474",
       "path": "sekaipop/modules/sekai/desktopWidgets/CalendarCardWidget.qml",
-      "sha256": "066e1160e63848eb910cb8d18396e0c39dcd7f26d013edfec4f29c36f0312cce",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "a03a78cad2896a4547b52faa181ff9995df2e1acbeca38871bc3f20469e7badc",
+      "sha256": "11cf0f9c6948c7aed543e4b40ca3d3ed7c975e16ec193bc1f7f448423e9c1830",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "cc3c0a3a97a5e9fa5abb8ea1d87ab11694bd21becea9532ca61ca232f2d8f979",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/desktopWidgets/CalendarChip.qml": {
@@ -14281,11 +14233,11 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/desktopWidgets/CalendarEventCard.qml": {
-      "blob": "aca2b7db4c872cdc2fb8e28a177f06cdc0bdcc86",
+      "blob": "3387599020d137f11803a13d73b2ea38ef88520f",
       "path": "sekaipop/modules/sekai/desktopWidgets/CalendarEventCard.qml",
-      "sha256": "470e8eb933dd4b78320434af422bee68eadae80c62fcc81c8c635dccc1b65d0e",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "1b14a883e740f57ec306aa8db4111d372afbcc767dc60dce34d82d5806f78760",
+      "sha256": "8955a8796833367bd3e4d0fe85b5f59d08ac82b92af24615abdfced9da6f3dea",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "5f5bf92ab244cfd0e97dc10f6c15fb1aad365f33d85d954bec6281097a54f592",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/desktopWidgets/CalendarField.qml": {
@@ -14425,11 +14377,11 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/desktopWidgets/WeatherCardWidget.qml": {
-      "blob": "2ec592d9d25835dfb8e4eaadeb08165f96012dae",
+      "blob": "a8fbdaf77c39fa2c296e50faccc18b493a490a87",
       "path": "sekaipop/modules/sekai/desktopWidgets/WeatherCardWidget.qml",
-      "sha256": "6aab5cfba5e62c80480f8e3bfca1dc44379d8def7c87896d9bc904aa584644a4",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "06773e5e73fe3fc256dabfa504cc9d584278183ef0f55af6a29d2c546f50f103",
+      "sha256": "aac0ad1a3b9d584c431e0c37dd1283bf02b2d9617b8e69947709fd1e9cd8143d",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "d4bc0a539932362e72ee4b6c68d8fcb69ccb13fc43137282612a05e58e6794d3",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/dock/Dock.qml": {
@@ -14729,11 +14681,11 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/equalizer/PadScreen.qml": {
-      "blob": "685899d23cb7eb26a536972a7df9d04805cb9263",
+      "blob": "8b5abd98a4d26555f3deb47cd562cb524f00ded5",
       "path": "sekaipop/modules/sekai/equalizer/PadScreen.qml",
-      "sha256": "5d3677ea371689309be78b768351021b193a94d62668d7e07eee92734110b9ba",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "4c07b1444f16982df5615e7197eda0ba13143f2e29ab01e43910df4e220710e6",
+      "sha256": "a3a8cbc7f7e43146f2ad7cbf1280c60e521b301128fe8f41cbe5252d98bdad5a",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "6c1e9a5ce4d065d48556f8a7f501bbc286d76320f8f81e4933df70f763a94fdb",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/equalizer/PadShoulder.qml": {
@@ -15225,11 +15177,11 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/quickPanel/QuickPanelFace.qml": {
-      "blob": "2d022cdf24a3db47ac4534539be9969ae8c300b9",
+      "blob": "41502ada8e222e64bdde28a6128417d79b5ed703",
       "path": "sekaipop/modules/sekai/quickPanel/QuickPanelFace.qml",
-      "sha256": "b38b922c2828ab2d75d990ff6ea0e63297e61ff42289685cad79f56cd8821766",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "545ca394b1791ec7a8b61428ff7c95c076f71f4fd16bde2307e16a37df7930ee",
+      "sha256": "b4075fd1e498a9d9816eb3503b135ac70bb01ff186184d6eccb4b4fca8321b37",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "849d033ddede05811c2a9e232d3ed755f8233e00fee9f9a7e119d748aab6f80b",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/quickPanel/QuickToggle.qml": {
@@ -15374,22 +15326,6 @@
       "sha256": "fa2df3c0340b55786e79444ace28cc1dcb96a53cdf97d77e19ab55413d612388",
       "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
       "transformed": "b30f929805cba975b0bd764787c02c2aec463b1b22a98dc15d421736fdc54900",
-      "upstream": "Blapples/SekaiPop"
-    },
-    "qml/modules/tansu/settings/SettingsPageDesktop.qml": {
-      "blob": "edeebfea43d6680ec536f369fc16eabd042574eb",
-      "path": "sekaipop/modules/sekai/settings/SettingsPageDesktop.qml",
-      "sha256": "13edc34f4a278b0976f9f7dd9c420ab05fb04b275aa9ec25bc7d6e80dff9173a",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "dfcf6adf62b12bde40166fe17dd478d88b22e1981c28d53737aae907e884864b",
-      "upstream": "Blapples/SekaiPop"
-    },
-    "qml/modules/tansu/settings/SettingsPageGeneral.qml": {
-      "blob": "07e3c445c8c6c039f7647c5181b4460a21a25e31",
-      "path": "sekaipop/modules/sekai/settings/SettingsPageGeneral.qml",
-      "sha256": "cf7def302c113eb4ac17706784fb7b060cef36186a308015b107746a27813a9e",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "51a96800e5a4ba29a30348c1b85e0ab4cbfcb0bf29a18ac9dd8f25c4b7e3a751",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/modules/tansu/settings/SettingsPageQuick.qml": {
@@ -15640,14 +15576,6 @@
       "transformed": "c7da19d1f0e8ccb7c465e1904e5c158e0be0fdb1215d443933dfc3784f43eff3",
       "upstream": "Blapples/SekaiPop"
     },
-    "qml/scripts/state/google-agenda-state.sh": {
-      "blob": "a39637a4cb9b5ba60beecf32a2ee33b8fb872138",
-      "path": "sekaipop/scripts/state/google-agenda-state.sh",
-      "sha256": "69e0fa8cfe9bcceb7df379ae3c408e9ce56bc29c2e835bd9e9377128e8b27803",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "69e0fa8cfe9bcceb7df379ae3c408e9ce56bc29c2e835bd9e9377128e8b27803",
-      "upstream": "Blapples/SekaiPop"
-    },
     "qml/scripts/wallpapers/lock-crop.sh": {
       "blob": "8b19cd3600348dda95af9f6593641c6c92329a86",
       "path": "sekaipop/scripts/wallpapers/lock-crop.sh",
@@ -15705,11 +15633,11 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/services/CalendarCardService.qml": {
-      "blob": "bf7f08714d6b75aa3dd5a76ec813657f906f1b4c",
+      "blob": "10afdea8cfe516b2d1aba656e46c560eaaaa5437",
       "path": "sekaipop/services/CalendarCardService.qml",
-      "sha256": "f2374cdd1300ba6fefe9662b0c169c7bf145b40a1738f4433aeb8bad58923731",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "da1e4e98622081d5d1f5f77568622e5f8bccd77ee73bdb253478abed76cb2c38",
+      "sha256": "e563f9485971544ffe86b99f833e70666a41ef6de8c6814bcb9d1f202c8ef110",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "fbf2ecd7a2db80ad9130fde2adcf510b9a207484bee38fd108361fb199a71246",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/services/ClockService.qml": {
@@ -15736,14 +15664,6 @@
       "transformed": "de33ebbc897fec4dc76c8ac5f7b78eec622801275717153f7142e46fa542a08f",
       "upstream": "Blapples/SekaiPop"
     },
-    "qml/services/DesktopPresetService.qml": {
-      "blob": "7d5ecae9a0d7ec7a92173e08ed2ff49ecf1ad01a",
-      "path": "sekaipop/services/DesktopPresetService.qml",
-      "sha256": "458856069b1328772615446b0f457e7bb77df905cd40203a03c4ab419c763bf6",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "5890a0fc8c67186189d80e1921c893cc946df0faa1b3f9b9171caf055ddd8f5c",
-      "upstream": "Blapples/SekaiPop"
-    },
     "qml/services/DiscordVoiceService.qml": {
       "blob": "975a58369480c089614c4d8c895a6868a3a5ec53",
       "path": "sekaipop/services/DiscordVoiceService.qml",
@@ -15766,14 +15686,6 @@
       "sha256": "06038cb30f6c41669a8f0f12710b9d461617efb091d81e3b34087876c8b7418a",
       "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
       "transformed": "77047d06de04f15a2de942845b4c185bae64b0fcbfbc560bd9b12f56682f14a6",
-      "upstream": "Blapples/SekaiPop"
-    },
-    "qml/services/GoogleCalendarService.qml": {
-      "blob": "0b5266fb2947c2755b6ec41bc81e9cb987ca5461",
-      "path": "sekaipop/services/GoogleCalendarService.qml",
-      "sha256": "456e78064f561858922887fdc37cc2e722918aaccdfe6fc7650a1e429a8efb0f",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "0fe2fd77e8214ee35d47c4f93cd1a80f63f227c6cb0d8aa68def0ca67eb16ee3",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/services/HookService.qml": {
@@ -15825,11 +15737,11 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/services/PaletteService.qml": {
-      "blob": "4e3f7f04ecc1b8bc7499d81e14a7b98023c7ce80",
+      "blob": "b5a10a9f1643eb3a459a1a62ee1804abf56d8655",
       "path": "sekaipop/services/PaletteService.qml",
-      "sha256": "924f7fe673aaba7d0c20d813d0f9b11021381208227ce135d859ac5dab357702",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "f011633ef48f1efe92f2ba8217a263e947df64437b369030727cd287c5cee61c",
+      "sha256": "b699d15c70dddbfe178c21085d54780ec0a1796c69fb945c5155834aa1fa54d2",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "de07f88d425a351757be8d67bda60fe61646ba1f67883fa2fe0db512dbf59b08",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/services/PinnedAppsService.qml": {
@@ -15849,11 +15761,11 @@
       "upstream": "Blapples/SekaiPop"
     },
     "qml/services/PresetWidgets.qml": {
-      "blob": "f7f9cb5fe9d4e4218e1b120c82bb9826b2fb6007",
+      "blob": "556a6b9f4526f672587e11cc7f1fa18f54d8a84a",
       "path": "sekaipop/services/PresetWidgets.qml",
-      "sha256": "4dea8d7b5142666285b489b9ad6c8e806d7e4ad9d4430fc3af518fa7c6692808",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "4dea8d7b5142666285b489b9ad6c8e806d7e4ad9d4430fc3af518fa7c6692808",
+      "sha256": "7b44e3914bcda7071bb4225a580bcd906aefaa0ba171a7f3740c5366e93e3dd2",
+      "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
+      "transformed": "7b44e3914bcda7071bb4225a580bcd906aefaa0ba171a7f3740c5366e93e3dd2",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/services/PrivacyService.qml": {
@@ -15862,22 +15774,6 @@
       "sha256": "8a3227dd5d8f181095b58593c7527610e5f2b50b96ae556ad3db297a72259957",
       "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
       "transformed": "8a3227dd5d8f181095b58593c7527610e5f2b50b96ae556ad3db297a72259957",
-      "upstream": "Blapples/SekaiPop"
-    },
-    "qml/services/QuickSource.qml": {
-      "blob": "44889a3b7924018d6fa1c65e418cb00c251543c8",
-      "path": "sekaipop/services/QuickSource.qml",
-      "sha256": "54976873279bf729b81f8039c04cca6a812bdc5589780409d804e53841342f77",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "d6ad3b6fa4c4e10e8d385aa71f65ebd563c23d51cbcd69f826fc9c7459d71abc",
-      "upstream": "Blapples/SekaiPop"
-    },
-    "qml/services/SettingsService.qml": {
-      "blob": "c5de12552307ed77276cade211f734d15c47abea",
-      "path": "sekaipop/services/SettingsService.qml",
-      "sha256": "19a504c72f23f5484b0669842384bef1d05952f3adb83901224599ba7f06150c",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "d61871c61147fd156077b694ef503e9eb432a3dcf5dfa8dc2c86d1ccfdf1394f",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/services/ShelfService.qml": {
@@ -15894,14 +15790,6 @@
       "sha256": "844412bf1a76310fb057a96d04bb91bb39206068c286d36b059c26cdf6bedcef",
       "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
       "transformed": "955cb30eb00b4ff16eaf4163546c64056c3aea464f300c87a18812d40e198a20",
-      "upstream": "Blapples/SekaiPop"
-    },
-    "qml/services/ThemeService.qml": {
-      "blob": "52cb0af4446d4cb7bb1a0e2efa2daf723b086c61",
-      "path": "sekaipop/services/ThemeService.qml",
-      "sha256": "ab2a0979dcaf9a69a015730d76f743d72a0e34aa6510c8c802984e497afc2b42",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "8b87b6aaa94a107cc585d90fa0f8bf955ec43ca33cd68be8c59f9d7d312463c6",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/services/TimerService.qml": {
@@ -15950,14 +15838,6 @@
       "sha256": "00879d9be4c28e99b9dd9aeef0ca8a2fd52e78a87495ad362a35e03fd8016b0b",
       "since": "5234432ba51d054a8505fe3516b316bdecf2494e",
       "transformed": "683d2dec3dac705e65202aa7b8996be814193c72f03ac1af86ed55841bcbda44",
-      "upstream": "Blapples/SekaiPop"
-    },
-    "qml/services/WeatherSource.qml": {
-      "blob": "64b45df3a3541bc017497d8af8b19bebaabb7aff",
-      "path": "sekaipop/services/WeatherSource.qml",
-      "sha256": "e4a3279da6aad193ddbee01ae70b2bc15aa94a187d95b06625537c492c3a0695",
-      "since": "eb0b04b73c57ebe7717b941855e791ef2413421c",
-      "transformed": "9cfcc853ed4e9e7ef3a3fb2f97b225120b46422ef5db9bd3396abccd96a3927e",
       "upstream": "Blapples/SekaiPop"
     },
     "qml/services/WidgetClones.qml": {
