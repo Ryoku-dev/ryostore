@@ -123,9 +123,10 @@ PanelWindow {
         focusTimer.restart();
     }
 
-    WlrLayershell.layer: CompositorService.isNiri && needsFocus ? WlrLayer.Overlay : WlrLayer.Top
+    WlrLayershell.layer: WlrLayer.Top
     WlrLayershell.exclusionMode: ExclusionMode.Ignore
     WlrLayershell.keyboardFocus: needsFocus ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    focusable: needsFocus
     color: "transparent"
     visible: SettingsService.settingsLoaded
     onIsLauncherChanged: {
@@ -605,23 +606,6 @@ PanelWindow {
             widget: widgetProxy
         }
 
-    }
-
-    BackgroundEffect.blurRegion: CompositorService.isNiri ? gamingBlur : null
-
-    property Region gamingBlur: Region {
-        SurfaceBlurRegion { surfaceItem: ccContainer }
-        SurfaceBlurRegion { surfaceItem: ncContainer }
-        SurfaceBlurRegion { surfaceItem: dashboardContainer }
-        SurfaceBlurRegion { surfaceItem: musicContainer }
-        SurfaceBlurRegion { surfaceItem: calendarContainer }
-        SurfaceBlurRegion { surfaceItem: systemUsageContainer }
-        SurfaceBlurRegion { surfaceItem: trayContainer }
-        SurfaceBlurRegion { surfaceItem: launcherContainer }
-        SurfaceBlurRegion { surfaceItem: clipboardContainer }
-        SurfaceBlurRegion { surfaceItem: wallpaperContainer }
-        SurfaceBlurRegion { surfaceItem: powerMenuContainer }
-        SurfaceBlurRegion { surfaceItem: screenshotContainer }
     }
 
     mask: Region {

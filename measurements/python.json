@@ -1,31 +1,31 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.217,
-      "gpuMB": 141.9,
-      "launchesPerMin": 1.0,
+      "cpuPct": 0.133,
+      "gpuMB": 137.8,
+      "launchesPerMin": 2.0,
       "processes": 1,
-      "pssMB": 184.8,
-      "unseenPidsPerMin": 1.0,
-      "wakeupsPerSec": 16.6
+      "pssMB": 232.9,
+      "unseenPidsPerMin": 7.0,
+      "wakeupsPerSec": 13.4
     },
     "item": {
-      "cpuPct": 6.499,
-      "gpuMB": 142.4,
-      "launchesPerMin": 3.0,
+      "cpuPct": 8.632,
+      "gpuMB": 148.3,
+      "launchesPerMin": 2.0,
       "processes": 2,
-      "pssMB": 224.5,
-      "unseenPidsPerMin": 0.0,
-      "wakeupsPerSec": 899.5
+      "pssMB": 266.3,
+      "unseenPidsPerMin": 1.0,
+      "wakeupsPerSec": 920.3
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 6.28,
-    "gpuMB": 0.5,
-    "launchesPerMin": 2.0,
-    "pssMB": 39.7,
-    "wakeupsPerSec": 882.9
+    "cpuPct": 8.5,
+    "gpuMB": 10.5,
+    "launchesPerMin": 0.0,
+    "pssMB": 33.4,
+    "wakeupsPerSec": 906.9
   },
   "id": "python",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-13T05:45:46+00:00",
-  "ryoku": "hub-design/tree-sidebar-v1-871-gef818772f-dirty",
+  "measuredAt": "2026-12-20T10:42:17-05:00",
+  "ryoku": "1:2.0.0.r7711.g7cd76f7-5",
   "tier": "heavy",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

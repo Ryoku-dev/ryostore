@@ -44,7 +44,7 @@ Item {
                 column = { key: String(spec.path ?? spec.label), group: spec.group, first: number, opens: opens, specs: [] }
                 out.push(column)
             }
-            column.specs.push(opens && spec.group !== spec.label ? Object.assign({}, spec, { caption: spec.group }) : spec)
+            column.specs.push(opens && spec.group !== spec.label ? IrisOptions.derive(spec, { caption: spec.group }) : spec)
             number++
         }
         return out
