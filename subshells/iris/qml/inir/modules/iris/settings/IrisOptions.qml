@@ -1148,9 +1148,8 @@ QtObject {
         for (const spec of root.studioRows) {
             const found = /^iris\.appearance\.surfaces\.(\w+)\.radius$/.exec(String(spec.path ?? ""))
             if (!found || !root.cornerLabels[found[1]]) continue
-            const mirror = root.derive(spec, { target: "material", group: "Corners per surface", label: root.cornerLabels[found[1]], mirror: true,
+            const mirror = root.derive(spec, { target: "material", group: "Corners per surface", label: root.cornerLabels[found[1]], description: undefined, mirror: true,
                 keywords: ["corners", "radius", "round", "rounded", "square"] })
-            delete mirror.description
             out.push(mirror)
         }
         return out
@@ -1168,16 +1167,10 @@ QtObject {
         }
         return out
     }
-    // A row copied with its getters kept. Object.assign read every getter (a Design's choices, its name) inside the
-    // registry's own binding, so the registry rebuilt, and Prism remade each of its rows, whenever one of those values
-    // moved: 3 s frozen on a Design switch. The getters now run where the row is drawn.
+    // Copy only overrides. Rebuilding thousands of descriptors on each settings
+    // write can crash Qt's collector. Inheriting the rest keeps getters lazy.
     function derive(base: var, extra: var): var {
-        const out = {}
-        for (const source of [base, extra]) {
-            for (const key of Object.getOwnPropertyNames(source))
-                Object.defineProperty(out, key, Object.assign(Object.getOwnPropertyDescriptor(source, key), { configurable: true, enumerable: true }))
-        }
-        return out
+        return Object.create(base, Object.getOwnPropertyDescriptors(extra))
     }
     readonly property var studio: {
         const rows = root.studioRows.slice()
@@ -2403,15 +2396,15 @@ QtObject {
         for (const id of Array.from(Config.options?.iris?.appearance?.settingsHome ?? root.homeDefault)) {
             const spec = root.dailySwitches.find(entry => entry.id === id) ?? own(id)
             if (spec) rows.push(root.derive(spec, { section: "general", group: "Every day", mirror: true,
-                origin: { section: String(spec.section ?? root.placed(root.derive({ section: root.sectionOf(spec) }, spec)).section), group: String(spec.group ?? "") }, tune: false, description: undefined, cards: undefined, tiles: undefined, visibleWhen: undefined, target: undefined }))
+                origin: { section: String(spec.section ?? root.placed(root.derive(spec, { section: spec.section ?? root.sectionOf(spec) })).section), group: String(spec.group ?? "") }, tune: false, description: undefined, cards: undefined, tiles: undefined, visibleWhen: undefined, target: undefined }))
         }
         rows.push(root.homeEdit)
         const look = []
         for (const spec of root.studio) {
-            if (spec.mirror) { look.push(root.placed(root.derive({ section: root.sectionOf(spec) }, spec))); continue }
+            if (spec.mirror) { look.push(root.placed(root.derive(spec, { section: spec.section ?? root.sectionOf(spec) }))); continue }
             if (spec.path !== undefined && known.has(spec.path)) continue
             if (spec.path !== undefined) known.add(spec.path)
-            look.push(root.placed(root.derive({ section: root.sectionOf(spec) }, spec)))
+            look.push(root.placed(root.derive(spec, { section: spec.section ?? root.sectionOf(spec) })))
         }
         // Ryoku-owned Customize rows open their Ryoku page too.
         look.splice(0, look.length, ...root.ryokuRouted(look))

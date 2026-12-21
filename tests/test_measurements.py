@@ -230,15 +230,33 @@ class MeasureSampleTests(unittest.TestCase):
             path.write_text(saved)
             with mock.patch.object(measure, "in_container", return_value=True), mock.patch.object(measure, "run") as run:
                 run.return_value.returncode = 0
-                with self.assertRaisesRegex(RuntimeError, "sample failed"), measure.enable_widgets(widget, path):
+                with self.assertRaisesRegex(RuntimeError, "sample failed"), measure.enable_component(widget, path.parent):
                     self.assertEqual(json.loads(path.read_text())["contributed"], {"otherEnabled": True, "retroClockEnabled": True})
                     raise RuntimeError("sample failed")
                 self.assertEqual(path.read_text(), saved)
                 self.assertEqual(run.call_count, 2)
             with (mock.patch.object(measure, "in_container", return_value=False),
-                  self.assertRaises(RuntimeError), measure.enable_widgets(widget, path)):
+                  self.assertRaises(RuntimeError), measure.enable_component(widget, path.parent)):
                 self.fail("must never write the host widget config")
             self.assertEqual(path.read_text(), saved)
+
+    def test_measure_standalone_dock_on_orpheus_and_restore_settings(self) -> None:
+        dock = {"id": "dock-store-id", "componentsOnly": True, "inUse": True, "prepared": True,
+                "provides": {"dock": [{"id": "pill-dock"}]}}
+        index = {"active": "orpheus", "items": [dock]}
+        self.assertTrue(measure.active_and_in_use(index, "dock-store-id"))
+        self.assertFalse(measure.active_and_in_use(index | {"active": "other"}, "dock-store-id"))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "shell.json"
+            saved = '{"dock":{"enabled":false,"design":"ryoku","edgeGap":0}}'
+            path.write_text(saved)
+            with mock.patch.object(measure, "in_container", return_value=True), mock.patch.object(measure, "run") as run:
+                run.return_value.returncode = 0
+                with self.assertRaisesRegex(RuntimeError, "sample failed"), measure.enable_component(dock, path.parent):
+                    self.assertEqual(json.loads(path.read_text())["dock"], {"enabled": True, "design": "pill-dock", "edgeGap": 0})
+                    raise RuntimeError("sample failed")
+                self.assertEqual(path.read_text(), saved)
+                self.assertEqual(run.call_count, 2)
 
     def test_active_and_in_use(self) -> None:
         index = {"active": "sumi", "items": [{"id": "sumi", "inUse": True}, {"id": "obi", "inUse": False}]}
