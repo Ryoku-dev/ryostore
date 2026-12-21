@@ -4,7 +4,7 @@
 Run it inside a Ryoku desktop (a lab container, never a desktop someone is using) as the desktop
 user. For Orpheus first, then every installed catalogue item, it selects the item with
 `ryoku-shell barstyle <id>`, waits until shells.json reports it active and in use, lets it settle,
-then samples the shell for a window. A widget-only item is enabled on Orpheus instead,
+then samples the shell for a window. A widget-only or dock-only item is enabled on Orpheus instead,
 in an isolated container with no other Store item installed:
 
 - PSS from smaps_rollup and GPU memory (VRAM + GTT, by DRM client) from the fdinfo of the `qs -c
@@ -325,29 +325,34 @@ def shells_index() -> dict[str, Any]:
         return {}
 
 
-def widget_only(row: dict[str, Any]) -> bool:
-    return bool(row.get("componentsOnly")) and set(row.get("provides") or {}) == {"desktopWidgets"}
+def standalone_component(row: dict[str, Any]) -> bool:
+    return bool(row.get("componentsOnly")) and set(row.get("provides") or {}) in ({"desktopWidgets"}, {"dock"})
 
 
 def active_and_in_use(index: dict[str, Any], item_id: str) -> bool:
     for row in index.get("items", []):
         if row.get("id") == item_id and row.get("inUse"):
-            if widget_only(row):
+            if standalone_component(row):
                 return index.get("active") == measurements.BASELINE and bool(row.get("prepared"))
             return index.get("active") == item_id
     return False
 
 
 @contextmanager
-def enable_widgets(row: dict[str, Any], path: Path) -> Iterator[None]:
+def enable_component(row: dict[str, Any], config: Path) -> Iterator[None]:
     if not in_container():
-        raise RuntimeError("widget measurements require an isolated lab")
+        raise RuntimeError("component measurements require an isolated lab")
+    dock = row["provides"].get("dock")
+    path = config / ("shell.json" if dock else "widgets.json")
     saved = path.read_bytes() if path.exists() else None
     data = json.loads(saved or b"{}")
-    contributed = data.setdefault("contributed", {})
-    for group in row["provides"]["desktopWidgets"]:
-        for widget in group["roster"]:
-            contributed[widget["prefix"] + "Enabled"] = True
+    if dock:
+        data.setdefault("dock", {}).update(enabled=True, design=dock[0]["id"])
+    else:
+        contributed = data.setdefault("contributed", {})
+        for group in row["provides"]["desktopWidgets"]:
+            for widget in group["roster"]:
+                contributed[widget["prefix"] + "Enabled"] = True
 
     def apply(contents: bytes | None) -> None:
         if contents is None:
@@ -358,7 +363,7 @@ def enable_widgets(row: dict[str, Any], path: Path) -> Iterator[None]:
             Path(temporary.name).replace(path)
         result = run(["ryoku-shell", "shells", "commit"])
         if result.returncode:
-            raise RuntimeError(f"widget sync: {(result.stderr or result.stdout).strip()}")
+            raise RuntimeError(f"component sync: {(result.stderr or result.stdout).strip()}")
 
     try:
         apply(json.dumps(data).encode())
@@ -437,14 +442,14 @@ class Desktop:
     def daemon(self) -> Stat | None:
         return find(self.table(), is_daemon)
 
-    def select(self, item_id: str, timeout: float, *, widget: bool = False) -> Selection:
+    def select(self, item_id: str, timeout: float, *, component: bool = False) -> Selection:
         before = shells_index().get("active")
         since = boot_ticks()
-        if not widget:
+        if not component:
             result = run(["ryoku-shell", "barstyle", item_id])
             if result.returncode != 0:
                 raise RuntimeError(f"ryoku-shell barstyle {item_id}: {(result.stderr or result.stdout).strip()}")
-        fresh = since if not widget and before != item_id else -1
+        fresh = since if not component and before != item_id else -1
 
         def ready() -> bool:
             return active_and_in_use(shells_index(), item_id) and find(self.table(), is_shell, fresh) is not None
@@ -578,11 +583,11 @@ def main(argv_: list[str] | None = None) -> int:
         print("no installed catalogue items to measure", file=sys.stderr)
         return 2
 
-    widgets = {row["id"]: row for row in rows if widget_only(row)}
-    if widgets and (len(installed_items(index)) != 1 or any(row.get("inUse") for row in widgets.values())):
-        print("measure one widget-only item alone, initially switched off", file=sys.stderr)
+    components = {row["id"]: row for row in rows if standalone_component(row)}
+    if components and (len(installed_items(index)) != 1 or any(row.get("inUse") for row in components.values())):
+        print("measure one standalone component alone, initially switched off", file=sys.stderr)
         return 2
-    widget_path = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "ryoku/widgets.json"
+    config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "ryoku"
     window = {"settleSeconds": args.settle, "sampleSeconds": args.window, "lingerSeconds": args.linger}
     sequence = [measurements.BASELINE] + [row["id"] for row in rows]
     versions = {row["id"]: str(row.get("version", "")) for row in rows}
@@ -602,9 +607,9 @@ def main(argv_: list[str] | None = None) -> int:
         print(f"== {item_id} {datetime.now().strftime('%H:%M:%S')}", flush=True)
         since = boot_ticks()
         try:
-            widget = widgets.get(item_id)
-            with enable_widgets(widget, widget_path) if widget else nullcontext():
-                selection = desktop.select(item_id, args.timeout, widget=bool(widget))
+            component = components.get(item_id)
+            with enable_component(component, config) if component else nullcontext():
+                selection = desktop.select(item_id, args.timeout, component=bool(component))
                 close(previous)
                 if machine is None:
                     machine = machine_info(selection.shell.pid)

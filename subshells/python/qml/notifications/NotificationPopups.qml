@@ -236,7 +236,6 @@ PanelWindow {
                     Loader {
                         id: typeLoader
                         width: parent.width
-                        active: !delegateWrapper.isSuppressedByDnd
                         source: delegateWrapper.resolvedType.componentUrl
                         onLoaded: {
                             if (item) {

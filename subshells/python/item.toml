@@ -16,9 +16,6 @@ official = true
 screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/quick-actions.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png"]
 
 
-downloadPaused = true
-downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
-
 [shell]
 entry = "qml/Scene.qml"
 barEntry = "qml/components/bar/python/Main.qml"
