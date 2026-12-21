@@ -11,9 +11,13 @@ Region {
     id: root
 
     property var shapes: []
+    // On a Rin or qs-rs without rin-glass-shape-v1, Rin reads the region back into RoundedRect panes
+    // (rin-compositor-panes): emit clean Piece regions there instead of squircle scanlines. With it
+    // (IrisFrame.rinField), FieldRegion below switches the glass on and qs-rs sends Rin the field itself.
+    readonly property bool rinExactPanes: CompositorService.isRin && !IrisFrame.rinField
     // qs-rs rasterises the field itself on every build (FieldRegion, IrisFieldRegion.qml): exact on every frame, with the
     // music's wave in the band, so nothing below runs there. Quickshell walks it here.
-    readonly property bool nativeRaster: SystemInfo.runtimeHas(["field-region", "field-corners"])
+    readonly property bool nativeRaster: !root.rinExactPanes && SystemInfo.runtimeHas(["field-region", "field-corners"])
     property var nativeRegion: null
     property vector4d edgeWave: Qt.vector4d(0, 0, 0, 0)
     property real waveClock: 0
@@ -116,7 +120,7 @@ Region {
     readonly property bool empty: root.nativeRaster ? (root.shapes ?? []).length === 0 && !root.framed
         : root.pieces.length === 0 && root.built.runs.length === 0 && !root.framed
     readonly property var target: root.nativeRaster ? root.nativeRegion : root
-    onBuiltChanged: { root.placePieces(); root.placeRuns() }
+    onBuiltChanged: { root.placePieces(); root.placeRuns(); if (root.rinExactPanes) root.kick() }
 
     // The window this region blurs. The region publishes itself, as DMS's WindowBlur does: nothing
     // while the window is hidden, a fresh commit once the shape settles (a nested Region can change
@@ -152,7 +156,11 @@ Region {
         if (root.nativeRaster) root.nativeRegion = Qt.createComponent("IrisFieldRegion.qml").createObject(root, { owner: root })
         root.apply()
     }
-    Component.onDestruction: if (root.window && CompositorService.blurRegions) root.window.BackgroundEffect.blurRegion = null
+    // The window can go first: its attached effect is gone with it, and so is the region.
+    Component.onDestruction: {
+        const effect = root.window?.BackgroundEffect
+        if (effect && CompositorService.blurRegions) effect.blurRegion = null
+    }
 
     // The field's own distances (IrisField.frag), so a join is measured on the shape it draws.
     function boxDistance(s: var, x: real, y: real): real {
@@ -396,6 +404,74 @@ Region {
         }
     }
     function build(list: var, exact: bool): var {
+        if (root.rinExactPanes) {
+            const out = []
+            const runs = []
+            const i = root.inset
+            const ww = Math.round(root.windowWidth), wh = Math.round(root.windowHeight)
+            const wall = side => root.framed ? Math.round(IrisFrame.wallOn(side)) : 0
+            const hasPerCorner = SystemInfo.runtimeHas(["field-corners"])
+            for (const s of list) {
+                const c = IrisFrame.cornersOf(s)
+                const weld = IrisFrame.rinWeld(s, 0, 0, root.windowWidth, root.windowHeight)
+                if (weld) {
+                    // Squared to the band or screen edge it melts into, far corners round: Rin joins it to the band
+                    // as one lens and draws the fillets (IrisFrame.rinWeld), the curve the field draws there too.
+                    const x0 = weld.wall === "left" ? wall("left") : root.lo(s.x)
+                    const y0 = weld.wall === "top" ? wall("top") : root.lo(s.y)
+                    const x1 = weld.wall === "right" ? ww - wall("right") : root.hi(s.x + s.width)
+                    const y1 = weld.wall === "bottom" ? wh - wall("bottom") : root.hi(s.y + s.height)
+                    const w = x1 - x0, h = y1 - y0
+                    const r = Math.min(Math.round(weld.far), Math.floor(Math.min(w, h) / 2))
+                    if (w < 8 || h < 8) continue
+                    if (hasPerCorner) {
+                        out.push({
+                            x: x0, y: y0, width: w, height: h, radius: r,
+                            tl: weld.wall === "top" || weld.wall === "left" ? 0 : r,
+                            tr: weld.wall === "top" || weld.wall === "right" ? 0 : r,
+                            bl: weld.wall === "bottom" || weld.wall === "left" ? 0 : r,
+                            br: weld.wall === "bottom" || weld.wall === "right" ? 0 : r
+                        })
+                    } else {
+                        out.push({ x: x0, y: y0, width: w, height: h, radius: r })
+                        if (r > 0) {
+                            const across = weld.wall === "top" || weld.wall === "bottom"
+                            runs.push({ x: weld.wall === "right" ? x0 + r : x0, y: weld.wall === "bottom" ? y0 + r : y0,
+                                width: across ? w : w - r, height: across ? h - r : h })
+                        }
+                    }
+                    continue
+                }
+                const x0 = root.lo(s.x + i), y0 = root.lo(s.y + i)
+                const x1 = root.hi(s.x + s.width - i), y1 = root.hi(s.y + s.height - i)
+                const w = x1 - x0, h = y1 - y0
+                if (w < 8 || h < 8) continue
+                const half = Math.floor(Math.min(w, h) / 2)
+                const clampR = v => Math.max(0, Math.min(half, Math.round(Number(v ?? 0) - i)))
+                const tl = clampR(c.tl), tr = clampR(c.tr), bl = clampR(c.bl), br = clampR(c.br)
+                const maxR = Math.max(tl, tr, bl, br)
+                if (hasPerCorner) {
+                    out.push({ x: x0, y: y0, width: w, height: h, radius: maxR, tl: tl, tr: tr, bl: bl, br: br })
+                } else {
+                    out.push({ x: x0, y: y0, width: w, height: h, radius: maxR })
+                    if (maxR > 1) {
+                        const sq = Math.min(maxR + 1, half)
+                        if (tl < maxR * 0.35) runs.push({ x: x0, y: y0, width: sq, height: sq })
+                        if (tr < maxR * 0.35) runs.push({ x: x1 - sq, y: y0, width: sq, height: sq })
+                        if (bl < maxR * 0.35) runs.push({ x: x0, y: y1 - sq, width: sq, height: sq })
+                        if (br < maxR * 0.35) runs.push({ x: x1 - sq, y: y1 - sq, width: sq, height: sq })
+                    }
+                }
+            }
+            if (root.framed && root.band > 1 && ww > 0 && wh > 0) {
+                const top = wall("top"), bottom = wall("bottom"), left = wall("left"), right = wall("right")
+                runs.push({ x: 0, y: 0, width: ww, height: top })
+                runs.push({ x: 0, y: wh - bottom, width: ww, height: bottom })
+                runs.push({ x: 0, y: top, width: left, height: Math.max(0, wh - top - bottom) })
+                runs.push({ x: ww - right, y: top, width: right, height: Math.max(0, wh - top - bottom) })
+            }
+            return { bodies: out.slice(0, 44), runs: runs }
+        }
         const byId = {}
         for (const s of list) if (s.id) byId[s.id] = s
         const out = []
@@ -471,16 +547,24 @@ Region {
         y: piece.p ? root.lo(piece.p.y) : 0
         width: piece.p ? Math.max(0, root.hi(piece.p.x + piece.p.width) - root.lo(piece.p.x)) : 0
         height: piece.p ? Math.max(0, root.hi(piece.p.y + piece.p.height) - root.lo(piece.p.y)) : 0
+        readonly property bool perCorner: piece.p !== null && piece.p.tl !== undefined
+        readonly property bool uniform: !piece.perCorner
+            || (piece.p.tl === piece.p.tr && piece.p.tl === piece.p.bl && piece.p.tl === piece.p.br)
         // A disc (a bubble, a satellite) is an ellipse: as a rounded box of odd size its radius truncates and bulges.
-        readonly property bool disc: piece.p !== null && Math.abs(piece.p.width - piece.p.height) < 1
+        readonly property bool disc: piece.p !== null && piece.uniform
+            && Math.abs(piece.p.width - piece.p.height) < 1
             && piece.p.radius >= piece.p.width / 2 - 0.5
         shape: piece.disc ? RegionShape.Ellipse : RegionShape.Rect
-        radius: piece.p && !piece.disc ? Math.ceil(piece.p.radius) : 0
+        radius: piece.p && !piece.disc && !piece.perCorner ? Math.ceil(piece.p.radius) : 0
+        topLeftRadius: piece.p && !piece.disc && piece.perCorner ? Math.round(piece.p.tl) : -1
+        topRightRadius: piece.p && !piece.disc && piece.perCorner ? Math.round(piece.p.tr) : -1
+        bottomLeftRadius: piece.p && !piece.disc && piece.perCorner ? Math.round(piece.p.bl) : -1
+        bottomRightRadius: piece.p && !piece.disc && piece.perCorner ? Math.round(piece.p.br) : -1
     }
 
     Region {
-        width: root.framed && !root.nativeRaster ? root.windowWidth : 0
-        height: root.framed && !root.nativeRaster ? root.windowHeight : 0
+        width: root.framed && !root.nativeRaster && !root.rinExactPanes ? root.windowWidth : 0
+        height: root.framed && !root.nativeRaster && !root.rinExactPanes ? root.windowHeight : 0
         Region {
             intersection: Intersection.Subtract
             readonly property int edge: root.hi(root.band - root.inset)

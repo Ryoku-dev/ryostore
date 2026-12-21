@@ -1,13 +1,18 @@
 import QtQuick
+import inir.services
 import inir.modules.iris.prism.core
+import inir.modules.iris.style
 
-// Words typed into a pill; Enter or leaving it writes them.
+// Words typed into a well; Enter or leaving it writes them.
 Item {
     id: root
     property string text: ""
     property string placeholder: ""
     property string glyph: ""
-    property bool commitOnEdit: false
+    property int textSize: PrismTheme.small
+    property bool outlined: false
+    property bool searchMode: false
+    property bool secret: false
     property alias input: input
     signal committed(string text)
     signal edited(string text)
@@ -16,40 +21,41 @@ Item {
 
     implicitWidth: PrismTheme.dp(200)
     implicitHeight: PrismTheme.dp(32)
-    onTextChanged: if (!input.activeFocus) input.text = root.text
+    onTextChanged: if (!input.activeFocus) { input.text = root.text; input.cursorPosition = 0 }
+    Accessible.name: root.placeholder
+    // A long value reads from its beginning at rest. Editing keeps Qt's cursor scrolling; passwords never enter a label.
+    readonly property bool elided: !input.activeFocus && !root.secret && input.text.length > 0 && input.contentWidth > input.width
 
-    // A pill lit from its left, as light falls on glass: brighter where the glyph sits, fading to the page; a hairline of
-    // light on its top edge. Focus lifts it and draws the spectrum along its foot, the beam of the hero.
-    property real lift: input.activeFocus ? 1 : area.containsMouse ? 0.5 : 0
-    Behavior on lift { NumberAnimation { duration: PrismTheme.ms(160); easing.type: Easing.OutCubic } }
-    Rectangle {
+    function clearSearch(): void {
+        input.text = ""
+        root.edited("")
+        input.forceActiveFocus(Qt.ShortcutFocusReason)
+    }
+
+    // Prism's spectrum is light caught at the well's lower edge, not an outline around the words.
+    // It also identifies focus with Glyph off: this belongs to the control's material, not the picture effect.
+    PrismWell {
         id: pill
         anchors.fill: parent
-        radius: height / 2
-        gradient: Gradient {
-            orientation: Gradient.Horizontal
-            GradientStop { position: 0; color: Qt.alpha(PrismTheme.ink, 0.1 + 0.05 * root.lift) }
-            GradientStop { position: 0.55; color: Qt.alpha(PrismTheme.ink, 0.045 + 0.03 * root.lift) }
-            GradientStop { position: 1; color: Qt.alpha(PrismTheme.ink, 0.02 + 0.02 * root.lift) }
-        }
-        border.width: 1
-        border.color: Qt.alpha(PrismTheme.ink, 0.07 + 0.05 * root.lift)
+        hovered: area.containsMouse || input.activeFocus
+        border.width: root.outlined ? 1 : 0
+        border.color: PrismTheme.fillHover
     }
     Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        width: (parent.width - parent.height) * (0.35 + 0.65 * (input.activeFocus ? 1 : 0))
-        height: 1
-        opacity: input.activeFocus ? 0.9 : 0
-        Behavior on width { NumberAnimation { duration: PrismTheme.ms(260); easing.type: Easing.OutCubic } }
-        Behavior on opacity { NumberAnimation { duration: PrismTheme.ms(200); easing.type: Easing.OutCubic } }
+        width: (parent.width - parent.height) * (input.activeFocus ? 1 : area.containsMouse ? 0.72 : 0.35)
+        height: Math.max(1, PrismTheme.dp(2))
+        opacity: input.activeFocus ? 0.95 : area.containsMouse ? 0.45 : root.searchMode ? 0.22 : 0
+        Behavior on width { NumberAnimation { duration: PrismTheme.ms(200); easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: PrismTheme.ms(160); easing.type: Easing.OutCubic } }
         gradient: Gradient {
             orientation: Gradient.Horizontal
             GradientStop { position: 0; color: "transparent" }
-            GradientStop { position: 0.2; color: PrismTheme.tint("red") }
-            GradientStop { position: 0.4; color: PrismTheme.tint("orange") }
-            GradientStop { position: 0.6; color: PrismTheme.tint("green") }
-            GradientStop { position: 0.8; color: PrismTheme.tint("blue") }
+            GradientStop { position: 0.2; color: IrisStyle.prismStops[6] }
+            GradientStop { position: 0.4; color: IrisStyle.prismStops[5] }
+            GradientStop { position: 0.6; color: IrisStyle.prismStops[3] }
+            GradientStop { position: 0.8; color: IrisStyle.prismStops[1] }
             GradientStop { position: 1; color: "transparent" }
         }
     }
@@ -66,32 +72,54 @@ Item {
         id: input
         anchors.fill: parent
         anchors.leftMargin: root.glyph.length > 0 ? PrismTheme.dp(32) : PrismTheme.dp(14)
-        anchors.rightMargin: PrismTheme.dp(14)
+        anchors.rightMargin: root.searchMode ? root.height : PrismTheme.dp(14)
         verticalAlignment: TextInput.AlignVCenter
-        color: PrismTheme.ink
+        renderType: TextInput.NativeRendering
+        color: root.elided ? "transparent" : PrismTheme.ink
+        echoMode: root.secret ? TextInput.Password : TextInput.Normal
+        passwordMaskDelay: 0
+        selectByMouse: true
+        Accessible.name: root.Accessible.name
+        Accessible.searchEdit: root.searchMode
         selectionColor: PrismTheme.accent
         selectedTextColor: PrismTheme.inkAccent
         font.family: PrismTheme.fontMain
-        font.pixelSize: PrismTheme.small
+        font.pixelSize: root.textSize
         clip: true
+        activeFocusOnTab: root.enabled && root.visible
         text: root.text
-        onAccepted: { root.entered(text); root.committed(text); focus = false }
-        onActiveFocusChanged: if (!activeFocus && text !== root.text) root.committed(text)
+        onAccepted: {
+            const value = text
+            // Commit through focus loss once, before a search result can unload this field.
+            focus = false
+            root.entered(value)
+        }
+        onActiveFocusChanged: if (!activeFocus) {
+            if (!root.searchMode && text !== root.text) root.committed(text)
+            cursorPosition = 0
+        }
         onTextEdited: root.edited(text)
-        // Escape empties the words first (a search ends); with nothing typed it lets go, and the panel hears it.
         Keys.onEscapePressed: event => {
-            if (text.length === 0) { event.accepted = false; return }
-            text = ""
-            root.edited("")
-            root.committed("")
+            if (root.searchMode) {
+                if (text.length === 0) { event.accepted = false; return }
+                root.clearSearch()
+            } else {
+                // Escape cancels an edit. It must never erase and persist an existing setting.
+                text = root.text
+                focus = false
+            }
         }
-        PrismText {
-            visible: input.text.length === 0
-            anchors.verticalCenter: parent.verticalCenter
-            text: root.placeholder
-            color: PrismTheme.ink2
-            font.pixelSize: PrismTheme.small
-        }
+    }
+    PrismText {
+        anchors.left: input.left
+        anchors.right: input.right
+        anchors.verticalCenter: parent.verticalCenter
+        visible: input.text.length === 0 || root.elided
+        text: root.elided ? input.text : root.placeholder
+        color: root.elided ? PrismTheme.ink : PrismTheme.ink2
+        font.pixelSize: root.textSize
+        elide: root.elided && /^~?\//.test(text) ? Text.ElideMiddle : Text.ElideRight
+        Accessible.ignored: true
     }
     MouseArea {
         id: area
@@ -99,5 +127,18 @@ Item {
         hoverEnabled: true
         acceptedButtons: Qt.NoButton
         cursorShape: Qt.IBeamCursor
+    }
+    PrismRound {
+        visible: root.searchMode && input.text.length > 0
+        anchors.right: parent.right
+        anchors.rightMargin: PrismTheme.dp(3)
+        anchors.verticalCenter: parent.verticalCenter
+        width: root.height - PrismTheme.dp(6)
+        height: width
+        ghost: true
+        glyph: "close"
+        glyphSize: PrismTheme.dp(14)
+        Accessible.name: Translation.tr("Clear search")
+        onClicked: root.clearSearch()
     }
 }

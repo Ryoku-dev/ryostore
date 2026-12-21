@@ -198,7 +198,7 @@ PlatformShape.StyleRect {
             height: root.height - 2 * root.inset
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            activeFocusOnTab: segment.selected || (root.selectedIndex < 0 && segment.index === 0)
+            activeFocusOnTab: activeFocus || segment.selected || (root.selectedIndex < 0 && segment.index === 0)
             Accessible.role: Accessible.RadioButton
             Accessible.name: (root.accessibleName.length > 0 ? root.accessibleName + ": " : "") + Translation.tr(String(segment.modelData.label ?? ""))
             Accessible.checked: segment.selected
@@ -243,7 +243,7 @@ PlatformShape.StyleRect {
                 anchors.fill: parent
                 radius: thumb.radius
                 // Under a skin the hover and the focus are the skin's to draw.
-                color: !segment.selected && segment.containsMouse && !root.skinned ? IrisStyle.fillQuiet : "transparent"
+                color: !segment.selected && segment.containsMouse && !root.skinned ? IrisStyle.quietHover : "transparent"
                 border.width: segment.activeFocus && !root.skinned ? 1 : 0
                 border.color: root.nothing ? IrisStyle.text : IrisStyle.appleAccent
                 Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }

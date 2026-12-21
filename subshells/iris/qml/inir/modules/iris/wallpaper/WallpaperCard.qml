@@ -7,6 +7,7 @@ import inir.services
 import inir.modules.common
 import inir.modules.common.functions
 import inir.modules.common.widgets
+import inir.modules.common.glyph
 import inir.modules.iris.style
 import inir.modules.iris.components
 
@@ -35,6 +36,7 @@ ClippingRectangle {
     color: IrisStyle.surfaceHigh
 
     Loader {
+        id: cached
         anchors.fill: parent
         active: root.local
         sourceComponent: ThumbnailImage {
@@ -51,21 +53,27 @@ ClippingRectangle {
     }
     // A card handed another wallpaper drops what it showed at once: no picture is retained while the next one loads.
     IrisImage {
+        id: preview
         anchors.fill: parent
         visible: !root.local && source.toString().length > 0
         retainWhileLoading: false
-        source: root.local ? "" : String(root.entry?.preview ?? "")
+        CatalogImageSource { id: catalogThumb; remote: root.local ? "" : String(root.entry?.preview ?? "") }
+        source: catalogThumb.resolved
         decodeWidth: Math.min(root.width, 320)
         decodeHeight: Math.min(root.height, 200)
         opacity: status === Image.Ready ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(180); easing.type: IrisStyle.feedbackEasing } }
     }
     IrisImage {
+        id: keen
         anchors.fill: parent
         retainWhileLoading: false
-        source: !root.sharp || !root.entry ? ""
-            : root.local ? (root.video ? Wallpapers.stillUrlFor(root.entry.path) : "file://" + root.entry.path)
-            : String(root.entry.sample ?? "")
+        CatalogImageSource {
+            id: catalogSample
+            remote: !root.sharp || !root.entry ? ""
+                : root.local ? Wallpapers.stillUrlFor(root.entry.path) : String(root.entry.sample ?? "")
+        }
+        source: catalogSample.resolved
         opacity: status === Image.Ready ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(240); easing.type: IrisStyle.feedbackEasing } }
     }
@@ -73,25 +81,40 @@ ClippingRectangle {
     IrisImage {
         anchors.fill: parent
         retainWhileLoading: false
-        source: root.sharp && root.full && !root.local && !root.video && root.entry ? String(root.entry.file ?? "") : ""
+        CatalogImageSource { id: catalogOriginal; remote: root.sharp && root.full && !root.local && !root.video && root.entry ? String(root.entry.file ?? "") : "" }
+        source: catalogOriginal.resolved
         opacity: status === Image.Ready ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(240); easing.type: IrisStyle.feedbackEasing } }
     }
+    GlyphField {
+        surface: "gallery"
+        anchors.fill: parent
+        source: keen.status === Image.Ready ? keen : root.local ? cached : preview
+        active: IrisStyle.motionEnabled && root.entry !== null && !(root.playing && root.video)
+        paper: IrisStyle.light
+        tint: IrisStyle.accent
+        warmth: IrisStyle.secondaryAccent
+    }
     Loader {
         anchors.fill: parent
-        active: root.playing && root.video && String(root.entry?.motion ?? "").length > 0
+        id: playback
+        readonly property string path: root.video ? String(root.entry?.motion ?? "") : ""
+        readonly property bool wanted: root.playing && path.length > 0
+        // Fade back to the still on focus loss, but never carry a frame into a recycled card.
+        active: wanted || opacity > 0
+        opacity: wanted && item?.shown ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(playback.wanted ? 240 : 140); easing.type: IrisStyle.feedbackEasing } }
         sourceComponent: Video {
             id: motion
             property bool shown: false
-            readonly property string path: String(root.entry?.motion ?? "")
-            source: motion.path.startsWith("/") ? "file://" + motion.path : motion.path
+            source: playback.path ? FileUtils.fileUrl(playback.path) : ""
+            visible: motion.shown
+            onSourceChanged: motion.shown = false
             fillMode: VideoOutput.PreserveAspectCrop
             loops: MediaPlayer.Infinite
             muted: true
             autoPlay: true
-            opacity: motion.shown ? 1 : 0
             onPositionChanged: if (motion.position > 0) motion.shown = true
-            Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(280); easing.type: IrisStyle.feedbackEasing } }
         }
     }
 
