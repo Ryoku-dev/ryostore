@@ -183,308 +183,316 @@
       "accent": "#b4befe",
       "author": "caelestia-dots contributors",
       "description": "The Caelestia shell's framed bar, dashboard, launcher, utilities, session menu, sidebar and OSD, in plain QML, with its Nexus settings app, its lock screen and its desktop clock and visualiser.\n\nPorted by lhen.",
-      "downloadPauseReason": "Upstream update awaits native, resource and owner acceptance.",
-      "downloadPaused": true,
       "id": "caelestia",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "bfb68b09537bb552dabcf1fcf6965a26afac86f02c95cf62b052f33aa99d8189",
+      "manifestSha256": "650c9923ea2ce5d2de7e1314ce265fbf84ff974ab822eb4a1a3bd7fbe61f3743",
+      "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.0,
+          "gpuMB": 76.9,
+          "launchesPerMin": 0.0,
+          "pssMB": 43.4,
+          "wakeupsPerSec": 1.9
+        },
+        "resourceTier": "standard"
+      },
       "name": "Caelestia",
       "official": false,
       "origin": "upstream",
       "parts": {
         "colorscheme/caelestia-catppuccin-frappe": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Catppuccin Frappe"
         },
         "colorscheme/caelestia-catppuccin-latte": {
-          "bytes": 58738,
+          "bytes": 58629,
           "files": 7,
           "name": "Catppuccin Latte"
         },
         "colorscheme/caelestia-catppuccin-macchiato": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Catppuccin Macchiato"
         },
         "colorscheme/caelestia-catppuccin-mocha": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Catppuccin Mocha"
         },
         "colorscheme/caelestia-darkgreen": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Darkgreen"
         },
         "colorscheme/caelestia-darkgreen-hard": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Darkgreen Hard"
         },
         "colorscheme/caelestia-dracula": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Dracula"
         },
         "colorscheme/caelestia-everblush": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Everblush"
         },
         "colorscheme/caelestia-everforest": {
-          "bytes": 59159,
+          "bytes": 59050,
           "files": 7,
           "name": "Everforest"
         },
         "colorscheme/caelestia-everforest-hard": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Everforest Hard"
         },
         "colorscheme/caelestia-everforest-soft": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Everforest Soft"
         },
         "colorscheme/caelestia-gruvbox": {
-          "bytes": 59159,
+          "bytes": 59050,
           "files": 7,
           "name": "Gruvbox"
         },
         "colorscheme/caelestia-gruvbox-hard": {
-          "bytes": 59159,
+          "bytes": 59050,
           "files": 7,
           "name": "Gruvbox Hard"
         },
         "colorscheme/caelestia-gruvbox-soft": {
-          "bytes": 59159,
+          "bytes": 59050,
           "files": 7,
           "name": "Gruvbox Soft"
         },
         "colorscheme/caelestia-nord": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Nord"
         },
         "colorscheme/caelestia-oldworld": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Oldworld"
         },
         "colorscheme/caelestia-onedark": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Onedark"
         },
         "colorscheme/caelestia-rosepine": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Rosepine"
         },
         "colorscheme/caelestia-rosepine-dawn": {
-          "bytes": 58738,
+          "bytes": 58629,
           "files": 7,
           "name": "Rosepine Dawn"
         },
         "colorscheme/caelestia-rosepine-moon": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Rosepine Moon"
         },
         "colorscheme/caelestia-shadotheme": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Shadotheme"
         },
         "colorscheme/caelestia-signature": {
-          "bytes": 59159,
+          "bytes": 59050,
           "files": 7,
           "name": "Caelestia"
         },
         "colorscheme/caelestia-solarized": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Solarized"
         },
         "colorscheme/caelestia-tokyonight": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Tokyonight"
         },
         "desktop": {
-          "bytes": 6921007,
-          "files": 581,
+          "bytes": 6904426,
+          "files": 578,
           "name": "Caelestia"
         },
         "desktopWidgets/caelestia-widgets": {
-          "bytes": 4514685,
+          "bytes": 4514711,
           "files": 110,
           "name": "Caelestia Widgets"
         },
         "launcher/caelestia-launcher": {
-          "bytes": 4591427,
+          "bytes": 4591453,
           "files": 145,
           "name": "Caelestia Launcher"
         },
         "lockscreen/caelestia-lock": {
-          "bytes": 4711494,
+          "bytes": 4711520,
           "files": 168,
           "name": "Caelestia Lock Screen"
         },
         "preset/caelestia-catppuccin-frappe": {
-          "bytes": 58442,
+          "bytes": 58333,
           "files": 7,
           "name": "Catppuccin Frappe"
         },
         "preset/caelestia-catppuccin-latte": {
-          "bytes": 58442,
+          "bytes": 58333,
           "files": 7,
           "name": "Catppuccin Latte"
         },
         "preset/caelestia-catppuccin-macchiato": {
-          "bytes": 58445,
+          "bytes": 58336,
           "files": 7,
           "name": "Catppuccin Macchiato"
         },
         "preset/caelestia-catppuccin-mocha": {
-          "bytes": 58441,
+          "bytes": 58332,
           "files": 7,
           "name": "Catppuccin Mocha"
         },
         "preset/caelestia-darkgreen": {
-          "bytes": 58434,
+          "bytes": 58325,
           "files": 7,
           "name": "Darkgreen"
         },
         "preset/caelestia-darkgreen-hard": {
-          "bytes": 58439,
+          "bytes": 58330,
           "files": 7,
           "name": "Darkgreen Hard"
         },
         "preset/caelestia-default": {
-          "bytes": 58470,
+          "bytes": 58361,
           "files": 7,
           "name": "Caelestia"
         },
         "preset/caelestia-dracula": {
-          "bytes": 58432,
+          "bytes": 58323,
           "files": 7,
           "name": "Dracula"
         },
         "preset/caelestia-everblush": {
-          "bytes": 58434,
+          "bytes": 58325,
           "files": 7,
           "name": "Everblush"
         },
         "preset/caelestia-everforest": {
-          "bytes": 58435,
+          "bytes": 58326,
           "files": 7,
           "name": "Everforest"
         },
         "preset/caelestia-everforest-hard": {
-          "bytes": 58440,
+          "bytes": 58331,
           "files": 7,
           "name": "Everforest Hard"
         },
         "preset/caelestia-everforest-light": {
-          "bytes": 58436,
+          "bytes": 58327,
           "files": 7,
           "name": "Everforest Light"
         },
         "preset/caelestia-everforest-soft": {
-          "bytes": 58440,
+          "bytes": 58331,
           "files": 7,
           "name": "Everforest Soft"
         },
         "preset/caelestia-gruvbox": {
-          "bytes": 58432,
+          "bytes": 58323,
           "files": 7,
           "name": "Gruvbox"
         },
         "preset/caelestia-gruvbox-hard": {
-          "bytes": 58437,
+          "bytes": 58328,
           "files": 7,
           "name": "Gruvbox Hard"
         },
         "preset/caelestia-gruvbox-hard-light": {
-          "bytes": 58438,
+          "bytes": 58329,
           "files": 7,
           "name": "Gruvbox Hard Light"
         },
         "preset/caelestia-gruvbox-light": {
-          "bytes": 58433,
+          "bytes": 58324,
           "files": 7,
           "name": "Gruvbox Light"
         },
         "preset/caelestia-gruvbox-soft": {
-          "bytes": 58437,
+          "bytes": 58328,
           "files": 7,
           "name": "Gruvbox Soft"
         },
         "preset/caelestia-gruvbox-soft-light": {
-          "bytes": 58438,
+          "bytes": 58329,
           "files": 7,
           "name": "Gruvbox Soft Light"
         },
         "preset/caelestia-nord": {
-          "bytes": 58429,
+          "bytes": 58320,
           "files": 7,
           "name": "Nord"
         },
         "preset/caelestia-oldworld": {
-          "bytes": 58433,
+          "bytes": 58324,
           "files": 7,
           "name": "Oldworld"
         },
         "preset/caelestia-onedark": {
-          "bytes": 58432,
+          "bytes": 58323,
           "files": 7,
           "name": "Onedark"
         },
         "preset/caelestia-rosepine": {
-          "bytes": 58433,
+          "bytes": 58324,
           "files": 7,
           "name": "Rosepine"
         },
         "preset/caelestia-rosepine-dawn": {
-          "bytes": 58439,
+          "bytes": 58330,
           "files": 7,
           "name": "Rosepine Dawn"
         },
         "preset/caelestia-rosepine-moon": {
-          "bytes": 58438,
+          "bytes": 58329,
           "files": 7,
           "name": "Rosepine Moon"
         },
         "preset/caelestia-shadotheme": {
-          "bytes": 58435,
+          "bytes": 58326,
           "files": 7,
           "name": "Shadotheme"
         },
         "preset/caelestia-signature": {
-          "bytes": 58434,
+          "bytes": 58325,
           "files": 7,
           "name": "Caelestia"
         },
         "preset/caelestia-signature-light": {
-          "bytes": 58435,
+          "bytes": 58326,
           "files": 7,
           "name": "Caelestia Light"
         },
         "preset/caelestia-solarized": {
-          "bytes": 58434,
+          "bytes": 58325,
           "files": 7,
           "name": "Solarized"
         },
         "preset/caelestia-tokyonight": {
-          "bytes": 58435,
+          "bytes": 58326,
           "files": 7,
           "name": "Tokyonight"
         },
         "recording/caelestia-recording": {
-          "bytes": 5578497,
+          "bytes": 5578523,
           "files": 405,
           "name": "Caelestia Recorder Card"
         }
@@ -582,7 +590,7 @@
       ],
       "upstream": "https://github.com/caelestia-dots/shell",
       "upstreamTracked": true,
-      "version": "2.5.1",
+      "version": "2.5.0",
       "widgets": {
         "caelestia-widgets": [
           {
@@ -5167,14 +5175,14 @@
       "id": "iris",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "7e3a33516833fedeb19a5120eb423e29833a3a2206f8568d1aed674328e7289d",
+      "manifestSha256": "1d911e3b3244e9310dc6d6b395acde6dfb79e84353f31d778df21d4d8e8c424f",
       "metadata": {
         "resourceDelta": {
-          "cpuPct": 0.27,
-          "gpuMB": 92.9,
-          "launchesPerMin": 115.0,
-          "pssMB": 177.7,
-          "wakeupsPerSec": 0.4
+          "cpuPct": -0.02,
+          "gpuMB": 110.9,
+          "launchesPerMin": 78.0,
+          "pssMB": 161.2,
+          "wakeupsPerSec": 2.8
         },
         "resourceTier": "heavy",
         "standaloneBar": true
@@ -5184,682 +5192,682 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 20613282,
+          "bytes": 20612912,
           "files": 1111,
           "name": "Shima"
         },
         "cheatsheet/iris-cheatsheet": {
-          "bytes": 19125958,
+          "bytes": 19125587,
           "files": 1007,
           "name": "Shima Shortcuts"
         },
         "colorscheme/iris-angel": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Angel"
         },
         "colorscheme/iris-angel-light": {
-          "bytes": 19124509,
+          "bytes": 19124138,
           "files": 1007,
           "name": "Angel Light"
         },
         "colorscheme/iris-ayu": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Ayu"
         },
         "colorscheme/iris-catppuccin-frappe": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Catppuccin Frappe"
         },
         "colorscheme/iris-catppuccin-latte": {
-          "bytes": 19124509,
+          "bytes": 19124138,
           "files": 1007,
           "name": "Catppuccin Latte"
         },
         "colorscheme/iris-catppuccin-macchiato": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Catppuccin Macchiato"
         },
         "colorscheme/iris-catppuccin-mocha": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Catppuccin Mocha"
         },
         "colorscheme/iris-cobalt2": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Cobalt2"
         },
         "colorscheme/iris-crush-charm": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Crush Charm"
         },
         "colorscheme/iris-cursor": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Cursor"
         },
         "colorscheme/iris-dracula": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Dracula"
         },
         "colorscheme/iris-everforest": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Everforest"
         },
         "colorscheme/iris-fields-of-the-shire": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Fields of the Shire"
         },
         "colorscheme/iris-fields-of-the-shire-light": {
-          "bytes": 19124509,
+          "bytes": 19124138,
           "files": 1007,
           "name": "Fields of the Shire Light"
         },
         "colorscheme/iris-flexoki": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Flexoki"
         },
         "colorscheme/iris-github-dark": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "GitHub Dark"
         },
         "colorscheme/iris-gruvbox-dark": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Gruvbox Dark"
         },
         "colorscheme/iris-gruvbox-material": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Gruvbox Material"
         },
         "colorscheme/iris-iris-ink": {
-          "bytes": 19124509,
+          "bytes": 19124138,
           "files": 1007,
           "name": "iRiS Ink"
         },
         "colorscheme/iris-kanagawa": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Kanagawa"
         },
         "colorscheme/iris-kanagawa-dragon": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Kanagawa Dragon"
         },
         "colorscheme/iris-lucent-orng": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Lucent Orng"
         },
         "colorscheme/iris-material-black": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Material Black"
         },
         "colorscheme/iris-material-ocean": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Material Ocean"
         },
         "colorscheme/iris-matrix": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Matrix"
         },
         "colorscheme/iris-mercury": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Mercury"
         },
         "colorscheme/iris-monokai": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Monokai"
         },
         "colorscheme/iris-monokai-pro": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Monokai Pro"
         },
         "colorscheme/iris-nightowl": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Night Owl"
         },
         "colorscheme/iris-nord": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Nord"
         },
         "colorscheme/iris-one-dark": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "One Dark"
         },
         "colorscheme/iris-orng": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Orng"
         },
         "colorscheme/iris-osaka-jade": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Osaka Jade"
         },
         "colorscheme/iris-palenight": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Palenight"
         },
         "colorscheme/iris-regalia": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Regalia"
         },
         "colorscheme/iris-regalia-ivory": {
-          "bytes": 19124509,
+          "bytes": 19124138,
           "files": 1007,
           "name": "Regalia Ivory"
         },
         "colorscheme/iris-rose-pine": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Rosé Pine"
         },
         "colorscheme/iris-sakura": {
-          "bytes": 19124509,
+          "bytes": 19124138,
           "files": 1007,
           "name": "Sakura"
         },
         "colorscheme/iris-samurai": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Samurai"
         },
         "colorscheme/iris-solarized-dark": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Solarized Dark"
         },
         "colorscheme/iris-synthwave84": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Synthwave '84"
         },
         "colorscheme/iris-tokyo-night": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Tokyo Night"
         },
         "colorscheme/iris-vercel": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Vercel"
         },
         "colorscheme/iris-vesper": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Vesper"
         },
         "colorscheme/iris-vitesse-dark": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Vitesse Dark"
         },
         "colorscheme/iris-vitesse-light": {
-          "bytes": 19124509,
+          "bytes": 19124138,
           "files": 1007,
           "name": "Vitesse Light"
         },
         "colorscheme/iris-zen-garden": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Zen Garden"
         },
         "colorscheme/iris-zenburn": {
-          "bytes": 19124508,
+          "bytes": 19124137,
           "files": 1007,
           "name": "Zenburn"
         },
         "desktop": {
-          "bytes": 50279647,
+          "bytes": 50280036,
           "files": 1789,
           "name": "Shima"
         },
         "desktopWidgets/inir": {
-          "bytes": 19376581,
+          "bytes": 19376210,
           "files": 1051,
           "name": "inir"
         },
         "dock/shima": {
-          "bytes": 19254704,
+          "bytes": 19254333,
           "files": 1013,
           "name": "Shima"
         },
         "launcher/spotlight": {
-          "bytes": 19223425,
+          "bytes": 19223054,
           "files": 1012,
           "name": "Spotlight"
         },
         "osd/iris-onscreendisplay": {
-          "bytes": 19126305,
+          "bytes": 19125934,
           "files": 1007,
           "name": "Shima On-screen Display"
         },
         "overview/iris-orbit": {
-          "bytes": 19201290,
+          "bytes": 19200919,
           "files": 1010,
           "name": "Shima Orbit"
         },
         "polkit/iris-polkit": {
-          "bytes": 19125115,
+          "bytes": 19124744,
           "files": 1007,
           "name": "Shima Authentication"
         },
         "powerMenu/iris-session": {
-          "bytes": 19126088,
+          "bytes": 19125717,
           "files": 1007,
           "name": "Shima Session"
         },
         "preset/iris-adaptive": {
-          "bytes": 19139534,
+          "bytes": 19139163,
           "files": 1007,
           "name": "Adaptive"
         },
         "preset/iris-afterglow": {
-          "bytes": 19139533,
+          "bytes": 19139162,
           "files": 1007,
           "name": "Afterglow"
         },
         "preset/iris-airisu": {
-          "bytes": 19139538,
+          "bytes": 19139167,
           "files": 1007,
           "name": "AIRISU"
         },
         "preset/iris-angel": {
-          "bytes": 19124492,
+          "bytes": 19124121,
           "files": 1007,
           "name": "Angel"
         },
         "preset/iris-angel-light": {
-          "bytes": 19124499,
+          "bytes": 19124128,
           "files": 1007,
           "name": "Angel Light"
         },
         "preset/iris-aurora": {
-          "bytes": 19139533,
+          "bytes": 19139162,
           "files": 1007,
           "name": "Aurora"
         },
         "preset/iris-ayu": {
-          "bytes": 19124490,
+          "bytes": 19124119,
           "files": 1007,
           "name": "Ayu"
         },
         "preset/iris-catppuccin-frappe": {
-          "bytes": 19124504,
+          "bytes": 19124133,
           "files": 1007,
           "name": "Catppuccin Frappe"
         },
         "preset/iris-catppuccin-latte": {
-          "bytes": 19124504,
+          "bytes": 19124133,
           "files": 1007,
           "name": "Catppuccin Latte"
         },
         "preset/iris-catppuccin-macchiato": {
-          "bytes": 19124507,
+          "bytes": 19124136,
           "files": 1007,
           "name": "Catppuccin Macchiato"
         },
         "preset/iris-catppuccin-mocha": {
-          "bytes": 19124503,
+          "bytes": 19124132,
           "files": 1007,
           "name": "Catppuccin Mocha"
         },
         "preset/iris-cobalt2": {
-          "bytes": 19124494,
+          "bytes": 19124123,
           "files": 1007,
           "name": "Cobalt2"
         },
         "preset/iris-crush-charm": {
-          "bytes": 19124498,
+          "bytes": 19124127,
           "files": 1007,
           "name": "Crush Charm"
         },
         "preset/iris-cursor": {
-          "bytes": 19124493,
+          "bytes": 19124122,
           "files": 1007,
           "name": "Cursor"
         },
         "preset/iris-daybreak": {
-          "bytes": 19139523,
+          "bytes": 19139152,
           "files": 1007,
           "name": "Daybreak"
         },
         "preset/iris-default": {
-          "bytes": 19124421,
+          "bytes": 19124050,
           "files": 1007,
           "name": "Shima"
         },
         "preset/iris-dracula": {
-          "bytes": 19124494,
+          "bytes": 19124123,
           "files": 1007,
           "name": "Dracula"
         },
         "preset/iris-everforest": {
-          "bytes": 19124497,
+          "bytes": 19124126,
           "files": 1007,
           "name": "Everforest"
         },
         "preset/iris-faded-light": {
-          "bytes": 19139597,
+          "bytes": 19139226,
           "files": 1007,
           "name": "Faded Light"
         },
         "preset/iris-fields-of-the-shire": {
-          "bytes": 19124506,
+          "bytes": 19124135,
           "files": 1007,
           "name": "Fields of the Shire"
         },
         "preset/iris-fields-of-the-shire-light": {
-          "bytes": 19124513,
+          "bytes": 19124142,
           "files": 1007,
           "name": "Fields of the Shire Light"
         },
         "preset/iris-film-burn": {
-          "bytes": 19139537,
+          "bytes": 19139166,
           "files": 1007,
           "name": "Film Burn"
         },
         "preset/iris-flexoki": {
-          "bytes": 19124494,
+          "bytes": 19124123,
           "files": 1007,
           "name": "Flexoki"
         },
         "preset/iris-frost": {
-          "bytes": 19139542,
+          "bytes": 19139171,
           "files": 1007,
           "name": "Frost"
         },
         "preset/iris-github-dark": {
-          "bytes": 19124498,
+          "bytes": 19124127,
           "files": 1007,
           "name": "GitHub Dark"
         },
         "preset/iris-grain-orb": {
-          "bytes": 19139516,
+          "bytes": 19139145,
           "files": 1007,
           "name": "Grain Orb"
         },
         "preset/iris-gruvbox-dark": {
-          "bytes": 19124499,
+          "bytes": 19124128,
           "files": 1007,
           "name": "Gruvbox Dark"
         },
         "preset/iris-gruvbox-material": {
-          "bytes": 19124503,
+          "bytes": 19124132,
           "files": 1007,
           "name": "Gruvbox Material"
         },
         "preset/iris-horizon": {
-          "bytes": 19139512,
+          "bytes": 19139141,
           "files": 1007,
           "name": "Horizon"
         },
         "preset/iris-inir": {
-          "bytes": 19139507,
+          "bytes": 19139136,
           "files": 1007,
           "name": "Material Theme"
         },
         "preset/iris-ink": {
-          "bytes": 19124496,
+          "bytes": 19124125,
           "files": 1007,
           "name": "iRiS Ink"
         },
         "preset/iris-kanagawa": {
-          "bytes": 19124495,
+          "bytes": 19124124,
           "files": 1007,
           "name": "Kanagawa"
         },
         "preset/iris-kanagawa-dragon": {
-          "bytes": 19124502,
+          "bytes": 19124131,
           "files": 1007,
           "name": "Kanagawa Dragon"
         },
         "preset/iris-liquid-glass": {
-          "bytes": 19139550,
+          "bytes": 19139179,
           "files": 1007,
           "name": "Liquid Glass"
         },
         "preset/iris-lucent-orng": {
-          "bytes": 19124498,
+          "bytes": 19124127,
           "files": 1007,
           "name": "Lucent Orng"
         },
         "preset/iris-lume": {
-          "bytes": 19139521,
+          "bytes": 19139150,
           "files": 1007,
           "name": "Lume"
         },
         "preset/iris-magical-girl": {
-          "bytes": 19139556,
+          "bytes": 19139185,
           "files": 1007,
           "name": "Magical Girl"
         },
         "preset/iris-material-black": {
-          "bytes": 19124501,
+          "bytes": 19124130,
           "files": 1007,
           "name": "Material Black"
         },
         "preset/iris-material-ocean": {
-          "bytes": 19124501,
+          "bytes": 19124130,
           "files": 1007,
           "name": "Material Ocean"
         },
         "preset/iris-matrix": {
-          "bytes": 19124493,
+          "bytes": 19124122,
           "files": 1007,
           "name": "Matrix"
         },
         "preset/iris-meadow": {
-          "bytes": 19139534,
+          "bytes": 19139163,
           "files": 1007,
           "name": "Meadow"
         },
         "preset/iris-mercury": {
-          "bytes": 19124494,
+          "bytes": 19124123,
           "files": 1007,
           "name": "Mercury"
         },
         "preset/iris-monokai": {
-          "bytes": 19124494,
+          "bytes": 19124123,
           "files": 1007,
           "name": "Monokai"
         },
         "preset/iris-monokai-pro": {
-          "bytes": 19124498,
+          "bytes": 19124127,
           "files": 1007,
           "name": "Monokai Pro"
         },
         "preset/iris-monolith": {
-          "bytes": 19139530,
+          "bytes": 19139159,
           "files": 1007,
           "name": "Monolith"
         },
         "preset/iris-neo-tokyo": {
-          "bytes": 19139549,
+          "bytes": 19139178,
           "files": 1007,
           "name": "Neo Tokyo"
         },
         "preset/iris-nightowl": {
-          "bytes": 19124495,
+          "bytes": 19124124,
           "files": 1007,
           "name": "Night Owl"
         },
         "preset/iris-nord": {
-          "bytes": 19124491,
+          "bytes": 19124120,
           "files": 1007,
           "name": "Nord"
         },
         "preset/iris-obsidian": {
-          "bytes": 19139538,
+          "bytes": 19139167,
           "files": 1007,
           "name": "Obsidian"
         },
         "preset/iris-one-dark": {
-          "bytes": 19124495,
+          "bytes": 19124124,
           "files": 1007,
           "name": "One Dark"
         },
         "preset/iris-orng": {
-          "bytes": 19124491,
+          "bytes": 19124120,
           "files": 1007,
           "name": "Orng"
         },
         "preset/iris-osaka-jade": {
-          "bytes": 19124497,
+          "bytes": 19124126,
           "files": 1007,
           "name": "Osaka Jade"
         },
         "preset/iris-palenight": {
-          "bytes": 19124496,
+          "bytes": 19124125,
           "files": 1007,
           "name": "Palenight"
         },
         "preset/iris-polaroid": {
-          "bytes": 19139597,
+          "bytes": 19139226,
           "files": 1007,
           "name": "Polaroid"
         },
         "preset/iris-regalia": {
-          "bytes": 19124494,
+          "bytes": 19124123,
           "files": 1007,
           "name": "Regalia"
         },
         "preset/iris-regalia-ivory": {
-          "bytes": 19124501,
+          "bytes": 19124130,
           "files": 1007,
           "name": "Regalia Ivory"
         },
         "preset/iris-rose-pine": {
-          "bytes": 19124496,
+          "bytes": 19124125,
           "files": 1007,
           "name": "Rosé Pine"
         },
         "preset/iris-sakura": {
-          "bytes": 19124494,
+          "bytes": 19124123,
           "files": 1007,
           "name": "Sakura"
         },
         "preset/iris-sakura-look": {
-          "bytes": 19139533,
+          "bytes": 19139162,
           "files": 1007,
           "name": "Sakura"
         },
         "preset/iris-samurai": {
-          "bytes": 19124494,
+          "bytes": 19124123,
           "files": 1007,
           "name": "Samurai"
         },
         "preset/iris-shima": {
-          "bytes": 19139510,
+          "bytes": 19139139,
           "files": 1007,
           "name": "Shima"
         },
         "preset/iris-signal": {
-          "bytes": 19139506,
+          "bytes": 19139135,
           "files": 1007,
           "name": "Signal"
         },
         "preset/iris-solarized-dark": {
-          "bytes": 19124501,
+          "bytes": 19124130,
           "files": 1007,
           "name": "Solarized Dark"
         },
         "preset/iris-spirit-forest": {
-          "bytes": 19139558,
+          "bytes": 19139187,
           "files": 1007,
           "name": "Spirit Forest"
         },
         "preset/iris-synthwave84": {
-          "bytes": 19124498,
+          "bytes": 19124127,
           "files": 1007,
           "name": "Synthwave '84"
         },
         "preset/iris-terminal": {
-          "bytes": 19139562,
+          "bytes": 19139191,
           "files": 1007,
           "name": "Terminal"
         },
         "preset/iris-tokyo-night": {
-          "bytes": 19124498,
+          "bytes": 19124127,
           "files": 1007,
           "name": "Tokyo Night"
         },
         "preset/iris-twilight": {
-          "bytes": 19139520,
+          "bytes": 19139149,
           "files": 1007,
           "name": "Twilight"
         },
         "preset/iris-unit-01": {
-          "bytes": 19139542,
+          "bytes": 19139171,
           "files": 1007,
           "name": "Unit-01"
         },
         "preset/iris-vercel": {
-          "bytes": 19124493,
+          "bytes": 19124122,
           "files": 1007,
           "name": "Vercel"
         },
         "preset/iris-vesper": {
-          "bytes": 19124493,
+          "bytes": 19124122,
           "files": 1007,
           "name": "Vesper"
         },
         "preset/iris-vitesse-dark": {
-          "bytes": 19124499,
+          "bytes": 19124128,
           "files": 1007,
           "name": "Vitesse Dark"
         },
         "preset/iris-vitesse-light": {
-          "bytes": 19124501,
+          "bytes": 19124130,
           "files": 1007,
           "name": "Vitesse Light"
         },
         "preset/iris-y2k": {
-          "bytes": 19139551,
+          "bytes": 19139180,
           "files": 1007,
           "name": "Y2K"
         },
         "preset/iris-zen-garden": {
-          "bytes": 19124497,
+          "bytes": 19124126,
           "files": 1007,
           "name": "Zen Garden"
         },
         "preset/iris-zenburn": {
-          "bytes": 19124494,
+          "bytes": 19124123,
           "files": 1007,
           "name": "Zenburn"
         },
         "sidebar/iris-control-center": {
-          "bytes": 19292589,
+          "bytes": 19292218,
           "files": 1037,
           "name": "Shima Control Center"
         },
         "wallpaperPicker/iris-wallpapers": {
-          "bytes": 19296150,
+          "bytes": 19295779,
           "files": 1026,
           "name": "Shima Wallpapers"
         }
@@ -6054,7 +6062,7 @@
       ],
       "upstream": "https://github.com/snowarch/iNiR",
       "upstreamTracked": true,
-      "version": "3.0.3",
+      "version": "3.0.4",
       "widgets": {
         "inir": [
           {
@@ -7361,20 +7369,76 @@
       "version": "0.3.0"
     },
     {
+      "accent": "#7aa2f7",
+      "author": "steve",
+      "description": "A dock that keeps to the essentials: your pinned and running apps in one floating pill, evenly spaced, with a quiet dot under whatever is running. Point at an icon and it grows and shows its name. Click the app you are in to minimize it, click again to bring it back. Rest on an app with several windows to pick one by its title. Right-click to pin or unpin, drag to change the order. Icons are evened out in size, and square ones get rounded corners. It works on all four screen edges.",
+      "id": "pill-dock",
+      "license": "MIT",
+      "manifest": "manifest.json",
+      "manifestSha256": "28dce1ec790baa0e4cb7df2579cd0a94a04235b69cf2dd5869f3aa03e804585d",
+      "metadata": {
+        "componentsOnly": true,
+        "resourceDelta": {
+          "cpuPct": -0.02,
+          "gpuMB": 10.2,
+          "launchesPerMin": 0.0,
+          "pssMB": 13.3,
+          "wakeupsPerSec": -0.2
+        },
+        "resourceTier": "light"
+      },
+      "name": "Pill Dock",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "desktop": {
+          "bytes": 1624053,
+          "files": 12,
+          "name": "Pill Dock"
+        },
+        "dock/pill-dock": {
+          "bytes": 41587,
+          "files": 5,
+          "name": "Pill Dock"
+        }
+      },
+      "path": "subshells/pill-dock",
+      "preview": "preview.webp",
+      "provides": {
+        "dock": [
+          "pill-dock"
+        ]
+      },
+      "screenshots": [
+        "screenshots/names.webp",
+        "screenshots/left.webp",
+        "screenshots/top.webp",
+        "screenshots/right.webp",
+        "screenshots/menu.webp"
+      ],
+      "summary": "A floating pill of app icons with equal spacing",
+      "surface": "#101010",
+      "tags": [
+        "dock"
+      ],
+      "upstream": "https://github.com/SpaceCrafter29/ryoku-other-pill-dock",
+      "version": "0.3.1"
+    },
+    {
       "accent": "#cba6f7",
       "author": "ilyamiro",
       "description": "Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop faces to Ryoku while using Ryoku's compositor and system services. Its OSD, notification card, system panel and password prompt can each be chosen on their own.\n\nPorted by the Ryoku team.",
       "id": "python",
       "license": "AGPL-3.0-or-later",
       "manifest": "manifest.json",
-      "manifestSha256": "1318f827937b6e8284f1815ef346d20d0fe59c032444fa8dc53a45ccde1881ee",
+      "manifestSha256": "c99ee2fbb4a32562ba5edf63559019e1d58a4b0bd19214e88e40b7e335603f33",
       "metadata": {
         "resourceDelta": {
-          "cpuPct": 6.28,
-          "gpuMB": 0.5,
-          "launchesPerMin": 2.0,
-          "pssMB": 39.7,
-          "wakeupsPerSec": 882.9
+          "cpuPct": 8.5,
+          "gpuMB": 10.5,
+          "launchesPerMin": 0.0,
+          "pssMB": 33.4,
+          "wakeupsPerSec": 906.9
         },
         "resourceTier": "heavy",
         "standaloneBar": true
@@ -7384,12 +7448,12 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 70189175,
+          "bytes": 70189337,
           "files": 681,
           "name": "Python"
         },
         "clipboard/python-clipboard": {
-          "bytes": 70224219,
+          "bytes": 70224381,
           "files": 684,
           "name": "Python"
         },
@@ -7864,37 +7928,37 @@
           "name": "Zircon"
         },
         "desktop": {
-          "bytes": 87428590,
+          "bytes": 87428752,
           "files": 1187,
           "name": "Python"
         },
         "desktopWidgets/python": {
-          "bytes": 70175941,
+          "bytes": 70176103,
           "files": 703,
           "name": "python"
         },
         "dock/python": {
-          "bytes": 70123460,
+          "bytes": 70123622,
           "files": 675,
           "name": "Python"
         },
         "launcher/python": {
-          "bytes": 70598322,
+          "bytes": 70598484,
           "files": 689,
           "name": "Python"
         },
         "notification/python-notifications": {
-          "bytes": 70126537,
+          "bytes": 70126699,
           "files": 676,
           "name": "Python"
         },
         "osd/python-osd": {
-          "bytes": 70125381,
+          "bytes": 70125543,
           "files": 676,
           "name": "Python"
         },
         "polkit/python-polkit": {
-          "bytes": 70131547,
+          "bytes": 70131709,
           "files": 678,
           "name": "Python"
         },
@@ -8374,12 +8438,12 @@
           "name": "Zircon"
         },
         "sidebar/python-syspanel": {
-          "bytes": 70125496,
+          "bytes": 70125658,
           "files": 676,
           "name": "Python"
         },
         "wallpaperPicker/python-wallpapers": {
-          "bytes": 72468903,
+          "bytes": 72469065,
           "files": 701,
           "name": "Python Wallpapers"
         }
@@ -8625,7 +8689,7 @@
       ],
       "upstream": "https://github.com/ilyamiro/serpantinum",
       "upstreamTracked": true,
-      "version": "1.5.0",
+      "version": "1.5.1",
       "widgets": {
         "python": [
           {
@@ -8718,14 +8782,14 @@
       "id": "qsbar",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "8b024a3f61834581d676aebaea2bbcf5342a8f8376702a6b391e755fe0d0b4b5",
+      "manifestSha256": "46b680f727e6bf6de29fe086a376dd4ec830e41090e4ed7038570d61f6bf9767",
       "metadata": {
         "resourceDelta": {
-          "cpuPct": 0.77,
-          "gpuMB": 36.3,
+          "cpuPct": 0.92,
+          "gpuMB": 25.8,
           "launchesPerMin": 40.0,
-          "pssMB": 94.4,
-          "wakeupsPerSec": 57.7
+          "pssMB": 70.0,
+          "wakeupsPerSec": 66.0
         },
         "resourceTier": "heavy",
         "standaloneBar": true
@@ -8735,22 +8799,22 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 1516279,
+          "bytes": 1520989,
           "files": 135,
           "name": "QS Bar"
         },
         "desktop": {
-          "bytes": 4967011,
+          "bytes": 4971721,
           "files": 169,
           "name": "QS Bar"
         },
         "preset/qsbar-default": {
-          "bytes": 16153,
+          "bytes": 16499,
           "files": 5,
           "name": "QS Bar"
         },
         "wallpaperPicker/qsbar-picker": {
-          "bytes": 134133,
+          "bytes": 134479,
           "files": 13,
           "name": "QS Bar Picker"
         }
@@ -8780,7 +8844,7 @@
         "panels"
       ],
       "upstream": "https://github.com/HANCORE-linux/quickshell-dots",
-      "version": "1.4.2"
+      "version": "1.5.0"
     },
     {
       "accent": "#5b9bff",
@@ -9238,14 +9302,14 @@
       "id": "valentines",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "281139a2e8eba1fb9c6744659aad5648b99fe27ac9d672e74f1ffc54820719a5",
+      "manifestSha256": "1f4204694c100e28a5d53a3965b932a668f3249dd16be1e993ca758939ff3b83",
       "metadata": {
         "resourceDelta": {
-          "cpuPct": 0.0,
-          "gpuMB": 30.4,
+          "cpuPct": -0.02,
+          "gpuMB": 38.3,
           "launchesPerMin": 0.0,
-          "pssMB": -23.1,
-          "wakeupsPerSec": 0.5
+          "pssMB": -7.2,
+          "wakeupsPerSec": -0.6
         },
         "resourceTier": "light",
         "standaloneBar": true
@@ -9255,7 +9319,7 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 3180004,
+          "bytes": 3176373,
           "files": 179,
           "name": "Valentines"
         },
@@ -9270,7 +9334,7 @@
           "name": "Valentines Black & Pink"
         },
         "desktop": {
-          "bytes": 4296924,
+          "bytes": 4293293,
           "files": 248,
           "name": "Valentines"
         },
@@ -9420,7 +9484,7 @@
         "valen"
       ],
       "upstream": "",
-      "version": "2.1.2",
+      "version": "2.1.3",
       "widgets": {
         "valentines-widgets": [
           {
