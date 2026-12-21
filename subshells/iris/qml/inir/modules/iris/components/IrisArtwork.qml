@@ -35,6 +35,8 @@ Item {
         PlatformShape.StyleRect {
             anchors.fill: parent
             radius: root.radius
+            // The image mask needs an opaque fill, independent of the surface palette.
+            color: "white"
         }
     }
     MultiEffect {

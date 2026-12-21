@@ -35,7 +35,10 @@ Singleton {
     readonly property real swapFree: root.swapTotal - root.swapUsed
     readonly property real swapUsedPercentage: root.swapTotal > 0 ? root.swapUsed / root.swapTotal : 0
     readonly property real cpuUsage: root._cpu.cpu
+    readonly property real cpuFrequencyGhz: root._sample.cpuFrequencyGhz
+    readonly property int cpuCoreCount: root._sample.coreCount
     readonly property real gpuUsage: Math.max(0, Math.min(1, root._gpu.gpuPct / 100))
+    readonly property bool gpuAvailable: (Config.options?.resources?.monitorGpu ?? true) && root._gpu.gpuAvailable
 
     readonly property int cpuTemp: root._cpu.hasTemp ? Math.round(root._cpu.tempC) : 0
     readonly property int gpuTemp: Math.round(root._gpu.gpuTempC)
@@ -44,7 +47,12 @@ Singleton {
     readonly property real gpuTempPercentage: Math.min(root.gpuTemp / 100, 1)
     readonly property int tempWarningThreshold: 80
 
-    readonly property real diskUsedPercentage: root._gpu.diskTotalGiB > 0 ? root._gpu.diskUsedGiB / root._gpu.diskTotalGiB : 0
+    readonly property real diskTotalGiB: root._gpu.diskTotalGiB
+    readonly property real diskUsedGiB: root._gpu.diskUsedGiB
+    readonly property bool diskAvailable: Number.isFinite(root.diskTotalGiB) && root.diskTotalGiB > 0
+        && Number.isFinite(root.diskUsedGiB) && root.diskUsedGiB >= 0
+    readonly property real diskFreeGiB: root.diskAvailable ? Math.max(0, root.diskTotalGiB - root.diskUsedGiB) : 0
+    readonly property real diskUsedPercentage: root.diskAvailable ? Math.min(1, root.diskUsedGiB / root.diskTotalGiB) : 0
 
     readonly property string maxAvailableMemoryString: root.kbToGbString(root.memoryTotal)
     readonly property string maxAvailableSwapString: root.kbToGbString(root.swapTotal)

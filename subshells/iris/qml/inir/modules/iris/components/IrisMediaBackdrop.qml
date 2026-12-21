@@ -71,6 +71,7 @@ Item {
         PlatformShape.StyleRect {
             anchors.fill: parent
             radius: root.radius
+            color: "white" // Opaque alpha for the artwork mask.
         }
     }
 }
