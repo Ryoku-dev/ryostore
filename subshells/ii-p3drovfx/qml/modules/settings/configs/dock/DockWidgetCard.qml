@@ -82,24 +82,11 @@ Rectangle {
                 animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
             }
 
-            Loader {
-                id: itemViewLoader
+            DockItemView {
                 anchors.fill: parent
-                asynchronous: true
-                readonly property bool wantActive: root.hasContent && root.visible
-                function syncSource() {
-                    if (!wantActive) {
-                        setSource("");
-                        return;
-                    }
-                    setSource(Qt.resolvedUrl("DockItemView.qml"), {
-                        "active": Qt.binding(() => root.hasContent),
-                        "itemData": Qt.binding(() => root.itemData),
-                        "context": Qt.binding(() => root.context)
-                    });
-                }
-                onWantActiveChanged: syncSource()
-                Component.onCompleted: syncSource()
+                active: root.hasContent
+                itemData: root.itemData
+                context: root.context
             }
             Row {
                 visible: !root.hasContent

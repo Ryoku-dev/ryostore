@@ -1513,8 +1513,6 @@ Item {
             Loader {
                 id: subPageLoader
                 anchors.fill: parent
-                // Same inset as contentRoot
-                anchors.margins: 10
                 source: root.activeSubPage
                 active: subPageOverlay.overlayActive
 

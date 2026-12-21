@@ -28,7 +28,6 @@ ComboBox {
     property real bottomLeftRadius: buttonRadius
     property real bottomRightRadius: buttonRadius
 
-    property color colForeground: Appearance.colors.colOnSecondaryContainer
     property color colBackground: Appearance.colors.colSecondaryContainer
     property color colBackgroundHover: Appearance.colors.colSecondaryContainerHover
     property color colBackgroundActive: Appearance.colors.colSecondaryContainerActive
@@ -65,7 +64,7 @@ ComboBox {
         y: root.height / 2 - height / 2
         text: "keyboard_arrow_down"
         iconSize: Appearance.font.pixelSize.larger
-        color: root.colForeground
+        color: Appearance.colors.colOnSecondaryContainer
 
         rotation: root.popup.visible ? 180 : 0
         Behavior on rotation {
@@ -101,7 +100,7 @@ ComboBox {
                         return root.buttonIcon;
                     }
                     iconSize: Appearance.font.pixelSize.larger
-                    color: root.colForeground
+                    color: Appearance.colors.colOnSecondaryContainer
                 }
             }
 
@@ -127,7 +126,7 @@ ComboBox {
                 Layout.fillWidth: true
                 visible: !root.iconOnly
                 Layout.alignment: Qt.AlignVCenter
-                color: root.colForeground
+                color: Appearance.colors.colOnSecondaryContainer
                 text: root.displayText
                 elide: Text.ElideRight
                 verticalAlignment: Text.AlignVCenter

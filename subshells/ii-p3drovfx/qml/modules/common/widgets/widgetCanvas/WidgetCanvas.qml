@@ -512,9 +512,11 @@ MouseArea {
         }
         if (!root.selectionEnabled || mouse.button !== Qt.LeftButton)
             return;
-        // The global lock does not stop the band: it also selects desktop
-        // shortcuts (marqueeFinished), which the lock has nothing to do with.
-        // Locked widgets stay out of it through `draggable` in selectWidgetsInRect.
+        // The mode subtracts the global lock rather than writing it: the
+        // stored preference is untouched and the desktop is locked again on
+        // the way out.
+        if (root.positionsLocked && !root.editMode)
+            return;
         root.marqueeAnchorX = mouse.x;
         root.marqueeAnchorY = mouse.y;
         root.marqueeActive = true;

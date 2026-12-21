@@ -6,7 +6,6 @@ import "../../services"
 import "../../modules/common"
 import "../../../modules/common/widgets"
 import "../components"
-import "../../calendar/dashboard/components" as Dash
 
 /**
  * Pomodoro: the phase, the time left inside a wavy ring in the phase's colour, the cycle
@@ -38,7 +37,7 @@ Item {
     readonly property bool onBreak: TimerService.pomodoroBreak
     readonly property bool longBreak: TimerService.pomodoroLongBreak
     readonly property int cycle: TimerService.pomodoroCycle
-    readonly property int cycles: Math.max(1, TimerService.focusSession?.cycles ?? TimerService.cyclesBeforeLongBreak)
+    readonly property int cycles: Math.max(1, TimerService.cyclesBeforeLongBreak)
     readonly property real phaseProgress: TimerService.pomodoroProgress
     readonly property color colPhase: root.onBreak ? ClockStyle.colBreak : ClockStyle.colFocus
     readonly property color colPhaseContainer: root.onBreak ? ClockStyle.colTertiaryContainer : ClockStyle.colPrimaryContainer
@@ -50,7 +49,7 @@ Item {
     readonly property string pageSubtitle: Translation.tr("Cycle %1 of %2").arg(String(root.cycle + 1)).arg(String(root.cycles))
 
     function setMinutes(key: string, minutes: int): void {
-        Config.setShellOption("time.pomodoro." + key, Math.max(1, minutes) * 60);
+        Config.options.time.pomodoro[key] = Math.max(1, minutes) * 60;
         if (!root.running)
             TimerService.pomodoroSecondsLeft = TimerService.pomodoroLapDuration;
     }
@@ -316,62 +315,6 @@ Item {
         }
     }
 
-    component Panel: ColumnLayout {
-        id: panel
-        property int pane: 0
-        spacing: ClockStyle.gapSmall
-
-        Dash.DButton {
-            Layout.fillWidth: true
-            constrainLabel: true
-            visible: !!SpacesService.session && !SpacesService.session.end
-            symbol: "stop_circle"
-            label: Translation.tr("End session") + " · " + (SpacesService.session?.name ?? "")
-            enabled: !SpacesService.sessionBusy
-            onClicked: SpacesService.sessionCommand("finish", SpacesService.session.id)
-        }
-        Dash.DText {
-            Layout.fillWidth: true
-            visible: TimerService.focusSessionActive
-            text: TimerService.focusSession?.label ?? ""
-            weight: 650
-        }
-        RowLayout {
-            Layout.fillWidth: true
-            Repeater {
-                model: [Translation.tr("Agenda"), Translation.tr("History"), Translation.tr("Durations")]
-                Dash.DButton {
-                    constrainLabel: true
-                    required property int index
-                    required property string modelData
-                    Layout.fillWidth: true
-                    implicitHeight: 38
-                    leftPad: 8
-                    rightPad: 8
-                    fontSize: 13
-                    variant: panel.pane === index ? "filled" : "tonal"
-                    label: modelData
-                    onClicked: panel.pane = index
-                }
-            }
-        }
-        FocusAgenda {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            visible: panel.pane !== 2
-            history: panel.pane === 1
-        }
-        StyledFlickable {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            visible: panel.pane === 2
-            contentWidth: width
-            contentHeight: durations.implicitHeight
-            clip: true
-            Durations { id: durations; width: parent.width }
-        }
-    }
-
     component Durations: Rectangle {
         radius: ClockStyle.radiusLarge
         color: ClockStyle.colPane
@@ -431,10 +374,10 @@ Item {
                 symbol: "repeat"
                 shapeKind: MaterialShape.Shape.Cookie4Sided
                 label: Translation.tr("Cycles before a long break")
-                value: TimerService.cyclesBeforeLongBreak
+                value: root.cycles
                 from: 1
                 to: 12
-                onMoved: value => Config.setShellOption("time.pomodoro.cyclesBeforeLongBreak", value)
+                onMoved: value => Config.options.time.pomodoro.cyclesBeforeLongBreak = value
             }
         }
     }
@@ -456,10 +399,19 @@ Item {
                 }
             }
 
-            Panel {
+            ColumnLayout {
                 Layout.preferredWidth: root.durationsWidth
                 Layout.maximumWidth: root.durationsWidth
                 Layout.fillHeight: true
+                spacing: ClockStyle.paneGap
+
+                Durations {
+                    Layout.fillWidth: true
+                }
+
+                Item {
+                    Layout.fillHeight: true
+                }
             }
         }
     }
@@ -490,8 +442,7 @@ Item {
                     }
                 }
 
-                Panel {
-                    Layout.preferredHeight: 480
+                Durations {
                     Layout.fillWidth: true
                 }
             }

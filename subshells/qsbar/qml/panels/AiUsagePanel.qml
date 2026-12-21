@@ -74,12 +74,13 @@ PanelWindow {
     readonly property var    ocRecent:    root.aiOcRecent
     readonly property var    ocExtras:    ocHas ? [{ label: "5h", pct: ocPct5h, resetTs: 0 }] : []
 
-    // The panel is the detail view for the pill, so it answers the same choice:
-    // an agent the user took off the bar does not come back here. A chosen agent
-    // still needs data before it earns a card.
-    readonly property bool   clShow:      root.aiToolShown("claude")   && clHas
-    readonly property bool   cxShow:      root.aiToolShown("codex")    && cxHas
-    readonly property bool   ocShow:      root.aiToolShown("opencode") && ocHas
+    // Every provider with data earns a card, on the bar or not: each card carries
+    // the switch that puts its chip on the bar (root.aiTools), so a provider taken
+    // off the bar can be brought back from here. Without data there is nothing to
+    // show; Settings lists those providers dimmed.
+    readonly property bool   clShow:      clHas
+    readonly property bool   cxShow:      cxHas
+    readonly property bool   ocShow:      ocHas
     readonly property bool   anyShow:     clShow || cxShow || ocShow
 
     readonly property real reveal: root.aiUsageReveal
@@ -109,6 +110,10 @@ PanelWindow {
         property string emptyText: I18n.tr("no data")
         property var recent: []
         property var extras: []      // [{label, pct, resetTs}] of the other windows
+        property string toolId: ""   // id in root.aiTools
+        readonly property bool onBar: aiPanel.root.aiToolShown(toolId)
+        // toggleAiTool never empties the bar: the last provider on it stays
+        readonly property bool lockedOn: onBar && (aiPanel.root.aiTools || []).length <= 1
 
         readonly property bool behind: aiPanel.root.aiBehindPace(pct, paceTs)
         readonly property color hi:  behind ? aiPanel.root.sealRaw : aiPanel.root.ink
@@ -148,15 +153,54 @@ PanelWindow {
             }
             Column {
                 spacing: 2
-                UiText {
-                    text: pcard.name + (pcard.plan ? "  · " + pcard.plan : "")
-                    color: pcard.hi
-                    font.family: aiPanel.root.mono; font.pixelSize: 14; font.weight: Font.Medium
+                width: parent.width - pcard.markW - parent.spacing
+                // name on the left, the on-bar switch on the right
+                Item {
+                    width: parent.width
+                    height: Math.max(nameText.implicitHeight, barToggle.height)
+                    UiText {
+                        id: nameText
+                        anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
+                        width: parent.width - barToggle.width - 8; elide: Text.ElideRight
+                        text: pcard.name + (pcard.plan ? "  · " + pcard.plan : "")
+                        color: pcard.hi
+                        font.family: aiPanel.root.mono; font.pixelSize: 14; font.weight: Font.Medium
+                    }
+                    // show or hide this provider's chip on the bar
+                    Rectangle {
+                        id: barToggle
+                        anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
+                        width: toggleLabel.implicitWidth + 18
+                        height: 18; radius: 9
+                        color: pcard.onBar
+                            ? Qt.rgba(aiPanel.root.seal.r, aiPanel.root.seal.g, aiPanel.root.seal.b, toggleMa.containsMouse ? 0.30 : 0.20)
+                            : (toggleMa.containsMouse ? Qt.rgba(aiPanel.root.sumi.r, aiPanel.root.sumi.g, aiPanel.root.sumi.b, 0.15) : "transparent")
+                        border.width: 1
+                        border.color: pcard.onBar ? aiPanel.root.seal
+                            : Qt.rgba(aiPanel.root.sumi.r, aiPanel.root.sumi.g, aiPanel.root.sumi.b, 0.5)
+                        opacity: pcard.lockedOn ? 0.6 : 1
+                        Behavior on color { ColorAnimation { duration: 120 } }
+                        UiText {
+                            id: toggleLabel
+                            anchors.centerIn: parent
+                            text: pcard.onBar ? I18n.tr("● on bar") : I18n.tr("○ hidden")
+                            color: pcard.onBar ? aiPanel.root.seal : aiPanel.root.sumi
+                            font.family: aiPanel.root.mono; font.pixelSize: 10
+                        }
+                        MouseArea {
+                            id: toggleMa
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: pcard.lockedOn ? Qt.ForbiddenCursor : Qt.PointingHandCursor
+                            onClicked: if (!pcard.lockedOn) aiPanel.root.toggleAiTool(pcard.toolId)
+                        }
+                    }
                 }
                 UiText {
+                    width: parent.width; elide: Text.ElideRight
                     text: pcard.has
                         ? (I18n.tr("%1% used").arg(pcard.pct)
-                           + (pcard.resetTs > 0 ? I18n.tr(" · resets in %1").arg(aiPanel.root.aiFmtReset(pcard.resetTs)) : "")
+                           + (aiPanel.root.aiFmtReset(pcard.resetTs) ? I18n.tr(" · resets in %1").arg(aiPanel.root.aiFmtReset(pcard.resetTs)) : "")
                            + (pcard.fresh ? "" : I18n.tr("  (stale)")))
                         : pcard.emptyText
                     color: pcard.sub
@@ -184,11 +228,13 @@ PanelWindow {
             width: parent.width; height: 14
             UiText {
                 anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
+                width: parent.width - paceExpected.implicitWidth - 8; elide: Text.ElideRight
                 text: aiPanel.root.aiPaceText(pcard.pct, pcard.paceTs)
                 color: pcard.behind ? aiPanel.root.sealRaw : aiPanel.root.green
                 font.family: aiPanel.root.mono; font.pixelSize: 11
             }
             UiText {
+                id: paceExpected
                 anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                 text: I18n.tr("Expected %1% used").arg(100 - aiPanel.root.aiExpectedPct(pcard.paceTs))
                 color: aiPanel.root.sumi
@@ -252,24 +298,42 @@ PanelWindow {
             }
         }
 
-        // additional limit windows
+        // additional limit windows, each with its own meter
         Repeater {
             model: pcard.extras
-            delegate: Item {
+            delegate: Column {
+                id: extraCol
                 required property var modelData
-                width: pcard.width; height: 14
-                UiText {
-                    anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                    text: I18n.tr(modelData.label)
-                    color: aiPanel.root.sumiHi
-                    font.family: aiPanel.root.mono; font.pixelSize: 11
+                readonly property int usedPct: Math.max(0, Math.min(100, modelData.pct || 0))
+                width: pcard.width
+                spacing: 5
+                Item {
+                    width: parent.width; height: 14
+                    UiText {
+                        anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
+                        width: parent.width - extraValue.implicitWidth - 8; elide: Text.ElideRight
+                        text: I18n.tr(extraCol.modelData.label)
+                        color: aiPanel.root.sumiHi
+                        font.family: aiPanel.root.mono; font.pixelSize: 11
+                    }
+                    UiText {
+                        id: extraValue
+                        anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
+                        text: I18n.tr("%1% used").arg(extraCol.modelData.pct || 0)
+                              + (aiPanel.root.aiFmtReset(extraCol.modelData.resetTs) ? " · " + aiPanel.root.aiFmtReset(extraCol.modelData.resetTs) : "")
+                        color: aiPanel.root.sumi
+                        font.family: aiPanel.root.mono; font.pixelSize: 11
+                    }
                 }
-                UiText {
-                    anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                    text: I18n.tr("%1% used").arg(modelData.pct || 0)
-                          + (modelData.resetTs > 0 ? " · " + aiPanel.root.aiFmtReset(modelData.resetTs) : "")
-                    color: aiPanel.root.sumi
-                    font.family: aiPanel.root.mono; font.pixelSize: 11
+                Rectangle {
+                    width: parent.width; height: 6; radius: 3
+                    color: Qt.rgba(aiPanel.root.seal.r, aiPanel.root.seal.g, aiPanel.root.seal.b, 0.15)
+                    Rectangle {
+                        width: parent.width * extraCol.usedPct / 100
+                        height: parent.height; radius: parent.radius
+                        color: aiPanel.root.seal
+                        Behavior on width { NumberAnimation { duration: 300 } }
+                    }
                 }
             }
         }
@@ -293,19 +357,22 @@ PanelWindow {
         UiText {
             id: modelName
             anchors.left: parent.left; anchors.top: parent.top
-            width: parent.width * 0.68
+            // leave room for the total on the right
+            width: parent.width - modelTotal.implicitWidth - 8
             text: name
             elide: Text.ElideRight
             color: aiPanel.root.ink
             font.family: aiPanel.root.mono; font.pixelSize: 10; font.weight: Font.Medium
         }
         UiText {
+            id: modelTotal
             anchors.right: parent.right; anchors.top: parent.top
             text: totalLabel
             color: aiPanel.root.seal
             font.family: aiPanel.root.mono; font.pixelSize: 10; font.weight: Font.Medium
         }
         Rectangle {
+            id: modelBar
             anchors.left: parent.left; anchors.right: parent.right
             anchors.top: modelName.bottom; anchors.topMargin: 5
             height: 6; radius: 3
@@ -318,6 +385,9 @@ PanelWindow {
             }
         }
         UiText {
+            // anchored under the meter; unanchored it drew over the model name
+            anchors.left: parent.left; anchors.right: parent.right
+            anchors.top: modelBar.bottom; anchors.topMargin: 4
             text: I18n.tr("I %1  O %2").arg(inputLabel).arg(outputLabel)
                 + (reasoningLabel !== "0" ? I18n.tr("  R %1").arg(reasoningLabel) : "")
                 + (cacheReadLabel !== "0" ? I18n.tr("  CR %1").arg(cacheReadLabel) : "")
@@ -446,7 +516,7 @@ PanelWindow {
                 // ── Claude ──
                 ProviderCard {
                     visible: aiPanel.clShow
-                    name: "Claude"; tinted: false
+                    name: "Claude"; tinted: false; toolId: "claude"
                     logo: Qt.resolvedUrl("../assets/claude.svg"); logoSize: Qt.size(36, 36)
                     has: aiPanel.clHas; fresh: aiPanel.clFresh
                     pct: aiPanel.clPct7d; resetTs: aiPanel.clReset7dTs; paceTs: aiPanel.clReset7dTs
@@ -458,7 +528,7 @@ PanelWindow {
                 // ── OpenAI Codex ──
                 ProviderCard {
                     visible: aiPanel.cxShow
-                    name: "Codex"
+                    name: "Codex"; toolId: "codex"
                     logo: Qt.resolvedUrl("../assets/codex-cli.svg"); logoSize: Qt.size(36, 36)
                     has: aiPanel.cxHas; fresh: aiPanel.cxFresh; plan: aiPanel.cxPlan
                     pct: aiPanel.cxPct; resetTs: aiPanel.cxResetTs; paceTs: aiPanel.cxReset7dTs
@@ -471,7 +541,7 @@ PanelWindow {
                 ProviderCard {
                     id: ocCard
                     visible: aiPanel.ocShow
-                    name: "OpenCode"
+                    name: "OpenCode"; toolId: "opencode"
                     logo: Qt.resolvedUrl("../assets/opencode-mark.svg"); logoSize: Qt.size(20, 12)
                     markW: 20; markH: 12
                     has: aiPanel.ocHas; fresh: aiPanel.ocFresh; plan: aiPanel.ocPlan
@@ -481,7 +551,7 @@ PanelWindow {
 
                 // OpenCode per-model breakdown (no omarchy equivalent; kept)
                 Item {
-                    visible: aiPanel.ocShow && aiPanel.ocModels.length > 0
+                    visible: aiPanel.ocShow && aiPanel.ocModels && aiPanel.ocModels.length > 0
                     width: parent.width; height: 16
                     UiText {
                         anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter

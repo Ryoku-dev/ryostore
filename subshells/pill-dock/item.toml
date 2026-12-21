@@ -1,0 +1,20 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "pill-dock"
+name = "Pill Dock"
+version = "0.3.1"
+summary = "A floating pill of app icons with equal spacing"
+description = "A dock that keeps to the essentials: your pinned and running apps in one floating pill, evenly spaced, with a quiet dot under whatever is running. Point at an icon and it grows and shows its name. Click the app you are in to minimize it, click again to bring it back. Rest on an app with several windows to pick one by its title. Right-click to pin or unpin, drag to change the order. Icons are evened out in size, and square ones get rounded corners. It works on all four screen edges."
+license = "MIT"
+authors = ["steve"]
+tags = ["dock"]
+origin = "ryoku-original"
+repo = "https://github.com/SpaceCrafter29/ryoku-other-pill-dock"
+ryoku = "2.0"
+preview = "preview.webp"
+screenshots = ["screenshots/names.webp", "screenshots/left.webp", "screenshots/top.webp", "screenshots/right.webp", "screenshots/menu.webp"]
+
+[shell]
+componentsOnly = true
+
+# The dock is found from its folder under qml/components/.
