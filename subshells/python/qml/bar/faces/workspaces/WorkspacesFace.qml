@@ -25,7 +25,7 @@ BarFaceBase {
 
     property int baseWorkspaceCount: {
         let dummy = configRevision;
-        if (typeof Config !== "undefined" && Config.rawSettings) {
+        if (Config.rawSettings) {
             if (Config.rawSettings.bar && Config.rawSettings.bar.workspaceCount !== undefined) {
                 return Math.max(2, Math.min(10, Config.rawSettings.bar.workspaceCount));
             }
@@ -41,7 +41,7 @@ BarFaceBase {
 
     readonly property var workspacesSettings: {
         let dummy = configRevision;
-        if (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.workspaces)
+        if (Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.workspaces)
             return Config.rawSettings.bar.workspaces;
         return {};
     }
@@ -167,12 +167,8 @@ BarFaceBase {
     Loader {
         id: faceLoader
         z: 2
-        anchors.left: root.isVertical ? undefined : parent.left
-        anchors.leftMargin: root.isVertical ? 0 : s(isCompact ? 18 : 22) / 2
-        anchors.verticalCenter: root.isVertical ? undefined : parent.verticalCenter
-        anchors.top: root.isVertical ? parent.top : undefined
-        anchors.topMargin: root.isVertical ? s(isCompact ? 18 : 22) / 2 : 0
-        anchors.horizontalCenter: root.isVertical ? parent.horizontalCenter : undefined
+        x: root.isVertical ? Math.round((parent.width - width) / 2) : s(isCompact ? 18 : 22) / 2
+        y: root.isVertical ? s(isCompact ? 18 : 22) / 2 : Math.round((parent.height - height) / 2)
         source: BarModuleRegistry.variantFaceFile("workspaces", root.workspacesStyle)
         onLoaded: {
             if (item) item.widget = root;
