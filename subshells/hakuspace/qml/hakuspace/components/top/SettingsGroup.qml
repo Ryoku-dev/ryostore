@@ -105,7 +105,7 @@ Row {
                     anchors.fill: parent
                     acceptedButtons: Qt.LeftButton
                     hoverEnabled: true
-                    onEntered: { blTooltip.active = true; SoundEffects.play("ui.hover") }
+                    onEntered: blTooltip.active = true
                     onExited: blTooltip.active = false
                     onClicked: RyokuBridge.toggleNightLight()
                     onWheel: (wheel) => Brightness.change("brightnessctl set " + (wheel.angleDelta.y > 0 ? "1%+" : "1%-"))
@@ -137,7 +137,7 @@ Row {
                     anchors.fill: parent
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                     hoverEnabled: true
-                    onEntered: { volTooltip.active = true; SoundEffects.play("ui.hover") }
+                    onEntered: volTooltip.active = true
                     onExited: volTooltip.active = false
                     onClicked: (mouse) => {
                         if (mouse.button === Qt.RightButton) {
@@ -181,7 +181,7 @@ Row {
                     id: batMA
                     anchors.fill: parent
                     hoverEnabled: true
-                    onEntered: { batTooltip.active = true; SoundEffects.play("ui.hover") }
+                    onEntered: batTooltip.active = true
                     onExited: batTooltip.active = false
                 }
                 HTooltip { id: batTooltip; target: batItem; text: "Battery: " + batItem.capacity + "%" + (batItem.isCharging ? " (Charging)" : "") }

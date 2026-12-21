@@ -26,7 +26,6 @@ Item {
 
     onActiveChanged: { if (active) open(); else reset() }
     onClosingChanged: if (closing) cancelClose()
-    onCloseOnPointerExitChanged: { if (!closeOnPointerExit) cancelClose(); else scheduleClose() }
     onKeyboardLeaseChanged: { if (keyboardLease) cancelClose(); else scheduleClose() }
     Component.onDestruction: reset()
 

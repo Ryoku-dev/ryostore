@@ -87,6 +87,20 @@ class PresetKindTests(unittest.TestCase):
         self.assertEqual(unselectable_components({"components": {"bar": "x", "launcher": "x", "sidebar": "x"}}), [])
 
 
+class ValentinesPopoutTests(unittest.TestCase):
+    def test_clock_and_tray_draw_the_full_card_outside_the_bar(self):
+        bar = REPO_ROOT / "subshells/valentines/qml/modules/bar"
+        for name, window in (("StagePopout", "stageWin"), ("TrayMenuPopout", "trayWin")):
+            with self.subTest(popout=name):
+                source = (bar / (name + ".qml")).read_text()
+                surface = source.split("id: glassCard", 1)[1].split("MouseArea {", 1)[0]
+                self.assertNotIn("necked: true", surface)
+                self.assertIn("y: " + window + ".bodyAbsY", surface)
+                self.assertIn("height: " + window + ".bodyH", surface)
+                self.assertIn("radius: " + window + ".cardR", surface)
+                self.assertIn("ValenPalette.glassVeil.a", surface)
+
+
 class QSBarTranslationTests(unittest.TestCase):
     qml = REPO_ROOT / "subshells/qsbar/qml"
 

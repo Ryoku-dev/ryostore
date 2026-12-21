@@ -43,14 +43,8 @@ PanelWindow {
     readonly property real pillH: Dimens.barHeight
 
     readonly property real barEdgeY: isBottom
-        ? (height - Dimens.chromeInset - pillH)
-        : (Dimens.chromeInset + pillH)
-    readonly property real barSpanW: Settings.barLayout === "unified"
-        ? Math.max(pillW, width - Dimens.chromeInset * 2)
-        : pillW
-    readonly property real barOverlap: 4
-    readonly property real filletPad: 56
-    readonly property real overshootPad: 22
+        ? (height - Dimens.chromeInset - pillH - Dimens.step1)
+        : (Dimens.chromeInset + pillH + Dimens.step1)
     readonly property real neckW: Math.max(110, Math.min(pillW - 24, 240))
 
     readonly property real wantW: (showLyrics && MediaService.hasPlayer) ? Math.min(760, width * 0.46) : 488
@@ -72,16 +66,7 @@ PanelWindow {
     readonly property real cardX: Math.round((width - cardW) * 0.5)
     readonly property real bodyAbsY: isBottom ? (barEdgeY - bodyH) : barEdgeY
     readonly property real cardR: Math.min(bodyH * 0.5, 16 + 20 * Math.min(1.0, d))
-    readonly property real liveFillet: 22.0 * Math.min(1.0, Math.max(0.0, d * 2.2))
     readonly property real contentReveal: Math.max(0.0, Math.min(1.0, (pourMin - 0.18) / 0.58))
-
-    readonly property real glassBoxW: liveW + filletPad * 2
-    readonly property real glassBoxH: liveBodyH + barOverlap + overshootPad
-    readonly property real glassBoxX: Math.round((width - glassBoxW) * 0.5)
-    readonly property real glassBoxY: isBottom
-        ? (barEdgeY + barOverlap - glassBoxH)
-        : (barEdgeY - barOverlap)
-    readonly property real barLocalY: isBottom ? (glassBoxH - barOverlap) : barOverlap
 
     readonly property real dripMax: 104
     readonly property bool _paintActive: !Motion.reducedMotion && _paint > 0.001 && _paint < 0.999
@@ -274,10 +259,10 @@ PanelWindow {
 
     GlassSurface {
         id: glassCard
-        x: stageWin.glassBoxX
-        y: stageWin.glassBoxY
-        width: stageWin.glassBoxW
-        height: stageWin.glassBoxH
+        x: stageWin.cardX
+        y: stageWin.bodyAbsY
+        width: stageWin.cardW
+        height: stageWin.bodyH
         radius: stageWin.cardR
         opacity: Math.min(1.0, Math.max(stageWin._across, stageWin._down) * 8.0) * stageWin._exitFade
         backdrop: stageBackdrop
@@ -285,42 +270,17 @@ PanelWindow {
         screenY: y
         magnifyMul: 0.14
         blurRadius: Math.max(8, Settings.glassBlurRadius)
-        tintStrength: Math.min(0.42, Settings.glassTint + 0.06)
+        tintStrength: Math.max(ValenPalette.glassVeil.a, Settings.glassTint)
         rimStrength: Math.max(0.84, Settings.glassRim)
         sweepKey: MediaService.trackKey
         orbitActive: MediaService.playing
 
-        necked: true
-        filletRadius: stageWin.liveFillet
-        neckRadius: Dimens.barHeight * 0.5
-
-        bodyBox: {
-            var bx = (width - stageWin.cardW) * 0.5;
-            var tuck = 14;
-            if (stageWin.isBottom)
-                return Qt.vector4d(bx, stageWin.barLocalY - stageWin.bodyH, stageWin.cardW, stageWin.bodyH + tuck);
-            return Qt.vector4d(bx, stageWin.barLocalY - tuck, stageWin.cardW, stageWin.bodyH + tuck);
-        }
-
-        neckBox: {
-            var nx = (width - stageWin.barSpanW) * 0.5;
-            if (stageWin.isBottom)
-                return Qt.vector4d(nx, stageWin.barLocalY, stageWin.barSpanW, stageWin.pillH);
-            return Qt.vector4d(nx, stageWin.barLocalY - stageWin.pillH, stageWin.barSpanW, stageWin.pillH);
-        }
-
         MouseArea {
-            x: (glassCard.width - stageWin.cardW) * 0.5
-            y: stageWin.isBottom ? (stageWin.barLocalY - stageWin.bodyH) : stageWin.barLocalY
-            width: stageWin.cardW
-            height: stageWin.bodyH
+            anchors.fill: parent
         }
 
         Item {
-            x: (glassCard.width - stageWin.cardW) * 0.5
-            y: stageWin.isBottom ? (stageWin.barLocalY - stageWin.bodyH) : stageWin.barLocalY
-            width: stageWin.cardW
-            height: stageWin.bodyH
+            anchors.fill: parent
             clip: true
 
             CoverBleedBackdrop {

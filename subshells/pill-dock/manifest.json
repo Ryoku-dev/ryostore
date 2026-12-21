@@ -1,0 +1,163 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/pill-dock",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2aba4ed526d93f21eb2eb6b9006dcdf51f3d58b1c9851c67cad435cda80e941d",
+      "size": 1062,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6074def40022cc6a6e42b1b2766c38baf9403233eac44af73bad79b22ee825e7",
+      "size": 1283,
+      "source": "README.md"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "35c21ddb602e49e4a299a950a87f1eb5f56f8699ec0466ed1af6bf536e327dcd",
+      "size": 1123,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "36ede9eca47ee664cdaca78ff114952755a2fffd2896fe23a2d5eb37524a5472",
+      "size": 402700,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/components/dock/pill-dock/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1069248f63a4e7335f0df6a74e2b244470047acc1de5cd0d5f3687e6f956118b",
+      "size": 36140,
+      "source": "qml/components/dock/pill-dock/Main.qml"
+    },
+    {
+      "destination": "qml/components/dock/pill-dock/PillCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a830199b90c53ee0f0208be2338be1bb07a57753d85281269b4b9d1e0db949d3",
+      "size": 1979,
+      "source": "qml/components/dock/pill-dock/PillCard.qml"
+    },
+    {
+      "destination": "qml/components/dock/pill-dock/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7e08ec5f4d028a5c1dd33e1e5795ae641642c1a843d3c4718473b86fb057abb2",
+      "size": 132,
+      "source": "qml/components/dock/pill-dock/component.toml"
+    },
+    {
+      "destination": "screenshots/left.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f1e0ffb9c12d8ae635d6ee139b905e3dc2cbd6ca01363245f4fac769e26ddb15",
+      "size": 384808,
+      "source": "screenshots/left.webp"
+    },
+    {
+      "destination": "screenshots/menu.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fd184ae686c1b38e157d92c0612d87079b0599bf688f894f0fb5d5db939702be",
+      "size": 385680,
+      "source": "screenshots/menu.webp"
+    },
+    {
+      "destination": "screenshots/names.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9d53c6bd2ac905cf378572a71def9cd74fb7f70560b87c1f26df4b0ed222fd6e",
+      "size": 128394,
+      "source": "screenshots/names.webp"
+    },
+    {
+      "destination": "screenshots/right.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6d8bb4e1571b06fcb949152e1351c1ba12d434f746dc478e36ffc339043d0ed7",
+      "size": 111702,
+      "source": "screenshots/right.webp"
+    },
+    {
+      "destination": "screenshots/top.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "382fcb6ed56260a1cf3205e3c8eeaf4ddaf9c3bddf88790e9708711fbe1a3aef",
+      "size": 169050,
+      "source": "screenshots/top.webp"
+    }
+  ],
+  "id": "pill-dock",
+  "parts": {
+    "core": {
+      "bytes": 3468,
+      "files": [
+        "LICENSE",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 1624053,
+      "files": [
+        "preview.webp",
+        "qml/components/dock/pill-dock/Main.qml",
+        "qml/components/dock/pill-dock/PillCard.qml",
+        "qml/components/dock/pill-dock/component.toml",
+        "screenshots/left.webp",
+        "screenshots/menu.webp",
+        "screenshots/names.webp",
+        "screenshots/right.webp",
+        "screenshots/top.webp"
+      ]
+    },
+    "dock/pill-dock": {
+      "bytes": 41587,
+      "files": [
+        "qml/components/dock/pill-dock/Main.qml",
+        "qml/components/dock/pill-dock/PillCard.qml"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "componentsOnly": true,
+    "entry": "",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "dock": [
+        {
+          "entry": "qml/components/dock/pill-dock/Main.qml",
+          "id": "pill-dock",
+          "name": "Pill Dock",
+          "screenshots": []
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    }
+  },
+  "version": "0.3.1"
+}

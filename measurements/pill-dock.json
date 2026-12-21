@@ -1,0 +1,48 @@
+{
+  "absolute": {
+    "baseline": {
+      "cpuPct": 0.083,
+      "gpuMB": 143.8,
+      "launchesPerMin": 2.0,
+      "processes": 1,
+      "pssMB": 245.3,
+      "unseenPidsPerMin": 3.0,
+      "wakeupsPerSec": 8.1
+    },
+    "item": {
+      "cpuPct": 0.067,
+      "gpuMB": 154.0,
+      "launchesPerMin": 2.0,
+      "processes": 1,
+      "pssMB": 258.6,
+      "unseenPidsPerMin": 1.0,
+      "wakeupsPerSec": 7.9
+    }
+  },
+  "baseline": "orpheus",
+  "delta": {
+    "cpuPct": -0.02,
+    "gpuMB": 10.2,
+    "launchesPerMin": 0.0,
+    "pssMB": 13.3,
+    "wakeupsPerSec": -0.2
+  },
+  "id": "pill-dock",
+  "leftoverProcesses": [],
+  "machine": {
+    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 (rev c1)",
+    "outputs": [
+      "winit 1920x1080"
+    ],
+    "scale": 1.0
+  },
+  "measuredAt": "2026-12-20T10:59:25-05:00",
+  "ryoku": "1:2.0.0.r7711.g7cd76f7-5",
+  "tier": "light",
+  "version": "0.3.1",
+  "window": {
+    "lingerSeconds": 10,
+    "sampleSeconds": 60,
+    "settleSeconds": 90
+  }
+}
