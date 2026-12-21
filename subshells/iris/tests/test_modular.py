@@ -134,6 +134,17 @@ class ModularContract(unittest.TestCase):
                     missing.add(f'{path.relative_to(ITEM)}: {key}')
         self.assertEqual(sorted(missing), [])
 
+    def test_settings_reuse_base_rows_across_live_changes(self):
+        # Copying every property of every row on a settings write crashed Qt's JS
+        # collector. The label getter must stay lazy, even for a renamed row.
+        settings = ITEM / 'qml/inir/modules/iris/settings'
+        options = (settings / 'IrisOptions.qml').read_text()
+        derive = options.split('function derive(base: var, extra: var): var {', 1)[1].split('\n    }', 1)[0]
+        self.assertNotIn('Object.getOwnPropertyDescriptor(', derive)
+        self.assertNotIn('Object.assign({}, spec', (settings.parent / 'edit/IrisShelfOptions.qml').read_text())
+        self.assertNotIn('root.derive({ section:', options)
+        self.assertNotIn('delete mirror.description', options)
+
     def test_game_mode_switches_have_readers(self):
         # ryoku#1171: "Hold notifications" and "Hide reload notices" fed GameMode properties nothing read,
         # so the switches did nothing. Every gameMode switch in IrisOptions must reach a reader of its value.

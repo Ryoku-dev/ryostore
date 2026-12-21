@@ -97,7 +97,9 @@ Item {
         })
 
         function getPattern(charStr) {
-            return chars[charStr] || chars[charStr.toUpperCase()] || [0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0];
+            // A 3x5 glyph has no room for accents. Keep the base letter in its cell.
+            const upper = charStr.toUpperCase();
+            return chars[charStr] || chars[upper] || chars[upper.normalize("NFD").charAt(0)] || [0,0,0, 0,0,0, 0,0,0, 0,0,0, 0,0,0];
         }
     }
 
