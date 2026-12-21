@@ -4,8 +4,8 @@ import Quickshell
 import Quickshell.Widgets
 import "../../../../config"
 import "../../../../port/i18n"
+import "../../../../port/core/Scheme"
 import "../../../../components"
-import "../../../../services"
 import "../../../../utils"
 import "../../common"
 
@@ -67,7 +67,7 @@ PageBase {
                     Layout.fillWidth: true
                     visible: text
                     text: (root.app?.comment || root.app?.genericName) ?? ""
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     font: Tokens.font.body.small
                     wrapMode: Text.WordWrap
                 }
@@ -163,7 +163,7 @@ PageBase {
 
                 Layout.fillWidth: true
                 Layout.maximumWidth: implicitWidth + 1 // Whyyyyyyyyy
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.small
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
             }

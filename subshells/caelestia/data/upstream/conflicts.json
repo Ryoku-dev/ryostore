@@ -1,0 +1,135 @@
+{
+  "conflicts": [
+    {
+      "path": "components/containers/StyledWindow.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/components/containers/StyledWindow.qml"
+    },
+    {
+      "path": "components/filedialog/CurrentItem.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/components/filedialog/qmldir; update both by hand",
+      "target": "qml/components/filedialog/CurrentItem.qml"
+    },
+    {
+      "path": "components/filedialog/Sizes.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/components/filedialog/qmldir; update both by hand",
+      "target": "qml/components/filedialog/Sizes.qml"
+    },
+    {
+      "path": "components/misc/Ref.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/components/misc/qmldir; update both by hand",
+      "target": "qml/components/misc/Ref.qml"
+    },
+    {
+      "path": "components/widgets/ExtraIndicator.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/components/widgets/qmldir; update both by hand",
+      "target": "qml/components/widgets/ExtraIndicator.qml"
+    },
+    {
+      "path": "components/widgets/FadeImage.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/components/images/qmldir; update both by hand",
+      "target": "qml/components/images/FadeImage.qml"
+    },
+    {
+      "path": "modules/dashboard/performance/HeroCard.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/dashboard/performance/HeroCard.qml"
+    },
+    {
+      "path": "modules/drawers/ContentWindow.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/drawers/ContentWindow.qml"
+    },
+    {
+      "path": "modules/launcher/items/VariantItem.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/launcher/items/qmldir; update both by hand",
+      "target": "qml/modules/launcher/items/VariantItem.qml"
+    },
+    {
+      "path": "modules/launcher/services/M3Variants.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/modules/launcher/services/M3Variants.qml"
+    },
+    {
+      "path": "modules/launcher/services/Schemes.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/launcher/services/Schemes.qml"
+    },
+    {
+      "path": "modules/lock/NotifDock.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/lock/NotifDock.qml"
+    },
+    {
+      "path": "modules/lock/NotifGroup.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/modules/lock/NotifGroup.qml"
+    },
+    {
+      "path": "modules/nexus/pages/LanguageAndRegion.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/nexus/pages/LanguageAndRegion.qml"
+    },
+    {
+      "path": "modules/nexus/pages/wallandstyle/WallpaperSelect.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/nexus/pages/wallandstyle/WallpaperSelect.qml"
+    },
+    {
+      "path": "modules/notifications/Notification.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/notifications/qmldir; update both by hand",
+      "target": "qml/modules/notifications/Notification.qml"
+    },
+    {
+      "path": "modules/sidebar/Notif.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/sidebar/qmldir; update both by hand",
+      "target": "qml/modules/sidebar/Notif.qml"
+    },
+    {
+      "path": "modules/sidebar/NotifActionList.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/sidebar/qmldir; update both by hand",
+      "target": "qml/modules/sidebar/NotifActionList.qml"
+    },
+    {
+      "path": "modules/sidebar/NotifDockList.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/sidebar/NotifDockList.qml"
+    },
+    {
+      "path": "modules/sidebar/NotifGroup.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/sidebar/qmldir; update both by hand",
+      "target": "qml/modules/sidebar/NotifGroup.qml"
+    },
+    {
+      "path": "modules/sidebar/NotifGroupList.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/modules/sidebar/NotifGroupList.qml"
+    },
+    {
+      "path": "modules/windowinfo/Buttons.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/windowinfo/Buttons.qml"
+    },
+    {
+      "path": "services/Colours.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/services/Colours.qml"
+    },
+    {
+      "path": "services/InternalIpc.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/InternalIpc.qml"
+    },
+    {
+      "path": "services/NotifData.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/services/qmldir; update both by hand",
+      "target": "qml/services/NotifData.qml"
+    },
+    {
+      "path": "services/Wallpapers.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/services/Wallpapers.qml"
+    }
+  ],
+  "schema": 1
+}
