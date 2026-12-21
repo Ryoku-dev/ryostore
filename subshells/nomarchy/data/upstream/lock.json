@@ -1,35 +1,35 @@
 {
   "files": {
     "bin/omarchy": {
-      "blob": "a01fa794f9a7da505f17daa1a4ad59c46ea91e94",
+      "blob": "b19fb25e0d7af6b0d35e814c2aa096bcbcf75bba",
       "path": "bin/omarchy",
-      "sha256": "ab606ba0657a26f5d5408d9b3e3137862b383a5aad07a8c54cb5b5cf0d74a140",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "ab606ba0657a26f5d5408d9b3e3137862b383a5aad07a8c54cb5b5cf0d74a140",
+      "sha256": "b67d6de17a6a082dd81c708724414ecceffac5c7360ec167dcb48e236f9120ee",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "b67d6de17a6a082dd81c708724414ecceffac5c7360ec167dcb48e236f9120ee",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-agent": {
-      "blob": "89df72260bc824c6396c0bfbc60b25a18883af1d",
+      "blob": "576eda16ac1ee68a228c95712c9b14e42b37e69f",
       "path": "bin/omarchy-agent",
-      "sha256": "8d379aa8589007cf1cc71fe7204bc842bab7cbc94783d0027bc71237d9210522",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "8d379aa8589007cf1cc71fe7204bc842bab7cbc94783d0027bc71237d9210522",
+      "sha256": "237f046d74f25d5b86776c841df791273670e57a1e630ad0793ff8e5bfe67069",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "237f046d74f25d5b86776c841df791273670e57a1e630ad0793ff8e5bfe67069",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-agent-account-add": {
-      "blob": "ffbf72b143b5159f1559af95f09c5c0388e342fc",
+      "blob": "d108649747dec04f4c7dcf8d3f41c2c8dcf296f4",
       "path": "bin/omarchy-agent-account-add",
-      "sha256": "f71194368d73e70d0c10ea8d2942fcdbe6106c13273dfdcccd14894b68c6d590",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "f71194368d73e70d0c10ea8d2942fcdbe6106c13273dfdcccd14894b68c6d590",
+      "sha256": "70f73f04e76f6e3e5a767f6c8baeea11e81cdc802de2696d04f8694f3ef82cd8",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "70f73f04e76f6e3e5a767f6c8baeea11e81cdc802de2696d04f8694f3ef82cd8",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-agent-account-exec": {
-      "blob": "8ac8bc125bfcc90dbccf0c1624ab707ec82e223f",
+      "blob": "8b05fea562d436dc879c322da9a4d05fa60dbf73",
       "path": "bin/omarchy-agent-account-exec",
-      "sha256": "48b751ca1201874c7f0129ebebca3c8ddd3c0a5b24228597b8e67d5ab5cfb9ba",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "48b751ca1201874c7f0129ebebca3c8ddd3c0a5b24228597b8e67d5ab5cfb9ba",
+      "sha256": "2c3286a962348d403b924d4a235e2a23728e190c5a7babd63279d609acc37647",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "2c3286a962348d403b924d4a235e2a23728e190c5a7babd63279d609acc37647",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-agent-account-home": {
@@ -41,43 +41,59 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-agent-account-list": {
-      "blob": "8d905e0ba3d052518e9385325cbe073fa7a1a3f3",
+      "blob": "c7823b515ef8ddca3a20b3f8f09af11a21d4819d",
       "path": "bin/omarchy-agent-account-list",
-      "sha256": "7a4dd483793fc809b44e1e7270a5b6d94386eccc5e0eae20259f79839d0b959b",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "7a4dd483793fc809b44e1e7270a5b6d94386eccc5e0eae20259f79839d0b959b",
+      "sha256": "7548b3673b53c740a124cde81bd0ecbfe980eb4e18426ecca05b952d088b3c4b",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "7548b3673b53c740a124cde81bd0ecbfe980eb4e18426ecca05b952d088b3c4b",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-agent-account-remove": {
-      "blob": "2532d59ea951543962385eb6c183b84bfbe37f9e",
+      "blob": "b3f29748b1907826aac4e35e004b1dd65e06fc11",
       "path": "bin/omarchy-agent-account-remove",
-      "sha256": "d1fe5c03cb09456e9ef2aecfd8109810ebbd02bf06b499cf2dcd2249a41ffde4",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "d1fe5c03cb09456e9ef2aecfd8109810ebbd02bf06b499cf2dcd2249a41ffde4",
+      "sha256": "2c2ff1a0de65719f3aad1b637ba1052f90e81479d48fd814401ac33832056e1d",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "2c2ff1a0de65719f3aad1b637ba1052f90e81479d48fd814401ac33832056e1d",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-agent-account-rename": {
-      "blob": "0b64fbbf46d0870785974b52949864e97916d2fa",
+      "blob": "02de38e5d3b47b927e753c9a043604b00ef8a7f5",
       "path": "bin/omarchy-agent-account-rename",
-      "sha256": "85ce82a16bab40857b2479db16dbd4e3ff9653333896720cdf9ea187fa38bdd6",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "85ce82a16bab40857b2479db16dbd4e3ff9653333896720cdf9ea187fa38bdd6",
+      "sha256": "ba2f9aeb2d78976232b75f71251eb29386457d054472323091254dc25c96965a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "ba2f9aeb2d78976232b75f71251eb29386457d054472323091254dc25c96965a",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-agent-account-state": {
-      "blob": "29c5e6d268b319b61f569e330e5155caf6f33e4f",
+      "blob": "728e5775d576b55faeea2920963c63efb40fdd92",
       "path": "bin/omarchy-agent-account-state",
-      "sha256": "b5c4522e43db25b323e06c569bfff4e44089e66cf437af57f38f4d4098810393",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "b5c4522e43db25b323e06c569bfff4e44089e66cf437af57f38f4d4098810393",
+      "sha256": "ed044dbe3435223b225ce1c6128b7ecae312ffd879a8a7a95abb0f3527465e9e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "ed044dbe3435223b225ce1c6128b7ecae312ffd879a8a7a95abb0f3527465e9e",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-agent-account-use": {
-      "blob": "cbfaa71b8aa7d94424b05ffc688d5536ead83807",
+      "blob": "769542d043ed074406a71d29a9ce039a86b1cc9e",
       "path": "bin/omarchy-agent-account-use",
-      "sha256": "1dc994d02617c8256df77c09902aa3dc9cbb950de8a8e49d81d4f235e1a334ab",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "1dc994d02617c8256df77c09902aa3dc9cbb950de8a8e49d81d4f235e1a334ab",
+      "sha256": "3b7bb8bc2d0f2c97bca6f556af5d64ddb425a15a9f3fca6f648e03b179872d33",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "3b7bb8bc2d0f2c97bca6f556af5d64ddb425a15a9f3fca6f648e03b179872d33",
+      "upstream": "basecamp/omarchy"
+    },
+    "bin/omarchy-agent-instructions": {
+      "blob": "a4ee4577bc94ac486b2e221a69788b95e1784dbc",
+      "path": "bin/omarchy-agent-instructions",
+      "sha256": "f6f8462c8f5342514f3a4771628d112aa3fd475704edfbcb405e7b591e1413c3",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "f6f8462c8f5342514f3a4771628d112aa3fd475704edfbcb405e7b591e1413c3",
+      "upstream": "basecamp/omarchy"
+    },
+    "bin/omarchy-agent-make": {
+      "blob": "99d70d2bb012005ebd79abc85aab568baace5ee9",
+      "path": "bin/omarchy-agent-make",
+      "sha256": "7050b26b7535ccf8c1e5dcc57e459e15101df461c5d20722387629d7e1c3bac7",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "7050b26b7535ccf8c1e5dcc57e459e15101df461c5d20722387629d7e1c3bac7",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-agent-prompt": {
@@ -105,11 +121,11 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-agent-usage-update": {
-      "blob": "46bd853a9dfc6e91cc9909c8538c441a3954a6f4",
+      "blob": "c9249ee6ec15000094ba88817029c1fec18cac7b",
       "path": "bin/omarchy-agent-usage-update",
-      "sha256": "431310be5427908e43273416399786d8d9b15f09b0d6d458fcc4ef9e00a96c62",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "431310be5427908e43273416399786d8d9b15f09b0d6d458fcc4ef9e00a96c62",
+      "sha256": "2b092de853f14815fb8ce1ceda679023c93ed5ebd267488e2bfa8bb83ffd931c",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "2b092de853f14815fb8ce1ceda679023c93ed5ebd267488e2bfa8bb83ffd931c",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-audio-input-mute": {
@@ -153,11 +169,11 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-audio-output-volume": {
-      "blob": "9c4cdf1d4b4035357226566e6444771d1d9e8344",
+      "blob": "1a31135ed08ea3b67052963aa0125ab3c86b97c9",
       "path": "bin/omarchy-audio-output-volume",
-      "sha256": "14957541f54b21f5eb518fdf001d62ca6fa359477995e95c5d6a0dd34374513f",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "14957541f54b21f5eb518fdf001d62ca6fa359477995e95c5d6a0dd34374513f",
+      "sha256": "25be16ab56684afde84e3aecbf7e8e679f1799f9a285892920affebb1e8b0566",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "25be16ab56684afde84e3aecbf7e8e679f1799f9a285892920affebb1e8b0566",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-audio-sink-availability": {
@@ -169,11 +185,11 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-bar": {
-      "blob": "b050407e0383527da2eb40de2fa329fe0b2163d1",
+      "blob": "36b2a8510e27d04c1bf2e5a5d6597ded03be3f41",
       "path": "bin/omarchy-bar",
-      "sha256": "bcfefcf3a7c952afe5a25e766e97f186d93137b01debd18a1b976c74b97b775a",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "bcfefcf3a7c952afe5a25e766e97f186d93137b01debd18a1b976c74b97b775a",
+      "sha256": "4184cd43b4b1144eaafb7f96008c5a50219edc3e4325636be596ca597c382a41",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "4184cd43b4b1144eaafb7f96008c5a50219edc3e4325636be596ca597c382a41",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-bar-text-color": {
@@ -193,11 +209,11 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-battery-status": {
-      "blob": "320a08fbd8e2f08e087eb5c9127fff93e768a374",
+      "blob": "967642d82701ca1f1812974fe414383d88471181",
       "path": "bin/omarchy-battery-status",
-      "sha256": "ee8326a689df888ff5b03166e17bbad6e3166d5bbd65219f3edbc631256cae83",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "ee8326a689df888ff5b03166e17bbad6e3166d5bbd65219f3edbc631256cae83",
+      "sha256": "1147234f028e2a7084bd047266cf9269dd23c14613a5636cc0e7536b750d4a96",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "1147234f028e2a7084bd047266cf9269dd23c14613a5636cc0e7536b750d4a96",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-bluetooth-power": {
@@ -209,11 +225,11 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-brightness-display": {
-      "blob": "23b86aac4e04935f3379e6b43620d8d11c43f368",
+      "blob": "c175542d1e119d13efc8eeb2b13b126b0b326095",
       "path": "bin/omarchy-brightness-display",
-      "sha256": "f55f1b10bec427b5ab8ef45befe9c81504dd3f7078c9dac7f953094043dd6c22",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "f55f1b10bec427b5ab8ef45befe9c81504dd3f7078c9dac7f953094043dd6c22",
+      "sha256": "c4ef88ebc3e0ebe822cd311bfc85e7d38475c2eba0555a682ffa40fe4cd03c18",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "c4ef88ebc3e0ebe822cd311bfc85e7d38475c2eba0555a682ffa40fe4cd03c18",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-brightness-keyboard": {
@@ -222,6 +238,14 @@
       "sha256": "8dbfc40c0f3d4b1ac17cf29c5dfb8e1e0ee48817a56af25d86de1625ff6c302f",
       "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
       "transformed": "8dbfc40c0f3d4b1ac17cf29c5dfb8e1e0ee48817a56af25d86de1625ff6c302f",
+      "upstream": "basecamp/omarchy"
+    },
+    "bin/omarchy-camera-tuning": {
+      "blob": "7f04d3489bce8288c6b280c4c33b696b2ec4e6f9",
+      "path": "bin/omarchy-camera-tuning",
+      "sha256": "30bb813f10d32221826e17cc0999494db0040aa60453f0d78f8461bef4b5ae24",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "30bb813f10d32221826e17cc0999494db0040aa60453f0d78f8461bef4b5ae24",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-capture-screenrecording": {
@@ -257,11 +281,11 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-default-agent": {
-      "blob": "a16167ab7edd9f746e7dd3bb78401ba5e3f5414f",
+      "blob": "94252caf525ea069c95e87c100fae1de452ee87f",
       "path": "bin/omarchy-default-agent",
-      "sha256": "ee4b6e9aeec8b5a424d624827164223750d07d7d54a7e5f2fc31ac9ddf5081d3",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "ee4b6e9aeec8b5a424d624827164223750d07d7d54a7e5f2fc31ac9ddf5081d3",
+      "sha256": "5bbba54f8f06db012c5166593e56ada82f25e8ce4c6ca09d9f33d03473aad261",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "5bbba54f8f06db012c5166593e56ada82f25e8ce4c6ca09d9f33d03473aad261",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-default-browser": {
@@ -273,11 +297,11 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-default-editor": {
-      "blob": "b3e2dc4866f1f31904d0935462ac676e613202d3",
+      "blob": "5483160d9c54bf17a1df2c2d191178dbc319e02b",
       "path": "bin/omarchy-default-editor",
-      "sha256": "765c17766a96cbd168a9b6f368309910896a3245507a7c6f2185eae863a1ed85",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "765c17766a96cbd168a9b6f368309910896a3245507a7c6f2185eae863a1ed85",
+      "sha256": "424b2a7540355ea7acf4e7bfad2e80fa6fd11cbca5f60e40db0e9bd7d295d551",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "424b2a7540355ea7acf4e7bfad2e80fa6fd11cbca5f60e40db0e9bd7d295d551",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-default-terminal": {
@@ -312,6 +336,14 @@
       "transformed": "0ed369a76abf7591076ac25bb8879dcd52626db829e574f569a9637c741b1580",
       "upstream": "basecamp/omarchy"
     },
+    "bin/omarchy-dock": {
+      "blob": "f9fdf3737553a723c9e575eb4353d91574da6cc1",
+      "path": "bin/omarchy-dock",
+      "sha256": "06afb70235904084899824fdbad9ccc6d6b4fae9879179b3a82b2b6780c86e20",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "06afb70235904084899824fdbad9ccc6d6b4fae9879179b3a82b2b6780c86e20",
+      "upstream": "basecamp/omarchy"
+    },
     "bin/omarchy-file-select": {
       "blob": "7228071b5d2083854d2b6280c455e98d835d3bff",
       "path": "bin/omarchy-file-select",
@@ -329,11 +361,11 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-font-set": {
-      "blob": "6b0bb4346c91658629f3d16b3f9c1282677f184c",
+      "blob": "8c063e3f76626ed924073aeabb400155eb8a802a",
       "path": "bin/omarchy-font-set",
-      "sha256": "1bb55deb675033401671a1a2b1c18ba006fa876d1ee1d97cd76d5f939242ca0f",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "1bb55deb675033401671a1a2b1c18ba006fa876d1ee1d97cd76d5f939242ca0f",
+      "sha256": "afae6e33dd349fce0276248720e0700f039954c87d2d347c9d75c78492568e47",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "afae6e33dd349fce0276248720e0700f039954c87d2d347c9d75c78492568e47",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-hw-display": {
@@ -352,28 +384,52 @@
       "transformed": "e6dab3c5b435c84e764dfa2e7e5cbbb5beee5949da418e50f8bafc7e91757e3c",
       "upstream": "basecamp/omarchy"
     },
+    "bin/omarchy-hyprland-window-minimize": {
+      "blob": "7e0343e97a9adab4240d27e5e9e2272aed2ccef9",
+      "path": "bin/omarchy-hyprland-window-minimize",
+      "sha256": "92257c7a72e24ab1f2d9efd35a876428995f128e36ec5222de17b6f48f5a8f79",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "92257c7a72e24ab1f2d9efd35a876428995f128e36ec5222de17b6f48f5a8f79",
+      "upstream": "basecamp/omarchy"
+    },
+    "bin/omarchy-install-ai-cli": {
+      "blob": "ad31c9fb084f3bc892239110b8a7a4d3ad33fa6a",
+      "path": "bin/omarchy-install-ai-cli",
+      "sha256": "58eda9d48c0e79ef141b3861d9ef421a41aafcb5f5263eb56971b1b86ed52cbe",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "58eda9d48c0e79ef141b3861d9ef421a41aafcb5f5263eb56971b1b86ed52cbe",
+      "upstream": "basecamp/omarchy"
+    },
     "bin/omarchy-launch-browser": {
-      "blob": "e4109fed011d4f675cb681dfa6c4d7a1be72bb36",
+      "blob": "464eb818a0c381765ad697b758d95d0cbcb9529f",
       "path": "bin/omarchy-launch-browser",
-      "sha256": "9e2383e33fbc56df8ffe7343a21be1d8676c885626627e7f911ca5bac9086184",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "9e2383e33fbc56df8ffe7343a21be1d8676c885626627e7f911ca5bac9086184",
+      "sha256": "902d6aae672e598dfc90c4dd3e79547c9c2c4f533f4c115000490fa8e375a0a8",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "902d6aae672e598dfc90c4dd3e79547c9c2c4f533f4c115000490fa8e375a0a8",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-launch-editor": {
-      "blob": "e74aa530fb805b40f2c0340343a5aa128e87d842",
+      "blob": "76bd6f9d68c4be5418d8ecb8cf6a1c06a7a635cd",
       "path": "bin/omarchy-launch-editor",
-      "sha256": "37f34aea7325a09660043e6e7de95943cd90f8a0dac94ccb88a74b968e7c2386",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "37f34aea7325a09660043e6e7de95943cd90f8a0dac94ccb88a74b968e7c2386",
+      "sha256": "ebfb2814c2c78e7ec8e36b63b1c0645a9fff6a74207cef2989719f110f935eff",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "ebfb2814c2c78e7ec8e36b63b1c0645a9fff6a74207cef2989719f110f935eff",
+      "upstream": "basecamp/omarchy"
+    },
+    "bin/omarchy-launch-floating-terminal-with-presentation": {
+      "blob": "80f457d9b49b846eae5a50bef93f40600a332181",
+      "path": "bin/omarchy-launch-floating-terminal-with-presentation",
+      "sha256": "90fa256b0e53446c8c8a4cd6e0c5036fd01697dc84318500ae92a2565f380ed3",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "90fa256b0e53446c8c8a4cd6e0c5036fd01697dc84318500ae92a2565f380ed3",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-launch-or-focus": {
-      "blob": "bd9873e0476087340e2d58a7cb49a6fa216a8684",
+      "blob": "80870ef7182b6bbff1e41b39159a65337d29f0e1",
       "path": "bin/omarchy-launch-or-focus",
-      "sha256": "fe041516abf757f5d7e4a6f3329f2b6774a41bd57b57325d9ab23898e926d353",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "fe041516abf757f5d7e4a6f3329f2b6774a41bd57b57325d9ab23898e926d353",
+      "sha256": "50c3a11a150c17c450965276f1d698aa86834ea3192045abf37f37d15305f63c",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "50c3a11a150c17c450965276f1d698aa86834ea3192045abf37f37d15305f63c",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-launch-or-focus-tui": {
@@ -393,11 +449,11 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-launch-terminal": {
-      "blob": "285baa718629e89c0f155e4b303b4206f3fb9128",
+      "blob": "491eab1fb4611c68e7638c89a541acf45daf65e2",
       "path": "bin/omarchy-launch-terminal",
-      "sha256": "ebae1a0ba4ab79bb0d34b553fd2fb1675a5b6dcdcacb9c15e113815510d92d2e",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "ebae1a0ba4ab79bb0d34b553fd2fb1675a5b6dcdcacb9c15e113815510d92d2e",
+      "sha256": "9e5ae61a434d7d033df2e5b237962f1580a411493b46bba49b6ebf78f5274b50",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "9e5ae61a434d7d033df2e5b237962f1580a411493b46bba49b6ebf78f5274b50",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-launch-tui": {
@@ -409,11 +465,11 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-launch-webapp": {
-      "blob": "40634a0ef681e442aaf29a04fea414cc4cab240b",
+      "blob": "65603495973b143ef4aa948f27e398b8364d4d4e",
       "path": "bin/omarchy-launch-webapp",
-      "sha256": "95bf332a1d9f63aff9aa7c6217d5f2e7b43ca73937735a7885e957e4c6d66c98",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "95bf332a1d9f63aff9aa7c6217d5f2e7b43ca73937735a7885e957e4c6d66c98",
+      "sha256": "0317922c653153320ba7374cf6261c6f4a2053a476bea0086c05056cbab38b7a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "0317922c653153320ba7374cf6261c6f4a2053a476bea0086c05056cbab38b7a",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-menu": {
@@ -425,19 +481,19 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-menu-images": {
-      "blob": "90b1e4f60a7e06b49617f8323286e9b8f187835e",
+      "blob": "373dc4457f2367680834eaa1594b07c150b02319",
       "path": "bin/omarchy-menu-images",
-      "sha256": "2fdc05c1f8188a8941d09d7f5184fe9b3602c24f7e0fbc10d95389660266c5d6",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "2fdc05c1f8188a8941d09d7f5184fe9b3602c24f7e0fbc10d95389660266c5d6",
+      "sha256": "7d8eff433f08ea38d5b7da13804ee08975d28c61bb4a74b4b4704acadef565de",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "7d8eff433f08ea38d5b7da13804ee08975d28c61bb4a74b4b4704acadef565de",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-menu-keybindings": {
-      "blob": "b76672fc775576b7d164aa66d4300ed3e3056bb5",
+      "blob": "38fd9e54d951c9d6f812b6a27be791804a24000e",
       "path": "bin/omarchy-menu-keybindings",
-      "sha256": "a89f901234202dd39e3083c9d0153de3cf745d5aed0a2b48aaf8cd19c772d4b2",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "a89f901234202dd39e3083c9d0153de3cf745d5aed0a2b48aaf8cd19c772d4b2",
+      "sha256": "c7c0105f667cbf660445932d6afe782e774aed7b552fd072abca49f34a8e99fb",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "c7c0105f667cbf660445932d6afe782e774aed7b552fd072abca49f34a8e99fb",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-menu-plugin": {
@@ -457,11 +513,19 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-menu-timezone": {
-      "blob": "57e090e74ffb3e672425b6af9bb8dfcd1543bdd0",
+      "blob": "a3c24e11ee021a3ea2c2c171e6dd06dbdbb0970b",
       "path": "bin/omarchy-menu-timezone",
-      "sha256": "697de38e3a24364835239704f02a993ff67aadb14df2632ffe03913e52c0751d",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "697de38e3a24364835239704f02a993ff67aadb14df2632ffe03913e52c0751d",
+      "sha256": "434a220f0444eeb7d45e14aa0a24c79831754113e44de27b3fd059835d0f8563",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "434a220f0444eeb7d45e14aa0a24c79831754113e44de27b3fd059835d0f8563",
+      "upstream": "basecamp/omarchy"
+    },
+    "bin/omarchy-models": {
+      "blob": "56f6a78ff091dc58bad999774266331a5bf6cfe7",
+      "path": "bin/omarchy-models",
+      "sha256": "84602ce7bc4532b7d013628023276f16185cf44299acd73e2fb653b71a29e294",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "84602ce7bc4532b7d013628023276f16185cf44299acd73e2fb653b71a29e294",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-monitor-state": {
@@ -472,44 +536,68 @@
       "transformed": "f6c94d22fc4dc81d5c17cbc98f887b610a283915951585a81af16be6bafec51e",
       "upstream": "basecamp/omarchy"
     },
+    "bin/omarchy-network-band": {
+      "blob": "373ba54f6205b42dc00aa88b5b7916719f0c1481",
+      "path": "bin/omarchy-network-band",
+      "sha256": "f82dba98647e9487d9801b42825c644e2964cb29438fccabcf9bf6eca7a73b07",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "f82dba98647e9487d9801b42825c644e2964cb29438fccabcf9bf6eca7a73b07",
+      "upstream": "basecamp/omarchy"
+    },
     "bin/omarchy-network-speedtest": {
-      "blob": "f93078b39d8474aec7ac00d4e6d110eac4f6ed9b",
+      "blob": "990baa6632d01f56b3af5be0cd3f829e439b87f8",
       "path": "bin/omarchy-network-speedtest",
-      "sha256": "c1a48cf2153085b7fa19afbddb7af5f744824d5559b21583cf27243df4b46786",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c1a48cf2153085b7fa19afbddb7af5f744824d5559b21583cf27243df4b46786",
+      "sha256": "ba9f2a8a7a78e4e4a6488e04d7782867f2e95e8fb1c5f4697d4e663eef80bc94",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "ba9f2a8a7a78e4e4a6488e04d7782867f2e95e8fb1c5f4697d4e663eef80bc94",
+      "upstream": "basecamp/omarchy"
+    },
+    "bin/omarchy-network-status": {
+      "blob": "52d1afc48a997b0426098c534330d3d9f00adac0",
+      "path": "bin/omarchy-network-status",
+      "sha256": "d10e336c77459326c79ad98bfda83f9d034f977c9021ea5390e2b3ec0e85e9d1",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "d10e336c77459326c79ad98bfda83f9d034f977c9021ea5390e2b3ec0e85e9d1",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-notification-send": {
-      "blob": "d44a9fff838dcde7dedaec4af32d441e72071294",
+      "blob": "6bbbb573365a904fb228aedf7db5aad6819d6d70",
       "path": "bin/omarchy-notification-send",
-      "sha256": "c23aeb2752d4935e7ca56762c814b592bd52f42611fb221d895ceccd7aa374df",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c23aeb2752d4935e7ca56762c814b592bd52f42611fb221d895ceccd7aa374df",
+      "sha256": "7109866e1e5c48feb471fd13eae2d0cbadd9260a94cab9c7097d95839a19ff3a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "7109866e1e5c48feb471fd13eae2d0cbadd9260a94cab9c7097d95839a19ff3a",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-osd": {
-      "blob": "2abee49da14ad3c89938cb92972f1edcfe0093b7",
+      "blob": "434da212fc44294fb04a44ffe9fe6b68108137de",
       "path": "bin/omarchy-osd",
-      "sha256": "a39c51add89820c6c746b9e932040a96c0e0942c5853a587e83df3d71f7ef6d3",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "a39c51add89820c6c746b9e932040a96c0e0942c5853a587e83df3d71f7ef6d3",
+      "sha256": "4f136cea9f61cc3e3317d967c94b6b522f69f8661985005e52d866bdd584f0c0",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "4f136cea9f61cc3e3317d967c94b6b522f69f8661985005e52d866bdd584f0c0",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-plugin-add": {
-      "blob": "fc9e4ad6f54f0b584abca2f8986722d7c73dff77",
+      "blob": "9326455838fdc5987e62e73534ab66ac6d97917b",
       "path": "bin/omarchy-plugin-add",
-      "sha256": "1a65548415045e3700c72f32c693f96b464c6030b3e4f847820454f138f59a39",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "1a65548415045e3700c72f32c693f96b464c6030b3e4f847820454f138f59a39",
+      "sha256": "e09d05be2cc38eeac57e5f87e6a769c86f87b00c9fc44359c0e3be06a08180e8",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "e09d05be2cc38eeac57e5f87e6a769c86f87b00c9fc44359c0e3be06a08180e8",
+      "upstream": "basecamp/omarchy"
+    },
+    "bin/omarchy-plugin-disable": {
+      "blob": "4b82a7c7eeb95e188d3f233c29868a02d34cd6b7",
+      "path": "bin/omarchy-plugin-disable",
+      "sha256": "bb21ad3cb58f80ef06c2cc77857977fbd3c9b693fa3849e81643502e330e0a92",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "bb21ad3cb58f80ef06c2cc77857977fbd3c9b693fa3849e81643502e330e0a92",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-plugin-enable": {
-      "blob": "284da6add9dda8320a863ad6b0803dd6245624f9",
+      "blob": "77afbd1f91de766df34ac90c9692fd56f8b29228",
       "path": "bin/omarchy-plugin-enable",
-      "sha256": "e8e176daf0ead11b5f5f8e6b0de319c3875335eaf5face41f1bb678779526b1a",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "e8e176daf0ead11b5f5f8e6b0de319c3875335eaf5face41f1bb678779526b1a",
+      "sha256": "8a13139c614f22478239f02b28f974ec1fefdf51827f8fcb6f67f11b5359c5ef",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "8a13139c614f22478239f02b28f974ec1fefdf51827f8fcb6f67f11b5359c5ef",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-plugin-remove": {
@@ -537,11 +625,11 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-powerprofiles-set": {
-      "blob": "836ce8271b4266946f3b1606ea2276cfccadd91a",
+      "blob": "c66ac08f0324c87eb05fc6459a07dbbb1290e047",
       "path": "bin/omarchy-powerprofiles-set",
-      "sha256": "3dd63e539a26d1a8bc1338394ef0c2ba29920ef76db5dfdd85b54d67af35e98a",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "3dd63e539a26d1a8bc1338394ef0c2ba29920ef76db5dfdd85b54d67af35e98a",
+      "sha256": "c126a1c84c04327556ade17054a81b2291998019a565b1434d3defec0e0399ac",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "c126a1c84c04327556ade17054a81b2291998019a565b1434d3defec0e0399ac",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-reminder": {
@@ -561,43 +649,51 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-restart-shell": {
-      "blob": "13c4fa64fdd1ee7df6daf4bf15d1cd158df71eef",
+      "blob": "74f975ca2b84e24cfc84f22ce8c1c9c4dd0273b9",
       "path": "bin/omarchy-restart-shell",
-      "sha256": "f4028c7b2bd2012b2c428e2e397736cc67358f3f431c6f4d5faf93521c54d3ae",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "f4028c7b2bd2012b2c428e2e397736cc67358f3f431c6f4d5faf93521c54d3ae",
+      "sha256": "4a13246ec0bdc614d9e9463d0c84d7733c338818e055923e07f6b1204c9d8aa8",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "4a13246ec0bdc614d9e9463d0c84d7733c338818e055923e07f6b1204c9d8aa8",
+      "upstream": "basecamp/omarchy"
+    },
+    "bin/omarchy-setup-security-fingerprint-enroll": {
+      "blob": "fa2153a970350153ecd360881bee030773d6e6f2",
+      "path": "bin/omarchy-setup-security-fingerprint-enroll",
+      "sha256": "a37ecb54417af9391f757b77b9c65926f81ae2092fb90b76432a3e5085c40021",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a37ecb54417af9391f757b77b9c65926f81ae2092fb90b76432a3e5085c40021",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-shell": {
-      "blob": "9877233449056a6268f3146c2823fa36b086004a",
+      "blob": "0f4c5279593a22005e45f09c374ca6c944b2b283",
       "path": "bin/omarchy-shell",
-      "sha256": "0030e826b810a90d7be86ba7dd1d38ca26b29555e0979ffb1dbb65314220f3e6",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "0030e826b810a90d7be86ba7dd1d38ca26b29555e0979ffb1dbb65314220f3e6",
+      "sha256": "f6d6c3576f012449fecd26f9d4cdd24dfabbe7bab3b50a0181e4e3e02fc208f4",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "f6d6c3576f012449fecd26f9d4cdd24dfabbe7bab3b50a0181e4e3e02fc208f4",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-sudo-passwordless": {
-      "blob": "b16c983568aed797b74e1ebac2c7da369e3b14d7",
+      "blob": "6c8a5f4ad1fb6eb9adf7680ebba89998f713c16a",
       "path": "bin/omarchy-sudo-passwordless",
-      "sha256": "4dfd68b1644143b78dd3ad4d49cc8772247279d711bd36dda86ce174af680441",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "4dfd68b1644143b78dd3ad4d49cc8772247279d711bd36dda86ce174af680441",
+      "sha256": "55f77778b5f7150ca9cdad25cfdb14f605cd21a37bdde217cf88f7ee29807b42",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "55f77778b5f7150ca9cdad25cfdb14f605cd21a37bdde217cf88f7ee29807b42",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-system-lock": {
-      "blob": "3f288a389e438e57157562e2246c0e5195705614",
+      "blob": "2b18b035820a10e64d6e7fe3387b0b86eac3afc1",
       "path": "bin/omarchy-system-lock",
-      "sha256": "c9821a3e48e85b5ad557d7113a9ac9aeb293da8300452f3fd2f718144a4ead39",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c9821a3e48e85b5ad557d7113a9ac9aeb293da8300452f3fd2f718144a4ead39",
+      "sha256": "1218f78182f941659f0357a3db4ce5f35544a9580ecf3f8c8f710dc859d8d929",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "1218f78182f941659f0357a3db4ce5f35544a9580ecf3f8c8f710dc859d8d929",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-system-sleep-lock": {
-      "blob": "7cf583933bc2fd29a147cb3040853fa4da93e24f",
+      "blob": "1f5023ef7ebb708b302b0cf678469578d6559a5a",
       "path": "bin/omarchy-system-sleep-lock",
-      "sha256": "b75fde02825c5bb15b6300849263c89363a165605a850bb03bb7e772ce87a025",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "b75fde02825c5bb15b6300849263c89363a165605a850bb03bb7e772ce87a025",
+      "sha256": "a853ddede037c21f394251f67a4515ee6c6c696cf72b9c25ca4f68fd39ca40a7",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a853ddede037c21f394251f67a4515ee6c6c696cf72b9c25ca4f68fd39ca40a7",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-system-stats": {
@@ -609,11 +705,11 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-tailscale-send": {
-      "blob": "6bbb827ffc7c99b163cfcb590ff422da94db5579",
+      "blob": "24d9c55c7598df060c20f96c6481ad0d4a19d12d",
       "path": "bin/omarchy-tailscale-send",
-      "sha256": "dce32b076feeabc210787cded6270b6fce04f1d4cc58c2682b24bc06bf0ed42c",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "dce32b076feeabc210787cded6270b6fce04f1d4cc58c2682b24bc06bf0ed42c",
+      "sha256": "b3ed24c964aba1d7ebaaadf8205404d63d6a50d3abcbce916a4b683f5c6f11b2",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "b3ed24c964aba1d7ebaaadf8205404d63d6a50d3abcbce916a4b683f5c6f11b2",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-theme-color": {
@@ -632,28 +728,36 @@
       "transformed": "52fc4a53f474eb98cd03505268cf0c2ac4a6198e6997d703e0d86cc41fece634",
       "upstream": "basecamp/omarchy"
     },
+    "bin/omarchy-theme-remove": {
+      "blob": "37f948f52a6a79a0167daf47a53da9037781cb64",
+      "path": "bin/omarchy-theme-remove",
+      "sha256": "197bb7c8211fee45cc076d9da3b1c7b17e90d8795b8f9d9d3b3d9ad9d22b1b39",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "197bb7c8211fee45cc076d9da3b1c7b17e90d8795b8f9d9d3b3d9ad9d22b1b39",
+      "upstream": "basecamp/omarchy"
+    },
     "bin/omarchy-theme-set": {
-      "blob": "6f02623b3b73f91101050b28e50afb868e4c3b88",
+      "blob": "abe9518bfcec334cdabd9b2c0037ece78f3c798f",
       "path": "bin/omarchy-theme-set",
-      "sha256": "e9ca9183704fccfc22aac4f796443fe5664e703943735ef6ce4547fdd1c8969b",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "e9ca9183704fccfc22aac4f796443fe5664e703943735ef6ce4547fdd1c8969b",
+      "sha256": "3b8ead0317333a8cb24fd7537ac1e61f410dbf7539b4bd743f0f05ff73762a93",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "3b8ead0317333a8cb24fd7537ac1e61f410dbf7539b4bd743f0f05ff73762a93",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-theme-set-templates": {
-      "blob": "d1df27e9f1f9a82a7e6c30614f17e4c1f70d2291",
+      "blob": "247f85da95670b6705341a9eeaa32700fa981b8c",
       "path": "bin/omarchy-theme-set-templates",
-      "sha256": "0cd4396c9446af0ec12895507ae79492f1d18513fc6ccc575934b5acc55a55eb",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "0cd4396c9446af0ec12895507ae79492f1d18513fc6ccc575934b5acc55a55eb",
+      "sha256": "9a2cc080dcb59f6dfe5d8588a836a05fc846721c8dfd1550a375e10256df362a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "9a2cc080dcb59f6dfe5d8588a836a05fc846721c8dfd1550a375e10256df362a",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-theme-switcher": {
-      "blob": "95c600f858270494bf002f087a3c0824c94e3807",
+      "blob": "f1eb214a59d36b64c638c65a64354ec5613eb1b2",
       "path": "bin/omarchy-theme-switcher",
-      "sha256": "c11a739f5890343060bb391db1b9720292876d1d61f137214577e2b408c24f12",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c11a739f5890343060bb391db1b9720292876d1d61f137214577e2b408c24f12",
+      "sha256": "75267a36cc64ea8f66b5c4f4ae5d2d4cd55d3061fff50d054712d11a98c77b7e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "75267a36cc64ea8f66b5c4f4ae5d2d4cd55d3061fff50d054712d11a98c77b7e",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-toggle-bar": {
@@ -665,19 +769,27 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-toggle-nightlight": {
-      "blob": "aea827c8d184639e34726b80b06728e1b4c22d1a",
+      "blob": "63e49ed28535a63c57e3bf106759b7ff6362d5dd",
       "path": "bin/omarchy-toggle-nightlight",
-      "sha256": "a85bfb9279e5a00067d1d292aef2cb7dd8b3d8f0a047a29a6113881020831d62",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "a85bfb9279e5a00067d1d292aef2cb7dd8b3d8f0a047a29a6113881020831d62",
+      "sha256": "bfeb5f29b34bd07c05cffcf75a3b98c33580277f073f95007a8ff4c7524dce7a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "bfeb5f29b34bd07c05cffcf75a3b98c33580277f073f95007a8ff4c7524dce7a",
+      "upstream": "basecamp/omarchy"
+    },
+    "bin/omarchy-toggle-notification-silencing": {
+      "blob": "cf7b0205893251d9947fed4f5db01898057ffc29",
+      "path": "bin/omarchy-toggle-notification-silencing",
+      "sha256": "977f0b65c81632a8a8cf24db3556914b0568cb44ed64aa0fc2b5992419531ff5",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "977f0b65c81632a8a8cf24db3556914b0568cb44ed64aa0fc2b5992419531ff5",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-toggle-screensaver": {
-      "blob": "7e3acedc9d8dfd73c325544853049abf67a33c6c",
+      "blob": "de5520df20384171d8e8498ced5962a3fb0bc7d3",
       "path": "bin/omarchy-toggle-screensaver",
-      "sha256": "dcf366c694db01f299d96791cc349863209a11f866cfe763d88efa196382313c",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "dcf366c694db01f299d96791cc349863209a11f866cfe763d88efa196382313c",
+      "sha256": "a52c690ff4768f3a48d632c2eb826fcbce78b109c469891b9292b6f18fe233a5",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a52c690ff4768f3a48d632c2eb826fcbce78b109c469891b9292b6f18fe233a5",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-toggle-touchpad": {
@@ -689,27 +801,27 @@
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-update": {
-      "blob": "bfc045a477f286615579757462b9e20d2ed8fbfa",
+      "blob": "e55f43cde2819585f1a1a7de2ae44892895470d3",
       "path": "bin/omarchy-update",
-      "sha256": "d66ff9712eea8fb9cd7a89b8f4e7a29c583927057e07ed01fdf4be5ccfbcb83b",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "d66ff9712eea8fb9cd7a89b8f4e7a29c583927057e07ed01fdf4be5ccfbcb83b",
+      "sha256": "ed0596cbb658112fa6053f947b4fe034f9e12f4b169d18e7a84e4a7cf8044346",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "ed0596cbb658112fa6053f947b4fe034f9e12f4b169d18e7a84e4a7cf8044346",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-update-available": {
-      "blob": "eb185c170ed8dd1c1025edb29f023a6bab161485",
+      "blob": "ae6a402ae49756a658654888083235fc8bd7f2b5",
       "path": "bin/omarchy-update-available",
-      "sha256": "c93086fbc285af4bb4ea1e1107cfc6ab67be1f17419eff01ab9a12aa25ce6308",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c93086fbc285af4bb4ea1e1107cfc6ab67be1f17419eff01ab9a12aa25ce6308",
+      "sha256": "9f841831581a71782234fa1fec3814ab30cfe91f1e6ed0aa0f0e8b96640bf950",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "9f841831581a71782234fa1fec3814ab30cfe91f1e6ed0aa0f0e8b96640bf950",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-weather-location": {
-      "blob": "08b05a13d47ce491142a7f23516e537f8cb3ffc3",
+      "blob": "9c90242334a3158efec9b94ddf512bf034f13154",
       "path": "bin/omarchy-weather-location",
-      "sha256": "28bf85fdba07835bd42f54c592aaf0158b3f0f16c70d35769d288b2a6cf335fb",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "28bf85fdba07835bd42f54c592aaf0158b3f0f16c70d35769d288b2a6cf335fb",
+      "sha256": "7d4bfc9ffece2d5a070e1eb6dc57629c83046f17239c0166918f22d13a92f5a7",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "7d4bfc9ffece2d5a070e1eb6dc57629c83046f17239c0166918f22d13a92f5a7",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-weather-status": {
@@ -721,419 +833,419 @@
       "upstream": "basecamp/omarchy"
     },
     "data/config/omarchy/shell.json": {
-      "blob": "1f2e0740ae9e7da960021a662b602be96d2cf9c9",
+      "blob": "680701b4c17604405ca5d2ae2737bca3547cd17f",
       "path": "config/omarchy/shell.json",
-      "sha256": "76c803e4e871f9f69a7dde1c15cae7be59ecb402a33bac61c45590ed615e44f0",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "76c803e4e871f9f69a7dde1c15cae7be59ecb402a33bac61c45590ed615e44f0",
+      "sha256": "b9e7f983d61aa3a386b2e2c739b26fe55fc0e04bbb4d409068695cda79af3561",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "b9e7f983d61aa3a386b2e2c739b26fe55fc0e04bbb4d409068695cda79af3561",
       "upstream": "basecamp/omarchy"
     },
     "data/default/hypr/looknfeel.lua": {
-      "blob": "09d3dd38be0cdcb9091870beda5a3b36856c3b3f",
+      "blob": "73f90320b67acfb90eed9d57c0ba79b2d6310255",
       "path": "default/hypr/looknfeel.lua",
-      "sha256": "c51685768460b57301d3def335bd69ff66736ae3e9ffd37b1d63a7a8ba084189",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c51685768460b57301d3def335bd69ff66736ae3e9ffd37b1d63a7a8ba084189",
+      "sha256": "6604320d80dc2d7e2fd3fa92d0d4e5fca81b0460e1263c09ff1b2fb5b4839f68",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "6604320d80dc2d7e2fd3fa92d0d4e5fca81b0460e1263c09ff1b2fb5b4839f68",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ar/menu.json": {
-      "blob": "3db568fb72ec9272f8f496c3d59543bdc5fe5ed7",
+      "blob": "7f582ff44b3cca319abac5d3bc7d50e8925bb328",
       "path": "default/i18n/ar/menu.json",
-      "sha256": "17a26f773711b4061a3a5404c73a7d3753694f12170dfd4e11a4faed2928a5fa",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "17a26f773711b4061a3a5404c73a7d3753694f12170dfd4e11a4faed2928a5fa",
+      "sha256": "c07053c2db230588ae0513b392fd8f638c631176fa105f5262a3d31e95f7d7c5",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "c07053c2db230588ae0513b392fd8f638c631176fa105f5262a3d31e95f7d7c5",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ar/shell.json": {
-      "blob": "827ddb818e3087e511c866613daf1b8b3112fd18",
+      "blob": "577ae6c2a054127317ee352be71953697315782e",
       "path": "default/i18n/ar/shell.json",
-      "sha256": "1c4041cc4941b6da362580c7d90efbfa4343ba89f5d353f1cc5229889569026b",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "1c4041cc4941b6da362580c7d90efbfa4343ba89f5d353f1cc5229889569026b",
+      "sha256": "7a7286a8c73b70a7e4c4882cff81d6d34c22225b5125a3e80f5bb543880ebc61",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "7a7286a8c73b70a7e4c4882cff81d6d34c22225b5125a3e80f5bb543880ebc61",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/bg/menu.json": {
-      "blob": "6a56aaf511f87f435bd37c499ad4ac9671085f34",
+      "blob": "dbfd3e33cc51bda9b2cade7db9dece9bbb7889fc",
       "path": "default/i18n/bg/menu.json",
-      "sha256": "a04f968e9f7a45c44e37c3709dba76351743d3a7447a25ba4bff249fa88a2d90",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "a04f968e9f7a45c44e37c3709dba76351743d3a7447a25ba4bff249fa88a2d90",
+      "sha256": "a8ce78be9e395e4c3770d25b24dfe50f1a002ff14d22d629c889eb0118ed1672",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a8ce78be9e395e4c3770d25b24dfe50f1a002ff14d22d629c889eb0118ed1672",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/bg/shell.json": {
-      "blob": "2cfd090254fcd39922acd3b1159298257be4ea0c",
+      "blob": "ae0d1a7ac46224b9eb6794316a1931ba22ff1f57",
       "path": "default/i18n/bg/shell.json",
-      "sha256": "4cf7123bc5e77fadf86cb80343b8275bd2cd90739dd06da58159999152efa966",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "4cf7123bc5e77fadf86cb80343b8275bd2cd90739dd06da58159999152efa966",
+      "sha256": "6c5df63d6aa0e8f95a1cdc5c4401862a432c5e96a7678258436866be64f1a2ad",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "6c5df63d6aa0e8f95a1cdc5c4401862a432c5e96a7678258436866be64f1a2ad",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/bn/menu.json": {
-      "blob": "3642010c46aeaa8dc6aa1fb1b8d7ca2071fb8633",
+      "blob": "b03ed18c897bb6360b1b7b52583dce111f8e60c2",
       "path": "default/i18n/bn/menu.json",
-      "sha256": "af0df033f6912505a48782c5b073d2c17d0f8fa06dd6150d85b3d8f56bebf5e0",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "af0df033f6912505a48782c5b073d2c17d0f8fa06dd6150d85b3d8f56bebf5e0",
+      "sha256": "bf82a14603803d9c3a1343e62198458da688407187dcc12393dcd66ea58d5c1e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "bf82a14603803d9c3a1343e62198458da688407187dcc12393dcd66ea58d5c1e",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/bn/shell.json": {
-      "blob": "46353f1961a66d7feb7c34836c5ce738fdf7d9a2",
+      "blob": "3ce557df62e93008e602d9f27c6fc979731fe927",
       "path": "default/i18n/bn/shell.json",
-      "sha256": "12e2de95c6740b5028c98704bb9b7ee98dd160df607b5ab6b969f166aa8c9aad",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "12e2de95c6740b5028c98704bb9b7ee98dd160df607b5ab6b969f166aa8c9aad",
+      "sha256": "48791bfe372d317f7bf4b694f04c4c35b18c7281984affd61be27748c28ce97f",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "48791bfe372d317f7bf4b694f04c4c35b18c7281984affd61be27748c28ce97f",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ca/menu.json": {
-      "blob": "8b17b4dd67e1943cb48b56374806391f45f55f7f",
+      "blob": "30eb9e3f5d122d07faf2889e910bf9f51209531f",
       "path": "default/i18n/ca/menu.json",
-      "sha256": "8eac1244fc5fba25666b3674285f9f6eb29576638a4416382f80b1c194c53dcb",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "8eac1244fc5fba25666b3674285f9f6eb29576638a4416382f80b1c194c53dcb",
+      "sha256": "d1db109fc91038e35310726966643f86e965309411be49e802339303ed914037",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "d1db109fc91038e35310726966643f86e965309411be49e802339303ed914037",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ca/shell.json": {
-      "blob": "61827d3f3ae3de22f1b14778f72739d18f16218a",
+      "blob": "65d10f3ec79408e70492a64b0e37565a96fc5c03",
       "path": "default/i18n/ca/shell.json",
-      "sha256": "6696149713cd7e7b32261784b3ebd23dde1a71e94ad3db2fcaafd8580298cbc2",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "6696149713cd7e7b32261784b3ebd23dde1a71e94ad3db2fcaafd8580298cbc2",
+      "sha256": "00a3c8a97c9ef069b0be5bdb8799dbec149724829038af026f26394bc59faf34",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "00a3c8a97c9ef069b0be5bdb8799dbec149724829038af026f26394bc59faf34",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/cs/menu.json": {
-      "blob": "9dff8d1c3a9f8eea3f4a007bf2ead153d786f1b8",
+      "blob": "70e38ef0cbfe2013bb8fdf6ee7e23d669a35faf6",
       "path": "default/i18n/cs/menu.json",
-      "sha256": "afdb6111cbcaba23948a477a02db39b26d4c149b5ca71f4847b3265670f46083",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "afdb6111cbcaba23948a477a02db39b26d4c149b5ca71f4847b3265670f46083",
+      "sha256": "b54445022df1feaaf99918e07aba0113a298302b6553b0a11f2c1e0f18a863f9",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "b54445022df1feaaf99918e07aba0113a298302b6553b0a11f2c1e0f18a863f9",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/cs/shell.json": {
-      "blob": "23912c1867d7a54dcfe522489c8090cef9146ca0",
+      "blob": "57a695888dafd9199be885b81ebb02ff7c1f8e42",
       "path": "default/i18n/cs/shell.json",
-      "sha256": "bd8a0f77e79495428ced3d627a03b5e79a8aff8c28e59aaa8b4e0de2d3a695ae",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "bd8a0f77e79495428ced3d627a03b5e79a8aff8c28e59aaa8b4e0de2d3a695ae",
+      "sha256": "78616782e98d6954bff2a586b92245a9aad74eba3d2c64b6e09fb77ef02f224a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "78616782e98d6954bff2a586b92245a9aad74eba3d2c64b6e09fb77ef02f224a",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/da/menu.json": {
-      "blob": "8e97cba31c9f1221cd48b822ff8cdc7fced01b5b",
+      "blob": "4f53a097f0992b5cfd6051bb462a1ad7c2c3102d",
       "path": "default/i18n/da/menu.json",
-      "sha256": "53a43715c066fd233b82a7229d3679f876725164c708e6f0c5cab2a274dd1d6b",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "53a43715c066fd233b82a7229d3679f876725164c708e6f0c5cab2a274dd1d6b",
+      "sha256": "11c30586f128dda6766a7cec9acb677694bfff3aa92264e9b1b4b59f17996b98",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "11c30586f128dda6766a7cec9acb677694bfff3aa92264e9b1b4b59f17996b98",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/da/shell.json": {
-      "blob": "33a5fae2e93f46e0401dee8a206a3aab71a3ec0f",
+      "blob": "f98ed06ed9f0b47936c73b3654a17152a59f1460",
       "path": "default/i18n/da/shell.json",
-      "sha256": "c0bfb7fd897365652faa7448d0a4155181fed3701ae15d3bf2d17a79ebbe294d",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c0bfb7fd897365652faa7448d0a4155181fed3701ae15d3bf2d17a79ebbe294d",
+      "sha256": "526658fec3a2ea0a0b124b6644045c49f3595d6d86cdec796c97947b292b7f62",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "526658fec3a2ea0a0b124b6644045c49f3595d6d86cdec796c97947b292b7f62",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/de/menu.json": {
-      "blob": "18b89eabef0bf2ee0b2e009d4d656e860a0953b2",
+      "blob": "59c92be63dce822e0c7bf5f840cb68ed1f6291fe",
       "path": "default/i18n/de/menu.json",
-      "sha256": "fa555fa70af180102249b874cbb1b11b776cd941e184fd8a044412e3dadf1da2",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "fa555fa70af180102249b874cbb1b11b776cd941e184fd8a044412e3dadf1da2",
+      "sha256": "37339f1c53cf401ea9c5592e0bdc57c17f6f55dbbcea6afee6328e8c23781f4e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "37339f1c53cf401ea9c5592e0bdc57c17f6f55dbbcea6afee6328e8c23781f4e",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/de/shell.json": {
-      "blob": "ea9f8e2d47d79fbc4738835fc258bbf1603d149f",
+      "blob": "5f47c127e9717b25bc22caa146eba0b881bd8431",
       "path": "default/i18n/de/shell.json",
-      "sha256": "590f95d75f4b4587c3aa4e6dd43c6238140cb051252787428b69aa86190556d4",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "590f95d75f4b4587c3aa4e6dd43c6238140cb051252787428b69aa86190556d4",
+      "sha256": "2b4842c8db1276e4bb9b52ed399a946ee2742bf7fa18480834a6fc73ea5ce5db",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "2b4842c8db1276e4bb9b52ed399a946ee2742bf7fa18480834a6fc73ea5ce5db",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/el/menu.json": {
-      "blob": "ba88dc9300e7b14c8834471d4d0c56559cf5a99a",
+      "blob": "9eac132a7fb74a1a185adf0df3fc0cfaf5e714b6",
       "path": "default/i18n/el/menu.json",
-      "sha256": "cefe6b1dc960fb024e570c8b00a47529f27854f0db732d1a7c78d4dabe1e2c3c",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "cefe6b1dc960fb024e570c8b00a47529f27854f0db732d1a7c78d4dabe1e2c3c",
+      "sha256": "a220b1ad7474c2d7524b6bedd73e4256a14fdcb5d251d0f019bb52d7814cbc6f",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a220b1ad7474c2d7524b6bedd73e4256a14fdcb5d251d0f019bb52d7814cbc6f",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/el/shell.json": {
-      "blob": "b768e97df466141717203e07aced86ebded37127",
+      "blob": "21928d6e227a1cdaeaf824af11a27975845c1c20",
       "path": "default/i18n/el/shell.json",
-      "sha256": "6067af53712b1c61382f2ebda93dbb92614c425d1f7de47ef0187116f9ea6abb",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "6067af53712b1c61382f2ebda93dbb92614c425d1f7de47ef0187116f9ea6abb",
+      "sha256": "b382d72c4a57f81cbd19352ce84411f3dcecbbf5d1bf9fd6459c6ef45600eaf9",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "b382d72c4a57f81cbd19352ce84411f3dcecbbf5d1bf9fd6459c6ef45600eaf9",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/en/menu.json": {
-      "blob": "b481feb71a9fe8351767c715f1fa44b1a74f31d4",
+      "blob": "db2840aef19596c8c961486f6a571da4581b1dc6",
       "path": "default/i18n/en/menu.json",
-      "sha256": "1456ac5a23f06e8e10541391b63acee1aee0668d67bc617ed8d7e36922725e98",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "1456ac5a23f06e8e10541391b63acee1aee0668d67bc617ed8d7e36922725e98",
+      "sha256": "423560a67ec878cd45e3cec899ad9728e7636904b1e4af4cd2d76b3826feaad5",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "423560a67ec878cd45e3cec899ad9728e7636904b1e4af4cd2d76b3826feaad5",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/en/shell.json": {
-      "blob": "8b90053643df3da85a60c6daca08140b75e2c15c",
+      "blob": "cd64621fbada0b4c6eb17ceca70d5a2658fceb57",
       "path": "default/i18n/en/shell.json",
-      "sha256": "653b390c0e54c7a04984035fe7e0db03c87c5d3edfaeaea7cb2a7564ad861981",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "653b390c0e54c7a04984035fe7e0db03c87c5d3edfaeaea7cb2a7564ad861981",
+      "sha256": "65079af7ad7fceca696cc7f12e5c29193f00f505964d6caa28d18c3aed382d0b",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "65079af7ad7fceca696cc7f12e5c29193f00f505964d6caa28d18c3aed382d0b",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/es-MX/menu.json": {
-      "blob": "d951fd8dfa70f65ad0fe8d57d1d55d74f49b62f3",
+      "blob": "504aa3b0e7b361cb70935afc439e284ff7e4f4ed",
       "path": "default/i18n/es-MX/menu.json",
-      "sha256": "8a566d542435e42967bda1787ffc01d68c11e9041b1573e6343e62e109c92378",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "8a566d542435e42967bda1787ffc01d68c11e9041b1573e6343e62e109c92378",
+      "sha256": "06cb9ccdc9157fee5c3ad164339fe11ae8bcae6227a9d4536a2ec7d4c0c1085b",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "06cb9ccdc9157fee5c3ad164339fe11ae8bcae6227a9d4536a2ec7d4c0c1085b",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/es-MX/shell.json": {
-      "blob": "003e11b32662ef99979d3cb5a51e42cdd20a7d23",
+      "blob": "5552e061746afb85374c0394d2fb986ddeb0c156",
       "path": "default/i18n/es-MX/shell.json",
-      "sha256": "88b3eb27b4b00e3e99c3ac9dd47eddbee4fc0619cc78a80f6c8bc29535be3a91",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "88b3eb27b4b00e3e99c3ac9dd47eddbee4fc0619cc78a80f6c8bc29535be3a91",
+      "sha256": "189a8c3e5c4ba08464c3d0a310027cd4f7eb25d34cb9773e40a2cfaa32688942",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "189a8c3e5c4ba08464c3d0a310027cd4f7eb25d34cb9773e40a2cfaa32688942",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/et/menu.json": {
-      "blob": "cd274b43a5bbc6c79a88e03dd6d2d461c48c1627",
+      "blob": "41d1fe214754fe7bfed8f9d6d613978559347d28",
       "path": "default/i18n/et/menu.json",
-      "sha256": "e876a3a4462ac1b30fc4ff76bc0e5798996b79eb215f8e234a0571ef9348fe17",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "e876a3a4462ac1b30fc4ff76bc0e5798996b79eb215f8e234a0571ef9348fe17",
+      "sha256": "de68e9836419aaf7253a4b2dbd42a6076874b2f20a4e5a3eb8803167b97d8f9b",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "de68e9836419aaf7253a4b2dbd42a6076874b2f20a4e5a3eb8803167b97d8f9b",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/et/shell.json": {
-      "blob": "5c853bcc035b25fbb42166b6ca1ce21911d90b99",
+      "blob": "70278e26f1e730eaf1291d8f5d0cd3d319609657",
       "path": "default/i18n/et/shell.json",
-      "sha256": "4fc50fe4d1434585360c8936e925762eb126dc3e718598da3f690ce40ea862f8",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "4fc50fe4d1434585360c8936e925762eb126dc3e718598da3f690ce40ea862f8",
+      "sha256": "411ff2e664066a193244f4e3d62234d4e670762042f8afe8e50800c0af9213ca",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "411ff2e664066a193244f4e3d62234d4e670762042f8afe8e50800c0af9213ca",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/fa/menu.json": {
-      "blob": "92d8a8a54717a8832e9f7dea161e6d691281225f",
+      "blob": "137cfa961d33c9e87104e3189d17255fd5100a42",
       "path": "default/i18n/fa/menu.json",
-      "sha256": "f39cacea9a8d187ebe5944aee249e744b894c113047e206130327607b05ea02c",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "f39cacea9a8d187ebe5944aee249e744b894c113047e206130327607b05ea02c",
+      "sha256": "e76e40b1f24ee6510fcf39cdf18cae006d36819a6f82ded0fe7d2aa794fe9b7c",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "e76e40b1f24ee6510fcf39cdf18cae006d36819a6f82ded0fe7d2aa794fe9b7c",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/fa/shell.json": {
-      "blob": "570aeccd763e3c6b6e868fa6b8d5e4c4991d72b0",
+      "blob": "c37d514ab0a09f83e1e6c456923d0fd87e5d08db",
       "path": "default/i18n/fa/shell.json",
-      "sha256": "c2a0d7f0286e7daa14ba04b4081c4fdb93241035a4c36a60b65689bd7d711e95",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c2a0d7f0286e7daa14ba04b4081c4fdb93241035a4c36a60b65689bd7d711e95",
+      "sha256": "4e6b9f9bf92ab00086507b6253614648294535393963b93fd940c0620b180f22",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "4e6b9f9bf92ab00086507b6253614648294535393963b93fd940c0620b180f22",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/fi/menu.json": {
-      "blob": "c8eba405f048989e6514fc22b29be7f68fc11f7f",
+      "blob": "adce453e57b9571cb09384cf83f37062acb53cb1",
       "path": "default/i18n/fi/menu.json",
-      "sha256": "65e3d69b9c86be0ea784345b1e4196f647b79cb8cb30587fb7c521584f3e8636",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "65e3d69b9c86be0ea784345b1e4196f647b79cb8cb30587fb7c521584f3e8636",
+      "sha256": "95c5fe11c148748379917a278cb73f2df2f3e716b25e2b1926762dc931806862",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "95c5fe11c148748379917a278cb73f2df2f3e716b25e2b1926762dc931806862",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/fi/shell.json": {
-      "blob": "7f2e8fc2addb0d60b017e593e0699c8b18342f62",
+      "blob": "3c9ceeaaf7ecc6eba620063ba42ce790960bc05f",
       "path": "default/i18n/fi/shell.json",
-      "sha256": "85822cbd68466ac0cf3f9486b5250881526def70767dd75eadcae4e5d5d81f72",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "85822cbd68466ac0cf3f9486b5250881526def70767dd75eadcae4e5d5d81f72",
+      "sha256": "bb3440f00e8cfbd9309722b90e096025a71f5809f33d8de5bdc44bf96f900ae0",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "bb3440f00e8cfbd9309722b90e096025a71f5809f33d8de5bdc44bf96f900ae0",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/fil/menu.json": {
-      "blob": "33d7329afbe846e4a9cc34f4fe0390933e918183",
+      "blob": "c48084466747d3027a8914856aa4d682b4814a0a",
       "path": "default/i18n/fil/menu.json",
-      "sha256": "b9dcadcd6480b1bbde3a9e7ab7b51bd0217871e4796cee57fe2afefb39e53c4d",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "b9dcadcd6480b1bbde3a9e7ab7b51bd0217871e4796cee57fe2afefb39e53c4d",
+      "sha256": "a783ef72389bda52bb39343708ca0a7b7b667369968c6ef8bb03581426b3b5e1",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a783ef72389bda52bb39343708ca0a7b7b667369968c6ef8bb03581426b3b5e1",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/fil/shell.json": {
-      "blob": "f4776dea5efd965fab32d8413b8bb99f387bdf03",
+      "blob": "21e69a2f69af1c141521dae08773899d32a78551",
       "path": "default/i18n/fil/shell.json",
-      "sha256": "e2c2bccbb974758ea92abef11d996e893b92d55cc61783bfd3c15c5775a8a2ae",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "e2c2bccbb974758ea92abef11d996e893b92d55cc61783bfd3c15c5775a8a2ae",
+      "sha256": "9982329e1d114bd1db7d34c44c315ee22041247044d2db5b1a6e5dbe84939832",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "9982329e1d114bd1db7d34c44c315ee22041247044d2db5b1a6e5dbe84939832",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/fr/menu.json": {
-      "blob": "c668da68efdfbe1003d8f7c038f2c189cfda7b35",
+      "blob": "64b218e2eabeba5c58e6a30a980681ed7d58dc95",
       "path": "default/i18n/fr/menu.json",
-      "sha256": "c3cf63c13ae48623a561ca1010bf3c9c0e50668a1507f16bc34746d7d156f926",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c3cf63c13ae48623a561ca1010bf3c9c0e50668a1507f16bc34746d7d156f926",
+      "sha256": "e887ace5d27d1066f3004ef43a25e4e346d77ac7a929ccd0c169a2d72a87eef9",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "e887ace5d27d1066f3004ef43a25e4e346d77ac7a929ccd0c169a2d72a87eef9",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/fr/shell.json": {
-      "blob": "6e70f3a0fbe647ee2de80734ceca73c7ca9bf48e",
+      "blob": "ddba02e5216b7948709383950819c7a8aa295c68",
       "path": "default/i18n/fr/shell.json",
-      "sha256": "c58206c74340e169ce45b50783afabfd35f9bd0a7113f3898e635e82e1bc5a3b",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c58206c74340e169ce45b50783afabfd35f9bd0a7113f3898e635e82e1bc5a3b",
+      "sha256": "bab677bdec80569f73727e9084fdfaab3dd1e42f9ad7215f81b7fd4fa7e14593",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "bab677bdec80569f73727e9084fdfaab3dd1e42f9ad7215f81b7fd4fa7e14593",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ga/menu.json": {
-      "blob": "021de0e3e12aa561e68e63fd60768fa10f17241f",
+      "blob": "c7257d0d36d295e5ad4d3016f808b95d1b858274",
       "path": "default/i18n/ga/menu.json",
-      "sha256": "f3ef80ea2c8570ccf4920396fa7bc88764f985114cf748e2731e62eb41d28269",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "f3ef80ea2c8570ccf4920396fa7bc88764f985114cf748e2731e62eb41d28269",
+      "sha256": "4b68e569bd829bb5f229af8fb2849cb4341bdf371bf6c5962ac23a48aba0c742",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "4b68e569bd829bb5f229af8fb2849cb4341bdf371bf6c5962ac23a48aba0c742",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ga/shell.json": {
-      "blob": "b66321535c2f1f0c6cc5012b4d9655c90920abf8",
+      "blob": "8f63a94823a662b14ee18d0b6f4ae3e0ae61bb37",
       "path": "default/i18n/ga/shell.json",
-      "sha256": "8b06f34e62b59f1453fc1daef0704f4ca062eb84b4a6fc00e1caea344bfc83aa",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "8b06f34e62b59f1453fc1daef0704f4ca062eb84b4a6fc00e1caea344bfc83aa",
+      "sha256": "91aea058a50e64664956f1e62e58b46c0801e3d796f3ee408234f66584b4207d",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "91aea058a50e64664956f1e62e58b46c0801e3d796f3ee408234f66584b4207d",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/he/menu.json": {
-      "blob": "5f9476e2f42e97e5ac6602d2327f8ae50555f8dd",
+      "blob": "72cff445fb6bf0a9fa160ee6e74c65eafe6baed4",
       "path": "default/i18n/he/menu.json",
-      "sha256": "414cab373378743b455fa02dc2b56c270b90df6b6da00602afa80f47f8702f26",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "414cab373378743b455fa02dc2b56c270b90df6b6da00602afa80f47f8702f26",
+      "sha256": "44bb23b2fa0765959aa4e7a85e1138b9e88962bde2b1c2ad213a9b239d389fc8",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "44bb23b2fa0765959aa4e7a85e1138b9e88962bde2b1c2ad213a9b239d389fc8",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/he/shell.json": {
-      "blob": "77bfe5730b72ac58ea9b1f881228e097b03ed383",
+      "blob": "535846fababeca817fcc30577faaddea3e3b9305",
       "path": "default/i18n/he/shell.json",
-      "sha256": "97222e0f3138dc5298992ecd2aed98e3bf080cb9cf3ed0a4bf5cbae747cad500",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "97222e0f3138dc5298992ecd2aed98e3bf080cb9cf3ed0a4bf5cbae747cad500",
+      "sha256": "6747cf7602e0f7586eee40500a07d65ff802b1e41c10c9c1370ba9848e5a2c51",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "6747cf7602e0f7586eee40500a07d65ff802b1e41c10c9c1370ba9848e5a2c51",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/hi/menu.json": {
-      "blob": "4e820bf81b402786f9b23b28340edc01c50ff6ae",
+      "blob": "3875c2c697ddaf35d827797018c6ee99b036ad42",
       "path": "default/i18n/hi/menu.json",
-      "sha256": "f84a4261762b14a881f3b4a57519c372d94763de9fd79448c2f38b8620ab1013",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "f84a4261762b14a881f3b4a57519c372d94763de9fd79448c2f38b8620ab1013",
+      "sha256": "e3548211a38cd02776278f144f4f55458b5b386f11e6874670fb817bc3788f24",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "e3548211a38cd02776278f144f4f55458b5b386f11e6874670fb817bc3788f24",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/hi/shell.json": {
-      "blob": "69e36b3420ca9f666390c6762b2c88e808a351de",
+      "blob": "712704f7d1fae0d7a76f74894643ab3d934a9590",
       "path": "default/i18n/hi/shell.json",
-      "sha256": "1e3aa7a2e44e8ea48bbcd9b337a3be18b8d709bbbe4de5eb328ef0a4c57fb905",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "1e3aa7a2e44e8ea48bbcd9b337a3be18b8d709bbbe4de5eb328ef0a4c57fb905",
+      "sha256": "3eeed6fc0f00a76aa338356a14d236ce4dd61ac8f9b4b0e48aca956d1b2d8fad",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "3eeed6fc0f00a76aa338356a14d236ce4dd61ac8f9b4b0e48aca956d1b2d8fad",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/hr/menu.json": {
-      "blob": "7a07f5cd561ae0e20af71ad3264d82b58e2792ff",
+      "blob": "a5abdc0a65c0005a295d5db1e2a9c43b63600056",
       "path": "default/i18n/hr/menu.json",
-      "sha256": "38a5cd67e40df2ac83f6ebdb22211508d5be07ed537e6f789c2b2b69a170d506",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "38a5cd67e40df2ac83f6ebdb22211508d5be07ed537e6f789c2b2b69a170d506",
+      "sha256": "1c71dee5978de42c36b986823bd88739f8ca87071144600674ffc537705473dc",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "1c71dee5978de42c36b986823bd88739f8ca87071144600674ffc537705473dc",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/hr/shell.json": {
-      "blob": "783b6a5866ba3464c233ae52b142f943a53d2cfa",
+      "blob": "2a4bcd2e5fcdd92895d47809351c66fd49774a72",
       "path": "default/i18n/hr/shell.json",
-      "sha256": "da65562089c92c586bff60ea7ef002274d9c4a04045f23fdb57ef4dc264a10a7",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "da65562089c92c586bff60ea7ef002274d9c4a04045f23fdb57ef4dc264a10a7",
+      "sha256": "e9e0d0aeddbd0c04af894d95d5c2b53736687930673eb9f82b453cded62e5b60",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "e9e0d0aeddbd0c04af894d95d5c2b53736687930673eb9f82b453cded62e5b60",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/hu/menu.json": {
-      "blob": "2b43eb2c3002dd614f8700feb5c0e894329d0500",
+      "blob": "90c4e9febf67fc8148b9fd541d28cdb21cbed9eb",
       "path": "default/i18n/hu/menu.json",
-      "sha256": "147122fe3716c51a348f7753116515c59ea0dbeeed701e9924794e428860e34e",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "147122fe3716c51a348f7753116515c59ea0dbeeed701e9924794e428860e34e",
+      "sha256": "b31dd039f8f90750e4690417b4803a07341d148a6c7fc56a403cd7cdefe29d67",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "b31dd039f8f90750e4690417b4803a07341d148a6c7fc56a403cd7cdefe29d67",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/hu/shell.json": {
-      "blob": "91858785f5d5f1844c59df1f2aba1447c3ccfe77",
+      "blob": "6fcdba25286aa49c6493eeed88c9e9698ca9d931",
       "path": "default/i18n/hu/shell.json",
-      "sha256": "fd288389485d4c98a1b68f9080f61e71be6f9408f328671e28ffd9ecad5a51e1",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "fd288389485d4c98a1b68f9080f61e71be6f9408f328671e28ffd9ecad5a51e1",
+      "sha256": "5f1385bea3bd15e3b583630d7d746776383a7b5b2ba0d0745b1700ab03162f10",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "5f1385bea3bd15e3b583630d7d746776383a7b5b2ba0d0745b1700ab03162f10",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/id/menu.json": {
-      "blob": "8126195495ad8869150314af9efa2eb5fe063197",
+      "blob": "fea5fad22f917bc09ba2652abe8a70282f3b56de",
       "path": "default/i18n/id/menu.json",
-      "sha256": "453a1ca75aeaf00c64e6a37939581bb871c4356bd8271e7dedf25429a93d4387",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "453a1ca75aeaf00c64e6a37939581bb871c4356bd8271e7dedf25429a93d4387",
+      "sha256": "d8186bd4e8b92123c46a528659d998cb130604f4d1bd5e894d0184376e68e6b0",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "d8186bd4e8b92123c46a528659d998cb130604f4d1bd5e894d0184376e68e6b0",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/id/shell.json": {
-      "blob": "b5a2a24669e4d76fa29adf1421d3228c05defc03",
+      "blob": "740f595c9499ecd57c8800b3990dfc2b065df426",
       "path": "default/i18n/id/shell.json",
-      "sha256": "d90625513dcc1436acaf1fb3dcf5e78f660d5a49eec2b07e506930d25cada69e",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "d90625513dcc1436acaf1fb3dcf5e78f660d5a49eec2b07e506930d25cada69e",
+      "sha256": "c0e27f2128d4d7302696c37ce136e02d7983bb670a4a46432a7e9e335b3558aa",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "c0e27f2128d4d7302696c37ce136e02d7983bb670a4a46432a7e9e335b3558aa",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/is/menu.json": {
-      "blob": "8b69e4409beff061e777add45389a6f87ef50719",
+      "blob": "c875e234cfd09c03cf5f6300d916d0704990a21e",
       "path": "default/i18n/is/menu.json",
-      "sha256": "82d81e6914d697d278f443e04c3193805483b8e087052aac7263e84c1f49e648",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "82d81e6914d697d278f443e04c3193805483b8e087052aac7263e84c1f49e648",
+      "sha256": "46b76c7c4475f3a2408a8cfea575fd6e824c0b38b728d4004de4fb3cc715dea2",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "46b76c7c4475f3a2408a8cfea575fd6e824c0b38b728d4004de4fb3cc715dea2",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/is/shell.json": {
-      "blob": "6a62f0650457fc55a1dbe60a69a8a10e4a315589",
+      "blob": "f3e2e5fb2073642e047cb7a1a53fb04b527917ed",
       "path": "default/i18n/is/shell.json",
-      "sha256": "96cf01a31d87f139737d802629afa673ccac90071bbc08c668abb83f2e9378c7",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "96cf01a31d87f139737d802629afa673ccac90071bbc08c668abb83f2e9378c7",
+      "sha256": "0d1ecc6533eb76535218c1f0b72dc72bc1408bfe0f0a5442a603eeeb51e55324",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "0d1ecc6533eb76535218c1f0b72dc72bc1408bfe0f0a5442a603eeeb51e55324",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/it/menu.json": {
-      "blob": "e193e82981c05c7073c3034ea9aba7e21492e43a",
+      "blob": "2757dbb65bf06724670bd1be0048f9bd94b55f25",
       "path": "default/i18n/it/menu.json",
-      "sha256": "20b92523e3d059d05f969fb7348cf95f54a781c515fa80c831d5c6befcfa6188",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "20b92523e3d059d05f969fb7348cf95f54a781c515fa80c831d5c6befcfa6188",
+      "sha256": "6f155ed76b4aea8613e05e1623ef48be28edbd2ccf588bebfc70fa771932c6d8",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "6f155ed76b4aea8613e05e1623ef48be28edbd2ccf588bebfc70fa771932c6d8",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/it/shell.json": {
-      "blob": "a626d631b2a27b65f6c519267edd008cbc931f91",
+      "blob": "f583b51a9b8ab9dbefba3d723d122c55ec26468a",
       "path": "default/i18n/it/shell.json",
-      "sha256": "84179ced6c27552e4b9f14157de31b8f7a62a8f65a2f2f1e9a252b42fa926529",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "84179ced6c27552e4b9f14157de31b8f7a62a8f65a2f2f1e9a252b42fa926529",
+      "sha256": "ef86707783d5956669125a74b4a4f27c79d8fa96fb2fa6993e5cc086d80073d6",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "ef86707783d5956669125a74b4a4f27c79d8fa96fb2fa6993e5cc086d80073d6",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ja/menu.json": {
-      "blob": "c2ee81d4a7b7ac27dd74386732ff614df5449299",
+      "blob": "eb0ce2d83a02bd8ac02e270c07a215ed7162cc53",
       "path": "default/i18n/ja/menu.json",
-      "sha256": "e37c795e92c81b661e9e84248b021061daa805857b9a43572b23b62b2865418d",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "e37c795e92c81b661e9e84248b021061daa805857b9a43572b23b62b2865418d",
+      "sha256": "e8e7088b6cc631af8a4ad4df2b8be13c08d0d2cb148d5ff2682674a66a29874f",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "e8e7088b6cc631af8a4ad4df2b8be13c08d0d2cb148d5ff2682674a66a29874f",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ja/shell.json": {
-      "blob": "53c3fe83d28d97637eb50a74f35d759360040c2c",
+      "blob": "0f92792ee22e6f0b86ed28b5c99de4dcf5c4b943",
       "path": "default/i18n/ja/shell.json",
-      "sha256": "d34602a4b0f9e13c2bbd0f5c5af4c3df2286b17469f27f978b8686b59ad9dee3",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "d34602a4b0f9e13c2bbd0f5c5af4c3df2286b17469f27f978b8686b59ad9dee3",
+      "sha256": "a341f1b56d693e2b09e0293adc3bab220f0538b044296135e8763685cba3f4b6",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a341f1b56d693e2b09e0293adc3bab220f0538b044296135e8763685cba3f4b6",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ko/menu.json": {
-      "blob": "d11a7944aeb4fb5e8f0f4f719dd1556b853da0e4",
+      "blob": "02ae0e1235a96f0ac7261d3b82ee8105a5254553",
       "path": "default/i18n/ko/menu.json",
-      "sha256": "8a96c80429382d2c7e8a654c6e2b2d00c0c3c65b513591f626807b7609f6088c",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "8a96c80429382d2c7e8a654c6e2b2d00c0c3c65b513591f626807b7609f6088c",
+      "sha256": "81a86bcc5f90ec73fb1520bf50c84d8c5f5f54c2f4e8bfee43543426b41da637",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "81a86bcc5f90ec73fb1520bf50c84d8c5f5f54c2f4e8bfee43543426b41da637",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ko/shell.json": {
-      "blob": "5925951cf4114781bf52587818499ccfb74136b9",
+      "blob": "473a346c34ae3eca41ffe6d0e6b715d140b7cd0b",
       "path": "default/i18n/ko/shell.json",
-      "sha256": "1396f6a94db0edcd2a67b5532ecec8dc12da567265b04173e14b0950486316ac",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "1396f6a94db0edcd2a67b5532ecec8dc12da567265b04173e14b0950486316ac",
+      "sha256": "ad3583df0097d784f30f0c46c2c94e1b730d950fcfcbc54e4623e6b949b73cf1",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "ad3583df0097d784f30f0c46c2c94e1b730d950fcfcbc54e4623e6b949b73cf1",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/locales.json": {
@@ -1145,411 +1257,418 @@
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/lt/menu.json": {
-      "blob": "a3b06f2a313f35956df4b51f60a42f6187fc119c",
+      "blob": "9d339c2a29e633c48dba6c0a2280231294468b03",
       "path": "default/i18n/lt/menu.json",
-      "sha256": "65160813c0102f502c7d31ac2a7fb059a5b72f5f51bf484fad66959640c7c45d",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "65160813c0102f502c7d31ac2a7fb059a5b72f5f51bf484fad66959640c7c45d",
+      "sha256": "fb64205d33b295f80e0ed1dfa88c8148e7d254f31678aee041d3884694e7347b",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "fb64205d33b295f80e0ed1dfa88c8148e7d254f31678aee041d3884694e7347b",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/lt/shell.json": {
-      "blob": "04e9836910660d37c105dd09444cb2540de272c3",
+      "blob": "f763bed1058f4a6cad75299bddccdda2c10ebee9",
       "path": "default/i18n/lt/shell.json",
-      "sha256": "60c35992f07cd6d232cea780a5a2b94a6401be5e51b785e3a2ddab5936f2a249",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "60c35992f07cd6d232cea780a5a2b94a6401be5e51b785e3a2ddab5936f2a249",
+      "sha256": "62faed17858da555f3b3a56e66d6e61439d173c9dec70b352802477595fd8514",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "62faed17858da555f3b3a56e66d6e61439d173c9dec70b352802477595fd8514",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/lv/menu.json": {
-      "blob": "5f289c0929fe398cb94592c4efd4564ede1cfefe",
+      "blob": "f419175ff93da554717a778433ef7cf61ae0b75e",
       "path": "default/i18n/lv/menu.json",
-      "sha256": "5003f4a0f768e813676e3c86c709bafc2f6b86fa07b0bfe6bbdb633a32a075e1",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "5003f4a0f768e813676e3c86c709bafc2f6b86fa07b0bfe6bbdb633a32a075e1",
+      "sha256": "5082b978c4f7cdbbbde6cf205a2156f70c73f7c783105ff7a06b230c18342ec5",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "5082b978c4f7cdbbbde6cf205a2156f70c73f7c783105ff7a06b230c18342ec5",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/lv/shell.json": {
-      "blob": "da5f61ed4123d9c4cb3c5834a28c6fc01524dde2",
+      "blob": "c805746a3eabf684ff6b36e4ece010d262d2da98",
       "path": "default/i18n/lv/shell.json",
-      "sha256": "8f9ab22cfb4dcc2a0333453331be674ba0dd3ae069764b054d9431ae21add862",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "8f9ab22cfb4dcc2a0333453331be674ba0dd3ae069764b054d9431ae21add862",
+      "sha256": "8f3dc1aea85b21b6c6d74e4a854eeee7d9ffaded880d97512a6c5b39b7212550",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "8f3dc1aea85b21b6c6d74e4a854eeee7d9ffaded880d97512a6c5b39b7212550",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ms/menu.json": {
-      "blob": "96a36544053ebb6293ad52fd3eab8378b2d19edf",
+      "blob": "793db1a38232367a1287d389dd82c88ccffd0064",
       "path": "default/i18n/ms/menu.json",
-      "sha256": "90fada26ba3719c1541a2a215333bc02d68d3d181a38542f44a3f0dd87bc2260",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "90fada26ba3719c1541a2a215333bc02d68d3d181a38542f44a3f0dd87bc2260",
+      "sha256": "d724cdbb2960f00b6ea76357604348ae626f32e66729e6d3e896555761cb04fc",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "d724cdbb2960f00b6ea76357604348ae626f32e66729e6d3e896555761cb04fc",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ms/shell.json": {
-      "blob": "07b5aec94222275ba5482ab96145ac2b6d614b13",
+      "blob": "e3048747ea6d1c3863d0957de5a3f91f628f2ef7",
       "path": "default/i18n/ms/shell.json",
-      "sha256": "5478de2cc9f093fce42cf5e7c2289f49ea28c20f8e96c976a92c2d003851b5ec",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "5478de2cc9f093fce42cf5e7c2289f49ea28c20f8e96c976a92c2d003851b5ec",
+      "sha256": "9f310cd2026629d348fc58641a731422cbfbbd2d7d530b9a95a16ac7168f3d71",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "9f310cd2026629d348fc58641a731422cbfbbd2d7d530b9a95a16ac7168f3d71",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/nl/menu.json": {
-      "blob": "4055bfe48b0fad6fe862e1573f96cda9d843c73e",
+      "blob": "5cfb0de98a096475a116f7c9ec3f8403f03d016c",
       "path": "default/i18n/nl/menu.json",
-      "sha256": "5df0cae48548ab9b03623d8ec6242b2f2b5e9e24721698a59a23f2204c7caf3d",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "5df0cae48548ab9b03623d8ec6242b2f2b5e9e24721698a59a23f2204c7caf3d",
+      "sha256": "95291ad21a9d6e5a8f441e65f8ef711848b977072564344862dcf4943d44507e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "95291ad21a9d6e5a8f441e65f8ef711848b977072564344862dcf4943d44507e",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/nl/shell.json": {
-      "blob": "ee85d2c5f076208032a305f8d544748970f15fc8",
+      "blob": "3c42ae74252970109b3f66931721e04831bd89aa",
       "path": "default/i18n/nl/shell.json",
-      "sha256": "ee259ee959b4ab6d935de39da4de67946c01fbe6aa1c8cf7397cb3a160da40e3",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "ee259ee959b4ab6d935de39da4de67946c01fbe6aa1c8cf7397cb3a160da40e3",
+      "sha256": "ae43266f0d4d72084c9fdfa7bf1e5398e7bce0dfe5cce848351a485b69b88184",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "ae43266f0d4d72084c9fdfa7bf1e5398e7bce0dfe5cce848351a485b69b88184",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/no/menu.json": {
-      "blob": "d876c2d61eac6a4e794e1e53acb98f0a9ba239e0",
+      "blob": "8d20ef8beebd591a51138f773718a1a201c65780",
       "path": "default/i18n/no/menu.json",
-      "sha256": "db2ddb27e37df0d83313d943afda3c25c1e98572a4382897809653a433e880c4",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "db2ddb27e37df0d83313d943afda3c25c1e98572a4382897809653a433e880c4",
+      "sha256": "0d049ccd19d75994b9d04445c4c8bbecb00de668fc60bb05adb0e52aa7c3489a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "0d049ccd19d75994b9d04445c4c8bbecb00de668fc60bb05adb0e52aa7c3489a",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/no/shell.json": {
-      "blob": "98b0f7b0f1ce6c3f5525103a712e1a0021d36b97",
+      "blob": "cf280e674c5205b4ec9e27824b856cd8817461fa",
       "path": "default/i18n/no/shell.json",
-      "sha256": "fa8806260f4ad862381d611f9c6700b6487d311ac00e43bb3883d23ec3658d22",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "fa8806260f4ad862381d611f9c6700b6487d311ac00e43bb3883d23ec3658d22",
+      "sha256": "556a94842026f917cebe5d5efb643869533272bb2e0153f059d4c27b64744401",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "556a94842026f917cebe5d5efb643869533272bb2e0153f059d4c27b64744401",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/pl/menu.json": {
-      "blob": "122910a85208587f5575d37a645d58df55f4b8bd",
+      "blob": "60bdc0beb9bcc2d2db86f7b77cad3891ac04d05e",
       "path": "default/i18n/pl/menu.json",
-      "sha256": "5be34e99d74b50eeeda4869b8c1c811af1137379d8249a19ee07081d98fafb92",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "5be34e99d74b50eeeda4869b8c1c811af1137379d8249a19ee07081d98fafb92",
+      "sha256": "2fff6b4cd1052648d435263dcbfc4eac9f7347650e8c50a36ffa30038bb24a76",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "2fff6b4cd1052648d435263dcbfc4eac9f7347650e8c50a36ffa30038bb24a76",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/pl/shell.json": {
-      "blob": "ae3bf36701bc99041786f55df8d97054faa10cf3",
+      "blob": "3f5981f89675bfad01d55497aabd13e100e0ae02",
       "path": "default/i18n/pl/shell.json",
-      "sha256": "56e1f90fa45fd012b117d5c8d5f8fe95a9c4861168509f333baa048be513eaf6",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "56e1f90fa45fd012b117d5c8d5f8fe95a9c4861168509f333baa048be513eaf6",
+      "sha256": "a32818d3e4777c92bc7cb470605f3a98500893aa5cb7fd9f01ad9132e60cbee7",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a32818d3e4777c92bc7cb470605f3a98500893aa5cb7fd9f01ad9132e60cbee7",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/pt-BR/menu.json": {
-      "blob": "fa3b93be0baacb9047d3765a1b6d5e3957f54c71",
+      "blob": "d71fb598bbcaf38354ee0c40debdf8be36fa7e81",
       "path": "default/i18n/pt-BR/menu.json",
-      "sha256": "33e45dc051d8485186ac198acf63bea9423b541c8573be02c9cf9bfa825e3ba8",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "33e45dc051d8485186ac198acf63bea9423b541c8573be02c9cf9bfa825e3ba8",
+      "sha256": "8ab1829d5f456206b9404bce67688949bff81b0aa0725c265105e0ff6678226b",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "8ab1829d5f456206b9404bce67688949bff81b0aa0725c265105e0ff6678226b",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/pt-BR/shell.json": {
-      "blob": "290a1464e6128da3cffd1121673069b63f7335b2",
+      "blob": "48b5f8bde51cc47e82cd475386f8a846f838d220",
       "path": "default/i18n/pt-BR/shell.json",
-      "sha256": "cc3776580c9c5566a2a351f55b8a592f9d62648069dc3af72afc35ae930abb54",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "cc3776580c9c5566a2a351f55b8a592f9d62648069dc3af72afc35ae930abb54",
+      "sha256": "f5bae7cc9a5f3d1b887bca54968fbf8d0c8128e4843185d905cead4933fb6f0b",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "f5bae7cc9a5f3d1b887bca54968fbf8d0c8128e4843185d905cead4933fb6f0b",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/pt/menu.json": {
-      "blob": "961bde82f1d3bc21e4d76dab401d174ca25085f8",
+      "blob": "c6b170e3ffa02f41f723d444767dd6ec1c2652dc",
       "path": "default/i18n/pt/menu.json",
-      "sha256": "888e70dad2d504ab7f9d9b6baa2e0396f62b8006dcef17738199e13106f7a312",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "888e70dad2d504ab7f9d9b6baa2e0396f62b8006dcef17738199e13106f7a312",
+      "sha256": "199c4d5adb8c92e0e548117ca5171066ab20a4cf194d20a2ce5a1c52d8a49e66",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "199c4d5adb8c92e0e548117ca5171066ab20a4cf194d20a2ce5a1c52d8a49e66",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/pt/shell.json": {
-      "blob": "82c1442f5bb1e06c2e33f4ecfde4ad5aafb097e1",
+      "blob": "3c87284795da1b11f7eaa3a01312466e6e455981",
       "path": "default/i18n/pt/shell.json",
-      "sha256": "c1c36d40eebdd77ebd2c5a9d5416f12c3faec41bbd6e162621d53d8b58b77038",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c1c36d40eebdd77ebd2c5a9d5416f12c3faec41bbd6e162621d53d8b58b77038",
+      "sha256": "036f57a2c5f101f4bd6f6d4846a110c30632fb745c0d7e73aac5c0761251985a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "036f57a2c5f101f4bd6f6d4846a110c30632fb745c0d7e73aac5c0761251985a",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ro/menu.json": {
-      "blob": "75d4c3bbf69719c4568f7347e340e27c37db8de9",
+      "blob": "e93f4e8db5a1548c3c5c3ba6861d032a789092a9",
       "path": "default/i18n/ro/menu.json",
-      "sha256": "1a9db5ee4e2bc93c3f22dddc19c757d9cbc378efada791cc0234cb7ba23c2797",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "1a9db5ee4e2bc93c3f22dddc19c757d9cbc378efada791cc0234cb7ba23c2797",
+      "sha256": "138d2683b9cbc44e5d165ec28d1330247c5f68093ae2a6422e6da777528f787e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "138d2683b9cbc44e5d165ec28d1330247c5f68093ae2a6422e6da777528f787e",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ro/shell.json": {
-      "blob": "9978373805020923ffae31442a4527394f391c6f",
+      "blob": "c86039f31872b233b51249716498b26abcf8df2e",
       "path": "default/i18n/ro/shell.json",
-      "sha256": "faaee448cb0afaf41a4c4cc2e8db03e7e188796421c39675917766f7cd51d77a",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "faaee448cb0afaf41a4c4cc2e8db03e7e188796421c39675917766f7cd51d77a",
+      "sha256": "7f2174689a78ffc3204eebdf4790b6eeb2960f3e5a7f3102d7e44f023ab2b32e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "7f2174689a78ffc3204eebdf4790b6eeb2960f3e5a7f3102d7e44f023ab2b32e",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ru/menu.json": {
-      "blob": "feb194fa1ac3b11aff37f2f5d6bd6983f504198c",
+      "blob": "440a6bc1f467946ec82e06769dd64e5ba2a2bdc4",
       "path": "default/i18n/ru/menu.json",
-      "sha256": "7e8e0ec232fa708d6c6d9c7de793aa07d58f6ce6b3904fda4bcf6dee7a218906",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "7e8e0ec232fa708d6c6d9c7de793aa07d58f6ce6b3904fda4bcf6dee7a218906",
+      "sha256": "023dafb49f9a5c7c7c1762aa90bf36f3579192876a52177ecf89424c3120fbd7",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "023dafb49f9a5c7c7c1762aa90bf36f3579192876a52177ecf89424c3120fbd7",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ru/shell.json": {
-      "blob": "61ebed7fa597e2bca37417e1ef9b81124459ab6c",
+      "blob": "18654b66ca6fea5a69de7a642e9db9d6695545de",
       "path": "default/i18n/ru/shell.json",
-      "sha256": "6d647720d0dfd95e1bdce8833dc206560d55dac788cba505f30a9017bb45f996",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "6d647720d0dfd95e1bdce8833dc206560d55dac788cba505f30a9017bb45f996",
+      "sha256": "ddb908ae1b9530bc7499d5ef3e6f02b39444c12fbc6eb629658385d0d2330d7c",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "ddb908ae1b9530bc7499d5ef3e6f02b39444c12fbc6eb629658385d0d2330d7c",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/si/menu.json": {
-      "blob": "0ad2f658a94b64a93eae7580d6f3292e99c913d0",
+      "blob": "e1ced2c2d7fce3a1d717a36f470bacb7243f3a0b",
       "path": "default/i18n/si/menu.json",
-      "sha256": "608ca8d85c113273b39345d8a32f24e357e1702d6fd97715daf4aefcb2937287",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "608ca8d85c113273b39345d8a32f24e357e1702d6fd97715daf4aefcb2937287",
+      "sha256": "7d933555cce3a5db654ab2af36272ff3de428678f507e4d892ee93e8222385b8",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "7d933555cce3a5db654ab2af36272ff3de428678f507e4d892ee93e8222385b8",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/si/shell.json": {
-      "blob": "c8a0ccd69bbbd04f3ced79aa17751b6b02f859ee",
+      "blob": "a42ea1a2686bcaa716768abd3ade2515c13bf6f5",
       "path": "default/i18n/si/shell.json",
-      "sha256": "3a98026baf9ee329d826d06e15c62c594ebc6da1aedc0e5d4af68362edd10a4f",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "3a98026baf9ee329d826d06e15c62c594ebc6da1aedc0e5d4af68362edd10a4f",
+      "sha256": "c27cf1e7f4d1af3b74e7da99685735e58988f29b1f4f1fa3cad677ba362ae7d1",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "c27cf1e7f4d1af3b74e7da99685735e58988f29b1f4f1fa3cad677ba362ae7d1",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/sk/menu.json": {
-      "blob": "fd277e430556becfe031611390c367f91e405d09",
+      "blob": "48e9a2220255408ad0ab553eaabedbb762f9bf48",
       "path": "default/i18n/sk/menu.json",
-      "sha256": "58b5d88645d2eee048135ae52c6d3585c0ed1f9a6f277bcc3af6d6e3bc119eae",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "58b5d88645d2eee048135ae52c6d3585c0ed1f9a6f277bcc3af6d6e3bc119eae",
+      "sha256": "1e62a020949a7e9aaadfdb8360960d4161c9bfd7898e04d5bbcc7b6170806d67",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "1e62a020949a7e9aaadfdb8360960d4161c9bfd7898e04d5bbcc7b6170806d67",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/sk/shell.json": {
-      "blob": "1e57e0a1f7456472f4bbcd137985d619ca2954a6",
+      "blob": "4be571d561707df89ccae351b09476096597c6b3",
       "path": "default/i18n/sk/shell.json",
-      "sha256": "5436046c5b6fff8f5407e8b7049561610ab13fa49ea37e55adc96fb390d16e65",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "5436046c5b6fff8f5407e8b7049561610ab13fa49ea37e55adc96fb390d16e65",
+      "sha256": "c7a854f068b3b3bf2f0fd70b5b25693ee3682b1d2c5f6bcd8f6dc098d1edb1e5",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "c7a854f068b3b3bf2f0fd70b5b25693ee3682b1d2c5f6bcd8f6dc098d1edb1e5",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/sl/menu.json": {
-      "blob": "843403c2ad69580ffda84b9ddef590255bfb7bd3",
+      "blob": "d3b7d97036b928661977edb548dac95a55804f37",
       "path": "default/i18n/sl/menu.json",
-      "sha256": "f50993453cd4f64fa63e72581396c5ec618049b2837a3982231cd65597f689e5",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "f50993453cd4f64fa63e72581396c5ec618049b2837a3982231cd65597f689e5",
+      "sha256": "00b048a445a22be74a04cacf7a15a5252f001c258d7313bd1f995927460a6ff6",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "00b048a445a22be74a04cacf7a15a5252f001c258d7313bd1f995927460a6ff6",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/sl/shell.json": {
-      "blob": "5a61c427ec5be14859ba0065c51ea527fe253144",
+      "blob": "41a2b5f849578d1a83d554bff3ffdbdd12fcfe00",
       "path": "default/i18n/sl/shell.json",
-      "sha256": "42c811df01afdfa077207e47913d948dbb994145b29b2dc2f178630c5a8399c2",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "42c811df01afdfa077207e47913d948dbb994145b29b2dc2f178630c5a8399c2",
+      "sha256": "a815bbfc33342494229d1b99700aac877aabdb2414e80fd396aade760b107d58",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a815bbfc33342494229d1b99700aac877aabdb2414e80fd396aade760b107d58",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/sr/menu.json": {
-      "blob": "6ae3dcf05195ebdd1d4cb0f7f3ec903a09cf2ff0",
+      "blob": "be10c29a28f70bd2ed8dadcb5b1dec31c1ead4b1",
       "path": "default/i18n/sr/menu.json",
-      "sha256": "7565a9857d9f74333a38cab61c047d6e0b8c7c0149645198b613c66f4ec0cf55",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "7565a9857d9f74333a38cab61c047d6e0b8c7c0149645198b613c66f4ec0cf55",
+      "sha256": "add53a1246d0b1be57e737dc6d5461c7ac1a392af0a85cf85af2777c895ad565",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "add53a1246d0b1be57e737dc6d5461c7ac1a392af0a85cf85af2777c895ad565",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/sr/shell.json": {
-      "blob": "59660ef11bb29fcf8e31e19683cb9a910a66b24f",
+      "blob": "28de492ebd5d3339c198ce4b32f1989e0612fcc9",
       "path": "default/i18n/sr/shell.json",
-      "sha256": "478645e4d483066ad9ddc2110160026821589a0911346d590963b62d7b594a49",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "478645e4d483066ad9ddc2110160026821589a0911346d590963b62d7b594a49",
+      "sha256": "24de632e4d270aeeccd4b3a32908df3ba37c7d019c6d9952a392ff9dc8c46101",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "24de632e4d270aeeccd4b3a32908df3ba37c7d019c6d9952a392ff9dc8c46101",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/sv/menu.json": {
-      "blob": "57710251434f97e6d52ab0fbe573a9ea993000bd",
+      "blob": "e62c108717fe33918cd4fc601b3eaa337b46ff97",
       "path": "default/i18n/sv/menu.json",
-      "sha256": "824e0e58e8e162de006d82da1b556a924feb8232adb752d4c2be6fb446c79675",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "824e0e58e8e162de006d82da1b556a924feb8232adb752d4c2be6fb446c79675",
+      "sha256": "90f2b7be25d402577055681d6d4b7e646aac260537644c80164cb26fcb9e68cf",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "90f2b7be25d402577055681d6d4b7e646aac260537644c80164cb26fcb9e68cf",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/sv/shell.json": {
-      "blob": "6c09f304954287ebdfb5d4e6a1a3d7a543d9720a",
+      "blob": "7ebeb65e116a977ccdfca35d3a3f228d0245dd42",
       "path": "default/i18n/sv/shell.json",
-      "sha256": "c9b3bb2f625e57512ccd32f0fdee02320b2411d67cd463d71147ee66b13d50cd",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c9b3bb2f625e57512ccd32f0fdee02320b2411d67cd463d71147ee66b13d50cd",
+      "sha256": "de838c6d439293c547adaa41b3265c9781bf2cfc54b28ef675f52a5c324e1eff",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "de838c6d439293c547adaa41b3265c9781bf2cfc54b28ef675f52a5c324e1eff",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/sw/menu.json": {
-      "blob": "eef9d26dcc0d3a99fcb7e3499082d73c0968b8f7",
+      "blob": "e7dc443af93c0e58714e8808c87d13db62fb6001",
       "path": "default/i18n/sw/menu.json",
-      "sha256": "60d511ab80ff15d03eec313ba4a889393fdfe38868e0e2c116776d4fc23ce5cd",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "60d511ab80ff15d03eec313ba4a889393fdfe38868e0e2c116776d4fc23ce5cd",
+      "sha256": "4b7d00b5247f16467b68203b1edc13cee2b97fc3c1a172811b5be0a9498b307f",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "4b7d00b5247f16467b68203b1edc13cee2b97fc3c1a172811b5be0a9498b307f",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/sw/shell.json": {
-      "blob": "c97913beb0a75a227430c3252ebe78add531bf78",
+      "blob": "81a3e6f21f89344639900da36119464538dcb45a",
       "path": "default/i18n/sw/shell.json",
-      "sha256": "1b71a38a3d2dfc1e99adbe3c3bf8250aa25fc2999f038bb73b3905a40aeedfaa",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "1b71a38a3d2dfc1e99adbe3c3bf8250aa25fc2999f038bb73b3905a40aeedfaa",
+      "sha256": "fed4270b5234b3f927c1f91b4996c3caacee8b93d2af9d9258fbf82479753ed7",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "fed4270b5234b3f927c1f91b4996c3caacee8b93d2af9d9258fbf82479753ed7",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ta/menu.json": {
-      "blob": "3186254a211661a539e1fc726d9b8bb73276f70c",
+      "blob": "f896c8b1f03ed80b152820d4249fbf8992d260f6",
       "path": "default/i18n/ta/menu.json",
-      "sha256": "020ea519163ac7b33bd0b45bde2c2e4c8ca59a18f135739af526371a123fd46c",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "020ea519163ac7b33bd0b45bde2c2e4c8ca59a18f135739af526371a123fd46c",
+      "sha256": "a94aacc9918a4dda3d6f83aca6d20f06dfca5efafbdbf6877bd00adfe02a6183",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a94aacc9918a4dda3d6f83aca6d20f06dfca5efafbdbf6877bd00adfe02a6183",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ta/shell.json": {
-      "blob": "8855c476cdf15b1b6b45ca46b1c242ab5691a7c8",
+      "blob": "46531516703c197fa632d129e735568ebaa26897",
       "path": "default/i18n/ta/shell.json",
-      "sha256": "1cae036dfaf1acfc59aeab5a1ec2fa236f2cfb300aac439a96beec0378094b1d",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "1cae036dfaf1acfc59aeab5a1ec2fa236f2cfb300aac439a96beec0378094b1d",
+      "sha256": "566e64a051d3df99b7097f56d543411ec250b095da59757b986e88d11e930f7e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "566e64a051d3df99b7097f56d543411ec250b095da59757b986e88d11e930f7e",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/th/menu.json": {
-      "blob": "0edcefc5aae4432d2ba66d414acb00b7c18421cc",
+      "blob": "5cccd02b9d6fb9cc1afaa6e13ceffbca50f8934e",
       "path": "default/i18n/th/menu.json",
-      "sha256": "9fbbb54e7fadf2909c18d9e9083aa423a6dcbd3cdadf5a401794c33ca8c2962e",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "9fbbb54e7fadf2909c18d9e9083aa423a6dcbd3cdadf5a401794c33ca8c2962e",
+      "sha256": "9f46a4286c725fdcc928f8a5eeb26b74906d03d057a26b1b5e2cf2b2667ec9a0",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "9f46a4286c725fdcc928f8a5eeb26b74906d03d057a26b1b5e2cf2b2667ec9a0",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/th/shell.json": {
-      "blob": "d39faaffb3ed1f85d134cdc52667976d179685da",
+      "blob": "f09650702236bdc219dc4a52ad6f01ba0049ad52",
       "path": "default/i18n/th/shell.json",
-      "sha256": "878377f3a6c3378119babd00542a7b8e9ebe302526b806e546b25626fa20fce1",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "878377f3a6c3378119babd00542a7b8e9ebe302526b806e546b25626fa20fce1",
+      "sha256": "264b286662b013dee34a7715e01c6b8e39e0415c8cca07ad34e1edc949e67e1a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "264b286662b013dee34a7715e01c6b8e39e0415c8cca07ad34e1edc949e67e1a",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/tr/menu.json": {
-      "blob": "45200f8caf320ccfa3d15be3f40c1b17da7d5b59",
+      "blob": "a914f8caa76f8ee36553823b118cab4915228c69",
       "path": "default/i18n/tr/menu.json",
-      "sha256": "ff2f30eaa3c87f0f27b46329507e50a27237cdfc72cfbffbba02a471f4381cc4",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "ff2f30eaa3c87f0f27b46329507e50a27237cdfc72cfbffbba02a471f4381cc4",
+      "sha256": "90e14bb005a9a8495d3235df544eab09026a00bdcb894ac3802f71ac4654a3ec",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "90e14bb005a9a8495d3235df544eab09026a00bdcb894ac3802f71ac4654a3ec",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/tr/shell.json": {
-      "blob": "0dfbc233453074c3f36a1dc21a0068c26d64a3d1",
+      "blob": "2d7af2cf502922b4f303aeef67ce7ed728b963cc",
       "path": "default/i18n/tr/shell.json",
-      "sha256": "e71eb0002a890d0d5c14dc334a4ef8944fc33ce383fedc99188b0f8815fe5a01",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "e71eb0002a890d0d5c14dc334a4ef8944fc33ce383fedc99188b0f8815fe5a01",
+      "sha256": "b820dceb9722ca55a7a931fec65b31bd397127532339b0a5c38e776a472e8e55",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "b820dceb9722ca55a7a931fec65b31bd397127532339b0a5c38e776a472e8e55",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/uk/menu.json": {
-      "blob": "51bf5f97a328ae93858bacc2ae0815d8ae595f48",
+      "blob": "496ade854b4153123e63d3397caeb0819a4c4b08",
       "path": "default/i18n/uk/menu.json",
-      "sha256": "05030c002769218f77b5754f98c60e724fdd618c742f6529c1eb6c3fc1e375c5",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "05030c002769218f77b5754f98c60e724fdd618c742f6529c1eb6c3fc1e375c5",
+      "sha256": "9fb940b976dd7be21ced8b75aec5c9ccb7ed2637b941696d251f78dc5a45de3c",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "9fb940b976dd7be21ced8b75aec5c9ccb7ed2637b941696d251f78dc5a45de3c",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/uk/shell.json": {
-      "blob": "c6c04afe86ed47e175e17493fc842caafc3d203f",
+      "blob": "18d8e17968630e2f6745d33e6b6012d9904b0b9a",
       "path": "default/i18n/uk/shell.json",
-      "sha256": "987f1c59accfdf4e2bb1cdc6f33f96590092156cc61b8ff633562f9d8a124529",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "987f1c59accfdf4e2bb1cdc6f33f96590092156cc61b8ff633562f9d8a124529",
+      "sha256": "4c2d67e29b03b18484ae1647950a74fed30d6111d257a2fd553c99032b2dabd5",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "4c2d67e29b03b18484ae1647950a74fed30d6111d257a2fd553c99032b2dabd5",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ur/menu.json": {
-      "blob": "41b84dff5b6a2d11751717792f0944e3fb2822c4",
+      "blob": "44b7ceae59d4e880d3e07bffcc0eb2347a5a1331",
       "path": "default/i18n/ur/menu.json",
-      "sha256": "ca91cfb8bcda9c6c04eab61513ea854d3b00067bb3cab2ff07b12736222221a2",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "ca91cfb8bcda9c6c04eab61513ea854d3b00067bb3cab2ff07b12736222221a2",
+      "sha256": "10308343c4c8ee126fcd0fc1ede873568d58388a5662f06e5632632d65fed0d9",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "10308343c4c8ee126fcd0fc1ede873568d58388a5662f06e5632632d65fed0d9",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/ur/shell.json": {
-      "blob": "7376f8bf7fe4db6abb8df48676a3c2f452ec9cbf",
+      "blob": "812fb46f04cb9c008651fd13ff683358343f5ee0",
       "path": "default/i18n/ur/shell.json",
-      "sha256": "51af03e4f4db1981b4e0c4c2ae65826fad9a60e2db5f5f307118a5f383a5cac6",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "51af03e4f4db1981b4e0c4c2ae65826fad9a60e2db5f5f307118a5f383a5cac6",
+      "sha256": "04a39555800f2158d80ad4fdff4cd51756b331573553cfa04f36fd49fcecdb73",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "04a39555800f2158d80ad4fdff4cd51756b331573553cfa04f36fd49fcecdb73",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/uz/menu.json": {
-      "blob": "4234656ccc1725152c7a6839693bfc2bc8dac83d",
+      "blob": "d3e3430679f6a0f8d21bc671ed5695b3d075bc2a",
       "path": "default/i18n/uz/menu.json",
-      "sha256": "ab462a72fb79acb2210cc2572c0df5dc9bdd22208f144100780cd0b42e7cd44e",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "ab462a72fb79acb2210cc2572c0df5dc9bdd22208f144100780cd0b42e7cd44e",
+      "sha256": "62d332113eb2ac594ebb4443a1881f0d888b66bf7ab341876aade0326873f6b8",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "62d332113eb2ac594ebb4443a1881f0d888b66bf7ab341876aade0326873f6b8",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/uz/shell.json": {
-      "blob": "9713218fee792276ae2a9f4ab2a62b35a511726d",
+      "blob": "4d5ab0e67d7d7f730e8bfe5cd42ea9dfe0f84f83",
       "path": "default/i18n/uz/shell.json",
-      "sha256": "35d0cf0db7906bf6a5b2ff41632d203cfa0429d737360a21db5a6aef399cb242",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "35d0cf0db7906bf6a5b2ff41632d203cfa0429d737360a21db5a6aef399cb242",
+      "sha256": "137a58ce0e0c56b77a6346dae87291b9d657d27a503ab44a30af72f9e5b238cc",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "137a58ce0e0c56b77a6346dae87291b9d657d27a503ab44a30af72f9e5b238cc",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/vi/menu.json": {
-      "blob": "0d34200b204eb604400fe72b4d811075e33c0e5c",
+      "blob": "2dbd801c55640e0de38ebcad08957e4aff81997d",
       "path": "default/i18n/vi/menu.json",
-      "sha256": "b21b16bd86781161dbf9551d971d06922050437c92c2fb65ce030ac994398da0",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "b21b16bd86781161dbf9551d971d06922050437c92c2fb65ce030ac994398da0",
+      "sha256": "84d5a76d7deba24b5d33d65ebad81b3ca407a6e8dc5237e4416fd9ee8445f901",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "84d5a76d7deba24b5d33d65ebad81b3ca407a6e8dc5237e4416fd9ee8445f901",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/vi/shell.json": {
-      "blob": "7d767771ad07c76597959c3841868ad46eeddc7f",
+      "blob": "ff7d187afa468ec3d43201a8afdcaef0c83b962d",
       "path": "default/i18n/vi/shell.json",
-      "sha256": "63b9f95c9c884b696c4116f6c6236e5f5382e78aa0f02a4a6898d22164786645",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "63b9f95c9c884b696c4116f6c6236e5f5382e78aa0f02a4a6898d22164786645",
+      "sha256": "67f0f5c0fdbf0c9807fdd19b1cf504e3a1148e04976c57d0c15347fbeaa875d9",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "67f0f5c0fdbf0c9807fdd19b1cf504e3a1148e04976c57d0c15347fbeaa875d9",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/zh-CN/menu.json": {
-      "blob": "6db5668e12fb0064887b142bafab3850838aac90",
+      "blob": "e2ea25014b5145b65d418afa41f83fec951c0f0a",
       "path": "default/i18n/zh-CN/menu.json",
-      "sha256": "c2f2268fde378ff17ea81296b036c4f7dde64da9d084d9f6b23f956a3363f1ad",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c2f2268fde378ff17ea81296b036c4f7dde64da9d084d9f6b23f956a3363f1ad",
+      "sha256": "5c1a36ed8e9f3d3f41b49408ee2147c602c378da305b73719232c5bfcedbed32",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "5c1a36ed8e9f3d3f41b49408ee2147c602c378da305b73719232c5bfcedbed32",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/zh-CN/shell.json": {
-      "blob": "1db4e062282d489f53a05513f49425282b23557a",
+      "blob": "57651bb1737c79096b83d000186a40f007ab6ead",
       "path": "default/i18n/zh-CN/shell.json",
-      "sha256": "053b40be33cae273d42ddf5b159ecb5cb645988a644df0c216ae3784e70d2f8e",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "053b40be33cae273d42ddf5b159ecb5cb645988a644df0c216ae3784e70d2f8e",
+      "sha256": "74e4ecc0b0100084854f7aa7110976fbdd3b7eef2dfce29d0fee436855963dd4",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "74e4ecc0b0100084854f7aa7110976fbdd3b7eef2dfce29d0fee436855963dd4",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/zh-TW/menu.json": {
-      "blob": "ed742d088fd1d921391625467c6a9b8123b6c4cd",
+      "blob": "cabd412a733a79b2a2c87c333fa8eed8ee78d4ad",
       "path": "default/i18n/zh-TW/menu.json",
-      "sha256": "45ccfc3fd7f1ef7e23a43a3177ba63353833af941bd818267e8a4da17f331f1e",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "45ccfc3fd7f1ef7e23a43a3177ba63353833af941bd818267e8a4da17f331f1e",
+      "sha256": "3c50b4cb1788e3d2d640767b9a4af6611802bd94efefc709a4f0abbd1c0d67be",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "3c50b4cb1788e3d2d640767b9a4af6611802bd94efefc709a4f0abbd1c0d67be",
       "upstream": "basecamp/omarchy"
     },
     "data/default/i18n/zh-TW/shell.json": {
-      "blob": "8340c430063fa8ff25d3a0ac810a0535ede04d92",
+      "blob": "cddf1836e3114193bf5d897ed20f4d60781e10bb",
       "path": "default/i18n/zh-TW/shell.json",
-      "sha256": "22901cca21457e02797cd933486cc9d2abf49ec001c1f4ed74969fe0ddb54a7d",
+      "sha256": "fda0c22ad31eb8505a2f513656fdab98dfd12ddd0897a7818dc09f7fa09d7e39",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "fda0c22ad31eb8505a2f513656fdab98dfd12ddd0897a7818dc09f7fa09d7e39",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/default/input-methods/indicator.py": {
+      "blob": "2eab70c1d1c09e7ea56c20b8a88b9e515b86058a",
+      "path": "default/input-methods/indicator.py",
+      "sha256": "ffa20e89478fab3d20a6a0efeb2ce8d218d4cedc0291b8138c6e425a12850247",
       "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "22901cca21457e02797cd933486cc9d2abf49ec001c1f4ed74969fe0ddb54a7d",
       "upstream": "basecamp/omarchy"
     },
     "data/default/omarchy/omarchy-menu.jsonc": {
-      "blob": "6241a81a20aa5064df8f5c53be65437601f6b83c",
+      "blob": "f767ebe780549aaba3b805e6e6dd3805750e5286",
       "path": "default/omarchy/omarchy-menu.jsonc",
-      "sha256": "96d40b6aedb69f170bcf7e1227193403e14c966984c56145611871a318e1fe47",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "96d40b6aedb69f170bcf7e1227193403e14c966984c56145611871a318e1fe47",
+      "sha256": "21daf4a6c64aab6f831521fe27085891a6d6c24ce68f9f185faedda42944104e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "21daf4a6c64aab6f831521fe27085891a6d6c24ce68f9f185faedda42944104e",
       "upstream": "basecamp/omarchy"
     },
     "data/default/omarchy/shortcuts": {
@@ -1585,11 +1704,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/catppuccin-latte/preview.png": {
-      "blob": "3445131417a14a09f2e392a2e03978f65f2f91a8",
+      "blob": "68156d6aed59f871d322c0a21fd23e63f1c8aacd",
       "path": "themes/catppuccin-latte/preview.png",
-      "sha256": "9649fe531b866eab02cdec6842c1372196491baa73e18ace5773c786dfdb7e74",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "9649fe531b866eab02cdec6842c1372196491baa73e18ace5773c786dfdb7e74",
+      "sha256": "0732ef6cc114c75abb534fb6acf2de3d55154fe3045a973672c490dd0b6aeb85",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "0732ef6cc114c75abb534fb6acf2de3d55154fe3045a973672c490dd0b6aeb85",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/catppuccin/colors.toml": {
@@ -1601,11 +1720,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/catppuccin/preview.png": {
-      "blob": "6aec71b16c57fa765e8ea9af9e651d9099f52724",
+      "blob": "d3df047134a845935dc52dfbe40bbe7a2f067941",
       "path": "themes/catppuccin/preview.png",
-      "sha256": "a61f34218b906abdfb9cb13a6495f66d048b5ec576c4eecbc5023ee31cbd5791",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "a61f34218b906abdfb9cb13a6495f66d048b5ec576c4eecbc5023ee31cbd5791",
+      "sha256": "1cf2d4d63e20c34a39bc2a224363d965138c5e876eb9efa6f192221f3b857cf1",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "1cf2d4d63e20c34a39bc2a224363d965138c5e876eb9efa6f192221f3b857cf1",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/ethereal/colors.toml": {
@@ -1617,11 +1736,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/ethereal/preview.png": {
-      "blob": "82e32799d43e4150f52c02e457a0274efc4cc26e",
+      "blob": "f536cfc483f19b703b7a3355294adc2e4bd2a3e3",
       "path": "themes/ethereal/preview.png",
-      "sha256": "2b8b40a1e1b41ff2c94af3ee00992bae17255e47637d2719b4bb6df1154a828e",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "2b8b40a1e1b41ff2c94af3ee00992bae17255e47637d2719b4bb6df1154a828e",
+      "sha256": "c2d5ef5f4b996d3b984b77d9db32656c78e301ecf78fb7345f6d012a5f8e6089",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "c2d5ef5f4b996d3b984b77d9db32656c78e301ecf78fb7345f6d012a5f8e6089",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/everforest/colors.toml": {
@@ -1633,11 +1752,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/everforest/preview.png": {
-      "blob": "8dd1112dbca9e00d63d1caeea40e5f6207b98ec8",
+      "blob": "bb25d7cf5d9e823c65ad5602e0bd9fd98d3322f9",
       "path": "themes/everforest/preview.png",
-      "sha256": "63cd1e16eef173beba7f1b5f51e0279c2b215653af02a0ceaa2353febc728986",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "63cd1e16eef173beba7f1b5f51e0279c2b215653af02a0ceaa2353febc728986",
+      "sha256": "d10130e9028da08cc1c79d59b1d56b07c283241a61237465dc11ac3b4d662908",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "d10130e9028da08cc1c79d59b1d56b07c283241a61237465dc11ac3b4d662908",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/flexoki-light/colors.toml": {
@@ -1649,11 +1768,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/flexoki-light/preview.png": {
-      "blob": "fd26e903503c35026d419e63be0c1d9fdf4585f9",
+      "blob": "af97044c469fa83d21df65cf6c277a7a701b4976",
       "path": "themes/flexoki-light/preview.png",
-      "sha256": "6ae36df4c1a44683829e9e9a20db38a9d50ce2d4d8bb424b3f0d7e7fcdd8965d",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "6ae36df4c1a44683829e9e9a20db38a9d50ce2d4d8bb424b3f0d7e7fcdd8965d",
+      "sha256": "9b3e70a62873c1a5acd4e487b6a1378a1f4f2b395e31f2eaf288bb055fcb0786",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "9b3e70a62873c1a5acd4e487b6a1378a1f4f2b395e31f2eaf288bb055fcb0786",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/gruvbox/colors.toml": {
@@ -1665,11 +1784,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/gruvbox/preview.png": {
-      "blob": "b58c610557404a9dc1e02df8483407abc0a36980",
+      "blob": "d7d56b0ba8d7cd12f0da3bc80581fe809e05866b",
       "path": "themes/gruvbox/preview.png",
-      "sha256": "8a2228cb9ed0edb94918e0e1adbb8492a3a4ec8341fd0fb5ed702cb191cefc3d",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "8a2228cb9ed0edb94918e0e1adbb8492a3a4ec8341fd0fb5ed702cb191cefc3d",
+      "sha256": "75b0d1b08103ecce4f8879240d06ae1ff6038e716db5587d52b756adbea608d8",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "75b0d1b08103ecce4f8879240d06ae1ff6038e716db5587d52b756adbea608d8",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/hackerman/colors.toml": {
@@ -1681,11 +1800,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/hackerman/preview.png": {
-      "blob": "cd9179bcc31feabe4dfd9cdab6cf2ef9d5c05e0a",
+      "blob": "e494322db11d3d10d469f50ba9c7a0bd8196c2dc",
       "path": "themes/hackerman/preview.png",
-      "sha256": "649eac43057b409a691dff7b0dd0e0925bb3039c60d4d7fc2b27744c0494a1b2",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "649eac43057b409a691dff7b0dd0e0925bb3039c60d4d7fc2b27744c0494a1b2",
+      "sha256": "8a1d8e8acd7bdb562900384584eb4ed447e2a0eb8e1ff903733b62316e98edb3",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "8a1d8e8acd7bdb562900384584eb4ed447e2a0eb8e1ff903733b62316e98edb3",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/jade-horse/colors.toml": {
@@ -1697,11 +1816,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/jade-horse/preview.png": {
-      "blob": "af3c19d88f111a1b81d7f6e0a12122e82e7a24a1",
+      "blob": "978a480942f06e150a8d19314cd7cb5c6b99671b",
       "path": "themes/jade-horse/preview.png",
-      "sha256": "6508890961e380947aa6d433af79d1eb3d33608f778ade6f9a2d1e508b644b1b",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "6508890961e380947aa6d433af79d1eb3d33608f778ade6f9a2d1e508b644b1b",
+      "sha256": "af0ae3db9bb29035c9e868c51fa91a6708bfb2148af3977c49d995f486c330ff",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "af0ae3db9bb29035c9e868c51fa91a6708bfb2148af3977c49d995f486c330ff",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/kanagawa/colors.toml": {
@@ -1721,11 +1840,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/kanagawa/preview.png": {
-      "blob": "15da0d3de337cc40241aca2f5b9aceb96df95370",
+      "blob": "561cf89fa485d43717b08065d5419220553ef129",
       "path": "themes/kanagawa/preview.png",
-      "sha256": "9969f081ad7df2dbd1931555b639040944ac093aebb00359446d9749088544a8",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "9969f081ad7df2dbd1931555b639040944ac093aebb00359446d9749088544a8",
+      "sha256": "70694cd0536dcb573815f5ef67148341487724926e496efb0d22e731cd966854",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "70694cd0536dcb573815f5ef67148341487724926e496efb0d22e731cd966854",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/last-horizon/colors.toml": {
@@ -1745,11 +1864,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/last-horizon/preview.png": {
-      "blob": "f36855481aeb62c862d39195c578c88b3058a10e",
+      "blob": "a039c19b2f971f26f32f27719f6421b73df500a4",
       "path": "themes/last-horizon/preview.png",
-      "sha256": "6b9c95a19dbc6c4b6ae088f7d5f54c80e33b9da7251f8558f77c989e53f197da",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "6b9c95a19dbc6c4b6ae088f7d5f54c80e33b9da7251f8558f77c989e53f197da",
+      "sha256": "fd2ed71af5e71432c5dc41cda0b6b1acd6719b0ad87557ba03958297c80d15b1",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "fd2ed71af5e71432c5dc41cda0b6b1acd6719b0ad87557ba03958297c80d15b1",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/lumon/colors.toml": {
@@ -1769,11 +1888,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/lumon/preview.png": {
-      "blob": "24c4d2c56652532961e7ba0b98938fa0a0fe623e",
+      "blob": "ceb5b2a0e5ebd6aa5d7ab238281de5e9cc76c16b",
       "path": "themes/lumon/preview.png",
-      "sha256": "e8dfbd274168192e510f963bb6070267d7bd842d8f221bc25d7228fca85a452d",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "e8dfbd274168192e510f963bb6070267d7bd842d8f221bc25d7228fca85a452d",
+      "sha256": "012dcf349dd5d2e4d1fe5a663fa9fd7edd824b02c677bbb4e5127be7d87982a3",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "012dcf349dd5d2e4d1fe5a663fa9fd7edd824b02c677bbb4e5127be7d87982a3",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/lupine/colors.toml": {
@@ -1785,11 +1904,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/lupine/preview.png": {
-      "blob": "4dfba62886e06823ed7de63275d2598def55d1b5",
+      "blob": "0d5edcfd52eae1bc075682625eb2bf426f77a0f5",
       "path": "themes/lupine/preview.png",
-      "sha256": "c2d3a464be0bbcd74254ff3fd6494c95cdb8b07a989884a6e790ad84d6d28d4b",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c2d3a464be0bbcd74254ff3fd6494c95cdb8b07a989884a6e790ad84d6d28d4b",
+      "sha256": "f6b2ed68780bbb02a0105f71aa3c199978da6fc1cd8ce11b7e62cfb43975dc80",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "f6b2ed68780bbb02a0105f71aa3c199978da6fc1cd8ce11b7e62cfb43975dc80",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/matte-black/colors.toml": {
@@ -1801,11 +1920,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/matte-black/preview.png": {
-      "blob": "92ed90b74e166d14eff8a6fe4fbb266fa9b2e52d",
+      "blob": "8d5378f025c4ad43cbaca65b2a7a2a768d17f83d",
       "path": "themes/matte-black/preview.png",
-      "sha256": "8a106793512b7fbb92f5c9a6e47a36fc9a65a641386907602c02e16fbb17329f",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "8a106793512b7fbb92f5c9a6e47a36fc9a65a641386907602c02e16fbb17329f",
+      "sha256": "f3193019c75456b4078001b5d715efcc6735de3ab3e88d36b0ac80234217608a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "f3193019c75456b4078001b5d715efcc6735de3ab3e88d36b0ac80234217608a",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/miasma/colors.toml": {
@@ -1817,11 +1936,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/miasma/preview.png": {
-      "blob": "28d93d8289a5342359484db5a09a06ef4586a4c6",
+      "blob": "d3a7e9cb1863413d7859e00a9aeae73b7c6bca5d",
       "path": "themes/miasma/preview.png",
-      "sha256": "da56c908850cf7f19cc3c379eaf89781cea0c14e383af72bfbe497f14c6b6717",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "da56c908850cf7f19cc3c379eaf89781cea0c14e383af72bfbe497f14c6b6717",
+      "sha256": "c539506f21c455fb5a545e4883d5c43cabcb9a8663aa17b3078b732100432fe1",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "c539506f21c455fb5a545e4883d5c43cabcb9a8663aa17b3078b732100432fe1",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/nord/colors.toml": {
@@ -1833,11 +1952,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/nord/preview.png": {
-      "blob": "7c6ec3da6bd0a7914722714932a30466aa73aa03",
+      "blob": "da74555ff447091eb66c9d453c089e6ce3f79a17",
       "path": "themes/nord/preview.png",
-      "sha256": "9751cd29b74725736b7ca3dac283acd53bb844c923d31f094e926d8d312ed70e",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "9751cd29b74725736b7ca3dac283acd53bb844c923d31f094e926d8d312ed70e",
+      "sha256": "0a06b5e7c232f4b8b09e34c41e831fe2f61283490c3566bde09b6459d18fd80b",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "0a06b5e7c232f4b8b09e34c41e831fe2f61283490c3566bde09b6459d18fd80b",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/retro-82/colors.toml": {
@@ -1857,11 +1976,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/retro-82/preview.png": {
-      "blob": "368797cdc320e551e7b62b7ba7a505267af7899d",
+      "blob": "cad86295039c586e24171160f6ae1f1ed0e8e589",
       "path": "themes/retro-82/preview.png",
-      "sha256": "5dd5f5632072bb078c47ded965a6d511f9d769aeee9b3ab792731bab5af94767",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "5dd5f5632072bb078c47ded965a6d511f9d769aeee9b3ab792731bab5af94767",
+      "sha256": "d10b5a0d5db668d7d34d2e1d938b1551a92e4ae7a2a4704e339cf29e505320ad",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "d10b5a0d5db668d7d34d2e1d938b1551a92e4ae7a2a4704e339cf29e505320ad",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/ristretto/colors.toml": {
@@ -1873,11 +1992,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/ristretto/preview.png": {
-      "blob": "2c72e161371c8fae53b6fbec677438847804634a",
+      "blob": "8460a561dd904208d9cd1035645dd60371f853f2",
       "path": "themes/ristretto/preview.png",
-      "sha256": "7c277983cd6e2c16949182747c31aaea55c457800986ea07bd3b0836abda9fca",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "7c277983cd6e2c16949182747c31aaea55c457800986ea07bd3b0836abda9fca",
+      "sha256": "0d017d98b389ed3d0dc3425a65f4a9192e2f449e1312792f6f2d262281b4c257",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "0d017d98b389ed3d0dc3425a65f4a9192e2f449e1312792f6f2d262281b4c257",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/rose-pine/colors.toml": {
@@ -1889,11 +2008,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/rose-pine/preview.png": {
-      "blob": "adb58f2ab651604570aa146dada8ee76e0a2408a",
+      "blob": "7ce4fbe99697ecb8c7cc5a5467b1f15797d731ac",
       "path": "themes/rose-pine/preview.png",
-      "sha256": "e36c5bc80739210ced7354a4270d314670653430fd6630e6a88b9d760375ffaf",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "e36c5bc80739210ced7354a4270d314670653430fd6630e6a88b9d760375ffaf",
+      "sha256": "db7e0b5f8e40f93b17cfd3576f49091cb745e7e05395532e81f03bd66d1f9154",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "db7e0b5f8e40f93b17cfd3576f49091cb745e7e05395532e81f03bd66d1f9154",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/solitude/colors.toml": {
@@ -1913,11 +2032,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/solitude/preview.png": {
-      "blob": "6daee114d9a3dc8e94fd6feb692afd9ac7ed0a7e",
+      "blob": "efe608321d832774bb785e9f8cc952dfb8b9be43",
       "path": "themes/solitude/preview.png",
-      "sha256": "c449a850c373c8e57bb0f08b89dc8e1389f1f114ddd95eaec53bfa1881bd6940",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c449a850c373c8e57bb0f08b89dc8e1389f1f114ddd95eaec53bfa1881bd6940",
+      "sha256": "101b84beacdd03165cbe9736032b6cd076b70cf7606d03c7ffc03b0bc8d08372",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "101b84beacdd03165cbe9736032b6cd076b70cf7606d03c7ffc03b0bc8d08372",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/starship/colors.toml": {
@@ -1929,11 +2048,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/starship/preview.png": {
-      "blob": "934143f11d155dfab277904f7b86e258e1d000b4",
+      "blob": "059d9b0326847698262c2ac040b9fb61821f2dd5",
       "path": "themes/starship/preview.png",
-      "sha256": "94203d3d6c2500e8f89966440d145164113564d02f960a1af8a282e66c4dbf40",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "94203d3d6c2500e8f89966440d145164113564d02f960a1af8a282e66c4dbf40",
+      "sha256": "0e8aa586490d622ec6bbb1c154d1ec119f7baa1278ad0a70a9566faaeae79eaa",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "0e8aa586490d622ec6bbb1c154d1ec119f7baa1278ad0a70a9566faaeae79eaa",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/tokyo-night/colors.toml": {
@@ -1945,11 +2064,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/tokyo-night/preview.png": {
-      "blob": "9afd06ae8e40480bb54edcb2333a461d044573e6",
+      "blob": "d03cdef9d0fa3a843ec3086a1e7d281c7be80c10",
       "path": "themes/tokyo-night/preview.png",
-      "sha256": "11ac00fe2c76dd062c74c0090cac289987904a01c154a06b65ab1f855f12921b",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "11ac00fe2c76dd062c74c0090cac289987904a01c154a06b65ab1f855f12921b",
+      "sha256": "290c034a6918d729c62f6fdb88385e0ffce468dd62d53fdee275955dd0e8fb1e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "290c034a6918d729c62f6fdb88385e0ffce468dd62d53fdee275955dd0e8fb1e",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/tokyo-night/shell.lock.toml": {
@@ -1969,11 +2088,11 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/vantablack/preview.png": {
-      "blob": "623a53106eebffc464c5bb676e002a77e051232b",
+      "blob": "50d6f92e80bdeb58f1f9b3d81f8a6dceec7be327",
       "path": "themes/vantablack/preview.png",
-      "sha256": "d297f65fc9f4e1a7369b1f9ae3fbb29c735a4c54bbe4fbe67adc115983cd6b67",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "d297f65fc9f4e1a7369b1f9ae3fbb29c735a4c54bbe4fbe67adc115983cd6b67",
+      "sha256": "a8d982f5905158c78e30cd2cca0aeecffb875bd10caa4f8f9e197f72406c57d0",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a8d982f5905158c78e30cd2cca0aeecffb875bd10caa4f8f9e197f72406c57d0",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/white/colors.toml": {
@@ -1985,19 +2104,26 @@
       "upstream": "basecamp/omarchy"
     },
     "data/themes/white/preview.png": {
-      "blob": "5cb167cd412bce92af34c07ce9e080d93d776a88",
+      "blob": "0b2f7ee168b0ba0f7a8730d13251bdadbcec59c1",
       "path": "themes/white/preview.png",
-      "sha256": "417db8c21838f31de17e981bc1876c2b9a32166bb829c9f1ebc8256c9e765175",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "417db8c21838f31de17e981bc1876c2b9a32166bb829c9f1ebc8256c9e765175",
+      "sha256": "39dc4e9f3dbb5ca58beaec2d3023d446bd2faabec3ebae1af97be43b7ff3cd15",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "39dc4e9f3dbb5ca58beaec2d3023d446bd2faabec3ebae1af97be43b7ff3cd15",
       "upstream": "basecamp/omarchy"
     },
     "qml/Host.qml": {
-      "blob": "8e5133399ec9e970c986ee024d7843cb100cc18a",
+      "blob": "79614126ff49096d94b2555e49cf286dcfd95a34",
       "path": "shell/shell.qml",
-      "sha256": "3874b51c696ae8968345308395c7a0b4788d7e58cf724d0f3a54d30aeb8bae47",
+      "sha256": "948638f502714f213702508a9dd4a4020d3a9762d336c5871e13d8df661f2c33",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "43b1e3af1880a562b84620681e5a936fb84753eddbe439b5811518263a21cbde",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/covers/StartupCover.qml": {
+      "blob": "5d88d2a5a37e3156485b0e4f74a772000bd57cc5",
+      "path": "shell/startup-cover.qml",
+      "sha256": "b935362ca881daab0d3447e0c71293ff0cd8b35c262db60eb14c77778454dd04",
       "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "a929180aee26bd8c397d0826e03a0fea9fdad81363f8f84cb827a08d681541dd",
       "upstream": "basecamp/omarchy"
     },
     "qml/nomarchy/Commons/AudioNodes.qml": {
@@ -2009,11 +2135,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/nomarchy/Commons/AudioNodesModel.js": {
-      "blob": "c139e48e409207985c174b762a47e1b17c7bcecd",
+      "blob": "9dcb19cdfa2437f9a3e8794dea6ca0027c821da1",
       "path": "shell/Commons/AudioNodesModel.js",
-      "sha256": "3be87c317b9960c4f57b71c65bd21be7240eb6212847db7a3575266266192628",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "3be87c317b9960c4f57b71c65bd21be7240eb6212847db7a3575266266192628",
+      "sha256": "9a01f6473fcd1bcae2853d9457ae4ef04acec46c85a05bab8a7b6ce308271d87",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "9a01f6473fcd1bcae2853d9457ae4ef04acec46c85a05bab8a7b6ce308271d87",
       "upstream": "basecamp/omarchy"
     },
     "qml/nomarchy/Commons/Border.qml": {
@@ -2099,11 +2225,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/nomarchy/Commons/Style.qml": {
-      "blob": "bf2a5ca20e748f7b034717da36b734d0ee95dce4",
+      "blob": "dbb7f4e5a354469ed13879f166956fc30a5d155a",
       "path": "shell/Commons/Style.qml",
-      "sha256": "d1518f58bf8d847c23e833c10e34c4205daba38a21ef27a8332c93baf4faa819",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "62b749a0971dc05608219e1f5be09775d3dff8442a5e03b62eb317cb0c46c88b",
+      "sha256": "80e9f436b04b1d72af3daa3f56583dc8db616f6d9b9d375d4a37dbbe91f2ef75",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "cb45802e872911558171b38e4dd9063646421ac373c970458616ace3f46dc87d",
       "upstream": "basecamp/omarchy"
     },
     "qml/nomarchy/Commons/Translations.qml": {
@@ -2115,11 +2241,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/nomarchy/Commons/UntypedInput.qml": {
-      "blob": "e5196a348f9c73ebf1c9def96cc20c98081b0403",
+      "blob": "2e396ea87d993d834ec5e1bfe0409d9c9343b927",
       "path": "shell/Commons/UntypedInput.qml",
-      "sha256": "434b26f963474f24aec8f3f572535d325ef88ea92a52b1e356c8a536ec393c1e",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "00faa6f887ecf64dca8ce02e29638180fd240cf90c1969cc2fd62e220ac9c947",
+      "sha256": "0fafa453feb4fd99ed3874f2fc2a3be1d4c97b74dd744a0f5e6ae1bc5bcc6a61",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "2679d5b6ecc242c9357d2bb3dae552fae1a2f161e0c6262ab430c9d230fce00a",
       "upstream": "basecamp/omarchy"
     },
     "qml/nomarchy/Commons/Util.qml": {
@@ -2136,11 +2262,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/nomarchy/Commons/qmldir": {
-      "blob": "bb773e52fcdc6184f8b5393b0236d2a71f2a46f4",
+      "blob": "a52e2dcb07005b6e2e5228fc6cdb78c511b55ab8",
       "path": "shell/Commons/qmldir",
-      "sha256": "c199d2b331ad2b6f470a07f3daf119d992582e5bc33e0051e9314c05192de7d9",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c199d2b331ad2b6f470a07f3daf119d992582e5bc33e0051e9314c05192de7d9",
+      "sha256": "ad906b4fff83f7623018b9db7462d0bf557ff080ad8d458a6b4dd2a46e17a647",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "ad906b4fff83f7623018b9db7462d0bf557ff080ad8d458a6b4dd2a46e17a647",
       "upstream": "basecamp/omarchy"
     },
     "qml/nomarchy/Ui/BackgroundMedia.qml": {
@@ -2272,8 +2398,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/nomarchy/Ui/KeyboardPanel.qml": {
+      "blob": "ed6251dda182ffa0366ce94ecba63ac7abc784ae",
       "path": "shell/Ui/KeyboardPanel.qml",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "sha256": "7e850354ed210adc5d6e3011905a2f450e60b4d7af379ce7f23d11885a69d6ca",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "cf63b7983fa46227754945daffed51c420c657c1c7f1f9e3f2451ae19feaf847",
       "upstream": "basecamp/omarchy"
     },
     "qml/nomarchy/Ui/MultiSelect.qml": {
@@ -2375,11 +2504,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/nomarchy/Ui/PluginBarApi.qml": {
-      "blob": "0b3258afd03a53df4050efae9ab53b3eac404fd5",
+      "blob": "50de09841c822a5b132949b553a89af442f0d4c0",
       "path": "shell/Ui/PluginBarApi.qml",
-      "sha256": "eaa6aee46400ffc2187e4f53f6e817045906a8083f0f57dd93585b8862c4558d",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "b0b9f542ee6e6833fc5f03f0b09e48d3de4431257953677d742eec9f498f6af4",
+      "sha256": "a08160d575d11418f2ca20d83b6ed5ed8388d0895dc655c1e4e88d0cffbbf0bc",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "f5afc178420611a3b21275ecc150d80012bbb6952525b6a5b14a022bc7629f1b",
       "upstream": "basecamp/omarchy"
     },
     "qml/nomarchy/Ui/PointerMoveGate.qml": {
@@ -2915,13 +3044,19 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/bar/Bar.qml": {
+      "blob": "bf8dd4c339c2404b8a99e7111c5ddbd53e5f2146",
       "path": "shell/plugins/bar/Bar.qml",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "sha256": "2f119462e7a906ea894d9b7390a6eeafb01207012459a05929a1e6f839653112",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "147b127b520cecf52161ef6c77d3f2a291a76a900fa3e108e7dd5ed68524deae",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/bar/BarModel.js": {
+      "blob": "84f457eb5b232a9cecadfe2932db9a5bc3989ba6",
       "path": "shell/plugins/bar/BarModel.js",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "sha256": "bb94128b93b161ac55e10ce8a9d3d376f99afab53316ad361a8e7bf4603d04a5",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "bb94128b93b161ac55e10ce8a9d3d376f99afab53316ad361a8e7bf4603d04a5",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/bar/README.md": {
@@ -2942,12 +3077,34 @@
       "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
       "upstream": "basecamp/omarchy"
     },
+    "qml/plugins/bar/indicators/PasswordlessLogin.qml": {
+      "blob": "bd69c36dcf62e32c74e29799bdd6c2ed22c796ae",
+      "path": "shell/plugins/bar/indicators/PasswordlessLogin.qml",
+      "sha256": "f2978444200f5afc1b32c0b9fbc27bfc86b7d1829eff3a60edd692b98b05eb44",
+      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/indicators/PasswordlessSudo.qml": {
+      "blob": "e067e9d8476dfbddfa843d5b5b1d502eb6d6423b",
+      "path": "shell/plugins/bar/indicators/PasswordlessSudo.qml",
+      "sha256": "60b929612735dcc91434682d49b8aff7eefad34e9b774f7a70c1362c5232e5e6",
+      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "upstream": "basecamp/omarchy"
+    },
     "qml/plugins/bar/indicators/Reminder.qml": {
-      "blob": "3441edbecf37213642190a4cee55adc1261bda80",
+      "blob": "261a49ba542c29a8e73961e3ce1fee9cec9b578c",
       "path": "shell/plugins/bar/indicators/Reminder.qml",
-      "sha256": "51cef554abf4b4b28692cee73add20e2c34bd9883bfed74be10b5334d73f7c7b",
-      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
-      "transformed": "fc72bb1887386c2b3ff67d33fcf7850b9753a7c2175e34dec4ca8c065c2562cc",
+      "sha256": "689ff925ebaf3ab3b32e1ea14b5507657ac72df554eed1f3f5f90790e6566d69",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "53457e6857db582a5c3501bf606b35527ad6433e20ccd91f045041549f0130d0",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/indicators/RemoteSession.qml": {
+      "blob": "a725634ce813391b1e9e8700262363fea13ac74e",
+      "path": "shell/plugins/bar/indicators/RemoteSession.qml",
+      "sha256": "642f3d7b045d82299772a9a5054cfdcd1cfb9c24ed797048cd9d2ff1087bdd39",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "30a29e55228094f3159c6f15030487bdbd67c12c55f05017c50322f59f891c34",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/bar/indicators/ScreenRecording.qml": {
@@ -2987,8 +3144,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/bar/widgets/Indicators.qml": {
+      "blob": "f6310bf337281eeb6dc6b4a5eef873f6673c33e7",
       "path": "shell/plugins/bar/widgets/Indicators.qml",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "sha256": "3d649a141611ace867fe161213f26cc8bc6ee86c73945c29ccc3b0056d2db6ed",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a70115b1bdc50ea350b5a11bf325bbced39497305c70c49d02c8d79f7fbbd914",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/bar/widgets/KeyboardLayout.manifest.json": {
@@ -3038,14 +3198,6 @@
       "transformed": "d8e6e90fd39fc1dc8e86ed7e4dcc9d57d2818f7cc7679388b4b5c669b6574bf5",
       "upstream": "basecamp/omarchy"
     },
-    "qml/plugins/bar/widgets/SystemUpdate.manifest.json": {
-      "blob": "855cac7bc0441ef665900cf3714217484da867fd",
-      "path": "shell/plugins/bar/widgets/SystemUpdate.manifest.json",
-      "sha256": "daf0806360b5c8ffd71a0d08d9ef0e0f69048ea85c4b10f45b4a8e30b4601328",
-      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
-      "transformed": "daf0806360b5c8ffd71a0d08d9ef0e0f69048ea85c4b10f45b4a8e30b4601328",
-      "upstream": "basecamp/omarchy"
-    },
     "qml/plugins/bar/widgets/SystemUpdate.qml": {
       "path": "shell/plugins/bar/widgets/SystemUpdate.qml",
       "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
@@ -3088,6 +3240,13 @@
       "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
       "upstream": "basecamp/omarchy"
     },
+    "qml/plugins/clipboard/Clipboard.qml": {
+      "blob": "c5c2d770c41ddaeeb15c9706ce7bebec70c0a346",
+      "path": "shell/plugins/clipboard/Clipboard.qml",
+      "sha256": "7c9a0040c53a78ded8fea76e44449367be1a43f5a7853b4aee825ebde3189347",
+      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "upstream": "basecamp/omarchy"
+    },
     "qml/plugins/dev-gallery/GalleryPanel.qml": {
       "blob": "af4a660fb633607cf0d8e07d394b9d4230c42390",
       "path": "shell/plugins/dev-gallery/GalleryPanel.qml",
@@ -3102,6 +3261,36 @@
       "sha256": "5e17304ee1689c76240cf66850981cc6d6411bffc2608cad3b93dbb12135e86a",
       "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
       "transformed": "5e17304ee1689c76240cf66850981cc6d6411bffc2608cad3b93dbb12135e86a",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/dock/AppGrid.qml": {
+      "blob": "cb4012f84a49492219a21e231badd4d59d48f268",
+      "path": "shell/plugins/dock/AppGrid.qml",
+      "sha256": "64b3ea2d6b0b47bca7bfea358437beef8aa62cad29a377881089891a904b4091",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "95599e22bbf31b6f1cf1820fb3d7e2656d5206820a3ca1868d4e6ee3469ec212",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/dock/Dock.qml": {
+      "blob": "b002b3a5bc9fa4828bc6042a9b7c3e1089429d25",
+      "path": "shell/plugins/dock/Dock.qml",
+      "sha256": "9abbe3dc35da72169e1c989aa456769cc7590d4444ec4a6cbad7392f64b0c1a6",
+      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/dock/DockWindow.qml": {
+      "blob": "09a937f1f8b8bfdda8a117594bebb51059ac51d9",
+      "path": "shell/plugins/dock/DockWindow.qml",
+      "sha256": "7741a0aa5fee4289768e1ce78bd58a76643b47ab9d89374d8c66ab0623d67b9b",
+      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/dock/manifest.json": {
+      "blob": "84eedf294190fca6855697f469454dcf460d7e9b",
+      "path": "shell/plugins/dock/manifest.json",
+      "sha256": "cecf313f269463c9211dcb7d6a8e34e2769851bde7394ea97c9badca937c48af",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "cecf313f269463c9211dcb7d6a8e34e2769851bde7394ea97c9badca937c48af",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/emojis/EmojiSearch.js": {
@@ -3170,19 +3359,41 @@
       "transformed": "b255a60b42c927b1d6e191ca5a70a30fb537601a1a13b95c4bcc0646f7d6f64b",
       "upstream": "basecamp/omarchy"
     },
+    "qml/plugins/local-models/Models.qml": {
+      "blob": "57af2a2846b044a5b55d1bc2b489ade95bd4ffdd",
+      "path": "shell/plugins/local-models/Models.qml",
+      "sha256": "038f8ccb1a589d8833e10f8b1c7c965f3a32c02502b572fa975befa4aadb506e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "f06686342445e33689799867d8a19f3d4c7fe1c7d823dadc84710fb3ec2bb00a",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/local-models/manifest.json": {
+      "blob": "28a9f59063dd3b420c09340c8e6025c960f295b6",
+      "path": "shell/plugins/local-models/manifest.json",
+      "sha256": "0410c4b6604b6aaf01f8221d8f1b2017c06d37fe62fbd4aea6a1cb5cbb89d031",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "0410c4b6604b6aaf01f8221d8f1b2017c06d37fe62fbd4aea6a1cb5cbb89d031",
+      "upstream": "basecamp/omarchy"
+    },
     "qml/plugins/menu/BarWidget.qml": {
       "path": "shell/plugins/menu/BarWidget.qml",
       "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/menu/Menu.qml": {
+      "blob": "2a14d3a7cf4acc8a2de69e621850428e6c15d422",
       "path": "shell/plugins/menu/Menu.qml",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "sha256": "8e4cd11bdbdab78a225bb359169abfee2dd2dfbb6849ff80448c0b028a450a1a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "b5a36eacd069309e7cd2fe60d4991a339cf5f76f0c3c2a9a5564a90705426c7c",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/menu/MenuModel.js": {
+      "blob": "aa032f8adbc45f44d3b02745c50bd75ebbd206e4",
       "path": "shell/plugins/menu/MenuModel.js",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "sha256": "5f40e079e4e1828a0597989eafcfd31b78d39402a690bd81bc46350a041f030e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "5f40e079e4e1828a0597989eafcfd31b78d39402a690bd81bc46350a041f030e",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/menu/manifest.json": {
@@ -3250,24 +3461,27 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/notifications/Service.qml": {
+      "blob": "a2a2ec4c16c11c0f3ae5ece7ee124caba8c174a0",
       "path": "shell/plugins/notifications/Service.qml",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "sha256": "ad62ac4369cdbe5c404ab7d205bc789baf142c3d44da5c61675a0afcdc14d185",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "464a1801cccd9518cae9cf7f52188e8a985121f6acf0234dbe09afc05ffce7d0",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/notifications/Store.js": {
-      "blob": "c9c02b6465f981c75ba7d17120182c7a0c02d2de",
+      "blob": "55fccfca9383eb711a1aa2556869484305f95a7a",
       "path": "shell/plugins/notifications/Store.js",
-      "sha256": "5bcf36c458c54884cc1c1fedbee1b297c2731b5bc98300af64d96faea60732d5",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "5bcf36c458c54884cc1c1fedbee1b297c2731b5bc98300af64d96faea60732d5",
+      "sha256": "a9504073966d3f2b7779157506bb0e5041aa69f125cb0725086a39a133c39ad7",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a9504073966d3f2b7779157506bb0e5041aa69f125cb0725086a39a133c39ad7",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/notifications/Toast.qml": {
-      "blob": "e58cc2630646b4d45ee33c6344f3bc51cb953fb0",
+      "blob": "9710c239f6bef550365c4119b809c2ff64b620ea",
       "path": "shell/plugins/notifications/Toast.qml",
-      "sha256": "5b1c66ad4aaeb7fafcc5291d4742056f5164488d3cbc09845adf1149f4b44b84",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "25c3d5ddece2b70e1279fb005f4af7ae4c183a8e3e96aebb90422aaa585225aa",
+      "sha256": "ff642d710e740de9ba6a2bd601b6319afa44d04f3af21c8dcc580e00b6f690aa",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "cfea04cc0ecf661a75c4f08186b90b3006f9005546052b6d0c63bab72bd3ccfd",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/notifications/manifest.json": {
@@ -3279,19 +3493,19 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/osd/Osd.qml": {
-      "blob": "b203437298708e602ad2051ced41537141c8890d",
+      "blob": "0afd619a3413e09d6c396fc0653528ce59473537",
       "path": "shell/plugins/osd/Osd.qml",
-      "sha256": "ab4958ee4252dd98c9b698a7507d844bcbb3cf46b7e7ebc7f4df90ab9130d4a1",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "cd857d29943e2b05bb7929526e6ee3f3636eaa409b032feef2e4f1edb36b84f0",
+      "sha256": "3c0cc66ff351812626a61b654cde6f55b9df940727e507819cbb7b6aff83fac6",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "cad21600dc87c1fecdfa02906a15a68e1e9de181903f976be73ba5be17ba60f2",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/osd/OsdModel.js": {
-      "blob": "80b617a12dbbaccd7109c8ec1d8d670664448919",
+      "blob": "48eb1ff6454a4d6e72c3129f36700951eef2ae00",
       "path": "shell/plugins/osd/OsdModel.js",
-      "sha256": "07ef57284ec7af574a5320450a52b231845adfbe2b3ce18d5c0dbabca8f3ed9d",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "07ef57284ec7af574a5320450a52b231845adfbe2b3ce18d5c0dbabca8f3ed9d",
+      "sha256": "9d03d48ddc7b6218011b6a28101a5e50b5b7717b6e1f83b45c4e0f8c5abfbbf9",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "9d03d48ddc7b6218011b6a28101a5e50b5b7717b6e1f83b45c4e0f8c5abfbbf9",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/osd/manifest.json": {
@@ -3303,11 +3517,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/audio/Model.js": {
-      "blob": "7b0fe576c6b4422fa3c8c59d45fa9037fafaaa8f",
+      "blob": "928aea5f1d4a7dc111a33707ab66b4eab5de9d72",
       "path": "shell/plugins/panels/audio/Model.js",
-      "sha256": "0b182fc84d4c8bfdd59906f7c837c322980cec46a71ea73d360327dcae16ce60",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "0b182fc84d4c8bfdd59906f7c837c322980cec46a71ea73d360327dcae16ce60",
+      "sha256": "131bfacddb837df491eb5df3b702a7229984d01e634609a3ebca48ab041e2c51",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "131bfacddb837df491eb5df3b702a7229984d01e634609a3ebca48ab041e2c51",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/audio/Panel.qml": {
@@ -3324,11 +3538,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/bluetooth/Model.js": {
-      "blob": "55b29bf0bfa6f17bab09c6f1b58a8ce80324b61d",
+      "blob": "a0afe427f3edcd41aff8a60055178f932c8f9144",
       "path": "shell/plugins/panels/bluetooth/Model.js",
-      "sha256": "b34f3259c6553f20ce37619d2f390cd3293303266f89f2a6df0b6810da384417",
-      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
-      "transformed": "b34f3259c6553f20ce37619d2f390cd3293303266f89f2a6df0b6810da384417",
+      "sha256": "e060a8ba053d91d00516b11e958441dfe6792c2e99cf43928c1e4cd303d5793f",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "e060a8ba053d91d00516b11e958441dfe6792c2e99cf43928c1e4cd303d5793f",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/bluetooth/Panel.qml": {
@@ -3344,12 +3558,20 @@
       "transformed": "c15c51ab8a6cb82df8ebe3a5195b8d69c69d2ff9bbd00d748204d81a3ddc1d8a",
       "upstream": "basecamp/omarchy"
     },
+    "qml/plugins/panels/camera/manifest.json": {
+      "blob": "d135a3029dd0c88ff1e132bbfc198538104c1bc7",
+      "path": "shell/plugins/panels/camera/manifest.json",
+      "sha256": "7ca4d4db37d359a45abb469153f307ca09ed1ba56495cc6bf14b82f3275994a4",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "7ca4d4db37d359a45abb469153f307ca09ed1ba56495cc6bf14b82f3275994a4",
+      "upstream": "basecamp/omarchy"
+    },
     "qml/plugins/panels/clock/BarWidget.qml": {
-      "blob": "65a2bdac9b7bf053f7ed665d1447c2d261f766a6",
+      "blob": "08eb4567e3698ea3d554a687b2a178d7d1e1f274",
       "path": "shell/plugins/panels/clock/BarWidget.qml",
-      "sha256": "2dad880fdad722508750f20fd36e19ca8111475b5e6c4cf41bbb740dff14aebf",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "7b9d530f31f758deebbcc97a99169f5e895fdb93565f9e586a899d782efe5f44",
+      "sha256": "6c3d7c7ff7c856337f20b185c45a12660f8212645955285e375026a6748d9ec4",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "9075701ed8fc7d02ae87b0c98646867ea046a2165373fa045c0c9e5da6146e39",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/clock/Model.js": {
@@ -3475,8 +3697,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/elsewhen/CityRow.qml": {
+      "blob": "52163f67b1c70d226545fd66279e07e6f5abc9e5",
       "path": "shell/plugins/panels/elsewhen/CityRow.qml",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "sha256": "3774c05231e40fa23db8a673df4d25ed93879e504597cfb434f6013bed413640",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "1d7806a8d887962aef81f4c0701de428fd4dc9d3ae1a6558586e645aac808f41",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/elsewhen/CitySearch.qml": {
@@ -3544,11 +3769,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/elsewhen/Model.js": {
-      "blob": "71fc46230e5708242823fcf1fcbf2ecfaa1c6e56",
+      "blob": "d5f1165656223303ee587325c2fb4323ece5a47d",
       "path": "shell/plugins/panels/elsewhen/Model.js",
-      "sha256": "669cbfe9b28e65bea3673a003f771c1130a9ff0a8df1767dd385cf381f864c84",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "669cbfe9b28e65bea3673a003f771c1130a9ff0a8df1767dd385cf381f864c84",
+      "sha256": "58daf3700f388c9fe9c7c6c3c22769ff00d40a6ebe12615e85de601dc80c4467",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "58daf3700f388c9fe9c7c6c3c22769ff00d40a6ebe12615e85de601dc80c4467",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/elsewhen/MoonDot.qml": {
@@ -3560,11 +3785,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/elsewhen/Panel.qml": {
-      "blob": "6fda4931096161710a871c9996773cea4014ccf5",
+      "blob": "09f96aa9f3027b675392cc313db0af066ae0ded2",
       "path": "shell/plugins/panels/elsewhen/Panel.qml",
-      "sha256": "7f880865ecf2ffd0de5c7d167b2c09f5716b992affe27ff6e4fc223f9580a32e",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c7c44e453f5c276936cacfe55ed190b6340d3a5a0e759b5e12a4a9c34710532c",
+      "sha256": "f0f5fff116cb4cc144971afa50c84901e97c67896109705e56d2d53bc1eec94d",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "513d551505e55cacadb6595efa56eb0b071f3eddeacc3da66f1e93615a7981e4",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/elsewhen/Sun.js": {
@@ -3599,6 +3824,21 @@
       "transformed": "b2aa85ab1f671ca76f1514b6f9e92b9f19ca2b0897b7b903abb7d31e44687ee6",
       "upstream": "basecamp/omarchy"
     },
+    "qml/plugins/panels/fingerprint/Panel.qml": {
+      "blob": "129bd0d04b006ddabb80f44da497701543a2cd3a",
+      "path": "shell/plugins/panels/fingerprint/Panel.qml",
+      "sha256": "1dd244198530778dbbc14aefa67b52aad3f1ea9767deb093f6a43450b32123a4",
+      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/fingerprint/manifest.json": {
+      "blob": "49f33e166c910dd3ee7adbd144d778e06f2240db",
+      "path": "shell/plugins/panels/fingerprint/manifest.json",
+      "sha256": "11f0acd4b6997640d42bd086cdea8c21ad325d4b21c8f1513ca2faeeea1c2cb3",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "11f0acd4b6997640d42bd086cdea8c21ad325d4b21c8f1513ca2faeeea1c2cb3",
+      "upstream": "basecamp/omarchy"
+    },
     "qml/plugins/panels/monitor/Model.js": {
       "blob": "d5fb5dda6f81b6bcaa00f0b4668228d8725ecf02",
       "path": "shell/plugins/panels/monitor/Model.js",
@@ -3620,9 +3860,20 @@
       "transformed": "d79086c49ae4a4bf377421f0d48cb4149b2a86974dae253e2ad8bf8abd0538fa",
       "upstream": "basecamp/omarchy"
     },
+    "qml/plugins/panels/mv7plus/manifest.json": {
+      "blob": "018550ce06fe991ddec8d01ae651e7ea62802e69",
+      "path": "shell/plugins/panels/mv7plus/manifest.json",
+      "sha256": "c35a2b83c53ad5595c7661d1e8958f112e744762b622cb87ad987dfcac6f1365",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "c35a2b83c53ad5595c7661d1e8958f112e744762b622cb87ad987dfcac6f1365",
+      "upstream": "basecamp/omarchy"
+    },
     "qml/plugins/panels/network/Model.js": {
+      "blob": "109addd1ff9b8c283dcb60a1cdd2e81136984196",
       "path": "shell/plugins/panels/network/Model.js",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
+      "sha256": "ae9b64741df4d883b86f8d2a9c96ca73e2bb241b1bff12906533e41e2c3ad7ef",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "ae9b64741df4d883b86f8d2a9c96ca73e2bb241b1bff12906533e41e2c3ad7ef",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/network/Panel.qml": {
@@ -3639,11 +3890,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/power/Model.js": {
-      "blob": "2a621f28006d36490c8e81b218d6bf34ff9bdd83",
+      "blob": "ba4f6254280aea9feb1a4be4f1de0fcb8899906e",
       "path": "shell/plugins/panels/power/Model.js",
-      "sha256": "c1c3e89d22d33a728b29a66f3b5602356950db3fd449e2f43f5445dc3227ade0",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "c1c3e89d22d33a728b29a66f3b5602356950db3fd449e2f43f5445dc3227ade0",
+      "sha256": "9fddb62d7b9ae9008a63ef5638c78d89b3c498702ea035395b9149a41a303b82",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "9fddb62d7b9ae9008a63ef5638c78d89b3c498702ea035395b9149a41a303b82",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/power/Panel.qml": {
@@ -3657,6 +3908,22 @@
       "sha256": "7e1a3d83a1ffd85f4a9ee2df9ccfd2cb63de794f100c5e2ec11156be7df83bb5",
       "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
       "transformed": "7e1a3d83a1ffd85f4a9ee2df9ccfd2cb63de794f100c5e2ec11156be7df83bb5",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/recoverykey/Panel.qml": {
+      "blob": "eb7431fb5b667c40e51b0a9279e9adede7038447",
+      "path": "shell/plugins/panels/recoverykey/Panel.qml",
+      "sha256": "71a12989d99ab7155c4dd4702f7f98f9e7860fbcf96fd36644d676dc991ee038",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "f7812b45a31fa291ec1b3d3403a154e5417549ae5eab2688d43074437c8cf6a4",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/recoverykey/manifest.json": {
+      "blob": "914e37a68244b72e6ded43d41fa677fe4e07b86f",
+      "path": "shell/plugins/panels/recoverykey/manifest.json",
+      "sha256": "d4bc6ce0362f0ed847cd329349417a394c850d3dd1e9b24a1670dce90bb9d5af",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "d4bc6ce0362f0ed847cd329349417a394c850d3dd1e9b24a1670dce90bb9d5af",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/speedtest/Panel.qml": {
@@ -3676,11 +3943,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/tailscale/Model.js": {
-      "blob": "6a4644912b38e894aefdcba695cd9f9053e09523",
+      "blob": "33bd20c96225a9dfd438da8ccb8416e1c3b1701c",
       "path": "shell/plugins/panels/tailscale/Model.js",
-      "sha256": "723825aaf9b1e9a02509ec6e520e7a59489cab92a5a972aa07e802e245106b9b",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "723825aaf9b1e9a02509ec6e520e7a59489cab92a5a972aa07e802e245106b9b",
+      "sha256": "a350f61975bc8dfec831bab587bd03ce20429cbd08651a119ec642bfa18ae285",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a350f61975bc8dfec831bab587bd03ce20429cbd08651a119ec642bfa18ae285",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/tailscale/Panel.qml": {
@@ -3692,11 +3959,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/tailscale/README.md": {
-      "blob": "b521d77665752710f993910d5436c4d2b4fda6e1",
+      "blob": "e7c5cc4654c8571de53f57da4bb309a1445a0852",
       "path": "shell/plugins/panels/tailscale/README.md",
-      "sha256": "7ced5b8cf0c665c0589001e9714f4b5a7c46a6953e450fe3507154425cd66715",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "7ced5b8cf0c665c0589001e9714f4b5a7c46a6953e450fe3507154425cd66715",
+      "sha256": "41fdb6289aa599b767a001eb81febaf0e3fbbfd7cd159d9b1a700af16de6b67b",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "41fdb6289aa599b767a001eb81febaf0e3fbbfd7cd159d9b1a700af16de6b67b",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/tailscale/Service.qml": {
@@ -3724,19 +3991,19 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/weather/BarWidget.qml": {
-      "blob": "1203c5039b621190044352f9e5da5dd873d06e8c",
+      "blob": "bf984e3f1bea7e5c6a2f3b33dc9988aaea17f468",
       "path": "shell/plugins/panels/weather/BarWidget.qml",
-      "sha256": "ab3e32b97cf37847ff880a44013133eef9b9f04fe7258b692b30e7b24c6de4ca",
-      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
-      "transformed": "c5eccf14989a7a4e5f0bdda8908da66253a88cf44398912dde6cd5a966d435c4",
+      "sha256": "2fb815ab58a9bd2c6b19517015d5e745524ac6d93da546576fdfb417939a0d3e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "786b9cb1409eeed791122a1f36a4248b487c456f2afd7fada265ecfa8e5bbed0",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/weather/Model.js": {
-      "blob": "1dab36206d138429fa369898ed7e50074107ab1f",
+      "blob": "0169e1cc9614393e382bf0b5aab91999927b3ed6",
       "path": "shell/plugins/panels/weather/Model.js",
-      "sha256": "b5f10a245f6c19e63993c32bd912d1f51248dcbdbfd2e39791175adc6663a5f3",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "b5f10a245f6c19e63993c32bd912d1f51248dcbdbfd2e39791175adc6663a5f3",
+      "sha256": "38e56ac20e0233ef8b0c966401f1928954e30b4bf416b921d6190d804eac0f64",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "38e56ac20e0233ef8b0c966401f1928954e30b4bf416b921d6190d804eac0f64",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/weather/Panel.qml": {
@@ -3777,11 +4044,11 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/reminders/ReminderFlow.qml": {
-      "blob": "e99650dca5258e35663ec96315c412eadf18fe13",
+      "blob": "32bfbbfc74334064b9ebd4ff2e09deec14149468",
       "path": "shell/plugins/reminders/ReminderFlow.qml",
-      "sha256": "818cb0a7d6503feec23be783b79ec6383ff3ee32b4837d54ca0e107347496099",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "5eea7784b4c115aff344017fae9a17416d69e9da0aaaed31281b578e8b14219f",
+      "sha256": "93ceb84eeaf3d1d94fa2d498a017ee49d89b44a4f2578f585c46f5cad782e214",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "c1aa203b243c1817833cce43b424d62ec18c6e3010ed5ae127640ae87005ecb1",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/reminders/ReminderFlowModel.js": {
@@ -3798,6 +4065,14 @@
       "sha256": "4918240abec214a777a40bb5e4c06ff5d04e829014e4b120fe4bd6fd8ce4a703",
       "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
       "transformed": "4918240abec214a777a40bb5e4c06ff5d04e829014e4b120fe4bd6fd8ce4a703",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/services/battery/BatteryModel.js": {
+      "blob": "a86bf30c4d214587d3905fe008fa783c48b2ed0b",
+      "path": "shell/plugins/services/battery/BatteryModel.js",
+      "sha256": "692ca007e8511de4e2fa5d6f3006835bb8898ca1f596916a8da6778e646f8027",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "692ca007e8511de4e2fa5d6f3006835bb8898ca1f596916a8da6778e646f8027",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/services/battery/Service.qml": {
@@ -3822,19 +4097,19 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/services/media/MediaModel.js": {
-      "blob": "cab271e29f9b73907b3051f1e36b01e8775d0e58",
+      "blob": "0546a9fec49e9171ee6ac4a251014d664604177c",
       "path": "shell/plugins/services/media/MediaModel.js",
-      "sha256": "566cc2c88196fedfd7b20a28e867c68efe519a65e250e4efb9946e77134654e6",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "566cc2c88196fedfd7b20a28e867c68efe519a65e250e4efb9946e77134654e6",
+      "sha256": "a05eb806f9d5cd36e67cf18c07c3125792e7eae17eec4ccd238dab4d74494328",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "a05eb806f9d5cd36e67cf18c07c3125792e7eae17eec4ccd238dab4d74494328",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/services/media/Service.qml": {
-      "blob": "bf0ba50e5867e534d1e7167b1f79ebb913fb967e",
+      "blob": "614e1996e5da7bd9a44a272bc3ea405531426013",
       "path": "shell/plugins/services/media/Service.qml",
-      "sha256": "121ad89f40eb9beb2163fd59c9c735a7be4fde1254139f8361005ce9b76cb3e5",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "6afa113679919583d4899f50cb282c1bd615d6df39f182b98a3fe11f03500999",
+      "sha256": "23e4c4fcd4d99fdac20cd812e5b61e2160b14f500f99416550f00c54c4460a0a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "f8cc1cae339b2fa01e409ce7f1ff78f1ca236337aae67a5def52e1abe574af62",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/services/media/manifest.json": {
@@ -3845,12 +4120,116 @@
       "transformed": "7d31e2e9cb8476fca4703e44b29e0e5faed4f44ed0565b58ecd7b36a78757cd0",
       "upstream": "basecamp/omarchy"
     },
+    "qml/plugins/services/remote-session/RemoteSessionModel.js": {
+      "blob": "39a8ccac9e96fa0146f45a25b22e86c94973e940",
+      "path": "shell/plugins/services/remote-session/RemoteSessionModel.js",
+      "sha256": "22169b528e3533ef2d6390becea700aaf6409b5c9870626b21b752f8f31254bd",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "22169b528e3533ef2d6390becea700aaf6409b5c9870626b21b752f8f31254bd",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/services/remote-session/manifest.json": {
+      "blob": "cf38ad310f286499bb0244ac47291294f6832935",
+      "path": "shell/plugins/services/remote-session/manifest.json",
+      "sha256": "1acad2c172010f3a6cc103df96ce9ee4e58b9998bbde3723766aa4ee669a1ef8",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "1acad2c172010f3a6cc103df96ce9ee4e58b9998bbde3723766aa4ee669a1ef8",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/services/remote-session/probe.sh": {
+      "blob": "41e48bae11eb4e5af8eadd09127fc62c4a4a4b75",
+      "path": "shell/plugins/services/remote-session/probe.sh",
+      "sha256": "4cb87f29b6f1d33b921238e49635c0830be3663857859b2ae3249c56bba92eb6",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "4cb87f29b6f1d33b921238e49635c0830be3663857859b2ae3249c56bba92eb6",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/services/system-update/BarWidget.qml": {
+      "blob": "a460df63a9376b1580b0b55122fc27bd6b37c983",
+      "path": "shell/plugins/services/system-update/BarWidget.qml",
+      "sha256": "9e03dd4574d66e754a8758a57764fbd47ccbdcd436bfbe53d54a80e88f474cc4",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "9347a5d49dabed62d01ca637e6fa1b0157c2afce123db39da46d8e600820cd94",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/services/system-update/Service.qml": {
+      "blob": "200ae74dc9055b0a26b512ee518be15fef3bf1c1",
+      "path": "shell/plugins/services/system-update/Service.qml",
+      "sha256": "99a5cb14a08ab7e8b3864631844804ce373069d3a2295d82deb47dac7d84de7c",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "b2b999970d6ba5e0ce15aac524cdb235fad9b1854b69b0ce4171400f5702ef04",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/services/system-update/manifest.json": {
+      "blob": "37d852f2ecdf545e0baf9f8adcfa90a500959865",
+      "path": "shell/plugins/services/system-update/manifest.json",
+      "sha256": "f47067143cdf3fd38aaeae707652e23adb65c6faa88b058c412658c5eecaf238",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "f47067143cdf3fd38aaeae707652e23adb65c6faa88b058c412658c5eecaf238",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/voice/Voice.qml": {
+      "blob": "422e83075effcd7626783353e1988b93a9156b89",
+      "path": "shell/plugins/voice/Voice.qml",
+      "sha256": "7efded2c359798df9de2479b5e833e66a84ddd47d58eba02a471d42c05db9abf",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "0472b92791fdff52942c0044d8429c0c36729119eda8e1a8de65a5e51a0d60ba",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/voice/VoiceModel.js": {
+      "blob": "ca31ffea9cc05e2422756076498c4cc85cf66e95",
+      "path": "shell/plugins/voice/VoiceModel.js",
+      "sha256": "e7b90f11aae2a9681284664022f8d9a8cb2606d8001914064a9b5295fcbfdb90",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "e7b90f11aae2a9681284664022f8d9a8cb2606d8001914064a9b5295fcbfdb90",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/voice/effects/Mist.qml": {
+      "blob": "461b8b5eda7c99bacd9775ab24a9f278851727f4",
+      "path": "shell/plugins/voice/effects/Mist.qml",
+      "sha256": "7e3e5ad370173d5cae10fe9ce8d256ac585021e7c50cf5633d49d10853375882",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "823260293dedf668e63b5deb246c519328c3e630a0a03a78d861558cefd184ef",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/voice/effects/qmldir": {
+      "blob": "be41964b1eedfb9a1bf9858095ff6f889dc6a1bc",
+      "path": "shell/plugins/voice/effects/qmldir",
+      "sha256": "cfd2cdf478cdc1db75dfee9566bdc759399e6394899b2f2c482d61a0b57a18de",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "cfd2cdf478cdc1db75dfee9566bdc759399e6394899b2f2c482d61a0b57a18de",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/voice/manifest.json": {
+      "blob": "1a469f066e1542aeef661aebb993b45f70437af4",
+      "path": "shell/plugins/voice/manifest.json",
+      "sha256": "96719ca3ca58d6a2fd3a56287ffec868d2496de815d73b052220f6049a11448a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "96719ca3ca58d6a2fd3a56287ffec868d2496de815d73b052220f6049a11448a",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/services/AgentActionOverlay.qml": {
+      "blob": "f0e458641a3778f221153eab4ec6fdffb1b5bab6",
+      "path": "shell/services/AgentActionOverlay.qml",
+      "sha256": "ddf6fab4ad98c3b2f1a35431ac7226cc711cd38b9b74ec2fee778bdb15527524",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "32eeef3a90a0086107b71a274a1c23c9b1bf4d6c00f7408178378f548f6cc2f0",
+      "upstream": "basecamp/omarchy"
+    },
     "qml/services/AppLibrary.qml": {
-      "blob": "64723b6dd18f639e903192d9f0215b33d253b354",
+      "blob": "73118d116520b35862df742cb6b2c6c11cdffd82",
       "path": "shell/services/AppLibrary.qml",
-      "sha256": "fde7c92b8e07f93f8d4d393d60a61b9530ee2339b9a235767081410d485544da",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "604af0a65b7a35db6f647ac8ff1084e264bf64245b2a2227cea7a8b17e8f12e3",
+      "sha256": "d8ee4be7f0f9c1b1502b1420ee37368b8a0d3b1f28b2ef8df5253b795eddf710",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "c5ddca410360773662c1fe76ad51e847b20462e17894c88fa65f6febb3e79023",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/services/BarWidgetRegistry.qml": {
+      "blob": "b6ac3daba7f7f8e73405ccf655d74b2772ad9f71",
+      "path": "shell/services/BarWidgetRegistry.qml",
+      "sha256": "ad522f45ef723fd4e34ce813b6228bda2a97b64ffb66582fced86e8621a2a9f7",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "388cbe4b5288d65541269e9144b15c3914b8a0da138bdd950b14fa5a3e0a14ba",
       "upstream": "basecamp/omarchy"
     },
     "qml/services/BrightnessKeys.qml": {
@@ -3878,19 +4257,19 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/services/PluginFirstPartyServiceApi.qml": {
-      "blob": "e39dfd54d99f2b809bf0b1026648b4cb4120d96a",
+      "blob": "a345ed5d0979e000ae88c79daf553f5b9f2cea33",
       "path": "shell/services/PluginFirstPartyServiceApi.qml",
-      "sha256": "c110b1e51ebba18a0536a6135fc0382b2fb91023ac0cb51af4400a8f0827f585",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "fca3b93ae93ba3234e4177ae4c82f7006791ba233ccaf81174736e131d6f6bf0",
+      "sha256": "7683ba01767b972985100f8b7e014c0db19cbffcf88e7a275cd86850840d527a",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "7f5f6f330d47b0e91f39d86e085eb0e0a7f4dee986b847ea8927051a226cc5d6",
       "upstream": "basecamp/omarchy"
     },
     "qml/services/PluginRegistry.qml": {
-      "blob": "dfac10b876c27bd93b59e57cf9c0c40f3eada936",
+      "blob": "97728729268d9e520556d9885ce4f75d93eb3974",
       "path": "shell/services/PluginRegistry.qml",
-      "sha256": "d1a7b5c76ba9f55aa30d5a270679d7a36dd896853e2e72982c24ff9c0abecc70",
-      "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "transformed": "6f3ee1aa3330b06170657f42fb742fb7d76d7ce442c11de1cce8ba4a24a2f746",
+      "sha256": "cd6449f4bd5410ad4d786a5462f2c9c9dac5d0160e40b59c3d4954387262988e",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "b84ef179f72a6af1fbe59275c1afecea3db677a3f9c25a8289fd13a719731480",
       "upstream": "basecamp/omarchy"
     },
     "qml/services/PluginShellApi.qml": {
@@ -3907,6 +4286,14 @@
       "sha256": "a82829355896d4b49cc7b6e6801224627a1f113e8f3d0fac98e4f3039fc1c944",
       "since": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
       "transformed": "a82829355896d4b49cc7b6e6801224627a1f113e8f3d0fac98e4f3039fc1c944",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/services/scan-plugins": {
+      "blob": "630e0fea53cf8ad1a377ec5b885d5effc6de099d",
+      "path": "shell/services/scan-plugins",
+      "sha256": "6c240f5f00653e1a1f43497aa8841d348a6595245415598532ebc38b16c84a41",
+      "since": "b138f8af841b95330e81515f4c502400e6f8df40",
+      "transformed": "6c240f5f00653e1a1f43497aa8841d348a6595245415598532ebc38b16c84a41",
       "upstream": "basecamp/omarchy"
     }
   },
