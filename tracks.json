@@ -1,5 +1,134 @@
 {
-  "from": "5501e4cfa06bf5bc0a714a297c0fbde864afdc96",
+  "bundles": [
+    {
+      "id": "gamer",
+      "stable": null,
+      "unstable": {
+        "commit": "3cc07b167f4775d4b58f80a16b6d36492466f336",
+        "row": {
+          "accent": "#8fd6b4",
+          "author": "Ryoku Team",
+          "choices": [
+            {
+              "default": true,
+              "group": "Play",
+              "id": "steam",
+              "name": "Steam",
+              "summary": "The Steam store and library, with the 32-bit graphics drivers for your card."
+            },
+            {
+              "default": true,
+              "group": "Play",
+              "id": "proton-ge",
+              "name": "Proton GE",
+              "packageManagers": [
+                "pacman"
+              ],
+              "summary": "Runs more Windows games than the Proton that comes with Steam. Pick it in a game's Compatibility settings."
+            },
+            {
+              "default": true,
+              "group": "Play",
+              "id": "proton-ge-flatpak",
+              "name": "Proton GE",
+              "packageManagers": [
+                "dnf",
+                "xbps"
+              ],
+              "summary": "Runs more Windows games than the Proton that comes with Steam. Pick it in a game's Compatibility settings."
+            },
+            {
+              "default": true,
+              "group": "Performance",
+              "id": "gamemode",
+              "name": "GameMode",
+              "packageManagers": [
+                "pacman"
+              ],
+              "summary": "Gives a game more of the processor while it runs. Add gamemoderun %command% to its launch options."
+            },
+            {
+              "default": true,
+              "group": "Performance",
+              "id": "mangohud",
+              "name": "MangoHud",
+              "packageManagers": [
+                "pacman"
+              ],
+              "summary": "Shows frame rate, temperatures and load over a game. Add mangohud %command% to its launch options."
+            },
+            {
+              "default": true,
+              "group": "Performance",
+              "id": "gamescope",
+              "name": "Gamescope",
+              "packageManagers": [
+                "pacman"
+              ],
+              "summary": "Runs a game in its own screen, for upscaling, HDR and frame limits."
+            },
+            {
+              "default": false,
+              "group": "More launchers",
+              "id": "heroic",
+              "name": "Heroic",
+              "summary": "Epic Games, GOG and Amazon Games in one library."
+            },
+            {
+              "default": false,
+              "group": "More launchers",
+              "id": "lutris",
+              "name": "Lutris",
+              "summary": "Installs games from discs, Battle.net, EA and other stores."
+            },
+            {
+              "default": false,
+              "group": "More launchers",
+              "id": "prismlauncher",
+              "name": "Prism Launcher",
+              "summary": "Minecraft, with a separate copy for each set of mods."
+            },
+            {
+              "default": false,
+              "group": "More launchers",
+              "id": "retroarch",
+              "name": "RetroArch",
+              "summary": "Plays games from older consoles. You bring your own game files."
+            },
+            {
+              "default": false,
+              "group": "Friends",
+              "id": "vesktop",
+              "name": "Vesktop",
+              "summary": "Discord with screen sharing that works on Wayland."
+            }
+          ],
+          "description": "Sets this computer up for games in one go. Steam gets the 32-bit graphics drivers for your card and Proton GE, so most Windows games run without extra work. You can add launchers for Epic, GOG and Minecraft, games from older consoles, and Discord. Turn off anything you do not need before it starts. Ryoku already has the rules most game controllers need.",
+          "id": "gamer",
+          "manifest": "manifest.json",
+          "manifestSha256": "26563b1b55e1b2e8fd3dd4adb0ff939118225818f90188530b163e0249add098",
+          "name": "Gamer",
+          "official": true,
+          "origin": "ryoku-original",
+          "packageManagers": [
+            "pacman",
+            "dnf",
+            "xbps"
+          ],
+          "packageManagersReason": "Ryoku on NixOS sets up Steam from its own configuration, so this bundle leaves it alone.",
+          "path": "bundles/gamer",
+          "preview": "preview.webp",
+          "screenshots": [],
+          "summary": "Steam ready to play, with the drivers, Proton and game tools it needs.",
+          "surface": "#0f1513",
+          "tags": [],
+          "upstream": "https://github.com/Ryoku-dev/ryostore",
+          "version": "1.0.0"
+        }
+      }
+    }
+  ],
+  "from": "3cc07b167f4775d4b58f80a16b6d36492466f336",
   "rices": [
     {
       "id": "bernina",
