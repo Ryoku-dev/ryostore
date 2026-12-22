@@ -5188,7 +5188,7 @@
       "id": "internet-angel",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "01dbdcee118d17aa114520063eea5bc6dd753e9e0221ed43b186d545ed27ed2e",
+      "manifestSha256": "6e9d4eb6727a09af621d3a975daad4bfb2c06f03641da119fbbda20e2335adea",
       "metadata": {
         "standaloneBar": true
       },
@@ -5197,12 +5197,12 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 6944454,
+          "bytes": 6944504,
           "files": 235,
           "name": "Internet Angel"
         },
         "cheatsheet/internet-angel-cheatsheet": {
-          "bytes": 6736639,
+          "bytes": 6736689,
           "files": 215,
           "name": "Internet Angel README Shortcuts"
         },
@@ -5212,52 +5212,52 @@
           "name": "Windose 20 Pastel"
         },
         "desktop": {
-          "bytes": 8090736,
+          "bytes": 8090786,
           "files": 284,
           "name": "Internet Angel"
         },
         "desktopWidgets/internet-angel-widgets": {
-          "bytes": 6791613,
+          "bytes": 6791663,
           "files": 228,
           "name": "Internet Angel Widgets"
         },
         "dock/internet-angel-dock": {
-          "bytes": 6740139,
+          "bytes": 6740189,
           "files": 216,
           "name": "Internet Angel Shortcut Palette"
         },
         "launcher/internet-angel-launcher": {
-          "bytes": 6752039,
+          "bytes": 6752089,
           "files": 218,
           "name": "Internet Angel Start Menu"
         },
         "lockscreen/internet-angel-lock": {
-          "bytes": 6748610,
+          "bytes": 6748660,
           "files": 217,
           "name": "Internet Angel Login Screen"
         },
         "notification/internet-angel-notification": {
-          "bytes": 6733692,
+          "bytes": 6733742,
           "files": 215,
           "name": "Internet Angel Notifications"
         },
         "osd/internet-angel-osd": {
-          "bytes": 6735463,
+          "bytes": 6735513,
           "files": 216,
           "name": "Internet Angel OSD"
         },
         "overview/internet-angel-overview": {
-          "bytes": 6752794,
+          "bytes": 6752844,
           "files": 215,
           "name": "Internet Angel Task View"
         },
         "polkit/internet-angel-polkit": {
-          "bytes": 6742948,
+          "bytes": 6742998,
           "files": 217,
           "name": "Internet Angel Security Dialog"
         },
         "powerMenu/internet-angel-power": {
-          "bytes": 6743988,
+          "bytes": 6744038,
           "files": 216,
           "name": "Internet Angel Shut Down Dialog"
         },
@@ -5267,7 +5267,7 @@
           "name": "Internet Angel (Windose 20)"
         },
         "recording/internet-angel-recording": {
-          "bytes": 6721943,
+          "bytes": 6721993,
           "files": 214,
           "name": "Internet Angel LIVE Indicator"
         },
@@ -5277,12 +5277,12 @@
           "name": "Internet Angel"
         },
         "sidebar/internet-angel-control": {
-          "bytes": 6777297,
+          "bytes": 6777347,
           "files": 219,
           "name": "Internet Angel Control Panel"
         },
         "wallpaperPicker/internet-angel-wallpapers": {
-          "bytes": 6765038,
+          "bytes": 6765088,
           "files": 218,
           "name": "Internet Angel Display Properties"
         }

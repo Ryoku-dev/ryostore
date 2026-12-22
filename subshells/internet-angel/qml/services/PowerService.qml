@@ -22,6 +22,7 @@ QtObject {
 
     function run(action) {
         var act = String(action || "");
+        if (act === "poweroff") act = "shutdown";
         if (hostRunAction) {
             hostRunAction(act);
             return;

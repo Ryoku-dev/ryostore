@@ -136,7 +136,7 @@ PanelWindow {
                         iconSize: 16
                         fontSize: Typography.sm
                         bold: true
-                        onClicked: { overlay.closeRequested(); PowerService.run("poweroff"); }
+                        onClicked: { overlay.closeRequested(); PowerService.run("shutdown"); }
                     }
                     WindoseButton {
                         text: "Cancel"
