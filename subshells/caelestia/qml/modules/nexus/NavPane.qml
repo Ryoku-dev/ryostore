@@ -2,9 +2,9 @@ import QtQuick
 import QtQuick.Layouts
 import "../../config"
 import "../../port/i18n"
+import "../../port/core/Scheme"
 import "../../components"
 import "../../components/controls"
-import "../../services"
 import "."
 import "navpane"
 
@@ -23,8 +23,8 @@ ColumnLayout {
         placeholderText: Tr.tr("Search settings")
         font: Tokens.font.body.large
 
-        bg.color: Colours.tPalette.m3surfaceContainerLowest
-        bg.border.color: Colours.palette.m3outlineVariant
+        bg.color: Colours.tPalette.surfaceContainerLowest
+        bg.border.color: Colours.palette.outlineVariant
         searchIcon.fontStyle: Tokens.font.icon.medium
         searchIcon.anchors.leftMargin: Tokens.padding.largeIncreased
         clearIcon.font: Tokens.font.icon.medium

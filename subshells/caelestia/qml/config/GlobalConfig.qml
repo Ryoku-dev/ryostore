@@ -334,6 +334,8 @@ ConfigStore {
             onBaseChanged: root._w(this, ["appearance", "transparency", "base"])
             property real layers: root._v(["appearance", "transparency", "layers"], 0.4)
             onLayersChanged: root._w(this, ["appearance", "transparency", "layers"])
+            property bool blurEnabled: root._v(["appearance", "transparency", "blurEnabled"], true)
+            onBlurEnabledChanged: root._w(this, ["appearance", "transparency", "blurEnabled"])
         }
     }
     readonly property QtObject general: QtObject {
@@ -592,12 +594,10 @@ ConfigStore {
             onActionsChanged: root._w(this, ["launcher", "useFuzzy", "actions"])
             property bool schemes: root._v(["launcher", "useFuzzy", "schemes"], false)
             onSchemesChanged: root._w(this, ["launcher", "useFuzzy", "schemes"])
-            property bool variants: root._v(["launcher", "useFuzzy", "variants"], false)
-            onVariantsChanged: root._w(this, ["launcher", "useFuzzy", "variants"])
             property bool wallpapers: root._v(["launcher", "useFuzzy", "wallpapers"], false)
             onWallpapersChanged: root._w(this, ["launcher", "useFuzzy", "wallpapers"])
         }
-        readonly property ConfigList actions: ConfigList { store: root; path: ["launcher", "actions"]; fields: ({"enabled": true, "name": "", "icon": "", "description": "", "command": [], "dangerous": false}); defaults: [{"name": "Calculator", "icon": "calculate", "description": "Do simple maths equations (powered by Qalc)", "command": ["autocomplete", "calc"]}, {"name": "Scheme", "icon": "palette", "description": "Change the current colour scheme", "command": ["autocomplete", "scheme"]}, {"name": "Wallpaper", "icon": "image", "description": "Change the current wallpaper", "command": ["autocomplete", "wallpaper"]}, {"name": "Variant", "icon": "colors", "description": "Change the current scheme variant", "command": ["autocomplete", "variant"]}, {"name": "Random", "icon": "casino", "description": "Switch to a random wallpaper", "command": ["ryogami", "wallpaper", "random"]}, {"name": "Light", "icon": "light_mode", "description": "Change the scheme to light mode", "command": ["setMode", "light"]}, {"name": "Dark", "icon": "dark_mode", "description": "Change the scheme to dark mode", "command": ["setMode", "dark"]}, {"name": "Shutdown", "icon": "power_settings_new", "description": "Shutdown the system", "command": ["poweroff"], "dangerous": true}, {"name": "Reboot", "icon": "cached", "description": "Reboot the system", "command": ["reboot"], "dangerous": true}, {"name": "Logout", "icon": "exit_to_app", "description": "Log out of the current session", "command": ["logout"], "dangerous": true}, {"name": "Lock", "icon": "lock", "description": "Lock the current session", "command": ["ryoku-shell", "lock"]}, {"name": "Sleep", "icon": "bedtime", "description": "Suspend then hibernate", "command": ["suspendThenHibernate"]}, {"name": "Settings", "icon": "settings", "description": "Configure the shell", "command": ["qs", "ipc", "call", "shell", "openSurface", "", "settings"]}] }
+        readonly property ConfigList actions: ConfigList { store: root; path: ["launcher", "actions"]; fields: ({"enabled": true, "name": "", "icon": "", "description": "", "command": [], "dangerous": false}); defaults: [{"name": "Calculator", "icon": "calculate", "description": "Do simple maths equations (powered by Qalc)", "command": ["autocomplete", "calc"]}, {"name": "Scheme", "icon": "palette", "description": "Change the current colour scheme", "command": ["autocomplete", "scheme"]}, {"name": "Wallpaper", "icon": "image", "description": "Change the current wallpaper", "command": ["autocomplete", "wallpaper"]}, {"name": "Random", "icon": "casino", "description": "Switch to a random wallpaper", "command": ["ipc", "wallpaper", "random"]}, {"name": "Light", "icon": "light_mode", "description": "Change the scheme to light mode", "command": ["setMode", "light"]}, {"name": "Dark", "icon": "dark_mode", "description": "Change the scheme to dark mode", "command": ["setMode", "dark"]}, {"name": "Shutdown", "icon": "power_settings_new", "description": "Shutdown the system", "command": ["poweroff"], "dangerous": true}, {"name": "Reboot", "icon": "cached", "description": "Reboot the system", "command": ["reboot"], "dangerous": true}, {"name": "Logout", "icon": "exit_to_app", "description": "Log out of the current session", "command": ["logout"], "dangerous": true}, {"name": "Lock", "icon": "lock", "description": "Lock the current session", "command": ["ryoku-shell", "lock"]}, {"name": "Sleep", "icon": "bedtime", "description": "Suspend then hibernate", "command": ["suspendThenHibernate"]}, {"name": "Settings", "icon": "settings", "description": "Configure the shell", "command": ["ipc", "nexus", "open"]}] }
     }
     readonly property QtObject lock: QtObject {
         property bool enabled: root._v(["lock", "enabled"], true)
@@ -644,6 +644,8 @@ ConfigStore {
         onFullscreenExpireTimeoutChanged: root._w(this, ["notifs", "fullscreenExpireTimeout"])
         property real clearThreshold: root._v(["notifs", "clearThreshold"], 0.3)
         onClearThresholdChanged: root._w(this, ["notifs", "clearThreshold"])
+        property int clearVelocity: root._v(["notifs", "clearVelocity"], 1000)
+        onClearVelocityChanged: root._w(this, ["notifs", "clearVelocity"])
         property int expandThreshold: root._v(["notifs", "expandThreshold"], 20)
         onExpandThresholdChanged: root._w(this, ["notifs", "expandThreshold"])
         property bool actionOnClick: root._v(["notifs", "actionOnClick"], false)
@@ -686,8 +688,6 @@ ConfigStore {
         onBrightnessIncrementChanged: root._w(this, ["services", "brightnessIncrement"])
         property real maxVolume: root._v(["services", "maxVolume"], 1)
         onMaxVolumeChanged: root._w(this, ["services", "maxVolume"])
-        property bool smartScheme: root._v(["services", "smartScheme"], true)
-        onSmartSchemeChanged: root._w(this, ["services", "smartScheme"])
         property string defaultPlayer: root._v(["services", "defaultPlayer"], "Spotify")
         onDefaultPlayerChanged: root._w(this, ["services", "defaultPlayer"])
         readonly property ConfigList playerAliases: ConfigList { store: root; path: ["services", "playerAliases"]; fields: ({"from": "", "to": ""}); defaults: [{"from": "com.github.th_ch.youtube_music", "to": "YT Music"}] }
@@ -791,8 +791,6 @@ ConfigStore {
         readonly property ConfigList quickToggles: ConfigList { store: root; path: ["utilities", "quickToggles"]; fields: ({"id": "", "enabled": true}); defaults: [{"id": "wifi", "enabled": true}, {"id": "bluetooth", "enabled": true}, {"id": "mic", "enabled": true}, {"id": "settings", "enabled": true}, {"id": "gameMode", "enabled": true}, {"id": "wallpaperPlaying", "enabled": true}, {"id": "dnd", "enabled": true}, {"id": "vpn", "enabled": false}] }
     }
     readonly property QtObject paths: QtObject {
-        property string wallpaperDir: root._v(["paths", "wallpaperDir"], root._std(StandardPaths.PicturesLocation) + "/Wallpapers")
-        onWallpaperDirChanged: root._w(this, ["paths", "wallpaperDir"])
         property string lyricsDir: root._v(["paths", "lyricsDir"], root._std(StandardPaths.MusicLocation) + "/Lyrics/")
         onLyricsDirChanged: root._w(this, ["paths", "lyricsDir"])
         property string sessionGif: root._v(["paths", "sessionGif"], "root:/assets/kurukuru.gif")

@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import "../../port/shapes"
 import "../../config"
 import "../../port/i18n"
+import "../../port/core/Scheme"
 import "../../components"
 import "../../services"
 import "media"
@@ -95,7 +96,7 @@ Item {
                         Layout.topMargin: (pathBounds().height - implicitSize) / 2
                         Layout.bottomMargin: (pathBounds().height - implicitSize) / 2 + Tokens.spacing.small
                         Layout.alignment: Qt.AlignHCenter
-                        color: Colours.palette.m3primaryContainer
+                        color: Colours.palette.primaryContainer
                         implicitSize: icon.implicitHeight + Tokens.padding.extraLarge * 2
                         shape: MaterialShape.ClamShell
 
@@ -109,7 +110,7 @@ Item {
                             anchors.centerIn: parent
                             text: "queue_music"
                             fontStyle: Tokens.font.icon.builders.large.scale(2).build()
-                            color: Colours.palette.m3onPrimaryContainer
+                            color: Colours.palette.onPrimaryContainer
                         }
                     }
 
@@ -121,7 +122,7 @@ Item {
 
                     StyledText {
                         text: Tr.tr("Play something for it to show up here!")
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.body.large
                     }
                 }

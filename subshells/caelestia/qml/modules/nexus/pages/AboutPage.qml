@@ -4,8 +4,8 @@ import Quickshell.Io
 import "../../../port/core"
 import "../../../config"
 import "../../../port/i18n"
+import "../../../port/core/Scheme"
 import "../../../components"
-import "../../../services"
 import "../../../utils"
 import "../common"
 
@@ -76,7 +76,7 @@ PageBase {
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: CUtils.version ? `v${CUtils.version}` : "…"
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.medium
                 }
             }
