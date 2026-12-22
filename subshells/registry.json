@@ -5182,6 +5182,223 @@
       "windowManagerReason": "Imi drives Hyprland directly (hyprctl and Quickshell.Hyprland) for keyboard layouts, popups, workspaces and settings."
     },
     {
+      "accent": "#4D23CF",
+      "author": "dodo986",
+      "description": "Internet Angel brings NEEDY STREAMER OVERDOSE's Windose 20 desktop to Wayland as a dual-mode Ryoku v2 subshell and standalone Quickshell shell: authentic 2x pixel-grid cyan and pastel-pink window chrome, bottom Windose taskbar with raised START button and DAY clock, Start Menu launcher with calculator, interactive Ame-chan and KAngel webcam companion, JINE chat and notifications with NSO stickers, Task Manager rolling graphs, Control Panel, Display Properties wallpaper picker, Windose Login lock screen, and 6 Stage desktop widgets.\n\nWhat it touches\nRuns other programs: Runs compositor IPC, wpctl, brightnessctl, ryogami, and desktop applications launched from the Start Menu.\nCache: Caches generated video wallpaper thumbnails and reads ~/.cache/ryoku/colors.json for wallpaper theming.\nYour files: Reads user wallpaper folders for Display Properties and ~/.face for the Windose Login avatar.\nOther settings: Stores Internet Angel preferences under ~/.config/ryoku/subshells/internet-angel/settings.json.\nNotifications: Displays desktop notifications as Windose 20 alerts and mirrors them into the JINE window.\nScreen capture: Displays a live recording indicator badge when screen recording is active.",
+      "id": "internet-angel",
+      "license": "GPL-3.0-only",
+      "manifest": "manifest.json",
+      "manifestSha256": "6e9d4eb6727a09af621d3a975daad4bfb2c06f03641da119fbbda20e2335adea",
+      "metadata": {
+        "standaloneBar": true
+      },
+      "name": "Internet Angel",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 6944504,
+          "files": 235,
+          "name": "Internet Angel"
+        },
+        "cheatsheet/internet-angel-cheatsheet": {
+          "bytes": 6736689,
+          "files": 215,
+          "name": "Internet Angel README Shortcuts"
+        },
+        "colorscheme/internet-angel-pastel": {
+          "bytes": 6627562,
+          "files": 190,
+          "name": "Windose 20 Pastel"
+        },
+        "desktop": {
+          "bytes": 8090786,
+          "files": 284,
+          "name": "Internet Angel"
+        },
+        "desktopWidgets/internet-angel-widgets": {
+          "bytes": 6791663,
+          "files": 228,
+          "name": "Internet Angel Widgets"
+        },
+        "dock/internet-angel-dock": {
+          "bytes": 6740189,
+          "files": 216,
+          "name": "Internet Angel Shortcut Palette"
+        },
+        "launcher/internet-angel-launcher": {
+          "bytes": 6752089,
+          "files": 218,
+          "name": "Internet Angel Start Menu"
+        },
+        "lockscreen/internet-angel-lock": {
+          "bytes": 6748660,
+          "files": 217,
+          "name": "Internet Angel Login Screen"
+        },
+        "notification/internet-angel-notification": {
+          "bytes": 6733742,
+          "files": 215,
+          "name": "Internet Angel Notifications"
+        },
+        "osd/internet-angel-osd": {
+          "bytes": 6735513,
+          "files": 216,
+          "name": "Internet Angel OSD"
+        },
+        "overview/internet-angel-overview": {
+          "bytes": 6752844,
+          "files": 215,
+          "name": "Internet Angel Task View"
+        },
+        "polkit/internet-angel-polkit": {
+          "bytes": 6742998,
+          "files": 217,
+          "name": "Internet Angel Security Dialog"
+        },
+        "powerMenu/internet-angel-power": {
+          "bytes": 6744038,
+          "files": 216,
+          "name": "Internet Angel Shut Down Dialog"
+        },
+        "preset/internet-angel-default": {
+          "bytes": 6627299,
+          "files": 190,
+          "name": "Internet Angel (Windose 20)"
+        },
+        "recording/internet-angel-recording": {
+          "bytes": 6721993,
+          "files": 214,
+          "name": "Internet Angel LIVE Indicator"
+        },
+        "settings/internet-angel-settings": {
+          "bytes": 6630413,
+          "files": 190,
+          "name": "Internet Angel"
+        },
+        "sidebar/internet-angel-control": {
+          "bytes": 6777347,
+          "files": 219,
+          "name": "Internet Angel Control Panel"
+        },
+        "wallpaperPicker/internet-angel-wallpapers": {
+          "bytes": 6765088,
+          "files": 218,
+          "name": "Internet Angel Display Properties"
+        }
+      },
+      "path": "subshells/internet-angel",
+      "preview": "preview.webp",
+      "provides": {
+        "cheatsheet": [
+          "internet-angel-cheatsheet"
+        ],
+        "colorscheme": [
+          "internet-angel-pastel"
+        ],
+        "desktopWidgets": [
+          "internet-angel-widgets"
+        ],
+        "dock": [
+          "internet-angel-dock"
+        ],
+        "launcher": [
+          "internet-angel-launcher"
+        ],
+        "lockscreen": [
+          "internet-angel-lock"
+        ],
+        "notification": [
+          "internet-angel-notification"
+        ],
+        "osd": [
+          "internet-angel-osd"
+        ],
+        "overview": [
+          "internet-angel-overview"
+        ],
+        "polkit": [
+          "internet-angel-polkit"
+        ],
+        "powerMenu": [
+          "internet-angel-power"
+        ],
+        "preset": [
+          "internet-angel-default"
+        ],
+        "recording": [
+          "internet-angel-recording"
+        ],
+        "settings": [
+          "internet-angel-settings"
+        ],
+        "sidebar": [
+          "internet-angel-control"
+        ],
+        "wallpaperPicker": [
+          "internet-angel-wallpapers"
+        ]
+      },
+      "screenshots": [
+        "screenshots/start-menu.webp",
+        "screenshots/control-panel.webp",
+        "screenshots/display-properties.webp",
+        "screenshots/kangel-calendar.webp",
+        "screenshots/settings-window.webp",
+        "screenshots/power-dialog.webp"
+      ],
+      "summary": "NEEDY STREAMER OVERDOSE Windose 20 desktop shell and Ryoku subshell by dodo986",
+      "surface": "#FFF8FF",
+      "tags": [
+        "subshell",
+        "bottom",
+        "retro",
+        "pixel",
+        "anime",
+        "widgets",
+        "lockscreen",
+        "wallpapers",
+        "launcher",
+        "windose"
+      ],
+      "upstream": "https://github.com/dodo986/ryoku-subshell-internet-angel",
+      "version": "1.0.0",
+      "widgets": {
+        "internet-angel-widgets": [
+          {
+            "icon": "videocam",
+            "id": "webcam",
+            "label": "Windose Webcam (Ame-chan)"
+          },
+          {
+            "icon": "monitoring",
+            "id": "taskManager",
+            "label": "Windose Task Manager"
+          },
+          {
+            "icon": "chat",
+            "id": "jine",
+            "label": "Windose JINE Chat"
+          },
+          {
+            "icon": "music_note",
+            "id": "media",
+            "label": "Windose Media Player"
+          },
+          {
+            "icon": "calendar_month",
+            "id": "calendar",
+            "label": "Windose Calendar & Clock"
+          },
+          {
+            "icon": "pets",
+            "id": "pien",
+            "label": "Pien Cat Desktop Buddy"
+          }
+        ]
+      }
+    },
+    {
       "accent": "#c75a2b",
       "author": "snowarch and iNiR contributors",
       "description": "Shima adapts iNiR 3's iRiS family as a modular subshell: the Island bar with its designs, notice cards and widget shelf, Prism Settings and Studio, and independently selectable dock, Spotlight, Orbit overview, wallpaper picker, Control Center, desktop widgets, OSD, session screen, shortcuts sheet and password prompt.\n\nPorted by the Ryoku team.",

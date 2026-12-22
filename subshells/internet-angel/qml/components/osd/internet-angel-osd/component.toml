@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Internet Angel OSD"
+description = "Windose 20 mini-window OSD for volume, brightness, and microphone."
+include = ["qml/assets"]
