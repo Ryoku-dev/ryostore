@@ -1,5 +1,5 @@
 {
-  "from": "f09d7b1477f8f1a7ea602e5419998f235305b360",
+  "from": "5501e4cfa06bf5bc0a714a297c0fbde864afdc96",
   "rices": [
     {
       "id": "bernina",
@@ -3900,7 +3900,7 @@
         }
       },
       "unstable": {
-        "commit": "f09d7b1477f8f1a7ea602e5419998f235305b360",
+        "commit": "5501e4cfa06bf5bc0a714a297c0fbde864afdc96",
         "row": {
           "accent": "#9db4fd",
           "author": "Rickky (0-ss)",
@@ -3908,7 +3908,7 @@
           "id": "gokko",
           "license": "MIT AND GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "a33f886bac18289b0fd0a6090d05871d059a7fdc2b17a491099efbe35e83fd1b",
+          "manifestSha256": "8ac6a13b3e9870c25bb6c5d466b08a5f0ceb66ec95176ac2d5652baef1163ef1",
           "metadata": {
             "standaloneBar": true
           },
