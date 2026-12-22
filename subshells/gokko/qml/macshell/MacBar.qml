@@ -1721,39 +1721,6 @@ Scope {
         visible: amount > 0.005
     }
 
-    component SpotWidgetGlass: Item {
-        id: material
-        required property Item frame
-        required property string output
-        property real cornerR: 24
-        readonly property point position: {
-            for (let item = material; item && item !== frame; item = item.parent) {
-                void item.x
-                void item.y
-                void item.scale
-                void item.width
-                void item.height
-            }
-            return mapToItem(frame, 0, 0)
-        }
-        readonly property real factor: Math.max(.01, mapToItem(frame, width, 0).x / Math.max(1, width) - position.x / Math.max(1, width))
-        Loader {
-            anchors.fill: parent
-            active: material.visible && material.opacity > .001 && width > 0 && height > 0
-            source: Qt.resolvedUrl("../gokko/widgets/WidgetMaterial.qml")
-            onLoaded: {
-                item.output = Qt.binding(() => material.output)
-                item.screenX = Qt.binding(() => material.position.x / material.factor)
-                item.screenY = Qt.binding(() => material.position.y / material.factor)
-                item.screenW = Qt.binding(() => material.frame.width / material.factor)
-                item.screenH = Qt.binding(() => material.frame.height / material.factor)
-                item.radiusPx = Qt.binding(() => material.cornerR)
-                item.effectsEnabled = Qt.binding(() => !root.gaming && material.GraphicsInfo.api !== GraphicsInfo.Software)
-                item.mode = Qt.binding(() => root.panelDarkMode ? "dark" : "light")
-            }
-        }
-    }
-
     component CCBtn: Item {
         id: b
         required property var t
@@ -1768,8 +1735,6 @@ Scope {
         signal clicked()
         property bool bounce: false
         property bool glass: true       // false: a flat circle instead of a Liquid Glass disc
-        property Item materialFrame: null
-        property string materialOutput: ""
         property bool matchMenuBorder: false // use the same outline primitive as Spotlight's search pill
         property bool plain: false      // icon only: no glass disc and no click area of its own (the tile is the button)
         property bool bare: false       // icon only but still clickable: no glass disc, no border, no background fill
@@ -1779,18 +1744,9 @@ Scope {
         width: circleBtn ? 21 : d; height: width
         scale: (bounce && bma.pressed) ? 0.88 : 1
         Behavior on scale { NumberAnimation { duration: 230; easing.type: Easing.OutBack; easing.overshoot: 3.2 } }
-        GGlass { visible: !b.materialFrame && !b.plain && !b.bare && b.glass; anchors.fill: parent; gx: b.gx; cornerR: b.d / 2; thickness: 14; strengthMul: 0.6; shadowAmt: 0; flatInner: 1 }
-        CornerBorder { visible: !b.materialFrame && !b.plain && !b.bare && b.glass && !b.matchMenuBorder; z: 2; anchors.fill: parent; cornerR: b.d / 2; dark: b.gx.dark; tint: b.gx.borderTint; amount: b.gx.borderAmount; lineW: 0.8 }
-        MenuBorder { visible: !b.materialFrame && !b.plain && !b.bare && b.glass && b.matchMenuBorder; z: 2; anchors.fill: parent; cornerR: b.d / 2; dark: root.panelDarkMode; tint: root.menuBorderColor; amount: 1 }
-        Loader {
-            anchors.fill: parent
-            active: !!b.materialFrame && !b.plain && !b.bare && b.glass && b.visible
-            sourceComponent: SpotWidgetGlass {
-                frame: b.materialFrame
-                output: b.materialOutput
-                cornerR: b.d / 2
-            }
-        }
+        GGlass { visible: !b.plain && !b.bare && b.glass; anchors.fill: parent; gx: b.gx; cornerR: b.d / 2; thickness: 14; strengthMul: 0.6; shadowAmt: 0; flatInner: 1 }
+        CornerBorder { visible: !b.plain && !b.bare && b.glass && !b.matchMenuBorder; z: 2; anchors.fill: parent; cornerR: b.d / 2; dark: b.gx.dark; tint: b.gx.borderTint; amount: b.gx.borderAmount; lineW: 0.8 }
+        MenuBorder { visible: !b.plain && !b.bare && b.glass && b.matchMenuBorder; z: 2; anchors.fill: parent; cornerR: b.d / 2; dark: root.panelDarkMode; tint: root.menuBorderColor; amount: 1 }
         Rectangle {
             visible: !b.bare
             anchors.fill: parent
@@ -9446,7 +9402,7 @@ Scope {
 
                 Loader {
                     id: spotBackdrop
-                    active: false
+                    active: root.liquidActive          // stays loaded (warm) so the window opens on ready-made frames
                     sourceComponent: backdropComp
                     onLoaded: { item.hostShown = Qt.binding(function () { return !root.gaming; });
                                 item.region = Qt.binding(function () { return Qt.rect(spot.x - 128, spot.y - 128, spot.width + 256, spot.height + 256); }); }
@@ -9650,14 +9606,10 @@ Scope {
                             width: spot.joined ? spot.width : spot.width - 5 * 60
                             Behavior on width { NumberAnimation { duration: root.reduceMotion ? 0 : 200; easing.type: Easing.OutCubic } }
                             height: 48
-                            SpotWidgetGlass {
-                                anchors.fill: parent
-                                frame: spotRoot
-                                output: perScreen.modelData.name
-                                cornerR: 24
-                                opacity: spot.joined ? 0 : 1
-                                Behavior on opacity { NumberAnimation { duration: root.reduceMotion ? 0 : 160; easing.type: Easing.OutCubic } }
-                            }
+                            GGlass { anchors.fill: parent; gx: spg; cornerR: 24; thickness: 22; strengthMul: 1.0; shadowAmt: 0; flatInner: 1      // flatInner: no darker inner edge
+                                     opacity: spot.joined ? 0 : 1; Behavior on opacity { NumberAnimation { duration: root.reduceMotion ? 0 : 160; easing.type: Easing.OutCubic } } }
+                            MenuBorder { amount: 0.3; anchors.fill: parent; cornerR: 24; dark: root.panelDarkMode; tint: root.menuBorderColor
+                                         opacity: spot.joined ? 0 : 1; Behavior on opacity { NumberAnimation { duration: root.reduceMotion ? 0 : 160; easing.type: Easing.OutCubic } } }
                             Glyph {
                                 x: 18; anchors.verticalCenter: parent.verticalCenter
                                 width: 18; height: 18
@@ -9725,8 +9677,6 @@ Scope {
                                 required property var modelData
                                 required property int index
                                 t: pal; gx: spg
-                                materialFrame: spotRoot
-                                materialOutput: perScreen.modelData.name
                                 d: 48
                                 matchMenuBorder: true
                                 // entrance when Spotlight opens: fade + scale 0.88 -> 1 + rise 4 px, 24 ms stagger (never blocks clicks / keys)
@@ -9806,7 +9756,8 @@ Scope {
                         height: listTop + Math.min(items.length > 0 ? items.length : keep, maxRows) * 46 + pad
                         // expands / contracts downward only: the pill above never moves
                         Behavior on height { NumberAnimation { duration: root.reduceMotion ? 0 : 220; easing.type: Easing.OutCubic } }
-                        SpotWidgetGlass { anchors.fill: parent; frame: spotRoot; output: perScreen.modelData.name; cornerR: 32 }
+                        GGlass { anchors.fill: parent; gx: spg; cornerR: 32; thickness: 30; strengthMul: 1.0; shadowAmt: 0.14 }
+                        MenuBorder { amount: 0.3; anchors.fill: parent; cornerR: 32; dark: root.panelDarkMode; tint: root.menuBorderColor }
                         Item {
                             x: 8; y: resPanel.listTop
                             width: parent.width - 16
@@ -9938,7 +9889,8 @@ Scope {
                             : (ui.spQuery.trim() === "" && !root.clipLoading ? "Copy some text or an image and it will show up here" : ""))
                         height: 64 + (items.length > 0 ? shown * rowH + 14 : 118)
                         Behavior on height { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
-                        SpotWidgetGlass { anchors.fill: parent; frame: spotRoot; output: perScreen.modelData.name; cornerR: 32 }
+                        GGlass { anchors.fill: parent; gx: spg; cornerR: 32; thickness: 34; strengthMul: 1.0; shadowAmt: 0.22 }
+                        MenuBorder { amount: 0.3; anchors.fill: parent; cornerR: 32; dark: root.panelDarkMode; tint: root.menuBorderColor }
 
                         Item {
                             id: clipHeader
@@ -10151,7 +10103,8 @@ Scope {
                             y: 58
                             width: 250
                             height: 3 * 40 + 12
-                            SpotWidgetGlass { anchors.fill: parent; frame: spotRoot; output: perScreen.modelData.name; cornerR: 20 }
+                            GGlass { anchors.fill: parent; gx: spg; cornerR: 20; thickness: 26; strengthMul: 1.0; shadowAmt: 0.26 }
+                            MenuBorder { amount: 0.3; anchors.fill: parent; cornerR: 20; dark: root.panelDarkMode; tint: root.menuBorderColor }
                             Column {
                                 x: 6; y: 6
                                 width: parent.width - 12
@@ -10220,7 +10173,8 @@ Scope {
                         readonly property var items: ui.spMode === "emoji" ? ui.spResults : []
                         readonly property var cur: items[Math.min(ui.spSel, items.length - 1)]
                         height: 64 + 42 + gridRows * cell + 46
-                        SpotWidgetGlass { anchors.fill: parent; frame: spotRoot; output: perScreen.modelData.name; cornerR: 32 }
+                        GGlass { anchors.fill: parent; gx: spg; cornerR: 32; thickness: 34; strengthMul: 1.0; shadowAmt: 0.22 }
+                        MenuBorder { amount: 0.3; anchors.fill: parent; cornerR: 32; dark: root.panelDarkMode; tint: root.menuBorderColor }
 
                         Item {
                             x: 20
@@ -10405,7 +10359,8 @@ Scope {
                         }
                         width: spot.width
                         height: Math.min(64 + appsCol.height + 14, 520)
-                        SpotWidgetGlass { anchors.fill: parent; frame: spotRoot; output: perScreen.modelData.name; cornerR: 32 }
+                        GGlass { anchors.fill: parent; gx: spg; cornerR: 32; thickness: 34; strengthMul: 1.0; shadowAmt: 0.22 }
+                        MenuBorder { amount: 0.3; anchors.fill: parent; cornerR: 32; dark: root.panelDarkMode; tint: root.menuBorderColor }
 
                         Item {
                             id: appsHeader

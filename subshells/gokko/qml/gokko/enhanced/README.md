@@ -44,4 +44,4 @@ Horizontal vinyl widgets frame a cropped record with track artwork in the center
 
 ### Launchpad activation
 
-In Dock settings > General, choose Hot corner (default), Dock button, or Both. Hold the pointer briefly at the bottom-left corner of the enhanced Dock's output to open Launchpad. The Dock context menu also offers Open Launchpad. Spotlight remains the primary launcher. MacShell uses its original desktop-widget glass material for Spotlight.
+In Dock settings > General, choose Hot corner (default), Dock button, or Both. Hold the pointer briefly at the bottom-left corner of the enhanced Dock's output to open Launchpad. The Dock context menu also offers Open Launchpad. Spotlight remains the primary launcher. Spotlight uses the same live glass as the menus, so windows behind it are blurred.
