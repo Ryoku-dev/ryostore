@@ -44,7 +44,7 @@ Scope {
                 id: chroma
                 local: ["settingsOpen"]
                 monitor: root.monitor
-                settingsOpen: true
+                Component.onCompleted: settingsOpen = true
                 // The window closes itself (×, Escape, the compositor) by
                 // clearing the flag; the controller follows.
                 onSettingsOpenChanged: {

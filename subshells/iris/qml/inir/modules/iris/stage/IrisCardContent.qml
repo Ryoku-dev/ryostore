@@ -532,8 +532,8 @@ Item {
                 glyph: "monitoring"
                 tint: IrisStyle.identity.teal
                 title: Translation.tr("Vitals")
-                detail: ResourceUsage.cpuFrequencyMhz > 0
-                    ? Translation.tr("%1 cores · %2 GHz").arg(ResourceUsage.cpuCoreUsage.length).arg((ResourceUsage.cpuFrequencyMhz / 1000).toFixed(1))
+                detail: ResourceUsage.cpuFrequencyGhz > 0 && ResourceUsage.cpuCoreCount > 0
+                    ? Translation.tr("%1 cores · %2 GHz").arg(ResourceUsage.cpuCoreCount).arg(ResourceUsage.cpuFrequencyGhz.toFixed(1))
                     : Translation.tr("What this machine is doing")
             }
             // The processor over the last minute (Stats' and iStat's way): the figure large, its average beside it in
@@ -624,38 +624,49 @@ Item {
             // is out of under it, one thin bar in the vital's colour; past its warning the tile turns red.
             GridLayout {
                 id: meters
-                readonly property bool gpu: ResourceUsage.gpuPollingAllowed && ResourceUsage.gpuDevicePath.length > 0
-                readonly property var vitals: [
-                    { label: Translation.tr("Memory"), glyph: "memory_alt", level: ResourceUsage.memoryUsedPercentage, value: Math.round(ResourceUsage.memoryUsedPercentage * 100), unit: "%",
-                        detail: ResourceUsage.kbToGbString(ResourceUsage.memoryUsed) + " / " + ResourceUsage.maxAvailableMemoryString, warn: 0.85, tint: IrisStyle.identity.yellow },
-                    { label: Translation.tr("Heat"), glyph: "device_thermostat", level: ResourceUsage.tempPercentage, value: ResourceUsage.maxTemp, unit: "°C",
-                        detail: Translation.tr("Warns at %1°").arg(ResourceUsage.tempWarningThreshold), warn: ResourceUsage.tempWarningThreshold / 100, tint: IrisStyle.identity.orange },
-                    { label: Translation.tr("Disk"), glyph: "hard_drive", level: ResourceUsage.diskUsedPercentage, value: Math.round(ResourceUsage.diskUsedPercentage * 100), unit: "%",
-                        detail: Translation.tr("%1 GB free").arg(Math.round((ResourceUsage.diskTotal - ResourceUsage.diskUsed) / 1e9)), warn: 0.9, tint: IrisStyle.identity.blue },
-                    meters.gpu
-                        ? { label: Translation.tr("Graphics"), glyph: "developer_board", level: ResourceUsage.gpuUsage, value: Math.round(ResourceUsage.gpuUsage * 100), unit: "%",
-                            detail: ResourceUsage.gpuTemp > 0 ? ResourceUsage.gpuTemp + "°C" : "", warn: 0.9, tint: IrisStyle.identity.purple }
-                        : { label: Translation.tr("Swap"), glyph: "swap_horiz", level: ResourceUsage.swapUsedPercentage, value: Math.round(ResourceUsage.swapUsedPercentage * 100), unit: "%",
-                            detail: ResourceUsage.kbToGbString(ResourceUsage.swapUsed) + " / " + ResourceUsage.maxAvailableSwapString, warn: 0.85, tint: IrisStyle.identity.purple }
-                ]
                 Layout.fillWidth: true
                 columns: 2
                 rowSpacing: 8 * root.d
                 columnSpacing: 8 * root.d
                 Repeater {
-                    model: meters.vitals
+                    // Keep delegates alive as readings change, so each bar retains its current fill.
+                    model: ["memory", "heat", "disk", "secondary"]
                     Rectangle {
                         id: meter
-                        required property var modelData
-                        readonly property real level: Math.max(0, Math.min(1, Number(meter.modelData.level) || 0))
-                        readonly property bool warned: meter.level >= meter.modelData.warn
-                        readonly property color tint: meter.warned ? IrisStyle.danger : meter.modelData.tint
+                        required property string modelData
+                        readonly property var reading: {
+                            switch (meter.modelData) {
+                            case "memory":
+                                return { label: Translation.tr("Memory"), glyph: "memory_alt", level: ResourceUsage.memoryUsedPercentage, value: Math.round(ResourceUsage.memoryUsedPercentage * 100), unit: "%",
+                                    detail: ResourceUsage.kbToGbString(ResourceUsage.memoryUsed) + " / " + ResourceUsage.maxAvailableMemoryString, warn: 0.85, tint: IrisStyle.identity.yellow }
+                            case "heat":
+                                return { label: Translation.tr("Heat"), glyph: "device_thermostat", level: ResourceUsage.tempPercentage, value: ResourceUsage.maxTemp, unit: "°C",
+                                    detail: Translation.tr("Warns at %1°").arg(ResourceUsage.tempWarningThreshold), warn: ResourceUsage.tempWarningThreshold / 100, tint: IrisStyle.identity.orange }
+                            case "disk":
+                                return { label: Translation.tr("Disk"), glyph: "hard_drive", level: ResourceUsage.diskUsedPercentage, value: ResourceUsage.diskAvailable ? Math.round(ResourceUsage.diskUsedPercentage * 100) : "--", unit: "%",
+                                    detail: ResourceUsage.diskAvailable ? Translation.tr("%1 GB free").arg(Math.round(ResourceUsage.diskFreeGiB * 1024 ** 3 / 1e9)) : "--", warn: 0.9, tint: IrisStyle.identity.blue }
+                            default:
+                                return ResourceUsage.gpuAvailable
+                                    ? { label: Translation.tr("Graphics"), glyph: "developer_board", level: ResourceUsage.gpuUsage, value: Math.round(ResourceUsage.gpuUsage * 100), unit: "%",
+                                        detail: ResourceUsage.gpuTemp > 0 ? ResourceUsage.gpuTemp + "°C" : "", warn: 0.9, tint: IrisStyle.identity.purple }
+                                    : { label: Translation.tr("Swap"), glyph: "swap_horiz", level: ResourceUsage.swapUsedPercentage, value: Math.round(ResourceUsage.swapUsedPercentage * 100), unit: "%",
+                                        detail: ResourceUsage.kbToGbString(ResourceUsage.swapUsed) + " / " + ResourceUsage.maxAvailableSwapString, warn: 0.85, tint: IrisStyle.identity.purple }
+                            }
+                        }
+                        readonly property real level: Math.max(0, Math.min(1, Number(meter.reading.level) || 0))
+                        property real displayedLevel: meter.level
+                        Behavior on displayedLevel {
+                            enabled: root.contentActive && meter.visible && IrisStyle.motionEnabled
+                            NumberAnimation { duration: IrisStyle.duration(360); easing.type: Easing.OutCubic }
+                        }
+                        readonly property bool warned: meter.level >= meter.reading.warn
+                        readonly property color tint: meter.warned ? IrisStyle.danger : meter.reading.tint
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         implicitHeight: meterBody.implicitHeight + Math.round(24 * root.d)
                         radius: root.plateRadius
                         color: meter.warned ? IrisStyle.tintFill(IrisStyle.danger) : IrisStyle.fillQuiet
-                        Accessible.name: meter.modelData.label + ", " + meter.modelData.value + meter.modelData.unit
+                        Accessible.name: meter.reading.label + ", " + meter.reading.value + meter.reading.unit
                         ColumnLayout {
                             id: meterBody
                             anchors.left: parent.left
@@ -666,14 +677,14 @@ Item {
                             RowLayout {
                                 spacing: Math.round(6 * root.d)
                                 MaterialSymbol {
-                                    text: meter.modelData.glyph
+                                    text: meter.reading.glyph
                                     fill: 1
                                     iconSize: Math.round(15 * root.d)
                                     color: meter.tint
                                 }
                                 IrisText {
                                     Layout.fillWidth: true
-                                    text: meter.modelData.label
+                                    text: meter.reading.label
                                     color: IrisStyle.textSecondary
                                     font.pixelSize: IrisStyle.typeFootnote
                                     font.weight: IrisStyle.weight(Font.Medium)
@@ -684,7 +695,7 @@ Item {
                                 spacing: Math.round(6 * root.d)
                                 Tabular {
                                     Layout.alignment: Qt.AlignBaseline
-                                    text: meter.modelData.value + meter.modelData.unit
+                                    text: meter.reading.value + meter.reading.unit
                                     color: IrisStyle.text
                                     font.pixelSize: IrisStyle.typeHeadline
                                     font.weight: IrisStyle.weight(Font.DemiBold)
@@ -692,7 +703,7 @@ Item {
                                 IrisText {
                                     Layout.alignment: Qt.AlignBaseline
                                     Layout.fillWidth: true
-                                    text: meter.modelData.detail
+                                    text: meter.reading.detail
                                     color: IrisStyle.textTertiary
                                     font.pixelSize: IrisStyle.typeCaption
                                     elide: Text.ElideRight
@@ -707,9 +718,8 @@ Item {
                                 Rectangle {
                                     height: parent.height
                                     radius: parent.radius
-                                    width: Math.max(parent.height, parent.width * meter.level)
+                                    width: Math.max(parent.height, parent.width * meter.displayedLevel)
                                     color: meter.tint
-                                    Behavior on width { NumberAnimation { duration: IrisStyle.morphDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.moveCurve } }
                                 }
                             }
                         }

@@ -598,7 +598,6 @@ Item {
                 anchors.centerIn: parent
                 text: "!"
                 color: PadPalette.ink
-                font.family: mt.fontFamily
                 font.pixelSize: scr.d(11)
                 font.weight: Font.ExtraBold
             }
