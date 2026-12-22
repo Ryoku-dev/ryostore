@@ -78,8 +78,8 @@
       "destination": "data/settings/internet-angel-settings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "585437651a58e65b53090bdbb8be22b8e772c5d7c512f55fa46c91d95a9d929e",
-      "size": 3698,
+      "sha256": "7c521ffc69f2942a2e04902e3e78a6d1c569fbdbea54e1987f3287f5b6632990",
+      "size": 3697,
       "source": "data/settings/internet-angel-settings.json"
     },
     {
@@ -2150,8 +2150,8 @@
       "destination": "qml/services/Settings.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "725f3b7df2fc45f0e33a7ee9962638877399becf217b679f48ebaefa4c604f63",
-      "size": 6079,
+      "sha256": "d31ea92f412683b1d742d572c02bc46115fa5af3c1b7b37e04efe6e8c97aeab6",
+      "size": 6088,
       "source": "qml/services/Settings.qml"
     },
     {
@@ -2278,7 +2278,7 @@
   "id": "internet-angel",
   "parts": {
     "bar": {
-      "bytes": 6944445,
+      "bytes": 6944454,
       "files": [
         "qml/components/bar/internet-angel/Main.qml",
         "qml/modules/bar/TrayMenuPopout.qml",
@@ -2329,7 +2329,7 @@
       ]
     },
     "cheatsheet/internet-angel-cheatsheet": {
-      "bytes": 6736630,
+      "bytes": 6736639,
       "files": [
         "qml/components/cheatsheet/internet-angel-cheatsheet/Main.qml",
         "qml/modules/cheatsheet/CheatsheetOverlay.qml",
@@ -2560,7 +2560,7 @@
       ]
     },
     "desktop": {
-      "bytes": 8090728,
+      "bytes": 8090736,
       "files": [
         "bin/build-shaders.sh",
         "bin/lint.sh",
@@ -2660,7 +2660,7 @@
       ]
     },
     "desktopWidgets/internet-angel-widgets": {
-      "bytes": 6791604,
+      "bytes": 6791613,
       "files": [
         "qml/components/desktopWidgets/internet-angel-widgets/Widget.qml",
         "qml/components/desktopWidgets/internet-angel-widgets/roster.json",
@@ -2704,7 +2704,7 @@
       ]
     },
     "dock/internet-angel-dock": {
-      "bytes": 6740130,
+      "bytes": 6740139,
       "files": [
         "qml/components/dock/internet-angel-dock/Main.qml",
         "qml/modules/dock/WindoseDock.qml",
@@ -2736,7 +2736,7 @@
       ]
     },
     "launcher/internet-angel-launcher": {
-      "bytes": 6752030,
+      "bytes": 6752039,
       "files": [
         "qml/components/launcher/internet-angel-launcher/Main.qml",
         "qml/components/launcher/internet-angel-launcher/Preview.qml",
@@ -2770,7 +2770,7 @@
       ]
     },
     "lockscreen/internet-angel-lock": {
-      "bytes": 6748601,
+      "bytes": 6748610,
       "files": [
         "qml/components/lockscreen/internet-angel-lock/Main.qml",
         "qml/modules/lockscreen/LockScreenContent.qml",
@@ -2803,7 +2803,7 @@
       ]
     },
     "notification/internet-angel-notification": {
-      "bytes": 6733683,
+      "bytes": 6733692,
       "files": [
         "qml/components/notification/internet-angel-notification/Main.qml",
         "qml/modules/notifications/NotificationCard.qml",
@@ -2834,7 +2834,7 @@
       ]
     },
     "osd/internet-angel-osd": {
-      "bytes": 6735454,
+      "bytes": 6735463,
       "files": [
         "qml/components/osd/internet-angel-osd/Main.qml",
         "qml/modules/osd/OsdPopup.qml",
@@ -2866,7 +2866,7 @@
       ]
     },
     "overview/internet-angel-overview": {
-      "bytes": 6752785,
+      "bytes": 6752794,
       "files": [
         "qml/components/overview/internet-angel-overview/Main.qml",
         "qml/modules/overview/WorkspaceOverview.qml",
@@ -2897,7 +2897,7 @@
       ]
     },
     "polkit/internet-angel-polkit": {
-      "bytes": 6742939,
+      "bytes": 6742948,
       "files": [
         "qml/components/polkit/internet-angel-polkit/Main.qml",
         "qml/modules/polkit/PolkitDialog.qml",
@@ -2930,7 +2930,7 @@
       ]
     },
     "powerMenu/internet-angel-power": {
-      "bytes": 6743979,
+      "bytes": 6743988,
       "files": [
         "qml/components/powerMenu/internet-angel-power/Main.qml",
         "qml/modules/powerMenu/PowerMenuOverlay.qml",
@@ -2968,7 +2968,7 @@
       ]
     },
     "recording/internet-angel-recording": {
-      "bytes": 6721934,
+      "bytes": 6721943,
       "files": [
         "qml/components/recording/internet-angel-recording/Main.qml",
         "qml/modules/recording/RecordingBadge.qml",
@@ -2998,13 +2998,13 @@
       ]
     },
     "settings/internet-angel-settings": {
-      "bytes": 6630414,
+      "bytes": 6630413,
       "files": [
         "data/settings/internet-angel-settings.json"
       ]
     },
     "sidebar/internet-angel-control": {
-      "bytes": 6777288,
+      "bytes": 6777297,
       "files": [
         "qml/components/sidebar/internet-angel-control/Main.qml",
         "qml/modules/controlCenter/ControlCenterPanel.qml",
@@ -3039,7 +3039,7 @@
       ]
     },
     "wallpaperPicker/internet-angel-wallpapers": {
-      "bytes": 6765029,
+      "bytes": 6765038,
       "files": [
         "qml/components/wallpaperPicker/internet-angel-wallpapers/Main.qml",
         "qml/modules/wallpaperPicker/WallpaperPickerOverlay.qml",
@@ -3348,7 +3348,7 @@
                   },
                   {
                     "control": "toggle",
-                    "default": false,
+                    "default": true,
                     "id": "followWallpaper",
                     "key": "followWallpaper",
                     "label": "Adapt colors to wallpaper (Matugen)",
@@ -3449,7 +3449,7 @@
                   },
                   {
                     "control": "toggle",
-                    "default": false,
+                    "default": true,
                     "id": "dockEnabled",
                     "key": "dockEnabled",
                     "label": "Floating side shortcut dock",
@@ -3500,7 +3500,7 @@
                   },
                   {
                     "control": "toggle",
-                    "default": true,
+                    "default": false,
                     "id": "gameFlavorLabels",
                     "key": "gameFlavorLabels",
                     "label": "NSO stat labels in Task Manager",

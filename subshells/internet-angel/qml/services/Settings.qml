@@ -9,17 +9,17 @@ QtObject {
     id: cfg
 
     property string colorMode: "classic"
-    property bool followWallpaper: false
+    property bool followWallpaper: true
     property string wallpaperThemeTone: "light" // "light" | "dark"
     property string wallpaperDir: ""
     property string barEdge: "bottom"
     property bool barVisible: true
-    property bool dockEnabled: false
+    property bool dockEnabled: true
     property bool dockAutohide: true
     property bool reducedMotion: false
-    property bool gameFlavorLabels: true
+    property bool gameFlavorLabels: false
     property string ameMode: "ame"
-    property string ameRoom: "bg_stream"
+    property string ameRoom: "bg_stream_angel_lv3"
     property bool showTaskbarWidgets: true
     property bool crtScanlines: false
     property int dayCounter: 1

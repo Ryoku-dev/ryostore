@@ -25,7 +25,7 @@
             { "value": "darkness", "label": "Dark" }
           ]
         },
-        { "id": "followWallpaper", "section": "wallpaper", "label": "Adapt colors to wallpaper (Matugen)", "control": "toggle", "key": "followWallpaper", "default": false },
+        { "id": "followWallpaper", "section": "wallpaper", "label": "Adapt colors to wallpaper (Matugen)", "control": "toggle", "key": "followWallpaper", "default": true },
         {
           "id": "wallpaperThemeTone",
           "section": "wallpaper",
@@ -66,7 +66,7 @@
           ]
         },
         { "id": "showTaskbarWidgets", "section": "bar", "label": "Show quick-launch widget icons", "control": "toggle", "key": "showTaskbarWidgets", "default": true },
-        { "id": "dockEnabled", "section": "dock", "label": "Floating side shortcut dock", "control": "toggle", "key": "dockEnabled", "default": false },
+        { "id": "dockEnabled", "section": "dock", "label": "Floating side shortcut dock", "control": "toggle", "key": "dockEnabled", "default": true },
         { "id": "dockAutohide", "section": "dock", "label": "Autohide dock", "control": "toggle", "key": "dockAutohide", "default": true }
       ]
     },
@@ -90,7 +90,7 @@
             { "value": "kangel", "label": "KAngel" }
           ]
         },
-        { "id": "gameFlavorLabels", "section": "companion", "label": "NSO stat labels in Task Manager", "control": "toggle", "key": "gameFlavorLabels", "default": true }
+        { "id": "gameFlavorLabels", "section": "companion", "label": "NSO stat labels in Task Manager", "control": "toggle", "key": "gameFlavorLabels", "default": false }
       ]
     }
   ]
