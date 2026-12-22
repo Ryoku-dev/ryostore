@@ -459,6 +459,17 @@ Flickable {
                 }
             }
 
+            SettingsToggle {
+                shell: page.shell
+                Layout.fillWidth: true
+                label: "Auto-hide bar"
+                checked: settings.barAutoHide
+                onToggled: value => {
+                    settings.barAutoHide = value
+                    settings.scheduleSave()
+                }
+            }
+
             SettingsChoice {
                 shell: page.shell
                 Layout.fillWidth: true

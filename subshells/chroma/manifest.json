@@ -454,7 +454,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "75d5bd9118968cf1f483ac315dd8e8dccb284cd1681d8a31732e15e8c040bb9e",
+      "sha256": "217986d601a618b127d02c81dd8c6aa78d9782bf42d8413f805810d07ccdf24c",
       "size": 11465,
       "source": "item.toml"
     },
@@ -478,8 +478,8 @@
       "destination": "qml/chroma/ChromaBar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6a5a81415d45faea4416ac501783fb32c9873023c9be62e9836d0daf76e9eb97",
-      "size": 30138,
+      "sha256": "c815b14e006860c71a92a4ed7f7eb03121bdf4dbb9d1a9db4cdf6daf61e56aac",
+      "size": 33091,
       "source": "qml/chroma/ChromaBar.qml"
     },
     {
@@ -502,8 +502,8 @@
       "destination": "qml/chroma/ChromaShell.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "34ffc7a2486729d0f01b8289e6ae00ea69b98f531ee8e43b10c7135711dc7000",
-      "size": 23437,
+      "sha256": "5a49a85d07d15d96e43945f24c64b6647cd27f84ff6e463213af277f6352df6e",
+      "size": 23503,
       "source": "qml/chroma/ChromaShell.qml"
     },
     {
@@ -566,8 +566,8 @@
       "destination": "qml/chroma/SettingsStore.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2a9b42d5f280e291b4249bc7afd008b590cdb50303750ae577ad3a7a3365bc4b",
-      "size": 18661,
+      "sha256": "700a23eefe00ae4f585b1ebdac4875eb9444b7377080d3e120237014e10fe699",
+      "size": 18818,
       "source": "qml/chroma/SettingsStore.qml"
     },
     {
@@ -846,8 +846,8 @@
       "destination": "qml/chroma/settings/pages/ShellPage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f31f83c2e6d618be54a01cffedd0e317c6c164bf5661e5f0b18eabbc72df9bb6",
-      "size": 22987,
+      "sha256": "72be535ac01b69cb66929c7868d4e478d452bb0d3783818e5855c1c37ef1f1f9",
+      "size": 23338,
       "source": "qml/chroma/settings/pages/ShellPage.qml"
     },
     {
@@ -1022,8 +1022,8 @@
       "destination": "qml/settings/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "bdcbc0941e566dfef0cb9581ea8096345112345eda7ae25c49f79b4b9d2e776e",
-      "size": 2041,
+      "sha256": "aceab60545b7e56e028fb1ac826948431313f2baba02c8187c7522b1a715221a",
+      "size": 2065,
       "source": "qml/settings/Main.qml"
     },
     {
@@ -1094,7 +1094,7 @@
   "id": "chroma",
   "parts": {
     "bar": {
-      "bytes": 492362,
+      "bytes": 495913,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaBar.qml",
@@ -1138,7 +1138,7 @@
       ]
     },
     "clipboard/chroma-clipboard": {
-      "bytes": 146670,
+      "bytes": 146893,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaShell.qml",
@@ -1310,7 +1310,7 @@
       ]
     },
     "desktop": {
-      "bytes": 3700051,
+      "bytes": 3703602,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/chroma-aqua-circuit.json",
@@ -1447,7 +1447,7 @@
       ]
     },
     "desktopWidgets/chroma-widgets": {
-      "bytes": 151858,
+      "bytes": 152081,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaShell.qml",
@@ -1473,7 +1473,7 @@
       ]
     },
     "launcher/chroma-launcher": {
-      "bytes": 127150,
+      "bytes": 127373,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaLauncher.qml",
@@ -1486,7 +1486,7 @@
       ]
     },
     "notification/chroma-toast": {
-      "bytes": 113290,
+      "bytes": 113513,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaShell.qml",
@@ -1499,7 +1499,7 @@
       ]
     },
     "osd/chroma-osd": {
-      "bytes": 111522,
+      "bytes": 111745,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaOsd.qml",
@@ -1668,7 +1668,7 @@
       ]
     },
     "sidebar/chroma-control": {
-      "bytes": 133884,
+      "bytes": 134107,
       "files": [
         "qml/chroma/AudioSpectrum.qml",
         "qml/chroma/ChromaShell.qml",
@@ -2827,5 +2827,5 @@
     "settingsWindow": "qml/settings/Main.qml",
     "standaloneBar": true
   },
-  "version": "1.4.2"
+  "version": "1.5.0"
 }

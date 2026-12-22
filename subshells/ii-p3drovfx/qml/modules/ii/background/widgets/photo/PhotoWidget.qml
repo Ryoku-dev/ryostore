@@ -153,6 +153,7 @@ AbstractBackgroundWidget {
     PhotoDropArea {
         anchors.fill: outerCircle
         entryName: root.configEntryName
+        empty: root.cleanSource === ""
         instanceId: root.widgetInstance?.id ?? ""
         shapeMode: "circle"
     }

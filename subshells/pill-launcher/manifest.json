@@ -1,0 +1,144 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/pill-launcher",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2aba4ed526d93f21eb2eb6b9006dcdf51f3d58b1c9851c67cad435cda80e941d",
+      "size": 1062,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5c139f3566654241b6936ef5319a7b0997158293561aa72044d508f998f64f1b",
+      "size": 1192,
+      "source": "README.md"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b9fd5fb995fad6e406a91a375a96812f9062544b627cd79bce092d61cf43de97",
+      "size": 1416,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9841f607230a047350e69268a210ff8e96b1133651d4b7a77f0cccc626669954",
+      "size": 376224,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/components/launcher/pill-launcher/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "be313adeb993523119b41d7feaa4c0522b6c91517d446d6f24224133165557e4",
+      "size": 16388,
+      "source": "qml/components/launcher/pill-launcher/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/pill-launcher/finder.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0d9ebe6e8e962846dae397acdf1c8c2682f65c58b03b482a04c300fdecf8aa1f",
+      "size": 4910,
+      "source": "qml/components/launcher/pill-launcher/finder.js"
+    },
+    {
+      "destination": "screenshots/all.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "372d576d0f9c9181c2f65df8125bf1ae6a16410b8c3c433e2fd3496241a704bf",
+      "size": 109578,
+      "source": "screenshots/all.webp"
+    },
+    {
+      "destination": "screenshots/documents.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e0ac1c4a4b56296545b447b8e546508edb0ccb9157d4f09968c16df54831bc7f",
+      "size": 383218,
+      "source": "screenshots/documents.webp"
+    },
+    {
+      "destination": "screenshots/empty.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7644fe00fb844dd351acf162afd169b1440da8b5d8bd1dd4b660f138945965ab",
+      "size": 385196,
+      "source": "screenshots/empty.webp"
+    },
+    {
+      "destination": "screenshots/sum.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a3bbdd1fecdcc5dcff1fa2720302b869b31da6d736dbedcc981ee66738ee61cf",
+      "size": 382526,
+      "source": "screenshots/sum.webp"
+    }
+  ],
+  "id": "pill-launcher",
+  "parts": {
+    "core": {
+      "bytes": 3670,
+      "files": [
+        "LICENSE",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 1661710,
+      "files": [
+        "preview.webp",
+        "qml/components/launcher/pill-launcher/Main.qml",
+        "qml/components/launcher/pill-launcher/finder.js",
+        "screenshots/all.webp",
+        "screenshots/documents.webp",
+        "screenshots/empty.webp",
+        "screenshots/sum.webp"
+      ]
+    },
+    "launcher/pill-launcher": {
+      "bytes": 24968,
+      "files": [
+        "qml/components/launcher/pill-launcher/Main.qml",
+        "qml/components/launcher/pill-launcher/finder.js"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "componentsOnly": true,
+    "entry": "",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "launcher": [
+        {
+          "entry": "qml/components/launcher/pill-launcher/Main.qml",
+          "id": "pill-launcher",
+          "name": "Pill Launcher"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    }
+  },
+  "version": "0.1.2"
+}

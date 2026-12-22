@@ -87,6 +87,7 @@ Scope {
     readonly property string density: settingsStore.density
     readonly property string barMonitor: settingsStore.barMonitor
     readonly property string barPosition: settingsStore.barPosition
+    readonly property bool barAutoHide: settingsStore.barAutoHide
     readonly property string animationSpeed: settingsStore.animationSpeed
     readonly property string clockFormat: settingsStore.clockFormat
     readonly property string dateFormat: settingsStore.dateFormat
