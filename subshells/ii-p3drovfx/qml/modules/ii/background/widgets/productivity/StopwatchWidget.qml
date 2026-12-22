@@ -89,6 +89,9 @@ ExpressiveCardWidget {
         x: root.padding - 2
         y: 34
         spacing: 2
+        // Without Google Sans Flex's narrow digits the line is wider than the card.
+        scale: Math.min(1, (root.designWidth - root.padding * 2) / Math.max(1, implicitWidth))
+        transformOrigin: Item.Left
 
         Text {
             id: digits

@@ -394,6 +394,17 @@ Singleton {
         return Appearance.colors.colSecondaryContainer;
     }
 
+    // The ink for getPillFillColor, as _schemeTable() pairs them: a pill is not
+    // always filled with the accent, and the accent's ink vanished on the others.
+    function getTextColorOnPillFill(scheme) {
+        if (scheme === "tertiary_showcase") return Appearance.colors.colOnPrimary;
+        if (scheme === "tri_blend") return Appearance.colors.colOnTertiary;
+        if (["expressive_primary", "expressive_secondary", "expressive_tertiary", "hero_primary",
+                "vibrant_mix", "error_alert", "inverse_surface"].includes(scheme))
+            return getOnAccentColor(scheme);
+        return Appearance.colors.colOnSecondaryContainer;
+    }
+
     function getSubtextColorOnBg(scheme) {
         let textCol = getTextColorOnBg(scheme);
         return Qt.rgba(textCol.r, textCol.g, textCol.b, 0.7);
@@ -511,7 +522,7 @@ Singleton {
     readonly property color onAccentColor: getOnAccentColor(currentScheme)
     readonly property color pillBgColor: getPillBgColor(currentScheme)
     readonly property color pillFillColor: getPillFillColor(currentScheme)
-    readonly property color textColorOnPillFill: getOnAccentColor(currentScheme)
+    readonly property color textColorOnPillFill: getTextColorOnPillFill(currentScheme)
     readonly property color textColorOnPillTrack: textColorOnBg
     readonly property color subtextColorOnBg: getSubtextColorOnBg(currentScheme)
     readonly property color innerShapeColor: getInnerShapeColor(currentScheme)
