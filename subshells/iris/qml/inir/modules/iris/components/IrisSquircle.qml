@@ -18,11 +18,12 @@ Rectangle {
     readonly property string plate: String(Config.options?.iris?.appearance?.icons?.plate ?? "black")
     // A mark is a colour you tell areas apart by, so it is always vivid: a palette may keep its identity hues quiet on
     // purpose (washi's blue is #869dd5), and a quiet hue under white read as a grey tile. The hue stays; the plate
-    // takes the HIG band of chroma and lightness (Apple's system blue sits at s 1.0, l 0.52). Greys stay grey.
+    // takes the HIG band of chroma and lightness (Apple's system blue sits at s 1.0, l 0.52). Greys stay grey, and tones of
+    // the accent stay as solved.
     // Style › Icons › Colour: the area's own, the accent for every area, or a grey plate (mono).
     readonly property color hue: IrisStyle.iconHue(root.tint)
     readonly property bool mono: IrisStyle.iconColour === "mono"
-    readonly property color vivid: root.hue.hslSaturation < 0.14 ? root.hue
+    readonly property color vivid: root.hue.hslSaturation < 0.14 || IrisStyle.iconColour === "tones" ? root.hue
         : Qt.hsla(root.hue.hslHue, Math.max(root.hue.hslSaturation, 0.78), Math.max(0.46, Math.min(0.58, root.hue.hslLightness)), 1)
     readonly property color tileTop: root.plate === "white" ? IrisStyle.plateWhiteTop
         : root.plate === "tint" ? IrisStyle.tileTop(root.vivid)

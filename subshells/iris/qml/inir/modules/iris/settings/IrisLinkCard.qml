@@ -12,11 +12,13 @@ PlatformShape.StyleRect {
     property var links: []
     // Every link opens on its identity mark, as every group row does: one grammar on the page.
     property bool tinted: true
+    // A host that boxes nothing (Prism) lays the links straight on its page.
+    property bool boxed: true
 
     Layout.fillWidth: true
     implicitHeight: linkColumn.implicitHeight
     radius: IrisStyle.radiusTile
-    color: IrisStyle.readingCard
+    color: root.boxed ? IrisStyle.readingCard : "transparent"
 
     Column {
         id: linkColumn

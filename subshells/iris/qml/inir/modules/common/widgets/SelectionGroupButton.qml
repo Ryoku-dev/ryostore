@@ -19,6 +19,8 @@ GroupButton {
     property real maxTextWidth: Math.round(240 * Appearance.fontSizeScale)
     property bool leftmost: false
     property bool rightmost: false
+    property color colTextOverride: "transparent"
+    property color colTextToggledOverride: "transparent"
     readonly property bool showZzzPreview: Appearance.zzzEverywhere && buttonPreviewKind.length > 0
     // chosen while the group is off: on GroupButton's neutral plate, in full ink
     readonly property bool held: root.toggled && !root.enabled
@@ -40,7 +42,7 @@ GroupButton {
         enabled: Appearance.animationsEnabled
         animation: NumberAnimation { duration: Appearance.animation.elementResize.duration; easing.type: Appearance.animation.elementResize.type; easing.bezierCurve: Appearance.animation.elementResize.bezierCurve }
     }
-    // Unselected keys are the neutral highest container, the chosen one the accent (Lucid's button group); the
+    // Unselected keys are the neutral highest container, the chosen one the accent, as in an M3 button group; the
     // secondary container made a whole row of heavy tinted keys.
     // ZZZ: idle segments are NEUTRAL plate, not bright secondary. Under zzz
     // colSecondaryContainer resolves to zzz.secondary (a signal) — using it for
@@ -80,7 +82,7 @@ GroupButton {
         readonly property bool rect: kind === "rect"
         readonly property bool card: kind === "card"
         readonly property color barFill: root.held ? ColorUtils.applyAlpha(Appearance.colors.colOnSurface, 0.6)
-            : root.toggled ? ColorUtils.mix(Appearance.zzz.onSticker, Appearance.zzz.sticker, 0.75)
+            : root.toggled ? ColorUtils.mix(Appearance.zzz.inkOnSticker, Appearance.zzz.sticker, 0.75)
             : ColorUtils.applyAlpha(Appearance.zzz.ink, 0.5)
 
         Rectangle {
@@ -149,11 +151,13 @@ GroupButton {
                 visible: !root.showZzzPreview
                 text: root.buttonIcon
                 iconSize: Appearance.font.pixelSize.normal
-                color: root.held ? Appearance.colors.colOnSurface
+                color: root.toggled && root.colTextToggledOverride.a > 0 ? root.colTextToggledOverride
+                    : !root.toggled && root.colTextOverride.a > 0 ? root.colTextOverride
+                    : root.held ? Appearance.colors.colOnSurface
                     : Appearance.regaliaEverywhere
                     ? (root.toggled ? Appearance.regalia.primaryPlateInk : Appearance.regalia.onColor)
                     : Appearance.zzzEverywhere
-                        ? (root.toggled ? Appearance.zzz.onSticker : Appearance.zzz.ink)
+                        ? (root.toggled ? Appearance.zzz.inkOnSticker : Appearance.zzz.ink)
                         : Appearance.editorialEverywhere
                             ? (root.toggled ? Appearance.editorial.accentInk : Appearance.editorial.accent)
                         : (root.toggled ? Appearance.colors.colOnPrimary : Appearance.colors.colOnSurfaceVariant)
@@ -167,7 +171,6 @@ GroupButton {
             implicitHeight: textMetrics.height // Force height to that of regular text
             opacity: root.buttonText?.length > 0 ? 1 : 0
             visible: opacity > 0
-            clip: true
 
             Behavior on implicitWidth {
                 enabled: Appearance.animationsEnabled
@@ -184,22 +187,31 @@ GroupButton {
                 text: "Abc"
             }
 
-            StyledText {
-                id: textItem
+            // Wider than the line it lays out: the metrics' height cuts descenders.
+            Item {
                 anchors.fill: parent
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-                elide: Text.ElideRight
-                maximumLineCount: 1
-                color: root.held ? Appearance.colors.colOnSurface
-                    : Appearance.regaliaEverywhere
-                    ? (root.toggled ? Appearance.regalia.primaryPlateInk : Appearance.regalia.onColor)
-                    : Appearance.zzzEverywhere
-                        ? (root.toggled ? Appearance.zzz.onSticker : Appearance.zzz.ink)
-                        : Appearance.editorialEverywhere
-                            ? (root.toggled ? Appearance.editorial.accentInk : Appearance.editorial.ink)
-                        : (root.toggled ? Appearance.colors.colOnPrimary : Appearance.colors.colOnSurfaceVariant)
-                text: root.buttonText
+                anchors.topMargin: -4
+                anchors.bottomMargin: -4
+                clip: true
+                StyledText {
+                    id: textItem
+                    anchors.fill: parent
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    elide: Text.ElideRight
+                    maximumLineCount: 1
+                    color: root.toggled && root.colTextToggledOverride.a > 0 ? root.colTextToggledOverride
+                        : !root.toggled && root.colTextOverride.a > 0 ? root.colTextOverride
+                        : root.held ? Appearance.colors.colOnSurface
+                        : Appearance.regaliaEverywhere
+                        ? (root.toggled ? Appearance.regalia.primaryPlateInk : Appearance.regalia.onColor)
+                        : Appearance.zzzEverywhere
+                            ? (root.toggled ? Appearance.zzz.inkOnSticker : Appearance.zzz.ink)
+                            : Appearance.editorialEverywhere
+                                ? (root.toggled ? Appearance.editorial.accentInk : Appearance.editorial.ink)
+                            : (root.toggled ? Appearance.colors.colOnPrimary : Appearance.colors.colOnSurfaceVariant)
+                    text: root.buttonText
+                }
             }
         }
     }

@@ -9,6 +9,8 @@ import inir.services
 
 Item {
     id: root
+    // False where nobody sees it (a covered desktop, the copy a LiveLayer keeps at home): a new line snaps.
+    property bool motion: true
 
     property color textColor: Appearance.zzzEverywhere ? Appearance.zzz.inkMuted : Appearance.inirEverywhere ? Appearance.inir.colTextSecondary : Appearance.colors.colSubtext
     property color activeColor: Appearance.zzzEverywhere ? Appearance.zzz.ink : Appearance.inirEverywhere ? Appearance.inir.colText : Appearance.colors.colOnLayer0
@@ -20,6 +22,10 @@ Item {
     property real activeScale: 1.18
     property int falloff: 4
     property bool showPlaceholder: true
+    // A family that speaks in its own face (Waffle's lock) names it; empty keeps the shell's.
+    property string fontFamily: ""
+    // A short sheet (a lock card) shows only lines that fit whole where the active one rests: no line cut at an edge.
+    property bool wholeLines: false
 
     implicitWidth: 160
     implicitHeight: 72
@@ -56,7 +62,7 @@ Item {
         visible: opacity > 0
 
         Behavior on opacity {
-            enabled: Appearance.animationsEnabled
+            enabled: Appearance.animationsEnabled && root.motion
             NumberAnimation {
                 duration: Appearance.animation.elementMoveFast.duration
                 easing.type: Appearance.animation.elementMoveFast.type
@@ -111,7 +117,7 @@ Item {
         visible: opacity > 0
 
         Behavior on opacity {
-            enabled: Appearance.animationsEnabled
+            enabled: Appearance.animationsEnabled && root.motion
             NumberAnimation {
                 duration: Appearance.animation.elementMoveFast.duration
                 easing.type: Appearance.animation.elementMoveFast.type
@@ -142,7 +148,7 @@ Item {
             y: lyricColumn.targetY
 
             Behavior on y {
-                enabled: Appearance.animationsEnabled
+                enabled: Appearance.animationsEnabled && root.motion
                 NumberAnimation {
                     duration: Appearance.animation.elementMove.duration
                     easing.type: Appearance.animation.elementMove.type
@@ -171,13 +177,22 @@ Item {
                     text: (modelData.text && modelData.text.length > 0) ? modelData.text : "♪"
 
                     font.pixelSize: root.baseSize
+                    font.family: root.fontFamily.length > 0 ? root.fontFamily : lyricLine.defaultFont
                     font.weight: Font.Medium
                     color: lyricLine.isActive ? root.activeColor : root.textColor
+
+                    // Read at the rest position (targetY), never the moving y: the opacity target changes once per line.
+                    readonly property bool fits: {
+                        if (!root.wholeLines || lyricLine.distance === 0)
+                            return true;
+                        const top = lyricColumn.targetY + lyricLine.y;
+                        return top >= 0 && top + lyricLine.height <= viewport.height;
+                    }
 
                     opacity: {
                         if (lyricLine.distance === 0)
                             return 1.0;
-                        if (lyricLine.distance > root.falloff)
+                        if (lyricLine.distance > root.falloff || !lyricLine.fits)
                             return 0.0;
                         return Math.max(0.06, 0.55 - (lyricLine.distance - 1) * 0.16);
                     }
@@ -187,7 +202,7 @@ Item {
                     scale: lyricLine.isActive ? root.activeScale : 1.0
 
                     Behavior on opacity {
-                        enabled: Appearance.animationsEnabled
+                        enabled: Appearance.animationsEnabled && root.motion
                         NumberAnimation {
                             duration: Appearance.animation.elementMove.duration
                             easing.type: Appearance.animation.elementMove.type
@@ -195,7 +210,7 @@ Item {
                         }
                     }
                     Behavior on scale {
-                        enabled: Appearance.animationsEnabled
+                        enabled: Appearance.animationsEnabled && root.motion
                         NumberAnimation {
                             duration: Appearance.animation.elementMoveEnter.duration
                             easing.type: Appearance.animation.elementMoveEnter.type
@@ -203,7 +218,7 @@ Item {
                         }
                     }
                     Behavior on color {
-                        enabled: Appearance.animationsEnabled
+                        enabled: Appearance.animationsEnabled && root.motion
                         ColorAnimation {
                             duration: Appearance.animation.elementMoveFast.duration
                             easing.type: Appearance.animation.elementMoveFast.type
