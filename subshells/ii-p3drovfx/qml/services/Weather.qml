@@ -10,11 +10,6 @@ import "../modules/common"
 Singleton {
     id: root
 
-    readonly property bool canStart: Config.ready && PanelSchedule.afterFirstPaint
-    property bool automaticStarted: false
-    onCanStartChanged: if (canStart) Qt.callLater(root.startAutomaticWeather)
-    Component.onCompleted: if (canStart) Qt.callLater(root.startAutomaticWeather)
-
     readonly property int fetchInterval: Config.options.bar.weather.fetchInterval * 60 * 1000
     readonly property bool useUSCS: Config.options.bar.weather.useUSCS
     
@@ -30,8 +25,7 @@ Singleton {
     property string lastFetchedKey: ""
 
     function requestRefetch() {
-        if (root.canStart)
-            refetchDebounce.restart();
+        refetchDebounce.restart();
     }
 
     signal dataRefreshed
@@ -105,20 +99,17 @@ Singleton {
     onUseUSCSChanged: requestRefetch()
     onCityChanged: requestRefetch()
     onGpsActiveChanged: {
-        if (!root.canStart)
-            return;
         if (root.gpsActive) {
-            root.startPositionSource();
+            positionSource.start();
             fallbackTimer.restart();
         } else {
-            root.stopPositionSource();
+            positionSource.stop();
             fallbackTimer.stop();
             requestRefetch();
         }
     }
     onFetchIntervalChanged: {
-        if (timer.running)
-            timer.restart();
+        timer.restart();
     }
 
     property var location: ({
@@ -316,8 +307,6 @@ Singleton {
     property double lastFetchTimestamp: 0
 
     function getData(force = false) {
-        if (!root.canStart)
-            return;
         const now = Date.now();
         if (!force && (now - lastFetchTimestamp < 60000)) { // 1 minute rate limit
             return;
@@ -338,7 +327,7 @@ Singleton {
                     });
                 }
             } else {
-                root.startPositionSource();
+                positionSource.start();
                 fallbackTimer.restart();
             }
         } else if (root.city !== "") {
@@ -523,38 +512,14 @@ Singleton {
         xhr.send();
     }
 
-    function startAutomaticWeather() {
-        if (!root.canStart || root.automaticStarted)
-            return;
-        root.automaticStarted = true;
-        if (root.manualRefreshPending) {
-            root.getData(true);
-            return;
-        }
+    Component.onCompleted: {
         if (root.gpsActive) {
             console.info("[WeatherService] Starting the GPS service.");
-            root.startPositionSource();
+            positionSource.start();
             fallbackTimer.start();
         } else {
             root.requestRefetch();
         }
-    }
-
-    property bool _gpsStartPending: false
-
-    function startPositionSource() {
-        if (positionSourceLoader.item) {
-            root._gpsStartPending = false;
-            positionSourceLoader.item.start();
-        } else {
-            root._gpsStartPending = true;
-        }
-    }
-
-    function stopPositionSource() {
-        root._gpsStartPending = false;
-        if (positionSourceLoader.item)
-            positionSourceLoader.item.stop();
     }
 
     Timer {
@@ -564,77 +529,59 @@ Singleton {
         onTriggered: {
             if (!root.location.valid) {
                 console.info("[WeatherService] GPS timed out or invalid. Falling back to IP-based location.");
-                root.stopPositionSource();
+                positionSource.stop();
                 fetchIpLocation();
             }
         }
     }
 
-    // Lazily instantiate PositionSource only when GPS is enabled (and after startup),
-    // because constructing PositionSource makes a synchronous GeoClue D-Bus call on
-    // the GUI thread that can freeze Settings or the shell if geoclue.service stalls.
-    Loader {
-        id: positionSourceLoader
-        active: root.canStart && root.gpsActive
-        sourceComponent: positionSourceComponent
-        onLoaded: {
-            if (root._gpsStartPending && item) {
-                root._gpsStartPending = false;
-                item.start();
+    PositionSource {
+        id: positionSource
+        updateInterval: root.fetchInterval
+
+        onPositionChanged: {
+            if (position.latitudeValid && position.longitudeValid) {
+                fallbackTimer.stop();
+                const newLat = position.coordinate.latitude;
+                const newLon = position.coordinate.longitude;
+                const coordsChanged = Math.abs(root.location.lat - newLat) > 0.05 || Math.abs(root.location.lon - newLon) > 0.05;
+
+                root.location.lat = newLat;
+                root.location.lon = newLon;
+                root.location.long = newLon;
+                root.location.valid = true;
+
+                if (coordsChanged || !root.location.city || root.location.city === "" || root.location.city === "Current Location" || root.location.city === "City") {
+                    reverseGeocode(newLat, newLon, cityName => {
+                        const resolvedCity = cityName || "Current Location";
+                        root.location.city = resolvedCity;
+                        fetchWeather(newLat, newLon, resolvedCity);
+                    });
+                } else {
+                    root.getData();
+                }
+            } else {
+                console.error("[WeatherService] Failed to get the GPS location.");
             }
         }
-    }
 
-    Component {
-        id: positionSourceComponent
-        PositionSource {
-            id: positionSource
-            updateInterval: root.fetchInterval
-
-            onPositionChanged: {
-                if (position.latitudeValid && position.longitudeValid) {
-                    fallbackTimer.stop();
-                    const newLat = position.coordinate.latitude;
-                    const newLon = position.coordinate.longitude;
-                    const coordsChanged = Math.abs(root.location.lat - newLat) > 0.05 || Math.abs(root.location.lon - newLon) > 0.05;
-
-                    root.location.lat = newLat;
-                    root.location.lon = newLon;
-                    root.location.long = newLon;
-                    root.location.valid = true;
-
-                    if (coordsChanged || !root.location.city || root.location.city === "" || root.location.city === "Current Location" || root.location.city === "City") {
-                        reverseGeocode(newLat, newLon, cityName => {
-                            const resolvedCity = cityName || "Current Location";
-                            root.location.city = resolvedCity;
-                            fetchWeather(newLat, newLon, resolvedCity);
-                        });
-                    } else {
-                        root.getData();
-                    }
-                } else {
-                    console.error("[WeatherService] Failed to get the GPS location.");
-                }
-            }
-
-            onValidityChanged: {
-                if (root.canStart && root.gpsActive && !positionSource.valid) {
-                    positionSource.stop();
-                    fallbackTimer.stop();
-                    Quickshell.execDetached(["notify-send", Translation.tr("Weather Service"), Translation.tr("Cannot find a GPS service. Using the fallback method instead."), "-a", "Shell"]);
-                    console.error("[WeatherService] Could not aquire a valid backend plugin.");
-                    fetchIpLocation();
-                }
+        onValidityChanged: {
+            if (!positionSource.valid) {
+                positionSource.stop();
+                fallbackTimer.stop();
+                Quickshell.execDetached(["notify-send", Translation.tr("Weather Service"), Translation.tr("Cannot find a GPS service. Using the fallback method instead."), "-a", "Shell"]);
+                console.error("[WeatherService] Could not aquire a valid backend plugin.");
+                fetchIpLocation();
             }
         }
     }
 
     Timer {
         id: timer
-        running: root.canStart && Config.options.bar.weather.enable
+        running: Config.options.bar.weather.enable
         repeat: true
         interval: root.fetchInterval
-        // No triggeredOnStart: the initial fetch is owned by startAutomaticWeather
+        // No triggeredOnStart: the initial fetch is owned by Component.onCompleted
         // (or by the GPS/fallback path), otherwise startup fetches twice.
         onTriggered: root.getData()
     }

@@ -8,60 +8,35 @@ import "../../../common"
 import "../../../common/functions"
 import "../../../common/widgets"
 import "."
-import "../sounds"
 
 /**
- * Bluetooth tab of the Network page: the radio as the hero, its two options as tiles,
- * then what is connected, what is nearby and what is paired, each on a pane of its own.
+ * Bluetooth tab of the Network page: the radio and every device the adapter
+ * knows about or can currently see.
  *
  * Pairing questions are never asked here. They arrive whether or not this page
  * is open, so they are always put to the user in the shell-wide prompt instead
  * of appearing halfway down a settings page they may not be looking at.
  *
- * Scanning runs only while this tab is on screen, and for at most
- * `scanLimit.interval` at a time. Discovery keeps the radio busy, drains
- * battery and can make Bluetooth audio stutter, so it starts when the tab
- * loads, stops on its own, and the Scan button starts another round.
+ * Scanning runs only while this tab is on screen. Discovery keeps the radio
+ * busy and drains battery, so it starts when the tab loads and stops when it
+ * goes away.
  */
 ContentPage {
     id: root
     forceWidth: false
 
-    // Sub-pages belong to NetworkConfig so the tab bar slides away cleanly.
-    signal openSubPage(url page)
-
-    function openEarbudsSettings(mac: string): void {
-        if (!mac || mac.length === 0)
-            return;
-        EarbudsControlService.activeSettingsMac = mac;
-        root.openSubPage(Qt.resolvedUrl("BudsLinkDeviceSettingsPage.qml"));
-    }
-
     // Settings can stay loaded, hidden, after it is closed; discovery only
     // runs while the window is actually open.
     readonly property bool discoveryWanted: GlobalStates.settingsOpen
     onDiscoveryWantedChanged: {
-        if (root.discoveryWanted) {
-            root.scan();
-        } else {
-            scanLimit.stop();
+        if (root.discoveryWanted)
+            BluetoothStatus.startDiscovery();
+        else
             BluetoothStatus.stopDiscovery();
-        }
     }
     Component.onCompleted: {
         if (root.discoveryWanted)
-            root.scan();
-    }
-
-    function scan(): void {
-        BluetoothStatus.startDiscovery();
-        scanLimit.restart();
-    }
-
-    Timer {
-        id: scanLimit
-        interval: 30000
-        onTriggered: BluetoothStatus.stopDiscovery()
+            BluetoothStatus.startDiscovery();
     }
     Component.onDestruction: BluetoothStatus.stopDiscovery()
 
@@ -71,38 +46,39 @@ ContentPage {
         target: BluetoothStatus
         function onEnabledChanged() {
             if (BluetoothStatus.enabled && root.discoveryWanted)
-                root.scan();
+                BluetoothStatus.startDiscovery();
         }
     }
 
-    readonly property bool discoverable: BluetoothStatus.adapter?.discoverable ?? false
-    readonly property string adapterLabel: {
-        const id = BluetoothStatus.adapterId;
-        const name = BluetoothStatus.adapterName;
-        if (id.length === 0)
-            return name;
-        return name.length > 0 ? `${name} (${id})` : id;
-    }
+    component InfoRow: RowLayout {
+        id: infoRow
+        property string label: ""
+        property string value: ""
 
-    NetworkMainPane {
         Layout.fillWidth: true
-        symbol: "bluetooth"
-        offSymbol: "bluetooth_disabled"
-        title: Translation.tr("Bluetooth")
-        subtitle: {
-            if (!BluetoothStatus.available)
-                return Translation.tr("No Bluetooth adapter");
-            if (!BluetoothStatus.enabled)
-                return Translation.tr("Off");
-            const count = connectedRepeater.count;
-            if (count === 0)
-                return Translation.tr("On · nothing connected");
-            return count === 1 ? Translation.tr("On · 1 device connected")
-                : Translation.tr("On · %1 devices connected").arg(count);
+        visible: infoRow.value.length > 0
+        spacing: 12
+
+        StyledText {
+            Layout.preferredWidth: 150
+            text: infoRow.label
+            font.pixelSize: Appearance.font.pixelSize.smaller
+            color: Appearance.colors.colSubtext
         }
-        checked: BluetoothStatus.enabled
-        switchEnabled: BluetoothStatus.available && !BluetoothStatus.hardBlocked
-        onToggled: value => BluetoothStatus.setEnabled(value)
+
+        StyledText {
+            Layout.fillWidth: true
+            elide: Text.ElideRight
+            textFormat: Text.PlainText
+            text: infoRow.value
+            font.pixelSize: Appearance.font.pixelSize.smaller
+            color: Appearance.colors.colOnLayer1
+        }
+    }
+
+    ContentSection {
+        icon: "bluetooth"
+        title: Translation.tr("Bluetooth")
 
         NoticeBox {
             Layout.fillWidth: true
@@ -157,34 +133,33 @@ ContentPage {
             text: Translation.tr("BudsLink stopped responding. ii is temporarily using standard Bluetooth information for this device.")
         }
 
-        NetworkInfoGrid {
-            entries: [
-                { label: Translation.tr("Adapter"), value: root.adapterLabel },
-                { label: Translation.tr("Hardware address"), value: BluetoothStatus.adapterAddress }
-            ]
+        ConfigSwitch {
+            id: radioSwitch
+            buttonIcon: "bluetooth"
+            text: Translation.tr("Enable Bluetooth")
+            enabled: BluetoothStatus.available && !BluetoothStatus.hardBlocked
+            checked: BluetoothStatus.enabled
+            // The adapter owns this state, so the switch has to be handed its
+            // binding back after the click that broke it.
+            onCheckedChanged: {
+                if (checked === BluetoothStatus.enabled)
+                    return;
+                BluetoothStatus.setEnabled(checked);
+                checked = Qt.binding(() => BluetoothStatus.enabled);
+            }
         }
-    }
 
-    // ── the radio's two options, as tiles: 2 / 1 columns ──
-    Grid {
-        id: tiles
-        Layout.fillWidth: true
-        spacing: 12
-        columns: tiles.width >= 2 * 300 + tiles.spacing ? 2 : 1
-        readonly property real tileWidth: (tiles.width - tiles.spacing * (tiles.columns - 1)) / tiles.columns
-
-        SoundTile {
-            width: tiles.tileWidth
+        ConfigSwitch {
+            buttonIcon: "visibility"
+            text: Translation.tr("Visible to other devices")
             enabled: BluetoothStatus.enabled
-            symbol: "visibility"
-            title: Translation.tr("Visible to other devices")
-            checked: root.discoverable
-            summary: !BluetoothStatus.enabled ? Translation.tr("Bluetooth is off")
-                : root.discoverable ? Translation.tr("Shown as %1 in their scans").arg(BluetoothStatus.adapterName)
-                : Translation.tr("Hidden from scans; paired devices still connect")
-            onToggled: value => {
-                if (BluetoothStatus.adapter)
-                    BluetoothStatus.adapter.discoverable = value;
+            checked: BluetoothStatus.adapter?.discoverable ?? false
+            onCheckedChanged: {
+                const adapter = BluetoothStatus.adapter;
+                if (!adapter || checked === adapter.discoverable)
+                    return;
+                adapter.discoverable = checked;
+                checked = Qt.binding(() => BluetoothStatus.adapter?.discoverable ?? false);
             }
         }
 
@@ -193,72 +168,88 @@ ContentPage {
         // gjs bridge process never spawns, its D-Bus hold is released, and
         // every surface (EarbudsControlService, battery breakdown, popups)
         // falls back to the generic BlueZ controls.
-        SoundTile {
-            width: tiles.tileWidth
-            symbol: "earbuds"
-            title: Translation.tr("BudsLink earbud integration")
+        ConfigSwitch {
+            buttonIcon: "earbuds"
+            text: Translation.tr("BudsLink earbud integration")
+            description: Translation.tr("Enhanced Galaxy Buds battery and controls via the BudsLink companion. Off keeps generic Bluetooth controls.")
             checked: Config.options.bluetooth.budsLink.enabled
-            summary: checked ? Translation.tr("Galaxy Buds battery and controls through BudsLink")
-                : Translation.tr("Off · generic Bluetooth controls")
-            onToggled: value => Config.options.bluetooth.budsLink.enabled = value
+            onCheckedChanged: Config.options.bluetooth.budsLink.enabled = checked
+        }
+
+        InfoRow {
+            label: Translation.tr("Adapter")
+            value: {
+                const id = BluetoothStatus.adapterId;
+                const name = BluetoothStatus.adapterName;
+                if (id.length === 0)
+                    return name;
+                return name.length > 0 ? `${name} (${id})` : id;
+            }
+        }
+
+        InfoRow {
+            label: Translation.tr("Hardware address")
+            value: BluetoothStatus.adapterAddress
         }
     }
 
-    NetworkListPane {
-        Layout.fillWidth: true
-        visible: connectedRepeater.count > 0
-        symbol: "bluetooth_connected"
+    ContentSection {
+        icon: "bluetooth_connected"
         title: Translation.tr("Connected")
-        subtitle: connectedRepeater.count === 1 ? Translation.tr("1 device")
-            : Translation.tr("%1 devices").arg(connectedRepeater.count)
+        visible: connectedRepeater.count > 0
 
-        Repeater {
-            id: connectedRepeater
-            model: ScriptModel {
-                values: BluetoothStatus.connectedDevices
-            }
-
-            delegate: BluetoothConnectedDeviceDelegate {
-                isFirst: index === 0
-                isLast: index === connectedRepeater.count - 1
-                onOpenHardwareSettings: mac => root.openEarbudsSettings(mac)
-            }
-        }
-    }
-
-    // ── nearby and paired: side by side when there is room ──
-    GridLayout {
-        id: lists
-        Layout.fillWidth: true
-        columns: lists.width >= 1000 ? 2 : 1
-        columnSpacing: 12
-        rowSpacing: 12
-        readonly property real paneWidth: (lists.width - lists.columnSpacing * (lists.columns - 1)) / lists.columns
-
-        NetworkListPane {
+        ColumnLayout {
             Layout.fillWidth: true
-            Layout.preferredWidth: lists.paneWidth
-            Layout.alignment: Qt.AlignTop
-            visible: BluetoothStatus.enabled
-            symbol: "bluetooth_searching"
-            title: Translation.tr("Nearby devices")
-            subtitle: BluetoothStatus.discovering ? Translation.tr("Scanning…")
-                : nearbyRepeater.count === 1 ? Translation.tr("1 device in range")
-                : Translation.tr("%1 devices in range").arg(nearbyRepeater.count)
-            empty: nearbyRepeater.count === 0
-            emptyText: Translation.tr("Nothing new found yet. Put the other device in pairing mode.")
-            actions: SoundPaneAction {
-                symbol: BluetoothStatus.discovering ? "stop" : "refresh"
-                label: BluetoothStatus.discovering ? Translation.tr("Stop") : Translation.tr("Scan")
-                onClicked: {
-                    if (BluetoothStatus.discovering) {
-                        scanLimit.stop();
-                        BluetoothStatus.stopDiscovery();
-                    } else {
-                        root.scan();
-                    }
+            spacing: 4
+
+            Repeater {
+                id: connectedRepeater
+                model: ScriptModel {
+                    values: BluetoothStatus.connectedDevices
+                }
+
+                delegate: BluetoothConnectedDeviceDelegate {
+                    isFirst: index === 0
+                    isLast: index === connectedRepeater.count - 1
                 }
             }
+        }
+    }
+
+    ContentSection {
+        icon: "bluetooth_searching"
+        title: Translation.tr("Nearby devices")
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 8
+
+            StyledText {
+                Layout.fillWidth: true
+                text: BluetoothStatus.discovering ? Translation.tr("Scanning…")
+                    : Translation.tr("%1 devices in range").arg(nearbyRepeater.count)
+                font.pixelSize: Appearance.font.pixelSize.smaller
+                color: Appearance.colors.colSubtext
+            }
+
+            RippleButtonWithIcon {
+                enabled: BluetoothStatus.enabled
+                materialIcon: BluetoothStatus.discovering ? "stop" : "refresh"
+                mainText: BluetoothStatus.discovering ? Translation.tr("Stop")
+                    : Translation.tr("Scan")
+                onClicked: {
+                    if (BluetoothStatus.discovering)
+                        BluetoothStatus.stopDiscovery();
+                    else
+                        BluetoothStatus.startDiscovery();
+                }
+            }
+        }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            visible: BluetoothStatus.enabled
+            spacing: 4
 
             Repeater {
                 id: nearbyRepeater
@@ -277,17 +268,24 @@ ContentPage {
             }
         }
 
-        NetworkListPane {
+        StyledText {
             Layout.fillWidth: true
-            Layout.preferredWidth: lists.paneWidth
-            Layout.alignment: Qt.AlignTop
-            symbol: "devices"
-            title: Translation.tr("Paired devices")
-            subtitle: pairedRepeater.count === 0 ? Translation.tr("None waiting")
-                : Translation.tr("%1 not connected").arg(pairedRepeater.count)
-            empty: pairedRepeater.count === 0
-            emptyText: connectedRepeater.count > 0 ? Translation.tr("Everything paired is connected.")
-                : Translation.tr("No devices are paired yet.")
+            Layout.topMargin: 8
+            horizontalAlignment: Text.AlignHCenter
+            visible: BluetoothStatus.enabled && nearbyRepeater.count === 0
+            text: Translation.tr("Nothing new found yet. Put the other device in pairing mode.")
+            font.pixelSize: Appearance.font.pixelSize.smaller
+            color: Appearance.colors.colSubtext
+        }
+    }
+
+    ContentSection {
+        icon: "devices"
+        title: Translation.tr("Paired devices")
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 4
 
             Repeater {
                 id: pairedRepeater
@@ -304,6 +302,16 @@ ContentPage {
                     isLast: index === pairedRepeater.count - 1
                 }
             }
+        }
+
+        StyledText {
+            Layout.fillWidth: true
+            horizontalAlignment: Text.AlignHCenter
+            visible: pairedRepeater.count === 0
+            text: connectedRepeater.count > 0 ? Translation.tr("Everything paired is connected.")
+                : Translation.tr("No devices are paired yet.")
+            font.pixelSize: Appearance.font.pixelSize.smaller
+            color: Appearance.colors.colSubtext
         }
     }
 }

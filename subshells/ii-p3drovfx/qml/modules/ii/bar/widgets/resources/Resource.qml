@@ -64,8 +64,8 @@ Item {
 
             TextMetrics {
                 id: fullPercentageTextMetrics
-                text: "100%"
-                font: percentageText.font
+                text: "100"
+                font.pixelSize: Appearance.font.pixelSize.small
             }
 
             StyledText {

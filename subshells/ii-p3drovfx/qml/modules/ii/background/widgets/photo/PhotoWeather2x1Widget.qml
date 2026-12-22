@@ -199,7 +199,7 @@ AbstractBackgroundWidget {
 
                         StyledText {
                             text: {
-                                const humidity = (root.currentData && root.currentData.humidity !== undefined) ? String(root.currentData.humidity) : "";
+                                const humidity = (root.currentData && root.currentData.humidity !== undefined) ? String(root.currentData.humidity).replace("%", "") : "";
                                 const city = (root.currentData && root.currentData.city) ? root.currentData.city : "";
                                 if (humidity && city) {
                                     return Translation.tr("Humidity %1% in %2").arg(humidity).arg(city);
@@ -256,6 +256,7 @@ AbstractBackgroundWidget {
     PhotoDropArea {
         anchors.fill: outerBorder
         entryName: root.configEntryName
+        empty: root.cleanSource === ""
         instanceId: root.widgetInstance?.id ?? ""
         radius: outerBorder.radius
     }

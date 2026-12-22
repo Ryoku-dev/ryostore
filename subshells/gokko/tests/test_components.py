@@ -91,6 +91,14 @@ class ComponentContract(unittest.TestCase):
             self.assertNotIn(colour, backdrop)
         self.assertIn("gl.recap(); settle.restart();", backdrop)
 
+    def test_spotlight_glass_shows_the_windows_behind_it(self):
+        bar = (ITEM / "qml/macshell/MacBar.qml").read_text()
+        spotlight = bar[bar.index("id: spotWin"):]
+        self.assertRegex(spotlight, r"id: spotBackdrop\s+active: root\.liquidActive")
+        self.assertEqual(spotlight.count("GGlass { anchors.fill: parent; gx: spg;"), 6)
+        # the widget material samples the wallpaper only
+        self.assertNotIn("WidgetMaterial.qml", bar)
+
     def test_menu_bar_has_no_background_surface(self):
         bar = (ITEM / "qml/macshell/MacBar.qml").read_text()
         self.assertNotIn("id: barGlassStrip", bar)

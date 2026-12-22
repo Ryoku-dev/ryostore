@@ -16,8 +16,6 @@ Rectangle {
     id: root
 
     property string symbol: ""
-    property url customLogoSource: ""
-    property url customLogoFallback: ""
     property var shape: MaterialShape.Shape.Cookie9Sided
     property string title: ""
     property string summary: ""
@@ -69,7 +67,6 @@ Rectangle {
         }
         radius: Appearance.rounding.verylarge - 6
         color: root.colPlate
-        clip: true
         Behavior on color { animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this) }
 
         ColumnLayout {
@@ -85,55 +82,16 @@ Rectangle {
                 Layout.fillWidth: true
                 spacing: 14
 
-                Item {
+                MaterialShapeWrappedMaterialSymbol {
                     Layout.alignment: Qt.AlignVCenter
-                    implicitWidth: 56
-                    implicitHeight: 56
-
-                    MaterialShapeWrappedMaterialSymbol {
-                        anchors.centerIn: parent
-                        visible: root.customLogoSource.toString().length === 0 && root.customLogoFallback.toString().length === 0
-                        text: root.symbol
-                        iconSize: 28
-                        padding: 14
-                        fill: root.checked ? 1 : 0
-                        shape: root.checked ? root.shape : MaterialShape.Shape.Circle
-                        color: root.checked ? root.colStrong : Appearance.colors.colSurfaceContainerHighest
-                        colSymbol: root.checked ? root.colOnStrong : Appearance.colors.colOnSurface
-                        Behavior on color { animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this) }
-                    }
-
-                    Item {
-                        anchors.fill: parent
-                        visible: root.customLogoSource.toString().length > 0 || root.customLogoFallback.toString().length > 0
-
-                        MaterialShape {
-                            anchors.fill: parent
-                            shape: root.checked ? root.shape : MaterialShape.Shape.Circle
-                            color: root.checked ? root.colStrong : Appearance.colors.colSurfaceContainerHighest
-                            Behavior on color { animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this) }
-                        }
-
-                        Image {
-                            id: customLogoImage
-                            anchors.centerIn: parent
-                            width: 34
-                            height: 34
-                            source: root.customLogoSource.toString().length > 0 ? root.customLogoSource : root.customLogoFallback
-                            sourceSize: Qt.size(96, 96)
-                            fillMode: Image.PreserveAspectFit
-                            asynchronous: true
-                            cache: false
-                            smooth: true
-                            mipmap: true
-                            opacity: root.checked ? 1.0 : 0.45
-                            onStatusChanged: {
-                                if (status === Image.Error && root.customLogoFallback.toString().length > 0 && source !== root.customLogoFallback)
-                                    source = root.customLogoFallback;
-                            }
-                            Behavior on opacity { animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this) }
-                        }
-                    }
+                    text: root.symbol
+                    iconSize: 28
+                    padding: 14
+                    fill: root.checked ? 1 : 0
+                    shape: root.checked ? root.shape : MaterialShape.Shape.Circle
+                    color: root.checked ? root.colStrong : Appearance.colors.colSurfaceContainerHighest
+                    colSymbol: root.checked ? root.colOnStrong : Appearance.colors.colOnSurface
+                    Behavior on color { animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this) }
                 }
 
                 ColumnLayout {
@@ -188,10 +146,9 @@ Rectangle {
             }
         }
 
-        Flow {
+        RowLayout {
             id: chipRow
             anchors.left: parent.left
-            anchors.right: parent.right
             anchors.bottom: parent.bottom
             anchors.margins: 12
             spacing: 6

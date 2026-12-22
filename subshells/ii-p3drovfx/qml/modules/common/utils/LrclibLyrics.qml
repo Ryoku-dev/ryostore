@@ -154,23 +154,6 @@ Item {
             .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
     }
 
-    function _parseVoicePrefix(rawText) {
-        const text = String(rawText ?? "").trim();
-        let m = /^(?:v1|1|m)\s*:\s*(.+)$/i.exec(text);
-        if (m)
-            return { text: m[1].trim(), voice: "v1", isBackground: false };
-        m = /^(?:v2|2|f)\s*:\s*(.+)$/i.exec(text);
-        if (m)
-            return { text: m[1].trim(), voice: "v2", isBackground: false };
-        m = /^(?:v1000|both|duet|d)\s*:\s*(.+)$/i.exec(text);
-        if (m)
-            return { text: m[1].trim(), voice: "both", isBackground: false };
-        m = /^(?:bg|background)\s*:\s*(.+)$/i.exec(text);
-        if (m)
-            return { text: m[1].trim(), voice: "", isBackground: true };
-        return { text, voice: "", isBackground: false };
-    }
-
     function parseTtmlLyrics(ttmlText) {
         if (!ttmlText)
             return [];
@@ -184,13 +167,6 @@ Item {
             const content = match[2];
 
             const beginMatch = /\bbegin=["']([^"']+)["']/i.exec(attrs);
-            const agentMatch = /\b(?:ttm:)?agent=["']([^"']+)["']/i.exec(attrs);
-            const pIsBg = /\b(?:ttm:)?role=["']x-bg["']/i.test(attrs);
-            const rawAgent = agentMatch ? agentMatch[1].trim().toLowerCase() : "";
-            const voice = rawAgent === "v1" ? "v1"
-                : rawAgent === "v2" ? "v2"
-                : (rawAgent === "v1000" || rawAgent === "both" || rawAgent === "all") ? "both"
-                : "";
             if (!beginMatch) {
                 const spanRegex = /<span\b([^>]*)>([\s\S]*?)<\/span>/gi;
                 let spanMatch;
@@ -199,13 +175,12 @@ Item {
                     const spanAttrs = spanMatch[1];
                     const spanContent = spanMatch[2];
                     const spanBegin = /\bbegin=["']([^"']+)["']/i.exec(spanAttrs);
-                    const spanIsBg = pIsBg || /\b(?:ttm:)?role=["']x-bg["']/i.test(spanAttrs);
                     if (spanBegin) {
                         foundSpan = true;
                         const t = parseTtmlTime(spanBegin[1]);
                         const text = decodeXmlEntities(spanContent.replace(/<[^>]+>/g, "")).trim();
                         if (text)
-                            parsed.push({ time: t, text, voice, isBackground: spanIsBg });
+                            parsed.push({ time: t, text });
                     }
                 }
                 if (foundSpan)
@@ -218,9 +193,7 @@ Item {
             if (text) {
                 parsed.push({
                     time,
-                    text,
-                    voice,
-                    isBackground: pIsBg
+                    text
                 });
             }
         }
@@ -281,13 +254,11 @@ Item {
             if (times.length === 0)
                 continue;
 
-            const stripped = root._parseVoicePrefix(rawLine.replace(timeTag, "").trim());
+            const text = rawLine.replace(timeTag, "").trim();
             for (const t of times) {
                 parsed.push({
                     time: t,
-                    text: stripped.text,
-                    voice: stripped.voice,
-                    isBackground: stripped.isBackground
+                    text
                 });
             }
         }

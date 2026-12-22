@@ -1,14 +1,16 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import shell.services as Services
+import "../../.."
 import "../../../ryoku"
+import "../../../modules/common"
 import "../../../modules/ii/background/widgets"
 
 // The ii-p3drovfx desktopWidgets entry: one instance per roster record. Ryoku's
 // WidgetSlot owns placement, lock, scale, the plate and the right-click menu;
 // this resolves the record's face through the upstream WidgetsRegistry and
-// creates it in preview mode, so the face never places, drags, persists or
-// menus itself. The face keeps its own look and reads its own options from the
+// creates it as `hosted`: a working widget that never places, drags, persists
+// or menus itself. The face keeps its own look and reads its own options from the
 // item's Config (background.widgets.<faceId>), which the shared options page
 // edits.
 Item {
@@ -31,6 +33,19 @@ Item {
     // A face draws its own cards and effects; the slot must not flatten it
     // into its generic layer, which would clip them to the face's box.
     readonly property bool managesOwnEffects: true
+
+    // One of ii's text fields on this screen has the keys (WidgetTextEntry).
+    // ponytail: every ii widget on the screen reports it, and the desktop
+    // counts them all in and out again.
+    readonly property bool editing: adapter.ready && adapter.screen !== null
+        && GlobalStates.widgetTypingOwner.startsWith(adapter.screen.name + "|")
+
+    // A click on the widget that none of its controls took.
+    function tapped(x, y) {
+        const face = adapter.faceItem;
+        if (typeof face?.tapAt === "function")
+            face.tapAt(x / adapter._scale, y / adapter._scale);
+    }
 
     // ii's singletons (DateTime, Appearance, the registry) build each other in
     // chains near QML's limit of ten nested creations; one first touched from
@@ -63,7 +78,7 @@ Item {
     readonly property int _screenW: adapter.screen ? adapter.screen.width : 1920
     readonly property int _screenH: adapter.screen ? adapter.screen.height : 1080
 
-    // isPreview is an initial value, so the face never runs a frame in its own
+    // hosted is an initial value, so the face never runs a frame in its own
     // placement mode. Its root takes no buttons, so a press falls through to
     // WidgetSlot's grip while the face's own controls keep their clicks.
     function create() {
@@ -77,7 +92,7 @@ Item {
         if (adapter.faceItem !== null)
             adapter.faceItem.destroy();
         adapter.faceItem = comp.createObject(faceHost, {
-            "isPreview": true,
+            "hosted": true,
             "draggable": false,
             "acceptedButtons": Qt.NoButton,
             "visible": true,
@@ -88,7 +103,22 @@ Item {
         });
         if (adapter.faceItem === null)
             console.warn("ii face", adapter.faceId, "could not be created:", comp.errorString());
+        else
+            adapter._countAs(adapter.faceId);
     }
+
+    // ii's settings pages and services ask its Config which widgets are out.
+    property string _countedAs: ""
+    function _countAs(id) {
+        if (adapter._countedAs === id)
+            return;
+        if (adapter._countedAs !== "")
+            Config.hostFace(adapter._countedAs, -1);
+        adapter._countedAs = id;
+        if (id !== "")
+            Config.hostFace(id, 1);
+    }
+    Component.onDestruction: adapter._countAs("")
 
     onFaceCompChanged: adapter.create()
     Component.onCompleted: {

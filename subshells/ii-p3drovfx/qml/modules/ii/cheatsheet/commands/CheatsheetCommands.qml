@@ -7,7 +7,6 @@ import "../../../common/widgets"
 import "../../../common/functions"
 import "../../../common/models"
 import "../../../../services"
-import "../../../../services/desktopTools"
 import Quickshell
 import Quickshell.Io
 import Qt.labs.folderlistmodel

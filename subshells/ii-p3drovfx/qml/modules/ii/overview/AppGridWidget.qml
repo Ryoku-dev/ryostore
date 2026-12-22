@@ -151,7 +151,6 @@ ColumnLayout {
 
             onClicked: {
                 AppUsage.recordLaunch(modelData.id);
-                WorkspaceHomes.markIntent();
                 modelData.execute();
                 GlobalStates.overviewOpen = false;
             }

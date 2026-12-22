@@ -16,9 +16,7 @@ Rectangle {
     property string title: ""
     property string description: ""
     property string help: ""
-    property bool navigation: false
-    property bool clickable: navigation
-    readonly property bool navigationHover: navigation && clickable && enabled && rowHover.hovered
+    property bool clickable: false
     default property alias control: controlHolder.data
     property alias below: belowHolder.data
 
@@ -38,8 +36,7 @@ Rectangle {
     topRightRadius: row.first ? row._outer : row._inner
     bottomLeftRadius: row.last ? row._outer : row._inner
     bottomRightRadius: row.last ? row._outer : row._inner
-    color: row.navigationHover ? Appearance.colors.colSecondaryContainer
-        : row.clickable && row.enabled && rowHover.hovered ? Appearance.colors.colLayer1Hover : Appearance.colors.colLayer1
+    color: row.clickable && row.enabled && rowHover.hovered ? Appearance.colors.colLayer1Hover : Appearance.colors.colLayer1
     opacity: row.enabled ? 1 : 0.45
 
     Behavior on color {
@@ -79,7 +76,7 @@ Rectangle {
                 visible: row.symbol.length > 0
                 text: row.symbol
                 iconSize: Appearance.font.pixelSize.larger
-                color: row.navigationHover ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnSurfaceVariant
+                color: Appearance.colors.colOnSurfaceVariant
             }
 
             ColumnLayout {
@@ -92,7 +89,7 @@ Rectangle {
                     // Long unbroken names (calendar ids, emails) break anywhere.
                     wrapMode: Text.Wrap
                     font.pixelSize: Appearance.font.pixelSize.normal
-                    color: row.navigationHover ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer1
+                    color: Appearance.colors.colOnLayer1
                 }
                 StyledText {
                     Layout.fillWidth: true
@@ -101,7 +98,7 @@ Rectangle {
                     // Long unbroken names (calendar ids, emails) break anywhere.
                     wrapMode: Text.Wrap
                     font.pixelSize: Appearance.font.pixelSize.smaller
-                    color: row.navigationHover ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colSubtext
+                    color: Appearance.colors.colSubtext
                 }
             }
 
@@ -130,16 +127,6 @@ Rectangle {
                 id: controlHolder
                 Layout.alignment: Qt.AlignVCenter
                 spacing: 4
-            }
-
-            Loader {
-                active: row.navigation
-                visible: active
-                sourceComponent: MaterialSymbol {
-                    text: "chevron_right"
-                    iconSize: 24
-                    color: row.navigationHover ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer1
-                }
             }
         }
 

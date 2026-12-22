@@ -16,9 +16,6 @@ preview = "preview.webp"
 official = true
 screenshots = []
 
-downloadPaused = true
-downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
-
 [requires]
 qmlModules = ["org.kde.kirigami", "org.kde.syntaxhighlighting"]
 

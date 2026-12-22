@@ -2,7 +2,6 @@ import "../../.."
 import "../../../services"
 import "../../common"
 import "../../common/widgets"
-import "../dynamicIsland/core"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -37,11 +36,9 @@ Scope {
     readonly property bool popupOnLeftSide: BarPlacement.vertical && !BarPlacement.bottom
     readonly property bool popupOnRightSide: !BarPlacement.vertical || BarPlacement.bottom
 
-    readonly property bool ownedByIsland: PanelFamily.isIi && IslandPolicy.ownsPhoneCall
-
     LazyLoader {
         id: popupLoader
-        active: !root.ownedByIsland && PhoneCallService.active && !root.hiddenForThisCall
+        active: PhoneCallService.active && !root.hiddenForThisCall
 
         component: PanelWindow {
             id: popupWindow

@@ -142,6 +142,7 @@ Item {
             anchors.topMargin: window.s(2)
             anchors.bottomMargin: -window.s(2)
             radius: width / 2
+            design: "native"
             color: Qt.rgba(0, 0, 0, 0.16)
             visible: !powerGlass.active
             z: -1
@@ -151,6 +152,7 @@ Item {
             id: powerBtnRect
             anchors.fill: parent
             radius: width / 2
+            design: "native"
 
             scale: pwrMa.pressed ? 0.95 : (pwrMa.containsMouse ? 1.05 : 1.0)
             Behavior on scale { enabled: window.visible; NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
@@ -177,6 +179,7 @@ Item {
             HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: parent.radius
+                design: "native"
                 visible: !powerGlass.active
                 opacity: window.currentPower ? ThemeBackend.elementOpacity : 0.0
                 Behavior on opacity { enabled: window.powerAnimAllowed && window.visible; NumberAnimation { duration: 800; easing.type: Easing.InOutQuint } }

@@ -33,6 +33,10 @@ AbstractWidget {
     }
     readonly property bool interactionLocked: pinned || (_positionsLocked && !editModeActive)
     property bool isPreview: false
+    // On Ryoku's desktop: a working widget, but its slot places, drags, scales
+    // and menus it, so this file stays out of all of that as for a preview.
+    property bool hosted: false
+    readonly property bool hostPlaced: root.isPreview || root.hosted
     /**
      * Set by the host while windows cover the desktop. Widgets must not keep the layer
      * busy then: it is full screen, so any repeating Timer, seconds SystemClock, endless
@@ -52,7 +56,7 @@ AbstractWidget {
     property var widgetSizes: ({})
     property int widgetSizesVersion: 0
     property var configEntry: widgetInstance !== null ? widgetInstance : (Config.options.background.widgets[configEntryName] || null)
-    property string placementStrategy: isPreview ? "free" : (widgetInstance !== null ? (widgetInstance.placementStrategy || "free") : (configEntry ? configEntry.placementStrategy : "free"))
+    property string placementStrategy: hostPlaced ? "free" : (widgetInstance !== null ? (widgetInstance.placementStrategy || "free") : (configEntry ? configEntry.placementStrategy : "free"))
     property string lockBehavior: widgetInstance ? (widgetInstance.lockBehavior || "hide") : "hide"
     property bool visibleWhenLocked: lockBehavior === "keep" || lockBehavior === "custom" || lockBehavior === "center" || lockBehavior === "lockOnly"
     // The lock layout: the real lock once its wallpaper has centred, or Edit
@@ -80,7 +84,7 @@ AbstractWidget {
     }
 
     readonly property var centeredWidgetsList: {
-        if (backgroundScope && backgroundScope.widgetSyncVersion !== undefined) {
+        if (typeof backgroundScope !== "undefined" && backgroundScope.widgetSyncVersion !== undefined) {
             backgroundScope.widgetSyncVersion; // dependency to force re-evaluation
         }
         return getCenteredWidgetsList() ?? [];
@@ -263,8 +267,8 @@ AbstractWidget {
     // entry is dropped, which is the only reason there is anything left on
     // screen to animate out.
     property bool exiting: false
-    property bool entryDone: isPreview
-    property real entryProgress: isPreview ? 1 : 0
+    property bool entryDone: hostPlaced
+    property real entryProgress: hostPlaced ? 1 : 0
     Behavior on entryProgress {
         animation: Appearance.animation.elementMoveEnter.numberAnimation.createObject(root)
     }
@@ -294,9 +298,10 @@ AbstractWidget {
     }
 
     readonly property real lifecycleOpacity: root.entryProgress * root.exitProgress
-    // 0.86 → 1 on the way in, and 1 → 0.82 on the way out: expressive enough to
-    // read cleanly as arriving alongside moving widgets without overshooting.
-    readonly property real lifecycleScale: (0.86 + 0.14 * root.entryProgress)
+    // 0.92 → 1 on the way in, and 1 → 0.82 on the way out: enough to read as
+    // arriving and leaving without turning into a bounce. The way out is the
+    // larger of the two on purpose - it is over in half the time.
+    readonly property real lifecycleScale: (0.92 + 0.08 * root.entryProgress)
         * (0.82 + 0.18 * root.exitProgress)
 
     // The delegate hands the instance (the saved position) over only once its
@@ -306,16 +311,13 @@ AbstractWidget {
     property bool _instanceWaitExpired: false
     Timer {
         interval: 3000
-        running: !root.isPreview && root.widgetInstance === null && !root._instanceWaitExpired
+        running: !root.hostPlaced && root.widgetInstance === null && !root._instanceWaitExpired
         onTriggered: root._instanceWaitExpired = true
     }
     Timer {
         id: entryTimer
-        // At least 16ms so the newly loaded item paints at opacity 0 before
-        // entryProgress animates 0 -> 1 (avoids first-frame pop-in) and stays
-        // aligned with moving widgets' staggerTimer.
-        interval: Math.max(16, root.staggerDelay)
-        running: !root.isPreview && !root.entryDone && !GlobalStates.presetHoldMotion
+        interval: Math.max(1, root.staggerDelay)
+        running: !root.hostPlaced && !root.entryDone && !GlobalStates.presetHoldMotion
             && (root.widgetInstance !== null || root._instanceWaitExpired)
         repeat: false
         onTriggered: {
@@ -324,8 +326,8 @@ AbstractWidget {
         }
     }
     property bool _pendingPosition: false
-    property real targetX: isPreview ? 0 : (forceCenter ? centeringX : ((placementStrategy === "free" || placementStrategy === "draggable") ? WidgetDragMath.clamp(widgetInstance !== null ? widgetInstance.x : (configEntry ? configEntry.x : 0), dragMinimumX(), dragMaximumX()) : calculatedX))
-    property real targetY: isPreview ? 0 : (forceCenter ? centeringY : ((placementStrategy === "free" || placementStrategy === "draggable") ? WidgetDragMath.clamp(widgetInstance !== null ? widgetInstance.y : (configEntry ? configEntry.y : 0), dragMinimumY(), dragMaximumY()) : calculatedY))
+    property real targetX: hostPlaced ? 0 : (forceCenter ? centeringX : ((placementStrategy === "free" || placementStrategy === "draggable") ? WidgetDragMath.clamp(widgetInstance !== null ? widgetInstance.x : (configEntry ? configEntry.x : 0), dragMinimumX(), dragMaximumX()) : calculatedX))
+    property real targetY: hostPlaced ? 0 : (forceCenter ? centeringY : ((placementStrategy === "free" || placementStrategy === "draggable") ? WidgetDragMath.clamp(widgetInstance !== null ? widgetInstance.y : (configEntry ? configEntry.y : 0), dragMinimumY(), dragMaximumY()) : calculatedY))
     property bool isDraggingOrSettling: false
 
     // Pointer coordinates and rendered coordinates are intentionally separate.
@@ -401,8 +403,8 @@ AbstractWidget {
     property real _lastGridX: 0     // last committed grid cell x
     property real _lastGridY: 0     // last committed grid cell y
 
-    onIsPreviewChanged: {
-        if (isPreview) {
+    onHostPlacedChanged: {
+        if (hostPlaced) {
             root.x = 0;
             root.y = 0;
         }
@@ -417,7 +419,7 @@ AbstractWidget {
     // of a dragged selection was committed wherever its animation had got to.
     property bool _positionAnimReady: false
     Component.onCompleted: {
-        if (root.isPreview) {
+        if (root.hostPlaced) {
             root.x = 0;
             root.y = 0;
         } else {
@@ -432,7 +434,7 @@ AbstractWidget {
         repeat: false
         onTriggered: {
             root._pendingPosition = false;
-            if (!root.isDragging && !root.isDraggingOrSettling && !root.isPreview) {
+            if (!root.isDragging && !root.isDraggingOrSettling && !root.hostPlaced) {
                 if (root.x !== root.targetX) root.x = root.targetX;
                 if (root.y !== root.targetY) root.y = root.targetY;
             }
@@ -445,7 +447,7 @@ AbstractWidget {
         repeat: false
         onTriggered: {
             root.isDraggingOrSettling = false;
-            if (!root.isPreview) {
+            if (!root.hostPlaced) {
                 if (root.x !== root.targetX) root.x = root.targetX;
                 if (root.y !== root.targetY) root.y = root.targetY;
             }
@@ -494,12 +496,12 @@ AbstractWidget {
     // activeWidgets entry and applied as a visual Item scale around the centre.
     readonly property bool _positionsLocked: Config.options.background.widgets.lockWidgetPositions ?? false
     readonly property var _scaleSection: Config.options.background.widgets[configEntryName] ?? null
-    readonly property bool _scaleHandleAvailable: !isPreview && draggable && !interactionLocked && widgetInstance !== null
+    readonly property bool _scaleHandleAvailable: !hostPlaced && draggable && !interactionLocked && widgetInstance !== null
     // The menu is Edit Mode's, and it is offered for a PINNED widget too: the
     // row that unpins it lives in there, so gating it on `interactionLocked`
     // the way the resize grip is would make a pinned widget unpinnable from
     // the desktop.
-    readonly property bool _menuHandleAvailable: !isPreview && widgetInstance !== null && editModeActive
+    readonly property bool _menuHandleAvailable: !hostPlaced && widgetInstance !== null && editModeActive
     // The factor the widget is persisted at, whichever path stores it - what
     // the menu's Size row reads and steps from.
     readonly property real committedScaleFactor: _usesWidgetSizeKey
@@ -513,7 +515,7 @@ AbstractWidget {
     readonly property var _widgetSizeConsumers: ({
         "android_search_bar": true, "at_a_glance": true,
         "todo_focus": true, "todo_board": true, "todo_column": true, "timer_pomodoro": true, "timer_stopwatch": true, "timer_countdown": true, "translator_widget": true, "water_glass": true, "phone_key": true, "phone_deck": true, "phone_tower": true, "send_drop": true, "session_grid": true,
-        "wellbeing_screen_ring": true, "wellbeing_limits": true, "wellbeing_bedtime": true, "wellbeing_vitals": true, "wellbeing_break": true, "wellbeing_day": true, "people_birthday": true, "people_birthdays": true, "people_holiday": true, "people_countdowns": true, "people_favorites": true, "home_devices": true, "github_contributions_2x1": true, "github_contributions_1x2": true,
+        "wellbeing_screen_ring": true, "wellbeing_limits": true, "wellbeing_bedtime": true, "wellbeing_vitals": true, "wellbeing_break": true, "wellbeing_day": true, "people_birthday": true, "people_birthdays": true, "people_holiday": true, "people_countdowns": true, "people_favorites": true, "home_devices": true,
         "weather_pattern": true, "weather_silhouette": true, "weather_strip": true, "weather_dial": true, "weather_monolith": true, "weather_daylight": true, "weather_ranges": true, "weather_ribbon": true, "weather_collage": true,
         "converter_2x1": true, "shelf_1x1": true, "shelf_2x1": true, "shelf_1x2": true, "favorites_1x1": true, "favorites_row": true, "search_pixel": true, "search_shortcuts": true,
         "calendar_date_banner": true, "calendar_date_shapes": true, "calendar_date_stack": true,
@@ -525,7 +527,7 @@ AbstractWidget {
         "clock_hour_shape": true, "clock_bloom": true, "clock_capsule": true, "clock_dome": true, "clock_totem": true,
         "clock_type_width": true, "compact_media": true, "concentric_clock": true,
         "grid_card_clock": true, "media_cd": true, "media_cover": true, "media_deck": true,
-        "media_halo": true, "media_lyrics": true, "media_poster": true, "month_clock": true,
+        "media_halo": true, "media_poster": true, "month_clock": true,
         "photo_1x1": true, "photo_plain_1x1": true, "photo_plain_1x2": true,
         "photo_plain_2x1": true, "resource_cpu_pill": true, "resource_disk_pill": true,
         "resource_columns": true, "resource_fill_cards": true, "resource_tiles": true, "resource_nothing_cpu": true,
@@ -741,7 +743,7 @@ AbstractWidget {
             x = WidgetDragMath.clamp(x - (width - widthBefore) / 2, dragMinimumX(), dragMaximumX());
             y = WidgetDragMath.clamp(y - (height - heightBefore) / 2, dragMinimumY(), dragMaximumY());
         } else {
-            if (isPreview || widgetInstance === null)
+            if (hostPlaced || widgetInstance === null)
                 return;
             const rounded = Math.round(target * 100) / 100;
             Config.updateWidgetScale(widgetInstance.id, rounded, monitorName, lockLookHere);
@@ -887,14 +889,14 @@ AbstractWidget {
             if (root.exiting)
                 root.exitProgress = 0;
             if (root._pendingPosition) {
-                staggerTimer.interval = Math.max(16, root.staggerDelay);
+                staggerTimer.interval = Math.max(1, root.staggerDelay);
                 staggerTimer.restart();
             }
         }
     }
 
     onTargetXChanged: {
-        if (!isDragging && !root.isDraggingOrSettling && !root.isPreview) {
+        if (!isDragging && !root.isDraggingOrSettling && !root.hostPlaced) {
             if (GlobalStates.presetHoldMotion && root.entryDone) {
                 root._pendingPosition = true;
             } else if (!root.entryDone) {
@@ -910,7 +912,7 @@ AbstractWidget {
         }
     }
     onTargetYChanged: {
-        if (!isDragging && !root.isDraggingOrSettling && !root.isPreview) {
+        if (!isDragging && !root.isDraggingOrSettling && !root.hostPlaced) {
             if (GlobalStates.presetHoldMotion && root.entryDone) {
                 root._pendingPosition = true;
             } else if (!root.entryDone) {
@@ -933,10 +935,7 @@ AbstractWidget {
         if (lockLayoutActive && !visibleWhenLocked) return 0;
         return 1;
     }
-    // Entry/exit opacity (`lifecycleOpacity`) is applied by WidgetDelegate's
-    // loader so subclasses that override `opacity` for lock visibility never
-    // bypass it and widgets that inherit it never double-multiply it.
-    opacity: lockOpacity
+    opacity: lockOpacity * lifecycleOpacity
     Behavior on opacity {
         // See `exitProgress`: while the widget is leaving, that scalar is the
         // one animation of the movement and this one would only lag behind it.
@@ -1318,7 +1317,7 @@ AbstractWidget {
         return targetYVal;
     }
 
-    draggable: !isPreview && !interactionLocked && (placementStrategy === "free" || placementStrategy === "draggable")
+    draggable: !hostPlaced && !interactionLocked && (placementStrategy === "free" || placementStrategy === "draggable")
     drag.target: undefined
     drag.threshold: 4
     preventStealing: true
@@ -1342,7 +1341,7 @@ AbstractWidget {
             return;
         }
         const canvas = findCanvas(root.parent);
-        if (isPreview || !_dragMovementActive || releaseRemovesWidget(mouse)) {
+        if (hostPlaced || !_dragMovementActive || releaseRemovesWidget(mouse)) {
             // A press that never became a drag still told the canvas it
             // started: hand the group bounds back without a commit. A drop
             // that removes the widget commits nothing either.
@@ -1450,7 +1449,7 @@ AbstractWidget {
     // moving a widget cannot disagree about what gets persisted or what an
     // undo reverses.
     function commitPlacement(newX, newY) {
-        if (isPreview)
+        if (hostPlaced)
             return;
         // Written to the surface being shown: the lock fork on the Lockscreen
         // tab, the desktop's placement otherwise.
@@ -1476,7 +1475,7 @@ AbstractWidget {
     // canvas knows what a menu about this widget looks like. Nothing listens
     // yet; Edit Mode's widget menu will. Canvas coordinates.
     function requestContextMenu(localX, localY) {
-        if (isPreview || widgetInstance === null)
+        if (hostPlaced || widgetInstance === null)
             return;
         const canvas = findCanvas(root.parent);
         if (!canvas || !canvas.contextMenuRequested)
@@ -1526,7 +1525,7 @@ AbstractWidget {
         function onReadyChanged() { refreshPlacementIfNeeded() }
     }
     function refreshPlacementIfNeeded() {
-        if (isPreview) return;
+        if (hostPlaced) return;
         if (!Config.ready) return;
         if ((root.placementStrategy === "free" || root.placementStrategy === "draggable") && !root.needsColText) return;
         leastBusyRegionProc.wallpaperPath = root.wallpaperPath;

@@ -8,12 +8,11 @@ import QtQuick.Controls.Material
 import "../../modules/common/functions"
 import "."
 import "TimetableHelpers.js" as H
-import "EventTimeline.js" as Timeline
 
 Item {
     id: root
 
-    readonly property real spacing: 0
+    property real spacing: 8
     property string viewMode: "week"
 
     readonly property bool eventPopupVisible: eventSidebar.open
@@ -22,13 +21,13 @@ Item {
     property int startMinute: 0
     property int endHour: 24
     property int slotDuration: 60 // in minutes
-    readonly property list<int> slotHeightSteps: [64, 80, 96, 120, 144, 168, 192]
-    property int slotHeight: 96
-    readonly property int paneGap: 10
-    readonly property int dayHeaderHeight: 44
-    property int timeColumnWidth: 78
+    readonly property list<int> slotHeightSteps: [96, 120, 144, 168, 192]
+    readonly property int comfortableSlotHeight: 168
+    readonly property int slotHeightStateVersion: 1
+    property int slotHeight: Persistent.states.cheatsheet.timetableSlotHeight
+    property int timeColumnWidth: 56
     property real maxContentWidth: 1600
-    property real navBarHeight: 62
+    property real navBarHeight: 56
 
     readonly property int totalSlots: Math.floor(((endHour * 60) - (startHour * 60 + startMinute)) / slotDuration)
     readonly property real pixelsPerMinute: slotHeight / slotDuration
@@ -41,17 +40,20 @@ Item {
     readonly property int visibleAllDayRows: Math.min(root.maxHeaderChipCount, root.allDayExpanded ? root.expandedAllDayRows : root.collapsedAllDayRows)
     readonly property bool hasExpandableAllDayLane: root.maxHeaderChipCount > root.collapsedAllDayRows
     readonly property int allDayExpanderHeight: 28
-    readonly property real headerHeight: root.dayHeaderHeight + (root.visibleAllDayRows > 0
-        ? 16 + root.visibleAllDayRows * (allDayChipHeight + allDayChipSpacing) - allDayChipSpacing
-            + (root.hasExpandableAllDayLane ? root.allDayExpanderHeight + root.allDayChipSpacing : 0)
-        : 0)
+    property real headerHeight: 64
+        + (root.visibleAllDayRows > 0 ? root.visibleAllDayRows * (allDayChipHeight + allDayChipSpacing) + 8 : 0)
+        + (root.hasExpandableAllDayLane ? root.allDayExpanderHeight + root.allDayChipSpacing : 0)
     property real currentTimeY: -1
     property bool initialScrollApplied: false
     property bool sportsEnabled: false
+    property int loadedDayCount: 0
+    // See MonthView.incubateAsync.
+    property bool incubateAsync: true
     property string requestedSportsRange: ""
-    readonly property int visibleDayCount: root.viewMode === "threeDay" ? 3 : 7
+    readonly property int visibleDayCount: root.viewMode === "day" ? 1 : (root.viewMode === "threeDay" ? 3 : 7)
     property date viewWeekStart: root.rangeStartFor(DateTime.clock.date)
     property bool followingCurrentWeek: true
+    property int entranceKey: 0
     property real weekOpacity: 1
     property real weekShiftX: 0
     property real zoomWheelAccumulator: 0
@@ -62,7 +64,7 @@ Item {
     property bool ctrlPressed: false
     readonly property bool hintsVisible: root.showShortcutHints || root.ctrlPressed
     readonly property int dayCount: root.days?.length ?? 0
-    readonly property bool initialLoadComplete: root.componentReady && root.dayCount > 0
+    readonly property bool initialLoadComplete: root.dayCount > 0 && root.loadedDayCount >= root.dayCount
     readonly property date currentWeekStart: root.rangeStartFor(DateTime.clock.date)
     readonly property date viewWeekEnd: H.addDays(root.viewWeekStart, root.visibleDayCount - 1)
     readonly property bool viewingCurrentWeek: H.startOfDay(DateTime.clock.date).getTime() >= H.startOfDay(root.viewWeekStart).getTime()
@@ -71,7 +73,10 @@ Item {
     readonly property real eventRailWidth: Math.max(300, Math.min(390, root.width * 0.29))
     readonly property real usableWidth: root.width - (eventSidebar.open ? root.eventRailWidth + 14 : 0)
     readonly property bool compactNav: root.usableWidth < 830
-    readonly property real dayColumnWidth: grid.columnWidth
+    readonly property real dayColumnWidth: {
+        let availableWidth = root.usableWidth > 0 ? root.usableWidth : maxContentWidth;
+        return Math.max(80, (availableWidth - timeColumnWidth - root.dayCount * spacing) / Math.max(1, root.dayCount));
+    }
     readonly property int currentDayIndex: {
         for (let index = 0; index < root.days.length; index++) {
             if (H.sameDate(root.days[index]?.sportsDate, DateTime.clock.date))
@@ -84,67 +89,103 @@ Item {
     implicitWidth: maxContentWidth
     implicitHeight: Math.min(navBarHeight + headerHeight + contentHeight, maxHeight)
 
-    property var pendingEdits: ({})
-    property string mutationError: ""
-    readonly property var timeline: Timeline.project(CalendarService.timelineEvents, root.viewWeekStart,
-        root.visibleDayCount, root.pendingEdits)
-
-    function setPending(key, change) {
-        const edits = Object.assign({}, root.pendingEdits);
-        if (change)
-            edits[key] = change;
-        else
-            delete edits[key];
-        root.pendingEdits = edits;
-    }
-
-    function finishMutation(key, reply) {
-        const change = root.pendingEdits[key];
-        if (!reply?.ok) {
-            root.setPending(key, null);
-            root.mutationError = reply?.error || Translation.tr("Could not save the calendar change.");
-        } else if (!reply.revision || CalendarService.snapshotRevision >= reply.revision) {
-            root.setPending(key, null);
-        } else if (change) {
-            root.setPending(key, Object.assign({}, change, { revision: reply.revision }));
+    Behavior on headerHeight {
+        NumberAnimation {
+            duration: Appearance.animation.elementMove.duration
+            easing.type: Appearance.animation.elementMove.type
+            easing.bezierCurve: Appearance.animation.elementMove.bezierCurve
         }
     }
+    // Pending moves: "uid|originalStartMs" -> { uid, start, end } in ms. A
+    // dropped event shows at its new slot while khal is still writing it, so
+    // the grid never flashes back to the old one.
+    property var pendingMoves: ({})
 
-    function dispatchFields(event, fields, scope) {
-        const key = Timeline.eventKey(event);
-        if (root.pendingEdits[key])
-            return;
-        const start = CalendarService.localDateFromIso(fields.start) ?? (fields.start ? new Date(fields.start) : null);
-        const end = CalendarService.localDateFromIso(fields.end) ?? (fields.end ? new Date(fields.end) : null);
-        const project = !event.repeatSymbol || scope === "this";
-        root.mutationError = "";
-        root.setPending(key, { key: Timeline.occurrenceKey(event),
-            start: project ? start : null, end: project ? end : null });
-        CalendarService.saveEventFields(event, fields, scope, reply => root.finishMutation(key, reply));
-    }
-
-    function deleteEvent(event, scope) {
-        if (!event?.uid || event.readOnly || event.optimistic)
-            return;
-        const key = Timeline.eventKey(event);
-        if (root.pendingEdits[key])
-            return;
-        root.mutationError = "";
-        root.setPending(key, { key: Timeline.occurrenceKey(event), remove: !event.repeatSymbol || scope === "this" });
-        CalendarService.deleteEventWithScope(event, scope, reply => root.finishMutation(key, reply));
-    }
-
-    function reconcile(revision) {
-        const edits = Object.assign({}, root.pendingEdits);
-        for (const key in edits) {
-            if (edits[key].revision && edits[key].revision <= revision)
-                delete edits[key];
+    // Calendar events with the pending moves applied, bucketed by day exactly
+    // like CalendarService.eventsByDay.
+    readonly property var calendarByDay: {
+        const base = CalendarService.eventsByDay;
+        const moves = root.pendingMoves;
+        if (Object.keys(moves).length === 0)
+            return base;
+        const map = {};
+        for (const key in base) {
+            for (const evt of base[key]) {
+                const origKey = root.eventKey(evt);
+                const pending = moves[origKey];
+                const shown = pending ? Object.assign({}, evt, {
+                    startDate: new Date(pending.start),
+                    endDate: new Date(pending.end),
+                    _origKey: origKey
+                }) : evt;
+                const dayKey = CalendarService.dayKey(shown.startDate);
+                if (!map[dayKey])
+                    map[dayKey] = [];
+                map[dayKey].push(shown);
+            }
         }
-        root.pendingEdits = edits;
+        for (const dayKey in map) {
+            map[dayKey].sort((a, b) => (CalendarService.isAllDayEvent(a) ? 0 : 1) - (CalendarService.isAllDayEvent(b) ? 0 : 1)
+                || a.startDate.getTime() - b.startDate.getTime());
+        }
+        return map;
+    }
+
+    // Identity of an event's stored occurrence, stable across projections.
+    function eventKey(eventData) {
+        if (!eventData?.startDate)
+            return "";
+        return eventData._origKey ?? (String(eventData.uid) + "|" + eventData.startDate.getTime());
+    }
+
+    // Every timed write goes through here so the grid shows the new range at
+    // once; the projection stays until the calendar confirms it.
+    function dispatchFields(eventData, fields, scope) {
+        CalendarService.saveEventFields(eventData, fields, scope);
+        const start = CalendarService.localDateFromIso(fields?.start);
+        const end = CalendarService.localDateFromIso(fields?.end);
+        if (!start || !end || !eventData?.startDate)
+            return;
+        const next = Object.assign({}, root.pendingMoves);
+        next[root.eventKey(eventData)] = { uid: String(eventData.uid), start: start.getTime(), end: end.getTime() };
+        root.pendingMoves = next;
+        pendingMovesTimer.restart();
+    }
+
+    // Drops each projection once the calendar lists the event at its new range,
+    // so a projection never outlives the write it stands for.
+    function pruneConfirmedMoves() {
+        const pending = root.pendingMoves;
+        const keys = Object.keys(pending);
+        if (keys.length === 0)
+            return;
+        const persisted = CalendarService.events ?? [];
+        const next = {};
+        for (const key of keys) {
+            const move = pending[key];
+            const confirmed = persisted.some(evt => String(evt.uid) === move.uid
+                && evt.startDate?.getTime() === move.start && evt.endDate?.getTime() === move.end);
+            if (!confirmed)
+                next[key] = move;
+        }
+        if (Object.keys(next).length === keys.length)
+            return;
+        root.pendingMoves = next;
+        if (Object.keys(next).length === 0)
+            pendingMovesTimer.stop();
+    }
+
+    // A write that never lands must not pin the grid to a projection: after this
+    // long the calendar's own state is shown again.
+    Timer {
+        id: pendingMovesTimer
+        interval: 15000
+        repeat: false
+        onTriggered: root.pendingMoves = ({})
     }
 
     readonly property var days: {
-        const timeline = root.timeline;
+        const calendarEvents = root.calendarByDay;
         // gamesForDate() reads a plain array, so depend explicitly on the
         // replacement that SportsService publishes after each refresh.
         const sportsGames = root.sportsEnabled ? SportsService.timetableGames : [];
@@ -155,17 +196,15 @@ Item {
             result.push({
                 name: Qt.formatDate(date, "dddd"),
                 date: date,
-                timed: timeline[i]?.timed ?? [],
-                events: timeline[i]?.allDay ?? [],
-                weekend: date.getDay() === 0 || date.getDay() === 6,
+                events: calendarEvents?.[H.dayKeyOf(date)] ?? [],
                 sportsDate: date,
                 sportsCount: games.length
             });
         }
         return result;
     }
-    readonly property int allDayChipHeight: 26
-    readonly property int allDayChipSpacing: 4
+    readonly property int allDayChipHeight: 36
+    readonly property int allDayChipSpacing: 6
     readonly property int maxHeaderChipCount: {
         if (!root.days || root.days.length === 0)
             return 0;
@@ -179,10 +218,48 @@ Item {
         return maxCount;
     }
 
+    // ─── Theme Colors ───
+    readonly property color todayHighlightFill: H.withOpacity(Appearance.colors.colPrimary, 0.12)
+    readonly property color dayBackgroundFill: H.withOpacity(Appearance.colors.colSecondary, 0.04)
+    readonly property color dayBackgroundFillVariant: H.withOpacity(Appearance.colors.colSecondary, 0.08)
+
+    // ─── State ───
     property var nextEventData: null
+    property real maxLogicalDistance: 1.0
+
+    // The grid's pointer state machine. It owns the live preview and the draft
+    // block, so nothing else in the grid tracks a drag.
+    TimetableGesture {
+        id: gestureState
+        dayCount: root.dayCount
+        dayStride: root.dayColumnWidth + root.spacing
+        pixelsPerMinute: root.pixelsPerMinute
+        gridStart: root.startHour * 60 + root.startMinute
+        gridEnd: root.endHour * 60
+        step: 15
+    }
+
+    readonly property TimetableGesture gesture: gestureState
+
+    // The host exposes this to Cheatsheet.qml so a day-grid selection keeps
+    // ownership of its pointer instead of switching the outer SwipeView tab.
+    property bool timetableDragActive: false
+
+    function setTimetableDragActive(active) {
+        root.timetableDragActive = active;
+        if (styledFlickable)
+            styledFlickable.interactive = !active;
+    }
 
     function clearGhostPreview() {
-        grid.draft = null;
+        root.gesture.clearDraft();
+    }
+
+    Connections {
+        target: root.gesture
+        function onBusyChanged() {
+            root.setTimetableDragActive(root.gesture.busy);
+        }
     }
 
     // ─── Helpers ───
@@ -194,24 +271,92 @@ Item {
     }
 
     function updateNextEvent() {
-        const now = Timeline.gridMinute(DateTime.clock.date, root.viewWeekStart);
-        const blocks = [].concat(...(root.days ?? []).map(day => day.timed));
-        const next = blocks.find(block => block.day * Timeline.dayMinutes + block.end > now) ?? blocks[0];
-        root.nextEventData = next ? { dayIndex: next.day, startMinutes: next.start, endMinutes: next.end } : null;
-    }
-
-    onDaysChanged: root.updateNextEvent()
-    Connections {
-        target: Persistent
-        function onCalendarSlotHeightChanged() {
-            root.slotHeight = Persistent.calendarSlotHeight;
+        if (!root.days || root.days.length === 0) {
+            root.nextEventData = null;
+            root.maxLogicalDistance = 1.0;
+            return;
         }
+
+        let now = DateTime.clock.date;
+        let currentDayIdx = root.currentDayIndex;
+        let nowTotalMins = currentDayIdx * 24 * 60 + (now.getHours() * 60 + now.getMinutes());
+
+        let bestDiff = Infinity;
+        let nextEvt = null;
+
+        for (let i = 0; i < root.days.length; i++) {
+            let events = (root.days[i]?.events ?? []).filter(event => !CalendarService.isAllDayEvent(event));
+            for (let evt of events) {
+                let startMins = H.eventStartMinutes(evt);
+                let endMins = H.eventEndMinutes(evt);
+                if (startMins === null)
+                    continue;
+                if (endMins === null)
+                    endMins = 24 * 60;
+
+                let evtStartTotal = i * 24 * 60 + startMins;
+                let evtEndTotal = i * 24 * 60 + endMins;
+
+                if (evtEndTotal > nowTotalMins) {
+                    let diff = Math.max(0, evtStartTotal - nowTotalMins);
+                    if (diff < bestDiff) {
+                        bestDiff = diff;
+                        nextEvt = {
+                            dayIndex: i,
+                            startMinutes: startMins,
+                            endMinutes: endMins
+                        };
+                    }
+                }
+            }
+        }
+
+        if (!nextEvt) {
+            let earliestTotal = Infinity;
+            for (let i = 0; i < root.days.length; i++) {
+                for (let evt of (root.days[i]?.events ?? []).filter(event => !CalendarService.isAllDayEvent(event))) {
+                    let startMins = H.eventStartMinutes(evt);
+                    if (startMins === null)
+                        continue;
+                    let evtStartTotal = i * 24 * 60 + startMins;
+                    if (evtStartTotal < earliestTotal) {
+                        earliestTotal = evtStartTotal;
+                        nextEvt = {
+                            dayIndex: i,
+                            startMinutes: startMins,
+                            endMinutes: H.eventEndMinutes(evt)
+                        };
+                    }
+                }
+            }
+        }
+
+        root.nextEventData = nextEvt;
+        if (!Config.options.calendar.timetable.proximityColorGradient || !nextEvt) {
+            root.maxLogicalDistance = 1.0;
+            return;
+        }
+
+        let maxDistance = 0;
+        for (let i = 0; i < root.days.length; i++) {
+            const events = (root.days[i]?.events ?? []).filter(event => !CalendarService.isAllDayEvent(event));
+            for (const event of events) {
+                const startMinutes = H.eventStartMinutes(event);
+                if (startMinutes === null)
+                    continue;
+                const dayDistance = i - nextEvt.dayIndex;
+                const hourDistance = (startMinutes - nextEvt.startMinutes) / 60.0;
+                maxDistance = Math.max(maxDistance, Math.sqrt(dayDistance * dayDistance + hourDistance * hourDistance));
+            }
+        }
+        root.maxLogicalDistance = Math.max(1.0, maxDistance);
     }
-    onPixelsPerMinuteChanged: root.updateCurrentTimeLine()
 
     function scrollToCurrentTime() {
-        if (!styledFlickable || styledFlickable.height <= 0)
+        if (!styledFlickable || styledFlickable.height <= 0) {
+            Qt.callLater(root.scrollToCurrentTime);
             return;
+        }
         let now = DateTime.clock.date;
         let diff = Math.max(0, (now.getHours() * 60 + now.getMinutes()) - (root.startHour * 60 + root.startMinute));
         let targetY = diff * root.pixelsPerMinute - (styledFlickable.height / 3);
@@ -237,12 +382,22 @@ Item {
         const focalY = Math.max(0, Math.min(styledFlickable.height, viewportY));
         const oldPixelsPerMinute = currentHeight / root.slotDuration;
         const focalMinutes = (styledFlickable.contentY + focalY) / oldPixelsPerMinute;
-        root.slotHeight = nextHeight;
-        Persistent.setCalendarSlotHeight(nextHeight);
+        Persistent.states.cheatsheet.timetableSlotHeight = nextHeight;
         Qt.callLater(() => {
             const targetY = focalMinutes * root.pixelsPerMinute - focalY;
             styledFlickable.contentY = Math.max(0, Math.min(targetY, styledFlickable.contentHeight - styledFlickable.height));
         });
+    }
+
+    function normalizeSlotHeight() {
+        if (Persistent.states.cheatsheet.timetableSlotHeightVersion < root.slotHeightStateVersion) {
+            Persistent.states.cheatsheet.timetableSlotHeight = root.comfortableSlotHeight;
+            Persistent.states.cheatsheet.timetableSlotHeightVersion = root.slotHeightStateVersion;
+            return;
+        }
+        if (root.slotHeightSteps.indexOf(root.slotHeight) >= 0)
+            return;
+        Persistent.states.cheatsheet.timetableSlotHeight = root.comfortableSlotHeight;
     }
 
     function maybeApplyInitialScroll() {
@@ -266,12 +421,41 @@ Item {
         onTriggered: root.maybeApplyInitialScroll()
     }
 
+    // While a drag hugs the top or bottom of the viewport the grid scrolls under
+    // it; the pointer keeps its place on the screen.
+    Timer {
+        id: gestureAutoScroll
+        interval: 16
+        repeat: true
+        running: root.gesture.active
+        onTriggered: {
+            const edge = 56;
+            const viewHeight = styledFlickable.height;
+            const viewportY = eventsRow.mapToItem(styledFlickable, 0, root.gesture.pointerY).y;
+            let speed = 0;
+            if (viewportY < edge)
+                speed = -18 * (edge - viewportY) / edge;
+            else if (viewportY > viewHeight - edge)
+                speed = 18 * (viewportY - (viewHeight - edge)) / edge;
+            if (speed === 0)
+                return;
+            const minY = -styledFlickable.topMargin;
+            const maxY = Math.max(minY, styledFlickable.contentHeight + styledFlickable.bottomMargin - viewHeight);
+            const next = Math.max(minY, Math.min(maxY, styledFlickable.contentY + speed));
+            const applied = next - styledFlickable.contentY;
+            if (Math.abs(applied) < 0.5)
+                return;
+            styledFlickable.contentY = next;
+            root.gesture.scrollBy(applied);
+        }
+    }
+
     // Leaving the editor for a day, an event or the sources ends the draft.
     Connections {
         target: eventSidebar
         function onModeChanged() {
             if (eventSidebar.mode !== "create")
-                root.clearGhostPreview();
+                root.gesture.clearDraft();
         }
     }
 
@@ -293,15 +477,6 @@ Item {
         eventSidebar.showDay(date);
     }
 
-    // The Dashboard's "Open event": show its week and its details.
-    function openEvent(event) {
-        if (!event?.startDate)
-            return;
-        root.goToWeek(event.startDate, 0);
-        eventSidebar.sportsListOnly = false;
-        eventSidebar.showEvent(event);
-    }
-
     function startCreate(date) {
         if (!CalendarService.canCreate)
             return;
@@ -311,13 +486,15 @@ Item {
 
     function rangeStartFor(date) {
         return root.viewMode === "week"
-            ? H.weekStartFor(date, Config.options?.time?.firstDayOfWeek ?? 1, Config.options?.cheatsheet?.timetableTodayFirst ?? false)
+            ? H.weekStartFor(date, Config.options.time.firstDayOfWeek, Config.options.cheatsheet.timetableTodayFirst)
             : H.startOfDay(date);
     }
 
     function weekRangeLabel(compact) {
         const start = root.viewWeekStart;
         const end = root.viewWeekEnd;
+        if (root.visibleDayCount === 1)
+            return Qt.formatDate(start, compact ? "d MMM yyyy" : "dddd, d MMMM yyyy");
         const sameMonth = start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth();
         const sameYear = start.getFullYear() === end.getFullYear();
         if (compact) {
@@ -343,6 +520,7 @@ Item {
         weekAnim.stop();
         root.weekShiftX = direction * 44;
         root.weekOpacity = 0;
+        root.entranceKey++;
         weekAnim.start();
     }
 
@@ -367,7 +545,6 @@ Item {
     function goToday() {
         root.followingCurrentWeek = true;
         root.goToWeek(DateTime.clock.date, 0);
-        root.scrollToCurrentTime();
     }
 
     function focusKeyboardDate(date) {
@@ -451,7 +628,7 @@ Item {
         if (ctrl) {
             if (event.key === Qt.Key_G && !event.isAutoRepeat) {
                 datePicker.purpose = "navigate";
-                datePicker.open(root.viewWeekStart, Translation.tr("Go to range"));
+                datePicker.open(root.viewWeekStart, root.viewMode === "day" ? Translation.tr("Go to day") : Translation.tr("Go to range"));
                 return true;
             }
             if (event.key === Qt.Key_B && !event.isAutoRepeat) {
@@ -520,8 +697,8 @@ Item {
     }
 
     function handleEscape() {
-        if (grid.busy) {
-            grid.cancelGesture();
+        if (root.gesture.busy) {
+            root.gesture.cancel();
             return true;
         }
         if (datePicker.opened) {
@@ -558,62 +735,92 @@ Item {
         return -1;
     }
 
-    function commitTiming(event, start, end, kind) {
-        if (!event?.uid || event.readOnly)
+    function isoForDayMinutes(date, minutes) {
+        const value = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        value.setMinutes(minutes);
+        return CalendarService.localIso(value, Qt.formatTime(value, "hh:mm"));
+    }
+
+    // Writes a moved or resized event's new range. A drag that ends where it
+    // began is a no-op, so it never touches the calendar.
+    function commitTiming(result) {
+        const event = result.target;
+        const date = root.days[result.day]?.sportsDate;
+        if (!event?.uid || !date)
             return;
-        const first = Timeline.gridDate(root.viewWeekStart, start);
-        const last = Timeline.gridDate(root.viewWeekStart, end);
-        if (last <= first || Math.abs(Timeline.gridMinute(first, root.viewWeekStart) - start) > 0.001
-                || Math.abs(Timeline.gridMinute(last, root.viewWeekStart) - end) > 0.001) {
-            root.mutationError = Translation.tr("This time range crosses an unavailable local time.");
+        if (result.day === result.originDay && result.start === result.originStart && result.end === result.originEnd)
             return;
-        }
         const fields = {
             allDay: false,
-            start: event.zoned ? first.toISOString() : Qt.formatDateTime(first, "yyyy-MM-ddTHH:mm:ss"),
-            end: event.zoned ? last.toISOString() : Qt.formatDateTime(last, "yyyy-MM-ddTHH:mm:ss")
+            start: root.isoForDayMinutes(date, result.start),
+            end: root.isoForDayMinutes(date, result.end)
         };
-        if (event.repeatSymbol) {
-            fields._timingDelta = {
-                start: Math.round(start - Timeline.gridMinute(event.startDate, root.viewWeekStart)),
-                end: Math.round(end - Timeline.gridMinute(event.endDate, root.viewWeekStart))
-            };
-            eventSidebar.requestTimedMutation(event, fields, kind === "move" ? "move" : "resize");
+        // A recurring event asks which occurrences change before it writes.
+        if (String(event.repeatSymbol ?? "").length > 0) {
+            eventSidebar.requestTimedMutation(event, fields, result.kind);
             return;
         }
         root.dispatchFields(event, fields, "all");
     }
 
-    function selectRange(day, start, end, existingDraft) {
-        const date = root.days[day]?.date;
-        if (!date || !CalendarService.canCreate)
+    // The gesture reports what the pointer meant; this decides what gets written.
+    function handleGesture(result) {
+        if (!result)
             return;
-        const base = day * Timeline.dayMinutes;
-        grid.draft = { start: base + start, end: base + end };
-        if (existingDraft && eventSidebar.mode === "create") {
-            eventSidebar.setCreateSpan(date, start, end);
-        } else {
-            eventSidebar.sportsListOnly = false;
-            eventSidebar.startCreateAt(date, start, end);
+        if (result.kind === "click") {
+            if (result.target)
+                root.openPopupForEdit(result.target);
+            return;
         }
+        if (result.kind === "create") {
+            root.gesture.setDraft(result.day, result.start, result.end);
+            Qt.callLater(root.openPopupForGhost);
+            return;
+        }
+        if (result.kind === "draft") {
+            if (result.day < 0)
+                return;
+            root.gesture.setDraft(result.day, result.start, result.end);
+            if (eventSidebar.mode === "create")
+                eventSidebar.setCreateSpan(root.days[result.day]?.sportsDate, result.start, result.end);
+            else
+                Qt.callLater(root.openPopupForGhost);
+            return;
+        }
+        root.commitTiming(result);
     }
 
+    // The editor's date and times are the draft's source while it is open.
     function syncDraftFromEditor(date, startMinutes, endMinutes) {
-        const day = root.dayIndexForDate(date);
-        const base = day * Timeline.dayMinutes;
-        grid.draft = day >= 0 && endMinutes > startMinutes
-            ? { start: base + startMinutes, end: base + endMinutes } : null;
+        root.gesture.setDraft(root.dayIndexForDate(date), startMinutes, endMinutes);
     }
 
     function requestWeekDelete(event) {
-        if (!event?.uid || event.readOnly || event.optimistic)
+        if (!event?.uid || event.readOnly === true)
             return;
-        if (!event.repeatSymbol) {
-            root.deleteEvent(event, "all");
+        if (String(event.repeatSymbol ?? "").length === 0) {
+            CalendarService.deleteEventWithScope(event, "all");
             return;
         }
         eventSidebar.showEvent(event);
         eventSidebar.requestDelete();
+    }
+
+    // ─── Actions ───
+    function openPopupForGhost() {
+        if (!root.gesture.hasDraft)
+            return;
+        const date = root.days[root.gesture.draftDay]?.sportsDate ?? root.viewWeekStart;
+        eventSidebar.sportsListOnly = false;
+        eventSidebar.startCreateAt(date, root.gesture.draftStart, root.gesture.draftEnd);
+    }
+
+    function openPopupForEdit(event) {
+        if (event?.sportEvent === true) {
+            eventSidebar.showEvent(event);
+            return;
+        }
+        eventSidebar.startEdit(event);
     }
 
     function applySidebarPayload(payload) {
@@ -628,29 +835,10 @@ Item {
             end: payload.allDay ? Qt.formatDate(nextDay, "yyyy-MM-dd") : CalendarService.localIso(payload.date, payload.end)
         };
         if (payload.editMode) {
-            const original = payload.event;
-            if (original && original.allDay === payload.allDay) {
-                const originalStart = original.startDate.getHours() * 60 + original.startDate.getMinutes();
-                const originalEnd = original.endDate.getHours() * 60 + original.endDate.getMinutes();
-                const formEnd = originalEnd > originalStart ? originalEnd : Math.min(1440, originalStart + 60);
-                if (H.sameDate(original.startDate, payload.date) && (payload.allDay
-                        || (payload.start === H.minutesToKhalTimeStr(originalStart) && payload.end === H.minutesToKhalTimeStr(formEnd)))) {
-                    delete fields.start;
-                    delete fields.end;
-                    delete fields.allDay;
-                }
-            }
-            root.dispatchFields(original, fields, payload.scope ?? "all");
+            CalendarService.saveEventFields(payload.event, fields, payload.scope ?? "all");
             return;
         }
-        root.mutationError = "";
-        fields.uid = CalendarService.newEventUid();
-        CalendarService.createEventFields(payload.calendar, fields, reply => {
-            if (reply?.ok && payload.modeIds?.length)
-                StudyService.updateEvent("uid:" + fields.uid, { modeIds: payload.modeIds });
-            if (!reply?.ok)
-                root.mutationError = reply?.error || Translation.tr("Could not save the calendar change.");
-        });
+        CalendarService.createEventFields(payload.calendar, fields);
     }
 
     Connections {
@@ -669,12 +857,10 @@ Item {
     }
     Connections {
         target: CalendarService
-        function onSnapshotRevisionChanged() {
-            root.reconcile(CalendarService.snapshotRevision);
-        }
-        function onOccurrenceSnapshotFailed(revision, error) {
-            root.reconcile(revision);
-            root.mutationError = error;
+        function onEventsByDayChanged() {
+            root.pruneConfirmedMoves();
+            root.updateNextEvent();
+            root.maybeApplyInitialScroll();
         }
     }
     Connections {
@@ -696,8 +882,7 @@ Item {
         const focus = root.followingCurrentWeek ? DateTime.clock.date : root.viewWeekStart;
         root.viewWeekStart = root.rangeStartFor(focus);
         root.allDayExpanded = false;
-        grid.cancelGesture();
-        root.clearGhostPreview();
+        root.restartDayLoading();
         root.refreshVisibleRange();
     }
 
@@ -720,12 +905,27 @@ Item {
         Qt.callLater(root.requestSportsRange);
     }
 
-    onViewWeekStartChanged: {
-        if (!root.componentReady)
+    onViewWeekStartChanged: root.refreshVisibleRange()
+
+    function restartDayLoading() {
+        root.requestedSportsRange = "";
+        if (!root.incubateAsync) {
+            root.loadedDayCount = root.dayCount;
             return;
-        grid.cancelGesture();
-        root.clearGhostPreview();
-        root.refreshVisibleRange();
+        }
+        root.loadedDayCount = -1;
+        Qt.callLater(() => root.loadedDayCount = 0);
+    }
+
+    onIncubateAsyncChanged: {
+        if (!root.incubateAsync && root.loadedDayCount >= 0)
+            root.loadedDayCount = Math.max(root.loadedDayCount, root.dayCount);
+    }
+
+    function advanceDayLoading(index) {
+        if (index !== root.loadedDayCount || index >= root.dayCount)
+            return;
+        root.loadedDayCount = index + 1;
     }
 
     onInitialLoadCompleteChanged: {
@@ -739,10 +939,9 @@ Item {
     }
 
     Component.onCompleted: {
-        root.slotHeight = Persistent.calendarSlotHeight;
+        root.normalizeSlotHeight();
         root.componentReady = true;
-        grid.cancelGesture();
-        root.clearGhostPreview();
+        root.restartDayLoading();
         root.ensureDataForView();
         root.updateCurrentTimeLine();
         root.updateNextEvent();
@@ -770,187 +969,97 @@ Item {
         }
     }
 
+    // The surface is owned by CheatsheetTimetable so both views sit on the
+    // same borderless plate and can cross-fade without one drawing a second
+    // background over the other.
+
     ColumnLayout {
         id: timetablePane
         anchors.fill: parent
-        anchors.rightMargin: railHost.width > 0 ? railHost.width + root.paneGap : 0
-        spacing: root.paneGap
+        anchors.rightMargin: eventSidebar.open ? root.eventRailWidth + 14 : 0
+        spacing: 0
+
+        Behavior on anchors.rightMargin {
+            NumberAnimation {
+                duration: Appearance.animation.elementMoveFast.duration
+                easing.type: Appearance.animation.elementMoveFast.type
+                easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve
+            }
+        }
 
         RowLayout {
             id: navBar
             Layout.fillWidth: true
             Layout.preferredHeight: root.navBarHeight
-            spacing: root.paneGap
+            spacing: 8
 
             RippleButton {
                 id: weekTitleButton
                 Layout.fillWidth: true
-                implicitHeight: 54
+                implicitHeight: 52
                 buttonRadius: Appearance.rounding.normal
                 colBackgroundHover: Appearance.colors.colLayer1Hover
                 colBackgroundActive: Appearance.colors.colLayer1Active
-                Accessible.name: Translation.tr("Choose range")
                 onClicked: {
                     datePicker.purpose = "navigate";
-                    datePicker.open(root.viewWeekStart, Translation.tr("Go to range"));
+                    datePicker.open(root.viewWeekStart, root.viewMode === "day" ? Translation.tr("Go to day") : Translation.tr("Go to range"));
                 }
 
-                contentItem: RowLayout {
-                    anchors.fill: parent
+                contentItem: Column {
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
                     anchors.leftMargin: 12
-                    anchors.rightMargin: 14
-                    spacing: 8
+                    anchors.rightMargin: 12
+                    spacing: -2
 
-                    ColumnLayout {
-                        Layout.maximumWidth: parent.width - rangeArrow.implicitWidth - 8
-                        spacing: 0
-
-                        AnimatedStyledText {
-                            Layout.fillWidth: true
-                            text: root.weekRangeLabel(root.compactNav)
-                            font.family: Appearance.font.family.title
-                            font.pixelSize: root.compactNav ? Appearance.font.pixelSize.huge : Appearance.font.pixelSize.hugeass
-                            font.weight: Font.Bold
-                            font.variableAxes: Appearance.font.variableAxes.titleRounded ?? Appearance.font.variableAxes.title
-                            color: Appearance.colors.colOnSurface
-                            elide: Text.ElideRight
-                            animateChange: !Appearance.reducedMotion
-                            animationDistanceY: 8
-                        }
-
-                        StyledText {
-                            Layout.fillWidth: true
-                            visible: root.viewingCurrentWeek
-                            text: root.viewMode === "threeDay" ? Translation.tr("Next 3 days") : Translation.tr("This week")
-                            font.pixelSize: Appearance.font.pixelSize.smallie
-                            font.weight: Font.DemiBold
-                            color: Appearance.colors.colOnSurfaceVariant
-                            elide: Text.ElideRight
-                        }
+                    AnimatedStyledText {
+                        width: parent.width
+                        text: root.weekRangeLabel(root.compactNav)
+                        font.family: Appearance.font.family.title
+                        font.pixelSize: root.compactNav ? Appearance.font.pixelSize.huge : Appearance.font.pixelSize.hugeass
+                        font.weight: Font.Bold
+                        font.variableAxes: Appearance.font.variableAxes.title
+                        color: Appearance.colors.colOnSurface
+                        elide: Text.ElideRight
+                        animateChange: true
+                        animationDistanceX: 0
+                        animationDistanceY: 10
                     }
 
-                    MaterialSymbol {
-                        id: rangeArrow
-                        text: "expand_more"
-                        iconSize: Appearance.font.pixelSize.large
-                        color: Appearance.colors.colOnSurfaceVariant
+                    StyledText {
+                        width: parent.width
+                        text: root.viewingCurrentWeek
+                            ? (root.viewMode === "day"
+                                ? Translation.tr("Today")
+                                : (root.viewMode === "threeDay" ? Translation.tr("Next 3 days") : Translation.tr("This week")))
+                            : (root.viewWeekStart.getFullYear() === root.viewWeekEnd.getFullYear()
+                                ? String(root.viewWeekStart.getFullYear())
+                                : String(root.viewWeekStart.getFullYear()) + " – " + String(root.viewWeekEnd.getFullYear()))
+                        font.pixelSize: Appearance.font.pixelSize.smallie
+                        font.weight: Font.Bold
+                        color: root.viewingCurrentWeek ? Appearance.colors.colPrimary : Appearance.colors.colOnSurfaceVariant
+                        elide: Text.ElideRight
                     }
-
-                    Item { Layout.fillWidth: true }
                 }
 
                 StyledToolTip {
-                    requireOverlay: false
                     extraVisibleCondition: weekTitleButton.hovered
-                    text: Translation.tr("Choose range") + " (Ctrl+G)"
-                }
-            }
-
-            RippleButton {
-                id: todayButton
-                implicitWidth: todayContent.implicitWidth + (root.compactNav ? 22 : 30)
-                implicitHeight: 42
-                buttonRadius: Appearance.rounding.full
-                colBackground: Appearance.colors.colSecondaryContainer
-                colBackgroundHover: Appearance.colors.colSecondaryContainerHover
-                colBackgroundActive: Appearance.colors.colSecondaryContainerActive
-                Accessible.name: Translation.tr("Today")
-                onClicked: root.goToday()
-
-                contentItem: TaskShortcutContent {
-                    id: todayContent
-                    anchors.centerIn: parent
-                    symbol: "today"
-                    labelText: root.compactNav ? "" : Translation.tr("Today")
-                    shortcut: "Ctrl\nT"
-                    showHint: root.hintsVisible
-                    iconSize: Appearance.font.pixelSize.larger
-                    labelPixelSize: Appearance.font.pixelSize.small
-                    color: Appearance.colors.colOnSecondaryContainer
-                }
-
-                StyledToolTip {
-                    requireOverlay: false
-                    extraVisibleCondition: todayButton.hovered
-                    text: Translation.tr("Today") + " (Ctrl+T)"
-                }
-            }
-
-            Row {
-                spacing: 2
-
-                RippleButton {
-                    id: prevRangeButton
-                    readonly property string label: root.viewMode === "threeDay" ? Translation.tr("Previous 3 days") : Translation.tr("Previous week")
-                    implicitWidth: 42
-                    implicitHeight: 42
-                    buttonRadius: Appearance.rounding.verysmall
-                    topLeftRadius: Appearance.rounding.normal
-                    bottomLeftRadius: Appearance.rounding.normal
-                    colBackground: Appearance.colors.colLayer2
-                    colBackgroundHover: Appearance.colors.colLayer2Hover
-                    colBackgroundActive: Appearance.colors.colLayer2Active
-                    Accessible.name: label
-                    onClicked: root.shiftWeek(-1)
-
-                    contentItem: TaskShortcutContent {
-                        anchors.centerIn: parent
-                        symbol: "chevron_left"
-                        shortcut: "PgUp"
-                        showHint: root.hintsVisible
-                        iconSize: Appearance.font.pixelSize.huge
-                        color: Appearance.colors.colOnLayer2
-                    }
-
-                    StyledToolTip {
-                        requireOverlay: false
-                        extraVisibleCondition: prevRangeButton.hovered
-                        text: prevRangeButton.label + " (PgUp / Shift+Left)"
-                    }
-                }
-
-                RippleButton {
-                    id: nextRangeButton
-                    readonly property string label: root.viewMode === "threeDay" ? Translation.tr("Next 3 days") : Translation.tr("Next week")
-                    implicitWidth: 42
-                    implicitHeight: 42
-                    buttonRadius: Appearance.rounding.verysmall
-                    topRightRadius: Appearance.rounding.normal
-                    bottomRightRadius: Appearance.rounding.normal
-                    colBackground: Appearance.colors.colLayer2
-                    colBackgroundHover: Appearance.colors.colLayer2Hover
-                    colBackgroundActive: Appearance.colors.colLayer2Active
-                    Accessible.name: label
-                    onClicked: root.shiftWeek(1)
-
-                    contentItem: TaskShortcutContent {
-                        anchors.centerIn: parent
-                        symbol: "chevron_right"
-                        shortcut: "PgDn"
-                        showHint: root.hintsVisible
-                        iconSize: Appearance.font.pixelSize.huge
-                        color: Appearance.colors.colOnLayer2
-                    }
-
-                    StyledToolTip {
-                        requireOverlay: false
-                        extraVisibleCondition: nextRangeButton.hovered
-                        text: nextRangeButton.label + " (PgDn / Shift+Right)"
-                    }
+                    text: (root.viewMode === "day" ? Translation.tr("Choose day") : Translation.tr("Choose range")) + " (Ctrl+G)"
                 }
             }
 
             RippleButton {
                 id: dayRailToggle
-                readonly property string label: eventSidebar.open ? Translation.tr("Hide day details") : Translation.tr("Show day details")
+                visible: root.usableWidth >= 1000
                 implicitWidth: 42
                 implicitHeight: 42
                 buttonRadius: Appearance.rounding.full
                 toggled: eventSidebar.open
+                colBackground: Appearance.colors.colLayer2
                 colBackgroundHover: Appearance.colors.colLayer2Hover
                 colBackgroundToggled: Appearance.colors.colSecondaryContainer
                 colBackgroundToggledHover: Appearance.colors.colSecondaryContainerHover
-                Accessible.name: label
                 onClicked: root.toggleDayRail()
 
                 contentItem: TaskShortcutContent {
@@ -963,9 +1072,138 @@ Item {
                 }
 
                 StyledToolTip {
-                    requireOverlay: false
                     extraVisibleCondition: dayRailToggle.hovered
-                    text: dayRailToggle.label + " (Ctrl+B)"
+                    text: (eventSidebar.open ? Translation.tr("Hide day details") : Translation.tr("Show day details")) + " (Ctrl+B)"
+                }
+            }
+
+            RippleButton {
+                id: todayButton
+                implicitWidth: root.compactNav ? 42 : todayContent.implicitWidth + 32
+                implicitHeight: 42
+                buttonRadius: Appearance.rounding.full
+                colBackground: Appearance.colors.colLayer2
+                colBackgroundHover: Appearance.colors.colLayer2Hover
+                colBackgroundActive: Appearance.colors.colLayer2Active
+                onClicked: root.goToday()
+
+                contentItem: TaskShortcutContent {
+                    id: todayContent
+                    anchors.centerIn: parent
+                    symbol: "today"
+                    labelText: root.compactNav ? "" : Translation.tr("Today")
+                    shortcut: "Ctrl\nT"
+                    showHint: root.hintsVisible
+                    iconSize: Appearance.font.pixelSize.larger
+                    labelPixelSize: Appearance.font.pixelSize.small
+                    color: Appearance.colors.colOnSurface
+                }
+
+                StyledToolTip {
+                    extraVisibleCondition: todayButton.hovered
+                    text: Translation.tr("Today") + " (Ctrl+T)"
+                }
+            }
+
+            RippleButton {
+                id: prevRangeButton
+                visible: root.viewMode !== "day"
+                implicitWidth: 42
+                implicitHeight: 42
+                buttonRadius: Appearance.rounding.full
+                colBackground: Appearance.colors.colLayer2
+                colBackgroundHover: Appearance.colors.colLayer2Hover
+                colBackgroundActive: Appearance.colors.colLayer2Active
+                onClicked: root.shiftWeek(-1)
+
+                contentItem: TaskShortcutContent {
+                    anchors.centerIn: parent
+                    symbol: "first_page"
+                    shortcut: "PgUp"
+                    showHint: root.hintsVisible
+                    iconSize: Appearance.font.pixelSize.huge
+                    color: Appearance.colors.colOnSurface
+                }
+
+                StyledToolTip {
+                    extraVisibleCondition: prevRangeButton.hovered
+                    text: (root.viewMode === "threeDay" ? Translation.tr("Previous 3 days") : Translation.tr("Previous week")) + " (PgUp / Shift+Left)"
+                }
+            }
+
+            RippleButton {
+                id: prevDayButton
+                implicitWidth: 42
+                implicitHeight: 42
+                buttonRadius: Appearance.rounding.full
+                colBackground: Appearance.colors.colLayer2
+                colBackgroundHover: Appearance.colors.colLayer2Hover
+                colBackgroundActive: Appearance.colors.colLayer2Active
+                onClicked: root.stepDay(-1)
+
+                contentItem: TaskShortcutContent {
+                    anchors.centerIn: parent
+                    symbol: "chevron_left"
+                    shortcut: "Ctrl\n←"
+                    showHint: root.hintsVisible
+                    iconSize: Appearance.font.pixelSize.huge
+                    color: Appearance.colors.colOnSurface
+                }
+
+                StyledToolTip {
+                    extraVisibleCondition: prevDayButton.hovered
+                    text: Translation.tr("Previous day") + " (← / Ctrl+←)"
+                }
+            }
+
+            RippleButton {
+                id: nextDayButton
+                implicitWidth: 42
+                implicitHeight: 42
+                buttonRadius: Appearance.rounding.full
+                colBackground: Appearance.colors.colLayer2
+                colBackgroundHover: Appearance.colors.colLayer2Hover
+                colBackgroundActive: Appearance.colors.colLayer2Active
+                onClicked: root.stepDay(1)
+
+                contentItem: TaskShortcutContent {
+                    anchors.centerIn: parent
+                    symbol: "chevron_right"
+                    shortcut: "Ctrl\n→"
+                    showHint: root.hintsVisible
+                    iconSize: Appearance.font.pixelSize.huge
+                    color: Appearance.colors.colOnSurface
+                }
+
+                StyledToolTip {
+                    extraVisibleCondition: nextDayButton.hovered
+                    text: Translation.tr("Next day") + " (→ / Ctrl+→)"
+                }
+            }
+
+            RippleButton {
+                id: nextRangeButton
+                visible: root.viewMode !== "day"
+                implicitWidth: 42
+                implicitHeight: 42
+                buttonRadius: Appearance.rounding.full
+                colBackground: Appearance.colors.colLayer2
+                colBackgroundHover: Appearance.colors.colLayer2Hover
+                colBackgroundActive: Appearance.colors.colLayer2Active
+                onClicked: root.shiftWeek(1)
+
+                contentItem: TaskShortcutContent {
+                    anchors.centerIn: parent
+                    symbol: "last_page"
+                    shortcut: "PgDn"
+                    showHint: root.hintsVisible
+                    iconSize: Appearance.font.pixelSize.huge
+                    color: Appearance.colors.colOnSurface
+                }
+
+                StyledToolTip {
+                    extraVisibleCondition: nextRangeButton.hovered
+                    text: (root.viewMode === "threeDay" ? Translation.tr("Next 3 days") : Translation.tr("Next week")) + " (PgDn / Shift+Right)"
                 }
             }
 
@@ -974,9 +1212,9 @@ Item {
                 implicitWidth: 42
                 implicitHeight: 42
                 buttonRadius: Appearance.rounding.full
+                colBackground: Appearance.colors.colLayer2
                 colBackgroundHover: Appearance.colors.colLayer2Hover
                 colBackgroundActive: Appearance.colors.colLayer2Active
-                Accessible.name: Translation.tr("Calendar sources")
                 onClicked: eventSidebar.showSources()
 
                 contentItem: TaskShortcutContent {
@@ -985,23 +1223,48 @@ Item {
                     shortcut: "Ctrl\nS"
                     showHint: root.hintsVisible
                     iconSize: Appearance.font.pixelSize.larger
-                    color: Appearance.colors.colOnSurfaceVariant
+                    color: Appearance.colors.colOnSurface
                 }
 
                 StyledToolTip {
-                    requireOverlay: false
                     extraVisibleCondition: calendarSourcesButton.hovered
                     text: Translation.tr("Calendar sources") + " (Ctrl+S)"
                 }
             }
+
+            FloatingActionButton {
+                id: newEventButton
+                Layout.alignment: Qt.AlignVCenter
+                baseSize: 48
+                buttonRadius: Appearance.rounding.full
+                iconText: "add"
+                colBackground: Appearance.colors.colPrimary
+                colBackgroundHover: Appearance.colors.colPrimaryHover
+                colRipple: Appearance.colors.colPrimaryActive
+                colOnBackground: Appearance.colors.colOnPrimary
+                enabled: CalendarService.canCreate
+                onClicked: root.startCreate(root.viewingCurrentWeek ? DateTime.clock.date : root.viewWeekStart)
+
+                contentItem: TaskShortcutContent {
+                    anchors.centerIn: parent
+                    symbol: "add"
+                    shortcut: "Ctrl\nN"
+                    showHint: root.hintsVisible
+                    iconSize: 26
+                    color: Appearance.colors.colOnPrimary
+                }
+
+                StyledToolTip {
+                    extraVisibleCondition: newEventButton.hovered
+                    text: (CalendarService.canCreate ? Translation.tr("New event") : Translation.tr("Calendar service unavailable")) + " (Ctrl+N)"
+                }
+            }
         }
 
-        Rectangle {
+        Item {
             id: weekContent
             Layout.fillWidth: true
             Layout.fillHeight: true
-            radius: Appearance.rounding.large
-            color: Appearance.colors.colLayer1
             opacity: root.weekOpacity
             transform: Translate {
                 x: root.weekShiftX
@@ -1009,56 +1272,16 @@ Item {
 
             ColumnLayout {
                 anchors.fill: parent
-                anchors.topMargin: 4
-                spacing: 8
-
-                Rectangle {
-                    Layout.fillWidth: true
-                    Layout.leftMargin: 8
-                    Layout.rightMargin: 8
-                    visible: root.mutationError !== ""
-                    Layout.preferredHeight: visible ? mutationLayout.implicitHeight + 8 : 0
-                    color: Appearance.colors.colErrorContainer
-                    radius: Appearance.rounding.small
-
-                    RowLayout {
-                        id: mutationLayout
-                        anchors.fill: parent
-                        anchors.leftMargin: 12
-                        anchors.rightMargin: 6
-
-                        StyledText {
-                            Layout.fillWidth: true
-                            text: root.mutationError
-                            color: Appearance.colors.colOnErrorContainer
-                            wrapMode: Text.Wrap
-                        }
-
-                        RippleButton {
-                            implicitWidth: 34
-                            implicitHeight: 34
-                            Accessible.name: Translation.tr("Dismiss")
-                            colBackgroundHover: Appearance.colors.colErrorContainerHover
-                            onClicked: root.mutationError = ""
-                            contentItem: MaterialSymbol {
-                                anchors.centerIn: parent
-                                text: "close"
-                                color: Appearance.colors.colOnErrorContainer
-                            }
-                        }
-                    }
-                }
+                spacing: 0
 
                 TimetableHeader {
                     id: headerRow
                     Layout.fillWidth: true
-                    Layout.preferredHeight: root.headerHeight
                     headerHeight: root.headerHeight
-                    dayHeaderHeight: root.dayHeaderHeight
                     itemSpacing: root.spacing
                     timeColumnWidth: root.timeColumnWidth
                     dayColumnWidth: root.dayColumnWidth
-                    days: root.days
+                    days: (root.days ?? []).slice(0, Math.max(0, root.loadedDayCount))
                     currentDayIndex: root.currentDayIndex
                     keyboardDate: root.keyboardDate
                     keyboardNavigationActive: root.keyboardNavigationActive
@@ -1070,127 +1293,234 @@ Item {
                     hasExpandableLane: root.hasExpandableAllDayLane
                     showShortcutHints: root.hintsVisible
                     onDayActivated: date => root.toggleDay(date)
-                    onEventActivated: event => { if (!event.optimistic) eventSidebar.showEvent(event); }
                     onSportsDayActivated: date => root.toggleSportsDay(date)
                     onAllDayExpansionRequested: expanded => root.allDayExpanded = expanded
                 }
 
-                Item {
-                    id: timelineViewport
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 1
+                    color: Appearance.colors.colOutlineVariant
+                    Layout.bottomMargin: 8
+                }
+
+                StyledFlickable {
+                    id: styledFlickable
                     Layout.fillWidth: true
                     Layout.fillHeight: true
+                    clip: true
+                    contentWidth: width
+                    contentHeight: root.contentHeight
+                    topMargin: 20
+                    bottomMargin: 20
 
-                    StyledFlickable {
-                        id: styledFlickable
-                        anchors.fill: parent
-                        clip: true
-                        interactive: !grid.busy
-                        contentWidth: width
-                        contentHeight: root.contentHeight
-                        topMargin: 20
-                        bottomMargin: CalendarService.canCreate ? newEventButton.baseSize + root.paneGap * 3 : 20
-
-                        WheelHandler {
-                            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-                            acceptedModifiers: Qt.ControlModifier
-                            enabled: !grid.busy
-                            onWheel: event => {
-                                const delta = event.angleDelta.y !== 0 ? event.angleDelta.y : event.angleDelta.x;
-                                root.zoomWheelAccumulator += delta;
-                                if (Math.abs(root.zoomWheelAccumulator) >= 60) {
-                                    root.zoomSlotHeight(root.zoomWheelAccumulator > 0 ? 1 : -1, event.y);
-                                    root.zoomWheelAccumulator = 0;
-                                }
-                                event.accepted = true;
+                    WheelHandler {
+                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                        acceptedModifiers: Qt.ControlModifier
+                        onWheel: event => {
+                            const delta = event.angleDelta.y !== 0 ? event.angleDelta.y : event.angleDelta.x;
+                            root.zoomWheelAccumulator += delta;
+                            if (Math.abs(root.zoomWheelAccumulator) >= 60) {
+                                root.zoomSlotHeight(root.zoomWheelAccumulator > 0 ? 1 : -1, event.y);
+                                root.zoomWheelAccumulator = 0;
                             }
-                        }
-
-                        TimetableGrid {
-                            id: grid
-                            width: styledFlickable.width
-                            viewport: styledFlickable
-                            days: root.days
-                            gutter: root.timeColumnWidth
-                            hourHeight: root.slotHeight
-                            todayIndex: root.currentDayIndex
-                            nowMinute: Math.max(0, root.currentTimeY / root.pixelsPerMinute)
-                            clockLabel: DateTime.time
-                            onEventActivated: event => {
-                                if (event && !event.optimistic)
-                                    eventSidebar.showEvent(event);
-                            }
-                            onEditRequested: event => eventSidebar.startEdit(event)
-                            onDeleteRequested: event => root.requestWeekDelete(event)
-                            onRangeSelected: (day, start, end, draft) => root.selectRange(day, start, end, draft)
-                            onTimingSelected: (event, start, end, kind) => root.commitTiming(event, start, end, kind)
+                            event.accepted = true;
                         }
                     }
 
-                    TimetableNextEventFAB {
-                        nextEventData: root.nextEventData
-                        contentY: styledFlickable.contentY
-                        flickableHeight: styledFlickable.height
+            Row {
+                id: contentRow
+                spacing: root.spacing
+
+                TimetableTimeColumn {
+                    totalSlots: root.totalSlots
+                    slotHeight: root.slotHeight
+                    slotDuration: root.slotDuration
+                    startMinute: root.startMinute
+                    timeColumnWidth: root.timeColumnWidth
+                }
+
+                Item {
+                    id: eventsRow
+                    width: root.dayCount * root.dayColumnWidth + Math.max(0, root.dayCount - 1) * root.spacing
+                    height: root.contentHeight
+
+                    Item {
+                        id: gridLineLayer
+                        anchors.fill: parent
+                        z: -1
+
+                        Repeater {
+                            model: root.totalSlots
+
+                            delegate: Item {
+                                required property int index
+                                x: 0
+                                y: index * root.slotHeight
+                                width: gridLineLayer.width
+                                height: root.slotHeight
+
+                                Rectangle {
+                                    anchors.top: parent.top
+                                    width: parent.width
+                                    height: 1
+                                    color: H.withOpacity(Appearance.colors.colOutlineVariant, 0.30)
+                                }
+
+                                Rectangle {
+                                    y: parent.height / 2
+                                    width: parent.width
+                                    height: 1
+                                    color: H.withOpacity(Appearance.colors.colOutlineVariant, 0.14)
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            anchors.bottom: parent.bottom
+                            width: parent.width
+                            height: 1
+                            color: H.withOpacity(Appearance.colors.colOutlineVariant, 0.30)
+                        }
+                    }
+
+                    Row {
+                        anchors.fill: parent
+                        spacing: root.spacing
+
+                        Repeater {
+                            model: root.dayCount
+
+                            delegate: Loader {
+                                id: dayLoader
+
+                                required property int index
+                                // Columns keep their identity across calendar refreshes;
+                                // only their data is swapped in place.
+                                readonly property var dayInfo: root.days[index] ?? null
+
+                                width: root.dayColumnWidth
+                                height: root.contentHeight
+                                active: index <= root.loadedDayCount
+                                asynchronous: root.incubateAsync
+
+                                onLoaded: root.advanceDayLoading(index)
+
+                                sourceComponent: TimetableDayColumn {
+                                    id: dayColDelegate
+
+                                    property int revealKey: root.entranceKey
+
+                                    dayIdx: dayLoader.index
+                                    dayData: dayLoader.dayInfo
+                                    isToday: dayLoader.index === root.currentDayIndex
+                                    keyboardSelected: root.keyboardNavigationActive && H.sameDate(root.keyboardDate, dayLoader.dayInfo?.sportsDate)
+                                    dayColumnWidth: root.dayColumnWidth
+                                    contentHeight: root.contentHeight
+                                    pixelsPerMinute: root.pixelsPerMinute
+                                    eventSpacing: root.spacing / 2
+                                    startHour: root.startHour
+                                    startMinute: root.startMinute
+                                    coordinateRoot: eventsRow
+                                    gesture: root.gesture
+                                    frozen: root.gesture.busy
+                                    nextEventData: root.nextEventData
+                                    maxLogicalDistance: root.maxLogicalDistance
+                                    todayHighlightFill: root.todayHighlightFill
+                                    dayBackgroundFill: root.dayBackgroundFill
+                                    dayBackgroundFillVariant: root.dayBackgroundFillVariant
+
+                                    opacity: 0
+                                    transform: Translate { id: colTrans; y: 15 }
+
+                                    function replayEntrance() {
+                                        colAnim.stop();
+                                        animTimer.stop();
+                                        dayColDelegate.opacity = 0;
+                                        colTrans.y = 15;
+                                        animTimer.start();
+                                    }
+
+                                    onRevealKeyChanged: dayColDelegate.replayEntrance()
+                                    Component.onCompleted: dayColDelegate.replayEntrance()
+
+                                    Timer {
+                                        id: animTimer
+                                        interval: dayLoader.index * 70
+                                        repeat: false
+                                        onTriggered: colAnim.start()
+                                    }
+
+                                    ParallelAnimation {
+                                        id: colAnim
+                                        NumberAnimation {
+                                            target: colTrans
+                                            property: "y"
+                                            to: 0
+                                            duration: Appearance.animation.elementMoveEnter.duration
+                                            easing.type: Easing.BezierSpline
+                                            easing.bezierCurve: Appearance.animationCurves.emphasizedDecel
+                                        }
+                                        NumberAnimation {
+                                            target: dayColDelegate
+                                            property: "opacity"
+                                            to: 1
+                                            duration: Appearance.animation.elementMoveFast.duration
+                                            easing.type: Easing.OutCubic
+                                        }
+                                    }
+
+                                    onDeleteRequested: (evt, dIdx) => root.requestWeekDelete(evt)
+                                    onGestureFinished: result => root.handleGesture(result)
+                                }
+                            }
+                        }
+                    }
+
+                    // A sibling of the day row, not a child: the row lays its children
+                    // out in a line. Its coordinates are the events row's own.
+                    TimetableGestureLayer {
+                        anchors.fill: parent
+                        gesture: root.gesture
+                        dayColumnWidth: root.dayColumnWidth
+                        dayStride: root.dayColumnWidth + root.spacing
                         pixelsPerMinute: root.pixelsPerMinute
+                        blockGap: root.spacing / 2
                         startHour: root.startHour
                         startMinute: root.startMinute
-                        cornerInset: root.paneGap
-                        showShortcutHints: root.hintsVisible
-                        onScrollRequested: y => styledFlickable.contentY = Math.min(y, Math.max(0, styledFlickable.contentHeight - styledFlickable.height))
-                    }
-
-                    StyledRectangularShadow {
-                        target: fabPlate
-                        z: 4
-                        visible: newEventButton.visible && !Appearance.shellTransparent
-                    }
-
-                    Rectangle {
-                        id: fabPlate
-                        anchors.fill: newEventButton
-                        radius: newEventButton.buttonRadius
-                        color: "transparent"
-                    }
-
-                    FloatingActionButton {
-                        id: newEventButton
-                        anchors.right: parent.right
-                        anchors.bottom: parent.bottom
-                        anchors.margins: root.paneGap + 6
-                        z: 5
-                        width: implicitWidth
-                        height: implicitHeight
-                        visible: CalendarService.canCreate && !eventSidebar.open && !grid.busy
-                        baseSize: root.compactNav ? 64 : 80
-                        iconSize: root.compactNav ? 28 : 34
-                        iconText: "add"
-                        buttonText: Translation.tr("New event")
-                        expanded: hovered && !Appearance.reducedMotion
-                        animationsEnabled: !Appearance.reducedMotion
-                        shortcut: "Ctrl\nN"
-                        showShortcutHints: root.hintsVisible
-                        Accessible.name: buttonText
-                        onClicked: root.startCreate(root.viewingCurrentWeek ? DateTime.clock.date : root.viewWeekStart)
-
-                        StyledToolTip {
-                            requireOverlay: false
-                            extraVisibleCondition: newEventButton.hovered && !newEventButton.expanded
-                            text: newEventButton.buttonText + " (Ctrl+N)"
-                        }
+                        onFinished: result => root.handleGesture(result)
                     }
                 }
             }
 
-            CornerCutouts {
-                anchors.fill: parent
-                visible: !Appearance.shellTransparent && weekContent.radius > 0
-                radius: weekContent.radius
-                color: Appearance.m3colors.m3background
+            TimetableCurrentTime {
+                currentTimeY: root.currentTimeY
+                contentRowWidth: contentRow.width
+                timeColumnWidth: root.timeColumnWidth
+                visible: root.currentDayIndex >= 0 && root.currentTimeY >= 0 && root.currentTimeY <= contentRow.height
             }
         }
     }
+        }
+    }
+
+    TimetableNextEventFAB {
+        nextEventData: root.nextEventData
+        headerHeight: root.navBarHeight + root.headerHeight
+        timeColumnWidth: root.timeColumnWidth
+        dayColumnWidth: root.dayColumnWidth
+        itemSpacing: root.spacing
+        contentY: styledFlickable.contentY
+        flickableHeight: styledFlickable.height
+        flickableContentHeight: styledFlickable.contentHeight
+        pixelsPerMinute: root.pixelsPerMinute
+        startHour: root.startHour
+        startMinute: root.startMinute
+        showShortcutHints: root.hintsVisible
+        onScrollRequested: y => styledFlickable.contentY = Math.min(y, Math.max(0, styledFlickable.contentHeight - styledFlickable.height))
+    }
 
     Item {
-        id: railHost
         anchors {
             top: parent.top
             right: parent.right
@@ -1201,7 +1531,6 @@ Item {
         z: 30
 
         Behavior on width {
-            enabled: !Appearance.reducedMotion
             NumberAnimation {
                 duration: Appearance.animation.elementMoveFast.duration
                 easing.type: Appearance.animation.elementMoveFast.type
@@ -1218,7 +1547,7 @@ Item {
             onCloseRequested: root.clearGhostPreview()
             onTaskCreateRequested: task => Todo.addItem(task)
             onTaskCompletionRequested: task => RemindersService.completeTask(task) || Todo.markDone(task)
-            onDeleteRequested: (eventData, scope) => root.deleteEvent(eventData, scope)
+            onDeleteRequested: (eventData, scope) => CalendarService.deleteEventWithScope(eventData, scope)
             onEventFieldsMutationRequested: (eventData, fields, scope) => root.dispatchFields(eventData, fields, scope)
             onCreateSpanChanged: (date, startMinutes, endMinutes) => root.syncDraftFromEditor(date, startMinutes, endMinutes)
             onMoveRequested: (eventData, newDate, scope) => {
