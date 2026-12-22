@@ -1,5 +1,5 @@
 {
-  "from": "1eb2d47bb358f8b02fd1b80bc7228ae166e6c656",
+  "from": "729f953aa9ec05b2a034d209131f9ecbba6d0b80",
   "rices": [
     {
       "id": "bernina",
@@ -16540,7 +16540,7 @@
         }
       },
       "unstable": {
-        "commit": "30cd56919f2a3c5e6664618144553d0407fec0cf",
+        "commit": "729f953aa9ec05b2a034d209131f9ecbba6d0b80",
         "row": {
           "accent": "#cba6f7",
           "author": "ilyamiro",
@@ -16548,7 +16548,7 @@
           "id": "python",
           "license": "AGPL-3.0-or-later",
           "manifest": "manifest.json",
-          "manifestSha256": "f69c80c184b15a2884a343c62ec94f4adbefb1f35aa1fa6df96af9821f87d52d",
+          "manifestSha256": "8bd684fdc9d293d097388314da842a9ebb41c5f0e3e5b852e42fe4eebe9c52e4",
           "metadata": {
             "standaloneBar": true
           },
