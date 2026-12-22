@@ -24,7 +24,6 @@ BarPillFaceBase {
     pillSourceComponent: root.isVertical ? sideButtonComponent : topButtonComponent
 
     readonly property bool isDesktop: !SystemInfo.hasBatSupply
-    readonly property bool btWatchActive: !root.isDesktop && root.moduleActive
     property string btStatus: isPreview ? "On" : "Off"
     property string btIcon: isPreview ? "🎧" : "󰂲"
     property string btDevice: isPreview ? "Headphones" : "Off"
@@ -33,17 +32,13 @@ BarPillFaceBase {
     property bool isConnected: isPreview ? true : false
 
     Component.onCompleted: {
-        if (root.btWatchActive) updateBtData();
-    }
-
-    onBtWatchActiveChanged: {
-        if (root.btWatchActive) updateBtData();
+        updateBtData();
     }
 
     Connections {
         target: module || null
         function onModuleActiveChanged() {
-            if (root.btWatchActive) {
+            if (!module || module.moduleActive) {
                 root.updateBtData();
             }
         }
@@ -115,13 +110,11 @@ BarPillFaceBase {
         visible: false
         Connections {
             target: Bluetooth
-            enabled: root.btWatchActive
             ignoreUnknownSignals: true
             function onDefaultAdapterChanged() { root.updateBtData(); }
         }
         Connections {
             target: Bluetooth.defaultAdapter || null
-            enabled: root.btWatchActive
             ignoreUnknownSignals: true
             function onEnabledChanged() { root.updateBtData(); }
             function onDiscoveringChanged() { root.updateBtData(); }
@@ -129,7 +122,6 @@ BarPillFaceBase {
         }
         Connections {
             target: (Bluetooth.defaultAdapter && Bluetooth.defaultAdapter.devices) ? Bluetooth.defaultAdapter.devices : null
-            enabled: root.btWatchActive
             ignoreUnknownSignals: true
             function onObjectInsertedPost(object, index) { root.updateBtData(); }
             function onObjectRemovedPost(object, index) { root.updateBtData(); }
@@ -137,13 +129,12 @@ BarPillFaceBase {
         }
         Repeater {
             id: btDeviceRepeater
-            model: (root.btWatchActive && Bluetooth.defaultAdapter) ? Bluetooth.defaultAdapter.devices : null
+            model: Bluetooth.defaultAdapter ? Bluetooth.defaultAdapter.devices : null
             Item {
                 property var device: modelData
                 Component.onCompleted: root.updateBtData()
                 Connections {
                     target: device || null
-                    enabled: root.btWatchActive
                     ignoreUnknownSignals: true
                     function onConnectedChanged() { root.updateBtData(); }
                     function onStateChanged() { root.updateBtData(); }
@@ -225,7 +216,7 @@ BarPillFaceBase {
                     compact: root.isCompact
                     hovered: btPill.isHoveredOrHighlighted
                     active: btPill.isActive
-                    running: root.isFaceVisible && root.barShown
+                    running: root.isFaceVisible
                     mirrored: I18n.rtl
                     seed: 23
                     bulbColor: Festive.gold
@@ -260,7 +251,7 @@ BarPillFaceBase {
                     compact: root.isCompact
                     hovered: btSide.isHoveredOrHighlighted
                     active: root.isBtOn
-                    running: root.isFaceVisible && root.barShown
+                    running: root.isFaceVisible
                     mirrored: I18n.rtl
                     seed: 23
                     bulbColor: Festive.gold

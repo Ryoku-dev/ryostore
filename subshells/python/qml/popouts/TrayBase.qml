@@ -46,7 +46,7 @@ PanelWindow {
         right: true
     }
 
-    function s(val) { return Scaler.s(val); }
+    function s(val) { return (typeof Scaler !== "undefined") ? Scaler.s(val) : val; }
 
     function resolveMenuIcon(icon) {
         if (!icon) return "";
@@ -102,7 +102,7 @@ PanelWindow {
     property int configRevision: 0
 
     Connections {
-        target: Config
+        target: (typeof Config !== "undefined") ? Config : null
         function onSettingsLoaded() {
             TrayMenuController.hide();
             trayMenuWindow.configRevision++;
@@ -121,7 +121,7 @@ PanelWindow {
 
     property real cornerRadius: {
         let dummy = configRevision;
-        let raw = (ThemeBackend.borderRadius !== undefined && ThemeBackend.borderRadius !== null)
+        let raw = (typeof ThemeBackend !== "undefined" && ThemeBackend.borderRadius !== undefined && ThemeBackend.borderRadius !== null)
             ? ThemeBackend.borderRadius
             : s(12);
         let threshold = s(32);

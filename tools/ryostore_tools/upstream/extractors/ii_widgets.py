@@ -25,7 +25,8 @@ def extract(source, entry: dict) -> Extraction:
         url = spec["qmlPath"]
         if not isinstance(url, ResolvedUrl):
             raise DeriveError(f"{label}.qmlPath: expected Qt.resolvedUrl(\"...\"), found {url!r}")
-        extra = {}
+        # ii's faces draw their own round card; Ryoku's plate behind one shows as a second frame
+        extra = {"style": "original"}
         if "category" in spec:
             extra["category"] = text(spec["category"], f"{label}.category")
         if spec.get("configPage"):

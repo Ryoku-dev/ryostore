@@ -1,5 +1,6 @@
 import QtQuick
 import "../../../../.."
+import "../../../../../services"
 import "../../../../common"
 import "../../../../common/functions"
 import "../../../../common/widgets"
@@ -32,6 +33,8 @@ DropArea {
     /** The widget type's config entry, the fallback destination. */
     property string entryName: ""
     property bool autoPersist: true
+    /** The widget has no picture yet: say so, a blank card looks broken. */
+    property bool empty: false
 
     property string shapeMode: "rectangle"
     property real radius: Appearance.rounding.windowRounding
@@ -85,6 +88,24 @@ DropArea {
     }
 
     z: 10
+
+    Column {
+        anchors.centerIn: parent
+        visible: root.empty && !root.dragOver
+        spacing: 6
+
+        MaterialSymbol {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: "add_photo_alternate"
+            iconSize: 40
+            color: WidgetColorScheme.subtextColorOnBg
+        }
+        StyledText {
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: Translation.tr("Drop a photo here")
+            color: WidgetColorScheme.subtextColorOnBg
+        }
+    }
 
     Item {
         id: overlay

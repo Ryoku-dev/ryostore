@@ -126,7 +126,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "72032c4953213e7be28ce16606fbdcfcb581b8e618b3d1c713dd97262614a68d",
+      "sha256": "4adbc043c8c6dc1a96b4f327fb1d2ba1aafedf498fe7d909d0a8941a7a18e3ca",
       "size": 35575,
       "source": "data/keybindings.json"
     },
@@ -310,7 +310,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "c7eebc3453085dd28c124822236c921f2699d9867646d70bacd03d13ce429220",
+      "sha256": "613188340f60355d42becb1f6d0d05fa658ef6ef967ccd0e459b03dfcbe97e51",
       "size": 4079,
       "source": "item.toml"
     },
@@ -838,8 +838,8 @@
       "destination": "qml/gokko/enhanced/README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "c8ad72f772742fc5b1320b2d4ff779e7272b3c4e2454a0e779282aa1dccc57b7",
-      "size": 7558,
+      "sha256": "4cdac19f787a7d82ee3988468c8c282d04d37818587ab9210239a3df3e7b1b69",
+      "size": 7569,
       "source": "qml/gokko/enhanced/README.md"
     },
     {
@@ -1550,8 +1550,8 @@
       "destination": "qml/macshell/MacBar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "17f8ca614cf32101502f06674967e12012fc646b6a982dd7c65f6b077d02a157",
-      "size": 642586,
+      "sha256": "dd3049349953662585f914be73107d26ff25e476f645459779e46c1593295a9a",
+      "size": 641360,
       "source": "qml/macshell/MacBar.qml"
     },
     {
@@ -2374,8 +2374,8 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "0e96a46f988a74b2c1c15ee629e54e8390dac08d3ba1c9756ef158184e008f16",
-      "size": 7124,
+      "sha256": "6a438e29c62b209e8099e278e9bca8115fd7d76b1b59dfdf637e74407a2ad48b",
+      "size": 7584,
       "source": "tests/test_components.py"
     },
     {
@@ -2398,7 +2398,7 @@
   "id": "gokko",
   "parts": {
     "bar": {
-      "bytes": 5968154,
+      "bytes": 5966928,
       "files": [
         "qml/components/bar/gokko/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -2545,7 +2545,7 @@
       ]
     },
     "clipboard/gokko-clipboard": {
-      "bytes": 5968800,
+      "bytes": 5967574,
       "files": [
         "qml/components/clipboard/gokko-clipboard/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -2766,7 +2766,7 @@
       ]
     },
     "desktop": {
-      "bytes": 10885265,
+      "bytes": 10884510,
       "files": [
         "bin/gokko-icons.py",
         "data/KEYBINDINGS.md",
@@ -3049,7 +3049,7 @@
       ]
     },
     "desktopWidgets/gokko-widgets": {
-      "bytes": 5970347,
+      "bytes": 5969121,
       "files": [
         "qml/components/desktopWidgets/gokko-widgets/Widget.qml",
         "qml/components/desktopWidgets/gokko-widgets/roster.json",
@@ -3197,7 +3197,7 @@
       ]
     },
     "dock/gokko-dock": {
-      "bytes": 5968868,
+      "bytes": 5967642,
       "files": [
         "qml/components/dock/gokko-dock/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -3344,7 +3344,7 @@
       ]
     },
     "launcher/gokko-spotlight": {
-      "bytes": 5969694,
+      "bytes": 5968468,
       "files": [
         "qml/components/launcher/gokko-spotlight/Main.qml",
         "qml/components/launcher/gokko-spotlight/Preview.qml",
@@ -3513,7 +3513,7 @@
       ]
     },
     "osd/gokko-osd": {
-      "bytes": 5968997,
+      "bytes": 5967771,
       "files": [
         "qml/components/osd/gokko-osd/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -3660,7 +3660,7 @@
       ]
     },
     "overview/gokko-switcher": {
-      "bytes": 5968845,
+      "bytes": 5967619,
       "files": [
         "qml/components/overview/gokko-switcher/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -3909,7 +3909,7 @@
       ]
     },
     "sidebar/gokko-control-center": {
-      "bytes": 5969161,
+      "bytes": 5967935,
       "files": [
         "qml/components/sidebar/gokko-control-center/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -4056,7 +4056,7 @@
       ]
     },
     "wallpaperPicker/gokko-wallpapers": {
-      "bytes": 5968844,
+      "bytes": 5967618,
       "files": [
         "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -4995,5 +4995,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.7.1"
+  "version": "0.7.2"
 }

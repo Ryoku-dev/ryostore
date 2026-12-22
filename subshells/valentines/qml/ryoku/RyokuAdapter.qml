@@ -26,6 +26,7 @@ QtObject {
         if (Ryoku.Dock) DockService.host = Ryoku.Dock;
         NotificationService.hostNotifs = Ryoku.Notifs;
         RecorderService.hostRecorder = Ryoku.Recorder;
+        PowerService.hostNightLight = Ryoku.Nightlight;
         PowerService.hostRunAction = function(action) {
             Ryoku.SessionActions.run(action);
         };

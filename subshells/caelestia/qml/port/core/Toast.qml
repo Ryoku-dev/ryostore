@@ -29,6 +29,8 @@ QtObject {
 
     function close(): void {
         closed = true;
+        // a card destroyed while its toast was open leaves a null behind
+        locks = locks.filter(s => s);
         if (locks.length === 0)
             finishedClose();
     }

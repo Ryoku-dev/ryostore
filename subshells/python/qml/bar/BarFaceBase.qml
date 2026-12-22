@@ -15,7 +15,6 @@ Item {
     readonly property var barWindow: activeTarget ? activeTarget.barWindow : null
     readonly property bool isPreview: activeTarget ? Boolean(activeTarget.isPreview) : false
     readonly property bool moduleActive: activeTarget ? (activeTarget.moduleActive !== undefined ? Boolean(activeTarget.moduleActive) : true) : true
-    readonly property bool barShown: !barWindow || barWindow.contentShown !== false
     readonly property bool isRightBar: (module && module.isRightBar !== undefined) ? Boolean(module.isRightBar) : (barWindow ? (barWindow.barPosition === "right") : false)
     // Ryoku: the bar's own opacity setting (Ryoku Settings) reaches every face through its module.
     readonly property real barOpacity: (module && module.barOpacity !== undefined) ? module.barOpacity : ThemeBackend.elementOpacity
@@ -24,7 +23,7 @@ Item {
         if (barWindow && typeof barWindow.cs === "function") return barWindow.cs(val);
         if (barWindow && typeof barWindow.s === "function") return barWindow.s(val);
         if (activeTarget && activeTarget !== root && typeof activeTarget.s === "function") return activeTarget.s(val);
-        if (typeof Scaler.s === "function") return Math.round(Scaler.s(val));
+        if (typeof Scaler !== "undefined" && typeof Scaler.s === "function") return Math.round(Scaler.s(val));
         return val;
     }
 
@@ -46,7 +45,7 @@ Item {
             }
         }
         let dummy = configRevision;
-        if (Config.rawSettings && Config.rawSettings.bar) {
+        if (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar) {
             let bs = Config.rawSettings.bar;
             if (bs[key] !== undefined) return bs[key];
             if (nestedKey && typeof nestedKey === "string") {
@@ -69,12 +68,12 @@ Item {
     function themeAccent(moduleId) {
         let fallback = BarModuleRegistry.defaultAccent(moduleId) || "mauve";
         let name = String(readSetting(moduleId + "Accent", "", fallback));
-        return ThemeBackend.accentColor(ThemeBackend.isAccentValue(name) ? name : fallback);
+        return ThemeBackend[ThemeBackend.accentNames.indexOf(name) !== -1 ? name : fallback];
     }
 
     function togglePanel(id, arg) {
         if (root.isPreview) return;
-        if (ShellRouter) {
+        if (typeof ShellRouter !== "undefined" && ShellRouter) {
             ShellRouter.toggle(id, arg !== undefined ? arg : "");
         }
     }
@@ -91,7 +90,8 @@ Item {
     property int configRevision: 0
 
     Connections {
-        target: Config
+        target: (typeof Config !== "undefined") ? Config : null
+        function onSettingsLoaded() { root.configRevision++; }
         function onRawSettingsChanged() { root.configRevision++; }
     }
 }

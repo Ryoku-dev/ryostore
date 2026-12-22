@@ -7,7 +7,7 @@ QtObject {
 
     property var hostRecorder: null
     readonly property bool active: hostRecorder ? !!(hostRecorder.recording || hostRecorder.active) : false
-    readonly property int elapsedSeconds: hostRecorder ? Number(hostRecorder.elapsed || hostRecorder.elapsedSeconds || 0) : 0
+    readonly property int elapsedSeconds: hostRecorder ? Number(hostRecorder.elapsedSec || 0) : 0
 
     function formattedElapsed() {
         var total = Math.max(0, Math.floor(elapsedSeconds));
