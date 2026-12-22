@@ -1,0 +1,11 @@
+# Arch and CachyOS. mise would run a plain `pacman -S`, which can leave a half-upgraded system.
+# Ryoku installs the same packages together with the pending updates, and mise finds them there.
+[bootstrap.hooks.pre-packages]
+description = "Installing packages with Ryoku"
+run = '''
+missing=$(mise bootstrap packages status --json | jq -r '.pacman.packages[]? | select(.state == "missing") | .package')
+if [ -n "$missing" ]; then
+  ryoku-pkg-multilib
+  ryoku-pkg-add $missing
+fi
+'''
