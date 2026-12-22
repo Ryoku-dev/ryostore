@@ -958,7 +958,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "fbe6da519e8106c7e55391d674addaa8a0a16badb14724cea2a52e56b160a40d",
+      "sha256": "cf2d6136e45b11f5710b867a8ea2df82389016695714a97671607a074359dd4d",
       "size": 1488,
       "source": "item.toml"
     },
@@ -3614,8 +3614,8 @@
       "destination": "qml/modules/utilities/toasts/Toasts.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8d977d4f0c4037676dd4d2ff0b2e0b2d61b3a3ac252261c4bdabe9376c5fb666",
-      "size": 4200,
+      "sha256": "99b00c9748b274aa2f38628fd7a1aba3043e8a00a1c9328ae678592ec4fbf4d5",
+      "size": 4286,
       "source": "qml/modules/utilities/toasts/Toasts.qml"
     },
     {
@@ -3806,8 +3806,8 @@
       "destination": "qml/port/core/Toast.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ba123a2e3fb8487478e16606e9fb2510c585b16bf882159c47fe6cd70bfea60f",
-      "size": 1252,
+      "sha256": "692b841028825dd35273df370f418a7f52f9192f31dc8fb60efd05ab29caa46e",
+      "size": 1364,
       "source": "qml/port/core/Toast.qml"
     },
     {
@@ -4785,7 +4785,7 @@
       ]
     },
     "desktop": {
-      "bytes": 6904426,
+      "bytes": 6904624,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/caelestia-catppuccin-frappe.json",
@@ -5362,7 +5362,7 @@
       ]
     },
     "desktopWidgets/caelestia-widgets": {
-      "bytes": 4514711,
+      "bytes": 4514823,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -5471,7 +5471,7 @@
       ]
     },
     "launcher/caelestia-launcher": {
-      "bytes": 4591453,
+      "bytes": 4591565,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -5615,7 +5615,7 @@
       ]
     },
     "lockscreen/caelestia-lock": {
-      "bytes": 4711520,
+      "bytes": 4711632,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -5962,7 +5962,7 @@
       ]
     },
     "recording/caelestia-recording": {
-      "bytes": 5578523,
+      "bytes": 5578721,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -7504,5 +7504,5 @@
     },
     "settingsWindow": "qml/settings/Main.qml"
   },
-  "version": "2.5.0"
+  "version": "2.5.1"
 }

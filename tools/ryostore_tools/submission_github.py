@@ -322,10 +322,12 @@ class Gate:
         return decision
 
     def checks(self, head: str) -> str:
-        """failing, pending or passing, over every status and check run on a commit."""
+        """failing, pending or passing, over the newest of each status and check run on a commit."""
         states = {status["context"]: status["state"] for status in reversed(self.pages(self.prefix + f"/commits/{head}/statuses"))}
         page = self.client.request("GET", self.prefix + f"/commits/{head}/check-runs?filter=latest&per_page=100")
-        runs = [(run["status"], run["conclusion"]) for run in page["check_runs"]]
+        # An edited description runs the check again in a new suite, and the old failure stays listed.
+        newest = {run.get("name"): run for run in sorted(page["check_runs"], key=lambda run: run.get("id", 0))}
+        runs = [(run["status"], run["conclusion"]) for run in newest.values()]
         if set(states.values()) & {"failure", "error"} or any(conclusion in FAILED for _, conclusion in runs):
             return "failing"
         if "pending" in states.values() or any(status != "completed" for status, _ in runs) or not (states or runs):

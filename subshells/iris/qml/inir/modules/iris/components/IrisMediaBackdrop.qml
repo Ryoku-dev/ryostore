@@ -18,33 +18,24 @@ Item {
     // A Design may lay the cover its own way (AIRISU: the record's lacquer); the cover and where it sits stay the owner's.
     IrisSkin { id: skin; part: "mediaBackdrop"; host: root }
 
-    IrisImage {
+    Image {
         id: cover
         anchors.fill: parent
         anchors.margins: -root.overscan
         source: skin.active ? "" : root.source
-        // A blurred cover needs few pixels.
-        decodeWidth: 160 / cover.pixelRatio
-        decodeHeight: 160 / cover.pixelRatio
+        sourceSize: Qt.size(160, 160)
         // Its own texture: a mipmapped cover of the same size elsewhere shared it and flipped its filtering.
         cache: false
-        // An effect samples this texture without mipmaps.
-        mipmap: false
+        fillMode: Image.PreserveAspectCrop
+        asynchronous: true
         visible: false
     }
-    Item {
+    PlatformShape.StyleRect {
         id: composed
         anchors.fill: parent
         visible: !skin.active
-        layer.enabled: root.masked
-        layer.effect: MultiEffect {
-            maskEnabled: true
-            maskSource: roundMask
-            // Centred and fully spread the round edge keeps its antialiasing (at 0 / 0 it is a hard cut at the first
-            // non-zero pixel).
-            maskThresholdMin: 0.5
-            maskSpreadAtMin: 1
-        }
+        radius: root.radius
+        clipContent: root.masked
         MultiEffect {
             anchors.fill: parent
             anchors.margins: -root.overscan
@@ -54,7 +45,7 @@ Item {
             blur: 1
             blurMax: 64
             opacity: root.strength
-            visible: cover.painted
+            visible: cover.status === Image.Ready
         }
         Rectangle {
             anchors.fill: parent
@@ -62,17 +53,6 @@ Item {
                 GradientStop { position: 0; color: IrisStyle.artVeil }
                 GradientStop { position: 1; color: IrisStyle.artVeilHeavy }
             }
-        }
-    }
-    // Hidden layered mask child: an inline ShaderEffectSource crashed Qt on window unload.
-    Item {
-        id: roundMask
-        anchors.fill: parent
-        visible: false
-        layer.enabled: root.masked
-        PlatformShape.StyleRect {
-            anchors.fill: parent
-            radius: root.radius
         }
     }
 }

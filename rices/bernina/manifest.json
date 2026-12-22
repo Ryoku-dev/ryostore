@@ -1,0 +1,81 @@
+{
+  "category": "rices",
+  "destination": "ryoku/rices/bernina",
+  "files": [
+    {
+      "destination": "fastfetch.jsonc",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4b150e4475404249c91bc614971191c530b13e4c1e80e51aea33a5905978b79f",
+      "size": 2730,
+      "source": "fastfetch.jsonc"
+    },
+    {
+      "destination": "hero.jpg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "72f0da2944d048617ee38985281f1c9e7a9f0665539cff7079fb9c1705085900",
+      "size": 430346,
+      "source": "hero.jpg"
+    },
+    {
+      "destination": "item.toml",
+      "install": false,
+      "mode": "0644",
+      "sha256": "251478fbd6dabde5568b100ee6c4ee6032b365d3d8ea6358e9738f529648f532",
+      "size": 810,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e2a10e396b18e4032b774bf06a1d2c4eecf5b1d16715ba66d01ab64ee0900c2a",
+      "size": 459100,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "rice.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d12ca28eeb02aaa434a39da541cab84b79952f21cdf1631d7e771afd635ecf5a",
+      "size": 169008,
+      "source": "rice.json"
+    },
+    {
+      "destination": "screenshots/1.webp",
+      "install": false,
+      "mode": "0644",
+      "sha256": "c82854eb34f14db4f33088fde9e6f436e0c2f498c42385204233510073daf4b7",
+      "size": 458388,
+      "source": "screenshots/1.webp"
+    },
+    {
+      "destination": "screenshots/2.webp",
+      "install": false,
+      "mode": "0644",
+      "sha256": "48802b6c583fa111b55ab630ef565ba4cea5e340eaa863202e0c70dc862bbdf6",
+      "size": 433176,
+      "source": "screenshots/2.webp"
+    },
+    {
+      "destination": "screenshots/3.webp",
+      "install": false,
+      "mode": "0644",
+      "sha256": "1ae7a1a054939d78b2f475b70458ddb2e414b6ff8cb63a3970466fa0feff578b",
+      "size": 459010,
+      "source": "screenshots/3.webp"
+    },
+    {
+      "destination": "wall.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f8619a3fa6eb8a8597714f139361ad0f33e87bcb0a818da7739677306f6dd1e3",
+      "size": 1208656,
+      "source": "wall.webp"
+    }
+  ],
+  "id": "bernina",
+  "schema": 1,
+  "version": "1.0.0"
+}

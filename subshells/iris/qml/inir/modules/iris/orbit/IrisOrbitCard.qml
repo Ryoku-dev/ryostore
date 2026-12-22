@@ -141,13 +141,15 @@ Item {
         radius: root.cornerRadius
         color: IrisStyle.fillQuiet
 
-        IrisWallpaperView {
+        Image {
             anchors.fill: parent
-            active: root.showWallpaper
-            visible: active
-            live: false
-            screen: root.screen
-            decodeSize: Qt.size(Math.max(64, Math.ceil(root.fitWidth * root.dpr / 32) * 32),
+            visible: root.showWallpaper
+            source: root.showWallpaper ? WallpaperListener.wallpaperUrlForScreen(root.screen) : ""
+            fillMode: Image.PreserveAspectCrop
+            asynchronous: true
+            smooth: true
+            cache: true
+            sourceSize: Qt.size(Math.max(64, Math.ceil(root.fitWidth * root.dpr / 32) * 32),
                 Math.max(64, Math.ceil(root.fitHeight * root.dpr / 32) * 32))
         }
         Rectangle {

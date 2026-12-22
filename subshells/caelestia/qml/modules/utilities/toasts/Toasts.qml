@@ -100,12 +100,13 @@ Item {
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
         onClicked: modelData.close()
 
-        Component.onCompleted: modelData.lock(this)
+        Component.onCompleted: modelData.lock(toast)
+        Component.onDestruction: modelData?.unlock(toast)
 
         Anim {
             id: initAnim
 
-            Component.onCompleted: running = !toast.previewHidden
+            Component.onCompleted: running = !toast.previewHidden && !toast.modelData.closed
 
             target: toast
             properties: "opacity,scale"

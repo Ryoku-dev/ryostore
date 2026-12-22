@@ -846,14 +846,14 @@
           "chord": "",
           "definition": "+ \"fail() { m=$(printf '%s\\\\n' \\\"$1\\\" | grep -iE 'fail|error|not available|timeout|rejected|canceled' | tail -n1); \"",
           "id": "775a5199a35fa8d3",
-          "line": 2681,
+          "line": 2637,
           "source": "qml/macshell/MacBar.qml"
         },
         {
           "chord": "",
           "definition": "IpcHandler {",
           "id": "1909b6d4ea3cf927",
-          "line": 3151,
+          "line": 3107,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-controlcenter"
         },
@@ -861,7 +861,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "fcd52d020ee44026",
-          "line": 3160,
+          "line": 3116,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-hardware"
         },
@@ -869,7 +869,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "49144ca487375c0b",
-          "line": 3169,
+          "line": 3125,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-spotlight"
         },
@@ -877,7 +877,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "ba54983b872c0de7",
-          "line": 3837,
+          "line": 3793,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-screenshot"
         },
@@ -885,7 +885,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "be135260d8545e0a",
-          "line": 4782,
+          "line": 4738,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-wallpapers"
         },
@@ -893,13 +893,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "9166e5d65072e0ff",
-          "line": 4937,
+          "line": 4893,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-switcher"
         }
       ],
       "path": "qml/macshell/MacBar.qml",
-      "sha256": "17f8ca614cf32101502f06674967e12012fc646b6a982dd7c65f6b077d02a157"
+      "sha256": "dd3049349953662585f914be73107d26ff25e476f645459779e46c1593295a9a"
     },
     {
       "inventory": [

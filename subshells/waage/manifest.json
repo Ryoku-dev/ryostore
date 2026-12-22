@@ -1,0 +1,137 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/waage",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2aba4ed526d93f21eb2eb6b9006dcdf51f3d58b1c9851c67cad435cda80e941d",
+      "size": 1062,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c51968c69045e9bff24a8eb6df3ff1371b7fc4420604ee65df8f0a13a56f17dc",
+      "size": 1317,
+      "source": "README.md"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9433733eeb22adb4457b16d92ea8dc3b930143fea4794e2807a4bfbce16cc7c3",
+      "size": 1336,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5ab94ff75b3b16fd3dde210f3def1b84258e8a895c3a629c1617ab1900113dd6",
+      "size": 403036,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/components/bar/waage/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8f82b9e4d61fdaa3abd4c8f51983de9aabcac695429625c8e4a25b81951a1e36",
+      "size": 31547,
+      "source": "qml/components/bar/waage/Main.qml"
+    },
+    {
+      "destination": "qml/components/bar/waage/WayfireSpaces.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "68a284070344bdb1d3400edc91c9201b92f7a2685cc9c37e30d7085a1a9eef26",
+      "size": 1115,
+      "source": "qml/components/bar/waage/WayfireSpaces.qml"
+    },
+    {
+      "destination": "screenshots/battery.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "75b3fb1dc42703c7ce2921657e5b01b680c10963fa90244eba4d1b3efa95574b",
+      "size": 162716,
+      "source": "screenshots/battery.webp"
+    },
+    {
+      "destination": "screenshots/dark.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b73d9bc6cb450165813d781d683d73ba42dcea1166e7f78a674d194053cbae24",
+      "size": 131952,
+      "source": "screenshots/dark.webp"
+    },
+    {
+      "destination": "screenshots/light.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "53169e52524ce167ef262fdf0b0e294ace0b47c5c94abffa54e21bafddc2bcf2",
+      "size": 119804,
+      "source": "screenshots/light.webp"
+    },
+    {
+      "destination": "screenshots/window.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3ec9d0f6dd63a27df3c300bdfadb3e3b4452b7197132985e6538b3e28a6d3d44",
+      "size": 374084,
+      "source": "screenshots/window.webp"
+    }
+  ],
+  "id": "waage",
+  "parts": {
+    "bar": {
+      "bytes": 36377,
+      "files": [
+        "qml/components/bar/waage/Main.qml",
+        "qml/components/bar/waage/WayfireSpaces.qml"
+      ]
+    },
+    "core": {
+      "bytes": 3715,
+      "files": [
+        "LICENSE",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 1227969,
+      "files": [
+        "preview.webp",
+        "qml/components/bar/waage/Main.qml",
+        "qml/components/bar/waage/WayfireSpaces.qml",
+        "screenshots/battery.webp",
+        "screenshots/dark.webp",
+        "screenshots/light.webp",
+        "screenshots/window.webp"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "componentsOnly": true,
+    "entry": "qml/components/bar/waage/Main.qml",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {},
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    },
+    "standaloneBar": true
+  },
+  "version": "0.3.5"
+}

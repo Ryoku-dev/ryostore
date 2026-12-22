@@ -285,8 +285,19 @@ HostedPanel {
                             }
                         }
 
+                        // The core clips its content through its own layer. An effect that reads the
+                        // core shares that texture and pads it, which drew a small second core inside
+                        // the first, so the shadow reads this plain shape.
+                        HyperionShape.StyleRect {
+                            id: coreShadowShape
+                            anchors.fill: parent
+                            radius: centralCore.radius
+                            color: "#000000"
+                            visible: false
+                        }
+
                         MultiEffect {
-                            source: centralCore
+                            source: coreShadowShape
                             anchors.fill: centralCore
                             visible: !coreGlass.active
                             shadowEnabled: true
