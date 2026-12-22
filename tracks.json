@@ -1,5 +1,5 @@
 {
-  "from": "9702d32e692377a3017d1b49a38780558f61834d",
+  "from": "30cd56919f2a3c5e6664618144553d0407fec0cf",
   "rices": [
     {
       "id": "the-black-hole",
@@ -859,7 +859,7 @@
         }
       },
       "unstable": {
-        "commit": "ac086920b7bfceb1a959502dd676a5e2acde128a",
+        "commit": "30cd56919f2a3c5e6664618144553d0407fec0cf",
         "row": {
           "accent": "#b4befe",
           "author": "caelestia-dots contributors",
@@ -867,17 +867,7 @@
           "id": "caelestia",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "650c9923ea2ce5d2de7e1314ce265fbf84ff974ab822eb4a1a3bd7fbe61f3743",
-          "metadata": {
-            "resourceDelta": {
-              "cpuPct": 0.0,
-              "gpuMB": 76.9,
-              "launchesPerMin": 0.0,
-              "pssMB": 43.4,
-              "wakeupsPerSec": 1.9
-            },
-            "resourceTier": "standard"
-          },
+          "manifestSha256": "9baef2e760974d98d66d00a15eab9c240dd9f2b8fc594ee88208eb3f3c001e79",
           "name": "Caelestia",
           "official": false,
           "origin": "upstream",
@@ -1003,22 +993,22 @@
               "name": "Tokyonight"
             },
             "desktop": {
-              "bytes": 6904426,
+              "bytes": 6904624,
               "files": 578,
               "name": "Caelestia"
             },
             "desktopWidgets/caelestia-widgets": {
-              "bytes": 4514711,
+              "bytes": 4514823,
               "files": 110,
               "name": "Caelestia Widgets"
             },
             "launcher/caelestia-launcher": {
-              "bytes": 4591453,
+              "bytes": 4591565,
               "files": 145,
               "name": "Caelestia Launcher"
             },
             "lockscreen/caelestia-lock": {
-              "bytes": 4711520,
+              "bytes": 4711632,
               "files": 168,
               "name": "Caelestia Lock Screen"
             },
@@ -1173,7 +1163,7 @@
               "name": "Tokyonight"
             },
             "recording/caelestia-recording": {
-              "bytes": 5578523,
+              "bytes": 5578721,
               "files": 405,
               "name": "Caelestia Recorder Card"
             }
@@ -1271,7 +1261,7 @@
           ],
           "upstream": "https://github.com/caelestia-dots/shell",
           "upstreamTracked": true,
-          "version": "2.5.0",
+          "version": "2.5.1",
           "widgets": {
             "caelestia-widgets": [
               {
@@ -16435,7 +16425,7 @@
         }
       },
       "unstable": {
-        "commit": "6248857d425343bf682d9b14076ac6c86efa644d",
+        "commit": "30cd56919f2a3c5e6664618144553d0407fec0cf",
         "row": {
           "accent": "#cba6f7",
           "author": "ilyamiro",
@@ -16443,16 +16433,8 @@
           "id": "python",
           "license": "AGPL-3.0-or-later",
           "manifest": "manifest.json",
-          "manifestSha256": "c99ee2fbb4a32562ba5edf63559019e1d58a4b0bd19214e88e40b7e335603f33",
+          "manifestSha256": "f69c80c184b15a2884a343c62ec94f4adbefb1f35aa1fa6df96af9821f87d52d",
           "metadata": {
-            "resourceDelta": {
-              "cpuPct": 8.5,
-              "gpuMB": 10.5,
-              "launchesPerMin": 0.0,
-              "pssMB": 33.4,
-              "wakeupsPerSec": 906.9
-            },
-            "resourceTier": "heavy",
             "standaloneBar": true
           },
           "name": "Python",
@@ -16460,12 +16442,12 @@
           "origin": "upstream",
           "parts": {
             "bar": {
-              "bytes": 70189337,
+              "bytes": 70191240,
               "files": 681,
               "name": "Python"
             },
             "clipboard/python-clipboard": {
-              "bytes": 70224381,
+              "bytes": 70226284,
               "files": 684,
               "name": "Python"
             },
@@ -16940,37 +16922,37 @@
               "name": "Zircon"
             },
             "desktop": {
-              "bytes": 87428752,
+              "bytes": 87430655,
               "files": 1187,
               "name": "Python"
             },
             "desktopWidgets/python": {
-              "bytes": 70176103,
+              "bytes": 70178006,
               "files": 703,
               "name": "python"
             },
             "dock/python": {
-              "bytes": 70123622,
+              "bytes": 70125525,
               "files": 675,
               "name": "Python"
             },
             "launcher/python": {
-              "bytes": 70598484,
+              "bytes": 70600387,
               "files": 689,
               "name": "Python"
             },
             "notification/python-notifications": {
-              "bytes": 70126699,
+              "bytes": 70128602,
               "files": 676,
               "name": "Python"
             },
             "osd/python-osd": {
-              "bytes": 70125543,
+              "bytes": 70127446,
               "files": 676,
               "name": "Python"
             },
             "polkit/python-polkit": {
-              "bytes": 70131709,
+              "bytes": 70133612,
               "files": 678,
               "name": "Python"
             },
@@ -17450,12 +17432,12 @@
               "name": "Zircon"
             },
             "sidebar/python-syspanel": {
-              "bytes": 70125658,
+              "bytes": 70127561,
               "files": 676,
               "name": "Python"
             },
             "wallpaperPicker/python-wallpapers": {
-              "bytes": 72469065,
+              "bytes": 72470968,
               "files": 701,
               "name": "Python Wallpapers"
             }
@@ -17701,7 +17683,7 @@
           ],
           "upstream": "https://github.com/ilyamiro/serpantinum",
           "upstreamTracked": true,
-          "version": "1.5.1",
+          "version": "1.5.2",
           "widgets": {
             "python": [
               {
@@ -19086,7 +19068,7 @@
         }
       },
       "unstable": {
-        "commit": "6212f6151d5a52626b98e4aa47a38c3846cd7706",
+        "commit": "30cd56919f2a3c5e6664618144553d0407fec0cf",
         "row": {
           "accent": "#e84c8b",
           "author": "dodo986",
@@ -19094,16 +19076,8 @@
           "id": "valentines",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "1f4204694c100e28a5d53a3965b932a668f3249dd16be1e993ca758939ff3b83",
+          "manifestSha256": "3afd8f6f02d21eb5e38e623af81eb141eb2a1e05fadd4320adcacbe3b06ba4f4",
           "metadata": {
-            "resourceDelta": {
-              "cpuPct": -0.02,
-              "gpuMB": 38.3,
-              "launchesPerMin": 0.0,
-              "pssMB": -7.2,
-              "wakeupsPerSec": -0.6
-            },
-            "resourceTier": "light",
             "standaloneBar": true
           },
           "name": "Valentines",
@@ -19111,12 +19085,12 @@
           "origin": "ryoku-original",
           "parts": {
             "bar": {
-              "bytes": 3176373,
+              "bytes": 3176597,
               "files": 179,
               "name": "Valentines"
             },
             "cheatsheet/valentines-cheatsheet": {
-              "bytes": 2547019,
+              "bytes": 2547243,
               "files": 130,
               "name": "Valentines Keys Page"
             },
@@ -19126,52 +19100,52 @@
               "name": "Valentines Black & Pink"
             },
             "desktop": {
-              "bytes": 4293293,
+              "bytes": 4293517,
               "files": 248,
               "name": "Valentines"
             },
             "desktopWidgets/valentines-widgets": {
-              "bytes": 2574439,
+              "bytes": 2574663,
               "files": 140,
               "name": "Valentines Widgets"
             },
             "dock/valentines-dock": {
-              "bytes": 2623893,
+              "bytes": 2624117,
               "files": 140,
               "name": "Valentines Dock"
             },
             "launcher/valentines-launcher": {
-              "bytes": 2634643,
+              "bytes": 2634867,
               "files": 139,
               "name": "Valentines VALEN-01 3D Synthesizer"
             },
             "lockscreen/valentines-lock": {
-              "bytes": 2637700,
+              "bytes": 2637924,
               "files": 145,
               "name": "Valentines Lock Screen"
             },
             "notification/valentines-notification": {
-              "bytes": 2560450,
+              "bytes": 2560674,
               "files": 132,
               "name": "Valentines Notifications"
             },
             "osd/valentines-osd": {
-              "bytes": 2550027,
+              "bytes": 2550251,
               "files": 132,
               "name": "Valentines OSD"
             },
             "overview/valentines-overview": {
-              "bytes": 2614303,
+              "bytes": 2614527,
               "files": 140,
               "name": "Valentines Overview"
             },
             "polkit/valentines-polkit": {
-              "bytes": 2563759,
+              "bytes": 2563983,
               "files": 137,
               "name": "Valentines Polkit"
             },
             "powerMenu/valentines-power": {
-              "bytes": 2571992,
+              "bytes": 2572216,
               "files": 136,
               "name": "Valentines Power Menu"
             },
@@ -19181,7 +19155,7 @@
               "name": "Valentines"
             },
             "recording/valentines-recording": {
-              "bytes": 2540828,
+              "bytes": 2541052,
               "files": 131,
               "name": "Valentines Recording Pill"
             },
@@ -19191,12 +19165,12 @@
               "name": "Valentines"
             },
             "sidebar/valentines-control": {
-              "bytes": 2686980,
+              "bytes": 2687204,
               "files": 145,
               "name": "Valentines Control Center"
             },
             "wallpaperPicker/valentines-wallpapers": {
-              "bytes": 2586101,
+              "bytes": 2586325,
               "files": 140,
               "name": "Valentines Wallpapers"
             }
@@ -19276,7 +19250,7 @@
             "valen"
           ],
           "upstream": "",
-          "version": "2.1.3",
+          "version": "2.1.4",
           "widgets": {
             "valentines-widgets": [
               {
