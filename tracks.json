@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "f53c629260baab960601b891e99dfd4d00822936",
+  "from": "9250e270914e6ec765fe28d9418871a927cd2352",
   "rices": [
     {
       "id": "bernina",
@@ -215,6 +215,36 @@
           ],
           "upstream": "https://github.com/Coolguy0405",
           "version": "1.0.1"
+        }
+      }
+    },
+    {
+      "id": "the-study-room",
+      "stable": null,
+      "unstable": {
+        "commit": "e0958cd8b89afa3bd6bfdc51cab1e5d8fd9d5c9f",
+        "row": {
+          "accent": "#c4c4c4",
+          "author": "Coolguy0405",
+          "description": "Simple and clear. The mindspace a student needs for the most productive study session. Widgets chosen particularly for simplicity and time managment. Black and white on purpose to not overcomplicate. By Coolguy0405 - Fraxity\n\nWallpaper: Robert McCombe & Radoslav Bali (Cutting Mat Wallpaper Pack)\n\nChanges your colours, windows, bar and shell, launcher, desktop widgets, terminal prompt, wallpaper, cursor and lock screen. Never your keys, window rules or startup programs. You can undo it.",
+          "id": "the-study-room",
+          "manifest": "manifest.json",
+          "manifestSha256": "8a89903677c00ecfb5f0cdf90c62aea556ae87c0e246f8b9c682d51b9d95fae7",
+          "name": "The Study Room",
+          "official": false,
+          "path": "rices/the-study-room",
+          "preview": "preview.webp",
+          "screenshots": [
+            "screenshots/1.webp",
+            "screenshots/2.webp"
+          ],
+          "summary": "Simple and clear.",
+          "surface": "#0c0c0c",
+          "tags": [
+            "material"
+          ],
+          "upstream": "https://github.com/Coolguy0405",
+          "version": "1.0.0"
         }
       }
     }
