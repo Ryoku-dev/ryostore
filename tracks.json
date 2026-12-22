@@ -1,5 +1,5 @@
 {
-  "from": "729f953aa9ec05b2a034d209131f9ecbba6d0b80",
+  "from": "f09d7b1477f8f1a7ea602e5419998f235305b360",
   "rices": [
     {
       "id": "bernina",
@@ -3900,7 +3900,7 @@
         }
       },
       "unstable": {
-        "commit": "6fccceee55c5a9379ec7ae92e292bc393b7cea2c",
+        "commit": "f09d7b1477f8f1a7ea602e5419998f235305b360",
         "row": {
           "accent": "#9db4fd",
           "author": "Rickky (0-ss)",
@@ -3908,16 +3908,8 @@
           "id": "gokko",
           "license": "MIT AND GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "453e58e00a545264f3faf9782820dcd5f74d50ce41edf7e4450982bdc6e31b09",
+          "manifestSha256": "a33f886bac18289b0fd0a6090d05871d059a7fdc2b17a491099efbe35e83fd1b",
           "metadata": {
-            "resourceDelta": {
-              "cpuPct": 0.08,
-              "gpuMB": 60.3,
-              "launchesPerMin": 174.0,
-              "pssMB": 41.7,
-              "wakeupsPerSec": 7.1
-            },
-            "resourceTier": "heavy",
             "standaloneBar": true
           },
           "name": "MacShell",
@@ -3925,12 +3917,12 @@
           "origin": "upstream",
           "parts": {
             "bar": {
-              "bytes": 5968154,
+              "bytes": 5966928,
               "files": 163,
               "name": "MacShell"
             },
             "clipboard/gokko-clipboard": {
-              "bytes": 5968800,
+              "bytes": 5967574,
               "files": 163,
               "name": "MacShell Clipboard"
             },
@@ -3975,22 +3967,22 @@
               "name": "Yellow"
             },
             "desktop": {
-              "bytes": 10885265,
+              "bytes": 10884510,
               "files": 299,
               "name": "MacShell"
             },
             "desktopWidgets/gokko-widgets": {
-              "bytes": 5970347,
+              "bytes": 5969121,
               "files": 164,
               "name": "MacShell Widgets"
             },
             "dock/gokko-dock": {
-              "bytes": 5968868,
+              "bytes": 5967642,
               "files": 163,
               "name": "MacShell Dock"
             },
             "launcher/gokko-spotlight": {
-              "bytes": 5969694,
+              "bytes": 5968468,
               "files": 164,
               "name": "MacShell Spotlight"
             },
@@ -4000,12 +3992,12 @@
               "name": "MacShell Lock Screen"
             },
             "osd/gokko-osd": {
-              "bytes": 5968997,
+              "bytes": 5967771,
               "files": 163,
               "name": "MacShell Volume and Brightness"
             },
             "overview/gokko-switcher": {
-              "bytes": 5968845,
+              "bytes": 5967619,
               "files": 163,
               "name": "MacShell Window Switcher"
             },
@@ -4095,12 +4087,12 @@
               "name": "Yellow Light"
             },
             "sidebar/gokko-control-center": {
-              "bytes": 5969161,
+              "bytes": 5967935,
               "files": 163,
               "name": "MacShell Control Center"
             },
             "wallpaperPicker/gokko-wallpapers": {
-              "bytes": 5968844,
+              "bytes": 5967618,
               "files": 163,
               "name": "MacShell Wallpapers"
             }
@@ -4184,7 +4176,7 @@
           ],
           "upstream": "https://github.com/0-ss/MacShell",
           "upstreamTracked": true,
-          "version": "0.7.1",
+          "version": "0.7.2",
           "widgets": {
             "gokko-widgets": [
               {
