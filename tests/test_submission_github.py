@@ -449,6 +449,15 @@ class DeadlineTests(unittest.TestCase):
         self.assertEqual(self.after(gate, days=3), ["#12: passes again"])
         self.assertEqual(api.pr["labels"], [])
 
+    def test_a_passing_rerun_replaces_the_failure_before_it(self):
+        api = API()
+        failed = {"id": 1, "name": "metadata", "status": "completed", "conclusion": "failure"}
+        passed = {"id": 2, "name": "metadata", "status": "completed", "conclusion": "success"}
+        api.runs = [passed, failed]
+        self.assertEqual(self.after(self.gate(api)), [])
+        api.runs = [passed, failed, {**failed, "name": "check"}]
+        self.assertEqual(self.after(self.gate(api)), ["#12: failing, closes after 2026-12-20"])
+
     def test_the_newest_status_counts_and_maintainers_have_no_deadline(self):
         api = API()
         api.statuses[HEAD] = [{"context": "screen", "state": "success"}, {"context": "screen", "state": "failure"}]

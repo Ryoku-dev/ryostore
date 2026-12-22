@@ -1,0 +1,23 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "drehzahl"
+name = "Drehzahl"
+version = "0.1.1"
+summary = "A lock screen with a rev counter around the time"
+description = "A lock screen for car wallpapers. A rev counter surrounds a large clock: the needle runs up through the seconds, into the red for the last ten, and drops back at the full minute. Shift lights stand in for the password dots and go from green to yellow to red as you type. The battery is the fuel gauge. Your own wallpaper sits dimmed behind it, and the accent follows your theme. Ryoku itself still checks the password and the fingerprint."
+license = "MIT"
+authors = ["steve"]
+tags = ["lockscreen"]
+origin = "ryoku-original"
+repo = "https://github.com/SpaceCrafter29/ryoku-other-drehzahl"
+ryoku = "2.0"
+preview = "preview.webp"
+screenshots = ["screenshots/typing.webp", "screenshots/long.webp", "screenshots/wrong.webp", "screenshots/light.webp"]
+
+[access]
+passwords = "You type your login password into its field. It hands it to Ryoku's own lock, which checks it. It stores and sends nothing."
+
+[shell]
+componentsOnly = true
+
+# The lock screen is found from its folder under qml/components/.

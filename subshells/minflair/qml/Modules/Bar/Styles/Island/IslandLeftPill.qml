@@ -132,7 +132,7 @@ IslandBackground {
         y: root.isTranslated ? 4 : 0
 
         Behavior on x {
-            enabled: CompositorService.shellAnimationsEnabled
+            enabled: HyprlandService.enableAnimations
 
             NumberAnimation {
                 duration: Constants.animNormal
@@ -142,7 +142,7 @@ IslandBackground {
         }
 
         Behavior on y {
-            enabled: CompositorService.shellAnimationsEnabled
+            enabled: HyprlandService.enableAnimations
 
             NumberAnimation {
                 duration: Constants.animNormal
@@ -154,7 +154,7 @@ IslandBackground {
     }
 
     Behavior on smoothIdleW {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: Constants.animNormal
@@ -164,7 +164,7 @@ IslandBackground {
     }
 
     Behavior on openProgress {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: islandBar.isRemoving ? Constants.animNormal : Constants.animExpressive

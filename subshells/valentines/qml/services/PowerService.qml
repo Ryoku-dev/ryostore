@@ -26,7 +26,10 @@ Singleton {
     }
 
     property string profile: "balanced"
-    property bool nightLight: false
+    // Ryoku's night light, set by RyokuAdapter; without it this drives wlsunset.
+    property var hostNightLight: null
+    property bool localNightLight: false
+    readonly property bool nightLight: hostNightLight ? hostNightLight.on === true : localNightLight
 
     function cycleProfile() {
         var next = profile === "balanced" ? "performance" : (profile === "performance" ? "power-saver" : "balanced");
@@ -35,10 +38,12 @@ Singleton {
     }
 
     function toggleNightLight() {
-        nightLight = !nightLight;
-        if (Runtime.isRyoku) {
-            Quickshell.execDetached(["sh", "-c", "ryoku-shell nightlight toggle 2>/dev/null || true"]);
-        } else if (nightLight) {
+        if (hostNightLight) {
+            hostNightLight.toggle();
+            return;
+        }
+        localNightLight = !localNightLight;
+        if (localNightLight) {
             Quickshell.execDetached(["sh", "-c", "pgrep -x wlsunset >/dev/null || wlsunset -t 4200 -T 6500 &"]);
         } else {
             Quickshell.execDetached(["sh", "-c", "pkill -x wlsunset 2>/dev/null || true"]);

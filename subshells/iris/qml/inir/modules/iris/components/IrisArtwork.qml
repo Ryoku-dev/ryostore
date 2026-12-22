@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import shell.barkit as PlatformShape
-import QtQuick.Effects
 import Quickshell
 import Quickshell.Widgets
 import inir.modules.common.widgets
@@ -17,35 +16,20 @@ Item {
     property real decodeSize: 0
     implicitWidth: 64 * IrisStyle.density
     implicitHeight: implicitWidth
-    IrisImage {
-        id: cover
+    PlatformShape.StyleRect {
         anchors.fill: parent
-        source: root.source
-        decodeWidth: root.decodeSize > 0 ? root.decodeSize : root.width
-        decodeHeight: root.decodeSize > 0 ? root.decodeSize : root.height
-        visible: false
-        // An effect samples this texture without mipmaps; a mipmapped one makes Qt rebuild its filtering.
-        mipmap: false
-    }
-    Item {
-        id: roundMask
-        anchors.fill: parent
-        visible: false
-        layer.enabled: true
-        PlatformShape.StyleRect {
-            anchors.fill: parent
-            radius: root.radius
-        }
-    }
-    MultiEffect {
-        anchors.fill: parent
-        source: cover
-        autoPaddingEnabled: false
-        maskEnabled: true
-        maskSource: roundMask
-        maskThresholdMin: 0.5
-        maskSpreadAtMin: 1
+        radius: root.radius
+        clipContent: cover.status === Image.Ready
         visible: cover.status === Image.Ready
+        IrisImage {
+            id: cover
+            anchors.fill: parent
+            source: root.source
+            decodeWidth: root.decodeSize > 0 ? root.decodeSize : root.width
+            decodeHeight: root.decodeSize > 0 ? root.decodeSize : root.height
+            // The shaped layer samples this texture without mipmaps.
+            mipmap: false
+        }
     }
     // Anything but a cover ready to draw shows the stand-in: a cover loading (or never arriving) left an empty disc (11-02).
     readonly property bool bare: cover.status !== Image.Ready
