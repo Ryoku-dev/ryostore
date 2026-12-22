@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Internet Angel Shut Down Dialog"
+description = "Classic Windose 20 Shut Down dialog for lock, sleep, log off, restart, and power off."
+include = ["qml/assets"]

@@ -1,0 +1,8 @@
+[
+  { "id": "webcam",      "prefix": "internetAngelWebcam",      "label": "Windose Webcam (Ame-chan)",   "kind": "face", "sizes": ["default"], "icon": "videocam",      "style": "original" },
+  { "id": "taskManager", "prefix": "internetAngelTaskManager", "label": "Windose Task Manager",        "kind": "face", "sizes": ["default"], "icon": "monitoring",    "style": "original" },
+  { "id": "jine",        "prefix": "internetAngelJine",        "label": "Windose JINE Chat",           "kind": "face", "sizes": ["default"], "icon": "chat",          "style": "original" },
+  { "id": "media",       "prefix": "internetAngelMedia",       "label": "Windose Media Player",        "kind": "face", "sizes": ["default"], "icon": "music_note",    "style": "original" },
+  { "id": "calendar",    "prefix": "internetAngelCalendar",    "label": "Windose Calendar & Clock",    "kind": "face", "sizes": ["default"], "icon": "calendar_month","style": "original" },
+  { "id": "pien",        "prefix": "internetAngelPien",        "label": "Pien Cat Desktop Buddy",      "kind": "face", "sizes": ["default"], "icon": "pets",          "style": "original" }
+]

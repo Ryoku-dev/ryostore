@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Internet Angel Notifications"
+description = "Authentic Windose 20 sky-blue pixel notification cards."
+include = ["qml/assets"]

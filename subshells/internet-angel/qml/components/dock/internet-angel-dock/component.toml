@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Internet Angel Shortcut Palette"
+description = "Windose 20 floating desktop shortcut strip for pinned apps."
+include = ["qml/assets"]
