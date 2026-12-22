@@ -1035,6 +1035,53 @@
       }
     },
     {
+      "accent": "#7aa2f7",
+      "author": "steve",
+      "description": "A lock screen for car wallpapers. A rev counter surrounds a large clock: the needle runs up through the seconds, into the red for the last ten, and drops back at the full minute. Shift lights stand in for the password dots and go from green to yellow to red as you type. The battery is the fuel gauge. Your own wallpaper sits dimmed behind it, and the accent follows your theme. Ryoku itself still checks the password and the fingerprint.\n\nWhat it touches\nPasswords and keys: You type your login password into its field. It hands it to Ryoku's own lock, which checks it. It stores and sends nothing.",
+      "id": "drehzahl",
+      "license": "MIT",
+      "manifest": "manifest.json",
+      "manifestSha256": "8f1ec2d5edd916001570d84cde073fcf97f1149082a787efdcd79e9ad2605c8f",
+      "metadata": {
+        "componentsOnly": true
+      },
+      "name": "Drehzahl",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "desktop": {
+          "bytes": 475271,
+          "files": 9,
+          "name": "Drehzahl"
+        },
+        "lockscreen/drehzahl": {
+          "bytes": 15255,
+          "files": 4,
+          "name": "Drehzahl"
+        }
+      },
+      "path": "subshells/drehzahl",
+      "preview": "preview.webp",
+      "provides": {
+        "lockscreen": [
+          "drehzahl"
+        ]
+      },
+      "screenshots": [
+        "screenshots/typing.webp",
+        "screenshots/long.webp",
+        "screenshots/wrong.webp",
+        "screenshots/light.webp"
+      ],
+      "summary": "A lock screen with a rev counter around the time",
+      "surface": "#101010",
+      "tags": [
+        "lockscreen"
+      ],
+      "upstream": "https://github.com/SpaceCrafter29/ryoku-other-drehzahl",
+      "version": "0.1.1"
+    },
+    {
       "accent": "#0a84ff",
       "author": "Alan-Betty",
       "description": "The quickshell-DynamicIsland shell ported to Ryoku: a glass island that grows for live activities (music, timer, recording) and draws the notification banners and Notification Center over the shell's daemon. Its glass banner card, level OSD and Spotlight-style app launcher are also selectable on their own. Full settings window included.\n\nPorted by eduardoaugustolb.",
