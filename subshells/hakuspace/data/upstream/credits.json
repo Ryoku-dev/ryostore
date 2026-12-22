@@ -1,0 +1,747 @@
+{
+  "local": [
+    {
+      "author": "carlos",
+      "sha": "8cf8641bac2b3b01ac910f09abd3ededf1b1a2ba",
+      "subject": "[catalogue] Credit upstream authors and recognize team submissions"
+    },
+    {
+      "author": "carlos",
+      "sha": "6d99622f80c3d5c32057029d2739de21038bb77c",
+      "subject": "[catalogue] Move Ryoku v2 and reviewed local ports to Ryostore"
+    },
+    {
+      "author": "carlos",
+      "sha": "4ec6c741772274812a4bb8d7beb5b6714b845878",
+      "subject": "Make every subshell's own theme picker apply its full themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "6be01ef4340865cd84e18a0948e198b88fdd31e2",
+      "subject": "Give every subshell its own recording UI, settings window and themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "4c20ec4e24ed3ec053cfafb5d126cf4ca39ce828",
+      "subject": "Open the measured items to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6394d3a796b7952b13182b2107d2759c162d6312",
+      "subject": "Let Ryoku pull each part of a subshell on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "afe1458e90202a5a22aa998ae46e81b18acda4bb",
+      "subject": "Review every changed shortcut in the item keybinding ledgers"
+    },
+    {
+      "author": "carlos",
+      "sha": "548c99ce7dd245809d91bfa1da567bc5793446ce",
+      "subject": "Record upstream lock and divergence for every tracked item"
+    },
+    {
+      "author": "carlos",
+      "sha": "81e08e0568b4bd4a0602991088ce2c7b9802dc36",
+      "subject": "Make every item part load in the lab and keep Ryoku's names its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
+      "subject": "Add faithful ports and offer every subshell part on its own"
+    }
+  ],
+  "schema": 1,
+  "upstream": [
+    {
+      "author": "hakuimaku",
+      "sha": "f8ed7f74fb79ef7b5d496b2422a6cc3f9da56aba",
+      "subject": "update README screenshot",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/f8ed7f74fb79ef7b5d496b2422a6cc3f9da56aba"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "466bad528dcb901defc110985d9894e935d1065e",
+      "subject": "hikai(sound): add monoline sound effects with pulse-simple daemon (#39)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/466bad528dcb901defc110985d9894e935d1065e"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "1c2811d673ec2fd8c0c3326a9495339c02267c56",
+      "subject": "thunar: add document templates and default mime apps",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/1c2811d673ec2fd8c0c3326a9495339c02267c56"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "f477767e397f30ede851e98e4195224719dc8bad",
+      "subject": "niri: bind alt-tab switcher across all workspaces",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/f477767e397f30ede851e98e4195224719dc8bad"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "5ac2f7735a7e59e0628b041d4848709e6be0fb27",
+      "subject": "mango: use native switcher across all workspaces for alt-tab",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/5ac2f7735a7e59e0628b041d4848709e6be0fb27"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "d23b582182d8ad6b8d97d02716a0e46990b98ff2",
+      "subject": "labwc: include all workspaces in alt-tab window switcher",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/d23b582182d8ad6b8d97d02716a0e46990b98ff2"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "d6e3ddea025560bf121ae00534f829d40bc1c281",
+      "subject": "core(theme): style mangowm switcher title bar with theme tokens",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/d6e3ddea025560bf121ae00534f829d40bc1c281"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "6833dace4f57b5110a18feeb0dbf9060ff7624b0",
+      "subject": "core(display): add wired screen sharing and remap record keybinds",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/6833dace4f57b5110a18feeb0dbf9060ff7624b0"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "edcff811cb540bec5ec8ee7545a0002f945a6194",
+      "subject": "hikai(workspaces): highlight and group extended display workspaces",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/edcff811cb540bec5ec8ee7545a0002f945a6194"
+    },
+    {
+      "author": "Arucaden",
+      "sha": "9212dcdb39c5f0e7cd158fc8f8051f3d8154fd71",
+      "subject": "feat(hikai): add auto-hide visibility mode for status bars",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/9212dcdb39c5f0e7cd158fc8f8051f3d8154fd71"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "f817d13e02cb069fc3036388c9fdb8cbf162cf07",
+      "subject": "core(theme): update color0 to match surface for better readability in dark mode",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/f817d13e02cb069fc3036388c9fdb8cbf162cf07"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "cdfb6bda05cc20f7761fb9f15c1f95533b0127f1",
+      "subject": "core(fastfetch): update disk module key and format for improved display",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/cdfb6bda05cc20f7761fb9f15c1f95533b0127f1"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "1786654b584c8420f2ab7f7128225e9f32f9ecf7",
+      "subject": "hyprland: enable wobble, haze blur, motion blur and speed up animations",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/1786654b584c8420f2ab7f7128225e9f32f9ecf7"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "b6503975dc6973579e1d1b6e86613ea86cb0cc74",
+      "subject": "hyprland: refactor window and layer rules into data tables",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/b6503975dc6973579e1d1b6e86613ea86cb0cc74"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "4740d3e072a743773a93372fb0f2536eb10e2d8a",
+      "subject": "hikai(hakumenu): add expand open animation and setting",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/4740d3e072a743773a93372fb0f2536eb10e2d8a"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "671c5f4e76f24392425210af10a9f0b20ffed729",
+      "subject": "hikai(settings): add hakumenu animation preview",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/671c5f4e76f24392425210af10a9f0b20ffed729"
+    },
+    {
+      "author": "Arucaden",
+      "sha": "b07a7c16d1b0a8c06cdfeda709e7d425cd387db7",
+      "subject": "feat(hikai): refine bar visibility transitions and HakuMenu sync",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/b07a7c16d1b0a8c06cdfeda709e7d425cd387db7"
+    },
+    {
+      "author": "Arucaden",
+      "sha": "c596f39cb94ae67a3488c149946ba6583b0d00a8",
+      "subject": "Merge remote-tracking branch 'upstream/main' into feat/topbar-autohide",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/c596f39cb94ae67a3488c149946ba6583b0d00a8"
+    },
+    {
+      "author": "Daffa Maulana Satria",
+      "sha": "a1664e0ea49847219fa0496bb70e56b75e0a90d0",
+      "subject": "feat(hikai): add auto-hide visibility mode for status bars (#41)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/a1664e0ea49847219fa0496bb70e56b75e0a90d0"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "7eb81871441744a89f6a370d4c9d5ce649a3c301",
+      "subject": "hikai(settings): preserve selected pill text contrast when disabled",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/7eb81871441744a89f6a370d4c9d5ce649a3c301"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "4f96425785379a2570b70f9e5cb4c480d49464a9",
+      "subject": "hikai(agent): add tensey agent panel, isolated repo lifecycle and settings",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/4f96425785379a2570b70f9e5cb4c480d49464a9"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "90660c1b4306c221917bf05d4e0900c0ec6c160d",
+      "subject": "docs(readme): add community contributors table",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/90660c1b4306c221917bf05d4e0900c0ec6c160d"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "58ff00242a48edccb8ce92242550cc2e9fe567b5",
+      "subject": "feat(agent): show live CPU temperature and LLM RAM",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/58ff00242a48edccb8ce92242550cc2e9fe567b5"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "fa141156ce18bc314219165be719360c933f1187",
+      "subject": "hikai(hakumenu): add reveal animation option",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/fa141156ce18bc314219165be719360c933f1187"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "0cdff7ba5806997470082f31bc1f4a76717ae5c0",
+      "subject": "hikai: keep autohide status bars aligned with hakumenu and navigation",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/0cdff7ba5806997470082f31bc1f4a76717ae5c0"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "e9cd08fffa896fa43de6bcc210cb8041783458ce",
+      "subject": "hikai(agent): refine chat rendering and text selection",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/e9cd08fffa896fa43de6bcc210cb8041783458ce"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "7b17db3e22f9e6de5129765d77c7edb947b69b08",
+      "subject": "kitty: update color8 to a lighter shade for better contrast",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/7b17db3e22f9e6de5129765d77c7edb947b69b08"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "9bbf7c6a837e285d381e7b09e1e6cbdf4f4a988b",
+      "subject": "feat(agent): add Chat and Agent tabs with live CPU usage",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/9bbf7c6a837e285d381e7b09e1e6cbdf4f4a988b"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "cf53677af8b8e0cf58489c0e7b1aea82deedfa8a",
+      "subject": "feat(agent): add persistent chat history and conversation drawer",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/cf53677af8b8e0cf58489c0e7b1aea82deedfa8a"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "e4d82998767fa2bc1c39a8aec589bd60a4b85157",
+      "subject": "feat(agent): dock conversation sidebar and add transcript controls",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/e4d82998767fa2bc1c39a8aec589bd60a4b85157"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "446bf6777a27d41832f28813743a30acc0d2e04a",
+      "subject": "fix(agent): refine the Tensey mode picker",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/446bf6777a27d41832f28813743a30acc0d2e04a"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "74ad7c113785926ff920ee278212237558998873",
+      "subject": "hikai(agent): refine tensey controls, model registry and popup anchoring",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/74ad7c113785926ff920ee278212237558998873"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "0cf0ddc22ffb6fcba2eb2ed2dbe158cdd5f1d55f",
+      "subject": "feat(agent): integrate Tensey GPU settings",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/0cf0ddc22ffb6fcba2eb2ed2dbe158cdd5f1d55f"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "94f6f22435e2e915f313a63ef11f131b627976ac",
+      "subject": "docs(core): annotate HakuSpace scripts for discovery",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/94f6f22435e2e915f313a63ef11f131b627976ac"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "e814848e5463301d214e0d0ed17d218a37f3475c",
+      "subject": "feat(core): validate and publish HakuSpace knowledge catalogs",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/e814848e5463301d214e0d0ed17d218a37f3475c"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "a5b46d5436458383bd4bcc8aec5ccccef06fde9a",
+      "subject": "feat(settings): expose attested typed read-only preferences",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/a5b46d5436458383bd4bcc8aec5ccccef06fde9a"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "62700c0157e83e6ba7dfa8d0a854ac421f673773",
+      "subject": "feat(hikai): observe sound runtime and preserve Settings drafts",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/62700c0157e83e6ba7dfa8d0a854ac421f673773"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "b6f3993772eac425ea6c67b739468bb08fb5b13f",
+      "subject": "feat(settings): qualify isolated authorized mutation and recovery",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/b6f3993772eac425ea6c67b739468bb08fb5b13f"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "78403c86a3815f423f572f723ad44e9058d3fe05",
+      "subject": "fix(leftbar): report Classic layout cycling rejection",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/78403c86a3815f423f572f723ad44e9058d3fe05"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "7c93c6470a42e246afe7fdeb4e03788e0da77b9e",
+      "subject": "test(leftbar): restore the isolated harness after core layout changes",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/7c93c6470a42e246afe7fdeb4e03788e0da77b9e"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "9854dc519a075d5fd660055a1527b58c797dd552",
+      "subject": "test(settings): retain the isolated Tray reload fixture",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/9854dc519a075d5fd660055a1527b58c797dd552"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "7a00638ce62c7a55e481d5802020ada4ce59f4f5",
+      "subject": "fix(sound): stabilize daemon lifecycle during shell teardown",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/7a00638ce62c7a55e481d5802020ada4ce59f4f5"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "a7465c245c11adb233e02552d9e7e09fa5e15488",
+      "subject": "test(leftbar): align runtime contract with current shell behavior",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/a7465c245c11adb233e02552d9e7e09fa5e15488"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "7f48668de8a28130f21b76cff6b531dba32e7012",
+      "subject": "feat(settings): qualify deployable mutation owner and attestation",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/7f48668de8a28130f21b76cff6b531dba32e7012"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "69d8de17469d63096b51112a16ef6a0182728f5e",
+      "subject": "fix(settings): tighten worker evidence and qualify IPC accounting",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/69d8de17469d63096b51112a16ef6a0182728f5e"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "fb0055814b410237a6d2771ffaedc8c852803a8c",
+      "subject": "feat(hikai): add native agent settings confirmation",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/fb0055814b410237a6d2771ffaedc8c852803a8c"
+    },
+    {
+      "author": "Daffa Maulana Satria",
+      "sha": "91f28c2e9e4244e5065c5acc3f525092e51a3bca",
+      "subject": "feat(hikai): show periodic prompt overlay in topbar autohide mode (#42)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/91f28c2e9e4244e5065c5acc3f525092e51a3bca"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "238736b4843a01dc3eaa4a94a7105bf8c7423329",
+      "subject": "feat: integrate attested Settings providers for Tensey V6 (#43)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/238736b4843a01dc3eaa4a94a7105bf8c7423329"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "06b327f4848631ac258523fc8c5a341cc1a404c5",
+      "subject": "fix(wallpaper): detect Niri from the current session",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/06b327f4848631ac258523fc8c5a341cc1a404c5"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "0baa1bdc074603fbd0124eacbe629a0e40fadfc2",
+      "subject": "fix(hikai): append agent messages incrementally and reuse transcript delegates",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/0baa1bdc074603fbd0124eacbe629a0e40fadfc2"
+    },
+    {
+      "author": "Daffa Maulana Satria",
+      "sha": "74c0e949795dd74965afa8548a23f3e7bd383f18",
+      "subject": "fix(screenshot): guard against overlapping capture sessions (#44)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/74c0e949795dd74965afa8548a23f3e7bd383f18"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "cc83357e7d9d452053f9c64226ae4f6b554e0c8e",
+      "subject": "docs(readme): credit Arucaden for all merged contributions",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/cc83357e7d9d452053f9c64226ae4f6b554e0c8e"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "8b14912cbc5d3c6b8eb7a6c8ee11a21c0e83617b",
+      "subject": "fix(agent): enhance setup card with scrolling logs and dynamic messages",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/8b14912cbc5d3c6b8eb7a6c8ee11a21c0e83617b"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "1376199a7aa4dd641533b3344a33e61b59570e3d",
+      "subject": "fix(agent): restore the last selected mode when reopening the panel",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/1376199a7aa4dd641533b3344a33e61b59570e3d"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "f7ed9d273fdcbf289b5b1563812f095e5a056797",
+      "subject": "feat(hakumenu): move sidebar controls into the Hub tab",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/f7ed9d273fdcbf289b5b1563812f095e5a056797"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "fc307d2cefe65a4381873618061ae52fb7a48ab3",
+      "subject": "core(record): include source labels, ports, and default state in json",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/fc307d2cefe65a4381873618061ae52fb7a48ab3"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "df6a946e14d742da8072f23e2c2bb6bfa10de4a6",
+      "subject": "hikai(record): display human-readable microphone labels and default state",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/df6a946e14d742da8072f23e2c2bb6bfa10de4a6"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "9b48bbc767065fc08e6eb969f078cbb73e1c2f8d",
+      "subject": "feat(session): unify autostart across compositors",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/9b48bbc767065fc08e6eb969f078cbb73e1c2f8d"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "728fb7cce1ede25c81090f58da6f33747efc5d8d",
+      "subject": "hikai: add workarea edge border and shadow for frame and flare surfaces",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/728fb7cce1ede25c81090f58da6f33747efc5d8d"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "fd8613c6ef6c6f18d96711d3ec28a362d7fd70ba",
+      "subject": "hikai: replace flare MultiEffect shadows with zero-FBO vector strokes",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/fd8613c6ef6c6f18d96711d3ec28a362d7fd70ba"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "64292ac9dc1b015e77e9a72c8e7ee1450861724b",
+      "subject": "hikai: reduce idle surface footprint and standardize tooltip policy",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/64292ac9dc1b015e77e9a72c8e7ee1450861724b"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "20e1e66572dfdf95bd0f12d23b545daea411ac4a",
+      "subject": "feat(hyprland): add opt-in floating window mode",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/20e1e66572dfdf95bd0f12d23b545daea411ac4a"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "47ad4b2ab227263ba3b0c8786449d271880ee9de",
+      "subject": "hikai(theme): add window titlebar button color tokens",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/47ad4b2ab227263ba3b0c8786449d271880ee9de"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "519b35c8238fbd621a52486242dea38315b20bc5",
+      "subject": "core(hyprland): refine floating mode titlebar, snap, maximize, and geometry",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/519b35c8238fbd621a52486242dea38315b20bc5"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "227a845996b34147ff57bdc1f43cc09fee49730e",
+      "subject": "hikai(settings): remove routine autosave status messages",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/227a845996b34147ff57bdc1f43cc09fee49730e"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "217d28fe054c097533b8cf7a54fa1eb1d62ac872",
+      "subject": "hikai(dock): expand dockbar full width on maximized windows",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/217d28fe054c097533b8cf7a54fa1eb1d62ac872"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "d62edd60c954ae4d5af1f3d0dd2000d20b2cc495",
+      "subject": "hikai(leftbar): align side flares and modules to bottom inset",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/d62edd60c954ae4d5af1f3d0dd2000d20b2cc495"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "b10afa4a034b98d5301a8d3565c8997b32d6048b",
+      "subject": "hikai(navigator): speed up alt-tab focus and activation",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/b10afa4a034b98d5301a8d3565c8997b32d6048b"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "5df8a2f7dc9ec10a25b76478ae51618a155117f2",
+      "subject": "hyprland: cache shell backend in window navigator keybind",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/5df8a2f7dc9ec10a25b76478ae51618a155117f2"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "c88bba4618206aa9de98b8ceaead81c9c59b9a08",
+      "subject": "core(hyprland): add floating mode policy and titlebar unit tests",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/c88bba4618206aa9de98b8ceaead81c9c59b9a08"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "ac92aef823f1e54854f447a4b00846f973a2926d",
+      "subject": "hikai(settings): update preference schema version in protocol test",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/ac92aef823f1e54854f447a4b00846f973a2926d"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "716dc4a503c95ceac2196400ac43b998e54d5c30",
+      "subject": "core(hyprland): keep titlebars on all floating windows and fix minimize button",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/716dc4a503c95ceac2196400ac43b998e54d5c30"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "967c9cb6059d44e9bf0dc9e8b6d210ae5ddfe4e6",
+      "subject": "classic(appbar): add window preview popover, hover-to-peek and nav",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/967c9cb6059d44e9bf0dc9e8b6d210ae5ddfe4e6"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "33d1342424e16b4cf39e07b7d32cb50b40651a23",
+      "subject": "hikai(appbar): add floating window previews, hover-to-peek and nav",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/33d1342424e16b4cf39e07b7d32cb50b40651a23"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "a96d68624cab66bfd68f81f28adb0e7e0012e08a",
+      "subject": "hikai(windownav): add thumbnails to alt-tab and flush textures",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/a96d68624cab66bfd68f81f28adb0e7e0012e08a"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "12c8a684966e6ece52ff0eb4715d5cdeb125a364",
+      "subject": "core(hyprland): add drag-to-edge snap and restore titlebar on refloat",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/12c8a684966e6ece52ff0eb4715d5cdeb125a364"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "be8402f764d6cf573ae1084c04665f636f4931fe",
+      "subject": "hikai(hakumenu): suppress top-edge trigger during window drags",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/be8402f764d6cf573ae1084c04665f636f4931fe"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "8ea0825688d91b82ee6ae4d225d34d3221290b3f",
+      "subject": "hikai(navigator): enlarge switcher grid and broaden alt release",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/8ea0825688d91b82ee6ae4d225d34d3221290b3f"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "3e7db6be282dbe98776b04d303614d189e985198",
+      "subject": "hyprland: add titlebar toggle keybind and alt-release watchdog",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/3e7db6be282dbe98776b04d303614d189e985198"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "d55abef8fb711b181e8e10d59b257b4b3fcb7056",
+      "subject": "README: document hyprland floating mode features and keybinds",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/d55abef8fb711b181e8e10d59b257b4b3fcb7056"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "84ee66c3c9f42e81cd652d909789a3b18d50dfc9",
+      "subject": "core(hyprland): suspend and restore sibling fullscreen on focus",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/84ee66c3c9f42e81cd652d909789a3b18d50dfc9"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "c0effb522e53dad4a8f63b098c108a34bcd74cd2",
+      "subject": "hikai(windownav): preserve client fullscreen state on switch",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/c0effb522e53dad4a8f63b098c108a34bcd74cd2"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "f8748eae41511ca8aea246ffdeb59996e14ebf1c",
+      "subject": "hikai(dock): keep autohide dock compact when maximized",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/f8748eae41511ca8aea246ffdeb59996e14ebf1c"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "dd972a78f96d07aaabb1ed7cd8d97e688d0aa968",
+      "subject": "core(hyprland): expand floating windows when Hyprbar is hidden",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/dd972a78f96d07aaabb1ed7cd8d97e688d0aa968"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "64a6f71495d7c52bd008a073d793f86454885a1a",
+      "subject": "core(appearance): add per-mode visual ecosystem toggle",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/64a6f71495d7c52bd008a073d793f86454885a1a"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "aa83b73347c1868655903a1bffd3ff0adb75d821",
+      "subject": "hikai: make settings and agent layers persistent across overlays",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/aa83b73347c1868655903a1bffd3ff0adb75d821"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "2ce018d63a8fdd135aa8a8b1c7945ee4459b5a20",
+      "subject": "hikai(settings): add wifi, bluetooth, sound, display and accent controls",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/2ce018d63a8fdd135aa8a8b1c7945ee4459b5a20"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "f2ed2ab6c465f09a6ed478e8f738f19b3e66eba0",
+      "subject": "test(settings): update expected preference schema value in schema backend test",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/f2ed2ab6c465f09a6ed478e8f738f19b3e66eba0"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "cffa9441f5e67d6cd031a5c8911e50356d6ff9d9",
+      "subject": "core(appearance): add per-component visual ecosystem and manual theme setters",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/cffa9441f5e67d6cd031a5c8911e50356d6ff9d9"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "d0eb76cd7586ad6cd15d71fab6efd5f917189e25",
+      "subject": "classic(theme): add visual ecosystem component toggles to rofi menu",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/d0eb76cd7586ad6cd15d71fab6efd5f917189e25"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "554133826523a60e9a65d898a0717d594abe5b19",
+      "subject": "hikai(settings): add ecosystem and wm tabs, polish controls and dropdown token",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/554133826523a60e9a65d898a0717d594abe5b19"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "dd2450dd0da4581953e5abd95abfaa05f42aabc3",
+      "subject": "hikai(hakumenu): add performance tab pin button to keep menu open on exit",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/dd2450dd0da4581953e5abd95abfaa05f42aabc3"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "c1249e63110f307162fcacc33e80c6298a4353a9",
+      "subject": "hyprland: enable blur xray and reduce haze passes and size",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/c1249e63110f307162fcacc33e80c6298a4353a9"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "0c8feb3a73ab63f2deec3e766dfde5e64c103e64",
+      "subject": "fix(tests): update expected preference schema value in SettingsProtocolTests",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/0c8feb3a73ab63f2deec3e766dfde5e64c103e64"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "40e6473e97c6bbd9863805e61b1d1d523347121c",
+      "subject": "hikai: scope workarea edge border and shadow to RoundedScreen",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/40e6473e97c6bbd9863805e61b1d1d523347121c"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "a98bf09fb4bd549434b3e65d560e40bba764ae7f",
+      "subject": "hikai(notifications): show red notification dot on all status bars",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/a98bf09fb4bd549434b3e65d560e40bba764ae7f"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "e1a818314ea02bc75058dd7ddace91498b05df7d",
+      "subject": "hikai(settings): add hyprbar color mode option in wm tab",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/e1a818314ea02bc75058dd7ddace91498b05df7d"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "703db9c0bbf364e38be4510d008b1ead62be2c2d",
+      "subject": "core(theme): cap HLS saturation by seed chroma",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/703db9c0bbf364e38be4510d008b1ead62be2c2d"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "cf1ecc0b8299271bbe594de0136aefc7ae2a0c44",
+      "subject": "core(hyprland): use neutral ink tokens for hikai titlebar text",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/cf1ecc0b8299271bbe594de0136aefc7ae2a0c44"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "db9f3cc244ec56dcd8be2e94c86dfa33646dd888",
+      "subject": "hikai(theme): update workarea border properties to use color values instead of opacity",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/db9f3cc244ec56dcd8be2e94c86dfa33646dd888"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "c910553f32dac8e134cf618294c75d1f8c917d7d",
+      "subject": "core(appearance): unify visual ecosystem settings across hikai and classic",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/c910553f32dac8e134cf618294c75d1f8c917d7d"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "d92bbcafa275f37fb81106434069e1e1ddf7cff1",
+      "subject": "hyprland: darken hyprbar control buttons in light mode",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/d92bbcafa275f37fb81106434069e1e1ddf7cff1"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "ed1f5271d21405351087d6c6fa3538f814a2daa7",
+      "subject": "README: add troubleshooting note for dark band issue with Hyprland windows",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/ed1f5271d21405351087d6c6fa3538f814a2daa7"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "1eb9f896493c3eeccc464fe9588fcca4013b5255",
+      "subject": "hikai(dock): improve app desktop entry and icon fallback resolution",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/1eb9f896493c3eeccc464fe9588fcca4013b5255"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "e79aee4ae47a6365e3e94673e1f10d30b363be86",
+      "subject": "classic(appbar): improve desktop entry and icon fallback resolution",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/e79aee4ae47a6365e3e94673e1f10d30b363be86"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "8b2b6fab62f69a6487def78c650609c7549d4299",
+      "subject": "feat(hikai): integrate optional Tensey Agent from a user-managed checkout",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/8b2b6fab62f69a6487def78c650609c7549d4299"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "5eda7d16165bf5fa866f8e54110830647cc54da4",
+      "subject": "feat(hikai): refine Agent controls and add runtime telemetry",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/5eda7d16165bf5fa866f8e54110830647cc54da4"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "35f827950532ccc6108affde7b711b20e27f9fc5",
+      "subject": "feat(hikai): refine Agent chat and conversation workflows",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/35f827950532ccc6108affde7b711b20e27f9fc5"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "b3c0eb1be985586ccf5c53a93b21caa93555815d",
+      "subject": "feat(hikai): show shared memory capacity and request usage",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/b3c0eb1be985586ccf5c53a93b21caa93555815d"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "461634c8612eeb2e397a5bd694c598c14945040a",
+      "subject": "feat(settings): add safety temperature warning seconds to settings",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/461634c8612eeb2e397a5bd694c598c14945040a"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "9d6c20f9a97c0b7a4459c419f60fde0d34206b69",
+      "subject": "Show CPU thermal warnings and stop the Tensey model (#45)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/9d6c20f9a97c0b7a4459c419f60fde0d34206b69"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "711421e31972c5fe481d278e8b3bc5d7292e3baf",
+      "subject": "feat(hikai): integrate shared memory review and agent controls",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/711421e31972c5fe481d278e8b3bc5d7292e3baf"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "d03bb05ea949dace0019dceb738ed5444cbdb70e",
+      "subject": "hikai: consolidate shared UI kit and semantic theme tokens",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/d03bb05ea949dace0019dceb738ed5444cbdb70e"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "74995d32964ae39c8c1f86239244fc1efc5b2034",
+      "subject": "hikai: polish ink visual tokens, spacing, and live UI bugs",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/74995d32964ae39c8c1f86239244fc1efc5b2034"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "562cdae4c45d918fa57276db0070256f5f1bc7ff",
+      "subject": "hikai: standardize slider dimensions and icon font tokens",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/562cdae4c45d918fa57276db0070256f5f1bc7ff"
+    }
+  ]
+}

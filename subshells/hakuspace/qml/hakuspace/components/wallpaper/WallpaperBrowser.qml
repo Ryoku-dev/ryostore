@@ -6,7 +6,7 @@ import "../../services"
 import "../../config/UiCatalog.js" as UiCatalog
 import "../base" as Base
 import "../motion" as Motion
-import "../settings" as Settings
+import "../ui" as UI
 import "../flare" as Flare
 import "WorkspaceGeometry.js" as WorkspaceGeometry
 
@@ -369,29 +369,13 @@ FocusScope {
         width: root.workspaceVertical ? root.sideGeometry.mediaRect.width : root.mediaTabWidth
         height: root.workspaceVertical ? root.sideGeometry.mediaRect.height : root.mediaTabHeight
     }
-    Loader {
-        active: root.workspace && !root.workspaceVertical
-        z: 3000
-        y: root.workspaceVertical ? workspaceControls.y + workspaceControls.height : root.topPanelHeight + root.topSlide
-        width: root.width
-        height: root.workspaceVertical ? root.height : 180
-        sourceComponent: Base.TooltipLayer {
-            objectName: "wallpaper-tooltip-layer"
-            tipAreaHeight: 180
-            minimumTooltipWidth: toolbar.titleWidth + 32
-            screenName: root.screenName
-            leftAttached: false
-            sideAttachmentX: root.sideGeometry.infoRect.x + root.sideGeometry.infoRect.width
-            height: root.workspaceVertical ? root.height : tipAreaHeight
-        }
-    }
-    // Leftbar workspace tooltips float beside their targets without flare geometry or morphs.
-    Settings.SettingsTooltip {
+    // Workspace toolbar tooltips use the shared in-layer floating tooltip on every edge.
+    Base.FloatingTooltip {
         id: floatingTooltip
         objectName: "wallpaper-floating-tooltip"
-        target: root.workspaceVertical && TooltipManager.current ? TooltipManager.current.target : null
+        target: TooltipManager.current ? TooltipManager.current.target : null
         text: TooltipManager.current ? TooltipManager.current.text : ""
-        active: root.workspace && root.workspaceVertical && root.visible && root.enabled
+        active: root.workspace && root.visible && root.enabled
             && TooltipManager.shown && TooltipManager.activeBar === root.tooltipHost && !!target
         immediate: true
         fadeDuration: HAnimation.effects
@@ -408,8 +392,8 @@ FocusScope {
             if (!target) return 0
             var point = target.mapToItem(root, 0, 0)
             var bottom = root.height - ScreenGeometry.bottomReservation(root.screenName) - 8
-            return point.y + target.height + height + 6 <= bottom ? target.height + 6
-                : Math.max(ScreenGeometry.topBorderThickness + 8 - point.y, -height - 6)
+            return point.y + target.height + height + Theme.floatingTooltipOffset <= bottom ? target.height + Theme.floatingTooltipOffset
+                : Math.max(ScreenGeometry.topBorderThickness + 8 - point.y, -height - Theme.floatingTooltipOffset)
         }
     }
     Item {
@@ -541,7 +525,7 @@ FocusScope {
                     radius: root.workspaceVertical ? Math.max(0, typeLane.radius - mediaChoices.x) : 0
                     expandedVisual: !root.workspace
                     hoverXScaleDelta: root.workspace ? 0 : 0.08
-                    hoverScaleDelta: root.workspace ? 0 : 0.012
+                    hoverScaleDelta: root.workspace ? 0 : Theme.controlHoverScaleDelta
                     pressXScaleDelta: root.workspaceVertical ? 0 : 0.13
                     pressScaleDelta: root.workspaceVertical ? 0 : 0.045
                     fontSize: root.workspaceVertical ? Theme.fontSize : root.workspace ? Theme.fontSize + 1 : Theme.fontSize - 1
@@ -617,12 +601,12 @@ FocusScope {
             hoverForegroundColor: Theme.fg
             disabledForegroundColor: Theme.fg
             disabledOpacity: 1
-            hoverScaleDelta: 0.1
+            hoverScaleDelta: Theme.controlHoverScaleDeltaStrong
             pressScaleDelta: 0.04
             onClicked: UiState.enterWallpaperWorkspace()
             Keys.priority: Keys.BeforeItem
             Keys.onPressed: event => root.handleShortcut(event)
-            Settings.SettingsTooltip {
+            UI.Tooltip {
                 objectName: "wallpaper-open-workspace-tooltip"
                 target: openWorkspaceButton
                 text: openWorkspaceButton.description
@@ -733,11 +717,11 @@ FocusScope {
                         width: root.workspaceVertical ? categoryScroll.width : Math.min(220, Math.max(64, categoryLabel.implicitWidth + 24))
                         height: root.workspaceVertical ? root.sideGeometry.categoryRowHeight : root.categoryTabHeight
                         radius: Math.min(height, root.categoryTabHeight) / 2
-                        border.width: root.workspaceVertical && activeFocus ? 1 : 0
+                        border.width: root.workspaceVertical && activeFocus ? Theme.controlBorderWidth : 0
                         border.color: Theme.accent
                         selectedForegroundColor: Theme.onAccentColor
                         // The moving pill owns selection; buttons retain text, focus and input.
-                        hoverScaleDelta: 0.05
+                        hoverScaleDelta: Theme.controlHoverScaleDelta
                         hoverXScaleDelta: 0
                         idleColor: "transparent"
                         selectedColor: "transparent"

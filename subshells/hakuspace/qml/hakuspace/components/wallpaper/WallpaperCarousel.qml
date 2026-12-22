@@ -1,6 +1,6 @@
 import QtQuick
 import "../../services"
-import "../settings" as Settings
+import "../ui" as UI
 
 PathView {
     id: root
@@ -549,12 +549,12 @@ PathView {
                 disabledForegroundColor: Theme.fg
                 disabledOpacity: 1
                 border.width: 0
-                hoverScaleDelta: 0.05
+                hoverScaleDelta: Theme.controlHoverScaleDelta
                 hoverXScaleDelta: 0
                 pressScaleDelta: 0.03
                 pressXScaleDelta: 0
                 onClicked: if (actionState.selectedStack) root.editRequested(actionState.selectedStack)
-                Settings.SettingsTooltip {
+                UI.Tooltip {
                     objectName: "wallpaper-topbar-edit-tooltip"
                     target: topbarEditButton
                     text: topbarEditButton.description
@@ -681,12 +681,12 @@ PathView {
                 disabledForegroundColor: Theme.fg
                 disabledOpacity: 1
                 border.width: 0
-                hoverScaleDelta: 0.05
+                hoverScaleDelta: Theme.controlHoverScaleDelta
                 hoverXScaleDelta: 0
                 pressScaleDelta: 0.03
                 pressXScaleDelta: 0
                 onClicked: if (actionState.selectedStack) root.editRequested(actionState.selectedStack)
-                Settings.SettingsTooltip {
+                UI.Tooltip {
                     objectName: "wallpaper-leftbar-edit-tooltip"
                     target: leftEditButton
                     text: leftEditButton.description
@@ -760,12 +760,12 @@ PathView {
                 disabledForegroundColor: Theme.fg
                 disabledOpacity: 1
                 border.width: 0
-                hoverScaleDelta: 0.05
+                hoverScaleDelta: Theme.controlHoverScaleDelta
                 hoverXScaleDelta: 0
                 pressScaleDelta: 0.03
                 pressXScaleDelta: 0
                 onClicked: if (actionState.selectedStack) root.editRequested(actionState.selectedStack)
-                Settings.SettingsTooltip {
+                UI.Tooltip {
                     objectName: "wallpaper-card-edit-tooltip"
                     target: editButton
                     text: editButton.description
