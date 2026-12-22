@@ -66,7 +66,11 @@ AbstractBackgroundWidget {
         // In Edit Mode a click selects the widget; it never runs its action.
         if (mouse.button !== Qt.LeftButton || root._movedSincePress || !root.actionsEnabled || root.editModeActive)
             return;
-        root.cardTapped(contentBox.mapFromItem(root, mouse.x, mouse.y));
+        root.tapAt(mouse.x, mouse.y);
+    }
+    // Also called by Ryoku's slot, which owns the press on a hosted widget.
+    function tapAt(x, y) {
+        root.cardTapped(contentBox.mapFromItem(root, x, y));
     }
 
     // A pill's corner that still respects sharp mode (rounding scale 0).

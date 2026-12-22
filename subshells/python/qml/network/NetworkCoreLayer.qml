@@ -88,6 +88,7 @@ Item {
                 id: centralCore
                 anchors.fill: parent
                 radius: width / 2
+                design: "native"
 
                 property real disconnectFill: 0.0
                 property bool disconnectTriggered: false
@@ -154,6 +155,7 @@ Item {
                 HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: parent.radius
+                    design: "native"
                     color: AuditTheme.Theme.onSurface
                     visible: !coreGlass.active
                     opacity: centralCore.flashOpacity

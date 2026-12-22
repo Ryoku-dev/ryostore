@@ -1,6 +1,6 @@
 id = "gokko"
 name = "MacShell"
-version = "0.7.1"
+version = "0.7.2"
 summary = "macOS-inspired Liquid Glass subshell"
 description = """MacShell by Rickky (0-ss), with menu bar, Control Center, Dock, Spotlight, clipboard, window switcher, wallpaper picker, volume popup, lock screen and desktop widgets. Optional Enhanced Customization adds a configurable Dock, folders, Launchpad, hot corner and music widgets."""
 license = "MIT AND GPL-3.0-only"

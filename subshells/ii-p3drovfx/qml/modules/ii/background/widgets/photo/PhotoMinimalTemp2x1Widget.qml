@@ -192,6 +192,7 @@ AbstractBackgroundWidget {
     PhotoDropArea {
         anchors.fill: mainCard
         entryName: root.configEntryName
+        empty: root.cleanSource === ""
         instanceId: root.widgetInstance?.id ?? ""
         radius: mainCard.radius
     }

@@ -101,6 +101,29 @@ class ValentinesPopoutTests(unittest.TestCase):
                 self.assertIn("ValenPalette.glassVeil.a", surface)
 
 
+class HostServiceTests(unittest.TestCase):
+    subshells = REPO_ROOT / "subshells"
+
+    def test_valentines_reads_the_recorder_and_night_light_ryoku_has(self):
+        qml = self.subshells / "valentines/qml"
+        self.assertIn("hostRecorder.elapsedSec ", (qml / "services/RecorderService.qml").read_text())
+        self.assertIn("PowerService.hostNightLight = Ryoku.Nightlight", (qml / "ryoku/RyokuAdapter.qml").read_text())
+        self.assertNotIn("ryoku-shell nightlight", (qml / "services/PowerService.qml").read_text())
+
+    def test_python_can_stop_a_recording_from_its_bar(self):
+        face = (self.subshells / "python/qml/bar/faces/info/InfoFace.qml").read_text()
+        self.assertIn("Ryoku.Recorder.stop()", face)
+
+    def test_the_python_volume_shadow_reads_its_own_shape(self):
+        # StyleRect clips through its own layer; a second effect on it pads the shared texture.
+        source = (self.subshells / "python/qml/volume/VolumePopup.qml").read_text()
+        self.assertNotIn("source: centralCore", source)
+
+    def test_a_caelestia_toast_card_lets_go_when_it_is_destroyed(self):
+        self.assertIn("Component.onDestruction: modelData?.unlock(toast)",
+                      (self.subshells / "caelestia/qml/modules/utilities/toasts/Toasts.qml").read_text())
+
+
 class QSBarTranslationTests(unittest.TestCase):
     qml = REPO_ROOT / "subshells/qsbar/qml"
 

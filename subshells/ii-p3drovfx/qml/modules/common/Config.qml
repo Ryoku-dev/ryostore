@@ -695,6 +695,15 @@ Singleton {
         return true;
     }
 
+    // Widgets on Ryoku's desktop, counted by id: its slots place them, so they
+    // are never in activeWidgets, and their pages and services asked there.
+    property var hostedFaces: ({})
+    function hostFace(widgetId, change) {
+        const next = Object.assign({}, root.hostedFaces);
+        next[widgetId] = Math.max(0, (next[widgetId] ?? 0) + change);
+        root.hostedFaces = next;
+    }
+
     function isWidgetActive(widgetId) {
         return root.countWidgetInstances(widgetId) > 0;
     }
@@ -704,7 +713,7 @@ Singleton {
     // "is it there" is a special case of "how many", not the other way round.
     function countWidgetInstances(widgetId) {
         let list = root.options.background.activeWidgets || [];
-        let count = 0;
+        let count = root.hostedFaces[widgetId] ?? 0;
         for (let i = 0; i < list.length; i++) {
             if (list[i].widgetId === widgetId)
                 count++;

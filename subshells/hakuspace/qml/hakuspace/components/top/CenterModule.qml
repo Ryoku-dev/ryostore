@@ -193,7 +193,6 @@ Item {
         hoverEnabled: true
         onEntered: {
             root.hovered = true
-            SoundEffects.play("ui.hover")
             hoverTooltip.active = true
         }
         onExited: {

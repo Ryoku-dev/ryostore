@@ -55,6 +55,23 @@ BarFaceBase {
         id: topArea
         anchors.fill: parent
 
+        // Python owns the recording surface, so this pill is the only control on screen:
+        // left click stops and saves, right click pauses or resumes.
+        MouseArea {
+            id: recControl
+            enabled: root.isRecording && !root.isPreview
+            visible: enabled
+            x: root.isVertical ? 0 : centerActiveLayout.x + recLayout.x - root.lengthPadding
+            y: root.isVertical ? centerActiveLayout.y + recLayout.y - root.lengthPadding : 0
+            width: root.isVertical ? parent.width : recLayout.width + root.lengthPadding + root.innerSpacing / 2
+            height: root.isVertical ? recLayout.height + root.lengthPadding + root.innerSpacing / 2 : parent.height
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            onClicked: mouse => mouse.button === Qt.RightButton
+                ? Ryoku.Recorder.togglePause() : Ryoku.Recorder.stop()
+        }
+
         AxisFlow {
             id: centerActiveLayout
             vertical: root.isVertical
