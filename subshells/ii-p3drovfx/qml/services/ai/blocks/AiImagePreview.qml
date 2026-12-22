@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../../../modules/common"
 import "../../../modules/common/widgets"
+import "../.."
 
 /**
  * A bounded preview for a local image referenced by an assistant message.

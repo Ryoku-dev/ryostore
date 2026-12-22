@@ -1,3 +1,4 @@
+import "../../../.."
 import "../../../common"
 import "../../../common/widgets"
 import "../../../common/functions"
@@ -60,6 +61,7 @@ RippleButton {
 
     onClicked: {
         Audio.setDefaultSink(node);
+        GlobalStates.osdInteraction();
     }
 
     StyledToolTip {

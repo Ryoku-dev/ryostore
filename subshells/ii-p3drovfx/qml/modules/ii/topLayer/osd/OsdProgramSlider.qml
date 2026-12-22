@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Pipewire
+import "../../../.."
 import "../../../common"
 import "../../../common/widgets"
 import "../../../../services"

@@ -213,6 +213,114 @@ ContentPage {
         icon: "apps"
 
         HyprToggle {
+            readonly property string notesBindId: HyprlandBinds.bindId(["SUPER", "ALT"], "N")
+            readonly property var notesBindRow: HyprlandBinds.effective.find(row => row.kind === "bind"
+                && (String(row.action ?? "").includes("quickshell:notesOpen")
+                    || String(row.action ?? "").includes("quickshell:notesToggle"))) ?? null
+            readonly property string activeKeyLabel: {
+                if (!notesBindRow)
+                    return "Super + Alt + N";
+                const mods = Array.from(notesBindRow.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
+                return mods.concat([String(notesBindRow.key ?? "").toUpperCase()]).filter(Boolean).join(" + ");
+            }
+
+            buttonIcon: "note_stack"
+            text: Translation.tr("Open Notes shortcut")
+            alwaysExplain: true
+            badgeText: notesBindRow ? activeKeyLabel : ""
+            textOn: Translation.tr("Bound to %1 in custom/keybinds.lua. Click Apply in the corner to save.").arg(activeKeyLabel)
+            textOff: Translation.tr("Not bound. Enable to bind Super + Alt + N to open the standalone Notes app.")
+            switchOn: notesBindRow !== null
+            onRequested: wanted => {
+                if (wanted) {
+                    HyprlandBinds.saveBind(
+                        notesBindId,
+                        "SUPER + ALT + N",
+                        HyprlandBinds.buildAction("global", "quickshell:notesOpen"),
+                        { description: "Shell: Open Notes" }
+                    );
+                } else {
+                    const existing = notesBindRow;
+                    if (!existing)
+                        return;
+                    HyprlandBinds.removeBind(existing.id);
+                }
+            }
+        }
+
+        HyprToggle {
+            readonly property string calculatorBindId: HyprlandBinds.bindId(["SUPER", "ALT"], "K")
+            readonly property var calculatorBindRow: HyprlandBinds.effective.find(row => row.kind === "bind"
+                && (String(row.action ?? "").includes("quickshell:calculatorAppToggle")
+                    || String(row.action ?? "").includes("quickshell:calculatorAppOpen"))) ?? null
+            readonly property string activeKeyLabel: {
+                if (!calculatorBindRow)
+                    return "Super + Alt + K";
+                const mods = Array.from(calculatorBindRow.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
+                return mods.concat([String(calculatorBindRow.key ?? "").toUpperCase()]).filter(Boolean).join(" + ");
+            }
+
+            buttonIcon: "calculate"
+            text: Translation.tr("Calculator app shortcut")
+            alwaysExplain: true
+            badgeText: calculatorBindRow ? activeKeyLabel : ""
+            textOn: Translation.tr("Bound to %1 in custom/keybinds.lua. Click Apply in the corner to save.").arg(activeKeyLabel)
+            textOff: Translation.tr("Not bound. Enable to bind Super + Alt + K to toggle the standalone Calculator app.")
+            switchOn: calculatorBindRow !== null
+            onRequested: wanted => {
+                if (wanted) {
+                    HyprlandBinds.saveBind(
+                        calculatorBindId,
+                        "SUPER + ALT + K",
+                        HyprlandBinds.buildAction("global", "quickshell:calculatorAppToggle"),
+                        { description: "Shell: Toggle Calculator" }
+                    );
+                } else {
+                    const existing = calculatorBindRow;
+                    if (!existing)
+                        return;
+                    HyprlandBinds.removeBind(existing.id);
+                }
+            }
+        }
+
+        HyprToggle {
+            readonly property string weatherBindId: HyprlandBinds.bindId(["SUPER", "ALT"], "W")
+            readonly property var weatherBindRow: HyprlandBinds.effective.find(row => row.kind === "bind"
+                && (String(row.action ?? "").includes("quickshell:weatherAppToggle")
+                    || String(row.action ?? "").includes("quickshell:weatherAppOpen"))) ?? null
+            readonly property string activeKeyLabel: {
+                if (!weatherBindRow)
+                    return "Super + Alt + W";
+                const mods = Array.from(weatherBindRow.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
+                return mods.concat([String(weatherBindRow.key ?? "").toUpperCase()]).filter(Boolean).join(" + ");
+            }
+
+            buttonIcon: "partly_cloudy_day"
+            text: Translation.tr("Weather app shortcut")
+            alwaysExplain: true
+            badgeText: weatherBindRow ? activeKeyLabel : ""
+            textOn: Translation.tr("Bound to %1 in custom/keybinds.lua. Click Apply in the corner to save.").arg(activeKeyLabel)
+            textOff: Translation.tr("Not bound. Enable to bind Super + Alt + W to toggle the standalone Weather app.")
+            switchOn: weatherBindRow !== null
+            onRequested: wanted => {
+                if (wanted) {
+                    HyprlandBinds.saveBind(
+                        weatherBindId,
+                        "SUPER + ALT + W",
+                        HyprlandBinds.buildAction("global", "quickshell:weatherAppToggle"),
+                        { description: "Shell: Toggle Weather" }
+                    );
+                } else {
+                    const existing = weatherBindRow;
+                    if (!existing)
+                        return;
+                    HyprlandBinds.removeBind(existing.id);
+                }
+            }
+        }
+
+        HyprToggle {
             readonly property string clockBindId: HyprlandBinds.bindId(["SUPER", "ALT"], "T")
             readonly property var clockBindRow: HyprlandBinds.effective.find(row => row.kind === "bind"
                 && (String(row.action ?? "").includes("quickshell:clockOpen")
@@ -361,6 +469,86 @@ ContentPage {
                     );
                 } else {
                     const existing = galleryBindRow;
+                    if (!existing)
+                        return;
+                    const id = existing.id || HyprlandBinds.bindId(existing.mods ?? [], existing.key ?? "");
+                    if (HyprlandBinds.managedBind(id)) {
+                        HyprlandBinds.removeBind(id);
+                    } else {
+                        HyprlandBinds.releaseOnly(id, HyprlandBinds.comboSource(existing.mods ?? [], existing.key ?? ""));
+                    }
+                }
+            }
+        }
+
+        HyprToggle {
+            readonly property string cameraBindId: HyprlandBinds.bindId(["SUPER", "ALT"], "V")
+            readonly property var cameraBindRow: HyprlandBinds.effective.find(row => row.kind === "bind"
+                && String(row.action ?? "").includes("quickshell:cameraOpen")) ?? null
+            readonly property string activeKeyLabel: {
+                if (!cameraBindRow)
+                    return "Super + Alt + V";
+                const mods = Array.from(cameraBindRow.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
+                return mods.concat([String(cameraBindRow.key ?? "").toUpperCase()]).filter(Boolean).join(" + ");
+            }
+
+            buttonIcon: "photo_camera"
+            text: Translation.tr("Open Camera shortcut")
+            alwaysExplain: true
+            badgeText: cameraBindRow ? activeKeyLabel : ""
+            textOn: Translation.tr("Bound to %1 in custom/keybinds.lua. Click Apply in the corner to save.").arg(activeKeyLabel)
+            textOff: Translation.tr("One-click bind for Super + Alt + V to open the standalone Camera app.")
+            switchOn: cameraBindRow !== null
+            onRequested: wanted => {
+                if (wanted) {
+                    HyprlandBinds.saveBind(
+                        cameraBindId,
+                        "SUPER + ALT + V",
+                        HyprlandBinds.buildAction("global", "quickshell:cameraOpen"),
+                        { description: "Shell: Open Camera" }
+                    );
+                } else {
+                    const existing = cameraBindRow;
+                    if (!existing)
+                        return;
+                    const id = existing.id || HyprlandBinds.bindId(existing.mods ?? [], existing.key ?? "");
+                    if (HyprlandBinds.managedBind(id)) {
+                        HyprlandBinds.removeBind(id);
+                    } else {
+                        HyprlandBinds.releaseOnly(id, HyprlandBinds.comboSource(existing.mods ?? [], existing.key ?? ""));
+                    }
+                }
+            }
+        }
+
+        HyprToggle {
+            readonly property string musicBindId: HyprlandBinds.bindId(["SUPER", "ALT"], "Y")
+            readonly property var musicBindRow: HyprlandBinds.effective.find(row => row.kind === "bind"
+                && String(row.action ?? "").includes("quickshell:musicOpen")) ?? null
+            readonly property string activeKeyLabel: {
+                if (!musicBindRow)
+                    return "Super + Alt + Y";
+                const mods = Array.from(musicBindRow.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
+                return mods.concat([String(musicBindRow.key ?? "").toUpperCase()]).filter(Boolean).join(" + ");
+            }
+
+            buttonIcon: "music_note"
+            text: Translation.tr("Open Music shortcut")
+            alwaysExplain: true
+            badgeText: musicBindRow ? activeKeyLabel : ""
+            textOn: Translation.tr("Bound to %1 in custom/keybinds.lua. Click Apply in the corner to save.").arg(activeKeyLabel)
+            textOff: Translation.tr("One-click bind for Super + Alt + Y to open the standalone Music app.")
+            switchOn: musicBindRow !== null
+            onRequested: wanted => {
+                if (wanted) {
+                    HyprlandBinds.saveBind(
+                        musicBindId,
+                        "SUPER + ALT + Y",
+                        HyprlandBinds.buildAction("global", "quickshell:musicOpen"),
+                        { description: "Shell: Open Music" }
+                    );
+                } else {
+                    const existing = musicBindRow;
                     if (!existing)
                         return;
                     const id = existing.id || HyprlandBinds.bindId(existing.mods ?? [], existing.key ?? "");

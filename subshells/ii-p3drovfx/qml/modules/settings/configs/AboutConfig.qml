@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
 import "../../../services"
+import "../../../services/maintenance"
 import "../../common"
 import "../../common/functions"
 import "../../common/widgets"
@@ -686,6 +687,13 @@ Item {
                     rowHoverColor: Appearance.colors.colLayer1Hover
                 }
             }
+        }
+
+        // ── New app: ii Music. The whole banner opens it ──
+        MusicLaunchBanner {
+            visible: Config.options?.musicApp?.enable ?? true
+            Layout.fillWidth: true
+            onClicked: GlobalStates.openMusicApp()
         }
 
         // ── How updates are found and applied ──

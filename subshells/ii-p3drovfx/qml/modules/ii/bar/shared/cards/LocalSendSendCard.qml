@@ -1,6 +1,7 @@
 import "../../../../common"
 import "../../../../common/widgets"
 import "../../../../../services"
+import "../../../../common/functions"
 import QtQuick
 import QtQuick.Layouts
 import "../../../../../services/localSend"
