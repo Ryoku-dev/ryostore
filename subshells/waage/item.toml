@@ -1,0 +1,27 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "waage"
+name = "Waage"
+version = "0.3.5"
+summary = "One centered bar in balance: places, time, state"
+description = "A single floating bar that stays in balance. The control center and your workspaces sit on the left, the time and date in the middle, and music, AI usage, CPU temperature and battery on the right. Click a reading for more: the limits and tokens of the last days, CPU usage and temperature as a graph, or how long the battery lasts and the power mode. Parts without anything to show disappear. It takes its colors, font and corners from Ryoku, so it suits every wallpaper."
+license = "MIT"
+authors = ["steve"]
+tags = ["bar"]
+origin = "ryoku-original"
+repo = "https://github.com/SpaceCrafter29/ryoku-other-waage"
+ryoku = "2.0"
+preview = "preview.webp"
+screenshots = ["screenshots/dark.webp", "screenshots/light.webp", "screenshots/window.webp", "screenshots/battery.webp"]
+
+[access]
+commands = "In a Wayfire session it runs Ryoku's own ryoku-wm-wayfire to read and switch workspaces, because the shell does not follow Wayfire. On other compositors it runs nothing."
+
+[shell]
+entry = "qml/components/bar/waage/Main.qml"
+standaloneBar = true
+componentsOnly = true
+frameHost = "each"
+owns = []
+modules = []
+barScreenshots = []
