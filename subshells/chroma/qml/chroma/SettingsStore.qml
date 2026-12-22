@@ -27,6 +27,7 @@ Scope {
     property string density: "BALANCED"
     property string barMonitor: "AUTO"
     property string barPosition: "BOTTOM"
+    property bool barAutoHide: false
     property string animationSpeed: "BALANCED"
     property string clockFormat: "24H"
     property string dateFormat: "SHORT"
@@ -288,6 +289,7 @@ Scope {
                 density: density,
                 barMonitor: barMonitor,
                 barPosition: barPosition,
+                barAutoHide: barAutoHide,
                 animationSpeed: animationSpeed,
                 clockFormat: clockFormat,
                 dateFormat: dateFormat
@@ -358,6 +360,7 @@ Scope {
         density = "BALANCED"
         barMonitor = "AUTO"
         barPosition = "BOTTOM"
+        barAutoHide = false
         animationSpeed = "BALANCED"
         clockFormat = "24H"
         dateFormat = "SHORT"
@@ -458,6 +461,7 @@ Scope {
             ["TOP", "BOTTOM"],
             "BOTTOM"
         )
+        barAutoHide = layout.barAutoHide === true
         animationSpeed = normaliseChoice(
             layout.animationSpeed,
             ["FAST", "BALANCED", "CINEMATIC"],

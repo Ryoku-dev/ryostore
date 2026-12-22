@@ -603,16 +603,8 @@
       "id": "chroma",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "bac6d0185b89a074eba1c945c05e1a2440c19639dbcf193f478d978b11bd4864",
+      "manifestSha256": "dccbe4b86c4d906efdecde0cb7315dbea508d465679db0b7a12b13600c6c3aff",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.87,
-          "gpuMB": -3.5,
-          "launchesPerMin": 0.0,
-          "pssMB": -12.7,
-          "wakeupsPerSec": 261.3
-        },
-        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Chroma",
@@ -620,12 +612,12 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 492362,
+          "bytes": 495913,
           "files": 43,
           "name": "Chroma"
         },
         "clipboard/chroma-clipboard": {
-          "bytes": 146670,
+          "bytes": 146893,
           "files": 12,
           "name": "CHROMA Clipboard"
         },
@@ -755,27 +747,27 @@
           "name": "Chroma Voltage"
         },
         "desktop": {
-          "bytes": 3700051,
+          "bytes": 3703602,
           "files": 136,
           "name": "Chroma"
         },
         "desktopWidgets/chroma-widgets": {
-          "bytes": 151858,
+          "bytes": 152081,
           "files": 25,
           "name": "Chroma Widgets"
         },
         "launcher/chroma-launcher": {
-          "bytes": 127150,
+          "bytes": 127373,
           "files": 12,
           "name": "CHROMA Launcher"
         },
         "notification/chroma-toast": {
-          "bytes": 113290,
+          "bytes": 113513,
           "files": 12,
           "name": "CHROMA Toasts"
         },
         "osd/chroma-osd": {
-          "bytes": 111522,
+          "bytes": 111745,
           "files": 12,
           "name": "CHROMA OSD"
         },
@@ -910,7 +902,7 @@
           "name": "Chroma Voltage"
         },
         "sidebar/chroma-control": {
-          "bytes": 133884,
+          "bytes": 134107,
           "files": 12,
           "name": "CHROMA Control"
         }
@@ -1008,7 +1000,7 @@
         "workspaces"
       ],
       "upstream": "https://github.com/aethctl/chroma-shell",
-      "version": "1.4.2",
+      "version": "1.5.0",
       "widgets": {
         "chroma-widgets": [
           {
