@@ -143,6 +143,7 @@ Item {
                 width: parent.width + root.s(12)
                 height: parent.height + root.s(12)
                 radius: width / 2
+                design: "native"
                 color: Festive.decorations ? Festive.gold : (ThemeBackend.mauve)
                 opacity: (root.targetPlayer && root.targetPlayer.isPlaying) ? (0.35 + root.kickLevel * 0.25) : 0.0
                 Behavior on opacity { NumberAnimation { duration: 500 } }
@@ -158,6 +159,7 @@ Item {
                 id: vinylBase
                 anchors.fill: parent
                 radius: width / 2
+                design: "native"
                 color: ThemeBackend.surface1
                 border.width: discContainer.borderWidth
                 border.color: (root.targetPlayer && root.targetPlayer.isPlaying)
@@ -247,6 +249,7 @@ Item {
                         id: fallbackPlaceholder
                         anchors.fill: parent
                         radius: width / 2
+                        design: "native"
                         color: ThemeBackend.mantle
                         opacity: (root.hasTargetPlayer && root.activeArtUrl) ? 0.0 : 1.0
                         Behavior on opacity { NumberAnimation { duration: 400 } }
@@ -263,6 +266,7 @@ Item {
                         id: discTinter
                         anchors.fill: parent
                         radius: width / 2
+                        design: "native"
                         color: {
                             let m = Festive.decorations ? Festive.green : (ThemeBackend.mauve || Qt.rgba(0.8, 0.6, 0.9, 1));
                             return Qt.rgba(m.r, m.g, m.b, 0.08 + (root.kickLevel * 0.08));

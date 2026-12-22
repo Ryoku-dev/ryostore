@@ -35,7 +35,7 @@ QtObject {
     function run(key) {
         switch (key) {
         case "lens":
-            Quickshell.execDetached(["qs", "-p", Directories.shellPath(""), "ipc", "call", "region", "search"]);
+            Quickshell.execDetached(["ryoku-cmd-google-lens"]);
             break;
         case "ai_chat":
             Ai.surfaceRouter.open({ surface: "sidebar", focusIntent: "composer" });
@@ -60,11 +60,10 @@ QtObject {
             Quickshell.execDetached(["ryoku-shell", "screenshot"]);
             break;
         case "color_picker":
-            Quickshell.execDetached(["hyprpicker", "-a"]);
+            Quickshell.execDetached(["ryoku-cmd-color-picker"]);
             break;
         case "wallpapers":
-            Persistent.states.sidebar.policies.tab = 3;
-            GlobalStates.sidebarLeftOpen = true;
+            Quickshell.execDetached(["ryoku-shell", "wallpaper-picker"]);
             break;
         default:
             GlobalStates.toggleSearchOnly();

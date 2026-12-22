@@ -206,7 +206,7 @@ class DeriveTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in result["roster"]], ["clock_cookie", "resource_nothing_cpu"])
         cookie = result["roster"][0]
         self.assertEqual(cookie, {"id": "clock_cookie", "prefix": "iiClockCookie", "label": "Cookie Clock", "icon": "schedule",
-                                  "kind": "face", "sizes": [], "category": "Clock", "configPage": "widgets/DesktopClockWidgetConfig.qml"})
+                                  "kind": "face", "sizes": [], "style": "original", "category": "Clock", "configPage": "widgets/DesktopClockWidgetConfig.qml"})
         self.assertNotIn("configPage", result["roster"][1])
         self.assertTrue(any("media_poster" in w and "missing" in w for w in result["warnings"]))
         self.assertEqual(result["new"], ["widget clock_cookie", "widget resource_nothing_cpu"])

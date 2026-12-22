@@ -6,7 +6,6 @@ import QtQuick.Layouts
 import Quickshell.Services.Pipewire
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/controls"
 import "../../../services"
@@ -106,8 +105,8 @@ Item {
         IconTextButton {
             Layout.fillWidth: true
             Layout.topMargin: Tokens.spacing.medium
-            inactiveColour: Colours.palette.primaryContainer
-            inactiveOnColour: Colours.palette.onPrimaryContainer
+            inactiveColour: Colours.palette.m3primaryContainer
+            inactiveOnColour: Colours.palette.m3onPrimaryContainer
             verticalPadding: Tokens.padding.extraSmall
             text: Tr.tr("Open settings")
             icon: "settings"

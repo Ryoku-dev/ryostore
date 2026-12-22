@@ -20,9 +20,6 @@ screenshots = [
   "screenshots/settings.webp",
 ]
 
-downloadPaused = true
-downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
-
 [shell]
 entry = "qml/Scene.qml"
 settingsWindow = "qml/settings/Main.qml"

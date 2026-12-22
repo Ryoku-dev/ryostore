@@ -1,6 +1,30 @@
 {
   "rices": [
     {
+      "accent": "#73410c",
+      "author": "SpaceCrafter29",
+      "description": "A white 911 on a snowy Alpine pass at sunset, in warm white and cognac brown. Bar, dock and search are three matching floating pills, with rounded windows and wide gaps around them. The colors come from the photo, and dark mode turns the same desktop nearly black with a soft orange. It is made for the Waage bar, Pill Dock and Pill Launcher from the Store, so install those three first.\n\nWallpaper: Photo by Laurent Perren on Unsplash, cropped: https://unsplash.com/photos/silver-porsche-911-on-road-during-daytime-NeH9w4CdmnA (Unsplash License)\n\nChanges your colours, windows, bar and shell, launcher, desktop widgets, wallpaper, cursor, fastfetch and lock screen. Never your keys, window rules or startup programs. You can undo it.",
+      "id": "bernina",
+      "manifest": "manifest.json",
+      "manifestSha256": "4ff1d9e0b590ec64a03e77b05d620f826b7f19e941b72ac1e0ca3c0ca9f2b643",
+      "name": "Bernina",
+      "official": false,
+      "path": "rices/bernina",
+      "preview": "preview.webp",
+      "screenshots": [
+        "screenshots/1.webp",
+        "screenshots/2.webp",
+        "screenshots/3.webp"
+      ],
+      "summary": "A white 911 on a snowy Alpine pass at sunset, in warm white and cognac brown.",
+      "surface": "#fff8f5",
+      "tags": [
+        "adwaita"
+      ],
+      "upstream": "https://github.com/SpaceCrafter29",
+      "version": "1.0.0"
+    },
+    {
       "accent": "#9fc7fb",
       "author": "Coolguy0405",
       "description": "A Luminating Black hole encapsulating your desktop. Black and white monochrome and minimal\n\nWallpaper: Fraxity - Coolguy0405\n\nChanges your colours, windows, bar and shell, launcher, desktop widgets, terminal prompt, wallpaper and lock screen. Never your keys, window rules or startup programs. You can undo it.",
