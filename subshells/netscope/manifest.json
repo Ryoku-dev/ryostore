@@ -1,0 +1,158 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/netscope",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4c823ab911f888d3f843c9f1196be1d4b48700ccf76263279e0a4fff517f35dc",
+      "size": 877,
+      "source": "README.md"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "91a60d722e8fbfd581c4fc87f1595badf19a5edd0ef16440c83cde357199e1e0",
+      "size": 1137,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ee9fdfe980fc3a3ebcbda7ab03c2eaa03eb2596d31e091ee14e248a89edb83cb",
+      "size": 68520,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/netscope/Widget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aedd4ad048935fe01eb6d85e4a34587da913eb0e1c260b43b4d4e96b3c1ef049",
+      "size": 6138,
+      "source": "qml/components/desktopWidgets/netscope/Widget.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/netscope/roster.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2fac33067fd5b14e96188b05cd0303d4fa7824ffe1fe797686dbce7cec926784",
+      "size": 185,
+      "source": "qml/components/desktopWidgets/netscope/roster.json"
+    },
+    {
+      "destination": "screenshots/screenshot-1.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4036f49b5c78755bc2e4dc357368904597c8d0ef29604b7c6ecf0f66d15b01d6",
+      "size": 78838,
+      "source": "screenshots/screenshot-1.webp"
+    },
+    {
+      "destination": "screenshots/screenshot-2.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1e6cf3128ff6aa5e6fce61534af010604f286acf22622db58deb4e4ca45bb6b1",
+      "size": 106950,
+      "source": "screenshots/screenshot-2.webp"
+    },
+    {
+      "destination": "screenshots/screenshot-3.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f97f94b12445cc4dafb12a70dc22715b7cf3eb76478f24bf45b6b13d8084a738",
+      "size": 58626,
+      "source": "screenshots/screenshot-3.webp"
+    },
+    {
+      "destination": "screenshots/screenshot-4.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "77d7e7b591c993c70626a6a80d1847b89c331fdba80892c829080896028686d5",
+      "size": 68456,
+      "source": "screenshots/screenshot-4.webp"
+    }
+  ],
+  "id": "netscope",
+  "parts": {
+    "core": {
+      "bytes": 37163,
+      "files": [
+        "LICENSE",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 424876,
+      "files": [
+        "preview.webp",
+        "qml/components/desktopWidgets/netscope/Widget.qml",
+        "qml/components/desktopWidgets/netscope/roster.json",
+        "screenshots/screenshot-1.webp",
+        "screenshots/screenshot-2.webp",
+        "screenshots/screenshot-3.webp",
+        "screenshots/screenshot-4.webp"
+      ]
+    },
+    "desktopWidgets/netscope": {
+      "bytes": 43486,
+      "files": [
+        "qml/components/desktopWidgets/netscope/Widget.qml",
+        "qml/components/desktopWidgets/netscope/roster.json"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "componentsOnly": true,
+    "entry": "",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "desktopWidgets": [
+        {
+          "id": "netscope",
+          "name": "NetScope",
+          "roster": "qml/components/desktopWidgets/netscope/roster.json",
+          "rosterRecords": [
+            {
+              "icon": "network_check",
+              "id": "netscope",
+              "kind": "face",
+              "label": "NetScope",
+              "prefix": "netscope",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            }
+          ],
+          "widget": "qml/components/desktopWidgets/netscope/Widget.qml"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    }
+  },
+  "version": "0.1.0"
+}
