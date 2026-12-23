@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import "../../../services"
+import "../../sidebar" as Sidebar
 import "../../motion" as HMotion
 import "../TaskManagerLogic.js" as Logic
 import "TaskManagerMotion.js" as Motion
@@ -553,8 +554,8 @@ Rectangle {
                 objectName: "taskManagerProcesses"
                 readonly property int rowScaleInset: Math.max(18, Math.ceil(width * 0.028))
                 anchors.fill: parent
-                topMargin: Theme.spaceXs
-                bottomMargin: Theme.spaceSm
+                topMargin: 3
+                bottomMargin: 3
                 model: processModel
                 clip: true
                 focus: true
@@ -669,7 +670,7 @@ Rectangle {
             implicitHeight: Math.max(Theme.controlHeight + 6, 42)
             radius: Theme.radius
             border.width: 0
-            color: root.killConfirmActive ? Theme.dangerBg : "transparent"
+            color: root.killConfirmActive ? Qt.alpha(Theme.dangerFill, Theme.isLight ? 0.14 : 0.18) : "transparent"
             clip: true
 
             Behavior on color {
@@ -740,16 +741,16 @@ Rectangle {
                                 model: root.killConfirmActive
                                     ? ["Cancel", "Confirm kill"]
                                     : ["Details", ((root.pinnedKeys || []).includes(root.selectedKey) ? "Unpin" : "Pin"), "Terminate", "Force kill"]
-                                HMotion.MorphButton {
+                                Sidebar.SidebarMorphButton {
                                     required property string modelData
                                     readonly property bool isDangerConfirm: modelData === "Confirm kill"
                                     readonly property bool isPinAction: modelData === "Pin" || modelData === "Unpin"
                                     width: Math.max(68, Math.round(Theme.fontSize * (isDangerConfirm ? 7.8 : (isPinAction ? 5.2 : 6.6))))
                                     height: Math.max(Theme.controlHeight, 36)
-                                    radius: Theme.radiusMd
+                                    radius: height / 2
                                     border.width: 0
-                                    hoverScaleDelta: Theme.controlHoverScaleDelta
-                                    pressScaleDelta: Theme.controlPressScaleDelta
+                                    hoverScaleDelta: 0
+                                    pressScaleDelta: 0
                                     fontSize: Theme.fontSize - 1
                                     text: modelData
                                     enabled: !!root.selectedProcess && !root.actionBusy
@@ -761,14 +762,10 @@ Rectangle {
                                     foregroundColor: isDangerConfirm
                                         ? Theme.danger
                                         : (isPinAction && (root.pinnedKeys || []).includes(root.selectedKey) ? Theme.accent : Theme.fg)
-                                    hoverColor: idleColor
-                                    hoverForegroundColor: foregroundColor
-                                    pressedColor: isDangerConfirm
-                                        ? Qt.darker(Theme.dangerFill, 1.16)
-                                        : Qt.darker(Theme.accent, 1.16)
-                                    pressedForegroundColor: Theme.onAccentColor
-                                    focusColor: idleColor
-                                    focusForegroundColor: foregroundColor
+                                    hoverColor: isDangerConfirm ? Theme.dangerFill : Theme.hoverMuted
+                                    hoverForegroundColor: isDangerConfirm ? Theme.onAccentColor : Theme.accent
+                                    focusColor: isDangerConfirm ? Theme.dangerFill : Theme.hoverMuted
+                                    focusForegroundColor: isDangerConfirm ? Theme.onAccentColor : Theme.accent
                                     Accessible.role: Accessible.Button
                                     Accessible.name: modelData
                                     onClicked: {

@@ -1,0 +1,21 @@
+# The Gamer bundle. Each choice is one mise.<choice>.toml, and mise only reads the ones named in
+# MISE_ENV, followed by this computer's package manager: MISE_ENV=steam,gamemode,pacman
+min_version = "2026.10.7"
+
+[bootstrap.hooks.pre-packages]
+description = "Checking Flathub"
+run = '''
+if mise bootstrap packages status --json | jq -e '[.flatpak.packages[]? | select(.state == "missing")] | length > 0' >/dev/null &&
+  ! flatpak remotes --system --columns=name | grep -qx flathub; then
+  flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+fi
+'''
+
+[tasks.undo]
+description = "Takes back what no package manager can: Proton GE"
+run = '''
+tool=github:GloriousEggroll/proton-ge-custom
+link=${XDG_DATA_HOME:-$HOME/.local/share}/Steam/compatibilitytools.d/GE-Proton
+if [ -L "$link" ]; then rm "$link"; fi
+if [ -n "$(mise ls --installed --json "$tool" | jq -r '.[]?.version')" ]; then mise uninstall --all "$tool"; fi
+'''

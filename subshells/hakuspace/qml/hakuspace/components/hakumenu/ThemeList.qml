@@ -6,6 +6,7 @@ import Quickshell.Io
 import "../../services"
 import "../../config/UiCatalog.js" as UiCatalog
 import "../motion" as Motion
+import "../settings" as Settings
 
 Item {
     id: root
@@ -374,34 +375,19 @@ Item {
                             width: parent.width
                             height: Math.max(24, specialTitleText.implicitHeight + 4)
 
-                            Row {
+                            Text {
+                                id: specialTitleText
                                 anchors.left: parent.left
                                 anchors.leftMargin: Theme.pad * 1.5
                                 anchors.right: parent.right
                                 anchors.rightMargin: Theme.pad * 1.5
                                 anchors.verticalCenter: parent.verticalCenter
-                                spacing: Theme.spaceSm
-
-                                Text {
-                                    id: specialTitleIcon
-                                    visible: (rowWrap.modelData.icon || "").length > 0
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: rowWrap.modelData.icon || ""
-                                    color: root.available(rowWrap.modelData) ? Theme.fg : Theme.fgMuted
-                                    font.family: Theme.iconFontFamily
-                                    font.pixelSize: Theme.iconSm
-                                }
-                                Text {
-                                    id: specialTitleText
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    width: Math.max(0, parent.width - (specialTitleIcon.visible ? specialTitleIcon.implicitWidth + parent.spacing : 0))
-                                    text: root.labelFor(rowWrap.modelData)
-                                    color: root.available(rowWrap.modelData) ? Theme.fg : Theme.fgMuted
-                                    font.family: Theme.fontFamily
-                                    font.pixelSize: Theme.fontSize + 1
-                                    font.weight: Font.DemiBold
-                                    elide: Text.ElideRight
-                                }
+                                text: rowWrap.modelData.icon + "  " + root.labelFor(rowWrap.modelData)
+                                color: root.available(rowWrap.modelData) ? Theme.fg : Theme.fgMuted
+                                font.family: Theme.fontFamily
+                                font.pixelSize: Theme.fontSize + 1
+                                font.weight: Font.DemiBold
+                                elide: Text.ElideRight
                             }
 
                             HoverHandler {
@@ -634,37 +620,20 @@ Item {
                         }
                         onClicked: root.activateIndex(rowWrap.index)
 
-                        Row {
-                            anchors.left: rowWrap.isBackendSwitch ? undefined : parent.left
-                            anchors.leftMargin: rowWrap.isBackendSwitch ? 0 : Theme.pad * 1.5
-                            anchors.right: rowWrap.isBackendSwitch ? undefined : parent.right
-                            anchors.rightMargin: rowWrap.isBackendSwitch ? 0 : Theme.pad * 1.5
-                            anchors.horizontalCenter: rowWrap.isBackendSwitch ? parent.horizontalCenter : undefined
+                        Text {
+                            anchors.left: parent.left
+                            anchors.leftMargin: Theme.pad * 1.5
+                            anchors.right: parent.right
+                            anchors.rightMargin: Theme.pad * 1.5
                             anchors.verticalCenter: parent.verticalCenter
-                            spacing: Theme.spaceSm
-
-                            Text {
-                                id: themeRowIcon
-                                visible: (rowWrap.modelData.icon || "").length > 0
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: rowWrap.modelData.icon || ""
-                                color: rowButton.foreground
-                                font.family: Theme.iconFontFamily
-                                font.pixelSize: Theme.iconSm
-                            }
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: rowWrap.isBackendSwitch
-                                    ? implicitWidth
-                                    : Math.max(0, parent.width - (themeRowIcon.visible ? themeRowIcon.implicitWidth + parent.spacing : 0))
-                                text: root.labelFor(rowWrap.modelData)
-                                    + (root.available(rowWrap.modelData) ? "" : " · Requires status bar mode")
-                                color: rowButton.foreground
-                                font.family: Theme.fontFamily
-                                font.pixelSize: Theme.fontSize + 1
-                                font.weight: (rowButton.selected || rowButton.focused) ? Font.Medium : Font.Normal
-                                elide: Text.ElideRight
-                            }
+                            horizontalAlignment: rowWrap.isBackendSwitch ? Text.AlignHCenter : Text.AlignLeft
+                            text: rowWrap.modelData.icon + "  " + root.labelFor(rowWrap.modelData)
+                                + (root.available(rowWrap.modelData) ? "" : " · Requires status bar mode")
+                            color: rowButton.foreground
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.fontSize + 1
+                            font.weight: (rowButton.selected || rowButton.focused) ? Font.Medium : Font.Normal
+                            elide: Text.ElideRight
                         }
                     }
 

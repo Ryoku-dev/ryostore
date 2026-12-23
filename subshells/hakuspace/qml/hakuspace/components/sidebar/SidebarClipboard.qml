@@ -184,7 +184,7 @@ FocusScope {
         focusColor: Theme.accent
         focusForegroundColor: Theme.onAccentColor
         border.width: 0
-        hoverScaleDelta: Theme.controlHoverScaleDelta
+        hoverScaleDelta: 0.02
         onClicked: root.openFullRequested()
     }
 }

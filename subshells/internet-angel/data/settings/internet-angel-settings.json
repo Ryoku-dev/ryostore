@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "appearance",
+      "title": "Appearance",
+      "icon": "palette",
+      "sections": [
+        { "id": "theme", "title": "Windose Atmosphere" },
+        { "id": "wallpaper", "title": "Wallpaper Theming" }
+      ],
+      "rows": [
+        {
+          "id": "colorMode",
+          "section": "theme",
+          "label": "Atmosphere theme",
+          "control": "segmented",
+          "key": "colorMode",
+          "default": "classic",
+          "options": [
+            { "value": "classic", "label": "Pastel" },
+            { "value": "evening", "label": "Evening" },
+            { "value": "night", "label": "Night" },
+            { "value": "darkness", "label": "Dark" }
+          ]
+        },
+        { "id": "followWallpaper", "section": "wallpaper", "label": "Adapt colors to wallpaper (Matugen)", "control": "toggle", "key": "followWallpaper", "default": true },
+        {
+          "id": "wallpaperThemeTone",
+          "section": "wallpaper",
+          "label": "Wallpaper theme tone",
+          "control": "segmented",
+          "key": "wallpaperThemeTone",
+          "default": "light",
+          "options": [
+            { "value": "light", "label": "Light" },
+            { "value": "dark", "label": "Dark" }
+          ]
+        },
+        { "id": "wallpaperDir", "section": "wallpaper", "label": "Custom wallpaper folder (optional)", "control": "path", "key": "wallpaperDir", "default": "" },
+        { "id": "crtScanlines", "section": "theme", "label": "CRT scanlines", "control": "toggle", "key": "crtScanlines", "default": false },
+        { "id": "reducedMotion", "section": "theme", "label": "Reduced motion", "control": "toggle", "key": "reducedMotion", "default": false }
+      ]
+    },
+    {
+      "id": "taskbar",
+      "title": "Taskbar & Dock",
+      "icon": "dock_to_bottom",
+      "sections": [
+        { "id": "bar", "title": "Windose Taskbar" },
+        { "id": "dock", "title": "Shortcut Palette" }
+      ],
+      "rows": [
+        { "id": "barVisible", "section": "bar", "label": "Show taskbar", "control": "toggle", "key": "barVisible", "default": true },
+        {
+          "id": "barEdge",
+          "section": "bar",
+          "label": "Taskbar edge",
+          "control": "segmented",
+          "key": "barEdge",
+          "default": "bottom",
+          "options": [
+            { "value": "bottom", "label": "Bottom" },
+            { "value": "top", "label": "Top" }
+          ]
+        },
+        { "id": "showTaskbarWidgets", "section": "bar", "label": "Show quick-launch widget icons", "control": "toggle", "key": "showTaskbarWidgets", "default": true },
+        { "id": "dockEnabled", "section": "dock", "label": "Floating side shortcut dock", "control": "toggle", "key": "dockEnabled", "default": true },
+        { "id": "dockAutohide", "section": "dock", "label": "Autohide dock", "control": "toggle", "key": "dockAutohide", "default": true }
+      ]
+    },
+    {
+      "id": "ame",
+      "title": "Ame & Widgets",
+      "icon": "videocam",
+      "sections": [
+        { "id": "companion", "title": "Webcam & Monitor" }
+      ],
+      "rows": [
+        {
+          "id": "ameMode",
+          "section": "companion",
+          "label": "Webcam persona",
+          "control": "segmented",
+          "key": "ameMode",
+          "default": "ame",
+          "options": [
+            { "value": "ame", "label": "Ame-chan" },
+            { "value": "kangel", "label": "KAngel" }
+          ]
+        },
+        { "id": "gameFlavorLabels", "section": "companion", "label": "NSO stat labels in Task Manager", "control": "toggle", "key": "gameFlavorLabels", "default": false }
+      ]
+    }
+  ]
+}

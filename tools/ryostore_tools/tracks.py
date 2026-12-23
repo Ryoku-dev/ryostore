@@ -20,7 +20,7 @@ from .catalogue import json_bytes
 
 
 STABLE_FILE = "stable.json"
-CATEGORIES = ("subshells", "rices")
+CATEGORIES = ("subshells", "rices", "bundles")
 SHA = re.compile(r"^[0-9a-f]{40}$")
 ITEM_ID = re.compile(r"^[a-z][a-z0-9-]{1,30}$")
 PIN_KEYS = {"commit", "version", "paused"}
@@ -88,6 +88,8 @@ def load_pins(text: str) -> dict[str, dict[str, dict[str, str]]]:
         data = json.loads(text)
     except json.JSONDecodeError as error:
         raise TrackError(f"{STABLE_FILE}: not JSON: {error}") from error
+    if isinstance(data, dict):
+        data.setdefault("bundles", {})  # left out until a bundle is stable, so older pins files stay valid
     if not isinstance(data, dict) or set(data) != {"schema", *CATEGORIES} or data["schema"] != 1:
         raise TrackError(f'{STABLE_FILE}: expected {{"schema": 1, "subshells": {{...}}, "rices": {{...}}}}')
     problems = []
@@ -115,9 +117,10 @@ def load_pins(text: str) -> dict[str, dict[str, dict[str, str]]]:
 def format_pins(pins: dict[str, dict[str, dict[str, str]]]) -> str:
     """One item per line, so a promotion is a one-line diff a code owner can read."""
     lines = ['{', '  "schema": 1,']
-    for index, category in enumerate(CATEGORIES):
+    shown = [category for category in CATEGORIES if category != "bundles" or pins.get(category)]
+    for index, category in enumerate(shown):
         rows = [f"    {json.dumps(item_id)}: {json.dumps(pins[category][item_id], ensure_ascii=False)}" for item_id in sorted(pins[category])]
-        tail = "," if index < len(CATEGORIES) - 1 else ""
+        tail = "," if index < len(shown) - 1 else ""
         lines.append(f'  "{category}": {{' + ("\n" + ",\n".join(rows) + "\n  " if rows else "") + "}" + tail)
     return "\n".join(lines) + "\n}\n"
 
@@ -359,7 +362,8 @@ def build(git: Git, pins: dict, source: str) -> str:
             "unstable": {"commit": git.text("log", "-1", "--format=%H", source, "--", f"{category}/{item_id}"), "row": unstable[item_id]} if item_id in unstable else None,
         } for item_id in sorted(stable.keys() | unstable.keys())]
         # No v2 rice goes to old clients' rices/ until one is promoted: v1 desktops read that path.
-        if category == "rices" and not stable:
+        # Their bundles/ had another format, so a bundle only ever reaches clients through tracks.json.
+        if category == "bundles" or category == "rices" and not stable:
             replaced[category] = None
             continue
         kept = [entry for entry in git.entries(f"{source}:{category}") if entry[1] == "blob" and entry[3] != "registry.json"]

@@ -5,7 +5,6 @@ import QtQuick.Window
 import "../../../services"
 import ".." as ActionMenu
 import "../../motion" as Motion
-import "../../ui" as UI
 
 ActionMenu.ActionMenuPage {
     id: root
@@ -158,12 +157,13 @@ ActionMenu.ActionMenuPage {
         spacing: Theme.pad
 
         // Error message banner
-        UI.Banner {
+        Text {
             visible: root.errorMessage.length > 0
-            Layout.fillWidth: true
-            tone: "danger"
-            variant: "inline"
-            message: root.errorMessage
+            text: root.errorMessage
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontSize
+            color: Theme.danger
+            Layout.alignment: Qt.AlignHCenter
         }
 
         // Search input
@@ -303,7 +303,7 @@ ActionMenu.ActionMenuPage {
                 z: 0
             }
 
-            ScrollBar.vertical: UI.ScrollBar {
+            ScrollBar.vertical: ActionMenu.ActionMenuScrollBar {
                 id: vbar
             }
 

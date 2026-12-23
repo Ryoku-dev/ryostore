@@ -45,7 +45,7 @@ Rectangle {
         pressedColor: Qt.tint(Theme.surface, Qt.alpha(Theme.accent, 0.18))
         foregroundColor: Theme.fg
         hoverForegroundColor: Theme.fg
-        hoverScaleDelta: Theme.controlHoverScaleDelta
+        hoverScaleDelta: 0.05
         hoverXScaleDelta: 0
         pressScaleDelta: 0.03
         pressXScaleDelta: 0
@@ -110,7 +110,7 @@ Rectangle {
         pressedColor: Qt.tint(Theme.surface, Qt.alpha(Theme.accent, 0.18))
         foregroundColor: Theme.fg
         hoverForegroundColor: Theme.fg
-        hoverScaleDelta: Theme.controlHoverScaleDelta
+        hoverScaleDelta: 0.05
         hoverXScaleDelta: 0
         pressScaleDelta: 0.03
         pressXScaleDelta: 0

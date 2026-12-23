@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Effects
 import Quickshell
 import "../../services"
-import "../ui" as UI
 
 Rectangle {
     id: root
@@ -13,9 +12,8 @@ Rectangle {
     clip: true
 
     readonly property bool reducedMotion: Quickshell.env("HAKUSPACE_REDUCED_MOTION") === "1"
-    readonly property real outerPadding: Theme.cardPadding
-    readonly property real verticalPadding: 12
-    readonly property real artSize: Math.max(84, Math.min(112, root.height - verticalPadding * 2))
+    readonly property real outerPadding: Math.max(12, Math.min(16, Math.round(Theme.pad * 1.1)))
+    readonly property real artSize: Math.max(84, Math.min(116, root.height - outerPadding * 2))
     readonly property bool hasValidArt: Media.artUrl.length > 0 && artImage.status === Image.Ready
 
     property bool active: false
@@ -140,9 +138,9 @@ Rectangle {
         anchors.right: parent.right
         anchors.rightMargin: root.outerPadding
         anchors.top: parent.top
-        anchors.topMargin: root.verticalPadding
+        anchors.topMargin: root.outerPadding
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: root.verticalPadding
+        anchors.bottomMargin: root.outerPadding
         z: 5
 
         // Upper metadata + optional player switcher pill
@@ -195,7 +193,7 @@ Rectangle {
                     height: 24
                     radius: Theme.radius
                     color: Theme.surfaceSubtle(1.25)
-                    scale: (playerPillMouse.containsMouse && !root.reducedMotion) ? (1 + Theme.controlHoverScaleDelta) : 1.0
+                    scale: (playerPillMouse.containsMouse && !root.reducedMotion) ? 1.05 : 1.0
 
                     Behavior on scale {
                         enabled: !root.reducedMotion
@@ -347,71 +345,126 @@ Rectangle {
             visible: Media.available
 
             // Previous Button: 36x36
-            UI.Button {
+            Rectangle {
                 id: prevBtn
                 width: 36
                 height: 36
                 radius: 18
                 anchors.verticalCenter: parent.verticalCenter
-                variant: "ghost"
-                icon: "󰒮"
-                iconSize: Theme.iconMd
+                color: "transparent"
+                opacity: (Media.available && Media.canGoPrevious) ? 1.0 : 0.35
                 enabled: Media.available && Media.canGoPrevious
-                disabledOpacity: 0.35
-                disabledForegroundColor: Theme.fgDim
-                reducedMotion: root.reducedMotion
-                Accessible.name: "Previous track"
-                onHoveredChanged: {
-                    if (hovered && enabled) DashboardTooltip.show(prevBtn, "Previous track")
-                    else DashboardTooltip.hide(prevBtn)
+                scale: (prevArea.containsMouse && enabled && !root.reducedMotion) ? 1.05 : 1.0
+
+                Behavior on scale {
+                    enabled: !root.reducedMotion
+                    NumberAnimation {
+                        duration: prevArea.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
+                        easing.type: Easing.BezierSpline
+                        easing.bezierCurve: prevArea.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
+                    }
                 }
-                onClicked: { DashboardTooltip.dismiss(); Media.previous() }
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "󰒮"
+                    font.family: Theme.iconFontFamily
+                    font.pixelSize: 20
+                    color: parent.enabled ? Theme.fg : Theme.fgDim
+                }
+
+                MouseArea {
+                    id: prevArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: parent.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    acceptedButtons: Qt.LeftButton
+                    onEntered: if (parent.enabled) DashboardTooltip.show(prevBtn, "Previous track")
+                    onExited: DashboardTooltip.hide(prevBtn)
+                    onClicked: { DashboardTooltip.dismiss(); Media.previous() }
+                }
             }
 
             // Play/Pause Button: 44x44 dominant control
-            UI.Button {
+            Rectangle {
                 id: playBtn
                 width: 44
                 height: 44
+                radius: 22
                 anchors.verticalCenter: parent.verticalCenter
-                variant: "pill"
-                icon: Media.playing ? "󰏤" : "󰐊"
-                iconSize: Theme.iconLg
-                idleColor: Theme.surfaceSubtle(1.25)
-                hoverColor: idleColor
-                pressedColor: idleColor
+                color: Theme.surfaceSubtle(1.25)
+                opacity: (Media.available && Media.canTogglePlaying) ? 1.0 : 0.35
                 enabled: Media.available && Media.canTogglePlaying
-                disabledOpacity: 0.35
-                disabledForegroundColor: Theme.fgDim
-                reducedMotion: root.reducedMotion
-                Accessible.name: Media.playing ? "Pause" : "Play"
-                onHoveredChanged: {
-                    if (hovered && enabled) DashboardTooltip.show(playBtn, Media.playing ? "Pause" : "Play")
-                    else DashboardTooltip.hide(playBtn)
+                scale: (playArea.containsMouse && enabled && !root.reducedMotion) ? 1.05 : 1.0
+
+                Behavior on scale {
+                    enabled: !root.reducedMotion
+                    NumberAnimation {
+                        duration: playArea.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
+                        easing.type: Easing.BezierSpline
+                        easing.bezierCurve: playArea.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
+                    }
                 }
-                onClicked: { DashboardTooltip.dismiss(); Media.togglePlaying() }
+
+                Text {
+                    anchors.centerIn: parent
+                    text: Media.playing ? "󰏤" : "󰐊"
+                    font.family: Theme.iconFontFamily
+                    font.pixelSize: 22
+                    color: parent.enabled ? Theme.fg : Theme.fgDim
+                }
+
+                MouseArea {
+                    id: playArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: parent.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    acceptedButtons: Qt.LeftButton
+                    onEntered: if (parent.enabled) DashboardTooltip.show(playBtn, Media.playing ? "Pause" : "Play")
+                    onExited: DashboardTooltip.hide(playBtn)
+                    onClicked: { DashboardTooltip.dismiss(); Media.togglePlaying() }
+                }
             }
 
             // Next Button: 36x36
-            UI.Button {
+            Rectangle {
                 id: nextBtn
                 width: 36
                 height: 36
                 radius: 18
                 anchors.verticalCenter: parent.verticalCenter
-                variant: "ghost"
-                icon: "󰒭"
-                iconSize: Theme.iconMd
+                color: "transparent"
+                opacity: (Media.available && Media.canGoNext) ? 1.0 : 0.35
                 enabled: Media.available && Media.canGoNext
-                disabledOpacity: 0.35
-                disabledForegroundColor: Theme.fgDim
-                reducedMotion: root.reducedMotion
-                Accessible.name: "Next track"
-                onHoveredChanged: {
-                    if (hovered && enabled) DashboardTooltip.show(nextBtn, "Next track")
-                    else DashboardTooltip.hide(nextBtn)
+                scale: (nextArea.containsMouse && enabled && !root.reducedMotion) ? 1.05 : 1.0
+
+                Behavior on scale {
+                    enabled: !root.reducedMotion
+                    NumberAnimation {
+                        duration: nextArea.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
+                        easing.type: Easing.BezierSpline
+                        easing.bezierCurve: nextArea.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
+                    }
                 }
-                onClicked: { DashboardTooltip.dismiss(); Media.next() }
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "󰒭"
+                    font.family: Theme.iconFontFamily
+                    font.pixelSize: 20
+                    color: parent.enabled ? Theme.fg : Theme.fgDim
+                }
+
+                MouseArea {
+                    id: nextArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: parent.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    acceptedButtons: Qt.LeftButton
+                    onEntered: if (parent.enabled) DashboardTooltip.show(nextBtn, "Next track")
+                    onExited: DashboardTooltip.hide(nextBtn)
+                    onClicked: { DashboardTooltip.dismiss(); Media.next() }
+                }
             }
         }
     }

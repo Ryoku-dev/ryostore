@@ -23,6 +23,7 @@ Item {
     transform: Translate { x: root.reorderOffset }
     onReorderingChanged: if (reordering) {
         tooltipDismissed = true
+        forceActiveFocus(Qt.MouseFocusReason)
     }
     // Window focus restoration does not count as keyboard navigation.
     property bool keyboardMode: false
@@ -38,15 +39,8 @@ Item {
     // Captured launcher seeds follow the actual lifted artwork inside this fixed slot.
     readonly property rect iconRect: Qt.rect((width - iconSize * iconScale) / 2,
         7 - iconLift - iconSize * (iconScale - 1), iconSize * iconScale, iconSize * iconScale)
-    function visualGeometry() {
-        return {size: iconSize, slot_width: width, slot_height: height, icon_width: image.width,
-            pointer_width: pointer.width, pointer_y: pointer.y, pointer_height: pointer.height,
-            influence: hoverWeight, icon_lift: iconLift, icon_scale: iconScale,
-            moving: liftAnimation.running || scaleAnimation.running}
-    }
     Behavior on iconLift {
         NumberAnimation {
-            id: liftAnimation
             duration: HAnimation.buttonHoverDuration
             easing.type: Easing.BezierSpline
             easing.bezierCurve: HAnimation.buttonHoverCurve
@@ -54,7 +48,6 @@ Item {
     }
     Behavior on iconScale {
         NumberAnimation {
-            id: scaleAnimation
             duration: HAnimation.buttonHoverDuration
             easing.type: Easing.BezierSpline
             easing.bezierCurve: HAnimation.buttonHoverCurve
@@ -66,9 +59,6 @@ Item {
     signal terminateRequested()
     signal dismissRequested()
     signal inputModeRequested(bool keyboard)
-    signal wheelCycled(int delta)
-    signal newInstanceRequested()
-    signal previewHoverChanged(bool hovered)
     signal reorderStarted(real x, real y)
     signal reorderMoved(real x, real y)
     signal reorderFinished(real x, real y)
@@ -76,9 +66,26 @@ Item {
     width: iconSize + 16
     // Keep artwork fixed with a two-pixel gap above and below the dots.
     height: iconSize + 13
+    activeFocusOnTab: true
     Accessible.role: Accessible.Button
     Accessible.name: label
     Accessible.onPressAction: if (!reordering) activated()
+    Keys.onPressed: event => { inputModeRequested(true); event.accepted = false }
+    Keys.onReturnPressed: if (!reordering) { inputModeRequested(true); activated() }
+    Keys.onSpacePressed: if (!reordering) { inputModeRequested(true); activated() }
+    Keys.onMenuPressed: if (appActions && !reordering) { inputModeRequested(true); contextMenuRequested() }
+    Keys.onDeletePressed: {
+        if (appActions && runningCount && !reordering) {
+            inputModeRequested(true)
+            tooltipDismissed = false
+            terminateRequested()
+        }
+    }
+    Keys.onEscapePressed: {
+        if (reordering) reorderCanceled()
+        tooltipDismissed = true
+        dismissRequested()
+    }
 
     IconImage {
         id: image
@@ -86,7 +93,9 @@ Item {
         y: root.iconRect.y
         width: root.iconRect.width
         height: width
-        source: DockApps.iconSource(root.icon)
+        source: DockApps.iconSourcesReady
+            ? DockApps.iconSources[root.icon] || DockApps.iconSources["application-x-executable"] || ""
+            : root.icon.startsWith("/") ? "file://" + root.icon : Quickshell.iconPath(root.icon)
         backer.cache: false
         visible: status !== Image.Error
     }
@@ -105,7 +114,7 @@ Item {
     }
     DockIndicator {
         anchors.horizontalCenter: parent.horizontalCenter
-        y: root.iconSize + 9 - root.iconLift * 0.45
+        y: root.iconSize + 9
         count: root.runningCount
     }
     MouseArea {
@@ -153,26 +162,14 @@ Item {
             root.reorderFinished(point.x, point.y)
         }
         onCanceled: if (root.reordering) root.reorderCanceled()
-        onEntered: {
-            root.tooltipDismissed = false
-            if (root.appActions && root.runningCount > 0) root.previewHoverChanged(true)
-        }
-        onExited: {
-            root.tooltipDismissed = false
-            if (root.appActions) root.previewHoverChanged(false)
-        }
-        onWheel: wheel => {
-            if (root.appActions && root.runningCount > 0 && wheel.angleDelta.y !== 0) {
-                wheel.accepted = true
-                root.wheelCycled(wheel.angleDelta.y > 0 ? -1 : 1)
-            }
-        }
+        onEntered: root.tooltipDismissed = false
+        onExited: root.tooltipDismissed = false
         onClicked: mouse => {
             if (held || root.reordering) return
             root.tooltipDismissed = false
+            root.forceActiveFocus(Qt.MouseFocusReason)
             if (mouse.button === Qt.RightButton && root.appActions) root.contextMenuRequested()
             else if (mouse.button === Qt.MiddleButton && root.appActions && root.runningCount) root.terminateRequested()
-            else if (mouse.button === Qt.LeftButton && (mouse.modifiers & Qt.ShiftModifier) && root.appActions) root.newInstanceRequested()
             else if (mouse.button === Qt.LeftButton) root.activated()
         }
         // Treat rapid repeated clicks as separate activation requests.
@@ -182,8 +179,8 @@ Item {
         target: root
         immediate: true
         active: root.visible && root.enabled && root.tooltipEnabled && !root.tooltipDismissed
-            && (!!root.actionMessage || !root.appActions || root.runningCount === 0)
-            && root.hovered && root.hoverX >= 0 && root.hoverX < root.width
+            && (root.keyboardMode ? root.activeFocus && root.Window.active
+                : root.hovered && root.hoverX >= 0 && root.hoverX < root.width)
         text: root.actionMessage || root.label
         y: -height - 10 - root.iconLift - root.iconSize * (root.iconScale - 1)
     }

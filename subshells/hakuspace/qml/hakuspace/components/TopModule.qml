@@ -28,14 +28,13 @@ Item {
     property bool blink: false
     property string tooltip: ""
     property Component tooltipComponent: null
-    property real iconFontSize: compactVisual ? ScreenGeometry.leftIconSize : Theme.iconSm
+    property real iconFontSize: compactVisual ? ScreenGeometry.leftIconSize : Theme.fontSize
     property color foregroundColor: hovered ? Theme.onAccentColor
                                             : (urgent ? "#ff3333" : (isAccent ? Theme.accent : Theme.fg))
     property int borderWidth: 0
     property string borderColor: "transparent"
     property int blinkDuration: HAnimation.normal
     property real visualScale: 1.0
-    property string hoverSound: "ui.hover"
 
     signal clicked()
     signal rightClicked()
@@ -111,7 +110,7 @@ Item {
             id: iconLabel
             visible: root.icon !== ""
             text: root.icon
-            font.family: Theme.iconFontFamily
+            font.family: Theme.fontFamily
             font.pixelSize: root.iconFontSize
             font.weight: Font.Bold
             color: root.foregroundColor
@@ -137,7 +136,6 @@ Item {
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onEntered: {
             root.hovered = true
-            if (root.hoverSound.length > 0) SoundEffects.play(root.hoverSound)
             root.requestTooltip()
         }
         onExited: {

@@ -113,8 +113,8 @@ Item {
                     spacing: 6
                     Text {
                         text: root.icon
-                        font.family: Theme.iconFontFamily
-                        font.pixelSize: Theme.iconSm
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Math.max(13, Theme.fontSize)
                         color: Theme.accent
                     }
                     Text {

@@ -1736,7 +1736,7 @@
       "id": "gokko",
       "license": "MIT AND GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "a33f886bac18289b0fd0a6090d05871d059a7fdc2b17a491099efbe35e83fd1b",
+      "manifestSha256": "8ac6a13b3e9870c25bb6c5d466b08a5f0ceb66ec95176ac2d5652baef1163ef1",
       "metadata": {
         "standaloneBar": true
       },
@@ -2039,13 +2039,19 @@
       "accent": "#7aa2f7",
       "author": "Hakuimaku",
       "description": "The Quickshell (Hikai) side of HakuSpace: a monochrome, accent-led bar with flared panels, HakuMenu, a dock, navigation dashboard and lock screen, wearing Ryoku's colours. Every part is offered on its own, and its accent presets come as colour schemes.\n\nPorted by the Ryoku team.",
-      "downloadPauseReason": "Upstream update awaits native, resource and owner acceptance.",
-      "downloadPaused": true,
       "id": "hakuspace",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "ad9534c93777744ba76f37c0db023e95e01bcfa5c030c4e2750297c52277a0ab",
+      "manifestSha256": "c78d94496b3a8c9ff84c80bf74b66c103edfe48db9fda06ea607fb26b65e6928",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.12,
+          "gpuMB": 49.8,
+          "launchesPerMin": 0.0,
+          "pssMB": 40.7,
+          "wakeupsPerSec": 10.7
+        },
+        "resourceTier": "standard",
         "standaloneBar": true
       },
       "name": "HakuSpace",
@@ -2053,177 +2059,177 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 1362937,
-          "files": 188,
+          "bytes": 1273447,
+          "files": 182,
           "name": "HakuSpace"
         },
         "clipboard/hakuspace-clipboard": {
-          "bytes": 833831,
-          "files": 127,
+          "bytes": 766832,
+          "files": 121,
           "name": "HakuSpace Clipboard"
         },
         "colorscheme/hakuspace-green": {
-          "bytes": 423172,
+          "bytes": 392217,
           "files": 76,
           "name": "HakuSpace Green"
         },
         "colorscheme/hakuspace-grey": {
-          "bytes": 423172,
+          "bytes": 392217,
           "files": 76,
           "name": "HakuSpace Grey"
         },
         "colorscheme/hakuspace-peach": {
-          "bytes": 423172,
+          "bytes": 392217,
           "files": 76,
           "name": "HakuSpace Peach"
         },
         "colorscheme/hakuspace-pink": {
-          "bytes": 423172,
+          "bytes": 392217,
           "files": 76,
           "name": "HakuSpace Pink"
         },
         "colorscheme/hakuspace-slate-blue": {
-          "bytes": 423172,
+          "bytes": 392217,
           "files": 76,
           "name": "HakuSpace Slate Blue"
         },
         "colorscheme/hakuspace-white": {
-          "bytes": 423172,
+          "bytes": 392217,
           "files": 76,
           "name": "HakuSpace White"
         },
         "colorscheme/hakuspace-yellow": {
-          "bytes": 423172,
+          "bytes": 392217,
           "files": 76,
           "name": "HakuSpace Yellow"
         },
         "desktop": {
-          "bytes": 4523988,
-          "files": 419,
+          "bytes": 2714878,
+          "files": 324,
           "name": "HakuSpace"
         },
         "dock/hakuspace-dock": {
-          "bytes": 502516,
-          "files": 89,
+          "bytes": 487661,
+          "files": 94,
           "name": "HakuSpace Dockbar"
         },
         "launcher/hakuspace-hakumenu": {
-          "bytes": 1044711,
-          "files": 144,
+          "bytes": 967180,
+          "files": 138,
           "name": "HakuMenu"
         },
         "lockscreen/hakuspace-lock": {
-          "bytes": 485321,
+          "bytes": 454366,
           "files": 84,
           "name": "HakuSpace Lock"
         },
         "notification/hakuspace-notification": {
-          "bytes": 437228,
-          "files": 80,
+          "bytes": 398842,
+          "files": 78,
           "name": "HakuSpace Notifications"
         },
         "osd/hakuspace-osd": {
-          "bytes": 427127,
+          "bytes": 396172,
           "files": 76,
           "name": "HakuSpace OSD"
         },
         "overview/hakuspace-windows": {
-          "bytes": 452190,
+          "bytes": 411737,
           "files": 83,
           "name": "HakuSpace Window Navigator"
         },
         "powerMenu/hakuspace-power": {
-          "bytes": 833819,
-          "files": 127,
+          "bytes": 766820,
+          "files": 121,
           "name": "HakuSpace Power"
         },
         "preset/hakuspace-default": {
-          "bytes": 422766,
+          "bytes": 391811,
           "files": 76,
           "name": "HakuSpace"
         },
         "preset/hakuspace-green": {
-          "bytes": 422898,
+          "bytes": 391943,
           "files": 76,
           "name": "HakuSpace Green"
         },
         "preset/hakuspace-green-light": {
-          "bytes": 422899,
+          "bytes": 391944,
           "files": 76,
           "name": "HakuSpace Green Light"
         },
         "preset/hakuspace-grey": {
-          "bytes": 422897,
+          "bytes": 391942,
           "files": 76,
           "name": "HakuSpace Grey"
         },
         "preset/hakuspace-grey-light": {
-          "bytes": 422898,
+          "bytes": 391943,
           "files": 76,
           "name": "HakuSpace Grey Light"
         },
         "preset/hakuspace-peach": {
-          "bytes": 422898,
+          "bytes": 391943,
           "files": 76,
           "name": "HakuSpace Peach"
         },
         "preset/hakuspace-peach-light": {
-          "bytes": 422899,
+          "bytes": 391944,
           "files": 76,
           "name": "HakuSpace Peach Light"
         },
         "preset/hakuspace-pink": {
-          "bytes": 422897,
+          "bytes": 391942,
           "files": 76,
           "name": "HakuSpace Pink"
         },
         "preset/hakuspace-pink-light": {
-          "bytes": 422898,
+          "bytes": 391943,
           "files": 76,
           "name": "HakuSpace Pink Light"
         },
         "preset/hakuspace-slate-blue": {
-          "bytes": 422903,
+          "bytes": 391948,
           "files": 76,
           "name": "HakuSpace Slate Blue"
         },
         "preset/hakuspace-slate-blue-light": {
-          "bytes": 422904,
+          "bytes": 391949,
           "files": 76,
           "name": "HakuSpace Slate Blue Light"
         },
         "preset/hakuspace-white": {
-          "bytes": 422898,
+          "bytes": 391943,
           "files": 76,
           "name": "HakuSpace White"
         },
         "preset/hakuspace-white-light": {
-          "bytes": 422899,
+          "bytes": 391944,
           "files": 76,
           "name": "HakuSpace White Light"
         },
         "preset/hakuspace-yellow": {
-          "bytes": 422899,
+          "bytes": 391944,
           "files": 76,
           "name": "HakuSpace Yellow"
         },
         "preset/hakuspace-yellow-light": {
-          "bytes": 422900,
+          "bytes": 391945,
           "files": 76,
           "name": "HakuSpace Yellow Light"
         },
         "settings/hakuspace-settings": {
-          "bytes": 432640,
+          "bytes": 401685,
           "files": 76,
           "name": "HakuSpace"
         },
         "sidebar/hakuspace-sidebar": {
-          "bytes": 448898,
-          "files": 78,
+          "bytes": 426410,
+          "files": 80,
           "name": "HakuSpace Control Center"
         },
         "wallpaperPicker/hakuspace-wallpaper": {
-          "bytes": 626619,
+          "bytes": 603114,
           "files": 101,
           "name": "HakuSpace Wallpapers"
         }
@@ -2306,7 +2312,7 @@
       ],
       "upstream": "https://github.com/hakuimaku/hakuspace",
       "upstreamTracked": true,
-      "version": "0.2.4"
+      "version": "0.2.3"
     },
     {
       "accent": "#cbc4cb",
@@ -5174,6 +5180,223 @@
       "version": "2.4.1",
       "windowManager": "hyprland",
       "windowManagerReason": "Imi drives Hyprland directly (hyprctl and Quickshell.Hyprland) for keyboard layouts, popups, workspaces and settings."
+    },
+    {
+      "accent": "#4D23CF",
+      "author": "dodo986",
+      "description": "Internet Angel brings NEEDY STREAMER OVERDOSE's Windose 20 desktop to Wayland as a dual-mode Ryoku v2 subshell and standalone Quickshell shell: authentic 2x pixel-grid cyan and pastel-pink window chrome, bottom Windose taskbar with raised START button and DAY clock, Start Menu launcher with calculator, interactive Ame-chan and KAngel webcam companion, JINE chat and notifications with NSO stickers, Task Manager rolling graphs, Control Panel, Display Properties wallpaper picker, Windose Login lock screen, and 6 Stage desktop widgets.\n\nWhat it touches\nRuns other programs: Runs compositor IPC, wpctl, brightnessctl, ryogami, and desktop applications launched from the Start Menu.\nCache: Caches generated video wallpaper thumbnails and reads ~/.cache/ryoku/colors.json for wallpaper theming.\nYour files: Reads user wallpaper folders for Display Properties and ~/.face for the Windose Login avatar.\nOther settings: Stores Internet Angel preferences under ~/.config/ryoku/subshells/internet-angel/settings.json.\nNotifications: Displays desktop notifications as Windose 20 alerts and mirrors them into the JINE window.\nScreen capture: Displays a live recording indicator badge when screen recording is active.",
+      "id": "internet-angel",
+      "license": "GPL-3.0-only",
+      "manifest": "manifest.json",
+      "manifestSha256": "6e9d4eb6727a09af621d3a975daad4bfb2c06f03641da119fbbda20e2335adea",
+      "metadata": {
+        "standaloneBar": true
+      },
+      "name": "Internet Angel",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 6944504,
+          "files": 235,
+          "name": "Internet Angel"
+        },
+        "cheatsheet/internet-angel-cheatsheet": {
+          "bytes": 6736689,
+          "files": 215,
+          "name": "Internet Angel README Shortcuts"
+        },
+        "colorscheme/internet-angel-pastel": {
+          "bytes": 6627562,
+          "files": 190,
+          "name": "Windose 20 Pastel"
+        },
+        "desktop": {
+          "bytes": 8090786,
+          "files": 284,
+          "name": "Internet Angel"
+        },
+        "desktopWidgets/internet-angel-widgets": {
+          "bytes": 6791663,
+          "files": 228,
+          "name": "Internet Angel Widgets"
+        },
+        "dock/internet-angel-dock": {
+          "bytes": 6740189,
+          "files": 216,
+          "name": "Internet Angel Shortcut Palette"
+        },
+        "launcher/internet-angel-launcher": {
+          "bytes": 6752089,
+          "files": 218,
+          "name": "Internet Angel Start Menu"
+        },
+        "lockscreen/internet-angel-lock": {
+          "bytes": 6748660,
+          "files": 217,
+          "name": "Internet Angel Login Screen"
+        },
+        "notification/internet-angel-notification": {
+          "bytes": 6733742,
+          "files": 215,
+          "name": "Internet Angel Notifications"
+        },
+        "osd/internet-angel-osd": {
+          "bytes": 6735513,
+          "files": 216,
+          "name": "Internet Angel OSD"
+        },
+        "overview/internet-angel-overview": {
+          "bytes": 6752844,
+          "files": 215,
+          "name": "Internet Angel Task View"
+        },
+        "polkit/internet-angel-polkit": {
+          "bytes": 6742998,
+          "files": 217,
+          "name": "Internet Angel Security Dialog"
+        },
+        "powerMenu/internet-angel-power": {
+          "bytes": 6744038,
+          "files": 216,
+          "name": "Internet Angel Shut Down Dialog"
+        },
+        "preset/internet-angel-default": {
+          "bytes": 6627299,
+          "files": 190,
+          "name": "Internet Angel (Windose 20)"
+        },
+        "recording/internet-angel-recording": {
+          "bytes": 6721993,
+          "files": 214,
+          "name": "Internet Angel LIVE Indicator"
+        },
+        "settings/internet-angel-settings": {
+          "bytes": 6630413,
+          "files": 190,
+          "name": "Internet Angel"
+        },
+        "sidebar/internet-angel-control": {
+          "bytes": 6777347,
+          "files": 219,
+          "name": "Internet Angel Control Panel"
+        },
+        "wallpaperPicker/internet-angel-wallpapers": {
+          "bytes": 6765088,
+          "files": 218,
+          "name": "Internet Angel Display Properties"
+        }
+      },
+      "path": "subshells/internet-angel",
+      "preview": "preview.webp",
+      "provides": {
+        "cheatsheet": [
+          "internet-angel-cheatsheet"
+        ],
+        "colorscheme": [
+          "internet-angel-pastel"
+        ],
+        "desktopWidgets": [
+          "internet-angel-widgets"
+        ],
+        "dock": [
+          "internet-angel-dock"
+        ],
+        "launcher": [
+          "internet-angel-launcher"
+        ],
+        "lockscreen": [
+          "internet-angel-lock"
+        ],
+        "notification": [
+          "internet-angel-notification"
+        ],
+        "osd": [
+          "internet-angel-osd"
+        ],
+        "overview": [
+          "internet-angel-overview"
+        ],
+        "polkit": [
+          "internet-angel-polkit"
+        ],
+        "powerMenu": [
+          "internet-angel-power"
+        ],
+        "preset": [
+          "internet-angel-default"
+        ],
+        "recording": [
+          "internet-angel-recording"
+        ],
+        "settings": [
+          "internet-angel-settings"
+        ],
+        "sidebar": [
+          "internet-angel-control"
+        ],
+        "wallpaperPicker": [
+          "internet-angel-wallpapers"
+        ]
+      },
+      "screenshots": [
+        "screenshots/start-menu.webp",
+        "screenshots/control-panel.webp",
+        "screenshots/display-properties.webp",
+        "screenshots/kangel-calendar.webp",
+        "screenshots/settings-window.webp",
+        "screenshots/power-dialog.webp"
+      ],
+      "summary": "NEEDY STREAMER OVERDOSE Windose 20 desktop shell and Ryoku subshell by dodo986",
+      "surface": "#FFF8FF",
+      "tags": [
+        "subshell",
+        "bottom",
+        "retro",
+        "pixel",
+        "anime",
+        "widgets",
+        "lockscreen",
+        "wallpapers",
+        "launcher",
+        "windose"
+      ],
+      "upstream": "https://github.com/dodo986/ryoku-subshell-internet-angel",
+      "version": "1.0.0",
+      "widgets": {
+        "internet-angel-widgets": [
+          {
+            "icon": "videocam",
+            "id": "webcam",
+            "label": "Windose Webcam (Ame-chan)"
+          },
+          {
+            "icon": "monitoring",
+            "id": "taskManager",
+            "label": "Windose Task Manager"
+          },
+          {
+            "icon": "chat",
+            "id": "jine",
+            "label": "Windose JINE Chat"
+          },
+          {
+            "icon": "music_note",
+            "id": "media",
+            "label": "Windose Media Player"
+          },
+          {
+            "icon": "calendar_month",
+            "id": "calendar",
+            "label": "Windose Calendar & Clock"
+          },
+          {
+            "icon": "pets",
+            "id": "pien",
+            "label": "Pien Cat Desktop Buddy"
+          }
+        ]
+      }
     },
     {
       "accent": "#c75a2b",

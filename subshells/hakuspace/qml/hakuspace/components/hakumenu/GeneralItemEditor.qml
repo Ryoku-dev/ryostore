@@ -3,7 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import "../../services"
-import "../ui" as UI
+import "../settings" as Settings
 
 FocusScope {
     id: root
@@ -127,18 +127,21 @@ FocusScope {
                         if (text !== glyph) text = glyph
                     }
                 }
-                UI.Button {
+                Settings.SettingsActionButton {
                     id: iconCatalog
                     objectName: "general-icon-catalog"
                     Layout.preferredWidth: Math.max(136, Theme.fontSize * 9)
                     Layout.preferredHeight: Theme.controlHeight
                     text: "Nerd Fonts 󰏌"
                     enabled: !root.saving
+                    activeFocusOnTab: true; focused: activeFocus
                     Accessible.name: "Browse Nerd Fonts icons"
                     KeyNavigation.tab: nameField
                     KeyNavigation.backtab: iconField
                     onClicked: root.openIconCatalog()
-                    UI.Tooltip { target: iconCatalog; active: iconCatalog.hovered || iconCatalog.activeFocus; text: "Browse Nerd Fonts icons" }
+                    Keys.onReturnPressed: clicked()
+                    Keys.onSpacePressed: clicked()
+                    Settings.SettingsTooltip { target: iconCatalog; active: iconCatalog.hovered || iconCatalog.activeFocus; text: "Browse Nerd Fonts icons" }
                 }
                 Item { Layout.fillWidth: true }
             }
@@ -182,7 +185,7 @@ FocusScope {
         height: Theme.controlHeight
         spacing: Theme.spaceSm
         Item { Layout.fillWidth: true }
-        UI.Button {
+        Settings.SettingsActionButton {
             id: cancelButton
             KeyNavigation.tab: saveButton
             KeyNavigation.backtab: commandField
@@ -190,9 +193,12 @@ FocusScope {
             width: 80; height: Theme.controlHeight
             text: "Cancel"
             enabled: !root.saving
+            activeFocusOnTab: true; focused: activeFocus
             onClicked: root.cancel()
+            Keys.onReturnPressed: clicked()
+            Keys.onSpacePressed: clicked()
         }
-        UI.Button {
+        Settings.SettingsActionButton {
             id: saveButton
             KeyNavigation.tab: iconField
             KeyNavigation.backtab: cancelButton
@@ -200,7 +206,10 @@ FocusScope {
             width: 80; height: Theme.controlHeight
             text: root.saving ? "Saving…" : "Save"
             enabled: !root.saving && !GeneralMenuService.busy
+            activeFocusOnTab: true; focused: activeFocus
             onClicked: root.save()
+            Keys.onReturnPressed: clicked()
+            Keys.onSpacePressed: clicked()
         }
     }
 

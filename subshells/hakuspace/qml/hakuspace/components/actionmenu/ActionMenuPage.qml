@@ -139,7 +139,7 @@ Item {
             Text {
                 visible: !root.canGoBack && root.icon.length > 0
                 text: root.icon
-                font.family: Theme.iconFontFamily
+                font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontSize + Theme.actionLayerHeaderIconOffset
                 color: Theme.accent
                 verticalAlignment: Text.AlignVCenter

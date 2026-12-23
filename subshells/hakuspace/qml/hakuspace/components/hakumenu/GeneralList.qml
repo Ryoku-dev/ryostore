@@ -5,7 +5,7 @@ import Quickshell
 import "../../services"
 import "../../config/UiCatalog.js" as UiCatalog
 import "../motion" as Motion
-import "../ui" as UI
+import "../settings" as Settings
 import "../base" as Base
 
 Item {
@@ -359,33 +359,18 @@ Item {
                             onClicked: mouse => root.rowClicked(rowWrap.index, mouse.button)
                         }
 
-                        Row {
+                        Text {
                             anchors.left: parent.left
                             anchors.leftMargin: Theme.pad * 1.5
                             anchors.right: parent.right
                             anchors.rightMargin: Theme.pad * 1.5
                             anchors.verticalCenter: parent.verticalCenter
-                            spacing: Theme.spaceSm
-
-                            Text {
-                                id: generalRowIcon
-                                visible: (rowWrap.modelData.icon || "").length > 0
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: rowWrap.modelData.icon || ""
-                                color: row.foreground
-                                font.family: Theme.iconFontFamily
-                                font.pixelSize: Theme.iconSm
-                            }
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: Math.max(0, parent.width - (generalRowIcon.visible ? generalRowIcon.implicitWidth + parent.spacing : 0))
-                                text: rowWrap.modelData.label
-                                color: row.foreground
-                                font.family: Theme.fontFamily
-                                font.pixelSize: Theme.fontSize + 1
-                                font.weight: (row.selected || row.focused) ? Font.Medium : Font.Normal
-                                elide: Text.ElideRight
-                            }
+                            text: rowWrap.modelData.icon + "  " + rowWrap.modelData.label
+                            color: row.foreground
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.fontSize + 1
+                            font.weight: (row.selected || row.focused) ? Font.Medium : Font.Normal
+                            elide: Text.ElideRight
                         }
                     }
 
@@ -399,13 +384,12 @@ Item {
                         enabled: !GeneralMenuService.busy
                         z: 2
                         spacing: Theme.spaceSm
-                        UI.Button {
+                        Settings.SettingsActionButton {
                             id: editButton
                             objectName: "general-edit-" + rowWrap.modelData.id
                             width: 32; height: 32
                             visible: root.deleteRowId !== rowWrap.modelData.id
-                            icon: ""
-                            iconSize: Theme.iconMd
+                            text: ""
                             idleColor: Theme.hoverMuted
                             hoverColor: Qt.tint(Theme.hoverMuted, Qt.alpha(Theme.accent, 0.12))
                             pressedColor: Qt.tint(Theme.hoverMuted, Qt.alpha(Theme.accent, 0.2))
@@ -413,18 +397,19 @@ Item {
                             hoverForegroundColor: foregroundColor
                             pressedForegroundColor: foregroundColor
                             hoverScaleDelta: Theme.hakuMenuHoverScaleDelta
+                            activeFocusOnTab: true; focused: activeFocus
                             Accessible.name: "Edit " + rowWrap.modelData.label
                             onClicked: root.openEditor(rowWrap.modelData)
-                            UI.Tooltip { target: editButton; active: editButton.hovered; text: "Edit custom action" }
+                            Keys.onReturnPressed: clicked()
+                            Keys.onSpacePressed: clicked()
+                            Settings.SettingsTooltip { target: editButton; active: editButton.hovered; text: "Edit custom action" }
                         }
-                        UI.Button {
+                        Settings.SettingsActionButton {
                             id: deleteButton
                             objectName: "general-delete-" + rowWrap.modelData.id
                             width: root.deleteRowId === rowWrap.modelData.id ? 84 : 32
                             height: 32
-                            icon: root.deleteRowId === rowWrap.modelData.id ? "" : "󰆴"
-                            text: root.deleteRowId === rowWrap.modelData.id ? "Delete?" : ""
-                            iconSize: Theme.iconMd
+                            text: root.deleteRowId === rowWrap.modelData.id ? "Delete?" : "󰆴"
                             idleColor: Theme.hoverMuted
                             hoverColor: Qt.tint(Theme.hoverMuted, Qt.alpha(Theme.accent, 0.12))
                             pressedColor: Qt.tint(Theme.hoverMuted, Qt.alpha(Theme.accent, 0.2))
@@ -432,17 +417,20 @@ Item {
                             hoverForegroundColor: foregroundColor
                             pressedForegroundColor: foregroundColor
                             hoverScaleDelta: Theme.hakuMenuHoverScaleDelta
+                            activeFocusOnTab: true; focused: activeFocus
                             Accessible.name: root.deleteRowId === rowWrap.modelData.id ? "Confirm delete " + rowWrap.modelData.label : "Delete " + rowWrap.modelData.label
                             onClicked: root.deleteAction(rowWrap.modelData)
+                            Keys.onReturnPressed: clicked()
+                            Keys.onSpacePressed: clicked()
                             Behavior on width { NumberAnimation { duration: HAnimation.fast } }
-                            UI.Tooltip {
+                            Settings.SettingsTooltip {
                                 objectName: "general-delete-tooltip-" + rowWrap.modelData.id
                                 target: deleteButton
                                 active: deleteButton.hovered || deleteButton.activeFocus
                                 text: root.deleteRowId === rowWrap.modelData.id ? "Confirm deletion" : "Delete custom action"
                             }
                         }
-                        UI.Button {
+                        Settings.SettingsActionButton {
                             objectName: "general-delete-cancel-" + rowWrap.modelData.id
                             width: 32; height: 32
                             visible: root.deleteRowId === rowWrap.modelData.id
@@ -454,8 +442,11 @@ Item {
                             hoverForegroundColor: foregroundColor
                             pressedForegroundColor: foregroundColor
                             hoverScaleDelta: Theme.hakuMenuHoverScaleDelta
+                            activeFocusOnTab: true; focused: activeFocus
                             Accessible.name: "Cancel delete"
                             onClicked: root.deleteRowId = ""
+                            Keys.onReturnPressed: clicked()
+                            Keys.onSpacePressed: clicked()
                         }
                     }
                 }

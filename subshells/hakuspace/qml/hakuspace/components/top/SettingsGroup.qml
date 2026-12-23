@@ -93,7 +93,7 @@ Row {
                     property var icons: ["", "", "", "", "", "", "", "", ""]
                     property int idx: Math.max(0, Math.min(8, Math.floor((root.backlight / 100) * 9)))
                     text: icons[idx]
-                    font.family: Theme.iconFontFamily; font.pixelSize: root.vertical ? ScreenGeometry.leftIconSize : Theme.iconSm; font.weight: Font.Bold
+                    font.family: Theme.fontFamily; font.pixelSize: root.vertical ? ScreenGeometry.leftIconSize : Theme.fontSize + 2; font.weight: Font.Bold
                     color: Theme.onAccentColor
                     anchors.centerIn: parent
                     scale: blMA.containsMouse ? 1.2 : 1.0
@@ -105,7 +105,7 @@ Row {
                     anchors.fill: parent
                     acceptedButtons: Qt.LeftButton
                     hoverEnabled: true
-                    onEntered: { blTooltip.active = true; SoundEffects.play("ui.hover") }
+                    onEntered: blTooltip.active = true
                     onExited: blTooltip.active = false
                     onClicked: RyokuBridge.toggleNightLight()
                     onWheel: (wheel) => Brightness.change("brightnessctl set " + (wheel.angleDelta.y > 0 ? "1%+" : "1%-"))
@@ -125,7 +125,7 @@ Row {
                     property var icons: ["", "", ""]
                     property int idx: root.volume > 60 ? 2 : (root.volume > 30 ? 1 : 0)
                     text: root.muted ? "󰝟" : icons[idx]
-                    font.family: Theme.iconFontFamily; font.pixelSize: root.vertical ? ScreenGeometry.leftIconSize : Theme.iconSm; font.weight: Font.Bold
+                    font.family: Theme.fontFamily; font.pixelSize: root.vertical ? ScreenGeometry.leftIconSize : Theme.fontSize + 2; font.weight: Font.Bold
                     color: Theme.onAccentColor
                     anchors.centerIn: parent
                     scale: volMA.containsMouse ? 1.2 : 1.0
@@ -137,7 +137,7 @@ Row {
                     anchors.fill: parent
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                     hoverEnabled: true
-                    onEntered: { volTooltip.active = true; SoundEffects.play("ui.hover") }
+                    onEntered: volTooltip.active = true
                     onExited: volTooltip.active = false
                     onClicked: (mouse) => {
                         if (mouse.button === Qt.RightButton) {
@@ -170,7 +170,7 @@ Row {
                     property var chgIcons: ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
                     property int idx: Math.max(0, Math.min(10, Math.round(batItem.capacity / 10)))
                     text: batItem.isCharging ? chgIcons[idx] : defIcons[idx]
-                    font.family: Theme.iconFontFamily; font.pixelSize: root.vertical ? ScreenGeometry.leftIconSize : Theme.iconSm; font.weight: Font.Bold
+                    font.family: Theme.fontFamily; font.pixelSize: root.vertical ? ScreenGeometry.leftIconSize : Theme.fontSize + 2; font.weight: Font.Bold
                     color: Theme.onAccentColor
                     anchors.centerIn: parent
                     scale: batMA.containsMouse ? 1.2 : 1.0
@@ -181,7 +181,7 @@ Row {
                     id: batMA
                     anchors.fill: parent
                     hoverEnabled: true
-                    onEntered: { batTooltip.active = true; SoundEffects.play("ui.hover") }
+                    onEntered: batTooltip.active = true
                     onExited: batTooltip.active = false
                 }
                 HTooltip { id: batTooltip; target: batItem; text: "Battery: " + batItem.capacity + "%" + (batItem.isCharging ? " (Charging)" : "") }

@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Internet Angel Security Dialog"
+description = "Windose 20 Polkit authentication dialog."
+include = ["qml/assets"]

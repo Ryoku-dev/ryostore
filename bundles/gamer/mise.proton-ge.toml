@@ -1,0 +1,17 @@
+[tools]
+"github:GloriousEggroll/proton-ge-custom" = "latest"
+
+[bootstrap.hooks.post-tools]
+description = "Adding Proton GE to Steam"
+# One fixed name, so a game set to GE-Proton keeps working after Proton GE updates.
+run = '''
+proton=$(mise where github:GloriousEggroll/proton-ge-custom)
+sed -i 's/"GE-Proton[0-9][^"]*"/"GE-Proton"/g' "$proton/compatibilitytool.vdf"
+tools=${XDG_DATA_HOME:-$HOME/.local/share}/Steam/compatibilitytools.d
+mkdir -p "$tools"
+if [ -e "$tools/GE-Proton" ] && [ ! -L "$tools/GE-Proton" ]; then
+  echo "$tools/GE-Proton is a folder of your own, so it stays as it is." >&2
+else
+  ln -sfn "$proton" "$tools/GE-Proton"
+fi
+'''

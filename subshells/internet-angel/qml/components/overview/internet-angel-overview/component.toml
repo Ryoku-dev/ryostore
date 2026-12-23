@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Internet Angel Task View"
+description = "Windose 20 workspace overview displaying desktops as mini Windose frames."
+include = ["qml/assets"]

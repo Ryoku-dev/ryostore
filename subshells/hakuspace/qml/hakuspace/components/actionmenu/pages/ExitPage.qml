@@ -5,7 +5,6 @@ import Quickshell
 import Ryoku.Ui.Singletons
 import "../../../services"
 import ".." as ActionMenu
-import "../../ui" as UI
 
 ActionMenu.ActionMenuPage {
     id: root
@@ -183,7 +182,7 @@ ActionMenu.ActionMenuPage {
             Layout.fillWidth: true
             Layout.fillHeight: true
             radius: Theme.radius
-            color: Theme.surfaceQuiet
+            color: Qt.rgba(0, 0, 0, 0.25)
             clip: true
 
             Text {
@@ -198,13 +197,12 @@ ActionMenu.ActionMenuPage {
             ListView {
                 id: processList
                 anchors.fill: parent
-                anchors.margins: Theme.spaceSm
-                bottomMargin: Theme.spaceSm
+                anchors.margins: 6
                 spacing: Theme.actionLayerListSpacing
                 clip: true
                 model: root.processItems
 
-                ScrollBar.vertical: UI.ScrollBar {
+                ScrollBar.vertical: ActionMenu.ActionMenuScrollBar {
                     id: vbar
                 }
 
@@ -347,15 +345,15 @@ ActionMenu.ActionMenuPage {
                 focused: selected
                 selectedOverridesHover: true
 
-                idleColor: (selected || focused) ? "transparent" : Theme.dangerBg
-                hoverColor: (selected || focused) ? "transparent" : Qt.alpha(Theme.danger, 0.35)
-                pressedColor: (selected || focused) ? "transparent" : Qt.alpha(Theme.danger, 0.5)
+                idleColor: (selected || focused) ? "transparent" : Qt.rgba(1.0, 0.3, 0.3, 0.15)
+                hoverColor: (selected || focused) ? "transparent" : Qt.rgba(1.0, 0.3, 0.3, 0.35)
+                pressedColor: (selected || focused) ? "transparent" : Qt.rgba(1.0, 0.3, 0.3, 0.5)
                 selectedColor: "transparent"
                 focusColor: "transparent"
 
-                foregroundColor: (selected || focused) ? Theme.onDangerColor : Theme.danger
-                hoverForegroundColor: Theme.onDangerColor
-                selectedForegroundColor: Theme.onDangerColor
+                foregroundColor: (selected || focused) ? "#ffffff" : Theme.danger
+                hoverForegroundColor: "#ffffff"
+                selectedForegroundColor: "#ffffff"
 
                 label: "Exit Anyway"
                 onPointerSelected: {
