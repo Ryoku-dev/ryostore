@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Internet Angel Login Screen"
+description = "Windose 20 pastel login lock screen with Ame-chan avatar and password dialog."
+include = ["qml/assets"]

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bar": "internet-angel",
+    "sidebar": "internet-angel-control",
+    "dock": "internet-angel-dock",
+    "launcher": "internet-angel-launcher",
+    "osd": "internet-angel-osd",
+    "notification": "internet-angel-notification",
+    "lockscreen": "internet-angel-lock",
+    "powerMenu": "internet-angel-power",
+    "cheatsheet": "internet-angel-cheatsheet",
+    "wallpaperPicker": "internet-angel-wallpapers",
+    "overview": "internet-angel-overview",
+    "polkit": "internet-angel-polkit",
+    "recording": "internet-angel-recording"
+  },
+  "settings": {}
+}

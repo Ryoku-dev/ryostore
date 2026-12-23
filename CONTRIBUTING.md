@@ -99,9 +99,10 @@ It goes to the `unstable-dev` branch. For an update, raise `version` and do the 
 
 ## After you submit
 
+- **Follow the rules or it closes.** A pull request with a wrong title, no repo, too few pictures, or an unfinished form closes by itself within minutes and says what to fix. Fix it, then submit again or press Reopen. Not ready yet? Open it as a draft.
 - **Watch the checks.** They run by themselves and say what is wrong. Fixing them is your job.
 - **You never measure.** `measurement pending` in a check is the Store's job, not a failure. The Store measures every version in its own lab, so leave `measurements/` out of your pull request.
-- **If a check fails you have one week.** After that the pull request closes. You can always send it again.
+- **If a check fails later you have one week.** After that the pull request closes. You can always send it again.
 - **Reviews can take long.** People do them in their free time. Asking once is fine.
 
 ## Who gets it, and when

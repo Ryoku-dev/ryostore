@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Internet Angel README Shortcuts"
+description = "Windose 20 Notepad-style shortcuts cheatsheet."
+include = ["qml/assets"]

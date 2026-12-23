@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Internet Angel Control Panel"
+description = "Windose 20 Control Panel with atmosphere switcher, volume/brightness sliders, media player, and notifications."
+include = ["qml/assets"]
