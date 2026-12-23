@@ -4,9 +4,9 @@ import QtQuick
 import "../../port/core"
 import "../../config"
 import "../../port/i18n"
+import "../../port/core/Scheme"
 import "../../components"
 import "../../components/controls"
-import "../../services"
 import "services"
 
 Item {
@@ -65,12 +65,10 @@ Item {
             const currentItem = list.currentList?.currentItem;
             if (currentItem) {
                 if (list.showWallpapers) {
-                    if (Colours.scheme === "dynamic" && currentItem.modelData.path !== Wallpapers.actualCurrent)
-                        Wallpapers.previewColourLock = true;
                     Wallpapers.setWallpaper(currentItem.modelData.path);
                     root.screenState.launcher = false;
                 } else if (text.startsWith(GlobalConfig.launcher.actionPrefix)) {
-                    if (text.startsWith(`${GlobalConfig.launcher.actionPrefix}calc `))
+                    if (typeof currentItem.onClicked === "function")
                         currentItem.onClicked();
                     else
                         currentItem.modelData.onClicked(list.currentList);

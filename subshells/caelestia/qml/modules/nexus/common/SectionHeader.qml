@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import "../../../config"
+import "../../../port/core/Scheme"
 import "../../../components"
-import "../../../services"
 
 StyledText {
     property bool first
@@ -12,7 +12,7 @@ StyledText {
     Layout.bottomMargin: Tokens.spacing.extraSmall
     Layout.leftMargin: Tokens.padding.small
 
-    color: Colours.palette.m3onSurfaceVariant
+    color: Colours.palette.onSurfaceVariant
     font: Tokens.font.label.medium
     elide: Text.ElideRight
 }

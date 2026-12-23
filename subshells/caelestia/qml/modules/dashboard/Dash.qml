@@ -1,8 +1,8 @@
 import QtQuick.Layouts
 import "../../config"
+import "../../port/core/Scheme"
 import "../../components"
 import "../../components/filedialog"
-import "../../services"
 import "dash"
 
 GridLayout {
@@ -99,6 +99,6 @@ GridLayout {
     }
 
     component Rect: StyledRect {
-        color: Colours.tPalette.m3surfaceContainer
+        color: Colours.tPalette.surfaceContainer
     }
 }
