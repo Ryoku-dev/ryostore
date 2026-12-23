@@ -6843,6 +6843,65 @@
       "version": "1.1.2"
     },
     {
+      "accent": "#7aa2f7",
+      "author": "Himanshu",
+      "description": "NetScope displays real-time network download and upload speeds in a compact two-card widget. It uses Ryoku's shared network monitor and adapts its colours to the desktop wallpaper through Material You theming. Designed to provide useful network information without cluttering the desktop.",
+      "id": "netscope",
+      "license": "GPL-3.0-or-later",
+      "manifest": "manifest.json",
+      "manifestSha256": "7479285eb2c46b304043642dac7c807dab6f5e9920093391ea51883bd315eaca",
+      "metadata": {
+        "componentsOnly": true
+      },
+      "name": "NetScope",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "desktop": {
+          "bytes": 424876,
+          "files": 10,
+          "name": "NetScope"
+        },
+        "desktopWidgets/netscope": {
+          "bytes": 43486,
+          "files": 5,
+          "name": "NetScope"
+        }
+      },
+      "path": "subshells/netscope",
+      "preview": "preview.webp",
+      "provides": {
+        "desktopWidgets": [
+          "netscope"
+        ]
+      },
+      "screenshots": [
+        "screenshots/screenshot-1.webp",
+        "screenshots/screenshot-2.webp",
+        "screenshots/screenshot-3.webp",
+        "screenshots/screenshot-4.webp"
+      ],
+      "summary": "Live download and upload speed monitor for your desktop.",
+      "surface": "#101010",
+      "tags": [
+        "widget",
+        "network",
+        "monitoring",
+        "desktop"
+      ],
+      "upstream": "https://github.com/himanshu110109/ryoku-widget-netscope",
+      "version": "0.1.0",
+      "widgets": {
+        "netscope": [
+          {
+            "icon": "network_check",
+            "id": "netscope",
+            "label": "NetScope"
+          }
+        ]
+      }
+    },
+    {
       "accent": "#c75a2b",
       "author": "37signals LLC and Omarchy contributors, Noctalia contributors",
       "description": "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own.\n\nPorted by the Ryoku team.",
