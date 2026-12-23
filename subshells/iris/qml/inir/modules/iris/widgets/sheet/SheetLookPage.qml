@@ -21,7 +21,7 @@ ColumnLayout {
     Layout.fillWidth: true
     Layout.fillHeight: false
     Layout.alignment: Qt.AlignTop
-    spacing: PrismTheme.dp(18)
+    spacing: PrismTheme.dp(14)
 
     ColumnLayout {
         visible: !page.widget.stacked && page.widget.designChoices.length > 1
@@ -125,15 +125,13 @@ ColumnLayout {
     ColumnLayout {
         Layout.fillWidth: true
         spacing: 0
-        // Stay while there's no plate, dimmed: picking a background never moves the sheet under the pointer.
         SheetLine {
-            visible: page.controls.faced
-            enabled: page.plated
-            opacity: page.plated ? 1 : 0.4
+            visible: page.controls.faced && page.plated
             number: 1
             label: Translation.tr("Corners")
             changed: page.controls.cornerValue >= 0
             PrismSlider {
+                wheelEnabled: false
                 id: corners
                 implicitWidth: PrismTheme.dp(150)
                 from: 0
@@ -147,13 +145,12 @@ ColumnLayout {
             }
         }
         SheetLine {
-            visible: page.controls.faced
-            enabled: page.plated
-            opacity: page.plated ? 1 : 0.4
+            visible: page.controls.faced && page.plated
             number: 2
             label: Translation.tr("Surface opacity")
             rule: looks.active
             PrismSlider {
+                wheelEnabled: false
                 id: veil
                 implicitWidth: PrismTheme.dp(150)
                 from: page.controls.opacityMin
@@ -177,7 +174,7 @@ ColumnLayout {
             Layout.fillWidth: true
             sourceComponent: page.controls.optionRows
             onLoaded: {
-                item.firstNumber = page.controls.faced ? 3 : 1
+                item.firstNumber = Qt.binding(() => page.controls.faced && page.plated ? 3 : 1)
                 item.specs = Qt.binding(() => page.controls.lookRows)
             }
         }

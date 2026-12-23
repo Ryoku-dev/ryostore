@@ -6,7 +6,9 @@ ScrollBar {
     id: root
 
     readonly property real d: IrisStyle.density
-    readonly property bool engaged: root.hovered || root.pressed
+    property bool showWhileActive: false
+    property bool showAtRest: false
+    readonly property bool engaged: root.hovered || root.pressed || (root.showWhileActive && root.active)
     policy: ScrollBar.AsNeeded
     padding: Math.round(3 * root.d)
     implicitWidth: Math.round(14 * root.d)
@@ -14,7 +16,7 @@ ScrollBar {
     background: null
     contentItem: Item {
         implicitWidth: Math.round(14 * root.d)
-        opacity: root.size < 1 && root.engaged ? 1 : 0
+        opacity: root.size < 1 && (root.engaged || root.showAtRest) ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(root.engaged ? 120 : 420); easing.type: IrisStyle.feedbackEasing } }
         Rectangle {
             anchors.right: parent.right

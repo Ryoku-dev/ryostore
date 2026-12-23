@@ -13,18 +13,26 @@ import inir.modules.iris.settings
 import inir.modules.iris.style
 import inir.modules.iris.widgets
 import inir.modules.iris.state
+import inir.modules.shared.lock as LockUi
 
 Item {
     id: root
+    property var login: null
     property string screenName: ""
     // The lock widget tapped on the stage: its Look opens here, written to the lock's own scope.
     property var widget: null
     property rect avoid: Qt.rect(0, 0, 0, 0)
-    readonly property bool peeking: peekButton.pressed || IrisState.lockPeek
-    // The inspector steps aside rather than sitting on the block you are editing.
-    readonly property bool onRight: root.avoid.width > 0
-        && root.avoid.x < panel.width + Math.round(56 * root.d)
-        && root.avoid.y + root.avoid.height > root.height - panel.height - Math.round(56 * root.d)
+    readonly property bool peeking: peekButton.pressed || (!root.login && IrisState.lockPeek)
+    readonly property bool onRight: {
+        const pad = Math.round(8 * root.d)
+        if (root.avoid.width <= 0 || root.avoid.y - pad >= panel.y + panel.height
+            || root.avoid.y + root.avoid.height + pad <= panel.y) return false
+        const start = root.avoid.x - pad
+        const end = root.avoid.x + root.avoid.width + pad
+        const left = Math.min(end, panel.width - panel.radius) - Math.max(start, 0)
+        const right = Math.min(end, root.width) - Math.max(start, root.width - panel.width + panel.radius)
+        return left > Math.max(0, right)
+    }
     // Drawn by the field like every other iRiS body, melting into the edge it rests
     // on, instead of a rectangle floating over the wallpaper.
     readonly property var fieldShapes: [{
@@ -41,17 +49,20 @@ Item {
         return String(scene?.source ?? "desktop") === "colour" ? "" : Wallpapers.stillUrlFor(path)
     }
     readonly property string group: {
+        if (root.login) return root.login.group
         const wanted = IrisState.lockPage
         return IrisLockOptions.groups.includes(wanted) ? wanted : "Scene"
     }
     readonly property var rows: {
         Config.revision
+        if (root.login) return root.login.rows
         return IrisOptions.settings.filter(spec => spec.section === "lock" && spec.group === root.group
             && IrisOptions.shown(spec))
     }
 
+    onGroupChanged: if (root.login && rowList) rowList.contentY = 0
     Connections {
-        target: IrisState
+        target: root.login ? null : IrisState
         function onLockSelectionChanged(): void {
             const id = IrisState.lockSelection
             if (id.length > 0) IrisState.lockPage = IrisLockOptions.groupOf(id)
@@ -65,7 +76,7 @@ Item {
         readonly property real plateRadius: IrisStyle.concentric(panel.radius, Math.round(18 * root.d), IrisStyle.radiusRow)
         anchors.verticalCenter: parent.verticalCenter
         // Anchors that flip at runtime leave stale ones behind, so x is bound instead.
-        x: Math.round(root.onRight ? root.width - panel.width : 0) - panel.radius
+        x: Math.round(root.onRight ? root.width - panel.width + panel.radius : -panel.radius)
         Behavior on x { NumberAnimation { duration: IrisStyle.duration(220); easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.morphCurve } }
         width: Math.round(392 * root.d) + panel.radius
         // Querying the list's contentHeight here would size the list from itself. The column's two margins and two gaps:
@@ -96,19 +107,20 @@ Item {
                     Layout.fillWidth: true
                     spacing: 0
                     IrisText {
-                        text: Translation.tr("Lock screen")
+                        text: root.login ? Translation.tr("Login screen") : Translation.tr("Lock screen")
                         color: IrisStyle.text
                         font.pixelSize: IrisStyle.typeTitle
                         font.weight: IrisStyle.weight(Font.Bold)
                     }
                     IrisText {
                         Layout.fillWidth: true
-                        text: IrisState.lockSelection.length > 0
+                        text: root.login ? Translation.tr("Drag the clock or account") : IrisState.lockSelection.length > 0
                             ? Translation.tr("Arrows nudge it, Shift ignores the edges")
                             : Translation.tr("Drag a block, or pick one below")
                         color: IrisStyle.muted
                         font.pixelSize: IrisStyle.typeFootnote
-                        elide: Text.ElideRight
+                        wrapMode: Text.Wrap
+                        elide: Text.ElideNone
                     }
                 }
                 IrisIconButton {
@@ -123,7 +135,8 @@ Item {
                     text: Translation.tr("Done")
                     emphasized: true
                     buttonRadius: IrisStyle.capsule(height)
-                    onClicked: IrisState.lockEdit = false
+                    enabled: !root.login || root.login.ready
+                    onClicked: root.login ? root.login.apply() : IrisState.lockEdit = false
                 }
             }
 
@@ -132,13 +145,13 @@ Item {
                 Layout.fillWidth: true
                 spacing: Math.round(6 * root.d)
                 Repeater {
-                    model: IrisLockOptions.groups
+                    model: root.login ? root.login.groups : IrisLockOptions.groups
                     // The chip carries the state itself: a block that is off reads as
                     // quiet and muted. A badge on top of a label is noise twice over.
                     delegate: IrisButton {
                         id: chip
                         required property string modelData
-                        readonly property string blockId: IrisLockOptions.blockForGroup(chip.modelData)
+                        readonly property string blockId: root.login ? "" : IrisLockOptions.blockForGroup(chip.modelData)
                         readonly property bool current: root.group === chip.modelData
                         readonly property bool off: {
                             Config.revision
@@ -151,6 +164,7 @@ Item {
                         buttonRadius: IrisStyle.capsule(height)
                         opacity: chip.off && !chip.current ? 0.55 : 1
                         onClicked: {
+                            if (root.login) { root.login.selectGroup(chip.modelData); return }
                             IrisState.lockPage = chip.modelData
                             IrisState.lockSelection = chip.blockId
                         }
@@ -174,7 +188,7 @@ Item {
                     width: rowList.width
                     spacing: root.group === "Layouts" ? Math.round(8 * root.d) : 0
                     Repeater {
-                        model: root.group === "Layouts" ? IrisLockOptions.presets : []
+                        model: !root.login && root.group === "Layouts" ? IrisLockOptions.presets : []
                         delegate: LayoutCard {}
                     }
                     Loader {
@@ -215,8 +229,15 @@ Item {
                             required property int index
                             width: rowColumn.width
                             spec: modelData
+                            draftOnly: !!root.login
                             last: index === root.rows.length - 1
                         }
+                    }
+                    Loader {
+                        width: rowColumn.width
+                        active: !!root.login
+                        visible: active
+                        sourceComponent: LockUi.LoginTools { editor: root.login }
                     }
                 }
             }
@@ -234,8 +255,6 @@ Item {
         height: Math.max(cardText.implicitHeight, card.miniHeight) + Math.round(24 * root.d)
         radius: panel.plateRadius
         color: card.current ? IrisStyle.tintFill(IrisStyle.accent) : cardArea.containsMouse ? IrisStyle.fillHover : IrisStyle.fillQuiet
-        border.width: card.current ? Math.max(1, Math.round(1.5 * root.d)) : 0
-        border.color: IrisStyle.tintBorder(IrisStyle.accent)
         Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
 
         Rectangle {

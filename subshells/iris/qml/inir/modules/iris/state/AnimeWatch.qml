@@ -12,8 +12,8 @@ import inir.services.deferred
 /**
  * AnimeWatch — anime from the shell, with the installed CLI as the engine.
  *
- * With ani-cli, iNiR is the whole interface: scripts/inir-ani runs it with iNiR as
- * its menu (scripts/inir-ani-menu) and its player (scripts/inir-mpv), so every
+ * With ani-cli, iNiR is the whole interface: the native CLI runs it with iNiR as
+ * its menu and player, so every
  * question ani-cli asks comes here, and mpv hands its IPC socket to MpvIpc. Each
  * run owns a directory under $XDG_RUNTIME_DIR; its `exit` file says when ani-cli
  * is gone and why. Progress is kept here per show and episode, so an episode
@@ -68,7 +68,6 @@ Singleton {
     property var covers: ({})
     property var _coverAsked: ({})
     readonly property string playingCover: root.session ? root.coverOf(root.session) : ""
-    readonly property string launcher: Directories.scriptPath + "/inir-ani"
 
     property string runDir: ""
     readonly property bool running: root.runDir.length > 0
@@ -77,6 +76,7 @@ Singleton {
     // An answer decided before ani-cli asks: skipping from the Island quits the
     // player, and the question that follows is answered with where to go.
     property string _autoAnswer: ""
+    property string _answeredRequest: ""
 
     // idle -> searching (ani-cli is asking which show or episode) -> launching (an
     // episode is resolving, no player yet) -> playing -> between (the player closed,
@@ -90,7 +90,7 @@ Singleton {
     readonly property string playingTitle: root.phase === "playing" ? mpv.mediaTitle : ""
 
     function coverOf(entry: var): string {
-        return String(root.covers[root.progressKey(entry)] ?? "")
+        return typeof AnimeService.coverSource === "function" ? AnimeService.coverSource(String(root.covers[root.progressKey(entry)] ?? "")) : ""
     }
 
     function _wantCover(title: string): void {
@@ -266,8 +266,9 @@ Singleton {
         const action = root.betweenEpisodes ? String(value) : ""
         const plays = root.pickingEpisode || root.pickingQuality
             || action === "next" || action === "replay" || action === "previous"
+        root._answeredRequest = String(root.pick.id ?? JSON.stringify(root.pick))
         root.pick = null
-        ShellExec.writeFileViaShell(root.runDir + "/response", String(value) + "\n")
+        responseFile.setText(String(value) + "\n")
         if (plays) {
             root.phase = "launching"
             mpv.begin(root.runDir + "/mpv.sock", root.runDir + "/reject")
@@ -291,8 +292,9 @@ Singleton {
         if (!root.running) return
         root._cancelled = true
         if (root.choosing) {
+            root._answeredRequest = String(root.pick.id ?? JSON.stringify(root.pick))
             root.pick = null
-            ShellExec.writeFileViaShell(root.runDir + "/response", "")
+            responseFile.setText("")
         } else if (root._pid > 0) {
             ShellExec.execDetachedArgs(["kill", String(root._pid)], "Stop anime run")
         }
@@ -344,6 +346,7 @@ Singleton {
         root._pid = 0
         root._cancelled = false
         root._autoAnswer = ""
+        root._answeredRequest = ""
         const flags = []
         if (root.audio === "dub") flags.push("--dub")
         if (root.skipIntro && root.hasAniSkip) flags.push("--skip")
@@ -353,13 +356,13 @@ Singleton {
             "INIR_ANI_EXPECT=" + expect,
             "INIR_ANI_PROGRESS=" + root.progressPath,
             "INIR_ANI_FINISHED=" + String(root.finishedRatio),
-            root.launcher, root.runDir,
+            Directories.inir, "__ani-run", root.runDir,
             ...flags, ...args
         ], "Anime: " + args.join(" "))
     }
 
     function _resumeCli(id: string): void {
-        const command = ["bash", "-lc", id + " -c"]
+        const command = [id, "-c"]
         const terminal = root._terminal()
         if (terminal === "wezterm")
             ShellExec.execDetachedArgs([terminal, "start", "--always-new-process", "--", ...command], "Resume anime")
@@ -495,32 +498,7 @@ Singleton {
     Process {
         id: findRunProcess
         running: false
-        command: ["python3", "-c",
-            "import os, shutil, socket, sys\n"
-            + "base = sys.argv[1]\n"
-            + "found = ''\n"
-            + "for name in sorted(os.listdir(base) if os.path.isdir(base) else [], reverse=True):\n"
-            + "    run = os.path.join(base, name)\n"
-            + "    try:\n"
-            + "        alive = not os.path.exists(os.path.join(run, 'exit')) and os.path.exists('/proc/' + open(os.path.join(run, 'pid')).read().strip())\n"
-            + "    except OSError:\n"
-            + "        alive = False\n"
-            + "    if alive and not found:\n"
-            + "        found = run\n"
-            + "    elif not alive:\n"
-            + "        shutil.rmtree(run, ignore_errors=True)\n"
-            + "if found:\n"
-            + "    listening = '0'\n"
-            + "    try:\n"
-            + "        client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)\n"
-            + "        client.settimeout(1)\n"
-            + "        client.connect(os.path.join(found, 'mpv.sock'))\n"
-            + "        client.close()\n"
-            + "        listening = '1'\n"
-            + "    except OSError:\n"
-            + "        pass\n"
-            + "    sys.stdout.write(found + '\\t' + listening)\n",
-            root._runsHome]
+        command: [Directories.inir, "__ani-find", root._runsHome]
         stdout: StdioCollector {
             id: findRunCollector
             onStreamFinished: {
@@ -567,8 +545,7 @@ Singleton {
 
     Process {
         id: detectProcess
-        command: ["bash", "-c",
-            'command -v ani-skip >/dev/null 2>&1 && printf "skip "; for c in ani-cli jerry curd; do command -v "$c" >/dev/null 2>&1 && { printf %s "$c"; exit 0; }; done']
+        command: [Directories.inir, "__ani-detect"]
         stdout: StdioCollector {
             id: detectCollector
             onStreamFinished: {
@@ -622,6 +599,13 @@ Singleton {
     }
 
     FileView {
+        id: responseFile
+        path: root.running ? Qt.resolvedUrl(root.runDir + "/response") : ""
+        atomicWrites: true
+        printErrors: false
+    }
+
+    FileView {
         id: requestFile
         path: root.running ? Qt.resolvedUrl(root.runDir + "/request.json") : ""
         printErrors: false
@@ -633,7 +617,7 @@ Singleton {
                 data = null
             }
             const asked = (data && Array.isArray(data.items) && data.items.length > 0) ? data : null
-            if (!asked) return
+            if (!asked || String(asked.id ?? JSON.stringify(asked)) === root._answeredRequest) return
             root.pick = asked
             if (root.betweenEpisodes && root.phase !== "between") root.phase = "between"
             if (root.betweenEpisodes && root._autoAnswer.length > 0) {
@@ -698,9 +682,8 @@ Singleton {
 
     Connections {
         target: Config
-        function onRevisionChanged(): void {
-            if (root.enabled && !root.detected) root.refresh()
-        }
+        enabled: IrisState.worn && root.enabled && !root.detected
+        function onRevisionChanged(): void { root.refresh() }
     }
 
     Component.onCompleted: {
@@ -709,7 +692,7 @@ Singleton {
 
     // The provider slug is not stable: searching the same show can resolve it to a
     // different id, which would orphan its saved position. The title is what both
-    // the history and the player agree on. scripts/inir-mpv derives the same key.
+    // the history and the player agree on. The native player derives the same key.
     function progressKey(entry: var): string {
         return String(entry?.title ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
     }

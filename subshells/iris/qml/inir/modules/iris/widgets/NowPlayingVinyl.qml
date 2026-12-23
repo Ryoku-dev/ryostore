@@ -6,6 +6,7 @@ import QtQuick.Shapes
 import inir.services
 import inir.modules.common.functions
 import inir.modules.common.widgets
+import inir.modules.mediaControls.components
 import inir.modules.iris.style
 import inir.modules.iris.components
 
@@ -25,6 +26,15 @@ Item {
     readonly property color vinyl: "#0d0d0f" // iris-literal: a record is black in every theme
     readonly property color shine: "#ffffff" // iris-literal: light on black vinyl, the same in every theme
     readonly property bool spinning: view.face.playing && view.face.moving && IrisStyle.motionEnabled
+    property real turnFrom: 0
+    property double turnAt: 0
+    function turned(): real {
+        return view.turnAt > 0 ? (view.turnFrom + (Date.now() - view.turnAt) * 0.2) % 360 : view.turnFrom
+    }
+    onSpinningChanged: {
+        view.turnFrom = view.turned()
+        view.turnAt = view.spinning ? Date.now() : 0
+    }
 
     // The sleeve's side: as tall as the face allows on medium, a little over half the face on large.
     readonly property real sleeve: view.wide ? Math.min(view.height, Math.round(view.width * 0.4))
@@ -42,8 +52,25 @@ Item {
     // moves when the song stops.
     component Deck: Item {
         id: deck
+        property bool drawing: true
+        property bool turns: false
+        readonly property bool turning: deck.turns && deck.drawing && view.spinning
+        readonly property real labelLeft: record.x + spinner.x
+        readonly property real labelTop: record.y + spinner.y
+        readonly property real labelSide: spinner.width
+        readonly property real shownFrom: cover.bare ? deck.labelLeft : Math.max(deck.labelLeft, cover.width - 1)
         implicitWidth: view.sleeve * (1 + view.outPlaying)
         implicitHeight: view.sleeve
+        onTurningChanged: deck.turn()
+        Component.onCompleted: deck.turn()
+        function turn(): void {
+            turner.stop()
+            spinner.rotation = view.turned()
+            if (!deck.turning) return
+            turner.from = spinner.rotation
+            turner.to = spinner.rotation + 360
+            turner.start()
+        }
 
         Item {
             id: record
@@ -124,14 +151,11 @@ Item {
                     color: Qt.alpha(view.shine, 0.5)
                     visible: view.face.art.length === 0
                 }
-                RotationAnimator on rotation {
-                    from: 0
-                    to: 360
+                RotationAnimator {
+                    id: turner
+                    target: spinner
                     duration: 1800
                     loops: Animation.Infinite
-                    running: view.face.moving
-                    // Paused only once it runs: Qt refuses a pause before the start (it warns).
-                    paused: running && !view.spinning
                 }
             }
             // The reflection: two soft wedges of light across the grooves, fixed while the record turns.
@@ -252,24 +276,60 @@ Item {
         columnSpacing: view.face.dp(14)
         rowSpacing: view.face.dp(12)
         Deck {
+            id: still
             Layout.alignment: view.wide ? Qt.AlignVCenter | Qt.AlignLeft : Qt.AlignHCenter | Qt.AlignTop
             Layout.preferredWidth: implicitWidth
             Layout.preferredHeight: implicitHeight
+
+            LiveLayer {
+                id: shown
+                x: Math.floor(still.shownFrom) - 1
+                y: Math.floor(still.labelTop) - 1
+                width: Math.max(0, Math.ceil(still.labelLeft + still.labelSide) + 1 - shown.x)
+                height: Math.ceil(still.labelTop + still.labelSide) + 1 - shown.y
+                live: view.spinning && still.labelLeft + still.labelSide > still.shownFrom
+                content: Component {
+                    Item {
+                        id: part
+                        property bool drawing: false
+                        clip: true
+                        Deck {
+                            x: -shown.x
+                            y: -shown.y
+                            turns: true
+                            drawing: part.drawing
+                        }
+                    }
+                }
+            }
         }
         ColumnLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
             spacing: view.face.dp(2)
-            FaceText {
-                face: view.face
-                Layout.fillWidth: true
-                horizontalAlignment: view.wide ? Text.AlignLeft : Text.AlignHCenter
-                text: view.label ? view.face.source.toUpperCase() : view.face.source
-                color: view.label ? view.face.inkSecondary : view.songLight
-                size: view.label ? 10.5 : 12
-                weight: Font.DemiBold
-                font.family: view.label ? view.face.fontLabel : view.face.fontMain
-                font.letterSpacing: view.label ? view.face.px(10.5) * 0.1 : 0
+            RowLayout {
+                Layout.alignment: view.wide ? Qt.AlignLeft : Qt.AlignHCenter
+                Layout.fillWidth: view.wide
+                Layout.maximumWidth: parent.width
+                spacing: view.face.dp(8)
+                FaceText {
+                    face: view.face
+                    Layout.fillWidth: view.wide
+                    Layout.maximumWidth: parent.parent.width - (sourcePager.visible ? sourcePager.width + view.face.dp(8) : 0)
+                    horizontalAlignment: view.wide ? Text.AlignLeft : Text.AlignHCenter
+                    text: view.label ? view.face.source.toUpperCase() : view.face.source
+                    color: view.label ? view.face.inkSecondary : view.songLight
+                    size: view.label ? 10.5 : 12
+                    weight: Font.DemiBold
+                    font.family: view.label ? view.face.fontLabel : view.face.fontMain
+                    font.letterSpacing: view.label ? view.face.px(10.5) * 0.1 : 0
+                }
+                PlayerPager {
+                    id: sourcePager
+                    Layout.alignment: Qt.AlignVCenter
+                    color: view.label ? view.face.ink : view.songLight
+                    dot: view.face.dp(5)
+                }
             }
             Item { Layout.fillHeight: true; visible: view.wide }
             FaceText {

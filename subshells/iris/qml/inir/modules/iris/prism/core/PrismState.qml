@@ -23,8 +23,26 @@ Singleton {
     Timer { id: askLater; interval: 90; onTriggered: root.asked = root.query }
     // The green light: the panel takes the whole room instead of its resting size.
     property bool wide: false
+    // A look pointed in Style's gallery, worn by the page's stage alone while it is pointed.
+    property var triedLook: null
     // The group a long page shows, by page: a long page is read one group at a time.
     property var groupOf: ({})
+    // The sidebar's chapters folded open or shut by hand (caption → bool): a chapter not named here is open while it
+    // holds the page on screen. `everyPage` opens them all. Both last as long as the shell, like the page.
+    property var unfolded: ({})
+    property bool everyPage: false
+    function fold(caption: string, open: bool): void {
+        const next = Object.assign({}, root.unfolded)
+        next[caption] = open
+        root.unfolded = next
+    }
+    // A chapter shut by hand opens again when a page inside it is opened from elsewhere (search, a link, Back).
+    function unshut(caption: string): void {
+        if (root.unfolded[caption] !== false) return
+        const next = Object.assign({}, root.unfolded)
+        delete next[caption]
+        root.unfolded = next
+    }
 
     readonly property bool canBack: root.back.length > 0
     readonly property bool canForward: root.forward.length > 0

@@ -83,6 +83,43 @@ Singleton {
         return Ryoku.Dock.canonicalId(String(appId ?? ""))
     }
 
+    function windowKey(window: var): string {
+        return String(window?.niriWindowId ?? window?._sourceKey ?? window?._qsKey ?? window?.address ?? window?.title ?? "")
+    }
+
+    function canClose(window: var): bool {
+        return !!window && ((CompositorService.isNiri && window.niriWindowId != null)
+            || typeof window.close === "function")
+    }
+
+    function closeWindow(window: var): void {
+        if (!root.canClose(window)) return
+        if (CompositorService.isNiri && window.niriWindowId != null)
+            NiriService.closeWindow(window.niriWindowId)
+        else window.close()
+    }
+
+    function activate(app): bool {
+        const windows = app.toplevels ?? []
+        if (MinimizedWindows.countMinimizedForApp(app.appId) > 0) {
+            MinimizedWindows.restoreLatestForApp(app.appId)
+        } else if (windows.length > 0) {
+            const current = CompositorService.isNiri
+                ? windows.findIndex(window => window.niriWindowId != null
+                    && window.niriWindowId === (NiriService.activeWindow?.id ?? -1))
+                : windows.findIndex(window => window.activated)
+            const next = windows[(current + 1) % windows.length]
+            if (CompositorService.isNiri && next.niriWindowId !== undefined)
+                NiriService.focusWindow(next.niriWindowId)
+            else next.activate()
+        } else {
+            const entry = AppSearch.lookupDesktopEntry(app.appId)
+            if (entry) AppSearch.launchEntry(entry)
+            return true
+        }
+        return false
+    }
+
     function isPinned(appId: string): bool {
         return Ryoku.Dock.pinnedOrStarter().some(pin => Ryoku.Dock.sameApp(pin, appId))
     }

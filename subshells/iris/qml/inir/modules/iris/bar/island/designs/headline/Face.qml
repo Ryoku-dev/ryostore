@@ -51,7 +51,7 @@ Item {
                 font.letterSpacing: 1.2 * root.d
             }
             Text {
-                text: (root.sky ? String(Weather.data.description) : Translation.locale.toString(root.now, "d MMMM")).toUpperCase()
+                text: (root.sky ? Weather.withRain(Weather.data.description, true) : Translation.locale.toString(root.now, "d MMMM")).toUpperCase()
                 color: IrisStyle.text
                 font.family: root.condensed
                 font.variableAxes: ({ "wdth": 40, "wght": 760, "opsz": 36 })
