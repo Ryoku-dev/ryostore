@@ -12,7 +12,7 @@ from urllib.parse import quote, urlencode
 
 from .standards import REPO_PATTERN
 from .upstream.github import GitHubError
-from .submissions import Decision, _uploaded_image, evaluate, repo_section, repository_image, screenshot_references
+from .submissions import OFFICIAL_CLAIM, OFFICIAL_CLASS, Decision, _uploaded_image, evaluate, repo_section, repository_image, screenshot_references
 
 
 CONTEXT = "Ryostore submission standards"
@@ -21,6 +21,9 @@ REVIEW_LABEL = "needs-content-review"
 FAILING_LABEL = "checks failing"
 FAILED = {"failure", "timed_out", "startup_failure"}
 DAYS_TO_FIX = 7
+# Only these close a pull request that breaks the rules. An update is pushed before its form is
+# edited, so for a moment every update looks wrong; later failures get DAYS_TO_FIX instead.
+HANDED_IN = {"opened", "reopened", "ready_for_review"}
 # every pull request goes to the first; the second is generated from the pins in STABLE_FILE
 UNSTABLE, STABLE, STABLE_FILE = "unstable-dev", "main", "stable.json"
 
@@ -45,6 +48,7 @@ class Gate:
         self.permissions: dict[str, bool] = {}
         self.last_edit: datetime | None = None
         self.labels_only = False
+        self.handed_in = False
 
     def pages(self, path: str) -> list[dict]:
         rows = []
@@ -199,6 +203,8 @@ class Gate:
         if self.labels_only:
             return self.inspect(number, pr)
         self.status(head, "pending", "Checking contribution evidence and origin")
+        # a maintainer who reopens one wants it open
+        self.handed_in = event.get("action") in HANDED_IN and not self.maintainer(event.get("sender", {}).get("login", ""))
         try:
             return self.inspect(number, pr)
         except Exception:
@@ -319,7 +325,26 @@ class Gate:
             if fresh["state"] != "closed":
                 self.client.request("PATCH", self.prefix + f"/pulls/{number}", {"state": "closed"})
         self.status(head, "failure" if decision.problems else "success", "Submission requirements missing; see workflow summary" if decision.problems else "Evidence complete; CODEOWNER approval and catalogue checks are still required")
+        self.turn_away(number, fresh, decision)
         return decision
+
+    def turn_away(self, number: int, pr: dict, decision: Decision):
+        """Close a contributor's pull request that breaks CONTRIBUTING.md, and say what to fix."""
+        broken = [problem for problem in dict.fromkeys(decision.problems) if problem not in {OFFICIAL_CLASS, OFFICIAL_CLAIM}]
+        # GitHub cannot change the base of a closed one, so a pull request to main stays open to fix that
+        if (not self.handed_in or not broken or decision.adult or decision.origin == "promotion" or pr["state"] != "open"
+                or pr.get("draft") or pr["base"].get("ref") == STABLE
+                or pr["user"].get("type") == "Bot" or self.maintainer(pr["user"]["login"])):
+            return
+        # as code, so a file name in a problem cannot ping people or add links
+        rows = ["- `" + " ".join(problem.replace("`", "").split())[:300] + "`" for problem in broken[:20]]
+        rows += [f"- and {len(broken) - 20} more"] if len(broken) > 20 else []
+        self.client.request("POST", self.prefix + f"/issues/{number}/comments", {"body": "\n".join([
+            f"Thank you for sending this. It does not follow the [contributing rules](https://github.com/{self.repository}/blob/{UNSTABLE}/CONTRIBUTING.md) yet, so it was closed automatically. Please fix this:",
+            "", *rows, "",
+            "Then run `ryostore submit` again, or edit this pull request and press **Reopen**. Your work is not lost. Still working on it? Open it as a draft, and it stays open.",
+        ])})
+        self.client.request("PATCH", self.prefix + f"/pulls/{number}", {"state": "closed"})
 
     def checks(self, head: str) -> str:
         """failing, pending or passing, over the newest of each status and check run on a commit."""

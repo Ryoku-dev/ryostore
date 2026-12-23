@@ -9,8 +9,6 @@ import "../Services"
 Item {
     id: root
 
-    readonly property alias blurItem: blurInterior
-
     property string widgetId: ""
     property bool isOpen: false
     property bool positionAtLeft: false
@@ -34,8 +32,8 @@ Item {
     property real smoothHeight: targetHeight
     property int targetWidth: preferredWidth > 0 ? preferredWidth : widgetWidth
     property real smoothWidth: targetWidth
-    property int animationDuration: CompositorService.shellAnimationsEnabled ? Constants.animExpressive : 0
-    readonly property int closeDuration: CompositorService.shellAnimationsEnabled ? Constants.animNormal : 0
+    property int animationDuration: HyprlandService.enableAnimations ? Constants.animExpressive : 0
+    readonly property int closeDuration: HyprlandService.enableAnimations ? Constants.animNormal : 0
     property color backgroundColor: Theme.bg
     property bool animateHeight: false
     property bool _visible: false
@@ -70,7 +68,7 @@ Item {
             root.widgetOpened();
         } else {
             root.widgetClosed();
-            if (!CompositorService.shellAnimationsEnabled) {
+            if (!HyprlandService.enableAnimations) {
                 root._visible = false;
                 root.fullyClosed();
             } else {
@@ -123,11 +121,6 @@ Item {
             Shape {
                 id: bg
 
-                readonly property real bezel: SettingsService.barStyle === "convex" ? 8 : 0
-                readonly property real flareX: Math.min(root.flareWidth, Math.max(0, (width - bezel) * 0.35))
-                readonly property real flareY: Math.min(root.flareHeight, Math.max(0, height * 0.25))
-                readonly property real cornerRadius: Math.min(root.cornerRadius, Math.max(0, (width - bezel - flareX) * 0.5))
-
                 anchors.fill: parent
                 preferredRendererType: Shape.CurveRenderer
                 layer.enabled: true
@@ -143,13 +136,13 @@ Item {
                         path: {
                             let w = bg.width;
                             let h = bg.height;
-                            let tb = bg.bezel;
+                            let tb = (SettingsService.barStyle === "convex") ? 8 : 0;
                             if (w <= tb || h <= 0)
                                 return "";
 
-                            let maxFw = bg.flareX;
-                            let maxFh = bg.flareY;
-                            let maxR = bg.cornerRadius;
+                            let maxFw = Math.min(root.flareWidth, Math.max(0, (w - tb) * 0.35));
+                            let maxFh = Math.min(root.flareHeight, Math.max(0, h * 0.25));
+                            let maxR = Math.min(root.cornerRadius, Math.max(0, (w - tb - maxFw) * 0.5));
                             let k = maxR * 0.552285;
                             let kf = maxFw * 0.552285;
                             let kh = maxFh * 0.552285;
@@ -183,17 +176,6 @@ Item {
 
             }
 
-            Item {
-                id: blurInterior
-
-                readonly property real cornerRadius: Math.ceil(bg.cornerRadius)
-                readonly property int sideInset: Math.ceil(bg.bezel + bg.flareX)
-                x: root.positionAtLeft ? sideInset : 0
-                y: Math.ceil(bg.flareY)
-                width: Math.max(0, parent.width - sideInset)
-                height: Math.max(0, parent.height - 2 * y)
-            }
-
             ColumnLayout {
                 id: innerLayout
 
@@ -204,7 +186,7 @@ Item {
             }
 
             Behavior on y {
-                enabled: CompositorService.shellAnimationsEnabled && root.isOpen && root.bounceProgress >= 0.99
+                enabled: HyprlandService.enableAnimations && root.isOpen && root.bounceProgress >= 0.99
 
                 NumberAnimation {
                     duration: Constants.animSlow
@@ -218,7 +200,7 @@ Item {
     }
 
     Behavior on bounceProgress {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: root.isOpen ? root.animationDuration : root.closeDuration
@@ -236,7 +218,7 @@ Item {
     }
 
     Behavior on smoothHeight {
-        enabled: CompositorService.shellAnimationsEnabled && root.isOpen && root.bounceProgress >= 0.99
+        enabled: HyprlandService.enableAnimations && root.isOpen && root.bounceProgress >= 0.99
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -246,7 +228,7 @@ Item {
     }
 
     Behavior on smoothWidth {
-        enabled: CompositorService.shellAnimationsEnabled && root.isOpen && root.bounceProgress >= 0.99
+        enabled: HyprlandService.enableAnimations && root.isOpen && root.bounceProgress >= 0.99
 
         NumberAnimation {
             duration: Constants.animSlow

@@ -1,0 +1,81 @@
+#:schema ../../schema/item.schema.json
+id = "internet-angel"
+name = "Internet Angel"
+version = "1.0.0"
+summary = "NEEDY STREAMER OVERDOSE Windose 20 desktop shell and Ryoku subshell by dodo986"
+description = """Internet Angel brings NEEDY STREAMER OVERDOSE's Windose 20 desktop to Wayland as a dual-mode Ryoku v2 subshell and standalone Quickshell shell: authentic 2x pixel-grid cyan and pastel-pink window chrome, bottom Windose taskbar with raised START button and DAY clock, Start Menu launcher with calculator, interactive Ame-chan and KAngel webcam companion, JINE chat and notifications with NSO stickers, Task Manager rolling graphs, Control Panel, Display Properties wallpaper picker, Windose Login lock screen, and 6 Stage desktop widgets."""
+license = "GPL-3.0-only"
+authors = ["dodo986"]
+tags = ["subshell", "bottom", "retro", "pixel", "anime", "widgets", "lockscreen", "wallpapers", "launcher", "windose"]
+origin = "ryoku-original"
+official = false
+repo = "https://github.com/dodo986/ryoku-subshell-internet-angel"
+ryoku = "2.0"
+accent = "#4D23CF"
+surface = "#FFF8FF"
+preview = "preview.webp"
+screenshots = [
+  "screenshots/start-menu.webp",
+  "screenshots/control-panel.webp",
+  "screenshots/display-properties.webp",
+  "screenshots/kangel-calendar.webp",
+  "screenshots/settings-window.webp",
+  "screenshots/power-dialog.webp",
+]
+
+[access]
+cache = "Caches generated video wallpaper thumbnails and reads ~/.cache/ryoku/colors.json for wallpaper theming."
+commands = "Runs compositor IPC, wpctl, brightnessctl, ryogami, and desktop applications launched from the Start Menu."
+files = "Reads user wallpaper folders for Display Properties and ~/.face for the Windose Login avatar."
+settings = "Stores Internet Angel preferences under ~/.config/ryoku/subshells/internet-angel/settings.json."
+notifications = "Displays desktop notifications as Windose 20 alerts and mirrors them into the JINE window."
+screen = "Displays a live recording indicator badge when screen recording is active."
+
+[shell]
+entry = "qml/Scene.qml"
+barEntry = "qml/components/bar/internet-angel/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = ["notifications"]
+modules = []
+shared = ["qml/assets", "bin/resolve-wallpaper.sh", "bin/scan-wallpapers.sh"]
+barInclude = ["qml/assets", "bin/resolve-wallpaper.sh", "bin/scan-wallpapers.sh"]
+
+[shell.settings]
+ipc = "internet-angel"
+call = "settings"
+args = []
+requiresSubshell = false
+
+[[provides.launcher]]
+id = "internet-angel-launcher"
+name = "Internet Angel Start Menu"
+description = "Classic Windose 20 Start Menu with purple vertical banner, fuzzy app search, inline calculator, and quick desktop toggles."
+entry = "qml/components/launcher/internet-angel-launcher/Main.qml"
+preview = "qml/components/launcher/internet-angel-launcher/Preview.qml"
+include = ["qml/assets"]
+
+[[provides.preset]]
+id = "internet-angel-default"
+name = "Internet Angel (Windose 20)"
+description = "The complete Windose 20 desktop: bottom pastel taskbar, Start Menu, Control Panel, Ame-chan Webcam, JINE notifications, Task Manager, Display Properties, and Login screen."
+file = "data/presets/internet-angel-default.json"
+
+[[provides.settings]]
+id = "internet-angel-settings"
+name = "Internet Angel"
+file = "data/settings/internet-angel-settings.json"
+
+[[provides.colorscheme]]
+id = "internet-angel-pastel"
+name = "Windose 20 Pastel"
+description = "Authentic NEEDY STREAMER OVERDOSE Windose 20 pastel lavender, cyan frame, and indigo ink palette."
+file = "data/colorschemes/internet-angel-pastel.json"
+
+[[provides.desktopWidgets]]
+id = "internet-angel-widgets"
+name = "Internet Angel Widgets"
+description = "Windose 20 desktop windows: interactive Ame-chan/KAngel Webcam, Task Manager with rolling graphs, JINE chat with stickers, Media Player, Calendar, and Pien Cat."
+roster = "qml/components/desktopWidgets/internet-angel-widgets/roster.json"
+widget = "qml/components/desktopWidgets/internet-angel-widgets/Widget.qml"
+include = ["qml/assets"]

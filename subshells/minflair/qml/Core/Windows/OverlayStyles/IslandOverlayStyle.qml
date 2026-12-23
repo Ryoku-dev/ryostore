@@ -18,7 +18,6 @@ Item {
     readonly property bool _windowVisible: widget ? widget._windowVisible : false
     readonly property bool forceVisible: widget ? widget.forceVisible : false
     property alias contentSlot: contentLayoutContainer
-    readonly property real blurRadius: mainContainer.currentRadius
     property alias container: mainContainer
     property bool isHandover: false
     property bool isClosing: false
