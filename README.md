@@ -32,6 +32,7 @@ To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 | `subshells/registry.json` | the generated list of subshells and parts |
 | `stable.json` | the stable pins: one line per item with its commit and version; `main` is built from it |
 | `rices/<id>/`, `rices/registry.json` | saved looks people sent in, and their generated list ([items.md](docs/items.md#rices)) |
+| `bundles/<id>/`, `bundles/registry.json` | ready-made setups for one kind of person, like Gamer, and their generated list ([items.md](docs/items.md#bundles)) |
 | `templates/` | the starters: a subshell (or one part of it, with `--only bar`, `dock` or `launcher`) and a widget |
 | `schema/item.schema.json` | schema for item metadata |
 | `schema/preset.schema.json` | schema for preset files, including the `system` block |

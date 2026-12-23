@@ -75,8 +75,8 @@ class Store:
         return git(self.root, "rev-parse", "HEAD")
 
 
-def pins(subshells: dict | None = None, rices: dict | None = None) -> dict:
-    return {"subshells": subshells or {}, "rices": rices or {}}
+def pins(subshells: dict | None = None, rices: dict | None = None, bundles: dict | None = None) -> dict:
+    return {"subshells": subshells or {}, "rices": rices or {}, "bundles": bundles or {}}
 
 
 class StableTests(unittest.TestCase):
@@ -181,6 +181,27 @@ class StableTests(unittest.TestCase):
         # everything outside the item folders comes from unstable-dev, rices only once one is pinned
         self.assertEqual(git(self.store.root, "rev-parse", f"{tree}:tools"), git(self.store.root, "rev-parse", "HEAD:tools"))
         self.assertNotIn("rices", git(self.store.root, "ls-tree", "--name-only", tree).split())
+
+    def test_a_bundle_reaches_clients_through_tracks_json_only(self):
+        # v1 desktops still read main's bundles/registry.json, in a format this one is not
+        self.store.item("clock", "1.0.0")
+        folder = self.store.root / "bundles/gamer"
+        folder.mkdir(parents=True)
+        (folder / "item.toml").write_text('version = "1.0.0"\n')
+        manifest = json_bytes({"files": []})
+        (folder / "manifest.json").write_bytes(manifest)
+        row = {"id": "gamer", "version": "1.0.0", "path": "bundles/gamer", "manifestSha256": hashlib.sha256(manifest).hexdigest()}
+        (self.store.root / "bundles/registry.json").write_bytes(json_bytes({"schema": 1, "bundles": [row]}))
+        head = self.store.commit()
+        for chosen in (pins(), pins(bundles={"gamer": {"commit": head, "version": "1.0.0"}})):
+            self.assertEqual(load_pins(format_pins(chosen)), chosen)
+            self.assertEqual(check(self.git, chosen, head), ([], []))
+            tree = self.view(chosen)
+            self.assertNotIn("bundles", git(self.store.root, "ls-tree", "--name-only", tree).split())
+            listed = self.show(tree, "tracks.json")["bundles"][0]
+            self.assertEqual(listed["unstable"]["row"], row)
+            self.assertEqual(listed["stable"], {"commit": head, "row": row} if chosen["bundles"] else None)
+        self.assertNotIn("bundles", format_pins(pins()))
 
     def test_a_pin_keeps_its_bytes_after_unstable_moves_on_or_drops_the_item(self):
         first = self.store.item("clock", "1.0.0").commit()

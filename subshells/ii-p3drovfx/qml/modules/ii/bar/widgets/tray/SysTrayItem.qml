@@ -79,7 +79,6 @@ MouseArea {
     onReleased: event => {
         if (event.button === Qt.LeftButton) {
             if (!dragged && root.item) {
-                WorkspaceHomes.markIntent();
                 root.item.activate();
             }
             dragged = false;

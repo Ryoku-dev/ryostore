@@ -12,18 +12,6 @@ import "../../../../common/widgets"
 Item {
     id: sysTrayRoot
     implicitWidth: hasItems ? gridLayout.implicitWidth : 0
-    // Blank sides at rest, for the bar to space the ink: the overflow chevron is 12 of
-    // its glyph's 24 units inside a wider button; a circled item has 3 px around a 20 px icon.
-    readonly property real _chevronBearing: trayOverflowButton.visible
-        ? (trayOverflowButton.width - Appearance.font.pixelSize.larger * 12 / 24) / 2 : 0
-    readonly property real _itemBearing: sysTrayRoot.circleItems ? 3 : 0
-    readonly property real barBearingLeft: trayOverflowButton.visible && !sysTrayRoot.invertSide ? _chevronBearing : _itemBearing
-    readonly property real barBearingRight: trayOverflowButton.visible && (sysTrayRoot.invertSide || sysTrayRoot.pinnedItems.length === 0) ? _chevronBearing : _itemBearing
-    // Vertical: the chevron is turned a quarter, so its 12 units run along the bar.
-    readonly property real _chevronBearingV: trayOverflowButton.visible
-        ? (trayOverflowButton.height - Appearance.font.pixelSize.larger * 12 / 24) / 2 : 0
-    readonly property real barBearingTop: trayOverflowButton.visible && !sysTrayRoot.invertSide ? _chevronBearingV : _itemBearing
-    readonly property real barBearingBottom: trayOverflowButton.visible && (sysTrayRoot.invertSide || sysTrayRoot.pinnedItems.length === 0) ? _chevronBearingV : _itemBearing
     implicitHeight: hasItems ? gridLayout.implicitHeight : 0
     property bool vertical: false
     property bool invertSide: false
@@ -44,8 +32,6 @@ Item {
     }
 
     readonly property var overflowWindow: overflowPopupLoader.item?.item ?? null
-    // overflowPopup's id lives inside the Loader's component, out of scope here.
-    readonly property bool overflowIpcActive: overflowPopupLoader.item?._ipcActive ?? false
 
     function grabFocus() {
         focusGrab.wanted = true;
@@ -110,12 +96,12 @@ Item {
         // The popup window only exists a moment after trayOverflowOpen flips, so grabbing
         // eagerly would start a grab with no windows in it — Hyprland clears those
         // immediately and the popup would snap shut before it finished opening.
-        active: wanted && !sysTrayRoot.overflowIpcActive && (sysTrayRoot.overflowWindow !== null || sysTrayRoot.activeMenu !== null)
+        active: wanted && !overflowPopup._ipcActive && (sysTrayRoot.overflowWindow !== null || sysTrayRoot.activeMenu !== null)
         // A menu's cascaded submenus are popups of their own; a click in one
         // must not read as a click away from the menu.
         windows: [sysTrayRoot.overflowWindow, sysTrayRoot.activeMenu].concat(sysTrayRoot.activeMenu?.cascadeWindows ?? [])
         onCleared: {
-            if (sysTrayRoot.overflowIpcActive)
+            if (overflowPopup._ipcActive)
                 return;
             // Close the menu before collapsing the overflow popup: the menu window is
             // anchored to an item living inside that popup, so tearing the popup down

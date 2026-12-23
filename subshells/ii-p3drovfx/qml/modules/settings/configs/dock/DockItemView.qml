@@ -15,7 +15,6 @@ import "../../../ii/dock/utilities"
  */
 Loader {
     id: root
-    asynchronous: true
 
     property var itemData: ({})
     property int itemIndex: -1

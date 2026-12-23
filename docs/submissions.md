@@ -30,6 +30,14 @@ A pull request changes one addition. Items that were here before additions had t
 
 Resource measurements are the Store's job, never the contributor's: a missing or older record is only a `measurement pending` line in the check, never a failure, and a pull request should leave `measurements/` alone (the submission gate refuses it from anyone without write access). A maintainer measures the new version in the Store's lab before it is pinned to stable; see [items.md](items.md#resource-measurements). `listed = false` hides an item, and `downloadPaused = true` with a `downloadPauseReason` shows it without offering the download.
 
+## Closed for breaking the rules
+
+`Ryostore submission standards` closes a contributor's pull request that does not follow CONTRIBUTING.md and comments with the list of what to fix. It does this only when the pull request is handed in: opened, reopened, or taken out of draft. An update is pushed before its form is edited, so closing on every push would close good updates; a failure after the start gets the week below.
+
+These stay open: drafts, pull requests from maintainers and bots, one to `main` (GitHub cannot change the base of a closed one), and what only a maintainer can settle, which is official status and promotions to stable. To keep one open anyway, reopen it yourself.
+
+It judges the form, the title, the repo and its copy, and the number of pictures. The README, `[access]`, and picture sizes are in `check`, which runs a contributor's code and so may not write to GitHub; those get the week.
+
 ## One week to fix a failing check
 
 `deadlines.yml` runs daily. It labels a contributor's failing pull request `checks failing` and says when it closes, takes the label off when the checks pass, and closes it a week after the label went on. Maintainers and bots have no deadline. Remove the label to give someone another week.
@@ -67,7 +75,7 @@ On every push to `unstable-dev`, `stable-view.yml` builds `main` from the pins: 
 
 ## Merging
 
-Use squash for a contributor's pull request. Every change to an item needs a CODEOWNER's approval and the three checks. A new commit dismisses old approvals, and so does editing the pull request's text. Two open pull requests cannot share a commit, because GitHub keeps the status on the commit.
+Use squash for a contributor's pull request. Every change to an item needs a CODEOWNER's approval and the three checks. Never use the administrators' bypass to merge a pull request without them, and let no agent do it: the bypass is there for a maintainer's own direct push. A new commit dismisses old approvals, and so does editing the pull request's text. Two open pull requests cannot share a commit, because GitHub keeps the status on the commit.
 
 Docs and tooling changes need the first and last section of the form, passing tests and the same approval.
 

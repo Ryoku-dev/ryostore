@@ -3,8 +3,6 @@ import QtQuick.Layouts
 import "../../../../services"
 import "../../../common"
 import "../../../common/widgets"
-import "."
-import "../sounds"
 
 /**
  * The saved wired profile editor.
@@ -31,13 +29,6 @@ ContentPage {
     property bool loaded: false
     property bool busy: false
     property string errorText: ""
-    // What collect() gave for the profile as loaded. Comparing against it rather
-    // than against nmcli's text ignores how nmcli prints values (an MTU of
-    // "auto", an eap list) that this page writes back in another form.
-    property string loadedState: ""
-    readonly property bool hasChanges: root.createMode || (root.loaded
-        && (JSON.stringify(root.collect()) !== root.loadedState || secretRow.field.text.length > 0
-            || (root.wasEnterprise && !root.enterprise)))
 
     property string ifnameValue: ""
     property string macValue: ""
@@ -47,13 +38,6 @@ ContentPage {
     property string ipv4MethodValue: "auto"
     property string ipv6MethodValue: "auto"
     property bool enterprise: false
-    property bool autoconnectValue: true
-    property int priorityValue: 0
-    property int mtuValue: 0
-    property bool systemCaValue: false
-    property bool ignoreDns4Value: false
-    property bool revealSecret: false
-    readonly property bool inUse: NetworkProfiles.profileByUuid(root.uuid)?.active ?? false
 
     readonly property bool certificateAuth: root.enterprise && root.eapValue === "tls"
     readonly property bool wasEnterprise: (root.original["802-1x.eap"] ?? "").length > 0
@@ -62,14 +46,37 @@ ContentPage {
     // workable one on a dock whose interface name changes with the dock.
     readonly property var portOptions: {
         const options = [{
-            "label": Translation.tr("Any port"),
+            "displayName": Translation.tr("Any port"),
             "value": ""
         }];
         NetworkState.wiredDevices.forEach(device => options.push({
-            "label": device.name,
+            "displayName": device.name,
             "value": device.name
         }));
         return options;
+    }
+
+    component Selector: ColumnLayout {
+        id: selector
+        property string label: ""
+        property list<var> options: []
+        property var currentValue: null
+        signal picked(var value)
+
+        Layout.fillWidth: true
+        spacing: 2
+
+        StyledText {
+            text: selector.label
+            font.pixelSize: Appearance.font.pixelSize.smaller
+            color: Appearance.colors.colSubtext
+        }
+
+        ConfigSelectionArray {
+            options: selector.options
+            currentValue: selector.currentValue
+            onSelected: newValue => selector.picked(newValue)
+        }
     }
 
     // nmcli prints an unset value as an empty string and a stored secret as
@@ -82,34 +89,33 @@ ContentPage {
     }
 
     function applyLoaded(): void {
-        nameRow.field.text = root.value("connection.id", "");
+        nameField.text = root.value("connection.id", "");
         root.ifnameValue = root.value("connection.interface-name", "");
-        root.autoconnectValue = root.value("connection.autoconnect", "yes") === "yes";
-        root.priorityValue = parseInt(root.value("connection.autoconnect-priority", "0")) || 0;
+        autoconnectSwitch.checked = root.value("connection.autoconnect", "yes") === "yes";
+        prioritySpin.value = parseInt(root.value("connection.autoconnect-priority", "0")) || 0;
         root.meteredValue = root.value("connection.metered", "unknown");
         root.macValue = root.value("802-3-ethernet.cloned-mac-address", "");
-        root.mtuValue = parseInt(root.value("802-3-ethernet.mtu", "0")) || 0;
-        root.enterprise = root.wasEnterprise;
+        mtuSpin.value = parseInt(root.value("802-3-ethernet.mtu", "0")) || 0;
+        enterpriseSwitch.checked = root.wasEnterprise;
         // NetworkManager stores eap as a list even when only one method is set.
         root.eapValue = root.value("802-1x.eap", "peap").split(",")[0];
-        identityRow.field.text = root.value("802-1x.identity", "");
-        anonymousRow.field.text = root.value("802-1x.anonymous-identity", "");
+        identityField.text = root.value("802-1x.identity", "");
+        anonymousField.text = root.value("802-1x.anonymous-identity", "");
         root.phase2Value = root.value("802-1x.phase2-auth", "mschapv2");
-        caCertRow.field.text = root.value("802-1x.ca-cert", "");
-        domainRow.field.text = root.value("802-1x.domain-suffix-match", "");
-        root.systemCaValue = root.value("802-1x.system-ca-certs", "no") === "yes";
-        clientCertRow.field.text = root.value("802-1x.client-cert", "");
-        privateKeyRow.field.text = root.value("802-1x.private-key", "");
+        caCertField.text = root.value("802-1x.ca-cert", "");
+        domainField.text = root.value("802-1x.domain-suffix-match", "");
+        systemCaSwitch.checked = root.value("802-1x.system-ca-certs", "no") === "yes";
+        clientCertField.text = root.value("802-1x.client-cert", "");
+        privateKeyField.text = root.value("802-1x.private-key", "");
         root.ipv4MethodValue = root.value("ipv4.method", "auto");
-        ipv4AddressRow.field.text = root.value("ipv4.addresses", "");
-        ipv4GatewayRow.field.text = root.value("ipv4.gateway", "");
-        ipv4DnsRow.field.text = root.value("ipv4.dns", "");
-        root.ignoreDns4Value = root.value("ipv4.ignore-auto-dns", "no") === "yes";
+        ipv4Address.text = root.value("ipv4.addresses", "");
+        ipv4Gateway.text = root.value("ipv4.gateway", "");
+        ipv4Dns.text = root.value("ipv4.dns", "");
+        ipv4IgnoreDns.checked = root.value("ipv4.ignore-auto-dns", "no") === "yes";
         root.ipv6MethodValue = root.value("ipv6.method", "auto");
-        ipv6AddressRow.field.text = root.value("ipv6.addresses", "");
-        ipv6GatewayRow.field.text = root.value("ipv6.gateway", "");
-        ipv6DnsRow.field.text = root.value("ipv6.dns", "");
-        root.loadedState = JSON.stringify(root.collect());
+        ipv6Address.text = root.value("ipv6.addresses", "");
+        ipv6Gateway.text = root.value("ipv6.gateway", "");
+        ipv6Dns.text = root.value("ipv6.dns", "");
         root.loaded = true;
     }
 
@@ -129,43 +135,43 @@ ContentPage {
     function collect(): var {
         const changes = ({});
         if (!root.createMode) {
-            root.put(changes, "connection.id", nameRow.field.text);
+            root.put(changes, "connection.id", nameField.text);
             root.put(changes, "connection.interface-name", root.ifnameValue);
         }
-        root.put(changes, "connection.autoconnect", root.autoconnectValue ? "yes" : "no");
-        root.put(changes, "connection.autoconnect-priority", root.priorityValue);
+        root.put(changes, "connection.autoconnect", autoconnectSwitch.checked ? "yes" : "no");
+        root.put(changes, "connection.autoconnect-priority", prioritySpin.value);
         root.put(changes, "connection.metered", root.meteredValue);
         root.put(changes, "802-3-ethernet.cloned-mac-address", root.macValue);
         // A zero MTU is not a size, it is "whatever the driver picks", which is
         // also how the field is cleared once something else has set it.
-        root.put(changes, "802-3-ethernet.mtu", root.mtuValue);
+        root.put(changes, "802-3-ethernet.mtu", mtuSpin.value);
         if (root.enterprise) {
             root.put(changes, "802-1x.eap", root.eapValue);
-            root.put(changes, "802-1x.identity", identityRow.field.text);
-            root.put(changes, "802-1x.anonymous-identity", anonymousRow.field.text);
-            root.put(changes, "802-1x.domain-suffix-match", domainRow.field.text);
-            root.put(changes, "802-1x.ca-cert", caCertRow.field.text);
-            root.put(changes, "802-1x.system-ca-certs", root.systemCaValue ? "yes" : "no");
+            root.put(changes, "802-1x.identity", identityField.text);
+            root.put(changes, "802-1x.anonymous-identity", anonymousField.text);
+            root.put(changes, "802-1x.domain-suffix-match", domainField.text);
+            root.put(changes, "802-1x.ca-cert", caCertField.text);
+            root.put(changes, "802-1x.system-ca-certs", systemCaSwitch.checked ? "yes" : "no");
             if (root.certificateAuth) {
-                root.put(changes, "802-1x.client-cert", clientCertRow.field.text);
-                root.put(changes, "802-1x.private-key", privateKeyRow.field.text);
+                root.put(changes, "802-1x.client-cert", clientCertField.text);
+                root.put(changes, "802-1x.private-key", privateKeyField.text);
             } else {
                 root.put(changes, "802-1x.phase2-auth", root.phase2Value);
             }
         }
         root.put(changes, "ipv4.method", root.ipv4MethodValue);
         if (root.ipv4MethodValue === "manual") {
-            root.put(changes, "ipv4.addresses", ipv4AddressRow.field.text);
-            root.put(changes, "ipv4.gateway", ipv4GatewayRow.field.text);
+            root.put(changes, "ipv4.addresses", ipv4Address.text);
+            root.put(changes, "ipv4.gateway", ipv4Gateway.text);
         }
-        root.put(changes, "ipv4.dns", ipv4DnsRow.field.text);
-        root.put(changes, "ipv4.ignore-auto-dns", root.ignoreDns4Value ? "yes" : "no");
+        root.put(changes, "ipv4.dns", ipv4Dns.text);
+        root.put(changes, "ipv4.ignore-auto-dns", ipv4IgnoreDns.checked ? "yes" : "no");
         root.put(changes, "ipv6.method", root.ipv6MethodValue);
         if (root.ipv6MethodValue === "manual") {
-            root.put(changes, "ipv6.addresses", ipv6AddressRow.field.text);
-            root.put(changes, "ipv6.gateway", ipv6GatewayRow.field.text);
+            root.put(changes, "ipv6.addresses", ipv6Address.text);
+            root.put(changes, "ipv6.gateway", ipv6Gateway.text);
         }
-        root.put(changes, "ipv6.dns", ipv6DnsRow.field.text);
+        root.put(changes, "ipv6.dns", ipv6Dns.text);
         return changes;
     }
 
@@ -182,12 +188,12 @@ ContentPage {
         if (root.busy)
             return;
         root.errorText = "";
-        if (nameRow.field.text.length === 0) {
+        if (nameField.text.length === 0) {
             root.errorText = Translation.tr("A profile needs a name.");
             return;
         }
         const secretKey = root.enterprise && !root.certificateAuth ? "802-1x.password" : "";
-        const secret = root.enterprise ? secretRow.field.text : "";
+        const secret = root.enterprise ? secretField.text : "";
         if (root.createMode && root.enterprise && !root.certificateAuth && secret.length === 0) {
             root.errorText = Translation.tr("An 802.1X network needs a password.");
             return;
@@ -195,7 +201,7 @@ ContentPage {
         root.busy = true;
         const changes = root.collect();
         if (root.createMode) {
-            NetworkProfiles.createWired(nameRow.field.text, root.ifnameValue, changes, secretKey, secret,
+            NetworkProfiles.createWired(nameField.text, root.ifnameValue, changes, secretKey, secret,
                 (code, out, err) => {
                     if (root.fail(code, out, err))
                         return;
@@ -215,18 +221,6 @@ ContentPage {
             if (root.fail(code, out, err))
                 return;
             root.finish(activateAfter ? root.uuid : "");
-        });
-    }
-
-    function forget(): void {
-        if (root.busy)
-            return;
-        root.errorText = "";
-        root.busy = true;
-        NetworkProfiles.forget(root.uuid, (code, out, err) => {
-            if (root.fail(code, out, err))
-                return;
-            root.finish("");
         });
     }
 
@@ -281,346 +275,314 @@ ContentPage {
         }
     }
 
-
-    // ── the profile being edited, stated in one line ──
-    NetworkMainPane {
-        Layout.fillWidth: true
-        symbol: "settings_ethernet"
-        title: nameRow.field.text.length > 0 ? nameRow.field.text : Translation.tr("Unnamed connection")
-        subtitle: {
-            if (!root.loaded)
-                return Translation.tr("Reading the profile…");
-            const parts = [];
-            if (root.createMode)
-                parts.push(Translation.tr("Not saved yet"));
-            else if (root.inUse)
-                parts.push(Translation.tr("In use"));
-            parts.push(root.ifnameValue.length > 0 ? root.ifnameValue : Translation.tr("Any port"));
-            parts.push(root.autoconnectValue ? Translation.tr("Connects automatically") : Translation.tr("Manual only"));
-            if (root.enterprise)
-                parts.push("802.1X");
-            return parts.join(" · ");
-        }
-        checked: root.inUse
-        switchVisible: false
-    }
-
-    AppSettingsSection {
-        Layout.topMargin: 12
+    ContentSection {
+        icon: "badge"
         title: Translation.tr("Profile")
-        symbol: "badge"
 
-        AppFieldRow {
-            id: nameRow
-            symbol: "label"
-            title: Translation.tr("Profile name")
+        NoticeBox {
+            Layout.fillWidth: true
+            visible: root.errorText.length > 0
+            materialIcon: "error"
+            text: root.errorText
         }
 
-        AppChoiceRow {
-            symbol: "settings_ethernet"
-            title: Translation.tr("Port this connection is for")
+        MaterialTextField {
+            id: nameField
+            Layout.fillWidth: true
+            placeholderText: Translation.tr("Profile name")
+        }
+
+        Selector {
+            label: Translation.tr("Port this connection is for")
             currentValue: root.ifnameValue
             options: root.portOptions
-            onSelected: value => root.ifnameValue = value
+            onPicked: newValue => root.ifnameValue = newValue
         }
 
-        AppToggleRow {
-            symbol: "autorenew"
-            title: Translation.tr("Connect automatically")
-            checked: root.autoconnectValue
-            onToggled: value => root.autoconnectValue = value
+        ConfigSwitch {
+            id: autoconnectSwitch
+            buttonIcon: "autorenew"
+            text: Translation.tr("Connect automatically")
+            checked: true
         }
 
-        AppStepperRow {
-            symbol: "low_priority"
-            title: Translation.tr("Autoconnect priority")
+        ConfigSpinBox {
+            id: prioritySpin
+            icon: "low_priority"
+            text: Translation.tr("Autoconnect priority")
             from: -999
             to: 999
-            value: root.priorityValue
-            onMoved: value => root.priorityValue = value
+            stepSize: 1
         }
 
-        AppChoiceRow {
-            symbol: "data_usage"
-            title: Translation.tr("Data usage")
+        Selector {
+            label: Translation.tr("Data usage")
             currentValue: root.meteredValue
             options: [
-                { "label": Translation.tr("Automatic"), "value": "unknown" },
-                { "label": Translation.tr("Metered"), "value": "yes" },
-                { "label": Translation.tr("Unmetered"), "value": "no" }
+                { "displayName": Translation.tr("Automatic"), "value": "unknown" },
+                { "displayName": Translation.tr("Metered"), "value": "yes" },
+                { "displayName": Translation.tr("Unmetered"), "value": "no" }
             ]
-            onSelected: value => root.meteredValue = value
+            onPicked: newValue => root.meteredValue = newValue
         }
 
-        AppChoiceRow {
-            symbol: "fingerprint"
-            title: Translation.tr("Hardware address seen by this network")
+        Selector {
+            label: Translation.tr("Hardware address seen by this network")
             currentValue: root.macValue
             options: [
-                { "label": Translation.tr("Default"), "value": "" },
-                { "label": Translation.tr("Permanent"), "value": "permanent" },
-                { "label": Translation.tr("Stable"), "value": "stable" },
-                { "label": Translation.tr("Random"), "value": "random" }
+                { "displayName": Translation.tr("Default"), "value": "" },
+                { "displayName": Translation.tr("Permanent"), "value": "permanent" },
+                { "displayName": Translation.tr("Stable"), "value": "stable" },
+                { "displayName": Translation.tr("Random"), "value": "random" }
             ]
-            onSelected: value => root.macValue = value
+            onPicked: newValue => root.macValue = newValue
         }
 
-        AppStepperRow {
-            symbol: "straighten"
-            title: Translation.tr("MTU (0 lets the driver decide)")
+        ConfigSpinBox {
+            id: mtuSpin
+            icon: "straighten"
+            text: Translation.tr("MTU (0 lets the driver decide)")
             from: 0
             to: 9000
             stepSize: 100
-            value: root.mtuValue
-            onMoved: value => root.mtuValue = value
         }
     }
 
-    AppSettingsSection {
-        Layout.topMargin: 12
+    ContentSection {
+        icon: "verified_user"
         title: Translation.tr("802.1X authentication")
-        symbol: "verified_user"
-        description: Translation.tr("Some managed networks authenticate the machine at the switch port itself. Until it answers, the port carries nothing — which looks exactly like a dead cable.")
 
-        AppToggleRow {
-            symbol: "shield_lock"
-            title: Translation.tr("This port needs 802.1X")
-            checked: root.enterprise
-            onToggled: value => root.enterprise = value
+        StyledText {
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
+            text: Translation.tr("Some managed networks authenticate the machine at the switch port itself. Until it answers, the port carries nothing — which looks exactly like a dead cable.")
+            font.pixelSize: Appearance.font.pixelSize.smaller
+            color: Appearance.colors.colSubtext
         }
 
-        AppChoiceRow {
+        ConfigSwitch {
+            id: enterpriseSwitch
+            buttonIcon: "shield_lock"
+            text: Translation.tr("This port needs 802.1X")
+            onCheckedChanged: root.enterprise = checked
+        }
+
+        Selector {
+            label: Translation.tr("EAP method")
             visible: root.enterprise
-            symbol: "settings_ethernet"
-            title: Translation.tr("EAP method")
             currentValue: root.eapValue
             options: [
-                { "label": "PEAP", "value": "peap" },
-                { "label": "TTLS", "value": "ttls" },
-                { "label": "TLS", "value": "tls" },
-                { "label": "MD5", "value": "md5" }
+                { "displayName": "PEAP", "value": "peap" },
+                { "displayName": "TTLS", "value": "ttls" },
+                { "displayName": "TLS", "value": "tls" },
+                { "displayName": "MD5", "value": "md5" }
             ]
-            onSelected: value => root.eapValue = value
+            onPicked: newValue => root.eapValue = newValue
         }
 
-        AppFieldRow {
-            id: identityRow
+        MaterialTextField {
+            id: identityField
+            Layout.fillWidth: true
             visible: root.enterprise
-            symbol: "person"
-            title: Translation.tr("Identity")
+            placeholderText: Translation.tr("Identity")
         }
 
-        AppFieldRow {
-            id: anonymousRow
+        MaterialTextField {
+            id: anonymousField
+            Layout.fillWidth: true
             visible: root.enterprise && !root.certificateAuth
-            symbol: "person_off"
-            title: Translation.tr("Anonymous identity")
-            placeholder: Translation.tr("Anonymous identity (optional)")
+            placeholderText: Translation.tr("Anonymous identity (optional)")
         }
 
-        AppFieldRow {
-            id: secretRow
+        MaterialTextField {
+            id: secretField
+            Layout.fillWidth: true
             visible: root.enterprise && !root.certificateAuth
-            symbol: "password"
-            title: Translation.tr("Password")
-            description: root.createMode ? "" : Translation.tr("Leave empty to keep the stored password.")
-            field.echoMode: root.revealSecret ? TextInput.Normal : TextInput.Password
+            echoMode: revealSecret.checked ? TextInput.Normal : TextInput.Password
+            placeholderText: Translation.tr("Password")
+        }
 
-            SoundPaneAction {
-                compact: true
-                symbol: root.revealSecret ? "visibility_off" : "visibility"
-                label: root.revealSecret ? Translation.tr("Hide password") : Translation.tr("Show password")
-                onClicked: root.revealSecret = !root.revealSecret
+        RowLayout {
+            Layout.fillWidth: true
+            visible: root.enterprise && !root.certificateAuth
+            spacing: 8
+
+            StyledText {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                text: root.createMode ? Translation.tr("Show password")
+                    : Translation.tr("Leave empty to keep the stored password.")
+                font.pixelSize: Appearance.font.pixelSize.smaller
+                color: Appearance.colors.colSubtext
+            }
+
+            StyledSwitch {
+                id: revealSecret
             }
         }
 
-        AppChoiceRow {
+        Selector {
+            label: Translation.tr("Inner authentication")
             visible: root.enterprise && !root.certificateAuth
-            symbol: "key"
-            title: Translation.tr("Inner authentication")
             currentValue: root.phase2Value
             options: [
-                { "label": "MSCHAPv2", "value": "mschapv2" },
-                { "label": "GTC", "value": "gtc" },
-                { "label": "PAP", "value": "pap" },
-                { "label": "MD5", "value": "md5" }
+                { "displayName": "MSCHAPv2", "value": "mschapv2" },
+                { "displayName": "GTC", "value": "gtc" },
+                { "displayName": "PAP", "value": "pap" },
+                { "displayName": "MD5", "value": "md5" }
             ]
-            onSelected: value => root.phase2Value = value
+            onPicked: newValue => root.phase2Value = newValue
         }
 
-        AppToggleRow {
+        ConfigSwitch {
+            id: systemCaSwitch
             visible: root.enterprise
-            symbol: "shield"
-            title: Translation.tr("Use the system certificate store")
-            checked: root.systemCaValue
-            onToggled: value => root.systemCaValue = value
+            buttonIcon: "shield"
+            text: Translation.tr("Use the system certificate store")
         }
 
-        AppFieldRow {
-            id: caCertRow
+        MaterialTextField {
+            id: caCertField
+            Layout.fillWidth: true
             visible: root.enterprise
-            symbol: "verified"
-            title: Translation.tr("CA certificate")
-            placeholder: Translation.tr("CA certificate path (optional)")
+            placeholderText: Translation.tr("CA certificate path (optional)")
         }
 
-        AppFieldRow {
-            id: domainRow
+        MaterialTextField {
+            id: domainField
+            Layout.fillWidth: true
             visible: root.enterprise
-            symbol: "domain"
-            title: Translation.tr("Domain suffix match")
-            placeholder: Translation.tr("Domain suffix match, e.g. example.edu")
+            placeholderText: Translation.tr("Domain suffix match, e.g. example.edu")
         }
 
-        AppFieldRow {
-            id: clientCertRow
+        MaterialTextField {
+            id: clientCertField
+            Layout.fillWidth: true
             visible: root.certificateAuth
-            symbol: "id_card"
-            title: Translation.tr("Client certificate")
-            placeholder: Translation.tr("Client certificate path")
+            placeholderText: Translation.tr("Client certificate path")
         }
 
-        AppFieldRow {
-            id: privateKeyRow
+        MaterialTextField {
+            id: privateKeyField
+            Layout.fillWidth: true
             visible: root.certificateAuth
-            symbol: "vpn_key"
-            title: Translation.tr("Private key")
-            placeholder: Translation.tr("Private key path")
+            placeholderText: Translation.tr("Private key path")
         }
     }
 
-    AppSettingsSection {
-        Layout.topMargin: 12
+    ContentSection {
+        icon: "lan"
         title: Translation.tr("IPv4")
-        symbol: "lan"
 
-        AppChoiceRow {
-            symbol: "lan"
-            title: Translation.tr("Addressing")
+        Selector {
+            label: Translation.tr("Addressing")
             currentValue: root.ipv4MethodValue
             options: [
-                { "label": Translation.tr("Automatic"), "value": "auto" },
-                { "label": Translation.tr("Manual"), "value": "manual" },
-                { "label": Translation.tr("Link-local"), "value": "link-local" },
-                { "label": Translation.tr("Shared"), "value": "shared" }
+                { "displayName": Translation.tr("Automatic"), "value": "auto" },
+                { "displayName": Translation.tr("Manual"), "value": "manual" },
+                { "displayName": Translation.tr("Link-local"), "value": "link-local" },
+                { "displayName": Translation.tr("Shared"), "value": "shared" }
             ]
-            onSelected: value => root.ipv4MethodValue = value
+            onPicked: newValue => root.ipv4MethodValue = newValue
         }
 
-        AppFieldRow {
-            id: ipv4AddressRow
+        MaterialTextField {
+            id: ipv4Address
+            Layout.fillWidth: true
             visible: root.ipv4MethodValue === "manual"
-            symbol: "pin"
-            title: Translation.tr("Address")
-            placeholder: Translation.tr("Address with prefix, e.g. 192.168.1.20/24")
+            placeholderText: Translation.tr("Address with prefix, e.g. 192.168.1.20/24")
         }
 
-        AppFieldRow {
-            id: ipv4GatewayRow
+        MaterialTextField {
+            id: ipv4Gateway
+            Layout.fillWidth: true
             visible: root.ipv4MethodValue === "manual"
-            symbol: "router"
-            title: Translation.tr("Gateway")
+            placeholderText: Translation.tr("Gateway")
         }
 
-        AppFieldRow {
-            id: ipv4DnsRow
-            symbol: "dns"
-            title: Translation.tr("DNS")
-            placeholder: Translation.tr("DNS servers, comma separated")
+        MaterialTextField {
+            id: ipv4Dns
+            Layout.fillWidth: true
+            placeholderText: Translation.tr("DNS servers, comma separated")
         }
 
-        AppToggleRow {
-            symbol: "block"
-            title: Translation.tr("Ignore DNS servers offered by the network")
-            checked: root.ignoreDns4Value
-            onToggled: value => root.ignoreDns4Value = value
+        ConfigSwitch {
+            id: ipv4IgnoreDns
+            buttonIcon: "dns"
+            text: Translation.tr("Ignore DNS servers offered by the network")
         }
     }
 
-    AppSettingsSection {
-        Layout.topMargin: 12
+    ContentSection {
+        icon: "dns"
         title: Translation.tr("IPv6")
-        symbol: "dns"
 
-        AppChoiceRow {
-            symbol: "lan"
-            title: Translation.tr("Addressing")
+        Selector {
+            label: Translation.tr("Addressing")
             currentValue: root.ipv6MethodValue
             options: [
-                { "label": Translation.tr("Automatic"), "value": "auto" },
-                { "label": Translation.tr("Manual"), "value": "manual" },
-                { "label": Translation.tr("Link-local"), "value": "link-local" },
-                { "label": Translation.tr("Disabled"), "value": "disabled" }
+                { "displayName": Translation.tr("Automatic"), "value": "auto" },
+                { "displayName": Translation.tr("Manual"), "value": "manual" },
+                { "displayName": Translation.tr("Link-local"), "value": "link-local" },
+                { "displayName": Translation.tr("Disabled"), "value": "disabled" }
             ]
-            onSelected: value => root.ipv6MethodValue = value
+            onPicked: newValue => root.ipv6MethodValue = newValue
         }
 
-        AppFieldRow {
-            id: ipv6AddressRow
-            visible: root.ipv6MethodValue === "manual"
-            symbol: "pin"
-            title: Translation.tr("Address")
-            placeholder: Translation.tr("Address with prefix")
-        }
-
-        AppFieldRow {
-            id: ipv6GatewayRow
-            visible: root.ipv6MethodValue === "manual"
-            symbol: "router"
-            title: Translation.tr("Gateway")
-        }
-
-        AppFieldRow {
-            id: ipv6DnsRow
-            symbol: "dns"
-            title: Translation.tr("DNS")
-            placeholder: Translation.tr("DNS servers, comma separated")
-        }
-    }
-
-    NoticeBox {
-        Layout.fillWidth: true
-        visible: root.errorText.length > 0
-        materialIcon: "error"
-        text: root.errorText
-    }
-
-    RowLayout {
-        Layout.fillWidth: true
-        spacing: 8
-
-        SoundPaneAction {
-            enabled: root.loaded && !root.busy && root.hasChanges
-            symbol: "save"
-            label: Translation.tr("Save")
-            onClicked: root.apply(false)
-        }
-
-        SoundPaneAction {
-            primary: true
-            enabled: root.loaded && !root.busy
-            symbol: "link"
-            label: Translation.tr("Save and connect")
-            onClicked: root.apply(true)
-        }
-
-        MaterialLoadingIndicator {
-            visible: root.busy || !root.loaded
-            loading: root.busy || !root.loaded
-            implicitSize: 20
-        }
-
-        Item {
+        MaterialTextField {
+            id: ipv6Address
             Layout.fillWidth: true
+            visible: root.ipv6MethodValue === "manual"
+            placeholderText: Translation.tr("Address with prefix")
         }
 
-        SoundPaneAction {
-            visible: !root.createMode
-            danger: true
-            enabled: root.loaded && !root.busy
-            symbol: "delete"
-            label: Translation.tr("Forget")
-            onClicked: root.forget()
+        MaterialTextField {
+            id: ipv6Gateway
+            Layout.fillWidth: true
+            visible: root.ipv6MethodValue === "manual"
+            placeholderText: Translation.tr("Gateway")
+        }
+
+        MaterialTextField {
+            id: ipv6Dns
+            Layout.fillWidth: true
+            placeholderText: Translation.tr("DNS servers, comma separated")
+        }
+    }
+
+    ContentSection {
+        icon: "save"
+        title: Translation.tr("Apply")
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 8
+
+            RippleButtonWithIcon {
+                enabled: root.loaded && !root.busy
+                materialIcon: "save"
+                mainText: Translation.tr("Save")
+                onClicked: root.apply(false)
+            }
+
+            RippleButtonWithIcon {
+                enabled: root.loaded && !root.busy
+                materialIcon: "link"
+                mainText: Translation.tr("Save and connect")
+                colBackground: Appearance.colors.colPrimary
+                colText: Appearance.colors.colOnPrimary
+                onClicked: root.apply(true)
+            }
+
+            MaterialLoadingIndicator {
+                visible: root.busy || !root.loaded
+                loading: root.busy || !root.loaded
+                implicitSize: 20
+            }
+
+            Item {
+                Layout.fillWidth: true
+            }
         }
     }
 }

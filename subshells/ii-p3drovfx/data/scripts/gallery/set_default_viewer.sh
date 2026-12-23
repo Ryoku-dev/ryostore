@@ -71,7 +71,6 @@ PY
 
     # Write NoDisplay=true .desktop so it never duplicates Gallery in app launchers,
     # while still working as default photo viewer and in file-manager "Open with..."
-    ICON_NAME="$(jq -r '.appIcons.gallery // empty' "${XDG_CONFIG_HOME:-$HOME/.config}/illogical-impulse/config.json" 2>/dev/null || true)"
     cat > "$DESKTOP_FILE" <<EOF
 [Desktop Entry]
 Type=Application
@@ -79,7 +78,7 @@ Name=Gallery
 GenericName=Photo Viewer
 Comment=View photos and videos in ii Gallery
 Exec=$OPEN_SCRIPT %f
-Icon=${ICON_NAME:-ii-gallery}
+Icon=image-x-generic
 Terminal=false
 NoDisplay=true
 StartupNotify=false

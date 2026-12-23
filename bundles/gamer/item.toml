@@ -1,0 +1,93 @@
+id = "gamer"
+name = "Gamer"
+version = "1.0.0"
+summary = "Steam ready to play, with the drivers, Proton and game tools it needs."
+description = "Sets this computer up for games in one go. Steam gets the 32-bit graphics drivers for your card and Proton GE, so most Windows games run without extra work. You can add launchers for Epic, GOG and Minecraft, games from older consoles, and Discord. Turn off anything you do not need before it starts. Ryoku already has the rules most game controllers need."
+author = "Ryoku Team"
+accent = "#8fd6b4"
+surface = "#0f1513"
+ryoku = "2.0"
+packageManagers = ["pacman", "dnf", "xbps"]
+packageManagersReason = "Ryoku on NixOS sets up Steam from its own configuration, so this bundle leaves it alone."
+
+[[choices]]
+id = "steam"
+name = "Steam"
+summary = "The Steam store and library, with the 32-bit graphics drivers for your card."
+group = "Play"
+default = true
+
+[[choices]]
+id = "proton-ge"
+name = "Proton GE"
+summary = "Runs more Windows games than the Proton that comes with Steam. Pick it in a game's Compatibility settings."
+group = "Play"
+default = true
+packageManagers = ["pacman"]
+
+[[choices]]
+id = "proton-ge-flatpak"
+name = "Proton GE"
+summary = "Runs more Windows games than the Proton that comes with Steam. Pick it in a game's Compatibility settings."
+group = "Play"
+default = true
+packageManagers = ["dnf", "xbps"]
+
+[[choices]]
+id = "gamemode"
+name = "GameMode"
+summary = "Gives a game more of the processor while it runs. Add gamemoderun %command% to its launch options."
+group = "Performance"
+default = true
+packageManagers = ["pacman"]
+
+[[choices]]
+id = "mangohud"
+name = "MangoHud"
+summary = "Shows frame rate, temperatures and load over a game. Add mangohud %command% to its launch options."
+group = "Performance"
+default = true
+packageManagers = ["pacman"]
+
+[[choices]]
+id = "gamescope"
+name = "Gamescope"
+summary = "Runs a game in its own screen, for upscaling, HDR and frame limits."
+group = "Performance"
+default = true
+packageManagers = ["pacman"]
+
+[[choices]]
+id = "heroic"
+name = "Heroic"
+summary = "Epic Games, GOG and Amazon Games in one library."
+group = "More launchers"
+default = false
+
+[[choices]]
+id = "lutris"
+name = "Lutris"
+summary = "Installs games from discs, Battle.net, EA and other stores."
+group = "More launchers"
+default = false
+
+[[choices]]
+id = "prismlauncher"
+name = "Prism Launcher"
+summary = "Minecraft, with a separate copy for each set of mods."
+group = "More launchers"
+default = false
+
+[[choices]]
+id = "retroarch"
+name = "RetroArch"
+summary = "Plays games from older consoles. You bring your own game files."
+group = "More launchers"
+default = false
+
+[[choices]]
+id = "vesktop"
+name = "Vesktop"
+summary = "Discord with screen sharing that works on Wayland."
+group = "Friends"
+default = false

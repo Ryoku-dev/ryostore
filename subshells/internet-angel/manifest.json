@@ -1,0 +1,3554 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/internet-angel",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "NOTICE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bb963b614e69d703dff34ebc2ea5b284cd27d6c3e7a8a90947bafe8a3d3f34cb",
+      "size": 731,
+      "source": "NOTICE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bc62099ec496cdeeab195cc341425e3db03ed60eced094f6a1a0dc789d9d3fe5",
+      "size": 1713,
+      "source": "README.md"
+    },
+    {
+      "destination": "bin/build-shaders.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "3428a6198aeca8cf29876db19882b76aa26fc46070dfee1bd5faeaf30fe8105a",
+      "size": 712,
+      "source": "bin/build-shaders.sh"
+    },
+    {
+      "destination": "bin/lint.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "8cbbdcbdae8aee43de85ba7c8b5d080204b75e0b0cdf0507f982bbf73d642e6e",
+      "size": 1060,
+      "source": "bin/lint.sh"
+    },
+    {
+      "destination": "bin/resolve-wallpaper.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "9d5f4d946e0b6b831701c99c362b67b56215bb53f85059ed1d27bcef33168dbd",
+      "size": 1990,
+      "source": "bin/resolve-wallpaper.sh"
+    },
+    {
+      "destination": "bin/scan-wallpapers.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "6c4cce081c09bfaf0648103cebdcd35259dce2684334137dbe99023539c74be9",
+      "size": 3830,
+      "source": "bin/scan-wallpapers.sh"
+    },
+    {
+      "destination": "data/colorschemes/internet-angel-pastel.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f89a79ef2d712c1c07a47035d425bbe73b6a3c9a89879ea34eff0978c82fa70e",
+      "size": 846,
+      "source": "data/colorschemes/internet-angel-pastel.json"
+    },
+    {
+      "destination": "data/presets/internet-angel-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b8afac6594f938a10ee53a680b3e789c1ce48bc105c08b384658227761030672",
+      "size": 583,
+      "source": "data/presets/internet-angel-default.json"
+    },
+    {
+      "destination": "data/settings/internet-angel-settings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7c521ffc69f2942a2e04902e3e78a6d1c569fbdbea54e1987f3287f5b6632990",
+      "size": 3697,
+      "source": "data/settings/internet-angel-settings.json"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2cbd6e0b775a6f15339388e29a09042bb976b1dbc2afedb2ed8fe3e75ec8bba1",
+      "size": 3959,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fefff0954d7241fe034ea19a773848a6270b3d2f114af39dd20788f8a533f365",
+      "size": 170460,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/Scene.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "151a8534b85ff381571380f179da2388ddcb6091ae6c8ee4e91dda43fe0682fb",
+      "size": 6703,
+      "source": "qml/Scene.qml"
+    },
+    {
+      "destination": "qml/assets/ame/comic/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cda2a06f424c75a2cae5a4db46a3454708415f6800437c56590169fe2bfaed98",
+      "size": 9670,
+      "source": "qml/assets/ame/comic/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/comic/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fa07ce4537e28185681d9b8bc848bcf0965f3025b5c0d26fd8530120a2618a26",
+      "size": 9582,
+      "source": "qml/assets/ame/comic/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/game/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fa5f6bb672b11c91c1a15523e05b060fff45dc273e66e93ddfffbdf8f5fa7c25",
+      "size": 13620,
+      "source": "qml/assets/ame/game/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/game/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a8feb0fc543b062c2d4457759974ce9abe268516696260fe30aa2ded2cd3215e",
+      "size": 13443,
+      "source": "qml/assets/ame/game/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/game/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "535886208ce97ddf569208da1a64592f4252973ee6087cab704011d884f00ece",
+      "size": 13612,
+      "source": "qml/assets/ame/game/2.png"
+    },
+    {
+      "destination": "qml/assets/ame/handspinner/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9064a70507c29c514bd2ae5410ca97ccca4befeacf7df9ed9edcce6f37a50e1b",
+      "size": 8689,
+      "source": "qml/assets/ame/handspinner/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/handspinner/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "78e88f518f2f4e6509b14121b36596fa5d10036a416014605a9728c9d94f6816",
+      "size": 8694,
+      "source": "qml/assets/ame/handspinner/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/handspinner/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "996773a221bdc92746e5ff87c3481d0608ac0b3bb71dbfcb045a09d94ea16bbe",
+      "size": 9123,
+      "source": "qml/assets/ame/handspinner/2.png"
+    },
+    {
+      "destination": "qml/assets/ame/headphone/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d62ed43f1cd2771846e09550ce44a0224870787a1efff4a3363865dc4c40f471",
+      "size": 8280,
+      "source": "qml/assets/ame/headphone/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/headphone/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "774adab450c01d1976fbd087fb0e64904c87d555388ffebfd0d06684dcd7efdd",
+      "size": 8226,
+      "source": "qml/assets/ame/headphone/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/headphone/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f959972a6c889c4a8622c2fb76ffcb68eed4df544c0363812b7abe34f8c3413f",
+      "size": 8274,
+      "source": "qml/assets/ame/headphone/2.png"
+    },
+    {
+      "destination": "qml/assets/ame/henoji/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dc479829cb485ce8714455454b6a9843ccf18c610a3d78d23ac27f19f867cdc6",
+      "size": 8064,
+      "source": "qml/assets/ame/henoji/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/henoji/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ca9dfdb8f5dfa0d17749feca151bf2ac33c5a43017079f7410d2b32a4666cfab",
+      "size": 8064,
+      "source": "qml/assets/ame/henoji/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_anxiety/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f300bf956f632d318c01f88a0ae32a7e82ba9c03511b261caa9639bd835df211",
+      "size": 12181,
+      "source": "qml/assets/ame/idle_anxiety/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_anxiety/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c4e183929bb0135ab14ec7c67c644c2c4f4e2ceef36f38b575af7e38d1f49b50",
+      "size": 12089,
+      "source": "qml/assets/ame/idle_anxiety/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_anxiety/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "da66c1f07b4612fe71d38a11edf0772d45a74a90a8709e88331a610c0f6b1074",
+      "size": 12171,
+      "source": "qml/assets/ame/idle_anxiety/2.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_anxiety/3.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c0254a4ac2ae4ba0e644b815a881cb0fefce856b54ef6cd0a0cb22cca06593eb",
+      "size": 12165,
+      "source": "qml/assets/ame/idle_anxiety/3.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_anxiety/4.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b33d71184b73bd58bdfbac3f01f217c8c1d58ae58dbb54cc668a1ec76402acf5",
+      "size": 12153,
+      "source": "qml/assets/ame/idle_anxiety/4.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_anxiety/5.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9c310cbfe4cb7180082f3914f9df3bee00578ab5acfcfb34f9c089d55d425ed9",
+      "size": 12200,
+      "source": "qml/assets/ame/idle_anxiety/5.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_happy/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c79abd26bbc163037b362b6a8e54545a698c4eeb2adc5ee65e684e53415655f3",
+      "size": 12389,
+      "source": "qml/assets/ame/idle_happy/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_happy/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c0cf780493b90f6764b2c5c21cf26cbe1f267133a9ad3eee40f8cf8f09d4b58e",
+      "size": 12345,
+      "source": "qml/assets/ame/idle_happy/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_happy/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e85911900f4def0bc78933c156b987d9a7410c4faa25bf1186d9752a3ab9317c",
+      "size": 12341,
+      "source": "qml/assets/ame/idle_happy/2.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_happy/3.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a69d15dc0accd08da5b89c6f768590d17f20e3eab8bea0b6606da46cb6675299",
+      "size": 12520,
+      "source": "qml/assets/ame/idle_happy/3.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_happy/4.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8753cea3f73176476ac5e4884169399cbba17a91487430f799b7aad5bfcdc343",
+      "size": 12473,
+      "source": "qml/assets/ame/idle_happy/4.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_happy/5.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b50ac38176fb9d3a198502b43a8c12da0b1f80e3feb5c07c7e442f2e9d2b9e39",
+      "size": 12469,
+      "source": "qml/assets/ame/idle_happy/5.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_happy/6.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2b18576f81bf3bc93d158a8b094fc6d2c14d5067d06dd02bc96fbd045bc6816d",
+      "size": 12562,
+      "source": "qml/assets/ame/idle_happy/6.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_happy/7.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8d450569267fd847b8afd89a4957b7555a23c4f5dd04b25805e917a800991c12",
+      "size": 12516,
+      "source": "qml/assets/ame/idle_happy/7.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_happy/8.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "daa5475c4318db266a222667b2d80d7dff4af363d01e55999ab89b813f7f9044",
+      "size": 12512,
+      "source": "qml/assets/ame/idle_happy/8.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_iraira/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f171bcc001ab4b13c28f3f59c39517e9c06f6922544f0497b9fc0fccd91e4c24",
+      "size": 12184,
+      "source": "qml/assets/ame/idle_iraira/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_iraira/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ce56fca2917f7f74142b0dd9f2d81e9a4ac7f6723c51d4c532db8f96162fd79a",
+      "size": 12122,
+      "source": "qml/assets/ame/idle_iraira/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_iraira/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "41caa66388d60ea62b948663301fefe68355ee95940df3c1266370b8cd3c7cdb",
+      "size": 12208,
+      "source": "qml/assets/ame/idle_iraira/2.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_iraira/3.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "900497b364988dedcd914c5416e881477720821f90d4a8a744fe6bc57639a6a7",
+      "size": 12193,
+      "source": "qml/assets/ame/idle_iraira/3.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_normal/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c851cbb7db1bf13e287ca963b652a0c2b130f8857766b62745418307c9c59e2d",
+      "size": 12673,
+      "source": "qml/assets/ame/idle_normal/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_normal/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "345cf53ea018868626157e49474193fdb4ad61853d57fa559d8e84e2adc7a63b",
+      "size": 12577,
+      "source": "qml/assets/ame/idle_normal/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_normal/10.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c1961b458249fd5dd223ce13b59436b78046cf832e542e9f34672ea6f2b92bd6",
+      "size": 12644,
+      "source": "qml/assets/ame/idle_normal/10.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_normal/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7e1b0ef199fb15c6f7259c1f7e984ba9e0e7001244003a65814afc0d4b6ea29b",
+      "size": 12698,
+      "source": "qml/assets/ame/idle_normal/2.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_normal/3.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "245789605cdf87a069a1fe91f282b70093331beedd8b463d9e4ae7cf16d952ad",
+      "size": 12692,
+      "source": "qml/assets/ame/idle_normal/3.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_normal/4.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "92f2798083a3e18970e2a38c393415889f847bb9316c5da95c795e9708e49ffc",
+      "size": 12685,
+      "source": "qml/assets/ame/idle_normal/4.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_normal/5.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e7229d92a84a5031129f0c1909658cf239f4084e6f69e9af783ab8086bc523b",
+      "size": 12731,
+      "source": "qml/assets/ame/idle_normal/5.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_normal/6.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "99aa98052946b7275bb4f39c6176baa6e6df5c23bf1cc6fa2e01c2364d8e2a7b",
+      "size": 12657,
+      "source": "qml/assets/ame/idle_normal/6.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_normal/7.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4b1cd96299f18c84f1e669b120ee1c9dd487636698573a353faa10504d9d9284",
+      "size": 12659,
+      "source": "qml/assets/ame/idle_normal/7.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_normal/8.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c327831b9bb9eb19e29b24ffb90e2f222fc4e4198811a0c5afe4023845fd89d8",
+      "size": 12719,
+      "source": "qml/assets/ame/idle_normal/8.png"
+    },
+    {
+      "destination": "qml/assets/ame/idle_normal/9.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7cc93a6295277153401d8588a9019c50009a386c507fc5382d181c98b773f33c",
+      "size": 12647,
+      "source": "qml/assets/ame/idle_normal/9.png"
+    },
+    {
+      "destination": "qml/assets/ame/nail/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "66ddfca79450ab916ed5c026dcf905869ffd131e098107867ab7223a7ac91a48",
+      "size": 8444,
+      "source": "qml/assets/ame/nail/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/nail/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0ca64339b6a39b2c1dacf1a11898afc4d0755f6e84d4ac517d14de2b33e9f6f8",
+      "size": 8407,
+      "source": "qml/assets/ame/nail/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/nail/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c36349f2dc1ed77ec601949061323a73a39bda213a8a998158add1eb34907e4f",
+      "size": 8420,
+      "source": "qml/assets/ame/nail/2.png"
+    },
+    {
+      "destination": "qml/assets/ame/nail/3.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f564a9735b04b7242db21c6fb60ca2086d0364576fba307fa404d7c95d9eb7f4",
+      "size": 8329,
+      "source": "qml/assets/ame/nail/3.png"
+    },
+    {
+      "destination": "qml/assets/ame/nail/4.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5c84fd7bb5c187bd40870bc764a084aebf0a0ff280f5df8d915ddeb6b4549da7",
+      "size": 8355,
+      "source": "qml/assets/ame/nail/4.png"
+    },
+    {
+      "destination": "qml/assets/ame/positive/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c851cbb7db1bf13e287ca963b652a0c2b130f8857766b62745418307c9c59e2d",
+      "size": 12673,
+      "source": "qml/assets/ame/positive/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/positive/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7533fe26c2e3b5ddb26d5b4038229276b272e0433e7dd4c72d87bc25c4d150fe",
+      "size": 12839,
+      "source": "qml/assets/ame/positive/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/positive/10.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c6625e7d897eeeb87459ba49ea5053cd8389dedefd8e63c83fe7cf1919279b37",
+      "size": 13245,
+      "source": "qml/assets/ame/positive/10.png"
+    },
+    {
+      "destination": "qml/assets/ame/positive/11.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "392f1a8cd01e65a993176ab1387a7418a52f201cfad8b182cc27c53acbce4e3e",
+      "size": 13307,
+      "source": "qml/assets/ame/positive/11.png"
+    },
+    {
+      "destination": "qml/assets/ame/positive/12.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "392f1a8cd01e65a993176ab1387a7418a52f201cfad8b182cc27c53acbce4e3e",
+      "size": 13307,
+      "source": "qml/assets/ame/positive/12.png"
+    },
+    {
+      "destination": "qml/assets/ame/positive/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6b07cfe81bce00ccffc844553b02c534f20a02d333580054c18446ed5b4a8cac",
+      "size": 12683,
+      "source": "qml/assets/ame/positive/2.png"
+    },
+    {
+      "destination": "qml/assets/ame/positive/3.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de925aaf8582130daa2f2a30addd3259f8f63436c74554e924e8023b19d2d3dc",
+      "size": 12563,
+      "source": "qml/assets/ame/positive/3.png"
+    },
+    {
+      "destination": "qml/assets/ame/positive/4.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "766bc5fa3413ba55c593a11e6faa2785a366eb18d1a0fe3561c1b1a6db1dcfaf",
+      "size": 13472,
+      "source": "qml/assets/ame/positive/4.png"
+    },
+    {
+      "destination": "qml/assets/ame/positive/5.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8f6dff20bf920edf787b889dca6fc789aeeb8697914eb143bed0df3a29c27713",
+      "size": 13415,
+      "source": "qml/assets/ame/positive/5.png"
+    },
+    {
+      "destination": "qml/assets/ame/positive/6.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3429c71a8cc3206e1dbf4b5c11b296285a337e52186f47f8f2c8d85bfa03a4ee",
+      "size": 13337,
+      "source": "qml/assets/ame/positive/6.png"
+    },
+    {
+      "destination": "qml/assets/ame/positive/7.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c56e35143afd4fec6e51588a366fc8956f7c60fb6b3f3dd9b2b0b0f35ec4ab20",
+      "size": 13240,
+      "source": "qml/assets/ame/positive/7.png"
+    },
+    {
+      "destination": "qml/assets/ame/positive/8.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "74ee3e95645b8bdc2c085716875a25ea6d840b684cf3c1d845395dd13edda06f",
+      "size": 13289,
+      "source": "qml/assets/ame/positive/8.png"
+    },
+    {
+      "destination": "qml/assets/ame/positive/9.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0a5a88dd17e52c95f460a2e2ed460c888a74876678acef21ed10aa05a85e38e5",
+      "size": 13353,
+      "source": "qml/assets/ame/positive/9.png"
+    },
+    {
+      "destination": "qml/assets/ame/sleep/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3cc629105090b7b1669eeabc1a43e9fc5521504bad45db163e5ae2d5250ab0ca",
+      "size": 8318,
+      "source": "qml/assets/ame/sleep/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/sleep/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4f3d378bc8e9ef4265e6effa045b90d5da4a68f0344586bb9ec3f2c67192a1b0",
+      "size": 8327,
+      "source": "qml/assets/ame/sleep/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/sleep/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3db5c023607e8fc538ebe8b487be4acf2712ac301e72163fe0792f41215bdb00",
+      "size": 8257,
+      "source": "qml/assets/ame/sleep/2.png"
+    },
+    {
+      "destination": "qml/assets/ame/sleep/3.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "47e85b61359138da7f01729f777d94906ab4104cf1dbf7ed28201d2e11e1ec13",
+      "size": 8066,
+      "source": "qml/assets/ame/sleep/3.png"
+    },
+    {
+      "destination": "qml/assets/ame/sleep/4.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0bf9fc1f074e461653ab26259cc8abfcc8042c7465ee0a1d41601bb7a4bf67be",
+      "size": 8053,
+      "source": "qml/assets/ame/sleep/4.png"
+    },
+    {
+      "destination": "qml/assets/ame/sleep/5.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f5a55be5bb8e62ac07278487aee156457266d32e3836f8d9b71246c5004ce24a",
+      "size": 8054,
+      "source": "qml/assets/ame/sleep/5.png"
+    },
+    {
+      "destination": "qml/assets/ame/sleep/6.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7f8e242b1449dd8032cd8ead402d9740f3f2e0324ebe4b855789a47008aa9645",
+      "size": 7978,
+      "source": "qml/assets/ame/sleep/6.png"
+    },
+    {
+      "destination": "qml/assets/ame/sleep/7.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4b21be7e306e1f0a8ae1bc01131ad77a29d6f22a498006924fc3fda4c8cc201a",
+      "size": 8018,
+      "source": "qml/assets/ame/sleep/7.png"
+    },
+    {
+      "destination": "qml/assets/ame/sleep/8.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "72d063a9da9d8b93469ce5d531c0984ffe98b89b24ce9307e1021e9b4afe5a7f",
+      "size": 8047,
+      "source": "qml/assets/ame/sleep/8.png"
+    },
+    {
+      "destination": "qml/assets/ame/smile/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "83a70f77d84cf956b269671cec0dc7fef60f831e56c8c7015fdfeadf4164e58a",
+      "size": 8403,
+      "source": "qml/assets/ame/smile/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/smile/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ea744ee422d936072a41813faca733127495f6b7cdc00e6cda4ae32c37001401",
+      "size": 8482,
+      "source": "qml/assets/ame/smile/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/smile/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0fe4f2f74e78b27354e32fae2c717118e216c73de6c751074b9647e5b635277d",
+      "size": 8440,
+      "source": "qml/assets/ame/smile/2.png"
+    },
+    {
+      "destination": "qml/assets/ame/talk/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0891f37775095ac5ad8fa0a9a6e0ad046ff186c66722ee35d3bdebea6b7f18e3",
+      "size": 9222,
+      "source": "qml/assets/ame/talk/0.png"
+    },
+    {
+      "destination": "qml/assets/ame/talk/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "325a657c2d3955dba41aedeaf1a0c7000236bfae232adae7bbb94b82babe275b",
+      "size": 9150,
+      "source": "qml/assets/ame/talk/1.png"
+    },
+    {
+      "destination": "qml/assets/ame/talk/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "169525b8a37303abfc641d9f629942ffc337a3df550a03782b2da62abfee7083",
+      "size": 9264,
+      "source": "qml/assets/ame/talk/2.png"
+    },
+    {
+      "destination": "qml/assets/ame/talk/3.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "576b6c3c12691a44d248bde53d6709d6d130529f73408dea0395c8f5851728d4",
+      "size": 9265,
+      "source": "qml/assets/ame/talk/3.png"
+    },
+    {
+      "destination": "qml/assets/ame/talk/4.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6ea9ee49b564c8505c773f48d326e6080ad59f757eeeb0783fb5b816d3998492",
+      "size": 9253,
+      "source": "qml/assets/ame/talk/4.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/FHDbg.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a4012550875e2fa458927aaa71ab88faf9a263ecf0362b818f96c13e0927d2a0",
+      "size": 14233,
+      "source": "qml/assets/backgrounds/FHDbg.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/FHDbg_dot_non.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7938343c5799d2ce25b883b30d55f05e764302094422572703a2d6293030d190",
+      "size": 552616,
+      "source": "qml/assets/backgrounds/FHDbg_dot_non.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/JINEBG.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "109ae4acdf24bd4946d12956f93e1de01fa9adb83e44dfe804f76702f0ec777a",
+      "size": 3054,
+      "source": "qml/assets/backgrounds/JINEBG.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/bg_boot_en.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c801e5e16b102901da83c8ba010422117c72a9756060f4c12744c62259f74a8",
+      "size": 625963,
+      "source": "qml/assets/backgrounds/bg_boot_en.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/bg_side_bar_evening2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "45929f3652eb4aa609dbfe203a598a98dfd17b2766a219231065dfd4d7bbee95",
+      "size": 16158,
+      "source": "qml/assets/backgrounds/bg_side_bar_evening2.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/bg_side_bar_night2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dedae297151a8a7b4d2c154f185cb1a4a50716edf051f9731ee17b2b7711b170",
+      "size": 14114,
+      "source": "qml/assets/backgrounds/bg_side_bar_night2.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/bg_side_bar_noon2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b29a3ab7cccb831fb1099dca5dcd4c665440e0d12196f327b9ab740139b5ae8d",
+      "size": 18302,
+      "source": "qml/assets/backgrounds/bg_side_bar_noon2.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/bg_stream.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fd730f56ecd353b9d3815fba25b1a39fbec21b1bde989300dd41d586e5bceaaa",
+      "size": 14071,
+      "source": "qml/assets/backgrounds/bg_stream.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/bg_stream_angel_lv1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7d4980b04404b8a8061223817f576fd7ad568fc69b9c903eaf5e1a23f87ef25e",
+      "size": 14684,
+      "source": "qml/assets/backgrounds/bg_stream_angel_lv1.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/bg_stream_angel_lv3.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5196a3e8e104e0e1e796c60e70eb2a212e3234861382b57ae0533fa5d5568b11",
+      "size": 15416,
+      "source": "qml/assets/backgrounds/bg_stream_angel_lv3.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/bg_stream_angel_lv5.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d97e06ffd6b6566772673ba41303c44d4df21073883d039b251f2dbbdd5881f5",
+      "size": 14364,
+      "source": "qml/assets/backgrounds/bg_stream_angel_lv5.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/bg_stream_horror.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "955c68f9a59dd7fc5f1084ed01babc751c124ebdbb9ca2cfcf157a274548826e",
+      "size": 14027,
+      "source": "qml/assets/backgrounds/bg_stream_horror.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/bg_stream_screensaver_1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "521e97cd7951898e610b25f2c55aa908ae6275ee7287eb5cdf0698e7523bb541",
+      "size": 3382,
+      "source": "qml/assets/backgrounds/bg_stream_screensaver_1.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/boot_logo.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cb4ca9fb5bc4a2aa5825e8038a7f4948822b4ad18a2538d35240e44fac54f6ce",
+      "size": 462929,
+      "source": "qml/assets/backgrounds/boot_logo.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/kyouizon_bg_001.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5361d9915b6516e8bb36f75d1c0cdff244522be27d107897bda7c64d85303b86",
+      "size": 384819,
+      "source": "qml/assets/backgrounds/kyouizon_bg_001.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/kyouizon_bg_002.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "753948c3ab25648e424291bda5353b73042fa4f5e4fe3c20321da67c398062be",
+      "size": 742061,
+      "source": "qml/assets/backgrounds/kyouizon_bg_002.png"
+    },
+    {
+      "destination": "qml/assets/backgrounds/login.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7f178eed84e6cd57f159f239a1fed500b95b9c9a5576393e2d4fca540248754c",
+      "size": 5870,
+      "source": "qml/assets/backgrounds/login.png"
+    },
+    {
+      "destination": "qml/assets/cho/akaruku/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b9f7fd89b56ca9de8ab7744b93df6ead03ebb571e3d9f4bb1c789b45ef0f7323",
+      "size": 13266,
+      "source": "qml/assets/cho/akaruku/0.png"
+    },
+    {
+      "destination": "qml/assets/cho/akaruku/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "46dbae84dcb4f4c3bf82adc55c31d3c3b2d38b7ea1b5217a8c4feead06f33eec",
+      "size": 13108,
+      "source": "qml/assets/cho/akaruku/1.png"
+    },
+    {
+      "destination": "qml/assets/cho/angel/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f113975981ee78dc71840dfe2d37e3466b9f658d5e3ab4d5905822389bbe6d51",
+      "size": 13927,
+      "source": "qml/assets/cho/angel/0.png"
+    },
+    {
+      "destination": "qml/assets/cho/angel/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f8fbfd0eeda2eb6eb0d41f521f0320035e15e67cbcddfc262fce140317baeb9b",
+      "size": 13837,
+      "source": "qml/assets/cho/angel/1.png"
+    },
+    {
+      "destination": "qml/assets/cho/hera/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "94c393c9f5c39449ca7f9365a1f91ff67ad224ab57a93595575e315ebcfee1b3",
+      "size": 14544,
+      "source": "qml/assets/cho/hera/0.png"
+    },
+    {
+      "destination": "qml/assets/cho/hera/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "65af130add6d99e5a3c4f2c067376a5be772957d897ab04078f6c2e4a4840024",
+      "size": 14651,
+      "source": "qml/assets/cho/hera/1.png"
+    },
+    {
+      "destination": "qml/assets/cho/hera/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e84845f56c6029749197e840c2ad90df0b997c2540096614b903f4d48b3fc04",
+      "size": 14457,
+      "source": "qml/assets/cho/hera/2.png"
+    },
+    {
+      "destination": "qml/assets/cho/hera/3.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "20efb80018261408f7ad8f294d7b2af067d47169cc82a5db32d3ff795962f581",
+      "size": 14544,
+      "source": "qml/assets/cho/hera/3.png"
+    },
+    {
+      "destination": "qml/assets/cho/hera/4.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "635b32e537dbf092cc6b3358c6a73a3c23049d65d2c366bd3bdd2137cd3257e2",
+      "size": 14545,
+      "source": "qml/assets/cho/hera/4.png"
+    },
+    {
+      "destination": "qml/assets/cho/kawaiku/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "04973f356d9aa22853c31ebbe92d6cb960ed180766611055354870a1febc1dfa",
+      "size": 12396,
+      "source": "qml/assets/cho/kawaiku/0.png"
+    },
+    {
+      "destination": "qml/assets/cho/kawaiku/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bb21730f934dfd3d17c717f6c2abd0a14bb19c8e6351e9428e774293545c0e83",
+      "size": 12316,
+      "source": "qml/assets/cho/kawaiku/1.png"
+    },
+    {
+      "destination": "qml/assets/cho/kawaiku/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0ff1c1839f6846837f4a03ee6564e524b796223d52f31856fc66fe7de6c530ba",
+      "size": 12489,
+      "source": "qml/assets/cho/kawaiku/2.png"
+    },
+    {
+      "destination": "qml/assets/cho/otaku/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "16caac5e20b9fe10e9412e0c7137f6bd865644454651d2ba95573483cb87d88e",
+      "size": 13586,
+      "source": "qml/assets/cho/otaku/0.png"
+    },
+    {
+      "destination": "qml/assets/cho/otaku/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "753b2302afaacc60f2fd143d1bf6482ca474bcb29688a4a85782de095b3b4fbe",
+      "size": 13609,
+      "source": "qml/assets/cho/otaku/1.png"
+    },
+    {
+      "destination": "qml/assets/cho/otaku/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5a0d72a061672f56fa539e09400e95fcadbf2f5fbab3f9ac99db9fb3c9fe47fd",
+      "size": 13605,
+      "source": "qml/assets/cho/otaku/2.png"
+    },
+    {
+      "destination": "qml/assets/cho/otaku/3.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6ca98d490ea2628d17e38f1a39f4d34f60a31a80bd9ae1601bf3f048449b2a8f",
+      "size": 13526,
+      "source": "qml/assets/cho/otaku/3.png"
+    },
+    {
+      "destination": "qml/assets/cho/otaku/4.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "153d64fd950107ffa30a3c05d08d4d81a426016e00a34825b9e3742e1b8e08b0",
+      "size": 13616,
+      "source": "qml/assets/cho/otaku/4.png"
+    },
+    {
+      "destination": "qml/assets/cho/otaku/5.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9f546bf63206f5e9fae28a946f3897a68b54fa841097fe935062dbb0863e88e2",
+      "size": 13416,
+      "source": "qml/assets/cho/otaku/5.png"
+    },
+    {
+      "destination": "qml/assets/cho/sleepy/0.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "df9e32a4a99672553e5467b7160e3119b65a7a1bb6254ca9ed548dcfaeb5e50c",
+      "size": 13508,
+      "source": "qml/assets/cho/sleepy/0.png"
+    },
+    {
+      "destination": "qml/assets/cho/sleepy/1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3fa103f993cf05ba7ac9a65b23740175b4587133fe4603050f66421987c805b4",
+      "size": 13448,
+      "source": "qml/assets/cho/sleepy/1.png"
+    },
+    {
+      "destination": "qml/assets/cho/sleepy/2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6f6cccc7ec6304e3ea3209ad408437b28c8dcfe9e09dfca96ba589ed95bab8c8",
+      "size": 13473,
+      "source": "qml/assets/cho/sleepy/2.png"
+    },
+    {
+      "destination": "qml/assets/cho/sleepy/3.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5b0b9fdef079981c1dbfac9f9ab7909f6c8a57baf50d37cbe7ccebd1738453a2",
+      "size": 13277,
+      "source": "qml/assets/cho/sleepy/3.png"
+    },
+    {
+      "destination": "qml/assets/fonts/LICENSE_E",
+      "install": true,
+      "mode": "0644",
+      "sha256": "907e9f5ac24cba6ce2523cd2a66d6ba143e082c685344dfa8d30ef12f67410a0",
+      "size": 375,
+      "source": "qml/assets/fonts/LICENSE_E"
+    },
+    {
+      "destination": "qml/assets/fonts/LICENSE_J",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b831d51b4b20640091a3e6e6947a209f7a4287c7d384638a907ea838399b3405",
+      "size": 442,
+      "source": "qml/assets/fonts/LICENSE_J"
+    },
+    {
+      "destination": "qml/assets/fonts/OFL-PressStart2P.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "705960c3281a5765ecc0b59bd4ed7ca59eed165748076bc2fc3e8fdbfeb944b0",
+      "size": 4413,
+      "source": "qml/assets/fonts/OFL-PressStart2P.txt"
+    },
+    {
+      "destination": "qml/assets/fonts/PixelMplus10-Bold.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3875ea416eff4a8ef1647fb6eb33ec908b32ce1e65451590029d2ade3f568ffe",
+      "size": 1117152,
+      "source": "qml/assets/fonts/PixelMplus10-Bold.ttf"
+    },
+    {
+      "destination": "qml/assets/fonts/PixelMplus10-Regular.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "01b5e4aea5a3bbe80463c178e7868d5a34cd75e8ed7bc4d97097ebb1a71af7c7",
+      "size": 1133216,
+      "source": "qml/assets/fonts/PixelMplus10-Regular.ttf"
+    },
+    {
+      "destination": "qml/assets/fonts/PressStart2P-Regular.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d",
+      "size": 118204,
+      "source": "qml/assets/fonts/PressStart2P-Regular.ttf"
+    },
+    {
+      "destination": "qml/assets/icons/Badge.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2145a3444ba8fc66f1b45c05e2e556530ab016575185c59ff25e2ae572b4aede",
+      "size": 217,
+      "source": "qml/assets/icons/Badge.png"
+    },
+    {
+      "destination": "qml/assets/icons/HappyParticle.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "271a50f4b3301b106999dbe4d7f3f507ecda99002bb1408658fd3bc992f9bae5",
+      "size": 58660,
+      "source": "qml/assets/icons/HappyParticle.png"
+    },
+    {
+      "destination": "qml/assets/icons/JINE_amechan.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e1ae54220fb1de8a1ef6c904aea3d7c79235f2ece920e5d6233c8e4196f4f026",
+      "size": 295,
+      "source": "qml/assets/icons/JINE_amechan.png"
+    },
+    {
+      "destination": "qml/assets/icons/Pien.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0b4367efd27be34eefb3e3029bebdaa94b63816b34aa1839881bcaae77b22c77",
+      "size": 499,
+      "source": "qml/assets/icons/Pien.png"
+    },
+    {
+      "destination": "qml/assets/icons/Time_Afternoon.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d09ea4502fa2477cde24bb9f0115c8a275ffb6e3a18eb1e2c31f2ed7897c66ff",
+      "size": 5826,
+      "source": "qml/assets/icons/Time_Afternoon.png"
+    },
+    {
+      "destination": "qml/assets/icons/Time_Night.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ce576e668bef64d7cd0ad6d821d7bd2915e76b364cb5ae112bd7bbbb9524fbf8",
+      "size": 21557,
+      "source": "qml/assets/icons/Time_Night.png"
+    },
+    {
+      "destination": "qml/assets/icons/Time_Yuu.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9744c2e43c8254de2da099ab200e89e9e3944d89cf0b14e50bb6898cd35c3c2c",
+      "size": 2166,
+      "source": "qml/assets/icons/Time_Yuu.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_ame.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f6307ef8357ae311e7b4b15d8f476aa29d7aed4bfc23ad0f99099cac24b45c60",
+      "size": 778,
+      "source": "qml/assets/icons/icon_ame.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_ame_ura.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4ce4d5e2cf32ee6d51734a22e1747a3d06423d6e6caf062e6764a47746100c54",
+      "size": 650,
+      "source": "qml/assets/icons/icon_ame_ura.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_bear.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "76f5a565c9cbd6a334802072d534f688f5d8d007bdd4c3b289c9c1920e2bb18c",
+      "size": 786,
+      "source": "qml/assets/icons/icon_bear.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_cho.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c839cf79dfcd55782f3bb77e87ddfe6eb889354f35be233ef174866cc78760da",
+      "size": 1023,
+      "source": "qml/assets/icons/icon_cho.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_asobu.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6872ba6a31cc4d47087e3d3403d955e1d309220b6b00a4a5b558e66ab96782db",
+      "size": 1019,
+      "source": "qml/assets/icons/icon_desktop_asobu.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_darkness.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c1c5da9c274bd236c3abe7041068356ccb499d945ed29e4ce2b0ffe574c19007",
+      "size": 710,
+      "source": "qml/assets/icons/icon_desktop_darkness.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_egosearch.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "42ac83f8d8742f8cf478cc208140c30e363d550e373cf2c43e46b535ce905c29",
+      "size": 757,
+      "source": "qml/assets/icons/icon_desktop_egosearch.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_folder_open1.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cd50f66173607486289c22278bb182da93cb6c508e95a586f400dc68c990a47c",
+      "size": 1011,
+      "source": "qml/assets/icons/icon_desktop_folder_open1.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_game.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6da401bb687c611376d52526f3d1f56f09dcf1ff817ee75152a3b83a1c88ff0b",
+      "size": 928,
+      "source": "qml/assets/icons/icon_desktop_game.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_internet.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cd4510863651339e17634ef19692b990462c1b0ebb75c534430d356e8edac904",
+      "size": 1391,
+      "source": "qml/assets/icons/icon_desktop_internet.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_jine2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "29eeea1973d4480d742643efc2fba5c6d7f08d627c679edc242430d6f2e4def3",
+      "size": 456,
+      "source": "qml/assets/icons/icon_desktop_jine2.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_movie.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c48deece5ab1c6ae97ce9dc085c2b5be734af1bc3233abc6ed9b1678a949471e",
+      "size": 467,
+      "source": "qml/assets/icons/icon_desktop_movie.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_neru.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "00494dab517e79432954caa33ebca10555bbe9da014c4bffb26a596077d6da43",
+      "size": 949,
+      "source": "qml/assets/icons/icon_desktop_neru.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_neru_night.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "14382b51e36554e4068c208501f4a57066cd6b9215c26d0c616cfc1efb797d16",
+      "size": 541,
+      "source": "qml/assets/icons/icon_desktop_neru_night.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_odekake.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0aa1c43bc4ef9c1793e2d1128b3dae389cea03798d5ee739d2d731820a9d15f7",
+      "size": 813,
+      "source": "qml/assets/icons/icon_desktop_odekake.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_okusuri.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ee680cf704f1d08dadb861c12e599dbff2a085967bced3f7a00efd939a5d9d7",
+      "size": 934,
+      "source": "qml/assets/icons/icon_desktop_okusuri.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_text.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8c5708c5ccdb60eefb071658160f18dddbf07b797d8c25b96d5b90e70c61e08c",
+      "size": 461,
+      "source": "qml/assets/icons/icon_desktop_text.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_twitter.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d5622520e0b6e20df348062786ccf8131511161ed80646ab0a496dea5d944897",
+      "size": 713,
+      "source": "qml/assets/icons/icon_desktop_twitter.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_desktop_youtube2.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "db1ab5c035f53dbd235ff69b0caf1549ad531e52c9adc0595a8fcf1d97ca5d9a",
+      "size": 609,
+      "source": "qml/assets/icons/icon_desktop_youtube2.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_gear.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7db81c65c9e398295c5f07e992aee45511766948a2952079f6f04528c7e5a412",
+      "size": 295,
+      "source": "qml/assets/icons/icon_gear.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_heart.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7cadce43e4c396c8ebb6a44a1f2d2311308934eb64d502f4a3dc367a6332eed1",
+      "size": 613,
+      "source": "qml/assets/icons/icon_heart.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_jine_ame.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "91fd79e882f7c3f53d6ab1b1e85354a3a9675feec1efc2bd82842e66325f4328",
+      "size": 899,
+      "source": "qml/assets/icons/icon_jine_ame.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_live.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a845b267d09f88ed2fbe41f5e1e5c50c8f7828ba2c0debc376af84dbbf36e229",
+      "size": 421,
+      "source": "qml/assets/icons/icon_live.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_mendako.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "47d7c7eb6382aedf5b7c60de79e51133cb9a28b9492ec92937e6123e7ccee95c",
+      "size": 791,
+      "source": "qml/assets/icons/icon_mendako.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_picture.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cc7a855ee6c55ccf99160d0b6bfa16d15c5b8e9ba77c58851bd8850e07117e0b",
+      "size": 444,
+      "source": "qml/assets/icons/icon_picture.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_pien_cat.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "077c955a0080ec18ef1cdb7c05c5a6f81b046f3fb44177a5101e99371e65e8e0",
+      "size": 896,
+      "source": "qml/assets/icons/icon_pien_cat.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_pinkheart.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5815eef5d1f525360b935721dcc4b2e5bdd7feb950f0866478167701127bce05",
+      "size": 124,
+      "source": "qml/assets/icons/icon_pinkheart.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_star.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e494241d562e34a4ffac661c4b352ec6821044fe1c910057e092f35625a6ef9e",
+      "size": 161,
+      "source": "qml/assets/icons/icon_star.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_status_follower.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d0c39ef9bb7310e258c40a6f440363d81d0e45333818b07ac899eba020756242",
+      "size": 666,
+      "source": "qml/assets/icons/icon_status_follower.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_status_love.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a79b5c0f343fe045c4bcd22ef4990254f35f8a70236deb7f83efe30bc497b8a9",
+      "size": 777,
+      "source": "qml/assets/icons/icon_status_love.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_status_stress.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f3735e151dff447710dcfc59133ff8d2a8ef4c3dbcd6f7fb9c0713c7433c1de6",
+      "size": 750,
+      "source": "qml/assets/icons/icon_status_stress.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_status_yami.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fdf1f66ef29b88816e97b78dfbaade328cc6df1607aff6b02b61927bd213390a",
+      "size": 672,
+      "source": "qml/assets/icons/icon_status_yami.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_taskbar_jine.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2634d99e4889329dfcbb58d1df13e6477e95f7c19a9294bfa405872734be7257",
+      "size": 184,
+      "source": "qml/assets/icons/icon_taskbar_jine.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_taskbar_poketter.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "adb075e239f44be536d82753696f1406e4aafc5a4bc31a3080f3f59985653415",
+      "size": 240,
+      "source": "qml/assets/icons/icon_taskbar_poketter.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_taskbar_taskmanager.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ca7e2a0911af06cc59911ab986eee86f32652ad29f547ec779b3033ee098eafa",
+      "size": 226,
+      "source": "qml/assets/icons/icon_taskbar_taskmanager.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_tea.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4f72647a0ea7e9e1c264a8d9ba2e07c48a3d5ca744d32b3eed0a50145008a983",
+      "size": 701,
+      "source": "qml/assets/icons/icon_tea.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_trash_can.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ab688acc9941c22af3e989fc7f3821f8d8435bb5c69947fbaeb028e24c0c56c1",
+      "size": 175,
+      "source": "qml/assets/icons/icon_trash_can.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_watch_evening.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e79e6a83216f4e487075b0ce463f691f2ae621fecdcd85b0f58048e4bf868bb",
+      "size": 154,
+      "source": "qml/assets/icons/icon_watch_evening.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_watch_night.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "20afc7c7b95073c84940c79b176f1b45545e2e674fd35c7f6fea51955b51d6b3",
+      "size": 161,
+      "source": "qml/assets/icons/icon_watch_night.png"
+    },
+    {
+      "destination": "qml/assets/icons/icon_watch_noon.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e8d9adbd41e227dd12a3f73ccbf83392f8d3852d5089fe61174bdf253da61744",
+      "size": 196,
+      "source": "qml/assets/icons/icon_watch_noon.png"
+    },
+    {
+      "destination": "qml/assets/icons/pien_tutorial.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5e0ebd0e28387d664d645090e31b99ae08c0eccd1a7f429e84f9c3d6cb19adda",
+      "size": 1779,
+      "source": "qml/assets/icons/pien_tutorial.png"
+    },
+    {
+      "destination": "qml/assets/stickers/amechan.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c3f7ef1e74324dffaf9df5519260da2e395be4c3b80db0fe70017ef9fc6f62a1",
+      "size": 1429,
+      "source": "qml/assets/stickers/amechan.png"
+    },
+    {
+      "destination": "qml/assets/stickers/aseru.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "46de875528508e3b38e4bd267e28dc27c823f91bac68358270e127d28b281a4c",
+      "size": 1558,
+      "source": "qml/assets/stickers/aseru.png"
+    },
+    {
+      "destination": "qml/assets/stickers/bujishibou.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e0eb310188d28138d1d5023b6961c91e9d510908848af9d2d4c31390c0a63581",
+      "size": 1530,
+      "source": "qml/assets/stickers/bujishibou.png"
+    },
+    {
+      "destination": "qml/assets/stickers/gomen.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c690ba95e8c692639385cb02c6cdb66f41ab7e09b596db7600dc1e3fd350aafa",
+      "size": 1331,
+      "source": "qml/assets/stickers/gomen.png"
+    },
+    {
+      "destination": "qml/assets/stickers/kiitenai.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ed4a6747772f6fc744f861a3e7f44a818be89b8bb42ea5643b89dfa98289ce41",
+      "size": 1624,
+      "source": "qml/assets/stickers/kiitenai.png"
+    },
+    {
+      "destination": "qml/assets/stickers/love.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ac37b334d4159cf0641323eb6eafea6853c356a12f5e9d3d7ba74fa01272d7d3",
+      "size": 1328,
+      "source": "qml/assets/stickers/love.png"
+    },
+    {
+      "destination": "qml/assets/stickers/ok.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c228d1ad2a0eca7050ab6d5e03792acecf60c5ae2606dc33fc30071350543be2",
+      "size": 1199,
+      "source": "qml/assets/stickers/ok.png"
+    },
+    {
+      "destination": "qml/assets/stickers/pien.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f645399ea21e1b89326c30f16477a51facdeca21294899f0c5c9fca8e9ab6d48",
+      "size": 1778,
+      "source": "qml/assets/stickers/pien.png"
+    },
+    {
+      "destination": "qml/assets/stickers/saikouka.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0c614da830127d786b235fcf336a412aecba7c92e7efc09359974b46ea69f2dd",
+      "size": 1821,
+      "source": "qml/assets/stickers/saikouka.png"
+    },
+    {
+      "destination": "qml/assets/stickers/sorena.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5fab1671a0280fd8f9d8865a2a3dc6389a1ca022e2647d20ac2c2732f00b4f58",
+      "size": 519,
+      "source": "qml/assets/stickers/sorena.png"
+    },
+    {
+      "destination": "qml/assets/stickers/waritodoudemoii.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c99e461d768d15c5411df19274616f90683b74da3a3c5beb55ea3d951be35e7c",
+      "size": 1295,
+      "source": "qml/assets/stickers/waritodoudemoii.png"
+    },
+    {
+      "destination": "qml/assets/stickers/zzz.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e76adc4e754d8c4ed3a2788cd8b6953446ea79993eb2b77e1bd9af0b460f2b9c",
+      "size": 1591,
+      "source": "qml/assets/stickers/zzz.png"
+    },
+    {
+      "destination": "qml/components/bar/internet-angel/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "af796abb3da62d5af70c0e230193a676df1d6bbcdb2bc2f7844fad88d3c0940b",
+      "size": 6697,
+      "source": "qml/components/bar/internet-angel/Main.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/internet-angel-cheatsheet/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3e73a6ee625734ff54b5c382d525fa6c75e12f298cc5cbd7f426a13ff0d0750f",
+      "size": 1598,
+      "source": "qml/components/cheatsheet/internet-angel-cheatsheet/Main.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/internet-angel-cheatsheet/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fd9225bab8cb5c81615083703bd88c9bfac35837658e5bf3b300db8504908795",
+      "size": 185,
+      "source": "qml/components/cheatsheet/internet-angel-cheatsheet/component.toml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/internet-angel-widgets/Widget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5782ae17afafd378f2afcefb444a2c77f7fb7ab562b1b5547f987cb29c6f49d1",
+      "size": 1639,
+      "source": "qml/components/desktopWidgets/internet-angel-widgets/Widget.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/internet-angel-widgets/roster.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dc0137bc8abea0502cd62a810afbcef31d7df9089207cc9b2b49fcca7c999d7b",
+      "size": 1137,
+      "source": "qml/components/desktopWidgets/internet-angel-widgets/roster.json"
+    },
+    {
+      "destination": "qml/components/dock/internet-angel-dock/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4a4049dfb5f3f5ec7e2886830d38a73ddde23b3b32f9993735253a04b09bbffa",
+      "size": 867,
+      "source": "qml/components/dock/internet-angel-dock/Main.qml"
+    },
+    {
+      "destination": "qml/components/dock/internet-angel-dock/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "31de043bd5d359490766640d3de5430ca920248164566fd660e2adbddebea199",
+      "size": 198,
+      "source": "qml/components/dock/internet-angel-dock/component.toml"
+    },
+    {
+      "destination": "qml/components/launcher/internet-angel-launcher/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2b2f94366411d780fff7a6f7a394d242eca1cbf4de6f45ec5b67f14318a77afc",
+      "size": 2513,
+      "source": "qml/components/launcher/internet-angel-launcher/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/internet-angel-launcher/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "12733b7669046c8bc96615f84a8b730d0a8723a3e1d4c0c33b291523489eda82",
+      "size": 3706,
+      "source": "qml/components/launcher/internet-angel-launcher/Preview.qml"
+    },
+    {
+      "destination": "qml/components/lockscreen/internet-angel-lock/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0e37ba8f5f23079d07f9588d84654a906b0432270493f6031f7b43b214637647",
+      "size": 2667,
+      "source": "qml/components/lockscreen/internet-angel-lock/Main.qml"
+    },
+    {
+      "destination": "qml/components/lockscreen/internet-angel-lock/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fe6ddac45052b23a5c96bc2aa2adadce47d822b2b4d56d31663f2c834c4a7502",
+      "size": 212,
+      "source": "qml/components/lockscreen/internet-angel-lock/component.toml"
+    },
+    {
+      "destination": "qml/components/notification/internet-angel-notification/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c533563d2c4a47a8332cf316f9888e960d0cc9d9c7861f57e27ff70e48d061c8",
+      "size": 3117,
+      "source": "qml/components/notification/internet-angel-notification/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/internet-angel-notification/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b77bffe305e93bbf5a264fc02c752d0d0eea2a8bdb2c62531f3ba0f7807e533a",
+      "size": 191,
+      "source": "qml/components/notification/internet-angel-notification/component.toml"
+    },
+    {
+      "destination": "qml/components/osd/internet-angel-osd/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d418aaae210b0f0d80802b84be73a25abc6d479923879cf4c81815896fb42c04",
+      "size": 906,
+      "source": "qml/components/osd/internet-angel-osd/Main.qml"
+    },
+    {
+      "destination": "qml/components/osd/internet-angel-osd/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c1ea4136245ca51688a8a2e2c75fada8cc530717877c3dda045b5a273f5f2429",
+      "size": 192,
+      "source": "qml/components/osd/internet-angel-osd/component.toml"
+    },
+    {
+      "destination": "qml/components/overview/internet-angel-overview/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4df049adf5c0e6d03bc827a1cdb2203de3bd68edbabe268b65655c8bd48a5dea",
+      "size": 1420,
+      "source": "qml/components/overview/internet-angel-overview/Main.qml"
+    },
+    {
+      "destination": "qml/components/overview/internet-angel-overview/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c058565a93f1970c83643dd9e242735cc0ca4c8b95733244573805be07d332fb",
+      "size": 205,
+      "source": "qml/components/overview/internet-angel-overview/component.toml"
+    },
+    {
+      "destination": "qml/components/polkit/internet-angel-polkit/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1f50e15632b7a64e92208ce31744d4fec19c332e9a57375c01f056b1bdda1c50",
+      "size": 728,
+      "source": "qml/components/polkit/internet-angel-polkit/Main.qml"
+    },
+    {
+      "destination": "qml/components/polkit/internet-angel-polkit/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5d31763c36193e61e23ab50e962097d85182510ee1dd90a03b73c47f41e9c9e6",
+      "size": 178,
+      "source": "qml/components/polkit/internet-angel-polkit/component.toml"
+    },
+    {
+      "destination": "qml/components/powerMenu/internet-angel-power/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "79b185549e72725463852b2326190fc56b565dcd5c23b26682f63db02822b4ae",
+      "size": 1561,
+      "source": "qml/components/powerMenu/internet-angel-power/Main.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/internet-angel-power/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "24afed41df62eaba514dcc11aed756e5b9bd7fe70b4c96d85ad33d365b780e9a",
+      "size": 224,
+      "source": "qml/components/powerMenu/internet-angel-power/component.toml"
+    },
+    {
+      "destination": "qml/components/recording/internet-angel-recording/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "244c2ce83f46db4a0e333c0f2184504c9f4f2ed70871e71a655ed10a1233d41d",
+      "size": 400,
+      "source": "qml/components/recording/internet-angel-recording/Main.qml"
+    },
+    {
+      "destination": "qml/components/recording/internet-angel-recording/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a30ca1b5df8d7f330155c5bb98b87d3015c1f74492327a52363a39db073b0c3",
+      "size": 191,
+      "source": "qml/components/recording/internet-angel-recording/component.toml"
+    },
+    {
+      "destination": "qml/components/sidebar/internet-angel-control/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3a68755843203e6b688e069692723f41c9f51eefffd95d860fc98b820c53056d",
+      "size": 1275,
+      "source": "qml/components/sidebar/internet-angel-control/Main.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/internet-angel-control/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "16559c8175f5aebd7f57ea1f44f914e47058571b923c27479fd1fc16c4b7e8f0",
+      "size": 246,
+      "source": "qml/components/sidebar/internet-angel-control/component.toml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/internet-angel-wallpapers/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a15e8e64852a430bf60f132f5709337b4fe70d0e23313061ab9aaa638e4cd99d",
+      "size": 1603,
+      "source": "qml/components/wallpaperPicker/internet-angel-wallpapers/Main.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/internet-angel-wallpapers/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "32cc0ff1933c753e845a30bed47abee85bc1fb1c44bae111255e713e4fbfbe9c",
+      "size": 287,
+      "source": "qml/components/wallpaperPicker/internet-angel-wallpapers/component.toml"
+    },
+    {
+      "destination": "qml/modules/bar/TrayMenuPopout.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a5dd96c7d972961423e725c5cdc47a19568f43263bf73835f6df17820f0efea9",
+      "size": 8181,
+      "source": "qml/modules/bar/TrayMenuPopout.qml"
+    },
+    {
+      "destination": "qml/modules/bar/WindoseTaskbar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cd28d1fdc77992d282555293391677e3774a54b38ad53b9686a50bf645ffdccd",
+      "size": 19183,
+      "source": "qml/modules/bar/WindoseTaskbar.qml"
+    },
+    {
+      "destination": "qml/modules/cheatsheet/CheatsheetOverlay.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ca048748fc6493f8efd0705645ff2480712a898feee208e3a0b6a086a2dc5201",
+      "size": 4305,
+      "source": "qml/modules/cheatsheet/CheatsheetOverlay.qml"
+    },
+    {
+      "destination": "qml/modules/controlCenter/ControlCenterPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "14c79e539d95e448a35ce7409f129a9aaa97ff281d5b776eaeb238a92faa68a6",
+      "size": 33994,
+      "source": "qml/modules/controlCenter/ControlCenterPanel.qml"
+    },
+    {
+      "destination": "qml/modules/dock/WindoseDock.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cb5962fdbf1e0eb4443adb598506742faafe49ed975341a126889a96a61a002d",
+      "size": 2570,
+      "source": "qml/modules/dock/WindoseDock.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/StartMenuOverlay.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dcc0b9bdcb8b8d9efb155692663e76c30d4bfd9dea7b10c3432663f36c28f630",
+      "size": 17015,
+      "source": "qml/modules/launcher/StartMenuOverlay.qml"
+    },
+    {
+      "destination": "qml/modules/lockscreen/LockScreenContent.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "39e7c45d979285c93f6980a9064296b67f59e83312347b4e3220436b796eb41e",
+      "size": 6922,
+      "source": "qml/modules/lockscreen/LockScreenContent.qml"
+    },
+    {
+      "destination": "qml/modules/notifications/NotificationCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "610625cf7f7c959ae1499283c5bd69834a579c04e6a01057799f8a92729c1aef",
+      "size": 5034,
+      "source": "qml/modules/notifications/NotificationCard.qml"
+    },
+    {
+      "destination": "qml/modules/notifications/ToastStack.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e311565f0f4106867007df4812f77072ead52b1d654c9e790ebd2fc9067c8f5e",
+      "size": 1751,
+      "source": "qml/modules/notifications/ToastStack.qml"
+    },
+    {
+      "destination": "qml/modules/osd/OsdPopup.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ae8141307a6982fca1590353f75eb4f8a1972ea23ff131192541980dbd37cb0",
+      "size": 1759,
+      "source": "qml/modules/osd/OsdPopup.qml"
+    },
+    {
+      "destination": "qml/modules/overview/WorkspaceOverview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3faeaf3e045998015e6a993cff1717b79480eaa670b334f58fae1254fdcc4802",
+      "size": 20638,
+      "source": "qml/modules/overview/WorkspaceOverview.qml"
+    },
+    {
+      "destination": "qml/modules/polkit/PolkitDialog.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c1dea27330244d9db2af934b3931ce04cc55c4d324cfea8f8acbc839a5ea1177",
+      "size": 3199,
+      "source": "qml/modules/polkit/PolkitDialog.qml"
+    },
+    {
+      "destination": "qml/modules/powerMenu/PowerMenuOverlay.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0acb331ca953b4f07e036d975ae6c684817e83ef3956ca2d8bce8e823ef273e9",
+      "size": 5725,
+      "source": "qml/modules/powerMenu/PowerMenuOverlay.qml"
+    },
+    {
+      "destination": "qml/modules/recording/RecordingBadge.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7b6cefb8bbd12491db4587026c211d3b44d3c8106dd1ca1042414534f435677a",
+      "size": 1968,
+      "source": "qml/modules/recording/RecordingBadge.qml"
+    },
+    {
+      "destination": "qml/modules/settings/SettingsWindow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e78fa45eebb071663fcb2178b3552dee570f58173d355262e7edbc775b5d905e",
+      "size": 19088,
+      "source": "qml/modules/settings/SettingsWindow.qml"
+    },
+    {
+      "destination": "qml/modules/wallpaperPicker/WallpaperPickerOverlay.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4c7c6458409f56eb3e2b1f4b4ba361fd595e176825285187de20900145ab4009",
+      "size": 23469,
+      "source": "qml/modules/wallpaperPicker/WallpaperPickerOverlay.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/CalendarWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1ae682f68a21b3e70089e6e71739b76c2efb2056308e5a7e304eaa4447574a10",
+      "size": 4877,
+      "source": "qml/modules/widgets/CalendarWidget.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/DesktopPopoutHost.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9bfdf7d6df6d16f7cef67ad7226ce489dc47cf08dcb5e3d13b49ed84e5c62d54",
+      "size": 2315,
+      "source": "qml/modules/widgets/DesktopPopoutHost.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/JineWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "35fa7ae3b86d84b0c7a2d1f31c07e7e8502061e599be84539f4caec4bdfe7c4a",
+      "size": 17124,
+      "source": "qml/modules/widgets/JineWidget.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/MediaPlayerWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ce07d00d57e6138ce5b8f9c3b6d5b60f3cbaaba510442c25d3dea5fad4b578e3",
+      "size": 2506,
+      "source": "qml/modules/widgets/MediaPlayerWidget.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/PienCatWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "561e05d17ab7615ba9b90f2f369f22a2a234903e87fa620a8be13c038b742293",
+      "size": 1718,
+      "source": "qml/modules/widgets/PienCatWidget.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/TaskManagerWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0f151444f3b33b2cdc8c2dd346a10d7e84971c5d4af9e0fbfa6f261861c79fd5",
+      "size": 8483,
+      "source": "qml/modules/widgets/TaskManagerWidget.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/WebcamWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2b671e9430a070d244166b401ea17b7842be93f9de9b77622136f3eb11a51da9",
+      "size": 5310,
+      "source": "qml/modules/widgets/WebcamWidget.qml"
+    },
+    {
+      "destination": "qml/primitives/PixelDivider.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "852128647381da6525fa80dda00e0b67d8e4f61059910abec9fdbfac6693081d",
+      "size": 945,
+      "source": "qml/primitives/PixelDivider.qml"
+    },
+    {
+      "destination": "qml/primitives/PixelSprite.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c39d77ba5267ed6544e9574699f80db1be74dd78ee71cf6c00ed0bc2741f1fb4",
+      "size": 2328,
+      "source": "qml/primitives/PixelSprite.qml"
+    },
+    {
+      "destination": "qml/primitives/WindoseButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "742a96de120a78950fbc7bb1e339634c1c14beead5da019a9809570552a85472",
+      "size": 5966,
+      "source": "qml/primitives/WindoseButton.qml"
+    },
+    {
+      "destination": "qml/primitives/WindoseInput.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9f0d604668c17e00b1f804faef6871f6f9de94aeb2c30ee09d7d87e06aa6b5b5",
+      "size": 2319,
+      "source": "qml/primitives/WindoseInput.qml"
+    },
+    {
+      "destination": "qml/primitives/WindoseProgressBar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2fc8db2f8feace726df650d621d931c9a8ffcd2d146b60bf7fb931f51599804f",
+      "size": 2062,
+      "source": "qml/primitives/WindoseProgressBar.qml"
+    },
+    {
+      "destination": "qml/primitives/WindoseRollingGraph.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4b1121e0b562db9f341f6f50df394dbf757b3b8600e2e4517f5f104baa8ce5fb",
+      "size": 2433,
+      "source": "qml/primitives/WindoseRollingGraph.qml"
+    },
+    {
+      "destination": "qml/primitives/WindoseStartLogo.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0ca8f2dba66ff65082e6fe0edd7389d4d999401563d7b076b4866e12554c86d5",
+      "size": 1261,
+      "source": "qml/primitives/WindoseStartLogo.qml"
+    },
+    {
+      "destination": "qml/primitives/WindoseTooltip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ace214de56c68295ab59763004384ff01b73e892ab97ab557cd0a43279bde95a",
+      "size": 2030,
+      "source": "qml/primitives/WindoseTooltip.qml"
+    },
+    {
+      "destination": "qml/primitives/WindoseWindow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c564f1d0351660e412804ae826de6f302a733863322a50cdcb147b447370ed9f",
+      "size": 11161,
+      "source": "qml/primitives/WindoseWindow.qml"
+    },
+    {
+      "destination": "qml/primitives/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1e2dac52494a5d35e98650466c25ccd101f14ebf7c740515f54498ed3b61e0cb",
+      "size": 346,
+      "source": "qml/primitives/qmldir"
+    },
+    {
+      "destination": "qml/ryoku/RyokuAdapter.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a7bc21903db780cba78e5e878f8f3b38c0a3afe89094f898fd2a322162a7d9f6",
+      "size": 4602,
+      "source": "qml/ryoku/RyokuAdapter.qml"
+    },
+    {
+      "destination": "qml/services/AmeStateService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a5d1a192d1e0c975efddd6a2cf42841d724f3fafd808b5bbdd017bafd9104dd2",
+      "size": 21245,
+      "source": "qml/services/AmeStateService.qml"
+    },
+    {
+      "destination": "qml/services/AppService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fd438bf970e2dd726fcd77a102afd052a2fde81b7dd84883079e487b2c94387a",
+      "size": 3948,
+      "source": "qml/services/AppService.qml"
+    },
+    {
+      "destination": "qml/services/AudioService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e6c15bee2723d0d0cfed8366880f9ed5c7ce52cd0349b1f9b6f9d9ef964227a2",
+      "size": 2881,
+      "source": "qml/services/AudioService.qml"
+    },
+    {
+      "destination": "qml/services/BluetoothService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "31e99557caf210681545983adf12e57d22869c9d55ada01fe8badbf322bb3cc7",
+      "size": 4723,
+      "source": "qml/services/BluetoothService.qml"
+    },
+    {
+      "destination": "qml/services/DockService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "35277a8809c2e304fec977225ac9dca6a6cbe5a7a4c68231dfa49854cd5e7492",
+      "size": 804,
+      "source": "qml/services/DockService.qml"
+    },
+    {
+      "destination": "qml/services/MediaService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ff70a46a546648504f3f4e4f57d1f24d669350cd10f54fe82c171b302d452c57",
+      "size": 1959,
+      "source": "qml/services/MediaService.qml"
+    },
+    {
+      "destination": "qml/services/NetworkService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "530a083bc1138b9180ce24f215bdfdf7272fdcb35314544e50a8f88f61927fb7",
+      "size": 4926,
+      "source": "qml/services/NetworkService.qml"
+    },
+    {
+      "destination": "qml/services/NotificationService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "beb41cbbcf6ad1fb15a077fefbc5d85e3bd91ac12bebc8330a4c7c23328686ce",
+      "size": 3988,
+      "source": "qml/services/NotificationService.qml"
+    },
+    {
+      "destination": "qml/services/PowerService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1ec9633de9b332acce8c9c0d8ae0eeb140c2e50f8dace72b777f5a640a9106a2",
+      "size": 2301,
+      "source": "qml/services/PowerService.qml"
+    },
+    {
+      "destination": "qml/services/RecorderService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ada51be19b2d42312ec9c6d8d125a1016692e71cc5fcaeb002f1bb443ec1ee5",
+      "size": 620,
+      "source": "qml/services/RecorderService.qml"
+    },
+    {
+      "destination": "qml/services/Runtime.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c71d71e5011e4d1d959f6ed756f7a050ddcf704fab6e1694a20b61464fe63de",
+      "size": 5574,
+      "source": "qml/services/Runtime.qml"
+    },
+    {
+      "destination": "qml/services/Settings.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d31ea92f412683b1d742d572c02bc46115fa5af3c1b7b37e04efe6e8c97aeab6",
+      "size": 6088,
+      "source": "qml/services/Settings.qml"
+    },
+    {
+      "destination": "qml/services/SystemStats.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "74c36c139b621e9b8e1dfbfc02c07f402b3dd9f7193ca199269041e8c3a940e6",
+      "size": 5041,
+      "source": "qml/services/SystemStats.qml"
+    },
+    {
+      "destination": "qml/services/WallpaperService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2f8414441682a6202bca1051e3f752f230aed7aef1c990e630357b5b17c3505a",
+      "size": 4685,
+      "source": "qml/services/WallpaperService.qml"
+    },
+    {
+      "destination": "qml/services/WmBridge.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3a097afb103cc33bb3fbb7e971cbc2d44116a389548a6da4b8aef5e1ad4b1380",
+      "size": 5343,
+      "source": "qml/services/WmBridge.qml"
+    },
+    {
+      "destination": "qml/services/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e01e50d3c13369797a2ad5c692bd6283081309ffc9cf6042e573d133b6d4093b",
+      "size": 672,
+      "source": "qml/services/qmldir"
+    },
+    {
+      "destination": "qml/theme/Dimens.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c10048aa6d73da9eb2e9fdc0544c6e9179a43a3348cb23713d0f92e3bc6a21ea",
+      "size": 763,
+      "source": "qml/theme/Dimens.qml"
+    },
+    {
+      "destination": "qml/theme/Motion.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cfeab83834df1fa34b58593b6aa492fac2cc88a97aa88035753dd4bce22ca634",
+      "size": 333,
+      "source": "qml/theme/Motion.qml"
+    },
+    {
+      "destination": "qml/theme/Typography.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6da8b5cc9cf96576fda71d2701ace0350ee4565ccd61cfffdc9dbd4a6a14895e",
+      "size": 1184,
+      "source": "qml/theme/Typography.qml"
+    },
+    {
+      "destination": "qml/theme/WindosePalette.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "21b38b57ac6d9a102e523fc89964ce9f672eb3867f324a01d9f0f8f6682a25fb",
+      "size": 10731,
+      "source": "qml/theme/WindosePalette.qml"
+    },
+    {
+      "destination": "qml/theme/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f76c05aca88f2aa989f6a2f5b6f45a9cfa384d37db4c6b8a4c2ed98389e29b41",
+      "size": 152,
+      "source": "qml/theme/qmldir"
+    },
+    {
+      "destination": "screenshots/control-panel.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de861a8ac44141440373c6b7b0d74cd3bb99a3a1eb9a44b0e0b61806732f3408",
+      "size": 149592,
+      "source": "screenshots/control-panel.webp"
+    },
+    {
+      "destination": "screenshots/display-properties.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9752217131576ce2aad66732de1598aad08243a1d4fa8a419eff1007127a578b",
+      "size": 170746,
+      "source": "screenshots/display-properties.webp"
+    },
+    {
+      "destination": "screenshots/kangel-calendar.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f8a56978632976427eace07eaa07d33017855894cea97415d42fc12f859b6e2b",
+      "size": 191520,
+      "source": "screenshots/kangel-calendar.webp"
+    },
+    {
+      "destination": "screenshots/power-dialog.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5e612606d8c9063b53d0e38e7b830965c3f5b6d13a832a777200ab7908d2d985",
+      "size": 120284,
+      "source": "screenshots/power-dialog.webp"
+    },
+    {
+      "destination": "screenshots/settings-window.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4170e94a3e8e7225c54d3e7f7a2ddd22a8bf29b467b0b69874bcfde131cf1422",
+      "size": 122082,
+      "source": "screenshots/settings-window.webp"
+    },
+    {
+      "destination": "screenshots/start-menu.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "28e2c3b1fc578314f2fdd09ff801246ddb173d00e223a6b9843f1fa5babc77b4",
+      "size": 151094,
+      "source": "screenshots/start-menu.webp"
+    }
+  ],
+  "id": "internet-angel",
+  "parts": {
+    "bar": {
+      "bytes": 6944504,
+      "files": [
+        "qml/components/bar/internet-angel/Main.qml",
+        "qml/modules/bar/TrayMenuPopout.qml",
+        "qml/modules/bar/WindoseTaskbar.qml",
+        "qml/modules/cheatsheet/CheatsheetOverlay.qml",
+        "qml/modules/controlCenter/ControlCenterPanel.qml",
+        "qml/modules/launcher/StartMenuOverlay.qml",
+        "qml/modules/overview/WorkspaceOverview.qml",
+        "qml/modules/powerMenu/PowerMenuOverlay.qml",
+        "qml/modules/settings/SettingsWindow.qml",
+        "qml/modules/wallpaperPicker/WallpaperPickerOverlay.qml",
+        "qml/modules/widgets/CalendarWidget.qml",
+        "qml/modules/widgets/DesktopPopoutHost.qml",
+        "qml/modules/widgets/JineWidget.qml",
+        "qml/modules/widgets/TaskManagerWidget.qml",
+        "qml/modules/widgets/WebcamWidget.qml",
+        "qml/primitives/PixelDivider.qml",
+        "qml/primitives/PixelSprite.qml",
+        "qml/primitives/WindoseButton.qml",
+        "qml/primitives/WindoseInput.qml",
+        "qml/primitives/WindoseProgressBar.qml",
+        "qml/primitives/WindoseRollingGraph.qml",
+        "qml/primitives/WindoseStartLogo.qml",
+        "qml/primitives/WindoseWindow.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "cheatsheet/internet-angel-cheatsheet": {
+      "bytes": 6736689,
+      "files": [
+        "qml/components/cheatsheet/internet-angel-cheatsheet/Main.qml",
+        "qml/modules/cheatsheet/CheatsheetOverlay.qml",
+        "qml/primitives/WindoseWindow.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "colorscheme/internet-angel-pastel": {
+      "bytes": 6627562,
+      "files": [
+        "data/colorschemes/internet-angel-pastel.json"
+      ]
+    },
+    "core": {
+      "bytes": 6626716,
+      "files": [
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "bin/resolve-wallpaper.sh",
+        "bin/scan-wallpapers.sh",
+        "item.toml",
+        "qml/assets/ame/comic/0.png",
+        "qml/assets/ame/comic/1.png",
+        "qml/assets/ame/game/0.png",
+        "qml/assets/ame/game/1.png",
+        "qml/assets/ame/game/2.png",
+        "qml/assets/ame/handspinner/0.png",
+        "qml/assets/ame/handspinner/1.png",
+        "qml/assets/ame/handspinner/2.png",
+        "qml/assets/ame/headphone/0.png",
+        "qml/assets/ame/headphone/1.png",
+        "qml/assets/ame/headphone/2.png",
+        "qml/assets/ame/henoji/0.png",
+        "qml/assets/ame/henoji/1.png",
+        "qml/assets/ame/idle_anxiety/0.png",
+        "qml/assets/ame/idle_anxiety/1.png",
+        "qml/assets/ame/idle_anxiety/2.png",
+        "qml/assets/ame/idle_anxiety/3.png",
+        "qml/assets/ame/idle_anxiety/4.png",
+        "qml/assets/ame/idle_anxiety/5.png",
+        "qml/assets/ame/idle_happy/0.png",
+        "qml/assets/ame/idle_happy/1.png",
+        "qml/assets/ame/idle_happy/2.png",
+        "qml/assets/ame/idle_happy/3.png",
+        "qml/assets/ame/idle_happy/4.png",
+        "qml/assets/ame/idle_happy/5.png",
+        "qml/assets/ame/idle_happy/6.png",
+        "qml/assets/ame/idle_happy/7.png",
+        "qml/assets/ame/idle_happy/8.png",
+        "qml/assets/ame/idle_iraira/0.png",
+        "qml/assets/ame/idle_iraira/1.png",
+        "qml/assets/ame/idle_iraira/2.png",
+        "qml/assets/ame/idle_iraira/3.png",
+        "qml/assets/ame/idle_normal/0.png",
+        "qml/assets/ame/idle_normal/1.png",
+        "qml/assets/ame/idle_normal/10.png",
+        "qml/assets/ame/idle_normal/2.png",
+        "qml/assets/ame/idle_normal/3.png",
+        "qml/assets/ame/idle_normal/4.png",
+        "qml/assets/ame/idle_normal/5.png",
+        "qml/assets/ame/idle_normal/6.png",
+        "qml/assets/ame/idle_normal/7.png",
+        "qml/assets/ame/idle_normal/8.png",
+        "qml/assets/ame/idle_normal/9.png",
+        "qml/assets/ame/nail/0.png",
+        "qml/assets/ame/nail/1.png",
+        "qml/assets/ame/nail/2.png",
+        "qml/assets/ame/nail/3.png",
+        "qml/assets/ame/nail/4.png",
+        "qml/assets/ame/positive/0.png",
+        "qml/assets/ame/positive/1.png",
+        "qml/assets/ame/positive/10.png",
+        "qml/assets/ame/positive/11.png",
+        "qml/assets/ame/positive/12.png",
+        "qml/assets/ame/positive/2.png",
+        "qml/assets/ame/positive/3.png",
+        "qml/assets/ame/positive/4.png",
+        "qml/assets/ame/positive/5.png",
+        "qml/assets/ame/positive/6.png",
+        "qml/assets/ame/positive/7.png",
+        "qml/assets/ame/positive/8.png",
+        "qml/assets/ame/positive/9.png",
+        "qml/assets/ame/sleep/0.png",
+        "qml/assets/ame/sleep/1.png",
+        "qml/assets/ame/sleep/2.png",
+        "qml/assets/ame/sleep/3.png",
+        "qml/assets/ame/sleep/4.png",
+        "qml/assets/ame/sleep/5.png",
+        "qml/assets/ame/sleep/6.png",
+        "qml/assets/ame/sleep/7.png",
+        "qml/assets/ame/sleep/8.png",
+        "qml/assets/ame/smile/0.png",
+        "qml/assets/ame/smile/1.png",
+        "qml/assets/ame/smile/2.png",
+        "qml/assets/ame/talk/0.png",
+        "qml/assets/ame/talk/1.png",
+        "qml/assets/ame/talk/2.png",
+        "qml/assets/ame/talk/3.png",
+        "qml/assets/ame/talk/4.png",
+        "qml/assets/backgrounds/FHDbg.png",
+        "qml/assets/backgrounds/FHDbg_dot_non.png",
+        "qml/assets/backgrounds/JINEBG.png",
+        "qml/assets/backgrounds/bg_boot_en.png",
+        "qml/assets/backgrounds/bg_side_bar_evening2.png",
+        "qml/assets/backgrounds/bg_side_bar_night2.png",
+        "qml/assets/backgrounds/bg_side_bar_noon2.png",
+        "qml/assets/backgrounds/bg_stream.png",
+        "qml/assets/backgrounds/bg_stream_angel_lv1.png",
+        "qml/assets/backgrounds/bg_stream_angel_lv3.png",
+        "qml/assets/backgrounds/bg_stream_angel_lv5.png",
+        "qml/assets/backgrounds/bg_stream_horror.png",
+        "qml/assets/backgrounds/bg_stream_screensaver_1.png",
+        "qml/assets/backgrounds/boot_logo.png",
+        "qml/assets/backgrounds/kyouizon_bg_001.png",
+        "qml/assets/backgrounds/kyouizon_bg_002.png",
+        "qml/assets/backgrounds/login.png",
+        "qml/assets/cho/akaruku/0.png",
+        "qml/assets/cho/akaruku/1.png",
+        "qml/assets/cho/angel/0.png",
+        "qml/assets/cho/angel/1.png",
+        "qml/assets/cho/hera/0.png",
+        "qml/assets/cho/hera/1.png",
+        "qml/assets/cho/hera/2.png",
+        "qml/assets/cho/hera/3.png",
+        "qml/assets/cho/hera/4.png",
+        "qml/assets/cho/kawaiku/0.png",
+        "qml/assets/cho/kawaiku/1.png",
+        "qml/assets/cho/kawaiku/2.png",
+        "qml/assets/cho/otaku/0.png",
+        "qml/assets/cho/otaku/1.png",
+        "qml/assets/cho/otaku/2.png",
+        "qml/assets/cho/otaku/3.png",
+        "qml/assets/cho/otaku/4.png",
+        "qml/assets/cho/otaku/5.png",
+        "qml/assets/cho/sleepy/0.png",
+        "qml/assets/cho/sleepy/1.png",
+        "qml/assets/cho/sleepy/2.png",
+        "qml/assets/cho/sleepy/3.png",
+        "qml/assets/fonts/LICENSE_E",
+        "qml/assets/fonts/LICENSE_J",
+        "qml/assets/fonts/OFL-PressStart2P.txt",
+        "qml/assets/fonts/PixelMplus10-Bold.ttf",
+        "qml/assets/fonts/PixelMplus10-Regular.ttf",
+        "qml/assets/fonts/PressStart2P-Regular.ttf",
+        "qml/assets/icons/Badge.png",
+        "qml/assets/icons/HappyParticle.png",
+        "qml/assets/icons/JINE_amechan.png",
+        "qml/assets/icons/Pien.png",
+        "qml/assets/icons/Time_Afternoon.png",
+        "qml/assets/icons/Time_Night.png",
+        "qml/assets/icons/Time_Yuu.png",
+        "qml/assets/icons/icon_ame.png",
+        "qml/assets/icons/icon_ame_ura.png",
+        "qml/assets/icons/icon_bear.png",
+        "qml/assets/icons/icon_cho.png",
+        "qml/assets/icons/icon_desktop_asobu.png",
+        "qml/assets/icons/icon_desktop_darkness.png",
+        "qml/assets/icons/icon_desktop_egosearch.png",
+        "qml/assets/icons/icon_desktop_folder_open1.png",
+        "qml/assets/icons/icon_desktop_game.png",
+        "qml/assets/icons/icon_desktop_internet.png",
+        "qml/assets/icons/icon_desktop_jine2.png",
+        "qml/assets/icons/icon_desktop_movie.png",
+        "qml/assets/icons/icon_desktop_neru.png",
+        "qml/assets/icons/icon_desktop_neru_night.png",
+        "qml/assets/icons/icon_desktop_odekake.png",
+        "qml/assets/icons/icon_desktop_okusuri.png",
+        "qml/assets/icons/icon_desktop_text.png",
+        "qml/assets/icons/icon_desktop_twitter.png",
+        "qml/assets/icons/icon_desktop_youtube2.png",
+        "qml/assets/icons/icon_gear.png",
+        "qml/assets/icons/icon_heart.png",
+        "qml/assets/icons/icon_jine_ame.png",
+        "qml/assets/icons/icon_live.png",
+        "qml/assets/icons/icon_mendako.png",
+        "qml/assets/icons/icon_picture.png",
+        "qml/assets/icons/icon_pien_cat.png",
+        "qml/assets/icons/icon_pinkheart.png",
+        "qml/assets/icons/icon_star.png",
+        "qml/assets/icons/icon_status_follower.png",
+        "qml/assets/icons/icon_status_love.png",
+        "qml/assets/icons/icon_status_stress.png",
+        "qml/assets/icons/icon_status_yami.png",
+        "qml/assets/icons/icon_taskbar_jine.png",
+        "qml/assets/icons/icon_taskbar_poketter.png",
+        "qml/assets/icons/icon_taskbar_taskmanager.png",
+        "qml/assets/icons/icon_tea.png",
+        "qml/assets/icons/icon_trash_can.png",
+        "qml/assets/icons/icon_watch_evening.png",
+        "qml/assets/icons/icon_watch_night.png",
+        "qml/assets/icons/icon_watch_noon.png",
+        "qml/assets/icons/pien_tutorial.png",
+        "qml/assets/stickers/amechan.png",
+        "qml/assets/stickers/aseru.png",
+        "qml/assets/stickers/bujishibou.png",
+        "qml/assets/stickers/gomen.png",
+        "qml/assets/stickers/kiitenai.png",
+        "qml/assets/stickers/love.png",
+        "qml/assets/stickers/ok.png",
+        "qml/assets/stickers/pien.png",
+        "qml/assets/stickers/saikouka.png",
+        "qml/assets/stickers/sorena.png",
+        "qml/assets/stickers/waritodoudemoii.png",
+        "qml/assets/stickers/zzz.png"
+      ]
+    },
+    "desktop": {
+      "bytes": 8090786,
+      "files": [
+        "bin/build-shaders.sh",
+        "bin/lint.sh",
+        "data/colorschemes/internet-angel-pastel.json",
+        "data/presets/internet-angel-default.json",
+        "data/settings/internet-angel-settings.json",
+        "preview.webp",
+        "qml/Scene.qml",
+        "qml/components/bar/internet-angel/Main.qml",
+        "qml/components/cheatsheet/internet-angel-cheatsheet/Main.qml",
+        "qml/components/cheatsheet/internet-angel-cheatsheet/component.toml",
+        "qml/components/desktopWidgets/internet-angel-widgets/Widget.qml",
+        "qml/components/desktopWidgets/internet-angel-widgets/roster.json",
+        "qml/components/dock/internet-angel-dock/Main.qml",
+        "qml/components/dock/internet-angel-dock/component.toml",
+        "qml/components/launcher/internet-angel-launcher/Main.qml",
+        "qml/components/launcher/internet-angel-launcher/Preview.qml",
+        "qml/components/lockscreen/internet-angel-lock/Main.qml",
+        "qml/components/lockscreen/internet-angel-lock/component.toml",
+        "qml/components/notification/internet-angel-notification/Main.qml",
+        "qml/components/notification/internet-angel-notification/component.toml",
+        "qml/components/osd/internet-angel-osd/Main.qml",
+        "qml/components/osd/internet-angel-osd/component.toml",
+        "qml/components/overview/internet-angel-overview/Main.qml",
+        "qml/components/overview/internet-angel-overview/component.toml",
+        "qml/components/polkit/internet-angel-polkit/Main.qml",
+        "qml/components/polkit/internet-angel-polkit/component.toml",
+        "qml/components/powerMenu/internet-angel-power/Main.qml",
+        "qml/components/powerMenu/internet-angel-power/component.toml",
+        "qml/components/recording/internet-angel-recording/Main.qml",
+        "qml/components/recording/internet-angel-recording/component.toml",
+        "qml/components/sidebar/internet-angel-control/Main.qml",
+        "qml/components/sidebar/internet-angel-control/component.toml",
+        "qml/components/wallpaperPicker/internet-angel-wallpapers/Main.qml",
+        "qml/components/wallpaperPicker/internet-angel-wallpapers/component.toml",
+        "qml/modules/bar/TrayMenuPopout.qml",
+        "qml/modules/bar/WindoseTaskbar.qml",
+        "qml/modules/cheatsheet/CheatsheetOverlay.qml",
+        "qml/modules/controlCenter/ControlCenterPanel.qml",
+        "qml/modules/dock/WindoseDock.qml",
+        "qml/modules/launcher/StartMenuOverlay.qml",
+        "qml/modules/lockscreen/LockScreenContent.qml",
+        "qml/modules/notifications/NotificationCard.qml",
+        "qml/modules/notifications/ToastStack.qml",
+        "qml/modules/osd/OsdPopup.qml",
+        "qml/modules/overview/WorkspaceOverview.qml",
+        "qml/modules/polkit/PolkitDialog.qml",
+        "qml/modules/powerMenu/PowerMenuOverlay.qml",
+        "qml/modules/recording/RecordingBadge.qml",
+        "qml/modules/settings/SettingsWindow.qml",
+        "qml/modules/wallpaperPicker/WallpaperPickerOverlay.qml",
+        "qml/modules/widgets/CalendarWidget.qml",
+        "qml/modules/widgets/DesktopPopoutHost.qml",
+        "qml/modules/widgets/JineWidget.qml",
+        "qml/modules/widgets/MediaPlayerWidget.qml",
+        "qml/modules/widgets/PienCatWidget.qml",
+        "qml/modules/widgets/TaskManagerWidget.qml",
+        "qml/modules/widgets/WebcamWidget.qml",
+        "qml/primitives/PixelDivider.qml",
+        "qml/primitives/PixelSprite.qml",
+        "qml/primitives/WindoseButton.qml",
+        "qml/primitives/WindoseInput.qml",
+        "qml/primitives/WindoseProgressBar.qml",
+        "qml/primitives/WindoseRollingGraph.qml",
+        "qml/primitives/WindoseStartLogo.qml",
+        "qml/primitives/WindoseTooltip.qml",
+        "qml/primitives/WindoseWindow.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir",
+        "screenshots/control-panel.webp",
+        "screenshots/display-properties.webp",
+        "screenshots/kangel-calendar.webp",
+        "screenshots/power-dialog.webp",
+        "screenshots/settings-window.webp",
+        "screenshots/start-menu.webp"
+      ]
+    },
+    "desktopWidgets/internet-angel-widgets": {
+      "bytes": 6791663,
+      "files": [
+        "qml/components/desktopWidgets/internet-angel-widgets/Widget.qml",
+        "qml/components/desktopWidgets/internet-angel-widgets/roster.json",
+        "qml/modules/widgets/CalendarWidget.qml",
+        "qml/modules/widgets/JineWidget.qml",
+        "qml/modules/widgets/MediaPlayerWidget.qml",
+        "qml/modules/widgets/PienCatWidget.qml",
+        "qml/modules/widgets/TaskManagerWidget.qml",
+        "qml/modules/widgets/WebcamWidget.qml",
+        "qml/primitives/PixelDivider.qml",
+        "qml/primitives/PixelSprite.qml",
+        "qml/primitives/WindoseButton.qml",
+        "qml/primitives/WindoseInput.qml",
+        "qml/primitives/WindoseProgressBar.qml",
+        "qml/primitives/WindoseRollingGraph.qml",
+        "qml/primitives/WindoseTooltip.qml",
+        "qml/primitives/WindoseWindow.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "dock/internet-angel-dock": {
+      "bytes": 6740189,
+      "files": [
+        "qml/components/dock/internet-angel-dock/Main.qml",
+        "qml/modules/dock/WindoseDock.qml",
+        "qml/primitives/WindoseButton.qml",
+        "qml/primitives/WindoseWindow.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "launcher/internet-angel-launcher": {
+      "bytes": 6752089,
+      "files": [
+        "qml/components/launcher/internet-angel-launcher/Main.qml",
+        "qml/components/launcher/internet-angel-launcher/Preview.qml",
+        "qml/modules/launcher/StartMenuOverlay.qml",
+        "qml/primitives/PixelDivider.qml",
+        "qml/primitives/WindoseButton.qml",
+        "qml/primitives/WindoseInput.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "lockscreen/internet-angel-lock": {
+      "bytes": 6748660,
+      "files": [
+        "qml/components/lockscreen/internet-angel-lock/Main.qml",
+        "qml/modules/lockscreen/LockScreenContent.qml",
+        "qml/primitives/WindoseButton.qml",
+        "qml/primitives/WindoseInput.qml",
+        "qml/primitives/WindoseWindow.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "notification/internet-angel-notification": {
+      "bytes": 6733742,
+      "files": [
+        "qml/components/notification/internet-angel-notification/Main.qml",
+        "qml/modules/notifications/NotificationCard.qml",
+        "qml/primitives/WindoseButton.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "osd/internet-angel-osd": {
+      "bytes": 6735513,
+      "files": [
+        "qml/components/osd/internet-angel-osd/Main.qml",
+        "qml/modules/osd/OsdPopup.qml",
+        "qml/primitives/WindoseProgressBar.qml",
+        "qml/primitives/WindoseWindow.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "overview/internet-angel-overview": {
+      "bytes": 6752844,
+      "files": [
+        "qml/components/overview/internet-angel-overview/Main.qml",
+        "qml/modules/overview/WorkspaceOverview.qml",
+        "qml/primitives/WindoseWindow.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "polkit/internet-angel-polkit": {
+      "bytes": 6742998,
+      "files": [
+        "qml/components/polkit/internet-angel-polkit/Main.qml",
+        "qml/modules/polkit/PolkitDialog.qml",
+        "qml/primitives/WindoseButton.qml",
+        "qml/primitives/WindoseInput.qml",
+        "qml/primitives/WindoseWindow.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "powerMenu/internet-angel-power": {
+      "bytes": 6744038,
+      "files": [
+        "qml/components/powerMenu/internet-angel-power/Main.qml",
+        "qml/modules/powerMenu/PowerMenuOverlay.qml",
+        "qml/primitives/WindoseButton.qml",
+        "qml/primitives/WindoseWindow.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "preset/internet-angel-default": {
+      "bytes": 6627299,
+      "files": [
+        "data/presets/internet-angel-default.json"
+      ]
+    },
+    "recording/internet-angel-recording": {
+      "bytes": 6721993,
+      "files": [
+        "qml/components/recording/internet-angel-recording/Main.qml",
+        "qml/modules/recording/RecordingBadge.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "settings/internet-angel-settings": {
+      "bytes": 6630413,
+      "files": [
+        "data/settings/internet-angel-settings.json"
+      ]
+    },
+    "sidebar/internet-angel-control": {
+      "bytes": 6777347,
+      "files": [
+        "qml/components/sidebar/internet-angel-control/Main.qml",
+        "qml/modules/controlCenter/ControlCenterPanel.qml",
+        "qml/primitives/PixelDivider.qml",
+        "qml/primitives/WindoseButton.qml",
+        "qml/primitives/WindoseInput.qml",
+        "qml/primitives/WindoseProgressBar.qml",
+        "qml/primitives/WindoseWindow.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "wallpaperPicker/internet-angel-wallpapers": {
+      "bytes": 6765088,
+      "files": [
+        "qml/components/wallpaperPicker/internet-angel-wallpapers/Main.qml",
+        "qml/modules/wallpaperPicker/WallpaperPickerOverlay.qml",
+        "qml/primitives/PixelDivider.qml",
+        "qml/primitives/WindoseButton.qml",
+        "qml/primitives/WindoseInput.qml",
+        "qml/primitives/WindoseWindow.qml",
+        "qml/primitives/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/services/AmeStateService.qml",
+        "qml/services/AppService.qml",
+        "qml/services/AudioService.qml",
+        "qml/services/BluetoothService.qml",
+        "qml/services/DockService.qml",
+        "qml/services/MediaService.qml",
+        "qml/services/NetworkService.qml",
+        "qml/services/NotificationService.qml",
+        "qml/services/PowerService.qml",
+        "qml/services/RecorderService.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/SystemStats.qml",
+        "qml/services/WallpaperService.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/theme/Dimens.qml",
+        "qml/theme/Motion.qml",
+        "qml/theme/Typography.qml",
+        "qml/theme/WindosePalette.qml",
+        "qml/theme/qmldir"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "barEntry": "qml/components/bar/internet-angel/Main.qml",
+    "entry": "qml/Scene.qml",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [
+      "notifications"
+    ],
+    "ownsSetting": {},
+    "provides": {
+      "cheatsheet": [
+        {
+          "description": "Windose 20 Notepad-style shortcuts cheatsheet.",
+          "entry": "qml/components/cheatsheet/internet-angel-cheatsheet/Main.qml",
+          "id": "internet-angel-cheatsheet",
+          "name": "Internet Angel README Shortcuts"
+        }
+      ],
+      "colorscheme": [
+        {
+          "data": {
+            "dark": {
+              "mError": "#FF47A3",
+              "mOnError": "#FFFFFF",
+              "mOnPrimary": "#160A3C",
+              "mOnSecondary": "#160A3C",
+              "mOnSurface": "#F7E1FB",
+              "mOnSurfaceVariant": "#C4B5E6",
+              "mOnTertiary": "#FFFFFF",
+              "mOutline": "#52E6FF",
+              "mPrimary": "#52E6FF",
+              "mSecondary": "#EAA0E8",
+              "mShadow": "#120A21",
+              "mSurface": "#1B142E",
+              "mSurfaceVariant": "#241B40",
+              "mTertiary": "#B36BFF"
+            },
+            "light": {
+              "mError": "#E83B7B",
+              "mOnError": "#FFFFFF",
+              "mOnPrimary": "#FFFFFF",
+              "mOnSecondary": "#4D23CF",
+              "mOnSurface": "#4D23CF",
+              "mOnSurfaceVariant": "#7B63B8",
+              "mOnTertiary": "#4D23CF",
+              "mOutline": "#4D23CF",
+              "mPrimary": "#4D23CF",
+              "mSecondary": "#EAA0E8",
+              "mShadow": "#815CDD",
+              "mSurface": "#FFF8FF",
+              "mSurfaceVariant": "#F7E1FB",
+              "mTertiary": "#90F4E4"
+            }
+          },
+          "description": "Authentic NEEDY STREAMER OVERDOSE Windose 20 pastel lavender, cyan frame, and indigo ink palette.",
+          "file": "data/colorschemes/internet-angel-pastel.json",
+          "id": "internet-angel-pastel",
+          "name": "Windose 20 Pastel"
+        }
+      ],
+      "desktopWidgets": [
+        {
+          "description": "Windose 20 desktop windows: interactive Ame-chan/KAngel Webcam, Task Manager with rolling graphs, JINE chat with stickers, Media Player, Calendar, and Pien Cat.",
+          "id": "internet-angel-widgets",
+          "name": "Internet Angel Widgets",
+          "roster": "qml/components/desktopWidgets/internet-angel-widgets/roster.json",
+          "rosterRecords": [
+            {
+              "icon": "videocam",
+              "id": "webcam",
+              "kind": "face",
+              "label": "Windose Webcam (Ame-chan)",
+              "prefix": "internetAngelWebcam",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "monitoring",
+              "id": "taskManager",
+              "kind": "face",
+              "label": "Windose Task Manager",
+              "prefix": "internetAngelTaskManager",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "chat",
+              "id": "jine",
+              "kind": "face",
+              "label": "Windose JINE Chat",
+              "prefix": "internetAngelJine",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "music_note",
+              "id": "media",
+              "kind": "face",
+              "label": "Windose Media Player",
+              "prefix": "internetAngelMedia",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "calendar_month",
+              "id": "calendar",
+              "kind": "face",
+              "label": "Windose Calendar & Clock",
+              "prefix": "internetAngelCalendar",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "pets",
+              "id": "pien",
+              "kind": "face",
+              "label": "Pien Cat Desktop Buddy",
+              "prefix": "internetAngelPien",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            }
+          ],
+          "widget": "qml/components/desktopWidgets/internet-angel-widgets/Widget.qml"
+        }
+      ],
+      "dock": [
+        {
+          "description": "Windose 20 floating desktop shortcut strip for pinned apps.",
+          "entry": "qml/components/dock/internet-angel-dock/Main.qml",
+          "id": "internet-angel-dock",
+          "name": "Internet Angel Shortcut Palette"
+        }
+      ],
+      "launcher": [
+        {
+          "description": "Classic Windose 20 Start Menu with purple vertical banner, fuzzy app search, inline calculator, and quick desktop toggles.",
+          "entry": "qml/components/launcher/internet-angel-launcher/Main.qml",
+          "id": "internet-angel-launcher",
+          "name": "Internet Angel Start Menu",
+          "preview": "qml/components/launcher/internet-angel-launcher/Preview.qml"
+        }
+      ],
+      "lockscreen": [
+        {
+          "description": "Windose 20 pastel login lock screen with Ame-chan avatar and password dialog.",
+          "entry": "qml/components/lockscreen/internet-angel-lock/Main.qml",
+          "id": "internet-angel-lock",
+          "name": "Internet Angel Login Screen"
+        }
+      ],
+      "notification": [
+        {
+          "description": "Authentic Windose 20 sky-blue pixel notification cards.",
+          "entry": "qml/components/notification/internet-angel-notification/Main.qml",
+          "id": "internet-angel-notification",
+          "name": "Internet Angel Notifications"
+        }
+      ],
+      "osd": [
+        {
+          "description": "Windose 20 mini-window OSD for volume, brightness, and microphone.",
+          "entry": "qml/components/osd/internet-angel-osd/Main.qml",
+          "id": "internet-angel-osd",
+          "name": "Internet Angel OSD"
+        }
+      ],
+      "overview": [
+        {
+          "description": "Windose 20 workspace overview displaying desktops as mini Windose frames.",
+          "entry": "qml/components/overview/internet-angel-overview/Main.qml",
+          "id": "internet-angel-overview",
+          "name": "Internet Angel Task View"
+        }
+      ],
+      "polkit": [
+        {
+          "description": "Windose 20 Polkit authentication dialog.",
+          "entry": "qml/components/polkit/internet-angel-polkit/Main.qml",
+          "id": "internet-angel-polkit",
+          "name": "Internet Angel Security Dialog"
+        }
+      ],
+      "powerMenu": [
+        {
+          "description": "Classic Windose 20 Shut Down dialog for lock, sleep, log off, restart, and power off.",
+          "entry": "qml/components/powerMenu/internet-angel-power/Main.qml",
+          "id": "internet-angel-power",
+          "name": "Internet Angel Shut Down Dialog"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "internet-angel",
+              "cheatsheet": "internet-angel-cheatsheet",
+              "dock": "internet-angel-dock",
+              "launcher": "internet-angel-launcher",
+              "lockscreen": "internet-angel-lock",
+              "notification": "internet-angel-notification",
+              "osd": "internet-angel-osd",
+              "overview": "internet-angel-overview",
+              "polkit": "internet-angel-polkit",
+              "powerMenu": "internet-angel-power",
+              "recording": "internet-angel-recording",
+              "sidebar": "internet-angel-control",
+              "wallpaperPicker": "internet-angel-wallpapers"
+            },
+            "settings": {}
+          },
+          "description": "The complete Windose 20 desktop: bottom pastel taskbar, Start Menu, Control Panel, Ame-chan Webcam, JINE notifications, Task Manager, Display Properties, and Login screen.",
+          "file": "data/presets/internet-angel-default.json",
+          "id": "internet-angel-default",
+          "name": "Internet Angel (Windose 20)"
+        }
+      ],
+      "recording": [
+        {
+          "description": "Blinking Windose 20 LIVE / ON AIR recording indicator.",
+          "entry": "qml/components/recording/internet-angel-recording/Main.qml",
+          "id": "internet-angel-recording",
+          "name": "Internet Angel LIVE Indicator"
+        }
+      ],
+      "settings": [
+        {
+          "data": {
+            "pages": [
+              {
+                "icon": "palette",
+                "id": "appearance",
+                "rows": [
+                  {
+                    "control": "segmented",
+                    "default": "classic",
+                    "id": "colorMode",
+                    "key": "colorMode",
+                    "label": "Atmosphere theme",
+                    "options": [
+                      {
+                        "label": "Pastel",
+                        "value": "classic"
+                      },
+                      {
+                        "label": "Evening",
+                        "value": "evening"
+                      },
+                      {
+                        "label": "Night",
+                        "value": "night"
+                      },
+                      {
+                        "label": "Dark",
+                        "value": "darkness"
+                      }
+                    ],
+                    "section": "theme"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "followWallpaper",
+                    "key": "followWallpaper",
+                    "label": "Adapt colors to wallpaper (Matugen)",
+                    "section": "wallpaper"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "light",
+                    "id": "wallpaperThemeTone",
+                    "key": "wallpaperThemeTone",
+                    "label": "Wallpaper theme tone",
+                    "options": [
+                      {
+                        "label": "Light",
+                        "value": "light"
+                      },
+                      {
+                        "label": "Dark",
+                        "value": "dark"
+                      }
+                    ],
+                    "section": "wallpaper"
+                  },
+                  {
+                    "control": "path",
+                    "default": "",
+                    "id": "wallpaperDir",
+                    "key": "wallpaperDir",
+                    "label": "Custom wallpaper folder (optional)",
+                    "section": "wallpaper"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": false,
+                    "id": "crtScanlines",
+                    "key": "crtScanlines",
+                    "label": "CRT scanlines",
+                    "section": "theme"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": false,
+                    "id": "reducedMotion",
+                    "key": "reducedMotion",
+                    "label": "Reduced motion",
+                    "section": "theme"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "theme",
+                    "title": "Windose Atmosphere"
+                  },
+                  {
+                    "id": "wallpaper",
+                    "title": "Wallpaper Theming"
+                  }
+                ],
+                "title": "Appearance"
+              },
+              {
+                "icon": "dock_to_bottom",
+                "id": "taskbar",
+                "rows": [
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "barVisible",
+                    "key": "barVisible",
+                    "label": "Show taskbar",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "bottom",
+                    "id": "barEdge",
+                    "key": "barEdge",
+                    "label": "Taskbar edge",
+                    "options": [
+                      {
+                        "label": "Bottom",
+                        "value": "bottom"
+                      },
+                      {
+                        "label": "Top",
+                        "value": "top"
+                      }
+                    ],
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "showTaskbarWidgets",
+                    "key": "showTaskbarWidgets",
+                    "label": "Show quick-launch widget icons",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "dockEnabled",
+                    "key": "dockEnabled",
+                    "label": "Floating side shortcut dock",
+                    "section": "dock"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "dockAutohide",
+                    "key": "dockAutohide",
+                    "label": "Autohide dock",
+                    "section": "dock"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "bar",
+                    "title": "Windose Taskbar"
+                  },
+                  {
+                    "id": "dock",
+                    "title": "Shortcut Palette"
+                  }
+                ],
+                "title": "Taskbar & Dock"
+              },
+              {
+                "icon": "videocam",
+                "id": "ame",
+                "rows": [
+                  {
+                    "control": "segmented",
+                    "default": "ame",
+                    "id": "ameMode",
+                    "key": "ameMode",
+                    "label": "Webcam persona",
+                    "options": [
+                      {
+                        "label": "Ame-chan",
+                        "value": "ame"
+                      },
+                      {
+                        "label": "KAngel",
+                        "value": "kangel"
+                      }
+                    ],
+                    "section": "companion"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": false,
+                    "id": "gameFlavorLabels",
+                    "key": "gameFlavorLabels",
+                    "label": "NSO stat labels in Task Manager",
+                    "section": "companion"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "companion",
+                    "title": "Webcam & Monitor"
+                  }
+                ],
+                "title": "Ame & Widgets"
+              }
+            ],
+            "schema": 1,
+            "store": "item"
+          },
+          "file": "data/settings/internet-angel-settings.json",
+          "id": "internet-angel-settings",
+          "name": "Internet Angel"
+        }
+      ],
+      "sidebar": [
+        {
+          "description": "Windose 20 Control Panel with atmosphere switcher, volume/brightness sliders, media player, and notifications.",
+          "entry": "qml/components/sidebar/internet-angel-control/Main.qml",
+          "id": "internet-angel-control",
+          "name": "Internet Angel Control Panel"
+        }
+      ],
+      "wallpaperPicker": [
+        {
+          "description": "Classic Windose 20 Display Properties wallpaper picker with retro CRT monitor preview and bundled Windose 20 wallpapers.",
+          "entry": "qml/components/wallpaperPicker/internet-angel-wallpapers/Main.qml",
+          "id": "internet-angel-wallpapers",
+          "name": "Internet Angel Display Properties"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "settings",
+      "hubEditor": "",
+      "ipc": "internet-angel"
+    },
+    "standaloneBar": true
+  },
+  "version": "1.0.0"
+}
