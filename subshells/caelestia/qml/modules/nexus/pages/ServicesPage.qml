@@ -200,17 +200,10 @@ PageBase {
         }
 
         ToggleRow {
-            text: Tr.tr("Smart scheme mode")
-            subtext: Tr.tr("Pick light or dark mode based on the wallpaper")
-            checked: LibConfig.smartMode
-            onToggled: LibConfig.smartMode = checked
-        }
-
-        ToggleRow {
-            text: Tr.tr("Smart scheme flavour")
-            subtext: Tr.tr("Derive the dynamic scheme flavour from the wallpaper")
-            checked: LibConfig.smartFlavour
-            onToggled: LibConfig.smartFlavour = checked
+            text: Tr.tr("Smart colour scheme")
+            subtext: Tr.tr("Derive theme mode and variant from the wallpaper")
+            checked: GlobalConfig.services.smartScheme
+            onToggled: GlobalConfig.services.smartScheme = checked
         }
 
         SelectRow {

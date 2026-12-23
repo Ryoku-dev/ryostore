@@ -6,8 +6,8 @@ import Quickshell
 import Quickshell.Widgets
 import "../../../../config"
 import "../../../../port/i18n"
-import "../../../../port/core/Scheme"
 import "../../../../components"
+import "../../../../services"
 import "../../../../utils"
 import "../../common"
 
@@ -76,7 +76,7 @@ PageBase {
                             Layout.fillWidth: true
                             visible: text
                             text: (appItem.modelData.comment || appItem.modelData.genericName) ?? ""
-                            color: Colours.palette.outline
+                            color: Colours.palette.m3outline
                             font: Tokens.font.label.small
                             elide: Text.ElideRight
                         }
@@ -86,13 +86,13 @@ PageBase {
                         visible: Strings.testRegexList(GlobalConfig.launcher.favouriteApps, appItem.modelData.id)
                         text: "favorite"
                         fill: 1
-                        color: Colours.palette.primary
+                        color: Colours.palette.m3primary
                         fontStyle: Tokens.font.icon.small
                     }
 
                     MaterialIcon {
                         text: "chevron_right"
-                        color: Colours.palette.onSurfaceVariant
+                        color: Colours.palette.m3onSurfaceVariant
                         fontStyle: Tokens.font.icon.medium
                     }
                 }

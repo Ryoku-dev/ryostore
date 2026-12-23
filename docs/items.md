@@ -446,3 +446,28 @@ rices/<id>/
 ```
 
 `item.toml` has exactly these fields: `id`, `name`, `version`, `summary`, `description` (80 to 600 characters), `author`, `github`, `wallpaper`, `accent`, `surface` and `ryoku`. It installs to `~/.config/ryoku/rices/<id>/`, next to the rices people saved themselves, and changes nothing until they apply it. `tools/ryostore_tools/rices.py` holds the rules and makes `rices/registry.json`.
+
+## Bundles
+
+A bundle sets a computer up for one kind of person. `bundles/gamer/` is the first: Steam ready to play, with the rest of what games need. The Store app shows its choices as switches, and [mise](https://mise.jdx.dev/bootstrap.html) installs the ones left on. For now the Ryoku team makes these; `ryostore submit` does not send them.
+
+```text
+bundles/<id>/
+├── item.toml                # name, version, what it is for, and [[choices]]
+├── mise.toml                # always read: min_version, shared hooks, the undo task
+├── mise.<choice>.toml       # one per choice: its packages or tools, and hooks
+├── mise.<pacman|dnf|xbps>.toml  # optional: steps for one package manager
+├── preview.webp, README.md, LICENSE
+└── manifest.json            # generated
+```
+
+The app runs `mise bootstrap` in a terminal with `MISE_ENV` set to the choices, then the computer's package manager (what `ryoku-host pkgmgr` prints). So `{ env = "pacman" }` on a package means Arch only, and `mise.pacman.toml` is read only there.
+
+- Each `[[choices]]` has `id`, `name`, `summary`, `group` and `default`. `packageManagers` limits it to some editions. Choices with the same group stand together.
+- Packages come from `pacman`, `dnf` or `flatpak`. mise has no Void packages, so give Void a Flatpak. AUR packages are refused.
+- A choice needs a package or a tool on every edition it is offered on. That is how the app knows it is installed.
+- On Arch, `mise.pacman.toml` hands missing packages to `ryoku-pkg-add`, which updates the system in the same step. Copy it into a new bundle: mise's own `pacman -S` can leave a half-upgraded system.
+- Hooks run again every time someone presses Check again, so they must be safe to repeat.
+- `mise run undo` takes back what no package manager can. Removing a bundle runs it and leaves packages alone.
+
+Try one without installing anything, from its folder: `MISE_ENV=steam,heroic,pacman mise bootstrap --dry-run`. `tools/ryostore_tools/bundles.py` holds the rules and makes `bundles/registry.json`. `main` never carries `bundles/`, because v1 desktops read that path in an older format; apps get bundles from `tracks.json`.

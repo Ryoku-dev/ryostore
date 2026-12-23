@@ -3,10 +3,10 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import "../../config"
-import "../../port/core/Scheme"
 import "../../components"
 import "../../components/containers"
 import "../../components/controls"
+import "../../services"
 import "items"
 import "services"
 
@@ -29,7 +29,7 @@ StyledListView {
     function stateForText(text: string): string {
         const prefix = GlobalConfig.launcher.actionPrefix;
         if (text.startsWith(prefix)) {
-            for (const action of ["calc", "scheme"])
+            for (const action of ["calc", "scheme", "variant"])
                 if (text.startsWith(`${prefix}${action} `))
                     return action;
 
@@ -47,6 +47,8 @@ StyledListView {
             return [0];
         case "scheme":
             return Schemes.query(text);
+        case "variant":
+            return M3Variants.query(text);
         default:
             return Apps.search(text);
         }
@@ -68,7 +70,7 @@ StyledListView {
     highlightFollowsCurrentItem: false
     highlight: StyledRect {
         radius: Tokens.rounding.large
-        color: Colours.palette.onSurface
+        color: Colours.palette.m3onSurface
         opacity: 0.08
 
         y: root.currentItem?.y ?? 0
@@ -81,6 +83,11 @@ StyledListView {
     }
 
     state: screenState.launcher ? requestedState : displayState
+
+    onStateChanged: {
+        if (state === "scheme" || state === "variant")
+            Schemes.reload();
+    }
 
     Component.onCompleted: displayText = search.text
 
@@ -111,6 +118,13 @@ StyledListView {
 
             PropertyChanges {
                 root.delegate: schemeItem
+            }
+        },
+        State {
+            name: "variant"
+
+            PropertyChanges {
+                root.delegate: variantItem
             }
         }
     ]
@@ -261,6 +275,14 @@ StyledListView {
         id: schemeItem
 
         SchemeItem {
+            list: root
+        }
+    }
+
+    Component {
+        id: variantItem
+
+        VariantItem {
             list: root
         }
     }

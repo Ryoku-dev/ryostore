@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Internet Angel LIVE Indicator"
+description = "Blinking Windose 20 LIVE / ON AIR recording indicator."
+include = ["qml/assets"]

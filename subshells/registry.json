@@ -183,309 +183,307 @@
       "accent": "#b4befe",
       "author": "caelestia-dots contributors",
       "description": "The Caelestia shell's framed bar, dashboard, launcher, utilities, session menu, sidebar and OSD, in plain QML, with its Nexus settings app, its lock screen and its desktop clock and visualiser.\n\nPorted by lhen.",
-      "downloadPauseReason": "Upstream update awaits native, resource and owner acceptance.",
-      "downloadPaused": true,
       "id": "caelestia",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "872b9e66e5e940698d8cc1e8a59be4f63ddf3e18cace1bd57826245ca0dc38b1",
+      "manifestSha256": "9baef2e760974d98d66d00a15eab9c240dd9f2b8fc594ee88208eb3f3c001e79",
       "name": "Caelestia",
       "official": false,
       "origin": "upstream",
       "parts": {
         "colorscheme/caelestia-catppuccin-frappe": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Catppuccin Frappe"
         },
         "colorscheme/caelestia-catppuccin-latte": {
-          "bytes": 58738,
+          "bytes": 58629,
           "files": 7,
           "name": "Catppuccin Latte"
         },
         "colorscheme/caelestia-catppuccin-macchiato": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Catppuccin Macchiato"
         },
         "colorscheme/caelestia-catppuccin-mocha": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Catppuccin Mocha"
         },
         "colorscheme/caelestia-darkgreen": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Darkgreen"
         },
         "colorscheme/caelestia-darkgreen-hard": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Darkgreen Hard"
         },
         "colorscheme/caelestia-dracula": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Dracula"
         },
         "colorscheme/caelestia-everblush": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Everblush"
         },
         "colorscheme/caelestia-everforest": {
-          "bytes": 59159,
+          "bytes": 59050,
           "files": 7,
           "name": "Everforest"
         },
         "colorscheme/caelestia-everforest-hard": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Everforest Hard"
         },
         "colorscheme/caelestia-everforest-soft": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Everforest Soft"
         },
         "colorscheme/caelestia-gruvbox": {
-          "bytes": 59159,
+          "bytes": 59050,
           "files": 7,
           "name": "Gruvbox"
         },
         "colorscheme/caelestia-gruvbox-hard": {
-          "bytes": 59159,
+          "bytes": 59050,
           "files": 7,
           "name": "Gruvbox Hard"
         },
         "colorscheme/caelestia-gruvbox-soft": {
-          "bytes": 59159,
+          "bytes": 59050,
           "files": 7,
           "name": "Gruvbox Soft"
         },
         "colorscheme/caelestia-nord": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Nord"
         },
         "colorscheme/caelestia-oldworld": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Oldworld"
         },
         "colorscheme/caelestia-onedark": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Onedark"
         },
         "colorscheme/caelestia-rosepine": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Rosepine"
         },
         "colorscheme/caelestia-rosepine-dawn": {
-          "bytes": 58738,
+          "bytes": 58629,
           "files": 7,
           "name": "Rosepine Dawn"
         },
         "colorscheme/caelestia-rosepine-moon": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Rosepine Moon"
         },
         "colorscheme/caelestia-shadotheme": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Shadotheme"
         },
         "colorscheme/caelestia-signature": {
-          "bytes": 59159,
+          "bytes": 59050,
           "files": 7,
           "name": "Caelestia"
         },
         "colorscheme/caelestia-solarized": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Solarized"
         },
         "colorscheme/caelestia-tokyonight": {
-          "bytes": 58737,
+          "bytes": 58628,
           "files": 7,
           "name": "Tokyonight"
         },
         "desktop": {
-          "bytes": 7266045,
-          "files": 585,
+          "bytes": 6904624,
+          "files": 578,
           "name": "Caelestia"
         },
         "desktopWidgets/caelestia-widgets": {
-          "bytes": 4504919,
-          "files": 108,
+          "bytes": 4514823,
+          "files": 110,
           "name": "Caelestia Widgets"
         },
         "launcher/caelestia-launcher": {
-          "bytes": 4580286,
-          "files": 144,
+          "bytes": 4591565,
+          "files": 145,
           "name": "Caelestia Launcher"
         },
         "lockscreen/caelestia-lock": {
-          "bytes": 4699830,
-          "files": 164,
+          "bytes": 4711632,
+          "files": 168,
           "name": "Caelestia Lock Screen"
         },
         "preset/caelestia-catppuccin-frappe": {
-          "bytes": 58442,
+          "bytes": 58333,
           "files": 7,
           "name": "Catppuccin Frappe"
         },
         "preset/caelestia-catppuccin-latte": {
-          "bytes": 58442,
+          "bytes": 58333,
           "files": 7,
           "name": "Catppuccin Latte"
         },
         "preset/caelestia-catppuccin-macchiato": {
-          "bytes": 58445,
+          "bytes": 58336,
           "files": 7,
           "name": "Catppuccin Macchiato"
         },
         "preset/caelestia-catppuccin-mocha": {
-          "bytes": 58441,
+          "bytes": 58332,
           "files": 7,
           "name": "Catppuccin Mocha"
         },
         "preset/caelestia-darkgreen": {
-          "bytes": 58434,
+          "bytes": 58325,
           "files": 7,
           "name": "Darkgreen"
         },
         "preset/caelestia-darkgreen-hard": {
-          "bytes": 58439,
+          "bytes": 58330,
           "files": 7,
           "name": "Darkgreen Hard"
         },
         "preset/caelestia-default": {
-          "bytes": 58470,
+          "bytes": 58361,
           "files": 7,
           "name": "Caelestia"
         },
         "preset/caelestia-dracula": {
-          "bytes": 58432,
+          "bytes": 58323,
           "files": 7,
           "name": "Dracula"
         },
         "preset/caelestia-everblush": {
-          "bytes": 58434,
+          "bytes": 58325,
           "files": 7,
           "name": "Everblush"
         },
         "preset/caelestia-everforest": {
-          "bytes": 58435,
+          "bytes": 58326,
           "files": 7,
           "name": "Everforest"
         },
         "preset/caelestia-everforest-hard": {
-          "bytes": 58440,
+          "bytes": 58331,
           "files": 7,
           "name": "Everforest Hard"
         },
         "preset/caelestia-everforest-light": {
-          "bytes": 58436,
+          "bytes": 58327,
           "files": 7,
           "name": "Everforest Light"
         },
         "preset/caelestia-everforest-soft": {
-          "bytes": 58440,
+          "bytes": 58331,
           "files": 7,
           "name": "Everforest Soft"
         },
         "preset/caelestia-gruvbox": {
-          "bytes": 58432,
+          "bytes": 58323,
           "files": 7,
           "name": "Gruvbox"
         },
         "preset/caelestia-gruvbox-hard": {
-          "bytes": 58437,
+          "bytes": 58328,
           "files": 7,
           "name": "Gruvbox Hard"
         },
         "preset/caelestia-gruvbox-hard-light": {
-          "bytes": 58438,
+          "bytes": 58329,
           "files": 7,
           "name": "Gruvbox Hard Light"
         },
         "preset/caelestia-gruvbox-light": {
-          "bytes": 58433,
+          "bytes": 58324,
           "files": 7,
           "name": "Gruvbox Light"
         },
         "preset/caelestia-gruvbox-soft": {
-          "bytes": 58437,
+          "bytes": 58328,
           "files": 7,
           "name": "Gruvbox Soft"
         },
         "preset/caelestia-gruvbox-soft-light": {
-          "bytes": 58438,
+          "bytes": 58329,
           "files": 7,
           "name": "Gruvbox Soft Light"
         },
         "preset/caelestia-nord": {
-          "bytes": 58429,
+          "bytes": 58320,
           "files": 7,
           "name": "Nord"
         },
         "preset/caelestia-oldworld": {
-          "bytes": 58433,
+          "bytes": 58324,
           "files": 7,
           "name": "Oldworld"
         },
         "preset/caelestia-onedark": {
-          "bytes": 58432,
+          "bytes": 58323,
           "files": 7,
           "name": "Onedark"
         },
         "preset/caelestia-rosepine": {
-          "bytes": 58433,
+          "bytes": 58324,
           "files": 7,
           "name": "Rosepine"
         },
         "preset/caelestia-rosepine-dawn": {
-          "bytes": 58439,
+          "bytes": 58330,
           "files": 7,
           "name": "Rosepine Dawn"
         },
         "preset/caelestia-rosepine-moon": {
-          "bytes": 58438,
+          "bytes": 58329,
           "files": 7,
           "name": "Rosepine Moon"
         },
         "preset/caelestia-shadotheme": {
-          "bytes": 58435,
+          "bytes": 58326,
           "files": 7,
           "name": "Shadotheme"
         },
         "preset/caelestia-signature": {
-          "bytes": 58434,
+          "bytes": 58325,
           "files": 7,
           "name": "Caelestia"
         },
         "preset/caelestia-signature-light": {
-          "bytes": 58435,
+          "bytes": 58326,
           "files": 7,
           "name": "Caelestia Light"
         },
         "preset/caelestia-solarized": {
-          "bytes": 58434,
+          "bytes": 58325,
           "files": 7,
           "name": "Solarized"
         },
         "preset/caelestia-tokyonight": {
-          "bytes": 58435,
+          "bytes": 58326,
           "files": 7,
           "name": "Tokyonight"
         },
         "recording/caelestia-recording": {
-          "bytes": 5599759,
-          "files": 407,
+          "bytes": 5578721,
+          "files": 405,
           "name": "Caelestia Recorder Card"
         }
       },
@@ -582,7 +580,7 @@
       ],
       "upstream": "https://github.com/caelestia-dots/shell",
       "upstreamTracked": true,
-      "version": "2.5.2",
+      "version": "2.5.1",
       "widgets": {
         "caelestia-widgets": [
           {
@@ -1738,16 +1736,8 @@
       "id": "gokko",
       "license": "MIT AND GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "453e58e00a545264f3faf9782820dcd5f74d50ce41edf7e4450982bdc6e31b09",
+      "manifestSha256": "8ac6a13b3e9870c25bb6c5d466b08a5f0ceb66ec95176ac2d5652baef1163ef1",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.08,
-          "gpuMB": 60.3,
-          "launchesPerMin": 174.0,
-          "pssMB": 41.7,
-          "wakeupsPerSec": 7.1
-        },
-        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "MacShell",
@@ -1755,12 +1745,12 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 5968154,
+          "bytes": 5966928,
           "files": 163,
           "name": "MacShell"
         },
         "clipboard/gokko-clipboard": {
-          "bytes": 5968800,
+          "bytes": 5967574,
           "files": 163,
           "name": "MacShell Clipboard"
         },
@@ -1805,22 +1795,22 @@
           "name": "Yellow"
         },
         "desktop": {
-          "bytes": 10885265,
+          "bytes": 10884510,
           "files": 299,
           "name": "MacShell"
         },
         "desktopWidgets/gokko-widgets": {
-          "bytes": 5970347,
+          "bytes": 5969121,
           "files": 164,
           "name": "MacShell Widgets"
         },
         "dock/gokko-dock": {
-          "bytes": 5968868,
+          "bytes": 5967642,
           "files": 163,
           "name": "MacShell Dock"
         },
         "launcher/gokko-spotlight": {
-          "bytes": 5969694,
+          "bytes": 5968468,
           "files": 164,
           "name": "MacShell Spotlight"
         },
@@ -1830,12 +1820,12 @@
           "name": "MacShell Lock Screen"
         },
         "osd/gokko-osd": {
-          "bytes": 5968997,
+          "bytes": 5967771,
           "files": 163,
           "name": "MacShell Volume and Brightness"
         },
         "overview/gokko-switcher": {
-          "bytes": 5968845,
+          "bytes": 5967619,
           "files": 163,
           "name": "MacShell Window Switcher"
         },
@@ -1925,12 +1915,12 @@
           "name": "Yellow Light"
         },
         "sidebar/gokko-control-center": {
-          "bytes": 5969161,
+          "bytes": 5967935,
           "files": 163,
           "name": "MacShell Control Center"
         },
         "wallpaperPicker/gokko-wallpapers": {
-          "bytes": 5968844,
+          "bytes": 5967618,
           "files": 163,
           "name": "MacShell Wallpapers"
         }
@@ -2014,7 +2004,7 @@
       ],
       "upstream": "https://github.com/0-ss/MacShell",
       "upstreamTracked": true,
-      "version": "0.7.1",
+      "version": "0.7.2",
       "widgets": {
         "gokko-widgets": [
           {
@@ -5190,6 +5180,223 @@
       "version": "2.4.1",
       "windowManager": "hyprland",
       "windowManagerReason": "Imi drives Hyprland directly (hyprctl and Quickshell.Hyprland) for keyboard layouts, popups, workspaces and settings."
+    },
+    {
+      "accent": "#4D23CF",
+      "author": "dodo986",
+      "description": "Internet Angel brings NEEDY STREAMER OVERDOSE's Windose 20 desktop to Wayland as a dual-mode Ryoku v2 subshell and standalone Quickshell shell: authentic 2x pixel-grid cyan and pastel-pink window chrome, bottom Windose taskbar with raised START button and DAY clock, Start Menu launcher with calculator, interactive Ame-chan and KAngel webcam companion, JINE chat and notifications with NSO stickers, Task Manager rolling graphs, Control Panel, Display Properties wallpaper picker, Windose Login lock screen, and 6 Stage desktop widgets.\n\nWhat it touches\nRuns other programs: Runs compositor IPC, wpctl, brightnessctl, ryogami, and desktop applications launched from the Start Menu.\nCache: Caches generated video wallpaper thumbnails and reads ~/.cache/ryoku/colors.json for wallpaper theming.\nYour files: Reads user wallpaper folders for Display Properties and ~/.face for the Windose Login avatar.\nOther settings: Stores Internet Angel preferences under ~/.config/ryoku/subshells/internet-angel/settings.json.\nNotifications: Displays desktop notifications as Windose 20 alerts and mirrors them into the JINE window.\nScreen capture: Displays a live recording indicator badge when screen recording is active.",
+      "id": "internet-angel",
+      "license": "GPL-3.0-only",
+      "manifest": "manifest.json",
+      "manifestSha256": "6e9d4eb6727a09af621d3a975daad4bfb2c06f03641da119fbbda20e2335adea",
+      "metadata": {
+        "standaloneBar": true
+      },
+      "name": "Internet Angel",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 6944504,
+          "files": 235,
+          "name": "Internet Angel"
+        },
+        "cheatsheet/internet-angel-cheatsheet": {
+          "bytes": 6736689,
+          "files": 215,
+          "name": "Internet Angel README Shortcuts"
+        },
+        "colorscheme/internet-angel-pastel": {
+          "bytes": 6627562,
+          "files": 190,
+          "name": "Windose 20 Pastel"
+        },
+        "desktop": {
+          "bytes": 8090786,
+          "files": 284,
+          "name": "Internet Angel"
+        },
+        "desktopWidgets/internet-angel-widgets": {
+          "bytes": 6791663,
+          "files": 228,
+          "name": "Internet Angel Widgets"
+        },
+        "dock/internet-angel-dock": {
+          "bytes": 6740189,
+          "files": 216,
+          "name": "Internet Angel Shortcut Palette"
+        },
+        "launcher/internet-angel-launcher": {
+          "bytes": 6752089,
+          "files": 218,
+          "name": "Internet Angel Start Menu"
+        },
+        "lockscreen/internet-angel-lock": {
+          "bytes": 6748660,
+          "files": 217,
+          "name": "Internet Angel Login Screen"
+        },
+        "notification/internet-angel-notification": {
+          "bytes": 6733742,
+          "files": 215,
+          "name": "Internet Angel Notifications"
+        },
+        "osd/internet-angel-osd": {
+          "bytes": 6735513,
+          "files": 216,
+          "name": "Internet Angel OSD"
+        },
+        "overview/internet-angel-overview": {
+          "bytes": 6752844,
+          "files": 215,
+          "name": "Internet Angel Task View"
+        },
+        "polkit/internet-angel-polkit": {
+          "bytes": 6742998,
+          "files": 217,
+          "name": "Internet Angel Security Dialog"
+        },
+        "powerMenu/internet-angel-power": {
+          "bytes": 6744038,
+          "files": 216,
+          "name": "Internet Angel Shut Down Dialog"
+        },
+        "preset/internet-angel-default": {
+          "bytes": 6627299,
+          "files": 190,
+          "name": "Internet Angel (Windose 20)"
+        },
+        "recording/internet-angel-recording": {
+          "bytes": 6721993,
+          "files": 214,
+          "name": "Internet Angel LIVE Indicator"
+        },
+        "settings/internet-angel-settings": {
+          "bytes": 6630413,
+          "files": 190,
+          "name": "Internet Angel"
+        },
+        "sidebar/internet-angel-control": {
+          "bytes": 6777347,
+          "files": 219,
+          "name": "Internet Angel Control Panel"
+        },
+        "wallpaperPicker/internet-angel-wallpapers": {
+          "bytes": 6765088,
+          "files": 218,
+          "name": "Internet Angel Display Properties"
+        }
+      },
+      "path": "subshells/internet-angel",
+      "preview": "preview.webp",
+      "provides": {
+        "cheatsheet": [
+          "internet-angel-cheatsheet"
+        ],
+        "colorscheme": [
+          "internet-angel-pastel"
+        ],
+        "desktopWidgets": [
+          "internet-angel-widgets"
+        ],
+        "dock": [
+          "internet-angel-dock"
+        ],
+        "launcher": [
+          "internet-angel-launcher"
+        ],
+        "lockscreen": [
+          "internet-angel-lock"
+        ],
+        "notification": [
+          "internet-angel-notification"
+        ],
+        "osd": [
+          "internet-angel-osd"
+        ],
+        "overview": [
+          "internet-angel-overview"
+        ],
+        "polkit": [
+          "internet-angel-polkit"
+        ],
+        "powerMenu": [
+          "internet-angel-power"
+        ],
+        "preset": [
+          "internet-angel-default"
+        ],
+        "recording": [
+          "internet-angel-recording"
+        ],
+        "settings": [
+          "internet-angel-settings"
+        ],
+        "sidebar": [
+          "internet-angel-control"
+        ],
+        "wallpaperPicker": [
+          "internet-angel-wallpapers"
+        ]
+      },
+      "screenshots": [
+        "screenshots/start-menu.webp",
+        "screenshots/control-panel.webp",
+        "screenshots/display-properties.webp",
+        "screenshots/kangel-calendar.webp",
+        "screenshots/settings-window.webp",
+        "screenshots/power-dialog.webp"
+      ],
+      "summary": "NEEDY STREAMER OVERDOSE Windose 20 desktop shell and Ryoku subshell by dodo986",
+      "surface": "#FFF8FF",
+      "tags": [
+        "subshell",
+        "bottom",
+        "retro",
+        "pixel",
+        "anime",
+        "widgets",
+        "lockscreen",
+        "wallpapers",
+        "launcher",
+        "windose"
+      ],
+      "upstream": "https://github.com/dodo986/ryoku-subshell-internet-angel",
+      "version": "1.0.0",
+      "widgets": {
+        "internet-angel-widgets": [
+          {
+            "icon": "videocam",
+            "id": "webcam",
+            "label": "Windose Webcam (Ame-chan)"
+          },
+          {
+            "icon": "monitoring",
+            "id": "taskManager",
+            "label": "Windose Task Manager"
+          },
+          {
+            "icon": "chat",
+            "id": "jine",
+            "label": "Windose JINE Chat"
+          },
+          {
+            "icon": "music_note",
+            "id": "media",
+            "label": "Windose Media Player"
+          },
+          {
+            "icon": "calendar_month",
+            "id": "calendar",
+            "label": "Windose Calendar & Clock"
+          },
+          {
+            "icon": "pets",
+            "id": "pien",
+            "label": "Pien Cat Desktop Buddy"
+          }
+        ]
+      }
     },
     {
       "accent": "#c75a2b",
