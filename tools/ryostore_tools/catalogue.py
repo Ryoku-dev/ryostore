@@ -17,7 +17,7 @@ from .imports import reserved
 from .layout import layout_problems
 from . import measurements
 from .measurements import MeasurementError
-from . import rices
+from . import bundles, rices
 from .platform import DATA_KINDS, KIND_FAMILIES, OWNED_SURFACES, OWNED_WIDGET_PREFIXES, RYOKU_WIDGET_PREFIXES
 from .security import SecurityError, payload_files, safe_relative, screen_item
 from . import parts
@@ -1020,7 +1020,8 @@ def build(repo_root: Path, selectors: list[str], *, check: bool, notes: list[str
     if not selectors:
         try:
             outputs.update(rices.generate(repo_root))
-        except rices.RiceError as error:
+            outputs.update(bundles.generate(repo_root))
+        except (rices.RiceError, bundles.BundleError) as error:
             errors.append(str(error))
         labels = {f"{category}/{path.name}" for category in SHELL_CATEGORIES for path in item_directories(repo_root, category)}
         errors.extend(measurements.orphans(repo_root, {label.split("/", 1)[1] for label in labels}))

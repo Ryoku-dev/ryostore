@@ -1,0 +1,145 @@
+{
+  "category": "bundles",
+  "destination": "ryoku/bundles/gamer",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": false,
+      "mode": "0644",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "README.md",
+      "install": false,
+      "mode": "0644",
+      "sha256": "41a056ba4d96823bad1500583b41a6b51a347b53fd32e3481c6a1638a382c183",
+      "size": 826,
+      "source": "README.md"
+    },
+    {
+      "destination": "item.toml",
+      "install": false,
+      "mode": "0644",
+      "sha256": "b548d7d32777d19b1df4bb1c26681ba21788d7985f290ec8e9cce1f8834c1b61",
+      "size": 2779,
+      "source": "item.toml"
+    },
+    {
+      "destination": "mise.gamemode.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d32a3f3d29a28018a2a4a88f2927770f25e6acb6e4b41a50fa887cf722c92d1f",
+      "size": 85,
+      "source": "mise.gamemode.toml"
+    },
+    {
+      "destination": "mise.gamescope.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1ecd6e090c752b3bf3512f899cce73b90e8b233a7c32bea5f2317f0e05d82912",
+      "size": 51,
+      "source": "mise.gamescope.toml"
+    },
+    {
+      "destination": "mise.heroic.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ecc81e1cb20dd0c57e1035494c8da1899fd7ca57a079889d7a4003191e910944",
+      "size": 70,
+      "source": "mise.heroic.toml"
+    },
+    {
+      "destination": "mise.lutris.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ee683a0fc099836b07801a82836dfedad9af8898b7d8eba0e4b39e8a4e11a5ca",
+      "size": 114,
+      "source": "mise.lutris.toml"
+    },
+    {
+      "destination": "mise.mangohud.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "72601013dc2f6a863cf36dc1dd978b1e0579db7d08ac05b0324018b2c9779823",
+      "size": 85,
+      "source": "mise.mangohud.toml"
+    },
+    {
+      "destination": "mise.pacman.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d2c27852804d7bcdfac0e4b816e67ba4aecdc77c3a8293d319e4c8d3cf13e520",
+      "size": 481,
+      "source": "mise.pacman.toml"
+    },
+    {
+      "destination": "mise.prismlauncher.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6fe289b532eb43f74de42cc8dbf7d4f48bf9f06143ebd47af17d5921829bc648",
+      "size": 135,
+      "source": "mise.prismlauncher.toml"
+    },
+    {
+      "destination": "mise.proton-ge-flatpak.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f848482e35533d085c70118acdba7d593908ed4fabd1272eb6d99c9a0fddfb09",
+      "size": 94,
+      "source": "mise.proton-ge-flatpak.toml"
+    },
+    {
+      "destination": "mise.proton-ge.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "58b1848b521e232f4231489214085fba73212a8bc1b2b6ea93ba6fa6193c3644",
+      "size": 649,
+      "source": "mise.proton-ge.toml"
+    },
+    {
+      "destination": "mise.retroarch.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3509a85e10f7244326144115b83bee8462eb65a777d5e2ea39c2452612fed7f4",
+      "size": 65,
+      "source": "mise.retroarch.toml"
+    },
+    {
+      "destination": "mise.steam.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e91910ab7e30b45764f183f50d29ddf43761379d85a6a4f2f503e9ffc18ce883",
+      "size": 781,
+      "source": "mise.steam.toml"
+    },
+    {
+      "destination": "mise.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9e0a4120321936bda8b1d99392bd652508080f1f71f4277fb435ccd1437b699c",
+      "size": 964,
+      "source": "mise.toml"
+    },
+    {
+      "destination": "mise.vesktop.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1e2e5cc393f6ca9b28095a58ab5a5a626f7a55a9933a9ecbb7c539706b5cbf61",
+      "size": 62,
+      "source": "mise.vesktop.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": false,
+      "mode": "0644",
+      "sha256": "efb53a36e4e8ebf5ffafa2904e48a8b1273106453b73149a76368284685baa47",
+      "size": 101872,
+      "source": "preview.webp"
+    }
+  ],
+  "id": "gamer",
+  "schema": 1,
+  "version": "1.0.0"
+}

@@ -1,0 +1,16 @@
+[bootstrap.packages]
+"pacman:steam" = { env = "pacman" }
+"flatpak:com.valvesoftware.Steam" = { env = ["dnf", "xbps"] }
+
+[bootstrap.hooks.pre-packages]
+description = "Getting Steam's graphics drivers and folder ready"
+# The drivers come first: pacman would otherwise pick any 32-bit driver for Steam, not your card's.
+# Older Ryoku versions made ~/.steam/steam a folder. Steam needs a link there and stops without it.
+run = '''
+if [ "$(ryoku-host pkgmgr)" = pacman ]; then
+  drivers=$(ryoku-gpu-lib32 --dry-run | sed -n 's/.*32-bit GPU packages: //p')
+  if [ -z "$drivers" ] || ! pacman -T $drivers >/dev/null; then ryoku-gpu-lib32; fi
+fi
+old=$HOME/.steam/steam
+if [ -d "$old" ] && [ ! -L "$old" ] && [ ! -e "$old/steam.sh" ]; then mv "$old" "$old.before-gamer-$(date +%s)"; fi
+'''
