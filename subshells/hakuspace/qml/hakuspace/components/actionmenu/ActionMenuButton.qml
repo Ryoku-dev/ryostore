@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
 import "../motion" as Motion
 
@@ -7,6 +8,7 @@ Motion.MorphButton {
     id: root
 
     property string icon: ""
+    property color iconColor: "transparent"
     property string label: ""
     property string secondaryText: ""
     property string badge: ""
@@ -41,27 +43,18 @@ Motion.MorphButton {
 
     selectedOverridesHover: true
 
-    idleColor: danger ? Qt.rgba(1.0, 0.3, 0.3, 0.12) : "transparent"
-    hoverColor: (selected || focused) ? "transparent"
-                                      : (danger ? Qt.rgba(1.0, 0.3, 0.3, 0.28)
-                                                : "transparent")
-    pressedColor: (selected || focused) ? "transparent"
-                                        : (danger ? Qt.rgba(1.0, 0.3, 0.3, 0.42)
-                                                  : Theme.hoverMuted)
+    idleColor: danger ? Theme.dangerBg : "transparent"
     selectedColor: "transparent"
     focusColor: "transparent"
 
     foregroundColor: danger ? Theme.danger : Theme.fg
-    hoverForegroundColor: (selected || focused) ? selectedForegroundColor
-                                                : (danger ? "#ffffff" : Theme.fg)
-    pressedForegroundColor: selectedForegroundColor
-    selectedForegroundColor: danger ? "#ffffff" : Theme.onAccentColor
+    selectedForegroundColor: danger ? Theme.onDangerColor : Theme.onAccentColor
     Accessible.role: Accessible.Button
     Accessible.name: label + (secondaryText ? ", " + secondaryText : "")
     Accessible.onPressAction: clicked()
 
     readonly property color targetTrailingForeground:
-        (root.selected || root.focused) ? (root.danger ? "#ffffff" : Theme.onAccentColor)
+        (root.selected || root.focused) ? (root.danger ? Theme.onDangerColor : Theme.onAccentColor)
         : root.hovered ? Theme.fg
         : Theme.fgMuted
     property color animatedTrailingForeground: targetTrailingForeground
@@ -105,9 +98,9 @@ Motion.MorphButton {
             id: iconText
             visible: root.icon.length > 0
             text: root.icon
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSize + Theme.actionLayerIconOffset
-            color: root.contentForeground
+            font.family: Theme.iconFontFamily
+            font.pixelSize: Math.max(Theme.iconMd, Theme.fontSize + Theme.actionLayerIconOffset)
+            color: root.iconColor.a > 0 ? root.iconColor : root.contentForeground
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             Layout.preferredWidth: visible ? Theme.fontSize * 2.2 : 0
@@ -167,7 +160,7 @@ Motion.MorphButton {
                 font.pixelSize: Math.max(8, Theme.fontSize - 4)
                 font.weight: Font.Medium
                 color: (root.selected || root.focused) && root.page
-                    ? root.page.selectionColor(root.badgeColor, root.danger ? "#ffffff" : Theme.onAccentColor)
+                    ? root.page.selectionColor(root.badgeColor, root.danger ? Theme.onDangerColor : Theme.onAccentColor)
                     : root.badgeColor
 
                 Behavior on color {
@@ -184,8 +177,8 @@ Motion.MorphButton {
         Text {
             id: chevronText
             visible: root.hasSubmenu
-            text: "󰅂"
-            font.family: Theme.fontFamily
+            text: UiCatalog.icons.caretRight
+            font.family: Theme.iconFontFamily
             font.pixelSize: Theme.fontSize + 2
             color: root.trailingForeground
             verticalAlignment: Text.AlignVCenter

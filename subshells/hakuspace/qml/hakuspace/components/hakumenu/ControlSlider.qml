@@ -19,6 +19,7 @@ Rectangle {
 
     signal movedValue(real nextValue)
     signal iconClicked()
+    signal settingsRequested()
 
     radius: Theme.radius
     color: Qt.tint(Theme.surface, Qt.alpha(Theme.hoverMuted, 0.4))
@@ -34,6 +35,12 @@ Rectangle {
             easing.type: Easing.BezierSpline
             easing.bezierCurve: HAnimation.buttonHoverCurve
         }
+    }
+
+    TapHandler {
+        acceptedButtons: Qt.RightButton
+        enabled: root.hoverEnabled
+        onTapped: root.settingsRequested()
     }
 
     HoverHandler {
@@ -65,8 +72,8 @@ Rectangle {
                 Text {
                     anchors.centerIn: parent
                     text: root.icon
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Math.max(15, Theme.fontSize + 1)
+                    font.family: Theme.iconFontFamily
+                    font.pixelSize: Theme.iconMd
                     color: root.available ? Theme.accent : Theme.fgMuted
                     scale: iconArea.containsMouse ? 1.15 : 1.0
                     Behavior on scale { NumberAnimation { duration: HAnimation.fast } }
@@ -78,7 +85,10 @@ Rectangle {
                     enabled: root.iconInteractive && root.available && root.hoverEnabled
                     hoverEnabled: true
                     cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
-                    onClicked: root.iconClicked()
+                    onClicked: {
+                        SoundEffects.play("ui.click")
+                        root.iconClicked()
+                    }
                 }
             }
 
@@ -113,7 +123,7 @@ Rectangle {
             bottomMargin: 10
         }
         height: 36
-        padding: 6
+        padding: 4
         from: root.from
         to: root.to
         stepSize: root.stepSize
@@ -124,16 +134,19 @@ Rectangle {
         focusPolicy: Qt.NoFocus
         activeFocusOnTab: false
         value: root.value
-        onMoved: root.movedValue(value)
+        onMoved: {
+            SoundEffects.play("ui.slider.tick")
+            root.movedValue(value)
+        }
 
         // Match SettingsSlider's track, joined fill, and inner circular grip.
         background: Rectangle {
             x: slider.leftPadding
             y: slider.topPadding + slider.availableHeight / 2 - height / 2
             width: slider.availableWidth
-            height: 20
+            height: 18
             radius: height / 2
-            color: Theme.hoverMuted
+            color: Theme.surface
 
             Rectangle {
                 width: slider.handle ? Math.max(0, Math.min(parent.width, slider.handle.x - parent.x + slider.handle.width)) : 0
@@ -146,12 +159,12 @@ Rectangle {
         handle: Item {
             x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
             y: slider.topPadding + slider.availableHeight / 2 - height / 2
-            width: 24
-            height: 24
+            width: 20
+            height: 20
 
             Rectangle {
                 anchors.centerIn: parent
-                width: root.focused || slider.pressed ? 16 : 14
+                width: slider.pressed ? 14 : 12
                 height: width
                 radius: width / 2
                 color: Theme.onAccentColor

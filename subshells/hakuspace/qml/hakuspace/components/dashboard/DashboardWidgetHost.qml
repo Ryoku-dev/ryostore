@@ -68,6 +68,7 @@ Rectangle {
     function startTransition(direction) {
         var targetIndex = (committedIndex + direction + widgetCount) % widgetCount
         if (targetIndex === committedIndex) return
+        SoundEffects.play("tab.switch")
 
         transitionDirection = direction
         pendingIndex = targetIndex
@@ -168,7 +169,7 @@ Rectangle {
 
                 Text {
                     anchors.centerIn: parent
-                    text: "󰅁"
+                    text: UiCatalog.icons.caretLeft
                     font.family: Theme.iconFontFamily
                     font.pixelSize: 19
                     color: Theme.fg
@@ -205,7 +206,7 @@ Rectangle {
 
                 Text {
                     anchors.centerIn: parent
-                    text: "󰅂"
+                    text: UiCatalog.icons.caretRight
                     font.family: Theme.iconFontFamily
                     font.pixelSize: 19
                     color: Theme.fg

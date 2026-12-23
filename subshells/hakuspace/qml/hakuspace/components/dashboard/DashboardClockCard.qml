@@ -1,6 +1,8 @@
 import QtQuick
 import Quickshell
+import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
+import "../ui" as UI
 
 // Clock and Focus Timer split card positioned in Row 1, Col 1 of the Dashboard cluster.
 Rectangle {
@@ -12,7 +14,9 @@ Rectangle {
     clip: true
 
     readonly property bool reducedMotion: Quickshell.env("HAKUSPACE_REDUCED_MOTION") === "1"
-    readonly property int sidePad: Math.max(12, Math.round(Theme.pad * 1.1))
+    readonly property string timeFormat: (ShellSettingsStore.clock24h ? "HH:mm" : "hh:mm")
+        + (ShellSettingsStore.clockSeconds ? ":ss" : "") + (ShellSettingsStore.clock24h ? "" : " AP")
+    readonly property int sidePad: Math.max(16, Theme.spaceLg)
 
     // Left half: Clock + compact date
     Item {
@@ -30,7 +34,11 @@ Rectangle {
             Text {
                 id: timeText
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: Clock.date ? Clock.date.toLocaleString(Qt.locale(), "HH:mm") : ""
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                fontSizeMode: Text.HorizontalFit
+                minimumPixelSize: Theme.fontSize
+                text: Clock.date ? Clock.date.toLocaleString(Qt.locale(), root.timeFormat) : ""
                 font.family: Theme.fontFamily
                 font.pixelSize: Math.round(Theme.fontSize * 1.9)
                 font.weight: Font.Bold
@@ -55,7 +63,7 @@ Rectangle {
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
             onHoveredChanged: {
                 if (hovered && Clock.date) {
-                    DashboardTooltip.show(clockHalf, Clock.date.toLocaleDateString(Qt.locale(), Locale.LongFormat) + " " + Clock.date.toLocaleTimeString(Qt.locale(), "HH:mm:ss"))
+                    DashboardTooltip.show(clockHalf, Clock.date.toLocaleDateString(Qt.locale(), Locale.LongFormat) + " " + Clock.date.toLocaleTimeString(Qt.locale(), root.timeFormat))
                 } else {
                     DashboardTooltip.hide(clockHalf)
                 }
@@ -129,90 +137,51 @@ Rectangle {
                     }
                 }
 
-                Rectangle {
+                UI.Button {
                     id: playPauseBtn
                     anchors.verticalCenter: parent.verticalCenter
                     width: 36
                     height: 36
-                    radius: 18
-                    color: FocusTimer.running ? Theme.accent : Theme.surfaceSubtle(1.25)
-                    scale: (playPauseMouse.containsMouse && !root.reducedMotion) ? 1.05 : 1.0
-
-                    Behavior on color {
-                        enabled: !root.reducedMotion
-                        ColorAnimation { duration: HAnimation.fast }
+                    variant: "pill"
+                    icon: FocusTimer.running ? UiCatalog.icons.pause : UiCatalog.icons.play
+                    iconSize: Theme.iconMd
+                    selected: FocusTimer.running
+                    selectedOverridesHover: true
+                    idleColor: Theme.surfaceSubtle(1.25)
+                    hoverColor: idleColor
+                    reducedMotion: root.reducedMotion
+                    Accessible.name: FocusTimer.running ? "Pause focus timer" : (FocusTimer.paused ? "Resume focus timer" : "Start focus timer")
+                    onHoveredChanged: {
+                        if (hovered) DashboardTooltip.show(playPauseBtn, FocusTimer.running ? "Pause focus timer" : (FocusTimer.paused ? "Resume focus timer" : "Start focus timer"))
+                        else DashboardTooltip.hide(playPauseBtn)
                     }
-                    Behavior on scale {
-                        enabled: !root.reducedMotion
-                        NumberAnimation {
-                            duration: playPauseMouse.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
-                            easing.type: Easing.BezierSpline
-                            easing.bezierCurve: playPauseMouse.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
-                        }
-                    }
-
-                    Text {
-                        anchors.centerIn: parent
-                        text: FocusTimer.running ? "󰏤" : "󰐊"
-                        font.family: Theme.iconFontFamily
-                        font.pixelSize: 20
-                        color: FocusTimer.running ? Theme.onAccentColor : Theme.fg
-                    }
-
-                    MouseArea {
-                        id: playPauseMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        acceptedButtons: Qt.LeftButton
-                        onEntered: DashboardTooltip.show(playPauseBtn, FocusTimer.running ? "Pause focus timer" : (FocusTimer.paused ? "Resume focus timer" : "Start focus timer"))
-                        onExited: DashboardTooltip.hide(playPauseBtn)
-                        onClicked: {
-                            DashboardTooltip.dismiss()
-                            FocusTimer.toggle()
-                        }
+                    onClicked: {
+                        DashboardTooltip.dismiss()
+                        FocusTimer.toggle()
                     }
                 }
 
-                Rectangle {
+                UI.Button {
                     id: resetBtn
                     visible: FocusTimer.active
                     anchors.verticalCenter: parent.verticalCenter
                     width: 32
                     height: 32
-                    radius: 16
-                    color: Theme.surfaceSubtle(1.25)
-                    scale: (resetMouse.containsMouse && !root.reducedMotion) ? 1.05 : 1.0
-
-                    Behavior on scale {
-                        enabled: !root.reducedMotion
-                        NumberAnimation {
-                            duration: resetMouse.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
-                            easing.type: Easing.BezierSpline
-                            easing.bezierCurve: resetMouse.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
-                        }
+                    variant: "pill"
+                    icon: UiCatalog.icons.refresh
+                    iconSize: Theme.iconSm
+                    idleColor: Theme.surfaceSubtle(1.25)
+                    hoverColor: idleColor
+                    foregroundColor: Theme.fgDim
+                    reducedMotion: root.reducedMotion
+                    Accessible.name: "Reset focus timer"
+                    onHoveredChanged: {
+                        if (hovered) DashboardTooltip.show(resetBtn, "Reset focus timer")
+                        else DashboardTooltip.hide(resetBtn)
                     }
-
-                    Text {
-                        anchors.centerIn: parent
-                        text: "󰑐"
-                        font.family: Theme.iconFontFamily
-                        font.pixelSize: 18
-                        color: Theme.fgDim
-                    }
-
-                    MouseArea {
-                        id: resetMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        acceptedButtons: Qt.LeftButton
-                        onEntered: DashboardTooltip.show(resetBtn, "Reset focus timer")
-                        onExited: DashboardTooltip.hide(resetBtn)
-                        onClicked: {
-                            DashboardTooltip.dismiss()
-                            FocusTimer.reset()
-                        }
+                    onClicked: {
+                        DashboardTooltip.dismiss()
+                        FocusTimer.reset()
                     }
                 }
             }
@@ -220,16 +189,16 @@ Rectangle {
             Row {
                 id: adjustRow
                 anchors.horizontalCenter: parent.horizontalCenter
-                spacing: 6
+                spacing: Theme.spaceSm
 
                 readonly property real btnWidth: Math.max(38, Math.min(54, Math.floor((timerColumn.width - spacing * 3 - 4) / 4)))
 
                 Repeater {
                     model: [
-                        { delta: -5, icon: "󰄽", tip: "Decrease 5 min" },
-                        { delta: -1, icon: "󰅁", tip: "Decrease 1 min" },
-                        { delta: 1,  icon: "󰅂", tip: "Increase 1 min" },
-                        { delta: 5,  icon: "󰄾", tip: "Increase 5 min" }
+                        { delta: -5, icon: UiCatalog.icons.previousFast, tip: "Decrease 5 min" },
+                        { delta: -1, icon: UiCatalog.icons.caretLeft, tip: "Decrease 1 min" },
+                        { delta: 1,  icon: UiCatalog.icons.caretRight, tip: "Increase 1 min" },
+                        { delta: 5,  icon: UiCatalog.icons.nextFast, tip: "Increase 5 min" }
                     ]
 
                     delegate: Rectangle {
@@ -244,7 +213,7 @@ Rectangle {
                         color: Theme.surface
                         border.width: 0
                         opacity: canAct ? 1.0 : 0.38
-                        scale: (btnMouse.containsMouse && canAct && !root.reducedMotion) ? 1.05 : 1.0
+                        scale: (btnMouse.containsMouse && canAct && !root.reducedMotion) ? (1 + Theme.controlHoverScaleDelta) : 1.0
 
                         onCanActChanged: if (!canAct) holdRepeatTimer.stop()
 
