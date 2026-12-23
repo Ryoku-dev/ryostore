@@ -18,6 +18,8 @@ Item {
     readonly property bool christmasRunning: Festive.decorations && root.widgetVisible && root.isActiveTab
     property string nerdFont: ThemeBackend.iconFont
     property string safeActiveEdge: typeof activeEdge !== "undefined" ? activeEdge : "left"
+    property real safeRestWidth: typeof restWidth !== "undefined" ? restWidth : 0
+    property real safeRestLength: typeof restLength !== "undefined" ? restLength : 0
 
     property bool stateLoaded: false
     property var interceptedShortcuts: isEditing ? ["Return", "Enter", "Left", "Right", "Up", "Down"] : []
@@ -72,6 +74,10 @@ Item {
         return 0;
     }
 
+    readonly property bool alongBar: root.counterRotation % 180 !== 0
+    readonly property real frameWidth: Math.max(orientedRoot.width, root.alongBar ? root.safeRestLength : root.safeRestWidth)
+    readonly property real frameAlign: root.alongBar ? 0.5 : (root.counterRotation === 180 ? 1 : 0)
+
     function alpha(color, a) { return Qt.rgba(color.r, color.g, color.b, a); }
 
     function getStorageDir() {
@@ -101,7 +107,7 @@ Item {
     }
 
     readonly property var displayNotesList: {
-        let dummy = (typeof I18n !== "undefined" ? I18n.currentLang : "");
+        let dummy = I18n.currentLang;
         let raw = root.notesList || [];
         let hasPinned = false;
         for (let i = 0; i < raw.length; i++) {
@@ -161,7 +167,7 @@ Item {
     }
 
     function formatRelativeTime(timestamp) {
-        let fmt = (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.time && Config.rawSettings.bar.time.format !== undefined) ? Config.rawSettings.bar.time.format : "HH:mm";
+        let fmt = (Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.time && Config.rawSettings.bar.time.format !== undefined) ? Config.rawSettings.bar.time.format : "HH:mm";
         return NotesFormat.formatRelativeTime(timestamp, I18n, fmt);
     }
 
@@ -185,7 +191,7 @@ Item {
                 if (Array.isArray(data)) {
                     root.notesList = data;
                 }
-            } catch (e) {}
+            } catch (e) { console.warn("Notes: parsing notes failed", e); }
         }
         root.stateLoaded = true;
     }
@@ -339,7 +345,9 @@ Item {
         clip: true
 
         Rectangle {
-            anchors.fill: parent
+            x: (parent.width - width) * root.frameAlign
+            width: root.frameWidth
+            height: parent.height
             color: "transparent"
             radius: ThemeBackend.borderRadius
 
