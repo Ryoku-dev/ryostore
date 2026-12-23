@@ -1,6 +1,5 @@
 import inir.modules.common
 import QtQuick
-import inir.services
 import Qt5Compat.GraphicalEffects as GE
 
 Item {
@@ -22,7 +21,6 @@ Item {
     property alias style: iconText.style
     property alias styleColor: iconText.styleColor
     property bool animateChange: false  // Compatibility with StyledText
-    property bool nativeFamilyGlyph: true
     property bool forceNerd: false  // Force Nerd Font rendering (text is already a glyph)
     property bool animateFill: false
     property int textRenderType: Text.NativeRendering
@@ -55,16 +53,8 @@ Item {
     // Material Symbols variable font axis range is 20..48; keeping it in-range avoids distorted fill at small icon sizes.
     readonly property real effectiveOpsz: 24
     
-    FamilyPart {
-        id: nativeGlyph
-        anchors.centerIn: parent
-        part: root.nativeFamilyGlyph && !root.useNerd && !root.useJp && !root.glyphGradient && root.text.length > 0 ? "control.glyph" : ""
-        props: ({ text: root.text, size: root.iconSize, color: root.color })
-    }
-
     Text {
         id: iconText
-        visible: nativeGlyph.item === null
         anchors.centerIn: parent
         width: root.effectiveSize
         height: root.effectiveSize

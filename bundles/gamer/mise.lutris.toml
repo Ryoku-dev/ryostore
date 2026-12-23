@@ -1,0 +1,3 @@
+[bootstrap.packages]
+"pacman:lutris" = { env = "pacman" }
+"flatpak:net.lutris.Lutris" = { env = ["dnf", "xbps"] }

@@ -415,6 +415,73 @@ class GateTests(unittest.TestCase):
         api.head_toml, api.base_toml = 'id = "clock"\n', None
         self.assertTrue(any("own repo" in p for p in self.run_gate(api).problems))
 
+    def comments(self, api):
+        return [value["body"] for method, path, value in api.calls if method == "POST" and path.endswith("/comments")]
+
+    def test_a_pr_that_breaks_the_rules_is_closed_when_it_is_handed_in(self):
+        for action in ("opened", "reopened", "ready_for_review"):
+            with self.subTest(action):
+                api = API(BODY.replace("- [x] I will fix", "- [ ] I will fix"))
+                self.assertTrue(self.run_gate(api, action=action).problems)
+                self.assertEqual(api.pr["state"], "closed")
+                self.assertEqual(self.statuses(api)[-1]["state"], "failure")
+                self.assertEqual(len(self.comments(api)), 1)
+                self.assertIn("Tick all 3 promises", self.comments(api)[0])
+        api = API()
+        self.run_gate(api)
+        self.assertEqual((api.pr["state"], self.comments(api)), ("open", []))
+
+    def test_an_update_is_not_closed_between_its_push_and_its_new_form(self):
+        # ryostore submit pushes first and edits the form after, so the form names the older commit for a moment
+        for action in ("synchronize", "edited", "labeled", None):
+            with self.subTest(action):
+                api = API()
+                api.store_tree["qml/Main.qml"] = "9"
+                self.assertTrue(self.run_gate(api, action=action).problems)
+                self.assertEqual((api.pr["state"], self.comments(api)), ("open", []))
+
+    def test_drafts_maintainers_and_bots_are_not_turned_away(self):
+        broken = BODY.replace("- [x] I will fix", "- [ ] I will fix")
+        for name, change, event in (
+            ("draft", {"draft": True}, {}),
+            ("maintainer's own", {"user": {"login": "maintainer"}}, {}),
+            ("bot", {"user": {"login": "github-actions[bot]", "type": "Bot"}}, {}),
+            ("reopened by a maintainer", {}, {"action": "reopened", "sender": {"login": "maintainer"}}),
+        ):
+            with self.subTest(name):
+                api = API(broken)
+                api.pr.update(change)
+                self.assertTrue(self.run_gate(api, **event).problems)
+                self.assertEqual((api.pr["state"], self.comments(api)), ("open", []))
+
+    def test_what_only_a_maintainer_can_settle_stays_open(self):
+        api = API(BODY.replace("\ncommunity\n", "\nofficial\n"))
+        api.head_toml = OWN + "official = true\n"
+        self.assertTrue(self.run_gate(api).problems)
+        self.assertEqual(api.pr["state"], "open")
+        api = API(files=[{"filename": "stable.json", "status": "modified"}])
+        self.assertTrue(self.run_gate(api).problems)
+        self.assertEqual(api.pr["state"], "open")
+        # GitHub cannot change the base of a closed pull request
+        api = API()
+        api.pr["base"]["ref"] = "main"
+        self.assertTrue(self.run_gate(api).problems)
+        self.assertEqual(api.pr["state"], "open")
+
+    def test_file_names_cannot_ping_people_or_format_the_rejection(self):
+        api = API(files=[{"filename": "x/`@everyone` [a](https://example.com)", "status": "added"}])
+        self.run_gate(api)
+        line = next(line for line in self.comments(api)[0].splitlines() if "@everyone" in line)
+        self.assertTrue(line.startswith("- `") and line.endswith("`"))
+        self.assertEqual(line.count("`"), 2)
+
+    def test_a_check_that_could_not_finish_never_closes_a_pull_request(self):
+        api = API()
+        api.head_toml = "this is not valid TOML"
+        with self.assertRaises(ValueError):
+            self.run_gate(api)
+        self.assertEqual((api.pr["state"], self.comments(api)), ("open", []))
+
 
 class DeadlineTests(unittest.TestCase):
     START = datetime(2026, 12, 13, 6, tzinfo=timezone.utc)

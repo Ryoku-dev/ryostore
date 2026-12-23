@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Internet Angel Display Properties"
+description = "Classic Windose 20 Display Properties wallpaper picker with retro CRT monitor preview and bundled Windose 20 wallpapers."
+include = ["qml/assets", "bin/scan-wallpapers.sh"]

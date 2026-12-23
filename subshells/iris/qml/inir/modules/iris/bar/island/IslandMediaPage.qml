@@ -96,39 +96,22 @@ GridLayout {
     // near a quarter of the page, the song large over its artist, the app's mark in the corner; the time on one line
     // round a bar with its knob; five controls on soft discs, the pause the largest, the two at the ends the player's
     // shuffle and repeat or, where it has none, ten seconds back and ahead.
-    // A cover that melts leads the page: larger, gone by the time the words start.
-    readonly property real coverSide: IrisStyle.coverMelts ? Math.round(Math.min(page.island.pageWidth * 0.36, 158 * IrisStyle.density))
-        : Math.round(Math.min(page.island.pageWidth * 0.23, 104 * IrisStyle.density))
-    readonly property bool soundOutputAvailable: Audio.defaultSink !== null && Audio.defaultSink !== undefined && page.cardKinds.includes("sound")
-    Loader {
-        Layout.row: Math.max(0, page.rowOf("player"))
-        Layout.fillWidth: true
-        active: page.rowOf("player") >= 0 && !page.island.hasMedia
-        visible: active
-        sourceComponent: IrisMediaCard {
-            player: page.island.player
-            active: page.current && page.island.visualExpanded
-            showBackground: false
-            showPlayers: false
-            contentPadding: 0
-        }
-    }
+    readonly property real coverSide: Math.round(Math.min(page.island.pageWidth * 0.23, 104 * IrisStyle.density))
     RowLayout {
         Layout.row: Math.max(0, page.rowOf("player"))
         Layout.fillWidth: true
-        visible: page.rowOf("player") >= 0 && page.island.hasMedia
-        spacing: IrisStyle.coverMelts ? 0 : Math.round(16 * IrisStyle.density)
+        visible: page.rowOf("player") >= 0
+        spacing: Math.round(16 * IrisStyle.density)
         IrisArtwork {
             id: pageCover
-            melt: IrisStyle.coverMelts ? 1 : 0
             opacity: page.island.coverFlightItem.hides(pageCover) ? 0 : 1
             Component.onCompleted: page.island.pageCover = pageCover
             Layout.preferredWidth: page.coverSide
             Layout.preferredHeight: page.coverSide
             Layout.alignment: Qt.AlignVCenter
             source: MediaArtwork.displaySource
-            circular: IrisStyle.coverRound
-            radius: circular ? width / 2 : Math.round(width * (IrisStyle.coverMelts ? 0.11 : 0.17))
+            circular: Config.options?.iris?.player?.roundCover ?? false
+            radius: circular ? width / 2 : Math.round(width * 0.17)
             // The cover brings its app forward; a swipe across it or the wheel sideways moves to another player.
             TapHandler {
                 onTapped: if (page.island.player?.canRaise) page.island.player.raise()
@@ -188,17 +171,11 @@ GridLayout {
         Layout.row: Math.max(0, page.rowOf("timeline"))
         Layout.fillWidth: true
         Layout.topMargin: Math.round(4 * IrisStyle.density)
-        visible: page.rowOf("timeline") >= 0 && page.island.hasMedia && page.timelineShown
+        visible: page.rowOf("timeline") >= 0 && page.timelineShown
         spacing: Math.round(12 * IrisStyle.density)
         Tabular {
             Layout.minimumWidth: Math.round(34 * IrisStyle.density)
-            // Closed, the page's clock holds (the page stays built for a quick open): the shared position still moves,
-            // the resting ring reads it, and each tick here redrew the whole chassis once a second.
-            Binding on text {
-                when: media.positionUpdatesActive
-                value: page.island.clockText(media.effectivePosition)
-                restoreMode: Binding.RestoreNone
-            }
+            text: page.island.clockText(media.effectivePosition)
             color: IrisStyle.textSecondary
             font.pixelSize: IrisStyle.typeMeta
             font.weight: IrisStyle.weight(Font.DemiBold)
@@ -230,14 +207,13 @@ GridLayout {
     ColumnLayout {
         Layout.row: Math.max(0, page.rowOf("transport"))
         Layout.fillWidth: true
-        visible: page.rowOf("transport") >= 0 && (page.island.hasMedia || page.soundOutputAvailable)
+        visible: page.rowOf("transport") >= 0
         spacing: 10 * IrisStyle.density
         Item {
             Layout.fillWidth: true
             implicitHeight: transport.implicitHeight
             IrisControlPlate {
                 id: transport
-                visible: page.island.hasMedia
                 anchors.centerIn: parent
                 material: page.island.pagePlate
                 controlHeight: 54 * IrisStyle.density
@@ -290,7 +266,7 @@ GridLayout {
             GlyphButton {
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                visible: page.soundOutputAvailable
+                visible: Audio.defaultSink !== null && Audio.defaultSink !== undefined && page.cardKinds.includes("sound")
                 // A plain speaker shows Apple's output picker; earbuds, headphones and screens show themselves.
                 readonly property string device: IrisStyle.soundDeviceGlyph(Audio.defaultSink, false)
                 glyph: device === "speaker" ? "airplay" : device
@@ -339,8 +315,10 @@ GridLayout {
             Layout.fillWidth: true
             visible: page.anime
             spacing: 8 * IrisStyle.density
-            IrisHairline {
+            Rectangle {
                 Layout.fillWidth: true
+                implicitHeight: 1
+                color: IrisStyle.hairline
             }
             RowLayout {
                 Layout.fillWidth: true
@@ -410,9 +388,11 @@ GridLayout {
         Layout.fillWidth: true
         visible: page.rowOf("players") >= 0 && page.otherPlayers.length > 0
         spacing: 10 * IrisStyle.density
-        IrisHairline {
+        Rectangle {
             Layout.fillWidth: true
             visible: page.firstExtra === "players"
+            implicitHeight: 1
+            color: IrisStyle.hairline
         }
         IrisPlayerChips {
             Layout.fillWidth: true
@@ -426,9 +406,11 @@ GridLayout {
         Layout.fillWidth: true
         visible: page.rowOf("levels") >= 0 && page.streams.length > 0
         spacing: 10 * IrisStyle.density
-        IrisHairline {
+        Rectangle {
             Layout.fillWidth: true
             visible: page.firstExtra === "levels"
+            implicitHeight: 1
+            color: IrisStyle.hairline
         }
         Repeater {
             model: page.streams.slice(0, 4)

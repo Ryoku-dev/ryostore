@@ -15,6 +15,8 @@ PROMISES = 3
 SHELVES = ("subshells", "rices")
 MAINTENANCE = {".github", "docs", "tools", "tests", "schema", "templates"}
 IMAGE_SUFFIXES = {".png", ".webp", ".jpg", ".jpeg"}
+OFFICIAL_CLASS = "Official status needs a Ryoku organization member or maintainer approval. Promoting a community item requires a maintainer."
+OFFICIAL_CLAIM = "New official = true claims require an authorized Official contribution"
 
 
 @dataclass(frozen=True)
@@ -159,9 +161,9 @@ def evaluate(
         problems.append("Classification must be exactly community or official")
     origin = "official" if requested == "official" and official_allowed else "community"
     if requested == "official" and not official_allowed:
-        problems.append("Official status needs a Ryoku organization member or maintainer approval. Promoting a community item requires a maintainer.")
+        problems.append(OFFICIAL_CLASS)
     if official_promotions and (not official_allowed or requested != "official"):
-        problems.append("New official = true claims require an authorized Official contribution")
+        problems.append(OFFICIAL_CLAIM)
     content = _fields(sections.get("content declaration", ""), problems)
     adult = bool(re.search(r"(?im)^[ \t]*Adult content[ \t]*:[ \t`]*yes\b", visible))
     sensitive = content.get("extreme hate content", "").casefold() == "review"
