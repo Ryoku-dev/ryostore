@@ -1,0 +1,17 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+Internet Angel (Windose 20) — Ryoku Subshell
+
+Bundled Fonts:
+1. PixelMplus10 (PixelMplus10-Regular.ttf, PixelMplus10-Bold.ttf)
+   Author: itouhiro / M+ FONTS PROJECT
+   License: M+ FONT LICENSE (qml/assets/fonts/LICENSE_E)
+
+2. Press Start 2P (PressStart2P-Regular.ttf)
+   Author: CodeMan38
+   License: SIL Open Font License 1.1 (qml/assets/fonts/OFL-PressStart2P.txt)
+
+Visual Assets:
+- Sprites, room backgrounds, icons, stickers, and UI references originate from
+  NEEDY STREAMER OVERDOSE / NEEDY GIRL OVERDOSE (WSS playground / Xemono).
+- All QML window chrome, taskbar geometry, services, shaders, and Ryoku
+  integration code are original GPL-3.0-only code for Ryoku v2 (Hyperion).

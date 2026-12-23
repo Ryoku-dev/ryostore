@@ -117,13 +117,13 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/macshell/MacBar.qml
 
 - L173 `+ &quot;, touchpad = { natural_scroll = &quot; + b(tpNatural) + &quot;, tap_to_click = &quot; + b(tpTap) + &quot;, disable_while_typing = &quot; + b(tpDwt)`; keys: dynamic (2ea9f24516c72d9c)
-- L2681 `+ &quot;fail() { m=$(printf &#x27;%s\\n&#x27; \&quot;$1\&quot; \| grep -iE &#x27;fail\|error\|not available\|timeout\|rejected\|canceled&#x27; \| tail -n1); &quot;`; keys: dynamic (775a5199a35fa8d3)
-- L3151 `IpcHandler {`; keys: dynamic (1909b6d4ea3cf927)
-- L3160 `IpcHandler {`; keys: dynamic (fcd52d020ee44026)
-- L3169 `IpcHandler {`; keys: dynamic (49144ca487375c0b)
-- L3837 `IpcHandler {`; keys: dynamic (ba54983b872c0de7)
-- L4782 `IpcHandler {`; keys: dynamic (be135260d8545e0a)
-- L4937 `IpcHandler {`; keys: dynamic (9166e5d65072e0ff)
+- L2637 `+ &quot;fail() { m=$(printf &#x27;%s\\n&#x27; \&quot;$1\&quot; \| grep -iE &#x27;fail\|error\|not available\|timeout\|rejected\|canceled&#x27; \| tail -n1); &quot;`; keys: dynamic (775a5199a35fa8d3)
+- L3107 `IpcHandler {`; keys: dynamic (1909b6d4ea3cf927)
+- L3116 `IpcHandler {`; keys: dynamic (fcd52d020ee44026)
+- L3125 `IpcHandler {`; keys: dynamic (49144ca487375c0b)
+- L3793 `IpcHandler {`; keys: dynamic (ba54983b872c0de7)
+- L4738 `IpcHandler {`; keys: dynamic (be135260d8545e0a)
+- L4893 `IpcHandler {`; keys: dynamic (9166e5d65072e0ff)
 
 ### qml/macshell/MacDock.qml
 

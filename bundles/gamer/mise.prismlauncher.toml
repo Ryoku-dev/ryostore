@@ -1,0 +1,3 @@
+[bootstrap.packages]
+"pacman:prismlauncher" = { env = "pacman" }
+"flatpak:org.prismlauncher.PrismLauncher" = { env = ["dnf", "xbps"] }

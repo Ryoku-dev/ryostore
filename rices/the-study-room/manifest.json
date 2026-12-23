@@ -1,0 +1,81 @@
+{
+  "category": "rices",
+  "destination": "ryoku/rices/the-study-room",
+  "files": [
+    {
+      "destination": "emblem.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "45c221c0d84f5de15947af42d4e3438538e2e69ec7057340c586a46f19968b08",
+      "size": 200478,
+      "source": "emblem.png"
+    },
+    {
+      "destination": "hero.jpg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "72f0da2944d048617ee38985281f1c9e7a9f0665539cff7079fb9c1705085900",
+      "size": 430346,
+      "source": "hero.jpg"
+    },
+    {
+      "destination": "item.toml",
+      "install": false,
+      "mode": "0644",
+      "sha256": "97fe8de41256a99ea67cb3d4f7c952a575e8de534b6448f3a24769de288191db",
+      "size": 508,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4453718c41fb117fb28e46a42841021299d002e6a8d3eee320e441b586266173",
+      "size": 93222,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "profilehero.gif",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8f9f85c590883e17f27eb3bcde7950fcee45212222b7d8499345d55fce6e569a",
+      "size": 128785,
+      "source": "profilehero.gif"
+    },
+    {
+      "destination": "rice.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bfe9b8746028873146560f69d6945a82a5c38d3db2d8d20c3967405a0d5a8f02",
+      "size": 192791,
+      "source": "rice.json"
+    },
+    {
+      "destination": "screenshots/1.webp",
+      "install": false,
+      "mode": "0644",
+      "sha256": "752faacfbbe2667436e2ebc907140600d6e6d471deff069944bc34aa4706b054",
+      "size": 106624,
+      "source": "screenshots/1.webp"
+    },
+    {
+      "destination": "screenshots/2.webp",
+      "install": false,
+      "mode": "0644",
+      "sha256": "7db7d13c6353f1b77773abb08d116dfbea4ef7b414bde1ddc842ced574fa158d",
+      "size": 41484,
+      "source": "screenshots/2.webp"
+    },
+    {
+      "destination": "wall.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "64113f9bf7f954837bcc2d1635aaa3ae6956f74e68cde5e7e83e24421186e6d9",
+      "size": 133098,
+      "source": "wall.webp"
+    }
+  ],
+  "id": "the-study-room",
+  "schema": 1,
+  "version": "1.0.0"
+}
