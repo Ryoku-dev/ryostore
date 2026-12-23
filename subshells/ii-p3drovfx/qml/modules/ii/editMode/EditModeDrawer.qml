@@ -669,7 +669,7 @@ Item {
         if (root.page === "desktopApps")
             return Translation.tr("Add apps to desktop");
         if (root.page === "desktopIcons")
-            return Translation.tr("Desktop icons");
+            return Translation.tr("Icons & widgets");
         if (root.page.startsWith("category:"))
             return root.widgetGroupByKey(root.page.substring(9))?.title ?? Translation.tr("Widgets");
         if (root.page.startsWith("apps:"))
@@ -1088,8 +1088,8 @@ Item {
                         first: true
                         last: true
                         symbol: "grid_view"
-                        title: Translation.tr("Desktop icons")
-                        subtitle: Translation.tr("Size, spacing, labels and badges")
+                        title: Translation.tr("Icons & widgets")
+                        subtitle: Translation.tr("Locks, size, spacing, labels and badges")
                         valueText: `${Config.options.background.desktopIconScale ?? 1}×`
                         trailingKind: "chevron"
                         onActivated: root.openPage("desktopIcons")

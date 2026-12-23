@@ -23,10 +23,12 @@ ContentPage {
                     p.activeSubPage = Qt.resolvedUrl(BarPages.byId[componentId]);
                     return;
                 } else if (compInfo.pageId) {
-                    var win = root.QsWindow.window;
+                    var win = root.QsWindow.window?.settingsController;
                     if (win && win.pageIndexById) {
-                        win.currentPage = win.pageIndexById(compInfo.pageId);
-                        p.activeSubPage = "";
+                        const index = win.pageIndexById(compInfo.pageId);
+                        if (index === win.currentPage)
+                            p.activeSubPage = "";
+                        win.openDestination(index, "", "");
                         return;
                     }
                 }

@@ -4,6 +4,7 @@ import "../.."
 import "../../../modules/common"
 import "../../../modules/common/widgets"
 import "../../../modules/common/functions"
+import ".."
 import QtQuick
 import QtQuick.Layouts
 import Quickshell

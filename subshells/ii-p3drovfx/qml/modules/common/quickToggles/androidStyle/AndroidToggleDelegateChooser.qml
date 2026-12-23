@@ -1,5 +1,14 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+// Not used here: Quickshell only writes a qmldir for folders its import scan reaches, and the
+// files below are loaded by URL. Without these, stock Quickshell cannot resolve a tile's
+// same-folder types (ResourceMetricRequests, CalendarEventRows, ...).
+import "battery"
+import "calendar"
+import "media"
+import "resources"
+import "sports"
+import "weather"
 
 /**
  * URL-based delegate loader for AndroidQuickPanel.
