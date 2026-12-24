@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import "../../config"
-import "../../port/core/Scheme"
 import "../../components"
 import "../../services"
 import "center"
@@ -30,7 +29,7 @@ ColumnLayout {
         Layout.alignment: Qt.AlignHCenter
 
         text: Time.format("dddd • d MMM").toUpperCase()
-        color: Colours.palette.onSurface
+        color: Colours.palette.m3onSurface
         font: Tokens.font.title.builders.medium.weight(Font.DemiBold).build()
     }
 

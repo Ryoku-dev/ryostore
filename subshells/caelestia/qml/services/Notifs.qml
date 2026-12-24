@@ -3,21 +3,24 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Notifications
 import "../port/core"
 import "../config"
 import "../port/i18n"
-import "../port/models"
 import "../port/state"
 import "../components/misc"
 import "."
+import "../utils"
 
 Singleton {
     id: root
 
-    readonly property alias store: store
-    readonly property alias list: store.notifs
-    readonly property alias groups: store.groups
+    property list<NotifData> list: []
+    readonly property list<NotifData> notClosed: list.filter(n => !n.closed)
+    readonly property list<NotifData> popups: list.filter(n => n.popup)
+
+    property bool loaded
 
     function hasFullscreen(): bool {
         for (const monitor of Hypr.monitors.values) {
@@ -28,7 +31,16 @@ Singleton {
     }
 
     function shouldShowPopup(): bool {
-        return !PersistentState.doNotDisturb && !ShellState.anySidebarOpen();
+        if (PersistentState.doNotDisturb || ShellState.anySidebarOpen())
+            return false;
+        if (GlobalConfig.notifs.fullscreen === NotifsFullscreen.Off && hasFullscreen())
+            return false;
+        return true;
+    }
+
+    onListChanged: {
+        if (loaded)
+            saveTimer.restart();
     }
 
     Connections {
@@ -45,8 +57,24 @@ Singleton {
         target: PersistentState
     }
 
-    NotifStore {
-        id: store
+    Timer {
+        id: saveTimer
+
+        interval: 1000
+        onTriggered: storage.setText(JSON.stringify(root.notClosed.map(n => ({
+                    time: n.time,
+                    id: n.id,
+                    summary: n.summary,
+                    body: n.body,
+                    appIcon: n.appIcon,
+                    appName: n.appName,
+                    image: n.image,
+                    expireTimeout: n.expireTimeout,
+                    urgency: n.urgency,
+                    resident: n.resident,
+                    hasActionIcons: n.hasActionIcons,
+                    actions: n.actions
+                }))))
     }
 
     NotificationServer {
@@ -59,9 +87,44 @@ Singleton {
         bodyMarkupSupported: true
         imageSupported: true
         persistenceSupported: true
-        extraHints: ["x-caelestia-actions"]
 
-        onNotification: notif => store.add(notif, root.shouldShowPopup())
+        onNotification: notif => {
+            notif.tracked = true;
+
+            const comp = notifComp.createObject(root, {
+                popup: root.shouldShowPopup(),
+                notification: notif
+            });
+            root.list = [comp, ...root.list];
+        }
+    }
+
+    FileView {
+        id: storage
+
+        printErrors: false
+        path: `${Paths.state}/notifs.json`
+        onLoaded: {
+            const data = JSON.parse(text());
+            for (const notif of data) {
+                const properties = Object.assign({}, notif);
+
+                // Backwards compatibility for old notifications
+                if (properties.notificationId === undefined && properties.id !== undefined)
+                    properties.notificationId = properties.id;
+
+                delete properties.id;
+                root.list.push(notifComp.createObject(root, properties));
+            }
+            root.list.sort((a, b) => b.time - a.time);
+            root.loaded = true;
+        }
+        onLoadFailed: err => {
+            if (err === FileViewError.FileNotFound) {
+                root.loaded = true;
+                Qt.callLater(() => setText("[]"));
+            }
+        }
     }
 
     // qmllint disable unresolved-type
@@ -69,7 +132,10 @@ Singleton {
         // qmllint enable unresolved-type
         name: "clearNotifs"
         description: "Clear all notifications"
-        onPressed: store.clear()
+        onPressed: {
+            for (const notif of root.list.slice())
+                notif.close();
+        }
     }
 
     // qmllint disable unresolved-type
@@ -82,9 +148,10 @@ Singleton {
         }
     }
 
-    InternalIpc.Handler {
+    IpcHandler {
         function clear(): void {
-            store.clear();
+            for (const notif of root.list.slice())
+                notif.close();
         }
 
         function isDndEnabled(): bool {
@@ -104,5 +171,11 @@ Singleton {
         }
 
         target: "notifs"
+    }
+
+    Component {
+        id: notifComp
+
+        NotifData {}
     }
 }

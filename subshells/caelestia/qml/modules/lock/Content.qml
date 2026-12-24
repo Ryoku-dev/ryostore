@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import "../../config"
-import "../../port/core/Scheme"
 import "../../components"
+import "../../services"
 
 RowLayout {
     id: root
@@ -53,7 +53,7 @@ RowLayout {
 
             bottomRightRadius: Tokens.rounding.extraLarge
             radius: Tokens.rounding.medium
-            color: Colours.tPalette.surfaceContainer
+            color: Colours.tPalette.m3surfaceContainer
 
             NotifDock {
                 lock: root.lock

@@ -1,6 +1,5 @@
 import QtQuick
 import "../../../config"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../services"
 
@@ -22,7 +21,7 @@ Item {
 
         animate: true
         text: Weather.icon
-        color: Colours.palette.secondary
+        color: Colours.palette.m3secondary
         fontStyle: Tokens.font.icon.builders.extraLarge.scale(1.6).build()
     }
 
@@ -40,7 +39,7 @@ Item {
 
             animate: true
             text: Weather.temp
-            color: Colours.palette.primary
+            color: Colours.palette.m3primary
             font: Tokens.font.headline.builders.medium.width(110).weight(Font.DemiBold).build()
         }
 

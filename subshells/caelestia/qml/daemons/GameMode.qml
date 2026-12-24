@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import "../port/core"
 import "../config"
 import "../port/i18n"
@@ -44,7 +45,7 @@ Scope {
         target: Hypr
     }
 
-    InternalIpc.Handler {
+    IpcHandler {
         function isEnabled(): bool {
             return RuntimeState.gameMode;
         }
