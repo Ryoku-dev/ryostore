@@ -155,7 +155,7 @@ Singleton {
 
     /// env name -> { value, file, line } for the last hand-written hl.env above the region.
     /// Only custom/env.lua is read here; what hyprland/env.lua sets before it, and what
-    /// hyprland/variables.lua sets after it, are the Cursor & icons page's own business.
+    /// hyprland/variables.lua sets after it, are the Environment tab's own business.
     property var inheritedEnv: ({})
 
     /// device name -> the spec this page wrote for it, for the per-device cards.
@@ -253,10 +253,7 @@ Singleton {
         writeProc.result = null;
         writeProc.payload = "";
         writeProc.stderrText = "";
-        // A full collection here stalls the next Settings page on every
-        // departure. The standalone engine collects its discarded objects.
-        if (Quickshell.env("II_SETTINGS_APP") !== "1")
-            gc();
+        gc();
     }
 
     Timer {

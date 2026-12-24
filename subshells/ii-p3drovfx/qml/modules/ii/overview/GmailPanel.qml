@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import "../../.."
 import "../../common"
 import "../../common/widgets"
 import "../../../services"

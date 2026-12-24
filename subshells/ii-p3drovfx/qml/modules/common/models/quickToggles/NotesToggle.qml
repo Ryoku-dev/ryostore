@@ -18,7 +18,7 @@ QuickToggleModel {
 
     mainAction: () => {
         GlobalStates.sidebarRightOpen = false;
-        GlobalStates.toggleNotesApp();
+        GlobalStates.notesAppOpen = !GlobalStates.notesAppOpen;
     }
 
     tooltipText: Translation.tr("Notes")

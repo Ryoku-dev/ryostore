@@ -644,14 +644,9 @@ RippleButton {
                         readonly property real size: root.expressive ? 44 : 36
                         // Expressive rows stand app and symbol icons on a shape
                         // instead of the clipping circle.
-                        readonly property bool isShellLogoImage: root.iconType === LauncherSearchResult.IconType.Image
-                            && String(root.entry?.id ?? "").startsWith("shell:")
-                        readonly property bool isShellMonoLogo: isShellLogoImage
-                            && (root.iconName.includes("-mono.") || root.iconName.includes("-symbolic."))
                         readonly property bool onShape: root.expressive
                             && (root.iconType === LauncherSearchResult.IconType.System
-                                || root.iconType === LauncherSearchResult.IconType.Material
-                                || isShellLogoImage)
+                                || root.iconType === LauncherSearchResult.IconType.Material)
                         // Lifts past its size on the overshooting accent curve and
                         // settles at a slightly larger resting size while selected.
                         transform: Scale {
@@ -667,21 +662,9 @@ RippleButton {
                         // instead of poking out past it.
                         // Shape is state: a circle at rest morphs into a
                         // scalloped cookie in primary when the row is selected.
-                        // Plain circle at rest (zero Canvas cost); MaterialShape
-                        // Canvas only loads while selected or morphing back.
-                        Rectangle {
-                            anchors.fill: parent
-                            radius: width / 2
-                            visible: iconContainer.onShape && !shapeMorphLoader.active
-                            color: root.isBuiltinItem
-                                ? Appearance.colors.colTertiaryContainerActive
-                                : Appearance.colors.colSurfaceContainerHighest
-                        }
-
                         Loader {
-                            id: shapeMorphLoader
                             anchors.fill: parent
-                            active: iconContainer.onShape && ((root.isSelected && !root.actionPanelOpen) || root.selectionProgress > 0.01)
+                            active: iconContainer.onShape
                             visible: active
                             sourceComponent: Component {
                                 MaterialShape {
@@ -714,35 +697,29 @@ RippleButton {
                             }
                         }
 
-                        Loader {
+                        ClippingRectangle {
                             anchors.fill: parent
-                            active: root.iconType === LauncherSearchResult.IconType.System && !iconContainer.onShape
-                            visible: active
-                            sourceComponent: Component {
-                                ClippingRectangle {
-                                    anchors.fill: parent
-                                    radius: width / 2
-                                    color: ColorUtils.mix(Appearance.colors.colPrimaryContainer, Appearance.colors.colSurfaceContainerHighest, root.actionPanelOpen ? 1 : root.selectionProgress)
+                            visible: root.iconType === LauncherSearchResult.IconType.System && !iconContainer.onShape
+                            radius: width / 2
+                            color: ColorUtils.mix(Appearance.colors.colPrimaryContainer, Appearance.colors.colSurfaceContainerHighest, root.actionPanelOpen ? 1 : root.selectionProgress)
 
-                                    IconImage {
-                                        source: Quickshell.iconPath(root.iconName, "image-missing")
-                                        anchors.centerIn: parent
-                                        implicitSize: Math.round(parent.width * 0.84)
-                                        smooth: true
-                                        // Rasterizing an app icon (usually an SVG) on the
-                                        // UI thread cost about a millisecond per row every
-                                        // time typing brought a new app into view. An icon
-                                        // already in the pixmap cache still shows at once.
-                                        asynchronous: true
-                                    }
-                                }
+                            IconImage {
+                                source: Quickshell.iconPath(root.iconName, "image-missing")
+                                anchors.centerIn: parent
+                                implicitSize: Math.round(parent.width * 0.84)
+                                smooth: true
+                                // Rasterizing an app icon (usually an SVG) on the
+                                // UI thread cost about a millisecond per row every
+                                // time typing brought a new app into view. An icon
+                                // already in the pixmap cache still shows at once.
+                                asynchronous: true
                             }
                         }
 
                         MaterialSymbol {
                             anchors.centerIn: parent
                             visible: root.iconType === LauncherSearchResult.IconType.Material
-                                || (root.iconType === LauncherSearchResult.IconType.Image && !(resultImageLoader.item?.imageReady ?? false))
+                                || (root.iconType === LauncherSearchResult.IconType.Image && resultImage.status !== Image.Ready)
                             text: root.iconType === LauncherSearchResult.IconType.Image
                                 ? (root.fallbackIconName.length > 0 ? root.fallbackIconName : "link")
                                 : root.materialSymbol
@@ -760,41 +737,32 @@ RippleButton {
                         }
 
                         // Rounded so a photo reads as part of the row rather than
-                        // a rectangle dropped into it. Loaded only for image rows.
-                        Loader {
-                            id: resultImageLoader
+                        // a rectangle dropped into it.
+                        ClippingRectangle {
                             anchors.centerIn: parent
-                            active: root.iconType === LauncherSearchResult.IconType.Image
-                            visible: active && (item?.imageReady ?? false)
-                            sourceComponent: Component {
-                                ClippingRectangle {
-                                    readonly property bool imageReady: resultImage.status === Image.Ready
-                                    implicitWidth: iconContainer.isShellLogoImage ? 28 : 32
-                                    implicitHeight: iconContainer.isShellLogoImage ? 28 : 32
-                                    color: "transparent"
-                                    radius: iconContainer.isShellLogoImage ? 0 : Appearance.rounding.verysmall
+                            implicitWidth: 32
+                            implicitHeight: 32
+                            visible: root.iconType === LauncherSearchResult.IconType.Image
+                                && resultImage.status === Image.Ready
+                            color: "transparent"
+                            radius: Appearance.rounding.verysmall
 
-                                    StyledImage {
-                                        id: resultImage
-                                        anchors.fill: parent
-                                        // Without a source size Qt decodes the file at full
-                                        // resolution to paint 32 pixels — a wallpaper hit
-                                        // would cost tens of megabytes per row.
-                                        sourceSize.width: 64
-                                        sourceSize.height: 64
-                                        source: root.iconName
-                                        fillMode: iconContainer.isShellLogoImage ? Image.PreserveAspectFit : Image.PreserveAspectCrop
-                                        asynchronous: true
-                                        cache: !iconContainer.isShellLogoImage
-                                        // Monochrome shell logos are tinted to the light glyph tone; when the
-                                        // selected Cookie badge turns colPrimary, invert them to colOnPrimary
-                                        // so they match MaterialSymbol contrast instead of blending in.
-                                        layer.enabled: iconContainer.isShellMonoLogo && iconContainer.onShape && root.isSelected && !root.actionPanelOpen
-                                        layer.effect: ColorOverlay {
-                                            color: Appearance.colors.colOnPrimary
-                                        }
-                                    }
-                                }
+                            StyledImage {
+                                id: resultImage
+                                anchors.fill: parent
+                                // Without a source size Qt decodes the file at full
+                                // resolution to paint 32 pixels — a wallpaper hit
+                                // would cost tens of megabytes per row.
+                                sourceSize.width: 64
+                                sourceSize.height: 64
+                                // Not `visible ? …`: the parent stays hidden until the
+                                // image is Ready, so reading effective visibility
+                                // here never let the load start.
+                                visible: root.iconType === LauncherSearchResult.IconType.Image
+                                source: root.iconType === LauncherSearchResult.IconType.Image ? root.iconName : ""
+                                fillMode: Image.PreserveAspectCrop
+                                asynchronous: true
+                                cache: true
                             }
                         }
 
@@ -919,15 +887,11 @@ RippleButton {
                                 textFormat: Text.StyledText
                                 readonly property bool monospaced: root.fontType === "monospace" || root.contentType === "json"
                                 font.pixelSize: root.expressive ? Appearance.font.pixelSize.normal : Appearance.font.pixelSize.small
-                                font.family: monospaced ? Appearance.font.family.monospace : Appearance.font.family.main
+                                font.family: monospaced ? Appearance.font.family.monospace : root.expressive ? Appearance.font.family.title : Appearance.font.family.main
                                 // Weight eases up with the arrival accent instead
                                 // of swapping to bold.
-                                // Reuse shell-wide variableAxes presets so Qt reuses existing
-                                // FreeType font faces instead of mmapping fresh 2-4 MB copies.
                                 font.variableAxes: root.expressive && !monospaced
-                                    ? (root.selectionAccent > 0.5
-                                        ? Appearance.font.variableAxes.titleRounded
-                                        : Appearance.font.variableAxes.rounded)
+                                    ? ({ "wght": Appearance.font.variableAxes.blend(480, 700, root.selectionAccent), "ROND": 100 })
                                     : Appearance.font.variableAxes.main
                                 color: root.colForeground
                                 horizontalAlignment: Text.AlignLeft
@@ -950,7 +914,7 @@ RippleButton {
                                     : root.colSubtextForeground
                                 font.pixelSize: Appearance.font.pixelSize.smaller
                                 font.family: Appearance.font.family.main
-                                font.weight: root.expressive ? Font.Medium : Font.Normal
+                                font.weight: root.expressive ? Font.Bold : Font.Normal
                                 opacity: root.expressive ? 1.0 : root.isSelected ? 0.7 : (root.isBuiltinItem ? 1.0 : 0.7)
                                 visible: root.itemType && root.itemType != Translation.tr("App") && !root.entry?.isMath
                             }
@@ -1034,7 +998,7 @@ RippleButton {
                         }
 
                         Loader {
-                            active: root.cliphistRawString.length > 0 && (root.entry?.isCliphistImage === true || /^\d+\t\[\[.*binary data.*\d+x\d+.*\]\]$/.test(root.cliphistRawString))
+                            active: root.cliphistRawString && Cliphist.entryIsImage(root.cliphistRawString)
                             sourceComponent: CliphistImage {
                                 Layout.fillWidth: true
                                 entry: root.cliphistRawString
@@ -1119,7 +1083,7 @@ RippleButton {
                                         text: root.itemClickActionName
                                         elide: Text.ElideRight
                                         font.pixelSize: Appearance.font.pixelSize.smaller
-                                        font.weight: Font.Medium
+                                        font.weight: Font.DemiBold
                                         color: Appearance.colors.colOnPrimary
                                     }
 
@@ -1182,7 +1146,7 @@ RippleButton {
 
             Repeater {
                 id: actionRepeater
-                model: (root.actionPanelOpen || root.actionProgress > 0.001) ? root.allActionItems : []
+                model: root.allActionItems
 
                 delegate: Rectangle {
                     id: actionBtn

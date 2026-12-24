@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
-import ".."
 import "../modules/common"
 import "../modules/common/functions"
 import "."
