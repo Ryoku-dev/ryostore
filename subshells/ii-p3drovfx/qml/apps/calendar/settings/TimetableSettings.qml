@@ -83,6 +83,13 @@ AppSettingsPage {
             onToggled: value => Config.setShellOption("calendar.timetable.proximityColorGradient", value)
         }
         AppToggleRow {
+            symbol: "auto_mode"
+            title: Translation.tr("Dashboard automations")
+            description: Translation.tr("Starts the focus timer when a linked event begins and keeps habit reminders, even with the app closed.")
+            checked: Config.options.calendar?.dashboard?.automations ?? true
+            onToggled: value => Config.setShellOption("calendar.dashboard.automations", value)
+        }
+        AppToggleRow {
             symbol: "sports_score"
             title: Translation.tr("Show sports events")
             description: Translation.tr("Shows read-only ESPN games in the Timetable alongside calendar events.")
@@ -102,6 +109,13 @@ AppSettingsPage {
             description: Translation.tr("Projects birthdays from the phone's contacts as read-only entries without adding calendar events.")
             checked: root.timetable.birthdays.enable
             onToggled: value => Config.setShellOption("calendar.timetable.birthdays.enable", value)
+        }
+        AppToggleRow {
+            symbol: "bedtime"
+            title: Translation.tr("Show bedtime on the timeline")
+            description: Translation.tr("Shades wind-down and the night in the week and day views, on the evenings bedtime applies to.")
+            checked: root.timetable.bedtimeBand?.enable ?? true
+            onToggled: value => Config.setShellOption("calendar.timetable.bedtimeBand.enable", value)
         }
     }
 

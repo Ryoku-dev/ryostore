@@ -1,0 +1,1135 @@
+{
+  "conflicts": [
+    {
+      "path": "GlobalStates.qml",
+      "reason": "65 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/GlobalStates.qml"
+    },
+    {
+      "path": "SettingsWindow.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/SettingsWindow.qml"
+    },
+    {
+      "path": "apps/calculator.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/calculator.qml"
+    },
+    {
+      "path": "apps/calendar.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/calendar.qml"
+    },
+    {
+      "path": "apps/calendar/TimetableBlockGrab.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/apps/calendar/qmldir; update both by hand",
+      "target": "qml/apps/calendar/TimetableBlockGrab.qml"
+    },
+    {
+      "path": "apps/calendar/TimetableCurrentTime.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/apps/calendar/qmldir; update both by hand",
+      "target": "qml/apps/calendar/TimetableCurrentTime.qml"
+    },
+    {
+      "path": "apps/calendar/TimetableDayColumn.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/apps/calendar/qmldir; update both by hand",
+      "target": "qml/apps/calendar/TimetableDayColumn.qml"
+    },
+    {
+      "path": "apps/calendar/TimetableEdgeGrab.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/apps/calendar/qmldir; update both by hand",
+      "target": "qml/apps/calendar/TimetableEdgeGrab.qml"
+    },
+    {
+      "path": "apps/calendar/TimetableGesture.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/apps/calendar/qmldir; update both by hand",
+      "target": "qml/apps/calendar/TimetableGesture.qml"
+    },
+    {
+      "path": "apps/calendar/TimetableGestureLayer.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/apps/calendar/qmldir; update both by hand",
+      "target": "qml/apps/calendar/TimetableGestureLayer.qml"
+    },
+    {
+      "path": "apps/calendar/TimetableGrid.qml",
+      "reason": "not allowed by the store's checks: repeating 16 ms Timer whose running (root.selection !== null) is not bound to visibility or activity; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/calendar/TimetableGrid.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/calendar/TimetableGrid.qml"
+    },
+    {
+      "path": "apps/calendar/TimetableTimeColumn.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/apps/calendar/qmldir; update both by hand",
+      "target": "qml/apps/calendar/TimetableTimeColumn.qml"
+    },
+    {
+      "path": "apps/camera.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/camera.qml"
+    },
+    {
+      "path": "apps/camera/CameraStore.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/camera/CameraStore.qml\", \"key\": \"loopbackPollTimer\"} with a reason in tools/behaviour-allowlist.json (Timer loopbackPollTimer)",
+      "target": "qml/apps/camera/CameraStore.qml"
+    },
+    {
+      "path": "apps/clock.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/clock.qml"
+    },
+    {
+      "path": "apps/email.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/email.qml"
+    },
+    {
+      "path": "apps/filemanager.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/filemanager.qml"
+    },
+    {
+      "path": "apps/gallery.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/gallery.qml"
+    },
+    {
+      "path": "apps/modules/common/draw/DrawCanvas.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/modules/common/draw/DrawCanvas.qml",
+      "target": "qml/apps/modules/common/draw/DrawCanvas.qml"
+    },
+    {
+      "path": "apps/modules/common/draw/DrawSurface.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/modules/common/draw/DrawSurface.qml",
+      "target": "qml/apps/modules/common/draw/DrawSurface.qml"
+    },
+    {
+      "path": "apps/modules/common/draw/StrokeGeometry.js",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/modules/common/draw/StrokeGeometry.js",
+      "target": "qml/apps/modules/common/draw/StrokeGeometry.js"
+    },
+    {
+      "path": "apps/modules/common/utils",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/modules/common/utils",
+      "target": "qml/apps/modules/common/utils"
+    },
+    {
+      "path": "apps/modules/ii/contextMenu",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/modules/ii/contextMenu",
+      "target": "qml/apps/modules/ii/contextMenu"
+    },
+    {
+      "path": "apps/modules/ii/editMode/EditDragArea.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/modules/ii/editMode/EditDragArea.qml",
+      "target": "qml/apps/modules/ii/editMode/EditDragArea.qml"
+    },
+    {
+      "path": "apps/modules/ii/editMode/EditPanelRow.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/modules/ii/editMode/EditPanelRow.qml",
+      "target": "qml/apps/modules/ii/editMode/EditPanelRow.qml"
+    },
+    {
+      "path": "apps/music.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/music.qml"
+    },
+    {
+      "path": "apps/music/nowplaying/MediaModeLyrics.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/music/nowplaying/MediaModeLyrics.qml",
+      "target": "qml/apps/music/nowplaying/MediaModeLyrics.qml"
+    },
+    {
+      "path": "apps/music/nowplaying/shaders/lyricsBlur.frag.qsb",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/music/nowplaying/shaders/lyricsBlur.frag.qsb",
+      "target": "qml/apps/music/nowplaying/shaders/lyricsBlur.frag.qsb"
+    },
+    {
+      "path": "apps/music/tests/base.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/base.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/base.qml"
+    },
+    {
+      "path": "apps/music/tests/catalog_index.qml",
+      "reason": "not allowed by the store's checks: repeating 20 ms Timer whose running (!win.done) is not bound to visibility or activity; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/catalog_index.qml\", \"key\": \"driver\"} with a reason in tools/behaviour-allowlist.json (Timer driver)",
+      "target": "qml/apps/music/tests/catalog_index.qml"
+    },
+    {
+      "path": "apps/music/tests/centering.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/centering.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/centering.qml"
+    },
+    {
+      "path": "apps/music/tests/cover_motion.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/cover_motion.qml\", \"key\": \"driver\"} with a reason in tools/behaviour-allowlist.json (Timer driver)",
+      "target": "qml/apps/music/tests/cover_motion.qml"
+    },
+    {
+      "path": "apps/music/tests/familiar.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/familiar.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/familiar.qml"
+    },
+    {
+      "path": "apps/music/tests/home_feed.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/home_feed.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/home_feed.qml"
+    },
+    {
+      "path": "apps/music/tests/integrations.qml",
+      "reason": "not allowed by the store's checks: repeating 50 ms Timer whose running (!win.finished) is not bound to visibility or activity; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/integrations.qml\", \"key\": \"driver\"} with a reason in tools/behaviour-allowlist.json (Timer driver)",
+      "target": "qml/apps/music/tests/integrations.qml"
+    },
+    {
+      "path": "apps/music/tests/motion.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/motion.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/motion.qml"
+    },
+    {
+      "path": "apps/music/tests/np_queue.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/np_queue.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/np_queue.qml"
+    },
+    {
+      "path": "apps/music/tests/np_stages.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/np_stages.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/np_stages.qml"
+    },
+    {
+      "path": "apps/music/tests/persistence.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/persistence.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/persistence.qml"
+    },
+    {
+      "path": "apps/music/tests/queue_session.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/queue_session.qml\", \"key\": \"stepper\"} with a reason in tools/behaviour-allowlist.json (Timer stepper)",
+      "target": "qml/apps/music/tests/queue_session.qml"
+    },
+    {
+      "path": "apps/music/tests/refresh.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/refresh.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/refresh.qml"
+    },
+    {
+      "path": "apps/music/tests/relief.qml",
+      "reason": "not allowed by the store's checks: repeating 100 ms Timer whose running (test.step < 0) is not bound to visibility or activity; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/relief.qml\", \"key\": \"Timer@3\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@3)",
+      "target": "qml/apps/music/tests/relief.qml"
+    },
+    {
+      "path": "apps/music/tests/shell_check.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/shell_check.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/shell_check.qml"
+    },
+    {
+      "path": "apps/music/tests/shot.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/shot.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/shot.qml"
+    },
+    {
+      "path": "apps/music/tests/sources.qml",
+      "reason": "not allowed by the store's checks: repeating 120 ms Timer whose running (!win.done && !win.failed) is not bound to visibility or activity; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/sources.qml\", \"key\": \"driver\"} with a reason in tools/behaviour-allowlist.json (Timer driver)",
+      "target": "qml/apps/music/tests/sources.qml"
+    },
+    {
+      "path": "apps/music/tests/stale_home.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/stale_home.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/stale_home.qml"
+    },
+    {
+      "path": "apps/music/tests/stats.qml",
+      "reason": "not allowed by the store's checks: repeating Timer with running: true; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/stats.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/stats.qml"
+    },
+    {
+      "path": "apps/music/tests/test_catalog_index.py",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/music/tests/test_catalog_index.py\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/music/tests/test_catalog_index.py"
+    },
+    {
+      "path": "apps/music/tests/test_cover_motion.py",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/music/tests/test_cover_motion.py\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/music/tests/test_cover_motion.py"
+    },
+    {
+      "path": "apps/music/tests/test_decades.py",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/music/tests/test_decades.py\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/music/tests/test_decades.py"
+    },
+    {
+      "path": "apps/music/tests/test_integrations.py",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/music/tests/test_integrations.py\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/music/tests/test_integrations.py"
+    },
+    {
+      "path": "apps/music/tests/test_mpris.py",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/music/tests/test_mpris.py\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/music/tests/test_mpris.py"
+    },
+    {
+      "path": "apps/music/tests/test_np_queue.py",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/music/tests/test_np_queue.py\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/music/tests/test_np_queue.py"
+    },
+    {
+      "path": "apps/music/tests/test_persistence.py",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/music/tests/test_persistence.py\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/music/tests/test_persistence.py"
+    },
+    {
+      "path": "apps/music/tests/test_queue_link.py",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/music/tests/test_queue_link.py\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/music/tests/test_queue_link.py"
+    },
+    {
+      "path": "apps/music/tests/test_queue_recommendations.py",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/music/tests/test_queue_recommendations.py\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/music/tests/test_queue_recommendations.py"
+    },
+    {
+      "path": "apps/music/tests/test_queue_session.py",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/music/tests/test_queue_session.py\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/music/tests/test_queue_session.py"
+    },
+    {
+      "path": "apps/music/tests/test_sources.py",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/music/tests/test_sources.py\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/music/tests/test_sources.py"
+    },
+    {
+      "path": "apps/music/tests/test_ux_integration.py",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/music/tests/test_ux_integration.py\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/music/tests/test_ux_integration.py"
+    },
+    {
+      "path": "apps/music/tests/toasts.qml",
+      "reason": "not allowed by the store's checks: repeating 50 ms Timer whose running (!!test.after) is not bound to visibility or activity; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/toasts.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/apps/music/tests/toasts.qml"
+    },
+    {
+      "path": "apps/music/tests/ux_integration.qml",
+      "reason": "not allowed by the store's checks: repeating 140 ms Timer whose running (!win.done && !win.failed) is not bound to visibility or activity; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/apps/music/tests/ux_integration.qml\", \"key\": \"driver\"} with a reason in tools/behaviour-allowlist.json (Timer driver)",
+      "target": "qml/apps/music/tests/ux_integration.qml"
+    },
+    {
+      "path": "apps/notes.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/notes.qml"
+    },
+    {
+      "path": "apps/notes/UsageActivityHeatmap.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/notes/UsageActivityHeatmap.qml",
+      "target": "qml/apps/notes/UsageActivityHeatmap.qml"
+    },
+    {
+      "path": "apps/programs.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/programs.qml"
+    },
+    {
+      "path": "apps/services/Ai.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/apps/services/Ai.qml"
+    },
+    {
+      "path": "apps/services/BirthdaysService.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/BirthdaysService.qml",
+      "target": "qml/apps/services/BirthdaysService.qml"
+    },
+    {
+      "path": "apps/services/CalculatorService.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (hyprctl); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"compositor\", \"file\": \"qml/apps/services/CalculatorService.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/apps/services/CalculatorService.qml"
+    },
+    {
+      "path": "apps/services/ContextMenus.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/ContextMenus.qml",
+      "target": "qml/apps/services/ContextMenus.qml"
+    },
+    {
+      "path": "apps/services/EmailService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/services/EmailService.qml"
+    },
+    {
+      "path": "apps/services/FileManagerService.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/apps/services/FileManagerService.qml"
+    },
+    {
+      "path": "apps/services/LatexRenderer.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/LatexRenderer.qml",
+      "target": "qml/apps/services/LatexRenderer.qml"
+    },
+    {
+      "path": "apps/services/NotesService.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/apps/services/NotesService.qml"
+    },
+    {
+      "path": "apps/services/SpacesService.qml",
+      "reason": "not allowed by the store's checks: '../modules/common/functions/SpaceLogic.js' may load one of qml/modules/common/functions/SpaceLogic.js, which part 'bar' does not hold; declare it with the row's include, [shell] barInclude or [shell] shared",
+      "target": "qml/apps/services/SpacesService.qml"
+    },
+    {
+      "path": "apps/services/SpecialDates.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/SpecialDates.qml",
+      "target": "qml/apps/services/SpecialDates.qml"
+    },
+    {
+      "path": "apps/services/VitalsTypes.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/VitalsTypes.qml",
+      "target": "qml/apps/services/VitalsTypes.qml"
+    },
+    {
+      "path": "apps/services/ai/AiTypingIndicator.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/ai/AiTypingIndicator.qml",
+      "target": "qml/apps/services/ai/AiTypingIndicator.qml"
+    },
+    {
+      "path": "apps/services/dates",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/dates",
+      "target": "qml/apps/services/dates"
+    },
+    {
+      "path": "apps/services/notes/NotesDocument.js",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/notes/NotesDocument.js",
+      "target": "qml/apps/services/notes/NotesDocument.js"
+    },
+    {
+      "path": "apps/services/notes/NotesDocumentFile.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/notes/NotesDocumentFile.qml",
+      "target": "qml/apps/services/notes/NotesDocumentFile.qml"
+    },
+    {
+      "path": "apps/services/notes/NotesLinkPreview.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/notes/NotesLinkPreview.qml",
+      "target": "qml/apps/services/notes/NotesLinkPreview.qml"
+    },
+    {
+      "path": "apps/services/notes/NotesMarkdown.js",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/notes/NotesMarkdown.js",
+      "target": "qml/apps/services/notes/NotesMarkdown.js"
+    },
+    {
+      "path": "apps/services/notes/NotesMigration.js",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/notes/NotesMigration.js",
+      "target": "qml/apps/services/notes/NotesMigration.js"
+    },
+    {
+      "path": "apps/services/notes/NotesRevisions.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/notes/NotesRevisions.qml",
+      "target": "qml/apps/services/notes/NotesRevisions.qml"
+    },
+    {
+      "path": "apps/services/notes/NotesSearchIndex.js",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/notes/NotesSearchIndex.js",
+      "target": "qml/apps/services/notes/NotesSearchIndex.js"
+    },
+    {
+      "path": "apps/services/notes/NotesShortcuts.js",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/notes/NotesShortcuts.js",
+      "target": "qml/apps/services/notes/NotesShortcuts.js"
+    },
+    {
+      "path": "apps/services/notes/NotesStore.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/notes/NotesStore.qml",
+      "target": "qml/apps/services/notes/NotesStore.qml"
+    },
+    {
+      "path": "apps/services/notes/NotesTemplates.js",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/notes/NotesTemplates.js",
+      "target": "qml/apps/services/notes/NotesTemplates.js"
+    },
+    {
+      "path": "apps/services/vitals",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/services/vitals",
+      "target": "qml/apps/services/vitals"
+    },
+    {
+      "path": "apps/settingsApp/.active-branch",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/settingsApp/.active-branch",
+      "target": "qml/apps/settingsApp/.active-branch"
+    },
+    {
+      "path": "apps/settingsApp/.active-commit",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/settingsApp/.active-commit",
+      "target": "qml/apps/settingsApp/.active-commit"
+    },
+    {
+      "path": "apps/settingsApp/.active-fork",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/settingsApp/.active-fork",
+      "target": "qml/apps/settingsApp/.active-fork"
+    },
+    {
+      "path": "apps/settingsApp/CONTRIBUTORS.json",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/settingsApp/CONTRIBUTORS.json",
+      "target": "qml/apps/settingsApp/CONTRIBUTORS.json"
+    },
+    {
+      "path": "apps/settingsApp/SettingsSession.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/settingsApp/SettingsSession.qml"
+    },
+    {
+      "path": "apps/settingsApp/SettingsWindow.qml",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/settingsApp/SettingsWindow.qml",
+      "target": "qml/apps/settingsApp/SettingsWindow.qml"
+    },
+    {
+      "path": "apps/settingsApp/assets",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/settingsApp/assets",
+      "target": "qml/apps/settingsApp/assets"
+    },
+    {
+      "path": "apps/settingsApp/defaults",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/settingsApp/defaults",
+      "target": "qml/apps/settingsApp/defaults"
+    },
+    {
+      "path": "apps/settingsApp/modules",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/settingsApp/modules",
+      "target": "qml/apps/settingsApp/modules"
+    },
+    {
+      "path": "apps/settingsApp/scripts",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/settingsApp/scripts",
+      "target": "qml/apps/settingsApp/scripts"
+    },
+    {
+      "path": "apps/settingsApp/services",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/settingsApp/services",
+      "target": "qml/apps/settingsApp/services"
+    },
+    {
+      "path": "apps/settingsApp/translations",
+      "reason": "Mapped upstream symlink/submodule refused: dots/.config/quickshell/ii/apps/settingsApp/translations",
+      "target": "qml/apps/settingsApp/translations"
+    },
+    {
+      "path": "apps/texteditor.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/texteditor.qml"
+    },
+    {
+      "path": "apps/texteditor/editor/TeHighlighterBridge.qml",
+      "reason": "not allowed by the store's checks: QML module 'TextEditorHighlighter' is not a platform module, a folder under one of [shell] modules, or listed in requires.qmlModules",
+      "target": "qml/apps/texteditor/editor/TeHighlighterBridge.qml"
+    },
+    {
+      "path": "apps/vitals.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/vitals.qml"
+    },
+    {
+      "path": "apps/weather.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/apps/weather.qml"
+    },
+    {
+      "path": "modules/common/Appearance.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/common/Appearance.qml"
+    },
+    {
+      "path": "modules/common/BarComponentRegistry.qml",
+      "reason": "not allowed by the store's checks: 'NotificationsButtonConfig.qml' may load one of qml/modules/settings/configs/widgets/NotificationsButtonConfig.qml, which part 'cheatsheet/ii-p3drovfx-cheatsheet', 'clipboard/ii-p3drovfx-clipboard', 'desktopWidgets/ii-p3drovfx-widgets', 'dock/ii-p3drovfx-dock', 'dock/ii-p3drovfx-tdock', 'launcher/ii-p3drovfx-search', 'launcher/ii-p3drovfx-tdrawer', 'launcher/ii-p3drovfx-wstart', 'lockscreen/ii-p3drovfx-lock', 'lockscreen/ii-p3drovfx-wlock', 'notification/ii-p3drovfx-notification', 'notification/ii-p3drovfx-wnotification', 'osd/ii-p3drovfx-osd', 'osd/ii-p3drovfx-wosd', 'overview/ii-p3drovfx-overview', 'overview/ii-p3drovfx-trecents', 'overview/ii-p3drovfx-wtaskview', 'polkit/ii-p3drovfx-polkit', 'polkit/ii-p3drovfx-wpolkit', 'powerMenu/ii-p3drovfx-session', 'powerMenu/ii-p3drovfx-wsession', 'recording/ii-p3drovfx-recording', 'sidebar/ii-p3drovfx-dashboard', 'sidebar/ii-p3drovfx-tshade', 'sidebar/ii-p3drovfx-waction', 'sidebar/ii-p3drovfx-wnotifications', 'wallpaperPicker/ii-p3drovfx-wallpapers' does not hold; declare it with the row's include, [shell] barInclude or [shell] shared",
+      "target": "qml/modules/common/BarComponentRegistry.qml"
+    },
+    {
+      "path": "modules/common/DevToolsRegistry.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/common/DevToolsRegistry.qml"
+    },
+    {
+      "path": "modules/common/PanelSchedule.qml",
+      "reason": "not allowed by the store's checks: repeating 8 ms Timer whose running (!root.hold && root.canGrant) is not bound to visibility or activity; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/modules/common/PanelSchedule.qml\", \"key\": \"Timer@3\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@3)",
+      "target": "qml/modules/common/PanelSchedule.qml"
+    },
+    {
+      "path": "modules/common/SettingsPageRegistry.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/common/SettingsPageRegistry.qml"
+    },
+    {
+      "path": "modules/common/panels/lock/LockScreen.qml",
+      "reason": "4 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/common/panels/lock/LockScreen.qml"
+    },
+    {
+      "path": "modules/common/utils/ScreenshotAction.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/common/utils/ScreenshotAction.qml"
+    },
+    {
+      "path": "modules/common/widgets/ContentSection.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/common/widgets/ContentSection.qml"
+    },
+    {
+      "path": "modules/ii/background/BackgroundRoot.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/ii/background/BackgroundRoot.qml"
+    },
+    {
+      "path": "modules/ii/background/blur/VideoEdgeBlur.qml",
+      "reason": "not allowed by the store's checks: QML module 'MpvWallpaper' is not a platform module, a folder under one of [shell] modules, or listed in requires.qmlModules",
+      "target": "qml/modules/ii/background/blur/VideoEdgeBlur.qml"
+    },
+    {
+      "path": "modules/ii/background/shortcuts/DesktopShortcuts.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/ii/background/shortcuts/DesktopShortcuts.qml"
+    },
+    {
+      "path": "modules/ii/background/widgets/AbstractBackgroundWidget.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/background/widgets/AbstractBackgroundWidget.qml"
+    },
+    {
+      "path": "modules/ii/bar/widgets/bluetooth/BluetoothDevicesWidget.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/bar/widgets/bluetooth/BluetoothDevicesWidget.qml"
+    },
+    {
+      "path": "modules/ii/cheatsheet/CheatsheetController.qml",
+      "reason": "3 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/ii/cheatsheet/CheatsheetController.qml"
+    },
+    {
+      "path": "modules/ii/cheatsheet/CheatsheetWorkspaces.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/cheatsheet/CheatsheetWorkspaces.qml"
+    },
+    {
+      "path": "modules/ii/cheatsheet/settings/TimetableSettings.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/cheatsheet/settings/TimetableSettings.qml"
+    },
+    {
+      "path": "modules/ii/dock/DockPhoneWidget.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/dock/DockPhoneWidget.qml"
+    },
+    {
+      "path": "modules/ii/dock/widgets/DockLivePreviewPicker.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/ii/dock/widgets/qmldir; update both by hand",
+      "target": "qml/modules/ii/dock/widgets/DockLivePreviewPicker.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/bubble/AuxiliaryBubbleContent.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/dynamicIsland/bubble/AuxiliaryBubbleContent.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/core/sources/AskpassSource.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/modules/ii/dynamicIsland/core/sources/AskpassSource.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/core/sources/ColorPickerSource.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/ii/dynamicIsland/core/sources/qmldir; update both by hand",
+      "target": "qml/modules/ii/dynamicIsland/core/sources/ColorPickerSource.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/core/sources/DisplayModesSource.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/ii/dynamicIsland/core/sources/qmldir; update both by hand",
+      "target": "qml/modules/ii/dynamicIsland/core/sources/DisplayModesSource.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/core/sources/OsdSource.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/ii/dynamicIsland/core/sources/qmldir; update both by hand",
+      "target": "qml/modules/ii/dynamicIsland/core/sources/OsdSource.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/core/sources/SearchSource.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/ii/dynamicIsland/core/sources/qmldir; update both by hand",
+      "target": "qml/modules/ii/dynamicIsland/core/sources/SearchSource.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/core/sources/SessionSource.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/ii/dynamicIsland/core/sources/qmldir; update both by hand",
+      "target": "qml/modules/ii/dynamicIsland/core/sources/SessionSource.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/core/sources/WallpaperSource.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/ii/dynamicIsland/core/sources/qmldir; update both by hand",
+      "target": "qml/modules/ii/dynamicIsland/core/sources/WallpaperSource.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/core/sources/WindowSwitcherSource.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/ii/dynamicIsland/core/sources/qmldir; update both by hand",
+      "target": "qml/modules/ii/dynamicIsland/core/sources/WindowSwitcherSource.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/styles/notch/NotchContent.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/dynamicIsland/styles/notch/NotchContent.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/styles/notch/NotchIsland.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/ii/dynamicIsland/styles/notch/NotchIsland.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/styles/notch/NotchRestingFace.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/dynamicIsland/styles/notch/NotchRestingFace.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/styles/notch/resting/RestingPhoneCallSlot.qml",
+      "reason": "not allowed by the store's checks: repeating 1000 ms Timer whose running (callSlot.present && PhoneCallService.callState === \"talking\") is not bound to visibility or activity; gate it on visibility or activity, or list {\"item\": \"subshells/ii-p3drovfx\", \"check\": \"timer\", \"file\": \"qml/modules/ii/dynamicIsland/styles/notch/resting/RestingPhoneCallSlot.qml\", \"key\": \"Timer@1\"} with a reason in tools/behaviour-allowlist.json (Timer Timer@1)",
+      "target": "qml/modules/ii/dynamicIsland/styles/notch/resting/RestingPhoneCallSlot.qml"
+    },
+    {
+      "path": "modules/ii/dynamicIsland/widgets/FloatingNotchMedia.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/dynamicIsland/widgets/FloatingNotchMedia.qml"
+    },
+    {
+      "path": "modules/ii/health/tabs/HealthSetup.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/health/tabs/HealthSetup.qml"
+    },
+    {
+      "path": "modules/ii/liveDraw/LiveDrawOverlay.qml",
+      "reason": "4 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/ii/liveDraw/LiveDrawOverlay.qml"
+    },
+    {
+      "path": "modules/ii/onScreenDisplay/OnScreenDisplay.qml",
+      "reason": "5 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/ii/onScreenDisplay/OnScreenDisplay.qml"
+    },
+    {
+      "path": "modules/ii/overlay/Overlay.qml",
+      "reason": "4 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/ii/overlay/Overlay.qml"
+    },
+    {
+      "path": "modules/ii/overview/Overview.qml",
+      "reason": "13 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/ii/overview/Overview.qml"
+    },
+    {
+      "path": "modules/ii/overview/SearchWidget.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/overview/SearchWidget.qml"
+    },
+    {
+      "path": "modules/ii/regionSelector/RegionSelection.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/regionSelector/RegionSelection.qml"
+    },
+    {
+      "path": "modules/ii/sidebarPolicies/SidebarPolicies.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/ii/sidebarPolicies/SidebarPolicies.qml"
+    },
+    {
+      "path": "modules/ii/sidebarPolicies/anime/BooruResponse.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/sidebarPolicies/anime/BooruResponse.qml"
+    },
+    {
+      "path": "modules/ii/topLayer/search/SearchDrop.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/ii/topLayer/search/SearchDrop.qml"
+    },
+    {
+      "path": "modules/ii/usage/UsageSettingsPage.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/usage/UsageSettingsPage.qml"
+    },
+    {
+      "path": "modules/ii/usage/UsageSetup.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/ii/usage/UsageSetup.qml"
+    },
+    {
+      "path": "modules/ii/verticalBar/VerticalBar.qml",
+      "reason": "4 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/ii/verticalBar/VerticalBar.qml"
+    },
+    {
+      "path": "modules/ii/wallpaperSelector/WallpaperSelector.qml",
+      "reason": "3 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/ii/wallpaperSelector/WallpaperSelector.qml"
+    },
+    {
+      "path": "modules/settings/BarConfig.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/modules/settings/BarConfig.qml"
+    },
+    {
+      "path": "modules/settings/configs/DynamicIslandConfig.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/settings/configs/DynamicIslandConfig.qml"
+    },
+    {
+      "path": "modules/settings/configs/HyprlandConfig.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/settings/configs/HyprlandConfig.qml"
+    },
+    {
+      "path": "modules/settings/configs/OverlaysConfig.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/settings/configs/OverlaysConfig.qml"
+    },
+    {
+      "path": "modules/settings/configs/TouchGesturesConfig.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/settings/configs/TouchGesturesConfig.qml"
+    },
+    {
+      "path": "modules/settings/configs/background/VideoPlayerSetup.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/modules/settings/configs/background/VideoPlayerSetup.qml"
+    },
+    {
+      "path": "modules/settings/configs/devices/IiToolsPromoCard.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/settings/configs/devices/IiToolsPromoCard.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/DefaultAppsTab.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/modules/settings/configs/hyprland/DefaultAppsTab.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/EnvironmentTab.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/modules/settings/configs/hyprland/EnvironmentTab.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/HyprActionPickerPage.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/settings/configs/hyprland/HyprActionPickerPage.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/HyprAllOptionsPage.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/settings/configs/hyprland/qmldir; update both by hand",
+      "target": "qml/modules/settings/configs/hyprland/AllOptionsTab.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/HyprAppPickerPage.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/settings/configs/hyprland/HyprAppPickerPage.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/HyprAppRuleCard.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/modules/settings/configs/hyprland/HyprAppRuleCard.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/HyprDeviceCard.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/settings/configs/hyprland/qmldir; update both by hand",
+      "target": "qml/modules/settings/configs/hyprland/HyprDeviceCard.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/HyprFabMenu.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/settings/configs/hyprland/qmldir; update both by hand",
+      "target": "qml/modules/settings/configs/hyprland/HyprFabMenu.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/HyprIconPackPage.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/settings/configs/hyprland/HyprIconPackPage.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/HyprLayoutPage.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/settings/configs/hyprland/qmldir; update both by hand",
+      "target": "qml/modules/settings/configs/hyprland/LayoutTab.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/HyprlandTabPlaceholder.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/settings/configs/hyprland/qmldir; update both by hand",
+      "target": "qml/modules/settings/configs/hyprland/HyprlandTabPlaceholder.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/InputTab.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/settings/configs/hyprland/qmldir; update both by hand",
+      "target": "qml/modules/settings/configs/hyprland/InputTab.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/RulesTab.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/modules/settings/configs/hyprland/RulesTab.qml"
+    },
+    {
+      "path": "modules/settings/configs/hyprland/ShortcutsTab.qml",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "qml/modules/settings/configs/hyprland/ShortcutsTab.qml"
+    },
+    {
+      "path": "modules/settings/configs/sections/WorkspacesOptionsSection.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/settings/configs/sections/WorkspacesOptionsSection.qml"
+    },
+    {
+      "path": "modules/settings/configs/widgets/OnScreenKeyboardConfig.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/settings/configs/widgets/OnScreenKeyboardConfig.qml"
+    },
+    {
+      "path": "modules/settings/configs/widgets/SoundEventsConfig.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/settings/configs/widgets/qmldir; update both by hand",
+      "target": "qml/modules/settings/configs/widgets/SoundEventsConfig.qml"
+    },
+    {
+      "path": "modules/settings/configs/widgets/SoundStatusHeader.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/modules/settings/configs/widgets/qmldir; update both by hand",
+      "target": "qml/modules/settings/configs/widgets/SoundStatusHeader.qml"
+    },
+    {
+      "path": "modules/settings/configs/widgets/VideoWallpaperConfig.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/settings/configs/widgets/VideoWallpaperConfig.qml"
+    },
+    {
+      "path": "modules/settings/configs/workspaces/WorkspacesArrangerPane.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/modules/settings/configs/workspaces/WorkspacesArrangerPane.qml"
+    },
+    {
+      "path": "modules/tablet/liveDraw/TabletLiveDraw.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/tablet/liveDraw/TabletLiveDraw.qml"
+    },
+    {
+      "path": "modules/tablet/setup/TabletHelperSetup.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/modules/tablet/setup/TabletHelperSetup.qml"
+    },
+    {
+      "path": "scripts/appStats/install-net-helper.sh",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "data/scripts/appStats/install-net-helper.sh"
+    },
+    {
+      "path": "scripts/rust-helpers.sh",
+      "reason": "overlapping upstream and local edits",
+      "target": "data/scripts/rust-helpers.sh"
+    },
+    {
+      "path": "scripts/videos/build-mpv-wallpaper-plugin.sh",
+      "reason": "add/delete conflicts with local contribution",
+      "target": "data/scripts/videos/build-mpv-wallpaper-plugin.sh"
+    },
+    {
+      "path": "services/Ai.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/Ai.qml"
+    },
+    {
+      "path": "services/AlarmService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/AlarmService.qml"
+    },
+    {
+      "path": "services/AppSearch.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/AppSearch.qml"
+    },
+    {
+      "path": "services/CalendarService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/CalendarService.qml"
+    },
+    {
+      "path": "services/HealthService.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/services/HealthService.qml"
+    },
+    {
+      "path": "services/Hotspot.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/Hotspot.qml"
+    },
+    {
+      "path": "services/HyprlandData.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/services/HyprlandData.qml"
+    },
+    {
+      "path": "services/IiLinkService.qml",
+      "reason": "2 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/IiLinkService.qml"
+    },
+    {
+      "path": "services/IiLinkUsbService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/IiLinkUsbService.qml"
+    },
+    {
+      "path": "services/KdeConnectService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/KdeConnectService.qml"
+    },
+    {
+      "path": "services/LauncherSearch.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/LauncherSearch.qml"
+    },
+    {
+      "path": "services/Modes.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/Modes.qml"
+    },
+    {
+      "path": "services/MprisController.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/MprisController.qml"
+    },
+    {
+      "path": "services/NetworkCommands.qml",
+      "reason": "not allowed by the store's checks: 'scripts/network/hotspot.sh' may load one of data/scripts/network/hotspot.sh, which part 'dock/ii-p3drovfx-tdock', 'launcher/ii-p3drovfx-tdrawer', 'launcher/ii-p3drovfx-wstart', 'lockscreen/ii-p3drovfx-wlock', 'notification/ii-p3drovfx-wnotification', 'osd/ii-p3drovfx-wosd', 'overview/ii-p3drovfx-trecents', 'overview/ii-p3drovfx-wtaskview', 'polkit/ii-p3drovfx-wpolkit', 'powerMenu/ii-p3drovfx-wsession', 'sidebar/ii-p3drovfx-tshade', 'sidebar/ii-p3drovfx-waction', 'sidebar/ii-p3drovfx-wnotifications' does not hold; declare it with the row's include, [shell] barInclude or [shell] shared",
+      "target": "qml/services/NetworkCommands.qml"
+    },
+    {
+      "path": "services/PhoneAlarmService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/PhoneAlarmService.qml"
+    },
+    {
+      "path": "services/PhoneCameraService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/PhoneCameraService.qml"
+    },
+    {
+      "path": "services/PhoneContactsService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/PhoneContactsService.qml"
+    },
+    {
+      "path": "services/PhoneGalleryService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/PhoneGalleryService.qml"
+    },
+    {
+      "path": "services/PhoneScreenService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/PhoneScreenService.qml"
+    },
+    {
+      "path": "services/ProgressService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/ProgressService.qml"
+    },
+    {
+      "path": "services/RemindersService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/RemindersService.qml"
+    },
+    {
+      "path": "services/RustHelperBuild.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/services/RustHelperBuild.qml"
+    },
+    {
+      "path": "services/ScreenTimeLimits.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/ScreenTimeLimits.qml"
+    },
+    {
+      "path": "services/SpaceSessions.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/SpaceSessions.qml"
+    },
+    {
+      "path": "services/SportsService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/SportsService.qml"
+    },
+    {
+      "path": "services/TabletButtons.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/TabletButtons.qml"
+    },
+    {
+      "path": "services/Teleprompter.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/Teleprompter.qml"
+    },
+    {
+      "path": "services/TimerService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/TimerService.qml"
+    },
+    {
+      "path": "services/Todo.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/Todo.qml"
+    },
+    {
+      "path": "services/TouchGestureService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/TouchGestureService.qml"
+    },
+    {
+      "path": "services/Wallpapers.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/Wallpapers.qml"
+    },
+    {
+      "path": "services/WellbeingService.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/WellbeingService.qml"
+    },
+    {
+      "path": "services/WorkspaceHomes.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/WorkspaceHomes.qml"
+    },
+    {
+      "path": "services/calendarImports/GmailCalendarImport.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/services/GmailCalendarImport.qml"
+    },
+    {
+      "path": "services/calendarImports/OutlookCalendarImport.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/services/OutlookCalendarImport.qml"
+    },
+    {
+      "path": "services/calendarImports/OutlookIcsImport.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/services/OutlookIcsImport.qml"
+    },
+    {
+      "path": "services/desktopTools/CommandsService.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/services/qmldir; update both by hand",
+      "target": "qml/services/CommandsService.qml"
+    },
+    {
+      "path": "services/desktopTools/WorkspaceProfileService.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/services/qmldir; update both by hand",
+      "target": "qml/services/WorkspaceProfileService.qml"
+    },
+    {
+      "path": "services/imageBrowsers/BooruResponseData.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/services/qmldir; update both by hand",
+      "target": "qml/services/BooruResponseData.qml"
+    },
+    {
+      "path": "services/imageBrowsers/WallpaperBrowser.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/services/qmldir; update both by hand",
+      "target": "qml/services/WallpaperBrowser.qml"
+    },
+    {
+      "path": "services/imageBrowsers/WallpaperResponseData.qml",
+      "reason": "removed or moved upstream but still listed in the Ryoku adapter qml/services/qmldir; update both by hand",
+      "target": "qml/services/WallpaperResponseData.qml"
+    },
+    {
+      "path": "services/maintenance/QuickshellRebuild.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/services/QuickshellRebuild.qml"
+    },
+    {
+      "path": "modules/common/Directories.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: cursorPictures (used by qml/services/HyprlandEnv.qml); specialDatesPath (used by qml/services/SpecialDates.qml); studyPath (used by qml/apps/services/StudyService.qml, qml/modules/common/dashboardWidgets/todo/NewTaskSheet.qml, qml/services/StudyAutomations.qml); todoRemoteCachePath (used by qml/apps/services/Todo.qml)",
+      "target": "qml/modules/common/Directories.qml"
+    },
+    {
+      "path": "services/Notifications.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: appImportanceRule (used by qml/modules/common/widgets/NotificationGroup.qml); discardSection (used by qml/modules/common/widgets/NotificationListView.qml, qml/modules/waffle/notificationCenter/NotificationPaneContent.qml); hasBypassPopup (used by qml/modules/ii/notificationPopup/NotificationPopup.qml); importanceEnabled (used by qml/modules/common/widgets/NotificationGroup.qml, qml/modules/ii/lock/LockNotifications.qml); sectionGroupsByKey (used by qml/modules/common/widgets/NotificationListView.qml, qml/modules/waffle/notificationCenter/NotificationPaneContent.qml); sectionRank (used by qml/modules/ii/lock/LockNotifications.qml); sectionRows (used by qml/modules/common/widgets/NotificationListView.qml, qml/modules/waffle/notificationCenter/NotificationPaneContent.qml); setAppImportanceRule (used by qml/modules/common/widgets/NotificationGroup.qml); sortedPopupList (used by qml/modules/waffle/notificationPopup/WaffleNotificationPopup.qml)",
+      "target": "qml/services/Notifications.qml"
+    }
+  ],
+  "schema": 1
+}

@@ -23,10 +23,12 @@ ContentPage {
                     p.activeSubPage = Qt.resolvedUrl(BarPages.byId[componentId]);
                     return;
                 } else if (compInfo.pageId) {
-                    var win = root.QsWindow.window;
+                    var win = root.QsWindow.window?.settingsController;
                     if (win && win.pageIndexById) {
-                        win.currentPage = win.pageIndexById(compInfo.pageId);
-                        p.activeSubPage = "";
+                        const index = win.pageIndexById(compInfo.pageId);
+                        if (index === win.currentPage)
+                            p.activeSubPage = "";
+                        win.openDestination(index, "", "");
                         return;
                     }
                 }
@@ -138,6 +140,15 @@ ContentPage {
                 title: Translation.tr("Dashboard Panel Button")
                 description: Translation.tr("Quick settings trigger, notification badge, and style options")
                 onOpenCard: root.openComponentPage("dashboard_panel_button")
+            }
+
+            ServiceCard {
+                cardIcon: "notifications_unread"
+                cardShape: "Circle"
+                cardHue: 280
+                title: Translation.tr("Notifications")
+                description: Translation.tr("Bell with the unread count, or the icons of the apps that notified last")
+                onOpenCard: root.openComponentPage("notifications_button")
             }
 
             ServiceCard {
