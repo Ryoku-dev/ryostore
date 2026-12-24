@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
 import "../base"
 
@@ -24,7 +25,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: Theme.radius
-        color: root.hovered ? Theme.surfaceHi : Theme.surface
+        color: root.hovered ? Theme.accent : Theme.surface
 
         Behavior on color {
             enabled: !root.reducedMotion
@@ -39,7 +40,7 @@ Item {
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: FocusTimer.running ? "󱎫" : "󰏤"
+            text: FocusTimer.running ? UiCatalog.icons.timer : UiCatalog.icons.pause
             font.family: Theme.iconFontFamily
             font.pixelSize: Theme.fontSize
             color: root.hovered ? Theme.onAccentColor : (FocusTimer.running ? Theme.accent : Theme.fgDim)
@@ -72,6 +73,7 @@ Item {
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onEntered: {
             root.hovered = true
+            SoundEffects.play("ui.hover")
             hoverTooltip.active = true
         }
         onExited: {
