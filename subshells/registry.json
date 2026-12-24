@@ -6843,6 +6843,65 @@
       "version": "1.1.2"
     },
     {
+      "accent": "#7aa2f7",
+      "author": "Himanshu",
+      "description": "NetScope displays real-time network download and upload speeds in a compact two-card widget. It uses Ryoku's shared network monitor and adapts its colours to the desktop wallpaper through Material You theming. Designed to provide useful network information without cluttering the desktop.",
+      "id": "netscope",
+      "license": "GPL-3.0-or-later",
+      "manifest": "manifest.json",
+      "manifestSha256": "7479285eb2c46b304043642dac7c807dab6f5e9920093391ea51883bd315eaca",
+      "metadata": {
+        "componentsOnly": true
+      },
+      "name": "NetScope",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "desktop": {
+          "bytes": 424876,
+          "files": 10,
+          "name": "NetScope"
+        },
+        "desktopWidgets/netscope": {
+          "bytes": 43486,
+          "files": 5,
+          "name": "NetScope"
+        }
+      },
+      "path": "subshells/netscope",
+      "preview": "preview.webp",
+      "provides": {
+        "desktopWidgets": [
+          "netscope"
+        ]
+      },
+      "screenshots": [
+        "screenshots/screenshot-1.webp",
+        "screenshots/screenshot-2.webp",
+        "screenshots/screenshot-3.webp",
+        "screenshots/screenshot-4.webp"
+      ],
+      "summary": "Live download and upload speed monitor for your desktop.",
+      "surface": "#101010",
+      "tags": [
+        "widget",
+        "network",
+        "monitoring",
+        "desktop"
+      ],
+      "upstream": "https://github.com/himanshu110109/ryoku-widget-netscope",
+      "version": "0.1.0",
+      "widgets": {
+        "netscope": [
+          {
+            "icon": "network_check",
+            "id": "netscope",
+            "label": "NetScope"
+          }
+        ]
+      }
+    },
+    {
       "accent": "#c75a2b",
       "author": "37signals LLC and Omarchy contributors, Noctalia contributors",
       "description": "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own.\n\nPorted by the Ryoku team.",
@@ -9314,13 +9373,19 @@
       "accent": "#a2c9fd",
       "author": "Blapples",
       "description": "Tansu brings SekaiPop's keycap desktop to Ryoku as separate parts: the bar with its equalizer pad and visualizers, the phone app drawer, the dock, the lock screen, notification cards, the volume plate, the password prompt, the overview board, the shortcut board, the recording pill, the power rail, the wallpaper phone and the desktop widgets. The complete subshell adds the phone itself: quick controls, notifications, media and lyrics, wallpapers and Tansu's settings.\n\nPorted by dodo986 and the Ryoku team.",
-      "downloadPauseReason": "Upstream update awaits native, resource and owner acceptance.",
-      "downloadPaused": true,
       "id": "tansu",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "44077b2153ab33ddb36eeff9f468fdc4350d94f7c880c136801748db6bf603b7",
+      "manifestSha256": "93e14c60133d6ab340d33445bded79734dadc86a24fd41822a2bee84f4ea7891",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.0,
+          "gpuMB": 3.6,
+          "launchesPerMin": 0.0,
+          "pssMB": 16.6,
+          "wakeupsPerSec": 0.1
+        },
+        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "Tansu",
@@ -9328,93 +9393,93 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 4363192,
-          "files": 1887,
+          "bytes": 4294457,
+          "files": 1883,
           "name": "Tansu"
         },
         "cheatsheet/tansu-cheatsheet": {
-          "bytes": 3709948,
-          "files": 1809,
+          "bytes": 3703676,
+          "files": 1808,
           "name": "Tansu Cheatsheet"
         },
         "colorscheme/tansu-monochrome": {
-          "bytes": 142933,
+          "bytes": 142824,
           "files": 36,
           "name": "Tansu Monochrome"
         },
         "desktop": {
-          "bytes": 47505722,
-          "files": 2243,
+          "bytes": 47240719,
+          "files": 2232,
           "name": "Tansu"
         },
         "desktopWidgets/tansu-widgets": {
-          "bytes": 4662666,
-          "files": 1868,
+          "bytes": 4612308,
+          "files": 1866,
           "name": "Tansu Widgets"
         },
         "dock/tansu-dock": {
-          "bytes": 4000888,
-          "files": 1839,
+          "bytes": 3994616,
+          "files": 1838,
           "name": "Tansu Dock"
         },
         "launcher/tansu-phone": {
-          "bytes": 4018884,
-          "files": 1835,
+          "bytes": 4012612,
+          "files": 1834,
           "name": "Tansu Phone"
         },
         "lockscreen/tansu-lock": {
-          "bytes": 3736031,
-          "files": 1814,
+          "bytes": 3729759,
+          "files": 1813,
           "name": "Tansu Lock Screen"
         },
         "notification/tansu-notification": {
-          "bytes": 3634947,
-          "files": 1808,
+          "bytes": 3628675,
+          "files": 1807,
           "name": "Tansu Notifications"
         },
         "osd/tansu-osd": {
-          "bytes": 3628800,
-          "files": 1807,
+          "bytes": 3622528,
+          "files": 1806,
           "name": "Tansu OSD"
         },
         "overview/tansu-overview": {
-          "bytes": 1017166,
-          "files": 138,
+          "bytes": 1010894,
+          "files": 137,
           "name": "Tansu Overview"
         },
         "polkit/tansu-polkit": {
-          "bytes": 3615771,
-          "files": 1804,
+          "bytes": 3609499,
+          "files": 1803,
           "name": "Tansu Password Prompt"
         },
         "powerMenu/tansu-power": {
-          "bytes": 3638956,
-          "files": 1804,
+          "bytes": 3632684,
+          "files": 1803,
           "name": "Tansu Power Rail"
         },
         "preset/tansu-default": {
-          "bytes": 142518,
+          "bytes": 142409,
           "files": 36,
           "name": "Tansu"
         },
         "preset/tansu-monochrome": {
-          "bytes": 142673,
+          "bytes": 142564,
           "files": 36,
           "name": "Tansu Monochrome"
         },
         "recording/tansu-recording": {
-          "bytes": 3609188,
-          "files": 1803,
+          "bytes": 3602916,
+          "files": 1802,
           "name": "Tansu Recording Pill"
         },
         "settings/tansu-settings": {
-          "bytes": 150683,
+          "bytes": 150574,
           "files": 36,
           "name": "Tansu"
         },
         "wallpaperPicker/tansu-wallpapers": {
-          "bytes": 4251893,
-          "files": 1860,
+          "bytes": 4245621,
+          "files": 1859,
           "name": "Tansu Wallpapers"
         }
       },
@@ -9494,7 +9559,7 @@
       ],
       "upstream": "https://github.com/Blapples/SekaiPop",
       "upstreamTracked": true,
-      "version": "3.1.4",
+      "version": "3.1.3",
       "widgets": {
         "tansu-widgets": [
           {

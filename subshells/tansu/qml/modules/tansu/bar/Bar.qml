@@ -678,9 +678,6 @@ PanelWindow {
             percentage: batterySource.percentage
             statusLabel: batterySource.statusLabel
             timeRemaining: batterySource.timeRemaining
-            // The Quick Panel's QuickSource, for the Devices list: one Bluetooth
-            // device list for the whole shell (BatteryPopup.qml, "Devices").
-            bluetoothSource: win.quickPanel ? win.quickPanel.source : null
         }
     }
 
