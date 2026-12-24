@@ -98,7 +98,6 @@ Rectangle {
                             readonly property int dayIdx: Math.floor(index / 24)
                             readonly property int hourIdx: index % 24
                             readonly property real val: chart.cellValue(dayIdx, hourIdx)
-                            readonly property bool hovered: chart.hoverDay === dayIdx && chart.hoverHour === hourIdx
 
                             x: hourIdx * (gridArea.cellW + chart.gap)
                             y: dayIdx * (gridArea.cellH + chart.gap)
@@ -153,7 +152,7 @@ Rectangle {
                             font.pixelSize: rootObj.s(11)
                             color: ThemeBackend.text
                             text: tip.active
-                                ? chart.dayNames[chart.hoverDay] + "  " + chart.tab.formatHour(chart.hoverHour) + " - " + chart.tab.formatHour(chart.hoverHour + 1) + "  " + chart.tab.formatTimeList(tip.val)
+                                ? chart.dayNames[chart.hoverDay] + "  " + ScreenTime.formatHour(chart.hoverHour) + " - " + ScreenTime.formatHour(chart.hoverHour + 1) + "  " + chart.tab.formatTimeList(tip.val)
                                 : ""
                         }
                     }
