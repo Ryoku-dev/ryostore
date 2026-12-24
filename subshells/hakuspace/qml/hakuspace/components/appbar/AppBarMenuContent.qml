@@ -1,7 +1,6 @@
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
-import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
 import "../motion" as Motion
 
@@ -11,8 +10,6 @@ Item {
     property string screenName: ""
     readonly property real rowHeight: Math.max(30, Math.round(Theme.fontSize * 2.1))
     readonly property bool isRunning: !!root.app && root.app.runningCount > 0
-    readonly property var minimizableOpen: (root.app && root.app.windows) ? root.app.windows.filter(function(w) { return !w.minimized && DockApps.canMinimize(w) }) : []
-    readonly property var minimizedWindows: (root.app && root.app.windows) ? root.app.windows.filter(function(w) { return !!w.minimized }) : []
     implicitWidth: Math.min(260, Math.max(200, Math.round(Theme.fontSize * 15)))
     implicitHeight: layout.implicitHeight + 8
     clip: true
@@ -42,7 +39,11 @@ Item {
                     width: Math.round(Theme.fontSize * 1.3)
                     height: width
                     anchors.verticalCenter: parent.verticalCenter
-                    source: root.app ? DockApps.iconSource(root.app.icon) : ""
+                    source: root.app ? (DockApps.iconSourcesReady && DockApps.iconSources[root.app.icon]
+                        ? DockApps.iconSources[root.app.icon]
+                        : (root.app.icon && root.app.icon.startsWith("/")
+                            ? "file://" + root.app.icon
+                            : Quickshell.iconPath(root.app.icon || "application-x-executable"))) : ""
                     backer.cache: false
                     visible: status !== Image.Error
                 }
@@ -81,141 +82,7 @@ Item {
             }
         }
 
-        // Action 1: New Window / Launch
-        Item {
-            width: parent.width
-            height: visible ? root.rowHeight : 0
-            visible: !!root.app && root.app.type === "app" && (!!root.app.entry || !!root.app.command)
-
-            Motion.MorphButton {
-                id: newWinBtn
-                anchors.fill: parent
-                anchors.leftMargin: 4
-                anchors.rightMargin: 4
-                radius: Theme.radius
-                enabled: parent.visible
-                idleColor: Theme.surface
-                foregroundColor: Theme.fg
-                onClicked: {
-                    DockApps.launchNewInstance(root.app)
-                    root.dismissed()
-                }
-
-                Row {
-                    anchors.fill: parent
-                    anchors.leftMargin: Theme.pad
-                    anchors.rightMargin: Theme.pad
-                    spacing: Theme.gap
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: UiCatalog.icons.open
-                        color: newWinBtn.foreground
-                        font.family: Theme.iconFontFamily
-                        font.pixelSize: Theme.fontSize
-                    }
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: root.isRunning ? "New Window" : "Launch"
-                        color: newWinBtn.foreground
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSize
-                    }
-                }
-            }
-        }
-
-        // Action 1b: Minimize All / Restore All when supported
-        Item {
-            width: parent.width
-            height: visible ? root.rowHeight : 0
-            visible: root.minimizableOpen.length > 0
-
-            Motion.MorphButton {
-                id: minAllBtn
-                anchors.fill: parent
-                anchors.leftMargin: 4
-                anchors.rightMargin: 4
-                radius: Theme.radius
-                enabled: parent.visible
-                idleColor: Theme.surface
-                foregroundColor: Theme.fg
-                onClicked: {
-                    for (var w of root.minimizableOpen) DockApps.minimizeWindow(w)
-                    root.dismissed()
-                }
-
-                Row {
-                    anchors.fill: parent
-                    anchors.leftMargin: Theme.pad
-                    anchors.rightMargin: Theme.pad
-                    spacing: Theme.gap
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: UiCatalog.icons.windowMinimize
-                        color: minAllBtn.foreground
-                        font.family: Theme.iconFontFamily
-                        font.pixelSize: Theme.fontSize
-                    }
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: root.minimizableOpen.length > 1 ? "Minimize All" : "Minimize Window"
-                        color: minAllBtn.foreground
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSize
-                    }
-                }
-            }
-        }
-
-        Item {
-            width: parent.width
-            height: visible ? root.rowHeight : 0
-            visible: root.minimizedWindows.length > 0
-
-            Motion.MorphButton {
-                id: resAllBtn
-                anchors.fill: parent
-                anchors.leftMargin: 4
-                anchors.rightMargin: 4
-                radius: Theme.radius
-                enabled: parent.visible
-                idleColor: Theme.surface
-                foregroundColor: Theme.fg
-                onClicked: {
-                    for (var w of root.minimizedWindows) DockApps.restoreWindow(w)
-                    root.dismissed()
-                }
-
-                Row {
-                    anchors.fill: parent
-                    anchors.leftMargin: Theme.pad
-                    anchors.rightMargin: Theme.pad
-                    spacing: Theme.gap
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: UiCatalog.icons.windowRestore
-                        color: resAllBtn.foreground
-                        font.family: Theme.iconFontFamily
-                        font.pixelSize: Theme.fontSize
-                    }
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: root.minimizedWindows.length > 1 ? "Restore All" : "Restore Window"
-                        color: resAllBtn.foreground
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSize
-                    }
-                }
-            }
-        }
-
-        // Action 2: End task (Đóng app) - Only visible and takes space when app is running
+        // Action 1: End task (Đóng app) - Only visible and takes space when app is running
         Item {
             id: endTaskRow
             width: parent.width
@@ -230,7 +97,10 @@ Item {
                 radius: Theme.radius
                 enabled: parent.visible
                 idleColor: Theme.surface
+                hoverColor: Theme.surfaceHi
+                pressedColor: Theme.surfaceHi
                 foregroundColor: Theme.fg
+                hoverForegroundColor: Theme.onAccentColor
                 onClicked: {
                     if (root.app && root.app.runningCount > 0) {
                         if (root.app.windows && root.app.windows.length > 0) {
@@ -251,9 +121,9 @@ Item {
 
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: UiCatalog.icons.close
+                        text: "󰅖"
                         color: endTaskBtn.foreground
-                        font.family: Theme.iconFontFamily
+                        font.family: Theme.fontFamily
                         font.pixelSize: Theme.fontSize
                     }
 
@@ -283,7 +153,10 @@ Item {
                 radius: Theme.radius
                 enabled: parent.enabled
                 idleColor: Theme.surface
+                hoverColor: Theme.surfaceHi
+                pressedColor: Theme.surfaceHi
                 foregroundColor: Theme.fg
+                hoverForegroundColor: Theme.onAccentColor
                 onClicked: {
                     if (root.app && root.app.type === "app" && !TaskbarPins.busy) {
                         var action = root.app.pinned ? "remove" : "add"
@@ -301,9 +174,9 @@ Item {
 
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: root.app && root.app.pinned ? UiCatalog.icons.unpin : UiCatalog.icons.pin
+                        text: root.app && root.app.pinned ? "󰤉" : "󰐃"
                         color: pinBtn.foreground
-                        font.family: Theme.iconFontFamily
+                        font.family: Theme.fontFamily
                         font.pixelSize: Theme.fontSize
                     }
 
@@ -350,7 +223,10 @@ Item {
                 anchors.rightMargin: 4
                 radius: Theme.radius
                 idleColor: Theme.surface
+                hoverColor: Theme.surfaceHi
+                pressedColor: Theme.surfaceHi
                 foregroundColor: Theme.fg
+                hoverForegroundColor: Theme.onAccentColor
                 onClicked: {
                     UiState.settingsGroup = "appbar"
                     UiState.openSettings(root.screenName)
@@ -365,9 +241,9 @@ Item {
 
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: UiCatalog.icons.settings
+                        text: "󰒓"
                         color: settingsBtn.foreground
-                        font.family: Theme.iconFontFamily
+                        font.family: Theme.fontFamily
                         font.pixelSize: Theme.fontSize
                     }
 
