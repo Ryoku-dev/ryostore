@@ -19,7 +19,10 @@ PreviewScene {
         return wanted === "wall" ? "browser" : ["reel", "mosaic", "browser"].includes(wanted) ? wanted : "reel"
     }
     readonly property var paths: {
-        const list = Array.from(Wallpapers.wallpapers ?? []).slice(0, 12)
+        // The picker's listing holds its folders too; a folder is never a picture.
+        const list = Array.from(Wallpapers.wallpapers ?? [])
+            .filter(path => Wallpapers.extensions.includes(String(path).split(".").pop().toLowerCase()))
+            .slice(0, 12)
         return list.length > 0 ? list : [galleryRoot.wallpaper]
     }
     readonly property var stills: galleryRoot.paths.map(path => Wallpapers.stillUrlFor(path) || galleryRoot.wallpaper)

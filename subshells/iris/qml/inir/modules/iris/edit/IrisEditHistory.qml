@@ -22,13 +22,11 @@ Singleton {
         for (const entry of IrisThemes.paths) set[entry.path] = true
         for (const spec of IrisOptions.studio) if (String(spec.path).startsWith("iris.")) set[spec.path] = true
         for (const spec of IrisOptions.behaviour) if (String(spec.path ?? "").startsWith("iris.")) set[spec.path] = true
-        for (const path of IrisOptions.barTransactionPaths) set[path] = true
         return Object.keys(set)
     }
     function fallbackOf(path: string): var {
         const owned = IrisThemes.paths.find(entry => entry.path === path)
         if (owned) return owned.fallback
-        if (IrisOptions.barTransactionPaths.includes(path)) return IrisOptions.barFallback(path)
         return IrisOptions.studio.find(spec => spec.path === path)?.fallback
     }
     function snapshot(): var {
@@ -46,8 +44,6 @@ Singleton {
 
     function say(text: string): void { root.notice = text; noticeTimer.restart() }
     function reset(): void {
-        recordTimer.stop()
-        root.restoring = false
         root.lastSnapshot = root.snapshot()
         root.lastKey = JSON.stringify(root.lastSnapshot)
         root.undoStack = []
@@ -66,7 +62,6 @@ Singleton {
         root.lastKey = key
     }
     function undo(): void {
-        if (recordTimer.running) { recordTimer.stop(); root.record() }
         if (root.undoStack.length === 0) return
         const previous = root.undoStack[root.undoStack.length - 1]
         root.undoStack = root.undoStack.slice(0, -1)
@@ -93,14 +88,8 @@ Singleton {
     Timer { id: recordTimer; interval: 320; onTriggered: root.record() }
     Connections {
         target: Config
-        enabled: IrisState.worn && (IrisState.edit || IrisState.studioOpen)
-        function onRevisionChanged(): void {
-            const before = root.lastSnapshot
-            if (before && IrisOptions.barTransactionPaths.some(path => !IrisOptions.same(before[path], Config.getNestedValue(path, IrisOptions.barFallback(path))))) {
-                recordTimer.stop()
-                root.record()
-            } else recordTimer.restart()
-        }
+        enabled: IrisState.edit || IrisState.studioOpen
+        function onRevisionChanged(): void { recordTimer.restart() }
     }
     Connections {
         target: IrisState

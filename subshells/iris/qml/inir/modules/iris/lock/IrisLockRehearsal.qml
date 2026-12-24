@@ -8,7 +8,6 @@ import inir.modules.common
 import inir.modules.iris.field
 import inir.modules.iris.style
 import inir.modules.iris.state
-import inir.services
 
 Scope {
     id: root
@@ -45,8 +44,7 @@ Scope {
             exclusiveZone: 0
             WlrLayershell.namespace: "quickshell:iris-lock-rehearsal"
             WlrLayershell.layer: WlrLayer.Overlay
-            // iris-menus: none. The lock as it will look, no menu over it.
-            WlrLayershell.keyboardFocus: PolkitService.active ? WlrKeyboardFocus.None : WlrKeyboardFocus.Exclusive
+            WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
             anchors { left: true; right: true; top: true; bottom: true }
 
             Shortcut {

@@ -58,7 +58,7 @@ Item {
         }
         Item {
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.max(Math.round(root.size * 2.5), reading.visible ? Math.ceil(reading.implicitWidth + root.size + 12 * root.d) : 0)
+            width: Math.round(root.size * 2.5)
             height: root.size
 
             ClippingRectangle {
@@ -166,15 +166,12 @@ Item {
                     color: Qt.darker(root.skyFoot, root.night ? 1.6 : 2.2)
                 }
                 IrisText {
-                    id: reading
                     visible: root.temperature.length > 0
-                    style: Text.Outline
-                    styleColor: Qt.darker(root.skyTop, 1.8)
                     anchors.right: parent.right
                     anchors.rightMargin: Math.round(8 * root.d)
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.verticalCenterOffset: -Math.round(1 * root.d)
-                    text: Weather.withRain(root.temperature, true)
+                    text: root.temperature
                     font.pixelSize: IrisStyle.typeMeta
                     font.weight: IrisStyle.weight(Font.Bold)
                     font.features: ({ "tnum": 1 })
