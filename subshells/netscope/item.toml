@@ -2,22 +2,22 @@
 #:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
 
 id = "netscope"
-name = "NetScope"
-version = "0.1.0"
-summary = "Live download and upload speed monitor for your desktop."
-description = "NetScope displays real-time network download and upload speeds in a compact two-card widget. It uses Ryoku's shared network monitor and adapts its colours to the desktop wallpaper through Material You theming. Designed to provide useful network information without cluttering the desktop."
+name = "Hi Widgets"
+version = "1.0.0"
+summary = "A collection of lightweight, customizable desktop widgets designed to bring useful information and functionality to your Ryoku desktop."
+description = "A versatile collection of thoughtfully designed desktop widgets focused on simplicity, functionality, and seamless integration with the Ryoku desktop environment. Built to provide useful information, convenient tools, and a consistent visual experience while keeping the desktop clean, customizable, and clutter-free."
 license = "GPL-3.0-or-later"
-authors = ["Himanshu"]
-tags = ["widget", "network", "monitoring", "desktop"]
+authors = ["Himanshu Chandani"]
+tags = ["widgets", "desktop", "productivity", "customization", "monitoring", "coding"]
 origin = "ryoku-original"
 repo = "https://github.com/himanshu110109/ryoku-widget-netscope"
 ryoku = "2.0"
 preview = "preview.webp"
 screenshots = [
-    "screenshots/screenshot-1.webp",
-    "screenshots/screenshot-2.webp",
-    "screenshots/screenshot-3.webp",
-    "screenshots/screenshot-4.webp"
+    "screenshots/screenshot-7.webp",
+    "screenshots/screenshot-5.webp",
+    "screenshots/screenshot-6.webp",
+    "screenshots/screenshot-8.webp"
 ]
 
 [shell]
@@ -25,6 +25,10 @@ componentsOnly = true
 
 [[provides.desktopWidgets]]
 id = "netscope"
-name = "NetScope"
+name = "Hi Widgets"
 roster = "qml/components/desktopWidgets/netscope/roster.json"
 widget = "qml/components/desktopWidgets/netscope/Widget.qml"
+options = "qml/components/desktopWidgets/netscope"
+
+[access]
+network = "Fetches public LeetCode GraphQL statistics for the entered username."
