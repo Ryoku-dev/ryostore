@@ -1,0 +1,30 @@
+
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "netscope"
+name = "NetScope"
+version = "0.1.0"
+summary = "Live download and upload speed monitor for your desktop."
+description = "NetScope displays real-time network download and upload speeds in a compact two-card widget. It uses Ryoku's shared network monitor and adapts its colours to the desktop wallpaper through Material You theming. Designed to provide useful network information without cluttering the desktop."
+license = "GPL-3.0-or-later"
+authors = ["Himanshu"]
+tags = ["widget", "network", "monitoring", "desktop"]
+origin = "ryoku-original"
+repo = "https://github.com/himanshu110109/ryoku-widget-netscope"
+ryoku = "2.0"
+preview = "preview.webp"
+screenshots = [
+    "screenshots/screenshot-1.webp",
+    "screenshots/screenshot-2.webp",
+    "screenshots/screenshot-3.webp",
+    "screenshots/screenshot-4.webp"
+]
+
+[shell]
+componentsOnly = true
+
+[[provides.desktopWidgets]]
+id = "netscope"
+name = "NetScope"
+roster = "qml/components/desktopWidgets/netscope/roster.json"
+widget = "qml/components/desktopWidgets/netscope/Widget.qml"

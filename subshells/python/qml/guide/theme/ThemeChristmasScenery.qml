@@ -1151,8 +1151,7 @@ Item {
                 width: parent.width * 3.2
                 height: width
                 radius: width / 2
-                color: tl.modelData.c
-                opacity: 0.3 * tl.g
+                color: Qt.rgba(tl.modelData.c.r, tl.modelData.c.g, tl.modelData.c.b, 0.3 * tl.g)
             }
         }
     }
@@ -1176,8 +1175,7 @@ Item {
             width: parent.width * 1.8
             height: width
             radius: width / 2
-            color: Festive.gold
-            opacity: 0.25 * treeStar.glow
+            color: Qt.rgba(Festive.gold.r, Festive.gold.g, Festive.gold.b, 0.25 * treeStar.glow)
         }
         Canvas {
             anchors.fill: parent
@@ -1209,55 +1207,50 @@ Item {
         }
     }
 
-    Loader {
+    Item {
         anchors.fill: parent
         anchors.leftMargin: sc.radius * 0.4
         anchors.rightMargin: sc.radius * 0.4
         anchors.bottomMargin: 5 * sc.u
-        active: sc.lit
-        visible: active
-        sourceComponent: Item {
+        clip: true
+
+        ParticleSystem {
+            id: snowSystem
             anchors.fill: parent
-            clip: true
+            running: sc.running
+        }
 
-            ParticleSystem {
-                id: snowSystem
-                anchors.fill: parent
-                running: sc.running
-            }
+        ImageParticle {
+            system: snowSystem
+            anchors.fill: parent
+            source: "qrc:///particleresources/fuzzydot.png"
+            color: Festive.snow
+            entryEffect: ImageParticle.Fade
+        }
 
-            ImageParticle {
-                system: snowSystem
-                anchors.fill: parent
-                source: "qrc:///particleresources/fuzzydot.png"
-                color: Festive.snow
-                entryEffect: ImageParticle.Fade
+        Emitter {
+            system: snowSystem
+            x: sc.radius
+            width: Math.max(0, parent.width - 2 * sc.radius)
+            height: 1
+            enabled: sc.running
+            emitRate: Math.max(2, sc.width / (90 * sc.u))
+            lifeSpan: 5000
+            size: 3 * sc.u
+            sizeVariation: 1.5 * sc.u
+            velocity: AngleDirection {
+                angle: 90
+                angleVariation: 14
+                magnitude: 14 * sc.u
+                magnitudeVariation: 6 * sc.u
             }
+        }
 
-            Emitter {
-                system: snowSystem
-                x: sc.radius
-                width: Math.max(0, parent.width - 2 * sc.radius)
-                height: 1
-                enabled: sc.running
-                emitRate: Math.max(2, sc.width / (90 * sc.u))
-                lifeSpan: 5000
-                size: 3 * sc.u
-                sizeVariation: 1.5 * sc.u
-                velocity: AngleDirection {
-                    angle: 90
-                    angleVariation: 14
-                    magnitude: 14 * sc.u
-                    magnitudeVariation: 6 * sc.u
-                }
-            }
-
-            Wander {
-                system: snowSystem
-                anchors.fill: parent
-                xVariance: 14 * sc.u
-                pace: 20 * sc.u
-            }
+        Wander {
+            system: snowSystem
+            anchors.fill: parent
+            xVariance: 14 * sc.u
+            pace: 20 * sc.u
         }
     }
 }
