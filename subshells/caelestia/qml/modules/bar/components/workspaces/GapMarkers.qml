@@ -4,8 +4,8 @@ import QtQuick
 import Quickshell
 import "../../../../port/components"
 import "../../../../config"
+import "../../../../port/core/Scheme"
 import "../../../../components"
-import "../../../../services"
 
 Item {
     id: root
@@ -40,7 +40,7 @@ Item {
 
             y: modelData ? modelData.y - root.wsSpacing / 2 + shift : 0
             implicitHeight: 1
-            color: Colours.palette.m3outline
+            color: Colours.palette.outline
 
             opacity: adding || removing || !modelData || index === 0 || Number(root.workspaces[index - 1]?.ws) === Number(modelData?.ws) - 1 ? 0 : 1
 

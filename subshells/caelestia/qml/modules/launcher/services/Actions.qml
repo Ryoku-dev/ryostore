@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import "../../../config"
 import "../../../port/i18n"
+import "../../../port/core/Scheme"
 import "../../../port/services"
 import "../../../services"
 import "../../../utils"
@@ -47,7 +48,10 @@ Searcher {
                 list.search.text = `${GlobalConfig.launcher.actionPrefix}${command[1]} `;
             } else if (command[0] === "setMode" && command.length > 1) {
                 list.screenState.launcher = false;
-                Colours.setMode(command[1]);
+                Colours.setMode(command[1] === "light" ? ColoursImpl.Light : ColoursImpl.Dark);
+            } else if (command[0] === "ipc" && command.length > 2) {
+                list.screenState.launcher = false;
+                InternalIpc.call(command[1], command[2], command.slice(3));
             } else {
                 list.screenState.launcher = false;
                 if (!SessionManager.exec(command))

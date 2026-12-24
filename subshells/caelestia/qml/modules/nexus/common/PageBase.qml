@@ -3,10 +3,10 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import "../../../config"
+import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/containers"
 import "../../../components/controls"
-import "../../../services"
 import ".."
 
 ColumnLayout {
@@ -43,8 +43,8 @@ ColumnLayout {
                     font: Tokens.font.icon.medium
                     type: IconButton.Tonal
                     isRound: true
-                    inactiveColour: Colours.tPalette.m3surfaceContainerHigh
-                    inactiveOnColour: Colours.palette.m3onSurfaceVariant
+                    inactiveColour: Colours.tPalette.surfaceContainerHigh
+                    inactiveOnColour: Colours.palette.onSurfaceVariant
                     onClicked: root.nState.closeSubPage()
                 }
             }
