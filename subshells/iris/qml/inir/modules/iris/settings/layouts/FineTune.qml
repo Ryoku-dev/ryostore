@@ -36,7 +36,7 @@ MouseArea {
         anchors.fill: parent
         anchors.margins: Math.round(4 * tune.d)
         radius: IrisStyle.concentric(IrisStyle.radiusTile, plate.anchors.margins, IrisStyle.radiusRow)
-        color: tune.pressed ? IrisStyle.fillActive : tune.containsMouse ? IrisStyle.fillQuiet : "transparent"
+        color: tune.pressed ? IrisStyle.fillActive : tune.containsMouse ? IrisStyle.quietHover : "transparent"
         Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
     }
     Column {

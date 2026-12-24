@@ -2,54 +2,68 @@ import QtQuick
 import inir.services
 import inir.modules.iris.prism.core
 
-// The reference's OFF/ON pill: a dark track that names the other state faintly, and a knob that carries the word of
-// the state it is in. Off is a white knob, on the person's accent.
+// On and off (B · Carpeta, his 11-18 "tal cual a la imagen"): a short track, the person's accent with its own ink
+// when on, a dark track with a grey knob when off. Nothing printed on it.
 Item {
     id: root
     property bool checked: false
     signal toggled(bool value)
 
     readonly property real pad: PrismTheme.dp(3)
-    readonly property real knobWidth: Math.max(PrismTheme.dp(44), Math.max(onMetrics.advanceWidth, offMetrics.advanceWidth) + PrismTheme.dp(20))
-    implicitWidth: root.knobWidth * 2 + root.pad * 2
-    implicitHeight: PrismTheme.dp(32)
+    implicitWidth: PrismTheme.dp(44)
+    implicitHeight: PrismTheme.dp(26)
+    opacity: root.enabled ? 1 : 0.4
 
-    TextMetrics { id: onMetrics; font.family: PrismTheme.fontMain; font.pixelSize: PrismTheme.caption; font.weight: Font.Bold; text: Translation.tr("On").toUpperCase() }
-    TextMetrics { id: offMetrics; font.family: PrismTheme.fontMain; font.pixelSize: PrismTheme.caption; font.weight: Font.Bold; text: Translation.tr("Off").toUpperCase() }
+    Accessible.role: Accessible.CheckBox
+    Accessible.checkable: true
+    Accessible.checked: root.checked
+    Accessible.name: root.checked ? Translation.tr("On") : Translation.tr("Off")
+    Accessible.onToggleAction: if (root.enabled) root.toggled(!root.checked)
+    Accessible.onPressAction: if (root.enabled) root.toggled(!root.checked)
+    activeFocusOnTab: root.enabled && root.visible
+    Keys.onSpacePressed: root.toggled(!root.checked)
+    Keys.onReturnPressed: root.toggled(!root.checked)
 
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: area.containsMouse ? Qt.darker(PrismTheme.sunk, PrismTheme.light ? 1.04 : 0.8) : PrismTheme.sunk
+        color: area.containsMouse ? PrismTheme.keyHover(PrismTheme.track) : PrismTheme.track
+        Behavior on color { ColorAnimation { duration: PrismTheme.ms(180); easing.type: Easing.OutCubic } }
     }
-    // The word the knob is not on.
-    PrismText {
-        x: root.checked ? root.pad : root.width - root.pad - root.knobWidth
-        width: root.knobWidth
-        height: root.height
-        horizontalAlignment: Text.AlignHCenter
-        text: (root.checked ? offMetrics.text : onMetrics.text)
-        color: PrismTheme.ink3
-        font.pixelSize: PrismTheme.caption
-        font.weight: Font.Bold
+    // On, the accent comes up out of the track toward the knob.
+    Rectangle {
+        anchors.fill: parent
+        radius: height / 2
+        opacity: root.checked ? 1 : 0
+        visible: opacity > 0
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0; color: PrismTheme.accentDeep }
+            GradientStop { position: 0.72; color: PrismTheme.accent }
+        }
+        Behavior on opacity { NumberAnimation { duration: PrismTheme.ms(220); easing.type: Easing.OutCubic } }
     }
     Rectangle {
         id: knob
         x: root.checked ? root.width - root.pad - width : root.pad
         y: root.pad
-        width: root.knobWidth
-        height: root.height - root.pad * 2
-        radius: height / 2
-        color: root.checked ? PrismTheme.accent : PrismTheme.paper
-        Behavior on x { NumberAnimation { duration: PrismTheme.ms(260); easing.type: Easing.OutBack; easing.overshoot: 0.9 } }
+        width: root.height - 2 * root.pad
+        height: width
+        radius: width / 2
+        color: root.checked ? PrismTheme.inkAccent : PrismTheme.knobOff
+        scale: area.pressed ? 0.9 : 1
+        Behavior on x { NumberAnimation { duration: PrismTheme.ms(220); easing.type: Easing.OutCubic } }
         Behavior on color { ColorAnimation { duration: PrismTheme.ms(180); easing.type: Easing.OutCubic } }
-        PrismText {
-            anchors.centerIn: parent
-            text: root.checked ? onMetrics.text : offMetrics.text
-            color: root.checked ? PrismTheme.inkAccent : "#000000" // iris-literal: black on the white knob in every scheme
-            font.pixelSize: PrismTheme.caption
-            font.weight: Font.Bold
-        }
+        Behavior on scale { NumberAnimation { duration: PrismTheme.ms(90); easing.type: Easing.OutCubic } }
+    }
+    Rectangle {
+        visible: root.activeFocus && root.enabled
+        anchors.fill: parent
+        anchors.margins: -PrismTheme.dp(3)
+        radius: height / 2
+        color: "transparent"
+        border.width: Math.max(1, PrismTheme.dp(1.5))
+        border.color: PrismTheme.ink
     }
     MouseArea {
         id: area

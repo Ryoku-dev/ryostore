@@ -21,7 +21,7 @@ Item {
     function u(n: real): int { return Math.round(n * root.d) }
     readonly property bool open: IrisOptions.homeEditing
     readonly property var pinned: Array.from(Config.options?.iris?.appearance?.settingsHome ?? IrisOptions.homeDefault).map(entry => String(entry))
-    readonly property var candidates: IrisOptions.homeCandidates
+    readonly property var candidates: IrisOptions.homeCandidates()
     function entryOf(value: string): var { return root.candidates.find(entry => entry.value === value) ?? null }
     readonly property var matches: {
         const words = query.text.trim().toLowerCase().split(/\s+/).filter(word => word.length > 0)
@@ -233,12 +233,10 @@ Item {
             color: line.containsMouse ? IrisStyle.fillHover : "transparent"
             Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
         }
-        Rectangle {
+        IrisHairline {
             visible: line.pinnedLine && !line.first
             x: tile.x
             width: parent.width - x - line.u(12)
-            height: 1
-            color: IrisStyle.hairline
         }
         Rectangle {
             id: tile
