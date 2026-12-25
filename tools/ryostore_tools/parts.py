@@ -535,6 +535,34 @@ class Closure:
         return found, sorted(kept, key=lambda item: (item.file, item.line, item.text))
 
 
+def guarded_problems(item_dir: Path, label: str, files: Iterable[str], shell: dict[str, Any], optional: Iterable[str]) -> list[str]:
+    """requires.qmlModules names modules a fresh Ryoku lacks. A file that imports one does not
+    load there, and neither does any file that uses it as a type, so only a file nothing needs
+    may: one opened by name, whose failure its opener can handle."""
+    closure = Closure(item_dir, files, shell["modules"])
+    importers = {
+        path: entry for path in sorted(closure.files) if path.endswith(".qml")
+        for entry in qml_header(closure.text(path)) if entry.uri in optional
+    }
+    if not importers:
+        return []
+
+    def declared(value: Any) -> set[str]:
+        if isinstance(value, (dict, list)):
+            return set().union(*map(declared, value.values() if isinstance(value, dict) else value))
+        return {value} if isinstance(value, str) else set()
+
+    needed = {path: "item.toml names this file" for path in declared(shell) & importers.keys()}
+    for user in sorted(closure.files):
+        for path in closure.edges(user)[0] & importers.keys():
+            needed.setdefault(path, f"{user} cannot load without this file")
+    return [
+        f"{label}/{path}:{importers[path].line}: {importers[path].uri!r} is missing on a fresh Ryoku, and {why}; "
+        "open the file with a Loader source or Qt.createComponent, and do without it when it does not load"
+        for path, why in sorted(needed.items())
+    ]
+
+
 def roster_paths(closure: Closure, roster: str, widget: str, records: list[dict[str, Any]], folders: Iterable[str] = ()) -> tuple[list[str], list[Dynamic], set[str]]:
     """(files, unresolved names, folders used) for a roster's records: every `.qml` or `.js`
     value (`face`, `options`, `configPage`) resolved against the widget's folder, the

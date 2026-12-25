@@ -141,7 +141,7 @@ Rectangle {
     }
 
     Behavior on opacity {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: Constants.animFast

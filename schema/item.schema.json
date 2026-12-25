@@ -221,6 +221,7 @@
           "type": "string"
         },
         "qmlModules": {
+          "description": "Modules a fresh Ryoku lacks and the item works without. Only a file opened by name may import one.",
           "type": "array",
           "uniqueItems": true,
           "items": {

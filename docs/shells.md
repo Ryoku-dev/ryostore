@@ -24,13 +24,37 @@ bar is chosen. The legacy contract below still applies to items without
 
 An item may import, by URI:
 
-- Qt's own modules: every URI starting with `Qt` (`QtQuick`, `QtQml`, `Qt5Compat.GraphicalEffects`, `Qt.labs.platform`, ...);
-- every URI starting with `Quickshell`;
+- a Qt, Quickshell or KDE module that every fresh Ryoku has, on Arch, Fedora, Void and NixOS: the exact names in [`tools/shipped.json`](../tools/shipped.json) (`QtQuick`, `Qt5Compat.GraphicalEffects`, `Quickshell.Io`, `org.kde.kirigami`, ...);
 - the Ryoku platform: `shell.services`, `shell.barkit`, `shell.modules.stage.frame`, `stage`, `Ryoku.Ui`, `Ryoku.Ui.Singletons`, `Ryoku.Blobs`, `Ryoku.PluginKit`, `Ryoku.FrameBars`, `Lithic`, and the `stage.*` modules listed in `tools/platform.json` (`stage.modules.common`, `.draw`, `.functions`, `.models`, `.widgets`, `.widgets.widgetCanvas`, `stage.services`, `stage.modules.ii.editMode`);
 - its own modules: a folder under `qml/<module>` for every root named in `[shell] modules` (`import inir.modules.iris.style` needs `modules = ["inir"]` and the folder `qml/inir/modules/iris/style/`);
-- system modules named exactly in `[requires] qmlModules`.
+- a module named exactly in `[requires] qmlModules`, under the rule below.
 
-The list is pinned in [`tools/platform.json`](../tools/platform.json), together with every name `shell.services` exports. That file is updated when Ryoku adds a platform module or a `shell.services` export.
+Ryoku's own modules are pinned in [`tools/platform.json`](../tools/platform.json), together with every name `shell.services` exports. That file is updated when Ryoku adds a platform module or a `shell.services` export. `tools/shipped.json` is measured, not written: `tools/shipped.py` follows the desktop's hard dependencies through each distro's package index. Run it again when they change.
+
+### A module Ryoku does not ship
+
+A module on your PC may come from a package you installed for something else. An import
+that fails makes its file unloadable, and so every file that uses that file, up to the
+entry: one such import in a shared service leaves the whole subshell blank.
+
+First look for a way without the module. When it only adds something, list it in
+`[requires] qmlModules` and keep the import in a small file of its own that nothing uses
+as a type:
+
+```qml
+// WeatherGps.qml
+import QtPositioning
+PositionSource {}
+```
+
+```qml
+// Weather.qml
+const component = Qt.createComponent("WeatherGps.qml");
+const gps = component.status === Component.Ready ? component.createObject(root) : null;
+```
+
+Without the package `gps` stays null and the weather uses the IP address. The build fails
+when an entry, a type or a `qmldir` singleton needs such a file.
 
 Rules `tools/build.py` enforces:
 
