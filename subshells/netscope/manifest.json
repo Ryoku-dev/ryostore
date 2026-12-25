@@ -14,79 +14,111 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "4c823ab911f888d3f843c9f1196be1d4b48700ccf76263279e0a4fff517f35dc",
-      "size": 877,
+      "sha256": "a721b117ce405580efa08281308f256738fa7904522ce775bfa3d943e19f0378",
+      "size": 2132,
       "source": "README.md"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "91a60d722e8fbfd581c4fc87f1595badf19a5edd0ef16440c83cde357199e1e0",
-      "size": 1137,
+      "sha256": "303c65dff58c42b581edad771587b56d7ad831c231b8b69fa0bfc7c9ff73c4e5",
+      "size": 1433,
       "source": "item.toml"
     },
     {
       "destination": "preview.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "ee9fdfe980fc3a3ebcbda7ab03c2eaa03eb2596d31e091ee14e248a89edb83cb",
-      "size": 68520,
+      "sha256": "506113fb19f8803b10cff9b6b4a3e3e7dfa26f267ec15669119ee7f14080c415",
+      "size": 62458,
       "source": "preview.webp"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/netscope/LeetCodeApi.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d46d6ab469c3bb989d9bc51d27d5c8e2af41c9632aca68a7bb19b1b7d8b7d751",
+      "size": 4163,
+      "source": "qml/components/desktopWidgets/netscope/LeetCodeApi.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/netscope/LeetTrack.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "819591705b06b043647224bb38168df4870a8bdf8e1f4d6e0c30538ee9621fef",
+      "size": 17853,
+      "source": "qml/components/desktopWidgets/netscope/LeetTrack.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/netscope/LeettrackOptions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "37e3fb127b8a0db565cba6e20f0904ab8e3cd544e8692029e160ad0f996d9576",
+      "size": 281,
+      "source": "qml/components/desktopWidgets/netscope/LeettrackOptions.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/netscope/NetScope.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8285cc72a3d217b4409c5f84f0b009f28337a94024c0aa4d1b0b29c400f1f03e",
+      "size": 6138,
+      "source": "qml/components/desktopWidgets/netscope/NetScope.qml"
     },
     {
       "destination": "qml/components/desktopWidgets/netscope/Widget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "aedd4ad048935fe01eb6d85e4a34587da913eb0e1c260b43b4d4e96b3c1ef049",
-      "size": 6138,
+      "sha256": "18c3d5a4716d6df95fac82098cb4a265d112bf820e2c4a562b355da562ec4df0",
+      "size": 2845,
       "source": "qml/components/desktopWidgets/netscope/Widget.qml"
     },
     {
       "destination": "qml/components/desktopWidgets/netscope/roster.json",
       "install": true,
       "mode": "0644",
-      "sha256": "2fac33067fd5b14e96188b05cd0303d4fa7824ffe1fe797686dbce7cec926784",
-      "size": 185,
+      "sha256": "3c925e9d0ab88b267491708d41ba2cc0c95f3ab4944eb3f4b986708e3d02aee9",
+      "size": 370,
       "source": "qml/components/desktopWidgets/netscope/roster.json"
     },
     {
       "destination": "screenshots/screenshot-1.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "4036f49b5c78755bc2e4dc357368904597c8d0ef29604b7c6ecf0f66d15b01d6",
-      "size": 78838,
+      "sha256": "841745fa7257f90a63fb0ecbb63e067f32643b0a36825632bfbf9953d0092d2d",
+      "size": 45324,
       "source": "screenshots/screenshot-1.webp"
     },
     {
       "destination": "screenshots/screenshot-2.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "1e6cf3128ff6aa5e6fce61534af010604f286acf22622db58deb4e4ca45bb6b1",
-      "size": 106950,
+      "sha256": "1fde04d80f8d6d5efdae341c75ff69fc86f3fa1f5e3a70fa2d50bb9df3438ca0",
+      "size": 38084,
       "source": "screenshots/screenshot-2.webp"
     },
     {
       "destination": "screenshots/screenshot-3.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "f97f94b12445cc4dafb12a70dc22715b7cf3eb76478f24bf45b6b13d8084a738",
-      "size": 58626,
+      "sha256": "2d691eb1ecbd30a0ea1bc7c8771927cbc7e4b1e6b0b57a50e9b36aad63630a58",
+      "size": 61396,
       "source": "screenshots/screenshot-3.webp"
     },
     {
       "destination": "screenshots/screenshot-4.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "77d7e7b591c993c70626a6a80d1847b89c331fdba80892c829080896028686d5",
-      "size": 68456,
+      "sha256": "1baf96a1739646074a7f4c1187309144fc8c886edf86f06536e34f41acc55f9f",
+      "size": 15172,
       "source": "screenshots/screenshot-4.webp"
     }
   ],
   "id": "netscope",
   "parts": {
     "core": {
-      "bytes": 37163,
+      "bytes": 38714,
       "files": [
         "LICENSE",
         "README.md",
@@ -94,9 +126,13 @@
       ]
     },
     "desktop": {
-      "bytes": 424876,
+      "bytes": 292798,
       "files": [
         "preview.webp",
+        "qml/components/desktopWidgets/netscope/LeetCodeApi.qml",
+        "qml/components/desktopWidgets/netscope/LeetTrack.qml",
+        "qml/components/desktopWidgets/netscope/LeettrackOptions.qml",
+        "qml/components/desktopWidgets/netscope/NetScope.qml",
         "qml/components/desktopWidgets/netscope/Widget.qml",
         "qml/components/desktopWidgets/netscope/roster.json",
         "screenshots/screenshot-1.webp",
@@ -106,8 +142,12 @@
       ]
     },
     "desktopWidgets/netscope": {
-      "bytes": 43486,
+      "bytes": 70364,
       "files": [
+        "qml/components/desktopWidgets/netscope/LeetCodeApi.qml",
+        "qml/components/desktopWidgets/netscope/LeetTrack.qml",
+        "qml/components/desktopWidgets/netscope/LeettrackOptions.qml",
+        "qml/components/desktopWidgets/netscope/NetScope.qml",
         "qml/components/desktopWidgets/netscope/Widget.qml",
         "qml/components/desktopWidgets/netscope/roster.json"
       ]
@@ -127,7 +167,8 @@
       "desktopWidgets": [
         {
           "id": "netscope",
-          "name": "NetScope",
+          "name": "Hi Widgets",
+          "options": "qml/components/desktopWidgets/netscope",
           "roster": "qml/components/desktopWidgets/netscope/roster.json",
           "rosterRecords": [
             {
@@ -138,6 +179,18 @@
               "prefix": "netscope",
               "sizes": [
                 "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "code",
+              "id": "leettrack",
+              "kind": "face",
+              "label": "LeetTrack",
+              "prefix": "leettrack",
+              "sizes": [
+                "default",
+                "compact"
               ],
               "style": "original"
             }
@@ -154,5 +207,5 @@
       "ipc": ""
     }
   },
-  "version": "0.1.0"
+  "version": "1.0.0"
 }
