@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../../../../config"
 import "../../../../port/models"
-import "../../../../services"
+import "../../../../port/core/Scheme"
 import "../../common"
 
 PageBase {
@@ -27,7 +27,10 @@ PageBase {
 
         Repeater {
             model: {
-                const walls = Wallpapers.list.filter(w => Wallpapers.getCategoryFor(w) === root.nState.selectedWallpaperCategory).sort((a, b) => a.name.localeCompare(b.name));
+                const walls = Wallpapers.model.entries.filter(w => {
+                    return Wallpapers.categoryFor(w) === root.nState.selectedWallpaperCategory;
+                }).sort((a, b) => a.name.localeCompare(b.name));
+
                 while (walls.length < Config.nexus.wallpapersPerRow)
                     walls.push(null);
                 return walls;

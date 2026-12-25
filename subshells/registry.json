@@ -183,307 +183,309 @@
       "accent": "#b4befe",
       "author": "caelestia-dots contributors",
       "description": "The Caelestia shell's framed bar, dashboard, launcher, utilities, session menu, sidebar and OSD, in plain QML, with its Nexus settings app, its lock screen and its desktop clock and visualiser.\n\nPorted by lhen.",
+      "downloadPauseReason": "Upstream update awaits native, resource and owner acceptance.",
+      "downloadPaused": true,
       "id": "caelestia",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "9baef2e760974d98d66d00a15eab9c240dd9f2b8fc594ee88208eb3f3c001e79",
+      "manifestSha256": "f4b50661bd790ac1eb76fc87eac39fdd131d8ac8f80620a931962646b5bebeb2",
       "name": "Caelestia",
       "official": false,
       "origin": "upstream",
       "parts": {
         "colorscheme/caelestia-catppuccin-frappe": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Catppuccin Frappe"
         },
         "colorscheme/caelestia-catppuccin-latte": {
-          "bytes": 58629,
+          "bytes": 58738,
           "files": 7,
           "name": "Catppuccin Latte"
         },
         "colorscheme/caelestia-catppuccin-macchiato": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Catppuccin Macchiato"
         },
         "colorscheme/caelestia-catppuccin-mocha": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Catppuccin Mocha"
         },
         "colorscheme/caelestia-darkgreen": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Darkgreen"
         },
         "colorscheme/caelestia-darkgreen-hard": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Darkgreen Hard"
         },
         "colorscheme/caelestia-dracula": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Dracula"
         },
         "colorscheme/caelestia-everblush": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Everblush"
         },
         "colorscheme/caelestia-everforest": {
-          "bytes": 59050,
+          "bytes": 59159,
           "files": 7,
           "name": "Everforest"
         },
         "colorscheme/caelestia-everforest-hard": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Everforest Hard"
         },
         "colorscheme/caelestia-everforest-soft": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Everforest Soft"
         },
         "colorscheme/caelestia-gruvbox": {
-          "bytes": 59050,
+          "bytes": 59159,
           "files": 7,
           "name": "Gruvbox"
         },
         "colorscheme/caelestia-gruvbox-hard": {
-          "bytes": 59050,
+          "bytes": 59159,
           "files": 7,
           "name": "Gruvbox Hard"
         },
         "colorscheme/caelestia-gruvbox-soft": {
-          "bytes": 59050,
+          "bytes": 59159,
           "files": 7,
           "name": "Gruvbox Soft"
         },
         "colorscheme/caelestia-nord": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Nord"
         },
         "colorscheme/caelestia-oldworld": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Oldworld"
         },
         "colorscheme/caelestia-onedark": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Onedark"
         },
         "colorscheme/caelestia-rosepine": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Rosepine"
         },
         "colorscheme/caelestia-rosepine-dawn": {
-          "bytes": 58629,
+          "bytes": 58738,
           "files": 7,
           "name": "Rosepine Dawn"
         },
         "colorscheme/caelestia-rosepine-moon": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Rosepine Moon"
         },
         "colorscheme/caelestia-shadotheme": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Shadotheme"
         },
         "colorscheme/caelestia-signature": {
-          "bytes": 59050,
+          "bytes": 59159,
           "files": 7,
           "name": "Caelestia"
         },
         "colorscheme/caelestia-solarized": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Solarized"
         },
         "colorscheme/caelestia-tokyonight": {
-          "bytes": 58628,
+          "bytes": 58737,
           "files": 7,
           "name": "Tokyonight"
         },
         "desktop": {
-          "bytes": 6904624,
-          "files": 578,
+          "bytes": 7203296,
+          "files": 579,
           "name": "Caelestia"
         },
         "desktopWidgets/caelestia-widgets": {
-          "bytes": 4514823,
-          "files": 110,
+          "bytes": 4506260,
+          "files": 109,
           "name": "Caelestia Widgets"
         },
         "launcher/caelestia-launcher": {
-          "bytes": 4591565,
+          "bytes": 4582027,
           "files": 145,
           "name": "Caelestia Launcher"
         },
         "lockscreen/caelestia-lock": {
-          "bytes": 4711632,
-          "files": 168,
+          "bytes": 4746935,
+          "files": 176,
           "name": "Caelestia Lock Screen"
         },
         "preset/caelestia-catppuccin-frappe": {
-          "bytes": 58333,
+          "bytes": 58442,
           "files": 7,
           "name": "Catppuccin Frappe"
         },
         "preset/caelestia-catppuccin-latte": {
-          "bytes": 58333,
+          "bytes": 58442,
           "files": 7,
           "name": "Catppuccin Latte"
         },
         "preset/caelestia-catppuccin-macchiato": {
-          "bytes": 58336,
+          "bytes": 58445,
           "files": 7,
           "name": "Catppuccin Macchiato"
         },
         "preset/caelestia-catppuccin-mocha": {
-          "bytes": 58332,
+          "bytes": 58441,
           "files": 7,
           "name": "Catppuccin Mocha"
         },
         "preset/caelestia-darkgreen": {
-          "bytes": 58325,
+          "bytes": 58434,
           "files": 7,
           "name": "Darkgreen"
         },
         "preset/caelestia-darkgreen-hard": {
-          "bytes": 58330,
+          "bytes": 58439,
           "files": 7,
           "name": "Darkgreen Hard"
         },
         "preset/caelestia-default": {
-          "bytes": 58361,
+          "bytes": 58470,
           "files": 7,
           "name": "Caelestia"
         },
         "preset/caelestia-dracula": {
-          "bytes": 58323,
+          "bytes": 58432,
           "files": 7,
           "name": "Dracula"
         },
         "preset/caelestia-everblush": {
-          "bytes": 58325,
+          "bytes": 58434,
           "files": 7,
           "name": "Everblush"
         },
         "preset/caelestia-everforest": {
-          "bytes": 58326,
+          "bytes": 58435,
           "files": 7,
           "name": "Everforest"
         },
         "preset/caelestia-everforest-hard": {
-          "bytes": 58331,
+          "bytes": 58440,
           "files": 7,
           "name": "Everforest Hard"
         },
         "preset/caelestia-everforest-light": {
-          "bytes": 58327,
+          "bytes": 58436,
           "files": 7,
           "name": "Everforest Light"
         },
         "preset/caelestia-everforest-soft": {
-          "bytes": 58331,
+          "bytes": 58440,
           "files": 7,
           "name": "Everforest Soft"
         },
         "preset/caelestia-gruvbox": {
-          "bytes": 58323,
+          "bytes": 58432,
           "files": 7,
           "name": "Gruvbox"
         },
         "preset/caelestia-gruvbox-hard": {
-          "bytes": 58328,
+          "bytes": 58437,
           "files": 7,
           "name": "Gruvbox Hard"
         },
         "preset/caelestia-gruvbox-hard-light": {
-          "bytes": 58329,
+          "bytes": 58438,
           "files": 7,
           "name": "Gruvbox Hard Light"
         },
         "preset/caelestia-gruvbox-light": {
-          "bytes": 58324,
+          "bytes": 58433,
           "files": 7,
           "name": "Gruvbox Light"
         },
         "preset/caelestia-gruvbox-soft": {
-          "bytes": 58328,
+          "bytes": 58437,
           "files": 7,
           "name": "Gruvbox Soft"
         },
         "preset/caelestia-gruvbox-soft-light": {
-          "bytes": 58329,
+          "bytes": 58438,
           "files": 7,
           "name": "Gruvbox Soft Light"
         },
         "preset/caelestia-nord": {
-          "bytes": 58320,
+          "bytes": 58429,
           "files": 7,
           "name": "Nord"
         },
         "preset/caelestia-oldworld": {
-          "bytes": 58324,
+          "bytes": 58433,
           "files": 7,
           "name": "Oldworld"
         },
         "preset/caelestia-onedark": {
-          "bytes": 58323,
+          "bytes": 58432,
           "files": 7,
           "name": "Onedark"
         },
         "preset/caelestia-rosepine": {
-          "bytes": 58324,
+          "bytes": 58433,
           "files": 7,
           "name": "Rosepine"
         },
         "preset/caelestia-rosepine-dawn": {
-          "bytes": 58330,
+          "bytes": 58439,
           "files": 7,
           "name": "Rosepine Dawn"
         },
         "preset/caelestia-rosepine-moon": {
-          "bytes": 58329,
+          "bytes": 58438,
           "files": 7,
           "name": "Rosepine Moon"
         },
         "preset/caelestia-shadotheme": {
-          "bytes": 58326,
+          "bytes": 58435,
           "files": 7,
           "name": "Shadotheme"
         },
         "preset/caelestia-signature": {
-          "bytes": 58325,
+          "bytes": 58434,
           "files": 7,
           "name": "Caelestia"
         },
         "preset/caelestia-signature-light": {
-          "bytes": 58326,
+          "bytes": 58435,
           "files": 7,
           "name": "Caelestia Light"
         },
         "preset/caelestia-solarized": {
-          "bytes": 58325,
+          "bytes": 58434,
           "files": 7,
           "name": "Solarized"
         },
         "preset/caelestia-tokyonight": {
-          "bytes": 58326,
+          "bytes": 58435,
           "files": 7,
           "name": "Tokyonight"
         },
         "recording/caelestia-recording": {
-          "bytes": 5578721,
-          "files": 405,
+          "bytes": 5571339,
+          "files": 406,
           "name": "Caelestia Recorder Card"
         }
       },
@@ -580,7 +582,7 @@
       ],
       "upstream": "https://github.com/caelestia-dots/shell",
       "upstreamTracked": true,
-      "version": "2.5.1",
+      "version": "2.5.2",
       "widgets": {
         "caelestia-widgets": [
           {

@@ -6,9 +6,9 @@ import Quickshell.Wayland
 import shell.services as Ryoku
 import "../../config"
 import "../../port/multimedia"
+import "../../port/core/Scheme"
 import "../../port/state"
 import "../../components"
-import "../../services"
 
 // Ryoku: an item on the surface Ryoku's lock process holds; Pam signs in through its lock
 Item {
@@ -197,15 +197,15 @@ Item {
             id: lockBg
 
             anchors.fill: parent
-            color: Colours.palette.m3surface
+            color: Colours.palette.surface
             radius: parent.radius
-            opacity: Colours.transparency.enabled ? Colours.transparency.base : 1
+            opacity: Tokens.transparency.enabled ? Tokens.transparency.base : 1
 
             layer.enabled: true
             layer.effect: MultiEffect {
                 shadowEnabled: true
                 blurMax: 15
-                shadowColor: Qt.alpha(Colours.palette.m3shadow, 0.7)
+                shadowColor: Qt.alpha("black", 0.7)
             }
         }
 

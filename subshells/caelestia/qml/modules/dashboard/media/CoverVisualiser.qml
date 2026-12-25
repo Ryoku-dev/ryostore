@@ -6,6 +6,7 @@ import Quickshell
 import "../../../port/shapes"
 import "../../../port/core"
 import "../../../config"
+import "../../../port/core/Scheme"
 import "../../../port/services"
 import "../../../components"
 import "../../../components/widgets"
@@ -56,7 +57,7 @@ Item {
             asynchronous: true
             capStyle: root.Tokens.rounding.scale === 0 ? ShapePath.SquareCap : ShapePath.RoundCap
             strokeWidth: 360 / GlobalConfig.services.visualiserBars - root.Tokens.spacing.small / 4
-            strokeColor: Colours.palette.m3primary
+            strokeColor: Colours.palette.primary
 
             startX: root.centerX + shapeEdgeDist * cos
             startY: root.centerY + shapeEdgeDist * sin

@@ -1,0 +1,171 @@
+{
+  "conflicts": [
+    {
+      "kind": "merge",
+      "path": "components/containers/StyledWindow.qml",
+      "places": [
+        {
+          "line": 21,
+          "upstream": "\n    contentItem.Config.screen: screen.name\n    contentItem.Tokens.screen: screen.name\n\n    Component.onCompleted: {\n        const rule = {\n            match: {\n                namespace: WlrLayershell.namespace\n            }\n        };\n        if (animType === StyledWindow.Fade)\n            rule.animation = \"fade\";\n        else if (animType === StyledWindow.NoAnim)\n            rule.no_anim = true;\n\n        Hypr.extras.registerLayerRule(rule);\n    }\n",
+          "was": "\n    contentItem.Config.screen: screen.name\n    contentItem.Tokens.screen: screen.name\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/components/containers/StyledWindow.qml"
+    },
+    {
+      "kind": "removed",
+      "path": "modules/launcher/services/M3Variants.qml",
+      "reason": "upstream removed this file and Ryoku had edited it: drop it, or keep it as Ryoku's own",
+      "target": "qml/modules/launcher/services/M3Variants.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "modules/launcher/services/Schemes.qml",
+      "places": [
+        {
+          "line": 14,
+          "upstream": "",
+          "was": "    property string currentScheme\n    property string currentVariant\n\n"
+        },
+        {
+          "line": 25,
+          "upstream": "    list: vars.instances\n",
+          "was": "    function reload(): void {\n        getCurrent.running = true;\n    }\n\n    list: schemes.instances\n"
+        },
+        {
+          "line": 35,
+          "upstream": "        id: vars\n\n        model: {\n            const list = [];\n            for (const s of Colours.schemes)\n                for (const f of s.flavours)\n                    list.push({\n                        name: s.name,\n                        flavour: f.flavour,\n                        modes: f.modes\n                    });\n            return list;\n        }\n",
+          "was": "        id: schemes\n\n        Scheme {}\n    }\n\n    Process {\n        id: getSchemes\n\n        running: true\n        command: [\"caelestia\", \"scheme\", \"list\"]\n        stdout: StdioCollector {\n            onStreamFinished: {\n                const schemeData = JSON.parse(text);\n                const list = Object.entries(schemeData).map(([name, f]) => Object.entries(f).map(([flavour, colours]) => ({\n                                name,\n                                flavour,\n                                colours\n                            })));\n\n                const flat = [];\n                for (const s of list)\n                    for (const f of s)\n                        flat.push(f);\n\n                schemes.model = flat.sort((a, b) => String(a.name + a.flavour).localeCompare((b.name + b.flavour)));\n            }\n        }\n    }\n"
+        },
+        {
+          "line": 42,
+          "upstream": "        Scheme {}\n",
+          "was": "    Process {\n        id: getCurrent\n\n        running: true\n        command: [\"caelestia\", \"scheme\", \"get\", \"-nfv\"]\n        stdout: StdioCollector {\n            onStreamFinished: {\n                const [name, flavour, variant] = text.trim().split(\"\\n\");\n                root.currentScheme = `${name} ${flavour}`;\n                root.currentVariant = variant;\n            }\n        }\n"
+        },
+        {
+          "line": 55,
+          "upstream": "",
+          "was": "            Quickshell.execDetached([\"caelestia\", \"scheme\", \"set\", \"-n\", name, \"-f\", flavour]);\n"
+        }
+      ],
+      "reason": "5 place(s) where both sides changed the same lines",
+      "target": "qml/modules/launcher/services/Schemes.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "modules/lock/NotifDock.qml",
+      "places": [
+        {
+          "line": 90,
+          "upstream": "                values: [...Notifs.groups]\n",
+          "was": "                values: {\n                    const list = Notifs.notClosed.map(n => [n.appName, null]);\n                    return [...new Map(list).keys()];\n                }\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/modules/lock/NotifDock.qml"
+    },
+    {
+      "kind": "removed",
+      "path": "modules/lock/NotifGroup.qml",
+      "reason": "upstream removed this file and Ryoku had edited it: drop it, or keep it as Ryoku's own",
+      "target": "qml/modules/lock/NotifGroup.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "modules/nexus/pages/LanguageAndRegion.qml",
+      "places": [
+        {
+          "line": 119,
+          "upstream": "            implicitHeight: comingSoon.implicitHeight + Tokens.padding.extraLarge * 2\n\n            ColumnLayout {\n                id: comingSoon\n\n                anchors.centerIn: parent\n                width: parent.width - Tokens.padding.largeIncreased * 2\n                spacing: Tokens.padding.extraSmall\n\n                MaterialIcon {\n                    Layout.alignment: Qt.AlignHCenter\n                    text: \"map\"\n                    color: Colours.palette.outlineVariant\n                    fontStyle: Tokens.font.icon.extraLarge\n                }\n\n                StyledText {\n                    Layout.alignment: Qt.AlignHCenter\n                    text: Tr.tr(\"Location picker coming soon\")\n                    color: Colours.palette.outlineVariant\n                    font: Tokens.font.title.small\n                }\n\n                StyledText {\n                    Layout.fillWidth: true\n                    horizontalAlignment: Text.AlignHCenter\n                    wrapMode: Text.WordWrap\n                    text: Tr.tr(\"Choose your weather location on a map in a future update\")\n                    color: Colours.palette.outlineVariant\n                    font: Tokens.font.body.small\n                }\n            }\n",
+          "was": "            implicitHeight: comingSoon.implicitHeight + Tokens.padding.extraLarge * 2\n\n            ColumnLayout {\n                id: comingSoon\n\n                anchors.centerIn: parent\n                width: parent.width - Tokens.padding.largeIncreased * 2\n                spacing: Tokens.padding.extraSmall\n\n                MaterialIcon {\n                    Layout.alignment: Qt.AlignHCenter\n                    text: \"map\"\n                    color: Colours.palette.m3outlineVariant\n                    fontStyle: Tokens.font.icon.extraLarge\n                }\n\n                StyledText {\n                    Layout.alignment: Qt.AlignHCenter\n                    text: Tr.tr(\"Location picker coming soon\")\n                    color: Colours.palette.m3outlineVariant\n                    font: Tokens.font.title.small\n                }\n\n                StyledText {\n                    Layout.fillWidth: true\n                    horizontalAlignment: Text.AlignHCenter\n                    wrapMode: Text.WordWrap\n                    text: Tr.tr(\"Choose your weather location on a map in a future update\")\n                    color: Colours.palette.m3outlineVariant\n                    font: Tokens.font.body.small\n                }\n            }\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/modules/nexus/pages/LanguageAndRegion.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "modules/nexus/pages/wallandstyle/WallpaperSelect.qml",
+      "places": [
+        {
+          "line": 73,
+          "upstream": "            source: Wallpapers.defaultWallpaper()\n",
+          "was": "            source: Quickshell.shellPath(\"assets/wallpaper.webp\")\n"
+        },
+        {
+          "line": 77,
+          "upstream": "                Wallpapers.setWallpaper(Wallpapers.defaultWallpaper());\n",
+          "was": "                Wallpapers.setWallpaper(Quickshell.shellPath(\"assets/wallpaper.webp\"));\n"
+        }
+      ],
+      "reason": "2 place(s) where both sides changed the same lines",
+      "target": "qml/modules/nexus/pages/wallandstyle/WallpaperSelect.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "modules/sidebar/NotifDockList.qml",
+      "places": [
+        {
+          "line": 66,
+          "upstream": "            Component.onDestruction: {\n                if (closed && expanded)\n                    toggleExpand(false);\n            }\n\n            LazyListView.trackViewport: !expanded && card.nonAnimHeight < card.implicitHeight\n            LazyListView.preferredHeight: closed ? 0 : card.nonAnimHeight\n            LazyListView.visibleHeight: card.implicitHeight\n            implicitHeight: card.implicitHeight\n",
+          "was": "            LazyListView.trackViewport: !notifInner.expanded && notifInner.nonAnimHeight < notifInner.implicitHeight\n            LazyListView.preferredHeight: closed ? 0 : notifInner.nonAnimHeight\n            LazyListView.visibleHeight: notifInner.implicitHeight\n            implicitHeight: notifInner.implicitHeight\n"
+        },
+        {
+          "line": 73,
+          "upstream": "            opacity: LazyListView.removing || closed || LazyListView.adding ? 0 : 1\n            scale: LazyListView.adding ? 0 : 1\n",
+          "was": "            opacity: LazyListView.removing || closed || LazyListView.adding ? 0 : 1\n            scale: LazyListView.removing || closed ? 0.6 : LazyListView.adding ? 0 : 1\n"
+        }
+      ],
+      "reason": "2 place(s) where both sides changed the same lines",
+      "target": "qml/modules/sidebar/NotifDockList.qml"
+    },
+    {
+      "kind": "removed",
+      "path": "modules/sidebar/NotifGroupList.qml",
+      "reason": "upstream removed this file and Ryoku had edited it: drop it, or keep it as Ryoku's own",
+      "target": "qml/modules/sidebar/NotifGroupList.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "modules/windowinfo/Buttons.qml",
+      "places": [
+        {
+          "line": 121,
+          "upstream": "            color: Colours.palette.secondaryContainer\n            textColor: Colours.palette.onSecondaryContainer\n",
+          "was": "            color: Colours.palette.m3secondaryContainer\n            textColor: Colours.palette.m3onSecondaryContainer\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/modules/windowinfo/Buttons.qml"
+    },
+    {
+      "kind": "removed",
+      "path": "services/Colours.qml",
+      "reason": "upstream removed this file and Ryoku had edited it: drop it, or keep it as Ryoku's own",
+      "target": "qml/services/Colours.qml"
+    },
+    {
+      "kind": "removed",
+      "path": "services/Wallpapers.qml",
+      "reason": "upstream removed this file and Ryoku had edited it: drop it, or keep it as Ryoku's own",
+      "target": "qml/services/Wallpapers.qml"
+    },
+    {
+      "kind": "broken",
+      "path": "qml/modules/sidebar/NotifGroupList.qml",
+      "reason": "uses Notif, which upstream removed",
+      "target": "qml/modules/sidebar/NotifGroupList.qml"
+    },
+    {
+      "items": [
+        "IPC target without a name in qml/services/InternalIpc.qml"
+      ],
+      "kind": "shortcut",
+      "path": "data/keybindings.json",
+      "reason": "1 new global shortcut or IPC name(s) need a decision",
+      "target": "data/keybindings.json"
+    }
+  ],
+  "schema": 1
+}
