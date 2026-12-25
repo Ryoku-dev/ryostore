@@ -277,8 +277,8 @@ class RepositoryTests(unittest.TestCase):
 
     def test_refused_pr_creation_names_the_setting_and_the_branch(self):
         client = GitHub("example/store", "test-token")
-        with mock.patch.object(client, "request", side_effect=GitHubError("POST", "/repos/example/store/pulls", 403, "not permitted")):
-            with self.assertRaisesRegex(UpstreamError, "Allow GitHub Actions to create.*compare/main...upstream/python"):
+        with mock.patch.object(client, "request", side_effect=GitHubError("POST", "/repos/example/store/pulls", 403, "not permitted.")):
+            with self.assertRaisesRegex(UpstreamError, r"not permitted\. The.*Allow GitHub Actions to create.*compare/main...upstream/python"):
                 client._upsert("python", "upstream/python", "main", "analysis", None)
 
     def test_a_failing_run_keeps_one_issue_open_until_a_green_one(self):
