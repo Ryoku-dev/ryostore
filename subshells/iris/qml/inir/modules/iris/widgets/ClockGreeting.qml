@@ -25,7 +25,7 @@ Item {
         : IrisFaceData.capitalized(Translation.locale.toString(view.now, view.face.small ? "ddd d MMM" : "dddd, d MMMM").replace(/\./g, ""))
     readonly property string temp: {
         const value = String(Weather.data?.temp ?? "")
-        return Weather.enabled && value.length > 0 && !value.startsWith("--") ? Weather.withRain(value, true) : ""
+        return Weather.enabled && value.length > 0 && !value.startsWith("--") ? value : ""
     }
 
     // Sized from the room through a ruler at a known size, never from its own width.
@@ -51,7 +51,7 @@ Item {
             pixelSize: view.figure
             weight: view.face.figureWeight
             color: view.face.ink
-            separatorColor: view.face.accent
+            separatorColor: view.face.highlight
             family: view.face.fontNumbers
         }
         FaceText {

@@ -99,21 +99,10 @@ PanelWindow {
         windowHeight: root.height
     }
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: PolkitService.active || IrisState.menusUp > 0 ? WlrKeyboardFocus.None : !root.open ? WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus: !root.open ? WlrKeyboardFocus.None
         : root.pinned || root.peek ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.Exclusive
     mask: ownMask
-    Region {
-        id: ownMask
-        item: !root.open || !frame.armed ? frame : root.pinned || root.peek ? peekZone : dismiss
-        Region { item: edgeHold }
-    }
-    // A peek opened from the edge strip keeps the pointer on this window while it rests on the edge beside the panel.
-    Item {
-        id: edgeHold
-        x: root.left ? 0 : root.width - width
-        width: root.peek ? 1 : 0
-        height: root.height
-    }
+    Region { id: ownMask; item: !root.open || !frame.armed ? frame : root.pinned || root.peek ? peekZone : dismiss }
     MouseArea { id: dismiss; anchors.fill: parent; enabled: !root.pinned && !root.peek; onClicked: root.close() }
 
     Item {
@@ -195,8 +184,7 @@ PanelWindow {
                     glass: IrisStyle.surfaceGlass("panels") } }
         }
         open: root.open
-        hazed: !(root.notch && IrisFrame.framed) && height >= 160 * root.d
-        light: root.notch ? "transparent" : IrisStyle.surfaceLight("panels", IrisStyle.wallpaperLight)
+        light: IrisStyle.surfaceLight("panels", IrisStyle.wallpaperLight)
         lightFrom: root.left ? "left" : "right"
         contentScaleFrom: 1
         contentFadeStart: 0

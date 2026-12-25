@@ -15,7 +15,7 @@ RowLayout {
     property color tint: IrisStyle.accent
     default property alias actions: actionRow.data
     Layout.fillWidth: true
-    spacing: Math.round(10 * IrisStyle.density)
+    spacing: 8 * IrisStyle.density
     // The active Design may draw the head its own way (AIRISU: a line glyph, the name wide in capitals with the body
     // stripe, the detail in mono); the actions stay here.
     Item {
@@ -24,24 +24,26 @@ RowLayout {
         implicitHeight: headSkin.item?.implicitHeight ?? 0
         IrisSkin { id: headSkin; part: "cardHeader"; host: header }
     }
-    IrisPlate {
-        visible: !headSkin.active && header.glyph.length > 0
-        implicitWidth: Math.round(30 * IrisStyle.density)
+    Rectangle {
+        visible: !headSkin.active
+        implicitWidth: Math.round(24 * IrisStyle.density)
         implicitHeight: implicitWidth
         radius: IrisStyle.iconRadius(width)
-        color: IrisStyle.tintFill(header.tint)
-        MaterialSymbol { anchors.centerIn: parent; text: header.glyph; fill: 1; iconSize: Math.round(18 * IrisStyle.density); color: header.tint }
+        gradient: Gradient {
+            GradientStop { position: 0; color: IrisStyle.tileTop(header.tint) }
+            GradientStop { position: 1; color: header.tint }
+        }
+        MaterialSymbol { anchors.centerIn: parent; text: header.glyph; fill: 1; iconSize: Math.round(15 * IrisStyle.density); color: IrisStyle.onTint }
     }
     ColumnLayout {
         visible: !headSkin.active
         Layout.fillWidth: true
-        Layout.minimumWidth: 0
-        spacing: Math.round(2 * IrisStyle.density)
+        spacing: 0
         IrisText {
             Layout.fillWidth: true
             text: header.title
             font.weight: IrisStyle.weight(Font.DemiBold)
-            font.pixelSize: IrisStyle.typeHeadline
+            font.pixelSize: IrisStyle.typeBody
             elide: Text.ElideRight
         }
         IrisText {
@@ -53,5 +55,5 @@ RowLayout {
         }
     }
     // Sized by its actions: a nested layout fills by default and took half the head from a skinned title.
-    RowLayout { id: actionRow; Layout.fillWidth: false; spacing: Math.round(4 * IrisStyle.density) }
+    RowLayout { id: actionRow; Layout.fillWidth: false; spacing: 0 }
 }
