@@ -1,10 +1,6 @@
 {
   "schema": 1,
   "source": "ryoku/shell/quickshell/shell/services/qmldir",
-  "prefixes": [
-    "Qt",
-    "Quickshell"
-  ],
   "modules": [
     "Lithic",
     "shell.services",
@@ -75,10 +71,12 @@
     "dock.design"
   ],
   "ipcTargets": [
+    "agentpresence",
     "battery-alerts-native",
     "camera",
     "desktop",
     "desktopIcons",
+    "dnd",
     "hub",
     "kairos",
     "kdeconnect",
@@ -97,6 +95,7 @@
     "stage-settings",
     "theme",
     "visualizer",
+    "voicemarks",
     "wallpapers"
   ],
   "shortcuts": {

@@ -378,12 +378,12 @@ Item {
                                     onPressed: {
                                         editor.dragging = true;
                                         cursorShape = Qt.ClosedHandCursor;
-                                        if (editor.sfxOut !== "") Sounds.playSfx(editor.sfxOut);
+                                        if (typeof Sounds !== "undefined" && editor.sfxOut !== "") Sounds.playSfx(editor.sfxOut);
                                     }
                                     onReleased: {
                                         if (drag.active) floatWrapper.visible = false;
                                         cursorShape = Qt.OpenHandCursor;
-                                        if (editor.sfxIn !== "") Sounds.playSfx(editor.sfxIn);
+                                        if (typeof Sounds !== "undefined" && editor.sfxIn !== "") Sounds.playSfx(editor.sfxIn);
                                         floatWrapper.Drag.drop();
                                         editor.dragging = false;
                                         if (editor.placeholderKey !== "") editor.executeDrop(chip);

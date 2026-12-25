@@ -133,11 +133,30 @@ class RepositoryTests(unittest.TestCase):
         self.commit("Move and edit")
         for key in ("allowFilter", "allowAnySHA1InWant"):
             git(self.root, "config", "uploadpack." + key, "true")
+        # GitHub answers from bitmaps, and then leaves out every blob of a commit the client says it has.
+        git(self.root, "repack", "-adb")
         source = GitSource(Path(self.temp.name) / "cache", "example/shell", "main", [base], remote=f"file://{self.root}")
         needed = source.moved_blobs(base, source.head)
         self.assertEqual(len(source.absent(needed)), 2)
         source.local = False
         self.assertEqual([(c["status"][0], c["old"], c["new"]) for c in source.changes(base, source.head)], [("R", "Old.qml", "New.qml")])
+
+    def test_a_link_to_a_file_reads_and_changes_as_that_file(self):
+        (self.root / "shared").mkdir()
+        (self.root / "shared/Clock.qml").write_text("one\n")
+        (self.root / "Clock.qml").symlink_to("shared/Clock.qml")
+        (self.root / "folder").symlink_to("shared")
+        (self.root / "outside").symlink_to("../../etc/passwd")
+        self.commit("Add links")
+        base = git(self.root, "rev-parse", "HEAD").stdout.strip()
+        (self.root / "shared/Clock.qml").write_text("two\n")
+        self.commit("Change the file behind the link")
+        source = GitSource(Path(self.temp.name) / "cache", "example/shell", "main", [base], remote=str(self.root))
+        self.assertEqual({row["new"] for row in source.changes(base, source.head)}, {"shared/Clock.qml", "Clock.qml"})
+        self.assertEqual((source.read(base, "Clock.qml"), source.read(source.head, "Clock.qml")), (b"one\n", b"two\n"))
+        for name in ("folder", "outside"):
+            with self.subTest(name=name), self.assertRaises(UpstreamError):
+                source.read(source.head, name)
 
     def test_archive_reader_handles_renamed_mapped_source(self):
         import io
@@ -258,9 +277,50 @@ class RepositoryTests(unittest.TestCase):
 
     def test_refused_pr_creation_names_the_setting_and_the_branch(self):
         client = GitHub("example/store", "test-token")
-        with mock.patch.object(client, "request", side_effect=GitHubError("POST", "/repos/example/store/pulls", 403, "not permitted")):
-            with self.assertRaisesRegex(UpstreamError, "Allow GitHub Actions to create.*compare/main...upstream/python"):
+        with mock.patch.object(client, "request", side_effect=GitHubError("POST", "/repos/example/store/pulls", 403, "not permitted.")):
+            with self.assertRaisesRegex(UpstreamError, r"not permitted\. The.*Allow GitHub Actions to create.*compare/main...upstream/python"):
                 client._upsert("python", "upstream/python", "main", "analysis", None)
+
+    def test_a_failing_run_keeps_one_issue_open_until_a_green_one(self):
+        jobs, issues, comments = [], [], []
+
+        def request(method, path, value=None):
+            if "/jobs?" in path:
+                return {"jobs": jobs}
+            if "/check-runs/" in path:
+                name = {str(job["id"]): job["name"] for job in jobs}[path.split("/")[5]].removeprefix("update (").removesuffix(")")
+                return [{"title": "", "message": "Process completed with exit code 1."}] + ([{"title": f"Upstream publish {name}", "message": f"Refused @owner. Ready on upstream/{name}"}] if name != "gokko" else [])
+            if method == "GET":
+                return [dict(row) for row in issues if row["state"] == "open"]
+            if path.endswith("/comments"):
+                return comments.append(value["body"])
+            if method == "POST":
+                issues.append(value | {"state": "open", "number": 9, "html_url": "https://github.com/example/store/issues/9"})
+                return issues[-1]
+            return issues[-1].update(value)
+
+        client = GitHub("example/store", "test-token")
+        client.request = request
+
+        def run(**conclusions):
+            jobs[:] = [{"id": n, "name": f"update ({name})", "conclusion": end, "html_url": f"https://example.org/{n}"} for n, (name, end) in enumerate(conclusions.items())]
+            jobs.append({"id": 99, "name": "notice", "conclusion": None, "html_url": ""})
+            return client.notice("7", "unstable-dev")
+
+        self.assertEqual((run(iris="success"), issues), ("The run is green", []))
+        run(iris="failure", python="failure", oxta="success")
+        body = issues[0]["body"]
+        self.assertIn("failed in 2 of 3 jobs", body)
+        self.assertEqual(body.count("Ready on upstream/&lt;id&gt;"), 1)  # one reason, both items under it
+        self.assertIn("compare/unstable-dev...upstream/python?expand=1", body)
+        self.assertNotIn("@owner", body)
+        run(iris="failure", python="failure", oxta="success")
+        self.assertEqual((len(issues), comments), (1, []))
+        run(iris="failure", gokko="timed_out")
+        self.assertIn("gokko", comments[0])
+        self.assertIn("ended as timed_out", issues[0]["body"])
+        run(iris="success", gokko="success")
+        self.assertEqual((issues[0]["state"], len(issues)), ("closed", 1))
 
     @mock.patch("ryostore_tools.upstream.github.publish_scope")
     @mock.patch("ryostore_tools.upstream.github.subprocess.run")

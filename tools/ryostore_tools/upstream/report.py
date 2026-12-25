@@ -1,12 +1,15 @@
 from __future__ import annotations
 
+from collections import Counter
+import difflib
 import html
 from pathlib import Path
+import re
 import subprocess
 
-from ..keybindings import PLATFORM
 from .merge import UpdatePlan
 from .model import Integration
+from .needs import MODULE, PROGRAM, PYTHON, SERVICE
 
 
 def local_commits(root: Path, item: Path) -> list[dict]:
@@ -38,7 +41,7 @@ def record(plan: UpdatePlan, integration: Integration, contributors: list[dict])
             "candidate": plan.candidate, "acceptedRevision": plan.revision,
             "upstreams": [{"repo": u.repo, "previous": u.revision, "candidate": plan.heads.get(u.repo, u.revision),
                            "accepted": plan.revisions.get(u.repo, u.revision)} for u in integration.upstreams],
-            "disabled": plan.disabled, "blockers": plan.blockers, "conflicts": plan.conflicts, "todo": plan.todo,
+            "disabled": plan.disabled, "needs": plan.needs, "settled": plan.settled, "blockers": plan.blockers, "conflicts": plan.conflicts, "todo": plan.todo,
             "warnings": plan.warnings, "adopted": plan.adopted, "new": plan.new, "changes": [_slim(row) for row in plan.changes],
             "upstreamCommits": plan.commits, "localCommits": contributors,
             "keybindingChanges": [_binding_change(row) for row in plan.binding_changes], "automaticMerge": False,
@@ -50,76 +53,179 @@ def inline(value: str) -> str:
     return html.escape(value.replace("`", "'").replace("\n", " ").replace("|", "\\|")).replace("@", "@\u200b")
 
 
-def _capped(lines: list[str], rows: list, limit: int, render, what: str) -> None:
-    lines += [render(row) for row in rows[:limit]]
-    if len(rows) > limit:
-        lines.append(f"- All {len(rows)} {what} are retained in `data/upstream/report.json`.")
+_NAME = r"(?:'[^']+'|[\w.-]+/[\w./-]+)"
+_NAMES = re.compile(rf"({_NAME}(?:, {_NAME}){{2,}})(?: and (\d+) more)?")
+STORE_CHECK = "not allowed by the store's checks: "
+
+
+def _short(reason: str) -> str:
+    """The finding without the advice after it, and long lists of names cut. conflicts.json has the full text."""
+    def cut(match: re.Match) -> str:
+        names = list(dict.fromkeys(match[1].split(", ")))
+        rest = len(names[2:]) + int(match[2] or 0)
+        return ", ".join(names[:2]) + (f" and {rest} more" if rest else "")
+    return _NAMES.sub(cut, reason.removeprefix(STORE_CHECK).split("; ", 1)[0])
+
+
+# Conflict kinds in reading order. "merge" is work by hand and comes after the decisions.
+DECISIONS = {
+    "licence": "The upstream licence or notice changed",
+    "shortcut": "New shortcut and IPC names: record a command or a reason in `data/keybindings.json`",
+    "adapter": "Ryoku's own files lack something the merged files now use",
+    "removed": "Upstream removed a file Ryoku had edited: drop it, or keep it as Ryoku's own",
+    "broken": "A type these files use was removed or moved",
+    "link": "Upstream links to a folder: add an import rule, or exclude it",
+    "store": "Not allowed by the store's checks",
+    "source": "Files the bot could not read or place",
+    "other": "Other",
+}
+# A missing module takes a whole component down, so those come first.
+NEED_ORDER = (MODULE, PYTHON, SERVICE, PROGRAM)
+FULL = "The full list is in `data/upstream/report.json`."
+# GitHub refuses a body over 65536 characters. Room for the open places and the credit is cut first.
+BODY_LIMIT, ROOM = 60000, (24000, 12000, 4000, 0)
+_SUBJECT = re.compile(r"(?i)^(feat|fix)\b[^:]*:\s*(.+)")
+_CHORE = re.compile(r"(?i)^(merge|revert|bump|release|update readme|(chore|ci|docs?|tests?|build|refactor|style|perf)\b)")
+
+
+def _many(count: int, one: str, more: str | None = None) -> str:
+    return f"{count} {one if count == 1 else more or one + 's'}"
+
+
+def _listed(rows: list, limit: int, render=lambda row: f"- {inline(row)}") -> list[str]:
+    return [render(row) for row in rows[:limit]] + ([f"- ... and {len(rows) - limit} more. {FULL}"] if len(rows) > limit else [])
+
+
+def _folded(title: str, lines: list[str]) -> list[str]:
+    return ["<details>", f"<summary>{title}</summary>", "", *lines, "", "</details>", ""] if lines else []
+
+
+def _decisions(conflicts: list[dict]) -> list[str]:
+    lines = []
+    for kind, title in DECISIONS.items():
+        rows = [c for c in conflicts if (c.get("kind") if c.get("kind") in DECISIONS else "other") == kind]
+        if not rows:
+            continue
+        lines += [f"**{title}**", ""]
+        same: dict[str, list[str]] = {}
+        for row in rows:
+            if "items" not in row:
+                same.setdefault(_short(row["reason"]), []).append(row.get("target") or row["path"])
+        if kind not in ("shortcut", "adapter", "removed", "link"):
+            lines += _listed(list(same.items()), 40, lambda g: f"- [ ] {', '.join(f'`{inline(name)}`' for name in g[1][:10])}" + (f" and {len(g[1]) - 10} more" if len(g[1]) > 10 else "") + f": {inline(g[0])}")
+            lines.append("")
+            continue
+        for row in rows[:40]:
+            name = row.get("target") or row["path"]
+            items = row.get("items", [])
+            more = f", and {len(items) - 15} more in `data/upstream/conflicts.json`" if len(items) > 15 else ""
+            if kind == "shortcut":
+                lines += [f"- [ ] {inline(item)}" for item in items]
+            elif kind == "adapter":
+                lines.append(f"- [ ] `{inline(name)}` lacks {inline(', '.join(item.split()[0] for item in items[:15]))}{more}")
+            else:
+                lines.append(f"- [ ] `{inline(name)}`")
+        if len(rows) > 40:
+            lines.append(f"- ... and {len(rows) - 40} more, in `data/upstream/conflicts.json`")
+        lines.append("")
+    return lines
+
+
+def _places(rows: list[dict], room: int) -> list[str]:
+    """What upstream did at each open place, as a diff against the text both sides started from."""
+    lines, size = [], 0
+    for row in rows:
+        block = [f"`{inline(row['target'])}`", ""]
+        for place in row.get("places") or row["kept"]:
+            changed = [line.rstrip("\n") for line in list(difflib.unified_diff(place["was"].splitlines(), place["upstream"].splitlines(), lineterm="", n=1))[2:]]
+            changed = [line for line in changed if not line.startswith("@@")]
+            text = "\n".join(line[:200] for line in changed[:40]) + ("\n..." if len(changed) > 40 else "")
+            fence = "`" * max(3, 1 + max(map(len, re.findall(r"`+", text)), default=0))
+            block += [*([f"Line {place['line']}:", ""] if row.get("places") else []), fence + "diff", text, fence, ""]
+        size += sum(map(len, block))
+        if size > room:
+            return lines + ["The other places are in `data/upstream/conflicts.json`."]
+        lines += block
+    return lines
+
+
+def _news(commits: list[dict]) -> list[str]:
+    """Upstream's own words for what a user would notice, newest first."""
+    subjects = [c["subject"] for c in reversed(commits)]
+    found = [(m[1].lower(), m[2]) for subject in subjects if (m := _SUBJECT.match(subject))]
+    if len(found) * 3 < len(subjects):  # this project does not label its commits
+        return _listed([s for s in subjects if not _CHORE.match(s)], 15)
+    features, fixes = ([text for kind, text in found if kind == wanted] for wanted in ("feat", "fix"))
+    return _listed(features, 12) + ([f"- Plus {_many(len(fixes), 'fix', 'fixes')}, such as: {inline(fixes[0])}"] if fixes else [])
 
 
 def markdown(item_id: str, report: dict) -> str:
+    for room in ROOM:
+        body = _body(item_id, report, room)
+        if len(body) <= BODY_LIMIT:
+            break
+    return body[:BODY_LIMIT]
+
+
+def _body(item_id: str, report: dict, room: int) -> str:
+    conflicts, needs, settled = report["conflicts"], report.get("needs", []), report.get("settled", [])
+    merges = [c for c in conflicts if c.get("kind") == "merge"]
+    decisions = [c for c in conflicts if c.get("kind") != "merge"]
+    places = sum(len(c.get("places") or c.get("kept") or [0]) for c in merges)
+    waiting = sum(len(c.get("items", [])) if c.get("kind") == "shortcut" else 1 for c in decisions)
     lines = [f"## Upstream update: {item_id}", ""]
     for row in report["upstreams"]:
         lines.append(f"- [{row['repo']}](https://github.com/{row['repo']}): "
                      f"[{row['previous'][:12]} → {row['candidate'][:12]}](https://github.com/{row['repo']}/compare/{row['previous']}...{row['candidate']})"
                      + ("" if row["accepted"] == row["candidate"] else " (pin kept)"))
-    lines += ["", "Upstream is merged per file after the item's import transforms. A conflicting file keeps its "
-              "previous local content and is listed below; the pin advances regardless. `build.py --check` fails "
-              "until every conflict is resolved. No automatic merge or installation is enabled.", ""]
-    if report["new"]:
-        lines += ["### New upstream contributions", ""]
-        _capped(lines, report["new"], 60, lambda entry: f"- New: {inline(entry)}", "new entries")
-        lines.append("")
-    if report["conflicts"]:
-        lines += ["### Conflicts to resolve", "",
-                  "Resolve each file by hand, then run `tools/upstream.py resolve " + item_id + " <file>`.", ""]
-        _capped(lines, report["conflicts"], 60, lambda c: f"- [ ] {inline(c.get('target') or c['path'])} ({inline(c['path'])}): {inline(c['reason'])}", "conflicts")
-        lines.append("")
-    if report["todo"]:
-        lines += ["### To fix before this can merge", "", "`build.py --check` fails until these are gone.", ""]
-        _capped(lines, report["todo"], 60, lambda t: f"- [ ] {inline(t)}", "problems")
-        lines.append("")
+    lines += ["", f"**{_many(len(needs), 'thing')} Ryoku does not ship, {_many(waiting, 'decision')}, {_many(places, 'place')} to merge by hand in {_many(len(merges), 'file')}"
+              + (f", {_many(len(report['todo']), 'problem')} to fix" if report["todo"] else "") + (f", {_many(len(report['blockers']), 'blocker')}" if report["blockers"] else "")
+              + f".** {_many(len({row['local'] for row in report['changes'] if row.get('local')}), 'port file')} touched, {_many(len(settled), 'overlap')} settled by the bot.", ""]
+    if len(report["adopted"]) >= 50:
+        folders = Counter("/".join(path.split("/")[:-1][:3]) for path in report["adopted"]).most_common(6)
+        lines += [f"{len(report['adopted'])} new files, most of them in " + ", ".join(f"`{inline(name)}` ({count})" for name, count in folders) + ". Leave out what Ryoku does not want with `excluded` in `data/upstream/integration.json`.", ""]
+    lines += ["### Needs something Ryoku does not ship", ""]
+    if needs:
+        lines += ["Ryoku's packages do not install these, so a fresh install can lack them. Leave the part out, make it work without (`docs/shells.md`), or ask for the package in the desktop first.", ""]
+        grouped: dict[tuple, list[str]] = {}
+        for need in needs:
+            grouped.setdefault((need["kind"], *need["files"]), []).append(need["name"])
+        lines += _listed(sorted(grouped.items(), key=lambda g: NEED_ORDER.index(g[0][0])), 60, lambda g: f"- [ ] {_many(len(g[1]), g[0][0]).split(' ', 1)[1]} "
+                         f"{', '.join(f'`{inline(name)}`' for name in g[1])}, used by {inline(', '.join(g[0][1:4]))}" + (f" and {len(g[0]) - 4} more" if len(g[0]) > 4 else ""))
+    else:
+        lines.append("Nothing new: no QML module, program, Python package or service this port did not already use.")
+    lines.append("")
     if report["blockers"]:
-        lines += ["### Blockers", ""]
-        _capped(lines, report["blockers"], 30, lambda b: f"- {inline(b)}", "blockers")
-        lines.append("")
+        lines += ["### Blockers", "", *_listed(report["blockers"], 30), ""]
+    if report["new"] or report["upstreamCommits"]:
+        lines += ["### What changes for people", "", *_listed(report["new"], 60, lambda entry: f"- New: {inline(entry)}"), *_news(report["upstreamCommits"]), ""]
+    if decisions:
+        lines += ["### Decide", "", *_decisions(decisions)]
+    if merges:
+        lines += ["### Merge by hand", "", "Both sides changed the same lines. A file with line numbers holds Ryoku's text there and every other upstream change; the others are as Ryoku had them.",
+                  f"When a file is right, run `python3 tools/upstream.py resolve {item_id} <file>`; it takes the paths of the decisions too.", ""]
+        lines += _listed(merges, 100, lambda c: f"- [ ] `{inline(c.get('target') or c['path'])}`: " + (f"line {', '.join(str(p['line']) for p in c['places'])}" if c.get("places") else inline(c["reason"])))
+        lines += ["", *_folded("What upstream changed at each place", _places([c for c in merges if c.get("places") or c.get("kept")], room))]
+    if report["todo"]:
+        lines += ["### To fix before this can merge", "", "`build.py --check` fails until these are gone.", "", *_listed(report["todo"], 60, lambda t: f"- [ ] {inline(_short(t))}"), ""]
     if report["warnings"]:
-        lines += ["### Warnings", ""]
-        _capped(lines, report["warnings"], 40, lambda w: f"- {inline(w)}", "warnings")
-        lines.append("")
-    if report["adopted"]:
-        lines += ["### Adopted upstream files", ""]
-        _capped(lines, report["adopted"], 40, lambda a: f"- {inline(a)}", "adopted files")
-        lines.append("")
-    lines += ["### Review and acceptance", "",
-              "- [ ] Verify independent/full/mixed entry loading and complete unload.",
-              "- [ ] Verify Settings palette and Ryoku/authored design modes.",
-              "- [ ] Review keybinding ports and announce remaps/exclusions.",
-              "- [ ] Capture changed UI and run version-matched resource measurements.",
-              "- [ ] Owner review; downloads stay paused until accepted.", "",
-              "### Ryoku platform shortcuts", "",
-              "Items never bind these chords; Ryoku routes them to the selected component.", "",
-              "| Shortcut | Ryoku command |", "| --- | --- |"]
-    lines += [f"| {chord} | `{' '.join(action['command'])}` |" for chord, action in PLATFORM.items()]
-    lines += ["", "The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outstanding definition. "
-              "Compositor keymaps are excluded automatically; only global shortcut and IPC definitions need a decision.", "",
-              "### Affected files and components", "", "| Source | Port | Components | Result |", "| --- | --- | --- | --- |"]
-    for row in report["changes"][:45]:
-        lines.append(f"| {inline(row['new'])} | {inline(row.get('local') or 'outside port')} | {inline(', '.join(row['components']))} | {inline(row['disposition'])} |")
-    if len(report["changes"]) > 45:
-        lines.append(f"\nAll {len(report['changes'])} file changes are retained in `data/upstream/report.json`.")
-    if report["keybindingChanges"]:
-        lines += ["", "### Changed shortcut definitions", ""]
-        for row in report["keybindingChanges"][:60]:
-            lines.append(f"- {inline(row['new'])}: {len({r['definition'] for r in row['added']})} added/changed, {len({r['definition'] for r in row['removed']})} removed/changed definitions, listed in the report.")
-    lines += ["", "### Contributor credit", "", "Upstream commits (original authors and links):", ""]
-    for commit in report["upstreamCommits"][:100]:
-        lines.append(f"- [{commit['sha'][:12]}]({commit['url']}) — {inline(commit['author'])}: {inline(commit['subject'])}")
-    if len(report["upstreamCommits"]) > 100:
-        lines.append("- The complete commit/author list is in `data/upstream/credits.json` and the report.")
+        lines += ["### Warnings", "", *_listed(report["warnings"], 40), ""]
+    how: dict[str, list[str]] = {}
+    for row in settled:
+        how.setdefault(row["how"], []).append(row["file"] + (f":{row['line']}" if row["line"] else ""))
+    lines += _folded(f"{_many(len(settled), 'overlap')} settled by the bot", [line for reason, files in how.items() for line in (f"**{inline(reason)}**", "", *_listed(files, 60), "")])
+    lines += _folded(_many(len(report["adopted"]), "new file"), _listed(report["adopted"], 60))
+    if shortcuts := [row for row in report["keybindingChanges"] if row["added"] or row["removed"]]:
+        lines += _folded("Files with changed shortcut definitions", _listed(shortcuts, 60, lambda row: f"- {inline(row['new'])}: {len({r['definition'] for r in row['added']})} added or changed, {len({r['definition'] for r in row['removed']})} removed or changed"))
+    lines += ["### Before accepting", "",
+              "- [ ] Load each part alone and together, then unload everything.",
+              "- [ ] Look at changed screens in both Ryoku designs and both palettes, and capture them.",
+              "- [ ] Measure the new version.",
+              "- [ ] Owner review; downloads stay paused until then.", "",
+              "The steps are in `docs/upstream-maintenance.md`.", ""]
+    credit = _listed(report["upstreamCommits"], room // 240, lambda c: f"- [{c['sha'][:12]}]({c['url']}) — {inline(c['author'])}: {inline(c['subject'])}")
+    lines += _folded(f"Contributor credit: {_many(len(report['upstreamCommits']), 'upstream commit')}", credit)
     authors = sorted({c["author"] for c in report["localCommits"]})
-    lines += ["", "Local port contributors: " + (", ".join(inline(a) for a in authors) or "see existing repository history and NOTICE") + ".",
-              "Original licences and notices are retained. Credit is recorded without attribution trailers.", ""]
-    body = "\n".join(lines)
-    if len(body) > 60000:
-        body = body[:58000] + "\n\nFull analysis and credits are retained in the committed report.\n"
-    return body
+    lines += ["Local port contributors: " + (", ".join(inline(a) for a in authors) or "see existing repository history and NOTICE") + ".",
+              "Original licences and notices are retained. Every commit and author is in `data/upstream/credits.json`.", ""]
+    return "\n".join(lines)

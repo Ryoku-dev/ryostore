@@ -143,16 +143,8 @@ Item {
                 radius: parent.radius
                 color: AuditTheme.Theme.onSurface
                 opacity: root.flashOpacity
-                visible: !trackGlass.active && root.flashOpacity > 0.001
-            }
-
-            NumberAnimation {
-                id: btnFlashAnim
-                target: root
-                property: "flashOpacity"
-                to: 0
-                duration: 400
-                easing.type: Easing.OutExpo
+                visible: !trackGlass.active
+                PropertyAnimation on opacity { id: btnFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }
             }
         }
     }
@@ -176,7 +168,9 @@ Item {
             btnPopAnim.start();
             root.flashOpacity = 0.2;
             btnFlashAnim.start();
-            Sounds.playSfx(root.toggleSound);
+            if (typeof Sounds !== "undefined") {
+                Sounds.playSfx(root.toggleSound);
+            }
             root.toggled(root.checked);
             root.clicked();
             root.triggered();

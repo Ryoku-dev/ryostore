@@ -15,20 +15,11 @@ MusicEqualizerState {
     property alias maskRectOuter: borderLayer.maskRectOuter
     property alias chargeAnim: borderLayer.chargeAnim
     property alias bottomSectionSwitch: bottomHeader.bottomSectionSwitch
-    readonly property var balanceSlider: audioViewLoader.item ? audioViewLoader.item.balanceSlider : null
-    property real liveBalance: Number(eqData && eqData.balance !== undefined ? eqData.balance : 0)
-    property bool _destroyed: false
+    property alias balanceSlider: audioView.balanceSlider
     property alias toAudioAnim: toAudioAnim
     property alias toEqAnim: toEqAnim
     property alias toLyricsAnim: toLyricsAnim
     property alias lyricsPickerPopup: lyricsPickerPopup
-
-    onEqDataChanged: {
-        if (!balanceSlider || !balanceSlider.pressed) {
-            let b = Number(eqData && eqData.balance !== undefined ? eqData.balance : 0);
-            if (!isNaN(b)) liveBalance = b;
-        }
-    }
 
     function startExit(onFinished) {
         introAnim.stop();
@@ -96,9 +87,6 @@ MusicEqualizerState {
             if (popupRoot.eqData && popupRoot.eqData.pending) {
                 popupRoot.restoreLastSavedEqualizer();
             }
-            Qt.callLater(function() {
-                if (!popupRoot._destroyed && !popupRoot.active) gc();
-            });
         }
     }
 
@@ -115,14 +103,13 @@ MusicEqualizerState {
     }
 
     Component.onDestruction: {
-        _destroyed = true;
         Lyrics.customPlayer = null;
     }
 
     Text {
         id: eqMeasureText
         visible: false
-        text: popupRoot.eqData && popupRoot.eqData.pending ? (I18n.t("music.eq.apply")) : (I18n.t("music.eq.saved"))
+        text: popupRoot.eqData && popupRoot.eqData.pending ? (typeof I18n !== "undefined" ? I18n.t("music.eq.apply") : "Apply") : (typeof I18n !== "undefined" ? I18n.t("music.eq.saved") : "Saved")
         font.family: ThemeBackend.fontFamily
         font.pixelSize: popupRoot.s(11.5)
         font.bold: true
@@ -131,7 +118,7 @@ MusicEqualizerState {
     Text {
         id: lyricsMeasureText
         visible: false
-        text: I18n.t("music.select_local_file", "Select file")
+        text: typeof I18n !== "undefined" ? I18n.t("music.select_local_file", "Select file") : "Select file"
         font.family: ThemeBackend.fontFamily
         font.pixelSize: popupRoot.s(11.5)
         font.bold: true
@@ -140,7 +127,7 @@ MusicEqualizerState {
     Text {
         id: resetMeasureText
         visible: false
-        text: I18n.t("music.audio.reset", "Reset")
+        text: typeof I18n !== "undefined" ? I18n.t("music.audio.reset", "Reset") : "Reset"
         font.family: ThemeBackend.fontFamily
         font.pixelSize: popupRoot.s(11.5)
         font.bold: true
@@ -150,8 +137,8 @@ MusicEqualizerState {
         id: testMeasureText
         visible: false
         text: popupRoot.audioTestRunning
-            ? (I18n.t("music.audio.stop_test", "Stop"))
-            : (I18n.t("music.audio.test", "Test"))
+            ? (typeof I18n !== "undefined" ? I18n.t("music.audio.stop_test", "Stop") : "Stop")
+            : (typeof I18n !== "undefined" ? I18n.t("music.audio.test", "Test") : "Test")
         font.family: ThemeBackend.fontFamily
         font.pixelSize: popupRoot.s(11.5)
         font.bold: true
@@ -160,7 +147,7 @@ MusicEqualizerState {
     Text {
         id: dynamicMeasureText
         visible: false
-        text: I18n.t("music.eq.dynamic", "Dynamic")
+        text: typeof I18n !== "undefined" ? I18n.t("music.eq.dynamic", "Dynamic") : "Dynamic"
         font.family: ThemeBackend.fontFamily
         font.pixelSize: popupRoot.s(11.5)
         font.bold: true
@@ -383,7 +370,6 @@ MusicEqualizerState {
         scale: 0.92 + (0.08 * popupRoot.introMain)
         opacity: popupRoot.introMain
         transform: Translate { y: popupRoot.s(12) * (1 - popupRoot.introMain) }
-        onScaleChanged: if (ThemeBackend.liquidGlass && popupRoot.active) bgBlur.pokeTrack()
 
         MusicBorder {
             id: borderLayer
@@ -396,54 +382,40 @@ MusicEqualizerState {
             anchors.margins: ThemeBackend.liquidGlass ? 0 : popupRoot.s(3)
             color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
             radius: ThemeBackend.borderRadius
-            readonly property Item glassBackdropItem: bgBlur
 
             WallpaperBlur {
-                id: bgBlur
                 z: -1
                 anchors.fill: parent
                 radius: parent.radius
-                surfaceEnabled: popupRoot.active
             }
 
-            Loader {
-                id: bgEffectsLoader
+            Rectangle {
+                id: innerBgMask
                 anchors.fill: parent
-                active: popupRoot.active && ThemeBackend.elementOpacity >= 0.999
-                sourceComponent: Component {
-                    Item {
-                        anchors.fill: parent
+                radius: ThemeBackend.borderRadius
+                visible: false
+                layer.enabled: true 
+            }
 
-                        Rectangle {
-                            id: innerBgMask
-                            anchors.fill: parent
-                            radius: ThemeBackend.borderRadius
-                            visible: false
-                            layer.enabled: true
-                        }
+            Item {
+                id: bgEffectsLayer
+                anchors.fill: parent
+                
+                layer.enabled: true
+                layer.effect: MultiEffect {
+                    maskEnabled: true
+                    maskSource: innerBgMask
+                }
 
-                        Item {
-                            id: bgEffectsLayer
-                            anchors.fill: parent
-
-                            layer.enabled: true
-                            layer.effect: MultiEffect {
-                                maskEnabled: true
-                                maskSource: innerBgMask
-                            }
-
-                            MusicBlurCrossfader {
-                                root: popupRoot
-                            }
-                        }
-                    }
+                MusicBlurCrossfader {
+                    root: popupRoot
                 }
             }
 
             Loader {
                 z: 0
                 anchors.fill: parent
-                active: Festive.decorations && popupRoot.active
+                active: Festive.decorations
                 sourceComponent: Component {
                     MusicChristmasUnder {
                         root: popupRoot
@@ -486,7 +458,7 @@ MusicEqualizerState {
                         anchors.left: parent.left
                         anchors.right: parent.right
                         height: Math.max(2, popupRoot.s(2.4))
-                        active: Festive.decorations && popupRoot.active
+                        active: Festive.decorations
                         sourceComponent: Component {
                             FestiveCandyFrame {
                                 enabled: false
@@ -514,84 +486,17 @@ MusicEqualizerState {
                         Layout.fillWidth: true
                         Layout.preferredHeight: popupRoot.s(235)
 
-                        Item {
-                            id: eqViewSlot
-                            anchors.top: parent.top
-                            anchors.bottom: parent.bottom
-                            width: parent.width
-                            x: popupRoot.bottomSectionSwitch.currentIndex === 0 ? 0 : -parent.width - popupRoot.s(24)
-                            opacity: popupRoot.bottomSectionSwitch.currentIndex === 0 ? 1.0 : 0.0
-                            visible: opacity > 0.0
-                            onXChanged: if (ThemeBackend.liquidGlass && popupRoot.active) bgBlur.pokeTrack()
-
-                            Behavior on x { NumberAnimation { duration: 400; easing.type: Easing.OutQuart } }
-                            Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
-
-                            Loader {
-                                id: eqViewLoader
-                                anchors.fill: parent
-                                active: popupRoot.active && (popupRoot.bottomSectionSwitch.currentIndex === 0 || eqViewSlot.opacity > 0.001)
-                                sourceComponent: Component {
-                                    MusicEqView {
-                                        root: popupRoot
-                                    }
-                                }
-                            }
+                        MusicEqView {
+                            root: popupRoot
                         }
 
-                        Item {
-                            id: audioViewSlot
-                            anchors.top: parent.top
-                            anchors.bottom: parent.bottom
-                            width: parent.width
-                            x: {
-                                if (popupRoot.bottomSectionSwitch.currentIndex === 1) return 0;
-                                return popupRoot.bottomSectionSwitch.currentIndex < 1 ? parent.width + popupRoot.s(24) : -parent.width - popupRoot.s(24);
-                            }
-                            opacity: popupRoot.bottomSectionSwitch.currentIndex === 1 ? 1.0 : 0.0
-                            visible: opacity > 0.0
-                            clip: true
-                            onXChanged: if (ThemeBackend.liquidGlass && popupRoot.active) bgBlur.pokeTrack()
-
-                            Behavior on x { NumberAnimation { duration: 400; easing.type: Easing.OutQuart } }
-                            Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
-
-                            Loader {
-                                id: audioViewLoader
-                                anchors.fill: parent
-                                active: popupRoot.active && (popupRoot.bottomSectionSwitch.currentIndex === 1 || audioViewSlot.opacity > 0.001)
-                                sourceComponent: Component {
-                                    MusicAudioView {
-                                        root: popupRoot
-                                    }
-                                }
-                            }
+                        MusicAudioView {
+                            id: audioView
+                            root: popupRoot
                         }
 
-                        Item {
-                            id: lyricsViewSlot
-                            anchors.top: parent.top
-                            anchors.bottom: parent.bottom
-                            width: parent.width
-                            x: popupRoot.bottomSectionSwitch.currentIndex === 2 ? 0 : parent.width + popupRoot.s(24)
-                            opacity: popupRoot.bottomSectionSwitch.currentIndex === 2 ? 1.0 : 0.0
-                            visible: opacity > 0.0
-                            clip: true
-                            onXChanged: if (ThemeBackend.liquidGlass && popupRoot.active) bgBlur.pokeTrack()
-
-                            Behavior on x { NumberAnimation { duration: 400; easing.type: Easing.OutQuart } }
-                            Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
-
-                            Loader {
-                                id: lyricsViewLoader
-                                anchors.fill: parent
-                                active: popupRoot.active && (popupRoot.bottomSectionSwitch.currentIndex === 2 || lyricsViewSlot.opacity > 0.001)
-                                sourceComponent: Component {
-                                    MusicLyricsView {
-                                        root: popupRoot
-                                    }
-                                }
-                            }
+                        MusicLyricsView {
+                            root: popupRoot
                         }
                     }
                 }
@@ -601,7 +506,7 @@ MusicEqualizerState {
         Loader {
             z: 200
             anchors.fill: parent
-            active: Festive.decorations && popupRoot.active
+            active: Festive.decorations
             sourceComponent: Component {
                 MusicChristmasOver {
                     root: popupRoot

@@ -16,7 +16,6 @@ HoverMenuController {
     }
 
     function show(itemId, scr, posX, posY, isRight, isBottom, isSide, spanStart, spanEnd) {
-        PrivacyMenuController.hide();
         controller.barSpanStart = spanStart !== undefined ? spanStart : 0;
         controller.barSpanEnd = spanEnd !== undefined ? spanEnd : 0;
         place(scr, posX, posY, isRight, isBottom, isSide);

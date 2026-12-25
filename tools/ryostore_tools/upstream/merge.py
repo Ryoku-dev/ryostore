@@ -4,12 +4,14 @@ from dataclasses import dataclass, field
 import hashlib
 import json
 from pathlib import Path
-import re
-import subprocess
-import tempfile
+import tomllib
 
+from . import hunks
+from .folders import broken, listings
 from .gaps import adapter_gaps
 from .model import ADAPTERS, CONFLICTS, LOCK, Integration, UpstreamError, json_bytes, load_conflicts, load_lock, local_path, lock_value
+from .needs import new_needs
+from .shortcuts import OUTSIDE, describe, label, refresh, undecided
 from .transform import apply as transform
 
 
@@ -36,29 +38,42 @@ class UpdatePlan:
     changes: list[dict] = field(default_factory=list)
     commits: list[dict] = field(default_factory=list)
     binding_changes: list[dict] = field(default_factory=list)
+    settled: list[dict] = field(default_factory=list)
+    needs: list[dict] = field(default_factory=list)
 
     @property
     def advanced(self) -> bool:
         return any(self.revisions.get(repo) != pin for repo, pin in self.pins.items())
 
 
-def merge_bytes(base: bytes | None, ours: bytes | None, theirs: bytes | None) -> tuple[bytes | None, str | None]:
+@dataclass
+class Merge:
+    """A merged file, or the `problem` that needs a person. `places` are overlaps still open: `content` holds
+    Ryoku's text there and every other upstream change."""
+    content: bytes | None = None
+    problem: str | None = None
+    places: list[dict] = field(default_factory=list)
+    settled: list[dict] = field(default_factory=list)
+
+
+def merge_bytes(base: bytes | None, ours: bytes | None, theirs: bytes | None) -> Merge:
     if ours == theirs or base == theirs:
-        return ours, None
+        return Merge(ours)
     if base == ours:
-        return theirs, None
-    if base is None or ours is None or theirs is None:
-        return None, "add/delete conflicts with local contribution"
+        return Merge(theirs)
+    if ours is None:
+        return Merge(None, settled=[{"line": 0, "how": "upstream edited a file Ryoku had removed; it stays out"}])
+    if theirs is None:
+        return Merge(problem="upstream removed this file and Ryoku had edited it: drop it, or keep it as Ryoku's own")
+    if base is None:
+        return Merge(problem="upstream and Ryoku both added this file with different content")
     if any(b"\0" in content for content in (base, ours, theirs)):
-        return None, "binary changes require review"
-    with tempfile.TemporaryDirectory(prefix="ryoku-merge-") as directory:
-        files = [Path(directory) / name for name in ("ours", "base", "upstream")]
-        for path, content in zip(files, (ours, base, theirs)):
-            path.write_bytes(content)
-        result = subprocess.run(["git", "merge-file", "-p", *(str(p) for p in files)], capture_output=True)
-    if result.returncode:
-        return None, "overlapping upstream and local edits" if result.returncode > 0 else "merge failed"
-    return result.stdout, None
+        return Merge(problem="binary changes require review")
+    try:
+        content, places, settled = hunks.merge(base, ours, theirs)
+    except ValueError as error:
+        return Merge(problem=f"overlapping upstream and local edits ({error})")
+    return Merge(content, None, places, settled)
 
 
 def components(path: str) -> list[str]:
@@ -87,8 +102,12 @@ class _Planner:
         self.previous_conflicts = load_conflicts(item)
         ledger = local_path(item, LEDGER)
         self.ledger = json.loads(ledger.read_text()) if ledger.exists() else None
-        self.ledger_changed = False
+        self.original_ledger = self.ledger
+        self.incoming: dict[str, tuple[list[str], bytes | None]] = {}
+        self.refused: dict[str, bytes] = {}
         self.claimed: dict[str, str] = {}
+        toml = local_path(item, "item.toml")
+        self.modules = tomllib.loads(toml.read_text()).get("shell", {}).get("modules", []) if toml.is_file() else []
         self.resolved: set[str] = set()
         self.by_path = {(row["upstream"], row["path"]): target for target, row in self.lock.items()}
         self.pins = {u.repo: u.revision for u in integration.upstreams}
@@ -125,8 +144,8 @@ class _Planner:
         repo, revision, path = ref
         return self.sources[repo].read(revision, self.integration.upstream(repo).repo_path(path))
 
-    def conflict(self, key: str, target: str | None, reason: str) -> None:
-        self.result.conflicts.append({"path": key, "target": target, "reason": reason})
+    def conflict(self, key: str, target: str | None, reason: str, kind: str = "other", **details) -> None:
+        self.result.conflicts.append({"path": key, "target": target, "reason": reason, "kind": kind, **details})
 
     def locate(self, repo: str, path: str) -> str | None:
         key = self.integration.key(repo, path)
@@ -141,33 +160,49 @@ class _Planner:
             self.integration.binding_source(key) for key in keys) or (
             self.ledger is not None and any(s.get("path") in keys for s in self.ledger["sources"]))
 
-    def ported(self, definition_id: str) -> bool:
-        return any(r.get("sourceId") == definition_id and r.get("status") != "unported" for r in self.ledger["bindings"])
-
-    def bindings(self, row: dict, key_old: str, key_new: str, base: bytes | None, theirs: bytes | None, mapped: bool) -> str | None:
-        from ..keybindings import binding_inventory, needs_decision
-        before = binding_inventory(key_old, base or b"")
-        after = binding_inventory(key_new, theirs or b"")
-        known = self.ledger is not None and any(s.get("path") in (key_old, key_new) for s in self.ledger["sources"])
-        if not before and not after and not known:
-            return None
-        if base == theirs and key_old == key_new:
-            return None
+    def bindings(self, row: dict, key_old: str, key_new: str, base: bytes | None, theirs: bytes | None) -> None:
+        """Report changed shortcut definitions, and keep the ledger's record of a source the port does not merge."""
+        from ..keybindings import binding_inventory
+        before, after = binding_inventory(key_old, base or b""), binding_inventory(key_new, theirs or b"")
+        if base == theirs and key_old == key_new or not before and not after:
+            return
         self.result.binding_changes.append(row)
         row["previousInventory"], row["incomingInventory"] = before, after
-        decisions = [r for r in after if needs_decision(key_new, r["definition"])]
-        if self.ledger is None:
-            return "global shortcut definitions need data/keybindings.json" if decisions and mapped else None
-        unresolved = [r for r in decisions if not self.ported(r["id"])]
-        if unresolved:
-            return f"{len(unresolved)} global shortcut/IPC definition(s) need a ported or excluded decision in {LEDGER}" if mapped else None
-        sources = [s for s in self.ledger["sources"] if s.get("path") not in (key_old, key_new)]
-        if theirs is not None and (after or known or self.integration.binding_source(key_new)):
-            sources.append({"path": key_new, "sha256": sha256(theirs), "inventory": after})
-        if sources != self.ledger["sources"]:
-            self.ledger = dict(self.ledger, sources=sources)
-            self.ledger_changed = True
-        return None
+        target = row["local"]
+        if self.ledger is None or (target and not self.integration.adapter(target)):
+            return
+        if self.integration.binding_source(key_new) or any(s["path"] in (key_old, key_new) for s in self.ledger["sources"]):
+            if key_old != key_new:
+                self.ledger = refresh(self.ledger, key_old, None)
+            self.ledger = refresh(self.ledger, key_new, theirs, [key_old], None if target else ("excluded", OUTSIDE))
+
+    def shortcuts(self) -> None:
+        """Read the ledger again for every merged file. A name nobody has decided on is one conflict for the whole
+        update: the merged file is right either way, and what is missing is a line in the ledger."""
+        from ..keybindings import binding_inventory, needs_decision
+        waiting = []
+        for target, data in sorted(self.result.writes.items()):
+            if not target.endswith((".qml", ".js", ".mjs")):
+                continue
+            keys, theirs = self.incoming.get(target, ([], None))
+            if self.ledger is None:
+                path = local_path(self.item, target)
+                shipped = {label(row) for row in binding_inventory(target, path.read_bytes() if path.is_file() else b"")}
+                waiting += [describe(row) for row in binding_inventory(target, data or b"")
+                            if needs_decision(target, row["definition"]) and label(row) not in shipped]
+                continue
+            listed = {source["path"] for source in self.ledger["sources"]}
+            if data is None and target not in listed or data is not None and not binding_inventory(target, data) and target not in listed:
+                continue
+            self.ledger = refresh(self.ledger, target, data, keys)
+            for key in {k for k in keys if k in listed and k != target}:
+                self.ledger = refresh(self.ledger, key, theirs if key == keys[-1] else None, (), ("excluded", f"Decided under {target}."))
+        if self.ledger is not None:
+            waiting = undecided(self.ledger)
+        self.result.conflicts = [c for c in self.result.conflicts if c["target"] != LEDGER]
+        self.previous_conflicts = [c for c in self.previous_conflicts if c.get("target") != LEDGER]
+        if waiting:
+            self.conflict(LEDGER, LEDGER, f"{len(waiting)} new global shortcut or IPC name(s) need a decision", "shortcut", items=waiting)
 
     def upstream(self, upstream, source) -> None:
         result, integration = self.result, self.integration
@@ -222,7 +257,7 @@ class _Planner:
         try:
             theirs = source.read(source.head, upstream.repo_path(path))
         except UpstreamError as error:
-            self.conflict(key, target, str(error))
+            self.conflict(key, target, str(error), "source")
             return
         if theirs is None:
             return
@@ -231,13 +266,17 @@ class _Planner:
         self.result.changes.append(row)
         transforms = self.integration.transforms(key)
         merged = transform(transforms, target, theirs)
-        problem = self.bindings(row, key, key, None, theirs, True) or self.held.get(target)
+        self.bindings(row, key, key, None, theirs)
+        problem = self.held.get(target)
+        if problem:
+            self.refused[target] = theirs
         if not problem and (chords := reserved_registrations(target, merged)):
             problem = "item must not register Ryoku platform chords " + ", ".join(chords)
         if problem:
             row["disposition"] = "conflict"
-            self.conflict(key, target, problem)
+            self.conflict(key, target, problem, "store")
             return
+        self.incoming[target] = ([key], theirs)
         self.result.writes[target] = merged
         self.result.adopted.append(target)
         self.record(None, target, upstream, source, path, theirs, transforms)
@@ -253,7 +292,7 @@ class _Planner:
         row = {"status": status, "old": key_old, "new": key_new, "local": target, "components": components(target or new), "disposition": "outside port"}
         result.changes.append(row)
         if notice_path(new):
-            self.conflict(key_new, None, "upstream licence/notice changed; review and preserve credit")
+            self.conflict(key_new, None, "upstream licence/notice changed; review and preserve credit", "licence")
         mapped = target is not None
         if not self.relevant(repo, old, new):
             reason = integration.excluded(key_new) or integration.excluded(key_old)
@@ -267,9 +306,9 @@ class _Planner:
         except UpstreamError as error:
             if mapped:
                 row["disposition"] = "manual review"
-                self.conflict(key_new, target, str(error))
+                self.conflict(key_new, target, str(error), "link" if self.link(repo, new) else "source")
             return
-        binding_problem = self.bindings(row, key_old, key_new, base, theirs, mapped)
+        self.bindings(row, key_old, key_new, base, theirs)
         held = self.held.get(target or "") or self.held.get(target_old or "")
         if not mapped:
             reason = integration.excluded(key_new) or integration.excluded(key_old)
@@ -290,7 +329,7 @@ class _Planner:
             return
         if self.claimed.setdefault(target, key_new) != key_new:
             row["disposition"] = "conflict"
-            self.conflict(key_new, target, f"also mapped from {self.claimed[target]}")
+            self.conflict(key_new, target, f"also mapped from {self.claimed[target]}", "source")
             return
         path_old = local_path(self.item, target_old) if target_old else None
         path = local_path(self.item, target)
@@ -299,38 +338,50 @@ class _Planner:
                 raise UpstreamError(f"Not a regular local source file: {target}")
         if target != target_old and path.exists():
             row["disposition"] = "conflict"
-            self.conflict(key_new, target, f"upstream file would replace the existing local file {target}")
+            self.conflict(key_new, target, f"upstream file would replace the existing local file {target}", "source")
             self.keep(target_old, ref, base)
             return
-        if binding_problem or held:
-            row["disposition"] = "shortcut review" if binding_problem else "conflict"
-            self.conflict(key_new, target_old or target, binding_problem or held)
+        if held:
+            self.refused[target] = theirs or b""
+            row["disposition"] = "conflict"
+            self.conflict(key_new, target_old or target, held, "store")
             self.keep(target_old, ref, base)
             return
         transforms = integration.transforms(key_new)
         ours = path_old.read_bytes() if path_old is not None and path_old.exists() else None
-        merged, problem = merge_bytes(transform(transforms, target_old or target, base), ours, transform(transforms, target, theirs))
+        if ours is None and target_old not in self.lock:
+            base = None  # never shipped, so there is nothing of Ryoku's to merge with
+        merge = merge_bytes(transform(transforms, target_old or target, base), ours, transform(transforms, target, theirs))
+        merged, problem = merge.content, merge.problem
+        if merge.places and target != target_old:
+            problem = f"{len(merge.places)} overlapping edit(s) in a file upstream also moved to {target}"
+        elif (merge.places or merge.settled) and ours and merged and not hunks.fits(target, ours, merged):
+            problem = f"{len(merge.places)} overlapping edit(s), and the rest does not fit without them, so the file is as Ryoku had it"
         if problem:
             row["disposition"] = "conflict"
-            self.conflict(key_new, target_old or target, problem)
-            self.keep(target_old, ref, base)
-            return
-        if (merged is None or target != target_old) and ours is not None and (listing := self.listed(target_old or target)):
-            row["disposition"] = "conflict"
-            self.conflict(key_new, target_old or target, f"removed or moved upstream but still listed in the Ryoku adapter {listing}; update both by hand")
+            self.conflict(key_new, target_old or target, problem, "removed" if theirs is None else "merge", **({"kept": merge.places} if merge.places else {}))
             self.keep(target_old, ref, base)
             return
         from ..keybindings import reserved_registrations
         if merged is not None and (chords := reserved_registrations(target, merged)):
             row["disposition"] = "conflict"
-            self.conflict(key_new, target, "item must not register Ryoku platform chords " + ", ".join(chords))
+            self.conflict(key_new, target, "item must not register Ryoku platform chords " + ", ".join(chords), "store")
             self.keep(target_old, ref, base)
             return
+        result.settled += [{"file": target, **settled} for settled in merge.settled]
+        self.incoming[target] = ([k for k in dict.fromkeys((target_old, key_old, key_new)) if k], theirs)
         if target_old and target != target_old and ours is not None:
             result.writes[target_old] = None
         if merged != ours or target != target_old:
             result.writes[target] = merged
-        if base is None and ours is None and merged is not None:
+        if merge.places:
+            row["disposition"] = f"merged but for {len(merge.places)} place(s)"
+            self.conflict(key_new, target, f"{len(merge.places)} place(s) where both sides changed the same lines", "merge", places=merge.places)
+            self.keep(target_old, ref, base)
+            return
+        if ours is None and merged is None:
+            row["disposition"] = "stays out of the port"
+        elif base is None and ours is None:
             row["disposition"] = "adopted"
             result.adopted.append(target)
         elif merged is None:
@@ -338,7 +389,7 @@ class _Planner:
         else:
             row["disposition"] = "merged; local changes preserved"
         self.resolved.update({target, target_old or target})
-        self.record(target_old, target, upstream, source, new, theirs if merged is not None else None, transforms)
+        self.record(target_old, target, upstream, source, new, theirs, transforms)
 
     def record(self, target_old, target, upstream, source, new, theirs, transforms) -> None:
         if target_old:
@@ -350,14 +401,16 @@ class _Planner:
         self.lock[target] = {"upstream": upstream.repo, "path": new, "since": source.head, "blob": oid,
                              "sha256": sha256(theirs), "transformed": sha256(transform(transforms, target, theirs))}
 
-    def listed(self, target: str) -> str | None:
-        """The adapter qmldir beside `target` that still registers it; deleting the file alone would break the module."""
-        folder, _, name = target.rpartition("/")
-        qmldir = f"{folder}/qmldir" if folder else "qmldir"
-        path = local_path(self.item, qmldir)
-        if not name.endswith((".qml", ".js", ".mjs")) or not self.integration.adapter(qmldir) or not path.is_file():
-            return None
-        return qmldir if re.search(rf"(?m)\s{re.escape(name)}\s*$", path.read_text(errors="replace")) else None
+    def link(self, repo: str, path: str) -> str | None:
+        """The folder a mapped upstream link names."""
+        source = self.sources[repo]
+        return getattr(source, "links", {}).get(source.head, {}).get(self.integration.upstream(repo).repo_path(path))
+
+    def folders(self) -> None:
+        """Ryoku's `qmldir` files follow the types that came, moved and went; a file that lost one is a conflict."""
+        self.result.writes.update(listings(self.item, self.result.writes, lambda path: bool(self.integration.adapter(path))))
+        for path, name, place in broken(self.item, self.result.writes, self.modules):
+            self.conflict(path, path, f"uses {name}, which upstream {'moved to ' + place if place else 'removed'}", "broken")
 
     def keep(self, target, ref, base) -> None:
         """A conflicted or moved file keeps its old content, so its merge base stays where it was."""
@@ -381,6 +434,13 @@ class _Planner:
             target = local_path(self.item, relative)
             if not target.is_file() or target.read_bytes() != data:
                 self.result.writes[relative] = data
+
+    def needs(self) -> None:
+        """Everything that arrives, also what still waits for a person: merged files, open places, refused files."""
+        incoming = {path: [data.decode(errors="replace")] for path, data in (self.result.writes | self.refused).items() if data}
+        for row in self.result.conflicts:
+            incoming.setdefault(row["target"] or "", []).extend(place["upstream"] for place in row.get("places", []) + row.get("kept", []))
+        self.result.needs = new_needs(self.item, incoming, self.modules)
 
     def adapter_gaps(self) -> None:
         """Merged files that start using something upstream gave an adapter's source and the adapter lacks."""
@@ -408,23 +468,21 @@ class _Planner:
             if ours is not None and theirs is not None:
                 adapters[target] = (text(ours), text(theirs))
         for target, members in sorted(adapter_gaps(adapters, files).items()):
-            lacking = "; ".join(f"{member} (used by {', '.join(sorted(paths)[:3])}{' and more' if len(paths) > 3 else ''})" for member, paths in sorted(members.items()))
-            self.conflict(self.integration.key(*self.after[target]), target, f"the Ryoku adapter lacks what merged files now use: {lacking}")
+            self.conflict(self.integration.key(*self.after[target]), target, f"the Ryoku adapter lacks {len(members)} member(s) that merged files now use", "adapter",
+                          items=[f"{member} (used by {', '.join(sorted(paths)[:3])}{' and more' if len(paths) > 3 else ''})" for member, paths in sorted(members.items())])
 
     def finish(self) -> None:
         result = self.result
-        seen, conflicts = set(), []
-        for row in [c for c in self.previous_conflicts if c.get("target") not in self.resolved] + result.conflicts:
-            identity = (row["path"], row.get("target"))
-            if identity not in seen:
-                seen.add(identity)
-                conflicts.append(row)
+        # A new row says how the file stands now, so it replaces the one an earlier update left.
+        rows = {(row["path"], row.get("target")): row for row in self.previous_conflicts if row.get("target") not in self.resolved}
+        rows |= {(row["path"], row["target"]): row for row in result.conflicts}
+        conflicts = list(rows.values())
         result.conflicts = conflicts
         if conflicts != self.previous_conflicts:
             result.writes[CONFLICTS] = json_bytes({"schema": 1, "conflicts": conflicts}) if conflicts else None
         if json.dumps(self.lock, sort_keys=True) != self.original_lock:
             result.writes[LOCK] = json_bytes(lock_value(self.lock))
-        if self.ledger_changed:
+        if self.ledger != self.original_ledger:
             from ..keybinding_review import render_ledger
             result.writes[LEDGER] = json_bytes(self.ledger)
             result.writes[LEDGER_NOTES] = render_ledger(self.ledger).encode()
@@ -445,6 +503,9 @@ def plan_update(item: Path, integration: Integration, sources: dict, held: dict[
     for upstream in integration.upstreams:
         planner.upstream(upstream, sources[upstream.repo])
     planner.adapters()
+    planner.folders()
+    planner.shortcuts()
+    planner.needs()
     planner.adapter_gaps()
     planner.finish()
     result.revision = result.revisions[integration.repository]

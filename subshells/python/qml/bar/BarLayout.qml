@@ -137,25 +137,13 @@ Item {
         };
     }
 
-    property var moduleSettings: defaultModuleSettings
-    property string _lastModuleSettingsJson: ""
-
-    function syncModuleSettings() {
-        let ms = (Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.modules) ? Config.rawSettings.bar.modules : null;
-        let parsed = parseModuleSettings(ms);
-        let serialized = JSON.stringify(parsed);
-        if (serialized !== contentWrapper._lastModuleSettingsJson) {
-            contentWrapper._lastModuleSettingsJson = serialized;
-            contentWrapper.moduleSettings = parsed;
-        }
-    }
-
-    Component.onCompleted: syncModuleSettings()
+    property var moduleSettings: (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.modules) ? parseModuleSettings(Config.rawSettings.bar.modules) : defaultModuleSettings
 
     Connections {
-        target: Config
-        function onRawSettingsChanged() {
-            contentWrapper.syncModuleSettings();
+        target: (typeof Config !== "undefined") ? Config : null
+        function onSettingsLoaded() {
+            let ms = Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.modules ? Config.rawSettings.bar.modules : null;
+            contentWrapper.moduleSettings = parseModuleSettings(ms);
         }
     }
 
@@ -329,7 +317,7 @@ Item {
         if (typeof Layouts !== "undefined" && typeof Layouts.getLayout === "function") {
             let scrW = (barWindow && barWindow.screen) ? barWindow.screen.width : (contentWrapper.width || 1920);
             let scrH = (barWindow && barWindow.screen) ? barWindow.screen.height : 1080;
-            let scale = (Scaler.uiScale !== undefined) ? Scaler.uiScale : 1.0;
+            let scale = (typeof Scaler !== "undefined" && Scaler.uiScale !== undefined) ? Scaler.uiScale : 1.0;
             let bp = (barWindow && barWindow.barPosition) ? barWindow.barPosition : "top";
             let layout = Layouts.getLayout("system", 0, 0, scrW, scrH, scale, bp);
             if (layout && layout.w) return layout.w;
