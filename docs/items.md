@@ -57,7 +57,7 @@ Anything else fails the build. So do symlinks, special files, compiled executabl
 | `packageManagers` | editions the item runs on: `pacman`, `dnf`, `xbps`; omit for every edition |
 | `windowManager` | the window manager the item is written for, by its Ryoku provider name (`hyprland`, `niri`, `wayfire`); omit for any. It limits the whole item: the Store does not offer it on another compositor. Required when the item calls that compositor directly ([review.md](review.md#behaviour-checks)), unless only some parts do; gate those parts instead ([Compositor gates on parts](#compositor-gates-on-parts)) |
 | `reason` | shown when a gate blocks |
-| `qmlModules` | exact system QML module URIs imported beyond the platform list, for example `org.kde.syntaxhighlighting`; never `qs` |
+| `qmlModules` | QML modules a fresh Ryoku does not have and the item works without, for example `QtPositioning`; never `qs`. Nothing installs them. Only a file that a `Loader` or `Qt.createComponent` opens by name may import one ([shells.md](shells.md#imports)) |
 
 `[[fonts]]` (optional, repeatable) declares a font family Ryoku installs for the user
 with the item, so the fonts a preset's `system` block names resolve:
@@ -305,13 +305,13 @@ An item runs inside Ryoku's shell process, so it may not register an
 branch of a conditional target and handlers declared through the item's own
 wrapper component (a `ShellIpc.qml` whose root object is an `IpcHandler`).
 Ryoku keeps `shell`, `desktop`, `desktopIcons`, `visualizer`, `stage-settings`,
-`keypresses`, `camera`, `phone`, `phoneAlarm`, `phoneCall`, `kdeconnect`,
+`keypresses`, `dnd`, `voicemarks`, `agentpresence`, `camera`, `phone`, `phoneAlarm`, `phoneCall`, `kdeconnect`,
 `osd`, `battery-alerts-native`, `theme`, `wallpapers`, `orpheus`, `kairos`,
 `hub`, `kit`, `ryopin` and `reload-cover`. Prefix targets with the item id
 (`ii-p3drovfx-osd`, not `osd`). A `GlobalShortcut` keeps Quickshell's default
 appid: the `ryoku` appid holds Ryoku's own shortcuts. Both lists live in
 `tools/platform.json`; `tests/test_kinds.py` checks the IPC list against every
-handler in a Ryoku checkout (`RYOKU_ROOT`, default `../hyperion`).
+handler in a Ryoku checkout (`RYOKU_ROOT`, default `../../desktop/ryoku/unstable-dev`).
 
 ## Subshell example
 
@@ -373,9 +373,6 @@ license = "MIT"
 authors = ["A. Maintainer"]
 tags = ["compact"]
 upstream = "https://example.org/thin-line"
-
-[requires]
-qmlModules = ["org.kde.syntaxhighlighting"]
 
 [shell]
 entry = "qml/components/bar/thin-line/Main.qml"

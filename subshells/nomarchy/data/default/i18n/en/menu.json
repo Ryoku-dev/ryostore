@@ -54,10 +54,6 @@
     "label": "Reboot to BIOS",
     "description": "Restart into the UEFI firmware setup"
   },
-  "system.tiny": {
-    "label": "Reboot into Tiny",
-    "description": "Hyprland alone, for little memory or as a way back in. Nothing locks on sleep. Until omarchy system tiny off"
-  },
   "system.shutdown": {
     "label": "Shutdown"
   },
@@ -85,125 +81,41 @@
   "appearance.theme": {
     "label": "Theme"
   },
-  "appearance.theme.choose": {
-    "label": "Choose"
-  },
-  "appearance.theme.install": {
-    "label": "Install"
-  },
-  "appearance.theme.update": {
-    "label": "Update"
-  },
-  "appearance.theme.remove": {
-    "label": "Remove"
-  },
   "appearance.background": {
     "label": "Background"
-  },
-  "appearance.background.choose": {
-    "label": "Choose"
-  },
-  "appearance.background.install": {
-    "label": "Install"
-  },
-  "appearance.background.loops": {
-    "label": "Loops",
-    "title": "Background Loops"
-  },
-  "appearance.background.loops.on": {
-    "label": "On"
-  },
-  "appearance.background.loops.off": {
-    "label": "Off"
-  },
-  "appearance.background.loops.auto": {
-    "label": "Auto"
-  },
-  "appearance.background.intros": {
-    "label": "Intros",
-    "title": "Background Intros"
-  },
-  "appearance.background.intros.on": {
-    "label": "On"
-  },
-  "appearance.background.intros.off": {
-    "label": "Off"
   },
   "appearance.font": {
     "label": "Font"
   },
-  "appearance.font.install": {
-    "label": "Install",
-    "title": "Install Font"
-  },
-  "appearance.cursors": {
-    "label": "Cursors"
-  },
   "appearance.icons": {
     "label": "Icons"
-  },
-  "appearance.cursors.choose": {
-    "label": "Choose"
-  },
-  "appearance.cursors.install": {
-    "label": "Install"
-  },
-  "appearance.cursors.remove": {
-    "label": "Remove"
-  },
-  "appearance.icons.choose": {
-    "label": "Choose"
-  },
-  "appearance.icons.install": {
-    "label": "Install"
-  },
-  "appearance.icons.update": {
-    "label": "Update"
-  },
-  "appearance.icons.remove": {
-    "label": "Remove"
-  },
-  "appearance.screensaver": {
-    "label": "Screensaver"
-  },
-  "appearance.screensaver.install": {
-    "label": "Install"
-  },
-  "appearance.screensaver.update": {
-    "label": "Update"
-  },
-  "appearance.screensaver.remove": {
-    "label": "Remove"
   },
   "appearance.top-bar": {
     "label": "Menu Bar"
   },
   "appearance.top-bar.hide": {
-    "label": "Hide"
+    "label": "Hide Bar"
   },
   "appearance.top-bar.show": {
-    "label": "Show"
+    "label": "Show Bar"
   },
   "appearance.top-bar.position": {
-    "label": "Position",
-    "title": "Position Bar"
+    "label": "Position Bar"
   },
   "appearance.top-bar.background": {
-    "label": "Background",
-    "title": "Bar Background"
+    "label": "Bar Background"
   },
   "appearance.top-bar.background.opaque": {
-    "label": "Opaque"
+    "label": "Opaque Bar"
   },
   "appearance.top-bar.background.glassy": {
-    "label": "Glassy"
+    "label": "Glassy Bar"
   },
   "appearance.top-bar.background.clear": {
-    "label": "Clear"
+    "label": "Clear Bar"
   },
   "appearance.top-bar.indicators": {
-    "label": "Indicators",
-    "title": "Bar Indicators"
+    "label": "Bar Indicators"
   },
   "appearance.top-bar.indicators.battery-percentage-on": {
     "label": "Show Battery %"
@@ -257,66 +169,55 @@
     "label": "14 30"
   },
   "appearance.top-bar.position.top": {
-    "label": "Top"
+    "label": "Top Bar"
   },
   "appearance.top-bar.position.bottom": {
-    "label": "Bottom"
+    "label": "Bottom Bar"
   },
   "appearance.top-bar.position.left": {
-    "label": "Left"
+    "label": "Left Bar"
   },
   "appearance.top-bar.position.right": {
-    "label": "Right"
+    "label": "Right Bar"
   },
   "appearance.windows": {
     "label": "Windows"
   },
   "appearance.windows.gaps-on": {
-    "label": "Gaps On"
+    "label": "Window Gaps On"
   },
   "appearance.windows.gaps-off": {
-    "label": "Gaps Off"
+    "label": "Window Gaps Off"
   },
   "appearance.windows.corners": {
-    "label": "Corners",
-    "title": "Window Corners"
+    "label": "Window Corners"
   },
   "appearance.windows.corners.theme": {
-    "label": "Theme"
+    "label": "Theme Corners"
   },
   "appearance.windows.corners.sharp": {
-    "label": "Sharp"
+    "label": "Sharp Corners"
   },
   "appearance.windows.corners.rounded": {
-    "label": "Rounded"
+    "label": "Rounded Corners"
   },
   "appearance.windows.transparency": {
-    "label": "Opacity",
-    "title": "Window Opacity"
+    "label": "Window Opacity"
   },
   "appearance.windows.transparency.opaque": {
-    "label": "Opaque"
+    "label": "Opaque Windows"
   },
   "appearance.windows.transparency.transparent": {
-    "label": "Transparent"
+    "label": "Transparent Windows"
   },
   "appearance.windows.transparency.glassy": {
-    "label": "Glassy"
+    "label": "Glassy Windows"
   },
   "appearance.windows.one-window-ratio-on": {
     "label": "1-Window Ratio On"
   },
   "appearance.windows.one-window-ratio-off": {
     "label": "1-Window Ratio Off"
-  },
-  "appearance.voice-effect": {
-    "label": "Omavoice Effect"
-  },
-  "appearance.voice-effect.ribbons": {
-    "label": "Harmonic Ribbons"
-  },
-  "appearance.voice-effect.halo": {
-    "label": "Eclipse Halo"
   },
   "appearance.branding": {
     "label": "Branding"
@@ -348,50 +249,44 @@
   "appearance.dock": {
     "label": "Dock"
   },
-  "appearance.dock.background": {
-    "label": "Background",
-    "title": "Dock Background"
+  "appearance.dock.backdrop": {
+    "label": "Dock Backdrop"
   },
-  "appearance.dock.background.auto": {
-    "label": "Auto"
+  "appearance.dock.backdrop.off": {
+    "label": "Backdrop Off"
   },
-  "appearance.dock.background.clear": {
-    "label": "Clear"
-  },
-  "appearance.dock.background.glassy": {
-    "label": "Glassy"
+  "appearance.dock.backdrop.on": {
+    "label": "Backdrop On"
   },
   "appearance.dock.position": {
-    "label": "Position",
-    "title": "Dock Position"
+    "label": "Dock Position"
   },
   "appearance.dock.position.top": {
-    "label": "Top"
+    "label": "Top Dock"
   },
   "appearance.dock.position.bottom": {
-    "label": "Bottom"
+    "label": "Bottom Dock"
   },
   "appearance.dock.position.left": {
-    "label": "Left"
+    "label": "Left Dock"
   },
   "appearance.dock.position.right": {
-    "label": "Right"
+    "label": "Right Dock"
   },
   "appearance.dock.visibility": {
-    "label": "Visibility",
-    "title": "Dock Visibility"
+    "label": "Dock Visibility"
   },
   "appearance.dock.visibility.always": {
-    "label": "Show"
+    "label": "Show Dock"
   },
   "appearance.dock.visibility.first-app": {
-    "label": "Hide on App"
+    "label": "Hide Dock on App"
   },
   "appearance.dock.visibility.hidden": {
-    "label": "Hide"
+    "label": "Hide Dock"
   },
   "appearance.dock.visibility.off": {
-    "label": "Disable"
+    "label": "Disable Dock"
   },
   "appearance.workspace-layout": {
     "label": "Workspace Layout",
@@ -565,10 +460,10 @@
     "label": "Receive"
   },
   "trigger.tests.network-speedtest": {
-    "label": "Network"
+    "label": "Network Speed Test"
   },
   "trigger.tests.disk-speedtest": {
-    "label": "Disk"
+    "label": "Disk Speed Test"
   },
   "setup.keyboard": {
     "label": "Keyboard"
@@ -577,27 +472,12 @@
     "label": "Keybindings"
   },
   "setup.keyboard.inputs": {
-    "label": "Layouts"
+    "label": "Keyboard Inputs"
   },
   "setup.keyboard.input-methods": {
     "label": "Input Methods"
   },
-  "setup.hardware": {
-    "label": "Hardware"
-  },
-  "setup.hardware.bluetooth": {
-    "label": "Bluetooth"
-  },
-  "setup.hardware.audio": {
-    "label": "Audio"
-  },
-  "setup.hardware.display": {
-    "label": "Display"
-  },
-  "setup.hardware.power": {
-    "label": "Power"
-  },
-  "setup.hardware.input": {
+  "setup.input": {
     "label": "Input"
   },
   "setup.region": {
@@ -625,9 +505,6 @@
   },
   "setup.network": {
     "label": "Network"
-  },
-  "setup.network.wifi": {
-    "label": "Wi-Fi"
   },
   "setup.network.dns": {
     "label": "DNS"
@@ -697,22 +574,6 @@
   "setup.default.dictation.voxtype": {
     "label": "Voxtype"
   },
-  "setup.default.voice": {
-    "label": "Omavoice",
-    "title": "Default Voice"
-  },
-  "setup.default.voice-brain": {
-    "label": "Omavoice Brain"
-  },
-  "setup.default.voice.woman": {
-    "label": "Woman"
-  },
-  "setup.default.voice.man": {
-    "label": "Man"
-  },
-  "setup.default.voice.install": {
-    "label": "Install"
-  },
   "setup.default.terminal": {
     "label": "Terminal",
     "title": "Default Terminal"
@@ -743,7 +604,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Grok Build"
+    "label": "Cursor"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -764,19 +625,19 @@
     "label": "Plugins"
   },
   "setup.plugin.enable": {
-    "label": "Enable"
+    "label": "Enable Plugin"
   },
   "setup.plugin.disable": {
-    "label": "Disable"
+    "label": "Disable Plugin"
   },
   "setup.plugin.add": {
-    "label": "Add"
+    "label": "Add Plugin"
   },
   "setup.plugin.clone": {
-    "label": "Clone"
+    "label": "Clone Plugin"
   },
   "setup.plugin.remove": {
-    "label": "Remove"
+    "label": "Remove Plugin"
   },
   "setup.security": {
     "label": "Security"
@@ -788,39 +649,13 @@
     "label": "Fingerprint"
   },
   "setup.security.fido2": {
-    "label": "Security Key",
-    "description": "Use a YubiKey or other FIDO2 key for sudo and admin prompts"
+    "label": "Fido2"
   },
-  "setup.security.ssh": {
-    "label": "SSH"
+  "setup.security.sshd": {
+    "label": "SSHD"
   },
-  "setup.security.ssh.publish": {
-    "label": "Publish Key to GitHub",
-    "description": "Create this computer's SSH key and add it to GitHub"
-  },
-  "setup.security.ssh.revoke": {
-    "label": "Revoke Key on GitHub",
-    "description": "Delete this or a lost computer's SSH key from GitHub"
-  },
-  "setup.security.ssh.sync": {
-    "label": "Sync Keys from GitHub",
-    "description": "Let the SSH keys on GitHub log in here, and drop the ones removed there"
-  },
-  "setup.security.ssh.sshd": {
-    "label": "Allow Logins",
-    "description": "Let other computers log in to this one over SSH with an authorized key"
-  },
-  "setup.security.ssh.stop-logins": {
-    "label": "Stop Logins",
-    "description": "Turn off the SSH server and close its port"
-  },
-  "setup.security.ssh.switch": {
-    "label": "Switch to TPM",
-    "description": "Replace gcr's SSH agent with the TPM agent that holds this computer's key"
-  },
-  "setup.security.ssh.gcr-off": {
-    "label": "Turn Off gcr Agent",
-    "description": "Stop gcr's SSH agent, so SSH uses one you set up yourself"
+  "setup.security.ssh-agent": {
+    "label": "SSH Agent"
   },
   "setup.security.sudoless-docker": {
     "label": "Sudoless Docker"
@@ -830,13 +665,6 @@
   },
   "setup.security.passwordless-login": {
     "label": "Passwordless Login"
-  },
-  "setup.security.secure-boot": {
-    "label": "Secure Boot"
-  },
-  "setup.security.tpm": {
-    "label": "Disk Lock",
-    "description": "Make the disk open only in this computer, using its TPM security chip"
   },
   "setup.git": {
     "label": "Git"
@@ -877,29 +705,41 @@
   "install.editor": {
     "label": "Editor"
   },
-  "appearance.font.install.cascadia": {
+  "install.style": {
+    "label": "Style"
+  },
+  "install.style.theme": {
+    "label": "Theme"
+  },
+  "install.style.background": {
+    "label": "Background"
+  },
+  "install.style.icons": {
+    "label": "Icons"
+  },
+  "install.style.font": {
+    "label": "Font"
+  },
+  "install.style.font.cascadia": {
     "label": "Cascadia Mono"
   },
-  "appearance.font.install.meslo": {
+  "install.style.font.meslo": {
     "label": "Meslo LG Mono"
   },
-  "appearance.font.install.fira": {
+  "install.style.font.fira": {
     "label": "Fira Code"
   },
-  "appearance.font.install.victor": {
+  "install.style.font.victor": {
     "label": "Victor Code"
   },
-  "appearance.font.install.bitstream": {
+  "install.style.font.bitstream": {
     "label": "Bitstream Vera Mono"
   },
-  "appearance.font.install.iosevka": {
+  "install.style.font.iosevka": {
     "label": "Iosevka"
   },
-  "appearance.font.install.maple": {
+  "install.style.font.maple": {
     "label": "Maple Mono CN"
-  },
-  "install.media": {
-    "label": "Media"
   },
   "install.gaming": {
     "label": "Gaming"
@@ -989,7 +829,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Grok Build"
+    "label": "Cursor"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -1006,24 +846,6 @@
   "install.editor.emacs": {
     "label": "Emacs"
   },
-  "install.media.audacity": {
-    "label": "Audacity"
-  },
-  "install.media.blender": {
-    "label": "Blender"
-  },
-  "install.media.kdenlive": {
-    "label": "Kdenlive"
-  },
-  "install.media.obs": {
-    "label": "OBS Studio"
-  },
-  "install.media.pinta": {
-    "label": "Pinta"
-  },
-  "install.media.rawmakase": {
-    "label": "RAWmakase"
-  },
   "install.terminal.alacritty": {
     "label": "Alacritty"
   },
@@ -1037,31 +859,28 @@
     "label": "Kitty"
   },
   "install.ai.desktop.amp": {
-    "label": "Amp"
+    "label": "Amp Desktop"
   },
   "install.ai.desktop.antigravity": {
-    "label": "Antigravity"
+    "label": "Antigravity Desktop"
   },
   "install.ai.desktop.chatgpt": {
-    "label": "ChatGPT"
+    "label": "ChatGPT Desktop"
   },
   "install.ai.desktop.claude": {
-    "label": "Claude"
+    "label": "Claude Desktop"
   },
   "install.ai.desktop.grok-bot": {
     "label": "Grok Bot"
   },
   "install.ai.desktop.herdr": {
-    "label": "Herdr"
+    "label": "Herdr Desktop"
   },
   "install.ai.desktop.hermes": {
-    "label": "Hermes"
+    "label": "Hermes Desktop"
   },
   "install.ai.desktop.lm-studio": {
     "label": "LM Studio"
-  },
-  "install.ai.desktop.muse": {
-    "label": "Muse"
   },
   "install.ai.cli.ollama": {
     "label": "Ollama"
@@ -1103,7 +922,7 @@
     "label": "Crush"
   },
   "install.ai.cli.cursor": {
-    "label": "Cursor"
+    "label": "Cursor CLI"
   },
   "install.ai.cli.deepseek": {
     "label": "DeepSeek Harness"
@@ -1142,7 +961,7 @@
     "label": "OpenClaw"
   },
   "install.ai.desktop.opencode": {
-    "label": "OpenCode"
+    "label": "OpenCode Desktop"
   },
   "install.ai.desktop.perplexity": {
     "label": "Perplexity"
@@ -1188,6 +1007,10 @@
   },
   "install.gaming.retro-launcher": {
     "label": "RetroArch Game Launcher"
+  },
+  "install.gaming.tools": {
+    "label": "Gaming Tools",
+    "description": "MangoHud, Gamescope, GameMode"
   },
   "install.development.rails": {
     "label": "Ruby on Rails"
@@ -1278,16 +1101,18 @@
     "label": "Dictation"
   },
   "remove.service": {
-    "label": "Service",
+    "label": "Services",
     "title": "Remove"
   },
   "remove.development": {
     "label": "Development",
     "title": "Remove"
   },
-  "remove.media": {
-    "label": "Media",
-    "title": "Remove"
+  "remove.theme": {
+    "label": "Theme"
+  },
+  "remove.icons": {
+    "label": "Icons"
   },
   "remove.gaming": {
     "label": "Gaming",
@@ -1317,13 +1142,16 @@
     "label": "Fingerprint"
   },
   "remove.security.fido2": {
-    "label": "Security Key"
+    "label": "Fido2"
+  },
+  "remove.security.sshd": {
+    "label": "SSHD"
   },
   "remove.security.sudoless-docker": {
     "label": "Sudoless Docker"
   },
   "remove.ai.desktop.hermes": {
-    "label": "Hermes"
+    "label": "Hermes Desktop"
   },
   "remove.browser.chromium": {
     "label": "Chromium"
@@ -1361,17 +1189,20 @@
   "remove.service.microsoft": {
     "label": "Microsoft"
   },
+  "remove.service.ssh-agent": {
+    "label": "SSH Agent"
+  },
   "remove.ai.desktop.amp": {
-    "label": "Amp"
+    "label": "Amp Desktop"
   },
   "remove.ai.desktop.antigravity": {
-    "label": "Antigravity"
+    "label": "Antigravity Desktop"
   },
   "remove.ai.desktop.chatgpt": {
-    "label": "ChatGPT"
+    "label": "ChatGPT Desktop"
   },
   "remove.ai.desktop.claude": {
-    "label": "Claude"
+    "label": "Claude Desktop"
   },
   "remove.dictation.hex": {
     "label": "Hex"
@@ -1387,9 +1218,6 @@
   },
   "remove.ai.desktop.lm-studio": {
     "label": "LM Studio"
-  },
-  "remove.ai.desktop.muse": {
-    "label": "Muse"
   },
   "remove.ai.cli.ollama": {
     "label": "Ollama"
@@ -1431,7 +1259,7 @@
     "label": "Crush"
   },
   "remove.ai.cli.cursor": {
-    "label": "Cursor"
+    "label": "Cursor CLI"
   },
   "remove.ai.cli.deepseek": {
     "label": "DeepSeek Harness"
@@ -1470,7 +1298,7 @@
     "label": "OpenClaw"
   },
   "remove.ai.desktop.opencode": {
-    "label": "OpenCode"
+    "label": "OpenCode Desktop"
   },
   "remove.ai.desktop.perplexity": {
     "label": "Perplexity"
@@ -1497,7 +1325,7 @@
     "label": "Xbox Cloud Gaming"
   },
   "remove.gaming.xbox-controllers": {
-    "label": "Xbox Controllers"
+    "label": "Xbox Controllers (󰂯)"
   },
   "remove.gaming.moonlight": {
     "label": "Moonlight"
@@ -1512,25 +1340,11 @@
     "label": "Heroic Launcher"
   },
   "remove.gaming.vibes": {
-    "label": "Game Vibes"
+    "label": "Game Vibes Game"
   },
-  "remove.media.audacity": {
-    "label": "Audacity"
-  },
-  "remove.media.blender": {
-    "label": "Blender"
-  },
-  "remove.media.kdenlive": {
-    "label": "Kdenlive"
-  },
-  "remove.media.obs": {
-    "label": "OBS Studio"
-  },
-  "remove.media.pinta": {
-    "label": "Pinta"
-  },
-  "remove.media.rawmakase": {
-    "label": "RAWmakase"
+  "remove.gaming.tools": {
+    "label": "Gaming Tools",
+    "description": "MangoHud, Gamescope, GameMode"
   },
   "remove.development.rails": {
     "label": "Ruby on Rails"
@@ -1601,6 +1415,10 @@
   "update.omarchy": {
     "label": "Omarchy"
   },
+  "update.bootloader": {
+    "label": "Secure Bootloader",
+    "description": "Move to systemd-boot for Secure Boot"
+  },
   "update.channel": {
     "label": "Channel"
   },
@@ -1611,6 +1429,12 @@
     "label": "Config",
     "title": "Reset to default"
   },
+  "update.themes": {
+    "label": "Extra Themes"
+  },
+  "update.icons": {
+    "label": "Extra Icons"
+  },
   "update.games": {
     "label": "Game Vibes Games"
   },
@@ -1619,7 +1443,8 @@
     "title": "Restart"
   },
   "update.hardware": {
-    "label": "Hardware"
+    "label": "Hardware",
+    "title": "Restart"
   },
   "update.firmware": {
     "label": "Firmware"
@@ -1677,9 +1502,5 @@
   },
   "update.hardware.trackpad": {
     "label": "Trackpad"
-  },
-  "update.hardware.ram-tuning": {
-    "label": "RAM Tuning",
-    "description": "Retune zram, reclaim, and GPU memory for installed RAM"
   }
 }

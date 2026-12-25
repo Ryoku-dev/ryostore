@@ -2,11 +2,6 @@
   "schema": 1,
   "colorscheme": [
     {
-      "id": "nomarchy-afterglow",
-      "name": "Afterglow",
-      "file": "data/colorschemes/nomarchy-afterglow.json"
-    },
-    {
       "id": "nomarchy-catppuccin",
       "name": "Catppuccin",
       "file": "data/colorschemes/nomarchy-catppuccin.json"
@@ -82,6 +77,11 @@
       "file": "data/colorschemes/nomarchy-nord.json"
     },
     {
+      "id": "nomarchy-retro-82",
+      "name": "Retro 82",
+      "file": "data/colorschemes/nomarchy-retro-82.json"
+    },
+    {
       "id": "nomarchy-ristretto",
       "name": "Ristretto",
       "file": "data/colorschemes/nomarchy-ristretto.json"
@@ -118,12 +118,6 @@
     }
   ],
   "preset": [
-    {
-      "id": "nomarchy-afterglow",
-      "name": "Afterglow",
-      "file": "data/presets/nomarchy-afterglow.json",
-      "description": "Omarchy's Afterglow theme: its colours in dark mode and its window borders."
-    },
     {
       "id": "nomarchy-catppuccin",
       "name": "Catppuccin",
@@ -215,6 +209,12 @@
       "description": "Omarchy's Nord theme: its colours in dark mode and its window borders."
     },
     {
+      "id": "nomarchy-retro-82",
+      "name": "Retro 82",
+      "file": "data/presets/nomarchy-retro-82.json",
+      "description": "Omarchy's Retro 82 theme: its colours in dark mode and its window borders."
+    },
+    {
       "id": "nomarchy-ristretto",
       "name": "Ristretto",
       "file": "data/presets/nomarchy-ristretto.json",
@@ -271,7 +271,7 @@
       "kind": "dock",
       "id": "nomarchy-dock",
       "name": "Dock",
-      "description": "App dock shown on floating workspaces",
+      "description": "",
       "folder": "shell/plugins/dock",
       "entry": "qml/components/dock/nomarchy-dock/Main.qml"
     },

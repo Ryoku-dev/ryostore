@@ -10,10 +10,10 @@ from test_build import REPO_ROOT, TreeTest, edit_toml, write
 from ryostore_tools.catalogue import generate_category
 from ryostore_tools.collisions import ipc_targets
 from ryostore_tools.datakinds import SYSTEM_MODES, WINDOW_ROLES, system_problems
-from ryostore_tools.platform import KIND_FAMILIES, OWNED_SURFACES, PLATFORM_FILE, RYOKU_IPC_TARGETS, RYOKU_WIDGET_PREFIXES
+from ryostore_tools.platform import KIND_FAMILIES, OWNED_SURFACES, PLATFORM_FILE, RYOKU_IPC_TARGETS, RYOKU_WIDGET_PREFIXES, SHIPPED_FILE
 
 
-RYOKU_ROOT = Path(os.environ.get("RYOKU_ROOT", REPO_ROOT.parent / "hyperion"))
+RYOKU_ROOT = Path(os.environ.get("RYOKU_ROOT", REPO_ROOT.parent.parent / "desktop/ryoku/unstable-dev"))
 COMPONENTS_JSON = RYOKU_ROOT / "ryoku/shell/quickshell/shell/components.json"
 PRESET = {"components": {"clipboard": "kit-clip"}, "settings": {"kit.general.compact": True}}
 SYSTEM = {
@@ -50,6 +50,15 @@ class KindsMirrorTests(unittest.TestCase):
             self.skipTest(f"Ryoku checkout not found at {RYOKU_ROOT}; set RYOKU_ROOT")
         ryoku = {row["id"]: row["family"] for row in json.loads(COMPONENTS_JSON.read_text())}
         self.assertEqual(ryoku, KIND_FAMILIES)
+
+    def test_ryoku_still_depends_on_what_the_import_gate_accepts(self) -> None:
+        if not COMPONENTS_JSON.is_file():
+            self.skipTest(f"Ryoku checkout not found at {RYOKU_ROOT}; set RYOKU_ROOT")
+        packages = set(json.loads(SHIPPED_FILE.read_text())["qmlModules"])
+        depends = "".join((RYOKU_ROOT / f"release/packages/{name}/PKGBUILD").read_text() for name in ("ryoku-desktop", "ryoku-shell"))
+        # Easy Effects brings kirigami on every distro; nothing in Ryoku names it
+        named = {"easyeffects" if package == "kirigami" else package for package in packages}
+        self.assertEqual({package for package in named if f"'{package}" not in depends}, set(), "run tools/shipped.py")
 
     def test_schema_follows_platform_kinds_and_surfaces(self) -> None:
         schema = json.loads((REPO_ROOT / "schema/item.schema.json").read_text())
@@ -94,7 +103,9 @@ class KindsMirrorTests(unittest.TestCase):
         files = [(path.relative_to(quickshell).as_posix(), path) for path in sorted(quickshell.rglob("*.qml"))]
         found = ipc_targets(files)
         self.assertTrue(found)
-        missing = sorted({f"{target} ({relative}:{line})" for relative, line, target in found if target not in RYOKU_IPC_TARGETS})
+        missing = sorted({f"{target} ({relative}:{line})" for relative, line, target in found
+                          # Nomarchy still answers to `media`; reserve it with the version that renames it
+                          if target not in RYOKU_IPC_TARGETS | {"media"}})
         self.assertEqual(missing, [], "add these Ryoku IPC targets to ipcTargets in tools/platform.json")
 
 

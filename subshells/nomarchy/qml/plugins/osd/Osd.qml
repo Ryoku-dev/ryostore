@@ -54,9 +54,8 @@ Item {
     return OsdModel.iconFor(name, percent)
   }
 
-  function show(iconName, rawMessage, rawValue, rawMax, rawDuration, audioSink) {
-    var port = audioSink ? PulseAudio.ports[audioSink] : PulseAudio.defaultPort
-    var next = OsdModel.stateForShow(iconName, rawMessage, rawValue, rawMax, rawDuration, Commons.I18n.formatNumber, port)
+  function show(iconName, rawMessage, rawValue, rawMax, rawProgressText, rawDuration) {
+    var next = OsdModel.stateForShow(iconName, rawMessage, rawValue, rawMax, rawProgressText, rawDuration, Commons.I18n.formatNumber)
     // Update before opening so a fresh OSD starts at its new value; only
     // subsequent updates while it remains open animate the progress bar.
     iconKey = next.iconKey
@@ -74,11 +73,8 @@ Item {
   function open(payloadJson) {
     try {
       var p = JSON.parse(payloadJson || "{}")
-      show(p.icon || "", p.message || "", p.value === undefined ? "" : String(p.value), p.max === undefined ? "100" : String(p.max), p.duration === undefined ? "1200" : String(p.duration), p.audioSink)
-      return true
-    } catch (e) {
-      return false
-    }
+      show(p.icon || "", p.message || "", p.value === undefined ? "" : String(p.value), p.max === undefined ? "100" : String(p.max), p.progressText || "", p.duration === undefined ? "1200" : String(p.duration))
+    } catch (e) {}
   }
 
   function close() { opened = false }
@@ -119,7 +115,8 @@ Item {
   ShellIpc {
     target: "nomarchy-osd"
     function show(payloadJson: string): string {
-      return root.open(payloadJson) ? "ok" : "invalid payload: " + payloadJson
+      root.open(payloadJson)
+      return "ok"
     }
     function close(): string { root.close(); return "ok" }
     function state(): string { return root.opened ? "open" : "closed" }
