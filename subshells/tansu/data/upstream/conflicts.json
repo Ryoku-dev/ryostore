@@ -1,0 +1,65 @@
+{
+  "conflicts": [
+    {
+      "kind": "merge",
+      "path": "sekaipop/modules/sekai/bar/TrayPopups.qml",
+      "places": [
+        {
+          "line": 168,
+          "upstream": "    readonly property int entryCount: activeMenuOpener.children ? activeMenuOpener.children.values.length : 0\n",
+          "was": "    readonly property int entryCount: opener.children ? opener.children.values.length : 0\n"
+        },
+        {
+          "line": 197,
+          "upstream": "    readonly property var activeMenuOpener: menuStack.length > 0\n        ? menuStack[menuStack.length - 1] : opener\n",
+          "was": "    readonly property var menuHandle: menuStack.length > 0\n        ? menuStack[menuStack.length - 1]\n        : (menuItem ? menuItem.menu : null)\n"
+        },
+        {
+          "line": 448,
+          "upstream": "    // Keep the root handle open for the entire menu session. Replacing it\n    // with a child entry would release the D-Bus tree owning that entry.\n    QsMenuOpener {\n        id: opener\n        menu: root.menuItem ? root.menuItem.menu : null\n    }\n\n    Component {\n        id: submenuComponent\n\n        QsMenuOpener {}\n    }\n\n    function openSubmenu(entry) {\n        if (!entry || !entry.hasChildren)\n            return\n        const child = submenuComponent.createObject(root, { menu: entry })\n        if (child)\n            menuStack = menuStack.concat([child])\n    }\n\n    function backSubmenu() {\n        if (menuStack.length === 0)\n            return\n        const child = menuStack[menuStack.length - 1]\n        menuStack = menuStack.slice(0, -1)\n        // destroy() is deferred; release the handle before its parent.\n        child.menu = null\n        child.destroy()\n    }\n\n    function clearSubmenus() {\n        const previous = menuStack\n        menuStack = []\n        for (let i = previous.length - 1; i >= 0; --i) {\n            previous[i].menu = null\n            previous[i].destroy()\n        }\n    }\n\n",
+          "was": "    // The app's own menu entries. Only reads while there's a menu open.\n    QsMenuOpener {\n        id: opener\n        menu: root.menuHandle\n    }\n\n"
+        },
+        {
+          "line": 664,
+          "upstream": "                entries: root.activeMenuOpener.children\n",
+          "was": "                entries: opener.children\n"
+        },
+        {
+          "line": 671,
+          "upstream": "                onBackRequested: root.backSubmenu()\n                onSubmenuRequested: entry => root.openSubmenu(entry)\n",
+          "was": "                onBackRequested: root.menuStack = root.menuStack.slice(0, -1)\n                onSubmenuRequested: entry => root.menuStack = root.menuStack.concat([entry])\n"
+        }
+      ],
+      "reason": "5 place(s) where both sides changed the same lines",
+      "target": "qml/modules/tansu/bar/TrayPopups.qml"
+    },
+    {
+      "kind": "store",
+      "path": "sekaipop/services/GoogleCalendarService.qml",
+      "reason": "not allowed by the store's checks: '../modules/sekai/bar/CalendarMath.js' may load one of qml/modules/tansu/bar/CalendarMath.js, which part 'cheatsheet/tansu-cheatsheet', 'dock/tansu-dock', 'launcher/tansu-phone', 'lockscreen/tansu-lock', 'notification/tansu-notification', 'osd/tansu-osd', 'overview/tansu-overview', 'polkit/tansu-polkit', 'powerMenu/tansu-power', 'recording/tansu-recording', 'wallpaperPicker/tansu-wallpapers' does not hold; declare it with the row's include, [shell] barInclude or [shell] shared",
+      "target": "qml/services/GoogleCalendarService.qml"
+    },
+    {
+      "kind": "store",
+      "path": "sekaipop/services/HyprmonService.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (hyprctl); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/tansu\", \"check\": \"compositor\", \"file\": \"qml/services/HyprmonService.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/services/HyprmonService.qml"
+    },
+    {
+      "items": [
+        "customIdFor (used by qml/services/PaletteService.qml)",
+        "customList (used by qml/services/PaletteService.qml)",
+        "customName (used by qml/services/PaletteService.qml)",
+        "deleteCustom (used by qml/services/PaletteService.qml)",
+        "isCustom (used by qml/services/PaletteService.qml)",
+        "nextCustomName (used by qml/services/PaletteService.qml)",
+        "renameCustom (used by qml/services/PaletteService.qml)"
+      ],
+      "kind": "adapter",
+      "path": "sekaipop/services/ThemeService.qml",
+      "reason": "the Ryoku adapter lacks 7 member(s) that merged files now use",
+      "target": "qml/services/ThemeService.qml"
+    }
+  ],
+  "schema": 1
+}

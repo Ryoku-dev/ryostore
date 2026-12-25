@@ -95,7 +95,13 @@ Unported definitions below are audit findings, not working shortcut claims.
 | SUPER+CTRL+V | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | CTRL+SHIFT+ESCAPE | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+CTRL+ALT+SLASH | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
-| dynamic / unnamed | not ported | excluded | Bare-Super search shortcut under Quickshell&#x27;s appid; Ryoku installs no upstream keymap and opens Tansu Phone through its launcher route (Super+Space). The compat GlobalShortcut is inert. |
+| dynamic / unnamed | not ported | excluded | Decided under qml/modules/tansu/quickPanel/QuickPanel.qml. |
+| dynamic / unnamed | not ported | excluded | Decided under qml/modules/tansu/quickPanel/QuickPanel.qml. |
+| dynamic / unnamed | not ported | excluded | Decided under qml/modules/tansu/quickPanel/QuickPanel.qml. |
+| dynamic / unnamed | not ported | excluded | Decided under qml/modules/tansu/quickPanel/QuickPanel.qml. |
+| dynamic / unnamed | not ported | excluded | Decided under qml/modules/tansu/quickPanel/QuickPanel.qml. |
+| dynamic / unnamed | not ported | excluded | Decided under qml/modules/tansu/quickPanel/QuickPanel.qml. |
+| dynamic / unnamed | not ported | excluded | Decided under qml/modules/tansu/quickPanel/QuickPanel.qml. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
@@ -141,13 +147,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/modules/tansu/keyboard/KeyboardKey.qml
 
 
-### qml/modules/tansu/quickPanel/QuickPanelFace.qml
-
-
 ### qml/modules/tansu/equalizer/EqualizerPopup.qml
-
-
-### qml/modules/tansu/equalizer/PadScreen.qml
 
 
 ### hypr/custom/keybinds.lua
@@ -246,13 +246,13 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/modules/tansu/quickPanel/QuickPanel.qml
 
-- L1116 `IpcHandler {`; keys: dynamic (96ddac224501e78f)
-- L1136 `IpcHandler {`; keys: dynamic (9d94f62c19552892)
-- L1167 `IpcHandler {`; keys: dynamic (f50d5f8044c94ba3)
-- L1199 `IpcHandler {`; keys: dynamic (7020b451d6716bf0)
-- L1223 `GlobalShortcut {`; keys: dynamic (fc24f8f938b6dda6)
-- L1233 `IpcHandler {`; keys: dynamic (e3aed9bf2ca06a67)
-- L1264 `IpcHandler {`; keys: dynamic (3e832adfbe2f5bfe)
+- L1165 `IpcHandler {`; keys: dynamic (96ddac224501e78f)
+- L1185 `IpcHandler {`; keys: dynamic (9d94f62c19552892)
+- L1216 `IpcHandler {`; keys: dynamic (f50d5f8044c94ba3)
+- L1248 `IpcHandler {`; keys: dynamic (7020b451d6716bf0)
+- L1272 `GlobalShortcut {`; keys: dynamic (fc24f8f938b6dda6)
+- L1282 `IpcHandler {`; keys: dynamic (e3aed9bf2ca06a67)
+- L1313 `IpcHandler {`; keys: dynamic (3e832adfbe2f5bfe)
 
 ### qml/services/BarLayoutService.qml
 
@@ -330,7 +330,13 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### sekaipop/modules/sekai/quickPanel/QuickPanel.qml
 
-- L1224 `GlobalShortcut {`; keys: dynamic (b5490f876e33f5d8)
+- L1166 `IpcHandler {`; keys: dynamic (a1eccaf1c246ce11)
+- L1186 `IpcHandler {`; keys: dynamic (45bf26a9a11d9d0c)
+- L1217 `IpcHandler {`; keys: dynamic (7bb688c549b3cfaa)
+- L1249 `IpcHandler {`; keys: dynamic (dd878fac61cf99f7)
+- L1273 `GlobalShortcut {`; keys: dynamic (b5490f876e33f5d8)
+- L1283 `IpcHandler {`; keys: dynamic (c1f7e6d3b76ab8de)
+- L1314 `IpcHandler {`; keys: dynamic (8d5648ae48b36543)
 
 ### qml/services/KeyboardService.qml
 

@@ -121,7 +121,8 @@ Scope {
     signal closeRequested()
 
     // The app whose menu is showing (null = none), and the path of
-    // submenus drilled into so far (empty = the app's top-level menu).
+    // submenu openers drilled into so far (empty = the app's top-level menu).
+    // Keep every ancestor open: a child entry belongs to its parent's menu.
     property var menuItem: null
     property var menuStack: []
 
@@ -292,7 +293,7 @@ Scope {
     function finishCloseMenu() {
         menuLeaving = false
         menuReady = false
-        menuStack = []
+        clearSubmenus()
         menuItem = null
     }
 
@@ -315,7 +316,7 @@ Scope {
         menuCard.hold()
         menuLeaving = false
         menuPinned = root.source ? root.source.isPinned(item) : false
-        menuStack = []
+        clearSubmenus()
         if (open) {
             menuOnly = false
         } else {

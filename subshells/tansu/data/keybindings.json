@@ -745,9 +745,57 @@
     {
       "chord": "",
       "command": [],
+      "id": "upstream-a1eccaf1c246ce11",
+      "reason": "Decided under qml/modules/tansu/quickPanel/QuickPanel.qml.",
+      "sourceId": "a1eccaf1c246ce11",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-45bf26a9a11d9d0c",
+      "reason": "Decided under qml/modules/tansu/quickPanel/QuickPanel.qml.",
+      "sourceId": "45bf26a9a11d9d0c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-7bb688c549b3cfaa",
+      "reason": "Decided under qml/modules/tansu/quickPanel/QuickPanel.qml.",
+      "sourceId": "7bb688c549b3cfaa",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-dd878fac61cf99f7",
+      "reason": "Decided under qml/modules/tansu/quickPanel/QuickPanel.qml.",
+      "sourceId": "dd878fac61cf99f7",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
       "id": "upstream-b5490f876e33f5d8",
-      "reason": "Bare-Super search shortcut under Quickshell's appid; Ryoku installs no upstream keymap and opens Tansu Phone through its launcher route (Super+Space). The compat GlobalShortcut is inert.",
+      "reason": "Decided under qml/modules/tansu/quickPanel/QuickPanel.qml.",
       "sourceId": "b5490f876e33f5d8",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-c1f7e6d3b76ab8de",
+      "reason": "Decided under qml/modules/tansu/quickPanel/QuickPanel.qml.",
+      "sourceId": "c1f7e6d3b76ab8de",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-8d5648ae48b36543",
+      "reason": "Decided under qml/modules/tansu/quickPanel/QuickPanel.qml.",
+      "sourceId": "8d5648ae48b36543",
       "status": "excluded"
     },
     {
@@ -817,7 +865,7 @@
         "tansu-quickpanel",
         "toggle"
       ],
-      "id": "local-96ddac224501e78f",
+      "id": "upstream-96ddac224501e78f",
       "reason": "IPC target `tansu-quickpanel` (toggle, show, hide, keepAwake), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "96ddac224501e78f",
       "status": "ported"
@@ -833,7 +881,7 @@
         "tansu-phone",
         "toggle"
       ],
-      "id": "local-9d94f62c19552892",
+      "id": "upstream-9d94f62c19552892",
       "reason": "IPC target `tansu-phone` (toggle, show, hide, go, back, home), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "9d94f62c19552892",
       "status": "ported"
@@ -849,7 +897,7 @@
         "tansu-launcherphone",
         "toggle"
       ],
-      "id": "local-f50d5f8044c94ba3",
+      "id": "upstream-f50d5f8044c94ba3",
       "reason": "IPC target `tansu-launcherphone` (toggle, show, hide, mode, toggleMode), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "f50d5f8044c94ba3",
       "status": "ported"
@@ -865,7 +913,7 @@
         "tansu-applauncher",
         "toggle"
       ],
-      "id": "local-7020b451d6716bf0",
+      "id": "upstream-7020b451d6716bf0",
       "reason": "IPC target `tansu-applauncher` (toggle, show, hide), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "7020b451d6716bf0",
       "status": "ported"
@@ -873,7 +921,7 @@
     {
       "chord": "",
       "command": [],
-      "id": "local-fc24f8f938b6dda6",
+      "id": "upstream-fc24f8f938b6dda6",
       "reason": "Bare-Super search shortcut under Quickshell's appid; Ryoku installs no upstream keymap and opens Tansu Phone through its launcher route (Super+Space). The compat GlobalShortcut is inert.",
       "sourceId": "fc24f8f938b6dda6",
       "status": "excluded"
@@ -889,7 +937,7 @@
         "tansu-wallpaperpicker",
         "toggle"
       ],
-      "id": "local-e3aed9bf2ca06a67",
+      "id": "upstream-e3aed9bf2ca06a67",
       "reason": "IPC target `tansu-wallpaperpicker` (toggle, show, hide, togglelock, wallhaven, showlock), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "e3aed9bf2ca06a67",
       "status": "ported"
@@ -905,7 +953,7 @@
         "tansu-settings",
         "toggle"
       ],
-      "id": "local-3e832adfbe2f5bfe",
+      "id": "upstream-3e832adfbe2f5bfe",
       "reason": "IPC target `tansu-settings` (toggle, show, hide, page), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "3e832adfbe2f5bfe",
       "status": "ported"
@@ -1228,18 +1276,8 @@
     },
     {
       "inventory": [],
-      "path": "qml/modules/tansu/quickPanel/QuickPanelFace.qml",
-      "sha256": "78c6c175a3f29113dd3562f7969a348b02232b41861f083b04ebb3f339c3f3ec"
-    },
-    {
-      "inventory": [],
       "path": "qml/modules/tansu/equalizer/EqualizerPopup.qml",
       "sha256": "f2c81731263aade78e27469f915892ffde27a64e1186c921768e0782d83457ca"
-    },
-    {
-      "inventory": [],
-      "path": "qml/modules/tansu/equalizer/PadScreen.qml",
-      "sha256": "f0be93c8f75623de5cefa26ba8623a6f53fa6181b5414ad9251274a54b0dba69"
     },
     {
       "inventory": [
@@ -1847,7 +1885,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "96ddac224501e78f",
-          "line": 1116,
+          "line": 1165,
           "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
           "target": "tansu-quickpanel"
         },
@@ -1855,7 +1893,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "9d94f62c19552892",
-          "line": 1136,
+          "line": 1185,
           "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
           "target": "tansu-phone"
         },
@@ -1863,7 +1901,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "f50d5f8044c94ba3",
-          "line": 1167,
+          "line": 1216,
           "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
           "target": "tansu-launcherphone"
         },
@@ -1871,7 +1909,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "7020b451d6716bf0",
-          "line": 1199,
+          "line": 1248,
           "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
           "target": "tansu-applauncher"
         },
@@ -1879,7 +1917,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "fc24f8f938b6dda6",
-          "line": 1223,
+          "line": 1272,
           "name": "searchToggleRelease",
           "source": "qml/modules/tansu/quickPanel/QuickPanel.qml"
         },
@@ -1887,7 +1925,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "e3aed9bf2ca06a67",
-          "line": 1233,
+          "line": 1282,
           "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
           "target": "tansu-wallpaperpicker"
         },
@@ -1895,13 +1933,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "3e832adfbe2f5bfe",
-          "line": 1264,
+          "line": 1313,
           "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
           "target": "tansu-settings"
         }
       ],
       "path": "qml/modules/tansu/quickPanel/QuickPanel.qml",
-      "sha256": "ebe2e035743dd0115bd23d926443dc16743b3a61a2ceef6249cc8298f6662c03"
+      "sha256": "3e6ecc939d2f9827401a976f224032fb1da778f764913eaa8f557ba6616d23b7"
     },
     {
       "inventory": [
@@ -2172,14 +2210,63 @@
       "inventory": [
         {
           "chord": "",
+          "definition": "IpcHandler {",
+          "id": "a1eccaf1c246ce11",
+          "line": 1166,
+          "source": "sekaipop/modules/sekai/quickPanel/QuickPanel.qml",
+          "target": "quickpanel"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "45bf26a9a11d9d0c",
+          "line": 1186,
+          "source": "sekaipop/modules/sekai/quickPanel/QuickPanel.qml",
+          "target": "phone"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "7bb688c549b3cfaa",
+          "line": 1217,
+          "source": "sekaipop/modules/sekai/quickPanel/QuickPanel.qml",
+          "target": "launcherphone"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "dd878fac61cf99f7",
+          "line": 1249,
+          "source": "sekaipop/modules/sekai/quickPanel/QuickPanel.qml",
+          "target": "applauncher"
+        },
+        {
+          "chord": "",
           "definition": "GlobalShortcut {",
           "id": "b5490f876e33f5d8",
-          "line": 1224,
+          "line": 1273,
+          "name": "searchToggleRelease",
           "source": "sekaipop/modules/sekai/quickPanel/QuickPanel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "c1f7e6d3b76ab8de",
+          "line": 1283,
+          "source": "sekaipop/modules/sekai/quickPanel/QuickPanel.qml",
+          "target": "wallpaperpicker"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "8d5648ae48b36543",
+          "line": 1314,
+          "source": "sekaipop/modules/sekai/quickPanel/QuickPanel.qml",
+          "target": "settings"
         }
       ],
       "path": "sekaipop/modules/sekai/quickPanel/QuickPanel.qml",
-      "sha256": "5e28000d0cb3ab28357d5e813293a4acd80362dcb93647729b6eb1346669a229"
+      "sha256": "1c6e080a68551f7d502cedaa99be39655f8f474652f2ce82278c87e78d4d4bb9"
     },
     {
       "inventory": [
