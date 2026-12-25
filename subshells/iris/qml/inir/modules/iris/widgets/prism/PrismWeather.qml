@@ -55,7 +55,7 @@ PrismFolder {
             id: number
             face: root
             text: root.figure
-            size: root.type(46, 56, 86)
+            size: root.type(40, 48, 76)
         }
         FaceText {
             face: root
@@ -73,12 +73,25 @@ PrismFolder {
         width: Math.min(root.pick(70, 160, 170), root.width - root.inset - now.x - now.width - root.dp(12))
         y: Math.round(root.paneMiddle - height / 2)
         spacing: root.dp(2)
-        MaterialSymbol {
+        Row {
             anchors.right: parent.right
-            text: root.glyph
-            fill: 1
-            iconSize: root.px(root.type(24, 26, 34))
-            color: root.sky
+            spacing: root.dp(4)
+            FaceText {
+                face: root
+                anchors.verticalCenter: parent.verticalCenter
+                text: Weather.rainChance
+                Accessible.name: Weather.rainLabel
+                visible: text.length > 0
+                weight: Font.DemiBold
+                size: root.type(11, 12, 14)
+            }
+            MaterialSymbol {
+                anchors.verticalCenter: parent.verticalCenter
+                text: root.glyph
+                fill: 1
+                iconSize: root.px(root.type(24, 26, 34))
+                color: root.sky
+            }
         }
         FaceText {
             visible: !root.small
@@ -145,7 +158,7 @@ PrismFolder {
         visible: root.ready && root.hours.length > 0
         x: root.inset
         width: root.innerWidth
-        y: root.large ? root.footTop + root.dp(18) : Math.round(root.footTop + (root.footHeight - height) / 2)
+        y: root.large ? root.footTop + root.dp(10) : Math.round(root.footTop + (root.footHeight - height) / 2 - root.dp(4))
         Repeater {
             model: root.hours
             Column {
@@ -154,7 +167,7 @@ PrismFolder {
                 required property int index
                 readonly property string glyph: Icons.getWeatherIcon(hour.modelData.code, hour.modelData.isNight) ?? "cloud"
                 width: coming.width / Math.max(1, root.hours.length)
-                spacing: root.dp(3)
+                spacing: root.dp(2)
                 FaceText {
                     anchors.horizontalCenter: parent.horizontalCenter
                     face: root
@@ -165,12 +178,23 @@ PrismFolder {
                     font.family: root.fontNumbers
                     font.features: ({ "tnum": 1 })
                 }
-                MaterialSymbol {
+                Row {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: hour.glyph
-                    fill: 1
-                    iconSize: root.px(root.type(14, 15, 18))
-                    color: root.skyOf(hour.glyph)
+                    spacing: root.dp(2)
+                    MaterialSymbol {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: hour.glyph
+                        fill: 1
+                        iconSize: root.px(root.type(14, 15, 18))
+                        color: root.skyOf(hour.glyph)
+                    }
+                    FaceText {
+                        anchors.verticalCenter: parent.verticalCenter
+                        face: root
+                        text: Weather.probability(hour.modelData)
+                        visible: text.length > 0
+                        size: 10
+                    }
                 }
                 FaceText {
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -195,8 +219,8 @@ PrismFolder {
             readonly property string glyph: Icons.getWeatherIcon(day.modelData.code, false) ?? "cloud"
             x: root.inset
             width: root.innerWidth
-            height: root.dp(28)
-            y: coming.y + coming.height + root.dp(12) + day.index * height
+            height: root.dp(25)
+            y: coming.y + coming.height + root.dp(8) + day.index * height
             FaceText {
                 id: dayName
                 anchors.verticalCenter: parent.verticalCenter
@@ -215,9 +239,19 @@ PrismFolder {
                 color: root.skyOf(day.glyph)
             }
             FaceText {
+                anchors.verticalCenter: parent.verticalCenter
+                x: dayName.width + root.dp(24)
+                width: root.dp(36)
+                horizontalAlignment: Text.AlignRight
+                face: root
+                text: Weather.probability(day.modelData)
+                color: root.inkSecondary
+                size: 11
+            }
+            FaceText {
                 id: dayLow
                 anchors.verticalCenter: parent.verticalCenter
-                x: dayName.width + root.dp(30)
+                x: dayName.width + root.dp(68)
                 width: root.dp(34)
                 horizontalAlignment: Text.AlignRight
                 face: root

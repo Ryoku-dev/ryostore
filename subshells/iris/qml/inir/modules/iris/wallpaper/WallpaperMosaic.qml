@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 import inir.services
 import inir.modules.common
@@ -11,13 +12,14 @@ import inir.modules.iris.components
 // Mosaic: the chosen wallpaper large on the left and the next five waiting beside it, two up top and three below.
 // Stepping runs the line like a conveyor: the next one grows into the front as the front slides away, the rest move
 // up a place. Everything the web knows about the one in front reads under it.
-Item {
+Flickable {
     id: root
 
     required property var engine
     required property var host
     property real maxWidth: 1600
     property real maxHeight: 900
+    property real maxBodyHeight: maxHeight
     readonly property real d: IrisStyle.density
     readonly property real pad: Math.round(20 * root.d)
     readonly property real gap: Math.round(12 * root.d)
@@ -32,7 +34,14 @@ Item {
     readonly property real smallWidth: (root.sideWidth - 2 * root.gap) / 3
 
     implicitWidth: root.bodyWidth
-    implicitHeight: column.implicitHeight + 2 * root.pad
+    implicitHeight: Math.min(root.maxBodyHeight, root.contentHeight)
+    contentWidth: width
+    contentHeight: column.implicitHeight + 2 * root.pad
+    flickableDirection: Flickable.VerticalFlick
+    interactive: contentHeight > height
+    clip: true
+    IrisScrollFeel {}
+    ScrollBar.vertical: IrisScrollBar { showWhileActive: true }
 
     function focusSearch(): void { search.focusField() }
     function navigate(event): bool {
@@ -54,40 +63,57 @@ Item {
         anchors.margins: root.pad
         spacing: root.gap
 
-        RowLayout {
+        GridLayout {
             Layout.fillWidth: true
-            spacing: Math.round(8 * root.d)
+            columns: root.bodyWidth - 2 * root.pad < Math.max(Math.round(84 * root.d) * sources.options.length + 2 * sources.inset, sources.fitWidth) + 690 * root.d ? 1 : 2
+            columnSpacing: Math.round(8 * root.d)
+            rowSpacing: Math.round(8 * root.d)
             IrisSegmented {
+                id: sources
                 Layout.preferredHeight: Math.round(36 * root.d)
                 Layout.preferredWidth: Math.max(Math.round(84 * root.d) * options.length + 2 * inset, fitWidth)
+                // Many sources share the row instead of pushing the tools and Apply past the edge.
+                Layout.maximumWidth: column.width
                 accessibleName: Translation.tr("Source")
                 options: root.engine.sources.map(entry => ({ value: entry.id, label: entry.label }))
                 current: root.engine.source
                 onPicked: value => root.engine.setSource(value, "")
             }
-            Item { Layout.fillWidth: true }
-            WallpaperSearch {
-                id: search
-                Layout.preferredWidth: Math.round(320 * root.d)
-                engine: root.engine
-                navigate: event => root.navigate(event)
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: Math.round(8 * root.d)
+                WallpaperSearch {
+                    id: search
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    Layout.preferredWidth: Math.round(320 * root.d)
+                    engine: root.engine
+                    navigate: event => root.navigate(event)
+                }
+                WallpaperOrder { engine: root.engine }
+                WallpaperGlyphButton {
+                    visible: root.engine.onlineEnabled
+                    glyph: "travel_explore"
+                    Accessible.name: Translation.tr("Online wallpapers")
+                    onClicked: Wallhaven.openBrowser(root.engine.online ? root.engine.provider : "wallhaven",
+                        root.engine.online ? root.engine.query : "", root.engine.targetMonitor, root.engine.selectionTarget)
+                }
+                WallpaperGlyphButton {
+                    glyph: root.engine.online ? "refresh" : "shuffle"
+                    implicitWidth: Math.round(36 * root.d)
+                    enabled: root.engine.online || root.engine.count > 0
+                    Accessible.name: root.engine.online ? Translation.tr("Refresh") : Translation.tr("Random wallpaper")
+                    onClicked: root.engine.online ? root.engine.searchOnline(1, true) : root.engine.shuffle()
+                }
+                WallpaperGlyphButton {
+                    glyph: "grid_on"
+                    implicitWidth: Math.round(36 * root.d)
+                    selected: Wallpapers.glyphs
+                    Accessible.name: Translation.tr("Draw the wallpaper as glyphs")
+                    onClicked: Config.setNestedValue("background.effects.glyphs.enable", !Wallpapers.glyphs)
+                }
+                WallpaperLayoutSwitch { layout: "mosaic" }
             }
-            WallpaperOrder { engine: root.engine }
-            WallpaperGlyphButton {
-                glyph: root.engine.online ? "refresh" : "shuffle"
-                implicitWidth: Math.round(36 * root.d)
-                enabled: root.engine.online || root.engine.count > 0
-                Accessible.name: root.engine.online ? Translation.tr("Refresh") : Translation.tr("Random wallpaper")
-                onClicked: root.engine.online ? root.engine.searchOnline(1, true) : root.engine.shuffle()
-            }
-            WallpaperGlyphButton {
-                glyph: "grid_on"
-                implicitWidth: Math.round(36 * root.d)
-                selected: Wallpapers.glyphs
-                Accessible.name: Translation.tr("Draw the wallpaper as glyphs")
-                onClicked: Config.setNestedValue("background.effects.glyphs.enable", !Wallpapers.glyphs)
-            }
-            WallpaperLayoutSwitch { layout: "mosaic" }
         }
 
         WallpaperContext {
