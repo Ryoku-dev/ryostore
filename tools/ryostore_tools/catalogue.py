@@ -99,12 +99,15 @@ def json_bytes(value: object) -> bytes:
 MAX_MANIFEST_BYTES = 4 << 20
 
 
-def manifest_bytes(value: object, label: str) -> bytes:
+def manifest_bytes(value: object, label: str, draft: list[str] | None = None) -> bytes:
     encoded = json_bytes(value)
     if len(encoded) > MAX_MANIFEST_BYTES:
         encoded = (json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
     if len(encoded) > MAX_MANIFEST_BYTES:
-        raise CatalogueError(f"{label}/manifest.json: exceeds the {MAX_MANIFEST_BYTES}-byte store limit even when compact")
+        problem = f"{label}/manifest.json: {len(encoded) / (1 << 20):.1f} MiB is over the store limit even when compact, so the item must carry fewer files"
+        if draft is None:
+            raise CatalogueError(problem)
+        draft.append(problem)
     return encoded
 
 
@@ -847,7 +850,7 @@ class _Item:
                 key: {"files": list(part.files), "bytes": core_bytes + sum(sizes[path] for path in part.files)}
                 for key, part in plan.parts.items()
             }
-        manifest_raw = manifest_bytes(manifest, self.label)
+        manifest_raw = manifest_bytes(manifest, self.label, self.draft)
         # Released clients reject unknown registry fields. Keep port credits in About.
         port_credit = ""
         if porters:
