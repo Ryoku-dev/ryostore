@@ -32,7 +32,7 @@ PanelWindow {
         right: true
     }
 
-    function s(val) { return Scaler.s(val); }
+    function s(val) { return (typeof Scaler !== "undefined") ? Scaler.s(val) : val; }
 
     property bool isVisible: SideMusicController.isVisible
     property real targetX: SideMusicController.targetX
@@ -44,7 +44,7 @@ PanelWindow {
     property int configRevision: 0
 
     Connections {
-        target: Config
+        target: (typeof Config !== "undefined") ? Config : null
         function onSettingsLoaded() {
             SideMusicController.hide();
             sideMusicPopout.configRevision++;
@@ -92,7 +92,7 @@ PanelWindow {
 
     readonly property bool ambientArtEnabled: {
         let dummy = configRevision;
-        let bs = (Config.rawSettings && Config.rawSettings.bar) ? Config.rawSettings.bar : {};
+        let bs = (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar) ? Config.rawSettings.bar : {};
         return bs.mediaStyle === "ambient";
     }
 
