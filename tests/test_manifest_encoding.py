@@ -26,8 +26,11 @@ class ManifestEncodingTests(unittest.TestCase):
         self.assertEqual(json.loads(encoded), value)
         self.assertEqual(catalogue.manifest_bytes(value, "item"), encoded)
         value["a"] += "xx"
-        with self.assertRaisesRegex(catalogue.CatalogueError, "store limit even when compact"):
+        with self.assertRaisesRegex(catalogue.CatalogueError, "over the store limit even when compact"):
             catalogue.manifest_bytes(value, "item")
+        # the upstream bot's pull request keeps the files, so a person can choose which to leave out
+        self.assertEqual(json.loads(catalogue.manifest_bytes(value, "item", draft := [])), value)
+        self.assertIn("carry fewer files", draft[0])
 
 
 class ManifestDigestTests(TreeTest):
