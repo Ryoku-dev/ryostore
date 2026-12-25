@@ -8,7 +8,6 @@ DockGroupPopup 1.0 DockGroupPopup.qml
 DockIslandSurface 1.0 DockIslandSurface.qml
 DockItemPosition 1.0 DockItemPosition.qml
 DockListView 1.0 DockListView.qml
-DockLivePreviewPicker 1.0 DockLivePreviewPicker.qml
 DockMediaButton 1.0 DockMediaButton.qml
 DockMenuGroups 1.0 DockMenuGroups.qml
 DockMotion 1.0 DockMotion.qml
@@ -21,3 +20,14 @@ DockTooltipHost 1.0 DockTooltipHost.qml
 DockTrashContextMenu 1.0 DockTrashContextMenu.qml
 SectionSeparator 1.0 SectionSeparator.qml
 StableDockModel 1.0 StableDockModel.qml
+DockFileGhost 1.0 DockFileGhost.qml
+DockItemSprings 1.0 DockItemSprings.qml
+DockLivePreviewPopup 1.0 DockLivePreviewPopup.qml
+DockMorphFlight 1.0 DockMorphFlight.qml
+DockMorphMotion 1.0 DockMorphMotion.qml
+DockMorphPanel 1.0 DockMorphPanel.qml
+DockMorphPopup 1.0 DockMorphPopup.qml
+DockMorphSurface 1.0 DockMorphSurface.qml
+DockPixelPhone 1.0 DockPixelPhone.qml
+DockTrashIcon 1.0 DockTrashIcon.qml
+DockWindowView 1.0 DockWindowView.qml

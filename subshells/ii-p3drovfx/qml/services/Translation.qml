@@ -10,6 +10,8 @@ Singleton {
 
     property var translations: ({})
     property var generatedTranslations: ({})
+    // Strings of the enabled extensions, merged by ExtensionManager. The shell's own win.
+    property var extensionTranslations: ({})
     property var availableLanguages: ["en_US"]
     property var availableGeneratedLanguages: []
     property var allAvailableLanguages: {
@@ -98,7 +100,7 @@ Singleton {
         if (!text) return "";
         var key = text.toString();
         if (root.isLoading || (!root?.translations?.hasOwnProperty(key) && !root?.generatedTranslations?.hasOwnProperty(key)))
-            return key;
+            return root.extensionTranslations[key] || key;
         
         // Normal cases
         var translation = root.translations[key] || root.generatedTranslations[key] || key;
@@ -117,14 +119,16 @@ Singleton {
         property var fallbackLanguages: ["en_US"]
         signal languagesScanned(var languages)
 
-        command: ["find", translationScanner.translationsDir, "-name", "*.json", "-exec", "basename", "{}", ".json", ";"]
+        // The standalone runtime exposes translations through a symlink.
+        // Follow just the starting path and avoid one process per locale.
+        command: ["find", "-H", translationScanner.translationsDir, "-name", "*.json", "-printf", "%f\n"]
         running: true
 
         stdout: StdioCollector {
             id: languagesCollector
             onStreamFinished: {
                 const output = languagesCollector.text;
-                const files = output.trim().split('\n').map(f => f.trim());
+                const files = output.split('\n').filter(f => f.endsWith(".json")).map(f => f.slice(0, -5));
                 translationScanner.languagesScanned(files);
             }
         }

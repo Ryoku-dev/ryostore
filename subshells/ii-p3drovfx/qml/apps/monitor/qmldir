@@ -1,0 +1,7 @@
+singleton MonitorData 1.0 MonitorData.qml
+singleton MonitorDevices 1.0 MonitorDevices.qml
+singleton MonitorFormat 1.0 MonitorFormat.qml
+singleton MonitorNames 1.0 MonitorNames.qml
+singleton MonitorProcesses 1.0 MonitorProcesses.qml
+singleton MonitorStore 1.0 MonitorStore.qml
+singleton MonitorStyle 1.0 MonitorStyle.qml

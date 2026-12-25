@@ -23,10 +23,12 @@ ContentPage {
                     p.activeSubPage = Qt.resolvedUrl(BarPages.byId[componentId]);
                     return;
                 } else if (compInfo.pageId) {
-                    var win = root.QsWindow.window;
+                    var win = root.QsWindow.window?.settingsController;
                     if (win && win.pageIndexById) {
-                        win.currentPage = win.pageIndexById(compInfo.pageId);
-                        p.activeSubPage = "";
+                        const index = win.pageIndexById(compInfo.pageId);
+                        if (index === win.currentPage)
+                            p.activeSubPage = "";
+                        win.openDestination(index, "", "");
                         return;
                     }
                 }
@@ -141,6 +143,15 @@ ContentPage {
             }
 
             ServiceCard {
+                cardIcon: "notifications_unread"
+                cardShape: "Circle"
+                cardHue: 280
+                title: Translation.tr("Notifications")
+                description: Translation.tr("Bell with the unread count, or the icons of the apps that notified last")
+                onOpenCard: root.openComponentPage("notifications_button")
+            }
+
+            ServiceCard {
                 cardIcon: "power_settings_new"
                 cardShape: "Circle"
                 cardHue: 280
@@ -217,6 +228,15 @@ ContentPage {
                 title: Translation.tr("Music Player")
                 description: Translation.tr("Media controls, album art, lyrics, and visualizer styles")
                 onOpenCard: root.openComponentPage("music_player")
+            }
+
+            ServiceCard {
+                cardIcon: "graphic_eq"
+                cardShape: "SoftBurst"
+                cardHue: 320
+                title: Translation.tr("Audio visualizer")
+                description: Translation.tr("Bar group style or Neural with bars, wave or dots")
+                onOpenCard: root.openComponentPage("audio_visualizer")
             }
 
             ServiceCard {

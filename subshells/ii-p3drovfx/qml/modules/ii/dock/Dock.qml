@@ -181,7 +181,10 @@ Scope {
             readonly property real magExtra: enableMagnification
                 ? dockContent.maximumMagnificationExtra * (dockContent.magnificationDynamicSpacing ? 2 : 1)
                 : 0
-            readonly property real magCrossExtra: enableMagnification ? dockContent.maximumMagnificationCrossExtra : 0
+            // The lens holds full strength over the icons' rise and fades over
+            // as much room again above it (DockContent cross-reach): reserve both,
+            // or the fade is squeezed into the shadow pad.
+            readonly property real magCrossExtra: enableMagnification ? dockContent.maximumMagnificationCrossExtra * 2 : 0
 
             readonly property bool isVertical: dock.isVertical
             readonly property real dockThickness: dockRoot.sizing.dockThickness
@@ -200,9 +203,15 @@ Scope {
                 readonly property real reserved: dockRoot.exclusiveZone
                 readonly property real shown: (dockRoot.isFullWidth && dockRoot.reveal) ? dockRoot.unmagnifiedThickness : 0
                 readonly property real concave: dockRoot.isFullWidthConcave ? dockRoot.concaveCornerRadius : 0
+                readonly property bool revealed: dockRoot.reveal && dockRoot.visible
+                // Distance from the screen edge to the dock's inner edge, accounting
+                // for style (floating gap, attached tray, or full-width concave corners).
+                readonly property real trayExtent: dock.isVertical ? dockRoot.sizing.backgroundWidth : dockRoot.sizing.backgroundHeight
+                readonly property real blurExtent: dockRoot.sizing.surfaceMargin + trayExtent
+                    + (dockRoot.isFullWidthConcave ? dockRoot.concaveCornerRadius * 0.5 : 0)
 
                 function publish() {
-                    GlobalStates.setDockInset(editInsetPublisher.screenName, editInsetPublisher.side, editInsetPublisher.thickness, editInsetPublisher.reserved, editInsetPublisher.shown, editInsetPublisher.concave);
+                    GlobalStates.setDockInset(editInsetPublisher.screenName, editInsetPublisher.side, editInsetPublisher.thickness, editInsetPublisher.reserved, editInsetPublisher.shown, editInsetPublisher.concave, editInsetPublisher.revealed, editInsetPublisher.blurExtent);
                 }
 
                 onSideChanged: publish()
@@ -210,6 +219,8 @@ Scope {
                 onReservedChanged: publish()
                 onShownChanged: publish()
                 onConcaveChanged: publish()
+                onRevealedChanged: publish()
+                onBlurExtentChanged: publish()
                 Component.onCompleted: publish()
                 Component.onDestruction: GlobalStates.setDockInset(editInsetPublisher.screenName, "", 0)
             }
@@ -735,6 +746,10 @@ Scope {
                         }
                         anchors.horizontalCenterOffset: dock.isVertical ? 0 : lensShift
                         anchors.verticalCenterOffset: dock.isVertical ? lensShift : 0
+                        // Centred items snap to whole pixels by default; with a
+                        // width that changes every lens frame the whole tray
+                        // stepped a pixel sideways and its edge flickered.
+                        anchors.alignWhenCentered: false
 
                         // Clear old anchors before installing the new edge. Conditional
                         // anchors can overlap during a preset change, stretch the tray
@@ -885,8 +900,18 @@ Scope {
                             const url = drag.urls[0]?.toString() ?? ""
                             dockContent.externalDragIcon = dockContent.mimeIconFromPath(url)
                             dockContent.externalDragOver = true
+                            moveOver(drag)
+                        }
+                        function moveOver(drag) {
+                            const p = fileDropArea.mapToItem(dockContent, drag.x, drag.y)
+                            dockContent.updateFileDrop(p.x, p.y)
+                        }
+                        onPositionChanged: (drag) => {
+                            if (dockContent.externalDragOver)
+                                moveOver(drag)
                         }
                         onExited: {
+                            dockContent.clearFileDrop()
                             //console.log("[Dock] External drag exited")
                             dockContent.externalDragIcon = ""
                             dockContent.externalDragOver = false
@@ -894,8 +919,7 @@ Scope {
                         onDropped: (drop) => {
                             if (!drop.hasUrls) return
                             //console.log("[Dock] External drag dropped")
-                            for (let i = 0; i < drop.urls.length; i++)
-                                TaskbarApps.addPinnedFile(drop.urls[i])
+                            dockContent.dropFiles(Array.from(drop.urls))
                             drop.accept(Qt.CopyAction)
                             dockContent.externalDragIcon = ""
                             dockContent.externalDragOver = false
@@ -937,6 +961,8 @@ Scope {
                         availableMainExtent: Math.max(0, dockRoot.sizing.trayMainCap
                             - (dockRoot.isDynamicIsland ? dockRoot.concaveCornerRadius * 2 : 0))
                         dockRevealed: dockRoot.reveal
+                        revealPointer: () => dockMouseArea.containsMouse
+                            ? dockMouseArea.mapToItem(dockContent, dockMouseArea.mouseX, dockMouseArea.mouseY) : null
                         dockWindowVisible: dockRoot.visible
                         onTogglePinRequested: {
                             Config.options.dock.pinnedOnStartup = !dock.pinned

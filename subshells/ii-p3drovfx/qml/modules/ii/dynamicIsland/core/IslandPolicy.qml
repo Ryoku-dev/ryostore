@@ -155,6 +155,14 @@ Singleton {
         ? root.holdToRevealMs : root.hoverExpandDelayMs
 
     /**
+     * How long a pointer rests on a bubble behind the front one before it grows and one
+     * click opens it. It follows the hold for every bubble, cards with buttons included:
+     * growing is a hold, whatever its card does. Longer than the front one takes, so that
+     * crossing a pile grows nothing.
+     */
+    readonly property int primeDwellMs: Math.round(root.revealDwellMs * 1.4)
+
+    /**
      * How long a surface waits after the pointer leaves before it folds.
      *
      * One answer for the island and for the bubbles, like `revealDwellMs` above. The
@@ -178,13 +186,60 @@ Singleton {
     }
 
     /**
+     * The stacked engine: each side's bubbles pile behind a focused one, driven by one
+     * liquid simulation (see bubble/stacked/BubbleStack.qml). Off, every bubble stands on
+     * its own, as they always have.
+     */
+    readonly property bool bubbleStacked: root.legacy?.bubbleStyle === "stacked"
+    /** The most bubbles a pile draws, the counter included. */
+    readonly property int bubbleStackSize: Math.max(2, Math.min(6, root.legacy?.bubbleStackSize ?? 4))
+    /** Resting the pointer on a pile spreads it. */
+    readonly property bool bubbleStackFan: root.legacy?.bubbleStackFan ?? true
+    /** A bubble with news comes to the front and says it (see BubbleNews). */
+    readonly property bool bubbleNews: root.legacy?.bubbleNews ?? true
+    /** The timer bubble stays at hand with nothing counting, to start one from. */
+    readonly property bool timerAtHand: root.legacy?.timerAtHand ?? false
+    /** An agent wants an answer or just finished: the centre says so in a strip (see AiSource). */
+    property bool agentSpeaking: false
+    /** A timer card is open: its bubble outlives the last timer cancelled from it. */
+    property bool timerCardOpen: false
+    /** ...and a new timer is being dialled on it. */
+    property bool timerCardAdding: false
+    /**
+     * Sources a bubble's pill and card read more than the activity from. A bubble hangs from
+     * the island's window, not from the content that holds the controller, so there is no
+     * parent to ask: these say where they are.
+     */
+    property var bubbleSources: ({})
+    function offerSource(source, there) {
+        const id = source.activityId;
+        if (!there && root.bubbleSources[id] !== source)
+            return;
+        const sources = Object.assign({}, root.bubbleSources);
+        sources[id] = there ? source : null;
+        root.bubbleSources = sources;
+    }
+    /** The live one; in the Settings preview, whatever its stage stands in for it. */
+    function sourceFor(item, id) {
+        if (root.bubbleSources[id])
+            return root.bubbleSources[id];
+        let node = item;
+        while (node && !node.hasOwnProperty("controller"))
+            node = node.parent;
+        return node?.controller?.sources?.[id] ?? null;
+    }
+    /** How much the pile and the island stretch, wobble and cling: 0 is a plain spring. */
+    readonly property real bubbleLiquidity: Math.max(0, Math.min(1.5, (root.legacy?.bubbleLiquidity ?? 100) / 100))
+
+    /**
      * The activities a bubble may take, in the order they are seated when several
      * arrive together. Each gets its own slot; the first two take the island's right
      * and left, the rest chain outwards from them.
      */
     readonly property var bubbleActivities: {
         const list = ["shelf", "media", "workspaces", "ai", "recording", "privacy", "discordVoice", "phoneMirror", "phoneLink",
-            "timer", "dictation", "mode", "update", "earbuds", "btPhone", "systemTray", "easyEffects"];
+            "timer", "dictation", "mode", "update", "earbuds", "btPhone", "systemTray", "easyEffects", "progress",
+            "event", "sports", "clipboard", "charging", "phoneCall", "phoneLive"];
         if (Config.ready && root.legacy && root.legacy.disableWorkspacesBubble === true)
             list.splice(list.indexOf("workspaces"), 1);
         return list;
@@ -222,7 +277,7 @@ Singleton {
     readonly property bool ownsOsd: root.enabled && root.widgetEnabled("osd")
     readonly property bool ownsModeFlash: root.enabled
     readonly property bool ownsBluetoothPopup: root.enabled && root.widgetEnabled("bluetooth")
-    /** Calls: the island's card; otherwise the corner popup (phoneCallPopup). */
+    /** Calls: the island and its bubble; otherwise a notification (PhoneCallNotice). */
     readonly property bool ownsPhoneCall: root.enabled && root.widgetEnabled("phoneCall")
     readonly property bool ownsKeyboardPopup: root.enabled && root.widgetEnabled("keyboard")
     readonly property bool ownsLocalSendPopup: root.enabled && root.widgetEnabled("localSend")

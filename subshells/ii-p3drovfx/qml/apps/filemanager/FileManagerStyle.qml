@@ -15,6 +15,9 @@ import "../../modules/common/functions"
 Singleton {
     id: root
 
+    // Global icon presentation preference (synced from FileManagerStore.simpleIcons)
+    property bool simpleIcons: false
+
     // ── Surface ladder ──────────────────────────────────────────────────
     readonly property color colSurface: Config.options?.appearance?.transparency?.enable
         ? Appearance.colors.colLayer0
@@ -26,9 +29,21 @@ Singleton {
     readonly property color colSurfaceHighest: Appearance.m3colors.m3surfaceContainerHighest
     readonly property color colSurfaceBright: Appearance.m3colors.m3surfaceBright
 
+    readonly property color colLayer1: Appearance.colors.colLayer1
+    readonly property color colLayer1Hover: Appearance.colors.colLayer1Hover
+    readonly property color colLayer1Active: Appearance.colors.colLayer1Active
+
     readonly property color colLayer2: Appearance.colors.colLayer2
     readonly property color colLayer2Hover: Appearance.colors.colLayer2Hover
     readonly property color colLayer2Active: Appearance.colors.colLayer2Active
+
+    readonly property color colLayer3: Appearance.colors.colLayer3
+    readonly property color colLayer3Hover: Appearance.colors.colLayer3Hover
+    readonly property color colLayer3Active: Appearance.colors.colLayer3Active
+
+    readonly property color colLayer4: Appearance.colors.colLayer4
+    readonly property color colLayer4Hover: Appearance.colors.colLayer4Hover
+    readonly property color colLayer4Active: Appearance.colors.colLayer4Active
 
     readonly property color colOnSurface: Appearance.colors.colOnSurface
     readonly property color colOnSurfaceVariant: Appearance.colors.colOnSurfaceVariant
@@ -154,7 +169,10 @@ Singleton {
         return Math.min(h / 2, radiusFull);
     }
 
-    // ── Typography (fixed small set of variable faces to avoid FreeType mmap bloat) ─
+    // ── Typography (minimal variable-axis faces to prevent FreeType mmap bloat) ─
+    // Each unique (family, variableAxes, weight) tuple causes Qt6/FreeType to mmap
+    // the 3.9 MB variable TTF again. Keep only the 2 expressive hero/digit voices
+    // distinct and share Appearance.font.variableAxes.main for all body/UI labels.
     readonly property string fontMain: Appearance.font.family.main
     readonly property string fontTitle: Appearance.font.family.title
     readonly property string fontDigits: Appearance.font.family.title
@@ -162,10 +180,24 @@ Singleton {
 
     readonly property var axesDigits: ({ "wght": 760, "wdth": 32, "ROND": 100 })
     readonly property var axesDisplay: ({ "wght": 740, "wdth": 112, "ROND": 100 })
-    readonly property var axesRound: ({ "wght": 620, "wdth": 100, "ROND": 100 })
-    readonly property var axesCondensed: ({ "wght": 600, "wdth": 68, "ROND": 60 })
-    readonly property var axesWide: ({ "wght": 700, "wdth": 122, "ROND": 100 })
-    readonly property var axesCaption: ({ "wght": 700, "wdth": 110, "ROND": 60 })
+    readonly property var axesRound: Appearance.font.variableAxes.main
+    readonly property var axesRoundBold: Appearance.font.variableAxes.main
+    readonly property var axesCondensed: Appearance.font.variableAxes.main
+    readonly property var axesWide: axesDisplay
+    readonly property var axesCaption: Appearance.font.variableAxes.main
+
+    // ── Tag accent helper (FileTile.tsx:TAGS) ───────────────────────────
+    function tagColor(tagName: string): color {
+        switch (String(tagName || "")) {
+        case "Work":     return colBlue;
+        case "Finance":  return colAmber;
+        case "College":  return colViolet;
+        case "Personal": return colRose;
+        case "Travel":   return colTertiary;
+        case "Ideas":    return colPrimary;
+        default:         return colSecondary;
+        }
+    }
 
     // ── Motion tokens ───────────────────────────────────────────────────
     readonly property bool reducedMotion: Appearance.reducedMotion

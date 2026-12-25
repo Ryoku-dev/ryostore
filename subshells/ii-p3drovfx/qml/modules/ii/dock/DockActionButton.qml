@@ -14,7 +14,6 @@ DockButton {
     property var dockContent: null
     property int delegateIndex: -1
     property string actionId: ""
-    property int trashCount: 0
     property int symbolSize: Math.round(root.buttonSize * 0.5)
     property string symbolName: ""
     property string toggledSymbolName: ""
@@ -27,7 +26,6 @@ DockButton {
     property bool dragOver: false
     property string fileDropIcon: ""
     property bool fileDropActive: false
-    property string customImageSource: ""
     // A glyph-like picture in place of the symbol (the overview button's icon
     // from assets/icons); `-symbolic` files take the glyph's colour.
     property string customIconSource: ""
@@ -75,7 +73,9 @@ DockButton {
 
     onClicked: attention.playLaunch(root.launchAnimation)
 
-    scale: (_pressed ? 0.88 : 1.0) * magScale
+    // The slot's springs draw the press (DockItemSprings).
+    readonly property real pressProgress: _pressed ? 1 : 0
+    scale: magScale
     // Two tiers (see the delegate wrapper's z): no per-frame render stack reorder.
     z: magScale > 1.01 ? 2 : 1
 
@@ -132,9 +132,7 @@ DockButton {
                     return;
                 }
                 if (event.button === Qt.RightButton) {
-                    if (root.actionId === "trash")
-                        trashContextMenu.open();
-                    else if (root.actionId === "overview" || root.actionId === "pin")
+                    if (root.actionId === "overview" || root.actionId === "pin")
                         actionMenu.open();
                     return;
                 }
@@ -149,12 +147,6 @@ DockButton {
                 }
             }
         }
-    }
-
-    DockTrashContextMenu {
-        id: trashContextMenu
-        trashCount: root.trashCount
-        anchorItem: root
     }
 
     // Overview and pin: what they do, how the overview button looks, and
@@ -210,7 +202,6 @@ DockButton {
         Item {
             id: shapeSymbol
             anchors.centerIn: parent
-            visible: root.customImageSource === ""
             implicitWidth: root.dragOver ? root.buttonSize * 1.1 : root.buttonSize * 0.9
             implicitHeight: implicitWidth
 
@@ -298,19 +289,6 @@ DockButton {
                     }
                 }
             }
-        }
-
-        // Custom image (for trash icon, etc.)
-        Image {
-            visible: root.customImageSource !== ""
-            source: root.customImageSource
-            anchors.centerIn: parent
-            width: root.buttonSize * 1.0 // Standard size
-            height: root.buttonSize * 1.0
-            fillMode: Image.PreserveAspectFit
-            smooth: true
-            antialiasing: true
-            mipmap: true
         }
     }
 }

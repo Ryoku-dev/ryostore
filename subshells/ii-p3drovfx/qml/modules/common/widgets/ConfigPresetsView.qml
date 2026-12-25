@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import Qt5Compat.GraphicalEffects
 import Quickshell
 import Quickshell.Io
+import Quickshell.Widgets
 import "../../../services"
 import ".."
 import "."
@@ -32,7 +32,7 @@ ColumnLayout {
         presetsViewRoot.pendingApplyName = name;
         scanPresetProc.reported = false;
         scanPresetProc.running = false;
-        scanPresetProc.command = ["bash", "-c", `${Directories.scriptPath}/presets.sh scan "${name}"`];
+        scanPresetProc.command = ["bash", `${Directories.scriptPath}/presets.sh`, "scan", name];
         scanPresetProc.running = true;
     }
 
@@ -142,7 +142,7 @@ ColumnLayout {
             Layout.fillHeight: true
             enabled: presetNameInput.text.length > 0
             onClicked: {
-                Quickshell.execDetached(["bash", "-c", `${Directories.scriptPath}/presets.sh save "${presetNameInput.text}"`]);
+                Quickshell.execDetached(["bash", `${Directories.scriptPath}/presets.sh`, "save", presetNameInput.text]);
                 refreshTimer.restart();
                 presetNameInput.text = "";
             }
@@ -265,19 +265,23 @@ ColumnLayout {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
 
-                            StyledImage {
-                                id: previewImage
+                            ClippingRectangle {
                                 anchors.fill: parent
-                                sourceSize: Qt.size(400, 400)
-                                source: model.wallpaper || `${Directories.assetsPath}/images/default_wallpaper.png`
-                                fillMode: Image.PreserveAspectCrop
-                                layer.enabled: true
-                                layer.effect: OpacityMask {
-                                    maskSource: Rectangle {
-                                        width: previewImage.width
-                                        height: previewImage.height
-                                        radius: Appearance.rounding.small
-                                    }
+                                radius: Appearance.rounding.small
+                                color: Appearance.colors.colLayer3
+
+                                StyledImage {
+                                    id: previewImage
+                                    anchors.fill: parent
+                                    cache: true
+                                    sourceSize: Qt.size(400, 320)
+                                    source: (model.thumbnail && model.thumbnail !== "")
+                                        ? model.thumbnail
+                                        : (model.wallpaper || `${Directories.assetsPath}/images/default_wallpaper.png`)
+                                    fallbacks: model.wallpaper
+                                        ? [model.wallpaper, `${Directories.assetsPath}/images/default_wallpaper.png`]
+                                        : [`${Directories.assetsPath}/images/default_wallpaper.png`]
+                                    fillMode: Image.PreserveAspectCrop
                                 }
                             }
 
@@ -379,7 +383,7 @@ ColumnLayout {
                                 }
 
                                     onClicked: {
-                                    Quickshell.execDetached(["bash", "-c", `${Directories.scriptPath}/presets.sh update "${model.name}"`]);
+                                    Quickshell.execDetached(["bash", `${Directories.scriptPath}/presets.sh`, "update", String(model.name)]);
                                     refreshTimer.restart();
                                 }
 
