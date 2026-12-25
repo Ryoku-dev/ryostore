@@ -6844,28 +6844,28 @@
     },
     {
       "accent": "#7aa2f7",
-      "author": "Himanshu",
-      "description": "NetScope displays real-time network download and upload speeds in a compact two-card widget. It uses Ryoku's shared network monitor and adapts its colours to the desktop wallpaper through Material You theming. Designed to provide useful network information without cluttering the desktop.",
+      "author": "Himanshu Chandani",
+      "description": "A versatile collection of thoughtfully designed desktop widgets focused on simplicity, functionality, and seamless integration with the Ryoku desktop environment. Built to provide useful information, convenient tools, and a consistent visual experience while keeping the desktop clean, customizable, and clutter-free.\n\nWhat it touches\nNetwork: Fetches public LeetCode GraphQL statistics for the entered username.",
       "id": "netscope",
       "license": "GPL-3.0-or-later",
       "manifest": "manifest.json",
-      "manifestSha256": "7479285eb2c46b304043642dac7c807dab6f5e9920093391ea51883bd315eaca",
+      "manifestSha256": "3126d40ec9cd93f1f0d957167db6f96dcad95df484bcaed838bbab93eee9d0a8",
       "metadata": {
         "componentsOnly": true
       },
-      "name": "NetScope",
+      "name": "Hi Widgets",
       "official": false,
       "origin": "ryoku-original",
       "parts": {
         "desktop": {
-          "bytes": 424876,
-          "files": 10,
-          "name": "NetScope"
+          "bytes": 292798,
+          "files": 14,
+          "name": "Hi Widgets"
         },
         "desktopWidgets/netscope": {
-          "bytes": 43486,
-          "files": 5,
-          "name": "NetScope"
+          "bytes": 70364,
+          "files": 9,
+          "name": "Hi Widgets"
         }
       },
       "path": "subshells/netscope",
@@ -6881,22 +6881,29 @@
         "screenshots/screenshot-3.webp",
         "screenshots/screenshot-4.webp"
       ],
-      "summary": "Live download and upload speed monitor for your desktop.",
+      "summary": "A collection of lightweight, customizable desktop widgets designed to bring useful information and functionality to your Ryoku desktop.",
       "surface": "#101010",
       "tags": [
-        "widget",
-        "network",
+        "widgets",
+        "desktop",
+        "productivity",
+        "customization",
         "monitoring",
-        "desktop"
+        "coding"
       ],
       "upstream": "https://github.com/himanshu110109/ryoku-widget-netscope",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "widgets": {
         "netscope": [
           {
             "icon": "network_check",
             "id": "netscope",
             "label": "NetScope"
+          },
+          {
+            "icon": "code",
+            "id": "leettrack",
+            "label": "LeetTrack"
           }
         ]
       }
