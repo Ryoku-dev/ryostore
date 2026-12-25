@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 
 import Quickshell
 import QtQuick
-import QtPositioning
 
 import "../modules/common"
 
@@ -524,7 +523,7 @@ Singleton {
 
     Timer {
         id: fallbackTimer
-        interval: 5000
+        interval: positionSource.gps?.valid ? 5000 : 0
         repeat: false
         onTriggered: {
             if (!root.location.valid) {
@@ -535,11 +534,32 @@ Singleton {
         }
     }
 
-    PositionSource {
+    // Ryoku: PositionSource needs qt6-positioning, which a fresh install does not have. An
+    // import that fails here takes down every part that uses the weather, so WeatherGps.qml
+    // holds it and is opened by name. Without it the IP lookup answers at once.
+    QtObject {
         id: positionSource
-        updateInterval: root.fetchInterval
+        property var gps: null
 
-        onPositionChanged: {
+        function start() {
+            if (!gps) {
+                const component = Qt.createComponent("WeatherGps.qml");
+                if (component.status === Component.Ready)
+                    gps = component.createObject(root, { updateInterval: Qt.binding(() => root.fetchInterval) });
+            }
+            gps?.start();
+        }
+
+        function stop() {
+            gps?.stop();
+        }
+    }
+
+    Connections {
+        target: positionSource.gps
+
+        function onPositionChanged() {
+            const position = positionSource.gps.position;
             if (position.latitudeValid && position.longitudeValid) {
                 fallbackTimer.stop();
                 const newLat = position.coordinate.latitude;
@@ -565,8 +585,8 @@ Singleton {
             }
         }
 
-        onValidityChanged: {
-            if (!positionSource.valid) {
+        function onValidityChanged() {
+            if (!positionSource.gps.valid) {
                 positionSource.stop();
                 fallbackTimer.stop();
                 Quickshell.execDetached(["notify-send", Translation.tr("Weather Service"), Translation.tr("Cannot find a GPS service. Using the fallback method instead."), "-a", "Shell"]);

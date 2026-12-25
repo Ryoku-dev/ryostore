@@ -31,10 +31,6 @@ import "../../common/widgets"
 //                            the chance of rain filling the row from the left.
 //                  Point at a note or a row and the line at the foot tells you
 //                  the details.
-//   Tabs           a switch at the very top picks what the card shows: Weather
-//                  (everything above) or Air quality (AqiPanel.qml, fed by
-//                  `source.air`: the air is fetched together with the weather, by the
-//                  same WeatherSource, for the same place).
 //   Nothing runs on its own: the pop-ins play when the card opens or the view
 //   changes, the rest answers the pointer. (The refresh arrow spins while it
 //   loads.)
@@ -42,12 +38,6 @@ SekaiPopup {
     id: root
 
     property var source: null          // WeatherSource
-
-    // What the card shows: "weather" or "air". Set it from outside to open on a tab.
-    property string tab: "weather"
-    // With the air switched off in Settings there is no tab to be on, whatever `tab` says.
-    readonly property bool airOn: root.source !== null && root.source.airEnabled
-    readonly property bool airTab: root.airOn && root.tab === "air"
 
     readonly property bool hasData: root.source !== null && root.source.temperatureText !== ""
     readonly property bool hourlyView: SettingsService.get("weather.view") === "hourly"
@@ -92,7 +82,6 @@ SekaiPopup {
     }
 
     onHourlyViewChanged: waveAnim.restart()
-    onTabChanged: waveAnim.restart()
     onHasDataChanged: waveAnim.restart()
 
     // What the pointer is on.
@@ -206,25 +195,9 @@ SekaiPopup {
         width: root.innerW
         spacing: 12
 
-        // ===== the tabs =====
-        Item {
-            visible: root.airOn
-            width: root.innerW
-            height: 30
-
-            SegmentSwitch {
-                width: root.innerW
-                height: 30
-                options: [ { id: "weather", label: "Weather" }, { id: "air", label: "Air quality" } ]
-                current: root.airTab ? "air" : "weather"
-                onPicked: id => root.tab = id
-            }
-        }
-
         // ===== the plate =====
         Item {
             id: head
-            visible: !root.airTab
             width: root.innerW
             height: 134
 
@@ -478,7 +451,7 @@ SekaiPopup {
         // ===== the gauges =====
         Row {
             id: gauges
-            visible: root.hasData && !root.airTab
+            visible: root.hasData
             spacing: 8
 
             // -- humidity: a tank --
@@ -677,7 +650,7 @@ SekaiPopup {
         // ===== feels like / pressure / visibility: one slim strip =====
         Rectangle {
             id: strip
-            visible: root.hasData && !root.airTab
+            visible: root.hasData
             width: root.innerW
             height: 42
             radius: 14
@@ -742,7 +715,7 @@ SekaiPopup {
         // ===== the forecast: heading and switch =====
         Item {
             id: switchRow
-            visible: root.hasData && !root.airTab
+            visible: root.hasData
             width: root.innerW
             height: 28
 
@@ -766,7 +739,7 @@ SekaiPopup {
         // ===== the forecast: hourly, a melody =====
         Item {
             id: hourly
-            visible: root.hourlyView && !root.airTab
+            visible: root.hourlyView
             width: root.innerW
             height: root.hourlyView ? 128 : 0
 
@@ -957,7 +930,7 @@ SekaiPopup {
         // ===== the forecast: days, a song list =====
         Column {
             id: days
-            visible: root.hasData && !root.airTab && !root.hourlyView && root.source.forecast.length > 0
+            visible: root.hasData && !root.hourlyView && root.source.forecast.length > 0
             width: root.innerW
             spacing: 6
 
@@ -1125,7 +1098,7 @@ SekaiPopup {
 
         // ===== the line at the foot =====
         Text {
-            visible: root.hasData && !root.airTab
+            visible: root.hasData
             width: root.innerW
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
@@ -1134,16 +1107,6 @@ SekaiPopup {
             font.family: mt.fontFamily
             font.pixelSize: 11
             font.weight: Font.DemiBold
-        }
-
-        // ===== the air quality view =====
-        AqiPanel {
-            id: airView
-            visible: root.airTab
-            source: root.source ? root.source.air : null
-            placeText: root.source ? root.source.air.placeLabel : ""
-            active: root.open && root.airTab
-            reveal: root.reveal
         }
     }
 }

@@ -1,5 +1,6 @@
-"""The Ryoku platform facts pinned in tools/platform.json: imports, component kinds,
-owned surfaces and the names Ryoku keeps for itself."""
+"""The Ryoku platform facts pinned in tools/platform.json (Ryoku's own modules, component
+kinds, owned surfaces and the names Ryoku keeps for itself) and tools/shipped.json (what
+every fresh install has from its distro, measured by tools/shipped.py)."""
 from __future__ import annotations
 
 import json
@@ -9,8 +10,12 @@ from pathlib import Path
 PLATFORM_FILE = Path(__file__).resolve().parent.parent / "platform.json"
 _PLATFORM = json.loads(PLATFORM_FILE.read_text(encoding="utf-8"))
 
-PLATFORM_MODULES = frozenset(_PLATFORM["modules"])
-PLATFORM_PREFIXES = tuple(_PLATFORM["prefixes"])
+SHIPPED_FILE = PLATFORM_FILE.with_name("shipped.json")
+_SHIPPED = json.loads(SHIPPED_FILE.read_text(encoding="utf-8"))
+
+PLATFORM_MODULES = frozenset(_PLATFORM["modules"]).union(*_SHIPPED["qmlModules"].values())
+SHIPPED_PROGRAMS = frozenset(_SHIPPED["programs"].split())
+SHIPPED_PYTHON = frozenset(_SHIPPED["python"].split())
 PLATFORM_EXPORTS = {uri: frozenset(names) for uri, names in _PLATFORM["exports"].items()}
 RESERVED_MODULE = _PLATFORM["reserved"]
 

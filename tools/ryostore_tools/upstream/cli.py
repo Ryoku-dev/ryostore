@@ -19,7 +19,7 @@ from .github import GitHub
 from .merge import plan_update
 from .model import (ANNOUNCEMENT, CANDIDATE, CONFIG, CONFLICTS, DIVERGENCE, LOCK, Integration, UpstreamError, glob_match,
                     json_bytes, load_conflicts, load_lock, local_path, lock_value, safe_glob)
-from .report import local_commits, markdown, record
+from .report import STORE_CHECK, local_commits, markdown, record
 from .repository import advance_branch, check_policy, commit_candidate, preflight_outputs, publication_pending
 from .source import GitSource
 
@@ -124,7 +124,7 @@ def refused_files(item: Path, integration: Integration, plan, error: Exception) 
     for line in str(error).splitlines():
         found = re.match(rf"subshells/{re.escape(item.name)}/(.+?)(?::\d+)*: (.+)", line)
         if found:
-            reasons.setdefault(found[1], "not allowed by the store's checks: " + found[2])
+            reasons.setdefault(found[1], STORE_CHECK + found[2])
     if isinstance(error, DeriveError):
         names = [v for entry in integration.raw.get("derive", []) for v in entry.values() if isinstance(v, str)]
         for row in plan.changes:
@@ -246,7 +246,7 @@ def resolve(args, item: Path, integration: Integration) -> int:
         if row.get("target") not in args.paths and row["path"] not in args.paths:
             remaining.append(row)
             continue
-        if row.get("target"):
+        if row.get("target") and row.get("kind") not in ("shortcut", "broken"):  # those name Ryoku's own files
             repo, path = integration.split(row["path"])
             if repo in {u.repo for u in integration.upstreams}:
                 lock[row["target"]] = {"upstream": repo, "path": path, "since": integration.upstream(repo).revision}
@@ -267,6 +267,10 @@ def run(args) -> int:
         if args.only and args.only != "all":
             items = [i for i in items if i == args.only]
         print(json.dumps(items) if args.json else "\n".join(items))
+        return 0
+    if args.command == "notice":
+        client = GitHub(os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GH_TOKEN", ""))
+        print(client.notice(os.environ["GITHUB_RUN_ID"], args.base))
         return 0
     if not args.item:
         raise UpstreamError(f"{args.command} needs an item id")
@@ -318,7 +322,7 @@ def run(args) -> int:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Maintain faithful upstream ports without running upstream code")
-    parser.add_argument("command", choices=("list", "status", "inspect", "prepare", "publish", "resolve", "adopt", "discover-pin", "derive"))
+    parser.add_argument("command", choices=("list", "status", "inspect", "prepare", "publish", "resolve", "adopt", "discover-pin", "derive", "notice"))
     parser.add_argument("item", nargs="?")
     parser.add_argument("paths", nargs="*", help="resolve: the resolved local files (or upstream paths)")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parents[3]))
