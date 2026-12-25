@@ -1,7 +1,6 @@
 import QtQuick
-import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
-import "../ui" as UI
+import "../settings" as Settings
 
 PathView {
     id: root
@@ -537,27 +536,30 @@ PathView {
                 objectName: "wallpaper-topbar-edit"
                 anchors.fill: parent
                 radius: width / 2
-                icon: UiCatalog.icons.edit
+                icon: "\uf044"
                 iconSize: 22
                 horizontalPadding: 0
                 description: "Edit wallpaper (E)"
                 showTooltip: false
                 idleColor: Theme.hoverMuted
+                hoverColor: Theme.hoverMuted
+                pressedColor: Qt.tint(Theme.hoverMuted, Qt.alpha(Theme.accent, 0.22))
                 foregroundColor: Theme.fg
+                hoverForegroundColor: Theme.fg
                 disabledForegroundColor: Theme.fg
                 disabledOpacity: 1
                 border.width: 0
-                hoverScaleDelta: Theme.controlHoverScaleDelta
+                hoverScaleDelta: 0.05
                 hoverXScaleDelta: 0
                 pressScaleDelta: 0.03
                 pressXScaleDelta: 0
                 onClicked: if (actionState.selectedStack) root.editRequested(actionState.selectedStack)
-                UI.Tooltip {
+                Settings.SettingsTooltip {
                     objectName: "wallpaper-topbar-edit-tooltip"
                     target: topbarEditButton
                     text: topbarEditButton.description
-                    horizontalAlignment: Qt.AlignRight
-                    placement: "top"
+                    x: target ? Math.min((target.width - width) / 2, target.width - width) : 0
+                    y: -height - 8
                     active: topbarEditButton.hovered && topbarEditButton.enabled && topbarEditButton.visible
                 }
             }
@@ -666,27 +668,30 @@ PathView {
                 objectName: "wallpaper-leftbar-edit"
                 anchors.fill: parent
                 radius: width / 2
-                icon: UiCatalog.icons.edit
+                icon: "\uf044"
                 iconSize: 21
                 horizontalPadding: 0
                 description: "Edit wallpaper (E)"
                 showTooltip: false
                 idleColor: Theme.hoverMuted
+                hoverColor: Theme.hoverMuted
+                pressedColor: Qt.tint(Theme.hoverMuted, Qt.alpha(Theme.accent, 0.22))
                 foregroundColor: Theme.fg
+                hoverForegroundColor: Theme.fg
                 disabledForegroundColor: Theme.fg
                 disabledOpacity: 1
                 border.width: 0
-                hoverScaleDelta: Theme.controlHoverScaleDelta
+                hoverScaleDelta: 0.05
                 hoverXScaleDelta: 0
                 pressScaleDelta: 0.03
                 pressXScaleDelta: 0
                 onClicked: if (actionState.selectedStack) root.editRequested(actionState.selectedStack)
-                UI.Tooltip {
+                Settings.SettingsTooltip {
                     objectName: "wallpaper-leftbar-edit-tooltip"
                     target: leftEditButton
                     text: leftEditButton.description
-                    horizontalAlignment: Qt.AlignRight
-                    placement: "top"
+                    x: target ? Math.min((target.width - width) / 2, target.width - width) : 0
+                    y: -height - 8
                     active: leftEditButton.hovered && leftEditButton.enabled && leftEditButton.visible
                 }
             }
@@ -742,26 +747,29 @@ PathView {
                 objectName: "wallpaper-card-edit"
                 anchors.fill: parent
                 radius: width / 2
-                icon: UiCatalog.icons.edit
+                icon: "\uf044"
                 iconSize: 26
                 horizontalPadding: 0
                 description: "Edit wallpaper (E)"
                 showTooltip: false
                 idleColor: Theme.surface
+                hoverColor: Theme.surface
+                pressedColor: Qt.tint(Theme.surface, Qt.alpha(Theme.accent, 0.18))
                 foregroundColor: Theme.fg
+                hoverForegroundColor: Theme.fg
                 disabledForegroundColor: Theme.fg
                 disabledOpacity: 1
                 border.width: 0
-                hoverScaleDelta: Theme.controlHoverScaleDelta
+                hoverScaleDelta: 0.05
                 hoverXScaleDelta: 0
                 pressScaleDelta: 0.03
                 pressXScaleDelta: 0
                 onClicked: if (actionState.selectedStack) root.editRequested(actionState.selectedStack)
-                UI.Tooltip {
+                Settings.SettingsTooltip {
                     objectName: "wallpaper-card-edit-tooltip"
                     target: editButton
                     text: editButton.description
-                    horizontalAlignment: Qt.AlignRight
+                    x: target ? Math.min((target.width - width) / 2, target.width - width) : 0
                     active: editButton.hovered && editButton.enabled && editButton.visible
                 }
             }

@@ -16,7 +16,6 @@ Item {
         preferredCellHeight: Math.min(54, Math.max(28, Math.floor((root.height - 72) / 6)))
         showNavControls: true
         currentDate: Clock.date
-        weekStart: ShellSettingsStore.weekStart
         monthOffset: root.monthOffset
         dayHoverEnabled: true
         selectable: true
