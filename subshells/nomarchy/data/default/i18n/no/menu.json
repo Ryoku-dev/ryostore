@@ -431,7 +431,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Grok Build"
+    "label": "Cursor"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -476,8 +476,13 @@
     "label": "Fingeravtrykk"
   },
   "setup.security.fido2": {
-    "label": "Sikkerhetsnøkkel",
-    "description": "Bruk en YubiKey eller annen FIDO2-nøkkel for sudo og administratorforespørsler"
+    "label": "Fido2"
+  },
+  "setup.security.sshd": {
+    "label": "SSHD"
+  },
+  "setup.security.ssh-agent": {
+    "label": "SSH Agent"
   },
   "setup.security.sudoless-docker": {
     "label": "Docker uten sudo"
@@ -615,7 +620,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Grok Build"
+    "label": "Cursor"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -789,7 +794,10 @@
     "label": "Fingeravtrykk"
   },
   "remove.security.fido2": {
-    "label": "Sikkerhetsnøkkel"
+    "label": "Fido2"
+  },
+  "remove.security.sshd": {
+    "label": "SSHD"
   },
   "remove.security.sudoless-docker": {
     "label": "Docker uten sudo"
@@ -820,6 +828,9 @@
   },
   "remove.service.microsoft": {
     "label": "Microsoft"
+  },
+  "remove.service.ssh-agent": {
+    "label": "SSH Agent"
   },
   "remove.dictation.superwhisper": {
     "label": "Superwhisper"
@@ -938,7 +949,8 @@
     "title": "Omstart"
   },
   "update.hardware": {
-    "label": "Maskinvare"
+    "label": "Maskinvare",
+    "title": "Omstart"
   },
   "update.firmware": {
     "label": "Fastvare"
@@ -1224,7 +1236,7 @@
     "label": "OpenClaw"
   },
   "install.ai.desktop.opencode": {
-    "label": "OpenCode"
+    "label": "OpenCode Desktop"
   },
   "install.ai.desktop.perplexity": {
     "label": "Perplexity"
@@ -1242,25 +1254,25 @@
     "label": "CLI"
   },
   "install.ai.desktop.amp": {
-    "label": "Amp"
+    "label": "Amp Desktop"
   },
   "install.ai.desktop.antigravity": {
-    "label": "Antigravity"
+    "label": "Antigravity Desktop"
   },
   "install.ai.desktop.chatgpt": {
-    "label": "ChatGPT"
+    "label": "ChatGPT Desktop"
   },
   "install.ai.desktop.claude": {
-    "label": "Claude"
+    "label": "Claude Desktop"
   },
   "install.ai.desktop.grok-bot": {
     "label": "Grok Bot"
   },
   "install.ai.desktop.herdr": {
-    "label": "Herdr"
+    "label": "Herdr Desktop"
   },
   "install.ai.desktop.hermes": {
-    "label": "Hermes"
+    "label": "Hermes Desktop"
   },
   "install.ai.desktop.lm-studio": {
     "label": "LM Studio"
@@ -1350,7 +1362,7 @@
     "label": "OpenClaw"
   },
   "remove.ai.desktop.opencode": {
-    "label": "OpenCode"
+    "label": "OpenCode Desktop"
   },
   "remove.cli": {
     "label": "CLI",
@@ -1365,19 +1377,19 @@
     "title": "Fjern"
   },
   "remove.ai.desktop.hermes": {
-    "label": "Hermes"
+    "label": "Hermes Desktop"
   },
   "remove.ai.desktop.amp": {
-    "label": "Amp"
+    "label": "Amp Desktop"
   },
   "remove.ai.desktop.antigravity": {
-    "label": "Antigravity"
+    "label": "Antigravity Desktop"
   },
   "remove.ai.desktop.chatgpt": {
-    "label": "ChatGPT"
+    "label": "ChatGPT Desktop"
   },
   "remove.ai.desktop.claude": {
-    "label": "Claude"
+    "label": "Claude Desktop"
   },
   "remove.ai.desktop.grok-bot": {
     "label": "Grok Bot"
@@ -1442,6 +1454,14 @@
   "appearance.dock.visibility.hidden": {
     "label": "Skjul Dock"
   },
+  "install.gaming.tools": {
+    "label": "Spillverktøy",
+    "description": "MangoHud, Gamescope, GameMode"
+  },
+  "remove.gaming.tools": {
+    "label": "Spillverktøy",
+    "description": "MangoHud, Gamescope, GameMode"
+  },
   "update.config.dock": {
     "label": "Dokk"
   },
@@ -1464,182 +1484,23 @@
   "install.style.font.maple": {
     "label": "Maple Mono CN"
   },
+  "appearance.dock.backdrop": {
+    "label": "Dock-bakgrunn"
+  },
+  "appearance.dock.backdrop.off": {
+    "label": "Bakgrunn av"
+  },
+  "appearance.dock.backdrop.on": {
+    "label": "Bakgrunn på"
+  },
+  "update.bootloader": {
+    "label": "Sikker oppstartslaster",
+    "description": "Bytt til systemd-boot for Secure Boot"
+  },
   "install.gaming.epic": {
     "label": "Epic Games"
   },
   "remove.gaming.epic": {
     "label": "Epic Games"
-  },
-  "appearance.dock.background": {
-    "label": "Dock-bakgrunn"
-  },
-  "appearance.dock.background.clear": {
-    "label": "Gjennomsiktig Dock"
-  },
-  "appearance.dock.background.glassy": {
-    "label": "Glassaktig Dock"
-  },
-  "appearance.dock.background.auto": {
-    "label": "Automatisk Dock"
-  },
-  "system.tiny": {
-    "label": "Omstart til Tiny",
-    "description": "Hyprland alene, for lite minne eller som en vei tilbake. Ingenting låses ved hvilemodus. Inntil omarchy system tiny off"
-  },
-  "setup.security.secure-boot": {
-    "label": "Sikker oppstart"
-  },
-  "setup.security.ssh": {
-    "label": "SSH"
-  },
-  "setup.security.ssh.publish": {
-    "label": "Publiser SSH-nøkkel på GitHub",
-    "description": "Opprett SSH-nøkkelen til denne datamaskinen og legg den til på GitHub"
-  },
-  "setup.security.ssh.revoke": {
-    "label": "Tilbakekall SSH-nøkkel på GitHub",
-    "description": "Slett SSH-nøkkelen til denne eller en mistet datamaskin fra GitHub"
-  },
-  "setup.security.ssh.sync": {
-    "label": "Synkroniser SSH-nøkler fra GitHub",
-    "description": "La SSH-nøklene på GitHub logge inn her, og fjern dem som er slettet der"
-  },
-  "setup.security.ssh.sshd": {
-    "label": "Tillat SSH-innlogging",
-    "description": "La andre datamaskiner logge inn på denne via SSH med en godkjent nøkkel"
-  },
-  "setup.security.ssh.stop-logins": {
-    "label": "Stopp SSH-innlogging",
-    "description": "Slå av SSH-serveren og lukk porten dens"
-  },
-  "setup.security.ssh.switch": {
-    "label": "Bytt SSH til TPM",
-    "description": "Erstatt SSH-agenten til gcr med TPM-agenten som oppbevarer nøkkelen til denne datamaskinen"
-  },
-  "setup.security.ssh.gcr-off": {
-    "label": "Slå av gcr SSH-agent",
-    "description": "Stopp SSH-agenten til gcr, slik at SSH bruker en du har satt opp selv"
-  },
-  "appearance.voice-effect": {
-    "label": "Omavoice-effekt"
-  },
-  "appearance.voice-effect.ribbons": {
-    "label": "Harmoniske bånd"
-  },
-  "appearance.voice-effect.halo": {
-    "label": "Formørkelseshalo"
-  },
-  "setup.default.voice": {
-    "label": "Omavoice",
-    "title": "Standardstemme"
-  },
-  "setup.default.voice.woman": {
-    "label": "Kvinne"
-  },
-  "setup.default.voice.man": {
-    "label": "Mann"
-  },
-  "setup.default.voice.install": {
-    "label": "Installer Omavoice"
-  },
-  "setup.security.tpm": {
-    "label": "TPM"
-  },
-  "setup.default.voice-brain": {
-    "label": "Omavoice-hjerne"
-  },
-  "update.hardware.ram-tuning": {
-    "label": "RAM-justering",
-    "description": "Juster zram, minnegjenvinning og GPU-minne på nytt for installert RAM"
-  },
-  "install.phone": {
-    "label": "Phone"
-  },
-  "remove.phone": {
-    "label": "Phone"
-  },
-  "appearance.background.choose": {
-    "label": "Velg"
-  },
-  "appearance.background.loops": {
-    "label": "Løkker",
-    "title": "Bakgrunnsløkker"
-  },
-  "appearance.background.loops.on": {
-    "label": "På"
-  },
-  "appearance.background.loops.off": {
-    "label": "Av"
-  },
-  "appearance.background.loops.auto": {
-    "label": "Auto"
-  },
-  "appearance.background.intros": {
-    "label": "Introer",
-    "title": "Bakgrunnsintroer"
-  },
-  "appearance.background.intros.on": {
-    "label": "På"
-  },
-  "appearance.background.intros.off": {
-    "label": "Av"
-  },
-  "install.ai.desktop.muse": {
-    "label": "Muse"
-  },
-  "remove.ai.desktop.muse": {
-    "label": "Muse"
-  },
-  "install.media": {
-    "label": "Medier"
-  },
-  "install.media.audacity": {
-    "label": "Audacity"
-  },
-  "install.media.blender": {
-    "label": "Blender"
-  },
-  "install.media.kdenlive": {
-    "label": "Kdenlive"
-  },
-  "install.media.obs": {
-    "label": "OBS Studio"
-  },
-  "install.media.pinta": {
-    "label": "Pinta"
-  },
-  "install.media.rawmakase": {
-    "label": "RAWmakase"
-  },
-  "remove.media": {
-    "label": "Medier",
-    "title": "Fjern"
-  },
-  "remove.media.audacity": {
-    "label": "Audacity"
-  },
-  "remove.media.blender": {
-    "label": "Blender"
-  },
-  "remove.media.kdenlive": {
-    "label": "Kdenlive"
-  },
-  "remove.media.obs": {
-    "label": "OBS Studio"
-  },
-  "remove.media.pinta": {
-    "label": "Pinta"
-  },
-  "remove.media.rawmakase": {
-    "label": "RAWmakase"
-  },
-  "appearance.cursors": {
-    "label": "Markører"
-  },
-  "install.style.cursors": {
-    "label": "Markører"
-  },
-  "remove.cursors": {
-    "label": "Markører"
   }
 }

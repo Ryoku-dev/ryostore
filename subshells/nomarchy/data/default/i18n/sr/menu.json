@@ -431,7 +431,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Grok Build"
+    "label": "Cursor"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -476,8 +476,13 @@
     "label": "Отисак прста"
   },
   "setup.security.fido2": {
-    "label": "Безбедносни кључ",
-    "description": "Користи YubiKey или други FIDO2 кључ за sudo и администраторске упите"
+    "label": "Fido2"
+  },
+  "setup.security.sshd": {
+    "label": "SSHD"
+  },
+  "setup.security.ssh-agent": {
+    "label": "SSH агент"
   },
   "setup.security.sudoless-docker": {
     "label": "Docker без sudo"
@@ -615,7 +620,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Grok Build"
+    "label": "Cursor"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -789,7 +794,10 @@
     "label": "Отисак прста"
   },
   "remove.security.fido2": {
-    "label": "Безбедносни кључ"
+    "label": "Fido2"
+  },
+  "remove.security.sshd": {
+    "label": "SSHD"
   },
   "remove.security.sudoless-docker": {
     "label": "Docker без sudo"
@@ -820,6 +828,9 @@
   },
   "remove.service.microsoft": {
     "label": "Microsoft"
+  },
+  "remove.service.ssh-agent": {
+    "label": "SSH Agent"
   },
   "remove.dictation.superwhisper": {
     "label": "Superwhisper"
@@ -938,7 +949,8 @@
     "title": "Поново покрени"
   },
   "update.hardware": {
-    "label": "Хардвер"
+    "label": "Хардвер",
+    "title": "Поново покрени"
   },
   "update.firmware": {
     "label": "Фирмвер"
@@ -1224,7 +1236,7 @@
     "label": "OpenClaw"
   },
   "install.ai.desktop.opencode": {
-    "label": "OpenCode"
+    "label": "OpenCode Desktop"
   },
   "install.ai.desktop.perplexity": {
     "label": "Perplexity"
@@ -1242,25 +1254,25 @@
     "label": "CLI"
   },
   "install.ai.desktop.amp": {
-    "label": "Amp"
+    "label": "Amp Desktop"
   },
   "install.ai.desktop.antigravity": {
-    "label": "Antigravity"
+    "label": "Antigravity Desktop"
   },
   "install.ai.desktop.chatgpt": {
-    "label": "ChatGPT"
+    "label": "ChatGPT Desktop"
   },
   "install.ai.desktop.claude": {
-    "label": "Claude"
+    "label": "Claude Desktop"
   },
   "install.ai.desktop.grok-bot": {
     "label": "Grok Bot"
   },
   "install.ai.desktop.herdr": {
-    "label": "Herdr"
+    "label": "Herdr Desktop"
   },
   "install.ai.desktop.hermes": {
-    "label": "Hermes"
+    "label": "Hermes Desktop"
   },
   "install.ai.desktop.lm-studio": {
     "label": "LM Studio"
@@ -1350,7 +1362,7 @@
     "label": "OpenClaw"
   },
   "remove.ai.desktop.opencode": {
-    "label": "OpenCode"
+    "label": "OpenCode Desktop"
   },
   "remove.ai.desktop.perplexity": {
     "label": "Perplexity"
@@ -1371,19 +1383,19 @@
     "title": "Уклони"
   },
   "remove.ai.desktop.hermes": {
-    "label": "Hermes"
+    "label": "Hermes Desktop"
   },
   "remove.ai.desktop.amp": {
-    "label": "Amp"
+    "label": "Amp Desktop"
   },
   "remove.ai.desktop.antigravity": {
-    "label": "Antigravity"
+    "label": "Antigravity Desktop"
   },
   "remove.ai.desktop.chatgpt": {
-    "label": "ChatGPT"
+    "label": "ChatGPT Desktop"
   },
   "remove.ai.desktop.claude": {
-    "label": "Claude"
+    "label": "Claude Desktop"
   },
   "remove.ai.desktop.grok-bot": {
     "label": "Grok Bot"
@@ -1442,6 +1454,14 @@
   "appearance.dock.visibility.hidden": {
     "label": "Сакриј док"
   },
+  "install.gaming.tools": {
+    "label": "Алати за игре",
+    "description": "MangoHud, Gamescope, GameMode"
+  },
+  "remove.gaming.tools": {
+    "label": "Алати за игре",
+    "description": "MangoHud, Gamescope, GameMode"
+  },
   "update.config.dock": {
     "label": "Док"
   },
@@ -1464,182 +1484,23 @@
   "install.style.font.maple": {
     "label": "Maple Mono CN"
   },
+  "appearance.dock.backdrop": {
+    "label": "Позадина дока"
+  },
+  "appearance.dock.backdrop.off": {
+    "label": "Искључи позадину"
+  },
+  "appearance.dock.backdrop.on": {
+    "label": "Укључи позадину"
+  },
+  "update.bootloader": {
+    "label": "Безбедни покретач",
+    "description": "Пређите на systemd-boot за Secure Boot"
+  },
   "install.gaming.epic": {
     "label": "Epic Games"
   },
   "remove.gaming.epic": {
     "label": "Epic Games"
-  },
-  "appearance.dock.background": {
-    "label": "Позадина дока"
-  },
-  "appearance.dock.background.clear": {
-    "label": "Провидан док"
-  },
-  "appearance.dock.background.glassy": {
-    "label": "Стаклен док"
-  },
-  "appearance.dock.background.auto": {
-    "label": "Аутоматски док"
-  },
-  "system.tiny": {
-    "label": "Поново покрени у Tiny",
-    "description": "Само Hyprland, за мало меморије или као пут назад. Ништа се не закључава при спавању. До omarchy system tiny off"
-  },
-  "setup.security.secure-boot": {
-    "label": "Secure Boot"
-  },
-  "setup.security.ssh": {
-    "label": "SSH"
-  },
-  "setup.security.ssh.publish": {
-    "label": "Објави SSH кључ на GitHub",
-    "description": "Направи SSH кључ овог рачунара и додај га на GitHub"
-  },
-  "setup.security.ssh.revoke": {
-    "label": "Опозови SSH кључ на GitHub",
-    "description": "Избриши са GitHub SSH кључ овог или изгубљеног рачунара"
-  },
-  "setup.security.ssh.sync": {
-    "label": "Синхронизуј SSH кључеве са GitHub",
-    "description": "Дозволи пријаву овде SSH кључевима са GitHub и уклони оне обрисане тамо"
-  },
-  "setup.security.ssh.sshd": {
-    "label": "Дозволи SSH пријаве",
-    "description": "Дозволи другим рачунарима пријаву на овај преко SSH уз овлашћени кључ"
-  },
-  "setup.security.ssh.stop-logins": {
-    "label": "Заустави SSH пријаве",
-    "description": "Искључи SSH сервер и затвори његов порт"
-  },
-  "setup.security.ssh.switch": {
-    "label": "Пребаци SSH на TPM",
-    "description": "Замени gcr SSH агент TPM агентом који чува кључ овог рачунара"
-  },
-  "setup.security.ssh.gcr-off": {
-    "label": "Искључи gcr SSH агент",
-    "description": "Заустави gcr SSH агент, да SSH користи онај који сам подесиш"
-  },
-  "appearance.voice-effect": {
-    "label": "Omavoice ефекат"
-  },
-  "appearance.voice-effect.ribbons": {
-    "label": "Хармоничне траке"
-  },
-  "appearance.voice-effect.halo": {
-    "label": "Ореол помрачења"
-  },
-  "setup.default.voice": {
-    "label": "Omavoice",
-    "title": "Подразумевани глас"
-  },
-  "setup.default.voice.woman": {
-    "label": "Жена"
-  },
-  "setup.default.voice.man": {
-    "label": "Мушкарац"
-  },
-  "setup.security.tpm": {
-    "label": "TPM"
-  },
-  "setup.default.voice-brain": {
-    "label": "Omavoice мозак"
-  },
-  "setup.default.voice.install": {
-    "label": "Инсталирај Omavoice"
-  },
-  "update.hardware.ram-tuning": {
-    "label": "Подешавање RAM-а",
-    "description": "Поново подеси zram, повраћај и GPU меморију за уграђени RAM"
-  },
-  "install.phone": {
-    "label": "Телефон"
-  },
-  "remove.phone": {
-    "label": "Телефон"
-  },
-  "appearance.background.choose": {
-    "label": "Изабери"
-  },
-  "appearance.background.loops": {
-    "label": "Петље",
-    "title": "Позадинске петље"
-  },
-  "appearance.background.loops.on": {
-    "label": "Укључено"
-  },
-  "appearance.background.loops.off": {
-    "label": "Искључено"
-  },
-  "appearance.background.loops.auto": {
-    "label": "Аутоматски"
-  },
-  "appearance.background.intros": {
-    "label": "Уводи",
-    "title": "Позадински уводи"
-  },
-  "appearance.background.intros.on": {
-    "label": "Укључено"
-  },
-  "appearance.background.intros.off": {
-    "label": "Искључено"
-  },
-  "install.ai.desktop.muse": {
-    "label": "Muse"
-  },
-  "remove.ai.desktop.muse": {
-    "label": "Muse"
-  },
-  "install.media": {
-    "label": "Медији"
-  },
-  "install.media.audacity": {
-    "label": "Audacity"
-  },
-  "install.media.blender": {
-    "label": "Blender"
-  },
-  "install.media.kdenlive": {
-    "label": "Kdenlive"
-  },
-  "install.media.obs": {
-    "label": "OBS Studio"
-  },
-  "install.media.pinta": {
-    "label": "Pinta"
-  },
-  "install.media.rawmakase": {
-    "label": "RAWmakase"
-  },
-  "remove.media": {
-    "label": "Медији",
-    "title": "Уклони"
-  },
-  "remove.media.audacity": {
-    "label": "Audacity"
-  },
-  "remove.media.blender": {
-    "label": "Blender"
-  },
-  "remove.media.kdenlive": {
-    "label": "Kdenlive"
-  },
-  "remove.media.obs": {
-    "label": "OBS Studio"
-  },
-  "remove.media.pinta": {
-    "label": "Pinta"
-  },
-  "remove.media.rawmakase": {
-    "label": "RAWmakase"
-  },
-  "appearance.cursors": {
-    "label": "Курзори"
-  },
-  "install.style.cursors": {
-    "label": "Курзори"
-  },
-  "remove.cursors": {
-    "label": "Курзори"
   }
 }

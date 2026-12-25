@@ -431,7 +431,7 @@
     "label": "VSCode"
   },
   "setup.default.editor.cursor": {
-    "label": "Grok Build"
+    "label": "Cursor"
   },
   "setup.default.editor.zed": {
     "label": "Zed"
@@ -476,8 +476,13 @@
     "label": "ඇඟිලි සලකුණ"
   },
   "setup.security.fido2": {
-    "label": "ආරක්ෂක යතුර",
-    "description": "sudo සහ පරිපාලක විමසීම් සඳහා YubiKey හෝ වෙනත් FIDO2 යතුරක් භාවිතා කරන්න"
+    "label": "Fido2"
+  },
+  "setup.security.sshd": {
+    "label": "SSHD"
+  },
+  "setup.security.ssh-agent": {
+    "label": "SSH Agent"
   },
   "setup.security.sudoless-docker": {
     "label": "Sudo රහිත Docker"
@@ -615,7 +620,7 @@
     "label": "VSCode"
   },
   "install.editor.cursor": {
-    "label": "Grok Build"
+    "label": "Cursor"
   },
   "install.editor.zed": {
     "label": "Zed"
@@ -789,7 +794,10 @@
     "label": "ඇඟිලි සලකුණ"
   },
   "remove.security.fido2": {
-    "label": "ආරක්ෂක යතුර"
+    "label": "Fido2"
+  },
+  "remove.security.sshd": {
+    "label": "SSHD"
   },
   "remove.security.sudoless-docker": {
     "label": "Sudo රහිත Docker"
@@ -820,6 +828,9 @@
   },
   "remove.service.microsoft": {
     "label": "Microsoft"
+  },
+  "remove.service.ssh-agent": {
+    "label": "SSH Agent"
   },
   "remove.dictation.superwhisper": {
     "label": "Superwhisper"
@@ -938,7 +949,8 @@
     "title": "නැවත අරඹන්න"
   },
   "update.hardware": {
-    "label": "දෘඪාංග"
+    "label": "දෘඪාංග",
+    "title": "නැවත අරඹන්න"
   },
   "update.firmware": {
     "label": "ස්ථිරාංග"
@@ -1224,7 +1236,7 @@
     "label": "OpenClaw"
   },
   "install.ai.desktop.opencode": {
-    "label": "OpenCode"
+    "label": "OpenCode Desktop"
   },
   "install.ai.desktop.perplexity": {
     "label": "Perplexity"
@@ -1245,19 +1257,19 @@
     "title": "ඉවත් කරන්න"
   },
   "remove.ai.desktop.hermes": {
-    "label": "Hermes"
+    "label": "Hermes Desktop"
   },
   "remove.ai.desktop.amp": {
-    "label": "Amp"
+    "label": "Amp Desktop"
   },
   "remove.ai.desktop.antigravity": {
-    "label": "Antigravity"
+    "label": "Antigravity Desktop"
   },
   "remove.ai.desktop.chatgpt": {
-    "label": "ChatGPT"
+    "label": "ChatGPT Desktop"
   },
   "remove.ai.desktop.claude": {
-    "label": "Claude"
+    "label": "Claude Desktop"
   },
   "remove.ai.desktop.grok-bot": {
     "label": "Grok Bot"
@@ -1296,25 +1308,25 @@
     "label": "CLI"
   },
   "install.ai.desktop.amp": {
-    "label": "Amp"
+    "label": "Amp Desktop"
   },
   "install.ai.desktop.antigravity": {
-    "label": "Antigravity"
+    "label": "Antigravity Desktop"
   },
   "install.ai.desktop.chatgpt": {
-    "label": "ChatGPT"
+    "label": "ChatGPT Desktop"
   },
   "install.ai.desktop.claude": {
-    "label": "Claude"
+    "label": "Claude Desktop"
   },
   "install.ai.desktop.grok-bot": {
     "label": "Grok Bot"
   },
   "install.ai.desktop.herdr": {
-    "label": "Herdr"
+    "label": "Herdr Desktop"
   },
   "install.ai.desktop.hermes": {
-    "label": "Hermes"
+    "label": "Hermes Desktop"
   },
   "install.ai.desktop.lm-studio": {
     "label": "LM Studio"
@@ -1410,7 +1422,7 @@
     "label": "OpenClaw"
   },
   "remove.ai.desktop.opencode": {
-    "label": "OpenCode"
+    "label": "OpenCode Desktop"
   },
   "system.snapshots": {
     "label": "ස්නැප්ෂොට්"
@@ -1442,6 +1454,14 @@
   "appearance.dock.visibility.hidden": {
     "label": "ඩොක් එක සඟවන්න"
   },
+  "install.gaming.tools": {
+    "label": "ක්‍රීඩා මෙවලම්",
+    "description": "MangoHud, Gamescope, GameMode"
+  },
+  "remove.gaming.tools": {
+    "label": "ක්‍රීඩා මෙවලම්",
+    "description": "MangoHud, Gamescope, GameMode"
+  },
   "update.config.dock": {
     "label": "ඩොක්"
   },
@@ -1464,182 +1484,23 @@
   "install.style.font.maple": {
     "label": "Maple Mono CN"
   },
+  "appearance.dock.backdrop": {
+    "label": "Dock පසුබිම"
+  },
+  "appearance.dock.backdrop.off": {
+    "label": "පසුබිම අක්‍රිය"
+  },
+  "appearance.dock.backdrop.on": {
+    "label": "පසුබිම සක්‍රිය"
+  },
+  "update.bootloader": {
+    "label": "ආරක්ෂිත Bootloader",
+    "description": "Secure Boot සඳහා systemd-boot වෙත මාරු වන්න"
+  },
   "install.gaming.epic": {
     "label": "Epic Games"
   },
   "remove.gaming.epic": {
     "label": "Epic Games"
-  },
-  "appearance.dock.background": {
-    "label": "Dock පසුබිම"
-  },
-  "appearance.dock.background.clear": {
-    "label": "විනිවිද Dock"
-  },
-  "appearance.dock.background.glassy": {
-    "label": "වීදුරුමය Dock"
-  },
-  "appearance.dock.background.auto": {
-    "label": "ස්වයංක්‍රීය Dock"
-  },
-  "system.tiny": {
-    "label": "Tiny වෙත නැවත අරඹන්න",
-    "description": "Hyprland පමණක්, අඩු මතකය සඳහා හෝ නැවත ඇතුළු වීමට. Sleep හිදී අගුලු වැටෙන්නේ නැත. omarchy system tiny off කරන තුරු"
-  },
-  "setup.security.secure-boot": {
-    "label": "ආරක්ෂිත ආරම්භය"
-  },
-  "setup.security.ssh": {
-    "label": "SSH"
-  },
-  "setup.security.ssh.publish": {
-    "label": "SSH යතුර GitHub වෙත ප්‍රකාශ කරන්න",
-    "description": "මෙම පරිගණකයේ SSH යතුර සාදා GitHub වෙත එක් කරන්න"
-  },
-  "setup.security.ssh.revoke": {
-    "label": "GitHub හි SSH යතුර අවලංගු කරන්න",
-    "description": "මෙම හෝ නැතිවූ පරිගණකයක SSH යතුර GitHub වෙතින් මකන්න"
-  },
-  "setup.security.ssh.sync": {
-    "label": "GitHub වෙතින් SSH යතුරු සමමුහුර්ත කරන්න",
-    "description": "GitHub හි SSH යතුරුවලට මෙහි පිවිසීමට ඉඩ දෙන්න, එහි ඉවත් කළ ඒවා අත්හරින්න"
-  },
-  "setup.security.ssh.sshd": {
-    "label": "SSH පිවිසුම්වලට ඉඩ දෙන්න",
-    "description": "බලයලත් යතුරකින් SSH හරහා වෙනත් පරිගණකවලට මෙයට පිවිසීමට ඉඩ දෙන්න"
-  },
-  "setup.security.ssh.stop-logins": {
-    "label": "SSH පිවිසුම් නවත්වන්න",
-    "description": "SSH සේවාදායකය අක්‍රිය කර එහි port එක වසන්න"
-  },
-  "setup.security.ssh.switch": {
-    "label": "SSH එක TPM වෙත මාරු කරන්න",
-    "description": "gcr හි SSH agent එක මෙම පරිගණකයේ යතුර රඳවා ඇති TPM agent එකෙන් ප්‍රතිස්ථාපනය කරන්න"
-  },
-  "setup.security.ssh.gcr-off": {
-    "label": "gcr SSH Agent අක්‍රිය කරන්න",
-    "description": "gcr හි SSH agent එක නවත්වන්න, එවිට SSH ඔබ විසින්ම සකසන එකක් භාවිතා කරයි"
-  },
-  "appearance.voice-effect": {
-    "label": "Omavoice ආචරණය"
-  },
-  "appearance.voice-effect.ribbons": {
-    "label": "හාර්මොනික් රිබන්"
-  },
-  "appearance.voice-effect.halo": {
-    "label": "ග්‍රහණ ප්‍රභාමණ්ඩලය"
-  },
-  "setup.default.voice": {
-    "label": "Omavoice",
-    "title": "පෙරනිමි හඬ"
-  },
-  "setup.default.voice.woman": {
-    "label": "කාන්තාව"
-  },
-  "setup.default.voice.man": {
-    "label": "පිරිමියා"
-  },
-  "setup.security.tpm": {
-    "label": "TPM"
-  },
-  "setup.default.voice-brain": {
-    "label": "Omavoice මොළය"
-  },
-  "setup.default.voice.install": {
-    "label": "Omavoice ස්ථාපනය"
-  },
-  "update.hardware.ram-tuning": {
-    "label": "RAM සුසර කිරීම",
-    "description": "ස්ථාපිත RAM සඳහා zram, reclaim සහ GPU මතකය නැවත සුසර කරන්න"
-  },
-  "install.phone": {
-    "label": "Phone"
-  },
-  "remove.phone": {
-    "label": "Phone"
-  },
-  "appearance.background.choose": {
-    "label": "තෝරන්න"
-  },
-  "appearance.background.loops": {
-    "label": "ලූප",
-    "title": "පසුබිම් ලූප"
-  },
-  "appearance.background.loops.on": {
-    "label": "සක්‍රියයි"
-  },
-  "appearance.background.loops.off": {
-    "label": "අක්‍රියයි"
-  },
-  "appearance.background.loops.auto": {
-    "label": "ස්වයංක්‍රීය"
-  },
-  "appearance.background.intros": {
-    "label": "ඇරඹුම්",
-    "title": "පසුබිම් ඇරඹුම්"
-  },
-  "appearance.background.intros.on": {
-    "label": "සක්‍රියයි"
-  },
-  "appearance.background.intros.off": {
-    "label": "අක්‍රියයි"
-  },
-  "install.ai.desktop.muse": {
-    "label": "Muse"
-  },
-  "remove.ai.desktop.muse": {
-    "label": "Muse"
-  },
-  "install.media": {
-    "label": "මාධ්‍ය"
-  },
-  "install.media.audacity": {
-    "label": "Audacity"
-  },
-  "install.media.blender": {
-    "label": "Blender"
-  },
-  "install.media.kdenlive": {
-    "label": "Kdenlive"
-  },
-  "install.media.obs": {
-    "label": "OBS Studio"
-  },
-  "install.media.pinta": {
-    "label": "Pinta"
-  },
-  "install.media.rawmakase": {
-    "label": "RAWmakase"
-  },
-  "remove.media": {
-    "label": "මාධ්‍ය",
-    "title": "ඉවත් කරන්න"
-  },
-  "remove.media.audacity": {
-    "label": "Audacity"
-  },
-  "remove.media.blender": {
-    "label": "Blender"
-  },
-  "remove.media.kdenlive": {
-    "label": "Kdenlive"
-  },
-  "remove.media.obs": {
-    "label": "OBS Studio"
-  },
-  "remove.media.pinta": {
-    "label": "Pinta"
-  },
-  "remove.media.rawmakase": {
-    "label": "RAWmakase"
-  },
-  "appearance.cursors": {
-    "label": "කර්සර්"
-  },
-  "install.style.cursors": {
-    "label": "කර්සර්"
-  },
-  "remove.cursors": {
-    "label": "කර්සර්"
   }
 }
