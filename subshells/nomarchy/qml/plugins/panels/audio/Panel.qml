@@ -466,10 +466,9 @@ Panel {
   function outputIcon(volume) {
     // Match the old Waybar pulseaudio glyph set. The Material Design speaker
     // icons render visually smaller in JetBrainsMono Nerd Font.
-    if (!sink || !sink.audio) return ""
-    if (isHeadphones(sink)) return "󰋋"
-    if (outputMuted) return ""
+    if (!volumeSink || !volumeSink.audio || outputMuted) return ""
     var v = volume === undefined ? outputVolume : volume
+    if (v > 0 && Model.isHeadphones(volumeSink, PulseAudio.portFor(volumeSink))) return "󰋋"
     if (v >= 0.67) return ""
     if (v >= 0.34) return ""
     if (v > 0) return ""
@@ -573,12 +572,12 @@ Panel {
     return Model.nodeProps(node)
   }
 
-  function isHeadphones(node) {
-    return Model.isHeadphones(node)
+  function sinkLabel(node) {
+    return Model.sinkLabel(node, PulseAudio.portFor(node), Commons.I18n.t)
   }
 
   function sinkGlyph(node) {
-    return Model.sinkGlyph(node)
+    return Model.sinkGlyph(node, PulseAudio.portFor(node))
   }
 
   function sourceGlyph(node) {
@@ -1147,7 +1146,7 @@ Panel {
 
       Text {
         textFormat: Text.PlainText
-        text: root.nodeLabel(sinkRow.node)
+        text: root.sinkLabel(sinkRow.node)
         color: (root.bar?.foreground ?? Commons.Color.foreground)
         font.family: (root.bar?.fontFamily ?? Style.font.family)
         font.pixelSize: Style.font.body

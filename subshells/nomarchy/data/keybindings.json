@@ -205,6 +205,22 @@
       "status": "excluded"
     },
     {
+      "chord": "XF86WEBCAM",
+      "command": [],
+      "id": "upstream-be4753a689b1966e",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "be4753a689b1966e",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86CAMERAACCESSTOGGLE",
+      "command": [],
+      "id": "upstream-a2c08f8f86274764",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "a2c08f8f86274764",
+      "status": "excluded"
+    },
+    {
       "chord": "XF86MONBRIGHTNESSUP",
       "command": [],
       "id": "upstream-c33d074c1df8b720",
@@ -253,11 +269,59 @@
       "status": "excluded"
     },
     {
+      "chord": "CTRL+XF86MONBRIGHTNESSDOWN",
+      "command": [],
+      "id": "upstream-206c5f63c6c539b7",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "206c5f63c6c539b7",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+XF86MONBRIGHTNESSUP",
+      "command": [],
+      "id": "upstream-eb2b76a5b7125cb8",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "eb2b76a5b7125cb8",
+      "status": "excluded"
+    },
+    {
       "chord": "XF86KBDLIGHTONOFF",
       "command": [],
       "id": "upstream-69102c096bcb56e9",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
       "sourceId": "69102c096bcb56e9",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86PERFORMANCEMODE",
+      "command": [],
+      "id": "upstream-b54f46866b71dd5a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "b54f46866b71dd5a",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86TOUCHPADTOGGLE",
+      "command": [],
+      "id": "upstream-e8efd592595dcd6e",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e8efd592595dcd6e",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86TOUCHPADON",
+      "command": [],
+      "id": "upstream-61fc7fad64982d01",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "61fc7fad64982d01",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86TOUCHPADOFF",
+      "command": [],
+      "id": "upstream-379e7647b5ade5e0",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "379e7647b5ade5e0",
       "status": "excluded"
     },
     {
@@ -465,6 +529,33 @@
       "status": "excluded"
     },
     {
+      "chord": "SUPER+L",
+      "command": [
+        "ryoku-shell",
+        "lock"
+      ],
+      "id": "upstream-3d6da27a9bf1c5e7",
+      "reason": "Ryoku owns SUPER+L and routes it to shell.lock. The upstream assignment is not installed.",
+      "sourceId": "3d6da27a9bf1c5e7",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ALT+L",
+      "command": [],
+      "id": "upstream-192bca05e31812d4",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "192bca05e31812d4",
+      "status": "excluded"
+    },
+    {
+      "chord": "XF86DISPLAY",
+      "command": [],
+      "id": "upstream-7b29781a1d18316b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "7b29781a1d18316b",
+      "status": "excluded"
+    },
+    {
       "chord": "SUPER+LEFT",
       "command": [],
       "id": "upstream-9c5e63d3d5b6f7af",
@@ -497,6 +588,30 @@
       "status": "excluded"
     },
     {
+      "chord": "SUPER",
+      "command": [],
+      "id": "upstream-404bd5eb4a7c14eb",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "404bd5eb4a7c14eb",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT",
+      "command": [],
+      "id": "upstream-379216df7fb7eedc",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "379216df7fb7eedc",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SHIFT",
+      "command": [],
+      "id": "upstream-2215d064bd70583c",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2215d064bd70583c",
+      "status": "excluded"
+    },
+    {
       "chord": "SUPER+S",
       "command": [],
       "id": "upstream-cce2144d4eaa8ade",
@@ -510,6 +625,129 @@
       "id": "upstream-246d8699f19080ef",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
       "sourceId": "246d8699f19080ef",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+U",
+      "command": [],
+      "id": "upstream-06f1374bdc387c04",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "06f1374bdc387c04",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CODE:49",
+      "command": [],
+      "id": "upstream-24060bdfb97cac43",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "24060bdfb97cac43",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+M",
+      "command": [],
+      "id": "upstream-ad10166e89de0461",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ad10166e89de0461",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+CODE:49",
+      "command": [],
+      "id": "upstream-0b9b67b8a53c5d20",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0b9b67b8a53c5d20",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+TAB",
+      "command": [
+        "ryoku-shell",
+        "overview"
+      ],
+      "id": "upstream-ee3354f32e74cdcc",
+      "reason": "Ryoku owns SUPER+TAB and routes it to workspace.overview. The upstream assignment is not installed.",
+      "sourceId": "ee3354f32e74cdcc",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+SHIFT+TAB",
+      "command": [],
+      "id": "upstream-ce5b2a496fd53ca9",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ce5b2a496fd53ca9",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+TAB",
+      "command": [],
+      "id": "upstream-51f17f22b1f97afb",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "51f17f22b1f97afb",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SHIFT+LEFT",
+      "command": [],
+      "id": "upstream-d1dcb853c5bd1ed1",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "d1dcb853c5bd1ed1",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SHIFT+RIGHT",
+      "command": [],
+      "id": "upstream-2e3d721133f24cd8",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "2e3d721133f24cd8",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SHIFT+UP",
+      "command": [],
+      "id": "upstream-476d3ab94a0d773c",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "476d3ab94a0d773c",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+SHIFT+DOWN",
+      "command": [],
+      "id": "upstream-70cdec5555b4c189",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "70cdec5555b4c189",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+SHIFT+LEFT",
+      "command": [],
+      "id": "upstream-9b1a51dd28c20c83",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "9b1a51dd28c20c83",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+SHIFT+RIGHT",
+      "command": [],
+      "id": "upstream-938f77824c61c060",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "938f77824c61c060",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+SHIFT+UP",
+      "command": [],
+      "id": "upstream-33e14a6ffd017337",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "33e14a6ffd017337",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+SHIFT+DOWN",
+      "command": [],
+      "id": "upstream-59d370d3091f3332",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "59d370d3091f3332",
       "status": "excluded"
     },
     {
@@ -542,6 +780,14 @@
       "id": "upstream-a1a5e17b698009b8",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
       "sourceId": "a1a5e17b698009b8",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+SHIFT+TAB",
+      "command": [],
+      "id": "upstream-0619a029e6eb0fb0",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0619a029e6eb0fb0",
       "status": "excluded"
     },
     {
@@ -681,6 +927,22 @@
       "status": "excluded"
     },
     {
+      "chord": "SUPER+MOUSE_DOWN",
+      "command": [],
+      "id": "upstream-f8966ffeacfcfb63",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "f8966ffeacfcfb63",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+MOUSE_UP",
+      "command": [],
+      "id": "upstream-6622c6a667d7dca1",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "6622c6a667d7dca1",
+      "status": "excluded"
+    },
+    {
       "chord": "SUPER+MOUSE:272",
       "command": [],
       "id": "upstream-af6b62739011f9dc",
@@ -801,6 +1063,22 @@
       "status": "excluded"
     },
     {
+      "chord": "SUPER",
+      "command": [],
+      "id": "upstream-7b34854972e50041",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "7b34854972e50041",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT",
+      "command": [],
+      "id": "upstream-8f0cafca3a8d4ff3",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "8f0cafca3a8d4ff3",
+      "status": "excluded"
+    },
+    {
       "chord": "SUPER+SPACE",
       "command": [
         "ryoku-shell",
@@ -810,6 +1088,22 @@
       "reason": "Ryoku owns SUPER+SPACE and routes it to shell.launcher. The upstream assignment is not installed.",
       "sourceId": "1286dda7dd0eb0c4",
       "status": "platform"
+    },
+    {
+      "chord": "SUPER+ALT+SPACE",
+      "command": [],
+      "id": "upstream-e04903e7502d9f92",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e04903e7502d9f92",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+D",
+      "command": [],
+      "id": "upstream-6cf1e11d9c09c07a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "6cf1e11d9c09c07a",
+      "status": "excluded"
     },
     {
       "chord": "SUPER+CTRL+E",
@@ -865,10 +1159,21 @@
     {
       "chord": "XF86POWEROFF",
       "command": [],
-      "id": "upstream-36dd5f226c3c60eb",
+      "id": "upstream-30381e88fd61ebd4",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "36dd5f226c3c60eb",
+      "sourceId": "30381e88fd61ebd4",
       "status": "excluded"
+    },
+    {
+      "chord": "SUPER+K",
+      "command": [
+        "ryoku-shell",
+        "cheatsheet"
+      ],
+      "id": "upstream-13ecde4136de3c24",
+      "reason": "Ryoku owns SUPER+K and routes it to shell.cheatsheet. The upstream assignment is not installed.",
+      "sourceId": "13ecde4136de3c24",
+      "status": "platform"
     },
     {
       "chord": "SUPER+ALT+K",
@@ -895,11 +1200,27 @@
       "status": "excluded"
     },
     {
+      "chord": "SUPER+CTRL+W",
+      "command": [],
+      "id": "upstream-733ad156c8fabec3",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "733ad156c8fabec3",
+      "status": "excluded"
+    },
+    {
       "chord": "SUPER+CTRL+SHIFT+SPACE",
       "command": [],
       "id": "upstream-b3aa1399c6ae428b",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
       "sourceId": "b3aa1399c6ae428b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+T",
+      "command": [],
+      "id": "upstream-97169545017ee2a2",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "97169545017ee2a2",
       "status": "excluded"
     },
     {
@@ -927,6 +1248,18 @@
       "status": "excluded"
     },
     {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "upstream-68309b799a740629",
+      "reason": "Ryoku owns SUPER+COMMA and routes it to shell.settings. The upstream assignment is not installed.",
+      "sourceId": "68309b799a740629",
+      "status": "platform"
+    },
+    {
       "chord": "SUPER+SHIFT+COMMA",
       "command": [],
       "id": "upstream-3ee39ca827ef6c13",
@@ -935,11 +1268,35 @@
       "status": "excluded"
     },
     {
+      "chord": "SUPER+CTRL+COMMA",
+      "command": [],
+      "id": "upstream-020267d53cf59a3c",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "020267d53cf59a3c",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+ALT+COMMA",
+      "command": [],
+      "id": "upstream-0189296187f09859",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "0189296187f09859",
+      "status": "excluded"
+    },
+    {
       "chord": "SUPER+ALT+SHIFT+COMMA",
       "command": [],
       "id": "upstream-67a31a73b2f1fa05",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
       "sourceId": "67a31a73b2f1fa05",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+ALT+COMMA",
+      "command": [],
+      "id": "upstream-cdf6ec1ebfec5fd2",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "cdf6ec1ebfec5fd2",
       "status": "excluded"
     },
     {
@@ -967,11 +1324,83 @@
       "status": "excluded"
     },
     {
+      "chord": "SWITCH:OFF:LID SWITCH",
+      "command": [],
+      "id": "upstream-94503e99b3c86a07",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "94503e99b3c86a07",
+      "status": "excluded"
+    },
+    {
+      "chord": "SWITCH:ON:APPLE SMC POWER/LID EVENTS",
+      "command": [],
+      "id": "upstream-6e95f0ac315750b8",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "6e95f0ac315750b8",
+      "status": "excluded"
+    },
+    {
+      "chord": "SWITCH:OFF:APPLE SMC POWER/LID EVENTS",
+      "command": [],
+      "id": "upstream-605a948b8287b66b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "605a948b8287b66b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SWITCH:ON:CROS_EC_BUTTONS",
+      "command": [],
+      "id": "upstream-4ae30c02540cb0c2",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "4ae30c02540cb0c2",
+      "status": "excluded"
+    },
+    {
+      "chord": "SWITCH:OFF:CROS_EC_BUTTONS",
+      "command": [],
+      "id": "upstream-e9abffc1bc1c174b",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e9abffc1bc1c174b",
+      "status": "excluded"
+    },
+    {
+      "chord": "SWITCH:ON:GPIO-KEYS",
+      "command": [],
+      "id": "upstream-080fe49afb8e3074",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "080fe49afb8e3074",
+      "status": "excluded"
+    },
+    {
+      "chord": "SWITCH:OFF:GPIO-KEYS",
+      "command": [],
+      "id": "upstream-27fbd0525e6db478",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "27fbd0525e6db478",
+      "status": "excluded"
+    },
+    {
       "chord": "PRINT",
       "command": [],
       "id": "upstream-2b33bcf65f4836f6",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
       "sourceId": "2b33bcf65f4836f6",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+ALT+C",
+      "command": [],
+      "id": "upstream-5b504739d2c7a25a",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "5b504739d2c7a25a",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+ALT+SHIFT+C",
+      "command": [],
+      "id": "upstream-6d99345643a2b575",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "6d99345643a2b575",
       "status": "excluded"
     },
     {
@@ -1001,9 +1430,9 @@
     {
       "chord": "SUPER+PRINT",
       "command": [],
-      "id": "upstream-1a4c0f72de42dbd2",
+      "id": "upstream-7760851899b42187",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "1a4c0f72de42dbd2",
+      "sourceId": "7760851899b42187",
       "status": "excluded"
     },
     {
@@ -1015,11 +1444,27 @@
       "status": "excluded"
     },
     {
+      "chord": "OMARCHY-CAPTURE-REGION",
+      "command": [],
+      "id": "upstream-4485a41bf34401d9",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "4485a41bf34401d9",
+      "status": "excluded"
+    },
+    {
       "chord": "SUPER+CTRL+S",
       "command": [],
       "id": "upstream-19d702a631c2a6a7",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
       "sourceId": "19d702a631c2a6a7",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL",
+      "command": [],
+      "id": "upstream-348633611e7d4cee",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "348633611e7d4cee",
       "status": "excluded"
     },
     {
@@ -1119,11 +1564,35 @@
       "status": "excluded"
     },
     {
+      "chord": "SUPER+CTRL+N",
+      "command": [],
+      "id": "upstream-e0639a2bc2ba2b48",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "e0639a2bc2ba2b48",
+      "status": "excluded"
+    },
+    {
       "chord": "SUPER+CTRL+P",
       "command": [],
       "id": "upstream-9210b1a32fb22af0",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
       "sourceId": "9210b1a32fb22af0",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+X",
+      "command": [],
+      "id": "upstream-282e6d8e8d5905ea",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "282e6d8e8d5905ea",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+T",
+      "command": [],
+      "id": "upstream-9d97ca3a8c38b743",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "9d97ca3a8c38b743",
       "status": "excluded"
     },
     {
@@ -1180,22 +1649,6 @@
       "id": "upstream-1809022fd965c66c",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
       "sourceId": "1809022fd965c66c",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "upstream-27c5cab896dff2d0",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "27c5cab896dff2d0",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "upstream-f210f01a2611ec86",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "f210f01a2611ec86",
       "status": "excluded"
     },
     {
@@ -1273,7 +1726,7 @@
     {
       "chord": "",
       "command": [],
-      "id": "local-63c7ca177392487d",
+      "id": "upstream-63c7ca177392487d",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "63c7ca177392487d",
       "status": "excluded"
@@ -1281,7 +1734,7 @@
     {
       "chord": "",
       "command": [],
-      "id": "local-55164b482feeb9e0",
+      "id": "upstream-55164b482feeb9e0",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "55164b482feeb9e0",
       "status": "excluded"
@@ -1289,7 +1742,7 @@
     {
       "chord": "",
       "command": [],
-      "id": "local-543a7471d4a98bb7",
+      "id": "upstream-543a7471d4a98bb7",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "543a7471d4a98bb7",
       "status": "excluded"
@@ -1297,7 +1750,7 @@
     {
       "chord": "",
       "command": [],
-      "id": "local-20d59e819e362986",
+      "id": "upstream-20d59e819e362986",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "20d59e819e362986",
       "status": "excluded"
@@ -1305,7 +1758,7 @@
     {
       "chord": "",
       "command": [],
-      "id": "local-231ce327f31c8f40",
+      "id": "upstream-231ce327f31c8f40",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "231ce327f31c8f40",
       "status": "excluded"
@@ -1674,46 +2127,6 @@
       "status": "excluded"
     },
     {
-      "chord": "CTRL+XF86MONBRIGHTNESSDOWN",
-      "command": [],
-      "id": "upstream-206c5f63c6c539b7",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "206c5f63c6c539b7",
-      "status": "excluded"
-    },
-    {
-      "chord": "CTRL+XF86MONBRIGHTNESSUP",
-      "command": [],
-      "id": "upstream-eb2b76a5b7125cb8",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "eb2b76a5b7125cb8",
-      "status": "excluded"
-    },
-    {
-      "chord": "XF86TOUCHPADTOGGLE",
-      "command": [],
-      "id": "upstream-e8efd592595dcd6e",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "e8efd592595dcd6e",
-      "status": "excluded"
-    },
-    {
-      "chord": "XF86TOUCHPADON",
-      "command": [],
-      "id": "upstream-61fc7fad64982d01",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "61fc7fad64982d01",
-      "status": "excluded"
-    },
-    {
-      "chord": "XF86TOUCHPADOFF",
-      "command": [],
-      "id": "upstream-379e7647b5ade5e0",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "379e7647b5ade5e0",
-      "status": "excluded"
-    },
-    {
       "chord": "SUPER+SHIFT+A",
       "command": [],
       "id": "upstream-199dbfd04cbf6b88",
@@ -1863,379 +2276,6 @@
       "id": "upstream-0009379a9cbb8c28",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
       "sourceId": "0009379a9cbb8c28",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+L",
-      "command": [
-        "ryoku-shell",
-        "lock"
-      ],
-      "id": "upstream-3d6da27a9bf1c5e7",
-      "reason": "Ryoku owns SUPER+L and routes it to shell.lock. The upstream assignment is not installed.",
-      "sourceId": "3d6da27a9bf1c5e7",
-      "status": "platform"
-    },
-    {
-      "chord": "SUPER+ALT+L",
-      "command": [],
-      "id": "upstream-192bca05e31812d4",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "192bca05e31812d4",
-      "status": "excluded"
-    },
-    {
-      "chord": "XF86DISPLAY",
-      "command": [],
-      "id": "upstream-7b29781a1d18316b",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "7b29781a1d18316b",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER",
-      "command": [],
-      "id": "upstream-404bd5eb4a7c14eb",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "404bd5eb4a7c14eb",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+SHIFT",
-      "command": [],
-      "id": "upstream-379216df7fb7eedc",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "379216df7fb7eedc",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+ALT+SHIFT",
-      "command": [],
-      "id": "upstream-2215d064bd70583c",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "2215d064bd70583c",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+CODE:49",
-      "command": [],
-      "id": "upstream-24060bdfb97cac43",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "24060bdfb97cac43",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+M",
-      "command": [],
-      "id": "upstream-ad10166e89de0461",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "ad10166e89de0461",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+SHIFT+CODE:49",
-      "command": [],
-      "id": "upstream-0b9b67b8a53c5d20",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "0b9b67b8a53c5d20",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+TAB",
-      "command": [
-        "ryoku-shell",
-        "overview"
-      ],
-      "id": "upstream-ee3354f32e74cdcc",
-      "reason": "Ryoku owns SUPER+TAB and routes it to workspace.overview. The upstream assignment is not installed.",
-      "sourceId": "ee3354f32e74cdcc",
-      "status": "platform"
-    },
-    {
-      "chord": "SUPER+SHIFT+TAB",
-      "command": [],
-      "id": "upstream-ce5b2a496fd53ca9",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "ce5b2a496fd53ca9",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+CTRL+TAB",
-      "command": [],
-      "id": "upstream-51f17f22b1f97afb",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "51f17f22b1f97afb",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+ALT+SHIFT+LEFT",
-      "command": [],
-      "id": "upstream-d1dcb853c5bd1ed1",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "d1dcb853c5bd1ed1",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+ALT+SHIFT+RIGHT",
-      "command": [],
-      "id": "upstream-2e3d721133f24cd8",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "2e3d721133f24cd8",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+ALT+SHIFT+UP",
-      "command": [],
-      "id": "upstream-476d3ab94a0d773c",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "476d3ab94a0d773c",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+ALT+SHIFT+DOWN",
-      "command": [],
-      "id": "upstream-70cdec5555b4c189",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "70cdec5555b4c189",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+CTRL+SHIFT+LEFT",
-      "command": [],
-      "id": "upstream-9b1a51dd28c20c83",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "9b1a51dd28c20c83",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+CTRL+SHIFT+RIGHT",
-      "command": [],
-      "id": "upstream-938f77824c61c060",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "938f77824c61c060",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+CTRL+SHIFT+UP",
-      "command": [],
-      "id": "upstream-33e14a6ffd017337",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "33e14a6ffd017337",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+CTRL+SHIFT+DOWN",
-      "command": [],
-      "id": "upstream-59d370d3091f3332",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "59d370d3091f3332",
-      "status": "excluded"
-    },
-    {
-      "chord": "ALT+SHIFT+TAB",
-      "command": [],
-      "id": "upstream-0619a029e6eb0fb0",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "0619a029e6eb0fb0",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+MOUSE_DOWN",
-      "command": [],
-      "id": "upstream-f8966ffeacfcfb63",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "f8966ffeacfcfb63",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+MOUSE_UP",
-      "command": [],
-      "id": "upstream-6622c6a667d7dca1",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "6622c6a667d7dca1",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER",
-      "command": [],
-      "id": "upstream-7b34854972e50041",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "7b34854972e50041",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+ALT",
-      "command": [],
-      "id": "upstream-8f0cafca3a8d4ff3",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "8f0cafca3a8d4ff3",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+ALT+SPACE",
-      "command": [],
-      "id": "upstream-e04903e7502d9f92",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "e04903e7502d9f92",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+K",
-      "command": [
-        "ryoku-shell",
-        "cheatsheet"
-      ],
-      "id": "upstream-13ecde4136de3c24",
-      "reason": "Ryoku owns SUPER+K and routes it to shell.cheatsheet. The upstream assignment is not installed.",
-      "sourceId": "13ecde4136de3c24",
-      "status": "platform"
-    },
-    {
-      "chord": "SUPER+CTRL+W",
-      "command": [],
-      "id": "upstream-733ad156c8fabec3",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "733ad156c8fabec3",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+CTRL+T",
-      "command": [],
-      "id": "upstream-97169545017ee2a2",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "97169545017ee2a2",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+COMMA",
-      "command": [
-        "ryoku-shell",
-        "hub",
-        "open"
-      ],
-      "id": "upstream-68309b799a740629",
-      "reason": "Ryoku owns SUPER+COMMA and routes it to shell.settings. The upstream assignment is not installed.",
-      "sourceId": "68309b799a740629",
-      "status": "platform"
-    },
-    {
-      "chord": "SUPER+CTRL+COMMA",
-      "command": [],
-      "id": "upstream-020267d53cf59a3c",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "020267d53cf59a3c",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+ALT+COMMA",
-      "command": [],
-      "id": "upstream-0189296187f09859",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "0189296187f09859",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+CTRL+ALT+COMMA",
-      "command": [],
-      "id": "upstream-cdf6ec1ebfec5fd2",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "cdf6ec1ebfec5fd2",
-      "status": "excluded"
-    },
-    {
-      "chord": "SWITCH:OFF:LID SWITCH",
-      "command": [],
-      "id": "upstream-94503e99b3c86a07",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "94503e99b3c86a07",
-      "status": "excluded"
-    },
-    {
-      "chord": "SWITCH:ON:APPLE SMC POWER/LID EVENTS",
-      "command": [],
-      "id": "upstream-6e95f0ac315750b8",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "6e95f0ac315750b8",
-      "status": "excluded"
-    },
-    {
-      "chord": "SWITCH:OFF:APPLE SMC POWER/LID EVENTS",
-      "command": [],
-      "id": "upstream-605a948b8287b66b",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "605a948b8287b66b",
-      "status": "excluded"
-    },
-    {
-      "chord": "SWITCH:ON:CROS_EC_BUTTONS",
-      "command": [],
-      "id": "upstream-4ae30c02540cb0c2",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "4ae30c02540cb0c2",
-      "status": "excluded"
-    },
-    {
-      "chord": "SWITCH:OFF:CROS_EC_BUTTONS",
-      "command": [],
-      "id": "upstream-e9abffc1bc1c174b",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "e9abffc1bc1c174b",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+CTRL+ALT+C",
-      "command": [],
-      "id": "upstream-5b504739d2c7a25a",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "5b504739d2c7a25a",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+CTRL+ALT+SHIFT+C",
-      "command": [],
-      "id": "upstream-6d99345643a2b575",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "6d99345643a2b575",
-      "status": "excluded"
-    },
-    {
-      "chord": "OMARCHY-CAPTURE-REGION",
-      "command": [],
-      "id": "upstream-4485a41bf34401d9",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "4485a41bf34401d9",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+CTRL",
-      "command": [],
-      "id": "upstream-348633611e7d4cee",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "348633611e7d4cee",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+CTRL+N",
-      "command": [],
-      "id": "upstream-e0639a2bc2ba2b48",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "e0639a2bc2ba2b48",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+CTRL+X",
-      "command": [],
-      "id": "upstream-282e6d8e8d5905ea",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "282e6d8e8d5905ea",
-      "status": "excluded"
-    },
-    {
-      "chord": "SUPER+SHIFT+T",
-      "command": [],
-      "id": "upstream-9d97ca3a8c38b743",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "9d97ca3a8c38b743",
       "status": "excluded"
     },
     {
@@ -2431,62 +2471,6 @@
       "status": "excluded"
     },
     {
-      "chord": "",
-      "command": [],
-      "id": "upstream-6ee3c4368d9d26f0",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "6ee3c4368d9d26f0",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "upstream-38c98a4cbac53a50",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "38c98a4cbac53a50",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "upstream-136bf938443412ef",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "136bf938443412ef",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "upstream-722736373f6466ab",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "722736373f6466ab",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "upstream-0a7ac59d6ddfddc8",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "0a7ac59d6ddfddc8",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "upstream-bea2a74eb2cc7078",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "bea2a74eb2cc7078",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "upstream-31e02aa1e8f43937",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "31e02aa1e8f43937",
-      "status": "excluded"
-    },
-    {
       "chord": "\\NHL.BIND(",
       "command": [],
       "id": "upstream-2eb59d9e03b56981",
@@ -2657,6 +2641,78 @@
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
       "sourceId": "f8221b55aff5b54c",
       "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-6e6dc9b204f7f0a8",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "6e6dc9b204f7f0a8",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-facdb041d92ae7e4",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "facdb041d92ae7e4",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-4265132664006a4d",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "4265132664006a4d",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-a983ab16539654ee",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a983ab16539654ee",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-0bb5ba3823fa0ed6",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0bb5ba3823fa0ed6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-7175d22319b19048",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "7175d22319b19048",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-06f086b4f0f06237",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "06f086b4f0f06237",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-7d9af4e295f1e15d",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "7d9af4e295f1e15d",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-a6c21aca3f075def",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a6c21aca3f075def",
+      "status": "excluded"
     }
   ],
   "schema": 1,
@@ -2708,13 +2764,13 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "794b25910b67a28a",
-          "line": 1835,
+          "line": 1961,
           "name": "modelData.name",
           "source": "shell/shell.qml"
         }
       ],
       "path": "shell/shell.qml",
-      "sha256": "3874b51c696ae8968345308395c7a0b4788d7e58cf724d0f3a54d30aeb8bae47"
+      "sha256": "e7d748461fc70322e64d9ef5d11eab2a208b60a524f1ece37391227639d8250a"
     },
     {
       "inventory": [
@@ -2764,12 +2820,12 @@
           "chord": "",
           "definition": "+ [{id: \\$widget.id}]",
           "id": "beb3030f582495ea",
-          "line": 206,
+          "line": 205,
           "source": "bin/omarchy-bar"
         }
       ],
       "path": "bin/omarchy-bar",
-      "sha256": "bcfefcf3a7c952afe5a25e766e97f186d93137b01debd18a1b976c74b97b775a"
+      "sha256": "4184cd43b4b1144eaafb7f96008c5a50219edc3e4325636be596ca597c382a41"
     },
     {
       "inventory": [
@@ -2782,7 +2838,7 @@
         }
       ],
       "path": "bin/omarchy-menu-keybindings",
-      "sha256": "a89f901234202dd39e3083c9d0153de3cf745d5aed0a2b48aaf8cd19c772d4b2"
+      "sha256": "c7c0105f667cbf660445932d6afe782e774aed7b552fd072abca49f34a8e99fb"
     },
     {
       "inventory": [
@@ -2790,19 +2846,19 @@
           "chord": "",
           "definition": "+ (if ($width | length) > 0 then { width: ($width | tonumber? // 0 | trunc) } else {} end)",
           "id": "68f2c93564a56ca8",
-          "line": 137,
+          "line": 141,
           "source": "bin/omarchy-menu-select"
         },
         {
           "chord": "",
           "definition": "+ (if ($maxHeight | length) > 0 then { maxHeight: ($maxHeight | tonumber? // 0 | trunc) } else {} end)",
           "id": "bf8bf9a23694196e",
-          "line": 138,
+          "line": 142,
           "source": "bin/omarchy-menu-select"
         }
       ],
       "path": "bin/omarchy-menu-select",
-      "sha256": "ddeb39f81b81d6a56df0f84416fb6fb5d289830279c3bf093d798ec95261c2fb"
+      "sha256": "eeecbc16aedc4f2756c10709f31a902335765b60cd392a0e1069b7203088cb2a"
     },
     {
       "inventory": [
@@ -2836,7 +2892,7 @@
         }
       ],
       "path": "bin/omarchy-plugin-enable",
-      "sha256": "e8e176daf0ead11b5f5f8e6b0de319c3875335eaf5face41f1bb678779526b1a"
+      "sha256": "8a13139c614f22478239f02b28f974ec1fefdf51827f8fcb6f67f11b5359c5ef"
     },
     {
       "inventory": [],
@@ -3008,12 +3064,12 @@
           "chord": "ALT+SPACE",
           "definition": "o.bind(\"ALT + SPACE\", \"Toggle dictation\", \"omarchy-dictation toggle\")",
           "id": "629bcca6ecf37fa1",
-          "line": 29,
+          "line": 34,
           "source": "default/hypr/bindings/dictation.lua"
         }
       ],
       "path": "default/hypr/bindings/dictation.lua",
-      "sha256": "a7a2b8257d182bbb2e2e17b2e95fe0b62acd636053e57eb9dd46c25d29aa9f9c"
+      "sha256": "2d104d9f1174b8806840fa7f6863eee4931f0417cf571c12a9ffd3139a68b131"
     },
     {
       "inventory": [
@@ -3086,190 +3142,211 @@
           "source": "default/hypr/bindings/media.lua"
         },
         {
+          "chord": "XF86WEBCAM",
+          "definition": "o.bind(\"XF86WebCam\", \"Sync camera privacy\", \"omarchy-camera-privacy\", { locked = true, non_consuming = true })",
+          "id": "be4753a689b1966e",
+          "line": 6,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86CAMERAACCESSTOGGLE",
+          "definition": "o.bind(\"XF86CameraAccessToggle\", \"Sync camera privacy\", \"omarchy-camera-privacy\", { locked = true, non_consuming = true })",
+          "id": "a2c08f8f86274764",
+          "line": 7,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
           "chord": "XF86MONBRIGHTNESSUP",
           "definition": "o.bind(\"XF86MonBrightnessUp\", \"Brightness up\", { brightness = \"raise\" }, { locked = true, repeating = true })",
           "id": "c33d074c1df8b720",
-          "line": 6,
+          "line": 8,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "XF86MONBRIGHTNESSDOWN",
           "definition": "o.bind(\"XF86MonBrightnessDown\", \"Brightness down\", { brightness = \"lower\" }, { locked = true, repeating = true })",
           "id": "da533c2d66d54974",
-          "line": 7,
+          "line": 9,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "SHIFT+XF86MONBRIGHTNESSUP",
           "definition": "o.bind(\"SHIFT + XF86MonBrightnessUp\", \"Brightness maximum\", \"omarchy-brightness-display 100%\", { locked = true, repeating = true })",
           "id": "d5ea370f8269c5b0",
-          "line": 8,
+          "line": 10,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "SHIFT+XF86MONBRIGHTNESSDOWN",
           "definition": "o.bind(\"SHIFT + XF86MonBrightnessDown\", \"Brightness minimum\", \"omarchy-brightness-display 1%\", { locked = true, repeating = true })",
           "id": "48a8cc3591a4470b",
-          "line": 9,
+          "line": 11,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "XF86KBDBRIGHTNESSUP",
           "definition": "o.bind(\"XF86KbdBrightnessUp\", \"Keyboard brightness up\", \"omarchy-brightness-keyboard up\", { locked = true, repeating = true })",
           "id": "9fbba9565070d1e8",
-          "line": 10,
+          "line": 12,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "XF86KBDBRIGHTNESSDOWN",
           "definition": "o.bind(\"XF86KbdBrightnessDown\", \"Keyboard brightness down\", \"omarchy-brightness-keyboard down\", { locked = true, repeating = true })",
           "id": "378b50d17b9ce88e",
-          "line": 11,
+          "line": 13,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "CTRL+XF86MONBRIGHTNESSDOWN",
           "definition": "o.bind(\"CTRL + XF86MonBrightnessDown\", \"Keyboard brightness down\", \"omarchy-brightness-keyboard down\", { locked = true, repeating = true })",
           "id": "206c5f63c6c539b7",
-          "line": 15,
+          "line": 17,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "CTRL+XF86MONBRIGHTNESSUP",
           "definition": "o.bind(\"CTRL + XF86MonBrightnessUp\", \"Keyboard brightness up\", \"omarchy-brightness-keyboard up\", { locked = true, repeating = true })",
           "id": "eb2b76a5b7125cb8",
-          "line": 16,
+          "line": 18,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "XF86KBDLIGHTONOFF",
           "definition": "o.bind(\"XF86KbdLightOnOff\", \"Keyboard backlight cycle\", \"omarchy-brightness-keyboard cycle\", { locked = true })",
           "id": "69102c096bcb56e9",
-          "line": 17,
+          "line": 19,
+          "source": "default/hypr/bindings/media.lua"
+        },
+        {
+          "chord": "XF86PERFORMANCEMODE",
+          "definition": "o.bind(\"XF86PerformanceMode\", \"Cycle power profile\", \"omarchy-powerprofiles-cycle\", { locked = true })",
+          "id": "b54f46866b71dd5a",
+          "line": 20,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "XF86TOUCHPADTOGGLE",
           "definition": "o.bind(\"XF86TouchpadToggle\", \"Toggle touchpad\", \"omarchy-device-touchpad\", { locked = true })",
           "id": "e8efd592595dcd6e",
-          "line": 18,
+          "line": 21,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "XF86TOUCHPADON",
           "definition": "o.bind(\"XF86TouchpadOn\", \"Enable touchpad\", \"omarchy-device-touchpad on\", { locked = true })",
           "id": "61fc7fad64982d01",
-          "line": 19,
+          "line": 22,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "XF86TOUCHPADOFF",
           "definition": "o.bind(\"XF86TouchpadOff\", \"Disable touchpad\", \"omarchy-device-touchpad off\", { locked = true })",
           "id": "379e7647b5ade5e0",
-          "line": 20,
+          "line": 23,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "ALT+XF86AUDIORAISEVOLUME",
           "definition": "o.bind(\"ALT + XF86AudioRaiseVolume\", \"Volume up precise\", \"omarchy-audio-output-volume +1\", { locked = true, repeating = true })",
           "id": "db9d8cff1d11dcf4",
-          "line": 23,
+          "line": 26,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "ALT+XF86AUDIOLOWERVOLUME",
           "definition": "o.bind(\"ALT + XF86AudioLowerVolume\", \"Volume down precise\", \"omarchy-audio-output-volume -1\", { locked = true, repeating = true })",
           "id": "8bcba0c9231d11a8",
-          "line": 24,
+          "line": 27,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "ALT+XF86MONBRIGHTNESSUP",
           "definition": "o.bind(\"ALT + XF86MonBrightnessUp\", \"Brightness up precise\", \"omarchy-brightness-display +1%\", { locked = true, repeating = true })",
           "id": "205ba71f02828deb",
-          "line": 25,
+          "line": 28,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "ALT+XF86MONBRIGHTNESSDOWN",
           "definition": "o.bind(\"ALT + XF86MonBrightnessDown\", \"Brightness down precise\", \"omarchy-brightness-display 1%-\", { locked = true, repeating = true })",
           "id": "354215d7b6709e95",
-          "line": 26,
+          "line": 29,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "XF86AUDIONEXT",
           "definition": "o.bind(\"XF86AudioNext\", \"Next track\", { ipc = \"media.next\" }, { locked = true })",
           "id": "3ea834446b7fc2b8",
-          "line": 29,
+          "line": 32,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "ALT+XF86AUDIOPLAY",
           "definition": "o.bind(\"ALT + XF86AudioPlay\", \"Next track\", { ipc = \"media.next\" }, { locked = true })",
           "id": "1a8b5e9fba6cfdf6",
-          "line": 30,
+          "line": 33,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "XF86AUDIOPAUSE",
           "definition": "o.bind(\"XF86AudioPause\", \"Pause\", { ipc = \"media.playPause\" }, { locked = true })",
           "id": "1861f18466cee8bc",
-          "line": 31,
+          "line": 34,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "XF86AUDIOPLAY",
           "definition": "o.bind(\"XF86AudioPlay\", \"Play\", { ipc = \"media.playPause\" }, { locked = true })",
           "id": "e3359e57005be109",
-          "line": 32,
+          "line": 35,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "XF86AUDIOPREV",
           "definition": "o.bind(\"XF86AudioPrev\", \"Previous track\", { ipc = \"media.previous\" }, { locked = true })",
           "id": "58bd4d8e92eb8bf6",
-          "line": 33,
+          "line": 36,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "ALT+SHIFT+XF86AUDIOPLAY",
           "definition": "o.bind(\"ALT + SHIFT + XF86AudioPlay\", \"Previous track\", { ipc = \"media.previous\" }, { locked = true })",
           "id": "267ca56458388d90",
-          "line": 34,
+          "line": 37,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "XF86EJECT",
           "definition": "o.bind(\"XF86Eject\", \"Eject media\", \"eject\", { locked = true })",
           "id": "6b867ace146945b0",
-          "line": 35,
+          "line": 38,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "SHIFT+XF86AUDIOMUTE",
           "definition": "o.bind(\"SHIFT + XF86AudioMute\", \"Switch audio output\", \"omarchy-audio-output-switch\", { locked = true })",
           "id": "f278220737d8c9c9",
-          "line": 37,
+          "line": 40,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "SHIFT+XF86AUDIOPAUSE",
           "definition": "o.bind(\"SHIFT + XF86AudioPause\", \"Switch media source\", \"omarchy-audio-source-switch\", { locked = true })",
           "id": "caf9f196a74a06a5",
-          "line": 38,
+          "line": 41,
           "source": "default/hypr/bindings/media.lua"
         },
         {
           "chord": "SHIFT+XF86AUDIOPLAY",
           "definition": "o.bind(\"SHIFT + XF86AudioPlay\", \"Switch media source\", \"omarchy-audio-source-switch\", { locked = true })",
           "id": "c02910c1ffbdcd05",
-          "line": 39,
+          "line": 42,
           "source": "default/hypr/bindings/media.lua"
         }
       ],
       "path": "default/hypr/bindings/media.lua",
-      "sha256": "2272d441cd8f30c5e8ac40cfa3cff5cb5ada170ecf8069c2870e7dcb1df3ae78"
+      "sha256": "312ecfb5532c4f49de99f25f84844fba49f30a2ec95d1f27a1d7add89e799aa3"
     },
     {
       "inventory": [
@@ -3580,393 +3657,400 @@
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
+          "chord": "SUPER+U",
+          "definition": "o.bind(\"SUPER + U\", \"Toggle agent workspace\", hl.dsp.workspace.toggle_special(\"agent\"))",
+          "id": "06f1374bdc387c04",
+          "line": 34,
+          "source": "default/hypr/bindings/tiling.lua"
+        },
+        {
           "chord": "SUPER+CODE:49",
           "definition": "o.bind(\"SUPER + code:49\", \"Toggle Quake console\", hl.dsp.workspace.toggle_special(\"qconsole\"))",
           "id": "24060bdfb97cac43",
-          "line": 34,
+          "line": 35,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+M",
           "definition": "o.bind(\"SUPER + M\", \"Minimize window to the dock\", \"omarchy-hyprland-window-minimize\")",
           "id": "ad10166e89de0461",
-          "line": 35,
+          "line": 36,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+SHIFT+CODE:49",
           "definition": "o.bind(\"SUPER + SHIFT + code:49\", \"Move window to Quake console\", hl.dsp.window.move({ workspace = \"special:qconsole\", follow = false }))",
           "id": "0b9b67b8a53c5d20",
-          "line": 36,
+          "line": 37,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+TAB",
           "definition": "o.bind(\"SUPER + TAB\", \"Next workspace\", hl.dsp.focus({ workspace = \"m+1\" }))",
           "id": "ee3354f32e74cdcc",
-          "line": 38,
+          "line": 39,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+SHIFT+TAB",
           "definition": "o.bind(\"SUPER + SHIFT + TAB\", \"Previous workspace\", hl.dsp.focus({ workspace = \"m-1\" }))",
           "id": "ce5b2a496fd53ca9",
-          "line": 39,
+          "line": 40,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+CTRL+TAB",
           "definition": "o.bind(\"SUPER + CTRL + TAB\", \"Former workspace\", hl.dsp.focus({ workspace = \"previous_per_monitor\" }))",
           "id": "51f17f22b1f97afb",
-          "line": 40,
+          "line": 41,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+SHIFT+LEFT",
           "definition": "o.bind(\"SUPER + SHIFT + ALT + LEFT\", \"Move workspace to left monitor\", o.workspaces.move_to_monitor(\"l\"))",
           "id": "d1dcb853c5bd1ed1",
-          "line": 42,
+          "line": 43,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+SHIFT+RIGHT",
           "definition": "o.bind(\"SUPER + SHIFT + ALT + RIGHT\", \"Move workspace to right monitor\", o.workspaces.move_to_monitor(\"r\"))",
           "id": "2e3d721133f24cd8",
-          "line": 43,
+          "line": 44,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+SHIFT+UP",
           "definition": "o.bind(\"SUPER + SHIFT + ALT + UP\", \"Move workspace to up monitor\", o.workspaces.move_to_monitor(\"u\"))",
           "id": "476d3ab94a0d773c",
-          "line": 44,
+          "line": 45,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+SHIFT+DOWN",
           "definition": "o.bind(\"SUPER + SHIFT + ALT + DOWN\", \"Move workspace to down monitor\", o.workspaces.move_to_monitor(\"d\"))",
           "id": "70cdec5555b4c189",
-          "line": 45,
+          "line": 46,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+CTRL+SHIFT+LEFT",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + LEFT\", \"Move window to left monitor\", o.workspaces.move_window_to_monitor(\"l\"))",
           "id": "9b1a51dd28c20c83",
-          "line": 47,
+          "line": 48,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+CTRL+SHIFT+RIGHT",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + RIGHT\", \"Move window to right monitor\", o.workspaces.move_window_to_monitor(\"r\"))",
           "id": "938f77824c61c060",
-          "line": 48,
+          "line": 49,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+CTRL+SHIFT+UP",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + UP\", \"Move window to up monitor\", o.workspaces.move_window_to_monitor(\"u\"))",
           "id": "33e14a6ffd017337",
-          "line": 49,
+          "line": 50,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+CTRL+SHIFT+DOWN",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + DOWN\", \"Move window to down monitor\", o.workspaces.move_window_to_monitor(\"d\"))",
           "id": "59d370d3091f3332",
-          "line": 50,
+          "line": 51,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+SHIFT+LEFT",
           "definition": "o.bind(\"SUPER + SHIFT + LEFT\", \"Swap window to the left\", hl.dsp.window.swap({ direction = \"l\" }))",
           "id": "b3672639ec840af5",
-          "line": 52,
+          "line": 53,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+SHIFT+RIGHT",
           "definition": "o.bind(\"SUPER + SHIFT + RIGHT\", \"Swap window to the right\", hl.dsp.window.swap({ direction = \"r\" }))",
           "id": "476e1d0d86618e7f",
-          "line": 53,
+          "line": 54,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+SHIFT+UP",
           "definition": "o.bind(\"SUPER + SHIFT + UP\", \"Swap window up\", hl.dsp.window.swap({ direction = \"u\" }))",
           "id": "08cbbdec34700a76",
-          "line": 54,
+          "line": 55,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+SHIFT+DOWN",
           "definition": "o.bind(\"SUPER + SHIFT + DOWN\", \"Swap window down\", hl.dsp.window.swap({ direction = \"d\" }))",
           "id": "a1a5e17b698009b8",
-          "line": 55,
+          "line": 56,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "ALT+SHIFT+TAB",
           "definition": "o.bind(\"ALT + SHIFT + TAB\", \"Reveal active window on top\", hl.dsp.window.alter_zorder({ mode = \"bottom\" }))",
           "id": "0619a029e6eb0fb0",
-          "line": 59,
+          "line": 60,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "ALT+TAB",
           "definition": "o.bind(\"ALT + TAB\", \"Focus on next window\", hl.dsp.window.cycle_next())",
           "id": "78add6aff185774b",
-          "line": 60,
+          "line": 61,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "ALT+SHIFT+TAB",
           "definition": "o.bind(\"ALT + SHIFT + TAB\", \"Focus on previous window\", hl.dsp.window.cycle_next({ next = false }))",
           "id": "888f3b0d26a19b6f",
-          "line": 61,
+          "line": 62,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "ALT+TAB",
           "definition": "o.bind(\"ALT + TAB\", \"Reveal active window on top\", hl.dsp.window.bring_to_top())",
           "id": "a844dba024756ad1",
-          "line": 62,
+          "line": 63,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "CTRL+ALT+TAB",
           "definition": "o.bind(\"CTRL + ALT + TAB\", \"Focus on next monitor\", hl.dsp.focus({ monitor = \"+1\" }))",
           "id": "a3aff6c8016c3c42",
-          "line": 64,
+          "line": 65,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "CTRL+ALT+SHIFT+TAB",
           "definition": "o.bind(\"CTRL + ALT + SHIFT + TAB\", \"Focus on previous monitor\", hl.dsp.focus({ monitor = \"-1\" }))",
           "id": "4fbeaa418bcedbc1",
-          "line": 65,
+          "line": 66,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+CODE:20",
           "definition": "o.bind(\"SUPER + code:20\", \"Expand window left\", hl.dsp.window.resize({ x = -100, y = 0, relative = true }))",
           "id": "298b62a6b1d670e2",
-          "line": 67,
+          "line": 68,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+CODE:21",
           "definition": "o.bind(\"SUPER + code:21\", \"Shrink window left\", hl.dsp.window.resize({ x = 100, y = 0, relative = true }))",
           "id": "9b1243637661fb18",
-          "line": 68,
+          "line": 69,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+SHIFT+CODE:20",
           "definition": "o.bind(\"SUPER + SHIFT + code:20\", \"Shrink window up\", hl.dsp.window.resize({ x = 0, y = -100, relative = true }))",
           "id": "e5524fc508da39ce",
-          "line": 69,
+          "line": 70,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+SHIFT+CODE:21",
           "definition": "o.bind(\"SUPER + SHIFT + code:21\", \"Expand window down\", hl.dsp.window.resize({ x = 0, y = 100, relative = true }))",
           "id": "314c744093743d95",
-          "line": 70,
+          "line": 71,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+CODE:20",
           "definition": "o.bind(\"SUPER + ALT + code:20\", \"Expand window left a little\", hl.dsp.window.resize({ x = -25, y = 0, relative = true }))",
           "id": "94af8144fa34200d",
-          "line": 72,
+          "line": 73,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+CODE:21",
           "definition": "o.bind(\"SUPER + ALT + code:21\", \"Shrink window left a little\", hl.dsp.window.resize({ x = 25, y = 0, relative = true }))",
           "id": "7425f7611f0eaef2",
-          "line": 73,
+          "line": 74,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+SHIFT+CODE:20",
           "definition": "o.bind(\"SUPER + SHIFT + ALT + code:20\", \"Shrink window up a little\", hl.dsp.window.resize({ x = 0, y = -25, relative = true }))",
           "id": "d0aee7384c473d07",
-          "line": 74,
+          "line": 75,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+SHIFT+CODE:21",
           "definition": "o.bind(\"SUPER + SHIFT + ALT + code:21\", \"Expand window down a little\", hl.dsp.window.resize({ x = 0, y = 25, relative = true }))",
           "id": "177a5230f2943963",
-          "line": 75,
+          "line": 76,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+CTRL+CODE:20",
           "definition": "o.bind(\"SUPER + CTRL + code:20\", \"Expand window left a lot\", hl.dsp.window.resize({ x = -300, y = 0, relative = true }))",
           "id": "c64fd777a3033f98",
-          "line": 77,
+          "line": 78,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+CTRL+CODE:21",
           "definition": "o.bind(\"SUPER + CTRL + code:21\", \"Shrink window left a lot\", hl.dsp.window.resize({ x = 300, y = 0, relative = true }))",
           "id": "4bfcbd0427fb499f",
-          "line": 78,
+          "line": 79,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+CTRL+SHIFT+CODE:20",
           "definition": "o.bind(\"SUPER + CTRL + SHIFT + code:20\", \"Shrink window up a lot\", hl.dsp.window.resize({ x = 0, y = -300, relative = true }))",
           "id": "3d50de1ade5c281d",
-          "line": 79,
+          "line": 80,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+CTRL+SHIFT+CODE:21",
           "definition": "o.bind(\"SUPER + CTRL + SHIFT + code:21\", \"Expand window down a lot\", hl.dsp.window.resize({ x = 0, y = 300, relative = true }))",
           "id": "bbaee60bf4080edc",
-          "line": 80,
+          "line": 81,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+MOUSE_DOWN",
           "definition": "o.bind(\"SUPER + mouse_down\", \"Scroll active workspace forward\", hl.dsp.focus({ workspace = \"m+1\" }))",
           "id": "f8966ffeacfcfb63",
-          "line": 82,
+          "line": 83,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+MOUSE_UP",
           "definition": "o.bind(\"SUPER + mouse_up\", \"Scroll active workspace backward\", hl.dsp.focus({ workspace = \"m-1\" }))",
           "id": "6622c6a667d7dca1",
-          "line": 83,
+          "line": 84,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+MOUSE:272",
           "definition": "o.bind(\"SUPER + mouse:272\", \"Move window\", hl.dsp.window.drag(), { mouse = true })",
           "id": "af6b62739011f9dc",
-          "line": 85,
+          "line": 86,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+MOUSE:273",
           "definition": "o.bind(\"SUPER + mouse:273\", \"Resize window\", hl.dsp.window.resize(), { mouse = true })",
           "id": "9b6346772da279b9",
-          "line": 86,
+          "line": 87,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+G",
           "definition": "o.bind(\"SUPER + G\", \"Toggle window grouping\", hl.dsp.group.toggle())",
           "id": "f370ec5adbc08e6d",
-          "line": 88,
+          "line": 89,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+G",
           "definition": "o.bind(\"SUPER + ALT + G\", \"Move active window out of group\", hl.dsp.window.move({ out_of_group = true }))",
           "id": "f8d5c40879d419f4",
-          "line": 89,
+          "line": 90,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+LEFT",
           "definition": "o.bind(\"SUPER + ALT + LEFT\", \"Move window to group on left\", hl.dsp.window.move({ into_group = \"l\" }))",
           "id": "bf772c637c30c234",
-          "line": 91,
+          "line": 92,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+RIGHT",
           "definition": "o.bind(\"SUPER + ALT + RIGHT\", \"Move window to group on right\", hl.dsp.window.move({ into_group = \"r\" }))",
           "id": "e25fe713652ff35d",
-          "line": 92,
+          "line": 93,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+UP",
           "definition": "o.bind(\"SUPER + ALT + UP\", \"Move window to group on top\", hl.dsp.window.move({ into_group = \"u\" }))",
           "id": "34efa17cd97c35d6",
-          "line": 93,
+          "line": 94,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+DOWN",
           "definition": "o.bind(\"SUPER + ALT + DOWN\", \"Move window to group on bottom\", hl.dsp.window.move({ into_group = \"d\" }))",
           "id": "21b3e931b8ebabf0",
-          "line": 94,
+          "line": 95,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+TAB",
           "definition": "o.bind(\"SUPER + ALT + TAB\", \"Next window in group\", hl.dsp.group.next())",
           "id": "d7ad3005853d61b9",
-          "line": 96,
+          "line": 97,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+SHIFT+TAB",
           "definition": "o.bind(\"SUPER + ALT + SHIFT + TAB\", \"Previous window in group\", hl.dsp.group.prev())",
           "id": "3804d04ca7f639e6",
-          "line": 97,
+          "line": 98,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+CTRL+LEFT",
           "definition": "o.bind(\"SUPER + CTRL + LEFT\", \"Move grouped window focus left\", hl.dsp.group.prev())",
           "id": "25ea7ccff84c58d5",
-          "line": 99,
+          "line": 100,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+CTRL+RIGHT",
           "definition": "o.bind(\"SUPER + CTRL + RIGHT\", \"Move grouped window focus right\", hl.dsp.group.next())",
           "id": "5977d27fe5a514e4",
-          "line": 100,
+          "line": 101,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+MOUSE_DOWN",
           "definition": "o.bind(\"SUPER + ALT + mouse_down\", \"Next window in group\", hl.dsp.group.next())",
           "id": "d19113fe1ae8c141",
-          "line": 102,
+          "line": 103,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+MOUSE_UP",
           "definition": "o.bind(\"SUPER + ALT + mouse_up\", \"Previous window in group\", hl.dsp.group.prev())",
           "id": "ae9def5e547a2b54",
-          "line": 103,
+          "line": 104,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT+CODE:",
           "definition": "o.bind(\"SUPER + ALT + code:\" .. tostring(index + 9), \"Switch to group window \" .. index, hl.dsp.group.active({ index = index }))",
           "id": "bb2d1feec09b62fc",
-          "line": 106,
+          "line": 107,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER",
           "definition": "o.bind(\"SUPER + \" .. slash, \"Monitor scaling up\", \"omarchy-hyprland-monitor-scaling up\")",
           "id": "7b34854972e50041",
-          "line": 110,
+          "line": 111,
           "source": "default/hypr/bindings/tiling.lua"
         },
         {
           "chord": "SUPER+ALT",
           "definition": "o.bind(\"SUPER + ALT + \" .. slash, \"Monitor scaling down\", \"omarchy-hyprland-monitor-scaling down\")",
           "id": "8f0cafca3a8d4ff3",
-          "line": 111,
+          "line": 112,
           "source": "default/hypr/bindings/tiling.lua"
         }
       ],
       "path": "default/hypr/bindings/tiling.lua",
-      "sha256": "49865ada0fc876d8901356667ecc690eb59b54e2e63418e1b3d41292531df6ab"
+      "sha256": "30b740eb2f1c1e7ecc4d5b8855ea7d2181326111ba4b0352bf01623cf3a70c82"
     },
     {
       "inventory": [
@@ -3985,442 +4069,463 @@
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
+          "chord": "SUPER+D",
+          "definition": "o.bind(\"SUPER + D\", \"Omavoice\", \"omarchy-voice toggle\")",
+          "id": "6cf1e11d9c09c07a",
+          "line": 5,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
           "chord": "SUPER+CTRL+E",
           "definition": "o.bind(\"SUPER + CTRL + E\", \"Emojis\", { panel = \"omarchy.emojis\" })",
           "id": "ebc999ae46ebd8cd",
-          "line": 5,
+          "line": 6,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+C",
           "definition": "o.bind(\"SUPER + CTRL + C\", \"Capture menu\", { menu = \"capture\" })",
           "id": "9c7f6d00039ea7d1",
-          "line": 6,
+          "line": 7,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+O",
           "definition": "o.bind(\"SUPER + CTRL + O\", \"Toggle menu\", { menu = \"toggle\" })",
           "id": "4cde61563bbec61c",
-          "line": 7,
+          "line": 8,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+H",
           "definition": "o.bind(\"SUPER + CTRL + H\", \"Hardware menu\", { menu = \"hardware\" })",
           "id": "e3bdc6bb95d10c7f",
-          "line": 8,
+          "line": 9,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+SHIFT+CODE:201",
           "definition": "o.bind(\"SUPER + SHIFT + code:201\", \"Omarchy menu\", { menu = \"root\" })",
           "id": "98b850f74b3fce35",
-          "line": 9,
+          "line": 10,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+ESCAPE",
           "definition": "o.bind(\"SUPER + ESCAPE\", \"System menu\", { menu = \"system\" })",
           "id": "0d5092fd2aa2bab7",
-          "line": 10,
+          "line": 11,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "XF86POWEROFF",
-          "definition": "o.bind(\"XF86PowerOff\", \"Power menu\", { menu = \"system\" }, { locked = true })",
-          "id": "36dd5f226c3c60eb",
-          "line": 11,
+          "definition": "o.bind(\"XF86PowerOff\", \"Power menu\", { menu = \"system\" })",
+          "id": "30381e88fd61ebd4",
+          "line": 15,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+K",
           "definition": "o.bind(\"SUPER + K\", \"Keybindings\", { menu = \"learn.keybindings\" })",
           "id": "13ecde4136de3c24",
-          "line": 12,
+          "line": 16,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+ALT+K",
           "definition": "o.bind(\"SUPER + ALT + K\", \"Tmux keybindings\", \"omarchy-menu-tmux-keybindings\")",
           "id": "e8fb76e5852c4c0a",
-          "line": 13,
+          "line": 17,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+K",
           "definition": "o.bind(\"SUPER + CTRL + K\", \"Herdr keybindings\", \"omarchy-menu-herdr-keybindings\")",
           "id": "a5aa0bc68dd8d47f",
-          "line": 14,
+          "line": 18,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+SPACE",
           "definition": "o.bind(\"SUPER + CTRL + SPACE\", \"Background switcher\", { menu = \"background\" })",
           "id": "801fc6ff455a40ee",
-          "line": 16,
+          "line": 20,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+W",
           "definition": "o.bind(\"SUPER + CTRL + W\", \"Background switcher\", { menu = \"background\" })",
           "id": "733ad156c8fabec3",
-          "line": 17,
+          "line": 21,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+SHIFT+SPACE",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + SPACE\", \"Theme menu\", { menu = \"theme\" })",
           "id": "b3aa1399c6ae428b",
-          "line": 18,
+          "line": 22,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+T",
           "definition": "o.bind(\"SUPER + CTRL + T\", \"Theme menu\", { menu = \"theme\" })",
           "id": "97169545017ee2a2",
-          "line": 19,
+          "line": 23,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+BACKSPACE",
           "definition": "o.bind(\"SUPER + BACKSPACE\", \"Toggle transparency on a window\", \"omarchy-hyprland-window-transparency-toggle\")",
           "id": "a17da8a0184c7998",
-          "line": 20,
+          "line": 24,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+SHIFT+BACKSPACE",
           "definition": "o.bind(\"SUPER + SHIFT + BACKSPACE\", \"Toggle window gaps\", \"omarchy-hyprland-window-gaps-toggle\")",
           "id": "534303e6e017beb5",
-          "line": 21,
+          "line": 25,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+BACKSPACE",
           "definition": "o.bind(\"SUPER + CTRL + BACKSPACE\", \"Toggle single-window square aspect\", \"omarchy-hyprland-window-single-square-aspect-toggle\")",
           "id": "9a5fdf973763f43e",
-          "line": 22,
+          "line": 26,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+COMMA",
           "definition": "o.bind(\"SUPER + comma\", \"Dismiss, invoke, or focus last notification\", { ipc = \"notifications.act\" })",
           "id": "68309b799a740629",
-          "line": 26,
+          "line": 30,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+SHIFT+COMMA",
           "definition": "o.bind(\"SUPER + SHIFT + comma\", \"Dismiss all notifications\", { ipc = \"notifications.dismissAll\" })",
           "id": "3ee39ca827ef6c13",
-          "line": 27,
+          "line": 31,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+COMMA",
           "definition": "o.bind(\"SUPER + CTRL + comma\", \"Control notifications with the keyboard\", { ipc = \"notifications.keyboard\" })",
           "id": "020267d53cf59a3c",
-          "line": 28,
+          "line": 32,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+ALT+COMMA",
           "definition": "o.bind(\"SUPER + ALT + comma\", \"Dismiss last notification\", { ipc = \"notifications.dismissOne\" })",
           "id": "0189296187f09859",
-          "line": 29,
+          "line": 33,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+ALT+SHIFT+COMMA",
           "definition": "o.bind(\"SUPER + SHIFT + ALT + comma\", \"Open notification history\", { ipc = \"notifications.showHistory\" })",
           "id": "67a31a73b2f1fa05",
-          "line": 30,
+          "line": 34,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+COMMA",
           "definition": "o.bind(\"SUPER + CTRL + ALT + comma\", \"Toggle silencing notifications\", { ipc = \"notifications.toggleDnd\" })",
           "id": "cdf6ec1ebfec5fd2",
-          "line": 31,
+          "line": 35,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+DELETE",
           "definition": "o.bind(\"SUPER + CTRL + Delete\", \"Toggle laptop display\", \"omarchy-hyprland-monitor-internal toggle\")",
           "id": "51b69480612e2048",
-          "line": 34,
+          "line": 38,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+DELETE",
           "definition": "o.bind(\"SUPER + CTRL + ALT + Delete\", \"Toggle laptop display mirroring\", \"omarchy-hyprland-monitor-internal-mirror toggle\")",
           "id": "8f3e69cb7a2ba6a1",
-          "line": 35,
+          "line": 39,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SWITCH:ON:LID SWITCH",
           "definition": "o.bind(\"switch:on:Lid Switch\", nil, \"omarchy-system-lid-close\", { locked = true })",
           "id": "709c5de92626b19e",
-          "line": 36,
+          "line": 40,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SWITCH:OFF:LID SWITCH",
           "definition": "o.bind(\"switch:off:Lid Switch\", nil, \"omarchy-system-lid-open\", { locked = true })",
           "id": "94503e99b3c86a07",
-          "line": 37,
+          "line": 41,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SWITCH:ON:APPLE SMC POWER/LID EVENTS",
           "definition": "o.bind(\"switch:on:Apple SMC power/lid events\", nil, \"omarchy-system-lid-close\", { locked = true })",
           "id": "6e95f0ac315750b8",
-          "line": 39,
+          "line": 43,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SWITCH:OFF:APPLE SMC POWER/LID EVENTS",
           "definition": "o.bind(\"switch:off:Apple SMC power/lid events\", nil, \"omarchy-system-lid-open\", { locked = true })",
           "id": "605a948b8287b66b",
-          "line": 40,
+          "line": 44,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SWITCH:ON:CROS_EC_BUTTONS",
           "definition": "o.bind(\"switch:on:cros_ec_buttons\", nil, \"omarchy-system-lid-close\", { locked = true })",
           "id": "4ae30c02540cb0c2",
-          "line": 42,
+          "line": 46,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SWITCH:OFF:CROS_EC_BUTTONS",
           "definition": "o.bind(\"switch:off:cros_ec_buttons\", nil, \"omarchy-system-lid-open\", { locked = true })",
           "id": "e9abffc1bc1c174b",
-          "line": 43,
+          "line": 47,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:ON:GPIO-KEYS",
+          "definition": "o.bind(\"switch:on:gpio-keys\", nil, \"omarchy-system-lid-close\", { locked = true })",
+          "id": "080fe49afb8e3074",
+          "line": 49,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:OFF:GPIO-KEYS",
+          "definition": "o.bind(\"switch:off:gpio-keys\", nil, \"omarchy-system-lid-open\", { locked = true })",
+          "id": "27fbd0525e6db478",
+          "line": 50,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "PRINT",
           "definition": "o.bind(\"PRINT\", \"Screenshot\", \"omarchy-capture-screenshot\")",
           "id": "2b33bcf65f4836f6",
-          "line": 45,
+          "line": 52,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+C",
           "definition": "o.bind(\"SUPER + CTRL + ALT + C\", \"Screenshot\", \"omarchy-capture-screenshot\")",
           "id": "5b504739d2c7a25a",
-          "line": 46,
+          "line": 53,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+SHIFT+C",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + ALT + C\", \"Screenrecording with no audio\", \"omarchy-capture-screenrecording\")",
           "id": "6d99345643a2b575",
-          "line": 47,
+          "line": 54,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "ALT+PRINT",
           "definition": "o.bind(\"ALT + PRINT\", \"Screenrecording\", \"omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord\")",
           "id": "9c14d9df972d04b6",
-          "line": 48,
+          "line": 55,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+ALT+CODE:34",
           "definition": "o.bind(\"SUPER + ALT + code:34\", \"Make webcam overlay smaller\", \"omarchy-capture-webcam-resize smaller\")",
           "id": "c1bbd187be94171d",
-          "line": 49,
+          "line": 56,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+ALT+CODE:35",
           "definition": "o.bind(\"SUPER + ALT + code:35\", \"Make webcam overlay larger\", \"omarchy-capture-webcam-resize larger\")",
           "id": "2f7e90b641c5a04f",
-          "line": 50,
+          "line": 57,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+PRINT",
-          "definition": "o.bind(\"SUPER + PRINT\", \"Color picker\", \"pkill hyprpicker || hyprpicker -a\")",
-          "id": "1a4c0f72de42dbd2",
-          "line": 51,
+          "definition": "o.bind(\"SUPER + PRINT\", \"Color picker\", \"omarchy-capture-color\")",
+          "id": "7760851899b42187",
+          "line": 58,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+PRINT",
           "definition": "o.bind(\"SUPER + CTRL + PRINT\", \"Extract text (OCR) from screenshot\", \"omarchy-capture-text\")",
           "id": "363dff0050412e35",
-          "line": 52,
+          "line": 59,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "OMARCHY-CAPTURE-REGION",
           "definition": "selection_binds[keys] = hl.bind(keys, hl.dsp.exec_cmd(\"omarchy-capture-region \" .. mode))",
           "id": "4485a41bf34401d9",
-          "line": 85,
+          "line": 92,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+S",
           "definition": "o.bind(\"SUPER + CTRL + S\", \"Share\", { menu = \"share\" })",
           "id": "19d702a631c2a6a7",
-          "line": 106,
+          "line": 113,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL",
           "definition": "o.bind(\"SUPER + CTRL + \" .. keyboard.key(\"PERIOD\"), \"Transcode\", \"omarchy-transcode\")",
           "id": "348633611e7d4cee",
-          "line": 108,
+          "line": 115,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+R",
           "definition": "o.bind(\"SUPER + CTRL + R\", \"Set reminder\", { menu = \"reminder-set\" })",
           "id": "fd754672dba9cede",
-          "line": 110,
+          "line": 117,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+R",
           "definition": "o.bind(\"SUPER + CTRL + ALT + R\", \"Show reminders\", \"omarchy-reminder show\")",
           "id": "cd7b50f39a071b6a",
-          "line": 111,
+          "line": 118,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+SHIFT+R",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + R\", \"Clear reminders\", \"omarchy-reminder clear\")",
           "id": "bb08ef315914f37c",
-          "line": 112,
+          "line": 119,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+T",
           "definition": "o.bind(\"SUPER + CTRL + ALT + T\", \"Show time\", \"omarchy-notification-time\")",
           "id": "862a3866519d440e",
-          "line": 114,
+          "line": 121,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+B",
           "definition": "o.bind(\"SUPER + CTRL + ALT + B\", \"Show battery remaining\", \"omarchy-notification-battery\")",
           "id": "19552795d2cdbae7",
-          "line": 115,
+          "line": 122,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+W",
           "definition": "o.bind(\"SUPER + CTRL + ALT + W\", \"Toggle weather\", \"omarchy-notification-weather\")",
           "id": "72a10bae2d9d296f",
-          "line": 116,
+          "line": 123,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+SHIFT+A",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + A\", \"Agent\", \"omarchy-agent --pick\")",
           "id": "1726d0e7d5092dcf",
-          "line": 118,
+          "line": 125,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+A",
           "definition": "o.bind(\"SUPER + CTRL + A\", \"Audio\", { panel = \"omarchy.audio\" })",
           "id": "6d913c9d5c516909",
-          "line": 119,
+          "line": 126,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+B",
           "definition": "o.bind(\"SUPER + CTRL + B\", \"Bluetooth\", { panel = \"omarchy.bluetooth\" })",
           "id": "7166bf18eaa0ce5f",
-          "line": 120,
+          "line": 127,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+D",
           "definition": "o.bind(\"SUPER + CTRL + D\", \"Display\", { panel = \"omarchy.monitor\" })",
           "id": "51b8c1af99fdfc40",
-          "line": 121,
+          "line": 128,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+D",
           "definition": "o.bind(\"SUPER + CTRL + ALT + D\", \"Calendar\", { panel = \"omarchy.clock\" })",
           "id": "d11bfc05e6301369",
-          "line": 122,
+          "line": 129,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+E",
           "definition": "o.bind(\"SUPER + CTRL + ALT + E\", \"World clock\", { panel = \"omarchy.elsewhen\" })",
           "id": "a4ee5949b938eb4c",
-          "line": 123,
+          "line": 130,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+N",
           "definition": "o.bind(\"SUPER + CTRL + N\", \"Network\", { panel = \"omarchy.network\" })",
           "id": "e0639a2bc2ba2b48",
-          "line": 124,
+          "line": 131,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+P",
           "definition": "o.bind(\"SUPER + CTRL + P\", \"Power\", { panel = \"omarchy.power\" })",
           "id": "9210b1a32fb22af0",
-          "line": 125,
+          "line": 132,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+X",
           "definition": "o.bind(\"SUPER + CTRL + X\", \"Agents\", { panel = \"omarchy.agents\" })",
           "id": "282e6d8e8d5905ea",
-          "line": 126,
+          "line": 133,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+SHIFT+T",
           "definition": "o.bind(\"SUPER + SHIFT + T\", \"Activity\", { tui = \"btop\" })",
           "id": "9d97ca3a8c38b743",
-          "line": 127,
+          "line": 134,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "",
           "definition": "o.bind(",
           "id": "9503f18efaf81ec7",
-          "line": 134,
+          "line": 141,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+Z",
           "definition": "o.bind(\"SUPER + CTRL + Z\", \"Zoom in\", function()",
           "id": "5b009772d0cd76d9",
-          "line": 141,
+          "line": 148,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+Z",
           "definition": "o.bind(\"SUPER + CTRL + ALT + Z\", \"Reset zoom\", function()",
           "id": "2a1c201a241b093b",
-          "line": 146,
+          "line": 153,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+L",
           "definition": "o.bind(\"SUPER + CTRL + L\", \"Lock system\", \"omarchy-system-lock\")",
           "id": "a8061b2ee9ae664a",
-          "line": 150,
+          "line": 157,
           "source": "default/hypr/bindings/utilities.lua"
         }
       ],
       "path": "default/hypr/bindings/utilities.lua",
-      "sha256": "22521897abb36d655bf4eceb8c28400bc6141be777608263dd7d8175f3e4b1b2"
+      "sha256": "1afdf3c7340236d70a7323f524a5bd62b3e6e26405154e0fd58304c17b7e0c12"
     },
     {
       "inventory": [],
@@ -4562,131 +4667,131 @@
           "chord": "",
           "definition": "+ \" | awk '/^[A-Za-z]/ { provides = ($0 ~ /^Provides/); sub(/^[^:]*: /, \\\"\\\") }\"",
           "id": "4bbb08cc7bf9af93",
-          "line": 524,
+          "line": 663,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ ' provides && $0 != \"None\" { n = split($0, p, \" \");'",
           "id": "3a781b03a59c9e47",
-          "line": 525,
+          "line": 664,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ ' for (i = 1; i <= n; i++) { sub(/[<>=].*/, \"\", p[i]); print p[i] } }\\' && echo /; } 2>/dev/null'",
           "id": "513724df2a00aee7",
-          "line": 526,
+          "line": 665,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ '__omarchy_pkg_db=${__omarchy_pkg_db%/}\\n'",
           "id": "494ac04a60845434",
-          "line": 530,
+          "line": 669,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ '__omarchy_pkg_cache=${XDG_RUNTIME_DIR:+$XDG_RUNTIME_DIR/omarchy-menu-packages}\\n'",
           "id": "ff35fd92194208c4",
-          "line": 531,
+          "line": 670,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ ' && { IFS= read -r __omarchy_pkg_line && [[ $__omarchy_pkg_line == \"$__omarchy_pkg_stamp\" ]]'",
           "id": "48a72bf461c7fd60",
-          "line": 536,
+          "line": 675,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ '  if ((${#__omarchy_pkg_names[@]})) && [[ ${__omarchy_pkg_names[-1]} == \"/\" ]]; then unset \"__omarchy_pkg_names[-1]\"; else __omarchy_pkg_stamp=\"\"; fi\\n'",
           "id": "518851b4fdd52bcb",
-          "line": 542,
+          "line": 681,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ '    { printf \"%s\\\\n\" \"$__omarchy_pkg_stamp\" \"${__omarchy_pkg_names[@]}\" >\"$__omarchy_pkg_cache.$$\"'",
           "id": "d77be2e1dde0f255",
-          "line": 545,
+          "line": 684,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ 'for __omarchy_pkg in \"${__omarchy_pkg_names[@]}\"; do __omarchy_pkgs[$__omarchy_pkg]=1; done\\n'",
           "id": "6a9786547c4e157b",
-          "line": 555,
+          "line": 694,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ '__omarchy_pkg_has() { [[ -n ${__omarchy_pkgs[$1]-} ]] && return 0; '",
           "id": "268805152a425816",
-          "line": 556,
+          "line": 695,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ '[[ $1 == *[\\\\<\\\\>=]* ]] && { pacman -Q \"$1\" &>/dev/null; return; }; return 1; }\\n'",
           "id": "b11011b241c16637",
-          "line": 557,
+          "line": 696,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ 'omarchy-pkg-present() { local p; for p in \"$@\"; do __omarchy_pkg_has \"$p\" || return 1; done; return 0; }\\n'",
           "id": "12c0d1fa72b875cc",
-          "line": 558,
+          "line": 697,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ 'omarchy-pkg-missing() { local p; for p in \"$@\"; do __omarchy_pkg_has \"$p\" || return 0; done; return 1; }\\n'",
           "id": "ccbce302c72f33fc",
-          "line": 559,
+          "line": 698,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ 'omarchy-cmd-present() { local c; for c in \"$@\"; do command -v \"$c\" &>/dev/null || return 1; done; return 0; }\\n'",
           "id": "b633dec23616a4bd",
-          "line": 560,
+          "line": 699,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ 'omarchy-cmd-missing() { local c; for c in \"$@\"; do command -v \"$c\" &>/dev/null || return 0; done; return 1; }\\n'",
           "id": "3c4a5c88c9f71c74",
-          "line": 561,
+          "line": 700,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ \"exec {\" + fd + \"}<&-\\n\"",
           "id": "eef6bc1fbf4cf264",
-          "line": 590,
+          "line": 729,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ value + \"=${\" + value + \"%\\\"${\" + value + \"##*[!$'\\\\n']}\\\"}\\n\"",
           "id": "a42f0c6cf16bcab4",
-          "line": 591,
+          "line": 730,
           "source": "shell/plugins/menu/MenuModel.js"
         },
         {
           "chord": "",
           "definition": "+ 'for __omarchy_group in \"${__omarchy_groups[@]}\"; do wait \"$__omarchy_group\" || __omarchy_failed=1; done\\n'",
           "id": "8bfb51fb1296b898",
-          "line": 658,
+          "line": 797,
           "source": "shell/plugins/menu/MenuModel.js"
         }
       ],
       "path": "shell/plugins/menu/MenuModel.js",
-      "sha256": "7292024819c55997e625097d63ba0290127899fc872f5dc71187aa65b5064086"
+      "sha256": "d35b2c4866e98e5c2626fa0dccb10ec33728e2af14c62179839fcce3f9a239d2"
     },
     {
       "inventory": [],
@@ -4719,29 +4824,24 @@
           "chord": "",
           "definition": "+ \"&latitude=\" + points.map(function(p) { return p.lat }).join(\",\")",
           "id": "6cf39c8047e3314e",
-          "line": 962,
+          "line": 970,
           "source": "shell/plugins/panels/elsewhen/Model.js"
         },
         {
           "chord": "",
           "definition": "+ \"&longitude=\" + points.map(function(p) { return p.lon }).join(\",\")",
           "id": "06065b26163a82b4",
-          "line": 963,
+          "line": 971,
           "source": "shell/plugins/panels/elsewhen/Model.js"
         }
       ],
       "path": "shell/plugins/panels/elsewhen/Model.js",
-      "sha256": "669cbfe9b28e65bea3673a003f771c1130a9ff0a8df1767dd385cf381f864c84"
+      "sha256": "58daf3700f388c9fe9c7c6c3c22769ff00d40a6ebe12615e85de601dc80c4467"
     },
     {
       "inventory": [],
       "path": "shell/plugins/panels/elsewhen/Panel.qml",
       "sha256": "7f880865ecf2ffd0de5c7d167b2c09f5716b992affe27ff6e4fc223f9580a32e"
-    },
-    {
-      "inventory": [],
-      "path": "shell/plugins/panels/monitor/Panel.qml",
-      "sha256": "f7eb5f385b2f1fc98dd69330b561096421b4590fe80463108fdf4f3253d7da32"
     },
     {
       "inventory": [],
@@ -4762,75 +4862,6 @@
       "inventory": [],
       "path": "shell/services/AppLibrary.qml",
       "sha256": "fde7c92b8e07f93f8d4d393d60a61b9530ee2339b9a235767081410d485544da"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "+ \"emit_manifest() { local kind=\\\"$1\\\"; local manifest=\\\"$2\\\"; local sub; local -a lines=(); \"",
-          "id": "6ee3c4368d9d26f0",
-          "line": 784,
-          "source": "shell/services/PluginRegistry.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"  if [[ ${manifest##*/} == \\\"manifest.json\\\" ]]; then sub=\\\"${manifest%/manifest.json}\\\"; else sub=\\\"${manifest%/*}\\\"; fi; \"",
-          "id": "38c98a4cbac53a50",
-          "line": 786,
-          "source": "shell/services/PluginRegistry.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"  sub=\\\"${sub%/}\\\"; \"",
-          "id": "136bf938443412ef",
-          "line": 787,
-          "source": "shell/services/PluginRegistry.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"  printf '===%s::%d::%s===\\\\n' \\\"$kind\\\" \\\"${#lines[@]}\\\" \\\"$sub\\\"; \"",
-          "id": "722736373f6466ab",
-          "line": 790,
-          "source": "shell/services/PluginRegistry.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"  if (( ${#lines[@]} > 0 )); then printf '%s\\\\n' \\\"${lines[@]}\\\"; fi; \"",
-          "id": "0a7ac59d6ddfddc8",
-          "line": 791,
-          "source": "shell/services/PluginRegistry.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"scan_firstparty() { local dir=\\\"$1\\\"; \"",
-          "id": "27c5cab896dff2d0",
-          "line": 794,
-          "source": "shell/services/PluginRegistry.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"scan_thirdparty() { local dir=\\\"$1\\\"; \"",
-          "id": "f210f01a2611ec86",
-          "line": 798,
-          "source": "shell/services/PluginRegistry.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"    [[ -f ${sub}manifest.json ]] || continue; \"",
-          "id": "bea2a74eb2cc7078",
-          "line": 801,
-          "source": "shell/services/PluginRegistry.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"    emit_manifest thirdparty \\\"${sub}manifest.json\\\"; \"",
-          "id": "31e02aa1e8f43937",
-          "line": 802,
-          "source": "shell/services/PluginRegistry.qml"
-        }
-      ],
-      "path": "shell/services/PluginRegistry.qml",
-      "sha256": "d1a7b5c76ba9f55aa30d5a270679d7a36dd896853e2e72982c24ff9c0abecc70"
     },
     {
       "inventory": [
@@ -4982,7 +5013,7 @@
         }
       ],
       "path": "test/shell.d/shell-shortcuts-test.sh",
-      "sha256": "d4667ccaf25ae8fa4682ce5888c571d93ee25c64120cb8a23fe86a5052d28fab"
+      "sha256": "43949ebf08044e26c933a46da5e806094f4be2c56c4df6a81b102ff1da298f34"
     },
     {
       "inventory": [
@@ -5099,7 +5130,7 @@
         }
       ],
       "path": "qml/plugins/panels/monitor/Panel.qml",
-      "sha256": "d224a987dea365cc884b617c81bac3869a2892528dad05196b2debbc1b8f055d"
+      "sha256": "359ff82d22575110eff956e7127be3f68e02693f7582b56daf9cd325465a01b1"
     },
     {
       "inventory": [
@@ -5246,6 +5277,81 @@
       ],
       "path": "qml/services/PluginRegistry.qml",
       "sha256": "c7c6839ece83a0abf9c9b49352296de45429b299ebf4f116d36c6d854a2d03a5"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ 'omarchy-pkg-present() { local p; for p in \"$@\"; do __omarchy_pkg_has \"$p\" || return 1; done; return 0; }\\n'",
+          "id": "6e6dc9b204f7f0a8",
+          "line": 630,
+          "source": "qml/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ 'omarchy-pkg-missing() { local p; for p in \"$@\"; do __omarchy_pkg_has \"$p\" || return 0; done; return 1; }\\n'",
+          "id": "facdb041d92ae7e4",
+          "line": 631,
+          "source": "qml/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ 'omarchy-cmd-present() { local c; for c in \"$@\"; do command -v \"$c\" &>/dev/null || return 1; done; return 0; }\\n'",
+          "id": "4265132664006a4d",
+          "line": 632,
+          "source": "qml/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ 'omarchy-cmd-missing() { local c; for c in \"$@\"; do command -v \"$c\" &>/dev/null || return 0; done; return 1; }\\n'",
+          "id": "a983ab16539654ee",
+          "line": 633,
+          "source": "qml/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"exec {\" + fd + \"}<&-\\n\"",
+          "id": "0bb5ba3823fa0ed6",
+          "line": 662,
+          "source": "qml/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ value + \"=${\" + value + \"%\\\"${\" + value + \"##*[!$'\\\\n']}\\\"}\\n\"",
+          "id": "7175d22319b19048",
+          "line": 663,
+          "source": "qml/plugins/menu/MenuModel.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ 'for __omarchy_group in \"${__omarchy_groups[@]}\"; do wait \"$__omarchy_group\" || __omarchy_failed=1; done\\n'",
+          "id": "06f086b4f0f06237",
+          "line": 730,
+          "source": "qml/plugins/menu/MenuModel.js"
+        }
+      ],
+      "path": "qml/plugins/menu/MenuModel.js",
+      "sha256": "c68273e2c58ea7d5a099e8827188534f09412a3fd18a3c3f723b021a6452688e"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \"&latitude=\" + points.map(function(p) { return p.lat }).join(\",\")",
+          "id": "7d9af4e295f1e15d",
+          "line": 970,
+          "source": "qml/plugins/panels/elsewhen/Model.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"&longitude=\" + points.map(function(p) { return p.lon }).join(\",\")",
+          "id": "a6c21aca3f075def",
+          "line": 971,
+          "source": "qml/plugins/panels/elsewhen/Model.js"
+        }
+      ],
+      "path": "qml/plugins/panels/elsewhen/Model.js",
+      "sha256": "2f44f8b6c0e607b0fb03b998e9781f6ab4d05ce43f4c52b53bccbbf7e4b3f356"
     }
   ]
 }
