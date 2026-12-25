@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../services"
 
@@ -17,7 +16,7 @@ ColumnLayout {
         Layout.alignment: Qt.AlignHCenter
         animate: true
         text: Weather.description
-        color: Colours.palette.onSurfaceVariant
+        color: Colours.palette.m3onSurfaceVariant
         font: Tokens.font.body.large
     }
 
@@ -30,14 +29,14 @@ ColumnLayout {
 
             animate: true
             text: Weather.temp
-            color: Colours.palette.primary
+            color: Colours.palette.m3primary
             font: Tokens.font.headline.builders.large.scale(1.5).weight(Font.DemiBold).width(80).build()
         }
 
         MaterialIcon {
             animate: true
             text: Weather.icon
-            color: Colours.palette.secondary
+            color: Colours.palette.m3secondary
             fontStyle: Tokens.font.headline.builders.large.scale(1.5).build()
         }
     }
@@ -48,7 +47,7 @@ ColumnLayout {
         animate: true
         // TRANSLATORS: %1 = apparent temperature, unit already included
         text: Tr.tr("Feels like %1").arg(Weather.temp)
-        color: Colours.palette.onSurfaceVariant
+        color: Colours.palette.m3onSurfaceVariant
         font: Tokens.font.body.large
     }
 
@@ -61,7 +60,7 @@ ColumnLayout {
             // TRANSLATORS: %1/%2 = today's max and min temperature, units already included
             return Tr.tr("High %1 • Low %2").arg(Weather.formatTemp(today?.maxTempC)).arg(Weather.formatTemp(today?.minTempC));
         }
-        color: Colours.palette.onSurfaceVariant
+        color: Colours.palette.m3onSurfaceVariant
         font: Tokens.font.body.medium
     }
 }

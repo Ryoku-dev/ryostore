@@ -3,10 +3,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import "../../config"
-import "../../port/core/Scheme"
 import "../../components/controls"
+import "../../services"
 import "items"
-import "services"
 
 PathView {
     id: root
@@ -36,7 +35,7 @@ PathView {
             return 0;
 
         const maxItemsOnScreen = Math.floor(maxWidth / itemWidth);
-        const visible = Math.min(maxItemsOnScreen, Config.launcher.maxWallpapers, count);
+        const visible = Math.min(maxItemsOnScreen, Config.launcher.maxWallpapers, scriptModel.values.length);
 
         if (visible === 2)
             return 1;
@@ -50,19 +49,16 @@ PathView {
 
         readonly property string search: root.search.text.split(" ").slice(1).join(" ")
 
-        values: WallpaperSearch.query(search)
-        onValuesChanged: root.currentIndex = search ? 0 : values.findIndex(w => w.path === Wallpapers.currentCommitted)
+        values: Wallpapers.query(search)
+        onValuesChanged: root.currentIndex = search ? 0 : values.findIndex(w => w.path === Wallpapers.actualCurrent)
     }
 
-    Component.onCompleted: currentIndex = Wallpapers.model.entries.findIndex(w => w.path === Wallpapers.currentCommitted)
-    Component.onDestruction: {
-        Wallpapers.reset();
-        Colours.reset();
-    }
+    Component.onCompleted: currentIndex = Wallpapers.list.findIndex(w => w.path === Wallpapers.actualCurrent)
+    Component.onDestruction: Wallpapers.stopPreview()
 
     onCurrentItemChanged: {
         if (currentItem)
-            Wallpapers.setWallpaper((currentItem as WallpaperItem).modelData.path, false);
+            Wallpapers.preview((currentItem as WallpaperItem).modelData.path);
     }
 
     implicitWidth: Math.min(numItems, count) * itemWidth

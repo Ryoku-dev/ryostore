@@ -3,9 +3,9 @@ import QtQuick.Layouts
 import "../../../port/core"
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/effects"
+import "../../../services"
 
 StyledRect {
     id: root
@@ -19,23 +19,23 @@ StyledRect {
     radius: Tokens.rounding.large
     color: {
         if (root.modelData.type === Toast.Success)
-            return Colours.palette.successContainer;
+            return Colours.palette.m3successContainer;
         if (root.modelData.type === Toast.Warning)
-            return Colours.palette.secondary;
+            return Colours.palette.m3secondary;
         if (root.modelData.type === Toast.Error)
-            return Colours.palette.errorContainer;
-        return Colours.palette.surface;
+            return Colours.palette.m3errorContainer;
+        return Colours.palette.m3surface;
     }
 
     border.width: 1
     border.color: {
-        let colour = Colours.palette.outlineVariant;
+        let colour = Colours.palette.m3outlineVariant;
         if (root.modelData.type === Toast.Success)
-            colour = Colours.palette.success;
+            colour = Colours.palette.m3success;
         if (root.modelData.type === Toast.Warning)
-            colour = Colours.palette.secondaryContainer;
+            colour = Colours.palette.m3secondaryContainer;
         if (root.modelData.type === Toast.Error)
-            colour = Colours.palette.error;
+            colour = Colours.palette.m3error;
         return Qt.alpha(colour, 0.3);
     }
 
@@ -60,12 +60,12 @@ StyledRect {
             radius: Tokens.rounding.large
             color: {
                 if (root.modelData.type === Toast.Success)
-                    return Colours.palette.success;
+                    return Colours.palette.m3success;
                 if (root.modelData.type === Toast.Warning)
-                    return Colours.palette.secondaryContainer;
+                    return Colours.palette.m3secondaryContainer;
                 if (root.modelData.type === Toast.Error)
-                    return Colours.palette.error;
-                return Colours.palette.surfaceContainerHigh;
+                    return Colours.palette.m3error;
+                return Colours.palette.m3surfaceContainerHigh;
             }
 
             implicitWidth: implicitHeight
@@ -78,12 +78,12 @@ StyledRect {
                 text: root.modelData.icon
                 color: {
                     if (root.modelData.type === Toast.Success)
-                        return Colours.palette.onSuccess;
+                        return Colours.palette.m3onSuccess;
                     if (root.modelData.type === Toast.Warning)
-                        return Colours.palette.onSecondaryContainer;
+                        return Colours.palette.m3onSecondaryContainer;
                     if (root.modelData.type === Toast.Error)
-                        return Colours.palette.onError;
-                    return Colours.palette.onSurfaceVariant;
+                        return Colours.palette.m3onError;
+                    return Colours.palette.m3onSurfaceVariant;
                 }
                 fontStyle: Tokens.font.icon.builders.large.scale(1.2).build()
             }
@@ -100,12 +100,12 @@ StyledRect {
                 text: Tr.trMarked(root.modelData.title)
                 color: {
                     if (root.modelData.type === Toast.Success)
-                        return Colours.palette.onSuccessContainer;
+                        return Colours.palette.m3onSuccessContainer;
                     if (root.modelData.type === Toast.Warning)
-                        return Colours.palette.onSecondary;
+                        return Colours.palette.m3onSecondary;
                     if (root.modelData.type === Toast.Error)
-                        return Colours.palette.onErrorContainer;
-                    return Colours.palette.onSurface;
+                        return Colours.palette.m3onErrorContainer;
+                    return Colours.palette.m3onSurface;
                 }
                 font: Tokens.font.title.small
                 elide: Text.ElideRight
@@ -117,12 +117,12 @@ StyledRect {
                 text: Tr.trMarked(root.modelData.message)
                 color: {
                     if (root.modelData.type === Toast.Success)
-                        return Colours.palette.onSuccessContainer;
+                        return Colours.palette.m3onSuccessContainer;
                     if (root.modelData.type === Toast.Warning)
-                        return Colours.palette.onSecondary;
+                        return Colours.palette.m3onSecondary;
                     if (root.modelData.type === Toast.Error)
-                        return Colours.palette.onErrorContainer;
-                    return Colours.palette.onSurface;
+                        return Colours.palette.m3onErrorContainer;
+                    return Colours.palette.m3onSurface;
                 }
                 opacity: 0.8
                 elide: Text.ElideRight

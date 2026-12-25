@@ -1,6 +1,6 @@
 id = "nomarchy"
 name = "Nomarchy"
-version = "1.4.0"
+version = "1.4.1"
 summary = "Omarchy's plugin-driven bar and panels adapted to Ryoku"
 description = "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own."
 license = "MIT"
@@ -26,7 +26,7 @@ modules = ["nomarchy"]
 # bin/activate (core) prepares every part: it runs migrate-settings and seeds shell.json.
 # Commons/Color.qml, in every qml part, reads the active theme's colors.toml by name, and
 # Commons/I18n.qml (and the menu) its strings from the language catalogs.
-shared = ["bin/migrate-settings", "data/config/omarchy/shell.json", "data/themes/*/colors.toml", "data/default/i18n", "data/default/input-methods/indicator.py"]
+shared = ["bin/migrate-settings", "data/config/omarchy/shell.json", "data/themes/*/colors.toml", "data/default/i18n", "data/default/themed", "data/default/input-methods/indicator.py"]
 # Runtime (in every qml part) loads Host, the bar settings, the app library and the OSD
 # plugin by path; Host reads every plugin manifest, and its plugins run the bin helpers.
 barInclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml", "qml/services/AppLibrary.qml", "qml/plugins", "bin"]

@@ -4,10 +4,9 @@ import Quickshell
 import "../../port/components"
 import "../../config"
 import "../../port/i18n"
-import "../../port/core/Scheme"
 import "../../components"
 import "../../components/controls"
-import "../../components/widgets"
+import "../../components/images"
 import "../../services"
 
 ClipRect {
@@ -17,7 +16,7 @@ ClipRect {
 
     implicitHeight: layout.implicitHeight + layout.anchors.margins * 2
     radius: Tokens.rounding.extraLarge
-    color: Colours.tPalette.surfaceContainer
+    color: Colours.tPalette.m3surfaceContainer
 
     FadeImage {
         anchors.fill: parent
@@ -35,7 +34,7 @@ ClipRect {
 
         StyledRect {
             anchors.fill: parent
-            color: Colours.palette.surface
+            color: Colours.palette.m3surface
             opacity: 0.7
         }
 
@@ -59,7 +58,7 @@ ClipRect {
             Layout.fillWidth: true
             animate: true
             text: (Players.active?.trackTitle ?? Tr.tr("Nothing playing")) || Tr.tr("Unknown track")
-            color: Colours.palette.primary
+            color: Colours.palette.m3primary
             horizontalAlignment: Text.AlignHCenter
             font: Tokens.font.title.medium
             elide: Text.ElideRight
@@ -69,7 +68,7 @@ ClipRect {
             Layout.fillWidth: true
             animate: true
             text: (Players.active?.trackArtist ?? Tr.tr("Try playing some music!")) || Tr.tr("Unknown artist")
-            color: Colours.palette.onSurfaceVariant
+            color: Colours.palette.m3onSurfaceVariant
             horizontalAlignment: Text.AlignHCenter
             font: Tokens.font.body.small
             elide: Text.ElideRight
