@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import "../../"
 import "AppMatcherInternal.js" as Internal
 
 Item {
@@ -28,7 +29,7 @@ Item {
     }
 
     function rebuild() {
-        let entries = (typeof DesktopEntries !== "undefined" && DesktopEntries.applications && DesktopEntries.applications.values)
+        let entries = (DesktopEntries.applications && DesktopEntries.applications.values)
             ? DesktopEntries.applications.values : [];
         let byId = {};
         let idKeys = {};
@@ -65,7 +66,7 @@ Item {
         let cidKey = canonicalId(key);
         let tail = cidKey.substring(cidKey.lastIndexOf(".") + 1);
         let id = Internal.lookupKey(key, cidKey, tail);
-        if (id === undefined && typeof DesktopEntries !== "undefined" && typeof DesktopEntries.heuristicLookup === "function") {
+        if (id === undefined && typeof DesktopEntries.heuristicLookup === "function") {
             let found = DesktopEntries.heuristicLookup(String(appId));
             if (found && found.id) id = canonicalId(found.id);
         }
@@ -87,7 +88,7 @@ Item {
     }
 
     Connections {
-        target: (typeof DesktopEntries !== "undefined") ? DesktopEntries : null
+        target: DesktopEntries
         function onApplicationsChanged() {
             Internal.markDirty();
             root.indexChanged();
@@ -133,7 +134,7 @@ Item {
         let ic = String(icon || "");
         if (ic === "") return "";
         if (ic.startsWith("file://") || ic.startsWith("image://") || ic.startsWith("http://") || ic.startsWith("https://")) return ic;
-        if (ic.startsWith("/")) return "file://" + ic;
+        if (ic.startsWith("/")) return Caching.fileUrl(ic);
         return "image://icon/" + ic.replace(/\.(png|svg|xpm|ico)$/i, "");
     }
 
@@ -148,7 +149,7 @@ Item {
     }
 
     Connections {
-        target: (typeof DesktopEntries !== "undefined" && DesktopEntries.applications) ? DesktopEntries.applications : null
+        target: DesktopEntries.applications ? DesktopEntries.applications : null
         function onValuesChanged() {
             Internal.markDirty();
             root.indexChanged();
