@@ -140,6 +140,12 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | CTRL+SHIFT+TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | qs -c shell ipc call minflair toggle &lt;widgetId&gt; | ported | IPC target &#x27;minflair&#x27; (toggle, open, close), live while the minflair bar is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | not ported | excluded | Upstream file outside this port; Ryoku does not ship it. |
+| dynamic / unnamed | not ported | excluded | Upstream file outside this port; Ryoku does not ship it. |
+| dynamic / unnamed | not ported | excluded | Upstream file outside this port; Ryoku does not ship it. |
+| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 
 ## Upstream definitions
 
@@ -243,12 +249,12 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml
 
-- L243 `Shortcut {`; keys: dynamic (0fca8e204bab97e4)
-- L244 `sequence: &quot;/&quot;`; keys: / (62cf04b84e7465ee)
-- L253 `Shortcut {`; keys: dynamic (12a2c333f4b4ca2b)
-- L254 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (4d038f9cb16a1433)
-- L269 `Shortcut {`; keys: dynamic (9ece6487d9d21a5a)
-- L270 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (3fc0c8499ab55146)
+- L246 `Shortcut {`; keys: dynamic (0fca8e204bab97e4)
+- L247 `sequence: &quot;/&quot;`; keys: / (62cf04b84e7465ee)
+- L256 `Shortcut {`; keys: dynamic (12a2c333f4b4ca2b)
+- L257 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (4d038f9cb16a1433)
+- L272 `Shortcut {`; keys: dynamic (9ece6487d9d21a5a)
+- L273 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (3fc0c8499ab55146)
 
 ### config/quickshell/Modules/Settings/Settings.qml
 
@@ -259,15 +265,18 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### config/quickshell/shell.qml
 
+- L23 `IpcHandler {`; keys: dynamic (3c2e50f87d28c743)
+- L39 `IpcHandler {`; keys: dynamic (a3faf875f09dac30)
+- L47 `IpcHandler {`; keys: dynamic (595f15f4372d6fc1)
 
 ### qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml
 
-- L243 `Shortcut {`; keys: dynamic (c77c8cdd89db2368)
-- L244 `sequence: &quot;/&quot;`; keys: / (bd217b8a30469889)
-- L253 `Shortcut {`; keys: dynamic (8bb612588bc36af4)
-- L254 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (bb4d761564bb4ba5)
-- L269 `Shortcut {`; keys: dynamic (8040dd623c0a1e6b)
-- L270 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (549eb932e329906f)
+- L246 `Shortcut {`; keys: dynamic (c77c8cdd89db2368)
+- L247 `sequence: &quot;/&quot;`; keys: / (bd217b8a30469889)
+- L256 `Shortcut {`; keys: dynamic (8bb612588bc36af4)
+- L257 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (bb4d761564bb4ba5)
+- L272 `Shortcut {`; keys: dynamic (8040dd623c0a1e6b)
+- L273 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (549eb932e329906f)
 
 ### qml/Modules/Settings/Settings.qml
 
@@ -279,3 +288,12 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/components/bar/minflair/Main.qml
 
 - L43 `IpcHandler {`; keys: dynamic (fc9a5e4833f41aae)
+
+### qml/Core/Windows/DeploymentNotice.qml
+
+- L30 `IpcHandler {`; keys: dynamic (d4a16179fc171141)
+
+### qml/Core/Windows/DeploymentNoticeContent.qml
+
+- L85 `Shortcut {`; keys: dynamic (9f0fcbddada510bb)
+- L87 `sequence: &quot;Escape&quot;`; keys: ESCAPE (03cee79d64fffaa1)

@@ -5,6 +5,7 @@ import shell.barkit as Kit
 import Quickshell.Io
 import Quickshell.Wayland
 import "../../Core"
+import "../../Core/Components"
 import "../../Core/Services"
 import "."
 import "Components"
@@ -83,11 +84,15 @@ PanelWindow {
         }
     }
 
-    WlrLayershell.layer: WlrLayer.Top
+    WlrLayershell.layer: CompositorService.isNiri && needsFocus ? WlrLayer.Overlay : WlrLayer.Top
     WlrLayershell.exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.keyboardFocus: needsFocus ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus: {
+        if (!needsFocus)
+            return WlrKeyboardFocus.None;
+
+        return CompositorService.isHyprland ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.Exclusive;
+    }
     color: "transparent"
-    focusable: needsFocus
     Component.onCompleted: {
         activeBarStyle = SettingsService.barStyle;
     }
@@ -350,12 +355,29 @@ PanelWindow {
         layer.effect: MultiEffect {
             shadowEnabled: true
             shadowColor: Theme.shadow
-            blurMax: HyprlandService.hyprShadowRange * 2
+            blurMax: CompositorService.shellShadowRange * 2
             shadowBlur: 1
             shadowVerticalOffset: 0
             shadowHorizontalOffset: 0
         }
 
+    }
+
+    BackgroundEffect.blurRegion: CompositorService.isNiri ? islandBlur : null
+
+    property Region islandBlur: Region {
+        SurfaceBlurRegion {
+            surfaceItem: barStrip.currentStyleItem?.leftBlurItem ?? null
+            cornerRadius: surfaceItem?.radius ?? 0
+        }
+        SurfaceBlurRegion {
+            surfaceItem: barStrip.currentStyleItem?.centerBlurItem ?? null
+            cornerRadius: surfaceItem?.radius ?? 0
+        }
+        SurfaceBlurRegion {
+            surfaceItem: barStrip.currentStyleItem?.rightBlurItem ?? null
+            cornerRadius: surfaceItem?.radius ?? 0
+        }
     }
 
     mask: Region {

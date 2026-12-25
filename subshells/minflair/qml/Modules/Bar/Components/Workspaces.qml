@@ -110,7 +110,7 @@ Item {
         spacing: root.dotSpacing
 
         Repeater {
-            model: SettingsService.numberOfWorkspaces
+            model: root.usesNumberedWorkspaces ? SettingsService.numberOfWorkspaces : root.workspaces.length
 
             Item {
                 id: wsSlot

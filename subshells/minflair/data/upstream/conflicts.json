@@ -1,0 +1,252 @@
+{
+  "conflicts": [
+    {
+      "kind": "store",
+      "path": "config/quickshell/Core/Services/CompositorService.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/minflair\", \"check\": \"compositor\", \"file\": \"qml/Core/Services/CompositorService.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/Core/Services/CompositorService.qml"
+    },
+    {
+      "kind": "store",
+      "path": "config/quickshell/Core/Services/Compositors/HyprlandBackend.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (import Quickshell.Hyprland); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/minflair\", \"check\": \"compositor\", \"file\": \"qml/Core/Services/Compositors/HyprlandBackend.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/Core/Services/Compositors/HyprlandBackend.qml"
+    },
+    {
+      "kind": "store",
+      "path": "config/quickshell/Core/Services/Compositors/HyprlandPanelFocusGrab.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (import Quickshell.Hyprland); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/minflair\", \"check\": \"compositor\", \"file\": \"qml/Core/Services/Compositors/HyprlandPanelFocusGrab.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/Core/Services/Compositors/HyprlandPanelFocusGrab.qml"
+    },
+    {
+      "kind": "store",
+      "path": "config/quickshell/Core/Services/Compositors/NiriBackend.qml",
+      "reason": "not allowed by the store's checks: calls niri directly (niri msg); declare requires.windowManager = \"niri\", gate the part that reaches it on niri and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/minflair\", \"check\": \"compositor\", \"file\": \"qml/Core/Services/Compositors/NiriBackend.qml\", \"key\": \"niri\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/Core/Services/Compositors/NiriBackend.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "config/quickshell/Core/Windows/WidgetLoader.qml",
+      "places": [
+        {
+          "line": 15,
+          "upstream": "    readonly property bool shouldLoadWindow: enabled && !AppState.isBarOverlayWidget(widgetId)\n",
+          "was": "    readonly property bool isBarOverlayHandled: AppState.isBarOverlayWidget(widgetId)\n    readonly property bool isIslandHandled: !DisplayProfileService.gameModeActive && SettingsService.barIslandMode && isBarOverlayHandled\n    readonly property bool isConvexHandled: !DisplayProfileService.gameModeActive && SettingsService.barConvexMode && isBarOverlayHandled\n    readonly property bool isGamingHandled: DisplayProfileService.gameModeActive && isBarOverlayHandled\n    readonly property bool shouldLoadWindow: enabled && !isIslandHandled && !isConvexHandled && !isGamingHandled\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/Core/Windows/WidgetLoader.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "config/quickshell/Modules/Bar/BarOverlayWindow.qml",
+      "places": [
+        {
+          "line": 130,
+          "upstream": "    Process {\n        id: slurpCheckProcess\n\n        command: [\"sh\", \"-c\", \"pidof slurp\"]\n        onExited: (exitCode) => {\n            if (exitCode !== 0) {\n                if (activeHost && activeHost.isOpen)\n                    activeHost.close();\n\n            }\n        }\n    }\n\n    PanelFocusGrab {\n        panel: root\n        needsFocus: root.needsFocus\n",
+          "was": "    Process {\n        id: slurpCheckProcess\n\n        command: [\"sh\", \"-c\", \"pidof slurp\"]\n        onExited: {\n            if (exitCode !== 0) {\n                if (activeHost && activeHost.isOpen)\n                    activeHost.close();\n\n            }\n        }\n    }\n\n    HyprlandFocusGrab {\n        id: surfaceFocusGrab\n\n        active: root.focusable\n        windows: [root]\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/Modules/Bar/BarOverlayWindow.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "config/quickshell/Modules/Bar/Components/Workspaces.qml",
+      "places": [
+        {
+          "line": 20,
+          "upstream": "    readonly property bool usesNumberedWorkspaces: CompositorService.isHyprland\n    readonly property string outputName: QsWindow.window?.screen?.name ?? \"\"\n    readonly property var workspaces: CompositorService.workspacesForOutput(outputName)\n    readonly property var activeWsId: CompositorService.activeWorkspaceForOutput(outputName)\n    readonly property int maxOccupiedWsId: workspaces.reduce((maxId, workspace) => {\n        return workspace.hasWindows ? Math.max(maxId, workspace.position) : maxId;\n    }, 1)\n",
+          "was": "    readonly property int activeWsId: Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : 1\n    readonly property int maxOccupiedWsId: {\n        let maxId = 1;\n        if (Hyprland.workspaces && Hyprland.workspaces.values) {\n            const list = Hyprland.workspaces.values;\n            for (let i = 0; i < list.length; i++) {\n                const ws = list[i];\n                if (!ws || ws.id <= 0)\n                    continue;\n\n                let hasWins = false;\n                if (ws.toplevels && ws.toplevels.values && ws.toplevels.values.length > 0)\n                    hasWins = true;\n\n                if (!hasWins && Hyprland.toplevels && Hyprland.toplevels.values)\n                    hasWins = Hyprland.toplevels.values.some((top) => {\n                    return top && top.workspace && top.workspace.id === ws.id;\n                });\n\n                if (hasWins && ws.id > maxId)\n                    maxId = ws.id;\n\n            }\n        }\n        if (Hyprland.toplevels && Hyprland.toplevels.values) {\n            for (let j = 0; j < Hyprland.toplevels.values.length; j++) {\n                const top = Hyprland.toplevels.values[j];\n                if (top && top.workspace && top.workspace.id > maxId)\n                    maxId = top.workspace.id;\n\n            }\n        }\n        return maxId;\n    }\n"
+        },
+        {
+          "line": 63,
+          "upstream": "        if (activeWsId === null || wheel.angleDelta.y === 0)\n            return;\n\n        const direction = wheel.angleDelta.y > 0 ? -1 : 1;\n        if (usesNumberedWorkspaces) {\n            const targetId = activeWsId + direction;\n            if (targetId >= 1 && targetId <= 10)\n                CompositorService.focusWorkspace(targetId);\n        } else {\n            const activeIndex = workspaces.findIndex(workspace => workspace.id === activeWsId);\n            const target = workspaces[activeIndex + direction];\n            if (activeIndex >= 0 && target)\n                CompositorService.focusWorkspace(target.id);\n        }\n",
+          "was": "        const currentId = Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : 1;\n        const targetId = wheel.angleDelta.y > 0 ? (currentId - 1) : (currentId + 1);\n        if (targetId >= 1 && targetId <= 10)\n            Hyprland.dispatch('hl.dsp.focus({workspace=' + targetId + '})');\n\n"
+        },
+        {
+          "line": 118,
+          "upstream": "                readonly property var workspace: root.usesNumberedWorkspaces\n                    ? root.workspaces.find(entry => entry.position === index + 1)\n                    : root.workspaces[index]\n                readonly property var wsId: root.usesNumberedWorkspaces ? index + 1 : workspace?.id\n                readonly property bool isVisibleSlot: !root.usesNumberedWorkspaces || wsId <= root.visibleWorkspaceCount\n",
+          "was": "                readonly property int wsId: index + 1\n                readonly property bool isVisibleSlot: wsId <= root.visibleWorkspaceCount\n                readonly property var workspace: Hyprland.workspaces.values.find((ws) => {\n                    return ws.id === wsId;\n                })\n"
+        },
+        {
+          "line": 122,
+          "upstream": "                readonly property bool hasWindows: workspace?.hasWindows ?? false\n",
+          "was": "                readonly property bool hasActualWindows: {\n                    if (workspace && workspace.toplevels && workspace.toplevels.values) {\n                        if (workspace.toplevels.values.length > 0)\n                            return true;\n\n                    }\n                    if (Hyprland.toplevels && Hyprland.toplevels.values)\n                        return Hyprland.toplevels.values.some((top) => {\n                        return top && top.workspace && top.workspace.id === wsId;\n                    });\n\n                    return false;\n                }\n                readonly property bool hasWindows: hasActualWindows\n"
+        },
+        {
+          "line": 182,
+          "upstream": "                    onClicked: CompositorService.focusWorkspace(wsSlot.wsId)\n",
+          "was": "                    onClicked: Hyprland.dispatch('hl.dsp.focus({workspace=' + wsSlot.wsId + '})')\n"
+        }
+      ],
+      "reason": "5 place(s) where both sides changed the same lines",
+      "target": "qml/Modules/Bar/Components/Workspaces.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexDesktop.qml",
+      "places": [
+        {
+          "line": 28,
+          "upstream": "    // Niri places true fullscreen above the top layer. Let it decide when\n    // to cover the frame because windowed fullscreen shares the Wayland flag.\n    property bool hasFullscreen: CompositorService.isHyprland\n        && CompositorService.focusedWorkspaceHasFullscreen && HyprlandService.isTrueFullscreen\n",
+          "was": "    property bool hasFullscreen: (Hyprland.focusedWorkspace && Hyprland.focusedWorkspace.hasFullscreen) ? HyprlandService.isTrueFullscreen : false\n"
+        },
+        {
+          "line": 75,
+          "upstream": "    Process {\n        id: slurpCheckProcess\n\n        command: [\"sh\", \"-c\", \"pidof slurp\"]\n        onExited: (exitCode) => {\n            if (exitCode !== 0) {\n                if (AppState.activeWidget !== \"\")\n                    AppState.activeWidget = \"\";\n\n            }\n        }\n    }\n\n    PanelFocusGrab {\n        panel: root\n        needsFocus: root.needsFocus\n",
+          "was": "    Process {\n        id: slurpCheckProcess\n\n        command: [\"sh\", \"-c\", \"pidof slurp\"]\n        onExited: {\n            if (exitCode !== 0) {\n                if (AppState.activeWidget !== \"\")\n                    AppState.activeWidget = \"\";\n\n            }\n        }\n    }\n\n    HyprlandFocusGrab {\n        id: surfaceFocusGrab\n\n        active: root.focusable\n        windows: [root]\n"
+        }
+      ],
+      "reason": "2 place(s) where both sides changed the same lines",
+      "target": "qml/Modules/Bar/Styles/Convex/ConvexDesktop.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+      "places": [
+        {
+          "line": 291,
+          "upstream": "        command: [\"python3\", Quickshell.shellDir + \"/Modules/KeybindsCheatSheet/scripts/\" + (CompositorService.isNiri ? \"parse_niri_keybinds.py\" : \"parse_keybinds.py\")]\n",
+          "was": "        command: [\"python3\", Quickshell.shellDir + \"/Modules/KeybindsCheatSheet/scripts/parse_keybinds.py\"]\n"
+        },
+        {
+          "line": 293,
+          "upstream": "            if (exitCode !== 0) {\n                root.keybindError = \"Could not load keyboard shortcuts.\";\n                console.error(keybindStderr.text.trim() || root.keybindError);\n                return;\n            }\n            try {\n                const rawData = JSON.parse(keybindOutput.text);\n                root.keybindData = root.processKeybindData(rawData);\n                if (!root.categories.includes(root.selectedCategory))\n                    root.selectCategory(\"All\");\n            } catch (error) {\n                root.keybindError = \"Could not read keyboard shortcuts.\";\n                console.error(root.keybindError + \" \" + error);\n",
+          "was": "            if (exitCode === 0) {\n                try {\n                    let rawData = JSON.parse(hyprOutput.text);\n                    root.hyprlandData = processKeybindData(rawData);\n                } catch (e) {\n                    console.error(\"Error parsing Hyprland keybinds: \" + e);\n                }\n"
+        }
+      ],
+      "reason": "2 place(s) where both sides changed the same lines",
+      "target": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "config/quickshell/Modules/Launcher/LauncherContent.qml",
+      "places": [
+        {
+          "line": 246,
+          "upstream": "",
+          "was": "    // Launch through the compositor, exactly like the Hyprland keybinds do.\n    // A child started by the shell itself can die together with the closing\n    // window, which is why terminal apps never showed up before.\n    function launchShell(command) {\n        if (!command)\n            return ;\n\n        let request = Hyprland.usingLua ? \"hl.dsp.exec_cmd(\" + JSON.stringify(command) + \")\" : \"exec \" + command;\n        Hyprland.dispatch(request);\n    }\n\n"
+        },
+        {
+          "line": 273,
+          "upstream": "        CompositorService.launchShell(command);\n",
+          "was": "        launchShell(command);\n"
+        },
+        {
+          "line": 285,
+          "upstream": "        let quoted = shellQuote(url);\n        let exec = browserExec();\n        if (!exec) {\n            CompositorService.launchShell(\"xdg-open \" + quoted);\n            return ;\n        }\n        let command = exec;\n        if (/%[uU]/.test(command))\n            command = command.replace(/%[uU]/g, quoted);\n        else\n            command = command + \" \" + quoted;\n        // Drop any other field code the desktop entry may carry (%f, %i...).\n        command = command.replace(/%[a-zA-Z]/g, \"\").trim();\n        CompositorService.launchShell(command);\n",
+          "was": "        let quoted = shellQuote(url);\n        let exec = browserExec();\n        if (!exec) {\n            launchShell(\"xdg-open \" + quoted);\n            return ;\n        }\n        let command = exec;\n        if (/%[uU]/.test(command))\n            command = command.replace(/%[uU]/g, quoted);\n        else\n            command = command + \" \" + quoted;\n        // Drop any other field code the desktop entry may carry (%f, %i...).\n        command = command.replace(/%[a-zA-Z]/g, \"\").trim();\n        launchShell(command);\n"
+        },
+        {
+          "line": 308,
+          "upstream": "            CompositorService.launchShell(\"kitty --hold -e sh -c \" + shellQuote(item.command));\n",
+          "was": "            launchShell(\"kitty --hold -e sh -c \" + shellQuote(item.command));\n"
+        },
+        {
+          "line": 367,
+          "upstream": "        if (AppState.launcherApps && AppState.launcherApps.length > 0) {\n            root.allApps = AppState.launcherApps;\n            buildResults(\"\");\n        } else {\n            loadAppsProc.running = true;\n        }\n        initialFocusItem.forceActiveFocus();\n",
+          "was": "        if (AppState.launcherApps && AppState.launcherApps.length > 0) {\n            root.allApps = AppState.launcherApps;\n            buildResults(\"\");\n        } else {\n            loadAppsProc.running = true;\n        }\n        searchField.forceActiveFocus();\n"
+        }
+      ],
+      "reason": "5 place(s) where both sides changed the same lines",
+      "target": "qml/Modules/Launcher/LauncherContent.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "config/quickshell/Modules/ScreenCapture/ScreenCaptureContent.qml",
+      "places": [
+        {
+          "line": 90,
+          "upstream": "        let scriptPath = Quickshell.shellDir + \"/Modules/ScreenCapture/scripts/screenshot.sh\";\n",
+          "was": "        let scriptPath = Quickshell.shellDir + \"/Modules/ScreenCapture/scripts/screenshot.sh\";\n        Quickshell.execDetached([\"bash\", scriptPath, mode]);\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/Modules/ScreenCapture/ScreenCaptureContent.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "config/quickshell/Modules/Settings/EffectsSettings/EffectsSettings.qml",
+      "places": [
+        {
+          "line": 43,
+          "upstream": "        visible: !CompositorService.isNiri\n        icon: \"hyprland\"\n",
+          "was": "        icon: \"hyprland\"\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/Modules/Settings/EffectsSettings/EffectsSettings.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "config/quickshell/Modules/Settings/InputAndClipboardSettings/InputAndClipboardSettings.qml",
+      "places": [
+        {
+          "line": 87,
+          "upstream": "                    SvgIconButton {\n                        icon: \"trash\"\n                        visible: root.enabledLayouts.length > 1\n                        onClicked: root.saveLayouts(root.enabledLayouts.filter(code => code !== modelData))\n                    }\n",
+          "was": "                    SvgIconButton {\n                        icon: \"trash\"\n                        visible: SettingsService.enabledKbLayouts.length > 1\n                        onClicked: {\n                            let layouts = [...SettingsService.enabledKbLayouts];\n                            let idx = layouts.indexOf(modelData);\n                            if (idx !== -1) {\n                                layouts.splice(idx, 1);\n                                SettingsService.enabledKbLayouts = layouts;\n                            }\n                        }\n                    }\n"
+        },
+        {
+          "line": 101,
+          "upstream": "                let code = root.layoutDefinitions[index - 1].code;\n                if (!root.enabledLayouts.includes(code))\n                    root.saveLayouts(root.enabledLayouts.concat(code));\n\n                currentIndex = Qt.binding(() => 0);\n",
+          "was": "                let code = root.layoutDefinitions[index - 1].code;\n                if (SettingsService.enabledKbLayouts.indexOf(code) === -1) {\n                    let layouts = [...SettingsService.enabledKbLayouts];\n                    layouts.push(code);\n                    SettingsService.enabledKbLayouts = layouts;\n                }\n\n                currentIndex = Qt.binding(() => 0);\n"
+        }
+      ],
+      "reason": "2 place(s) where both sides changed the same lines",
+      "target": "qml/Modules/Settings/InputAndClipboardSettings/InputAndClipboardSettings.qml"
+    },
+    {
+      "items": [
+        "IPC target deploymentNotice in qml/Core/Windows/DeploymentNotice.qml"
+      ],
+      "kind": "shortcut",
+      "path": "data/keybindings.json",
+      "reason": "1 new global shortcut or IPC name(s) need a decision",
+      "target": "data/keybindings.json"
+    },
+    {
+      "items": [
+        "appliedNiriProfile (used by qml/Modules/Settings/Components/NiriSettings.qml)",
+        "applyNiriProfile (used by qml/Modules/ControlCenter/Widgets/QuickSettings/Components/GameModeControl.qml, qml/Modules/Settings/Components/NiriSettings.qml)",
+        "niriProfileError (used by qml/Modules/ControlCenter/Widgets/QuickSettings/Components/GameModeControl.qml, qml/Modules/Settings/Components/NiriSettings.qml)"
+      ],
+      "kind": "adapter",
+      "path": "config/quickshell/Core/Services/DisplayProfileService.qml",
+      "reason": "the Ryoku adapter lacks 3 member(s) that merged files now use",
+      "target": "qml/Core/Services/DisplayProfileService.qml"
+    },
+    {
+      "items": [
+        "niriState (used by qml/Modules/ScreenCapture/ScreenCaptureContent.qml)",
+        "pending (used by qml/Modules/ScreenCapture/ScreenCaptureContent.qml)"
+      ],
+      "kind": "adapter",
+      "path": "config/quickshell/Core/Services/RecorderService.qml",
+      "reason": "the Ryoku adapter lacks 2 member(s) that merged files now use",
+      "target": "qml/Core/Services/RecorderService.qml"
+    },
+    {
+      "items": [
+        "niriShellAnimationSpeed (used by qml/Modules/Settings/Components/NiriSettings.qml)",
+        "niriShellShadow (used by qml/Modules/Settings/Components/NiriSettings.qml)",
+        "niriShellShadowRange (used by qml/Modules/Settings/Components/NiriSettings.qml)",
+        "niriShellShadowSpread (used by qml/Modules/Settings/Components/NiriSettings.qml)"
+      ],
+      "kind": "adapter",
+      "path": "config/quickshell/Core/Services/SettingsService.qml",
+      "reason": "the Ryoku adapter lacks 4 member(s) that merged files now use",
+      "target": "qml/Core/Services/SettingsService.qml"
+    },
+    {
+      "items": [
+        "saveScheme (used by qml/Modules/Settings/Components/NiriSettings.qml)"
+      ],
+      "kind": "adapter",
+      "path": "config/quickshell/Core/Theme.qml",
+      "reason": "the Ryoku adapter lacks 1 member(s) that merged files now use",
+      "target": "qml/Core/Theme.qml"
+    }
+  ],
+  "schema": 1
+}

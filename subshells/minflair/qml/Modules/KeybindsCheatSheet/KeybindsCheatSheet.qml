@@ -5,40 +5,42 @@ import Quickshell
 import Quickshell.Io
 import "../../Core"
 import "../../Core/Components"
+import "../../Core/Services"
 import "../../Core/Windows"
 import "Components"
 
 AppWindow {
     id: root
 
-    property var hyprlandData: []
+    property var keybindData: []
+    property string keybindError: ""
     property string searchText: ""
     property string selectedCategory: "All"
     readonly property alias searchField: keybindsHeader.searchField
     property var categories: {
         let cats = ["All"];
-        for (let i = 0; i < hyprlandData.length; i++) {
-            if (cats.indexOf(hyprlandData[i].section) === -1)
-                cats.push(hyprlandData[i].section);
+        for (let i = 0; i < keybindData.length; i++) {
+            if (cats.indexOf(keybindData[i].section) === -1)
+                cats.push(keybindData[i].section);
 
         }
         return cats;
     }
     property int totalKeybinds: {
         let count = 0;
-        for (let i = 0; i < hyprlandData.length; i++) {
-            count += hyprlandData[i].bindCount || 0;
+        for (let i = 0; i < keybindData.length; i++) {
+            count += keybindData[i].bindCount || 0;
         }
         return count;
     }
     property var computedBinds: {
-        if (hyprlandData.length === 0)
+        if (keybindData.length === 0)
             return [];
 
         let matches = [];
         let lowerSearch = searchText.toLowerCase();
-        for (let i = 0; i < hyprlandData.length; i++) {
-            let cat = hyprlandData[i];
+        for (let i = 0; i < keybindData.length; i++) {
+            let cat = keybindData[i];
             if (selectedCategory !== "All" && cat.section !== selectedCategory)
                 continue;
 
@@ -102,9 +104,9 @@ AppWindow {
     }
 
     function categoryBindCount(catName) {
-        for (let i = 0; i < hyprlandData.length; i++) {
-            if (hyprlandData[i].section === catName)
-                return hyprlandData[i].bindCount || 0;
+        for (let i = 0; i < keybindData.length; i++) {
+            if (keybindData[i].section === catName)
+                return keybindData[i].bindCount || 0;
 
         }
         return 0;
@@ -146,8 +148,9 @@ AppWindow {
     }
 
     function loadKeybinds() {
-        hyprlandData = [];
-        hyprProc.running = true;
+        keybindData = [];
+        keybindError = "";
+        keybindProcess.running = true;
     }
 
     function processKeybindData(rawData) {
@@ -283,7 +286,7 @@ AppWindow {
     }
 
     Process {
-        id: hyprProc
+        id: keybindProcess
 
         command: ["ryoku-hub", "keybinds"]
         onExited: function(exitCode) {
@@ -298,7 +301,11 @@ AppWindow {
         }
 
         stdout: StdioCollector {
-            id: hyprOutput
+            id: keybindOutput
+        }
+
+        stderr: StdioCollector {
+            id: keybindStderr
         }
 
     }
@@ -326,6 +333,14 @@ AppWindow {
                 id: keybindsHeader
 
                 keybindsRoot: root
+            }
+
+            ThemedText {
+                Layout.fillWidth: true
+                Layout.margins: Constants.sizeLg
+                text: root.keybindError
+                visible: text !== ""
+                wrapMode: Text.Wrap
             }
 
             Item {

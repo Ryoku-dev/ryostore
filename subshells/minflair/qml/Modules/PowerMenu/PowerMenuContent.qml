@@ -11,6 +11,7 @@ Item {
     id: root
 
     property var widget: null
+    readonly property string lockScript: Quickshell.shellDir + "/Scripts/system/lock-session.sh"
     property var menuModel: [{
         "id": "lock",
         "label": "Lock",

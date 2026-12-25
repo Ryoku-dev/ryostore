@@ -19,7 +19,7 @@ Item {
     property string searchText: ""
     property var allApps: []
     property var results: []
-    property alias initialFocusItem: searchField
+    property alias initialFocusItem: searchField.textField
     property int maxVisibleItems: 7
     readonly property bool isSearching: searchField.text.trim() !== ""
     readonly property string emptyStateText: {
