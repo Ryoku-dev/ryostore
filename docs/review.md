@@ -17,7 +17,7 @@ what each check does, and how to run an item natively.
 - `item.toml`: known fields only, types, id equals the folder, semantic version, SPDX-style licence, `https://` upstream, colours, `listed`, `downloadPaused` with its reason, `[requires]` values, `[shell]` values including `owns`, `ownsSetting` and `hubEditor`, contribution fields and unique ids;
 - the fixed folder layout ([items.md](items.md#folder-layout)); entries and option folders under `qml/`, scripts under `bin/` and executable; every `[shell] modules` root has a `qmldir`;
 - `preview.webp` is a 1920x1080 WebP; every referenced file exists inside the item; desktop-widget rosters are arrays of valid records;
-- the import gate ([shells.md](shells.md#imports)): module imports are platform, own or declared modules, `qs` is never used, relative imports and `.js` includes stay inside the item, and an unqualified `shell.services` import does not collide with a local type;
+- the import gate ([shells.md](shells.md#imports)): every module is one a fresh Ryoku has, the item's own, or a declared one the item loads without, `qs` is never used, relative imports and `.js` includes stay inside the item, and an unqualified `shell.services` import does not collide with a local type;
 - the security screen: no symlinks or special files, no compiled executables, no private keys or tokens, no privilege escalation in shell scripts, file count and size limits;
 - the behaviour checks below, for subshells;
 - `measurements/<id>.json`: a full lab run whose tier matches its delta and whose delta matches its absolute numbers, not newer than the item, with no leftover processes, and no record without an item. A missing or older one is pending, and `tools/stable.py check` refuses a stable pin without one.
