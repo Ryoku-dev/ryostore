@@ -1,0 +1,95 @@
+{
+  "conflicts": [
+    {
+      "path": "config/quickshell/Core/Services/CompositorService.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/minflair\", \"check\": \"compositor\", \"file\": \"qml/Core/Services/CompositorService.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/Core/Services/CompositorService.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Services/Compositors/HyprlandBackend.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (import Quickshell.Hyprland); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/minflair\", \"check\": \"compositor\", \"file\": \"qml/Core/Services/Compositors/HyprlandBackend.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/Core/Services/Compositors/HyprlandBackend.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Services/Compositors/HyprlandPanelFocusGrab.qml",
+      "reason": "not allowed by the store's checks: calls hyprland directly (import Quickshell.Hyprland); declare requires.windowManager = \"hyprland\", gate the part that reaches it on hyprland and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/minflair\", \"check\": \"compositor\", \"file\": \"qml/Core/Services/Compositors/HyprlandPanelFocusGrab.qml\", \"key\": \"hyprland\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/Core/Services/Compositors/HyprlandPanelFocusGrab.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Services/Compositors/NiriBackend.qml",
+      "reason": "not allowed by the store's checks: calls niri directly (niri msg); declare requires.windowManager = \"niri\", gate the part that reaches it on niri and list the file in its paths, use the Wm facade, or gate the call on the running compositor and list {\"item\": \"subshells/minflair\", \"check\": \"compositor\", \"file\": \"qml/Core/Services/Compositors/NiriBackend.qml\", \"key\": \"niri\"} with a reason in tools/behaviour-allowlist.json",
+      "target": "qml/Core/Services/Compositors/NiriBackend.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Windows/DeploymentNotice.qml",
+      "reason": "1 global shortcut/IPC definition(s) need a ported or excluded decision in data/keybindings.json",
+      "target": "qml/Core/Windows/DeploymentNotice.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Windows/WidgetLoader.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Core/Windows/WidgetLoader.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/Bar/BarOverlayWindow.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/Bar/BarOverlayWindow.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/Bar/Components/Workspaces.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/Bar/Components/Workspaces.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexDesktop.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/Bar/Styles/Convex/ConvexDesktop.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/Launcher/LauncherContent.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/Launcher/LauncherContent.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/PowerMenu/PowerMenuContent.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/PowerMenu/PowerMenuContent.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/ScreenCapture/ScreenCaptureContent.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/ScreenCapture/ScreenCaptureContent.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/Settings/EffectsSettings/EffectsSettings.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/Settings/EffectsSettings/EffectsSettings.qml"
+    },
+    {
+      "path": "config/quickshell/Modules/Settings/InputAndClipboardSettings/InputAndClipboardSettings.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/Modules/Settings/InputAndClipboardSettings/InputAndClipboardSettings.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Services/DisplayProfileService.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: appliedNiriProfile (used by qml/Modules/Settings/Components/NiriSettings.qml); applyNiriProfile (used by qml/Modules/ControlCenter/Widgets/QuickSettings/Components/GameModeControl.qml, qml/Modules/Settings/Components/NiriSettings.qml); niriProfileError (used by qml/Modules/ControlCenter/Widgets/QuickSettings/Components/GameModeControl.qml, qml/Modules/Settings/Components/NiriSettings.qml)",
+      "target": "qml/Core/Services/DisplayProfileService.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Services/SettingsService.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: niriShellAnimationSpeed (used by qml/Modules/Settings/Components/NiriSettings.qml); niriShellShadow (used by qml/Modules/Settings/Components/NiriSettings.qml); niriShellShadowRange (used by qml/Modules/Settings/Components/NiriSettings.qml); niriShellShadowSpread (used by qml/Modules/Settings/Components/NiriSettings.qml)",
+      "target": "qml/Core/Services/SettingsService.qml"
+    },
+    {
+      "path": "config/quickshell/Core/Theme.qml",
+      "reason": "the Ryoku adapter lacks what merged files now use: saveScheme (used by qml/Modules/Settings/Components/NiriSettings.qml)",
+      "target": "qml/Core/Theme.qml"
+    }
+  ],
+  "schema": 1
+}
