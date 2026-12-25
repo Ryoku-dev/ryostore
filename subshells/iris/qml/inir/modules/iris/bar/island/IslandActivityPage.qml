@@ -23,7 +23,7 @@ ColumnLayout {
     // Jobs that just ended stay a moment (LiveActivities.retireMs) so the page does not jump when one finishes.
     readonly property var jobs: LiveActivities.list.slice().sort((a, b) => b.started - a.started)
     readonly property bool timing: page.island.timerKind.length > 0
-    readonly property bool privacy: Privacy.anyActive
+    readonly property bool privacy: page.island.privacyLive
     // Under Nothing: one signal, dots, Dot figures. Under Apple each block wears its colour and a capsule bar.
     readonly property bool nothing: page.island.nothingLook
 
@@ -51,13 +51,11 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: Math.round(10 * page.d)
 
-        Rectangle {
+        IrisHairline {
             visible: !block.first
             Layout.fillWidth: true
             Layout.topMargin: Math.round(4 * page.d)
             Layout.bottomMargin: Math.round(4 * page.d)
-            implicitHeight: 1
-            color: IrisStyle.hairline
         }
         RowLayout {
             Layout.fillWidth: true
@@ -300,7 +298,7 @@ ColumnLayout {
             glyph: "stop"
             Accessible.name: Translation.tr("Stop")
             onClicked: {
-                Quickshell.execDetached(["ryoku-shell", "record", "stop"])
+                Quickshell.execDetached(Directories.recordCommand.concat(["ryoku-shell", "record", "stop"]))
                 RecorderStatus.scheduleQuickCheck()
             }
         }
@@ -427,18 +425,16 @@ ColumnLayout {
         visible: page.privacy
         Layout.fillWidth: true
         spacing: Math.round(10 * page.d)
-        Rectangle {
+        IrisHairline {
             visible: page.island.recording || page.timing || page.jobs.length > 0
             Layout.fillWidth: true
             Layout.topMargin: Math.round(liveGrid.useful ? 12 : 4) * page.d
             Layout.bottomMargin: Math.round(4 * page.d)
-            implicitHeight: 1
-            color: IrisStyle.hairline
         }
         IrisLabel { text: Translation.tr("In use") }
 
         Use {
-            active: Privacy.micActive
+            active: page.island.micTile
             tint: IrisStyle.identity.orange
             what: Translation.tr("Microphone")
             who: Privacy.micApps.join(", ")
@@ -449,7 +445,7 @@ ColumnLayout {
             }
         }
         Use {
-            active: Privacy.cameraActive
+            active: page.island.cameraTile
             tint: IrisStyle.identity.green
             what: Translation.tr("Camera")
             who: Privacy.cameraApps.join(", ")

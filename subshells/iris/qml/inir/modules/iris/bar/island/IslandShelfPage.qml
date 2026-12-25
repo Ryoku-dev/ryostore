@@ -198,36 +198,18 @@ ColumnLayout {
     Timer { id: copiedLapse; interval: 1200; onTriggered: page.justCopied = "" }
 
     // Nothing here yet: what lands on the shelf and how, where the tiles would be.
-    ColumnLayout {
+    IrisEmpty {
         visible: page.shown.length === 0
         Layout.fillWidth: true
-        Layout.topMargin: Math.round(18 * page.d)
+        Layout.topMargin: Math.round(8 * page.d)
         Layout.bottomMargin: Math.round(18 * page.d)
-        spacing: Math.round(6 * page.d)
-        MaterialSymbol {
-            Layout.alignment: Qt.AlignHCenter
-            text: Shelf.filter === "shots" ? "screenshot_region" : Shelf.filter === "copied" ? "content_paste" : Shelf.filter === "files" ? "draft" : "inventory_2"
-            iconSize: Math.round(30 * page.d)
-            color: IrisStyle.textTertiary
-        }
-        IrisText {
-            Layout.alignment: Qt.AlignHCenter
-            text: Shelf.filter === "shots" ? Translation.tr("Screenshot history is unavailable")
-                : Shelf.filter === "copied" ? Translation.tr("Nothing copied yet")
-                : Shelf.filter === "files" ? Translation.tr("No files yet") : Translation.tr("The shelf is empty")
-            color: IrisStyle.text
-            font.pixelSize: IrisStyle.typeBody
-            font.weight: IrisStyle.weight(Font.DemiBold)
-        }
-        IrisText {
-            Layout.fillWidth: true
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap
-            text: Shelf.filter === "shots" ? Translation.tr("Ryoku does not provide screenshot history to Shima.")
+        extent: Math.round(76 * page.d)
+        glyph: Shelf.filter === "shots" ? "screenshot_region" : Shelf.filter === "copied" ? "content_paste" : Shelf.filter === "files" ? "draft" : "inventory_2"
+        text: Shelf.filter === "shots" ? Translation.tr("Screenshot history is unavailable")
+            : Shelf.filter === "copied" ? Translation.tr("Nothing copied yet")
+            : Shelf.filter === "files" ? Translation.tr("No files yet") : Translation.tr("The shelf is empty")
+        detail: Shelf.filter === "shots" ? Translation.tr("Ryoku does not provide screenshot history to Shima.")
                 : Translation.tr("Copied items and files or text dropped on the Island land here. File links point to the original files.")
-            color: IrisStyle.textSecondary
-            font.pixelSize: IrisStyle.typeMeta
-        }
     }
 
     RowLayout {

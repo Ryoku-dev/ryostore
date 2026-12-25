@@ -13,3 +13,7 @@ singleton TextEditMenu 1.0 TextEditMenu.qml
 FamilyTransitionOverlay 1.0 FamilyTransitionOverlay.qml
 FamilyPartLoader 1.0 FamilyPartLoader.qml
 singleton Voice 1.0 Voice.qml
+singleton ConfigFactory 1.0 ConfigFactory.qml
+KeepWarm 1.0 KeepWarm.qml
+singleton LiquidStyle 1.0 LiquidStyle.qml
+NetworkTraffic 1.0 NetworkTraffic.qml

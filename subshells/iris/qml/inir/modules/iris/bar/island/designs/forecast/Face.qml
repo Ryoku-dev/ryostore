@@ -31,21 +31,10 @@ Item {
     readonly property bool labels: root.options.labels !== false
     readonly property bool colour: root.options.colour !== false
     readonly property bool twelve: /ap/i.test(String(Config.options?.time?.format ?? "hh:mm"))
-    readonly property int hour: Math.floor(root.now.getTime() / 3600000)
     readonly property bool sky: Weather.enabled && Weather.hasData && !String(Weather.data?.temp ?? "--").startsWith("--")
-    readonly property real sunrise: IrisFaceData.dayShare(Weather.data?.sunrise)
-    readonly property real sunset: IrisFaceData.dayShare(Weather.data?.sunset)
-
     function degrees(text: var): string {
         const figure = String(text ?? "").match(/-?\d+(?:[.,]\d+)?/)
         return figure ? Math.round(parseFloat(figure[0].replace(",", "."))) + "°" : ""
-    }
-    // Night by the real sun when the weather said when it rises and sets, else by the hour.
-    function nightAt(at: var, fallback: bool): bool {
-        if (root.sunrise < 0 || root.sunset < 0)
-            return fallback
-        const share = (at.getHours() * 60 + at.getMinutes()) / 1440
-        return share < root.sunrise || share >= root.sunset
     }
     // Each sky in the colour it is known by: the sun yellow, rain and hail sky blue, a storm's bolt yellow; cloud, fog,
     // snow and the night stay in the text's own grey.
@@ -59,42 +48,24 @@ Item {
         return IrisStyle.textSecondary
     }
 
-    // The hours ahead, read against the day the weather was fetched (its slots carry only the hour).
+    // Slots already follow the forecast location. The first is the current hour.
     readonly property var cells: {
-        void root.hour
-        if (!root.sky)
-            return []
-        const now = new Date()
-        const night = Weather.isNightNow()
-        const glyph = Icons.getWeatherIcon(Weather.data?.wCode, night) ?? "cloud"
-        const first = { label: Translation.tr("Now"), glyph: glyph, temp: root.degrees(Weather.data?.temp) }
-        const base = new Date(Weather.lastUpdated)
-        base.setHours(0, 0, 0, 0)
-        const ahead = []
-        let day = 0
-        let last = -1
-        for (const slot of Array.from(Weather.data?.hourly ?? [])) {
-            const at = parseInt(String(slot?.label ?? "").split(":")[0])
-            if (isNaN(at))
-                continue
-            if (at < last)
-                day++
-            last = at
-            const when = new Date(base)
-            when.setDate(base.getDate() + day)
-            when.setHours(at, 0, 0, 0)
-            if (when.getTime() <= now.getTime())
-                continue
-            const dark = root.nightAt(when, slot?.isNight ?? false)
-            ahead.push({
-                label: Translation.locale.toString(when, root.twelve ? "h AP" : "HH"),
-                glyph: Icons.getWeatherIcon(slot?.code, dark) ?? "cloud",
-                temp: root.degrees(slot?.temp)
+        if (!root.sky) return []
+        const cells = [{
+            label: Translation.tr("Now"),
+            glyph: Icons.getWeatherIcon(Weather.data?.wCode, Weather.isNightNow()) ?? "cloud",
+            temp: Weather.withRain(root.degrees(Weather.data?.temp), true)
+        }]
+        for (const slot of Array.from(Weather.data?.hourly ?? []).slice(1, root.count)) {
+            const hour = parseInt(String(slot.label).slice(0, 2))
+            if (!Number.isFinite(hour)) continue
+            cells.push({
+                label: Translation.locale.toString(new Date(2000, 0, 1, hour), root.twelve ? "h AP" : "HH"),
+                glyph: Icons.getWeatherIcon(slot.code, slot.isNight) ?? "cloud",
+                temp: [root.degrees(slot.temp), Weather.probability(slot)].filter(Boolean).join(" · ")
             })
-            if (ahead.length >= root.count - 1)
-                break
         }
-        return [first].concat(ahead)
+        return cells
     }
 
     // What the Island gives the face, and how many hours fit in it with their names or without.
@@ -147,6 +118,7 @@ Item {
     readonly property var shownCells: root.cells.slice(0, root.fitting.count)
 
     // A new hour slides the strip in; the time beside it stays put.
+    readonly property string hour: Weather.data?.hourly?.[0]?.label ?? ""
     onHourChanged: if (IrisStyle.motionEnabled && root.sky) comes.restart()
     ParallelAnimation {
         id: comes

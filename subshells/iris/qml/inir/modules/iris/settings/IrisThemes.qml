@@ -15,6 +15,8 @@ import shell.services as Ryoku
 
 Singleton {
     id: root
+    readonly property bool worn: IrisStyle.worn
+    onWornChanged: if (root.worn) { root.reload(); if (Config.ready) root.migrateSaved() }
 
     readonly property string folder: FileUtils.trimFileProtocol(`${Directories.shellConfig}/iris/themes`)
     readonly property var excludedPaths: ["iris.bar.position", "iris.dock.launcher", "iris.appearance.surfaces.cards.header",
@@ -84,9 +86,22 @@ Singleton {
             if (!IrisOptions.same(values[entry.path], entry.fallback)) out[entry.path] = values[entry.path]
         return out
     }
-    function apply(theme: var): void {
+    // How the Island and the Dock stand: the welcome's arrangement. A person who chose it first keeps it while trying
+    // themes (`keep` of apply, `over` of swatch): a theme then brings its material, shape, type and motion only.
+    readonly property var arrangementPaths: ["iris.bar.layout", "iris.bar.notch", "iris.bar.composition",
+        "iris.surround.enable", "iris.dock.enable", "iris.dock.position", "iris.dock.notch"]
+    function arrangement(): var {
+        const out = {}
+        for (const path of root.arrangementPaths) {
+            const fallback = root.paths.find(entry => entry.path === path)?.fallback
+            out[path] = IrisOptions.plain(Config.getNestedValue(path, fallback))
+        }
+        return out
+    }
+    function apply(theme: var, keep: var): void {
         if (!theme) return
         const updates = root.resolved(theme.values)
+        for (const path of keep ?? []) delete updates[path]
         // The widget design goes through its owner so every widget follows the theme and the looks
         // it replaces can be undone.
         const design = String(updates["iris.widgets.design"] ?? "iris")
@@ -105,11 +120,11 @@ Singleton {
     }
     // A theme's palette alone: what it colours, never how anything is shaped, laid out or moves.
     readonly property var colourPaths: ["iris.appearance.accent", "iris.appearance.highlight", "iris.appearance.theme.accentHue",
-        "iris.appearance.theme.highlightHue", "iris.appearance.theme.surface", "iris.appearance.theme.badge", "iris.appearance.aura",
+        "iris.appearance.theme.highlightHue", "iris.appearance.theme.surface", "iris.appearance.theme.designSurface", "iris.appearance.theme.badge", "iris.appearance.aura",
         "iris.appearance.theme.lightReach", "iris.appearance.theme.glow", "iris.appearance.tint", "iris.appearance.theme.rimTint",
         "iris.appearance.glass.edgeColour", "iris.bar.clockAccent", "iris.controlCenter.accent", "iris.controlCenter.sliders",
         "iris.lock.type.accent", "iris.appearance.anime.enabled", "iris.appearance.anime.palette", "iris.appearance.anime.strength",
-        "iris.appearance.anime.highlight", "iris.widgets.tint"]
+        "iris.appearance.anime.highlight", "iris.widgets.tint", "iris.appearance.swapAccents"]
     function applyColours(theme: var): void {
         if (!theme) return
         const all = root.resolved(theme.values)
@@ -144,12 +159,14 @@ Singleton {
     }
     readonly property string activeId: String(Config.options?.iris?.appearance?.themeId ?? "iris")
     readonly property var active: root.find(root.activeId)
-    readonly property bool modified: {
+    readonly property bool modified: root.modifiedBesides([])
+    // The worn theme differs from its own values outside `skip` (paths the person set apart, as the arrangement).
+    function modifiedBesides(skip: var): bool {
         void Config.revision
         if (!root.active) return true
         const wanted = root.resolved(root.active.values)
         for (const entry of root.paths)
-            if (!IrisOptions.same(root.value(entry.path, entry.fallback), wanted[entry.path])) return true
+            if (!skip.includes(entry.path) && !IrisOptions.same(root.value(entry.path, entry.fallback), wanted[entry.path])) return true
         return false
     }
 
@@ -201,17 +218,35 @@ Singleton {
     }
     function remove(id: string): void {
         if (!root.user.some(theme => theme.id === id)) return
-        writer.exec(["rm", "-f", `${root.folder}/${id}.json`])
+        root.writeQueue = root.writeQueue.concat([{ command: ["rm", "-f", "--", `${root.folder}/${id}.json`], input: null, batch: null }])
+        root.writeNext()
     }
     function reveal(): void {
         Spawn.runApp(["bash", "-c", 'mkdir -p "$1" && exec xdg-open "$1"', "reveal", root.folder], { label: "folder" })
     }
     function write(theme: var): void { root.writeAll([theme]) }
-    function writeAll(themes: var): void {
-        const args = []
-        for (const theme of themes) args.push(theme.id, root.exportText(theme))
-        writer.exec(["python3", "-c", "import os,sys\nd=sys.argv[1]\nos.makedirs(d,exist_ok=True)\na=sys.argv[2:]\nfor i in range(0,len(a),2): open(os.path.join(d,a[i]+'.json'),'w',encoding='utf-8').write(a[i+1]+'\\n')",
-            root.folder].concat(args))
+    function writeAll(themes: var): void { root.queueThemes(themes, "") }
+
+    // Keep rapid saves and imports in order. The published CLI writes each complete
+    // document beside its destination and renames it, so an interrupted save keeps the old theme.
+    property var writeQueue: []
+    property bool migrationPending: false
+    function queueThemes(themes: var, migration: string): void {
+        if (themes.length === 0) return
+        const batch = { remaining: themes.length, failed: false, migration: migration }
+        const jobs = themes.map(theme => ({
+            command: [Directories.inir, "__private-file", "write", `${root.folder}/${theme.id}.json`],
+            input: root.exportText(theme) + "\n", batch: batch
+        }))
+        root.writeQueue = root.writeQueue.concat(jobs)
+        root.writeNext()
+    }
+    function writeNext(): void {
+        if (writer.running || root.writeQueue.length === 0) return
+        const job = root.writeQueue[0]
+        writer.command = job.command
+        writer.stdinEnabled = job.input !== null
+        writer.running = true
     }
     signal imported(var theme)
     Process {
@@ -226,12 +261,42 @@ Singleton {
     }
     Process {
         id: writer
-        onExited: root.reload()
+        onStarted: {
+            const input = root.writeQueue[0]?.input
+            if (input !== null && input !== undefined) {
+                writer.write(input)
+                writer.stdinEnabled = false
+            }
+        }
+        onExited: code => {
+            const job = root.writeQueue[0]
+            root.writeQueue = root.writeQueue.slice(1)
+            if (code !== 0) console.warn("[IrisThemes] Could not save theme; previous files and saved configuration were retained")
+            const batch = job?.batch
+            if (batch) {
+                batch.failed = batch.failed || code !== 0
+                batch.remaining--
+                if (batch.remaining === 0 && batch.migration.length > 0) {
+                    root.migrationPending = false
+                    // Do not discard an old theme until every file was saved, or a newer edit to this list.
+                    if (!batch.failed && JSON.stringify(Array.from(Config.options?.iris?.appearance?.saved ?? [])) === batch.migration)
+                        Config.setNestedValue("iris.appearance.saved", [])
+                }
+            }
+            if (root.writeQueue.length === 0) root.reload()
+            else nextWrite.restart()
+        }
+    }
+    Timer {
+        id: nextWrite
+        interval: 0
+        onTriggered: root.writeNext()
     }
 
     // A theme installed or removed from the community hub is one more user theme.
     Connections {
         target: Hub
+        enabled: root.worn
         function onChanged(kind: string, id: string): void {
             if (kind === "iris-theme")
                 root.reload()
@@ -263,30 +328,41 @@ Singleton {
         showDirs: false
         onCountChanged: root.reload()
     }
+    Connections {
+        target: Config
+        function onReadyChanged(): void {
+            if (Config.ready && root.worn) root.migrateSaved()
+        }
+    }
     Component.onCompleted: {
         root.reload()
-        root.migrateSaved()
+        if (Config.ready && root.worn) root.migrateSaved()
     }
     function migrateSaved(): void {
         const saved = Array.from(Config.options?.iris?.appearance?.saved ?? [])
-        if (saved.length === 0) return
+        if (saved.length === 0 || root.migrationPending) return
         const themes = []
         for (const entry of saved) {
             const theme = root.parse(JSON.stringify({ iris: "look", name: entry?.name, values: entry?.values ?? {} }), "")
             if (!theme) continue
-            theme.id = root.uniqueId(theme.id)
-            if (!themes.some(other => other.id === theme.id)) themes.push(theme)
+            const base = root.uniqueId(theme.id)
+            theme.id = base
+            let suffix = 2
+            while (themes.some(other => other.id === theme.id)) theme.id = `${base}-${suffix++}`
+            themes.push(theme)
         }
-        if (themes.length > 0) root.writeAll(themes)
-        Config.setNestedValue("iris.appearance.saved", [])
+        if (themes.length > 0) {
+            root.migrationPending = true
+            root.queueThemes(themes, JSON.stringify(saved))
+        }
     }
 
     // A look worn over a Design (its values name one) is offered while that Design is installed.
     readonly property var all: root.curated.concat(root.user)
         .filter(theme => IrisDesign.known.includes(String(theme?.values?.["iris.appearance.design"] ?? "iris")))
 
-    function swatch(theme: var): var {
-        const v = root.resolved(theme?.values ?? {})
+    function swatch(theme: var, over: var): var {
+        const v = Object.assign(root.resolved(theme?.values ?? {}), over ?? {})
         // the accent the shell will wear: vivid, like IrisStyle.baseAccent, or the swatch shows a pastel nothing uses
         const baseAccent = IrisStyle.vivid(IrisStyle.accentFrom(String(v["iris.appearance.accent"] ?? "blue"), v["iris.appearance.theme.accentHue"]), false)
         const animeOn = Boolean(v["iris.appearance.anime.enabled"] ?? false)
@@ -297,10 +373,13 @@ Singleton {
         const highlight = animeOn && Boolean(v["iris.appearance.anime.highlight"] ?? false)
             ? IrisStyle.animeHighlight(baseHighlight, animePalette, animeStrength) : baseHighlight
         const preset = IrisStyle.presets[v["iris.appearance.preset"]] ?? IrisStyle.presets.iris
+        // swapped as IrisStyle swaps them: each takes the other's colour, solved again for its role
+        const swapped = Boolean(v["iris.appearance.swapAccents"] ?? false) && String(v["iris.appearance.highlight"] ?? "orange") !== "accent"
         return {
-            surface: IrisStyle.materialSwatch(String(v["iris.appearance.theme.surface"])),
-            accent: accent,
-            highlight: highlight,
+            surface: IrisStyle.materialSwatch(String(IrisDesign.surfaceChoice && v["iris.appearance.design"] === IrisDesign.current
+                ? v["iris.appearance.theme.designSurface"] : v["iris.appearance.theme.surface"])),
+            accent: swapped ? IrisStyle.vivid(IrisStyle.readableAccent(highlight), false) : accent,
+            highlight: swapped ? IrisStyle.readableHighlight(accent) : highlight,
             glass: v["iris.appearance.glass.mode"] !== "off",
             tint: Number(v["iris.appearance.glass.tint"]) / 100,
             shape: preset.shape * Number(v["iris.appearance.theme.shape"]) / 100,
@@ -331,11 +410,11 @@ Singleton {
         return out
     }
     readonly property var curated: [
-        { id: "iris", name: "Shima", author: "snowarch", tags: ["dark", "direct"],
+        { id: "iris", name: "Shima", author: "snowarch", tags: ["wallpaper", "direct"],
             description: "The signature: black objects that melt into the frame they grow from, direct motion, lit by what things are.",
             values: ({}) },
         { id: "liquid-glass", name: "Liquid Glass", author: "snowarch", tags: ["glass", "round", "springy"],
-            values: root.values({ "iris.lock.material": "glass", "iris.lock.type.clockWeight": 300, "iris.lock.type.clockTracking": -2, "iris.lock.type.accent": "plain", "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "neutral", "glass.mode": "wallpaper", "glass.tint": 42, "glass.blur": 100, "theme.rim": false, "iris.appearance.preset": "round",
+            values: root.values({ "iris.lock.material": "glass", "iris.lock.type.clockWeight": 300, "iris.lock.type.clockTracking": -2, "iris.lock.type.accent": "plain", "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "neutral", "glass.mode": "liquid", "glass.tint": 42, "glass.blur": 100, "theme.rim": false, "iris.appearance.preset": "round",
                 "theme.shape": 115, "theme.melt": 55, "theme.lines": 0, "theme.shadow": 110, "theme.glow": 20, "iris.appearance.aura": "vivid",
                 "theme.lightReach": 170, "iris.appearance.accent": "wallpaper", "iris.appearance.highlight": "wallpaper",
                 "iris.appearance.fontFamily": "Roboto Flex", "iris.appearance.numbersFontFamily": "Roboto Flex", "iris.appearance.figureWeight": "light",
@@ -354,7 +433,7 @@ Singleton {
                 "iris.widgets.weight": "light", "iris.dock.notch": false, "iris.dock.iconSize": 38, "iris.dock.magnification": false,
                 "iris.controlCenter.controls": "round" }) },
         { id: "obsidian", name: "Obsidian", author: "snowarch", tags: ["sharp", "technical"],
-            values: root.values({ "iris.lock.material": "tint", "iris.lock.type.clockWeight": 600, "iris.lock.type.clockTracking": -4, "iris.lock.type.accent": "plain", "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "neutral", "iris.appearance.preset": "angular", "theme.shape": 70, "theme.pieceShape": "squircle", "theme.surface": "black",
+            values: root.values({ "iris.lock.material": "tint", "iris.lock.type.clockWeight": 600, "iris.lock.type.clockTracking": -4, "iris.lock.type.accent": "plain", "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "neutral", "iris.appearance.preset": "angular", "theme.shape": 70, "theme.pieceShape": "squircle", "theme.surface": "graphite",
                 "theme.lines": 130, "theme.rim": false, "theme.shadow": 150, "theme.fill": 115, "iris.dock.notch": false,
                 "iris.appearance.aura": "off", "iris.appearance.accent": "lilac", "iris.appearance.highlight": "accent",
                 "theme.badge": "accent", "iris.appearance.morph": "snap", "theme.curve": "swift", "theme.openTime": 80, "theme.press": 60,
@@ -383,7 +462,7 @@ Singleton {
                 "iris.bar.clockAccent": "accent", "iris.bar.height": 34, "iris.surround.thickness": 4, "iris.surround.radius": 0,
                 "iris.widgets.material": "solid", "iris.widgets.weight": "regular", "iris.widgets.radius": 0, "iris.dock.material": "solid",
                 "iris.dock.notch": false, "iris.dock.iconSize": 34, "iris.controlCenter.controls": "tiles", "iris.palette.opens": "floating",
-                "iris.wallpaper.layout": "wall" , "iris.appearance.expandedRadius": 16}) },
+                "iris.wallpaper.layout": "mosaic" , "iris.appearance.expandedRadius": 16}) },
         { id: "neo-tokyo", name: "Neo Tokyo", author: "snowarch", tags: ["anime", "neon", "glass", "sci-fi"],
             values: root.values({ "iris.lock.material": "glass", "iris.lock.type.clockWeight": 600, "iris.lock.type.clockTracking": -1, "iris.lock.type.accent": "accent", "iris.controlCenter.accent": "colourful", "iris.controlCenter.sliders": "accent", "theme.surface": "midnight", "glass.mode": "wallpaper", "glass.tint": 58, "iris.appearance.preset": "crisp",
                 "theme.shape": 90, "theme.pieceShape": "squircle", "theme.lines": 120, "theme.shadow": 160, "theme.glow": 55,
@@ -397,7 +476,7 @@ Singleton {
             values: root.values({ "iris.appearance.texture": "afterglow", "iris.appearance.afterglow.grade": "dusk", "iris.appearance.afterglow.atmosphere": 75,
                 "iris.appearance.afterglow.chrome": 70, "iris.appearance.afterglow.bloom": 60, "iris.appearance.afterglow.signal": 40, "iris.appearance.afterglow.wallpaper": true,
                 "iris.lock.material": "tint", "iris.lock.type.clockWeight": 700, "iris.lock.type.clockTracking": -1, "iris.lock.type.accent": "accent",
-                "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "accent", "theme.surface": "black", "glass.mode": "off",
+                "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "accent", "theme.surface": "midnight", "glass.mode": "off",
                 "iris.appearance.preset": "crisp", "theme.shape": 85, "theme.pieceShape": "squircle", "theme.lines": 60, "theme.glow": 40, "theme.shadow": 120,
                 "iris.appearance.accent": "custom", "theme.accentHue": 32, "iris.appearance.highlight": "custom", "theme.highlightHue": 170, "theme.badge": "highlight",
                 "iris.appearance.aura": "vivid", "theme.lightReach": 190, "iris.appearance.titleFontFamily": "Oxanium", "iris.appearance.numbersFontFamily": "Oxanium",
@@ -419,7 +498,7 @@ Singleton {
             values: root.values({ "iris.appearance.texture": "leak", "iris.appearance.leak.grade": "prism", "iris.appearance.leak.shape": "lens", "iris.appearance.leak.light": 65,
                 "iris.appearance.leak.spill": 60, "iris.appearance.leak.prism": 60, "iris.appearance.leak.grain": 50, "iris.appearance.leak.streaks": 0, "iris.appearance.leak.backdrop": "light", "iris.appearance.leak.wallpaper": 55,
                 "iris.lock.material": "tint", "iris.lock.type.clockWeight": 400, "iris.lock.type.clockTracking": 0, "iris.lock.type.accent": "highlight",
-                "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "accent", "theme.surface": "black", "glass.mode": "off",
+                "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "accent", "theme.surface": "wallpaper", "glass.mode": "off",
                 "iris.appearance.preset": "iris", "theme.lines": 50, "theme.glow": 45, "theme.shadow": 100,
                 "iris.appearance.accent": "custom", "theme.accentHue": 252, "iris.appearance.highlight": "custom", "theme.highlightHue": 188, "theme.badge": "highlight",
                 "iris.appearance.aura": "subtle", "iris.appearance.fontFamily": "JetBrainsMono Nerd Font", "iris.appearance.titleFontFamily": "JetBrainsMono Nerd Font", "iris.appearance.numbersFontFamily": "JetBrainsMono Nerd Font",
@@ -429,7 +508,7 @@ Singleton {
             values: root.values({ "iris.appearance.texture": "leak", "iris.appearance.leak.grade": "ember", "iris.appearance.leak.shape": "burn", "iris.appearance.leak.light": 70,
                 "iris.appearance.leak.spill": 60, "iris.appearance.leak.prism": 35, "iris.appearance.leak.grain": 55, "iris.appearance.leak.streaks": 65, "iris.appearance.leak.backdrop": "picture", "iris.appearance.leak.wallpaper": 70,
                 "iris.lock.material": "tint", "iris.lock.type.clockWeight": 700, "iris.lock.type.clockTracking": -1, "iris.lock.type.accent": "accent",
-                "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "accent", "theme.surface": "black", "glass.mode": "off",
+                "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "accent", "theme.surface": "graphite", "glass.mode": "off",
                 "iris.appearance.preset": "crisp", "theme.lines": 50, "theme.glow": 45, "theme.shadow": 110,
                 "iris.appearance.accent": "custom", "theme.accentHue": 26, "iris.appearance.highlight": "custom", "theme.highlightHue": 44, "theme.badge": "accent",
                 "iris.appearance.aura": "vivid", "iris.appearance.titleFontFamily": "Space Grotesk", "iris.appearance.numbersFontFamily": "Space Grotesk",
@@ -439,7 +518,7 @@ Singleton {
             values: root.values({ "iris.appearance.texture": "leak", "iris.appearance.leak.grade": "orchid", "iris.appearance.leak.shape": "orbs", "iris.appearance.leak.light": 65,
                 "iris.appearance.leak.spill": 55, "iris.appearance.leak.prism": 30, "iris.appearance.leak.grain": 70, "iris.appearance.leak.streaks": 0, "iris.appearance.leak.backdrop": "light", "iris.appearance.leak.wallpaper": 60,
                 "iris.lock.material": "tint", "iris.lock.type.clockWeight": 300, "iris.lock.type.clockTracking": -2, "iris.lock.type.accent": "accent",
-                "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "accent", "theme.surface": "black", "glass.mode": "off",
+                "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "accent", "theme.surface": "wallpaper", "glass.mode": "off",
                 "iris.appearance.preset": "soft", "theme.lines": 40, "theme.glow": 50, "theme.shadow": 100,
                 "iris.appearance.accent": "custom", "theme.accentHue": 326, "iris.appearance.highlight": "custom", "theme.highlightHue": 250, "theme.badge": "accent",
                 "iris.appearance.aura": "vivid", "iris.appearance.figureWeight": "light", "iris.appearance.morph": "liquid", "iris.bar.clockAccent": "accent",
@@ -448,7 +527,7 @@ Singleton {
             values: root.values({ "iris.appearance.texture": "leak", "iris.appearance.leak.grade": "polaroid", "iris.appearance.leak.shape": "beam", "iris.appearance.leak.light": 65,
                 "iris.appearance.leak.spill": 55, "iris.appearance.leak.prism": 55, "iris.appearance.leak.grain": 60, "iris.appearance.leak.streaks": 25, "iris.appearance.leak.backdrop": "picture", "iris.appearance.leak.wallpaper": 65,
                 "iris.lock.material": "tint", "iris.lock.type.clockWeight": 500, "iris.lock.type.clockTracking": 0, "iris.lock.type.accent": "highlight",
-                "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "accent", "theme.surface": "black", "glass.mode": "off",
+                "iris.controlCenter.accent": "accent", "iris.controlCenter.sliders": "accent", "theme.surface": "graphite", "glass.mode": "off",
                 "iris.appearance.preset": "iris", "theme.lines": 50, "theme.glow": 45, "theme.shadow": 100,
                 "iris.appearance.accent": "custom", "theme.accentHue": 18, "iris.appearance.highlight": "custom", "theme.highlightHue": 196, "theme.badge": "highlight",
                 "iris.appearance.aura": "subtle", "iris.appearance.fontFamily": "JetBrainsMono Nerd Font", "iris.appearance.titleFontFamily": "JetBrainsMono Nerd Font", "iris.appearance.numbersFontFamily": "JetBrainsMono Nerd Font",
@@ -475,7 +554,7 @@ Singleton {
                 "iris.dock.notch": false, "iris.dock.material": "glass", "iris.dock.iconSize": 44, "iris.dock.magnification": false,
                 "iris.controlCenter.controls": "round" }) },
         { id: "horizon", name: "Horizon", author: "snowarch", tags: ["dark", "bar", "direct"],
-            values: root.values({ "iris.lock.material": "tint", "iris.lock.type.clockWeight": 600, "iris.lock.type.clockTracking": -3, "iris.lock.type.accent": "highlight", "iris.controlCenter.accent": "system", "iris.controlCenter.sliders": "neutral", "theme.surface": "black", "glass.mode": "off", "theme.rim": false,
+            values: root.values({ "iris.lock.material": "tint", "iris.lock.type.clockWeight": 600, "iris.lock.type.clockTracking": -3, "iris.lock.type.accent": "highlight", "iris.controlCenter.accent": "system", "iris.controlCenter.sliders": "neutral", "theme.surface": "wallpaper", "glass.mode": "off", "theme.rim": false,
                 "iris.appearance.preset": "iris", "iris.appearance.accent": "blue", "iris.appearance.highlight": "orange", "theme.badge": "alert", "iris.appearance.aura": "subtle",
                 "iris.bar.layout": "full", "iris.bar.notch": true, "iris.bar.height": 40, "iris.bar.composition": "unified",
                 "iris.bar.clockStyle": "dateTime", "iris.bar.clockAccent": "highlight", "iris.surround.enable": true, "iris.surround.thickness": 10,

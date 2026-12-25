@@ -14,6 +14,7 @@ import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.field as Field
 import inir.modules.iris.frame
+import inir.modules.iris.state
 
 Loader {
     id: root
@@ -42,6 +43,12 @@ Loader {
     readonly property int textSize: root.compact ? IrisStyle.typeLabel : IrisStyle.typeBody
     readonly property real glyphSize: Math.round((root.compact ? 15 : 17) * root.d)
     readonly property real pad: Math.round((root.compact ? 4 : 6) * root.d)
+    // A hero's wallpaper decodes at the menu's widest, whatever this menu's width: one size per screen, so a copy kept
+    // warm outside the popup (IrisDesktopMenuPart) is the same cached image, and the hero shows on the menu's first frame.
+    function heroDecodeSize(screen: var, dpr: real): size {
+        const w = Math.round((root.compact ? 300 : 360) * root.d * (dpr > 0 ? dpr : 1))
+        return Qt.size(w, Math.round(w * (screen?.height ?? 1080) / Math.max(1, screen?.width ?? 1920)))
+    }
 
     function requestOpen(): void {
         const other = GlobalStates.activeContextMenu
@@ -107,8 +114,17 @@ Loader {
             windowWidth: popup.width
             windowHeight: popup.height
         }
-        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+        WlrLayershell.keyboardFocus: PolkitService.active ? WlrKeyboardFocus.None : WlrKeyboardFocus.Exclusive
         anchors { top: true; bottom: true; left: true; right: true }
+        // Counted for as long as the popup exists, so a menu unloaded with its page never keeps a host off the keyboard.
+        Component.onCompleted: IrisState.menusUp++
+        Component.onDestruction: IrisState.menusUp = Math.max(0, IrisState.menusUp - 1)
+        // It goes with the window that opened it: Settings put away by its key left the menu over the desktop.
+        Connections {
+            target: popup.anchorWindow
+            ignoreUnknownSignals: true
+            function onVisibleChanged(): void { if (!popup.anchorWindow.visible) root.close() }
+        }
 
         readonly property real edge: Math.round(8 * root.d)
         readonly property real gap: Math.round(6 * root.d)
@@ -436,8 +452,7 @@ Loader {
                                         path: hero.image
                                         // A still: the menu is a glance, and a live wallpaper would decode video for it.
                                         live: false
-                                        decodeSize: Qt.size(Math.round(heroWallpaper.width * (hero.QsWindow.window?.devicePixelRatio ?? 1)),
-                                            Math.round(heroWallpaper.height * (hero.QsWindow.window?.devicePixelRatio ?? 1)))
+                                        decodeSize: root.heroDecodeSize(popup.screen, hero.QsWindow.window?.devicePixelRatio ?? 1)
                                     }
                                     Rectangle {
                                         visible: !IrisStyle.plateSelection

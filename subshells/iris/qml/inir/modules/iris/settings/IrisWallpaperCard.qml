@@ -12,6 +12,7 @@ import inir.services
 import inir.modules.common
 import inir.modules.common.functions
 import inir.modules.common.widgets
+import inir.modules.common.glyph
 import inir.modules.iris.components
 import inir.modules.iris.preview
 import inir.modules.iris.style
@@ -55,12 +56,11 @@ ClippingRectangle {
         : card.hour >= 12 && card.hour < 19 ? Translation.tr("Good afternoon")
         : card.hour >= 19 && card.hour < 24 ? Translation.tr("Good evening") : Translation.tr("Good night")
     readonly property string who: SystemInfo.hostname.length > 0 ? SystemInfo.username + "@" + SystemInfo.hostname : SystemInfo.username
-    readonly property string up: Translation.tr("Up %1").arg(DateTime.uptime)
+    readonly property string up: Translation.tr("Up %1").arg((DateTime.uptimeDisplay ?? DateTime.uptime))
     readonly property string whereabouts: card.who + "  ·  " + card.up
-    readonly property string weather: Weather.enabled && Weather.hasData
-        ? String(Weather.data?.temp ?? "") + (String(Weather.data?.description ?? "").length > 0 ? "  " + Weather.data.description : "") : ""
+    readonly property string weather: Weather.enabled && Weather.hasData ? Weather.withRain(Weather.data?.temp, true) : ""
     readonly property var nearby: {
-        const all = (Wallpapers.wallpapers ?? []).filter(path => Wallpapers.extensions.includes(String(path).split(".").pop().toLowerCase()))
+        const all = Array.from(Wallpapers.wallpapers ?? [])
         if (all.length === 0) return []
         const at = Math.max(0, all.indexOf(card.current))
         const out = []
@@ -68,7 +68,7 @@ ClippingRectangle {
         return out
     }
     function apply(path: string): void {
-        Wallpapers.applySelectionTarget(path, "main", "")
+        Wallpapers.applySelectionTarget(path, Wallpapers.familyTarget(), "")
     }
     function chooseAvatar(): void {
         avatarDialog.open()
@@ -201,9 +201,16 @@ ClippingRectangle {
                 }
                 IrisText {
                     id: day
-                    readonly property string full: card.weather.length > 0 ? DateTime.date + "  ·  " + card.weather : DateTime.date
                     Layout.fillWidth: true
-                    text: { dayType.font; return dayType.advanceWidth(day.full) <= column.room - greeting.implicitWidth - Math.round(10 * card.d) ? day.full : DateTime.date }
+                    text: {
+                        dayType.font
+                        if (!card.weather) return DateTime.date
+                        const room = column.room - greeting.implicitWidth - Math.round(10 * card.d)
+                        const compact = DateTime.date + "  ·  " + card.weather
+                        const full = Weather.data?.description ? compact + "  " + Weather.data.description : compact
+                        if (dayType.advanceWidth(full) <= room) return full
+                        return dayType.advanceWidth(compact) <= room ? compact : DateTime.date
+                    }
                     FontMetrics { id: dayType; font: day.font }
                     color: IrisStyle.onSceneSecondary
                     opacity: 0.7
@@ -365,8 +372,19 @@ ClippingRectangle {
                     opacity: tile.containsMouse || tile.chosen ? 1 : 0.78
                     Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
                     IrisImage {
+                        id: still
                         anchors.fill: parent
                         source: Wallpapers.stillUrlFor(tile.modelData)
+                    }
+                    GlyphField {
+                        surface: "gallery"
+                        anchors.fill: parent
+                        source: still
+                        active: IrisStyle.motionEnabled && still.painted
+                        paper: IrisStyle.light
+                        tracker: tile
+                        tint: IrisStyle.accent
+                        warmth: IrisStyle.secondaryAccent
                     }
                 }
             }

@@ -75,6 +75,11 @@ Item {
     // A picture of a screen (Settings' previews) lends its own wallpaper instead: the window's would show what is behind
     // Settings, at the wrong place and scale. Anything with ready, texture and clearTexture, covering this field's scene.
     property Item backdropOverride: null
+    // A picture of a screen draws its bodies smaller: their lens shrinks with them.
+    property real lensScale: 1
+    // A compositor-glass field about to fall back on the wallpaper's (the chassis carded while arranging) makes that
+    // backdrop ahead, so its first frame on the card already has the glass.
+    property bool warmBackdrop: false
     readonly property bool wantsBackdrop: root.visible && ((root.framed && root.frameGlass === 1)
         || (root.shapes ?? []).some(shape => root.glassOf(shape) === 1))
     readonly property Item windowHost: root.QsWindow.contentItem ?? null
@@ -84,7 +89,8 @@ Item {
 
     Loader {
         id: backdropLoader
-        active: !root.backdropOverride && ((root.providesBackdrop && root.visible && root.glassCode === 1)
+        active: !root.backdropOverride && ((root.providesBackdrop && root.visible
+                && (root.glassCode === 1 || (root.warmBackdrop && root.glassCode === 2)))
             || (root.wantsBackdrop && !root.sharedBackdrop))
         sourceComponent: IrisGlassSource {
             screen: root.QsWindow.window?.screen ?? null
@@ -206,8 +212,8 @@ Item {
         y: root.bounds.y
         width: root.bounds.width
         height: root.bounds.height
-        // One shader per texture: every look in one pass cost every Intel laptop its frames (IrisField.frag).
-        fragmentShader: Qt.resolvedUrl("IrisField" + (IrisStyle.afterglow ? "Glow" : IrisStyle.leak ? "Leak" : IrisStyle.streak ? "Streak" : "Plain") + ".frag.qsb")
+        // One shader per texture, each plain or Liquid: every look in one pass cost every Intel laptop its frames (IrisField.frag).
+        fragmentShader: Qt.resolvedUrl("IrisField" + (IrisStyle.afterglow ? "Glow" : IrisStyle.leak ? "Leak" : IrisStyle.streak ? "Streak" : "Plain") + (IrisStyle.liquidGlass ? "Liquid" : "") + ".frag.qsb")
         blending: true
         // Kept as a texture: a frame the chassis draws for its content alone (a bubble's live number, the clock) copies it
         // instead of running the field over the output again. The pass reruns only when a uniform or a texture it reads
@@ -228,6 +234,8 @@ Item {
             for (let i = 0; i < n; i++)
                 if (list[i]?.id) index[list[i].id] = i
             const geometry = [], corners = [], link = []
+            const sceneWidth = root.sceneSize.width > 0 ? root.sceneSize.width : root.width
+            const sceneHeight = root.sceneSize.height > 0 ? root.sceneSize.height : root.height
             let glassy = false
             // The first body that wears a picture (`art`: a layered item or a ShaderEffectSource, `artShow` 0..1,
             // `artRise`: pixels past the band's inner line it takes to come in).
@@ -250,7 +258,10 @@ Item {
                 const g = root.glassOf(s)
                 const material = g > 0 && s.frost !== undefined ? g - 0.4 * (1 - Math.max(0, Math.min(1, Number(s.frost)))) : g
                 glassy = glassy || material > 0
-                link.push(s ? Qt.vector4d(Number(s.fuse ?? root.smoothing), slot(s, 0), slot(s, 1), material + (s.paints ? 4 : 0)) : zero)
+                // On a Rin that guesses fillets from the region, a body welded to the frame takes that fillet
+                // (IrisFrame.rinWeld). A Rin that reads the field (IrisFrame.rinField) draws the field's own.
+                const weld = s && root.compositorAllowed && !IrisFrame.rinField ? IrisFrame.rinWeld(s, root.sceneOrigin.x, root.sceneOrigin.y, sceneWidth, sceneHeight) : null
+                link.push(s ? Qt.vector4d(weld ? weld.fuse : Number(s.fuse ?? root.smoothing), slot(s, 0), slot(s, 1), material + (s.paints ? 4 : 0)) : zero)
             }
             const worn = artAt >= 0 ? list[artAt] : null
             return { count: n, geometry: geometry, corners: corners, link: link, glassy: glassy, art: worn?.art ?? null,
@@ -283,6 +294,8 @@ Item {
         readonly property vector4d glowLight: IrisStyle.afterglowLight
         readonly property vector4d glowBloom: IrisStyle.afterglowBloomInk
         readonly property vector4d glowShape: IrisStyle.afterglowShape
+        readonly property vector4d lens: Qt.vector4d(IrisStyle.lens.x * root.lensScale, IrisStyle.lens.y * root.lensScale, IrisStyle.lens.z, IrisStyle.lens.w)
+        readonly property vector4d dome: Qt.vector4d(LiquidStyle.bulge, LiquidStyle.adapt, 0, 0)
         readonly property vector4d streakMix: IrisStyle.streakMix
         readonly property vector4d streakHue0: IrisStyle.streakHue0
         readonly property vector4d streakHue1: IrisStyle.streakHue1

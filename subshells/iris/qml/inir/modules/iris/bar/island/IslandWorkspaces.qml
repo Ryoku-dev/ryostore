@@ -15,13 +15,15 @@ import inir.modules.iris.pieces
 Item {
     id: strip
     required property var workspaces
+    property string outputName: ""
     property real plateRadius: IrisStyle.radiusRow
 
     readonly property real d: IrisStyle.density
     readonly property var windows: NiriService.windows ?? []
     readonly property var focused: strip.windows.find(w => w.is_focused) ?? null
     // Workspaces that hold something, and the one you are on even when empty (Niri always keeps an empty one last).
-    readonly property var cards: strip.workspaces.filter(ws => ws.is_active || strip.windows.some(w => w.workspace_id === ws.id))
+    readonly property var cards: CompositorService.isJay ? strip.workspaces
+        : strip.workspaces.filter(ws => ws.is_active || strip.windows.some(w => w.workspace_id === ws.id))
     readonly property real cardWidth: Math.round(164 * strip.d)
 
     implicitHeight: Math.round(86 * strip.d)
@@ -30,11 +32,17 @@ Item {
         return String(ws.name ?? "").length > 0 ? ws.name : Translation.tr("Workspace %1").arg(ws.idx)
     }
 
+    function activateWorkspace(ws: var): bool {
+        if (CompositorService.isJay)
+            return CompositorService.activateJayWorkspaceOnOutput(strip.outputName, ws.id)
+        return NiriService.switchToWorkspaceById(ws.id)
+    }
+
     Flickable {
         id: flick
         anchors.left: parent.left
-        anchors.right: overview.left
-        anchors.rightMargin: Math.round(10 * strip.d)
+        anchors.right: overview.visible ? overview.left : parent.right
+        anchors.rightMargin: overview.visible ? Math.round(10 * strip.d) : 0
         height: parent.height
         contentWidth: row.implicitWidth
         contentHeight: height
@@ -60,11 +68,15 @@ Item {
                 Rectangle {
                     id: card
                     required property var modelData
-                    readonly property var held: strip.windows.filter(w => w.workspace_id === card.modelData.id)
+                    readonly property var nativeWindows: CompositorService.isJay
+                        ? CompositorService.jayWorkspaceWindows(strip.outputName, card.modelData.id) : null
+                    readonly property var held: CompositorService.isJay
+                        ? card.nativeWindows ?? [] : strip.windows.filter(w => w.workspace_id === card.modelData.id)
                     readonly property var apps: Array.from(new Set(card.held.map(w => String(w.app_id ?? "")))).slice(0, 4)
                     readonly property var lead: card.held.find(w => w.id === card.modelData.active_window_id) ?? card.held[0] ?? null
                     readonly property bool here: card.modelData.is_active
-                    readonly property bool canBring: strip.focused !== null && strip.focused.workspace_id !== card.modelData.id
+                    readonly property bool canBring: !CompositorService.isJay && strip.focused !== null && strip.focused.workspace_id !== card.modelData.id
+                    readonly property bool canActivate: !CompositorService.isJay || card.modelData.canActivate
                     // How much of the card the strip shows: it fades as it leaves by the right edge.
                     readonly property real seen: Math.max(0, Math.min(1, (flick.width - (card.x - flick.contentX)) / card.width))
                     width: strip.cardWidth
@@ -76,8 +88,13 @@ Item {
                     Behavior on color { ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
                     Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
 
-                    HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
-                    TapHandler { id: tap; gesturePolicy: TapHandler.WithinBounds; onTapped: NiriService.switchToWorkspaceById(card.modelData.id) }
+                    HoverHandler { id: hover; enabled: card.canActivate; cursorShape: Qt.PointingHandCursor }
+                    TapHandler {
+                        id: tap
+                        enabled: card.canActivate
+                        gesturePolicy: TapHandler.WithinBounds
+                        onTapped: strip.activateWorkspace(card.modelData)
+                    }
                     Accessible.role: Accessible.Button
                     Accessible.name: strip.nameOf(card.modelData)
 
@@ -145,7 +162,8 @@ Item {
                             Layout.fillWidth: true
                             readonly property string app: card.lead
                                 ? (AppSearch.lookupDesktopEntry(card.lead.app_id ?? "")?.name ?? String(card.lead.app_id ?? "")) : ""
-                            text: card.held.length === 0 ? Translation.tr("Empty")
+                            text: CompositorService.isJay && card.nativeWindows === null ? ""
+                                : card.held.length === 0 ? Translation.tr("Empty")
                                 : (card.held.length === 1 ? Translation.tr("1 window") : Translation.tr("%1 windows").arg(card.held.length))
                                     + (app.length > 0 ? " · " + app : "")
                             color: IrisStyle.textSecondary
@@ -160,6 +178,7 @@ Item {
 
     GlyphButton {
         id: overview
+        visible: !CompositorService.isJay
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         implicitWidth: Math.round(58 * strip.d)

@@ -6,6 +6,7 @@ import Quickshell.Bluetooth
 import inir
 import inir.services
 import inir.modules.common
+import inir.modules.common.functions
 import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
@@ -30,7 +31,8 @@ GridLayout {
     // Modules the person picked under "Your modules" (a hub widget's Island face).
     readonly property var customModules: ["left", "center", "right"]
         .reduce((all, slot) => all.concat(page.island?.options?.[slot + "Modules"] ?? []), [])
-        .filter(id => String(id).startsWith("custom:"))
+        .filter(id => String(id).startsWith("custom:") && CustomWidgets.ready
+            && CustomWidgets.widgets.some(w => "custom:" + w.id === id && String(w.faces?.iris?.path ?? "").length > 0))
     onLiveChanged: if (page.live) ResourceUsage.ensureRunning()
     columns: 2
     rowSpacing: Math.round(8 * page.d)
@@ -121,7 +123,7 @@ GridLayout {
                     font.weight: IrisStyle.weight(Font.DemiBold)
                 }
                 IrisText {
-                    text: String(Weather.data?.description ?? "")
+                    text: Weather.withRain(Weather.data?.description, true)
                     font.pixelSize: IrisStyle.typeMeta
                     color: IrisStyle.subtext
                 }
@@ -244,7 +246,7 @@ GridLayout {
             width: parent.width - 2 * x
             spacing: Math.round(6 * page.d)
             Repeater {
-                model: page.customModules
+                model: ScriptModel { values: page.customModules }
                 IrisCustomModule {
                     required property string modelData
                     widgetId: modelData.slice("custom:".length)
@@ -283,7 +285,7 @@ GridLayout {
             }
             IrisText {
                 width: parent.width
-                text: Translation.tr("Up %1").arg(DateTime.uptime)
+                text: Translation.tr("Up %1").arg((DateTime.uptimeDisplay ?? DateTime.uptime))
                 font.pixelSize: IrisStyle.typeMeta
                 color: IrisStyle.textTertiary
                 elide: Text.ElideRight

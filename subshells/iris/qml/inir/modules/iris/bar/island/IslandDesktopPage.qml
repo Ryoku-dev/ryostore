@@ -184,6 +184,7 @@ ColumnLayout {
         .filter(ws => ws.output === page.island.targetScreen?.name)
     readonly property var activeWorkspace: page.workspaces.find(ws => ws.is_active) ?? null
     readonly property var focusedWindow: {
+        if (CompositorService.isJay) return CompositorService.activeWindowOnOutput(page.island.targetScreen?.name ?? "")
         const ws = page.activeWorkspace
         if (!ws) return null
         const onWorkspace = (WorkspaceService.windows ?? []).filter(w => w.workspace_id === ws.id)
@@ -193,7 +194,8 @@ ColumnLayout {
     }
     readonly property var customModules: ["left", "center", "right"]
         .reduce((all, slot) => all.concat(page.island.options?.[slot + "Modules"] ?? []), [])
-        .filter(id => String(id).startsWith("custom:"))
+        .filter(id => String(id).startsWith("custom:") && CustomWidgets.ready
+            && CustomWidgets.widgets.some(w => "custom:" + w.id === id && String(w.faces?.iris?.path ?? "").length > 0))
     readonly property bool weatherReady: Weather.enabled && !String(Weather.data?.temp ?? "--").startsWith("--")
     readonly property string bannerSource: String(page.island.options?.desktopBanner ?? "wallpaper") === "wallpaper"
         ? WallpaperListener.wallpaperUrlForScreen(page.island.targetScreen) : ""
@@ -266,6 +268,7 @@ ColumnLayout {
                 }
                 IrisWallpaperView {
                     id: heroImage
+                    reuseBackdrop: true
                     // The wallpaper as this screen shows it, its band taken from the upper third: heads and skies sit
                     // there, where a centred band of a portrait shows the subject's knees.
                     readonly property real screenAspect: (page.island.targetScreen?.height ?? 1080) / Math.max(1, page.island.targetScreen?.width ?? 1920)
@@ -441,7 +444,7 @@ ColumnLayout {
                 IrisText {
                     Layout.alignment: Qt.AlignRight
                     Layout.maximumWidth: 150 * IrisStyle.density
-                    text: String(Weather.data?.description ?? "")
+                    text: Weather.withRain(Weather.data?.description, true)
                     color: (page.showBanner ? IrisStyle.textStrong : IrisStyle.textSecondary)
                     font.pixelSize: IrisStyle.typeMeta
                     elide: Text.ElideRight
@@ -537,7 +540,7 @@ ColumnLayout {
                     readonly property string distro: String(SystemInfo.distroId ?? "").trim()
                     text: (SystemInfo.username || "user")
                         + (distro.length > 0 && distro !== "unknown" ? "@" + distro : "")
-                        + " · " + Translation.tr("Up %1").arg(DateTime.uptime)
+                        + " · " + Translation.tr("Up %1").arg((DateTime.uptimeDisplay ?? DateTime.uptime))
                     color: IrisStyle.textSecondary
                     font.pixelSize: IrisStyle.typeMeta
                     elide: Text.ElideRight
@@ -586,7 +589,7 @@ ColumnLayout {
                 ? (String(page.activeWorkspace.name ?? "").length > 0
                     ? page.activeWorkspace.name
                     : Translation.tr("Workspace %1").arg(page.activeWorkspace.idx))
-                : ""
+                : CompositorService.isJay ? String(page.focusedWindow?.workspace ?? "") : ""
             readonly property var entry: AppSearch.lookupDesktopEntry(page.focusedWindow?.app_id ?? "")
 
             Item {
@@ -638,11 +641,13 @@ ColumnLayout {
                         id: dot
                         required property var modelData
                         readonly property bool active: dot.modelData.is_active
-                        readonly property bool occupied: (WorkspaceService.windows ?? []).some(w => w.workspace_id === dot.modelData.id)
+                        readonly property bool occupied: CompositorService.isJay
+                            ? (CompositorService.jayWorkspaceWindows(page.island.targetScreen?.name ?? "", dot.modelData.id)?.length ?? 0) > 0
+                            : (WorkspaceService.windows ?? []).some(w => w.workspace_id === dot.modelData.id)
                         width: indicator.width + 6 * IrisStyle.density
                         height: 20 * IrisStyle.density
                         hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
+                        cursorShape: CompositorService.isJay && !dot.modelData.canActivate ? Qt.ArrowCursor : Qt.PointingHandCursor
                         Accessible.role: Accessible.Button
                         Accessible.name: Translation.tr("Workspace %1").arg(dot.modelData.idx)
                         onClicked: WorkspaceService.switchToWorkspaceById(dot.modelData.id)
@@ -653,6 +658,7 @@ ColumnLayout {
                             height: 7 * IrisStyle.density
                             radius: IrisStyle.capsule(height)
                             color: dot.active ? IrisStyle.accent
+                                : dot.modelData.is_urgent ? IrisStyle.secondaryAccent
                                 : (dot.containsMouse ? IrisStyle.textStrong : dot.occupied ? IrisStyle.textTertiary : IrisStyle.fillHover)
                             Behavior on width { NumberAnimation { duration: IrisStyle.morphDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.morphCurve } }
                             Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
@@ -853,6 +859,7 @@ ColumnLayout {
             anchors.rightMargin: page.island.studio ? page.island.studioHandlesWidth : 0
             enabled: !page.island.studio
             workspaces: page.workspaces
+            outputName: page.island.targetScreen?.name ?? ""
             plateRadius: page.plateRadius
         }
     }
@@ -963,7 +970,7 @@ ColumnLayout {
             visible: page.customModules.length > 0
             spacing: 6 * IrisStyle.density
             Repeater {
-                model: page.customModules
+                model: ScriptModel { values: page.customModules }
                 IrisCustomModule {
                     required property string modelData
                     widgetId: modelData.slice("custom:".length)

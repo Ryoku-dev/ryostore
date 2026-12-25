@@ -75,7 +75,7 @@ Item {
                 : entry.kind === "switch" ? Translation.tr("Switch") : entry.pick ? Translation.tr("Apply") : Translation.tr("Run"),
             isOn: typeof entry.isOn === "function" ? entry.isOn : null, pick: entry.pick, keepOpen: entry.keepOpen, execute: entry.run, fuzzy: true }
     }
-    readonly property var irisHits: root.plainQuery ? IrisSearch.search(root.settled).filter(hit => hit.score >= 0.7) : []
+    readonly property var irisHits: root.here && root.plainQuery ? IrisSearch.search(root.settled).filter(hit => hit.score >= 0.7) : []
     readonly property var blendedResults: {
         if (!root.plainQuery) return root.launcherResults
         const hits = root.irisHits
@@ -97,7 +97,7 @@ Item {
         return apps.concat(acts.map(hit => root.rowOf(hit.entry)), opens.map(hit => root.rowOf(hit.entry)), allApps.slice(apps.length), rest)
     }
     // "/" is a list to browse and scrolls; a plain query stays a short answer.
-    readonly property var searchResults: root.actionMode ? root.actionResults.slice(0, 120)
+    readonly property var searchResults: root.actionMode ? root.actionResults
         : root.blendedResults.slice(0, root.resultLimit + (root.clipboardMode ? root.clipboardExtra : 0))
     // The clipboard opens on a first page (Settings › Spotlight › Entries shown) and keeps going as you
     // scroll or step past its end, through the whole history.
@@ -123,17 +123,19 @@ Item {
         return order.reduce((out, key) => out.concat(groups[key]), [])
     }
     readonly property var actionResults: {
-        if (!root.actionMode) return []
+        if (!root.here || !root.actionMode) return []
         const query = root.settled.slice(root.actionPrefix.length).trim()
-        if (query.length > 0) return root.byArea(IrisSearch.search(query).map(hit => hit.entry)).map(entry => root.rowOf(entry))
+        if (query.length > 0) return root.byArea(IrisSearch.search(query).map(hit => hit.entry)).slice(0, 120).map(entry => root.rowOf(entry))
         // Nothing typed: the everyday switches first, then everything else by area. While widgets are being
         // arranged, the widgets lead: that is what "/" was asked for there.
         const doable = IrisSearch.entries().filter(entry => entry.kind !== "setting" && entry.kind !== "section")
         const arranging = GlobalStates.widgetEditMode ? doable.filter(entry => entry.kind === "widget") : []
         const everyday = doable.filter(entry => entry.priority < 50).sort((a, b) => a.priority - b.priority)
-        return arranging.map(entry => root.rowOf(entry))
-            .concat(everyday.map(entry => Object.assign(root.rowOf(entry), { area: Translation.tr("Suggested"), areaTint: null })))
-            .concat(root.byArea(doable.filter(entry => entry.priority >= 50 && !(GlobalStates.widgetEditMode && entry.kind === "widget"))).map(entry => root.rowOf(entry)))
+        const suggested = new Set(everyday)
+        return arranging.concat(everyday, root.byArea(doable.filter(entry => entry.priority >= 50
+            && !(GlobalStates.widgetEditMode && entry.kind === "widget")))).slice(0, 120)
+            .map(entry => suggested.has(entry) ? Object.assign(root.rowOf(entry),
+                { area: Translation.tr("Suggested"), areaTint: null }) : root.rowOf(entry))
     }
 
     readonly property var island: IrisState.islandGeometry?.[root.screen?.name ?? ""] ?? null
@@ -171,13 +173,13 @@ Item {
     readonly property var keyedResults: {
         const seen = ({})
         const single = [Translation.tr("Math"), Translation.tr("Command"), Translation.tr("Web")]
-        return (root.browsing ? [] : root.searchResults).map(entry => {
+        return (root.browsing ? [] : root.searchResults).map((entry, index) => {
             const type = String(entry?.type ?? "")
             let key = single.includes(type) ? type
                 : type + "|" + String(entry?.rawValue ?? entry?.id ?? (String(entry?.name ?? "") + "|" + String(entry?.comment ?? "")))
             seen[key] = (seen[key] ?? 0) + 1
             if (seen[key] > 1) key += "#" + seen[key]
-            return Object.assign({}, entry, { rowKey: key })
+            return Object.assign({}, entry, { rowKey: key, resultIndex: index })
         })
     }
     readonly property string clipboardPrefix: Config.options?.search?.prefix?.clipboard ?? ";"
@@ -280,6 +282,7 @@ Item {
     function executeSelected(): void {
         const entry = root.visibleResults[root.selectedIndex]
         if (!entry || typeof entry.execute !== "function") return
+        Audio.playEvent("select")
         entry.execute()
         if (!entry.keepOpen) GlobalStates.searchOpen = false
     }
@@ -288,7 +291,9 @@ Item {
         const count = root.visibleResults.length
         if (count === 0) return
         if (step > 0 && root.selectedIndex + step >= count - 2) root.loadMoreClipboard()
-        root.selectedIndex = Math.max(0, Math.min(root.visibleResults.length - 1, root.selectedIndex + step))
+        const next = Math.max(0, Math.min(root.visibleResults.length - 1, root.selectedIndex + step))
+        if (next !== root.selectedIndex) Audio.playEvent("navigate")
+        root.selectedIndex = next
     }
 
     function handleKey(event): void {
@@ -321,13 +326,12 @@ Item {
         event.accepted = true
     }
 
-    Shortcut {
-        sequence: "Escape"
-        enabled: root.here && GlobalStates.searchOpen
-        onActivated: {
-            if (LauncherSearch.query.length > 0) LauncherSearch.query = ""
-            else GlobalStates.searchOpen = false
-        }
+    // Escape, from the chassis's one Shortcut: the words first, then Spotlight.
+    function escapeKey(): bool {
+        if (!(root.here && GlobalStates.searchOpen)) return false
+        if (LauncherSearch.query.length > 0) LauncherSearch.query = ""
+        else GlobalStates.searchOpen = false
+        return true
     }
 
     MouseArea {
@@ -337,10 +341,21 @@ Item {
         onClicked: GlobalStates.searchOpen = false
     }
 
+    // Built on open and kept ten minutes after the close, then let go: resident on every output, it held ~750 objects
+    // for a launcher that opens on one.
+    KeepWarm {
+        id: keep
+        wanted: root.here && GlobalStates.searchOpen
+        busy: (content.item?.progress ?? 0) > 0
+        keepMs: 600000
+    }
+
     Loader {
         id: content
         anchors.fill: parent
         focus: true
+        active: keep.warm
+        onLoaded: if (root.here && GlobalStates.searchOpen) root.focusInput()
         // A Design that brings its own Spotlight shows it here; the search, keys and selection stay this file's.
         readonly property string scene: IrisDesign.skin("spotlight")
         sourceComponent: content.scene.length > 0 ? designSpotlight : spotlightComponent
@@ -788,14 +803,12 @@ Item {
                             }
                         }
 
-                        Rectangle {
+                        IrisHairline {
                             visible: hints.visible
                             Layout.fillWidth: true
                             Layout.leftMargin: 24 * stage.d
                             Layout.rightMargin: 24 * stage.d
                             Layout.topMargin: 12 * stage.d
-                            implicitHeight: 1
-                            color: IrisStyle.hairline
                         }
 
                         GridLayout {
@@ -881,20 +894,35 @@ Item {
                         Layout.row: body.fieldLast ? 0 : 3
                         Layout.fillWidth: true
                         visible: !root.browsing
-                        implicitHeight: resultColumn.implicitHeight + 16 * stage.d
+                        // Compute the exact natural height without creating offscreen rows.
+                        readonly property var rowMetrics: {
+                            let y = Math.round(8 * stage.d)
+                            const rows = []
+                            for (let i = 0; i < root.keyedResults.length; ++i) {
+                                const entry = root.keyedResults[i]
+                                const header = i === 0 || stage.sectionAt(i) !== stage.sectionAt(i - 1)
+                                const head = header ? Math.round((i === 0 ? 24 : 30) * stage.d) : 0
+                                const height = root.clipboardMode ? Math.round(52 * stage.d)
+                                    : Math.round((i === 0 && entry.type === Translation.tr("Math") ? 66
+                                        : i === 0 ? 58 : root.actionMode || entry.fuzzy ? 48 : 40) * stage.d)
+                                rows.push({ y: y, rowY: head, rowHeight: height })
+                                y += head + height
+                            }
+                            return { rows: rows, height: y + Math.round(8 * stage.d) }
+                        }
+                        implicitHeight: root.keyedResults.length ? rowMetrics.height : miss.implicitHeight + Math.round(30 * stage.d)
                         Layout.fillHeight: true
                         Layout.minimumHeight: Math.min(results.implicitHeight, Math.round(96 * stage.d))
                         function reveal(index: int): void {
-                            const target = resultRepeater.count > 0 ? resultRepeater.itemAt(index) : null
+                            const target = results.rowMetrics.rows[index]
                             if (!target) return
-                            const top = resultColumn.y + target.y + (index === 0 ? 0 : target.rowY)
-                            const bottom = resultColumn.y + target.y + target.rowY + target.rowHeight
+                            const top = target.y + (index === 0 ? 0 : target.rowY)
+                            const bottom = target.y + target.rowY + target.rowHeight
                             let to = resultsFlick.contentY
                             if (top < resultsFlick.contentY) to = Math.max(0, top - 8 * stage.d)
                             else if (bottom > resultsFlick.contentY + resultsFlick.height)
                                 to = Math.min(resultsFlick.contentHeight - resultsFlick.height, bottom - resultsFlick.height + 8 * stage.d)
                             if (Math.abs(to - resultsFlick.contentY) < 1) return
-                            // The list glides with the highlight instead of jumping under it (the gallery does the same).
                             if (!IrisStyle.motionEnabled) { resultsFlick.contentY = to; return }
                             revealGlide.to = to
                             revealGlide.restart()
@@ -927,37 +955,73 @@ Item {
 
                             PlatformShape.StyleRect {
                                 id: highlight
-                                readonly property Item target: resultRepeater.count > 0 ? resultRepeater.itemAt(root.selectedIndex) : null
+                                readonly property var target: results.rowMetrics.rows[root.selectedIndex] ?? null
                                 visible: target !== null
                                 x: 8 * stage.d
                                 width: parent.width - 16 * stage.d
-                                y: resultColumn.y + (target ? target.y + target.rowY : 0)
+                                y: target ? target.y + target.rowY : 0
                                 height: target?.rowHeight ?? 0
-                                // 8 px inside the body: it rounds by what that leaves of the body's corner (DI29).
                                 radius: IrisStyle.concentric(surface.radius, 8 * stage.d, IrisStyle.radiusRow)
                                 color: IrisStyle.rowSelectionFill
-                                // A Design may mark the current row its own way (IrisDesign part `listMark`).
                                 IrisSkin { part: "listMark"; host: highlight }
                                 Behavior on y { NumberAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
                                 Behavior on height { NumberAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
                             }
 
-                            Column {
-                                id: resultColumn
-                                y: 8 * stage.d
-                                width: parent.width
+                            IrisEmpty {
+                                id: miss
+                                x: Math.round(20 * stage.d)
+                                y: Math.round(10 * stage.d)
+                                width: Math.max(0, parent.width - 2 * x)
+                                visible: root.visibleResults.length === 0
+                                extent: Math.round(74 * stage.d)
+                                text: root.actionMode ? Translation.tr("Nothing by that name. Fewer letters find more.")
+                                    : Translation.tr("No results. Try fewer letters, or / for every action.")
+                            }
 
-                                Item {
-                                    width: parent.width
-                                    height: 44 * stage.d
-                                    visible: root.visibleResults.length === 0
-                                    IrisText {
-                                        anchors.centerIn: parent
-                                        text: root.actionMode ? Translation.tr("Nothing by that name. Fewer letters find more.")
-                                            : Translation.tr("No results. Try fewer letters, or / for every action.")
-                                        color: IrisStyle.muted
-                                    }
+                            // Keep only the viewport and a small margin alive, with exact offsets.
+                            // The model changes at row boundaries, not on every scroll pixel.
+                            readonly property int firstRow: {
+                                const low = contentY - 96 * stage.d
+                                const rows = results.rowMetrics.rows
+                                let i = 0
+                                while (i < rows.length && rows[i].y + rows[i].rowY + rows[i].rowHeight < low) ++i
+                                return i
+                            }
+                            readonly property int endRow: {
+                                // Layout can briefly take its natural height before the chassis
+                                // clamps it. Never instantiate the full result set in that pass.
+                                const high = contentY + Math.min(height, Math.max(0, surface.room)) + 96 * stage.d
+                                const rows = results.rowMetrics.rows
+                                let i = firstRow
+                                while (i < rows.length && rows[i].y <= high) ++i
+                                return i
+                            }
+                            Repeater {
+                                id: resultRepeater
+                                model: ScriptModel {
+                                    objectProp: "rowKey"
+                                    values: root.keyedResults.slice(resultsFlick.firstRow, resultsFlick.endRow)
                                 }
+                                Column {
+                                    id: result
+                                    required property var modelData
+                                    required property int index
+                                    readonly property int resultIndex: modelData.resultIndex
+                                    readonly property bool topHit: result.resultIndex === 0 && !root.clipboardMode
+                                    readonly property bool mathHit: result.topHit && result.modelData?.type === Translation.tr("Math")
+                                    readonly property bool clipImage: root.clipboardMode
+                                        && Cliphist.entryIsImage(String(result.modelData?.rawValue ?? ""))
+                                    readonly property bool selected: root.selectedIndex === result.resultIndex
+                                    readonly property var mark: root.clipboardMode
+                                        ? stage.clipMark(String(result.modelData?.name ?? ""))
+                                        : ({ glyph: "", tint: result.modelData?.tint ?? stage.kindTint(String(result.modelData?.type ?? "")) })
+                                    readonly property bool showHeader: result.resultIndex === 0
+                                        || stage.sectionAt(result.resultIndex) !== stage.sectionAt(result.resultIndex - 1)
+                                    readonly property real rowY: row.y
+                                    readonly property real rowHeight: row.height
+                                    width: resultsFlick.width
+                                    y: results.rowMetrics.rows[result.resultIndex]?.y ?? 0
 
                                 Repeater {
                                     id: resultRepeater
@@ -1041,62 +1105,65 @@ Item {
                                                     Cliphist.wipe()
                                                     root.selectedIndex = 0
                                                 }
+                                                stage.confirmWipe = false
+                                                Cliphist.wipe()
+                                                root.selectedIndex = 0
                                             }
                                         }
+                                    }
 
-                                        MouseArea {
-                                            id: row
-                                            x: 8 * stage.d
-                                            width: parent.width - 16 * stage.d
-                                            height: root.clipboardMode ? Math.round(52 * stage.d)
-                                                : Math.round((result.mathHit ? 66 : result.topHit ? 58 : root.actionMode || result.modelData?.fuzzy ? 48 : 40) * stage.d)
-                                            hoverEnabled: true
-                                            cursorShape: root.pointerSelectionArmed ? Qt.PointingHandCursor : Qt.BlankCursor
-                                            Accessible.role: Accessible.Button
-                                            Accessible.name: String(result.modelData?.name ?? "")
-                                            onPositionChanged: event => {
-                                                if (root.armPointerSelection(row, event) && !result.selected)
-                                                    root.selectedIndex = result.index
-                                            }
-                                            onClicked: {
-                                                root.pointerSelectionArmed = true
-                                                root.selectedIndex = result.index
-                                                root.executeSelected()
-                                            }
+                                    MouseArea {
+                                        id: row
+                                        x: 8 * stage.d
+                                        width: parent.width - 16 * stage.d
+                                        height: results.rowMetrics.rows[result.resultIndex]?.rowHeight ?? 0
+                                        hoverEnabled: true
+                                        cursorShape: root.pointerSelectionArmed ? Qt.PointingHandCursor : Qt.BlankCursor
+                                        Accessible.role: Accessible.Button
+                                        Accessible.name: String(result.modelData?.name ?? "")
+                                        onPositionChanged: event => {
+                                            if (root.armPointerSelection(row, event) && !result.selected)
+                                                root.selectedIndex = result.resultIndex
+                                        }
+                                        onClicked: {
+                                            root.pointerSelectionArmed = true
+                                            root.selectedIndex = result.resultIndex
+                                            root.executeSelected()
+                                        }
 
-                                            RowLayout {
-                                                anchors.fill: parent
-                                                anchors.leftMargin: 12 * stage.d
-                                                anchors.rightMargin: 14 * stage.d
-                                                spacing: 12 * stage.d
+                                        RowLayout {
+                                            anchors.fill: parent
+                                            anchors.leftMargin: 12 * stage.d
+                                            anchors.rightMargin: 14 * stage.d
+                                            spacing: 12 * stage.d
 
-                                                // Its place as a part number (an indexed Design): Alt and the figure open it.
-                                                IrisText {
-                                                    visible: IrisStyle.indexed
-                                                    Layout.alignment: Qt.AlignVCenter
-                                                    Layout.preferredWidth: codeWidth.advanceWidth
-                                                    Layout.rightMargin: -4 * stage.d
-                                                    text: IrisStyle.indexLabel(result.index)
-                                                    defaultFont: IrisStyle.fontNumbers
+                                            // Its place as a part number (an indexed Design): Alt and the figure open it.
+                                            IrisText {
+                                                visible: IrisStyle.indexed
+                                                Layout.alignment: Qt.AlignVCenter
+                                                Layout.preferredWidth: codeWidth.advanceWidth
+                                                Layout.rightMargin: -4 * stage.d
+                                                text: IrisStyle.indexLabel(result.resultIndex)
+                                                defaultFont: IrisStyle.fontNumbers
+                                                font.pixelSize: IrisStyle.typeMeta
+                                                font.weight: IrisStyle.weight(Font.Bold)
+                                                font.features: { "tnum": 1 }
+                                                color: result.selected ? IrisStyle.rowSelectionInk : IrisStyle.textTertiary
+                                                TextMetrics {
+                                                    id: codeWidth
+                                                    font.family: IrisStyle.fontNumbers
                                                     font.pixelSize: IrisStyle.typeMeta
                                                     font.weight: IrisStyle.weight(Font.Bold)
-                                                    font.features: { "tnum": 1 }
-                                                    color: result.selected ? IrisStyle.rowSelectionInk : IrisStyle.textTertiary
-                                                    TextMetrics {
-                                                        id: codeWidth
-                                                        font.family: IrisStyle.fontNumbers
-                                                        font.pixelSize: IrisStyle.typeMeta
-                                                        font.weight: IrisStyle.weight(Font.Bold)
-                                                        text: "00"
-                                                    }
+                                                    text: "00"
                                                 }
+                                            }
 
-                                                Item {
-                                                    id: lead
-                                                    readonly property real size: Math.round((result.topHit ? 34 : 26) * stage.d)
-                                                    Layout.alignment: Qt.AlignVCenter
-                                                    Layout.preferredWidth: root.clipboardMode ? Math.round(64 * stage.d) : Math.round(34 * stage.d)
-                                                    Layout.preferredHeight: root.clipboardMode ? Math.round(40 * stage.d) : lead.size
+                                            Item {
+                                                id: lead
+                                                readonly property real size: Math.round((result.topHit ? 34 : 26) * stage.d)
+                                                Layout.alignment: Qt.AlignVCenter
+                                                Layout.preferredWidth: root.clipboardMode ? Math.round(64 * stage.d) : Math.round(34 * stage.d)
+                                                Layout.preferredHeight: root.clipboardMode ? Math.round(40 * stage.d) : lead.size
 
                                                     PlatformShape.StyleRect {
                                                         anchors.fill: parent
@@ -1131,89 +1198,86 @@ Item {
                                                             color: result.mark.tint
                                                         }
                                                     }
-
-                                                    Item {
-                                                        visible: !root.clipboardMode
-                                                        anchors.left: parent.left
-                                                        anchors.verticalCenter: parent.verticalCenter
-                                                        width: lead.size
-                                                        height: lead.size
-                                                        Loader {
-                                                            anchors.fill: parent
-                                                            active: result.modelData?.iconType === LauncherSearchResult.IconType.System
-                                                            sourceComponent: SmartAppIcon {
-                                                                icon: result.modelData?.iconName ?? "application-x-executable"
-                                                                fallback: "application-x-executable"
-                                                                iconSize: lead.size
-                                                            }
-                                                        }
-                                                        Loader {
-                                                            anchors.centerIn: parent
-                                                            active: result.modelData?.iconType === LauncherSearchResult.IconType.Text
-                                                            sourceComponent: IrisText {
-                                                                text: result.modelData?.iconName ?? ""
-                                                                // A text mark (an emoji, a symbol) is a glyph: it fills its lead as an icon would.
-                                                                font.pixelSize: Math.round(lead.size * 0.75)
-                                                            }
-                                                        }
-                                                        IrisSquircle {
-                                                            anchors.fill: parent
-                                                            visible: result.modelData?.iconType !== LauncherSearchResult.IconType.System
-                                                                && result.modelData?.iconType !== LauncherSearchResult.IconType.Text
-                                                            tint: result.mark.tint
-                                                            glyph: result.modelData?.iconName || "search"
-                                                            glyphShare: 0.58
-                                                        }
+                                                    MaterialSymbol {
+                                                        anchors.centerIn: parent
+                                                        visible: !result.clipImage
+                                                        text: result.mark.glyph
+                                                        iconSize: Math.round(19 * stage.d)
+                                                        color: result.mark.tint
                                                     }
                                                 }
 
-                                                ColumnLayout {
+                                                Item {
+                                                    visible: !root.clipboardMode
+                                                    anchors.left: parent.left
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    width: lead.size
+                                                    height: lead.size
+                                                    Loader {
+                                                        anchors.fill: parent
+                                                        active: result.modelData?.iconType === LauncherSearchResult.IconType.System
+                                                        sourceComponent: SmartAppIcon {
+                                                            icon: result.modelData?.iconName ?? "application-x-executable"
+                                                            fallback: "application-x-executable"
+                                                            iconSize: lead.size
+                                                        }
+                                                    }
+                                                    Loader {
+                                                        anchors.centerIn: parent
+                                                        active: result.modelData?.iconType === LauncherSearchResult.IconType.Text
+                                                        sourceComponent: IrisText {
+                                                            text: result.modelData?.iconName ?? ""
+                                                            // A text mark (an emoji, a symbol) is a glyph: it fills its lead as an icon would.
+                                                            font.pixelSize: Math.round(lead.size * 0.75)
+                                                        }
+                                                    }
+                                                    IrisSquircle {
+                                                        anchors.fill: parent
+                                                        visible: result.modelData?.iconType !== LauncherSearchResult.IconType.System
+                                                            && result.modelData?.iconType !== LauncherSearchResult.IconType.Text
+                                                        tint: result.mark.tint
+                                                        glyph: result.modelData?.iconName || "search"
+                                                        glyphShare: 0.58
+                                                    }
+                                                }
+                                            }
+
+                                            ColumnLayout {
+                                                Layout.fillWidth: true
+                                                spacing: 1
+                                                IrisText {
                                                     Layout.fillWidth: true
-                                                    spacing: 1
-                                                    IrisText {
-                                                        Layout.fillWidth: true
-                                                        readonly property bool emphasise: !root.clipboardMode && !result.mathHit
-                                                            && result.modelData?.fontType !== LauncherSearchResult.FontType.Monospace
-                                                        textFormat: emphasise || result.mathHit ? Text.StyledText : Text.PlainText
-                                                        color: result.selected ? IrisStyle.rowSelectionLabel : IrisStyle.text
-                                                        // A Design of plain marks keeps its caution colour for caution: the sign is set in the ink.
-                                                        readonly property color equals: !IrisStyle.lineMarks ? IrisStyle.secondaryAccent
-                                                            : result.selected ? IrisStyle.rowSelectionDetail : IrisStyle.textTertiary
-                                                        text: result.clipImage ? Translation.tr("Image")
-                                                            : result.mathHit
-                                                                ? "<font color='" + equals + "'>=</font> " + stage.escapeHtml(String(result.modelData?.name ?? ""))
-                                                            : emphasise ? stage.emphasised(String(result.modelData?.name ?? ""),
-                                                                result.selected ? IrisStyle.rowSelectionDetail : IrisStyle.textSecondary)
-                                                            : String(result.modelData?.name ?? "")
-                                                        // A sum's answer is a figure; the top hit is the one name that leads; every
-                                                        // other result is read by its match, set heavier than the rest of the name.
-                                                        font.family: result.mathHit ? IrisStyle.fontNumbers
-                                                            : result.modelData?.fontType === LauncherSearchResult.FontType.Monospace
-                                                            ? Appearance.font.family.monospace : IrisStyle.fontMain
-                                                        font.features: result.mathHit ? ({ "tnum": 1 }) : ({})
-                                                        font.pixelSize: result.mathHit ? IrisStyle.typeDisplay : result.topHit ? IrisStyle.typeHeadline : IrisStyle.typeBody
-                                                        font.weight: result.mathHit ? IrisStyle.figureWeight : IrisStyle.weight(result.topHit ? Font.DemiBold : Font.Normal)
-                                                        font.letterSpacing: result.mathHit ? IrisStyle.tracking(IrisStyle.typeDisplay) : 0
-                                                        elide: Text.ElideRight
-                                                    }
-                                                    IrisText {
-                                                        Layout.fillWidth: true
-                                                        visible: (result.topHit || root.actionMode || Boolean(result.modelData?.fuzzy)) && text.length > 0
-                                                        text: result.mathHit ? root.settled
-                                                            : result.modelData?.comment || result.modelData?.genericName || result.modelData?.type || ""
-                                                        color: result.selected ? IrisStyle.rowSelectionDetail : IrisStyle.subtext
-                                                        font.pixelSize: IrisStyle.typeMeta
-                                                        elide: Text.ElideRight
-                                                    }
+                                                    readonly property bool emphasise: !root.clipboardMode && !result.mathHit
+                                                        && result.modelData?.fontType !== LauncherSearchResult.FontType.Monospace
+                                                    textFormat: emphasise || result.mathHit ? Text.StyledText : Text.PlainText
+                                                    color: result.selected ? IrisStyle.rowSelectionLabel : IrisStyle.text
+                                                    // A Design of plain marks keeps its caution colour for caution: the sign is set in the ink.
+                                                    readonly property color equals: !IrisStyle.lineMarks ? IrisStyle.secondaryAccent
+                                                        : result.selected ? IrisStyle.rowSelectionDetail : IrisStyle.textTertiary
+                                                    text: result.clipImage ? Translation.tr("Image")
+                                                        : result.mathHit
+                                                            ? "<font color='" + equals + "'>=</font> " + stage.escapeHtml(String(result.modelData?.name ?? ""))
+                                                        : emphasise ? stage.emphasised(String(result.modelData?.name ?? ""),
+                                                            result.selected ? IrisStyle.rowSelectionDetail : IrisStyle.textSecondary)
+                                                        : String(result.modelData?.name ?? "")
+                                                    // A sum's answer is a figure; the top hit is the one name that leads; every
+                                                    // other result is read by its match, set heavier than the rest of the name.
+                                                    font.family: result.mathHit ? IrisStyle.fontNumbers
+                                                        : result.modelData?.fontType === LauncherSearchResult.FontType.Monospace
+                                                        ? Appearance.font.family.monospace : IrisStyle.fontMain
+                                                    font.features: result.mathHit ? ({ "tnum": 1 }) : ({})
+                                                    font.pixelSize: result.mathHit ? IrisStyle.typeDisplay : result.topHit ? IrisStyle.typeHeadline : IrisStyle.typeBody
+                                                    font.weight: result.mathHit ? IrisStyle.figureWeight : IrisStyle.weight(result.topHit ? Font.DemiBold : Font.Normal)
+                                                    font.letterSpacing: result.mathHit ? IrisStyle.tracking(IrisStyle.typeDisplay) : 0
+                                                    elide: Text.ElideRight
                                                 }
-
                                                 IrisText {
                                                     visible: text.length > 0
                                                     text: result.clipImage && result.clipEntry?.w > 0 && result.clipEntry?.h > 0
                                                         ? result.clipEntry.w + " × " + result.clipEntry.h : ""
                                                     color: IrisStyle.textTertiary
                                                     font.pixelSize: IrisStyle.typeMeta
-                                                    font.features: { "tnum": 1 }
+                                                    elide: Text.ElideRight
                                                 }
                                                 IrisIconButton {
                                                     visible: root.clipboardMode && (result.selected || row.containsMouse)
@@ -1261,11 +1325,20 @@ Item {
                                                         root.executeSelected()
                                                     }
                                                 }
-                                                IrisText {
-                                                    visible: result.selected && text.length > 0 && typeof result.modelData?.isOn !== "function"
-                                                    text: String(result.modelData?.verb ?? "")
-                                                    color: IrisStyle.rowSelectionDetail
-                                                    font.pixelSize: IrisStyle.typeMeta
+                                            }
+                                            MaterialSymbol {
+                                                visible: Boolean(result.modelData?.pick) && result.modelData.isOn()
+                                                text: "check"
+                                                iconSize: Math.round(18 * stage.d)
+                                                color: result.selected ? IrisStyle.rowSelectionInk : IrisStyle.accent
+                                            }
+                                            IrisSwitch {
+                                                visible: typeof result.modelData?.isOn === "function" && !result.modelData?.pick
+                                                on: visible && result.modelData.isOn()
+                                                name: String(result.modelData?.name ?? "")
+                                                onToggled: {
+                                                    root.selectedIndex = result.resultIndex
+                                                    root.executeSelected()
                                                 }
                                                 PlatformShape.StyleRect {
                                                     visible: result.selected

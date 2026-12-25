@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Shapes
 import Quickshell
@@ -11,8 +12,8 @@ import inir.modules.common.widgets
 import inir.modules.common.functions
 import inir.modules.common.welcome
 import inir.modules.iris.style
-import inir.modules.iris.settings
 import inir.modules.iris.preview
+import inir.modules.iris.settings
 import inir.modules.iris.components as Iris
 
 // What the welcome wizard shows with iRiS: its look, its three steps and their presets.
@@ -20,6 +21,12 @@ Item {
     id: part
     visible: false
     readonly property var wizard: WelcomeHost.wizard
+
+    component PageMask: MultiEffect {
+        maskEnabled: true
+        maskThresholdMin: 0.5
+        maskSpreadAtMin: 1
+    }
 
     readonly property color welcomeSurfaceRaised: IrisStyle.surface
     readonly property color welcomeSurfaceHigh: IrisStyle.surfaceHigh
@@ -46,15 +53,10 @@ Item {
     readonly property real welcomeControlRadius: IrisStyle.radiusRow
     readonly property real welcomeChoiceRadius: IrisStyle.radiusTile
     readonly property real welcomeCardRadius: IrisStyle.radiusPlate
-    readonly property real welcomeFrameInset: IrisStyle.concentricPad(IrisStyle.radiusPanel, 10)
-    readonly property real welcomeHeadlineSize: 26 * IrisStyle.typeScale
-    readonly property color welcomeSegmentFill: IrisStyle.fill
     readonly property real welcomeKeyRadius: IrisStyle.radiusChip
     readonly property bool welcomeBorderless: true
     readonly property real welcomePlateRadius: IrisStyle.radiusPlate
     readonly property color welcomeQuietFill: IrisStyle.fillQuiet
-    readonly property bool welcomeChoiceMark: false
-    readonly property real welcomeIntroShare: 0.58
 
     readonly property var steps: [
         {
@@ -74,9 +76,28 @@ Item {
         }
     ]
     readonly property var pages: [startPage, appearancePage, layoutPage]
+    readonly property Component screenPreview: Component {
+        Item {
+            IrisScreenPreview {
+                anchors.centerIn: parent
+                width: Math.min(parent.width, parent.height * part.wizard.screenAspect)
+                height: width / part.wizard.screenAspect
+                screen: part.wizard.focusedScreen
+                maxScale: 1
+                radius: IrisStyle.radiusPlate
+            }
+        }
+    }
+    // the last step, in Prism's voice instead of the base's plates
+    readonly property Component readyPage: Component {
+        Item {
+            IrisWelcomeReady { id: page; anchors.horizontalCenter: parent.horizontalCenter; anchors.top: parent.top; anchors.bottom: parent.bottom; layer.enabled: readyEdge.active; layer.effect: PageMask { maskSource: readyEdge.mask } }
+            Iris.IrisScrollEdge { id: readyEdge; flick: page; anchors.fill: page; blurs: false }
+        }
+    }
     readonly property string startSummary: part.effectiveIrisArrangement === "custom"
         ? Translation.tr("Custom") : part.currentIrisArrangement.name
-    readonly property string styleSummary: IrisThemes.active?.name ?? Translation.tr("Custom")
+    readonly property string styleSummary: part.themeAsWorn ? (IrisThemes.active?.name ?? Translation.tr("Custom")) : Translation.tr("Custom")
 
     // the wizard calls this once per step in a run
     function entered(step: int): void {
@@ -152,73 +173,60 @@ Item {
         Config.setNestedValues(part.wizard.presetById(part.irisArrangements, id).values)
     }
 
+    // The arrangement was chosen a step before: a theme worn here keeps it, and each card is drawn on it.
     function applyIrisTheme(id: string): void {
         const theme = IrisThemes.find(id)
-        if (theme) IrisThemes.apply(theme)
+        if (theme) IrisThemes.apply(theme, part.keptPaths)
     }
+    // the scheme is picked on the same page, above the themes: a theme worn after it keeps it too
+    readonly property var keptPaths: IrisThemes.arrangementPaths.concat(["iris.appearance.scheme"])
+    readonly property var keptArrangement: { void Config.revision; return IrisThemes.arrangement() }
+    readonly property bool themeAsWorn: !IrisThemes.modifiedBesides(part.keptPaths)
 
     // each page brings its own edge fade: the wizard can't anchor one to an item inside a Loader
     Component {
         id: startPage
         Item {
-            IrisWelcomeStart { id: page; anchors.horizontalCenter: parent.horizontalCenter; anchors.top: parent.top; anchors.bottom: parent.bottom }
-            ScrollEdgeFade { target: page; visible: page.contentHeight > page.height }
+            IrisWelcomeStart { id: page; anchors.horizontalCenter: parent.horizontalCenter; anchors.top: parent.top; anchors.bottom: parent.bottom; layer.enabled: startEdge.active; layer.effect: PageMask { maskSource: startEdge.mask } }
+            Iris.IrisScrollEdge { id: startEdge; flick: page; anchors.fill: page; blurs: false }
         }
     }
     Component {
         id: appearancePage
         Item {
-            IrisWelcomeAppearance { id: page; anchors.horizontalCenter: parent.horizontalCenter; anchors.top: parent.top; anchors.bottom: parent.bottom }
-            ScrollEdgeFade { target: page; visible: page.contentHeight > page.height }
+            IrisWelcomeAppearance { id: page; anchors.horizontalCenter: parent.horizontalCenter; anchors.top: parent.top; anchors.bottom: parent.bottom; layer.enabled: appearanceEdge.active; layer.effect: PageMask { maskSource: appearanceEdge.mask } }
+            Iris.IrisScrollEdge { id: appearanceEdge; flick: page; anchors.fill: page; blurs: false }
         }
     }
     Component {
         id: layoutPage
         Item {
-            IrisWelcomeLayout { id: page; anchors.horizontalCenter: parent.horizontalCenter; anchors.top: parent.top; anchors.bottom: parent.bottom }
-            ScrollEdgeFade { target: page; visible: page.contentHeight > page.height }
+            IrisWelcomeLayout { id: page; anchors.horizontalCenter: parent.horizontalCenter; anchors.top: parent.top; anchors.bottom: parent.bottom; layer.enabled: layoutEdge.active; layer.effect: PageMask { maskSource: layoutEdge.mask } }
+            Iris.IrisScrollEdge { id: layoutEdge; flick: page; anchors.fill: page; blurs: false }
         }
     }
 
-    readonly property Component frame: Component {
-        Iris.IrisMorphSurface {
-            anchors.fill: parent
-            open: part.wizard._contentReady
-            radius: IrisStyle.radiusPanel
-            color: IrisStyle.surfaceHigh
-            light: IrisStyle.wallpaperLight
-            motionSurface: "settings"
+    readonly property bool centred: true
+    readonly property Component shell: Component { IrisWelcomeShell {} }
+    readonly property Component button: Component {
+        Iris.IrisButton {
+            readonly property var spec: parent?.spec ?? null
+            implicitHeight: 38
+            buttonRadius: height / 2
+            emphasized: spec?.primary ?? false
+            text: spec?.label ?? ""
+            onClicked: spec.clicked()
+        }
+    }
+    readonly property Component segmented: Component {
+        Iris.IrisSegmented {
+            readonly property var spec: parent?.spec ?? null
+            options: spec?.choices ?? []
+            current: spec?.currentValue
+            onPicked: value => spec.selected(value)
         }
     }
     readonly property Component mark: Component {
         Iris.IrisMark { implicitSize: parent ? parent.width : 30 }
-    }
-    readonly property Component intro: Component {
-        ColumnLayout {
-            spacing: 10
-            Item {
-                Layout.fillWidth: true
-                Layout.preferredHeight: width / part.wizard.screenAspect
-                IrisScreenPreview {
-                    anchors.fill: parent
-                    screen: part.wizard.focusedScreen
-                    maxScale: 1
-                }
-            }
-            WelcomeText {
-                text: "iRiS"
-                font.family: part.wizard.welcomeFontTitle
-                font.pixelSize: 28 * IrisStyle.typeScale
-                font.weight: Font.Bold
-                color: part.wizard.welcomeOnSurface
-            }
-            WelcomeText {
-                Layout.fillWidth: true
-                text: Translation.tr("Your desktop, built around the Island.")
-                font.pixelSize: part.wizard.welcomeFontBody
-                color: part.wizard.welcomeSecondaryText
-                wrapMode: Text.WordWrap
-            }
-        }
     }
 }

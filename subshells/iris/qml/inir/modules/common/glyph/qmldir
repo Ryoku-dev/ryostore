@@ -1,0 +1,14 @@
+module inir.modules.common.glyph
+singleton Glyph 1.0 Glyph.qml
+GlyphArt 1.0 GlyphArt.qml
+GlyphAtlas 1.0 GlyphAtlas.qml
+GlyphBreeze 1.0 GlyphBreeze.qml
+GlyphDissolve 1.0 GlyphDissolve.qml
+GlyphField 1.0 GlyphField.qml
+GlyphHand 1.0 GlyphHand.qml
+GlyphLookGrid 1.0 GlyphLookGrid.qml
+GlyphVeil 1.0 GlyphVeil.qml
+GlyphWord 1.0 GlyphWord.qml
+LightForm 1.0 LightForm.qml
+LitGlyph 1.0 LitGlyph.qml
+WallpaperGlyphs 1.0 WallpaperGlyphs.qml

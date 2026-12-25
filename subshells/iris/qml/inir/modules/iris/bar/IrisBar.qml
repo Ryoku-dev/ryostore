@@ -15,7 +15,6 @@ import inir.modules.iris.frame
 import inir.modules.iris.stage
 import inir.modules.iris.widgets
 import inir.modules.iris.dock
-import inir.modules.iris.edit
 import inir.modules.iris.notificationPopup
 import inir.modules.iris.wallpaper
 import inir.modules.iris.style
@@ -58,7 +57,10 @@ Scope {
     Connections {
         target: IrisState
         function onEditChanged(): void {
-            if (IrisState.edit) root.editScreen = GlobalStates.focusedScreen?.name ?? ""
+            if (IrisState.edit) {
+                root.editScreen = GlobalStates.focusedScreen?.name ?? ""
+                root.islandRequested(false, "")
+            }
         }
     }
 
@@ -377,7 +379,8 @@ Scope {
             }
             if (!["on", "off", "toggle", ""].includes(action)) {
                 IrisState.edit = true
-                if (IrisPieces.extraIds.includes(action)) IrisState.editSelection = "extra:" + action
+                if (IrisOptions.islandZoned() && IrisOptions.barZones().some(zone => zone.includes(action))) IrisState.editSelection = "bar:" + action
+                else if (IrisPieces.extraIds.includes(action)) IrisState.editSelection = "extra:" + action
                 else if (IrisPieces.slotIds.includes(action) || IrisPieces.isApp(action)) IrisState.editSelection = action
                 else IrisState.editTarget = action
                 return action
@@ -427,10 +430,10 @@ Scope {
             // GlobalStates hands this to Ryoku's launcher unless Spotlight is the one picked in Ryoku.
             GlobalStates.searchOpen = true
         }
-        /// Show or hide an online source in the wallpaper gallery: `wallhaven`, `live`, `konachan` or `yandere`, then
+        /// Show or hide an online source in the wallpaper gallery: `wallhaven`, `live`, `moewalls`, `lw4f`, `konachan`, `yandere`, `commons`, `safebooru`, `danbooru`, `desktophut`, `sakuga`, `commonsvideo`, then
         /// `on`, `off` or `toggle`; returns the sources shown, in order
         function gallerySource(source: string, state: string): string {
-            const known = ["wallhaven", "live", "konachan", "yandere"]
+            const known = Wallhaven.wallpaperProviderIds.map(id => id === "motionbgs" ? "live" : id)
             if (!known.includes(source)) return "Unknown source: " + known.join(", ")
             const list = Array.from(Config.options?.iris?.wallpaper?.sources ?? ["wallhaven", "live"]).map(String)
             const on = state === "on" || (state === "toggle" && !list.includes(source))
@@ -680,19 +683,22 @@ Scope {
                 return action === "peek" ? "without handles" : "with handles"
             }
             if (action.startsWith("select:") && IrisLockOptions.blockIds.includes(action.slice(7))) {
+                const block = action.slice(7)
+                IrisState.lockPage = IrisLockOptions.groupOf(block)
+                IrisState.lockSelection = block
                 IrisState.lockEdit = true
-                IrisState.lockSelection = action.slice(7)
-                return action.slice(7) + " selected"
+                return block + " selected"
             }
             if (action.startsWith("select:")) {
                 const [key, tab] = action.slice(7).split("/")
                 const screen = GlobalStates.focusedScreen?.name ?? ""
                 if (!IrisLockOptions.widgetShown(screen, key)) return key + " is not on the lock; add it with widget:" + key
                 if (tab && !["widget", "look", "arrange"].includes(tab)) return "Unknown tab. One of: widget, look, arrange"
-                IrisState.lockEdit = true
+                IrisState.lockPage = IrisLockOptions.groupOf("widget:" + key)
                 IrisState.lockSelection = "widget:" + key
                 IrisState.lockWidgetTab = ""
                 IrisState.lockWidgetTab = tab ?? ""
+                IrisState.lockEdit = true
                 return key + " selected" + (tab ? " on " + tab : "")
             }
             if (action.startsWith("page:")) {
@@ -920,15 +926,20 @@ Scope {
                 smoothing: chassisField.smoothing
             }
             // Arranging the desktop on this output: the shelf and the widget's controls in a window of their own above
-            // the chassis, which recedes into the card meanwhile. Kept until the shelf has played its exit.
-            LazyLoader {
+            // the chassis, which recedes into the card meanwhile. Kept until the shelf has played its exit. Named by
+            // file, never inline, so its forty-odd files compile when arranging first starts rather than with the bar;
+            // compiled off the GUI thread and built across frames, so the chassis and the desktop keep drawing (built
+            // in one go, the first entry held every window 250 ms and the card jumped). The zoom starts once it is in.
+            Loader {
                 id: editDeskLoader
+                asynchronous: true
                 property bool lingering: false
                 active: GlobalStates.widgetEditMode || editDeskLoader.lingering
                 onActiveChanged: if (GlobalStates.widgetEditMode) editDeskLoader.lingering = true
-                component: IrisEditDesk {
-                    screen: windowLoader.modelData
-                    onGone: editDeskLoader.lingering = false
+                Component.onCompleted: editDeskLoader.setSource(Qt.resolvedUrl("../edit/IrisEditDesk.qml"), { screen: windowLoader.modelData })
+                Connections {
+                    target: editDeskLoader.item
+                    function onGone() { editDeskLoader.lingering = false }
                 }
             }
             PanelWindow {
@@ -947,7 +958,7 @@ Scope {
                     id: chassisShown
                     readonly property string screenName: barWindow.screen?.name ?? ""
                     readonly property bool shown: !barWindow.canvasSuppressed && !barWindow.overlaid && !barWindow.carded
-                        && !(CompositorService.isNiri && GameMode.hasFullscreenOnOutput(chassisShown.screenName))
+                        && !((CompositorService.fullscreenStateSupported ?? CompositorService.isNiri) && GameMode.hasFullscreenOnOutput(chassisShown.screenName))
                     property string told: ""
                     function tell(): void {
                         if (chassisShown.told && chassisShown.told !== chassisShown.screenName) IrisFrame.showChassis(chassisShown.told, false)
@@ -977,6 +988,13 @@ Scope {
                 // desktop under it: the screen as it will be, live, while the shelf's pages change it.
                 readonly property var editCard: DesktopEditStage.cardFor(barWindow.screen?.name ?? "", barWindow.width, barWindow.height)
                 readonly property bool carded: barWindow.editCard.p > 0
+                // On the card the chassis wears the wallpaper's glass (the compositor's cannot follow a transform): the
+                // zoom waits until that backdrop is decoded, or 600 ms at most.
+                readonly property string glassKey: barWindow.hostedOutput + "/glass"
+                readonly property bool glassMaking: GlobalStates.widgetEditMode && !barWindow.carded
+                    && !(chassisField.backdropSource?.ready ?? true)
+                onGlassMakingChanged: DesktopEditStage.setPreparing(barWindow.glassKey, barWindow.glassMaking)
+                Timer { running: barWindow.glassMaking; interval: 600; onTriggered: DesktopEditStage.setPreparing(barWindow.glassKey, false) }
                 readonly property bool presenting: barWindow.pinned || stage.cardPresent
                     || cardFrameLayer.framed || (controlCentreLoader.item?.present ?? false) || barWindow.editHere
                     || (dockLoader.item?.overFullscreen ?? false) || (dockLoader.item?.menuOpen ?? false)
@@ -985,6 +1003,8 @@ Scope {
                 readonly property bool takesKeys: barWindow.pinned || stage.cardOpen || (controlCentreLoader.item?.morphOpen ?? false)
                     || (dockLoader.item?.menuOpen ?? false) || (spotlightLoader.item?.here && GlobalStates.searchOpen)
                     || (galleryLoader.item?.morphOpen ?? false) || (orbitLoader.item?.wanted ?? false)
+                    // Editing the bar is modal: the focused screen's chassis holds the keys, so Escape folds and leaves it.
+                    || (barWindow.editHere && (GlobalStates.focusedScreen?.name ?? "") === (barWindow.screen?.name ?? ""))
                 readonly property bool fullscreenHere: GameMode.hasFullscreenOnOutput(barWindow.screen?.name ?? "")
                 // The overview draws Top above a fullscreen window, so the chassis is seen there as it is. Only where
                 // Top gets no keys over that window does it climb to Overlay, and only while something in it types.
@@ -1024,17 +1044,23 @@ Scope {
                 readonly property bool islandWants: barWindow.expanded || barWindow.pinned || barWindow.editHere || GlobalStates.widgetEditMode
                     || cardFrameLayer.framed || (islandLoader.item?.feedback ?? false)
                     || (islandLoader.item?.eventShown ?? false) || (islandLoader.item?.morphing ?? false)
-                    || stage.cardPresent || (controlCentreLoader.item?.present ?? false)
+                    || stage.cardPresent || (controlCentreLoader.item?.present ?? false) || (islandLoader.item?.trayMenus ?? 0) > 0
                 readonly property bool islandRevealed: !barWindow.islandAutoHide
                     || barWindow.islandWorkspaceEmpty || barWindow.islandEdgeIntent || barWindow.islandWants
                 // Off the edge the chassis is gone, but its fuse still reaches back onto
                 // the screen and leaves a smudge where the Island used to melt in.
                 readonly property bool islandTucked: islandLoader.tuck > islandLoader.hidden - 1
-                readonly property bool pointerOnIslandBody: canvasHover.hovered
-                    && [islandInput, menuStartInput, menuEndInput].some(area =>
-                        canvasHover.point.position.x >= area.x && canvasHover.point.position.x < area.x + area.width
-                        && canvasHover.point.position.y >= area.y && canvasHover.point.position.y < area.y + area.height)
-                readonly property bool pointerNearIsland: islandEdgeHover.hovered || barWindow.pointerOnIslandBody
+                // Where the pointer is, read from the one handler on the whole surface: a handler of an item's own goes
+                // stale when the input mask changes under a still pointer (Wayland sends it no new enter), and the
+                // Island tucked and came back in a loop under a pointer resting on it (hub #13).
+                function pointerWithin(area: Item): bool {
+                    const p = canvasHover.point.position
+                    return canvasHover.hovered && area !== null
+                        && p.x >= area.x && p.x < area.x + area.width && p.y >= area.y && p.y < area.y + area.height
+                }
+                readonly property bool pointerOnIslandBody: [islandInput, menuStartInput, menuEndInput].some(area => barWindow.pointerWithin(area))
+                readonly property bool pointerNearIsland: (islandEdgeStrip.armed && barWindow.pointerWithin(islandEdgeStrip))
+                    || (islandReach.armed && barWindow.pointerWithin(islandReach)) || barWindow.pointerOnIslandBody
                 onPointerNearIslandChanged: {
                     if (barWindow.pointerNearIsland) {
                         islandHideDelay.stop()
@@ -1082,17 +1108,14 @@ Scope {
                     anchors.fill: parent
                     enabled: barWindow.pinned
                     acceptedButtons: Qt.AllButtons
-                    // Only a press off the Island closes it: one on its text or air fell through to here (10-25).
                     function inside(item: Item, x: real, y: real): bool {
                         return item.width > 0 && x >= item.x && x < item.x + item.width && y >= item.y && y < item.y + item.height
                     }
-                    // Across the whole edge (menu bar, shelf) the Island's input spans the screen at the page's height: there
-                    // only its strip and the open body count, so a press beside the page closes it as anywhere else.
                     function onIsland(x: real, y: real): bool {
                         if (!inside(islandInput, x, y)) return false
                         const island = islandLoader.item
                         const body = island?.chassisItem ?? null
-                        if (!body || islandLoader.width <= body.width + 1) return true
+                        if (!body || !(island.fullWidth ?? false)) return true
                         if (y < islandLoader.y + Number(island.stripHeight ?? 0)) return true
                         const at = body.mapToItem(islandInput.parent, 0, 0)
                         return x >= at.x && x < at.x + body.width && y >= at.y && y < at.y + body.height
@@ -1346,22 +1369,35 @@ Scope {
                     width: area.width
                     height: area.height
                 }
-                // The Island itself is off the edge while hidden, so its own input area
-                // cannot catch the pointer that is supposed to bring it back.
+                // The Island itself is off the edge while hidden, so its own input area cannot catch the pointer that is
+                // supposed to bring it back: the whole edge it lives on does, as a hidden menu bar's (hub #12). The Dock
+                // never shares that edge (IrisFrame.dockEdge).
                 Item {
                     id: islandEdgeStrip
                     readonly property bool armed: barWindow.islandAutoHide
                     readonly property real depth: Math.max(2, IrisFrame.band + 2)
                     readonly property real slack: Math.round(40 * IrisStyle.density)
-                    readonly property real span: (windowLoader.loadedVertical ? islandLoader.height : islandLoader.width) + 2 * islandEdgeStrip.slack
-                    width: windowLoader.loadedVertical ? islandEdgeStrip.depth : islandEdgeStrip.span
-                    height: windowLoader.loadedVertical ? islandEdgeStrip.span : islandEdgeStrip.depth
+                    width: windowLoader.loadedVertical ? islandEdgeStrip.depth : barWindow.width
+                    height: windowLoader.loadedVertical ? barWindow.height : islandEdgeStrip.depth
+                    x: windowLoader.loadedEdge === "right" ? barWindow.width - islandEdgeStrip.depth : 0
+                    y: windowLoader.loadedBottom ? barWindow.height - islandEdgeStrip.depth : 0
+                }
+                // Revealed, from the edge to just past the Island: the pointer on its way down never falls out of the
+                // input region through the margin between them.
+                Item {
+                    id: islandReach
+                    readonly property bool armed: barWindow.islandAutoHide && barWindow.islandRevealed
+                    readonly property real depth: (windowLoader.loadedVertical ? islandLoader.width : islandLoader.height)
+                        + islandLoader.edgeMargin + Math.round(6 * IrisStyle.density)
+                    readonly property real span: (windowLoader.loadedVertical ? islandLoader.height : islandLoader.width)
+                        + 2 * islandEdgeStrip.slack
+                    width: windowLoader.loadedVertical ? islandReach.depth : islandReach.span
+                    height: windowLoader.loadedVertical ? islandReach.span : islandReach.depth
                     x: windowLoader.loadedVertical
-                        ? (windowLoader.loadedEdge === "right" ? barWindow.width - islandEdgeStrip.depth : 0)
+                        ? (windowLoader.loadedEdge === "right" ? barWindow.width - islandReach.depth : 0)
                         : Math.round(islandLoader.x - islandEdgeStrip.slack)
                     y: windowLoader.loadedVertical ? Math.round(islandLoader.y - islandEdgeStrip.slack)
-                        : (windowLoader.loadedBottom ? barWindow.height - islandEdgeStrip.depth : 0)
-                    HoverHandler { id: islandEdgeHover }
+                        : (windowLoader.loadedBottom ? barWindow.height - islandReach.depth : 0)
                 }
                 HoverHandler {
                     id: canvasHover
@@ -1383,6 +1419,7 @@ Scope {
                     renderScale: barWindow.carded ? (barWindow.editCard.rest ?? 1) : 1
                     resampled: barWindow.transformKind !== 0
                     providesBackdrop: true
+                    warmBackdrop: GlobalStates.widgetEditMode
                     edgeWave: framePulse.amplitudes
                     waveClock: framePulse.phase
                     frameMusicLevel: framePulse.visibleLevel
@@ -1441,6 +1478,8 @@ Scope {
                     sourceComponent: IrisIsland {
                         id: island
                         targetScreen: barWindow.screen
+                        feedbackCard: stage.cardRest
+                        editingBar: barWindow.editHere
                         onPieceActivated: (slot, kind, rect) => stage.activate(slot, kind, rect)
                         pointerHeld: islandInput.holding
                         availableWidth: (windowLoader.loadedVertical ? barWindow.height : barWindow.width) - (IrisFrame.band + root.outerMargin) * 2
@@ -1458,6 +1497,7 @@ Scope {
                                 island.activatePiece(kind, part)
                             }
                             function onIslandRequested(open: bool, page: string): void {
+                                if (open && IrisState.edit) return
                                 if (!open || barWindow.screen?.name === GlobalStates.focusedScreen?.name) {
                                     if (open && (page === "next" || page === "prev")) {
                                         island.stepPage(page === "next" ? 1 : -1)
@@ -1494,7 +1534,7 @@ Scope {
                     sourceComponent: IrisPalette { screen: barWindow.screen }
                 }
 
-                // Resident like Spotlight: built on open it cost ~90 ms before the first frame and grew from outside the Island.
+                // Its body stays, so it grows from where the Island rests; its layout is built on open (KeepWarm).
                 Loader {
                     id: galleryLoader
                     z: 2.5
@@ -1505,7 +1545,7 @@ Scope {
                     sourceComponent: IrisWallpaperPicker { screen: barWindow.screen }
                 }
 
-                // A Place like Spotlight: resident, so it opens on a warm frame and grows from where the Island rests.
+                // A Place like Spotlight: its host stays, so it grows from where the Island rests; its stage is built on open.
                 Loader {
                     id: orbitLoader
                     z: 2.5
@@ -1513,7 +1553,8 @@ Scope {
                     anchors.margins: IrisFrame.band
                     active: Config.ready && GlobalStates.deferredPanelsReady && (Config.options?.iris?.orbit?.enable ?? false)
                     asynchronous: true
-                    sourceComponent: IrisOrbit { screen: barWindow.screen }
+                    // By file: Orbit is off by default and its types compile only for who turns it on.
+                    Component.onCompleted: orbitLoader.setSource(Qt.resolvedUrl("../orbit/IrisOrbit.qml"), { screen: barWindow.screen })
                 }
 
                 IrisBanners {
@@ -1522,6 +1563,7 @@ Scope {
                     anchors.fill: parent
                     screenData: barWindow.screen
                     islandShapes: islandLoader.item?.fieldShapes ?? []
+                    dockShapes: dockLoader.item?.bodyShape ?? []
                 }
 
                 // Keep the inert loader because the Iris chassis expects optional dock-loader hooks.
@@ -1535,6 +1577,10 @@ Scope {
                     z: 2
                     anchors.fill: parent
                     modelData: barWindow.screen
+                    zonedBar: islandLoader.item?.zoned ?? false
+                    barTarget: (x, y) => islandLoader.item?.barTarget(x, y) ?? null
+                    editOccluders: barWindow.editHere && editLoader.item
+                        ? [editLoader.item.hitRect, editLoader.item.sheetRect, editLoader.item.inspectorRect] : []
                     suppressed: barWindow.canvasSuppressed
                     pointerIn: stage.autoHide && canvasHover.hovered
                     pointerAt: stage.autoHide ? canvasHover.point.position : Qt.point(-1, -1)
@@ -1558,7 +1604,26 @@ Scope {
                     }
                     Timer { id: editRelease; interval: 0; onTriggered: editLoader.lingering = editLoader.item?.shown ?? false }
                     active: barWindow.editHere || editLoader.lingering
-                    sourceComponent: IrisEditBar { screenData: barWindow.screen; shapes: barWindow.fieldShapes.concat(stage.pieceShapes, islandLoader.item?.carriedShapes ?? [], dockLoader.item?.editShapes ?? []) }
+                    // By file: the edit bar's types compile when arranging first starts, not with the bar.
+                    Component.onCompleted: editLoader.setSource(Qt.resolvedUrl("../edit/IrisEditBar.qml"), { screenData: barWindow.screen })
+                    Binding {
+                        target: editLoader.item
+                        when: editLoader.item !== null
+                        property: "arrangingBar"
+                        value: islandLoader.item?.barDragActive ?? false
+                    }
+                    Binding {
+                        target: editLoader.item
+                        when: editLoader.item !== null
+                        property: "barHover"
+                        value: islandLoader.item?.barHover ?? ""
+                    }
+                    Binding {
+                        target: editLoader.item
+                        when: editLoader.item !== null
+                        property: "shapes"
+                        value: barWindow.fieldShapes.concat(stage.pieceShapes, islandLoader.item?.carriedShapes ?? [], dockLoader.item?.editShapes ?? [])
+                    }
                 }
 
                 Loader {
@@ -1569,18 +1634,23 @@ Scope {
                     readonly property bool externalOpen: GlobalStates.controlPanelOpen
                         && (controlCentreLoader.panelMode || IrisState.morphOwner === "stage")
                     readonly property bool wanted: controlCentreLoader.externalOpen || stage.controlIntent
-                    // Built once at idle in panel mode (or on first use) and kept, like the island's.
-                    property bool resident: false
-                    property Timer warm: Timer {
-                        running: controlCentreLoader.panelMode && GlobalStates.deferredPanelsReady && !controlCentreLoader.resident
-                        interval: 4000
-                        onTriggered: controlCentreLoader.resident = true
+                    // Keep built only while open or recently closed so idle RAM does not hold thousands of hidden items.
+                    property bool warm: false
+                    Timer { id: controlWarmth; interval: 12000; onTriggered: controlCentreLoader.warm = false }
+                    onWantedChanged: {
+                        if (controlCentreLoader.wanted) {
+                            controlCentreLoader.warm = true
+                            controlWarmth.stop()
+                        } else {
+                            controlWarmth.restart()
+                        }
                     }
-                    onWantedChanged: if (controlCentreLoader.wanted) controlCentreLoader.resident = true
-                    Component.onCompleted: if (controlCentreLoader.wanted) controlCentreLoader.resident = true
-                    active: (Config.options?.iris?.modules?.controlCenter ?? true) && controlCentreLoader.resident
+                    Component.onCompleted: {
+                        controlCentreLoader.setSource(Qt.resolvedUrl("../control/IrisControlCenter.qml"), { screenData: barWindow.screen })
+                        if (controlCentreLoader.wanted) controlCentreLoader.warm = true
+                    }
+                    active: (Config.options?.iris?.modules?.controlCenter ?? true) && (controlCentreLoader.wanted || controlCentreLoader.warm)
                     asynchronous: true
-                    sourceComponent: IrisControlCenter { screenData: barWindow.screen }
                 }
             }
             }

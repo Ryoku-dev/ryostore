@@ -26,7 +26,7 @@
 //
 // Four shaders come out of this file (`field-bench.py build`): the plain one, and with
 // FIELD_GLOW, FIELD_LEAK or FIELD_STREAK the texture that lights its bodies. IrisField.qml
-// picks by IrisStyle's texture. Every look in one shader was 36000 instructions on Tiger
+// picks by IrisStyle's texture. Each comes again with FIELD_LIQUID, its glass a lens (IrisStyle.liquidGlass). Every look in one shader was 36000 instructions on Tiger
 // Lake: SIMD8 only, 323 spills, the lag of every Intel laptop (testers, 11-02). What holds
 // it down: no per-pixel array of the bodies (each element is registers for the whole
 // pass), one walk over them bounded by how many there are, a far body rejected by two
@@ -157,6 +157,11 @@ layout(std140, binding = 0) uniform buf {
     vec4 trail5; vec4 trail6; vec4 trail7; vec4 trail8; vec4 trail9; 
     vec4 trail10; vec4 trail11; vec4 trail12; vec4 trail13; vec4 trail14; 
     vec4 trail15; vec4 trail16; vec4 trail17; vec4 trail18; vec4 trail19;
+    // Liquid glass, Rin's lens (the base's LiquidStyle). x: the bevel, how far in from the silhouette it reaches; y: depth,
+    // how far the rim throws its picture; z: 1 - 1 / refractive index; w: dispersion.
+    vec4 lens;
+    // x: the dome, y: how much the tint thickens where it and what is behind clash.
+    vec4 dome;
 } u;
 layout(binding = 1) uniform sampler2D backdrop;
 // The wallpaper before the blur: glass materialises from it to `backdrop` as its frost rises.
@@ -223,6 +228,43 @@ float bayer4(vec2 p) {
 
 // Polynomial smooth minimum: the join is a fillet `k` pixels deep, which is what
 // makes two bodies read as one that swelled rather than two that overlap.
+// A strip that fills a weld's seam; the lens bends by the strip's own side there.
+#ifdef FIELD_LIQUID
+#define SEAM(C, H) { vec2 c_ = C; vec2 h_ = H; float d_ = roundedBox(p, c_, h_, 0.0); if (d_ < deeper) { deeper = d_; seamCentre = c_; seamHalf = h_; } }
+#else
+#define SEAM(C, H) deeper = min(deeper, roundedBox(p, C, H, 0.0))
+#endif
+
+#ifdef FIELD_LIQUID
+// Which way is out of the box, for the same corners squircleBox draws. The quartic's own gradient past the corner's reach,
+// and Rin's bevel normal inside it, so the direction turns smoothly and never flips along a diagonal.
+vec2 boxOut(vec2 p, vec2 centre, vec2 halfSize, float radius) {
+    vec2 d = p - centre;
+    float m = min(halfSize.x, halfSize.y);
+    float r = min(radius, m);
+    bool round_ = r < 0.5 || r >= m - 0.5;
+    float reach = round_ ? r : min(r * SQUIRCLE_REACH, m);
+    vec2 q = abs(d) - (halfSize - reach);
+    vec2 g = q.x > 0.0 && q.y > 0.0 ? (round_ ? q : q * q * q) : q.x > q.y ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+    return g / max(length(g), 1e-6) * vec2(d.x < 0.0 ? -1.0 : 1.0, d.y < 0.0 ? -1.0 : 1.0);
+}
+
+vec2 bodyOut(vec2 p, vec4 s, vec4 corners) {
+    vec2 d = p - s.xy;
+    return boxOut(p, s.xy, s.zw, d.y < 0.0 ? (d.x < 0.0 ? corners.x : corners.y) : (d.x < 0.0 ? corners.w : corners.z));
+}
+
+// How near a body is to bend a point, as Rin weighs its panes.
+float bendWeight(float d) {
+    return exp2(-max(d, 0.0) * 0.25);
+}
+
+// Past the screen's edge the picture mirrors, so a rim that lies on it still bends something.
+vec3 seenAt(vec2 at, float level) {
+    return textureLod(backdrop, 1.0 - abs(1.0 - mod(at, 2.0)), level).rgb;
+}
+#endif
+
 float smoothUnion(float a, float b, float k) {
     if (k <= 0.001)
         return min(a, b);
@@ -501,6 +543,22 @@ void main() {
 #endif
     }
     float frameClusterDistance = frameDistance;
+#ifdef FIELD_LIQUID
+    // The lens over the joined field: which way is out (every join's gradient is its two sides' by the union's own share),
+    // how thick the glass is here and how far its dome pulls, both by nearness, so a weld turns from one into the other.
+    vec2 frameOut = vec2(0.0);
+    vec2 out_ = vec2(0.0, -1.0);
+    float thick = 0.0;
+    float thickWeight = 1e-5;
+    vec2 swell = vec2(0.0);
+    if (u.field.y > 0.5) {
+        frameOut = -boxOut(frameP, size * 0.5, max(size * 0.5 - u.field.z, vec2(0.0)), u.field.w);
+        out_ = frameOut;
+        float w = bendWeight(frameDistance);
+        thick += w * 0.5 * u.field.z;
+        thickWeight += w;
+    }
+#endif
 
     // Material is blended by a soft minimum of distances, so where a solid body
     // melts into glass the fillet shades from one to the other instead of cutting.
@@ -575,6 +633,18 @@ void main() {
         float k = max(0.0, link.x);
         bool casts = link.w < 3.0;
         float m = casts ? link.w : link.w - 4.0;
+#ifdef FIELD_LIQUID
+        vec2 bodyDir = vec2(0.0);
+        if (d < 24.0) {
+            bodyDir = bodyOut(p, s, corners);
+            if (d < united)
+                out_ = bodyDir;
+            float w = bendWeight(d);
+            thick += w * min(s.z, s.w);
+            swell += w * (s.xy - p);
+            thickWeight += w;
+        }
+#endif
         united = min(united, d);
         if (m > 1.5)
             held = min(held, d);
@@ -622,6 +692,13 @@ void main() {
             if (other > FAR)
                 continue;
             float fused = smoothUnion(other, d, k);
+#ifdef FIELD_LIQUID
+            if (fused < united && d < 24.0 && k > 0.001) {
+                int mateAt = int(name + 0.5) - 1;
+                vec2 otherDir = name < 0.0 ? frameOut : bodyOut(p, shapeAt(mateAt), cornersAt(mateAt));
+                out_ = mix(bodyDir, otherDir, clamp(0.5 + 0.5 * (d - other) / k, 0.0, 1.0));
+            }
+#endif
             united = min(united, fused);
 #ifdef FIELD_GLOW
             unitedN = min(unitedN, smoothUnion(name < 0.0 ? frameN : other, dN, k));
@@ -631,7 +708,12 @@ void main() {
                 if (casts)
                     withFrame = min(withFrame, smoothUnion(frameCast, dCast, k));
             } else {
-                float mate = linkAt(int(name + 0.5) - 1).w;
+                vec4 mateLink = linkAt(int(name + 0.5) - 1);
+                float mate = mateLink.w;
+                // Joined to a body welded to the frame (a card out of its bubble, a corner's second line), or welded to
+                // it itself: the join is the chassis too, so the frame's light runs round it, never across it.
+                if (min(min(link.y, link.z), min(mateLink.y, mateLink.z)) < -0.5)
+                    frameClusterDistance = min(frameClusterDistance, fused);
                 if (m > 1.5 && (mate < 3.0 ? mate : mate - 4.0) > 1.5)
                     held = min(held, fused);
                 if (casts && mate < 3.0)
@@ -644,13 +726,17 @@ void main() {
     // burn). A body welded to the frame that only meets the band's inner line (the Island at rest, the widget bar) unites
     // with it by a smooth minimum just k/4 deep along that line, and the bevel and the burn drew it as a crease across
     // the body. For the depth alone that seam is filled: the silhouette stays as it is, the inside whole.
-#if defined(FIELD_GLOW) || defined(FIELD_LEAK) || defined(FIELD_STREAK)
+#if defined(FIELD_GLOW) || defined(FIELD_LEAK) || defined(FIELD_STREAK) || defined(FIELD_LIQUID)
     float inner = united;
     if (u.field.y > 0.5 && united < 0.0) {
         // The band at rest: what is welded to it stays there while music swells it.
         vec2 lo = vec2(u.field.z) - u.scene.xy;
         vec2 hi = size - vec2(u.field.z) - u.scene.xy;
         float deeper = united;
+#ifdef FIELD_LIQUID
+        vec2 seamCentre = p;
+        vec2 seamHalf = vec2(1.0);
+#endif
         for (int i = 0; i < count; ++i) {
             vec4 s = shapeAt(i);
             vec4 link = linkAt(i);
@@ -670,17 +756,20 @@ void main() {
             vec2 run = min(s.zw, s.zw - r + e);
             if (s.w > r + 0.5) {
                 if (abs(a.x - lo.x) < 3.0)
-                    deeper = min(deeper, roundedBox(p, vec2((lo.x - under + a.x + r) * 0.5, s.y), vec2((a.x + r - lo.x + under) * 0.5, run.y), 0.0));
+                    SEAM(vec2((lo.x - under + a.x + r) * 0.5, s.y), vec2((a.x + r - lo.x + under) * 0.5, run.y));
                 if (abs(b.x - hi.x) < 3.0)
-                    deeper = min(deeper, roundedBox(p, vec2((b.x - r + hi.x + under) * 0.5, s.y), vec2((hi.x + under - b.x + r) * 0.5, run.y), 0.0));
+                    SEAM(vec2((b.x - r + hi.x + under) * 0.5, s.y), vec2((hi.x + under - b.x + r) * 0.5, run.y));
             }
             if (s.z > r + 0.5) {
                 if (abs(a.y - lo.y) < 3.0)
-                    deeper = min(deeper, roundedBox(p, vec2(s.x, (lo.y - under + a.y + r) * 0.5), vec2(run.x, (a.y + r - lo.y + under) * 0.5), 0.0));
+                    SEAM(vec2(s.x, (lo.y - under + a.y + r) * 0.5), vec2(run.x, (a.y + r - lo.y + under) * 0.5));
                 if (abs(b.y - hi.y) < 3.0)
-                    deeper = min(deeper, roundedBox(p, vec2(s.x, (b.y - r + hi.y + under) * 0.5), vec2(run.x, (hi.y + under - b.y + r) * 0.5), 0.0));
+                    SEAM(vec2(s.x, (b.y - r + hi.y + under) * 0.5), vec2(run.x, (hi.y + under - b.y + r) * 0.5));
             }
         }
+#ifdef FIELD_LIQUID
+        out_ = mix(out_, boxOut(p, seamCentre, seamHalf, 0.0), smoothstep(2.0, 5.0, united - deeper));
+#endif
         inner = mix(united, deeper, smoothstep(2.0, 5.0, united - deeper));
     }
 #endif
@@ -739,7 +828,32 @@ void main() {
     }
     if (u.glass.x < 0.5) { share.x += share.y; share.y = 0.0; }
     vec2 sceneAt = clamp((p + u.scene.xy) / max(u.scene.zw, vec2(1.0)), 0.0, 1.0);
+#ifdef FIELD_LIQUID
+    vec3 behind = vec3(0.0);
+    if (share.y > 0.0 && coverage > 0.0) {
+        float bevel = clamp(thick / thickWeight, 1.0, max(u.lens.x, 1.0));
+        float depthHere = u.lens.y * bevel / max(u.lens.x, 1.0);
+        float rise = 1.0 - clamp(max(-inner, 0.0) / bevel, 0.0, 1.0);
+        float tangent = rise * inversesqrt(max(1.0 - rise * rise, 4e-6));
+        float throw_ = min(tangent * u.lens.z, 1.0) * rise * rise * depthHere;
+        vec2 bend = (swell / thickWeight * u.dome.x + out_ / max(length(out_), 1e-4) * throw_) / max(u.scene.zw, vec2(1.0));
+        // Where the rim packs many pixels of the picture into one it reads a smaller copy: else they break into streaks.
+        float packed_ = (tangent * u.lens.z < 1.0 ? u.lens.z * (rise * rise * pow(max(1.0 - rise * rise, 4e-3), -1.5) + 2.0 * rise * tangent)
+            : 2.0 * rise) * depthHere / bevel;
+        float level = clamp(log2(max(packed_, 1.0)), 0.0, 4.0);
+        float apart = u.lens.w / (1.0 + 0.5 * packed_);
+        behind = seenAt(sceneAt + bend, level);
+        if (apart > 0.0) {
+            behind.r = seenAt(sceneAt + bend * (1.0 - apart), level).r;
+            behind.b = seenAt(sceneAt + bend * (1.0 + apart), level).b;
+        }
+        const vec3 luma = vec3(0.2126, 0.7152, 0.0722);
+        float clash = clamp(abs(dot(behind, luma) - dot(paint, luma)) * 2.0 - 0.35, 0.0, 1.0);
+        frostTint = min(frostTint * (1.0 + u.dome.y * clash), max(frostTint, 0.76));
+    }
+#else
     vec3 behind = share.y > 0.0 ? texture(backdrop, sceneAt).rgb : vec3(0.0);
+#endif
     if (share.y > 0.0 && frosting < 0.999)
         behind = mix(texture(clearBackdrop, sceneAt).rgb, behind, frosting);
     if (share.x < 0.999) {

@@ -89,11 +89,6 @@ DragEscape 1.0 DragEscape.qml
 FamilyPart 1.0 FamilyPart.qml
 singleton ToolTipWarmth 1.0 ToolTipWarmth.qml
 StyledTextChange 1.0 StyledTextChange.qml
-GlyphArt 1.0 GlyphArt.qml
-GlyphAtlas 1.0 GlyphAtlas.qml
-GlyphLookGrid 1.0 GlyphLookGrid.qml
-GlyphWord 1.0 GlyphWord.qml
-WallpaperGlyphs 1.0 WallpaperGlyphs.qml
 NotificationStatusButton 1.0 NotificationStatusButton.qml
 LiveWindowCapture 1.0 LiveWindowCapture.qml
 LiveWindowCaptureView 1.0 LiveWindowCaptureView.qml
@@ -108,3 +103,23 @@ ColorPickerDialog 1.0 ColorPickerDialog.qml
 ColorPickerSheet 1.0 ColorPickerSheet.qml
 ScreenColorPicker 1.0 ScreenColorPicker.qml
 WheelIntent 1.0 WheelIntent.qml
+CatalogImageSource 1.0 CatalogImageSource.qml
+CornerBlurRegion 1.0 CornerBlurRegion.qml
+EffectiveWallpaperView 1.0 EffectiveWallpaperView.qml
+LiquidGlass 1.0 LiquidGlass.qml
+LiveWindowViewer 1.0 LiveWindowViewer.qml
+PaletteFade 1.0 PaletteFade.qml
+PosterShade 1.0 PosterShade.qml
+SettingDefault 1.0 SettingDefault.qml
+SettingResetMark 1.0 SettingResetMark.qml
+SheetField 1.0 SheetField.qml
+SurfaceBlurRegion 1.0 SurfaceBlurRegion.qml
+SurfaceBlurRegions 1.0 SurfaceBlurRegions.qml
+WallpaperContourMaterial 1.0 WallpaperContourMaterial.qml
+WallpaperFrostSource 1.0 WallpaperFrostSource.qml
+WallpaperFrostView 1.0 WallpaperFrostView.qml
+singleton WallpaperMaterialPool 1.0 WallpaperMaterialPool.qml
+WallpaperMaterialSource 1.0 WallpaperMaterialSource.qml
+WallpaperMediaHandoff 1.0 WallpaperMediaHandoff.qml
+WallpaperVideoReplica 1.0 WallpaperVideoReplica.qml
+WindowRuleSketch 1.0 WindowRuleSketch.qml
