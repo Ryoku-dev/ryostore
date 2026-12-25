@@ -130,10 +130,11 @@ PanelWindow {
             closeContent()
         }
     }
-    // Open as soon as geometry and the first frame are ready; list refresh and thumbnails load asynchronously.
+    // Cold presentations wait for geometry, the initial frame and thumbnail decodes.
     function tryOpen() {
         if (!browser || !panelOpen || closing || expansion !== 0 || motion.running
-                || !surfacePresented || !modelData || width !== modelData.width || height !== modelData.height) return
+                || !surfacePresented || !modelData || width !== modelData.width || height !== modelData.height
+                || !browser || !browser.openingReady) return
         workspaceMorph = 0
         motion.to = 1
         motion.start()
@@ -361,6 +362,7 @@ PanelWindow {
             focus: enabled
             onEnabledChanged: if (enabled) forceActiveFocus()
             Component.onCompleted: if (enabled) forceActiveFocus()
+            onOpeningReadyChanged: root.tryOpen()
             onCloseRequested: UiState.closeWallpaper()
             onSettingsRequested: {
                 UiState.settingsGroup = "Wallpaper"
@@ -377,6 +379,7 @@ PanelWindow {
             screenName: root.modelData.name
             enabled: root.panelOpen && !root.closing
             focus: enabled
+            onOpeningReadyChanged: root.tryOpen()
             onCloseRequested: UiState.closeWallpaper()
             onSettingsRequested: {
                 UiState.settingsGroup = "Wallpaper"

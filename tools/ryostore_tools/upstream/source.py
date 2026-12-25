@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import os
 from pathlib import Path
+import posixpath
 import subprocess
 import tarfile
 import time
@@ -35,6 +36,7 @@ class GitSource:
         self.snapshots: dict[str, dict[str, bytes]] = {}
         self.wanted: dict[str, set[str]] = {}
         self.trees: dict[str, dict[str, tuple[str, str]]] = {}
+        self.links: dict[str, dict[str, str]] = {}
         if not self.gitdir.exists():
             if not fetch:
                 raise UpstreamError(f"No cached copy of {repo}; run with network access first")
@@ -56,9 +58,9 @@ class GitSource:
             raise UpstreamError(f"Upstream git {args[0]} failed: {result.stderr.decode(errors='replace')[-1200:]}")
         return result
 
-    def fetch(self, *args: str, data: bytes | None = None) -> None:
+    def fetch(self, *args: str, data: bytes | None = None, config: tuple[str, ...] = ()) -> None:
         for attempt in range(1, ATTEMPTS + 1):
-            result = self.run("fetch", "--quiet", "--no-tags", *args, check=False, data=data)
+            result = self.run(*config, "fetch", "--quiet", "--no-tags", *args, check=False, data=data)
             if result.returncode == 0:
                 return
             if self.local:
@@ -87,8 +89,24 @@ class GitSource:
                 files[name] = (mode, oid)
             if len(files) > 50000:
                 raise UpstreamError("Upstream tree exceeds the review limit")
+            self.links[revision] = self.follow(files)
+            for name, target in self.links[revision].items():
+                if target in files:
+                    files[name] = files[target]
             self.trees[revision] = files
         return self.trees[revision]
+
+    def follow(self, files: dict[str, tuple[str, str]]) -> dict[str, str]:
+        """Symlink -> the path in the same tree it names. A link to a file then reads as that file; a link to a
+        folder, or out of the tree, stays a link."""
+        links = {name: oid for name, (mode, oid) in files.items() if mode == "120000"}
+        blobs = self.blobs(set(links.values())) if links else {}
+        found = {}
+        for name, oid in links.items():
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(name), blobs.get(oid, b"/").decode(errors="replace")))
+            if safe_path(target) and target not in links:
+                found[name] = target
+        return found
 
     def moved_blobs(self, old: str, new: str) -> set[str]:
         """Blobs git compares to pair a deleted file with an added one; a blob-less fetch lacks them."""
@@ -113,6 +131,11 @@ class GitSource:
             if not safe_path(before) or not safe_path(after):
                 raise UpstreamError("Unsafe upstream changed path")
             result.append({"status": status, "old": before, "new": after})
+        # git compares a link by its text; what it shows also changes when the file behind it does.
+        previous, current = self.files(old), self.files(new)
+        listed = {row["old"] for row in result} | {row["new"] for row in result}
+        result += [{"status": "M", "old": name, "new": name} for name in sorted(self.links[new])
+                   if name not in listed and name in previous and previous[name] != current[name]]
         return result
 
     def commits(self, old: str, new: str) -> list[dict]:
@@ -157,7 +180,8 @@ class GitSource:
         for start in range(0, len(missing), BLOB_BATCH):
             batch = "".join(f"{oid}\n" for oid in missing[start:start + BLOB_BATCH]).encode()
             try:
-                self.fetch("--no-write-fetch-head", "--stdin", self.remote, data=batch)
+                # Told which commits are here, the server takes their blobs for present too and sends nothing.
+                self.fetch("--no-write-fetch-head", "--stdin", self.remote, data=batch, config=("-c", "fetch.negotiationAlgorithm=noop"))
             except UpstreamError:
                 continue
 
@@ -172,8 +196,9 @@ class GitSource:
         return result
 
     def prefetch(self, revision: str, paths) -> None:
+        self.files(revision)
         wanted = self.wanted.setdefault(revision, set())
-        new = set(paths) - wanted
+        new = {self.links[revision].get(path, path) for path in paths} - wanted
         wanted.update(new)
         if new and revision in self.snapshots and not new <= self.snapshots[revision].keys():
             del self.snapshots[revision]
@@ -235,6 +260,7 @@ class GitSource:
             return None
         if record[0] not in ("100644", "100755"):
             raise UpstreamError(f"Mapped upstream symlink/submodule refused: {path}")
+        path = self.links[revision].get(path, path)
         if self.local:
             data = self.run("show", f"{revision}:{path}").stdout
             if len(data) > MAX_BLOB:
@@ -244,11 +270,11 @@ class GitSource:
         if revision not in self.snapshots:
             self.load_snapshot(revision)
         if path not in self.snapshots[revision]:
-            raise UpstreamError(f"Mapped file missing from verified archive: {path}")
+            raise UpstreamError(f"Mapped file is over the 4 MiB limit or missing from the verified archive: {path}")
         return self.snapshots[revision][path]
 
     def extract(self, revision: str, destination: Path, wanted=None) -> Path:
-        """Write verified regular files of `revision` (optionally only `wanted`) under `destination` for static readers.
+        """Write verified files of `revision` (optionally only `wanted`) under `destination` for static readers.
         Oversized or unverifiable files are left out."""
         files = self.files(revision)
         paths = [p for p, (mode, _) in files.items() if mode in ("100644", "100755") and (wanted is None or p in wanted)]

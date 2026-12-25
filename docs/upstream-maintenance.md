@@ -95,9 +95,28 @@ changed), `adapter`, `ryoku-only`, `dropped` (mapped but absent) or `unverified`
 reads upstream, counts patched lines and fills missing lock entries. These files
 ship with the item, so run `python3 tools/build.py` before committing them.
 
-`data/upstream/conflicts.json` lists the files an update could not merge.
-`build.py --check` fails while it lists anything. Resolve each file by hand,
-then record it:
+`data/upstream/conflicts.json` lists what an update left for a person.
+`build.py --check` fails while it lists anything. Each entry has a `kind`:
+
+| Kind | What it asks |
+| --- | --- |
+| `licence` | The upstream licence or notice changed. Read it first. |
+| `shortcut` | New shortcut or IPC names, all in one entry. Record a command or a reason for each in `data/keybindings.json`. |
+| `adapter` | A file Ryoku owns lacks `items` that the merged files now use. |
+| `removed` | Upstream removed a file Ryoku had edited. Drop it, or keep it as Ryoku's own. |
+| `broken` | A file uses a type that upstream removed or moved. |
+| `link` | Upstream links to a folder. Add a rule for the files behind it, or exclude it. |
+| `store` | The store's checks refuse the merged file. |
+| `source` | The bot could not read or place the file. |
+| `merge` | Both sides changed the same lines. `places` lists them. |
+
+A `merge` entry with `places` is a file that already holds every other upstream
+change, with Ryoku's text at the listed lines. Each place gives the line, the
+text both sides started from (`was`) and the text upstream has now (`upstream`).
+An entry with `kept` instead is a file whose half-merged form would not read as a
+file, for example with an open brace too many. That file is as Ryoku had it.
+
+Settle each entry, then record it:
 
 ```sh
 python3 -B tools/upstream.py resolve python qml/bar/TopBar.qml
@@ -112,19 +131,33 @@ For every upstream commit range the bot:
 
 1. applies the transforms to the merge base and to upstream, then three-way
    merges them with the port file, so a renamed import is not a conflict;
-2. writes each clean file and moves its `since` forward;
-3. keeps the previous port file when the merge conflicts, and lists it in the PR
-   and in `conflicts.json`;
-4. follows upstream renames, moving the port file when a rule places it
+2. settles the overlaps that need no judgement, and lists each in the PR:
+   - both sides changed only spacing, or different words of the same lines. A
+     number or a dotted name counts as one word;
+   - both sides changed the imports. The changes of both stay, unless they want
+     two versions of one module;
+   - upstream now has the lines Ryoku had added;
+   - upstream edited lines Ryoku had removed. They stay out;
+3. leaves every other overlap open. The file takes all other upstream changes,
+   keeps Ryoku's text at the open places and its `since`, and becomes one
+   `merge` entry;
+4. moves the `since` of each clean file forward;
+5. follows upstream renames, moving the port file when a rule places it
    elsewhere. A file deleted in one place but present at another path, in the
    same upstream or another one, that maps onto the same port file is a move: the
    port file stays and is merged against its old content;
-5. adopts new upstream files that match a rule;
-6. warns when the source of an adapter changes, and lists a conflict on the
-   adapter when a merged file starts using a property, function or signal that
+6. adopts new upstream files that match a rule. A mapped file Ryoku dropped on
+   purpose stays out when upstream edits it;
+7. keeps Ryoku's `qmldir` files in step with the files that were added, moved or
+   removed beside them, and lists a file that used a type which is now gone;
+8. warns when the source of an adapter changes, and lists a conflict on the
+   adapter when merged files start using properties, functions or signals that
    upstream has and the adapter lacks. Such a file parses and then fails while
-   the shell runs, so add the member to the adapter before resolving it;
-7. advances the pin, even when files conflict.
+   the shell runs, so add the members to the adapter before resolving it;
+9. updates the keybinding ledger. Decisions follow a shortcut by name, and only
+   new names wait for one;
+10. looks for things a fresh Ryoku does not have (next section);
+11. advances the pin, even when files conflict.
 
 One bad file does not cost the rest. When the catalogue checks refuse a merged
 file (a security finding, an unknown module, a direct compositor call), or an
@@ -133,14 +166,26 @@ becomes a conflict with the reason. Problems that no single file causes, such as
 a part's `include` or a generated index, are listed under "To fix before this
 can merge". `build.py --check` fails until the list is empty.
 
+### What a fresh Ryoku lacks
+
+The bot reads every incoming file for QML modules, programs, Python packages and
+system services. Whatever the port did not use before and `tools/shipped.json`
+does not list is at the top of the PR, modules first. A missing module stops
+every file that imports it, and everything that uses those files. Modules are
+also refused by the same import check `build.py` runs, unless
+`requires.qmlModules` names them and only a loaded file imports them
+([shells.md](shells.md)). Programs, packages and services are read from
+commands and scripts by pattern, so check a name before acting on it. A program
+that only a compiled binary or a computed command starts is not found.
+
 A pin stays where it is only when upstream history was rewritten. A changed
-upstream licence or notice, a new global shortcut without a ledger decision, a
-file that would register a platform chord, or a removed file that an adapter
-`qmldir` still lists is a conflict. Static
+upstream licence or notice, a new global shortcut without a ledger decision or a
+file that would register a platform chord is a conflict. Static
 catalogue validation still rolls back the whole update on failure, including the
 generated manifests and registry, when a security finding or malformed metadata
-cannot be put down to one merged file. Symlinked output files or parents are refused
-before any file is written. Policy changes to `integration.json` must be
+cannot be put down to one merged file. An upstream symlink to a file in the same
+tree is read as that file; a link to a folder is a decision. Symlinked output
+files or parents are refused before any file is written. Policy changes to `integration.json` must be
 reviewed on the base branch first; only the pins move on the rolling branch.
 
 Clean updates bump the port's patch version and pause downloads until the owner
@@ -202,14 +247,24 @@ GitHub accepted the dispatch; it does not claim tests passed. Unchanged runs
 preserve ready status and do not dispatch again. If dispatch succeeds but its
 marker cannot be saved, retry may dispatch that commit twice.
 
-The PR body lists new upstream contributions ("New: ..."), conflicts to
-resolve, warnings, adopted files, changed files, old and new shortcut
-inventories, and upstream authors with commit links. `data/upstream/credits.json`
+The PR body starts with one line of counts, then lists in this order: what the
+update needs that Ryoku does not ship, blockers, what changes for people, the
+decisions, the files to merge by hand with their lines, and the checks that still
+fail. Settled overlaps, new files, shortcut changes and upstream authors are
+folded below that. Findings are shortened there; `data/upstream/report.json` and
+`conflicts.json` have the full text. `data/upstream/credits.json`
 keeps full commit lists across batches; `acceptedRevision` identifies what was
 actually imported. Existing licences, NOTICE and original git authors remain.
 Maintenance commits do not add co-authorship trailers. `inspect` writes the same
 report to a folder without touching the repository, and also runs on a
-disabled integration.
+disabled integration. It does not run the catalogue checks, so `prepare` can list
+more `store` entries.
+
+A run that fails for any item opens one issue, "The upstream update bot is
+failing". It groups the items by reason. When only the pull request was refused,
+it links each prepared branch so a person can open the pull request. Later runs
+rewrite the issue, comment when another item starts to fail, and close it after a
+run that is green for every item. Runs for one item or another base leave it alone.
 
 After resolving a PR, run independent/full/mixed/unload checks, both desktop
 design sources and palette modes, new native images for changed UI and current
@@ -252,9 +307,9 @@ Definitions are classed by where they come from:
   ships with its file; it is excluded automatically too.
 - A QML `GlobalShortcut`, `CustomShortcut` or `IpcHandler` definition needs a
   decision: record a working command or remap, or explain a deliberate
-  exclusion. `unported` blocks acceptance, and a new one in an upstream update
-  is a conflict. Wrapper and qualified types count too: any type whose name
-  ends in `GlobalShortcut`, `CustomShortcut` or `IpcHandler`, such as ii's
+  exclusion. `unported` blocks acceptance. An upstream update keeps the decision
+  for every name it already had and asks once, in one entry, about the new ones.
+  Wrapper and qualified types count too: any type whose name ends in `GlobalShortcut`, `CustomShortcut` or `IpcHandler`, such as ii's
   `CompositorGlobalShortcut`, `BusIpcHandler` or `Hyprland.GlobalShortcut`.
   Each row records the shortcut's `name` or the IPC `target`, in any
   declaration form, including `property IpcHandler h: IpcHandler { ... }`.
@@ -282,7 +337,9 @@ Actions > General, turn on "Allow GitHub Actions to create and approve pull
 requests"; an organization can force it off. Without it the branch is still
 pushed and the run fails with a link that opens the PR by hand. The maintenance job
 uses contents, pull-request and workflow-dispatch write permissions, with no
-automatic approval or merge.
+automatic approval or merge. The setting also lets workflows approve pull
+requests, but `unstable-dev` needs a code owner's approval, which a workflow
+cannot give.
 
 The repository token needs no extra secret. Explicit read-only workflow dispatch
 avoids depending on PR-event runs that GitHub may hold for approval. See
@@ -290,7 +347,8 @@ avoids depending on PR-event runs that GitHub may hold for approval. See
 and [repository workflow settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository).
 
 An organization can supply an optional short-lived App token as
-`UPSTREAM_BOT_TOKEN` through its existing secret infrastructure. No account
+`UPSTREAM_BOT_TOKEN` through its existing secret infrastructure. Do not use the
+release bot's App for it: that App may push to `main`. No account
 password or token belongs in git. Permission errors stop publication without
 switching accounts or force-pushing.
 

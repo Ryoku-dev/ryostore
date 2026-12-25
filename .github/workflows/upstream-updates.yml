@@ -89,3 +89,28 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.UPSTREAM_BOT_TOKEN || github.token }}
         run: python3 trusted/tools/upstream.py publish "$ITEM" --root "$GITHUB_WORKSPACE/candidate" --base "$BASE"
+
+  # A failed scheduled run tells nobody by itself, so an open issue does. One item or another base is a trial.
+  notice:
+    needs: [items, update]
+    if: ${{ !cancelled() && (inputs.item || 'all') == 'all' && (inputs.base || 'unstable-dev') == 'unstable-dev' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      issues: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: unstable-dev
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Open, update or close the failure issue
+        run: python3 tools/upstream.py notice

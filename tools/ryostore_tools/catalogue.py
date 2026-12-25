@@ -18,7 +18,7 @@ from .layout import layout_problems
 from . import measurements
 from .measurements import MeasurementError
 from . import bundles, rices
-from .platform import DATA_KINDS, KIND_FAMILIES, OWNED_SURFACES, OWNED_WIDGET_PREFIXES, RYOKU_WIDGET_PREFIXES
+from .platform import DATA_KINDS, KIND_FAMILIES, OWNED_SURFACES, OWNED_WIDGET_PREFIXES, PLATFORM_MODULES, RYOKU_WIDGET_PREFIXES
 from .security import SecurityError, payload_files, safe_relative, screen_item
 from . import parts
 from .standards import ACCESS, REPO_PATTERN, RYOKU_PATTERN, access_text
@@ -99,12 +99,15 @@ def json_bytes(value: object) -> bytes:
 MAX_MANIFEST_BYTES = 4 << 20
 
 
-def manifest_bytes(value: object, label: str) -> bytes:
+def manifest_bytes(value: object, label: str, draft: list[str] | None = None) -> bytes:
     encoded = json_bytes(value)
     if len(encoded) > MAX_MANIFEST_BYTES:
         encoded = (json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
     if len(encoded) > MAX_MANIFEST_BYTES:
-        raise CatalogueError(f"{label}/manifest.json: exceeds the {MAX_MANIFEST_BYTES}-byte store limit even when compact")
+        problem = f"{label}/manifest.json: {len(encoded) / (1 << 20):.1f} MiB is over the store limit even when compact, so the item must carry fewer files"
+        if draft is None:
+            raise CatalogueError(problem)
+        draft.append(problem)
     return encoded
 
 
@@ -810,6 +813,9 @@ class _Item:
                 compositor_findings(sources) + timer_process_findings(sources),
                 load_allowlist(self.repo_root), gates,
             ))
+            optional = set(qml_modules) - PLATFORM_MODULES
+            if optional:
+                problems.extend(parts.guarded_problems(self.directory, self.label, [path for path, _ in files], shell_block, optional))
             plan = self.part_plan(shell_block, files, name, fonts)
             problems.extend(plan.problems(self.label))
         manifest: dict[str, Any] = {
@@ -844,7 +850,7 @@ class _Item:
                 key: {"files": list(part.files), "bytes": core_bytes + sum(sizes[path] for path in part.files)}
                 for key, part in plan.parts.items()
             }
-        manifest_raw = manifest_bytes(manifest, self.label)
+        manifest_raw = manifest_bytes(manifest, self.label, self.draft)
         # Released clients reject unknown registry fields. Keep port credits in About.
         port_credit = ""
         if porters:

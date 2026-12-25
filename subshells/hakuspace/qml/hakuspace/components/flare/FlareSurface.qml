@@ -140,6 +140,7 @@ Item {
             scale: p.footEnd.scale
             visible: scale > 0
             ShapePath { fillColor: root.surfaceColor; strokeColor: "transparent"; PathSvg { path: "M 0 0 L " + rf + " 0 L " + rf + " " + rf + " A " + rf + " " + rf + " 0 0 0 0 0 Z" } }
+
         }
     }
 }

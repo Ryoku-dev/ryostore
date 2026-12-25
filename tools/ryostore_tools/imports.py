@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 
-from .platform import PLATFORM_EXPORTS, PLATFORM_MODULES, PLATFORM_PREFIXES, RESERVED_MODULE
+from .platform import PLATFORM_EXPORTS, PLATFORM_MODULES, RESERVED_MODULE
 
 
 _URI = r"[A-Za-z_][A-Za-z0-9_.]*"
@@ -16,6 +16,8 @@ _QMLDIR_IMPORT = re.compile(rf"^\s*(?:optional\s+|default\s+)?import\s+(?P<uri>{
 _QMLDIR_MODULE = re.compile(rf"^\s*module\s+(?P<uri>{_URI})\s*$")
 _QUALIFIER = re.compile(r"\bas\s+(?P<alias>[A-Za-z_][A-Za-z0-9_]*)")
 _SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+# An item's tests/ run in a checkout, never on a user's desktop.
+_TEST_MODULES = frozenset({"QtTest"})
 _COMMENTS = re.compile(r"//[^\n]*|/\*.*?\*/", re.DOTALL)
 
 
@@ -28,10 +30,6 @@ def own_module(item_dir: Path, modules: list[str], uri: str) -> bool:
     roots = {module.replace("/", ".") for module in modules}
     inside = any(uri == root or uri.startswith(root + ".") for root in roots)
     return inside and (item_dir / "qml" / Path(*uri.split("."))).is_dir()
-
-
-def _platform(uri: str) -> bool:
-    return uri in PLATFORM_MODULES or uri.startswith(PLATFORM_PREFIXES)
 
 
 def _qml_types(directory: Path) -> set[str]:
@@ -92,9 +90,10 @@ class ImportGate:
     def _module(self, uri: str) -> str | None:
         if reserved(uri):
             return f"QML module {uri!r} is reserved by Quickshell for the shell config root"
-        if _platform(uri) or uri in self.extra or own_module(self.item_dir, self.modules, uri):
+        if uri in PLATFORM_MODULES or own_module(self.item_dir, self.modules, uri):
             return None
-        return f"QML module {uri!r} is not a platform module, a folder under one of [shell] modules, or listed in requires.qmlModules"
+        return (f"QML module {uri!r} is not on a fresh Ryoku and not a folder under one of [shell] modules; do without it, "
+                "or list it in requires.qmlModules and import it only in a file a Loader or Qt.createComponent opens by name")
 
     def _relative(self, source: Path, target: str, kind: str) -> str | None:
         if target.startswith("/") or _SCHEME.match(target):
@@ -126,10 +125,13 @@ class ImportGate:
 
     def _qml(self, label: str, source: Path, text: str) -> list[str]:
         imports = qml_header(text)
+        allowed = self.extra | (_TEST_MODULES if source.is_relative_to(self.item_dir / "tests") else set())
         found: list[str] = []
         for entry in imports:
             if entry.uri is None:
                 problem = self._relative(source, entry.path or "", "relative import")
+            elif entry.uri in allowed:
+                problem = None  # parts.guarded_problems checks that nothing depends on this file
             else:
                 problem = self._module(entry.uri)
             if problem is not None:

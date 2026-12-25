@@ -83,9 +83,44 @@ class UpstreamTests(unittest.TestCase):
     # Merging
 
     def test_three_way_retains_disjoint_local_contribution(self):
-        merged, problem = merge_bytes(b"top\n1\n2\n3\nbase\nend\n", b"top\n1\n2\n3\nRyoku\nend\n", b"new top\n1\n2\n3\nbase\nend\n")
-        self.assertIsNone(problem)
-        self.assertEqual(merged, b"new top\n1\n2\n3\nRyoku\nend\n")
+        merge = merge_bytes(b"top\n1\n2\n3\nbase\nend\n", b"top\n1\n2\n3\nRyoku\nend\n", b"new top\n1\n2\n3\nbase\nend\n")
+        self.assertIsNone(merge.problem)
+        self.assertEqual(merge.content, b"new top\n1\n2\n3\nRyoku\nend\n")
+
+    def test_one_overlap_does_not_cost_a_file_its_other_upstream_changes(self):
+        result = self.plan(Source({"src/Clock.qml": b"a\nshared\nb\nc\nold\n"}, {"src/Clock.qml": b"a\nupstream\nb\nc\nnew\n"}), b"a\nRyoku\nb\nc\nold\n")
+        self.assertEqual(result.writes["qml/Clock.qml"], b"a\nRyoku\nb\nc\nnew\n")
+        (row,) = result.conflicts
+        self.assertEqual((row["kind"], row["places"]), ("merge", [{"line": 2, "was": "shared\n", "upstream": "upstream\n"}]))
+        # the merge base stays put, so the next run still sees upstream's side of the open place
+        self.assertEqual(json.loads(result.writes[LOCK])["files"]["qml/Clock.qml"]["since"], PIN)
+
+    def test_a_file_whose_merged_half_does_not_fit_stays_as_it_was(self):
+        old = "Item {\n  A { x: 1 }\n  y: 1\n  z: 1\n  B {}\n}\n"
+        ours, new = old.replace("x: 1", "x: 9").encode(), b"Item {\n  Box {\n    A { x: 2 }\n  y: 1\n  z: 1\n  B {}\n  }\n}\n"
+        result = self.plan(Source({"src/Clock.qml": old.encode()}, {"src/Clock.qml": new}), ours)
+        self.assertNotIn("qml/Clock.qml", result.writes)
+        (row,) = result.conflicts
+        self.assertEqual((row["kind"], len(row["kept"]), "places" in row), ("merge", 1, False))
+        self.assertIn("as Ryoku had it", row["reason"])
+
+    def test_a_later_update_replaces_the_places_an_earlier_one_listed(self):
+        self.write_json(CONFLICTS, {"schema": 1, "conflicts": [{"path": "src/Clock.qml", "target": "qml/Clock.qml", "reason": "old", "places": []}]})
+        result = self.plan(Source({"src/Clock.qml": b"shared\n"}, {"src/Clock.qml": b"upstream\n"}), b"Ryoku\n")
+        self.assertEqual([len(row["places"]) for row in result.conflicts], [1])
+
+    def test_a_file_ryoku_dropped_stays_out_when_upstream_edits_it(self):
+        self.write_json(LOCK, {"schema": 1, "files": {"qml/Clock.qml": {"upstream": REPO, "path": "src/Clock.qml", "since": PIN}}})
+        result = self.plan(Source({"src/Clock.qml": b"a\n"}, {"src/Clock.qml": b"b\n"}), None)
+        self.assertEqual(result.conflicts, [])
+        self.assertNotIn("qml/Clock.qml", result.writes)
+        self.assertEqual(json.loads(result.writes[LOCK])["files"]["qml/Clock.qml"]["since"], HEAD)
+        self.assertIn("stays out", result.settled[0]["how"])
+
+    def test_a_file_upstream_dropped_and_ryoku_edited_is_a_decision(self):
+        result = self.plan(Source({"src/Clock.qml": b"a\n"}, {}), b"Ryoku\n")
+        self.assertEqual([row["kind"] for row in result.conflicts], ["removed"])
+        self.assertNotIn("qml/Clock.qml", result.writes)
 
     def test_conflict_keeps_old_file_lists_it_and_advances_the_pin(self):
         source = Source({"src/Clock.qml": b"header\nbase\nfooter\n", "src/Other.qml": b"a\n"},
@@ -184,7 +219,7 @@ class UpstreamTests(unittest.TestCase):
         (self.item / "qml/Config.qml").write_bytes(adapter)
         upstream = b"Singleton {\n  property bool old\n  property bool glow\n  signal faded()\n}\n"
         result = self.plan(Source({"src/Clock.qml": before, "src/Config.qml": upstream}, {"src/Clock.qml": user, "src/Config.qml": upstream}), before)
-        return [c["reason"] for c in result.conflicts if c["target"] == "qml/Config.qml"]
+        return [" ".join(c["items"]) for c in result.conflicts if c["target"] == "qml/Config.qml"]
 
     def test_merged_file_using_what_the_adapter_lacks_is_a_conflict(self):
         adapter = b"Singleton {\n  property bool old\n}\n"
@@ -268,12 +303,30 @@ class UpstreamTests(unittest.TestCase):
         self.assertIsNone(result.writes["qml/Clock.qml"])
         self.assertTrue((self.item / "qml/Clock.qml").exists())
 
-    def test_delete_of_a_file_still_in_an_adapter_qmldir_is_a_conflict(self):
+    def listed_folder(self, *lines):
         self.config["adapters"] = [{"target": "qml/**/qmldir", "reason": "Ryoku module registry"}, {"target": "qml/qmldir", "reason": "Ryoku module registry"}]
-        (self.item / "qml/qmldir").write_text("module port\nClock 1.0 Clock.qml\n")
+        (self.item / "qml/qmldir").write_text("module port\n" + "".join(line + "\n" for line in lines))
+
+    def test_ryoku_qmldir_follows_files_that_came_moved_and_went(self):
+        self.listed_folder("Clock 1.0 Clock.qml", "Gone 1.0 Gone.qml", "Moved 1.0 Moved.qml")
+        for name in ("Gone", "Moved"):
+            (self.item / f"qml/{name}.qml").write_bytes(b"import QtQuick\nItem { objectName: \"%s\" }\n" % name.encode())
+        moved = b"import QtQuick\nItem { objectName: \"Moved\" }\n"
+        before = {"src/Clock.qml": b"same", "src/Gone.qml": b"import QtQuick\nItem { objectName: \"Gone\" }\n", "src/Moved.qml": moved}
+        after = {"src/Clock.qml": b"same", "src/deep/Moved.qml": moved, "src/deep/State.qml": b"pragma Singleton\nimport QtQuick\nQtObject {}\n"}
+        source = Source(before, after, [{"status": "D", "old": "src/Gone.qml", "new": "src/Gone.qml"}, {"status": "R100", "old": "src/Moved.qml", "new": "src/deep/Moved.qml"},
+                                        {"status": "A", "old": "src/deep/State.qml", "new": "src/deep/State.qml"}])
+        result = self.plan(source, b"same")
+        self.assertEqual(result.conflicts, [])
+        self.assertEqual(result.writes["qml/qmldir"], b"module port\nClock 1.0 Clock.qml\n")
+        self.assertEqual(result.writes["qml/deep/qmldir"], b"module port.deep\nMoved 1.0 Moved.qml\nsingleton State 1.0 State.qml\n")
+
+    def test_a_file_that_still_uses_a_removed_type_is_a_conflict(self):
+        self.listed_folder("Clock 1.0 Clock.qml", "Host 1.0 Host.qml")
+        (self.item / "qml/Host.qml").write_text("import QtQuick\nItem { Clock {} }\n")
         result = self.plan(Source({"src/Clock.qml": b"same"}, {}), b"same")
-        self.assertIn("qmldir", " ".join(c["reason"] for c in result.conflicts))
-        self.assertNotIn("qml/Clock.qml", result.writes)
+        (row,) = result.conflicts
+        self.assertEqual((row["kind"], row["target"], row["reason"]), ("broken", "qml/Host.qml", "uses Clock, which upstream removed"))
 
     def test_licence_change_is_listed_for_review(self):
         result = self.plan(Source({"LICENSE": b"MIT"}, {"LICENSE": b"GPL"}))
@@ -310,10 +363,31 @@ class UpstreamTests(unittest.TestCase):
 
     # Shortcuts
 
-    def test_new_global_shortcut_is_a_conflict_and_keeps_the_file(self):
-        result = self.plan(Source({"src/Clock.qml": b"Item {}\n"}, {"src/Clock.qml": b'Item {\n GlobalShortcut { name: "override" }\n}\n'}), b"Item {}\n")
-        self.assertIn("shortcut", " ".join(c["reason"] for c in result.conflicts).lower())
-        self.assertNotIn("qml/Clock.qml", result.writes)
+    def test_new_global_shortcut_waits_in_the_ledger_and_not_in_the_file(self):
+        self.write_json("data/keybindings.json", ledger_with())
+        incoming = b'Item {\n GlobalShortcut { name: "override" }\n}\n'
+        result = self.plan(Source({"src/Clock.qml": b"Item {}\n"}, {"src/Clock.qml": incoming}), b"Item {}\n")
+        self.assertEqual(result.writes["qml/Clock.qml"], incoming)
+        (row,) = result.conflicts
+        self.assertEqual((row["kind"], row["target"], row["items"]), ("shortcut", "data/keybindings.json", ["global shortcut override in qml/Clock.qml"]))
+        ledger = json.loads(result.writes["data/keybindings.json"])
+        self.assertEqual([r["status"] for r in ledger["bindings"] if r.get("sourceId")], ["unported"])
+
+    def test_a_shortcut_decided_before_is_not_asked_about_again(self):
+        """The ledger names port files, and the bot looked for upstream paths: every changed file was held back."""
+        shipped = b'Item {\n IpcHandler { target: "clock" }\n}\n'
+        incoming = b'Item {\n Text {}\n\n IpcHandler { target: "clock" }\n}\n'
+        from ryostore_tools.keybindings import binding_inventory, reviewed_source
+        for path in ("qml/Clock.qml", "src/Clock.qml"):
+            with self.subTest(ledger_names=path):
+                (row,) = binding_inventory(path, shipped)
+                decision = {"id": "upstream-" + row["id"], "sourceId": row["id"], "chord": "", "command": ["qs", "ipc", "call", "clock", "toggle"], "status": "ported", "reason": "Works."}
+                self.write_json("data/keybindings.json", ledger_with({"path": path, "sha256": hashlib.sha256(shipped).hexdigest(), "inventory": [row]}, bindings=[decision]))
+                result = self.plan(Source({"src/Clock.qml": shipped}, {"src/Clock.qml": incoming}), shipped)
+                self.assertEqual(result.conflicts, [])
+                self.assertEqual(result.writes["qml/Clock.qml"], incoming)
+                # what the pull request's own shortcut check asks for
+                self.assertTrue(reviewed_source(json.loads(result.writes["data/keybindings.json"]), "qml/Clock.qml", incoming))
 
     def test_in_window_shortcut_merges_without_a_decision(self):
         incoming = b'Item {\n Shortcut { sequence: "Ctrl+U" }\n}\n'
@@ -403,6 +477,15 @@ class UpstreamTests(unittest.TestCase):
         self.assertIsNone(result.writes[CONFLICTS])
 
     # Status and listing
+
+    def test_resolving_the_ledger_does_not_track_it_as_an_upstream_file(self):
+        self.write_json(CONFLICTS, {"schema": 1, "conflicts": [{"path": "data/keybindings.json", "target": "data/keybindings.json", "kind": "shortcut", "reason": "1 new"},
+                                                               {"path": "qml/Host.qml", "target": "qml/Host.qml", "kind": "broken", "reason": "uses Clock"}]})
+        args = mock.Mock(paths=["data/keybindings.json", "qml/Host.qml"])
+        with mock.patch("builtins.print"):
+            self.assertEqual(cli.resolve(args, self.item, Integration.parse(self.config)), 0)
+        self.assertEqual(json.loads((self.item / LOCK).read_text())["files"], {})
+        self.assertFalse((self.item / CONFLICTS).exists())
 
     def test_offline_status_classes_files_from_the_lock(self):
         self.config["rules"] = [{"from": "src/widgets/**", "to": "qml/widgets/**"}]
