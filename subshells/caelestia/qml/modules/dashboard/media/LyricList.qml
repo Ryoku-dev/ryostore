@@ -5,7 +5,6 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
 import "../../../port/services"
 import "../../../components"
 import "../../../components/containers"
@@ -167,7 +166,7 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
                 implicitWidth: shape.implicitSize + Tokens.padding.medium * 2
                 implicitHeight: shape.implicitSize + Tokens.padding.medium * 2
-                color: Colours.palette.primaryContainer
+                color: Colours.palette.m3primaryContainer
                 radius: Tokens.rounding.full
 
                 LoadingIndicator {
@@ -181,7 +180,7 @@ Item {
 
             StyledText {
                 text: Tr.tr("Loading lyrics...")
-                color: Colours.palette.onSurfaceVariant
+                color: Colours.palette.m3onSurfaceVariant
                 font: Tokens.font.title.medium
             }
         }
@@ -208,12 +207,12 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
                 text: "sentiment_sad"
                 fontStyle: Tokens.font.icon.builders.large.scale(2).build()
-                color: Colours.palette.outline
+                color: Colours.palette.m3outline
             }
 
             StyledText {
                 text: Tr.tr("No lyrics found")
-                color: Colours.palette.outline
+                color: Colours.palette.m3outline
                 font: Tokens.font.title.medium
             }
         }
@@ -260,14 +259,14 @@ Item {
             anchors.right: lyrics.contentItem.right
 
             text: modelData || ". . ."
-            color: ListView.isCurrentItem ? Colours.palette.primary : mouse.containsMouse ? Colours.palette.onSurface : Colours.palette.outline
+            color: ListView.isCurrentItem ? Colours.palette.m3primary : mouse.containsMouse ? Colours.palette.m3onSurface : Colours.palette.m3outline
             font: Tokens.font.body.medium
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
 
             layer.enabled: effectScale > 0
             layer.effect: MultiEffect {
                 shadowEnabled: true
-                shadowColor: Colours.palette.primary
+                shadowColor: Colours.palette.m3primary
                 shadowOpacity: 0.5 * lyric.effectScale
                 shadowBlur: 0.6 * lyric.effectScale
                 blur: 0.4 * lyric.effectScale

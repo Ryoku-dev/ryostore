@@ -4,7 +4,6 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import "../../../config"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../services"
 import "../../../utils"
@@ -13,7 +12,7 @@ import "status"
 StyledRect {
     id: root
 
-    property color colour: Colours.palette.secondary
+    property color colour: Colours.palette.m3secondary
     readonly property alias items: iconColumn
 
     readonly property int spacing: Tokens.spacing.medium / 2
@@ -41,7 +40,7 @@ StyledRect {
         return false;
     }
 
-    color: Colours.tPalette.surfaceContainer
+    color: Colours.tPalette.m3surfaceContainer
     radius: Tokens.rounding.full
 
     clip: true

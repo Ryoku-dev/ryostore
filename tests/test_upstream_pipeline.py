@@ -96,10 +96,12 @@ class PipelineTest(unittest.TestCase):
             config["mappings"].update({"src/Good.qml": "qml/parts/Good.qml", "src/Bound.qml": "qml/parts/Bound.qml"})
             (item / CONFIG).write_text(json.dumps(config))
             main = item / "qml/components/bar/new-shell/Main.qml"
-            main.write_text("// local edit\n" + main.read_text())
+            main.write_text(main.read_text().replace("implicitHeight: 44", "implicitHeight: 45"))
             build(root, [], check=False)
             git(root, "add", "."); git(root, "commit", "-m", "Local edit")
             git(root, "update-ref", "refs/remotes/origin/main", "HEAD")
+            code = upstream / "src/Main.qml"
+            code.write_text(code.read_text().replace("implicitHeight: 44", "implicitHeight: 46"))
             (upstream / "src/Good.qml").write_text("import QtQuick\nItem {}\n \n")
             (upstream / "src/Bound.qml").write_text("import QtQuick\nimport not.a.module\nItem {}\n")
             git(upstream, "add", "."); git(upstream, "commit", "-m", "More parts")
@@ -107,11 +109,13 @@ class PipelineTest(unittest.TestCase):
                 self.assertEqual(cli.run(args), 0)
             self.assertTrue((item / "qml/parts/Good.qml").is_file())
             self.assertFalse((item / "qml/parts/Bound.qml").exists())
-            self.assertTrue(main.read_text().startswith("// local edit"))
+            self.assertTrue(main.read_text().startswith("// new upstream"))
+            self.assertIn("implicitHeight: 45", main.read_text())
             self.assertEqual(json.loads((item / CONFIG).read_text())["upstreams"][0]["revision"], git(upstream, "rev-parse", "HEAD").stdout.strip())
             reasons = {c["target"]: c["reason"] for c in json.loads((item / "data/upstream/conflicts.json").read_text())["conflicts"]}
             self.assertEqual(set(reasons), {"qml/parts/Bound.qml", "qml/components/bar/new-shell/Main.qml"})
             self.assertIn("not.a.module", reasons["qml/parts/Bound.qml"])
+            self.assertIn("- [ ] QML module `not.a.module`, used by qml/parts/Bound.qml", (item / "data/upstream/UPDATE.md").read_text())
             with self.assertRaises(ValueError):
                 build(root, [], check=True)
 

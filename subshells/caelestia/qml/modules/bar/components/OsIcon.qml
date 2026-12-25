@@ -1,6 +1,5 @@
 import QtQuick
 import "../../../config"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/effects"
 import "../../../services"
@@ -42,7 +41,7 @@ Item {
         ColouredIcon {
             source: SysInfo.osLogo
             implicitSize: Math.round(Tokens.font.body.large.pointSize * 1.2)
-            colour: Colours.palette.tertiary
+            colour: Colours.palette.m3tertiary
         }
     }
 }

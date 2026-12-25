@@ -5,7 +5,6 @@ import QtQuick.Layouts
 import Quickshell
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/controls"
 import "../../../services"
@@ -185,7 +184,7 @@ PageBase {
                         implicitWidth: implicitHeight
                         implicitHeight: providerIcon.implicitHeight + Tokens.padding.small * 2
                         radius: Tokens.rounding.full
-                        color: provider.isConnected ? Colours.palette.primaryContainer : provider.isSelected ? Colours.palette.secondaryContainer : Colours.palette.surfaceContainerHighest
+                        color: provider.isConnected ? Colours.palette.m3primaryContainer : provider.isSelected ? Colours.palette.m3secondaryContainer : Colours.palette.m3surfaceContainerHighest
 
                         MaterialIcon {
                             id: providerIcon
@@ -193,7 +192,7 @@ PageBase {
                             anchors.centerIn: parent
                             text: provider.isConnected || provider.isSelected ? "vpn_key" : "vpn_key_off"
                             fill: provider.isConnected ? 1 : 0
-                            color: provider.isConnected ? Colours.palette.onPrimaryContainer : provider.isSelected ? Colours.palette.onSecondaryContainer : Colours.palette.onSurfaceVariant
+                            color: provider.isConnected ? Colours.palette.m3onPrimaryContainer : provider.isSelected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
                             fontStyle: Tokens.font.icon.medium
                             animate: true
                         }
@@ -232,15 +231,15 @@ PageBase {
                             }
                             color: {
                                 if (!provider.isSelected)
-                                    return Colours.palette.onSurfaceVariant;
+                                    return Colours.palette.m3onSurfaceVariant;
                                 switch (VPN.status.state) {
                                 case "connected":
-                                    return Colours.palette.primary;
+                                    return Colours.palette.m3primary;
                                 case "needs-auth":
                                 case "error":
-                                    return Colours.palette.error;
+                                    return Colours.palette.m3error;
                                 default:
-                                    return Colours.palette.secondary;
+                                    return Colours.palette.m3secondary;
                                 }
                             }
                             font: Tokens.font.label.small
@@ -275,7 +274,7 @@ PageBase {
                                 StyledText {
                                     Layout.alignment: Qt.AlignRight
                                     text: Tr.trCtx("Interface", "network interface")
-                                    color: Colours.palette.onSurfaceVariant
+                                    color: Colours.palette.m3onSurfaceVariant
                                     font: Tokens.font.label.small
                                     elide: Text.ElideRight
                                     horizontalAlignment: Text.AlignRight
@@ -284,7 +283,7 @@ PageBase {
                                 StyledText {
                                     Layout.alignment: Qt.AlignRight
                                     text: provider.modelData.interface
-                                    color: Colours.palette.outline
+                                    color: Colours.palette.m3outline
                                     font: Tokens.font.label.small
                                     elide: Text.ElideRight
                                     horizontalAlignment: Text.AlignRight
@@ -297,7 +296,7 @@ PageBase {
                                 StyledText {
                                     Layout.alignment: Qt.AlignRight
                                     text: Tr.trCtx("Current ping", "round-trip latency to the VPN endpoint")
-                                    color: Colours.palette.onSurfaceVariant
+                                    color: Colours.palette.m3onSurfaceVariant
                                     font: Tokens.font.label.small
                                     elide: Text.ElideRight
                                     horizontalAlignment: Text.AlignRight
@@ -312,12 +311,12 @@ PageBase {
                                         implicitWidth: Math.round(Tokens.font.body.small.pointSize * 0.7)
                                         implicitHeight: implicitWidth
                                         radius: Tokens.rounding.full
-                                        color: VPN.pingMs <= 80 ? Colours.palette.primary : VPN.pingMs <= 150 ? Colours.palette.tertiary : Colours.palette.error
+                                        color: VPN.pingMs <= 80 ? Colours.palette.m3primary : VPN.pingMs <= 150 ? Colours.palette.m3tertiary : Colours.palette.m3error
                                     }
 
                                     StyledText {
                                         text: Tr.tr("%1 ms").arg(VPN.pingMs)
-                                        color: Colours.palette.outline
+                                        color: Colours.palette.m3outline
                                         font: Tokens.font.label.small
                                         elide: Text.ElideRight
                                         horizontalAlignment: Text.AlignRight

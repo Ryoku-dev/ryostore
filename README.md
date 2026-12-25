@@ -48,7 +48,8 @@ To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 | `tools/submissions.py` | checks a pull request's form, its repo and its deadline, using the base branch's tools |
 | `tools/measure.py` | measures each installed item against Orpheus inside a Ryoku desktop and writes `measurements/<id>.json` |
 | `tools/behaviour-allowlist.json` | reviewed exceptions to the compositor, Timer and Process checks ([review.md](docs/review.md#behaviour-checks)) |
-| `tools/platform.json` | the QML modules and `shell.services` names Ryoku provides to items |
+| `tools/platform.json` | the Ryoku modules and `shell.services` names items may use |
+| `tools/shipped.json` | the QML modules, programs and Python packages every fresh Ryoku has; `tools/shipped.py` measures it |
 | `measurements/` | one resource record per subshell; its tier and delta go into the registry ([items.md](docs/items.md#resource-measurements)) |
 | `tests/` | tests for the tooling |
 | `docs/` | [items.md](docs/items.md) (`item.toml` and folder layout), [shells.md](docs/shells.md) (component contracts), [paths.md](docs/paths.md), [review.md](docs/review.md), [host-a-store.md](docs/host-a-store.md) (hosting a store users can add) |

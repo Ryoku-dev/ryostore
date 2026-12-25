@@ -5,7 +5,6 @@ import QtQuick.Layouts
 import Quickshell
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/controls"
 import "../../../services"
@@ -109,7 +108,7 @@ ItemList {
 
             MaterialIcon {
                 text: Icons.getNetworkIcon(network.modelData.strength)
-                color: network.modelData.active ? Colours.palette.primary : Colours.palette.onSurfaceVariant
+                color: network.modelData.active ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
                 opacity: network.textOpacity
             }
@@ -140,7 +139,7 @@ ItemList {
                             return Tr.trCtx("Security: %1 • %2", "network security and status").arg(net.security).arg(status);
                         return Tr.trCtx("Security: %1", "network security").arg(net.security);
                     }
-                    color: Colours.palette.outline
+                    color: Colours.palette.m3outline
                     font: Tokens.font.label.small
                     elide: Text.ElideRight
                 }
@@ -154,7 +153,7 @@ ItemList {
 
                     MaterialIcon {
                         text: network.modelData.active ? "settings" : "lock"
-                        color: network.modelData.active ? Colours.palette.primary : Colours.palette.onSurfaceVariant
+                        color: network.modelData.active ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
                         fontStyle: Tokens.font.icon.medium
                         opacity: network.textOpacity
                     }

@@ -83,9 +83,40 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ## Upstream definitions
 
+### components/filedialog/FolderContents.qml
+
+
 ### components/misc/CustomShortcut.qml
 
 - L4 `GlobalShortcut {`; keys: dynamic (e7cfa805c9a71020)
+
+### components/widgets/ExtraIndicator.qml
+
+
+### components/widgets/WavyTopRect.qml
+
+
+### daemons/GameMode.qml
+
+- L48 `IpcHandler {`; keys: dynamic (0c42d7819d2fbaf2)
+
+### daemons/IdleInhibit.qml
+
+- L29 `IpcHandler {`; keys: dynamic (02ea13f75f8e6349)
+
+### daemons/Shortcuts.qml
+
+- L17 `CustomShortcut {`; keys: dynamic (952e75aa420956e7)
+- L25 `CustomShortcut {`; keys: dynamic (8b81db3f2c12ce24)
+- L38 `CustomShortcut {`; keys: dynamic (e3eb052e2c628b54)
+- L51 `CustomShortcut {`; keys: dynamic (bcfbaafae64ceb84)
+- L64 `CustomShortcut {`; keys: dynamic (83d046ef71158f61)
+- L79 `CustomShortcut {`; keys: dynamic (21762d7dfa6d562b)
+- L87 `CustomShortcut {`; keys: dynamic (d98b8ae15c2aa2d3)
+- L102 `CustomShortcut {`; keys: dynamic (a12ee8c53dda66ea)
+- L114 `IpcHandler {`; keys: dynamic (78a21b24b8670cd3)
+- L141 `IpcHandler {`; keys: dynamic (9e476f3a0c998fe7)
+- L149 `IpcHandler {`; keys: dynamic (f0c9428f31005b1b)
 
 ### modules/areapicker/AreaPicker.qml
 
@@ -101,7 +132,19 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### modules/bar/popouts/kblayout/KbLayoutModel.qml
 
 
+### modules/dashboard/media/BackgroundShapes.qml
+
+
+### modules/lock/Lock.qml
+
+- L65 `CustomShortcut {`; keys: dynamic (e7620c90540139f0)
+- L73 `CustomShortcut {`; keys: dynamic (1343cedd0cc8f990)
+- L80 `IpcHandler {`; keys: dynamic (e3cb8eb533c337dd)
+
 ### modules/nexus/pages/panels/UtilitiesPanel.qml
+
+
+### modules/notifications/Content.qml
 
 
 ### modules/utilities/toasts/Toasts.qml
@@ -166,70 +209,48 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 - L64 `IpcHandler {`; keys: dynamic (e368746f91a014d6)
 
-### services/Nmcli.qml
-
-
-### services/VPN.qml
-
-
-### services/Weather.qml
-
-
-### components/filedialog/FolderContents.qml
-
-
-### components/widgets/WavyTopRect.qml
-
-
-### daemons/GameMode.qml
-
-
-### daemons/IdleInhibit.qml
-
-
-### daemons/Shortcuts.qml
-
-- L18 `CustomShortcut {`; keys: dynamic (952e75aa420956e7)
-- L26 `CustomShortcut {`; keys: dynamic (8b81db3f2c12ce24)
-- L39 `CustomShortcut {`; keys: dynamic (e3eb052e2c628b54)
-- L52 `CustomShortcut {`; keys: dynamic (bcfbaafae64ceb84)
-- L65 `CustomShortcut {`; keys: dynamic (83d046ef71158f61)
-- L80 `CustomShortcut {`; keys: dynamic (21762d7dfa6d562b)
-- L88 `CustomShortcut {`; keys: dynamic (d98b8ae15c2aa2d3)
-- L103 `CustomShortcut {`; keys: dynamic (a12ee8c53dda66ea)
-
-### modules/dashboard/media/BackgroundShapes.qml
-
-
-### modules/lock/Lock.qml
-
-- L64 `CustomShortcut {`; keys: dynamic (e7620c90540139f0)
-- L72 `CustomShortcut {`; keys: dynamic (1343cedd0cc8f990)
-
-### modules/notifications/Content.qml
-
-
 ### services/Audio.qml
 
+- L186 `IpcHandler {`; keys: dynamic (d2d5d8774dfa11b3)
 
 ### services/Brightness.qml
 
 - L97 `CustomShortcut {`; keys: dynamic (d7c93bae8a83034e)
 - L105 `CustomShortcut {`; keys: dynamic (380aa232071e5117)
+- L112 `IpcHandler {`; keys: dynamic (06f64b9a525db150)
 
 ### services/Hypr.qml
 
-- L136 `extras.batchMessage(keys.map(key =&gt; &#x27;eval hl.bind(${luaString(key)}, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), ${flags})&#x27;));`; keys: CAELESTIA:REFRESHDEVICES (59a9610140dfe7b2)
-- L222 `CustomShortcut {`; keys: dynamic (a18f95fff326e164)
+- L133 `extras.batchMessage([&#x27;eval hl.bind(&quot;Caps_Lock&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;, &#x27;eval hl.bind(&quot;Num_Lock&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;, &#x27;eval hl.bind(&quot;code:66&quot;, hl.dsp.global(&quot;caelestia:refreshDevices&quot;), { locked = true, non_consuming = true, ignore_mods = true, release = true })&#x27;]);`; keys: EVAL HL.BIND( (fbac0e281c2750a5)
+- L202 `IpcHandler {`; keys: dynamic (7200b3be98ebb2eb)
+- L219 `CustomShortcut {`; keys: dynamic (a18f95fff326e164)
+
+### services/Nmcli.qml
+
+
+### services/NotifData.qml
+
 
 ### services/Notifs.qml
 
-- L68 `CustomShortcut {`; keys: dynamic (49cfe5aa3aa29081)
-- L76 `CustomShortcut {`; keys: dynamic (3eaf8797c6df005d)
+- L131 `CustomShortcut {`; keys: dynamic (49cfe5aa3aa29081)
+- L142 `CustomShortcut {`; keys: dynamic (3eaf8797c6df005d)
+- L151 `IpcHandler {`; keys: dynamic (6c475d3df1a44eb8)
 
 ### services/Players.qml
 
-- L94 `CustomShortcut {`; keys: dynamic (50ad4e86d27099e2)
-- L106 `CustomShortcut {`; keys: dynamic (5823bc86d4d61013)
-- L118 `CustomShortcut {`; keys: dynamic (7481108691cf025b)
-- L130 `CustomShortcut {`; keys: dynamic (77bf328ddb66febb)
+- L95 `CustomShortcut {`; keys: dynamic (50ad4e86d27099e2)
+- L107 `CustomShortcut {`; keys: dynamic (5823bc86d4d61013)
+- L119 `CustomShortcut {`; keys: dynamic (7481108691cf025b)
+- L131 `CustomShortcut {`; keys: dynamic (77bf328ddb66febb)
+- L138 `IpcHandler {`; keys: dynamic (98589e1fa85cbc55)
+
+### services/VPN.qml
+
+
+### services/Wallpapers.qml
+
+- L69 `IpcHandler {`; keys: dynamic (537e12e557078b20)
+
+### services/Weather.qml
+

@@ -5,7 +5,6 @@ import QtQuick.Layouts
 import Quickshell
 import "../../../../config"
 import "../../../../port/i18n"
-import "../../../../port/core/Scheme"
 import "../../../../components"
 import "../../../../services"
 import "../../../../utils"
@@ -73,7 +72,7 @@ PageBase {
 
                     MaterialIcon {
                         text: saved.ap ? Icons.getNetworkIcon(saved.ap.strength, !["", "none"].includes(Nmcli.savedSecurityFor(saved.modelData))) : "signal_wifi_off"
-                        color: saved.isActive ? Colours.palette.primary : Colours.palette.onSurfaceVariant
+                        color: saved.isActive ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
                         fontStyle: Tokens.font.icon.medium
                     }
 
@@ -101,7 +100,7 @@ PageBase {
                                     return Tr.trCtx("Connected • %1", "network connected with security").arg(security);
                                 return security;
                             }
-                            color: saved.isActive ? Colours.palette.primary : Colours.palette.outline
+                            color: saved.isActive ? Colours.palette.m3primary : Colours.palette.m3outline
                             font: Tokens.font.label.small
                             elide: Text.ElideRight
                         }
@@ -109,7 +108,7 @@ PageBase {
 
                     MaterialIcon {
                         text: "chevron_right"
-                        color: Colours.palette.onSurfaceVariant
+                        color: Colours.palette.m3onSurfaceVariant
                         fontStyle: Tokens.font.icon.medium
                     }
                 }
