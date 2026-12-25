@@ -255,8 +255,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | dynamic / unnamed | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | dynamic / unnamed | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | The upstream main IPC service is not a standalone keyboard action in this port. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | LEFT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
@@ -388,7 +387,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | qs -c shell ipc call floating showSystemUsage | ported | IPC target &#x27;floating&#x27; (setIndex, showSystemUsage, showNotes; forceReload is a no-op), live while a Python part is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs -c shell ipc call python settings | ported | IPC target &#x27;python&#x27; (settings, command), live while a Python part is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
-| dynamic / unnamed | not ported | excluded | The upstream main IPC service is not a standalone keyboard action in this port. |
 | dynamic / unnamed | not ported | excluded | The upstream theme IPC service is not a standalone keyboard action in this port. |
 | dynamic / unnamed | not ported | excluded | The upstream fonts IPC service is not a standalone keyboard action in this port. |
 | SUPER+A | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
@@ -494,6 +492,8 @@ Unported definitions below are audit findings, not working shortcut claims.
 | BACKTAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
+| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
 
 ## Upstream definitions
 
@@ -521,15 +521,15 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/reusables/display/focustimer/FocusTimerPanel.qml
 
-- L47 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Return&quot;; onActivated: root.toggle() }`; keys: RETURN (6c2ab9a61c619272)
-- L48 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Enter&quot;; onActivated: root.toggle() }`; keys: ENTER (79c13c65407caff7)
+- L48 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Return&quot;; onActivated: root.toggle() }`; keys: RETURN (6c2ab9a61c619272)
+- L49 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Enter&quot;; onActivated: root.toggle() }`; keys: ENTER (79c13c65407caff7)
 
 ### qml/reusables/inputs/TimeSelector.qml
 
-- L120 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Left&quot;; onActivated: { root.activeSegment = Math.max(0, root.activeSegment - 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); if (typeof Sounds !== &quot;undefined&quot;) Sounds.playSfx(root.switchSound); } }`; keys: LEFT (9b70fb93488768dd)
-- L121 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Right&quot;; onActivated: { let maxSeg = root.showSeconds ? 2 : 1; root.activeSegment = Math.min(maxSeg, root.activeSegment + 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); if (typeof Sounds !== &quot;undefined&quot;) Sounds.playSfx(root.switchSound); } }`; keys: RIGHT (da06b503dca29ff8)
-- L122 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Up&quot;; onActivated: { root.adjustSegment(1); root.pulseActiveSegment(); if (typeof Sounds !== &quot;undefined&quot;) Sounds.playSfx(root.tickSound); } }`; keys: UP (d18280cf8baf408b)
-- L123 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Down&quot;; onActivated: { root.adjustSegment(-1); root.pulseActiveSegment(); if (typeof Sounds !== &quot;undefined&quot;) Sounds.playSfx(root.tickSound); } }`; keys: DOWN (47d3f7a14616f22b)
+- L120 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Left&quot;; onActivated: { root.activeSegment = Math.max(0, root.activeSegment - 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); Sounds.playSfx(root.switchSound); } }`; keys: LEFT (5af4b5708a8c8f2d)
+- L121 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Right&quot;; onActivated: { let maxSeg = root.showSeconds ? 2 : 1; root.activeSegment = Math.min(maxSeg, root.activeSegment + 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); Sounds.playSfx(root.switchSound); } }`; keys: RIGHT (322c31b5bf3ba06c)
+- L122 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Up&quot;; onActivated: { root.adjustSegment(1); root.pulseActiveSegment(); Sounds.playSfx(root.tickSound); } }`; keys: UP (3ede247a8b5b7ee7)
+- L123 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Down&quot;; onActivated: { root.adjustSegment(-1); root.pulseActiveSegment(); Sounds.playSfx(root.tickSound); } }`; keys: DOWN (2539a28cda7b0192)
 
 ### qml/singletons/system/Runtime.qml
 
@@ -538,18 +538,16 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/singletons/widgetcontrols/OsdController.qml
 
-- L286 `IpcHandler {`; keys: dynamic (fd028dded0ec8918)
+- L285 `IpcHandler {`; keys: dynamic (fd028dded0ec8918)
 
 ### src/quickshell/Main.qml
 
-- L24 `Shortcut {`; keys: dynamic (7bee7dbc8c3c63cd)
-- L25 `sequence: &quot;Escape&quot;`; keys: ESCAPE (8a6d93e0fd8e9726)
-- L79 `IpcHandler {`; keys: dynamic (77ffe7b3330a6397)
+- L62 `IpcHandler {`; keys: dynamic (77ffe7b3330a6397)
 
 ### src/quickshell/singletons/theme/ThemeBackend.qml
 
-- L200 `IpcHandler {`; keys: dynamic (25e81a73530785a0)
-- L208 `IpcHandler {`; keys: dynamic (fcc8c33d83d338e3)
+- L223 `IpcHandler {`; keys: dynamic (25e81a73530785a0)
+- L231 `IpcHandler {`; keys: dynamic (fcc8c33d83d338e3)
 
 ### compositors/hyprland/config/keybinds.lua
 
@@ -849,14 +847,14 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### src/quickshell/guide/GuidePopup.qml
 
-- L1099 `Shortcut {`; keys: dynamic (30defca3e1cc3295)
-- L1100 `sequences: [StandardKey.Find, &quot;Ctrl+K&quot;]`; keys: CTRL+K (6d136c5062389a25)
-- L1104 `Shortcut {`; keys: dynamic (da8ff02059d6a7b6)
-- L1105 `sequences: [&quot;Ctrl+PgDown&quot;, &quot;Ctrl+Tab&quot;]`; keys: CTRL+PGDOWN / CTRL+TAB (54b54a97c452f7fb)
-- L1109 `Shortcut {`; keys: dynamic (33833b0fa6bfd0c4)
-- L1110 `sequences: [&quot;Ctrl+PgUp&quot;, &quot;Ctrl+Shift+Tab&quot;]`; keys: CTRL+PGUP / CTRL+SHIFT+TAB (0760cdb64106e57f)
-- L1114 `Shortcut {`; keys: dynamic (4743fce7964e9f94)
-- L1115 `sequences: [StandardKey.Close, &quot;Ctrl+Q&quot;]`; keys: CTRL+Q (152a6f5fda1f20d9)
+- L1148 `Shortcut {`; keys: dynamic (30defca3e1cc3295)
+- L1149 `sequences: [StandardKey.Find, &quot;Ctrl+K&quot;]`; keys: CTRL+K (6d136c5062389a25)
+- L1153 `Shortcut {`; keys: dynamic (da8ff02059d6a7b6)
+- L1154 `sequences: [&quot;Ctrl+PgDown&quot;, &quot;Ctrl+Tab&quot;]`; keys: CTRL+PGDOWN / CTRL+TAB (54b54a97c452f7fb)
+- L1158 `Shortcut {`; keys: dynamic (33833b0fa6bfd0c4)
+- L1159 `sequences: [&quot;Ctrl+PgUp&quot;, &quot;Ctrl+Shift+Tab&quot;]`; keys: CTRL+PGUP / CTRL+SHIFT+TAB (0760cdb64106e57f)
+- L1163 `Shortcut {`; keys: dynamic (4743fce7964e9f94)
+- L1164 `sequences: [StandardKey.Close, &quot;Ctrl+Q&quot;]`; keys: CTRL+Q (152a6f5fda1f20d9)
 
 ### src/quickshell/guide/bar/general/BarGeneralState.qml
 
@@ -875,10 +873,10 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### src/quickshell/guide/wellbeing/WellbeingState.qml
 
-- L618 `Shortcut { sequence: &quot;Left&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? -7 : -1) }`; keys: LEFT (748f1a2ac178c597)
-- L619 `Shortcut { sequence: &quot;Right&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? 7 : 1) }`; keys: RIGHT (058df3a26e11f87a)
-- L620 `Shortcut { sequence: &quot;Home&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(-7) }`; keys: HOME (7bd95dbc9cf305fb)
-- L621 `Shortcut { sequence: &quot;End&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(7) }`; keys: END (1c5f705b0a326449)
+- L674 `Shortcut { sequence: &quot;Left&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? -7 : -1) }`; keys: LEFT (748f1a2ac178c597)
+- L675 `Shortcut { sequence: &quot;Right&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? 7 : 1) }`; keys: RIGHT (058df3a26e11f87a)
+- L676 `Shortcut { sequence: &quot;Home&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(-7) }`; keys: HOME (7bd95dbc9cf305fb)
+- L677 `Shortcut { sequence: &quot;End&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(7) }`; keys: END (1c5f705b0a326449)
 
 ### src/quickshell/media/MusicEqView.qml
 
@@ -891,10 +889,10 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### src/quickshell/media/MusicPopup.qml
 
-- L58 `Shortcut {`; keys: dynamic (aa357c53c7b75bf1)
-- L59 `sequence: &quot;Tab&quot;`; keys: TAB (0a2fc153a5a2af6b)
-- L66 `Shortcut {`; keys: dynamic (3106e4c3721cf517)
-- L67 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (fdb3fc5b8627fdb5)
+- L67 `Shortcut {`; keys: dynamic (aa357c53c7b75bf1)
+- L68 `sequence: &quot;Tab&quot;`; keys: TAB (0a2fc153a5a2af6b)
+- L75 `Shortcut {`; keys: dynamic (3106e4c3721cf517)
+- L76 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (fdb3fc5b8627fdb5)
 
 ### src/quickshell/network/NetworkCardLayer.qml
 
@@ -907,8 +905,8 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### src/quickshell/network/NetworkPopup.qml
 
-- L490 `Shortcut {`; keys: dynamic (ce0144a27b3a94d7)
-- L491 `sequence: &quot;Tab&quot;`; keys: TAB (324df281eae1a771)
+- L519 `Shortcut {`; keys: dynamic (ce0144a27b3a94d7)
+- L520 `sequence: &quot;Tab&quot;`; keys: TAB (324df281eae1a771)
 
 ### src/quickshell/notifications/Notification.qml
 
@@ -933,21 +931,21 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### src/quickshell/quickactions/Floating.qml
 
-- L567 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Tab&quot;); sequence: &quot;Tab&quot;; onActivated: floatingWidget.cycleTab(1) }`; keys: TAB (77db678bf8c15dca)
-- L568 `Shortcut {`; keys: dynamic (c7bf75f9097a1084)
-- L570 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (142b3a0bdacad366)
-- L574 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Return&quot;); sequence: &quot;Return&quot;; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }`; keys: RETURN (eb834c9813ee40d3)
-- L575 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Enter&quot;); sequence: &quot;Enter&quot;; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }`; keys: ENTER (4fe35216d8d6b347)
-- L577 `Shortcut {`; keys: dynamic (d902d9e7757253fc)
-- L579 `sequence: &quot;Left&quot;`; keys: LEFT (8cb5f272da7253f2)
-- L586 `Shortcut {`; keys: dynamic (5d3cb79912d14ffa)
-- L588 `sequence: &quot;Right&quot;`; keys: RIGHT (889f3a0f0de4518e)
-- L595 `Shortcut {`; keys: dynamic (926e3e012beb8403)
-- L597 `sequence: &quot;Up&quot;`; keys: UP (2452531e1ad9eec7)
-- L604 `Shortcut {`; keys: dynamic (694b9654f426840d)
-- L606 `sequence: &quot;Down&quot;`; keys: DOWN (88d71aab2eb7690d)
-- L614 `Shortcut {`; keys: dynamic (88c2437ff4134f84)
-- L616 `sequence: &quot;Escape&quot;`; keys: ESCAPE (9253994b0f4ebe6f)
+- L566 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Tab&quot;); sequence: &quot;Tab&quot;; onActivated: floatingWidget.cycleTab(1) }`; keys: TAB (77db678bf8c15dca)
+- L567 `Shortcut {`; keys: dynamic (c7bf75f9097a1084)
+- L569 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (142b3a0bdacad366)
+- L573 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Return&quot;); sequence: &quot;Return&quot;; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }`; keys: RETURN (eb834c9813ee40d3)
+- L574 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Enter&quot;); sequence: &quot;Enter&quot;; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }`; keys: ENTER (4fe35216d8d6b347)
+- L576 `Shortcut {`; keys: dynamic (d902d9e7757253fc)
+- L578 `sequence: &quot;Left&quot;`; keys: LEFT (8cb5f272da7253f2)
+- L585 `Shortcut {`; keys: dynamic (5d3cb79912d14ffa)
+- L587 `sequence: &quot;Right&quot;`; keys: RIGHT (889f3a0f0de4518e)
+- L594 `Shortcut {`; keys: dynamic (926e3e012beb8403)
+- L596 `sequence: &quot;Up&quot;`; keys: UP (2452531e1ad9eec7)
+- L603 `Shortcut {`; keys: dynamic (694b9654f426840d)
+- L605 `sequence: &quot;Down&quot;`; keys: DOWN (88d71aab2eb7690d)
+- L613 `Shortcut {`; keys: dynamic (88c2437ff4134f84)
+- L615 `sequence: &quot;Escape&quot;`; keys: ESCAPE (9253994b0f4ebe6f)
 
 ### src/quickshell/quickactions/actions/Calculator.qml
 
@@ -988,8 +986,8 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### src/quickshell/reusables/display/focustimer/FocusTimerPanel.qml
 
-- L47 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Return&quot;; onActivated: root.toggle() }`; keys: RETURN (d7c099c8e50276bc)
-- L48 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Enter&quot;; onActivated: root.toggle() }`; keys: ENTER (949cea42fe087c2f)
+- L48 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Return&quot;; onActivated: root.toggle() }`; keys: RETURN (d7c099c8e50276bc)
+- L49 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Enter&quot;; onActivated: root.toggle() }`; keys: ENTER (949cea42fe087c2f)
 
 ### src/quickshell/reusables/guide/SettingsRow.qml
 
@@ -1019,10 +1017,10 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### src/quickshell/reusables/inputs/TimeSelector.qml
 
-- L118 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Left&quot;; onActivated: { root.activeSegment = Math.max(0, root.activeSegment - 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); if (typeof Sounds !== &quot;undefined&quot;) Sounds.playSfx(root.switchSound); } }`; keys: LEFT (559f23df888b9c7d)
-- L119 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Right&quot;; onActivated: { let maxSeg = root.showSeconds ? 2 : 1; root.activeSegment = Math.min(maxSeg, root.activeSegment + 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); if (typeof Sounds !== &quot;undefined&quot;) Sounds.playSfx(root.switchSound); } }`; keys: RIGHT (12a40e63280cbaf7)
-- L120 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Up&quot;; onActivated: { root.adjustSegment(1); root.pulseActiveSegment(); if (typeof Sounds !== &quot;undefined&quot;) Sounds.playSfx(root.tickSound); } }`; keys: UP (ade2f80ee622d201)
-- L121 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Down&quot;; onActivated: { root.adjustSegment(-1); root.pulseActiveSegment(); if (typeof Sounds !== &quot;undefined&quot;) Sounds.playSfx(root.tickSound); } }`; keys: DOWN (ff91ea6fd84bf463)
+- L118 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Left&quot;; onActivated: { root.activeSegment = Math.max(0, root.activeSegment - 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); Sounds.playSfx(root.switchSound); } }`; keys: LEFT (53f2fcc46dd5fe55)
+- L119 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Right&quot;; onActivated: { let maxSeg = root.showSeconds ? 2 : 1; root.activeSegment = Math.min(maxSeg, root.activeSegment + 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); Sounds.playSfx(root.switchSound); } }`; keys: RIGHT (a55298a5b91097df)
+- L120 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Up&quot;; onActivated: { root.adjustSegment(1); root.pulseActiveSegment(); Sounds.playSfx(root.tickSound); } }`; keys: UP (7a5bf45921389c74)
+- L121 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Down&quot;; onActivated: { root.adjustSegment(-1); root.pulseActiveSegment(); Sounds.playSfx(root.tickSound); } }`; keys: DOWN (9f9ee3ed93b4b658)
 
 ### src/quickshell/reusables/media/Visualizer.qml
 
@@ -1059,6 +1057,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### src/quickshell/singletons/system/Updater.qml
 
+- L551 `IpcHandler {`; keys: dynamic (30688dc34e5e8879)
 
 ### src/quickshell/syspanel/SystemPanelQuickActions.qml
 
@@ -1103,37 +1102,37 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/bar/Bar.qml
 
-- L48 `IpcHandler {`; keys: dynamic (b45d26386aa23b2f)
+- L47 `IpcHandler {`; keys: dynamic (b45d26386aa23b2f)
 
 ### qml/guide/GuidePopup.qml
 
-- L1109 `Shortcut {`; keys: dynamic (76109ec84f002de9)
-- L1110 `sequences: [StandardKey.Find, &quot;Ctrl+K&quot;]`; keys: CTRL+K (956846303e9b03d8)
-- L1114 `Shortcut {`; keys: dynamic (3682b7f07da1904a)
-- L1115 `sequences: [&quot;Ctrl+PgDown&quot;, &quot;Ctrl+Tab&quot;]`; keys: CTRL+PGDOWN / CTRL+TAB (8c081eb89a18000a)
-- L1119 `Shortcut {`; keys: dynamic (1fce5859e4de1451)
-- L1120 `sequences: [&quot;Ctrl+PgUp&quot;, &quot;Ctrl+Shift+Tab&quot;]`; keys: CTRL+PGUP / CTRL+SHIFT+TAB (440b5b7161cf47ea)
-- L1124 `Shortcut {`; keys: dynamic (ef89625f52d1cea9)
-- L1125 `sequences: [StandardKey.Close, &quot;Ctrl+Q&quot;]`; keys: CTRL+Q (a5b19b6426dce186)
+- L1153 `Shortcut {`; keys: dynamic (76109ec84f002de9)
+- L1154 `sequences: [StandardKey.Find, &quot;Ctrl+K&quot;]`; keys: CTRL+K (956846303e9b03d8)
+- L1158 `Shortcut {`; keys: dynamic (3682b7f07da1904a)
+- L1159 `sequences: [&quot;Ctrl+PgDown&quot;, &quot;Ctrl+Tab&quot;]`; keys: CTRL+PGDOWN / CTRL+TAB (8c081eb89a18000a)
+- L1163 `Shortcut {`; keys: dynamic (1fce5859e4de1451)
+- L1164 `sequences: [&quot;Ctrl+PgUp&quot;, &quot;Ctrl+Shift+Tab&quot;]`; keys: CTRL+PGUP / CTRL+SHIFT+TAB (440b5b7161cf47ea)
+- L1168 `Shortcut {`; keys: dynamic (ef89625f52d1cea9)
+- L1169 `sequences: [StandardKey.Close, &quot;Ctrl+Q&quot;]`; keys: CTRL+Q (a5b19b6426dce186)
 
 ### qml/guide/wellbeing/WellbeingState.qml
 
-- L577 `Shortcut { sequence: &quot;Left&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? -7 : -1) }`; keys: LEFT (5f951b458c20f7bf)
-- L578 `Shortcut { sequence: &quot;Right&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? 7 : 1) }`; keys: RIGHT (6a771aee5a447bcc)
-- L579 `Shortcut { sequence: &quot;Home&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(-7) }`; keys: HOME (77a240eb59856cb8)
-- L580 `Shortcut { sequence: &quot;End&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(7) }`; keys: END (cbc49762cea81c86)
+- L611 `Shortcut { sequence: &quot;Left&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? -7 : -1) }`; keys: LEFT (5f951b458c20f7bf)
+- L612 `Shortcut { sequence: &quot;Right&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? 7 : 1) }`; keys: RIGHT (6a771aee5a447bcc)
+- L613 `Shortcut { sequence: &quot;Home&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(-7) }`; keys: HOME (77a240eb59856cb8)
+- L614 `Shortcut { sequence: &quot;End&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(7) }`; keys: END (cbc49762cea81c86)
 
 ### qml/media/MusicPopup.qml
 
-- L60 `Shortcut {`; keys: dynamic (d9ec310fc7c39d7a)
-- L61 `sequence: &quot;Tab&quot;`; keys: TAB (dcab3def04d10de9)
-- L68 `Shortcut {`; keys: dynamic (0439e3b6f19abe3f)
-- L69 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (94fe47162b917f08)
+- L69 `Shortcut {`; keys: dynamic (d9ec310fc7c39d7a)
+- L70 `sequence: &quot;Tab&quot;`; keys: TAB (dcab3def04d10de9)
+- L77 `Shortcut {`; keys: dynamic (0439e3b6f19abe3f)
+- L78 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (94fe47162b917f08)
 
 ### qml/network/NetworkPopup.qml
 
-- L412 `Shortcut {`; keys: dynamic (02c4863caa0444c0)
-- L413 `sequence: &quot;Tab&quot;`; keys: TAB (d9c9f2eb890e3f58)
+- L444 `Shortcut {`; keys: dynamic (02c4863caa0444c0)
+- L445 `sequence: &quot;Tab&quot;`; keys: TAB (d9c9f2eb890e3f58)
 
 ### qml/panels/Host.qml
 
@@ -1141,21 +1140,21 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/quickactions/Floating.qml
 
-- L572 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Tab&quot;); sequence: &quot;Tab&quot;; onActivated: floatingWidget.cycleTab(1) }`; keys: TAB (8763c4bb634964da)
-- L573 `Shortcut {`; keys: dynamic (b2b739509ff8cfd1)
-- L575 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (8df7eabbec93ed03)
-- L579 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Return&quot;); sequence: &quot;Return&quot;; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }`; keys: RETURN (430e10af5ceb7313)
-- L580 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Enter&quot;); sequence: &quot;Enter&quot;; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }`; keys: ENTER (094f24eeb3a348f8)
-- L582 `Shortcut {`; keys: dynamic (7091754463d2fafd)
-- L584 `sequence: &quot;Left&quot;`; keys: LEFT (390f21b78850a238)
-- L591 `Shortcut {`; keys: dynamic (f2a7eeb775e27166)
-- L593 `sequence: &quot;Right&quot;`; keys: RIGHT (653f31059b9b1ac9)
-- L600 `Shortcut {`; keys: dynamic (ec7eaa9a858caba2)
-- L602 `sequence: &quot;Up&quot;`; keys: UP (3cc798aff95d8a78)
-- L609 `Shortcut {`; keys: dynamic (fab94c12bd9bc0a5)
-- L611 `sequence: &quot;Down&quot;`; keys: DOWN (b0b5059805e0ec14)
-- L619 `Shortcut {`; keys: dynamic (84bc2ff65d58f599)
-- L621 `sequence: &quot;Escape&quot;`; keys: ESCAPE (860ae15538603b10)
+- L571 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Tab&quot;); sequence: &quot;Tab&quot;; onActivated: floatingWidget.cycleTab(1) }`; keys: TAB (8763c4bb634964da)
+- L572 `Shortcut {`; keys: dynamic (b2b739509ff8cfd1)
+- L574 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (8df7eabbec93ed03)
+- L578 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Return&quot;); sequence: &quot;Return&quot;; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }`; keys: RETURN (430e10af5ceb7313)
+- L579 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Enter&quot;); sequence: &quot;Enter&quot;; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }`; keys: ENTER (094f24eeb3a348f8)
+- L581 `Shortcut {`; keys: dynamic (7091754463d2fafd)
+- L583 `sequence: &quot;Left&quot;`; keys: LEFT (390f21b78850a238)
+- L590 `Shortcut {`; keys: dynamic (f2a7eeb775e27166)
+- L592 `sequence: &quot;Right&quot;`; keys: RIGHT (653f31059b9b1ac9)
+- L599 `Shortcut {`; keys: dynamic (ec7eaa9a858caba2)
+- L601 `sequence: &quot;Up&quot;`; keys: UP (3cc798aff95d8a78)
+- L608 `Shortcut {`; keys: dynamic (fab94c12bd9bc0a5)
+- L610 `sequence: &quot;Down&quot;`; keys: DOWN (b0b5059805e0ec14)
+- L618 `Shortcut {`; keys: dynamic (84bc2ff65d58f599)
+- L620 `sequence: &quot;Escape&quot;`; keys: ESCAPE (860ae15538603b10)
 
 ### qml/quickactions/actions/Calculator.qml
 
@@ -1318,3 +1317,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L195 `sequences: [&quot;Backtab&quot;, &quot;Left&quot;]`; keys: BACKTAB / LEFT (22bf9042e73435d2)
 - L206 `Shortcut {`; keys: dynamic (b0023ce68b13fdae)
 - L207 `sequence: String(index + 1)`; keys: dynamic (82d7c41021609db8)
+
+### qml/singletons/system/FocusTimer.qml
+
+- L406 `IpcHandler {`; keys: dynamic (350d6b7b91d5c06a)

@@ -1,10 +1,22 @@
 import QtQuick
 import QtQuick.Window
+import Quickshell
 import Quickshell.Io
 import "../"
 
 MusicPlayerState {
     id: root
+
+    readonly property var eqPresets: ({
+        "Flat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "Bass": [5, 7, 5, 2, 1, 0, 0, 0, 1, 2],
+        "Treble": [-2, -1, 0, 1, 2, 3, 4, 5, 6, 6],
+        "Vocal": [-2, -1, 1, 3, 5, 5, 4, 2, 1, 0],
+        "Pop": [2, 4, 2, 0, 1, 2, 4, 2, 1, 2],
+        "Rock": [5, 4, 2, -1, -2, -1, 2, 4, 5, 6],
+        "Jazz": [3, 3, 1, 1, 1, 1, 2, 1, 2, 3],
+        "Classic": [0, 1, 2, 2, 2, 2, 1, 2, 3, 4]
+    })
 
     property var eqData: {
         "b1": 0, "b2": 0, "b3": 0, "b4": 0, "b5": 0,
@@ -49,11 +61,13 @@ MusicPlayerState {
             if (root.savedEqData.preset && root.savedEqData.preset !== "Custom") {
                 root.execCmd(Caching.payloadDir + `/media/equalizer.sh preset ${root.savedEqData.preset}`);
             } else {
+                var args = ["set_bands"];
                 for (var b = 1; b <= 10; b++) {
                     if (root.savedEqData["b" + b] !== undefined) {
                         root.execCmd(Caching.payloadDir + `/media/equalizer.sh set_band ${b} ${root.savedEqData["b" + b]}`);
                     }
                 }
+                root.execEq(args);
             }
         }
     }
@@ -69,18 +83,18 @@ MusicPlayerState {
         id: eqLightningAnim
         running: false
         ScriptAction { script: { root.eqLightningFade = 0.0; root.eqLightningProgress = 0.0; } }
-        NumberAnimation { 
-            target: root; property: "eqLightningProgress"; 
-            from: 0.0; to: 10.0; 
-            duration: 650; 
-            easing.type: Easing.OutSine 
+        NumberAnimation {
+            target: root; property: "eqLightningProgress";
+            from: 0.0; to: 10.0;
+            duration: 650;
+            easing.type: Easing.OutSine
         }
         PauseAnimation { duration: 150 }
-        NumberAnimation { 
-            target: root; property: "eqLightningFade"; 
-            from: 0.0; to: 1.0; 
-            duration: 800; 
-            easing.type: Easing.OutQuad 
+        NumberAnimation {
+            target: root; property: "eqLightningFade";
+            from: 0.0; to: 1.0;
+            duration: 800;
+            easing.type: Easing.OutQuad
         }
         ScriptAction { script: { root.eqLightningProgress = 0.0; } }
     }
@@ -90,41 +104,26 @@ MusicPlayerState {
         eqLightningAnim.restart();
     }
 
-    function execCmd(cmdStr) {
-        var safeCmd = cmdStr.replace(/`/g, "\\`");
-        var p = Qt.createQmlObject(`
-            import Quickshell.Io
-            Process {
-                command: ["bash", "-c", \`${safeCmd}\`]
-                running: true
-                onExited: (exitCode) => destroy()
-            }
-        `, root);
+    function execEq(args) {
+        var cmd = [Caching.qsDir + "/media/equalizer.sh"];
+        for (var i = 0; i < args.length; i++) cmd.push(String(args[i]));
+        Quickshell.execDetached(cmd);
     }
 
     function applyPresetOptimistically(presetName) {
-        var presets = {
-            "Flat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-            "Bass": [5, 7, 5, 2, 1, 0, 0, 0, 1, 2],
-            "Treble": [-2, -1, 0, 1, 2, 3, 4, 5, 6, 6],
-            "Vocal": [-2, -1, 1, 3, 5, 5, 4, 2, 1, 0],
-            "Pop": [2, 4, 2, 0, 1, 2, 4, 2, 1, 2],
-            "Rock": [5, 4, 2, -1, -2, -1, 2, 4, 5, 6],
-            "Jazz": [3, 3, 1, 1, 1, 1, 2, 1, 2, 3],
-            "Classic": [0, 1, 2, 2, 2, 2, 1, 2, 3, 4]
-        };
-        if (presets[presetName]) {
+        var vals = root.eqPresets[presetName];
+        if (vals) {
             var temp = Object.assign({}, root.eqData);
             for (var i = 0; i < 10; i++) {
-                temp["b" + (i + 1)] = presets[presetName][i];
+                temp["b" + (i + 1)] = vals[i];
             }
             temp.preset = presetName;
             temp.pending = false;
             root.eqData = temp;
             root.savedEqData = Object.assign({}, temp);
-            
+
             root.lastEqUpdate = Date.now();
-            
+
             root.triggerEqLightning();
             execCmd(Caching.payloadDir + `/media/equalizer.sh preset ${presetName}`);
         }
@@ -194,7 +193,6 @@ MusicPlayerState {
         var outStr = text ? text.trim() : "";
         if (outStr.length === 0) return;
 
-        // Our own writes land here too; skip them for a moment and re-read once they settle.
         var sinceLocal = Date.now() - root.lastEqUpdate;
         if (sinceLocal < 2000) {
             eqResyncTimer.interval = 2000 - sinceLocal;
@@ -208,10 +206,9 @@ MusicPlayerState {
             if (!parsed.pending) {
                 root.savedEqData = Object.assign({}, parsed);
             }
-        } catch(e) {}
+        } catch (e) { console.warn("MusicEqualizerState: parsing equalizer state failed", e); }
     }
 
-    // equalizer.sh keeps its state in this file; watch it instead of polling the script.
     FileView {
         id: eqStateFile
         path: Caching.runDir + "/music/eq_state.json"
@@ -219,7 +216,6 @@ MusicPlayerState {
         printErrors: false
         onFileChanged: reload()
         onLoaded: root.applyEqState(text())
-        // The script creates the file with defaults on first use.
         onLoadFailed: {
             if (!root.eqInitDone && !eqInitProc.running) {
                 root.eqInitDone = true;

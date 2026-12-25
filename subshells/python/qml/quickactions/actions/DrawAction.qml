@@ -128,11 +128,11 @@ Item {
         printErrors: false
         onLoaded: {
             try {
-                let parsed = JSON.parse(text());
+                let parsed = text().trim() !== "" ? JSON.parse(text()) : null;
                 if (parsed && parsed.length > 0) {
                     root.colorPalettes = parsed;
                 }
-            } catch(e) {}
+            } catch (e) { console.warn("DrawAction: parsing palettes failed", e); }
         }
     }
 
@@ -488,7 +488,6 @@ Item {
                                 drawCanvas._queue.push({ type: "fill_bg", color: freezeCol });
                                 
                                 drawCanvas.markDirty(Qt.rect(0, 0, drawCanvas.width, drawCanvas.height));
-                                drawCanvas.requestPaint();
                                 return;
                             }
 
@@ -515,9 +514,8 @@ Item {
                                 x2: initialSegment.x2, y2: initialSegment.y2
                             });
                             
-                            var rad = s(20);
-                            drawCanvas.markDirty(Qt.rect(mouse.x - rad, mouse.y - rad, rad*2, rad*2));
-                            drawCanvas.requestPaint();
+                            var rad = Math.max(s(20), root.actualToolSize * 0.75 + s(4));
+                            drawCanvas.markDirty(Qt.rect(mouse.x - rad, mouse.y - rad, rad * 2, rad * 2));
                         }
 
                         function extendStroke(mouse) {
@@ -540,17 +538,16 @@ Item {
                                     x2: segment.x2, y2: segment.y2
                                 });
                                 
-                                var rad = s(20);
+                                var rad = Math.max(s(20), root.actualToolSize * 0.75 + s(4));
                                 var minX = Math.min(drawCanvas.lastX, mouse.x) - rad;
                                 var minY = Math.min(drawCanvas.lastY, mouse.y) - rad;
-                                var w = Math.abs(mouse.x - drawCanvas.lastX) + rad*2;
-                                var h = Math.abs(mouse.y - drawCanvas.lastY) + rad*2;
+                                var w = Math.abs(mouse.x - drawCanvas.lastX) + rad * 2;
+                                var h = Math.abs(mouse.y - drawCanvas.lastY) + rad * 2;
                                 
                                 drawCanvas.lastX = mouse.x;
                                 drawCanvas.lastY = mouse.y;
                                 
                                 drawCanvas.markDirty(Qt.rect(minX, minY, w, h));
-                                drawCanvas.requestPaint();
                             }
                         }
 
@@ -805,7 +802,7 @@ Item {
                     var tempPath = Caching.getRunDir("quickactions") + "/drawing_clip.png";
                     root.exportDrawing(tempPath, function(success) {
                         if (success) {
-                            Quickshell.execDetached(["sh", "-c", "if command -v wl-copy >/dev/null 2>&1; then wl-copy --type image/png < '" + tempPath + "'; fi"]);
+                            Quickshell.execDetached(["bash", "-c", "if command -v wl-copy >/dev/null 2>&1; then wl-copy --type image/png < \"$1\"; fi", "_", tempPath]);
                             Quickshell.execDetached(["notify-send", "-a", I18n.t("quickactions.draw.notification.app_name") || "DrawAction", I18n.t("quickactions.draw.notification.copied_title") || "Drawing copied", I18n.t("quickactions.draw.notification.copied_body") || "Drawing copied to clipboard"]);
                         } else {
                             Quickshell.execDetached(["notify-send", "-a", I18n.t("quickactions.draw.notification.app_name") || "DrawAction", I18n.t("quickactions.draw.notification.failed_title") || "Export failed", I18n.t("quickactions.draw.notification.failed_body") || "Could not save drawing"]);
@@ -1199,7 +1196,7 @@ Item {
                         }
                     }
                 }
-                
+
                 RowLayout {
                     width: parent.width
                     spacing: s(10)

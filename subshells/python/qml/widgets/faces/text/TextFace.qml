@@ -23,7 +23,7 @@ Item {
     // bare text legible over a wallpaper steps aside.
     property bool ryokuBare: false
 
-    readonly property bool christmasRunning: Festive.decorations && root.visible
+    readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
 
     property string textContent: ""
     // An installed family name (fontconfig resolves it); empty follows the

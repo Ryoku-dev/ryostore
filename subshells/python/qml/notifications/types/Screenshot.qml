@@ -26,7 +26,7 @@ Notification {
         if (!p || p === "") return "";
         if (p.startsWith("image://icon/")) return Ryoku.Icons.path(p, true);
         if (p.startsWith("file://") || p.startsWith("http://") || p.startsWith("https://") || p.startsWith("image://")) return p;
-        if (p.startsWith("/")) return "file://" + p;
+        if (p.startsWith("/")) return Caching.fileUrl(p);
         return Ryoku.Icons.path(p, true);
     }
 
@@ -47,12 +47,23 @@ Notification {
 
     onCardClicked: {
         let p = getImagePath();
-        if (p !== "" && (p.startsWith("/") || p.startsWith("file://"))) {
+        var n = delegateWrapper ? delegateWrapper.realNotif : null;
+        var folderAction = null;
+        if (n && n.actions) {
+            for (var a = 0; a < n.actions.length; a++) {
+                if (String(n.actions[a].identifier).startsWith("open-folder:")) {
+                    folderAction = n.actions[a];
+                    break;
+                }
+            }
+        }
+        if (folderAction) {
+            NotificationManager.invokeAction(n, folderAction.identifier);
+        } else if (p !== "" && (p.startsWith("/") || p.startsWith("file://"))) {
             let filePath = p.startsWith("file://") ? p.replace("file://", "") : p;
             let folderPath = filePath.substring(0, filePath.lastIndexOf('/'));
             Spawn.runApp(["xdg-open", folderPath], { label: "folder" });
         } else {
-            var n = delegateWrapper ? delegateWrapper.realNotif : null;
             if (n && n.actions) {
                 for (var i = 0; i < n.actions.length; i++) {
                     if (n.actions[i].identifier === "default") {

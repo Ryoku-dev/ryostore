@@ -185,6 +185,7 @@ GuideTab {
         let labels = {
             "left": I18n.t("guide.bar.modules.actions"),
             "workspaces": I18n.t("guide.bar.modules.workspaces.name"),
+            "dock": I18n.t("guide.bar.modules.dock"),
             "focus": I18n.t("guide.bar.modules.focus"),
             "timedate": I18n.t("guide.bar.modules.timedate.name"),
             "info": I18n.t("guide.bar.modules.info"),
@@ -193,15 +194,19 @@ GuideTab {
             "vis": I18n.t("guide.bar.modules.vis"),
             "tray": I18n.t("guide.bar.modules.tray"),
             "sysmon": I18n.t("guide.bar.modules.sysmon"),
+            "wellbeing": I18n.t("guide.bar.modules.wellbeing"),
             "kb": I18n.t("guide.bar.modules.keyboard"),
             "wifi": I18n.t("guide.bar.modules.network"),
             "bt": I18n.t("guide.bar.modules.bluetooth"),
             "vol": I18n.t("guide.bar.modules.volume"),
+            "mic": I18n.t("guide.bar.modules.microphone"),
+            "privacy": I18n.t("guide.bar.modules.privacy"),
             "bat": I18n.t("guide.bar.modules.battery")
         };
         let icons = {
             "left": "󰍜",
             "workspaces": "󰮯",
+            "dock": "󰀻",
             "focus": "󰈈",
             "timedate": "󰃰",
             "info": "󰋼",
@@ -210,15 +215,17 @@ GuideTab {
             "vis": "󰝚",
             "tray": "󱊞",
             "sysmon": "󰍛",
+            "wellbeing": "󰄉",
             "kb": "󰌌",
             "wifi": "󰤨",
             "bt": "󰂲",
             "vol": "󰕾",
+            "mic": "󰍬",
+            "privacy": "󰕧",
             "bat": "󰁹"
         };
         let colors = {
             "left": ThemeBackend.blue,
-            "workspaces": ThemeBackend.mauve,
             "focus": ThemeBackend.teal,
             "timedate": ThemeBackend.peach,
             "info": ThemeBackend.red,
@@ -235,11 +242,12 @@ GuideTab {
             "bat": ThemeBackend.green
         };
         let mType = BarModuleRegistry.types ? BarModuleRegistry.types[id] : null;
+        let accent = BarModuleRegistry.defaultAccent(id);
         return {
             "moduleId": id,
             "moduleLabel": labels[id] || (mType ? mType.name : id),
             "moduleIcon": icons[id] || (mType ? mType.icon : "󰅂"),
-            "moduleColor": colorToString(colors[id] || ThemeBackend.text),
+            "moduleColor": colorToString(accent ? ThemeBackend.accentColor(accent) : (colors[id] || ThemeBackend.text)),
             "isPlaceholder": false,
             "placeholderWidth": 0,
             "groupId": ""
@@ -702,8 +710,8 @@ GuideTab {
     }
 
     function setBarMonitors(selected) {
-        if (Array.isArray(selected)) {
-            barCfg.set("monitors", selected.slice());
+        if (selected) {
+            barCfg.set("monitors", Array.from(selected));
             return;
         }
         let current = Object.assign({}, barTabRoot.barSettings);

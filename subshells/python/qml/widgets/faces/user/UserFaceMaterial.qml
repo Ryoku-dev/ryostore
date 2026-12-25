@@ -3,9 +3,9 @@ import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import Quickshell
-import Quickshell.Io
 import "../../../reusables"
 import "../../../"
+import "../christmas"
 import "../../../bar/faces/christmas"
 
 Item {
@@ -16,6 +16,7 @@ Item {
     LayoutMirroring.childrenInherit: true
 
     property bool previewMode: false
+    property real surfaceOpacity: 1.0
 
     property real minWidth: 190
     property real minHeight: 100
@@ -37,7 +38,7 @@ Item {
     readonly property real buttonRadius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, u(10)) : u(10)
 
     readonly property string identity: SystemInfo.username + (SystemInfo.hostname !== "" ? "@" + SystemInfo.hostname : "")
-    property string uptime: SystemInfo.uptime
+    readonly property string uptime: SystemInfo.uptime
     readonly property string weatherDesc: {
         let d = Weather.data;
         if (!d) return "";
@@ -45,31 +46,11 @@ Item {
         return d.desc ? d.desc : "";
     }
 
-    FileView {
-        id: uptimeFile
-        path: "/proc/uptime"
-        onLoaded: {
-            let txt = text();
-            if (!txt) return;
-            let sec = Math.floor(parseFloat(txt.trim().split(/\s+/)[0]));
-            if (isNaN(sec)) return;
-            let d = Math.floor(sec / 86400);
-            let h = Math.floor((sec % 86400) / 3600);
-            let m = Math.floor((sec % 3600) / 60);
-            let res = "";
-            if (d > 0) res += d + "d ";
-            if (h > 0 || d > 0) res += h + "h ";
-            res += m + "m";
-            root.uptime = res;
-        }
-    }
-
-    Timer {
-        interval: 60000
-        repeat: true
-        running: root.visible
-        triggeredOnStart: true
-        onTriggered: uptimeFile.reload()
+    SubscriptionGate {
+        target: SystemInfo
+        acquire: "registerUptime"
+        release: "unregisterUptime"
+        wanted: root.visible && !root.previewMode
     }
 
 
@@ -93,12 +74,12 @@ Item {
                 topLeftRadius: panel.radius
                 topRightRadius: panel.radius
                 visible: false
-                layer.enabled: true
+                layer.enabled: root.visible && width > 0 && height > 0
             }
 
             Item {
                 anchors.fill: parent
-                layer.enabled: true
+                layer.enabled: root.visible && width > 0 && height > 0
                 layer.effect: MultiEffect {
                     maskEnabled: true
                     maskSource: heroMask
@@ -109,11 +90,35 @@ Item {
                 Rectangle {
                     anchors.fill: parent
                     color: Qt.alpha(ThemeBackend.mauve, 0.16)
+                    visible: !Festive.decorations
+                }
+
+                Loader {
+                    active: Festive.decorations
+                    anchors.fill: parent
+                    sourceComponent: Rectangle {
+                        gradient: Gradient {
+                            orientation: Gradient.Horizontal
+                            GradientStop { position: 0.0; color: Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.16) }
+                            GradientStop { position: 1.0; color: Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.14) }
+                        }
+                    }
                 }
 
                 Loader {
                     anchors.fill: parent
                     Component.onCompleted: setSource(Qt.resolvedUrl("../../../notifications/styles/MaterialDecor.qml"), { card: decorCard })
+                }
+
+                Loader {
+                    active: Festive.decorations
+                    anchors.fill: parent
+                    sourceComponent: WidgetSnowDrift {
+                        u: root.k
+                        running: root.christmasRunning
+                        seed: 839
+                        minFaceSize: 60
+                    }
                 }
             }
 
@@ -123,7 +128,7 @@ Item {
 
             QtObject {
                 id: decorCard
-                property color accentColor: ThemeBackend.mauve
+                property color accentColor: Festive.decorations ? Festive.green : ThemeBackend.mauve
                 property real contentTopPad: 0
                 property bool showIcon: false
                 property bool decorActive: root.visible
@@ -144,10 +149,10 @@ Item {
                     size: width
                     cornerRadius: width / 2
                     imageRadius: width / 2
-                    source: SystemInfo.avatarPath !== "" ? "file://" + SystemInfo.avatarPath : ""
+                    source: Caching.fileUrl(SystemInfo.avatarPath)
                     backgroundColor: SystemInfo.avatarPath === "" ? ThemeBackend.surface1 : "transparent"
-                    borderColor: Qt.alpha(ThemeBackend.text, 0.18)
-                    borderWidth: 1
+                    borderColor: Festive.decorations ? Qt.alpha(Festive.gold, 0.8) : Qt.alpha(ThemeBackend.text, 0.18)
+                    borderWidth: Festive.decorations ? Math.max(1.5, root.u(2)) : 1
 
                     Text {
                         anchors.centerIn: parent
@@ -234,7 +239,7 @@ Item {
                 iconFontSize: root.u(13)
                 buttonText: I18n.t("widgets.user.lock", "Lock")
                 textFontSize: root.u(13)
-                accentColor: Qt.tint(ThemeBackend.text, Qt.alpha(ThemeBackend.mauve, 0.12))
+                accentColor: Qt.tint(ThemeBackend.text, Qt.alpha(Festive.decorations ? Festive.red : ThemeBackend.mauve, Festive.decorations ? 0.2 : 0.12))
                 textColor: ThemeBackend.crust
                 onClicked: Quickshell.execDetached(["ryoku-shell", "lock"])
             }
@@ -261,7 +266,7 @@ Item {
                 buttonIcon: "󰑓"
                 buttonText: ""
                 iconFontSize: root.u(14)
-                accentColor: ThemeBackend.blue
+                accentColor: Festive.decorations ? Festive.gold : ThemeBackend.blue
                 baseColor: ThemeBackend.surface1
                 hoverColor: powerButton.hoverColor
                 bgOpacity: ThemeBackend.elementOpacity
@@ -333,12 +338,12 @@ Item {
         sourceComponent: Item {
             enabled: false
             SantaHat {
-                u: Math.max(0.6, Math.min(parent.width, parent.height) / 70)
+                u: Math.max(0.6, Math.min(parent.width, parent.height) / 50)
                 swaying: root.christmasRunning
                 baseRotation: I18n.rtl ? 16 : -16
                 felt: Festive.red
-                x: I18n.rtl ? parent.width - width * 0.82 - parent.width * 0.2 : -width * 0.18 + parent.width * 0.2
-                y: -height * 0.45
+                x: I18n.rtl ? parent.width - width * 0.82 - parent.width * 0.12 : -width * 0.18 + parent.width * 0.12
+                y: -height * 0.5
             }
         }
     }

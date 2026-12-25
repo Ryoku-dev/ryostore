@@ -184,7 +184,7 @@ Variants {
             property bool isDockActive: dockEnabled && (dockItemCount > 0 || dockEditMode)
 
             property real dockOuterCornerRadius: {
-                let br = (typeof ThemeBackend !== "undefined" && ThemeBackend.borderRadius !== undefined) ? ThemeBackend.borderRadius : 8;
+                let br = (ThemeBackend.borderRadius !== undefined) ? ThemeBackend.borderRadius : 8;
                 return br <= 16 ? br * 2 : Math.min(32, 32 - 16 * Math.exp(-(br - 16) / 12));
             }
 
@@ -330,8 +330,7 @@ Variants {
             }
 
             Connections {
-                target: (typeof Config !== "undefined") ? Config : null
-                function onSettingsLoaded() { floatingWidget.configRevision++; }
+                target: Config
                 function onDataReadyChanged() { floatingWidget.configRevision++; }
                 function onRawSettingsChanged() { floatingWidget.configRevision++; }
             }
@@ -1609,6 +1608,8 @@ Variants {
                                 property bool isExpandedState: floatingWidget.isExpanded
                                 property real modWidth: (status === Loader.Ready && item && item.preferredWidth !== undefined) ? item.preferredWidth : floatingWidget.baseExpandedWidth
                                 property real modExt: (status === Loader.Ready && item && item.preferredExtraLength !== undefined) ? item.preferredExtraLength : floatingWidget.baseExpandedExtraLength
+                                property real restWidth: floatingWidget.expandProgress < 1 ? modWidth + floatingWidget.expandedPadding - floatingWidget.s(8) : 0
+                                property real restLength: floatingWidget.expandProgress < 1 ? floatingWidget.baseSidebarH + modExt - floatingWidget.s(8) : 0
 
                                 property var modLayout: {
                                     if (status === Loader.Ready && item && item.requestedLayoutTemplate !== undefined) {
