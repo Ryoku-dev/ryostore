@@ -32,16 +32,7 @@ Item {
     property var hiddenTypes: []
     readonly property var items: {
         // Edit Mode's (+) tile is the live dock's, not part of its content.
-        if (!root.dockOn)
-            return [];
-        // The standalone process has no DockContent. Use the taskbar model
-        // for the app strip without starting another dock or its widgets.
-        if (!root.live) {
-            if (root.hiddenTypes.includes("app"))
-                return [];
-            return TaskbarApps.apps.slice(0, 9).map(app => ({type: "app", appData: app}));
-        }
-        const all = (root.live.modelItems ?? []).filter(item => item?.type !== "editAdd");
+        const all = root.dockOn && root.live ? (root.live.modelItems ?? []).filter(item => item?.type !== "editAdd") : [];
         return root.hiddenTypes.length === 0 ? all : all.filter(item => root.hiddenTypes.indexOf(item?.type) < 0);
     }
     readonly property int count: root.items.length
@@ -121,10 +112,6 @@ Item {
             return root.slot * ctx.sportsWidgetSlots;
         case "livePreview":
             return root.slot * root.livePreviewSlots;
-        case "phone":
-            return root.slot * DockUtilityCatalog.pillSlots;
-        case "action":
-            return root.slot * (item.actionId === "trash" ? DockUtilityCatalog.pillSlots : 1);
         case "widgetStack":
             return root.live ? root.live.widgetStackExtent : root.slot * 3;
         case "utility":
@@ -153,9 +140,7 @@ Item {
     readonly property var layout: {
         const list = root.items;
         const out = [];
-        const segments = !root.isIslands || !list.length ? []
-            : root.live ? root.live._buildIslandSegments(list)
-            : [{kind: "apps", startIndex: 0, endIndex: list.length - 1}];
+        const segments = root.isIslands && root.live ? root.live._buildIslandSegments(list) : [];
         const starts = {};
         for (const segment of segments)
             starts[segment.startIndex] = true;
@@ -389,16 +374,11 @@ Item {
                         color: Appearance.colors.colOutlineVariant
                     }
 
-                    // DockItemView brings in the dock's app buttons, menus
-                    // and widgets. Never compile them for an empty stage.
-                    Loader {
+                    DockItemView {
                         anchors.fill: parent
-                        asynchronous: true
-                        Component.onCompleted: setSource(Qt.resolvedUrl("DockItemView.qml"), {
-                            itemData: Qt.binding(() => slotItem.modelData),
-                            itemIndex: Qt.binding(() => slotItem.index),
-                            context: ctx
-                        })
+                        itemData: slotItem.modelData
+                        itemIndex: slotItem.index
+                        context: ctx
                     }
                 }
             }

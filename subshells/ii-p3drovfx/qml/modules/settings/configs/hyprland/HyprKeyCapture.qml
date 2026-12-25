@@ -151,13 +151,13 @@ ColumnLayout {
     RippleButton {
         id: captureButton
         Layout.fillWidth: true
-        implicitHeight: 96
-        buttonRadius: Appearance.rounding.verylarge
-        colBackground: root.capturing ? Appearance.colors.colPrimaryContainer : Appearance.colors.colLayer1
+        implicitHeight: 92
+        buttonRadius: Appearance.rounding.large
+        colBackground: root.capturing ? Appearance.colors.colPrimaryContainer : Appearance.colors.colLayer2
         colBackgroundHover: root.capturing ? Appearance.colors.colPrimaryContainerHover
-            : Appearance.colors.colLayer1Hover
+            : Appearance.colors.colLayer2Hover
         colRipple: root.capturing ? Appearance.colors.colPrimaryContainerActive
-            : Appearance.colors.colLayer1Active
+            : Appearance.colors.colLayer2Active
 
         onClicked: {
             root.capturing = !root.capturing;
@@ -271,27 +271,42 @@ ColumnLayout {
         }
     }
 
-    HyprField {
+    RowLayout {
+        Layout.fillWidth: true
         visible: root.advanced
-        // Alone here, so it is not the group its neighbours in the page make.
-        topLeftRadius: Appearance.rounding.large
-        topRightRadius: topLeftRadius
-        bottomLeftRadius: topLeftRadius
-        bottomRightRadius: topLeftRadius
-        icon: "keyboard_external_input"
-        text: Translation.tr("Or type it")
-        placeholderText: "SUPER + SHIFT + A"
-        value: HyprlandBinds.comboSource(root.mods, root.key)
-        onEdited: text => {
-            const parts = HyprlandBinds.splitCombo(text);
-            root.apply(parts.mods, parts.key);
+        spacing: 8
+
+        ConfigTextField {
+            id: manualField
+            Layout.fillWidth: true
+            placeholderText: Translation.tr("SUPER + SHIFT + A")
+
+            readonly property string currentValue: HyprlandBinds.comboSource(root.mods, root.key)
+
+            onCurrentValueChanged: {
+                if (manualField.textField.activeFocus) return;
+                manualField.inputText = manualField.currentValue;
+            }
+
+            Component.onCompleted: manualField.inputText = manualField.currentValue
+
+            Connections {
+                target: manualField.textField
+
+                function onEditingFinished() {
+                    if (manualField.inputText === manualField.currentValue) return;
+                    const parts = HyprlandBinds.splitCombo(manualField.inputText);
+                    root.apply(parts.mods, parts.key);
+                }
+            }
         }
 
-        // One action on one key, so it is one round button with the explanation on hover.
+        // A sentence-long button next to a text field made the row look broken. The idea is
+        // one action on one key, so it is one round button with the explanation on hover.
         RippleButton {
             visible: root.lastScanCode > 0 && !root.isPhysical
-            implicitHeight: 40
-            implicitWidth: 40
+            implicitHeight: 44
+            implicitWidth: 44
             buttonRadius: Appearance.rounding.full
             colBackground: Appearance.colors.colSecondaryContainer
             colBackgroundHover: Appearance.colors.colSecondaryContainerHover
@@ -313,8 +328,6 @@ ColumnLayout {
 
     StyledText {
         Layout.fillWidth: true
-        Layout.leftMargin: 12
-        Layout.rightMargin: 12
         visible: root.advanced
         text: root.isPhysical
             ? Translation.tr("This is the key in that position on the keyboard, whatever it prints. It keeps working if you change layout.")

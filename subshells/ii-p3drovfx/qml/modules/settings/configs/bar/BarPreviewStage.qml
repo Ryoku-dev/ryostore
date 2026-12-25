@@ -10,8 +10,7 @@ import "../../../common"
 import "../../../common/widgets"
 import "../../../ii/bar/core"
 import "../../../ii/bar/shared"
-// Opened by address below: stock Quickshell finds what these folders use only if they are imported.
-import "../../../ii/verticalBar" as VerticalBarFiles
+import "../../../ii/bar/styles"
 import "../colors"
 
 /**
@@ -207,57 +206,17 @@ Item {
         }
 
         // The bar itself: its own style file with the real lists and theme.
-        // Loaded by URL asynchronously so opening Bar/Appearance never compiles
-        // all four bar styles (including DynamicIslandStyle) up front.
         Loader {
             id: styleLoader
             width: band.width
             height: root.barHeight
             y: root.atBottom ? band.height - height : 0
-            asynchronous: true
             // The widgets carry Qt5Compat effects, which pin a window that is already gone.
-            readonly property bool wantActive: root.ready && root.Window.window !== null
-            readonly property url styleUrl: root.cornerStyle === 1
-                ? Qt.resolvedUrl("../../../ii/bar/styles/FloatStyle.qml")
-                : root.cornerStyle === 2
-                    ? Qt.resolvedUrl("../../../ii/bar/styles/RectStyle.qml")
-                    : root.cornerStyle === 3
-                        ? Qt.resolvedUrl("../../../ii/bar/styles/DynamicIslandStyle.qml")
-                        : Qt.resolvedUrl("../../../ii/bar/styles/HugStyle.qml")
-
-            function syncStyleSource() {
-                if (!wantActive) {
-                    setSource("");
-                    return;
-                }
-                if (root.cornerStyle === 3) {
-                    setSource(styleUrl, {
-                        "screen": null,
-                        "showBarBackground": Qt.binding(() => root.showBarBackground),
-                        "isSearchActiveHere": false,
-                        "expectedSearchWidth": 0,
-                        "frameThickness": Qt.binding(() => root.wrapped ? Config.options.appearance.wrappedFrameThickness : 0),
-                        "activeTheme": Qt.binding(() => themes.getTheme(root.bar.expressiveColorTheme)),
-                        "leftList": Qt.binding(() => layout.leftList),
-                        "centerList": Qt.binding(() => layout.centerList),
-                        "rightList": Qt.binding(() => layout.rightList)
-                    });
-                } else {
-                    setSource(styleUrl, {
-                        "backgroundStyle": Qt.binding(() => root.backgroundStyle),
-                        "screenRounding": Qt.binding(() => root.screenRounding),
-                        "showBarBackground": Qt.binding(() => root.showBarBackground),
-                        "activeTheme": Qt.binding(() => themes.getTheme(root.bar.expressiveColorTheme)),
-                        "leftList": Qt.binding(() => layout.leftList),
-                        "centerList": Qt.binding(() => layout.centerList),
-                        "rightList": Qt.binding(() => layout.rightList)
-                    });
-                }
-            }
-
-            onWantActiveChanged: syncStyleSource()
-            onStyleUrlChanged: syncStyleSource()
-            Component.onCompleted: syncStyleSource()
+            active: root.ready && root.Window.window !== null
+            sourceComponent: root.cornerStyle === 1 ? floatStyle
+                : root.cornerStyle === 2 ? rectStyle
+                : root.cornerStyle === 3 ? islandStyle
+                : hugStyle
         }
 
         // Fake screen corners (Yes / When not fullscreen), on the screen's edge.
@@ -273,6 +232,57 @@ Item {
                     ? (index === 0 ? RoundCorner.CornerEnum.BottomLeft : RoundCorner.CornerEnum.BottomRight)
                     : (index === 0 ? RoundCorner.CornerEnum.TopLeft : RoundCorner.CornerEnum.TopRight)
             }
+        }
+    }
+
+    Component {
+        id: hugStyle
+        HugStyle {
+            backgroundStyle: root.backgroundStyle
+            screenRounding: root.screenRounding
+            showBarBackground: root.showBarBackground
+            activeTheme: themes.getTheme(root.bar.expressiveColorTheme)
+            leftList: layout.leftList
+            centerList: layout.centerList
+            rightList: layout.rightList
+        }
+    }
+    Component {
+        id: floatStyle
+        FloatStyle {
+            backgroundStyle: root.backgroundStyle
+            screenRounding: root.screenRounding
+            showBarBackground: root.showBarBackground
+            activeTheme: themes.getTheme(root.bar.expressiveColorTheme)
+            leftList: layout.leftList
+            centerList: layout.centerList
+            rightList: layout.rightList
+        }
+    }
+    Component {
+        id: rectStyle
+        RectStyle {
+            backgroundStyle: root.backgroundStyle
+            screenRounding: root.screenRounding
+            showBarBackground: root.showBarBackground
+            activeTheme: themes.getTheme(root.bar.expressiveColorTheme)
+            leftList: layout.leftList
+            centerList: layout.centerList
+            rightList: layout.rightList
+        }
+    }
+    Component {
+        id: islandStyle
+        DynamicIslandStyle {
+            screen: null
+            showBarBackground: root.showBarBackground
+            isSearchActiveHere: false
+            expectedSearchWidth: 0
+            frameThickness: root.wrapped ? Config.options.appearance.wrappedFrameThickness : 0
+            activeTheme: themes.getTheme(root.bar.expressiveColorTheme)
+            leftList: layout.leftList
+            centerList: layout.centerList
+            rightList: layout.rightList
         }
     }
 

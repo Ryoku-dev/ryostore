@@ -31,8 +31,6 @@ MouseArea { // Notification group area
     property int entranceTrigger: -1
     property bool entranceAnimationsEnabled: false
     property int globalIndex: 0
-    property int rowIndex: -1
-    readonly property int effectiveRowIndex: rowIndex >= 0 ? rowIndex : (typeof index === "number" ? index : 0)
 
     // Entrance animation properties
     property real _entranceOpacity: 0
@@ -94,15 +92,13 @@ MouseArea { // Notification group area
     //  · any later shift of the slot (a card added above or removed, a reorder,
     //    a sibling's height settling): the old→new jump replayed as an offset
     //    decaying to 0, so the resting layout can never be stale.
-    property var listViewRef: null
-    property Item slotItem: null
-    readonly property var popupView: listViewRef ?? ListView.view
+    readonly property var popupView: ListView.view
     readonly property bool popupFromBottom: popupView !== null
         && popupView.verticalLayoutDirection === ListView.BottomToTop
     // The slot's on-screen top: in a bottom-to-top list a new card moves the
     // others through contentY/height, not through their own y.
     readonly property real popupSlotTop: (popup && popupView)
-        ? popupView.y + (slotItem ? slotItem.y : root.y) - popupView.contentY : 0
+        ? popupView.y + root.y - popupView.contentY : 0
     // How far past the edge the card starts: its own on-screen top/bottom plus a gap.
     readonly property real popupEnterDistance: {
         if (!popup || !popupView)
@@ -119,7 +115,7 @@ MouseArea { // Notification group area
         ? ((1 - popupEnterProgress) * popupEnterDistance + popupShiftOffset) : 0
 
     // Newer groups sit on top, so a card entering below slides in from behind them.
-    z: popup ? 100 - Math.max(0, effectiveRowIndex) : 1
+    z: popup ? 100 - Math.max(0, index) : 1
     transform: Translate { y: root.popupOffsetY }
 
     function beginPopupEntrance() {
@@ -257,9 +253,9 @@ MouseArea { // Notification group area
     property real dragConfirmThreshold: 70 // Drag further to discard notification
     property real dismissOvershoot: 20 // Account for gaps and bouncy animations
     property var qmlParent: root?.parent?.parent // There's something between this and the parent ListView
-    property var parentDragIndex: qmlParent?.dragIndex ?? -1
-    property var parentDragDistance: qmlParent?.dragDistance ?? 0
-    property var dragIndexDiff: Math.abs(parentDragIndex - effectiveRowIndex)
+    property var parentDragIndex: qmlParent?.dragIndex
+    property var parentDragDistance: qmlParent?.dragDistance
+    property var dragIndexDiff: Math.abs(parentDragIndex - index)
     property real xOffset: dragIndexDiff == 0 ? parentDragDistance : Math.abs(parentDragDistance) > dragConfirmThreshold ? 0 : dragIndexDiff == 1 ? (parentDragDistance * 0.3) : dragIndexDiff == 2 ? (parentDragDistance * 0.1) : 0
 
     function destroyWithAnimation(left = undefined) {
@@ -354,14 +350,13 @@ MouseArea { // Notification group area
         }
 
         onDraggingChanged: () => {
-            if (dragging && root.qmlParent) {
-                root.qmlParent.dragIndex = root.effectiveRowIndex;
+            if (dragging) {
+                root.qmlParent.dragIndex = root.index ?? root.parent.children.indexOf(root);
             }
         }
 
         onDragDiffXChanged: () => {
-            if (root.qmlParent)
-                root.qmlParent.dragDistance = dragDiffX;
+            root.qmlParent.dragDistance = dragDiffX;
         }
 
         onDragReleased: (diffX, diffY) => {
@@ -502,101 +497,18 @@ MouseArea { // Notification group area
                             id: appName
                             elide: Text.ElideRight
                             Layout.fillWidth: true
-                            text: {
-                                if (topRow.showAppName) {
-                                    const base = notificationGroup?.appName ?? "";
-                                    const site = notificationGroup?.isSite ? (notificationGroup?.origin ?? "") : "";
-                                    return site ? `${base} · ${site}` : base;
-                                }
-                                return notificationGroup?.notifications[0]?.summary || "";
-                            }
+                            text: (topRow.showAppName ? notificationGroup?.appName : notificationGroup?.notifications[0]?.summary) || ""
                             font.pixelSize: topRow.showAppName ? topRow.fontSize : Appearance.font.pixelSize.small * root.zoom
                             color: topRow.showAppName ? Appearance.colors.colSubtext : Appearance.colors.colOnLayer2
                         }
                         StyledText {
                             id: timeText
                             // Layout.fillWidth: true
-                            Layout.rightMargin: 6
+                            Layout.rightMargin: 10
                             horizontalAlignment: Text.AlignLeft
                             text: NotificationUtils.getFriendlyNotifTimeString(notificationGroup?.time)
                             font.pixelSize: topRow.fontSize
                             color: Appearance.colors.colSubtext
-                        }
-
-                        Rectangle {
-                            id: importancePicker
-                            readonly property string targetKey: root.notificationGroup?.targetKey || root.notificationGroup?.appName || ""
-                            readonly property var ruleKeys: root.notificationGroup?.ruleKeys ?? [targetKey]
-                            readonly property string targetLabel: root.notificationGroup?.targetLabel || root.notificationGroup?.appName || ""
-                            readonly property string currentSection: root.notificationGroup?.section || "general"
-                            readonly property string explicitRule: Notifications.appImportanceRule(ruleKeys)
-                            visible: root.expanded && !root.live && Notifications.importanceEnabled && targetKey !== ""
-                            color: Appearance.colors.colLayer3
-                            radius: Appearance.rounding.full
-                            implicitWidth: importanceRow.implicitWidth + 4
-                            implicitHeight: expandButton.implicitHeight
-                            Layout.rightMargin: 2
-
-                            Row {
-                                id: importanceRow
-                                anchors.centerIn: parent
-                                spacing: 2
-
-                                RippleButton {
-                                    visible: importancePicker.explicitRule !== "auto"
-                                    implicitWidth: expandButton.implicitHeight - 4
-                                    implicitHeight: expandButton.implicitHeight - 4
-                                    buttonRadius: Appearance.rounding.full
-                                    colBackground: "transparent"
-                                    colBackgroundHover: Appearance.colors.colLayer2Hover
-                                    onClicked: Notifications.setAppImportanceRule(importancePicker.ruleKeys, "auto")
-
-                                    MaterialSymbol {
-                                        anchors.centerIn: parent
-                                        text: "auto_awesome"
-                                        iconSize: Appearance.font.pixelSize.small * root.zoom
-                                        color: Appearance.colors.colSubtext
-                                    }
-
-                                    StyledToolTip {
-                                        // The card also lives in the bar popup and the floating one,
-                                        // where no overlay is open.
-                                        requireOverlay: false
-                                        text: `${Translation.tr("Automatic")} · ${importancePicker.targetLabel}\n${Translation.tr("Forget this choice and let the shell decide")}`
-                                    }
-                                }
-
-                                Repeater {
-                                    model: [
-                                        { id: "priority", icon: "priority_high", label: Translation.tr("Priority"), hint: Translation.tr("Always at the top of the list") },
-                                        { id: "general", icon: "notifications", label: Translation.tr("General"), hint: Translation.tr("Regular notifications, below Priority") },
-                                        { id: "silent", icon: "notifications_paused", label: Translation.tr("Silent"), hint: Translation.tr("No popup or sound, folded at the end") }
-                                    ]
-                                    delegate: RippleButton {
-                                        id: impBtn
-                                        required property var modelData
-                                        readonly property bool selected: importancePicker.currentSection === modelData.id
-                                        implicitWidth: expandButton.implicitHeight - 4
-                                        implicitHeight: expandButton.implicitHeight - 4
-                                        buttonRadius: Appearance.rounding.full
-                                        colBackground: selected ? Appearance.colors.colPrimaryContainer : "transparent"
-                                        colBackgroundHover: selected ? Appearance.colors.colPrimaryContainerHover : Appearance.colors.colLayer2Hover
-                                        onClicked: Notifications.setAppImportanceRule(importancePicker.ruleKeys, modelData.id)
-
-                                        MaterialSymbol {
-                                            anchors.centerIn: parent
-                                            text: impBtn.modelData.icon
-                                            iconSize: Appearance.font.pixelSize.small * root.zoom
-                                            color: impBtn.selected ? Appearance.colors.colOnPrimaryContainer : Appearance.colors.colSubtext
-                                        }
-
-                                        StyledToolTip {
-                                            requireOverlay: false
-                                            text: `${impBtn.modelData.label} · ${importancePicker.targetLabel}\n${impBtn.modelData.hint}`
-                                        }
-                                    }
-                                }
-                            }
                         }
 
                         RippleButton {
@@ -619,7 +531,6 @@ MouseArea { // Notification group area
                             }
 
                             StyledToolTip {
-                                requireOverlay: false
                                 text: muteButton.muted ? Translation.tr("Unmute this app's notification sounds") : Translation.tr("Mute this app's notification sounds")
                             }
                         }
@@ -642,7 +553,6 @@ MouseArea { // Notification group area
                         }
 
                         StyledToolTip {
-                            requireOverlay: false
                             text: Translation.tr("Tip: right-clicking a group\nalso expands it")
                         }
                     }

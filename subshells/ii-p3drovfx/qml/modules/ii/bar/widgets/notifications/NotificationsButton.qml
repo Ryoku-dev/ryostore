@@ -3,14 +3,12 @@ import Quickshell
 import "../../../../common"
 import "../../../../common/widgets"
 import "../../popups/notifications"
-import "../dashboard/icons"
 import "../../../../../services"
 import QtQuick
 import QtQuick.Layouts
 
 /**
  * Notifications — default bar style: the bell and, while something is unread, how many.
- * With `recentIcons` the bell gives way to the apps that notified last.
  * The BarGroup supplies the background. Hover (or click, per the bar setting) opens the notification center, right click
  * toggles Do Not Disturb.
  */
@@ -27,22 +25,12 @@ MouseArea {
         return typeof name === "string" ? name : "";
     }
     readonly property int unread: Notifications.unread
-    // Android-like: the recent apps' glyphs stand in for the bell while there are any.
-    readonly property bool showRecent: Config.options.bar.notificationButton.recentIcons
-        && Notifications.appNameList.length > 0
-    readonly property bool showBell: !root.showRecent || Notifications.silent
-    readonly property bool showCount: !root.showRecent && !Notifications.silent && root.unread > 0
+    readonly property bool showCount: !Notifications.silent && root.unread > 0
 
     readonly property color contentColor: Appearance.colors.colOnLayer1
-    // Blank sides at rest, for the bar to space the ink (BarComponent bearings).
-    readonly property real barBearingLeft: root.showBell ? bell.inkLeft * bell.unit : 0
-    readonly property real barBearingRight: root.showCount || root.showRecent ? 0 : (24 - bell.inkRight) * bell.unit
-    readonly property real barBearingTop: root.showBell ? 2 * bell.unit : 0
-    readonly property real barBearingBottom: root.showCount || root.showRecent ? 0 : 1 * bell.unit
 
-    // Tight: the side inset is the bar's (BarWidgetRegistry.widgetInset).
-    implicitWidth: root.vertical ? Appearance.sizes.verticalBarWidth : content.implicitWidth
-    implicitHeight: root.vertical ? content.implicitHeight : Appearance.sizes.baseBarHeight
+    implicitWidth: root.vertical ? Appearance.sizes.verticalBarWidth : content.implicitWidth + 10
+    implicitHeight: root.vertical ? content.implicitHeight + 10 : Appearance.sizes.baseBarHeight
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton | Qt.RightButton
 
@@ -60,17 +48,15 @@ MouseArea {
         anchors.centerIn: parent
         columns: root.vertical ? 1 : 2
         columnSpacing: 4
-        rowSpacing: root.showRecent ? 4 : 0
+        rowSpacing: 0
 
-        // The drawn bell, not the font glyph: a MaterialSymbol's box is the font's line
-        // height, so it sat a few pixels low against the count and the bar's other icons.
-        BellIcon {
-            id: bell
-            visible: root.showBell
+        MaterialSymbol {
             Layout.alignment: Qt.AlignCenter
+            text: Notifications.silent ? "notifications_paused"
+                : (root.unread > 0 ? "notifications_unread" : "notifications")
             iconSize: Appearance.font.pixelSize.larger
+            fill: root.unread > 0 ? 1 : 0
             color: root.contentColor
-            silent: Notifications.silent
         }
 
         StyledText {
@@ -80,17 +66,6 @@ MouseArea {
             font.pixelSize: root.vertical ? Appearance.font.pixelSize.smaller : Appearance.font.pixelSize.small
             font.weight: Font.Bold
             color: root.contentColor
-        }
-
-        Loader {
-            visible: active
-            active: root.showRecent
-            Layout.alignment: Qt.AlignCenter
-            sourceComponent: NotificationStatusIcons {
-                vertical: root.vertical
-                iconSize: Appearance.font.pixelSize.larger
-                color: root.contentColor
-            }
         }
     }
 

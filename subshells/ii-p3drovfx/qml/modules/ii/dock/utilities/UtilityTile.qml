@@ -37,10 +37,6 @@ Item {
     property string panelSubtitle: ""
     property real panelWidth: 340
     property var menuActions: []
-    // Whether hovering may prepare the panel (see DockUtilityWidget).
-    property bool warmsPanel: true
-    // What the tile draws over its surface: the panel's opening carries it.
-    readonly property Item face: body
     function activate() { return false; }
     function menuAction(actionId) {}
 
@@ -78,21 +74,14 @@ Item {
         }
     }
 
-    // Hidden by this wrapper, never by `body` itself: the open panel takes its
-    // snapshots of `body`, and an item's own opacity would be in them.
     Item {
+        id: body
         anchors.fill: parent
-        opacity: (tile.host?.panelCovering ?? false) ? 0 : 1
 
-        Item {
-            id: body
+        Loader {
             anchors.fill: parent
-
-            Loader {
-                anchors.fill: parent
-                active: (tile.wide ? tile.wideFace : tile.squareFace) !== null
-                sourceComponent: tile.wide ? tile.wideFace : tile.squareFace
-            }
+            active: (tile.wide ? tile.wideFace : tile.squareFace) !== null
+            sourceComponent: tile.wide ? tile.wideFace : tile.squareFace
         }
     }
 }

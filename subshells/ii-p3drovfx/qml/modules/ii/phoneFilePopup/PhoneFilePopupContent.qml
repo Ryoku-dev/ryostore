@@ -1,6 +1,5 @@
 pragma ComponentBehavior: Bound
 
-import "../../.."
 import "../../common"
 import "../../common/functions"
 import "../../common/widgets"

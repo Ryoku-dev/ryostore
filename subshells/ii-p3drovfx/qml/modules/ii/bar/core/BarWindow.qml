@@ -32,34 +32,39 @@ Scope {
     readonly property real lockSlideOffsetY: root.isBottom ? lockSlideDistance : -lockSlideDistance
 
     // ── Space reserver (reserves space so windows don't overlap bar) ──────────
-    ExclusiveZoneReserver {
+    PanelWindow {
         id: barSpaceReserver
         screen: root.screen
-        namespace: "quickshell:barSpaceReserver"
+        anchors {
+            top: !root.isBottom
+            bottom: root.isBottom
+            left: true
+            right: true
+        }
         // The tablet shade covers the bar from the Overlay layer, so the bar only fades — it
         // keeps its surface and its exclusive zone. Releasing the zone while the shade is open
         // let tiled windows expand into the bar's strip and jump back on close.
-        visible: !(Config.ready && Config.options.bar.dynamicIsland.notchMode.enable && Config.options.bar.dynamicIsland.notchMode.overlapApps)
-        anchorTop: !root.isBottom
-        anchorBottom: root.isBottom
-        anchorLeft: true
-        anchorRight: true
-        fallbackImplicitHeight: Appearance.sizes.barHeight + Appearance.rounding.screenRounding
+        exclusionMode: (Config.ready && Config.options.bar.dynamicIsland.notchMode.enable && Config.options.bar.dynamicIsland.notchMode.overlapApps) ? ExclusionMode.Ignore : ExclusionMode.Normal
 
         property real targetZone: Appearance.sizes.baseBarHeight + (BarInteraction.cornerStyle === 1 ? Appearance.sizes.hyprlandGapsOut : 0)
         property real minZone: (Config.options.appearance.fakeScreenRounding === 3) ? Config.options.appearance.wrappedFrameThickness : 0
 
-        exclusiveZone: Math.round((BarInteraction.autoHide && !Config?.options.bar.autoHide.pushWindows)
-            ? minZone
-            : Math.max(minZone, targetZone - barRoot.hiddenAmount))
+        exclusiveZone: {
+            if (Config.ready && Config.options.bar.dynamicIsland.notchMode.enable && Config.options.bar.dynamicIsland.notchMode.overlapApps) {
+                return 0;
+            }
+            return (BarInteraction.autoHide && !Config?.options.bar.autoHide.pushWindows) ? minZone : Math.max(minZone, targetZone - barRoot.hiddenAmount);
+        }
+
+        implicitHeight: Appearance.sizes.barHeight + Appearance.rounding.screenRounding
+        color: "transparent"
+        mask: Region {}
     }
 
     // ── Main bar window ───────────────────────────────────────────────────────
     PanelWindow {
         id: barRoot
         screen: root.screen
-
-        BarStartupFrame {}
 
         property int monitorIndex: root.monitorIndex
         property bool hasActiveWindows: false
@@ -171,7 +176,6 @@ Scope {
         // ── Hover delay trigger ───────────────────────────────────────────────
         property bool hoverTriggered: false
         readonly property int hoverDelay: Config?.options.bar.autoHide.hoverDelay ?? 0
-        readonly property bool sidebarKeepsBarVisible: GlobalStates.sidebarKeepsBarVisibleFor(root.screen?.name ?? "", root.isBottom ? "bottom" : "top")
 
         Timer {
             id: hoverOpenTimer
@@ -184,7 +188,7 @@ Scope {
             target: hoverRegion
             function onContainsMouseChanged() {
                 if (hoverRegion.containsMouse) {
-                    if (barRoot.hoverDelay <= 0 || barRoot.hiddenAmount < 1 || barRoot.superShow || barRoot.sidebarKeepsBarVisible) {
+                    if (barRoot.hoverDelay <= 0 || barRoot.hiddenAmount < 1 || barRoot.superShow || GlobalStates.sidebarKeepsBarVisible) {
                         barRoot.hoverTriggered = true;
                     } else {
                         hoverOpenTimer.restart();
@@ -197,7 +201,7 @@ Scope {
         }
 
         property bool superShow: false
-        property bool mustShow: hoverTriggered || superShow || sidebarKeepsBarVisible || GlobalStates.editMode || GlobalStates.anyBarPopupOpen
+        property bool mustShow: hoverTriggered || superShow || GlobalStates.sidebarKeepsBarVisible || GlobalStates.editMode || GlobalStates.anyBarPopupOpen
         // BarInteraction, not the stored flag: a touch-first family forces auto-hide off
         // without rewriting the preference the user has saved.
         property real hiddenAmount: (BarInteraction.autoHide && !mustShow) ? Appearance.sizes.barHeight : 0

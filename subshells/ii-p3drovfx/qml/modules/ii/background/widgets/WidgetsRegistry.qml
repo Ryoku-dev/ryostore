@@ -984,15 +984,6 @@ Singleton {
             "configPage": "widgets/DesktopMediaPlayersConfig.qml"
         },
         {
-            "widgetId": "media_lyrics",
-            "name": Translation.tr("Lyrics (2x1)"),
-            "category": "Media",
-            "qmlPath": Qt.resolvedUrl("media/LyricsMediaWidget.qml"),
-            "icon": "lyrics",
-            "description": Translation.tr("Card-less 2x1 synced lyrics widget with smooth wave animations, word-by-word karaoke, and three color variants."),
-            "configPage": "widgets/DesktopMediaLyricsConfig.qml"
-        },
-        {
             "widgetId": "compact_media",
             "name": Translation.tr("Compact Media (2x1)"),
             "category": "Media",
@@ -1433,24 +1424,6 @@ Singleton {
             "description": Translation.tr("1x2 your smart lights as tiles filled to their brightness in their own colour: click to switch, wheel to dim."),
             "configPage": "widgets/DesktopHomeWidgetConfig.qml"
         },
-        {
-            "widgetId": "github_contributions_2x1",
-            "name": Translation.tr("GitHub Contributions (2x1)"),
-            "category": "Utility",
-            "qmlPath": Qt.resolvedUrl("productivity/GithubContributionsWideWidget.qml"),
-            "icon": "commit",
-            "description": Translation.tr("2x1 horizontal heatmap of your GitHub contributions over the last year, with streaks and theme or GitHub green colors."),
-            "configPage": "widgets/DesktopGithubContributionsConfig.qml"
-        },
-        {
-            "widgetId": "github_contributions_1x2",
-            "name": Translation.tr("GitHub Contributions (1x2)"),
-            "category": "Utility",
-            "qmlPath": Qt.resolvedUrl("productivity/GithubContributionsTallWidget.qml"),
-            "icon": "commit",
-            "description": Translation.tr("1x2 vertical heatmap of your GitHub contributions over the last year, with streaks and theme or GitHub green colors."),
-            "configPage": "widgets/DesktopGithubContributionsConfig.qml"
-        },
     ]
 
     // Extension widgets from WidgetExtensionManager
@@ -1459,17 +1432,6 @@ Singleton {
     // Combined list of all available widgets
     readonly property var allWidgets: (builtinWidgets || []).concat(extensionWidgets || [])
 
-    // Some imported layouts use ids outside the built-in catalogue. Resolve
-    // them at lookup time so their saved ids and instance positions survive.
-    function compatibleWidgetId(widgetId) {
-        switch (widgetId) {
-        case "end4_media_1x1": return "media_cd";
-        case "end4_weather_1x1": return "weather_card";
-        case "end4_resources_3x1": return "resource_fill_cards";
-        default: return widgetId;
-        }
-    }
-
     function getWidgetMetadata(widgetId) {
         let list = allWidgets;
         for (let i = 0; i < list.length; i++) {
@@ -1477,8 +1439,7 @@ Singleton {
                 return list[i];
             }
         }
-        const fallback = compatibleWidgetId(widgetId);
-        return fallback === widgetId ? null : list.find(meta => meta.widgetId === fallback) ?? null;
+        return null;
     }
 
     function getQmlPath(widgetId) {

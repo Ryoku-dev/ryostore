@@ -7,7 +7,6 @@ Streams newline-delimited JSON progress lines on stdout and listens on stdin for
   - pause
   - resume
   - cancel
-  - password "<JSON string>"   (answer to a "password" event; never on a command line)
 
 Handles files, symlinks, and recursive directories with collision-safe renaming,
 preserves permissions/timestamps, cleans up partial destinations on cancel,
@@ -26,8 +25,6 @@ import threading
 import time
 from pathlib import Path
 
-from archive_extract import Cancelled, ExtractError, PasswordNeeded, extract
-
 CHUNK_SIZE = 256 * 1024  # 256 KB chunks -> responsive pause/cancel + high throughput
 
 
@@ -38,10 +35,6 @@ class ControlState:
         self.cancelled = False
         self.resume_event = threading.Event()
         self.resume_event.set()
-        self.conflict_event = threading.Event()
-        self.conflict_choice = ""
-        self.password_event = threading.Event()
-        self.password = ""
 
     def set_paused(self, val: bool) -> None:
         with self.lock:
@@ -51,42 +44,11 @@ class ControlState:
             else:
                 self.resume_event.set()
 
-    def set_conflict_choice(self, choice: str) -> None:
-        with self.lock:
-            self.conflict_choice = choice
-            self.conflict_event.set()
-
-    def wait_conflict_choice(self) -> str:
-        with self.lock:
-            self.conflict_choice = ""
-            self.conflict_event.clear()
-        while not self.cancelled:
-            if self.conflict_event.wait(timeout=0.15):
-                with self.lock:
-                    return self.conflict_choice or "skip"
-        return "cancel"
-
-    def set_password(self, password: str) -> None:
-        with self.lock:
-            self.password = password
-            self.password_event.set()
-
-    def wait_password(self) -> str | None:
-        """The next password typed, or None when cancelled."""
-        while not self.cancelled:
-            if self.password_event.wait(timeout=0.15):
-                with self.lock:
-                    self.password_event.clear()
-                    return None if self.cancelled else self.password
-        return None
-
     def cancel(self) -> None:
         with self.lock:
             self.cancelled = True
             self.paused = False
             self.resume_event.set()
-            self.conflict_event.set()
-            self.password_event.set()
 
 
 def emit(obj: dict) -> None:
@@ -137,19 +99,11 @@ def measure_total_bytes(paths: list[Path]) -> int:
 def stdin_listener(ctrl: ControlState) -> None:
     try:
         for line in sys.stdin:
-            if line.startswith("password "):
-                try:
-                    ctrl.set_password(str(json.loads(line[len("password "):])))
-                except ValueError:
-                    pass
-                continue
             cmd = line.strip().lower()
             if cmd == "pause":
                 ctrl.set_paused(True)
             elif cmd == "resume":
                 ctrl.set_paused(False)
-            elif cmd in ("replace", "skip", "keep", "replace_all", "skip_all", "keep_all"):
-                ctrl.set_conflict_choice(cmd)
             elif cmd == "cancel":
                 ctrl.cancel()
                 return
@@ -170,51 +124,11 @@ def cleanup_targets(created: list[Path]) -> None:
             pass
 
 
-def run_extract(ctrl: ControlState, src: str, dest: str) -> int:
-    total = measure_total_bytes([Path(os.path.expanduser(src))])
-    label = os.path.basename(src)
-    pct = 0.08
-    last = 0.0
-
-    def tick(force: bool = False) -> bool:
-        # The tools report no usable progress, so the bar only shows that work goes on.
-        nonlocal pct, last
-        now = time.monotonic()
-        if force or now - last >= 0.2:
-            last = now
-            pct = min(0.92, pct + 0.04)
-            emit({"event": "progress", "status": "running", "done": int(total * pct), "total": total,
-                  "speed": 0, "eta": 0, "currentFile": label})
-        return ctrl.cancelled
-
-    password: str | None = None
-    while True:
-        tick(True)
-        try:
-            created = extract(src, dest, password, tick)
-        except PasswordNeeded:
-            emit({"event": "password", "name": label, "wrong": password is not None})
-            password = ctrl.wait_password()
-            if password is None:
-                emit({"event": "cancelled"})
-                return 0
-            continue
-        except Cancelled:
-            emit({"event": "cancelled"})
-            return 0
-        except ExtractError as exc:
-            emit({"event": "error", "error": str(exc)})
-            return 1
-        emit({"event": "done", "done": total, "total": total, "destPaths": [created]})
-        return 0
-
-
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--op", choices=["copy", "move", "extract", "compress"], default="copy")
+    ap.add_argument("--op", choices=["copy", "move"], default="copy")
     ap.add_argument("--paths-json", required=True)
     ap.add_argument("--dest", required=True)
-    ap.add_argument("--conflict", choices=["ask", "keep", "replace", "skip"], default="ask")
     args = ap.parse_args()
 
     ctrl = ControlState()
@@ -232,62 +146,6 @@ def main() -> int:
         raw_paths = json.loads(args.paths_json)
     except json.JSONDecodeError:
         emit({"event": "error", "error": "Invalid paths JSON"})
-        return 1
-
-    if args.op == "extract":
-        return run_extract(ctrl, str(raw_paths[0]) if raw_paths else "", args.dest)
-
-    # Compression delegates to fs_helper while reporting live progress
-    if args.op == "compress":
-        import subprocess
-        helper_dir = Path(__file__).resolve().parent
-        cpp_bin = helper_dir / "fs_helper"
-        base_cmd = [str(cpp_bin)] if (cpp_bin.is_file() and os.access(cpp_bin, os.X_OK)) else ["python3", str(helper_dir / "fs_helper.py")]
-        label_name = os.path.basename(args.dest)
-        total_est = measure_total_bytes([Path(os.path.expanduser(str(p))) for p in raw_paths if p])
-        emit({
-            "event": "progress",
-            "status": "running",
-            "done": max(1, int(total_est * 0.08)),
-            "total": total_est,
-            "speed": 0,
-            "eta": 0,
-            "currentFile": label_name,
-        })
-        cmd = base_cmd + ["compress", "--paths-json", args.paths_json, "--dest", args.dest]
-        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        fake_pct = 0.12
-        while proc.poll() is None:
-            if ctrl.cancelled:
-                proc.terminate()
-                emit({"event": "cancelled"})
-                return 0
-            time.sleep(0.2)
-            fake_pct = min(0.92, fake_pct + 0.06)
-            emit({
-                "event": "progress",
-                "status": "running",
-                "done": int(total_est * fake_pct),
-                "total": total_est,
-                "speed": 0,
-                "eta": 0,
-                "currentFile": label_name,
-            })
-        out, err = proc.communicate()
-        try:
-            res = json.loads((out or "").strip().splitlines()[-1]) if (out or "").strip() else {}
-        except Exception:
-            res = {}
-        if proc.returncode == 0 and res.get("ok"):
-            dest_p = res.get("dest") or args.dest
-            emit({
-                "event": "done",
-                "done": total_est,
-                "total": total_est,
-                "destPaths": [str(dest_p)],
-            })
-            return 0
-        emit({"event": "error", "error": str(res.get("error") or err.strip() or f"{args.op} failed")})
         return 1
 
     dest_dir = Path(os.path.expanduser(args.dest))
@@ -420,14 +278,6 @@ def main() -> int:
         return True
 
     maybe_emit(force=True, status="running")
-    conflict_policy = "" if args.conflict == "ask" else args.conflict
-
-    def _stat_info(p: Path) -> tuple[int, int]:
-        try:
-            st = os.lstat(p)
-            return int(st.st_size), int(st.st_mtime * 1000)
-        except OSError:
-            return 0, 0
 
     try:
         for src in valid_sources:
@@ -436,60 +286,7 @@ def main() -> int:
                 emit({"event": "cancelled"})
                 return 0
 
-            cand = dest_dir / src.name
-            target = cand
-            # Same-folder copy (Duplicate) silently auto-renames; cross-folder collisions prompt the user.
-            if cand.exists() or cand.is_symlink():
-                if args.op == "copy" and src.parent == dest_dir:
-                    target = unique_dest(dest_dir, src.name)
-                else:
-                    action = conflict_policy
-                    if not action:
-                        s_sz, s_mt = _stat_info(src)
-                        d_sz, d_mt = _stat_info(cand)
-                        emit({
-                            "event": "conflict",
-                            "name": src.name,
-                            "src": str(src),
-                            "dst": str(cand),
-                            "srcSize": s_sz,
-                            "dstSize": d_sz,
-                            "srcMtime": s_mt,
-                            "dstMtime": d_mt,
-                            "isDir": bool(src.is_dir() and not src.is_symlink()),
-                        })
-                        choice = ctrl.wait_conflict_choice()
-                        if choice == "cancel" or ctrl.cancelled:
-                            cleanup_targets(created_top)
-                            emit({"event": "cancelled"})
-                            return 0
-                        if choice.endswith("_all"):
-                            action = choice[:-4]
-                            conflict_policy = action
-                        else:
-                            action = choice
-                        last_speed_t = time.monotonic()
-                        last_speed_bytes = done_bytes
-                        maybe_emit(force=True, status="running")
-
-                    if action == "skip":
-                        done_bytes += measure_total_bytes([src])
-                        maybe_emit(force=True, status="running")
-                        continue
-                    elif action == "keep":
-                        target = unique_dest(dest_dir, src.name)
-                    elif action == "replace":
-                        target = cand
-                        try:
-                            if target.is_dir() and not target.is_symlink():
-                                shutil.rmtree(target)
-                            else:
-                                target.unlink(missing_ok=True)
-                        except OSError as exc:
-                            cleanup_targets(created_top)
-                            emit({"event": "error", "error": f"Cannot replace {target.name}: {exc}"})
-                            return 1
-
+            target = unique_dest(dest_dir, src.name)
             current_name = src.name
 
             # Fast atomic rename for same-filesystem move

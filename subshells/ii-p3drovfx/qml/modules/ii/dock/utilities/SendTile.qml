@@ -89,8 +89,6 @@ UtilityTile {
         : (tile.localSend ? "LocalSend" : "KDE Connect")
 
     tooltipText: (tile.localSend ? "LocalSend" : "KDE Connect") + " · " + tile.targetName + " · " + tile.stateText
-    // Building the panel scans the network.
-    warmsPanel: false
     panelSubtitle: (tile.localSend ? "LocalSend" : "KDE Connect") + " · " + tile.targetName
     panelWidth: 360
 

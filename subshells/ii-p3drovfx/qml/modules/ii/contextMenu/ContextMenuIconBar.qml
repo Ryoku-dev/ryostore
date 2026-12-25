@@ -15,7 +15,6 @@ Item {
     id: root
 
     property var entries: []
-    property QtObject entrance: null
     property real hostRadius: Appearance.rounding.windowRounding
     property real hostPadding: 6
     signal activated(var entry, Item button)
@@ -52,11 +51,8 @@ Item {
             y: button.slot.row * (root.buttonSize + root.spacing)
             width: button.cellWidth
             height: root.buttonSize
-            readonly property real arrival: root.entrance
-                ? root.entrance.arrival(root.x + button.x + button.width / 2, root.y + button.y + button.height / 2, true) : 1
-            enabled: button.modelData.enabled !== false && button.arrival > 0.5
-            opacity: button.arrival * (button.modelData.enabled !== false ? 1 : 0.45)
-            scale: 0.68 + 0.32 * button.arrival
+            enabled: button.modelData.enabled !== false
+            opacity: button.enabled ? 1 : 0.45
             radius: mouse.pressed ? Math.max(Appearance.rounding.verysmall, root.radius - 4) : root.radius
             color: mouse.pressed ? Appearance.colors.colSurfaceContainerHighestActive
                 : Appearance.colors.colSurfaceContainerHigh

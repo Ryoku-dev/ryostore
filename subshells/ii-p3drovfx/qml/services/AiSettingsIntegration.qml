@@ -66,39 +66,27 @@ Singleton {
         indexBuild.running = true;
     }
 
-    // Fingerprint of the bytes the current index was parsed from, instead of
-    // retaining the raw 2+ MiB string (~4+ MiB UTF-16) in QV4 heap.
-    property string _ingestedFingerprint: ""
-
-    function _fingerprintRaw(raw: string): string {
-        const len = raw.length;
-        if (len === 0)
-            return "0:0";
-        let hash = 2166136261;
-        const step = Math.max(1, Math.floor(len / 4096));
-        for (let i = 0; i < len; i += step) {
-            hash ^= raw.charCodeAt(i);
-            hash = Math.imul(hash, 16777619);
-        }
-        return `${len}:${hash >>> 0}:${raw.slice(0, 64)}:${raw.slice(-64)}`;
-    }
+    // The bytes the current index was parsed from. `watchChanges` and the
+    // freshness check both reload the same file, and re-ingesting identical
+    // JSON used to rebuild the scoring records for all ~2000 entries a second
+    // time for no change.
+    property string _ingestedRaw: ""
 
     function ingest(raw: string) {
         try {
-            const fp = root._fingerprintRaw(raw);
-            if (fp === root._ingestedFingerprint && (root.ready || recordBuildTimer.running))
+            if (raw === root._ingestedRaw && (root.ready || recordBuildTimer.running))
                 return;
             const parsed = JSON.parse(raw);
             if (!Array.isArray(parsed?.entries))
                 throw new Error("entries are missing");
             root.index = parsed;
-            root._ingestedFingerprint = fp;
+            root._ingestedRaw = raw;
             root.lastError = "";
             // `ready` follows the score records, not the parse: search()
             // reads them, and they are built a slice at a time below.
             root.startRecordBuild();
         } catch (error) {
-            root._ingestedFingerprint = "";
+            root._ingestedRaw = "";
             root.ready = false;
             root.lastError = String(error);
         }
@@ -295,12 +283,13 @@ Singleton {
         const fallback = root.normalize(entry.match ?? "");
         const optionLabels = root.normalize(Array.from(entry.options ?? [])
             .map(option => String(option?.label ?? "")).join(" "));
-        const normalizedKeywords = Array.from(entry.keywords ?? []).map(word => root.normalize(word));
         return {
             entry: entry,
             label: label,
             key: key,
             lastKey: lastKey,
+            lastKeyTokens: root.tokens(lastKey),
+            keyWords: root.tokens(key),
             description: description,
             // The untranslated strings, so a key someone knows in English stays
             // findable in a translated interface.
@@ -311,13 +300,17 @@ Singleton {
                 entry.pageName ?? "",
                 entry.sectionTitle ?? ""
             ].join(" ")),
-            keywords: normalizedKeywords,
+            keywords: Array.from(entry.keywords ?? []).map(word => root.normalize(word)),
             hasUi: entry.hasUi === true,
+            labelWords: root.stemWords(label),
+            keyStemWords: root.stemWords(key),
+            descriptionWords: root.stemWords(description),
+            fallbackWords: root.stemWords(fallback),
+            optionWords: root.stemWords(optionLabels),
             // Every field an entry's *own* evidence can come from, in one
-            // string. See `mayMatch`. Word/stem arrays are derived lazily inside
-            // `scoreRecord` only for the handful of candidates that pass `mayMatch`.
+            // string. See `mayMatch`.
             ownText: [label, key, description, fallback, optionLabels]
-                .concat(normalizedKeywords)
+                .concat(Array.from(entry.keywords ?? []).map(word => root.normalize(word)))
                 .join("\n")
         };
     }
@@ -356,9 +349,6 @@ Singleton {
         let covered = 0;
         let identity = 0;
 
-        const lastKeyTokens = root.tokens(record.lastKey);
-        const keyWords = root.tokens(record.key);
-
         for (const token of queryTokens) {
             const stem = root.stemOf(token);
             let own = 0;
@@ -368,24 +358,24 @@ Singleton {
                 own = Math.max(own, 220);
             else if (record.label.indexOf(token) >= 0)
                 own = Math.max(own, 150);
-            else if (stem.length > 0 && root.stemHit(stem, root.stemWords(record.label)))
+            else if (root.stemHit(stem, record.labelWords))
                 own = Math.max(own, 110);
 
-            if (token === record.lastKey || lastKeyTokens.indexOf(token) >= 0)
+            if (token === record.lastKey || record.lastKeyTokens.indexOf(token) >= 0)
                 own = Math.max(own, 180);
-            else if (keyWords.indexOf(token) >= 0 || keyWords.some(word => word.startsWith(token)))
+            else if (record.keyWords.indexOf(token) >= 0 || record.keyWords.some(word => word.startsWith(token)))
                 own = Math.max(own, 120);
-            else if (stem.length > 0 && root.stemHit(stem, root.stemWords(record.key)))
+            else if (root.stemHit(stem, record.keyStemWords))
                 own = Math.max(own, 90);
 
             if (record.description.indexOf(token) >= 0)
                 own = Math.max(own, 120);
-            else if (stem.length > 0 && root.stemHit(stem, root.stemWords(record.description)))
+            else if (root.stemHit(stem, record.descriptionWords))
                 own = Math.max(own, 80);
 
             if (record.fallback.indexOf(token) >= 0)
                 own = Math.max(own, 90);
-            else if (stem.length > 0 && root.stemHit(stem, root.stemWords(record.fallback)))
+            else if (root.stemHit(stem, record.fallbackWords))
                 own = Math.max(own, 70);
 
             // The visible option names are the control's own words — someone
@@ -394,7 +384,7 @@ Singleton {
             // weaker than the label itself. Mirrors the generator's score_entry.
             if (record.optionLabels.indexOf(token) >= 0)
                 own = Math.max(own, 130);
-            else if (stem.length > 0 && root.stemHit(stem, root.stemWords(record.optionLabels)))
+            else if (root.stemHit(stem, record.optionWords))
                 own = Math.max(own, 100);
 
             // A domain synonym is curated for this entry — "dormir" really is
@@ -485,7 +475,7 @@ Singleton {
         root.scoreIndex = [];
         root.purge();
         root.index = ({ schema: 0, entries: [] });
-        root._ingestedFingerprint = "";
+        root._ingestedRaw = "";
         root.ready = false;
     }
 
