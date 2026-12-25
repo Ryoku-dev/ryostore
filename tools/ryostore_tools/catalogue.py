@@ -18,7 +18,7 @@ from .layout import layout_problems
 from . import measurements
 from .measurements import MeasurementError
 from . import bundles, rices
-from .platform import DATA_KINDS, KIND_FAMILIES, OWNED_SURFACES, OWNED_WIDGET_PREFIXES, RYOKU_WIDGET_PREFIXES
+from .platform import DATA_KINDS, KIND_FAMILIES, OWNED_SURFACES, OWNED_WIDGET_PREFIXES, PLATFORM_MODULES, RYOKU_WIDGET_PREFIXES
 from .security import SecurityError, payload_files, safe_relative, screen_item
 from . import parts
 from .standards import ACCESS, REPO_PATTERN, RYOKU_PATTERN, access_text
@@ -810,6 +810,9 @@ class _Item:
                 compositor_findings(sources) + timer_process_findings(sources),
                 load_allowlist(self.repo_root), gates,
             ))
+            optional = set(qml_modules) - PLATFORM_MODULES
+            if optional:
+                problems.extend(parts.guarded_problems(self.directory, self.label, [path for path, _ in files], shell_block, optional))
             plan = self.part_plan(shell_block, files, name, fonts)
             problems.extend(plan.problems(self.label))
         manifest: dict[str, Any] = {
