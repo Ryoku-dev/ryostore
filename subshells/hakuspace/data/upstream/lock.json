@@ -1,11 +1,283 @@
 {
   "files": {
+    "qml/hakuspace/assets/logo.svg": {
+      "blob": "81ad5a0025f52ab37bf9a1383486b0543ade427f",
+      "path": "src/home/.config/quickshell/hakuspace/assets/logo.svg",
+      "sha256": "bba4419ac2bb49ef51956c10bf64abb251889b8c0fcfb367c8f4d31bf4459b02",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "bba4419ac2bb49ef51956c10bf64abb251889b8c0fcfb367c8f4d31bf4459b02",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/dashboard.close.wav": {
+      "blob": "bc9f476542c27924de80d6535a26c45f85b90557",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/dashboard.close.wav",
+      "sha256": "9cd15d6110be730fff8e84f9214f973f84fd975461aaf826e5064386f1e5e12a",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "9cd15d6110be730fff8e84f9214f973f84fd975461aaf826e5064386f1e5e12a",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/dashboard.open.wav": {
+      "blob": "f86e3b68a2a22639a4e0abfdb7bc8dfabe92a65a",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/dashboard.open.wav",
+      "sha256": "4114697d1c87c28d4978f7cc4ab6520fa119ff171827af5f6ce830d9cfe77880",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "4114697d1c87c28d4978f7cc4ab6520fa119ff171827af5f6ce830d9cfe77880",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/device.connect.wav": {
+      "blob": "d1808446cb5ce4a4ab6b1c235edf64a46f6eda98",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/device.connect.wav",
+      "sha256": "10b381e8bce651ebbf9d23e497bb01df9dc5ecd0b8006e8519dc0e43df7d3bc8",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "10b381e8bce651ebbf9d23e497bb01df9dc5ecd0b8006e8519dc0e43df7d3bc8",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/device.disconnect.wav": {
+      "blob": "54bc9a913a77275be5c38cda0227e52271fe6e79",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/device.disconnect.wav",
+      "sha256": "7b596d4f4ab3b57d0a13b7bf8e653b9a1fc8ff2580e4afd463159e4ccda305f9",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "7b596d4f4ab3b57d0a13b7bf8e653b9a1fc8ff2580e4afd463159e4ccda305f9",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/drawer.close.wav": {
+      "blob": "095d14c474500da9174a15beeb4373246e7d9859",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/drawer.close.wav",
+      "sha256": "87d792973cb47f40aa296075c607d0edaf572e5544042d2402bda9a9afd8f68b",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "87d792973cb47f40aa296075c607d0edaf572e5544042d2402bda9a9afd8f68b",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/drawer.open.wav": {
+      "blob": "97f1073337a37912af8ed1155d0aded829fedc06",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/drawer.open.wav",
+      "sha256": "b2094dc1f00067f601be453e2bdd8f73d5474c8e503fac2c6c1b6a94d00e56aa",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "b2094dc1f00067f601be453e2bdd8f73d5474c8e503fac2c6c1b6a94d00e56aa",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/lock.engage.wav": {
+      "blob": "2f41df2f1878758738a818a9202af555b9203da5",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/lock.engage.wav",
+      "sha256": "f0858ec483c0a97479ad204f3710d1361b799b2c06a7c8f9328cca8ec61cadf0",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "f0858ec483c0a97479ad204f3710d1361b799b2c06a7c8f9328cca8ec61cadf0",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/lock.error.wav": {
+      "blob": "57904bd02f688a77f03aeff04359b8a212c8c611",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/lock.error.wav",
+      "sha256": "3355901aeef09cf947e8f60f7a165ea5d319a2659153ee1967b6cbd6c7e938f5",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "3355901aeef09cf947e8f60f7a165ea5d319a2659153ee1967b6cbd6c7e938f5",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/lock.unlock.wav": {
+      "blob": "aafc95685fa036ba1ba9f12ab17d614f13c28e4c",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/lock.unlock.wav",
+      "sha256": "e6839b65f4c3dfe730f4e6cc3bddc123c34bfc8cd661276d165ea5a058fa0b53",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e6839b65f4c3dfe730f4e6cc3bddc123c34bfc8cd661276d165ea5a058fa0b53",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/notify.critical.wav": {
+      "blob": "ca865dc9bd08f6884707b28fefbbd02d103b08a2",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/notify.critical.wav",
+      "sha256": "f9d412936cd672552710f0ad25660b689ced24f20b4c6d69c295db517a5c11b7",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "f9d412936cd672552710f0ad25660b689ced24f20b4c6d69c295db517a5c11b7",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/notify.dismiss.wav": {
+      "blob": "e458610b8837578842180cd8821a0e16a8e79805",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/notify.dismiss.wav",
+      "sha256": "166da862d6324367a0d53e00d913ce64e3895b38a1987ee61fdd6ff77f7fe852",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "166da862d6324367a0d53e00d913ce64e3895b38a1987ee61fdd6ff77f7fe852",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/notify.normal.wav": {
+      "blob": "f635e80046eff512dc0869fe5376886d460c0d67",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/notify.normal.wav",
+      "sha256": "de799b98080baf434e115763888ca93b97834b9bb59fe22538b1f08b0b466b46",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "de799b98080baf434e115763888ca93b97834b9bb59fe22538b1f08b0b466b46",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/osd.brightness.wav": {
+      "blob": "d4bb9c669d82bb0c1c977faf8f6b7d23ab8c19c9",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/osd.brightness.wav",
+      "sha256": "708b9603ed5f6b0031901238165ec2da40a4edbdb139b505df1ce65f90368d50",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "708b9603ed5f6b0031901238165ec2da40a4edbdb139b505df1ce65f90368d50",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/osd.mute.wav": {
+      "blob": "51e635abeee550e20e18eae443a75eb1b038dbf7",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/osd.mute.wav",
+      "sha256": "98d3a4c9f9fb3010f089a691ab447f3ea72bfb3cfa02da18561c51265e052472",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "98d3a4c9f9fb3010f089a691ab447f3ea72bfb3cfa02da18561c51265e052472",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/osd.volume.wav": {
+      "blob": "fc9feb8b07d731457cf537c92d480df2f331930e",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/osd.volume.wav",
+      "sha256": "7cd23d833f13f5efac7d42af6febbfa0031c18dd71c815b3f28a39df5684f610",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "7cd23d833f13f5efac7d42af6febbfa0031c18dd71c815b3f28a39df5684f610",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/power.profile.wav": {
+      "blob": "a2313d3ea8a3b6c3adb80d8833af31a262515f3c",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/power.profile.wav",
+      "sha256": "6aae36fb28ed05069154e0b62f3a7ff282c6e95cedf80d57c7f6bce6cc43efd4",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "6aae36fb28ed05069154e0b62f3a7ff282c6e95cedf80d57c7f6bce6cc43efd4",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/recorder.start.wav": {
+      "blob": "542bb62cddd05911cec87f78fa57a10493f93048",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/recorder.start.wav",
+      "sha256": "0667374d9fd99e9ce589768de3863c478ce6944e16c2ce878ea4bf97be83aeb2",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0667374d9fd99e9ce589768de3863c478ce6944e16c2ce878ea4bf97be83aeb2",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/recorder.stop.wav": {
+      "blob": "c17aa7a09f3a95fe530db3e90710396ce7bc30e3",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/recorder.stop.wav",
+      "sha256": "0351f50064f4181fea986352ecdddd067d1d04292dd8c09872c2d37384045b2a",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0351f50064f4181fea986352ecdddd067d1d04292dd8c09872c2d37384045b2a",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/sidebar.close.wav": {
+      "blob": "2b73daedd0fc3ccb9939e9de1a3d5b6a4eef4223",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/sidebar.close.wav",
+      "sha256": "abe629a777af1ac0612c9beb8583382fdd0eae804ad2d7c7c3b5549a12f913b3",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "abe629a777af1ac0612c9beb8583382fdd0eae804ad2d7c7c3b5549a12f913b3",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/sidebar.open.wav": {
+      "blob": "d6d337b202205a43be8a8cf22137d1e72275aef7",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/sidebar.open.wav",
+      "sha256": "1cc27a2ef573e3ac23a849dc8d717c4b77ad69e1e1c8e5b871e4a2415c3b2521",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "1cc27a2ef573e3ac23a849dc8d717c4b77ad69e1e1c8e5b871e4a2415c3b2521",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/tab.switch.wav": {
+      "blob": "a1c1b53cc39b5f9e711a2eb60f748e1dbfd37dcd",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/tab.switch.wav",
+      "sha256": "ef4ed9897bd64454e13f8e37a6c4c9a2f0a962184de2e5d20b91aeb5a23d07df",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "ef4ed9897bd64454e13f8e37a6c4c9a2f0a962184de2e5d20b91aeb5a23d07df",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/timer.complete.wav": {
+      "blob": "948a5c62017572bac92309a7b39da607b6f7f41b",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/timer.complete.wav",
+      "sha256": "0dcab5356c045b2d27b20caf5fea5fffacc5f26c536df3651db2ccef351db602",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0dcab5356c045b2d27b20caf5fea5fffacc5f26c536df3651db2ccef351db602",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/timer.pause.wav": {
+      "blob": "4096a85e3534fccaf222abca0a31f804b9c9a818",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/timer.pause.wav",
+      "sha256": "9bc1c885c9fbe4a4b3b6642ae52d6266f554ed3e6a1f1efb244a253c7391a56f",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "9bc1c885c9fbe4a4b3b6642ae52d6266f554ed3e6a1f1efb244a253c7391a56f",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/timer.start.wav": {
+      "blob": "f789fc0fefa00222cee80fd9e131055f2dbb8c75",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/timer.start.wav",
+      "sha256": "c73f2d2c69a80184d3f0268e08ef8c8e0fed265f3006eaf784a9413f8dbcd2b6",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "c73f2d2c69a80184d3f0268e08ef8c8e0fed265f3006eaf784a9413f8dbcd2b6",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/ui.click.wav": {
+      "blob": "c755e1f723fedff00b9da2e333d68152ebfe475f",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/ui.click.wav",
+      "sha256": "77172afbe5909c0971e9e1279f878510b0eb04dd4aa6a88616e630a3b7ce128a",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "77172afbe5909c0971e9e1279f878510b0eb04dd4aa6a88616e630a3b7ce128a",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/ui.confirm.wav": {
+      "blob": "b47e8bba128525afd72db7f3d660cd0ec8c4dac2",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/ui.confirm.wav",
+      "sha256": "3df11d799de01cab059a1b7803d0d3419382723024b6cedb72873c5507df81d1",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "3df11d799de01cab059a1b7803d0d3419382723024b6cedb72873c5507df81d1",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/ui.error.wav": {
+      "blob": "26cc5094711403e37cd1ac149b3c5af79ca38601",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/ui.error.wav",
+      "sha256": "3ec57981df0a7d3701af9ab72c76152b21fee67f960e96c93709e24e80f5522d",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "3ec57981df0a7d3701af9ab72c76152b21fee67f960e96c93709e24e80f5522d",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/ui.hover.wav": {
+      "blob": "e6b8a134fcb5c1915f0bdfa352ce8ac0dd0fc06b",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/ui.hover.wav",
+      "sha256": "8d3276786e21a0dcc3f3d3463ffe5696b8bf1d30975c27b6fc195fac271baeea",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "8d3276786e21a0dcc3f3d3463ffe5696b8bf1d30975c27b6fc195fac271baeea",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/ui.slider.tick.wav": {
+      "blob": "e48c16023c80179f52c06eb9c1733b7976b16581",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/ui.slider.tick.wav",
+      "sha256": "248edc113ffff6a66921aac3a3902ee71e683e4afa9ad3d377501ba9d1b9d13e",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "248edc113ffff6a66921aac3a3902ee71e683e4afa9ad3d377501ba9d1b9d13e",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/ui.toggle.off.wav": {
+      "blob": "8ebcdfff64e4a668ff782a4af547559eb9ae23b7",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/ui.toggle.off.wav",
+      "sha256": "a6f7fa495e3b69bc245174dce3d0ada3f65f13ff3d5f59951476776990ce40a9",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "a6f7fa495e3b69bc245174dce3d0ada3f65f13ff3d5f59951476776990ce40a9",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/ui.toggle.on.wav": {
+      "blob": "0d8f9cbe444c552b938a5cc91124a021a0f0a1c7",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/ui.toggle.on.wav",
+      "sha256": "fde377bf4572880b97514e5d56e059954b50ac0dc4064340e5f9d96fdd14325a",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "fde377bf4572880b97514e5d56e059954b50ac0dc4064340e5f9d96fdd14325a",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/assets/sounds/obsidian/workspace.switch.wav": {
+      "blob": "b3d98daba165784df70be69a8f170ad41431e0b9",
+      "path": "src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/workspace.switch.wav",
+      "sha256": "9ed023bddba462f94e53998e537bcb72797b0d4d27ddd2f4e0e9599531a20501",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "9ed023bddba462f94e53998e537bcb72797b0d4d27ddd2f4e0e9599531a20501",
+      "upstream": "hakuimaku/hakuspace"
+    },
     "qml/hakuspace/components/ActionMenuPanel.qml": {
       "blob": "6a18c6585a54c541d44e776f6b2a761c6568c3fe",
       "path": "src/home/.config/quickshell/hakuspace/components/ActionMenuPanel.qml",
       "sha256": "8404b623c65a4c89013bf24239351d1d3c1ceddd796e219079d9c4c61799b708",
       "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
       "transformed": "8404b623c65a4c89013bf24239351d1d3c1ceddd796e219079d9c4c61799b708",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/AgentPanel.qml": {
+      "blob": "6071d8f74670190c8d8718bfb5aff5b0e78ce974",
+      "path": "src/home/.config/quickshell/hakuspace/components/AgentPanel.qml",
+      "sha256": "6525941f9d60764790183b7cd8e000093b9d93a5638b3323819fcb39acd5df15",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "6525941f9d60764790183b7cd8e000093b9d93a5638b3323819fcb39acd5df15",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/AppBarMenuPanel.qml": {
@@ -16,6 +288,14 @@
       "transformed": "7fcb9f0b211da4a15cacb850ee703303f218216f272b142cd396b986007c96e1",
       "upstream": "hakuimaku/hakuspace"
     },
+    "qml/hakuspace/components/AppBarPreviewPanel.qml": {
+      "blob": "5fd9fe6d1abc2118de97878ca8a3402db0f0450e",
+      "path": "src/home/.config/quickshell/hakuspace/components/AppBarPreviewPanel.qml",
+      "sha256": "88533c91771d9765bfcc64fb0e6361c32fe4f633e688a2241d84ce7a52ea6875",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "88533c91771d9765bfcc64fb0e6361c32fe4f633e688a2241d84ce7a52ea6875",
+      "upstream": "hakuimaku/hakuspace"
+    },
     "qml/hakuspace/components/BarTransitionOverlay.qml": {
       "blob": "ba3bdd67ea1469817e2fd2b9d342c667d82a92c4",
       "path": "src/home/.config/quickshell/hakuspace/components/BarTransitionOverlay.qml",
@@ -24,36 +304,52 @@
       "transformed": "8d7f533feaf921fa433fd7dd19a0c169ff434ffe66eb33afd1306f00ae195a21",
       "upstream": "hakuimaku/hakuspace"
     },
+    "qml/hakuspace/components/CenterPromptOverlay.qml": {
+      "blob": "8a6242251a0d5d4b46f25accee649308c7a29882",
+      "path": "src/home/.config/quickshell/hakuspace/components/CenterPromptOverlay.qml",
+      "sha256": "78da7e569212dd5548f69e71ec70ddddd66ecf82ae81968357938acd7a9f7799",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "78da7e569212dd5548f69e71ec70ddddd66ecf82ae81968357938acd7a9f7799",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/DesktopWidgetDrawerPanel.qml": {
+      "blob": "d6347ab6c0b77e985af74c728c70b8d2eb90b4dd",
+      "path": "src/home/.config/quickshell/hakuspace/components/DesktopWidgetDrawerPanel.qml",
+      "sha256": "14547d886d0e68e04773e9ffcabf4e7a41bc948f5c9e7d2e0744d3774db222ee",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "14547d886d0e68e04773e9ffcabf4e7a41bc948f5c9e7d2e0744d3774db222ee",
+      "upstream": "hakuimaku/hakuspace"
+    },
     "qml/hakuspace/components/DockBar.qml": {
-      "blob": "7b4123c8c478456c274e93a70dc814811a96c212",
+      "blob": "571f788888fee9ed5cd68e570138d647e6e9e45c",
       "path": "src/home/.config/quickshell/hakuspace/components/DockBar.qml",
-      "sha256": "f0f23810ad0dc62db9410af51b64dd461578d20397afd618f62cde17bd56ba37",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "f0f23810ad0dc62db9410af51b64dd461578d20397afd618f62cde17bd56ba37",
+      "sha256": "daa24193a9238953eb70374ee00d56f0c59416d532d88c0d6e4e0dde27ed2213",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "daa24193a9238953eb70374ee00d56f0c59416d532d88c0d6e4e0dde27ed2213",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/HakuMenuPanel.qml": {
-      "blob": "abbaa6e1c7630ddeec7f148e6a0b91c4a9e27e83",
+      "blob": "f22fe99abea14b03a54c7a2dfa4d6a3b45f8b8d1",
       "path": "src/home/.config/quickshell/hakuspace/components/HakuMenuPanel.qml",
-      "sha256": "f43d52488769c2866449d9d08236473b12b0425da46ba91188fc66553710491f",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "f43d52488769c2866449d9d08236473b12b0425da46ba91188fc66553710491f",
+      "sha256": "0e78144c6e86648c9ade49e440f0929f19c7d6425e1a9f74bd40e3a20f5e849d",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0e78144c6e86648c9ade49e440f0929f19c7d6425e1a9f74bd40e3a20f5e849d",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/LeftBar.qml": {
-      "blob": "fb7d165778242d150ac17e9913dd53d0d9624304",
+      "blob": "f981e6044a5886321bef0d2c3cc786721a30345c",
       "path": "src/home/.config/quickshell/hakuspace/components/LeftBar.qml",
-      "sha256": "59776e4a1cdf8cec3fd719c346071ad976b877f8fcff8a01030ca59c76de76ab",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "59776e4a1cdf8cec3fd719c346071ad976b877f8fcff8a01030ca59c76de76ab",
+      "sha256": "8db537dda7536848168774f0c881a89d1e5c42afd7f0d45cc5760eda81d2f2ae",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "8db537dda7536848168774f0c881a89d1e5c42afd7f0d45cc5760eda81d2f2ae",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/LevelOsdOverlay.qml": {
-      "blob": "960e293fb8c63d814c4cd3434263c3069d166e06",
+      "blob": "562a95aa67ca903ef371d934c4b805d0065657e1",
       "path": "src/home/.config/quickshell/hakuspace/components/LevelOsdOverlay.qml",
-      "sha256": "7e2d828ff253115c4e06f58091306eaab799082ea680f03d26e704278cdbec9c",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "7e2d828ff253115c4e06f58091306eaab799082ea680f03d26e704278cdbec9c",
+      "sha256": "7254507bc3dc0dcfa4eabf5ac4a5e628b5abc91ba3e684449d591a021df0cba6",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "7254507bc3dc0dcfa4eabf5ac4a5e628b5abc91ba3e684449d591a021df0cba6",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/NavigationPanel.qml": {
@@ -81,11 +377,11 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/RoundedScreen.qml": {
-      "blob": "d6088d40165a731ebf74b1c7b992b41874c4403d",
+      "blob": "2d3c7e87d6d794325fceca23f62e645cf00653c9",
       "path": "src/home/.config/quickshell/hakuspace/components/RoundedScreen.qml",
-      "sha256": "b99ed7dbc939cc1c6c429770bbb9e4e6030ea15b15cdb33837638506ee5e76be",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "b99ed7dbc939cc1c6c429770bbb9e4e6030ea15b15cdb33837638506ee5e76be",
+      "sha256": "265c0682ef0ffd780c05204effb5d6efde15db2cff1dc18e868f2a4030fb8b70",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "265c0682ef0ffd780c05204effb5d6efde15db2cff1dc18e868f2a4030fb8b70",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/TaskManagerHost.qml": {
@@ -97,43 +393,43 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/TaskManagerOverlay.qml": {
-      "blob": "f1f7a71553ed024c1a7be80cd99fa3971dfd8e02",
+      "blob": "c85abb27144b0ddef6faa5bc9c073380ff591a4e",
       "path": "src/home/.config/quickshell/hakuspace/components/TaskManagerOverlay.qml",
-      "sha256": "6e791d6e62311e7868c6aceea52d4ce45cca71e79e94de38517d2aec0a017dfd",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "6e791d6e62311e7868c6aceea52d4ce45cca71e79e94de38517d2aec0a017dfd",
+      "sha256": "f3cf57201e147efaab3ea65e5b0e108ada970f7453d0e93dcd1c4bf12418aca6",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "f3cf57201e147efaab3ea65e5b0e108ada970f7453d0e93dcd1c4bf12418aca6",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/Taskbar.qml": {
-      "blob": "b23d542b14c125d4bf0c185025223a70bcd3a6a4",
+      "blob": "c08bba1bfe4dc7856833afde01a14a25d4909111",
       "path": "src/home/.config/quickshell/hakuspace/components/Taskbar.qml",
-      "sha256": "995bfa145666a10404d1fc9ed911cbbc8afe68e283d8340f7eb7a39ef45380b1",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "995bfa145666a10404d1fc9ed911cbbc8afe68e283d8340f7eb7a39ef45380b1",
+      "sha256": "d318a7a90bb06330f842e0943899682cb538a59a11df69d9cd6fabedce8fec28",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "d318a7a90bb06330f842e0943899682cb538a59a11df69d9cd6fabedce8fec28",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/TempNoteOverlay.qml": {
-      "blob": "93dadeff730af1c2cdaacd923e4c21d91f2d2e76",
+      "blob": "c7a4a70d6d431e09d6f46211dc61faed0c32c2aa",
       "path": "src/home/.config/quickshell/hakuspace/components/TempNoteOverlay.qml",
-      "sha256": "538ac048725890a0d7831692550e01ddecb7f3e20b842247ab01a93b5fce591a",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "538ac048725890a0d7831692550e01ddecb7f3e20b842247ab01a93b5fce591a",
+      "sha256": "0e1a38d843864aed031d14f7a5a2f147813725adc522b6d831f8b67f88589d0b",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0e1a38d843864aed031d14f7a5a2f147813725adc522b6d831f8b67f88589d0b",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/TopBar.qml": {
-      "blob": "811fb2d3101664cf747a2ce2739b621fb1f5a677",
+      "blob": "86b9819fb8ca0eb0568e5ae833888e661a133688",
       "path": "src/home/.config/quickshell/hakuspace/components/TopBar.qml",
-      "sha256": "f5e5a094799755c8460ef68abf3c3b19c93d7ddf04f4f4b963c6d2f45129d817",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "f5e5a094799755c8460ef68abf3c3b19c93d7ddf04f4f4b963c6d2f45129d817",
+      "sha256": "3990176c72691fbdbfd91a497f740685cb1da84023b206e7117e2e021cdb36ed",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "3990176c72691fbdbfd91a497f740685cb1da84023b206e7117e2e021cdb36ed",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/TopModule.qml": {
-      "blob": "82f9613ac9bf3f9aae698f09b6c23184d6d375ea",
+      "blob": "2755314a743bc4b40b9256762b1d08dc774f4bfc",
       "path": "src/home/.config/quickshell/hakuspace/components/TopModule.qml",
-      "sha256": "ada0b59fa2e7e25ae0b3ec960e11d6192c69338ed603c2af332ceba9af21567c",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "ada0b59fa2e7e25ae0b3ec960e11d6192c69338ed603c2af332ceba9af21567c",
+      "sha256": "e50376592a03371c70847b8cc9a1692dc88ab9e891a681cb4d4d95862f9ff62c",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e50376592a03371c70847b8cc9a1692dc88ab9e891a681cb4d4d95862f9ff62c",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/TrayMenuPanel.qml": {
@@ -145,11 +441,11 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/WallpaperQuickOverlay.qml": {
-      "blob": "9ad0f12e4c44d388e670f8446d5d2227cc1235f5",
+      "blob": "98967bf9aba23d83e93da8d9a1c5357affef2ca9",
       "path": "src/home/.config/quickshell/hakuspace/components/WallpaperQuickOverlay.qml",
-      "sha256": "a8743e872a66316e6c87f22c4e86654de1a6f1bd364de6ad9f82067d45e8fd5d",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "a8743e872a66316e6c87f22c4e86654de1a6f1bd364de6ad9f82067d45e8fd5d",
+      "sha256": "b9807330e7e67e48e54a0cfe62ad36e00c6488283c3bd1dd0f7a391163ba4ab9",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "b9807330e7e67e48e54a0cfe62ad36e00c6488283c3bd1dd0f7a391163ba4ab9",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/WallpaperWorkspace.qml": {
@@ -161,19 +457,27 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/WindowNavigatorOverlay.qml": {
-      "blob": "f0b66764eacd135789dde7d00b6dfda7a9461eab",
+      "blob": "c79e10d3915c3656cb5de69dca0eebcfe1736eaa",
       "path": "src/home/.config/quickshell/hakuspace/components/WindowNavigatorOverlay.qml",
-      "sha256": "a3df972f125b09e9da962e8f01c0e06fd5ed193a3a4017d6dc4306af81e43353",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "a3df972f125b09e9da962e8f01c0e06fd5ed193a3a4017d6dc4306af81e43353",
+      "sha256": "4e8547eadf0774f0670f311e92d896b4080a1393cb9ef3ffdfdbab6d45570e42",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "4e8547eadf0774f0670f311e92d896b4080a1393cb9ef3ffdfdbab6d45570e42",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/WorkareaTooltipHost.qml": {
+      "blob": "797e8cbb109749603e2e04081e2412c5d6af9f03",
+      "path": "src/home/.config/quickshell/hakuspace/components/WorkareaTooltipHost.qml",
+      "sha256": "90a1d281472905b06e32d8b89a99b94a0127ce4cd78481f383ba98424c3732a7",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "90a1d281472905b06e32d8b89a99b94a0127ce4cd78481f383ba98424c3732a7",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/actionmenu/ActionMenuButton.qml": {
-      "blob": "4f1374f6c68765683b645ae7a49a5cdf3484283d",
+      "blob": "c3f0726f7c713f2f9ff06bcb334737da44807cc4",
       "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/ActionMenuButton.qml",
-      "sha256": "5e0e22c0eff9cb27de4f36b99b9a7bc099bfd77591faf5dc46c8e85d424dd035",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "5e0e22c0eff9cb27de4f36b99b9a7bc099bfd77591faf5dc46c8e85d424dd035",
+      "sha256": "30e6076850406702e1ed174059e8df51581a8157a75c51a0a7dc7ba781b25870",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "30e6076850406702e1ed174059e8df51581a8157a75c51a0a7dc7ba781b25870",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/actionmenu/ActionMenuMorphProxy.qml": {
@@ -185,19 +489,11 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/actionmenu/ActionMenuPage.qml": {
-      "blob": "5bf404433091c5d427cf05168a41423ad1282e6b",
+      "blob": "3e8ca0fc94300d8b4605c30c9ad42eede7756186",
       "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/ActionMenuPage.qml",
-      "sha256": "d84638d94bcc0df4b117f529b2bcfa7f79965ea14981034a781a924379e11ca6",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "d84638d94bcc0df4b117f529b2bcfa7f79965ea14981034a781a924379e11ca6",
-      "upstream": "hakuimaku/hakuspace"
-    },
-    "qml/hakuspace/components/actionmenu/ActionMenuScrollBar.qml": {
-      "blob": "23b3852b9ef0a2e1cbe3ce4f48e36aface13768b",
-      "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/ActionMenuScrollBar.qml",
-      "sha256": "2ddd6e53a9319f5afb4b6f17c4485e6d50912474ee5f8b3b650c268712cdae1a",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "2ddd6e53a9319f5afb4b6f17c4485e6d50912474ee5f8b3b650c268712cdae1a",
+      "sha256": "c1a6188df6575348e1dd44d2d624d6d01f0b1388d3d0d3b2e8ec22b0bfd8b33b",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "c1a6188df6575348e1dd44d2d624d6d01f0b1388d3d0d3b2e8ec22b0bfd8b33b",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/actionmenu/ActionMenuSelectionPill.qml": {
@@ -209,11 +505,11 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/actionmenu/ActionMenuSurface.qml": {
-      "blob": "61a83a36f7cad00d5ed81caf7e6b9ac84c8d48d6",
+      "blob": "5a88866b24fae1e0ab662037318aa81f52a02dcf",
       "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/ActionMenuSurface.qml",
-      "sha256": "e035b44ca851757c0b7f26de5f97e1ead998071c8bf93e289c737a56a4757f45",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "e035b44ca851757c0b7f26de5f97e1ead998071c8bf93e289c737a56a4757f45",
+      "sha256": "3c118245e3e5ab5b2d8592a31b6def52cffe1817d01a1f3481a14695d42760d0",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "3c118245e3e5ab5b2d8592a31b6def52cffe1817d01a1f3481a14695d42760d0",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/actionmenu/pages/ClipboardPage.qml": {
@@ -222,6 +518,14 @@
       "sha256": "5d7b33b8245b5087375b240cd8867bb3df7741ab85c7908e16a09ec058a0d7ab",
       "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
       "transformed": "5d7b33b8245b5087375b240cd8867bb3df7741ab85c7908e16a09ec058a0d7ab",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/actionmenu/pages/DisplaySharePage.qml": {
+      "blob": "57f171d78109196bd1db3007011d5906eb86eb32",
+      "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/DisplaySharePage.qml",
+      "sha256": "d12999ab3565a14caa7225449b81e2d22bb9df3ea902eea23fc83799d7769a19",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "d12999ab3565a14caa7225449b81e2d22bb9df3ea902eea23fc83799d7769a19",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/actionmenu/pages/ExitPage.qml": {
@@ -233,19 +537,19 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/actionmenu/pages/PowerPage.qml": {
-      "blob": "411f7d5ecbcafa18462a19d01bce0811f009258c",
+      "blob": "356ec3f03a35ef45d448ee9b080a719bd2d2c8d1",
       "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/PowerPage.qml",
-      "sha256": "3780e4c7bedfaad8bf3a4aeeccd79f715e477e52036606518496f0ba41a53a47",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "3780e4c7bedfaad8bf3a4aeeccd79f715e477e52036606518496f0ba41a53a47",
+      "sha256": "7ec49de1ba997b93e9bf11cb5e81435c343cedad1e5b6b0a68667264f11bd33c",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "7ec49de1ba997b93e9bf11cb5e81435c343cedad1e5b6b0a68667264f11bd33c",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/actionmenu/pages/RecordPage.qml": {
-      "blob": "2506504b20c5e886c05359f5101debfea9c78cff",
+      "blob": "d4373a0039d803582915f66191d222709fd35f08",
       "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/RecordPage.qml",
-      "sha256": "6ce3788f02505e0ad07515f2e89e15a7c5397ee558ca77475e293787b9f04f26",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "6ce3788f02505e0ad07515f2e89e15a7c5397ee558ca77475e293787b9f04f26",
+      "sha256": "ec1f9b08558b93a42d2ca65967fcdcd114a6a9731927c2fcd3fee322896d03e5",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "ec1f9b08558b93a42d2ca65967fcdcd114a6a9731927c2fcd3fee322896d03e5",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/actionmenu/pages/ThemeAccentPage.qml": {
@@ -256,44 +560,244 @@
       "transformed": "57a7d2c3106c616064a3649f22dff0a344e8dbe609f0a369fc77b477c9705c48",
       "upstream": "hakuimaku/hakuspace"
     },
+    "qml/hakuspace/components/actionmenu/pages/ThemeFontPage.qml": {
+      "blob": "47e15f122f2f90a2804a7c2ea656bb9c5597cebb",
+      "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeFontPage.qml",
+      "sha256": "58fcf49b64df0b48a77137cdaa3dafc29a6d6f2245edab1d87748f45c3a0ccfe",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "58fcf49b64df0b48a77137cdaa3dafc29a6d6f2245edab1d87748f45c3a0ccfe",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/actionmenu/pages/ThemeFontSizePage.qml": {
+      "blob": "9971ca8a6f66528d6841d2817eb25a9fb846aebc",
+      "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeFontSizePage.qml",
+      "sha256": "894b74722605ad8e7e2514cbe91b571821fe8fb3c5629aebdc8084f3798dd663",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "894b74722605ad8e7e2514cbe91b571821fe8fb3c5629aebdc8084f3798dd663",
+      "upstream": "hakuimaku/hakuspace"
+    },
     "qml/hakuspace/components/actionmenu/pages/ThemePage.qml": {
-      "blob": "073a8ed61d1b0865f79dc99812ac8646ea6944d5",
+      "blob": "c21581adcdb86ccffa60671b50a5715edd3ce1fa",
       "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemePage.qml",
-      "sha256": "6047162a09235c82f373c1f836b3eb14645b7feab7921d4ce8f38858a50a1673",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "6047162a09235c82f373c1f836b3eb14645b7feab7921d4ce8f38858a50a1673",
+      "sha256": "47bc9e3bff7b1b870b21b2635fb06c5bece015501a70a07ccac8517884433985",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "47bc9e3bff7b1b870b21b2635fb06c5bece015501a70a07ccac8517884433985",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/actionmenu/qmldir": {
-      "blob": "08b9680de144f09c9128ba05ee82a610ca3e82eb",
+      "blob": "3ed038a5bd169550a474e2283a3d6c95b0b336cf",
       "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/qmldir",
-      "sha256": "fa0a36ba897723494f0ba0770552ae02d243593952fcaa8e707a1ac3815d0175",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "fa0a36ba897723494f0ba0770552ae02d243593952fcaa8e707a1ac3815d0175",
+      "sha256": "1d4f9d26040493bae5b3e75efb2f239e3e15c27d4037620f4cf6130debf48bb2",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "1d4f9d26040493bae5b3e75efb2f239e3e15c27d4037620f4cf6130debf48bb2",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/AgentBackground.qml": {
+      "blob": "810560a5ade12dbacfd4e057cb298e55b516c763",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/AgentBackground.qml",
+      "sha256": "f0a3f2830c969a7816fd212c2057c69bdf535d5d23673aae5de45e2c97181223",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "f0a3f2830c969a7816fd212c2057c69bdf535d5d23673aae5de45e2c97181223",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/AgentSurface.qml": {
+      "blob": "476ac262630e5ae0d0f9f1d5228bb7430c01b486",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/AgentSurface.qml",
+      "sha256": "4df6a016e7319a9852c7a265b70bbd2d6ad7536a3a9689c7ef1bee4cb0ffc7c1",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "4df6a016e7319a9852c7a265b70bbd2d6ad7536a3a9689c7ef1bee4cb0ffc7c1",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/AgentTrigger.qml": {
+      "blob": "a986dda59a632a585248187e07a18489877abc59",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/AgentTrigger.qml",
+      "sha256": "fe38fc7b583ad14a705aa04fcd63270db5bfbd1c9a29ebfa6401bdb95306fdb2",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "fe38fc7b583ad14a705aa04fcd63270db5bfbd1c9a29ebfa6401bdb95306fdb2",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/CharacterPose.qml": {
+      "blob": "aa51f3dd61983c28f92ed77ba1470f8d5d3d97df",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/CharacterPose.qml",
+      "sha256": "0c77a0cde6d75c4c6d0374a4e2c2d3e90ec660b394dde6ef76b141af41c66318",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0c77a0cde6d75c4c6d0374a4e2c2d3e90ec660b394dde6ef76b141af41c66318",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/ChatText.js": {
+      "blob": "75e8bc920ff0092c1175c0d4a20cd29458d72f36",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/ChatText.js",
+      "sha256": "1ab617217cb8ecb17f8636fabab35356daa5f03cca25d013e574035da72df025",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "1ab617217cb8ecb17f8636fabab35356daa5f03cca25d013e574035da72df025",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/WelcomeCharacter.qml": {
+      "blob": "96ac6bf05ab0176efff717cd3ee4979cf5841378",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/WelcomeCharacter.qml",
+      "sha256": "75bac83b28a1bf07813cbaeb36842f89ea67d000fdb85ae10a78a50016b6966b",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "75bac83b28a1bf07813cbaeb36842f89ea67d000fdb85ae10a78a50016b6966b",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/cloud.svg": {
+      "blob": "71f9ee28fd46b875c03057485c6c62679bd1e640",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/cloud.svg",
+      "sha256": "a46135154375f47f06dd9c92f8e333aceece933a147bdec15694b60ab3cf5fad",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "a46135154375f47f06dd9c92f8e333aceece933a147bdec15694b60ab3cf5fad",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/confused.svg": {
+      "blob": "21b4a112cd200b8f0afd1dc570b6003264217f48",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/confused.svg",
+      "sha256": "0ee47077da48637d3f849c83cc4a637c129eaf2f2e71ebd9d463fd84dad0361b",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0ee47077da48637d3f849c83cc4a637c129eaf2f2e71ebd9d463fd84dad0361b",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/head-static.svg": {
+      "blob": "f80c5ca28e9184873ced80b399460c3ad6eb96fc",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/head-static.svg",
+      "sha256": "e3469549796087e156b67df61d3b66268352e02d244262410df193091fc1a767",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e3469549796087e156b67df61d3b66268352e02d244262410df193091fc1a767",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/head.svg": {
+      "blob": "e12b78223c7dfbc947d8a5f93af5542763b12d4a",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/head.svg",
+      "sha256": "60f66e13eb5d3f1728164e9aa83bd2fe1ba952da8853be303f9790b2bbda79b8",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "60f66e13eb5d3f1728164e9aa83bd2fe1ba952da8853be303f9790b2bbda79b8",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/listening.svg": {
+      "blob": "56258514cc4b2073542463e695001bdb406a9045",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/listening.svg",
+      "sha256": "57494535d5b0092fde36389e9b7870f853cbc37e8686d109fb88554a62eb5922",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "57494535d5b0092fde36389e9b7870f853cbc37e8686d109fb88554a62eb5922",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/responding.svg": {
+      "blob": "8062ab3857fd94065debfa2a64ed7bea3dc76bfa",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/responding.svg",
+      "sha256": "fa3fc7e6a2d7943e4ad4af36e5db1ed0aa0ada1bbdaeedb9582583a1d7b21a35",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "fa3fc7e6a2d7943e4ad4af36e5db1ed0aa0ada1bbdaeedb9582583a1d7b21a35",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/resting.svg": {
+      "blob": "5e64a3585fe5eb2a42d0047a432626cf4c5638ec",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/resting.svg",
+      "sha256": "9525422eb8eee5731c2f95a39e9382faeb74f11ee5673f3abaa4b60e154668ee",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "9525422eb8eee5731c2f95a39e9382faeb74f11ee5673f3abaa4b60e154668ee",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/thinking.svg": {
+      "blob": "ac5de0ee11109ca2c8789a22aaf9df822fd9b59f",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/thinking.svg",
+      "sha256": "3280d7329938a66d9215e44fbab8409ca107648e4f25c983e6dc62538a19aa13",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "3280d7329938a66d9215e44fbab8409ca107648e4f25c983e6dc62538a19aa13",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome.svg": {
+      "blob": "4704128ad2c590e41b463627a9b3c6ac2019b128",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome.svg",
+      "sha256": "79604d9b95335e92f3453177a95ca1ed23e6e27020f5509bbb31c8e3d6509984",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "79604d9b95335e92f3453177a95ca1ed23e6e27020f5509bbb31c8e3d6509984",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome/ahoge.svg": {
+      "blob": "a1bcf5c94775774152a5ff785504cd9895e035cd",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/ahoge.svg",
+      "sha256": "5649fa347eb9c7151424c15cd058992bd9ddc4499e19d1907fe7be60d9779f19",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "5649fa347eb9c7151424c15cd058992bd9ddc4499e19d1907fe7be60d9779f19",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome/bangs.svg": {
+      "blob": "b3ddbbf585dc221c7fbd29e8481fe835a0487988",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/bangs.svg",
+      "sha256": "789adb525c4fae9a50588275f4c4c5da9c0b664d75970805ba25989e033b15a9",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "789adb525c4fae9a50588275f4c4c5da9c0b664d75970805ba25989e033b15a9",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome/body.svg": {
+      "blob": "329ed889223d8e3583854ccf7dd10656d8e75885",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/body.svg",
+      "sha256": "5fb4da412e51b013e9b637a941366a22d8d7d91050b05262d914225d86f012c4",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "5fb4da412e51b013e9b637a941366a22d8d7d91050b05262d914225d86f012c4",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome/hair-back.svg": {
+      "blob": "27b8af1109fe7557de629366e5e21f6ac2eed78a",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/hair-back.svg",
+      "sha256": "d1b7aaaa5d742819cc3921fcca39e7fe22acb6ac4c24491c1d537618f6817308",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "d1b7aaaa5d742819cc3921fcca39e7fe22acb6ac4c24491c1d537618f6817308",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome/hair-left.svg": {
+      "blob": "42318e865243eacfcd527ec269a22019e86dfda3",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/hair-left.svg",
+      "sha256": "bcee3b496d6feb8452afaaddff2740659071262f5db884fabca3ae257e54fa19",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "bcee3b496d6feb8452afaaddff2740659071262f5db884fabca3ae257e54fa19",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome/hair-right.svg": {
+      "blob": "40e4dc985d5318217430f27339524bc106697a5f",
+      "path": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/hair-right.svg",
+      "sha256": "0ac62b6f22331af0428653512f5271813baf16c77326cbcb07948301f7673f18",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0ac62b6f22331af0428653512f5271813baf16c77326cbcb07948301f7673f18",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/appbar/AppBarContent.qml": {
-      "blob": "8ffac47d118116e72345235034dd9082caae37d6",
+      "blob": "02e02b6a8e43005106365ec18718f35379b8cf3c",
       "path": "src/home/.config/quickshell/hakuspace/components/appbar/AppBarContent.qml",
-      "sha256": "8fba05c59f4e685d55696e2889919d75de153c830ca3884bb523deae710db07c",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "8fba05c59f4e685d55696e2889919d75de153c830ca3884bb523deae710db07c",
+      "sha256": "45c49e1ca7d4f379cd5d7787753374a8de04c1786f308ce434c813ef471cffe5",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "45c49e1ca7d4f379cd5d7787753374a8de04c1786f308ce434c813ef471cffe5",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/appbar/AppBarMenuContent.qml": {
-      "blob": "76dbcb94832527197e477a36cb2a4ffe61c7ba54",
+      "blob": "79d01e3a80576c081dec141f568d85f98e88de45",
       "path": "src/home/.config/quickshell/hakuspace/components/appbar/AppBarMenuContent.qml",
-      "sha256": "032e31a7cbd3bdb229c21b4193e1f885b90aec41047bac961a44299846d6de45",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "032e31a7cbd3bdb229c21b4193e1f885b90aec41047bac961a44299846d6de45",
+      "sha256": "c7693b2bfdee2dc56409c1b1596183c7119d8c6b0ebe4d7fd002a8b259850a60",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "c7693b2bfdee2dc56409c1b1596183c7119d8c6b0ebe4d7fd002a8b259850a60",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/appbar/AppBarPreviewStrip.qml": {
+      "blob": "663577ad4d1538ab59c6388be5aa15f48c474197",
+      "path": "src/home/.config/quickshell/hakuspace/components/appbar/AppBarPreviewStrip.qml",
+      "sha256": "d77fbad6acb4320d4608edfca250ebade12dbd5532d5c788f0a26bc7be65fb9a",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "d77fbad6acb4320d4608edfca250ebade12dbd5532d5c788f0a26bc7be65fb9a",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/appbar/AppBarTooltip.qml": {
-      "blob": "3ba7a8d95059d5ff62c5112cb5256df1e5e86de8",
+      "blob": "5111daff38d851eaa88a92d03c1a0bf2324fb3be",
       "path": "src/home/.config/quickshell/hakuspace/components/appbar/AppBarTooltip.qml",
-      "sha256": "0e7bd07d0af0f608a2377a10244b8a2162fb6f91d0daf6a84e91fd9e0fa24473",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "0e7bd07d0af0f608a2377a10244b8a2162fb6f91d0daf6a84e91fd9e0fa24473",
+      "sha256": "1f431f20fe32b5fec785ca2fbb1a53d11d5ecfbd66fbc2c113a8f8e8cc8e44bf",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "1f431f20fe32b5fec785ca2fbb1a53d11d5ecfbd66fbc2c113a8f8e8cc8e44bf",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/appbar/AppBarWindowCard.qml": {
+      "blob": "4fe7fab78466d6f926a6d4bd0d578e747559133e",
+      "path": "src/home/.config/quickshell/hakuspace/components/appbar/AppBarWindowCard.qml",
+      "sha256": "85690ea762e26af2bc8097f6d6b45def0b73e2691c81867fefedda5d534deb54",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "85690ea762e26af2bc8097f6d6b45def0b73e2691c81867fefedda5d534deb54",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/bar/LeftBarGeometry.js": {
@@ -305,11 +809,11 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/bar/LeftStatusModules.qml": {
-      "blob": "15ef99e145ecfea131c298b12ee9609914512514",
+      "blob": "918d7c54a20830aaac8d071a57f8508800f08df2",
       "path": "src/home/.config/quickshell/hakuspace/components/bar/LeftStatusModules.qml",
-      "sha256": "9d1ea58084e6529d3653980a88ab2c4eb7afd208ea20d3c288f4f2dfdc6b375e",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "9d1ea58084e6529d3653980a88ab2c4eb7afd208ea20d3c288f4f2dfdc6b375e",
+      "sha256": "d210ce7bc6b9af5ce52b2fb7e16c8659c1048c5eac56a683cea5bb4f99eb773b",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "d210ce7bc6b9af5ce52b2fb7e16c8659c1048c5eac56a683cea5bb4f99eb773b",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/bar/LevelOsdBridge.qml": {
@@ -321,51 +825,43 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/bar/StatusModules.qml": {
-      "blob": "42e9219693d3a6485e7b70567451c861b3eb08ab",
+      "blob": "3d4f5c5f968de8da8777318c1a050eb6bc9e5057",
       "path": "src/home/.config/quickshell/hakuspace/components/bar/StatusModules.qml",
-      "sha256": "0cd613068e467afa00b9300fca64725ef9f8265d394a4004a0f63cc20d089dc3",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "0cd613068e467afa00b9300fca64725ef9f8265d394a4004a0f63cc20d089dc3",
+      "sha256": "59251ebbb2bbb91f81e31923e9937eb7e1b84d0e31a2552cc2a59dc7135d4108",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "59251ebbb2bbb91f81e31923e9937eb7e1b84d0e31a2552cc2a59dc7135d4108",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/bar/TrayMenuController.qml": {
-      "blob": "0f583a881d080f60f2daa7084c3b452d05992eb0",
+      "blob": "be941e56f20fb011afe3b72a2320a0d1a10022f4",
       "path": "src/home/.config/quickshell/hakuspace/components/bar/TrayMenuController.qml",
-      "sha256": "86236a7a301c8339a028ed2c4cb5f73096cc696e3cf6ea8c149f5545498b95a4",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "86236a7a301c8339a028ed2c4cb5f73096cc696e3cf6ea8c149f5545498b95a4",
+      "sha256": "8dd766e76f2fa4f6db49b9be3e075246259521f1fa81a4ef040fbcc4410eb834",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "8dd766e76f2fa4f6db49b9be3e075246259521f1fa81a4ef040fbcc4410eb834",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/base/FlarePanelWindow.qml": {
-      "blob": "acdb89fcda9420c907b6129a8ae086a63217de26",
+      "blob": "d0f212dfb9ed3ced00819c503d4258bf3a2c748f",
       "path": "src/home/.config/quickshell/hakuspace/components/base/FlarePanelWindow.qml",
-      "sha256": "4f8c55b049df3e02d65046af5de255e8e7b997eadc1096b5973cc98400daa8d1",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "4f8c55b049df3e02d65046af5de255e8e7b997eadc1096b5973cc98400daa8d1",
+      "sha256": "eca7a48b1cfa68de8f8cea81a134a923847e9c1a8c3156472833ca9853cef7d3",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "eca7a48b1cfa68de8f8cea81a134a923847e9c1a8c3156472833ca9853cef7d3",
       "upstream": "hakuimaku/hakuspace"
     },
-    "qml/hakuspace/components/base/HButton.qml": {
-      "blob": "47ce8ce8ede8165d7b337e1f955fc9e3495fc991",
-      "path": "src/home/.config/quickshell/hakuspace/components/base/HButton.qml",
-      "sha256": "55ad27d08366a05d5176b7cec5003d146977ca78f3ee7f72a427296125292e4d",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "55ad27d08366a05d5176b7cec5003d146977ca78f3ee7f72a427296125292e4d",
+    "qml/hakuspace/components/base/FloatingTooltip.qml": {
+      "blob": "4f39f05b01454d276a862ebf3af17f26d242ab63",
+      "path": "src/home/.config/quickshell/hakuspace/components/base/FloatingTooltip.qml",
+      "sha256": "279c33fd02c1d6f7c1186c29fe0e1986b1b9c191e5f034ffbbd8f106a61c1921",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "279c33fd02c1d6f7c1186c29fe0e1986b1b9c191e5f034ffbbd8f106a61c1921",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/base/HDrawer.qml": {
-      "blob": "28df6ef6562524610942982bbd385dfcf7690567",
+      "blob": "2c4004bfc16b35f4bf46ed6675223b83dabec296",
       "path": "src/home/.config/quickshell/hakuspace/components/base/HDrawer.qml",
-      "sha256": "cae40c779ac7401a483fc6b452f43380b593300e21f1804fc05c9e814dccef32",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "cae40c779ac7401a483fc6b452f43380b593300e21f1804fc05c9e814dccef32",
-      "upstream": "hakuimaku/hakuspace"
-    },
-    "qml/hakuspace/components/base/HPanel.qml": {
-      "blob": "4d9d78f4c86b2791bbc3f2e2a11c1f98c13a8b8b",
-      "path": "src/home/.config/quickshell/hakuspace/components/base/HPanel.qml",
-      "sha256": "e276beee4e95174927a27d54b16b566abe40ed6657b37e83a7fd582b722936ba",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "e276beee4e95174927a27d54b16b566abe40ed6657b37e83a7fd582b722936ba",
+      "sha256": "698e9ecbce34b057b6baf5e3d2f50783cd7e80b9510cca532b4b3ad3c9bf6788",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "698e9ecbce34b057b6baf5e3d2f50783cd7e80b9510cca532b4b3ad3c9bf6788",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/base/HTooltip.qml": {
@@ -401,19 +897,19 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/base/MenuPage.qml": {
-      "blob": "d22bfe01814b4a5a40b26a3f2c24809eeeebdcd2",
+      "blob": "917868d679df680ec1d81c845b00a765348a7231",
       "path": "src/home/.config/quickshell/hakuspace/components/base/MenuPage.qml",
-      "sha256": "919fe6e6708fc33b4503d411113a0c6026bc32855e66ddb111d18b8f75c9e6e5",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "919fe6e6708fc33b4503d411113a0c6026bc32855e66ddb111d18b8f75c9e6e5",
+      "sha256": "a0d5ba961e7e7b183a8ab1aef14e201189a6ae9eab14bd255774e2f89df8b27e",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "a0d5ba961e7e7b183a8ab1aef14e201189a6ae9eab14bd255774e2f89df8b27e",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/base/SafeZoneController.qml": {
-      "blob": "dcfcba29c8d27d6b90c988b04fef656d774cdc1e",
+      "blob": "e6b8a10bc422b5a00975d3fc44c20781cb24e060",
       "path": "src/home/.config/quickshell/hakuspace/components/base/SafeZoneController.qml",
-      "sha256": "3b3793786640e0fd8698f4f698c6474c1515951080c52d0f327ec9a3b859c284",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "3b3793786640e0fd8698f4f698c6474c1515951080c52d0f327ec9a3b859c284",
+      "sha256": "c12a120bd4bdfbaa2cb57f83fc4c1878511c4727fad034a1c296c00967d4b5e3",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "c12a120bd4bdfbaa2cb57f83fc4c1878511c4727fad034a1c296c00967d4b5e3",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/base/SafeZoneDebugOverlay.qml": {
@@ -433,43 +929,43 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/base/TooltipLayer.qml": {
-      "blob": "13d5b67a079917eb76bfa52a412e895e78af0638",
+      "blob": "b62d699dcda6929825794106b1e3680c4eb81324",
       "path": "src/home/.config/quickshell/hakuspace/components/base/TooltipLayer.qml",
-      "sha256": "1f303ef98611363b9ce387e96a5183def990562ba59866521b17c17a828bf965",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "1f303ef98611363b9ce387e96a5183def990562ba59866521b17c17a828bf965",
+      "sha256": "dffa63517bb8a8b333c8057f9a3ae25dafb040351bbd343b434662e950794844",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "dffa63517bb8a8b333c8057f9a3ae25dafb040351bbd343b434662e950794844",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dashboard/DashboardAgendaCard.qml": {
-      "blob": "8fbe2972fb5dc95c75669ebed0ce00b463ab8601",
+      "blob": "340d5ab627cceeb40f7a74f2d1135580bb7c11ee",
       "path": "src/home/.config/quickshell/hakuspace/components/dashboard/DashboardAgendaCard.qml",
-      "sha256": "dedad4b18329e452c46ea733ae5fdf7beb6173347738895bd1413f31c851d77b",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "dedad4b18329e452c46ea733ae5fdf7beb6173347738895bd1413f31c851d77b",
+      "sha256": "35ee4afe140b27fe305fdb8008e551279c642f818f97c85cdac8e895aff89157",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "35ee4afe140b27fe305fdb8008e551279c642f818f97c85cdac8e895aff89157",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dashboard/DashboardAvatar.qml": {
-      "blob": "9c4bec6bfec3ccfc16c678ee5a9559a466a7fe00",
+      "blob": "3dd333e834303f9710c10b7b9f22262b32a5e95b",
       "path": "src/home/.config/quickshell/hakuspace/components/dashboard/DashboardAvatar.qml",
-      "sha256": "a313c8e61c6d3e6bbfc132920809a4470bd96f11cb13068d254a8fd8a2b9af6e",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "a313c8e61c6d3e6bbfc132920809a4470bd96f11cb13068d254a8fd8a2b9af6e",
+      "sha256": "5defe10695298d66ed5b4374387c968de1a62f51419ddbe7f466e16bce6c669e",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "5defe10695298d66ed5b4374387c968de1a62f51419ddbe7f466e16bce6c669e",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dashboard/DashboardBioWidget.qml": {
-      "blob": "f2891affeaff05866b1e1aef7282212a48b5fd6a",
+      "blob": "9da222266c5ad82e8bf0655540f7562333966c2e",
       "path": "src/home/.config/quickshell/hakuspace/components/dashboard/DashboardBioWidget.qml",
-      "sha256": "c9dc7c10877f1c57f5021b7734866a1d2d82bd78faa3692fe878fdfd22c1ff08",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "c9dc7c10877f1c57f5021b7734866a1d2d82bd78faa3692fe878fdfd22c1ff08",
+      "sha256": "a70d57e73955cb8e08b8378e05a93bf4a7af07775c5335aaf1b18b024f20b84e",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "a70d57e73955cb8e08b8378e05a93bf4a7af07775c5335aaf1b18b024f20b84e",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dashboard/DashboardCalendarWidget.qml": {
-      "blob": "705e1236ecc6a14029617fae894fbf71c0c899e9",
+      "blob": "b005e6c4111674bb9e03a6d39a406aef51d8e9fc",
       "path": "src/home/.config/quickshell/hakuspace/components/dashboard/DashboardCalendarWidget.qml",
-      "sha256": "df889d016eb36232bb29f8e44ba859d49f79c41c5079f04be4fb2945d2287a91",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "df889d016eb36232bb29f8e44ba859d49f79c41c5079f04be4fb2945d2287a91",
+      "sha256": "7d4a5496321823df2d64211f2bbdf0ced6ce4ba047c2a22f52dc68d6de08229c",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "7d4a5496321823df2d64211f2bbdf0ced6ce4ba047c2a22f52dc68d6de08229c",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dashboard/DashboardCavaWave.qml": {
@@ -481,19 +977,19 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dashboard/DashboardClockCard.qml": {
-      "blob": "9b6f46367a756c9546e5c363f769e3439f92544b",
+      "blob": "571a9ba77ed5cfb6bba0028a8bae57d4f8e1af4e",
       "path": "src/home/.config/quickshell/hakuspace/components/dashboard/DashboardClockCard.qml",
-      "sha256": "f7b7f28cd5f665c8ab992ef2758c254cb7e330b425e81bdbe77c3c3bdd146331",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "f7b7f28cd5f665c8ab992ef2758c254cb7e330b425e81bdbe77c3c3bdd146331",
+      "sha256": "55fd693f91a26dc7efb940f36003d538cc119f26263e7a1543b71bc9e45e2b93",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "55fd693f91a26dc7efb940f36003d538cc119f26263e7a1543b71bc9e45e2b93",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dashboard/DashboardDeviceHubWidget.qml": {
-      "blob": "ce33ea2653d1fee2272f6bd95f84b9f9175054e4",
+      "blob": "5e4d7ddc8b50f6bf84eeba6a75220967ccb4efb9",
       "path": "src/home/.config/quickshell/hakuspace/components/dashboard/DashboardDeviceHubWidget.qml",
-      "sha256": "d1e312e16307a72e8c93f04036dffe22f7eff327630c132a08e5df7c9a39547a",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "d1e312e16307a72e8c93f04036dffe22f7eff327630c132a08e5df7c9a39547a",
+      "sha256": "02f031945dc070bc5d9c1d3f4d2aa99f1c3277ce5ab257afd5bab51f1989e36f",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "02f031945dc070bc5d9c1d3f4d2aa99f1c3277ce5ab257afd5bab51f1989e36f",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dashboard/DashboardFlareSurface.qml": {
@@ -505,19 +1001,19 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dashboard/DashboardMediaCard.qml": {
-      "blob": "4c3c6ae5a6411f96624130150d578064403c74ef",
+      "blob": "90725416cdf5740558ca677ebf7bf1ede5c87ff4",
       "path": "src/home/.config/quickshell/hakuspace/components/dashboard/DashboardMediaCard.qml",
-      "sha256": "dfa4b4ce9d529b9718f47b4f9bbcb0775c11e5ed46a2ffa5219d635232d9bbc0",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "dfa4b4ce9d529b9718f47b4f9bbcb0775c11e5ed46a2ffa5219d635232d9bbc0",
+      "sha256": "843d46b8bc1ba62e94ecbf578927a5536a1a82cb7c4986d117b76fa4daba3253",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "843d46b8bc1ba62e94ecbf578927a5536a1a82cb7c4986d117b76fa4daba3253",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dashboard/DashboardProfileRail.qml": {
-      "blob": "64152b728880f0bb07bd21d99f48b6df0b2de7bf",
+      "blob": "4632aa5079cfbc703807c2b46ccf5756afb5d216",
       "path": "src/home/.config/quickshell/hakuspace/components/dashboard/DashboardProfileRail.qml",
-      "sha256": "e921affa15d8bfc1a3ae3756422891865db6b7508f8119a89454448f83e2836a",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "e921affa15d8bfc1a3ae3756422891865db6b7508f8119a89454448f83e2836a",
+      "sha256": "5d616d54678186ff1eb0412939cca1c482cfc7bb00348d85810b6ec6eb0db8d6",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "5d616d54678186ff1eb0412939cca1c482cfc7bb00348d85810b6ec6eb0db8d6",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dashboard/DashboardSurface.qml": {
@@ -529,27 +1025,195 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dashboard/DashboardTooltipLayer.qml": {
-      "blob": "123411dad0abad87ae96f7db4a16413d9f3b1f35",
+      "blob": "d144209314fe6737ed91a0aa9ddfd5eb8cfb0f2b",
       "path": "src/home/.config/quickshell/hakuspace/components/dashboard/DashboardTooltipLayer.qml",
-      "sha256": "e4d4560793dc785148a5926eeec00f24dee65544b04109034223a63beb95671c",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "e4d4560793dc785148a5926eeec00f24dee65544b04109034223a63beb95671c",
+      "sha256": "a23fe61beda3bb4290e2819d47495d63ae0b8c36a61017f1b7b266c282b3b558",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "a23fe61beda3bb4290e2819d47495d63ae0b8c36a61017f1b7b266c282b3b558",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dashboard/DashboardWidgetHost.qml": {
-      "blob": "0937895cd71f81951ae4be09b967ea11aee0ffdb",
+      "blob": "791d580030364b99cc12de4f99cd14debe073cf8",
       "path": "src/home/.config/quickshell/hakuspace/components/dashboard/DashboardWidgetHost.qml",
-      "sha256": "74d8cbb70da277f72b5a4161c8439b7dd694fc2dac8180c385533389359d7d04",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "74d8cbb70da277f72b5a4161c8439b7dd694fc2dac8180c385533389359d7d04",
+      "sha256": "3d20c74a16859bf3a38ae7384f7b4b442d9a08024ac45071b3ba7d0bfebccfbd",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "3d20c74a16859bf3a38ae7384f7b4b442d9a08024ac45071b3ba7d0bfebccfbd",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/DesktopWidgetDrawerContent.qml": {
+      "blob": "613c1c7f7a94ecd06666660be00640853b4eb7cd",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/DesktopWidgetDrawerContent.qml",
+      "sha256": "65283a96450c0766a8140a575a28592d24f409ab15b800b0d9c64bb60a163f9d",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "65283a96450c0766a8140a575a28592d24f409ab15b800b0d9c64bb60a163f9d",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/DesktopWidgetFrame.qml": {
+      "blob": "37626e78830c5c663e5133214c73ed894a9f9e1b",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/DesktopWidgetFrame.qml",
+      "sha256": "c5d9450dc6c88e1a80b8b28561cb9f97d2a8b2b44c71aca084cad78069e3695a",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "c5d9450dc6c88e1a80b8b28561cb9f97d2a8b2b44c71aca084cad78069e3695a",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/DesktopWidgetPreview.qml": {
+      "blob": "8b53cdf3226527e3fee53df7a29ceaa8304e16b8",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/DesktopWidgetPreview.qml",
+      "sha256": "fb1c2ff75dab8b916134094aea2e055c0c07b1f5adc53b9bd23c1de109d3c015",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "fb1c2ff75dab8b916134094aea2e055c0c07b1f5adc53b9bd23c1de109d3c015",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/DesktopWidgetsWindow.qml": {
+      "blob": "1306f9a620ee9ddfd41c60c2f140d1bd4faae22c",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/DesktopWidgetsWindow.qml",
+      "sha256": "857b4866668bc5f3945d9a1371d8d89b4d4d5f398cbfc77906f99845f7d50da9",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "857b4866668bc5f3945d9a1371d8d89b4d4d5f398cbfc77906f99845f7d50da9",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopAudioWidget.qml": {
+      "blob": "0764a0ce3f7d41590f559d9dd594b1ac285b4e37",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopAudioWidget.qml",
+      "sha256": "159288495ea07c56d0040452fa4b86d2a35b97d4c03c489efc4d482ffcaa2c32",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "159288495ea07c56d0040452fa4b86d2a35b97d4c03c489efc4d482ffcaa2c32",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopBluetoothWidget.qml": {
+      "blob": "1b1aa61cafade47e60093df703239aa540f6e488",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopBluetoothWidget.qml",
+      "sha256": "0221cbfb5818792bcf31280ceca6c4f99cabfbdc55fcfb9c39b2485d1a471806",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0221cbfb5818792bcf31280ceca6c4f99cabfbdc55fcfb9c39b2485d1a471806",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopCalendarWidget.qml": {
+      "blob": "dd5cf51e7f404823679c1ba1ebaf6b6efbbe2d20",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopCalendarWidget.qml",
+      "sha256": "e4f23a14c10cf9d428f69a9b4a203c200b572bb98fe97ac3ced0c4c2652ea26c",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e4f23a14c10cf9d428f69a9b4a203c200b572bb98fe97ac3ced0c4c2652ea26c",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopCavaFramelessWidget.qml": {
+      "blob": "aab9a231acdf65bfb23eec4052ffbb826f8c1e52",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopCavaFramelessWidget.qml",
+      "sha256": "9e933c7ff82c0cacf9544639561912a624ce09628d06ff637afc5be1fdaa889d",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "9e933c7ff82c0cacf9544639561912a624ce09628d06ff637afc5be1fdaa889d",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopCavaWidget.qml": {
+      "blob": "adcaac41418254495eb78c132d97757198462d67",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopCavaWidget.qml",
+      "sha256": "a419df6209d86be5390c8e7f53d13034dea8a5757779b782d84443696b9abdc7",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "a419df6209d86be5390c8e7f53d13034dea8a5757779b782d84443696b9abdc7",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopClockFramelessWidget.qml": {
+      "blob": "c16754809e00787566ad191919e2c28e70338ad4",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopClockFramelessWidget.qml",
+      "sha256": "66a746d689c8b6d424050f6fd7d7155c4a5cdf9b00ca7e5fe9cca000b32838b1",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "66a746d689c8b6d424050f6fd7d7155c4a5cdf9b00ca7e5fe9cca000b32838b1",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopClockOnlyWidget.qml": {
+      "blob": "a5af8ff6a554b6384a888f7b6c6f8311e1103b8b",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopClockOnlyWidget.qml",
+      "sha256": "3639b8529e0db0b60786a0b1c95bc598fe128be85ab8c149d6b6c27ca556c490",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "3639b8529e0db0b60786a0b1c95bc598fe128be85ab8c149d6b6c27ca556c490",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopClockWidget.qml": {
+      "blob": "5391a12afaf80528cc82073995b86c2344e58793",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopClockWidget.qml",
+      "sha256": "1af45ecbfac94331d0b2846564c1736438692c5d80cc835d2970e8e4594f27cc",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "1af45ecbfac94331d0b2846564c1736438692c5d80cc835d2970e8e4594f27cc",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopCompactTile.qml": {
+      "blob": "9a4aa63ec117b77c691129b8296dd3d563e88056",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopCompactTile.qml",
+      "sha256": "68ae69fb00e06d9c93b9164aecc2f84876b00fe508372b501db04b68ee841c43",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "68ae69fb00e06d9c93b9164aecc2f84876b00fe508372b501db04b68ee841c43",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopDndWidget.qml": {
+      "blob": "8b2c34b5d41a87fe5713e3311562bd912a3ae0fd",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopDndWidget.qml",
+      "sha256": "0547e2af5d51ef1f55841987a76bb4e860afdc88e0f775e99e6ec35200495f76",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0547e2af5d51ef1f55841987a76bb4e860afdc88e0f775e99e6ec35200495f76",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopLogoWidget.qml": {
+      "blob": "f3153ed9e1df0783e1f343465406ce590abad84e",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopLogoWidget.qml",
+      "sha256": "b756c1de869c2f9f96baa6bd99fdbf633097a5d70582587560594be530204c5c",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "b756c1de869c2f9f96baa6bd99fdbf633097a5d70582587560594be530204c5c",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopMediaWidget.qml": {
+      "blob": "543a8a9bd6ecfa756bf2c19cd97598eee1088b71",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopMediaWidget.qml",
+      "sha256": "fadbf946400bb901550c9d14ba24a62bd76a0e8c64ff264fd810af8d67393e77",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "fadbf946400bb901550c9d14ba24a62bd76a0e8c64ff264fd810af8d67393e77",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopPerformanceWidget.qml": {
+      "blob": "8b36bdd92f1f09ae841175bf1e36740146d83862",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopPerformanceWidget.qml",
+      "sha256": "555eb601d68469aa2f7929d8b92ed9b0da958835e284254f35e18ecf0d0d1d4e",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "555eb601d68469aa2f7929d8b92ed9b0da958835e284254f35e18ecf0d0d1d4e",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopPowerProfileWidget.qml": {
+      "blob": "8ad0e7bb1571c4b44bd17328325063188cb72f91",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopPowerProfileWidget.qml",
+      "sha256": "d2bfb63528a63da92d6fefc95406f140dfaa559b3aa87ada66edfba549b87fda",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "d2bfb63528a63da92d6fefc95406f140dfaa559b3aa87ada66edfba549b87fda",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopStickyNoteWidget.qml": {
+      "blob": "3ff748c85a0253d88f23778fc2b1181421e7d64a",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopStickyNoteWidget.qml",
+      "sha256": "1587d70c29d893731d37d8b76f57d8b6b8e30bb29df3f6f4429a549fdfbbfeac",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "1587d70c29d893731d37d8b76f57d8b6b8e30bb29df3f6f4429a549fdfbbfeac",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopStorageWidget.qml": {
+      "blob": "bf0865c10a64d811f696ffeb9dc81a5bf1ecf25f",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopStorageWidget.qml",
+      "sha256": "ab1852787fcafb137f101bc46742f5bb4726f9eeae6754cf0d874d5925c85862",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "ab1852787fcafb137f101bc46742f5bb4726f9eeae6754cf0d874d5925c85862",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/desktop/widgets/DesktopWifiWidget.qml": {
+      "blob": "26b2094b4d373ac065137420ef71e36b424ca097",
+      "path": "src/home/.config/quickshell/hakuspace/components/desktop/widgets/DesktopWifiWidget.qml",
+      "sha256": "6e290d359fdeec632f18680d36930fe3f2ff079e697d235483ecfe0b119b3b7e",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "6e290d359fdeec632f18680d36930fe3f2ff079e697d235483ecfe0b119b3b7e",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dock/DockFlareSurface.qml": {
-      "blob": "ec5c60e098759ec68bbfde7e426661a4d45e1487",
+      "blob": "2c45eb7bdf8d0cb9c8b8a31392cfae3cbbc34754",
       "path": "src/home/.config/quickshell/hakuspace/components/dock/DockFlareSurface.qml",
-      "sha256": "7c6cb297529aaefb025f52be6aac2348f787bc9ebad76c69f58a1ae486eb2778",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "7c6cb297529aaefb025f52be6aac2348f787bc9ebad76c69f58a1ae486eb2778",
+      "sha256": "9091e49a0c63c3297739c3f2968bd37b623ed84e7a74688dd53515f952b4834a",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "9091e49a0c63c3297739c3f2968bd37b623ed84e7a74688dd53515f952b4834a",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dock/DockGeometry.js": {
@@ -569,11 +1233,11 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dock/DockItem.qml": {
-      "blob": "57e00e0105b26b7d3f95ebfcb43261870144e7ef",
+      "blob": "0436acaaaeae696f60b4886de94453238ded0dfe",
       "path": "src/home/.config/quickshell/hakuspace/components/dock/DockItem.qml",
-      "sha256": "638f7dabaab183019e28e269c523c9fb81c518df68cd89415b18078fbab6d93b",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "638f7dabaab183019e28e269c523c9fb81c518df68cd89415b18078fbab6d93b",
+      "sha256": "2c78fe0f4b31178ba5036cbd21e5ac6ede988b3dd1c46bf7621a27641d3e48b6",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "2c78fe0f4b31178ba5036cbd21e5ac6ede988b3dd1c46bf7621a27641d3e48b6",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/dock/DockMorph.qml": {
@@ -585,19 +1249,19 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/editor/EditorToolButton.qml": {
-      "blob": "8ba9aa68b2a0a6c2d7db9294e5d93402e135c843",
+      "blob": "dd8c571f7adcb67adb0c8eab62097cb707a62f2c",
       "path": "src/home/.config/quickshell/hakuspace/components/editor/EditorToolButton.qml",
-      "sha256": "9527aad884ca508f1c87786f87eebb09ef4062feb23faa08ba54d1d76b3cceff",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "9527aad884ca508f1c87786f87eebb09ef4062feb23faa08ba54d1d76b3cceff",
+      "sha256": "eda61d6126b9f315520345faa43155a1cf41332e4884d24beb98c324307d9099",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "eda61d6126b9f315520345faa43155a1cf41332e4884d24beb98c324307d9099",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/editor/MarkdownEditor.qml": {
-      "blob": "6006fb10dfba4df0d0c580b663306dde68b92ebc",
+      "blob": "ecf8e50c950dd15d095afa87227d25bd8433b2de",
       "path": "src/home/.config/quickshell/hakuspace/components/editor/MarkdownEditor.qml",
-      "sha256": "b495db29c36f1b980788c49aca7443ecbf8b4a6d9b0bfb33137053378231589a",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "b495db29c36f1b980788c49aca7443ecbf8b4a6d9b0bfb33137053378231589a",
+      "sha256": "707da2eb64791415ffc809685b9ddda359f276134eddc04102691223b2abd40b",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "707da2eb64791415ffc809685b9ddda359f276134eddc04102691223b2abd40b",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/editor/PlainTextEditOps.js": {
@@ -641,59 +1305,75 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/flare/FlareMorph.qml": {
-      "blob": "963a84437219208526d267e8116fd8a24bb3c313",
+      "blob": "64dea824d3b0736434a37932b3be410534ced4af",
       "path": "src/home/.config/quickshell/hakuspace/components/flare/FlareMorph.qml",
-      "sha256": "1adb27e41d6644d52638548368a4019cdaa1d55fce6602d62f677fa57635d257",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "1adb27e41d6644d52638548368a4019cdaa1d55fce6602d62f677fa57635d257",
+      "sha256": "2e55ee8445175e39e7dd0c092c01be62dfb471ff58bee499575189a5274f06d8",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "2e55ee8445175e39e7dd0c092c01be62dfb471ff58bee499575189a5274f06d8",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/flare/FlareSurface.qml": {
-      "blob": "7d43f969f354152214cb7e0548b50f7ab53cdf97",
+      "blob": "fa44384509d4f6362a260d651ab389f4c1584879",
       "path": "src/home/.config/quickshell/hakuspace/components/flare/FlareSurface.qml",
-      "sha256": "9ac1c62bb9aa5ab9440e73060bf2db727fdee8b4fefd9eb31a3a440e0581b6e6",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "9ac1c62bb9aa5ab9440e73060bf2db727fdee8b4fefd9eb31a3a440e0581b6e6",
+      "sha256": "d78f4b36a74625e874e94243a0f0bb0bd809a463ecd3ae2fae37de4e55cd58f6",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "d78f4b36a74625e874e94243a0f0bb0bd809a463ecd3ae2fae37de4e55cd58f6",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/hakumenu/ControlSlider.qml": {
+      "blob": "0304fcc945aeb13267c292c795a56224a35adaa7",
+      "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/ControlSlider.qml",
+      "sha256": "d185e0a17ab03777b0aa8bba54f88ff01fbb9f0b14908aad062ea9968e3f5c6d",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "d185e0a17ab03777b0aa8bba54f88ff01fbb9f0b14908aad062ea9968e3f5c6d",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/hakumenu/ControlTooltip.qml": {
+      "blob": "9b8a724b088513282009330b520a145ff821eb0e",
+      "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/ControlTooltip.qml",
+      "sha256": "e737741e03e3b232c4b1d86948d66b0b81cb896d2e338bc7919a4000b512fb83",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e737741e03e3b232c4b1d86948d66b0b81cb896d2e338bc7919a4000b512fb83",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/hakumenu/DrunList.qml": {
-      "blob": "142dc21b2976759df1969f9a3075f6b89027bbfe",
+      "blob": "94e9102f54d4141c67500da6cfeae4bc03c40cb4",
       "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/DrunList.qml",
-      "sha256": "9e388ea25db8b85e92f0c77044fb926239cbafdae9dec682343cf16db070e5b5",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "9e388ea25db8b85e92f0c77044fb926239cbafdae9dec682343cf16db070e5b5",
+      "sha256": "4914cff4e4713911d502a6f92bb2c4bafa656d43abd50d6f56ede76c2adc4032",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "4914cff4e4713911d502a6f92bb2c4bafa656d43abd50d6f56ede76c2adc4032",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/hakumenu/GeneralDivider.qml": {
-      "blob": "04f1046830d7b89cf40143f8fe6da25d13cb0ae7",
+      "blob": "67e89041930b056e2940a5c3e32bd39636694344",
       "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/GeneralDivider.qml",
-      "sha256": "6163dd22462f35000dde6a1683992b8980ea6b4deb4f0453fd39ebdd9412fd6c",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "6163dd22462f35000dde6a1683992b8980ea6b4deb4f0453fd39ebdd9412fd6c",
+      "sha256": "e9a118d93391c0d2916cf60761fcd1bb501ea11f5f0345b695d6b5affbfcb291",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e9a118d93391c0d2916cf60761fcd1bb501ea11f5f0345b695d6b5affbfcb291",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/hakumenu/GeneralItemEditor.qml": {
-      "blob": "17cd6a398eccc006a93e0cd91fade196035bcbbc",
+      "blob": "cc45871ead336b3f85891360bc079de8af41c80c",
       "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/GeneralItemEditor.qml",
-      "sha256": "4ab155f065c0580f1794bc50a34f5e171643ac9b3f647171dc7fd4c77b088c8f",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "4ab155f065c0580f1794bc50a34f5e171643ac9b3f647171dc7fd4c77b088c8f",
+      "sha256": "bbbc109e82c72be1e6c04fb70a3c226e6fde36c2801f6b8fab4b8735c33062f1",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "bbbc109e82c72be1e6c04fb70a3c226e6fde36c2801f6b8fab4b8735c33062f1",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/hakumenu/GeneralList.qml": {
-      "blob": "53b690c32d01d0e02c8b68dea3e9d49c17d89203",
+      "blob": "7cd377176399c53e993976bafd2d62e4f5495f38",
       "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/GeneralList.qml",
-      "sha256": "e146c28b6f09b3ba918cc3485f958fa2905e3284b3d67d80a90e1cc4f1b4cb40",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "e146c28b6f09b3ba918cc3485f958fa2905e3284b3d67d80a90e1cc4f1b4cb40",
+      "sha256": "774f367439b9a4cb82f47169068ee97efe0a969368bd0060f3636149849ee70c",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "774f367439b9a4cb82f47169068ee97efe0a969368bd0060f3636149849ee70c",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/hakumenu/HakuMenuAttachedFlare.qml": {
-      "blob": "f06f344a528dfe430891a24ce55edd2382b4c4dc",
+      "blob": "e1d4f4a3807160b9e10df6e2ab9492aa29c921b6",
       "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuAttachedFlare.qml",
-      "sha256": "26fcd9a1dd26880ac5c9ed0e521b62d5372a81c61e43a3fcace3a6a18c1b8d76",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "26fcd9a1dd26880ac5c9ed0e521b62d5372a81c61e43a3fcace3a6a18c1b8d76",
+      "sha256": "ddec6355d6604f449039a15e00915fdf4ed13b70d549c8001901e6a857369319",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "ddec6355d6604f449039a15e00915fdf4ed13b70d549c8001901e6a857369319",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/hakumenu/HakuMenuBottomFlare.qml": {
@@ -705,35 +1385,35 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/hakumenu/HakuMenuContent.qml": {
-      "blob": "784a7d34360f7afa16d088d87f812107fb9bb9aa",
+      "blob": "422820a13253b6e632d43d783798860c95227dd1",
       "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuContent.qml",
-      "sha256": "5af6eab3d90e4ae2f197012a3a4ba7ca40a7166cbf550c2043bfcc4988593838",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "5af6eab3d90e4ae2f197012a3a4ba7ca40a7166cbf550c2043bfcc4988593838",
+      "sha256": "9eafde7422937bcd9aea82784db1f2aaba2aee75b2ec391afc871ebc8b6962ad",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "9eafde7422937bcd9aea82784db1f2aaba2aee75b2ec391afc871ebc8b6962ad",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/hakumenu/HakuMenuGeometry.js": {
-      "blob": "60d859671c5a0700ac5e35bba01b18e46d808444",
+      "blob": "0637380e8b6cb6dd55c2a1ed09fef5ffe684e19d",
       "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuGeometry.js",
-      "sha256": "c9430a219f3e4c7428049525ac7470dc596b57f83d54cad8e8e6b9c5d357f544",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "c9430a219f3e4c7428049525ac7470dc596b57f83d54cad8e8e6b9c5d357f544",
+      "sha256": "3495cc3e944e0d858104987f1dc2eb9ad3efbf6a3b313977823a39a1ff14dd7d",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "3495cc3e944e0d858104987f1dc2eb9ad3efbf6a3b313977823a39a1ff14dd7d",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/hakumenu/HakuMenuReturnControl.qml": {
-      "blob": "4707393172cfd3742ef18fa4e97ee04f603208bf",
+      "blob": "b4aa5e58bf341fa609f180f4231970d3262a130a",
       "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuReturnControl.qml",
-      "sha256": "9069f796ed3c98697576aa33ed4cc711173d018744f70c1983f1d3117710b4fb",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "9069f796ed3c98697576aa33ed4cc711173d018744f70c1983f1d3117710b4fb",
+      "sha256": "b686443956541b96e4b0b1eb9327527560a6703f94acd96acc96ad25ed005eac",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "b686443956541b96e4b0b1eb9327527560a6703f94acd96acc96ad25ed005eac",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/hakumenu/HakuMenuRoot.qml": {
-      "blob": "db874aecd54ddf8f912ea4a6171265bf839aa9dd",
+      "blob": "1bafa2f63e33d4791746e5ab377b33f09c948a78",
       "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuRoot.qml",
-      "sha256": "746d1619264a1cf2ff8cd5642a593f77824a523dc3a3bd0d886e657daf5f44d7",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "746d1619264a1cf2ff8cd5642a593f77824a523dc3a3bd0d886e657daf5f44d7",
+      "sha256": "ce252e5891b5f8dc65511db92be78b97437aa285aedec93e630429746f1271c7",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "ce252e5891b5f8dc65511db92be78b97437aa285aedec93e630429746f1271c7",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/hakumenu/HakuMenuTopFlare.qml": {
@@ -745,11 +1425,27 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/hakumenu/HakuMenuTrigger.qml": {
-      "blob": "bec207d12409f93adc3795d1e306ca162a054722",
+      "blob": "4badf1cf24575674332bd90dad7610f0ee63c07f",
       "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuTrigger.qml",
-      "sha256": "761012e8a76b645c52984ce6e2fd5475f12aacfff62b282051c11ddc3b311ac8",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "761012e8a76b645c52984ce6e2fd5475f12aacfff62b282051c11ddc3b311ac8",
+      "sha256": "4c654d6189f1e9b1781bfcadd5e4eae6249e86fba0b647a5f25678c9a4505e9c",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "4c654d6189f1e9b1781bfcadd5e4eae6249e86fba0b647a5f25678c9a4505e9c",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/hakumenu/HubBluetoothDroplist.qml": {
+      "blob": "34fa976bf5069c7a2d3aa048b8aeeed135fb7667",
+      "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/HubBluetoothDroplist.qml",
+      "sha256": "006780238093a2cf179bb10e7fe98ea4f4eb1d24809ceae5ed07583a05d5e525",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "006780238093a2cf179bb10e7fe98ea4f4eb1d24809ceae5ed07583a05d5e525",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/hakumenu/HubWifiDroplist.qml": {
+      "blob": "fceefc4eae46b77921f92351ab9936c6d437e20a",
+      "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/HubWifiDroplist.qml",
+      "sha256": "f5c647e2efda6b999cf089149a2e4de5b78e184cbd8e6867b6623e380fa54a3f",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "f5c647e2efda6b999cf089149a2e4de5b78e184cbd8e6867b6623e380fa54a3f",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/hakumenu/ThemeList.qml": {
@@ -785,11 +1481,11 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/lock/LockAuthPill.qml": {
-      "blob": "cf67b44eafa98eecbddb775ffe6ea5ff14cdf7da",
+      "blob": "3a459e48a4f99e80898bc9e8339ad9f41e519ad1",
       "path": "src/home/.config/quickshell/hakuspace/components/lock/LockAuthPill.qml",
-      "sha256": "27a52f666b70bfacf93da6019acf783e1e64e03720f277f2d1be89e0afe5080b",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "27a52f666b70bfacf93da6019acf783e1e64e03720f277f2d1be89e0afe5080b",
+      "sha256": "8daea94a78f6d023f5d1f357293db57c7f8efe9ef0bdff16754a540246bb36e4",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "8daea94a78f6d023f5d1f357293db57c7f8efe9ef0bdff16754a540246bb36e4",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/lock/LockLayerTransition.qml": {
@@ -841,19 +1537,11 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/motion/MorphButton.qml": {
-      "blob": "282ec53028f36d49c4a869dfdb0d5c72fab3fae3",
+      "blob": "49a6d0b4bbf6fe41236895fe5612648412c10bfd",
       "path": "src/home/.config/quickshell/hakuspace/components/motion/MorphButton.qml",
-      "sha256": "c6acfbe19416e35b2a018deb680068dc60f4246c590058058ddbc060d229ff77",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "c6acfbe19416e35b2a018deb680068dc60f4246c590058058ddbc060d229ff77",
-      "upstream": "hakuimaku/hakuspace"
-    },
-    "qml/hakuspace/components/motion/MorphIconButton.qml": {
-      "blob": "92b545d3e99669a01e9fa13b980b5604169b59ee",
-      "path": "src/home/.config/quickshell/hakuspace/components/motion/MorphIconButton.qml",
-      "sha256": "3a4c4f9af29faad7078cfa60e8d7474376ed1e4111c7d49d105e6092c8cf35cb",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "3a4c4f9af29faad7078cfa60e8d7474376ed1e4111c7d49d105e6092c8cf35cb",
+      "sha256": "f607cce37f41f0637ac0b603f225620d9f4956a65fb8cafdb0472c6b8795bf9e",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "f607cce37f41f0637ac0b603f225620d9f4956a65fb8cafdb0472c6b8795bf9e",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/motion/PanelRevealGeometry.js": {
@@ -865,59 +1553,147 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/motion/SelectionPill.qml": {
-      "blob": "f8e1f90e84bfd5d8d7186eceede7fdb09e383ad1",
+      "blob": "203abf288439f0d5c300e019f90d2ac196c6255c",
       "path": "src/home/.config/quickshell/hakuspace/components/motion/SelectionPill.qml",
-      "sha256": "9c886217c9bc6f2f90d5338be2ba424b9b974a35bea3b01d5e4b69bd3e092b51",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "9c886217c9bc6f2f90d5338be2ba424b9b974a35bea3b01d5e4b69bd3e092b51",
+      "sha256": "7171c14201ec57f4743678469ffbea91b65855a0c191055cdae306e6493ed4c0",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "7171c14201ec57f4743678469ffbea91b65855a0c191055cdae306e6493ed4c0",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/notification/NotificationCard.qml": {
-      "blob": "741f834f74f1b8a5372432bb0cf54d78f06d9004",
+      "blob": "679592d0aa509dda6d7ee50c2acfbf39525a9848",
       "path": "src/home/.config/quickshell/hakuspace/components/notification/NotificationCard.qml",
-      "sha256": "ecb50ff8e773516c8ea693274ab12dd9b7f69faafc4f9b77783fe11ffe48011d",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "ecb50ff8e773516c8ea693274ab12dd9b7f69faafc4f9b77783fe11ffe48011d",
+      "sha256": "ba879bcd5a85d7c585b91abf9b9893e1a0fb3825916e8921fc206b96f3517a5b",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "ba879bcd5a85d7c585b91abf9b9893e1a0fb3825916e8921fc206b96f3517a5b",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/notification/NotificationCenterContent.qml": {
-      "blob": "a0e7752a6c3cf39a75f6ff1ee9ec41675c56cbc1",
+      "blob": "b486da71a2ad1770aca447bd14fd01e42155d6b2",
       "path": "src/home/.config/quickshell/hakuspace/components/notification/NotificationCenterContent.qml",
-      "sha256": "1cb73cb56ff66f84ffa9c103f818fe27fc0718701ddc514c5d166f3bd248cd98",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "1cb73cb56ff66f84ffa9c103f818fe27fc0718701ddc514c5d166f3bd248cd98",
+      "sha256": "fe9470607845a8acd86ab118e166099d79a9ddbe208f2e5ef0ac6d363067342d",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "fe9470607845a8acd86ab118e166099d79a9ddbe208f2e5ef0ac6d363067342d",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/osd/LevelOsdContent.qml": {
-      "blob": "3d86605b093b15698c9775944ae136f23d12135d",
+      "blob": "516fdc69a429221bd13876edb49f0732f8a562f5",
       "path": "src/home/.config/quickshell/hakuspace/components/osd/LevelOsdContent.qml",
-      "sha256": "d9b9ed8b36ad0bc28b8f68c1f3c9f9c08cd56d5244da6e40e5a87dc41d57f7aa",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "d9b9ed8b36ad0bc28b8f68c1f3c9f9c08cd56d5244da6e40e5a87dc41d57f7aa",
+      "sha256": "1983c2944440d8093a54a66811408b26d58a4804b88929f5aa70d440e0de31a2",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "1983c2944440d8093a54a66811408b26d58a4804b88929f5aa70d440e0de31a2",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/settings/AgentContextCard.qml": {
+      "blob": "39f2e70d9530637a98dc2411d974fa1f2f09562f",
+      "path": "src/home/.config/quickshell/hakuspace/components/settings/AgentContextCard.qml",
+      "sha256": "5550ced2ffc9103ab803eebfd3bde8e083170a6391b9ec64b5a32e2790c16298",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "5550ced2ffc9103ab803eebfd3bde8e083170a6391b9ec64b5a32e2790c16298",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/settings/AgentSettingsPage.qml": {
+      "blob": "a7e0df37071c3b71cb1db3611ce416dccb2db8bf",
+      "path": "src/home/.config/quickshell/hakuspace/components/settings/AgentSettingsPage.qml",
+      "sha256": "7caf1b7651b2e8dd9a41820ccf9e0744fa4f31dacf092fb6cdfd70659aef4aa1",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "7caf1b7651b2e8dd9a41820ccf9e0744fa4f31dacf092fb6cdfd70659aef4aa1",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/settings/BluetoothSettingsPage.qml": {
+      "blob": "3bcabb164036ae097c7b85597345afcf28e80a30",
+      "path": "src/home/.config/quickshell/hakuspace/components/settings/BluetoothSettingsPage.qml",
+      "sha256": "fbb029430da4c0391623fc11907e23e3ad43c946d7259def1efef0ad5cb56d0d",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "fbb029430da4c0391623fc11907e23e3ad43c946d7259def1efef0ad5cb56d0d",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/settings/DisplaySettingsPage.qml": {
+      "blob": "713ae3d76c6ca76cfb5e6c3db808ddbaec3aa70c",
+      "path": "src/home/.config/quickshell/hakuspace/components/settings/DisplaySettingsPage.qml",
+      "sha256": "45da37b692ebb3355c2d76d8fe16d247d1d268e35a599aa5d9e7f85f7bb98041",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "45da37b692ebb3355c2d76d8fe16d247d1d268e35a599aa5d9e7f85f7bb98041",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/settings/HakuMenuAnimationPreview.qml": {
+      "blob": "c0c7171c88af5bb0f50c54d85a65533b39a54e2f",
+      "path": "src/home/.config/quickshell/hakuspace/components/settings/HakuMenuAnimationPreview.qml",
+      "sha256": "8aa501eee72e615c869c4516f390fd4ce2e633124cc942ad702a90a6f2eaa8d0",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "8aa501eee72e615c869c4516f390fd4ce2e633124cc942ad702a90a6f2eaa8d0",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/settings/SettingsAccentControl.qml": {
+      "blob": "c8b6a6188e4a38fda39d5c05ec03869ca6b2cb77",
+      "path": "src/home/.config/quickshell/hakuspace/components/settings/SettingsAccentControl.qml",
+      "sha256": "776cc4556b108b32b02a4dc0883cd355d914a1098ad269fcef8800d12a4b9af6",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "776cc4556b108b32b02a4dc0883cd355d914a1098ad269fcef8800d12a4b9af6",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/settings/SettingsActionButton.qml": {
-      "blob": "99a00b6990373ab53bb534e369baaf134f1964c3",
+      "blob": "e8d9f4e13cda7a485304a98722fa20dd54ac2cb8",
       "path": "src/home/.config/quickshell/hakuspace/components/settings/SettingsActionButton.qml",
-      "sha256": "fbc96e16be07e7cfcda43924402fdefe64b1dcb86c02014cc60aab1f28ab3672",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "fbc96e16be07e7cfcda43924402fdefe64b1dcb86c02014cc60aab1f28ab3672",
+      "sha256": "70ed4637da34312f1bc5cdcf86fb907adcbd6a1c1ac999dc3733b15a75106f13",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "70ed4637da34312f1bc5cdcf86fb907adcbd6a1c1ac999dc3733b15a75106f13",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/settings/SettingsTooltip.qml": {
-      "blob": "e93f39e94812aa5efa2639861ac979ae21994323",
+      "blob": "e866836a3b7456c44852377331c7195e802a6cb3",
       "path": "src/home/.config/quickshell/hakuspace/components/settings/SettingsTooltip.qml",
-      "sha256": "5d91bf3282f903342c3339be90c2b08dc6d0c023726ad6535e66d81728e54f91",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "5d91bf3282f903342c3339be90c2b08dc6d0c023726ad6535e66d81728e54f91",
+      "sha256": "51e57e4d539a3e09d59c63515454e1e52393ffb669bb45ec6be5d084df918433",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "51e57e4d539a3e09d59c63515454e1e52393ffb669bb45ec6be5d084df918433",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/settings/ShortcutsSettingsPage.qml": {
+      "blob": "435a6332b5328127c1fa7d6d3eda54dc0d90b420",
+      "path": "src/home/.config/quickshell/hakuspace/components/settings/ShortcutsSettingsPage.qml",
+      "sha256": "e9b62c1c0f9f836b3a160ca4c375a130746af6018e54db958f7bbcf99db1ffcd",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e9b62c1c0f9f836b3a160ca4c375a130746af6018e54db958f7bbcf99db1ffcd",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/settings/SoundSettingsPage.qml": {
+      "blob": "55db2bf80a0e6481caf080d337cbb231b41452fb",
+      "path": "src/home/.config/quickshell/hakuspace/components/settings/SoundSettingsPage.qml",
+      "sha256": "22a16713014a834ff600734da692f47835a1ccfc3b33a7b1fabc4931533def73",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "22a16713014a834ff600734da692f47835a1ccfc3b33a7b1fabc4931533def73",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/settings/WifiSettingsPage.qml": {
+      "blob": "4365d10ffbff6b9a6c06e016405cc8ed927205eb",
+      "path": "src/home/.config/quickshell/hakuspace/components/settings/WifiSettingsPage.qml",
+      "sha256": "940c331c229fc84e23c0d31c07381c3a777f24af9fd956d79d4d23adf333a0ef",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "940c331c229fc84e23c0d31c07381c3a777f24af9fd956d79d4d23adf333a0ef",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/settings/WindowManagementCard.qml": {
+      "blob": "3af40db9fa2f59540c54a7982b4d382dd35865fa",
+      "path": "src/home/.config/quickshell/hakuspace/components/settings/WindowManagementCard.qml",
+      "sha256": "2d9ce5e1047490e04f83240a95fe5cdb911ecdb1964c5a45b9d1c7dcef700051",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "2d9ce5e1047490e04f83240a95fe5cdb911ecdb1964c5a45b9d1c7dcef700051",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/settings/WmSettingsPage.qml": {
+      "blob": "a06ca28fff166b0e4f824f5e520300df1c97f62a",
+      "path": "src/home/.config/quickshell/hakuspace/components/settings/WmSettingsPage.qml",
+      "sha256": "bd275d548511a43d58976429498f34e01693b21e9f7c39c4de802bfe2cfd48d3",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "bd275d548511a43d58976429498f34e01693b21e9f7c39c4de802bfe2cfd48d3",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/sidebar/NavigationGeometry.js": {
-      "blob": "5ee49cbe7c550a465b279ee2e7f2006edc613020",
+      "blob": "6acb15a2afbb3d2febcf530e23cce05493d6cba2",
       "path": "src/home/.config/quickshell/hakuspace/components/sidebar/NavigationGeometry.js",
-      "sha256": "e447055f65c1558e5c845d2e473722360e233bb11e163950a971f29e07efa414",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "e447055f65c1558e5c845d2e473722360e233bb11e163950a971f29e07efa414",
+      "sha256": "0c28adc7ff80d90d7660a1c4bc0be4e85d5ded7bf85d969a0906fa263dcc9973",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0c28adc7ff80d90d7660a1c4bc0be4e85d5ded7bf85d969a0906fa263dcc9973",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/sidebar/SidebarClipboard.qml": {
@@ -936,22 +1712,6 @@
       "transformed": "3e804a50eb5bf0fc8b4afa2c32e4538ae374313ced38075c14dcd56117eb6692",
       "upstream": "hakuimaku/hakuspace"
     },
-    "qml/hakuspace/components/sidebar/SidebarControlSlider.qml": {
-      "blob": "5f9c77b0f24f7a26797903417d9daf15499f0788",
-      "path": "src/home/.config/quickshell/hakuspace/components/sidebar/SidebarControlSlider.qml",
-      "sha256": "a7e9ffccd05aad8b76dc5fbfac0f3b7a46c96b438fe76915a877323e3a3799c4",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "a7e9ffccd05aad8b76dc5fbfac0f3b7a46c96b438fe76915a877323e3a3799c4",
-      "upstream": "hakuimaku/hakuspace"
-    },
-    "qml/hakuspace/components/sidebar/SidebarControlTooltip.qml": {
-      "blob": "1aa09bae08753a3791a7b82af09e84e3980948e5",
-      "path": "src/home/.config/quickshell/hakuspace/components/sidebar/SidebarControlTooltip.qml",
-      "sha256": "c2792458de1c4c2d66fc32a71ac6106b8ad8f8125aedcba7fa1e3d4a820df120",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "c2792458de1c4c2d66fc32a71ac6106b8ad8f8125aedcba7fa1e3d4a820df120",
-      "upstream": "hakuimaku/hakuspace"
-    },
     "qml/hakuspace/components/sidebar/SidebarFlareSurface.qml": {
       "blob": "8f1b26f1e1020aa8f7a2046f839e08ddf90db953",
       "path": "src/home/.config/quickshell/hakuspace/components/sidebar/SidebarFlareSurface.qml",
@@ -961,19 +1721,19 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/sidebar/SidebarMorphButton.qml": {
-      "blob": "a88e6e849d1ef16f447b172382b12db3ac22f4af",
+      "blob": "579bca4cb2ca4d2ee85bbd302e923a8612330098",
       "path": "src/home/.config/quickshell/hakuspace/components/sidebar/SidebarMorphButton.qml",
-      "sha256": "12efee53dc9a28e04c491243fd4467feef1b24b16bef2b71e73f0975cd382217",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "12efee53dc9a28e04c491243fd4467feef1b24b16bef2b71e73f0975cd382217",
+      "sha256": "f2edcc3126dcd4720624dd964c3495c5d1573ccbef718207622afbf305ec3fd3",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "f2edcc3126dcd4720624dd964c3495c5d1573ccbef718207622afbf305ec3fd3",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/sidebar/SidebarRailButton.qml": {
-      "blob": "7256f8dde884bb9f8b6d3c90baefe8146f6af931",
+      "blob": "76f2141b65a5efd774a61b804fb3b995da280e7a",
       "path": "src/home/.config/quickshell/hakuspace/components/sidebar/SidebarRailButton.qml",
-      "sha256": "faa60362db7659438f98b44167b98f8680058e25f02df3188e4d6e975e7cb379",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "faa60362db7659438f98b44167b98f8680058e25f02df3188e4d6e975e7cb379",
+      "sha256": "4b21f3bba3f1be4bbc3a2cc33cc132bcb4e10fa9dc805ec09b909116b0479656",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "4b21f3bba3f1be4bbc3a2cc33cc132bcb4e10fa9dc805ec09b909116b0479656",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/sidebar/SidebarSurface.qml": {
@@ -993,11 +1753,11 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/sidebar/SidebarToolLayer.qml": {
-      "blob": "693a0ac9436b9526841d60799871abe65e991922",
+      "blob": "6f89c7a7d0d8d2cab71365dd14178a83c77cdcc8",
       "path": "src/home/.config/quickshell/hakuspace/components/sidebar/SidebarToolLayer.qml",
-      "sha256": "11db44c9a0833b7917e80bf7782df8a8daafded16fd9c00f6f71d18294018383",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "11db44c9a0833b7917e80bf7782df8a8daafded16fd9c00f6f71d18294018383",
+      "sha256": "93d9a247d04b1e3cb02b52b72a1c8e8219671b51468ac5b074c661c859c03e5f",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "93d9a247d04b1e3cb02b52b72a1c8e8219671b51468ac5b074c661c859c03e5f",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/taskmanager/TaskManagerContent.qml": {
@@ -1017,19 +1777,19 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/taskmanager/TaskManagerLogic.js": {
-      "blob": "f3b97310968371ca6813af0a5cf548495742f532",
+      "blob": "a1cd6bf634200dc53a4c575d2b11e6c27f0e0575",
       "path": "src/home/.config/quickshell/hakuspace/components/taskmanager/TaskManagerLogic.js",
-      "sha256": "91bc75ce6ccc2befab5240326ad66926988cbdc069f9140dffc096918faad902",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "91bc75ce6ccc2befab5240326ad66926988cbdc069f9140dffc096918faad902",
+      "sha256": "557ca59d1cbde0edc6ef8d2394674b42f5d0620c6f1d2fd545b9b3e003697cb6",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "557ca59d1cbde0edc6ef8d2394674b42f5d0620c6f1d2fd545b9b3e003697cb6",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/taskmanager/TaskManagerMetricPill.qml": {
-      "blob": "01d15fc1837414beb25ee1d03eaee519b9e23d33",
+      "blob": "a9ea0e9de1f294f086f428feb95509a11eeb695f",
       "path": "src/home/.config/quickshell/hakuspace/components/taskmanager/TaskManagerMetricPill.qml",
-      "sha256": "4645f2867da93ee1c865b3e04a4b428b4a9033d606ac9b0a037af37c48f1fdc2",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "4645f2867da93ee1c865b3e04a4b428b4a9033d606ac9b0a037af37c48f1fdc2",
+      "sha256": "2714be6914da4c2755ba9f42da8cddff0bfe76092f0df26b40274cbbbd524e5b",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "2714be6914da4c2755ba9f42da8cddff0bfe76092f0df26b40274cbbbd524e5b",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/taskmanager/TaskManagerMini.qml": {
@@ -1041,11 +1801,11 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/taskmanager/TaskManagerMiniDashboard.qml": {
-      "blob": "b2250a1d232f3aa0216484f8dabab0518f913d2e",
+      "blob": "59bc94706cfd585eaaf98d64a69090a29d9c465e",
       "path": "src/home/.config/quickshell/hakuspace/components/taskmanager/TaskManagerMiniDashboard.qml",
-      "sha256": "0da686978dd7d614c9cf328b9ac348355ef6244988ce79e22d23fff25827656a",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "0da686978dd7d614c9cf328b9ac348355ef6244988ce79e22d23fff25827656a",
+      "sha256": "9f51e7f8aed42665a8304253315086b34bb9ebf7de0290578f78917e5e8cdabe",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "9f51e7f8aed42665a8304253315086b34bb9ebf7de0290578f78917e5e8cdabe",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/taskmanager/TaskManagerOverlayMonitor.qml": {
@@ -1065,27 +1825,27 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/taskmanager/TaskManagerSummary.qml": {
-      "blob": "6fcf8329f34bdfa4fb28a5a431d37c708331c6a1",
+      "blob": "f4f7a7f10795cc8f8983c0765f9d6eb52f7a462f",
       "path": "src/home/.config/quickshell/hakuspace/components/taskmanager/TaskManagerSummary.qml",
-      "sha256": "4fdceeae839303d5609fc4cfe36c5f1509b4c4ce9fd9567dd0f19c152b2f8415",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "4fdceeae839303d5609fc4cfe36c5f1509b4c4ce9fd9567dd0f19c152b2f8415",
+      "sha256": "1561f11e3e5da177670e3a174d053c90c5d53eca8074980c409771b48d35c456",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "1561f11e3e5da177670e3a174d053c90c5d53eca8074980c409771b48d35c456",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/taskmanager/glassgrid/TaskDropdown.qml": {
-      "blob": "74b7f77857f7c641c4b8667a24afc14e6936ca6e",
+      "blob": "9b60ea83a008092477c124269db68ff2d6fb5f74",
       "path": "src/home/.config/quickshell/hakuspace/components/taskmanager/glassgrid/TaskDropdown.qml",
-      "sha256": "4ad47811b0c58b2920ef57fbd31e75d4cd9b26ba556331feb05662ff89c6d087",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "4ad47811b0c58b2920ef57fbd31e75d4cd9b26ba556331feb05662ff89c6d087",
+      "sha256": "6d1ed8b5a862508d9a87e451131117864097bd11c889b04bf85b4218fc526df5",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "6d1ed8b5a862508d9a87e451131117864097bd11c889b04bf85b4218fc526df5",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/taskmanager/glassgrid/TaskManagerGlassGrid.qml": {
-      "blob": "12681931a54a55a7cc7b33c8e6042022b47b4056",
+      "blob": "169dcf3c940fd72500cbb7002ea1a7415c8d9188",
       "path": "src/home/.config/quickshell/hakuspace/components/taskmanager/glassgrid/TaskManagerGlassGrid.qml",
-      "sha256": "d2204786c0e6ef4c936e638f70e9c3d41c646a558c9ecbd021504bd0ce1f9d1e",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "d2204786c0e6ef4c936e638f70e9c3d41c646a558c9ecbd021504bd0ce1f9d1e",
+      "sha256": "a5b1f71f8ed4b83cb4dceb1fa197da32ab58c45e198e42e72df583c3e8a1c6c9",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "a5b1f71f8ed4b83cb4dceb1fa197da32ab58c45e198e42e72df583c3e8a1c6c9",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/taskmanager/glassgrid/TaskManagerMotion.js": {
@@ -1097,19 +1857,19 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/taskmanager/glassgrid/TaskProcessPane.qml": {
-      "blob": "3ca6f29f690f862d9cba9b9a9e7e866a89c494a1",
+      "blob": "67c20be9671924d673e0577f6b4a3ce3e12f1dff",
       "path": "src/home/.config/quickshell/hakuspace/components/taskmanager/glassgrid/TaskProcessPane.qml",
-      "sha256": "61a0c71d1a9f88094e2c0aa150da36b8b2d7ab71654bcdfa8b19fadb991afb41",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "61a0c71d1a9f88094e2c0aa150da36b8b2d7ab71654bcdfa8b19fadb991afb41",
+      "sha256": "0a840583961b83091556830919c42c11facb840a37ebf9478620bd7f7953eb16",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0a840583961b83091556830919c42c11facb840a37ebf9478620bd7f7953eb16",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/taskmanager/glassgrid/TaskProcessRow.qml": {
-      "blob": "b9c028c632adcbe8558f43394af2705eae2bbf44",
+      "blob": "1075bd435efe200918838e2da589075bf5a53950",
       "path": "src/home/.config/quickshell/hakuspace/components/taskmanager/glassgrid/TaskProcessRow.qml",
-      "sha256": "084a9de637ff1a97759e84660b4669e805813b62d959cde805691c4486474b89",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "084a9de637ff1a97759e84660b4669e805813b62d959cde805691c4486474b89",
+      "sha256": "0ae1dbb0f38b7a4233067759c20df9f0abae49a775235115664e9e7c11cd57ad",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0ae1dbb0f38b7a4233067759c20df9f0abae49a775235115664e9e7c11cd57ad",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/taskmanager/glassgrid/TaskWaterGauge.qml": {
@@ -1121,19 +1881,19 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/BugsGroup.qml": {
-      "blob": "7d2fd05b749b1196232ceb7033d416ddb8a7db8c",
+      "blob": "bf25e7e064290c98f8f3b261befddfe0f3caf57f",
       "path": "src/home/.config/quickshell/hakuspace/components/top/BugsGroup.qml",
-      "sha256": "11d3a508683a312fca53c23df2f8020ab87dcbfd82111b00a56838e61b282a71",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "11d3a508683a312fca53c23df2f8020ab87dcbfd82111b00a56838e61b282a71",
+      "sha256": "b3806cf3805a87403e846f196e0ec15ef4b845d9455e6edc1b4f5e34c66b3650",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "b3806cf3805a87403e846f196e0ec15ef4b845d9455e6edc1b4f5e34c66b3650",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/CalendarGrid.qml": {
-      "blob": "9efb3079c26dcda2ff29897a8058ef47157cee83",
+      "blob": "c745067c0b94682ff7c7b8410d7290ff8b78cea7",
       "path": "src/home/.config/quickshell/hakuspace/components/top/CalendarGrid.qml",
-      "sha256": "60a316e43271d7c3eec44f15af42ed65b60514f31a91f292a965dd09d27e588f",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "60a316e43271d7c3eec44f15af42ed65b60514f31a91f292a965dd09d27e588f",
+      "sha256": "cdd3270e9d0816e6531663826d51db2d37f282568e10bf974beb5a7b3c32ef53",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "cdd3270e9d0816e6531663826d51db2d37f282568e10bf974beb5a7b3c32ef53",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/CavaGroup.qml": {
@@ -1145,187 +1905,307 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/CenterModule.qml": {
-      "blob": "06ff82558a86ef9b2e0164d300c29b15043c7105",
+      "blob": "67d0710bd828ea720774662d01c9027e3b0b5368",
       "path": "src/home/.config/quickshell/hakuspace/components/top/CenterModule.qml",
-      "sha256": "e43c473025bf5e9706fa9c99e707d8fe501cd94b3fe599eaef96f2d0b75c48ac",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "e43c473025bf5e9706fa9c99e707d8fe501cd94b3fe599eaef96f2d0b75c48ac",
+      "sha256": "f2217cd678dd9a4797fb848e81e3f41394d9ec413e82a9518ba20e06ee425814",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "f2217cd678dd9a4797fb848e81e3f41394d9ec413e82a9518ba20e06ee425814",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/ClockGroup.qml": {
-      "blob": "b0aa26f4a9f97e9643db50d7b8eb1597c0ba43ea",
+      "blob": "63d3da295fb698c4c5697342a803550c4bfa6ee0",
       "path": "src/home/.config/quickshell/hakuspace/components/top/ClockGroup.qml",
-      "sha256": "e9dabefaefd2a24cb3fc701ba052acaf8cbcea26de03063f7b8e672c641ab17e",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "e9dabefaefd2a24cb3fc701ba052acaf8cbcea26de03063f7b8e672c641ab17e",
+      "sha256": "911fee767164873930d66e04c3a6b6d1c99867759f453b4051aaab1d14e4c901",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "911fee767164873930d66e04c3a6b6d1c99867759f453b4051aaab1d14e4c901",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/top/DesktopWidgetsGroup.qml": {
+      "blob": "6e0b6aa8bc555625117b1d3ea893605d2af0965b",
+      "path": "src/home/.config/quickshell/hakuspace/components/top/DesktopWidgetsGroup.qml",
+      "sha256": "6e91880bb5119ba131658a698f7ad4853a8a61f538cd11de2642e7cfaccca30c",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "6e91880bb5119ba131658a698f7ad4853a8a61f538cd11de2642e7cfaccca30c",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/DrawerOptionsGroup.qml": {
-      "blob": "ad8f6cbb206a4bbd15d55a2637366141cb0c45ca",
+      "blob": "65dfe3d715885be940eb85e54b14838c34c7c514",
       "path": "src/home/.config/quickshell/hakuspace/components/top/DrawerOptionsGroup.qml",
-      "sha256": "b8d92b943ee1f43095b579b4f4b50ac5ed36240accde4309a48bf415ebdc1a6f",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "b8d92b943ee1f43095b579b4f4b50ac5ed36240accde4309a48bf415ebdc1a6f",
+      "sha256": "e24eb9a49561dd7b2bf6546463bed6fbdf91979fab053492038a052617742eeb",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e24eb9a49561dd7b2bf6546463bed6fbdf91979fab053492038a052617742eeb",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/FocusTimerGroup.qml": {
-      "blob": "a7ff0ad527b96b7efdc73fc77c3e9735f3ad10cf",
+      "blob": "8d51989542bef3722d8e664a940507c3d7fe8d8a",
       "path": "src/home/.config/quickshell/hakuspace/components/top/FocusTimerGroup.qml",
-      "sha256": "476bfb94775a3423127da38a350c53d1c02c4b9d7ffa8c8ab488b317692821f9",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "476bfb94775a3423127da38a350c53d1c02c4b9d7ffa8c8ab488b317692821f9",
+      "sha256": "f9479b8ee06199fa55188ef0c9c98b1d084f54a04ca22d92db567feea8e8886b",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "f9479b8ee06199fa55188ef0c9c98b1d084f54a04ca22d92db567feea8e8886b",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/Logo.qml": {
-      "blob": "9c1acd33f38ef8253a84a3feb8b7f047b4454e28",
+      "blob": "a502f1a8b988dfb75922443a0686f9abedf5002b",
       "path": "src/home/.config/quickshell/hakuspace/components/top/Logo.qml",
-      "sha256": "daa8f4f52834e54826b9ee1a7bc93990fccbf3ca540fc15f54e0a4fb71781f10",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "daa8f4f52834e54826b9ee1a7bc93990fccbf3ca540fc15f54e0a4fb71781f10",
+      "sha256": "1eab44c692db420d38f40ff9c3fd6eaaedd25f23a9c11016b7bac142aae01e92",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "1eab44c692db420d38f40ff9c3fd6eaaedd25f23a9c11016b7bac142aae01e92",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/MonitorGroup.qml": {
-      "blob": "23c17b115248e8f46b29dffa647b37508f7c4939",
+      "blob": "a1fee43d82c362f1de0fb5c40da8d428d285b780",
       "path": "src/home/.config/quickshell/hakuspace/components/top/MonitorGroup.qml",
-      "sha256": "751dcc9dcc429a2013bd8dbd0dd29ec52ca3679dff2ad57f0e618b2e07f05f64",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "751dcc9dcc429a2013bd8dbd0dd29ec52ca3679dff2ad57f0e618b2e07f05f64",
+      "sha256": "c90935f0887c3d9aea1fbc0a4cd54529de997ac5be2067fa49b72973a9dd2023",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "c90935f0887c3d9aea1fbc0a4cd54529de997ac5be2067fa49b72973a9dd2023",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/NotificationGroup.qml": {
-      "blob": "7c1e47a4bb8da8ee90a0abb7fcd2735c125db905",
+      "blob": "be2b303ac9718d79d72e1d6c1fab0b295a73f986",
       "path": "src/home/.config/quickshell/hakuspace/components/top/NotificationGroup.qml",
-      "sha256": "0625d324cd0d6ff5d9f3fbd5e981b9fe61bdb049acbf0897dd3a9229a3044bcb",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "0625d324cd0d6ff5d9f3fbd5e981b9fe61bdb049acbf0897dd3a9229a3044bcb",
+      "sha256": "06632e82a55de835e24e0146c2033a6d5f1938747daeb4cc55002aaa0dc79755",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "06632e82a55de835e24e0146c2033a6d5f1938747daeb4cc55002aaa0dc79755",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/PowerProfileGroup.qml": {
-      "blob": "d2b50b45f47d844621e66930a4244073eb45bcf1",
+      "blob": "280d4ba16ff99d1133c6594cc8c3e8cde436c558",
       "path": "src/home/.config/quickshell/hakuspace/components/top/PowerProfileGroup.qml",
-      "sha256": "5718e04dfcf7dc0ce1fbfa6f54b145018476edcde0053bf530525031b531a277",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "5718e04dfcf7dc0ce1fbfa6f54b145018476edcde0053bf530525031b531a277",
+      "sha256": "394f2ad72bd7ba79bb995dc92abeb215003b0e7fce3d405f14de1f5d825c919f",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "394f2ad72bd7ba79bb995dc92abeb215003b0e7fce3d405f14de1f5d825c919f",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/RecorderGroup.qml": {
-      "blob": "9e2b3d500793b99911fdbd3494ab674545551896",
+      "blob": "5515087800f4f08b1ed0c8addee791eededc543d",
       "path": "src/home/.config/quickshell/hakuspace/components/top/RecorderGroup.qml",
-      "sha256": "b8838b40b4530af337dcfeea2f26864c32f79fa7da98fdb7a4f61054530b36e6",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "b8838b40b4530af337dcfeea2f26864c32f79fa7da98fdb7a4f61054530b36e6",
+      "sha256": "e9a9d1882fd5d4e796fad557fc695a11f2883fe4a77697ec67764d253292a099",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e9a9d1882fd5d4e796fad557fc695a11f2883fe4a77697ec67764d253292a099",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/SettingsGroup.qml": {
-      "blob": "a1a18cd70df600f20acf9633d8fc2106f722636f",
+      "blob": "b01f40f92cbc8e4237e489038d916832be81d88a",
       "path": "src/home/.config/quickshell/hakuspace/components/top/SettingsGroup.qml",
-      "sha256": "fddb31e549b7c98d11d3267dbcbe1c9913b34645c9a2190f0a5cb751318a5776",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "fddb31e549b7c98d11d3267dbcbe1c9913b34645c9a2190f0a5cb751318a5776",
+      "sha256": "b0be38c93df3034ccfbf9efb5b615de1d3e5d6437d859e21347988101d33bdd3",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "b0be38c93df3034ccfbf9efb5b615de1d3e5d6437d859e21347988101d33bdd3",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/TitleFormatting.js": {
-      "blob": "44c6f1b6f6e25c16d7926e4d99b813309aeef147",
+      "blob": "81227c975d3def3fb36c679b434ac25bdfb5a71b",
       "path": "src/home/.config/quickshell/hakuspace/components/top/TitleFormatting.js",
-      "sha256": "132dbac3a4d8daffea9225835f17a7b71c3def6193be77052c149858822307bd",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "132dbac3a4d8daffea9225835f17a7b71c3def6193be77052c149858822307bd",
+      "sha256": "8726da859ddba3babe94078ece8d7e683f03816f5acf1b0cb8dc70b9b742bfa7",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "8726da859ddba3babe94078ece8d7e683f03816f5acf1b0cb8dc70b9b742bfa7",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/TrayGroup.qml": {
-      "blob": "2467c4971b19dcc42f21ddb1d8fea0ac1e3a97d3",
+      "blob": "e8aad89ffa4e6af55c00b43862c6638320ced5f5",
       "path": "src/home/.config/quickshell/hakuspace/components/top/TrayGroup.qml",
-      "sha256": "247c97c825fd122b9545219bf7ea9704e0e6c95ca9a7bf23e1a4db35623eb101",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "247c97c825fd122b9545219bf7ea9704e0e6c95ca9a7bf23e1a4db35623eb101",
+      "sha256": "b4ec918491d8ef249305f97cf1ea2f9625a808771e822c5d6b1d54aaa89a7db6",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "b4ec918491d8ef249305f97cf1ea2f9625a808771e822c5d6b1d54aaa89a7db6",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/WallpaperGroup.qml": {
-      "blob": "eada287180217582b30e0f1ceed36356a4fd9dd5",
+      "blob": "542dea214bdd0a5f4e417e9384a89eda3cb3ddec",
       "path": "src/home/.config/quickshell/hakuspace/components/top/WallpaperGroup.qml",
-      "sha256": "a554d0b4e7ee03a94bed2c065c87af8ae71e3e7039f41d1e51eb3d3bf0a0b1df",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "a554d0b4e7ee03a94bed2c065c87af8ae71e3e7039f41d1e51eb3d3bf0a0b1df",
+      "sha256": "4d1d4f18bf84e8d9e2586dbdc698c795246ff4274d0b91a0711242be71a9526b",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "4d1d4f18bf84e8d9e2586dbdc698c795246ff4274d0b91a0711242be71a9526b",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/WindowTitle.qml": {
-      "blob": "66f8bc2b49caa358cf3c7bc8a8af899711a848f9",
+      "blob": "b730a6bb704588567230461e6aaa3a287e2974fd",
       "path": "src/home/.config/quickshell/hakuspace/components/top/WindowTitle.qml",
-      "sha256": "d78eab68c10f66996dc3b91ceaab2749725b3c4f9b5721024d3129c36693aff3",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "d78eab68c10f66996dc3b91ceaab2749725b3c4f9b5721024d3129c36693aff3",
+      "sha256": "150b743a7f28ecd11aaa2b3a14f3afb004754b23841bc666abc59bb79588332c",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "150b743a7f28ecd11aaa2b3a14f3afb004754b23841bc666abc59bb79588332c",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/Workspaces.qml": {
-      "blob": "07d1977a04e377db7e11ed2e3d5bfb7785f3df3b",
+      "blob": "f929850eb5dcbf18a5ba163d120ada928ddc0a59",
       "path": "src/home/.config/quickshell/hakuspace/components/top/Workspaces.qml",
-      "sha256": "34eac07991649c9c84e66130d1bff329e6cafb82a3ec63f591d7eceae52dbd7e",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "34eac07991649c9c84e66130d1bff329e6cafb82a3ec63f591d7eceae52dbd7e",
+      "sha256": "017fb16cb592e78c63075855428aadcbdb3e70b7ef09569295784a8aa2a695f0",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "017fb16cb592e78c63075855428aadcbdb3e70b7ef09569295784a8aa2a695f0",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/top/qmldir": {
-      "blob": "d6fba672810da5d0098c6fb6f04ce85c4dad4e23",
+      "blob": "0aa1166e5e0c23d383bf24f7919c3e9f478cc2df",
       "path": "src/home/.config/quickshell/hakuspace/components/top/qmldir",
-      "sha256": "6e673e74057e942806c9c2ec36aa6cd1e936c58ac33e19b605bac54b1ac94d60",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "6e673e74057e942806c9c2ec36aa6cd1e936c58ac33e19b605bac54b1ac94d60",
+      "sha256": "843ebac099753ecc5112779847c87ecb4686cdb08613520aa11ee99b7f79a2b3",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "843ebac099753ecc5112779847c87ecb4686cdb08613520aa11ee99b7f79a2b3",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/Badge.qml": {
+      "blob": "169bf9533f14203cce517b8c9ea047767281c0f3",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/Badge.qml",
+      "sha256": "52edaed8a65d809e21e364d035fc0d51ab4b2b345598e7c8bb45714f45f9cd1c",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "52edaed8a65d809e21e364d035fc0d51ab4b2b345598e7c8bb45714f45f9cd1c",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/Banner.qml": {
+      "blob": "4befd75e4375111817f3814d582ececf4e1ff6b1",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/Banner.qml",
+      "sha256": "cfcc75960a82fb8a179bd48eb047624bfcad885190fa9ea64855efa430e4bc35",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "cfcc75960a82fb8a179bd48eb047624bfcad885190fa9ea64855efa430e4bc35",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/Button.qml": {
+      "blob": "aad0adbc32e332306e4a65b63a30a890f39564e7",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/Button.qml",
+      "sha256": "0fd74cba593d9ce42c8a320278eb2ab5f8348056c9c7fde75b8448039f8f1035",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0fd74cba593d9ce42c8a320278eb2ab5f8348056c9c7fde75b8448039f8f1035",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/Card.qml": {
+      "blob": "a11b22eda4a85885ef5cecae926e534715480fc8",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/Card.qml",
+      "sha256": "8e0613d59874a263ce69b325bb9e8fa43fada76f4b250d5ad1f58744e2520209",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "8e0613d59874a263ce69b325bb9e8fa43fada76f4b250d5ad1f58744e2520209",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/Dropdown.qml": {
+      "blob": "e3f85aa3d163bef545d9f2a4b1243f69e57cd3b7",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/Dropdown.qml",
+      "sha256": "d3ab6c6c0e14a14a3c980d21262f1f2c57c19ad83abc0e0d44ac8f8fbfb48b86",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "d3ab6c6c0e14a14a3c980d21262f1f2c57c19ad83abc0e0d44ac8f8fbfb48b86",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/README.md": {
+      "blob": "090b8b7d6ac22477af6023d3f03c90878307e56d",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/README.md",
+      "sha256": "ea94d489e3e93bb054831f3b9261e65d0fd4c6236decf1fa7f2b484625a90daf",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "ea94d489e3e93bb054831f3b9261e65d0fd4c6236decf1fa7f2b484625a90daf",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/ScrollBar.qml": {
+      "blob": "8c83a7e454f107fb7296055e99f43e5c9c133e89",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/ScrollBar.qml",
+      "sha256": "01608299a5b659e0f07ce94fe713924c2c18f647b21b967c84bfe27234c25955",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "01608299a5b659e0f07ce94fe713924c2c18f647b21b967c84bfe27234c25955",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/SearchField.qml": {
+      "blob": "492c6c234880242921b373568aa9bb659f3cc5ae",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/SearchField.qml",
+      "sha256": "912de1428ab703ba3654b1402fa626f24e1cddf02ff2eb7396be713b617fd878",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "912de1428ab703ba3654b1402fa626f24e1cddf02ff2eb7396be713b617fd878",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/SegmentedControl.qml": {
+      "blob": "6b8768a90bf142bf50e46591251c074c2e285e79",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/SegmentedControl.qml",
+      "sha256": "4356bef8d9c9f35294b514c5e0120ff1d57e000189f1c1d3560378ecd40e4ac0",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "4356bef8d9c9f35294b514c5e0120ff1d57e000189f1c1d3560378ecd40e4ac0",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/Slider.qml": {
+      "blob": "b82f0e1417bb2536675fd157f44c3f6003a5ee76",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/Slider.qml",
+      "sha256": "8f2e29dd5ed8546ffde5207bb6c70191a35dacd87e31dbdd680bab3a833be200",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "8f2e29dd5ed8546ffde5207bb6c70191a35dacd87e31dbdd680bab3a833be200",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/Switch.qml": {
+      "blob": "6f56a103fcb3e4586c1e07f6dcaec5250b8b4a26",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/Switch.qml",
+      "sha256": "15337e19e657a90a06bb9fff7b5d5d647b1dbb239aabaab010163f54f474509f",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "15337e19e657a90a06bb9fff7b5d5d647b1dbb239aabaab010163f54f474509f",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/TextField.qml": {
+      "blob": "084870fe90cde8e73d521e7c5ab870d5c24c8e49",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/TextField.qml",
+      "sha256": "91013fc8efc8a44c11f5801c7e8ac3cb249b8ab9e345e36a28287d8bcbeffd90",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "91013fc8efc8a44c11f5801c7e8ac3cb249b8ab9e345e36a28287d8bcbeffd90",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/Tooltip.qml": {
+      "blob": "ddf7a0778b4f986293f46ed8567823fb79fe1636",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/Tooltip.qml",
+      "sha256": "6ccb93d1c32d5205a4d77b522f9b8b7dac57ed90441252f24d95ea039b575265",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "6ccb93d1c32d5205a4d77b522f9b8b7dac57ed90441252f24d95ea039b575265",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/ui/qmldir": {
+      "blob": "8cb6128f90ac21a19b08fbc6f0410e88d6e3e7a6",
+      "path": "src/home/.config/quickshell/hakuspace/components/ui/qmldir",
+      "sha256": "80dcab69b1b47f15da8e7dadf88cbbeeefa872b7e8fdabfcb7649f44e64a6d45",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "80dcab69b1b47f15da8e7dadf88cbbeeefa872b7e8fdabfcb7649f44e64a6d45",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/wallpaper/WallpaperActionButton.qml": {
-      "blob": "51429c3ddb97344cdb06e0dca60a004d330f6246",
+      "blob": "9188aa23f145346f2765af9099eef164dfd89eb3",
       "path": "src/home/.config/quickshell/hakuspace/components/wallpaper/WallpaperActionButton.qml",
-      "sha256": "3783f7f71d8a4c7396cd69f0155bb0ef084ffc072fd3ff2300580a2477f92dcd",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "3783f7f71d8a4c7396cd69f0155bb0ef084ffc072fd3ff2300580a2477f92dcd",
+      "sha256": "6ab164d60f5737ff231ba3ab8d41f66a1743ad398bc34378b7111890d4c0d87f",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "6ab164d60f5737ff231ba3ab8d41f66a1743ad398bc34378b7111890d4c0d87f",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/wallpaper/WallpaperBrowser.qml": {
-      "blob": "3a34f664b775ea6f832bde52fef6fa256be3a5f2",
+      "blob": "6ae8184a06ba74d3702541f8d9a7404bd23594bc",
       "path": "src/home/.config/quickshell/hakuspace/components/wallpaper/WallpaperBrowser.qml",
-      "sha256": "db7ea4ff76c0726a4887c0ab4906df119de278ea3547c4c658943ecfc24be364",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "db7ea4ff76c0726a4887c0ab4906df119de278ea3547c4c658943ecfc24be364",
+      "sha256": "ad2fc7dcaf0b7c842fb7e0dd020782f66a8c411e97496337f47c5bea454a5961",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "ad2fc7dcaf0b7c842fb7e0dd020782f66a8c411e97496337f47c5bea454a5961",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/wallpaper/WallpaperCard.qml": {
-      "blob": "c2bd609d3b33229152485c743442eda47b00d0da",
+      "blob": "2f9d924b53bb70364d09036e8ef65ed8bd525109",
       "path": "src/home/.config/quickshell/hakuspace/components/wallpaper/WallpaperCard.qml",
-      "sha256": "515a507956b8e52f249606818ab2b3c19e98270319e45ed21eee64fa26abe1dd",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "515a507956b8e52f249606818ab2b3c19e98270319e45ed21eee64fa26abe1dd",
+      "sha256": "f1be661aefe3ebe21572294206715a662f051a6884eab5e0496ca6c45c4aa302",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "f1be661aefe3ebe21572294206715a662f051a6884eab5e0496ca6c45c4aa302",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/wallpaper/WallpaperCarousel.qml": {
-      "blob": "1dbd1848bcd270d1bedb55b3deb2d94d7ec4fb9c",
+      "blob": "c8180c87c8871f704dd0af11c1507e7c82969226",
       "path": "src/home/.config/quickshell/hakuspace/components/wallpaper/WallpaperCarousel.qml",
-      "sha256": "df0e06653645277a0ea20ad9fa89a8900bb9557e5c518e85beb124b6343da926",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "df0e06653645277a0ea20ad9fa89a8900bb9557e5c518e85beb124b6343da926",
+      "sha256": "d4fcf34307530cef6aec4d3a678934a0c022d876d4e19190d2b72bbdba10f342",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "d4fcf34307530cef6aec4d3a678934a0c022d876d4e19190d2b72bbdba10f342",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/wallpaper/WallpaperLayerPill.qml": {
-      "blob": "75a5c084875bf85429c3a4e7dd0984ba58c8e3a2",
+      "blob": "c8aea95af17ec37c1292b4abedd6eec6249400a2",
       "path": "src/home/.config/quickshell/hakuspace/components/wallpaper/WallpaperLayerPill.qml",
-      "sha256": "ba614a9744f3f311248445d9ef7628674126eb22f2471f8099596f2103ac565e",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "ba614a9744f3f311248445d9ef7628674126eb22f2471f8099596f2103ac565e",
+      "sha256": "f2e91bbc3a38d03f1ffe9481980ffbca9056499c31062a6e811ef39d7d0ec6bd",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "f2e91bbc3a38d03f1ffe9481980ffbca9056499c31062a6e811ef39d7d0ec6bd",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/wallpaper/WallpaperMetadata.qml": {
-      "blob": "b3db027361fba510aec27af942976e4098476b55",
+      "blob": "3d9ba1f52830143f6d2b99b6385a7278d89fa7d9",
       "path": "src/home/.config/quickshell/hakuspace/components/wallpaper/WallpaperMetadata.qml",
-      "sha256": "1a99797955f8ac8343d24a7b0b6aacbcb979b8f2780e42553c62e7c30c83a0e0",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "1a99797955f8ac8343d24a7b0b6aacbcb979b8f2780e42553c62e7c30c83a0e0",
+      "sha256": "684f5083804e6e926e458e1c4e635e6ccd3ee963e7d539a649b0046aa2729af1",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "684f5083804e6e926e458e1c4e635e6ccd3ee963e7d539a649b0046aa2729af1",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/wallpaper/WallpaperToolbarButton.qml": {
-      "blob": "efbd8f918c403cee1d2e7bc5ee145f532d277a9d",
+      "blob": "b2d0dc851648b8a1e8950f9a3d0e9ed2f68053d9",
       "path": "src/home/.config/quickshell/hakuspace/components/wallpaper/WallpaperToolbarButton.qml",
-      "sha256": "40f4f606673e149de1c5169b8504f2ad0c1e68b6dc85bf6e3b2ce7e0000ef4f0",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "40f4f606673e149de1c5169b8504f2ad0c1e68b6dc85bf6e3b2ce7e0000ef4f0",
+      "sha256": "339e8a4e4d9c686351ae94601894dcc7c04b4b6853fe35d2a5fe1b1cb574d5da",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "339e8a4e4d9c686351ae94601894dcc7c04b4b6853fe35d2a5fe1b1cb574d5da",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/wallpaper/WorkspaceGallerySurface.qml": {
@@ -1353,35 +2233,35 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/wallpaper/WorkspaceToolbar.qml": {
-      "blob": "8f957cd413718932293892881c6798461503468d",
+      "blob": "4d36f95eca3ccdc01fdf4f453030364f177d43f9",
       "path": "src/home/.config/quickshell/hakuspace/components/wallpaper/WorkspaceToolbar.qml",
-      "sha256": "cfa845acdea88c950925d477048396a0592920761c1ab606253cf0e5c264773d",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "cfa845acdea88c950925d477048396a0592920761c1ab606253cf0e5c264773d",
+      "sha256": "4dec0c6f648963a9b792e027e0bfee39c3c403646a9671407d68c7ee9e249439",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "4dec0c6f648963a9b792e027e0bfee39c3c403646a9671407d68c7ee9e249439",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/windownav/QuickSwitcher.qml": {
-      "blob": "a21d3de098bc2d9ebfc32d7cd18354f29a3fd5a6",
+      "blob": "4b603102269f2a837d20bb36eb5c918a7cb1317c",
       "path": "src/home/.config/quickshell/hakuspace/components/windownav/QuickSwitcher.qml",
-      "sha256": "7c4d3723dff011a87f80d6e28d8d36da57c993d0c9498b3d1e06898bb7d70d11",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "7c4d3723dff011a87f80d6e28d8d36da57c993d0c9498b3d1e06898bb7d70d11",
+      "sha256": "8d9ad13e97ecf01af98058f9cd28a0fa93155ef1f6e1125f92e9b7ce74694480",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "8d9ad13e97ecf01af98058f9cd28a0fa93155ef1f6e1125f92e9b7ce74694480",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/windownav/WindowCard.qml": {
-      "blob": "bebb4f597b68a7c2c307af57db325f44c8b69213",
+      "blob": "3e73a431c6f8c8fb9efa1378eddf5cf9cee86ac4",
       "path": "src/home/.config/quickshell/hakuspace/components/windownav/WindowCard.qml",
-      "sha256": "77f08958bacaff39f34899f3e2d30f2598cb223fd8113a7f2a38517d1a4866ba",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "77f08958bacaff39f34899f3e2d30f2598cb223fd8113a7f2a38517d1a4866ba",
+      "sha256": "ad24603ca5414893af092aa2ac6692680772ee170159befe6d660ffaa542ad8b",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "ad24603ca5414893af092aa2ac6692680772ee170159befe6d660ffaa542ad8b",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/windownav/WindowNavigatorGeometry.js": {
-      "blob": "cbabb5eebc1540a131c09fb940caeb3177094678",
+      "blob": "724f5ede25de0863f77e5d0486eb63a3bf8357d9",
       "path": "src/home/.config/quickshell/hakuspace/components/windownav/WindowNavigatorGeometry.js",
-      "sha256": "db1b9ce182a42a343aa3e7fe495e3e3f3c45be04065ada1602ba64e2a53121f9",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "db1b9ce182a42a343aa3e7fe495e3e3f3c45be04065ada1602ba64e2a53121f9",
+      "sha256": "6e29e325e20e5b7b1e49d01cb8e6d5423698cbe7575bb32a3288f3794526bb59",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "6e29e325e20e5b7b1e49d01cb8e6d5423698cbe7575bb32a3288f3794526bb59",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/windownav/WindowOverview.qml": {
@@ -1393,43 +2273,43 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/windownav/WindowPreview.qml": {
-      "blob": "ec7edac82aaa7f6b730943422a317a36c11d8d05",
+      "blob": "0c110e6a4afa293e79a0a757ad0ef187e7e9fccd",
       "path": "src/home/.config/quickshell/hakuspace/components/windownav/WindowPreview.qml",
-      "sha256": "77baa1aaee0f1e451a90dae7cf76e8632705c21da246449f342876fb57846dd1",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "77baa1aaee0f1e451a90dae7cf76e8632705c21da246449f342876fb57846dd1",
+      "sha256": "20fcb40d86af26ac63968da0f12ebb2d4544b096ad9dc81a8731a2f8fcfd8f96",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "20fcb40d86af26ac63968da0f12ebb2d4544b096ad9dc81a8731a2f8fcfd8f96",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/config/Defaults.js": {
-      "blob": "843b6e19a995cd8abd64ffc2415928ca39db28f5",
+      "blob": "f123736b59897a3adae6c36f4a72899a2a24ec59",
       "path": "src/home/.config/quickshell/hakuspace/config/Defaults.js",
-      "sha256": "712427f462f3ee9be05348e018d256d29dc96d3f29486f47f59611ac30f690a5",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "712427f462f3ee9be05348e018d256d29dc96d3f29486f47f59611ac30f690a5",
+      "sha256": "0f35fceb221887ff8047551b11df64151bdf5e95c9b7f28cf48ea4efdf3a2744",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0f35fceb221887ff8047551b11df64151bdf5e95c9b7f28cf48ea4efdf3a2744",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/config/Design.qml": {
-      "blob": "ca7b164db23da83f0b7582fe420777de8d86e984",
+      "blob": "0813b91f038a1d65474e3c46d55d6b78d1017a60",
       "path": "src/home/.config/quickshell/hakuspace/config/Design.qml",
-      "sha256": "bb8257640a56fbd796c9159f16e5da57a26a22877df3b1506a2277f5f97c61f2",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "bb8257640a56fbd796c9159f16e5da57a26a22877df3b1506a2277f5f97c61f2",
+      "sha256": "c725c56b8a417ac9fa92acb71a17ad212c8b72c805130783f8a050ea23b89952",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "c725c56b8a417ac9fa92acb71a17ad212c8b72c805130783f8a050ea23b89952",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/config/Motion.qml": {
-      "blob": "1211185035e30f58279c0b3c71584b2367fe7226",
+      "blob": "26c9943db06ee8d50006fe0e362ec87841d79699",
       "path": "src/home/.config/quickshell/hakuspace/config/Motion.qml",
-      "sha256": "84dd981e81690f6ba7b7cb0f4622cf2414c1192d53d0308c76e95943b39f2c7a",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "84dd981e81690f6ba7b7cb0f4622cf2414c1192d53d0308c76e95943b39f2c7a",
+      "sha256": "e77fa64899ed945940851ca9cc3c017dc99e756169a98ab97afb27acad445df0",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e77fa64899ed945940851ca9cc3c017dc99e756169a98ab97afb27acad445df0",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/config/README.md": {
-      "blob": "97713bb38bc2bbb0935627bf6a87a5f096abb3f7",
+      "blob": "5574f76c74e0ef1e2728c615422faf991aa030f1",
       "path": "src/home/.config/quickshell/hakuspace/config/README.md",
-      "sha256": "50a461246a5f60459ec4e9e4dc090695c4e5b5209c7b26345518f9585b1e18ac",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "50a461246a5f60459ec4e9e4dc090695c4e5b5209c7b26345518f9585b1e18ac",
+      "sha256": "117351c252bf2c5b9aaa49429e04f2b5cc4854747fa8eb15b6f9889a848b9a71",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "117351c252bf2c5b9aaa49429e04f2b5cc4854747fa8eb15b6f9889a848b9a71",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/config/UiCatalog.js": {
@@ -1448,12 +2328,68 @@
       "transformed": "f5728eca0d60d84afd2d6e4db4b93221a4b654c162edac7b6692f29e3f676e8a",
       "upstream": "hakuimaku/hakuspace"
     },
+    "qml/hakuspace/services/AgentService.qml": {
+      "blob": "312e5ca5a475e4341c89cfbc39ef0f166ad29213",
+      "path": "src/home/.config/quickshell/hakuspace/services/AgentService.qml",
+      "sha256": "65476aedcde39662ab13ceba7520751dfbb8322e8f0d30e7039e223b2f01edb6",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "65476aedcde39662ab13ceba7520751dfbb8322e8f0d30e7039e223b2f01edb6",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/AgentSettingsStore.qml": {
+      "blob": "3eee6aa04ba25025452d24a94a179d4dc06f16eb",
+      "path": "src/home/.config/quickshell/hakuspace/services/AgentSettingsStore.qml",
+      "sha256": "e7bfc4918b122d059a6970b30b516d5bd72e08854047c94062e8b6a81b061486",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e7bfc4918b122d059a6970b30b516d5bd72e08854047c94062e8b6a81b061486",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/AppBarPreviewService.qml": {
+      "blob": "21adc4557e9d4438b8b42444ccefd67637207c22",
+      "path": "src/home/.config/quickshell/hakuspace/services/AppBarPreviewService.qml",
+      "sha256": "d2c69d190b1972f433e9f44ca4fb80f3bf9c5b839a0a32f7a78cfc28e164d32e",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "d2c69d190b1972f433e9f44ca4fb80f3bf9c5b839a0a32f7a78cfc28e164d32e",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/Audio.qml": {
+      "blob": "265e8595d56f318ca175b6fe590e7ad039925c98",
+      "path": "src/home/.config/quickshell/hakuspace/services/Audio.qml",
+      "sha256": "f762c6ca1f6cf05e85a0264faccefc4d3453c562295940b9f858ea3dbd322cbd",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "f762c6ca1f6cf05e85a0264faccefc4d3453c562295940b9f858ea3dbd322cbd",
+      "upstream": "hakuimaku/hakuspace"
+    },
     "qml/hakuspace/services/BarTransitionState.qml": {
-      "blob": "306d136f386e3f7b9369a5d7e17774ed75acacac",
+      "blob": "f11afc0a181ebd5912aaca31987cf5a649650fdb",
       "path": "src/home/.config/quickshell/hakuspace/services/BarTransitionState.qml",
-      "sha256": "8e9b7017b93c0c8e0b520607b493b98230912f2bcb0119467afdbcdfcd39a7f9",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "8e9b7017b93c0c8e0b520607b493b98230912f2bcb0119467afdbcdfcd39a7f9",
+      "sha256": "59a8a19555a0859505eacaf17c71d68a3f0858727ed0b56b74591865c35f8330",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "59a8a19555a0859505eacaf17c71d68a3f0858727ed0b56b74591865c35f8330",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/BluetoothService.qml": {
+      "blob": "a255375dffb2266d58d988b9ba264a8c0d900db2",
+      "path": "src/home/.config/quickshell/hakuspace/services/BluetoothService.qml",
+      "sha256": "88dcc056d7cb505302e2e91bc77ce08dd6c8e94fad2b8011aa973c538ee43706",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "88dcc056d7cb505302e2e91bc77ce08dd6c8e94fad2b8011aa973c538ee43706",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/Brightness.qml": {
+      "blob": "d34d563b1a7d455a36a3f742bf12a1752f6e83cf",
+      "path": "src/home/.config/quickshell/hakuspace/services/Brightness.qml",
+      "sha256": "3e254ae2a417ea859c9fe70de18c2a4c8dcd79a510c88105fb03b6b86d3d1811",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "3e254ae2a417ea859c9fe70de18c2a4c8dcd79a510c88105fb03b6b86d3d1811",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/Cava.qml": {
+      "blob": "b42b33cbb31c4678cc79a2468c706c4ad846e818",
+      "path": "src/home/.config/quickshell/hakuspace/services/Cava.qml",
+      "sha256": "f77e09be4354f65e4649385a45b2acd105fd578a3c2dbfee008cb18766113127",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "f77e09be4354f65e4649385a45b2acd105fd578a3c2dbfee008cb18766113127",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/services/CenterState.qml": {
@@ -1465,19 +2401,27 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/services/ChromeLayout.qml": {
-      "blob": "0dd9460077571f81db0bf87394eab94638d9662d",
+      "blob": "565f86272c8e1b564eb72acfed7f3f75caf313d9",
       "path": "src/home/.config/quickshell/hakuspace/services/ChromeLayout.qml",
-      "sha256": "4c6dfdb7a27101fbd591f42dc06bf27c0ed3c0c659143cbc43c7bdff944b613c",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "4c6dfdb7a27101fbd591f42dc06bf27c0ed3c0c659143cbc43c7bdff944b613c",
+      "sha256": "c79261f43507546b68023ec8d0bec2130c11e87f2cfacbdb2cb95364010844cd",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "c79261f43507546b68023ec8d0bec2130c11e87f2cfacbdb2cb95364010844cd",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/ChromeSettingsState.qml": {
+      "blob": "ff3e9109ce55bca2bc4d260f51d7c62c2f543e6f",
+      "path": "src/home/.config/quickshell/hakuspace/services/ChromeSettingsState.qml",
+      "sha256": "094472f9a72ec8178f2bce899750efda4404153c856eb3f66ccba05d95ade3c6",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "094472f9a72ec8178f2bce899750efda4404153c856eb3f66ccba05d95ade3c6",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/services/Clock.qml": {
-      "blob": "9229671395b2964beef13cf814d14f36dcc4f000",
+      "blob": "91bcc7217a3debe84d797419feb24d77806dc159",
       "path": "src/home/.config/quickshell/hakuspace/services/Clock.qml",
-      "sha256": "4702edf89ca97605bc6cb99cd94b8656d7bb23c37fd9084f70da9cc3f78a6972",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "4702edf89ca97605bc6cb99cd94b8656d7bb23c37fd9084f70da9cc3f78a6972",
+      "sha256": "5c859a9c5f8632fd9be110ae5d79ac48b4853149f6bf412abffe8eec3f5eeb42",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "5c859a9c5f8632fd9be110ae5d79ac48b4853149f6bf412abffe8eec3f5eeb42",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/services/DashboardTooltip.qml": {
@@ -1488,12 +2432,52 @@
       "transformed": "050f6ff6ef5b711a4f7b8a53c846da8ab0d0b621d8bddb7958eed945198855a1",
       "upstream": "hakuimaku/hakuspace"
     },
+    "qml/hakuspace/services/DesktopGridMath.js": {
+      "blob": "727a6861a265b7b1bed9e02f9bd1b529cf7a331e",
+      "path": "src/home/.config/quickshell/hakuspace/services/DesktopGridMath.js",
+      "sha256": "d3e914f51713663875c1cdd363e014e1b86d7a5a90c146666188ffdfcaffea82",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "d3e914f51713663875c1cdd363e014e1b86d7a5a90c146666188ffdfcaffea82",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/DesktopWidgetService.qml": {
+      "blob": "8ab9b2c7464bc713f806ae2e2e1e4f512c84ea9b",
+      "path": "src/home/.config/quickshell/hakuspace/services/DesktopWidgetService.qml",
+      "sha256": "c7eb9a56025e9b368597e427c49e62566cb30d6160c135f25d68bb1cc4c4b1fc",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "c7eb9a56025e9b368597e427c49e62566cb30d6160c135f25d68bb1cc4c4b1fc",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/DeviceHubService.qml": {
+      "blob": "2ab20759f566e53a32cffc6ebbcc06a2ef68b245",
+      "path": "src/home/.config/quickshell/hakuspace/services/DeviceHubService.qml",
+      "sha256": "c984f2954051518260c1008e555c3989750e99a916814f76fc6337e6db82ce0c",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "c984f2954051518260c1008e555c3989750e99a916814f76fc6337e6db82ce0c",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/DisplayService.qml": {
+      "blob": "b9bc8dc39f8b9d9c4b63e78ee0aa78d04ca3e1d2",
+      "path": "src/home/.config/quickshell/hakuspace/services/DisplayService.qml",
+      "sha256": "9908d6f1f2d560d7d1b84e7f7b763b28ff7db87fb4f373fb6b27974185bd87fc",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "9908d6f1f2d560d7d1b84e7f7b763b28ff7db87fb4f373fb6b27974185bd87fc",
+      "upstream": "hakuimaku/hakuspace"
+    },
     "qml/hakuspace/services/DockAppModel.js": {
-      "blob": "e64b44260aa5de8577ca40da8ed16ce1b9027150",
+      "blob": "b9f4a1f9f4c4300293b69c778957a476ba2cf193",
       "path": "src/home/.config/quickshell/hakuspace/services/DockAppModel.js",
-      "sha256": "c3d82427c5cce3a1aa7e5419e04afa164f77c31e54049ef637682a0a8430fc65",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "c3d82427c5cce3a1aa7e5419e04afa164f77c31e54049ef637682a0a8430fc65",
+      "sha256": "5d07c7e14ad085351a374df3721db8b90b73df2ef4c14ad064fdb207d4d41123",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "5d07c7e14ad085351a374df3721db8b90b73df2ef4c14ad064fdb207d4d41123",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/DockApps.qml": {
+      "blob": "72ae90c9b67e7343ce5fe16b5ee6a705ca73af09",
+      "path": "src/home/.config/quickshell/hakuspace/services/DockApps.qml",
+      "sha256": "fba26d10663be8cf8fef2b2ee6ef529bd6e1ff0c04205a2973620942cf9b6b4d",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "fba26d10663be8cf8fef2b2ee6ef529bd6e1ff0c04205a2973620942cf9b6b4d",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/services/DrunHistory.qml": {
@@ -1504,20 +2488,44 @@
       "transformed": "9c250acb365fead7f8d722a6ee5dba6a578554ad7f097bbabb02032ce80a3d90",
       "upstream": "hakuimaku/hakuspace"
     },
+    "qml/hakuspace/services/Env.qml": {
+      "blob": "c65c7f7e65dab95e28e4ea5758bf01b0617bfd4c",
+      "path": "src/home/.config/quickshell/hakuspace/services/Env.qml",
+      "sha256": "e21a45ada2ed052c4c60bef9db2cb318c55357c91a423737da97f0a461dc2bfb",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e21a45ada2ed052c4c60bef9db2cb318c55357c91a423737da97f0a461dc2bfb",
+      "upstream": "hakuimaku/hakuspace"
+    },
     "qml/hakuspace/services/FocusTimer.qml": {
-      "blob": "d80aa6b3fd7a215b3428c567ce06ec1435d1f2fc",
+      "blob": "82da0b8e7c16cf3aa56f4a996a84a2073fbc3285",
       "path": "src/home/.config/quickshell/hakuspace/services/FocusTimer.qml",
-      "sha256": "98f264c192f3a283adf496f32401d5d2fefc94dc020a29b78e64e1c8b7ea847e",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "98f264c192f3a283adf496f32401d5d2fefc94dc020a29b78e64e1c8b7ea847e",
+      "sha256": "a664a2ea50d61ac149904d329b33f09a8a434c61f1f20ac4143d94342664acc7",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "a664a2ea50d61ac149904d329b33f09a8a434c61f1f20ac4143d94342664acc7",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/GeometrySettingsState.qml": {
+      "blob": "589dfd90fa011ab0d6fa7267736e7dbd5e01fe62",
+      "path": "src/home/.config/quickshell/hakuspace/services/GeometrySettingsState.qml",
+      "sha256": "cafc6bb70c5fedd2cb2da0d6ad1f74e733be497165c50743133c50bfbf2f556f",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "cafc6bb70c5fedd2cb2da0d6ad1f74e733be497165c50743133c50bfbf2f556f",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/services/HAnimation.qml": {
-      "blob": "e1f73b18cd03b2f8bf0c09c54a6e33a827b8252f",
+      "blob": "0997db38b471d4a57b05b200fb093395f4cd63b7",
       "path": "src/home/.config/quickshell/hakuspace/services/HAnimation.qml",
-      "sha256": "8c110d29a1eb299977db9c6c08799764bc0f4a9fa2fc14ee9cfa61d6cf4a2ce3",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "8c110d29a1eb299977db9c6c08799764bc0f4a9fa2fc14ee9cfa61d6cf4a2ce3",
+      "sha256": "a953fb789b31f5ad1e2c61eee221404e52f6ad194ab60164a5deceb01bfeb6be",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "a953fb789b31f5ad1e2c61eee221404e52f6ad194ab60164a5deceb01bfeb6be",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/IconResolver.qml": {
+      "blob": "a3116c6d85dd245c04fd867abab7d273c769ba00",
+      "path": "src/home/.config/quickshell/hakuspace/services/IconResolver.qml",
+      "sha256": "6d149e31f9ed0ddcb7d04380753da8d9dc3d17ac3e3cd71cecd5bb1e401fece9",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "6d149e31f9ed0ddcb7d04380753da8d9dc3d17ac3e3cd71cecd5bb1e401fece9",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/services/Interaction.qml": {
@@ -1528,12 +2536,52 @@
       "transformed": "37099d8f9741090de59facf3ab623e1cfddb86dbde33c5a4c2b4357df091b313",
       "upstream": "hakuimaku/hakuspace"
     },
+    "qml/hakuspace/services/LockState.qml": {
+      "blob": "497f1a914e519aef40b00916a0edee40da6697b1",
+      "path": "src/home/.config/quickshell/hakuspace/services/LockState.qml",
+      "sha256": "c13f884ac48a17063883597672afe0f7ff20af5676ad8a61e64dcc81d01f251f",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "c13f884ac48a17063883597672afe0f7ff20af5676ad8a61e64dcc81d01f251f",
+      "upstream": "hakuimaku/hakuspace"
+    },
     "qml/hakuspace/services/Media.qml": {
-      "blob": "9913804726062520768a0b20e497e2b7348be954",
+      "blob": "df9e854bfeb644f2f75b5311f4ec0bd3aaf12c5a",
       "path": "src/home/.config/quickshell/hakuspace/services/Media.qml",
-      "sha256": "0f9d13ace25c1c70ececcb4932ead44f0d94578868daf5791ccce17d07899958",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "0f9d13ace25c1c70ececcb4932ead44f0d94578868daf5791ccce17d07899958",
+      "sha256": "c5b7203a7c78d6be1cbd0fac7636f81596c1c5bf7d1d2dc9e4fe6fa447b8837b",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "c5b7203a7c78d6be1cbd0fac7636f81596c1c5bf7d1d2dc9e4fe6fa447b8837b",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/NetworkService.qml": {
+      "blob": "ad30567d00fca7612b3ace613aa2635c5c45cacf",
+      "path": "src/home/.config/quickshell/hakuspace/services/NetworkService.qml",
+      "sha256": "14ce1e81c2aa1afaac27185b1364927bdb4f19ad55693c2c0ba433ec03a771e5",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "14ce1e81c2aa1afaac27185b1364927bdb4f19ad55693c2c0ba433ec03a771e5",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/Notifications.qml": {
+      "blob": "450b598e30e3d2f396d2a19545dab8510706967c",
+      "path": "src/home/.config/quickshell/hakuspace/services/Notifications.qml",
+      "sha256": "ba51302895301fc5ef85ac7955067ce2c28678bd630be90bb41c7f8f8f398618",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "ba51302895301fc5ef85ac7955067ce2c28678bd630be90bb41c7f8f8f398618",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/PowerProfile.qml": {
+      "blob": "5aa4ca050c41de7c0ac977edc9642f513df9deda",
+      "path": "src/home/.config/quickshell/hakuspace/services/PowerProfile.qml",
+      "sha256": "404d8f75a09ba76629a245c2af6d368165634a8e0e714a8b92b50c75be926039",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "404d8f75a09ba76629a245c2af6d368165634a8e0e714a8b92b50c75be926039",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/Recorder.qml": {
+      "blob": "f69f7b4d535dba906f76fd36b7585f9e25b60af5",
+      "path": "src/home/.config/quickshell/hakuspace/services/Recorder.qml",
+      "sha256": "376b97fdc59d1d62097b0c76d7c17f52e873a14a65f8fec081b2c53c97e2a786",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "376b97fdc59d1d62097b0c76d7c17f52e873a14a65f8fec081b2c53c97e2a786",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/services/ScreenGeometry.js": {
@@ -1545,11 +2593,19 @@
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/services/ScreenGeometry.qml": {
-      "blob": "07c877a38afc2682150c95439644e557ec734cf3",
+      "blob": "15859ec3a30f327a978cf6f1faa71aaf3928d32c",
       "path": "src/home/.config/quickshell/hakuspace/services/ScreenGeometry.qml",
-      "sha256": "75486368bf1bd6ce8adbd9d62f2f1015b277d3573ea2819c207b9c1881626cc3",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "75486368bf1bd6ce8adbd9d62f2f1015b277d3573ea2819c207b9c1881626cc3",
+      "sha256": "22d571cbb2714eb08d671c40c16b3e776a42df8b7deb8a260be48eaa92738643",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "22d571cbb2714eb08d671c40c16b3e776a42df8b7deb8a260be48eaa92738643",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/ShellSettingsStore.qml": {
+      "blob": "4daa67cc046ea381e7c4b97932bd8f14758de52c",
+      "path": "src/home/.config/quickshell/hakuspace/services/ShellSettingsStore.qml",
+      "sha256": "38c0fbade22bc87d315b3739220eb6a3195f60c90fa0891007a6b8ca598c10a4",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "38c0fbade22bc87d315b3739220eb6a3195f60c90fa0891007a6b8ca598c10a4",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/services/ShellTransitionState.qml": {
@@ -1558,6 +2614,30 @@
       "sha256": "82aa0e026a553abd8fe1e24b5b1a3ae3d528d0bfb4c646418e3c239341df6af9",
       "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
       "transformed": "82aa0e026a553abd8fe1e24b5b1a3ae3d528d0bfb4c646418e3c239341df6af9",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/SoundEffects.qml": {
+      "blob": "3b6b55b298760b06237da36b4d02abd6dd7c08df",
+      "path": "src/home/.config/quickshell/hakuspace/services/SoundEffects.qml",
+      "sha256": "e17df90e5c72ad555908efa661512681f571e9f01b069390afbcb7863f7942da",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e17df90e5c72ad555908efa661512681f571e9f01b069390afbcb7863f7942da",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/SysStats.qml": {
+      "blob": "43fb7ece585c1819d149567c06f31cbf2c468b52",
+      "path": "src/home/.config/quickshell/hakuspace/services/SysStats.qml",
+      "sha256": "bd22546a05713d1ff78aa838221c62fbc0a2fa75be9004968002bee59ede08bb",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "bd22546a05713d1ff78aa838221c62fbc0a2fa75be9004968002bee59ede08bb",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/SystemAppearanceStore.qml": {
+      "blob": "c87bfcc61387ed5de9d25ec64d43ba32057f1f0b",
+      "path": "src/home/.config/quickshell/hakuspace/services/SystemAppearanceStore.qml",
+      "sha256": "e45da51a1577eafa6ea5a2b6ff6c547d3885d437f7969f9d23794789d703ade8",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e45da51a1577eafa6ea5a2b6ff6c547d3885d437f7969f9d23794789d703ade8",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/services/TaskManagerOverlayState.qml": {
@@ -1576,12 +2656,28 @@
       "transformed": "dff33e1c5f4416ad88d82832c921f2bda3cd3c38a8af01b31972bf7572004b60",
       "upstream": "hakuimaku/hakuspace"
     },
+    "qml/hakuspace/services/TaskManagerService.qml": {
+      "blob": "38601e50560fb346a66511ab8943fd2e6d87e6cc",
+      "path": "src/home/.config/quickshell/hakuspace/services/TaskManagerService.qml",
+      "sha256": "6fceaf1530ef3978eed2bd35fd5defff905f1bbe7cf0fab007defda1909c3fe9",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "6fceaf1530ef3978eed2bd35fd5defff905f1bbe7cf0fab007defda1909c3fe9",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/Theme.qml": {
+      "blob": "962664d08eb594032bef8f69b7842dacc3a4cd3d",
+      "path": "src/home/.config/quickshell/hakuspace/services/Theme.qml",
+      "sha256": "ad38c326fd1c9dc252dee87a26e77a2eb067efe3544c93fde601212683561b08",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "ad38c326fd1c9dc252dee87a26e77a2eb067efe3544c93fde601212683561b08",
+      "upstream": "hakuimaku/hakuspace"
+    },
     "qml/hakuspace/services/TooltipManager.qml": {
-      "blob": "e75ce0ab37f614c7bdf56e10b6d01118dc475f6f",
+      "blob": "4b57691bb3aa727d97688aa6db67107bc3a994df",
       "path": "src/home/.config/quickshell/hakuspace/services/TooltipManager.qml",
-      "sha256": "adb206fa8b2287f91095324a01d263ea0b799c84d1b53638b684e688d38775a1",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "adb206fa8b2287f91095324a01d263ea0b799c84d1b53638b684e688d38775a1",
+      "sha256": "1e2af6e9fe929b58fb36d3cced421339bb9da4db894b89186f77be732490ae2f",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "1e2af6e9fe929b58fb36d3cced421339bb9da4db894b89186f77be732490ae2f",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/services/UiState.qml": {
@@ -1592,20 +2688,68 @@
       "transformed": "7030210031a2b463fcade5e6e5f4a7fcdfed3157b2ef7704fb989b42b9c55128",
       "upstream": "hakuimaku/hakuspace"
     },
+    "qml/hakuspace/services/UserIdentity.qml": {
+      "blob": "7096055cc2ede225f8e352c822aaaf9096d7e0df",
+      "path": "src/home/.config/quickshell/hakuspace/services/UserIdentity.qml",
+      "sha256": "e2fdfe53f181444f598ecb48a60fc32ec0ab401ee6d1b649ade0cb948b5b530f",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e2fdfe53f181444f598ecb48a60fc32ec0ab401ee6d1b649ade0cb948b5b530f",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/WallpaperLibrary.qml": {
+      "blob": "70353e0c5a3f5bbe994c703df128bb2ac360404b",
+      "path": "src/home/.config/quickshell/hakuspace/services/WallpaperLibrary.qml",
+      "sha256": "6bf4850a067f7c03e68cf80145a9323e8c36576faeb111c3ab211bfe0ce66b0c",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "6bf4850a067f7c03e68cf80145a9323e8c36576faeb111c3ab211bfe0ce66b0c",
+      "upstream": "hakuimaku/hakuspace"
+    },
     "qml/hakuspace/services/WallpaperStackModel.js": {
-      "blob": "13459a0e0a15628c2b21cba9e8e47a6b7cbdff7a",
+      "blob": "c686587164016d6527b6485c1eebc724c88dd747",
       "path": "src/home/.config/quickshell/hakuspace/services/WallpaperStackModel.js",
-      "sha256": "bd7874a0a0ff46e756612c3deca18d8b5c0ccda5f8c30f53b15f22fff3e057a3",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "bd7874a0a0ff46e756612c3deca18d8b5c0ccda5f8c30f53b15f22fff3e057a3",
+      "sha256": "ba66e2925a9df84dfbf54b2793e7e7f8b5387b34b87cf431b952aba8ad3bc681",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "ba66e2925a9df84dfbf54b2793e7e7f8b5387b34b87cf431b952aba8ad3bc681",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/WindowNavigator.qml": {
+      "blob": "0fd772031bce487c7cc76fa0ba4b2a29fc97b9c7",
+      "path": "src/home/.config/quickshell/hakuspace/services/WindowNavigator.qml",
+      "sha256": "e7e8a98eec2647309ca9acd3b51ea8ae10f8631810620bbaa1ce092c266998f7",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "e7e8a98eec2647309ca9acd3b51ea8ae10f8631810620bbaa1ce092c266998f7",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/services/WindowNavigatorModel.js": {
-      "blob": "5c3ff472fba540d1cd116e7e2c9f24ceac90db3d",
+      "blob": "6da743e60cc918d2c19aaddf493cfd274f5bc183",
       "path": "src/home/.config/quickshell/hakuspace/services/WindowNavigatorModel.js",
-      "sha256": "c0df947254e6be3c6075d8e3a2d0110159454679d6cdfd097fb948e0443a38f9",
-      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "transformed": "c0df947254e6be3c6075d8e3a2d0110159454679d6cdfd097fb948e0443a38f9",
+      "sha256": "ae7128afcd662ec7753558360b480027ce0ff1fef8e669325096daa59e9e83d8",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "ae7128afcd662ec7753558360b480027ce0ff1fef8e669325096daa59e9e83d8",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/agent-repo.sh": {
+      "blob": "603f0b3fba90948ce93d26556894d81f64988ba8",
+      "path": "src/home/.config/quickshell/hakuspace/services/agent-repo.sh",
+      "sha256": "0f0b8375b1a9a923f3441b697ced43158d2f9934e302e366161844361c7644dc",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "0f0b8375b1a9a923f3441b697ced43158d2f9934e302e366161844361c7644dc",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/qmldir": {
+      "blob": "f0fbf0ed04ea76ee9d660d348276b7a6fd191351",
+      "path": "src/home/.config/quickshell/hakuspace/services/qmldir",
+      "sha256": "a941a5cd21571679d503516761b8c44728a3af2f0d0e33b83e5d77a8fbc7b85a",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "a941a5cd21571679d503516761b8c44728a3af2f0d0e33b83e5d77a8fbc7b85a",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/services/sound/hikai_sound_daemon.py": {
+      "blob": "e194678a7b7320886d7ab9fdd12f1679179ff2a8",
+      "path": "src/home/.config/quickshell/hakuspace/services/sound/hikai_sound_daemon.py",
+      "sha256": "6ec677fdb893d4df3cb3375e08ba8228d11b59832a30f9afd3c51eead7251e72",
+      "since": "fcb46beca559fbddfebed23571cb3cdf872f676e",
+      "transformed": "6ec677fdb893d4df3cb3375e08ba8228d11b59832a30f9afd3c51eead7251e72",
       "upstream": "hakuimaku/hakuspace"
     }
   },

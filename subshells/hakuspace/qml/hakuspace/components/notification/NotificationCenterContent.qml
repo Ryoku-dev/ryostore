@@ -1,7 +1,8 @@
 import QtQuick
 import Quickshell
+import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
-import "../base"
+import "../ui" as UI
 
 Item {
     id: root
@@ -35,63 +36,63 @@ Item {
             font.bold: true
             elide: Text.ElideRight
         }
-        HButton {
+        UI.Button {
+            hoverColor: Theme.accent
+            hoverForegroundColor: Theme.onAccentColor
             id: dndButton
+            variant: "tonal"
             height: Theme.comfortableControlHeight
             width: Theme.fontSize * 5.3
             hoverScaleDelta: 0
             expandedVisual: true
             hoverXScaleDelta: 0.18
             pressXScaleDelta: 0.06
-            hoverFadeAmount: 0.18
             text: NotificationStore.dnd ? "DND On" : "DND Off"
             selected: NotificationStore.dnd
             activeFocusOnTab: true
             Accessible.role: Accessible.Button
             Accessible.name: "Toggle Do Not Disturb"
-            Keys.onReturnPressed: { root.keyboardInteraction(); NotificationStore.toggleDnd() }
-            Keys.onSpacePressed: { root.keyboardInteraction(); NotificationStore.toggleDnd() }
+            Keys.onReturnPressed: root.keyboardInteraction()
+            Keys.onSpacePressed: root.keyboardInteraction()
             onClicked: NotificationStore.toggleDnd()
         }
-        HButton {
+        UI.Button {
+            hoverColor: Theme.accent
+            hoverForegroundColor: Theme.onAccentColor
             id: clearButton
+            variant: "tonal"
             height: Theme.comfortableControlHeight
             width: Theme.fontSize * 4
             hoverScaleDelta: 0
             expandedVisual: true
             hoverXScaleDelta: 0.24
             pressXScaleDelta: 0.08
-            hoverFadeAmount: 0.12
             text: "Clear"
-            idleColor: Theme.accent
-            foregroundColor: Theme.onAccentColor
-            hoverColor: Qt.darker(Theme.accent, 1.10)
-            pressedColor: Qt.darker(Theme.accent, 1.18)
-            hoverForegroundColor: Theme.onAccentColor
-            pressedForegroundColor: Theme.onAccentColor
             activeFocusOnTab: true
             Accessible.role: Accessible.Button
             Accessible.name: "Clear all notifications"
             enabled: NotificationStore.count > 0
-            Keys.onReturnPressed: { root.keyboardInteraction(); NotificationStore.clearAll() }
-            Keys.onSpacePressed: { root.keyboardInteraction(); NotificationStore.clearAll() }
+            Keys.onReturnPressed: root.keyboardInteraction()
+            Keys.onSpacePressed: root.keyboardInteraction()
             onClicked: NotificationStore.clearAll()
         }
-        HButton {
+        UI.Button {
+            hoverColor: Theme.accent
+            hoverForegroundColor: Theme.onAccentColor
             id: closeButton
+            variant: "tonal"
             height: Theme.comfortableControlHeight
             width: Theme.controlHeight
             hoverScaleDelta: 0
             expandedVisual: true
             hoverXScaleDelta: 0.30
             pressXScaleDelta: 0.10
-            hoverFadeAmount: 0.20
-            text: "×"
+            icon: UiCatalog.icons.close
             activeFocusOnTab: true
             Accessible.role: Accessible.Button
             Accessible.name: "Close Notification Center"
-            Keys.onReturnPressed: { root.keyboardInteraction(); UiState.closeNotifications() }
-            Keys.onSpacePressed: { root.keyboardInteraction(); UiState.closeNotifications() }
+            Keys.onReturnPressed: root.keyboardInteraction()
+            Keys.onSpacePressed: root.keyboardInteraction()
             onClicked: UiState.closeNotifications()
         }
     }
@@ -115,6 +116,7 @@ Item {
             required property var modelData
             record: modelData
             width: list.width
+            cardBackground: Theme.surfaceCard
             accentedBorder: false
             onKeyboardInteraction: root.keyboardInteraction()
         }

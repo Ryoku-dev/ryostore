@@ -112,20 +112,14 @@ ActionMenu.ActionMenuPage {
                 focused: selected
                 selectedOverridesHover: true
 
-                idleColor: modelData.danger ? Qt.rgba(1.0, 0.3, 0.3, 0.10) : "transparent"
-                hoverColor: "transparent"
-                pressedColor: (selected || focused) ? "transparent"
-                                                    : (modelData.danger ? Qt.rgba(1.0, 0.3, 0.3, 0.42)
-                                                                        : Theme.surfaceSubtle(1.35))
+                idleColor: modelData.danger ? Theme.dangerBg : "transparent"
                 selectedColor: "transparent"
                 focusColor: "transparent"
                 hoverScaleDelta: 0.1
 
-                foregroundColor: (selected || focused) ? (modelData.danger ? "#ffffff" : Theme.onAccentColor)
+                foregroundColor: (selected || focused) ? (modelData.danger ? Theme.onDangerColor : Theme.onAccentColor)
                                                        : (modelData.danger ? Theme.danger : Theme.fg)
-                hoverForegroundColor: (selected || focused) ? foregroundColor
-                                                            : (modelData.danger ? "#ffffff" : Theme.fg)
-                selectedForegroundColor: modelData.danger ? "#ffffff" : Theme.onAccentColor
+                selectedForegroundColor: modelData.danger ? Theme.onDangerColor : Theme.onAccentColor
 
                 Component.onCompleted: {
                     if (selected) {
@@ -173,7 +167,7 @@ ActionMenu.ActionMenuPage {
 
                     Text {
                         text: modelData.icon
-                        font.family: Theme.fontFamily
+                        font.family: Theme.iconFontFamily
                         font.pixelSize: Theme.fontSize * Theme.actionLayerPowerIconFactor
                         color: pBtn.contentForeground
                         Layout.alignment: Qt.AlignHCenter
