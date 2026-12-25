@@ -1,0 +1,73 @@
+{
+  "category": "rices",
+  "destination": "ryoku/rices/obsidian-python",
+  "files": [
+    {
+      "destination": "emblem.jpg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2aeded12356c5b435b5e5725898bddd4f92c6310d42206d5155ebdbdb2d4a431",
+      "size": 32106,
+      "source": "emblem.jpg"
+    },
+    {
+      "destination": "fastfetch.jsonc",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ee534a76dac6a528b457b064ce722b271cf26db8a20e048a9abbd7d1fdf62389",
+      "size": 2194,
+      "source": "fastfetch.jsonc"
+    },
+    {
+      "destination": "item.toml",
+      "install": false,
+      "mode": "0644",
+      "sha256": "6d2fb44014e36e07aab7308a4ec7ac74d4d7e6ac1368dd80c94daa4964b13bb1",
+      "size": 550,
+      "source": "item.toml"
+    },
+    {
+      "destination": "palette.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3960140cfd946ede326a1cf80489e94ef547420211a9eb156a476cb7ba508ae1",
+      "size": 1452,
+      "source": "palette.json"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "22278b8bf5434bab22efa1626a4c8d7095cac5b3adf32539bdc2a6f69965d810",
+      "size": 57872,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "rice.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "75da6e8dc23145b8400416c54b2013c4b1c8f54faf2325e3859e038ead67e781",
+      "size": 115679,
+      "source": "rice.json"
+    },
+    {
+      "destination": "screenshots/1.webp",
+      "install": false,
+      "mode": "0644",
+      "sha256": "5de593bd4ce84ec78c7c663c2403af03cd814976bbf02192d7729cb4eb1722b8",
+      "size": 137008,
+      "source": "screenshots/1.webp"
+    },
+    {
+      "destination": "wall.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d660a623d88ef9252afb4a1a5534af57d19a2e22fb9c012db40f1467a644a443",
+      "size": 81180,
+      "source": "wall.webp"
+    }
+  ],
+  "id": "obsidian-python",
+  "schema": 1,
+  "version": "1.0.0"
+}

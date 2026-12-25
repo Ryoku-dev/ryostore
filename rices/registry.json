@@ -25,6 +25,28 @@
       "version": "1.0.0"
     },
     {
+      "accent": "#83A598",
+      "author": "AmogusMc1477",
+      "description": "A clean monochrome dark setup built around the Obsidian color scheme and the Python island bar style. Features crisp high-contrast pills, rounded floating islands, and a minimal distraction-free layout tailored for niri.\n\nWallpaper: flxxcky wallhaven\n\nChanges your colours, windows, bar and shell, launcher, desktop widgets, terminal prompt, wallpaper, cursor, fastfetch and lock screen. Never your keys, window rules or startup programs. You can undo it.",
+      "id": "obsidian-python",
+      "manifest": "manifest.json",
+      "manifestSha256": "e5656c5637cbc9d0f47e1ad6f593dbabeeb86cee8d947a3b4bcfc6c43a35ef36",
+      "name": "obsidian-python",
+      "official": false,
+      "path": "rices/obsidian-python",
+      "preview": "preview.webp",
+      "screenshots": [
+        "screenshots/1.webp"
+      ],
+      "summary": "A clean monochrome dark setup built around the Obsidian color scheme and the Python island bar style.",
+      "surface": "#282828",
+      "tags": [
+        "lithic"
+      ],
+      "upstream": "https://github.com/AmogusMc1477",
+      "version": "1.0.0"
+    },
+    {
       "accent": "#9fc7fb",
       "author": "Coolguy0405",
       "description": "A Luminating Black hole encapsulating your desktop. Black and white monochrome and minimal\n\nWallpaper: Fraxity - Coolguy0405\n\nChanges your colours, windows, bar and shell, launcher, desktop widgets, terminal prompt, wallpaper and lock screen. Never your keys, window rules or startup programs. You can undo it.",
