@@ -269,20 +269,51 @@ class ImportGateTests(TreeTest):
         self.scene = self.item / "qml/Scene.qml"
 
     def test_qt_and_platform_modules_pass(self) -> None:
-        prepend(self.scene, "import QtQml\nimport Qt5Compat.GraphicalEffects\nimport Qt.labs.platform\nimport Ryoku.FrameBars\nimport shell.barkit\n")
+        prepend(self.scene, "import QtQml\nimport Qt5Compat.GraphicalEffects\nimport Qt.labs.platform\nimport Quickshell.Services.Pam\nimport org.kde.kirigami\nimport org.kde.syntaxhighlighting\nimport Ryoku.FrameBars\nimport shell.barkit\n")
         self.assertEqual(len(self.registry("subshells")["subshells"]), 1)
 
     def test_unknown_module_fails_with_file_and_line(self) -> None:
-        prepend(self.scene, "import QtQuick\nimport org.kde.syntaxhighlighting\n")
-        self.assertFails("subshells", r"subshells/gate-bar/qml/Scene.qml:2: QML module 'org.kde.syntaxhighlighting' is not a platform module")
-        edit_toml(self.item, tail='\n[requires]\nqmlModules = ["org.kde.syntaxhighlighting"]\n')
-        self.assertEqual(self.registry("subshells")["subshells"][0]["requiresQmlModules"], ["org.kde.syntaxhighlighting"])
+        prepend(self.scene, "import QtQuick\nimport org.kde.plasma.core\n")
+        self.assertFails("subshells", r"subshells/gate-bar/qml/Scene.qml:2: QML module 'org.kde.plasma.core' is not on a fresh Ryoku")
+
+    def test_a_qt_module_ryoku_does_not_ship_fails(self) -> None:
+        # ii-p3drovfx 1.2.2: the whole shell came up blank without the qt6-positioning package
+        for module in ("QtPositioning", "QtWebEngine", "Quickshell.Nothing"):
+            with self.subTest(module):
+                self.scene.write_text(f"import QtQuick\nimport {module}\nItem {{}}\n")
+                self.assertFails("subshells", rf"Scene.qml:2: QML module '{module}' is not on a fresh Ryoku")
+
+    def test_a_listed_module_still_may_not_take_the_shell_down(self) -> None:
+        edit_toml(self.item, tail='\n[requires]\nqmlModules = ["QtPositioning"]\n')
+        write(self.item / "qml/services/Gps.qml", "import QtQuick\nimport QtPositioning\nPositionSource {}\n")
+        prepend(self.scene, "import QtQuick\n")
+        # its file is opened by name alone: without the module that one load fails
+        body = self.scene.read_text()
+        self.scene.write_text(body + '\n// Qt.createComponent("services/Gps.qml")\n')
+        self.assertEqual(self.registry("subshells")["subshells"][0]["requiresQmlModules"], ["QtPositioning"])
+        # used as a type, it takes the file that uses it down too
+        self.scene.write_text('import QtQuick\nimport "services"\nItem { Gps {} }\n')
+        self.assertFails("subshells", r"qml/services/Gps.qml:2: 'QtPositioning' is missing on a fresh Ryoku, and qml/Scene.qml cannot load without this file")
+        # a singleton is compiled with every file that imports its folder
+        write(self.item / "qml/services/Gps.qml", "pragma Singleton\nimport QtQuick\nimport QtPositioning\nQtObject {}\n")
+        write(self.item / "qml/services/qmldir", "singleton Gps 1.0 Gps.qml\n")
+        self.scene.write_text('import QtQuick\nimport "services"\nItem {}\n')
+        self.assertFails("subshells", r"qml/services/Gps.qml:3: 'QtPositioning' is missing on a fresh Ryoku")
+        # and the entry itself has nothing to fall back to
+        self.scene.write_text("import QtQuick\nimport QtPositioning\nItem {}\n")
+        self.assertFails("subshells", r"qml/Scene.qml:2: 'QtPositioning' is missing on a fresh Ryoku, and item.toml names this file")
+
+    def test_test_files_may_use_the_test_module(self) -> None:
+        write(self.item / "tests/tst_bar.qml", "import QtQuick\nimport QtTest\nTestCase {}\n")
+        self.assertEqual(len(self.registry("subshells")["subshells"]), 1)
+        prepend(self.scene, "import QtTest\n")
+        self.assertFails("subshells", r"Scene.qml:1: QML module 'QtTest' is not on a fresh Ryoku")
 
     def test_removed_and_reserved_modules_fail(self) -> None:
         prepend(self.scene, "import shell.Ui\nimport qs.Commons\n")
         with self.assertRaises(CatalogueError) as caught:
             generate_category(self.root, "subshells")
-        self.assertIn("Scene.qml:1: QML module 'shell.Ui' is not a platform module", str(caught.exception))
+        self.assertIn("Scene.qml:1: QML module 'shell.Ui' is not on a fresh Ryoku", str(caught.exception))
         self.assertIn("Scene.qml:2: QML module 'qs.Commons' is reserved by Quickshell", str(caught.exception))
 
     def test_module_named_qs_fails(self) -> None:
@@ -299,7 +330,7 @@ class ImportGateTests(TreeTest):
         prepend(self.scene, "import kit\nimport kit.style\n")
         self.assertEqual(len(self.registry("subshells")["subshells"]), 1)
         prepend(self.scene, "import kit.missing\n")
-        self.assertFails("subshells", r"Scene.qml:1: QML module 'kit.missing' is not a platform module")
+        self.assertFails("subshells", r"Scene.qml:1: QML module 'kit.missing' is not on a fresh Ryoku")
 
     def test_relative_imports_stay_inside_the_item(self) -> None:
         prepend(self.scene, 'import "../../other-bar/qml"\n')
