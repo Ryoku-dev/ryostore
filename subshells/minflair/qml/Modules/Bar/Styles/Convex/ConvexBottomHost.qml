@@ -15,8 +15,6 @@ import "../../../WallpaperSelector"
 Item {
     id: root
 
-    readonly property alias blurItem: blurInterior
-
     property int edge: Qt.BottomEdge
     readonly property bool isBottom: true
     readonly property string activeWidgetId: {
@@ -144,7 +142,7 @@ Item {
         } else {
             isClosing = true;
             openProgress = 0;
-            if (!CompositorService.shellAnimationsEnabled) {
+            if (!HyprlandService.enableAnimations) {
                 _visible = false;
                 displayedWidgetId = "";
                 isClosing = false;
@@ -206,18 +204,6 @@ Item {
             cornerRadius: root.cornerRadius
             edge: root.edge
             enableShadow: false
-        }
-
-        // The curve flares outward at the bezel, but the straight sides are inset.
-        Item {
-            id: blurInterior
-
-            readonly property bool compressed: bg.ry < bg.rx
-            readonly property real cornerRadius: compressed ? 0 : Math.ceil(bg.rx)
-            x: Math.ceil(bg.rx)
-            y: compressed ? Math.ceil(bg.ry) : 0
-            width: Math.max(0, parent.width - 2 * x)
-            height: Math.max(0, parent.height - y)
         }
 
         Loader {
@@ -312,7 +298,7 @@ Item {
 
     // Island-matched opening/closing physics
     Behavior on openProgress {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: root.isClosing ? Constants.animNormal : Constants.animExpressive
@@ -331,7 +317,7 @@ Item {
 
     // Island-matched morphing durations
     Behavior on smoothHeight {
-        enabled: CompositorService.shellAnimationsEnabled && root.isOpen
+        enabled: HyprlandService.enableAnimations && root.isOpen
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -341,7 +327,7 @@ Item {
     }
 
     Behavior on smoothWidth {
-        enabled: CompositorService.shellAnimationsEnabled && root.isOpen
+        enabled: HyprlandService.enableAnimations && root.isOpen
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -351,7 +337,7 @@ Item {
     }
 
     Behavior on cornerRadius {
-        enabled: CompositorService.shellAnimationsEnabled && root.isOpen
+        enabled: HyprlandService.enableAnimations && root.isOpen
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -361,7 +347,7 @@ Item {
     }
 
     Behavior on contentCrossFade {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: Constants.animFast
