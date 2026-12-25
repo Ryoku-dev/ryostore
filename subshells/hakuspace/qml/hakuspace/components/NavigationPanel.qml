@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
+import "../config/UiCatalog.js" as UiCatalog
 import "../services"
 import "base" as Base
 import "base/SafeZoneGeometry.js" as SafeZoneGeometry
@@ -174,11 +175,9 @@ Item {
     property real closeReturnProgress: 0.0
     property real closeFlareProgress: 0.0
 
-    // Selection and hover are intentionally separate: selection owns accent;
-    // hover uses a neutral gray and expands the sector/icon.
     readonly property color selectedColor: Theme.accent
     readonly property color logoBaseColor: ShellHealth.degraded ? Theme.dangerFill : Theme.accent
-    readonly property color hoverColor: Theme.surfaceHighlight(1.35)
+    readonly property color hoverColor: idleColor
     readonly property color idleColor: Theme.surfaceSubtle(1.18)
     readonly property real hoverSliceScale: 1.20
     readonly property real hoverTextScale: 1.40
@@ -191,12 +190,24 @@ Item {
     // the backing contour aligns to the shared RoundedScreen frame geometry.
     readonly property real sideInset: ScreenGeometry.leftInset
     readonly property bool leftAttached: ChromeLayout.leftBarMode
-    readonly property real leftSeam: ScreenGeometry.leftChromeWidth
-    readonly property real attachmentY: ScreenGeometry.chromeAttachmentY(modelData.height)
+    readonly property bool topBarRevealed: ChromeLayout.topBarMode
+        && (!ChromeLayout.statusBarAutoHide || (!!modelData && ScreenGeometry.isStatusBarRevealed("top", modelData.name)))
+    readonly property bool taskbarRevealed: ChromeLayout.taskbarMode
+        && (!ChromeLayout.statusBarAutoHide || (!!modelData && ScreenGeometry.isStatusBarRevealed("bottom", modelData.name)))
+    readonly property bool leftBarRevealed: leftAttached
+        && (!ChromeLayout.statusBarAutoHide || (!!modelData && ScreenGeometry.isStatusBarRevealed("left", modelData.name)))
+    readonly property real leftSeam: leftAttached
+        ? (leftBarRevealed ? ScreenGeometry.leftBarWidth : ScreenGeometry.leftInset) : 0
+    readonly property real attachmentY: ScreenGeometry.bottomAttached
+        ? (taskbarRevealed ? modelData.height - ScreenGeometry.taskbarHeight : modelData.height - ScreenGeometry.bottomInset)
+        : (topBarRevealed ? Theme.topBarHeight : ScreenGeometry.topBorderThickness)
     // Map corner-relative Navigation coordinates around the active chrome seam.
-    readonly property real logicalAttachmentY: ScreenGeometry.chromeBarHeight
+    readonly property real logicalAttachmentY: ScreenGeometry.bottomAttached
+        ? (taskbarRevealed ? ScreenGeometry.taskbarHeight : ScreenGeometry.bottomInset)
+        : (topBarRevealed ? Theme.topBarHeight : ScreenGeometry.topBorderThickness)
     function mapY(logicalY, objectHeight) {
-        return ScreenGeometry.attachedBodyY(modelData.height, objectHeight, logicalY - logicalAttachmentY)
+        var distance = logicalY - logicalAttachmentY
+        return ScreenGeometry.bottomAttached ? attachmentY - distance - objectHeight : attachmentY + distance
     }
     function mappedRect(rect) {
         return {x: rect.x, y: mapY(rect.y, rect.height), width: rect.width, height: rect.height}
@@ -213,9 +224,12 @@ Item {
     readonly property real surfaceStart: leftAttached ? ScreenGeometry.topBorderThickness : sideInset
     readonly property real surfaceWidth: Math.max(0, surfaceEnd - surfaceStart)
     readonly property real surfaceHeight: circularShellDiameter + flareExtraBottom
-    readonly property real surfaceEnd: leftAttached ? Math.min(modelData.height - ScreenGeometry.bottomReservation(modelData.name), surfaceHeight)
+    readonly property real surfaceEnd: leftAttached ? Math.min(modelData.height - ScreenGeometry.bottomInset, surfaceHeight)
         : Math.min(horizontalBounds.end, circularShellDiameter + flareExtraBottom)
     readonly property real flareTargetHeight: leftAttached ? Math.max(0, surfaceHeight - leftSeam) : Math.max(1, surfaceHeight - logicalAttachmentY)
+    onFlareTargetHeightChanged: {
+        if (panelOpen && !closing && !openMorph.running) flareHeight = flareTargetHeight
+    }
     readonly property real flareReach: ScreenGeometry.edgeHugRadius
     readonly property real hoverOverflow: Math.ceil(circleDiameter * 0.12)
     readonly property real controllerX: shellX + shellPadding
@@ -282,8 +296,8 @@ Item {
     readonly property real sidebarToolX: horizontalSidebar ? sidebarBodyX : sidebarBodyWidth + 30
     readonly property real sidebarToolY: Math.max(0, Math.min(horizontalSidebar ? sidebarBodyHeight + 30 : sidebarBodyY + 40,
         modelData.height - sidebarToolPreferredHeight - 12))
-    readonly property real sidebarToolPreferredWidth: renderedSidebarTool === "controlCenter" ? 540 : 460
-    readonly property real sidebarToolPreferredHeight: renderedSidebarTool === "controlCenter" ? 540 : 360
+    readonly property real sidebarToolPreferredWidth: 460
+    readonly property real sidebarToolPreferredHeight: 360
     readonly property real sidebarToolWidth: Math.max(1, Math.min(sidebarToolPreferredWidth,
         modelData.width - sidebarToolX - 12))
     readonly property real sidebarToolHeight: Math.max(1, Math.min(sidebarToolPreferredHeight,
@@ -947,7 +961,7 @@ Item {
             end: root.flareEnd
             currentHeight: root.flareHeight
             bounds: root.leftAttached ? ({start: ScreenGeometry.topBorderThickness,
-                end: root.modelData.height - ScreenGeometry.bottomReservation(root.modelData.name)}) : root.horizontalBounds
+                end: root.modelData.height - ScreenGeometry.bottomInset}) : root.horizontalBounds
             // Transpose only the backing silhouette; controller, text and input stay upright.
             transform: Matrix4x4 {
                 matrix: root.leftAttached ? Qt.matrix4x4(0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
@@ -1168,13 +1182,10 @@ Item {
             y: root.mapY(root.sidebarToolY, sidebarToolLayer.height)
             targetWidth: root.sidebarToolWidth
             targetHeight: root.sidebarToolHeight
-            title: root.renderedSidebarTool === "controlCenter" ? "Control Center"
-                : root.renderedSidebarTool === "clipboard" ? "Clipboard" : ""
+            title: root.renderedSidebarTool === "clipboard" ? "Clipboard" : ""
             showHeader: root.renderedSidebarTool === "clipboard"
-            icon: root.renderedSidebarTool === "controlCenter" ? "󰀻"
-                : root.renderedSidebarTool === "clipboard" ? "󰅌" : ""
-            toolContent: root.renderedSidebarTool === "controlCenter" ? controlCenterContent
-                : root.renderedSidebarTool === "clipboard" ? clipboardContent : null
+            icon: root.renderedSidebarTool === "clipboard" ? UiCatalog.icons.clipboard : ""
+            toolContent: root.renderedSidebarTool === "clipboard" ? clipboardContent : null
             focusContent: !root.sidebarKeyboardMode && UiState.ownsInteraction("navigation", root.modelData.name)
             open: root.panelOpen && root.sidebarExpanded && root.sidebarToolOpen && !root.closing && !root.dashboardVisuallyActive
             z: 28
@@ -1200,17 +1211,6 @@ Item {
             z: 100
         }
 
-        Component {
-            id: controlCenterContent
-            Sidebar.SidebarControlCenter {
-                horizontal: root.horizontalSidebar
-                keyboardCursor: root.keyboardLease
-                onRailFocusRequested: root.closeSidebarTool(true)
-                onCloseRequested: keyboard => root.requestClose()
-                onActionRequested: key => root.runControlCenterAction(key)
-                onPowerActionRequested: id => root.runPowerAction(id)
-            }
-        }
         Component {
             id: clipboardContent
             Sidebar.SidebarClipboard {
@@ -1345,9 +1345,9 @@ Item {
 
             Text {
                 anchors.centerIn: parent
-                text: "󰮯"
+                text: UiCatalog.icons.logo
                 color: root.blendColor(Theme.onAccentColor, root.logoBaseColor, root.logoMorphProgress)
-                font.family: Theme.fontFamily
+                font.family: Theme.iconFontFamily
                 font.weight: Font.Bold
                 font.pixelSize: Math.max(Theme.fontSize,
                                          Theme.fontSize + root.logoMorphProgress * Theme.fontSize * 0.20)
@@ -1366,7 +1366,7 @@ Item {
 
         // Intercept Esc at the window level so focused text editors release focus first before closing.
         Shortcut {
-            sequence: StandardKey.Cancel
+            sequences: [StandardKey.Cancel]
             context: Qt.WindowShortcut
             enabled: root.panelOpen && root.dashboardExpanded
                 && !(dashboardLoader.item && dashboardLoader.item.inputComposing)
@@ -1464,7 +1464,7 @@ Item {
             }
             Keys.onEscapePressed: event => {
                 if (root.dashboardExpanded && root.dashboardInputActive) keyHandler.forceActiveFocus()
-                else if (root.sidebarToolOpen && root.activeSidebarTool !== "controlCenter") root.closeSidebarTool(true)
+                else if (root.sidebarToolOpen) root.closeSidebarTool(true)
                 else root.requestClose()
                 event.accepted = true
             }
@@ -1578,7 +1578,7 @@ Item {
                     visible: root.panelOpen && opacity > 0.001
 
                     property real morphAngle: root.morphAngle
-                    property color activeColor: root.hoveredIndex >= 0 ? Qt.lighter(Theme.accent, 1.15) : Theme.accent
+                    property color activeColor: Theme.accent
                     property color separatorColor: Theme.surface
 
                     onMorphAngleChanged: requestPaint()
@@ -1641,7 +1641,7 @@ Item {
                         required property var modelData
                         readonly property bool hovered: root.hoveredIndex === index
                         readonly property bool active: root.activeTargetIndex === index
-                        readonly property real baseSize: Math.max(19, Theme.fontSize * 1.35)
+                        readonly property real baseSize: Theme.iconXl
                         readonly property real hoverShift: hovered ? root.circleRadius * 0.035 : 0
                         readonly property real angleRad: modelData.labelAngle * Math.PI / 180
                         readonly property real iconOffsetX: Number.isFinite(modelData.offsetX) ? modelData.offsetX : 0
@@ -1655,9 +1655,9 @@ Item {
                         verticalAlignment: Text.AlignVCenter
                         text: modelData.icon
                         color: active ? Theme.onAccentColor : Theme.fg
-                        scale: active ? 1.08 : 1.0
-                        font.family: Theme.fontFamily
-                        font.pixelSize: baseSize * (hovered ? root.hoverTextScale : 1.0)
+                        scale: hovered ? 1 + Theme.controlHoverScaleDelta : 1.0
+                        font.family: Theme.iconFontFamily
+                        font.pixelSize: baseSize
                         font.weight: active ? Font.DemiBold : Font.Medium
                         z: 60
 
