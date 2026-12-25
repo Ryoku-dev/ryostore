@@ -39,7 +39,6 @@ Item {
     PlayerBase {
         id: playerBase
         player: root.player
-        positionUpdatesActive: root.motion
     }
     
     // Theme seed for the whole player. Defaults to the album-art colour (floating popup
@@ -153,7 +152,6 @@ Item {
             edgeHeight: 40
             visualizerPoints: root.visualizerPoints
             active: playerBase.effectiveIsPlaying
-            animate: root.motion
             playerColor: root.themeSourceColor
         }
         
@@ -168,7 +166,6 @@ Item {
             // Title & Artist
             PlayerInfo {
                 Layout.fillWidth: true
-                pager: true
                 title: playerBase.effectiveTitle
                 artist: playerBase.effectiveArtist
                 titleColor: Appearance.zzzEverywhere ? Appearance.zzz.ink : "white"

@@ -19,8 +19,6 @@ PopupToolTip {
         id: content
         property string text: root.text
         property bool shown: false
-        property bool compositorBacked: false
-        property alias blurSurface: plate
 
         implicitWidth: label.implicitWidth + root.horizontalPadding * 2
         implicitHeight: label.implicitHeight + root.verticalPadding * 2
@@ -29,8 +27,7 @@ PopupToolTip {
             id: plate
             anchors.centerIn: parent
             clip: true
-            color: Appearance.glassTint(M3Palette.tooltip, content.compositorBacked)
-            antialiasing: true
+            color: M3Palette.tooltip
             border.width: 1
             border.color: M3Palette.outlineVariant
             radius: Appearance.rounding.verysmall

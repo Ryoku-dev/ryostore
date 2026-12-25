@@ -35,7 +35,6 @@ Item {
     PlayerBase {
         id: playerBase
         player: root.player
-        positionUpdatesActive: root.motion
     }
 
     // Theme seed for the whole player. Defaults to the album-art colour (floating popup
@@ -92,26 +91,18 @@ Item {
             edgeHeight: 25
             visualizerPoints: root.visualizerPoints
             active: playerBase.effectiveIsPlaying
-            animate: root.motion
             playerColor: root.themeSourceColor
         }
 
-        GridLayout {
+        RowLayout {
             id: minimalRow
-            readonly property bool stacked: minimalRow.height >= 120
-            readonly property real artSize: Math.min(minimalRow.height, Math.round(minimalRow.width * 0.42))
             anchors.fill: parent
             anchors.margins: 12
-            columns: 3
-            rowSpacing: 6
-            columnSpacing: 12
+            spacing: 12
 
             PlayerArtwork {
-                Layout.row: 0
-                Layout.column: 0
-                Layout.rowSpan: minimalRow.stacked ? 2 : 1
-                Layout.preferredWidth: minimalRow.artSize
-                Layout.preferredHeight: minimalRow.artSize
+                Layout.preferredWidth: minimalRow.height
+                Layout.preferredHeight: minimalRow.height
                 Layout.alignment: Qt.AlignVCenter
                 artSource: playerBase.displayedArtFilePath
                 transitionKey: playerBase.mediaTransitionKey
@@ -134,8 +125,6 @@ Item {
             }
 
             ColumnLayout {
-                Layout.row: 0
-                Layout.column: 1
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 spacing: 3
@@ -143,34 +132,23 @@ Item {
                 Item { Layout.fillHeight: true }
 
                 // Title
-                RowLayout {
+                StyledText {
                     Layout.fillWidth: true
-                    spacing: 8
-
-                    StyledText {
-                        id: titleText
-                        Layout.fillWidth: true
-                        text: StringUtils.cleanMusicTitle(playerBase.effectiveTitle) || "—"
-                        font.pixelSize: Appearance.font.pixelSize.normal
-                        font.weight: Appearance.zzzEverywhere ? Font.Black : Font.Medium
-                        font.italic: Appearance.zzzEverywhere
-                        color: Appearance.zzzEverywhere ? Appearance.zzz.ink
-                            : Appearance.inirEverywhere
-                            ? playerBase.inirText
-                            : (effectiveColors?.colOnLayer0 ?? Appearance.colors.colOnLayer0)
-                        Behavior on color {
-                            enabled: Appearance.animationsEnabled
-                            ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
-                        }
-                        elide: Text.ElideRight
-                        animateChange: true
-                        animationDistanceX: 6
+                    text: StringUtils.cleanMusicTitle(playerBase.effectiveTitle) || "—"
+                    font.pixelSize: Appearance.font.pixelSize.normal
+                    font.weight: Appearance.zzzEverywhere ? Font.Black : Font.Medium
+                    font.italic: Appearance.zzzEverywhere
+                    color: Appearance.zzzEverywhere ? Appearance.zzz.ink
+                        : Appearance.inirEverywhere
+                        ? playerBase.inirText
+                        : (effectiveColors?.colOnLayer0 ?? Appearance.colors.colOnLayer0)
+                    Behavior on color {
+                        enabled: Appearance.animationsEnabled
+                        ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
                     }
-
-                    PlayerPager {
-                        Layout.alignment: Qt.AlignVCenter
-                        color: titleText.color
-                    }
+                    elide: Text.ElideRight
+                    animateChange: true
+                    animationDistanceX: 6
                 }
 
                 // Artist
@@ -238,9 +216,7 @@ Item {
             }
 
             PlayerControls {
-                Layout.row: minimalRow.stacked ? 1 : 0
-                Layout.column: minimalRow.stacked ? 1 : 2
-                Layout.alignment: minimalRow.stacked ? Qt.AlignHCenter | Qt.AlignBottom : Qt.AlignVCenter
+                Layout.alignment: Qt.AlignVCenter
                 canGoPrevious: playerBase.effectiveCanGoPrevious
                 canGoNext: playerBase.effectiveCanGoNext
                 buttonSize: 28

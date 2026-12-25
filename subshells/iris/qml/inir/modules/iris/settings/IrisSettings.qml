@@ -29,8 +29,6 @@ Item {
     readonly property string irisPlace: "settings"
     // Hosted by IrisSettingsOverlay (a layer over the desktop) or IrisSettingsWindow (a Niri window).
     property bool windowed: false
-    visible: GlobalStates.settingsOverlayOpen || (!root.windowed && frame.progress > 0)
-    readonly property bool active: GlobalStates.settingsOverlayOpen && root.visible
     readonly property alias frame: frame
     readonly property var screen: root.QsWindow.window?.screen ?? null
     property string section: "general"
@@ -135,11 +133,8 @@ Item {
     // An auto-hidden Island or Dock that stays up on an empty workspace keeps its edge out of the room.
     readonly property bool workspaceEmpty: {
         const out = root.screen?.name ?? ""
-        if (root.windowed || out === "") return false
-        if (typeof CompositorService.workspaceEmptyOnOutput === "function")
-            return CompositorService.workspaceEmptyOnOutput(out)
-        if (!CompositorService.isNiri) return false
-        const active = (NiriService.allWorkspaces ?? []).find(ws => ws.output === (out) && ws.is_active)
+        if (root.windowed || out === "" || !CompositorService.isNiri) return false
+        const active = (NiriService.allWorkspaces ?? []).find(ws => ws.output === out && ws.is_active)
         return active !== undefined && !(NiriService.windows ?? []).some(w => w.workspace_id === active.id)
     }
     // The overlay's free box: clear of the band, the Island, the Dock and the pieces on their edges.
@@ -150,20 +145,18 @@ Item {
         const left = side("left"), right = side("right"), top = side("top"), bottom = side("bottom")
         return { x: left, y: top, width: Math.max(0, root.width - left - right), height: Math.max(0, root.height - top - bottom) }
     }
+    // The clusters the areas are kept in, named for a layout that prints them (Folio's ruler).
+    readonly property var clusterNames: ["Look", "Desktop", "Tools", "System", "More"]
     // Every area's notes (IrisOptions.notesBySection), taken when Settings has opened and after each config change.
     property var notes: ({})
     readonly property var noteCounts: { const out = {}; for (const id in root.notes) out[id] = root.notes[id].length; return out }
     readonly property var notesHere: root.notes[root.section] ?? []
-    Timer { id: notesLater; interval: 300; onTriggered: if (root.active) root.notes = IrisOptions.notesBySection() }
-    Connections { target: Config; function onRevisionChanged(): void { if (root.active) notesLater.restart() } }
-    onActiveChanged: {
-        if (root.active && frame.settled) notesLater.restart()
-        else notesLater.stop()
-    }
+    Timer { id: notesLater; interval: 300; onTriggered: root.notes = IrisOptions.notesBySection() }
+    Connections { target: Config; function onRevisionChanged(): void { notesLater.restart() } }
     // Read once the body has landed: a 30 ms pass mid-morph is a dropped frame.
     // the body has finished opening: a layout holds its extras until then
     readonly property bool bodySettled: frame.settled
-    Connections { target: frame; function onSettledChanged(): void { if (root.active && frame.settled) root.notes = IrisOptions.notesBySection() } }
+    Connections { target: frame; function onSettledChanged(): void { if (frame.settled) root.notes = IrisOptions.notesBySection() } }
     // Takes you to the first note of the area, or of the next area that has one.
     function openNote(): void {
         const here = root.notesHere
@@ -219,25 +212,25 @@ Item {
     // Every row's words by where they sit (translated and English), built the first time a search runs after the rows or
     // the language changed. As a binding it was rebuilt with the rows on every colour change, Settings closed or not.
     // Filled in place, never reassigned: a write here would wake the very binding (matches) that asked for it.
-    readonly property var searchCache: ({ rows: null, translations: null, index: [], areaWords: new Set() })
+    readonly property var searchCache: ({ rows: null, language: "", index: [], areaWords: new Set() })
     function searchIndex(): var {
-        const rows = root.specifications, translations = Translation.activeTranslations
-        if (root.searchCache.rows === rows && root.searchCache.translations === translations) return root.searchCache.index
+        const rows = root.specifications, language = Translation.languageCode
+        if (root.searchCache.rows === rows && root.searchCache.language === language) return root.searchCache.index
         const index = rows.filter(spec => !spec.mirror).map(spec => {
             const section = IrisOptions.sectionById(spec.section)
             const sectionTitle = Translation.tr(section.title)
             const words = text => IrisSearch.tokens(text)
             return { spec: spec,
-                fields: { label: words(Translation.tr(spec.label) + " " + spec.label), keys: words((spec.keywords ?? []).concat((spec.keywords ?? []).map(k => Translation.tr(k.charAt(0).toUpperCase() + k.slice(1)))).join(" ")),
+                fields: { label: words(Translation.tr(spec.label) + " " + spec.label), keys: words((spec.keywords ?? []).join(" ")),
                     group: words(Translation.tr(spec.group ?? "") + " " + (spec.group ?? "")), section: words(sectionTitle + " " + section.title),
                     desc: words(Translation.tr(spec.description ?? "") + " " + (spec.description ?? "")) },
                 loose: IrisSearch.prepare({ name: Translation.tr(spec.label), english: spec.label, detail: Translation.tr(spec.group ?? ""), areaName: sectionTitle,
-                    words: [spec.group ?? ""].concat(spec.keywords ?? [], (spec.keywords ?? []).map(k => Translation.tr(k.charAt(0).toUpperCase() + k.slice(1)))).join(" "), description: Translation.tr(spec.description ?? "") }) }
+                    words: [spec.group ?? ""].concat(spec.keywords ?? []).join(" ") }) }
         })
         // Every word an area's title is made of: a query that names an area keeps the rows of other areas behind its own.
         const areaWords = new Set()
         for (const entry of index) for (const word of entry.fields.section) areaWords.add(word)
-        Object.assign(root.searchCache, { rows: rows, translations: translations, index: index, areaWords: areaWords })
+        Object.assign(root.searchCache, { rows: rows, language: language, index: index, areaWords: areaWords })
         return index
     }
     // What people mean first (IrisSearch.intent: filler words out, the words Settings uses for theirs, the area they
@@ -423,7 +416,6 @@ Item {
         model: [1, 1024]
         IrisWallpaperView {
             required property int modelData
-            glyphBackdrop: false
             visible: false
             live: false
             screen: GlobalStates.focusedScreen
@@ -1105,10 +1097,12 @@ Item {
                         }
                     }
 
-                    IrisHairline {
+                    Rectangle {
                         Layout.preferredWidth: sidebarLayout.width - 4 * root.d
                         Layout.topMargin: 4 * root.d
                         Layout.bottomMargin: 4 * root.d
+                        implicitHeight: 1
+                        color: IrisStyle.hairline
                     }
 
                     Column {
@@ -1248,7 +1242,6 @@ Item {
                         shown: !root.searching && root.advancedPage < 0 && modified
                         glyph: "restart_alt"
                         label: Translation.tr("Restore defaults")
-                        accented: true
                         // Act first, one Undo on the island for the lot (no confirm).
                         onClicked: IrisOptions.restore(resettable)
                     }
@@ -1503,8 +1496,6 @@ Item {
         property string glyph: ""
         property string label: ""
         property bool shown: true
-        // The way back to iNiR's values: its glyph and words in the accent, seen at once (Folio's title line too).
-        property bool accented: false
         visible: action.shown
         // When the page's name would lose its room, actions fold to their glyphs one at a time (toolbarActions.folded).
         readonly property bool folded: toolbarActions.folded.includes(action)
@@ -1530,13 +1521,12 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 text: action.glyph
                 iconSize: Math.round(16 * root.d)
-                color: action.accented && !action.skinned ? IrisStyle.accent : IrisStyle.subtext
+                color: IrisStyle.subtext
             }
             IrisText {
                 visible: !action.folded
                 anchors.verticalCenter: parent.verticalCenter
                 text: action.label
-                color: action.accented && !action.skinned ? IrisStyle.accent : IrisStyle.text
                 font.family: IrisStyle.monoCaptions ? IrisStyle.fontMono : IrisStyle.fontMain
                 font.capitalization: IrisStyle.monoCaptions ? Font.AllUppercase : Font.MixedCase
                 font.letterSpacing: IrisStyle.monoCaptions ? Math.round(IrisStyle.typeMeta * 0.12) : 0
@@ -1606,7 +1596,7 @@ Item {
             radius: sectionRow.washRadius
             color: sectionRow.selected && !sectionRow.travels ? (IrisStyle.plateSelection ? IrisStyle.selectionFill : "transparent")
                 : sectionRow.selected ? "transparent"
-                : sectionRow.containsMouse ? IrisStyle.quietHover : "transparent"
+                : sectionRow.containsMouse ? IrisStyle.fillQuiet : "transparent"
             Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
             Rectangle {
                 anchors.fill: parent

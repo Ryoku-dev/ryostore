@@ -85,10 +85,12 @@ ColumnLayout {
         font.pixelSize: IrisStyle.typeBody
     }
 
-    IrisHairline {
+    Rectangle {
         visible: root.current !== null
         Layout.fillWidth: true
         Layout.leftMargin: Math.round(36 * root.d)
+        implicitHeight: 1
+        color: IrisStyle.hairline
     }
 
     RowLayout {

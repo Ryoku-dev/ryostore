@@ -37,7 +37,6 @@ Item {
     PlayerBase {
         id: playerBase
         player: root.player
-        positionUpdatesActive: root.motion
     }
 
     // Adaptive colors from artwork
@@ -177,7 +176,6 @@ Item {
             edgeHeight: 35
             visualizerPoints: root.visualizerPoints
             active: playerBase.effectiveIsPlaying
-            animate: root.motion
             playerColor: root.themeSourceColor
         }
 
@@ -215,34 +213,23 @@ Item {
                 spacing: 4
 
                 // Title
-                RowLayout {
+                StyledText {
                     Layout.fillWidth: true
-                    spacing: 8
-
-                    StyledText {
-                        id: titleText
-                        Layout.fillWidth: true
-                        text: StringUtils.cleanMusicTitle(playerBase.effectiveTitle) || "—"
-                        font.pixelSize: Appearance.font.pixelSize.large
-                        font.weight: Appearance.zzzEverywhere ? Font.Black : Font.Medium
-                        font.italic: Appearance.zzzEverywhere
-                        color: Appearance.zzzEverywhere ? Appearance.zzz.ink
-                            : Appearance.inirEverywhere
-                            ? playerBase.inirText
-                            : (effectiveColors?.colOnLayer0 ?? Appearance.colors.colOnLayer0)
-                        Behavior on color {
-                            enabled: Appearance.animationsEnabled
-                            ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
-                        }
-                        elide: Text.ElideRight
-                        animateChange: true
-                        animationDistanceX: 6
+                    text: StringUtils.cleanMusicTitle(playerBase.effectiveTitle) || "—"
+                    font.pixelSize: Appearance.font.pixelSize.large
+                    font.weight: Appearance.zzzEverywhere ? Font.Black : Font.Medium
+                    font.italic: Appearance.zzzEverywhere
+                    color: Appearance.zzzEverywhere ? Appearance.zzz.ink
+                        : Appearance.inirEverywhere
+                        ? playerBase.inirText
+                        : (effectiveColors?.colOnLayer0 ?? Appearance.colors.colOnLayer0)
+                    Behavior on color {
+                        enabled: Appearance.animationsEnabled
+                        ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
                     }
-
-                    PlayerPager {
-                        Layout.alignment: Qt.AlignVCenter
-                        color: titleText.color
-                    }
+                    elide: Text.ElideRight
+                    animateChange: true
+                    animationDistanceX: 6
                 }
 
                 // Artist

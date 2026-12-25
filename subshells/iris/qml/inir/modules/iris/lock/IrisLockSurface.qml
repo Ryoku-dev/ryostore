@@ -8,8 +8,6 @@ import Quickshell
 import inir
 import inir.services
 import inir.modules.common
-import inir.modules.common.widgets
-import inir.modules.common.glyph
 import inir.modules.iris.style
 import inir.modules.iris.background
 
@@ -184,16 +182,6 @@ Item {
                 asynchronous: false
                 cache: false
             }
-            GlyphField {
-                surface: "lockScreen"
-                anchors.fill: parent
-                source: wallpaper
-                tracker: root
-                active: IrisStyle.motionEnabled && root.painted && !root.editing && !root.leaving && !root.graded && !root.playsVideo && !root.playsGif && root.fillMode === Image.PreserveAspectCrop
-                reach: Math.round(Math.min(220, Math.max(120, Math.min(root.width, root.height) * 0.16)) * root.d)
-                tint: IrisStyle.accent
-                warmth: IrisStyle.secondaryAccent
-            }
             Loader {
                 anchors.fill: parent
                 active: root.playsGif
@@ -207,11 +195,13 @@ Item {
             Loader {
                 anchors.fill: parent
                 active: root.playsVideo
-                sourceComponent: VideoCrossfader {
-                    source: root.wallpaperPath
+                sourceComponent: Video {
+                    source: "file://" + root.wallpaperPath
                     fillMode: root.fillMode === Image.PreserveAspectFit
                         ? VideoOutput.PreserveAspectFit : VideoOutput.PreserveAspectCrop
-                    enableTransitions: false
+                    loops: MediaPlayer.Infinite
+                    muted: true
+                    autoPlay: true
                 }
             }
         }
