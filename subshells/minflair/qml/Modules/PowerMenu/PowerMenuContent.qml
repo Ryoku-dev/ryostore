@@ -50,7 +50,9 @@ Item {
             root.widget.close();
         else if (root.widget && root.widget.isOpen !== undefined)
             root.widget.isOpen = false;
-        AppState.activeWidget = "";
+        if (!SettingsService.barEdgeMode)
+            AppState.activeWidget = "";
+
         root.pendingActionIndex = -1;
     }
 
@@ -72,7 +74,7 @@ Item {
         menuView.forceActiveFocus();
     }
 
-    implicitWidth: buttonWidth * root.menuModel.length
+    implicitWidth: buttonWidth * root.menuModel.length + Math.max(0, root.menuModel.length - 1) * Constants.sizeXs
     implicitHeight: buttonHeight
     width: implicitWidth
     height: implicitHeight

@@ -7,7 +7,6 @@ AppHeader {
     id: headerRoot
 
     required property var keybindsRoot
-    readonly property alias searchField: searchField
 
     title: keybindsRoot.selectedCategory === "All" ? "All Keybinds" : keybindsRoot.selectedCategory
     category: "RYOKU"

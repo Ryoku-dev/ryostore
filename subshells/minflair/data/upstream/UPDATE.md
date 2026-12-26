@@ -1,29 +1,34 @@
 ## Upstream update: minflair
 
-- [t4lentles5/minflair](https://github.com/t4lentles5/minflair): [0410b148eb8d → ac28d2657c29](https://github.com/t4lentles5/minflair/compare/0410b148eb8dc314ae428e2906251966839e0fb9...ac28d2657c29c64c06b1b5d1c4d9945cb8196b97)
+- [t4lentles5/minflair](https://github.com/t4lentles5/minflair): [ac28d2657c29 → d840560cf774](https://github.com/t4lentles5/minflair/compare/ac28d2657c29c64c06b1b5d1c4d9945cb8196b97...d840560cf774e43834989564a4ea1aa99f594c7e)
 
-**0 things Ryoku does not ship, 9 decisions, 20 places to merge by hand in 9 files.** 56 port files touched, 8 overlaps settled by the bot.
+**2 things Ryoku does not ship, 20 decisions, 47 places to merge by hand in 19 files.** 224 port files touched, 4 overlaps settled by the bot.
+
+72 new files, most of them in `qml/Core/Components` (18), `qml/assets` (17), `qml/Modules/Bar` (9), `qml/Modules/Settings` (9), `qml/Modules/ScreenCapture` (4), `qml/Core/Services` (3). Leave out what Ryoku does not want with `excluded` in `data/upstream/integration.json`.
 
 ### Needs something Ryoku does not ship
 
-Nothing new: no QML module, program, Python package or service this port did not already use.
+Ryoku's packages do not install these, so a fresh install can lack them. Leave the part out, make it work without (`docs/shells.md`), or ask for the package in the desktop first.
+
+- [ ] program `blueman-manager`, used by qml/Modules/ControlCenter/Widgets/QuickSettings/Components/BluetoothList.qml
+- [ ] program `nm-connection-editor`, used by qml/Modules/ControlCenter/Widgets/QuickSettings/Components/WifiList.qml
 
 ### What changes for people
 
-- add welcome and update notices
-- share global opacity with Quickshell
-- pin floating windows across workspaces
-- add a workspace scratchpad
-- edit configured displays and outer gaps
-- add floating rules for apps and dialogs
-- apply gaming and power-saving compositor profiles
-- integrate compositor and shell effects controls
-- add keyboard layout picker and lock key feedback
-- configure mouse, touchpad and cursor in Settings
-- update default column width for tiled windows; set to Niri&#x27;s default half width
-- refine layout configuration; adjust window gaps, focus ring colors, and shadow properties
-- ... and 16 more. The full list is in `data/upstream/report.json`.
-- Plus 20 fixes, such as: set rounded borders for hover and signature help handlers
+- update image assets and enhance README with new style previews
+- enhance screenshot handling to manage pending photos and improve widget loading logic
+- update roomForMeters property logic to remove dependency on RecorderService
+- update changelog for version 2.6.0 release and enhance README with new features
+- enhance bar and dashboard components for improved media handling and stability during transitions
+- update font handling in PersonalizationSettings and enhance ProfileSettings integration
+- enhance ActiveApp component to display shell title and adjust maximum width logic
+- update workspace background color logic and adjust capacity calculation
+- implement dynamic bar style switching and enhance transition animations
+- add Edge bar style and share drawer behavior across Quickshell modules
+- improve active widget management by restoring previous widget state in AppState
+- enhance profile components with improved frame handling and layout adjustments
+- ... and 71 more. The full list is in `data/upstream/report.json`.
+- Plus 11 fixes, such as: refresh cached applications when opening the menu
 
 ### Decide
 
@@ -34,14 +39,30 @@ Nothing new: no QML module, program, Python package or service this port did not
 **Ryoku's own files lack something the merged files now use**
 
 - [ ] `qml/Core/Services/DisplayProfileService.qml` lacks appliedNiriProfile, applyNiriProfile, niriProfileError
-- [ ] `qml/Core/Services/RecorderService.qml` lacks niriState, pending
-- [ ] `qml/Core/Services/SettingsService.qml` lacks niriShellAnimationSpeed, niriShellShadow, niriShellShadowRange, niriShellShadowSpread
-- [ ] `qml/Core/Theme.qml` lacks saveScheme
+- [ ] `qml/Core/Services/RecorderService.qml` lacks busy, counting, niriState, pending
+- [ ] `qml/Core/Services/SettingsService.qml` lacks avatarCrop, bannerCrop, barEdgeMode, barShowApp, barShowMeters, customProfileImages, dashboardAvatar, dashboardBanner, launcherFrequentApps, launcherLaunchCounts, profileBio, profileBioSource, profileName, profileNameSource, temperatureUnit, and 4 more in `data/upstream/conflicts.json`
+- [ ] `qml/Core/Theme.qml` lacks bgHover, bgPressed, bgSelected
+- [ ] `qml/Core/Services/AudioService.qml` lacks hasOutput, inputs, outputMuted, outputVolume, outputs, selectDevice, setOutputMuted, setOutputVolume, sink, streams
+- [ ] `qml/Core/Services/CavaService.qml` lacks consumerCount
+- [ ] `qml/Core/Services/ClipboardService.qml` lacks historyCount, requestImage
+- [ ] `qml/Core/Services/HyprlandService.qml` lacks directionalEffects, wallpaperDirections, wallpaperEasings, wallpaperEffects, wpTransitionDirection, wpTransitionEasing
+- [ ] `qml/Core/Services/MprisService.qml` lacks hasTrack, playerOptions, positionInterval, setDefaultPlayer, trackArtist, trackTitle
+- [ ] `qml/Core/Services/SystemInfoService.qml` lacks clockDate, clockPeriod, clockTime, longDate, performanceInterval, today
+- [ ] `qml/Core/Services/SystemStats.qml` lacks memTotalGib, selectedDiskMount, selectedGpuPci
+- [ ] `qml/Core/Services/WallpaperManager.qml` lacks cropFor, displayPath, failed, presented, previewUrl, requestWallpaper, saveCrop, transitionDuration
+
+**Upstream removed a file Ryoku had edited: drop it, or keep it as Ryoku's own**
+
+- [ ] `qml/Modules/Settings/WallpaperSettings/Components/WallpaperCropPreview.qml`
+
+**A type these files use was removed or moved**
+
+- [ ] `qml/Modules/Settings/WallpaperSettings/Components/WallpaperCropPreview.qml`: uses WallpaperCropPositionBar, which upstream removed
 
 **Not allowed by the store's checks**
 
 - [ ] `qml/Core/Services/CompositorService.qml`: calls hyprland directly (HYPRLAND_INSTANCE_SIGNATURE)
-- [ ] `qml/Core/Services/Compositors/HyprlandBackend.qml`, `qml/Core/Services/Compositors/HyprlandPanelFocusGrab.qml`: calls hyprland directly (import Quickshell.Hyprland)
+- [ ] `qml/Core/Services/Compositors/HyprlandBackend.qml`, `qml/Core/Services/Compositors/HyprlandPanelFocusGrab.qml`, `qml/Modules/Wallpaper/WallpaperWindow.qml`: calls hyprland directly (import Quickshell.Hyprland)
 - [ ] `qml/Core/Services/Compositors/NiriBackend.qml`: calls niri directly (niri msg)
 
 ### Merge by hand
@@ -50,14 +71,24 @@ Both sides changed the same lines. A file with line numbers holds Ryoku's text t
 When a file is right, run `python3 tools/upstream.py resolve minflair <file>`; it takes the paths of the decisions too.
 
 - [ ] `qml/Core/Windows/WidgetLoader.qml`: line 15
-- [ ] `qml/Modules/Bar/BarOverlayWindow.qml`: line 130
-- [ ] `qml/Modules/Bar/Components/Workspaces.qml`: line 20, 63, 118, 122, 182
-- [ ] `qml/Modules/Bar/Styles/Convex/ConvexDesktop.qml`: line 28, 75
-- [ ] `qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml`: line 291, 293
-- [ ] `qml/Modules/Launcher/LauncherContent.qml`: line 246, 273, 285, 308, 367
-- [ ] `qml/Modules/ScreenCapture/ScreenCaptureContent.qml`: line 90
+- [ ] `qml/Modules/Bar/BarOverlayWindow.qml`: line 33, 88, 132, 176
+- [ ] `qml/Modules/Bar/Components/Workspaces.qml`: 5 overlapping edit(s), and the rest does not fit without them, so the file is as Ryoku had it
+- [ ] `qml/Modules/Bar/Styles/Convex/ConvexDesktop.qml`: line 28, 35, 70, 76, 99, 185, 204
+- [ ] `qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml`: line 282, 284
+- [ ] `qml/Modules/Launcher/LauncherContent.qml`: line 239, 263, 266, 278, 301, 360, 378
+- [ ] `qml/Modules/ScreenCapture/ScreenCaptureContent.qml`: line 12, 73
 - [ ] `qml/Modules/Settings/EffectsSettings/EffectsSettings.qml`: line 43
 - [ ] `qml/Modules/Settings/InputAndClipboardSettings/InputAndClipboardSettings.qml`: line 87, 101
+- [ ] `qml/Modules/Clipboard/Components/ClipboardItemDelegate.qml`: line 152
+- [ ] `qml/Modules/ControlCenter/Widgets/QuickSettings/Components/BluetoothList.qml`: 3 overlapping edit(s), and the rest does not fit without them, so the file is as Ryoku had it
+- [ ] `qml/Modules/ControlCenter/Widgets/QuickSettings/Components/WifiList.qml`: 2 overlapping edit(s), and the rest does not fit without them, so the file is as Ryoku had it
+- [ ] `qml/Modules/Dashboard/UpdatesCard.qml`: line 91
+- [ ] `qml/Modules/KeybindsCheatSheet/Components/KeybindsHeader.qml`: line 12
+- [ ] `qml/Modules/KeybindsCheatSheet/Components/KeybindsSidebar.qml`: line 10
+- [ ] `qml/Modules/Launcher/Components/LauncherCommands.qml`: line 3
+- [ ] `qml/Modules/LockScreen/Components/ClockGroup.qml`: line 54
+- [ ] `qml/Modules/Settings/PersonalizationSettings/PersonalizationSettings.qml`: line 85, 102
+- [ ] `qml/Modules/WallpaperSelector/WallpaperSelectorContent.qml`: line 285, 320, 352
 
 <details>
 <summary>What upstream changed at each place</summary>
@@ -77,7 +108,90 @@ Line 15:
 
 `qml/Modules/Bar/BarOverlayWindow.qml`
 
-Line 130:
+Line 33:
+
+```diff
+-    function triggerStyleSwitch() {
+-        if (!root.isShellReady || !SettingsService.settingsLoaded) {
+-            root.activeBarStyle = SettingsService.barStyle;
+-            return ;
+-        }
+-        let newStyle = SettingsService.barStyle;
+-        let oldStyle = root.activeBarStyle;
+-        if (oldStyle === newStyle) {
+-            let isConvexMode = newStyle === "convex";
+-            if (!isConvexMode && barStrip.opacity < 0.05) {
+-                barExitOnlyAnim.stop();
+-                barStyleSwitchAnim.stop();
+-                barEntranceAnim.stop();
+-                barStrip.opacity = 1;
+-                barTranslate.y = 0;
+-                barStrip.scale = 1;
+-            }
+-            return ;
+-        }
+-        let wasConvex = oldStyle === "convex";
+-        let isConvex = newStyle === "convex";
+-        if (isConvex) {
+-            barStyleSwitchAnim.stop();
+-            barEntranceAnim.stop();
+-            barExitOnlyAnim.stop();
+-            barStrip.opacity = 1;
+-            barTranslate.y = 0;
+-            barStrip.scale = 1;
+-            root.activeBarStyle = newStyle;
+-        } else if (wasConvex) {
+-            barExitOnlyAnim.stop();
+-            barStyleSwitchAnim.stop();
+-            barEntranceAnim.stop();
+-            root.activeBarStyle = newStyle;
+-            root.currentBarMarginTop = Qt.binding(() => {
+-                return root.barSurface.barMarginTop;
+-            });
+-            root.currentBarMarginSide = Qt.binding(() => {
+-                return root.barSurface.barMarginSide;
+-            });
+...
+```
+
+Line 88:
+
+```diff
+-    WlrLayershell.keyboardFocus: needsFocus ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+-    color: "transparent"
+-    focusable: needsFocus
+-    Component.onCompleted: {
+-        activeBarStyle = SettingsService.barStyle;
+-    }
+-    onVisibleChanged: {
+-        if (visible) {
+-            let isConvexMode = SettingsService.barStyle === "convex";
+-            if (!isConvexMode) {
+-                root.activeBarStyle = SettingsService.barStyle;
+-                root.currentBarMarginTop = Qt.binding(() => {
+-                    return root.barSurface.barMarginTop;
+-                });
+-                root.currentBarMarginSide = Qt.binding(() => {
+-                    return root.barSurface.barMarginSide;
+-                });
+-                root.currentBarHeight = Qt.binding(() => {
+-                    return root.barSurface.barHeight;
+-                });
+-                barExitOnlyAnim.stop();
+-                barStyleSwitchAnim.stop();
+-                barEntranceAnim.stop();
+-                barStrip.opacity = 1;
+-                barTranslate.y = 0;
+-                barStrip.scale = 1;
+-            }
+-        }
+-    }
++    WlrLayershell.keyboardFocus: {
++        if (!needsFocus)
++            return WlrKeyboardFocus.None;
+```
+
+Line 132:
 
 ```diff
          command: ["sh", "-c", "pidof slurp"]
@@ -95,11 +209,26 @@ Line 130:
 +        needsFocus: root.needsFocus
 ```
 
-`qml/Modules/Bar/Components/Workspaces.qml`
-
-Line 20:
+Line 176:
 
 ```diff
+-        layer.effect: MultiEffect {
+-            shadowEnabled: true
+-            shadowColor: Theme.shadow
+-            blurMax: HyprlandService.hyprShadowRange * 2
+-            shadowBlur: 1
+-            shadowVerticalOffset: 0
+-            shadowHorizontalOffset: 0
+-        }
++    }
+```
+
+`qml/Modules/Bar/Components/Workspaces.qml`
+
+```diff
+-    property int dotSpacing: compact ? 5 : 6
+-    readonly property int dotHeight: compact ? 6 : 8
+-    readonly property int activePillWidth: compact ? 18 : 24
 -    readonly property int activeWsId: Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : 1
 -    readonly property int maxOccupiedWsId: {
 -        let maxId = 1;
@@ -109,7 +238,25 @@ Line 20:
 -                const ws = list[i];
 -                if (!ws || ws.id <= 0)
 -                    continue;
--
++    property int dotSpacing: Constants.size2Xs
++    readonly property bool circles: !DisplayProfileService.gameModeActive && SettingsService.workspaceStyle !== "dots"
++    readonly property bool useKanji: circles && SettingsService.workspaceStyle === "kanji" && !!SettingsService.workspaceKanjiFont
++    readonly property int dotHeight: circles ? Constants.barIndicatorHeight : Constants.sizeXs - Constants.size3Xs
++    readonly property int activePillWidth: compact ? Constants.sizeLg + Constants.size3Xs : Constants.size2Xl
++    readonly property bool usesNumberedWorkspaces: CompositorService.isHyprland
++    readonly property string outputName: QsWindow.window?.screen?.name ?? ""
++    readonly property var workspaces: CompositorService.workspacesForOutput(outputName)
++    readonly property var activeWsId: CompositorService.activeWorkspaceForOutput(outputName)
++    readonly property int maxOccupiedWsId: workspaces.reduce((maxId, workspace) => {
++        return workspace.hasWindows ? Math.max(maxId, workspace.position) : maxId;
++    }, 1)
++    property real availableWidth: Infinity
++    readonly property int capacity: Math.max(1, Math.floor((availableWidth - 2 * horizontalPadding + dotSpacing - (circles ? 0 : activePillWidth - dotHeight)) / (dotHeight + dotSpacing)))
++    readonly property int currentIndex: usesNumberedWorkspaces ? activeWsId - 1 : workspaces.findIndex(ws => ws.id === activeWsId)
++    readonly property int firstIndex: Math.max(0, Math.min(slotCount - capacity, currentIndex - Math.floor(capacity / 2)))
++    readonly property int slotCount: usesNumberedWorkspaces ? visibleWorkspaceCount : workspaces.length
++    readonly property int visibleWorkspaceCount: Math.min(SettingsService.numberOfWorkspaces, Math.max(Math.max(activeWsId, maxOccupiedWsId) + 1, 5))
+ 
 -                let hasWins = false;
 -                if (ws.toplevels && ws.toplevels.values && ws.toplevels.values.length > 0)
 -                    hasWins = true;
@@ -119,31 +266,8 @@ Line 20:
 -                    return top && top.workspace && top.workspace.id === ws.id;
 -                });
 -
--                if (hasWins && ws.id > maxId)
--                    maxId = ws.id;
--
--            }
--        }
--        if (Hyprland.toplevels && Hyprland.toplevels.values) {
--            for (let j = 0; j < Hyprland.toplevels.values.length; j++) {
--                const top = Hyprland.toplevels.values[j];
--                if (top && top.workspace && top.workspace.id > maxId)
--                    maxId = top.workspace.id;
--
--            }
--        }
--        return maxId;
--    }
-+    readonly property bool usesNumberedWorkspaces: CompositorService.isHyprland
-+    readonly property string outputName: QsWindow.window?.screen?.name ?? ""
-+    readonly property var workspaces: CompositorService.workspacesForOutput(outputName)
-+    readonly property var activeWsId: CompositorService.activeWorkspaceForOutput(outputName)
-+    readonly property int maxOccupiedWsId: workspaces.reduce((maxId, workspace) => {
-+        return workspace.hasWindows ? Math.max(maxId, workspace.position) : maxId;
 ...
 ```
-
-Line 63:
 
 ```diff
 -        const currentId = Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : 1;
@@ -156,7 +280,7 @@ Line 63:
 +        const direction = wheel.angleDelta.y > 0 ? -1 : 1;
 +        if (usesNumberedWorkspaces) {
 +            const targetId = activeWsId + direction;
-+            if (targetId >= 1 && targetId <= 10)
++            if (targetId >= 1 && targetId <= SettingsService.numberOfWorkspaces)
 +                CompositorService.focusWorkspace(targetId);
 +        } else {
 +            const activeIndex = workspaces.findIndex(workspace => workspace.id === activeWsId);
@@ -166,22 +290,19 @@ Line 63:
 +        }
 ```
 
-Line 118:
-
 ```diff
 -                readonly property int wsId: index + 1
 -                readonly property bool isVisibleSlot: wsId <= root.visibleWorkspaceCount
 -                readonly property var workspace: Hyprland.workspaces.values.find((ws) => {
 -                    return ws.id === wsId;
 -                })
++                readonly property int position: index + 1
 +                readonly property var workspace: root.usesNumberedWorkspaces
 +                    ? root.workspaces.find(entry => entry.position === index + 1)
 +                    : root.workspaces[index]
 +                readonly property var wsId: root.usesNumberedWorkspaces ? index + 1 : workspace?.id
-+                readonly property bool isVisibleSlot: !root.usesNumberedWorkspaces || wsId <= root.visibleWorkspaceCount
++                readonly property bool isVisibleSlot: index >= root.firstIndex && index < Math.min(root.slotCount, root.firstIndex + root.capacity)
 ```
-
-Line 122:
 
 ```diff
 -                readonly property bool hasActualWindows: {
@@ -199,234 +320,133 @@ Line 122:
 -                }
 -                readonly property bool hasWindows: hasActualWindows
 +                readonly property bool hasWindows: workspace?.hasWindows ?? false
++                readonly property color ink: isActive ? Theme.accent : hasWindows || isHovered ? Theme.fg : Theme.muted
 ```
-
-Line 182:
 
 ```diff
 -                    onClicked: Hyprland.dispatch('hl.dsp.focus({workspace=' + wsSlot.wsId + '})')
 +                    onClicked: CompositorService.focusWorkspace(wsSlot.wsId)
 ```
 
-`qml/Modules/Bar/Styles/Convex/ConvexDesktop.qml`
-
-Line 28:
-
-```diff
--    property bool hasFullscreen: (Hyprland.focusedWorkspace && Hyprland.focusedWorkspace.hasFullscreen) ? HyprlandService.isTrueFullscreen : false
-+    // Niri places true fullscreen above the top layer. Let it decide when
-+    // to cover the frame because windowed fullscreen shares the Wayland flag.
-+    property bool hasFullscreen: CompositorService.isHyprland
-+        && CompositorService.focusedWorkspaceHasFullscreen && HyprlandService.isTrueFullscreen
-```
-
-Line 75:
-
-```diff
-         command: ["sh", "-c", "pidof slurp"]
--        onExited: {
-+        onExited: (exitCode) => {
-             if (exitCode !== 0) {
- 
--    HyprlandFocusGrab {
--        id: surfaceFocusGrab
--
--        active: root.focusable
--        windows: [root]
-+    PanelFocusGrab {
-+        panel: root
-+        needsFocus: root.needsFocus
-```
-
-`qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml`
-
-Line 291:
-
-```diff
--        command: ["python3", Quickshell.shellDir + "/Modules/KeybindsCheatSheet/scripts/parse_keybinds.py"]
-+        command: ["python3", Quickshell.shellDir + "/Modules/KeybindsCheatSheet/scripts/" + (CompositorService.isNiri ? "parse_niri_keybinds.py" : "parse_keybinds.py")]
-```
-
-Line 293:
-
-```diff
--            if (exitCode === 0) {
--                try {
--                    let rawData = JSON.parse(hyprOutput.text);
--                    root.hyprlandData = processKeybindData(rawData);
--                } catch (e) {
--                    console.error("Error parsing Hyprland keybinds: " + e);
--                }
-+            if (exitCode !== 0) {
-+                root.keybindError = "Could not load keyboard shortcuts.";
-+                console.error(keybindStderr.text.trim() || root.keybindError);
-+                return;
-+            }
-+            try {
-+                const rawData = JSON.parse(keybindOutput.text);
-+                root.keybindData = root.processKeybindData(rawData);
-+                if (!root.categories.includes(root.selectedCategory))
-+                    root.selectCategory("All");
-+            } catch (error) {
-+                root.keybindError = "Could not read keyboard shortcuts.";
-+                console.error(root.keybindError + " " + error);
-```
-
-`qml/Modules/Launcher/LauncherContent.qml`
-
-Line 246:
-
-```diff
--    // Launch through the compositor, exactly like the Hyprland keybinds do.
--    // A child started by the shell itself can die together with the closing
--    // window, which is why terminal apps never showed up before.
--    function launchShell(command) {
--        if (!command)
--            return ;
--
--        let request = Hyprland.usingLua ? "hl.dsp.exec_cmd(" + JSON.stringify(command) + ")" : "exec " + command;
--        Hyprland.dispatch(request);
--    }
--
-```
-
-Line 273:
-
-```diff
--        launchShell(command);
-+        CompositorService.launchShell(command);
-```
-
-Line 285:
-
-```diff
-         if (!exec) {
--            launchShell("xdg-open " + quoted);
-+            CompositorService.launchShell("xdg-open " + quoted);
-             return ;
-         command = command.replace(/%[a-zA-Z]/g, "").trim();
--        launchShell(command);
-+        CompositorService.launchShell(command);
-```
-
-Line 308:
-
-```diff
--            launchShell("kitty --hold -e sh -c " + shellQuote(item.command));
-+            CompositorService.launchShell("kitty --hold -e sh -c " + shellQuote(item.command));
-```
-
-Line 367:
-
-```diff
-         }
--        searchField.forceActiveFocus();
-+        initialFocusItem.forceActiveFocus();
-```
-
-`qml/Modules/ScreenCapture/ScreenCaptureContent.qml`
-
-Line 90:
-
-```diff
-         let scriptPath = Quickshell.shellDir + "/Modules/ScreenCapture/scripts/screenshot.sh";
--        Quickshell.execDetached(["bash", scriptPath, mode]);
-```
-
-`qml/Modules/Settings/EffectsSettings/EffectsSettings.qml`
-
-Line 43:
-
-```diff
-+        visible: !CompositorService.isNiri
-         icon: "hyprland"
-```
-
-`qml/Modules/Settings/InputAndClipboardSettings/InputAndClipboardSettings.qml`
-
-Line 87:
-
-```diff
-                         icon: "trash"
--                        visible: SettingsService.enabledKbLayouts.length > 1
--                        onClicked: {
--                            let layouts = [...SettingsService.enabledKbLayouts];
--                            let idx = layouts.indexOf(modelData);
--                            if (idx !== -1) {
--                                layouts.splice(idx, 1);
--                                SettingsService.enabledKbLayouts = layouts;
--                            }
--                        }
-+                        visible: root.enabledLayouts.length > 1
-+                        onClicked: root.saveLayouts(root.enabledLayouts.filter(code => code !== modelData))
-                     }
-```
-
-Line 101:
-
-```diff
-                 let code = root.layoutDefinitions[index - 1].code;
--                if (SettingsService.enabledKbLayouts.indexOf(code) === -1) {
--                    let layouts = [...SettingsService.enabledKbLayouts];
--                    layouts.push(code);
--                    SettingsService.enabledKbLayouts = layouts;
--                }
-+                if (!root.enabledLayouts.includes(code))
-+                    root.saveLayouts(root.enabledLayouts.concat(code));
- 
-```
-
+The other places are in `data/upstream/conflicts.json`.
 
 </details>
 
 ### Warnings
 
+- Upstream changed the source of Ryoku adapter qml/Core/Services/AudioService.qml: config/quickshell/Core/Services/AudioService.qml (Ryoku adapter: microphone state from Ryoku.Audio and the OSD feed.)
+- Upstream changed the source of Ryoku adapter qml/Core/Services/CavaService.qml: config/quickshell/Core/Services/CavaService.qml (Ryoku adapter: spectrum from Ryoku&#x27;s shared AudioBars demand instead of its own cava process.)
+- Upstream changed the source of Ryoku adapter qml/Core/Services/ClipboardService.qml: config/quickshell/Core/Services/ClipboardService.qml (Ryoku adapter: history from Ryoku.Clipboard instead of cliphist processes.)
 - Upstream changed the source of Ryoku adapter qml/Core/Services/DisplayProfileService.qml: config/quickshell/Core/Services/DisplayProfileService.qml (Ryoku adapter: night light, keep-awake and game mode through Ryoku&#x27;s Nightlight and Flags.)
+- Upstream changed the source of Ryoku adapter qml/Core/Services/GithubService.qml: config/quickshell/Core/Services/GithubService.qml (Ryoku adapter: XMLHttpRequest to the same GitHub endpoints on demand, replacing python fetchers.)
 - Upstream changed the source of Ryoku adapter qml/Core/Services/HyprlandService.qml: config/quickshell/Core/Services/HyprlandService.qml (Ryoku adapter: compositor state through the Wm facade; compositor configuration is Hub&#x27;s, look switches stay minflair&#x27;s.)
+- Upstream changed the source of Ryoku adapter qml/Core/Services/MprisService.qml: config/quickshell/Core/Services/MprisService.qml (Ryoku adapter: players from Ryoku.Media; launching through AppLaunch, no player-probing script.)
+- Upstream changed the source of Ryoku adapter qml/Core/Services/NotificationService.qml: config/quickshell/Core/Services/NotificationService.qml (Ryoku adapter: follows Ryoku&#x27;s notification server (Ryoku.Notifs) instead of running a second NotificationServer.)
 - Upstream changed the source of Ryoku adapter qml/Core/Services/RecorderService.qml: config/quickshell/Core/Services/RecorderService.qml (Ryoku adapter: recording state and control through Ryoku.Recorder.)
 - Upstream changed the source of Ryoku adapter qml/Core/Services/SettingsService.qml: config/quickshell/Core/Services/SettingsService.qml (Ryoku adapter: preferences in ~/.config/ryoku/subshells/minflair/settings.json (Hub&#x27;s Subshell settings), legacy file migrated without touching it; fonts, cursor, layouts and scale read from Ryoku.)
+- Upstream changed the source of Ryoku adapter qml/Core/Services/SystemInfoService.qml: config/quickshell/Core/Services/SystemInfoService.qml (Ryoku adapter: battery from Ryoku.Battery, profile from Ryoku.PowerProfiles.)
 - Upstream changed the source of Ryoku adapter qml/Core/Services/SystemStats.qml: config/quickshell/Core/Services/SystemStats.qml (Ryoku adapter: readings from Ryoku.Sysinfo and StatsFeed, claimed only while shown.)
+- Upstream changed the source of Ryoku adapter qml/Core/Services/UpdateService.qml: config/quickshell/Core/Services/UpdateService.qml (Ryoku adapter: update counts from the daemon&#x27;s updates topic; updating runs from Hub.)
+- Upstream changed the source of Ryoku adapter qml/Core/Services/WallpaperManager.qml: config/quickshell/Core/Services/WallpaperManager.qml (Ryoku adapter: current wallpaper from Ryoku.Session; applying through Ryogami.)
+- Upstream changed the source of Ryoku adapter qml/Core/Theme.qml: config/quickshell/Core/Theme.qml (Ryoku adapter: colours read live from Ryoku&#x27;s palette bridge onto minflair&#x27;s slot names; upstream&#x27;s wallpaper theme pipeline is replaced by Settings &gt; Appearance &gt; Style.)
 - Upstream changed the source of Ryoku adapter qml/Core/Windows/OverlayStyles/FloatingOverlayStyle.qml: config/quickshell/Core/Windows/OverlayStyles/FloatingOverlayStyle.qml (Ryoku adapter: upstream&#x27;s floating overlay style from fb80e9a, removed upstream in 0529875 while OverlayWindow still selects it; the parts Ryoku offers beside another bar open in it.)
+- Upstream changed the source of Ryoku adapter qml/Modules/ControlCenter/Widgets/QuickSettings/Components/BatteryLimitControl.qml: config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/BatteryLimitControl.qml (Ryoku adapter: the charge limit is a privileged Hub &gt; Power setting with no readable topic; the tile opens it.)
+- Upstream changed the source of Ryoku adapter qml/Modules/ControlCenter/Widgets/QuickSettings/Components/BluetoothControl.qml: config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/BluetoothControl.qml (Ryoku adapter: adapter and devices from Ryoku&#x27;s Bluetooth services instead of bluetoothctl scripts.)
+- Upstream changed the source of Ryoku adapter qml/Modules/ControlCenter/Widgets/QuickSettings/Components/BrightnessSlider.qml: config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/BrightnessSlider.qml (Ryoku adapter: backlight from Ryoku.Devices and the daemon&#x27;s backlight.set.)
+- Upstream changed the source of Ryoku adapter qml/Modules/ControlCenter/Widgets/QuickSettings/Components/WifiControl.qml: config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/WifiControl.qml (Ryoku adapter: Wi-Fi state and actions from Ryoku.Network instead of nmcli scripts.)
+- Derive on upstream head: config/quickshell/Modules/Wallpaper: folder is neither a mapped component nor ignored
+- 1 keybinding ledger finding(s) still need a decision; see data/KEYBINDINGS.md
 
 <details>
-<summary>8 overlaps settled by the bot</summary>
+<summary>4 overlaps settled by the bot</summary>
 
 **both sides&#x27; import changes are in**
 
-- qml/Modules/Bar/BarOverlayWindow.qml:4
-- qml/Modules/Bar/Components/Workspaces.qml:4
-- qml/Modules/Bar/Styles/Convex/ConvexDesktop.qml:4
+- qml/Modules/Bar/BarOverlayWindow.qml:3
+- qml/Modules/Bar/Styles/Convex/ConvexDesktop.qml:3
 - qml/Modules/Launcher/LauncherContent.qml:6
 
-**only the spacing differs**
+**both sides changed different words**
 
-- qml/Modules/Bar/Components/Workspaces.qml:208
-
-**upstream edited lines Ryoku had removed; they stay out**
-
-- qml/Modules/PowerMenu/PowerMenuContent.qml:19
-- qml/Modules/PowerMenu/PowerMenuContent.qml:24
-- qml/Modules/PowerMenu/PowerMenuContent.qml:29
+- qml/Modules/Settings/PersonalizationSettings/PersonalizationSettings.qml:15
 
 
 </details>
 
 <details>
-<summary>5 new files</summary>
+<summary>72 new files</summary>
 
-- qml/Core/Components/SurfaceBlurRegion.qml
-- qml/Core/Windows/DeploymentNotice.qml
-- qml/Core/Windows/DeploymentNoticeContent.qml
-- qml/Modules/Bar/Components/PanelFocusGrab.qml
-- qml/Modules/Settings/Components/NiriSettings.qml
+- qml/Core/Components/AppSearchBar.qml
+- qml/Core/Components/AudioVolumeSlider.qml
+- qml/Core/Components/ConvexShadow.qml
+- qml/Core/Components/EventRefresh.qml
+- qml/Core/Components/FallbackImage.qml
+- qml/Core/Components/ImageCropEditor.qml
+- qml/Core/Components/ImageCropFrame.qml
+- qml/Core/Components/LoopingVideo.qml
+- qml/Core/Components/PositionedImage.qml
+- qml/Core/Components/ProfileAvatar.qml
+- qml/Core/Components/ProfileBanner.qml
+- qml/Core/Components/ProfileCard.qml
+- qml/Core/Components/ProfileEditBadge.qml
+- qml/Core/Components/ProfileMedia.qml
+- qml/Core/Components/ProgressRing.qml
+- qml/Core/Components/SliderTrack.qml
+- qml/Core/Components/ThemedSegmented.qml
+- qml/Core/Components/WallpaperStill.qml
+- qml/Core/Services/CavaConsumer.qml
+- qml/Core/Services/ProfileService.qml
+- qml/Core/Services/WallpaperPoster.qml
+- qml/Modules/Bar/Components/ActiveApp.qml
+- qml/Modules/Bar/Components/AnimatedBarItem.qml
+- qml/Modules/Bar/Components/BarMeters.qml
+- qml/Modules/Bar/Components/TrayCapsule.qml
+- qml/Modules/Bar/Styles/Convex/SidebarBlurRegion.qml
+- qml/Modules/Bar/Styles/Edge/EdgeBar.qml
+- qml/Modules/Bar/Styles/Edge/EdgeBarRegion.qml
+- qml/Modules/Bar/Styles/Edge/EdgeFeedback.qml
+- qml/Modules/Bar/Styles/Island/IslandPanelHost.qml
+- qml/Modules/Clipboard/Components/ClipboardImage.qml
+- qml/Modules/ControlCenter/Widgets/QuickSettings/Components/ConnectionList.qml
+- qml/Modules/ControlCenter/Widgets/QuickSettings/Components/SliderCard.qml
+- qml/Modules/Dashboard/DashboardHeader.qml
+- qml/Modules/Dashboard/DashboardWeather.qml
+- qml/Modules/Dashboard/SystemUsageSummary.qml
+- qml/Modules/LockScreen/Components/LockContent.qml
+- qml/Modules/LockScreen/Components/LockControls.qml
+- qml/Modules/Music/Components/MusicPlayerPicker.qml
+- qml/Modules/Notifications/Components/NotificationContentRow.qml
+- qml/Modules/ScreenCapture/Components/CaptureController.qml
+- qml/Modules/ScreenCapture/Components/CaptureCountdown.qml
+- qml/Modules/ScreenCapture/Components/CaptureToolbar.qml
+- qml/Modules/ScreenCapture/Components/RecordingControls.qml
+- qml/Modules/Settings/AudioSettings/AudioSettings.qml
+- qml/Modules/Settings/AudioSettings/Components/AudioDeviceSection.qml
+- qml/Modules/Settings/AudioSettings/Components/AudioMixer.qml
+- qml/Modules/Settings/AudioSettings/Components/AudioStreamDelegate.qml
+- qml/Modules/Settings/IntegrationsSettings/WeatherSettings.qml
+- qml/Modules/Settings/ProfileSettings/ProfileField.qml
+- qml/Modules/Settings/ProfileSettings/ProfileImageSetting.qml
+- qml/Modules/Settings/ProfileSettings/ProfileSettings.qml
+- qml/Modules/Settings/WallpaperSettings/Components/NativeWallpaperPreview.qml
+- qml/Modules/Wallpaper/Components/WallpaperSurface.qml
+- qml/Modules/Wallpaper/WallpaperRenderer.qml
+- qml/assets/arrow-up-right.svg
+- qml/assets/battery.svg
+- qml/assets/bell-check.svg
+- qml/assets/calculator.svg
+- qml/assets/cloud-fog.svg
+- ... and 12 more. The full list is in `data/upstream/report.json`.
 
 </details>
 
 <details>
 <summary>Files with changed shortcut definitions</summary>
 
-- config/quickshell/Core/Windows/DeploymentNotice.qml: 1 added or changed, 0 removed or changed
-- config/quickshell/Core/Windows/DeploymentNoticeContent.qml: 2 added or changed, 0 removed or changed
+- config/hypr/keybinds.lua: 88 added or changed, 0 removed or changed
+- config/quickshell/Core/Services/RecorderService.qml: 1 added or changed, 0 removed or changed
+- config/quickshell/Core/Windows/AppWindow.qml: 3 added or changed, 0 removed or changed
+- config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml: 0 added or changed, 1 removed or changed
 - config/quickshell/shell.qml: 1 added or changed, 0 removed or changed
 
 </details>
@@ -441,62 +461,59 @@ Line 101:
 The steps are in `docs/upstream-maintenance.md`.
 
 <details>
-<summary>Contributor credit: 54 upstream commits</summary>
+<summary>Contributor credit: 113 upstream commits</summary>
 
-- [0b78bda32875](https://github.com/t4lentles5/minflair/commit/0b78bda32875792b89c4e8e8257151ed92e52828) — Omar Obregon: feat: make Niri and Hyprland selectable desktop components
-- [c5cdb4e20abc](https://github.com/t4lentles5/minflair/commit/c5cdb4e20abcac324314719ccd1e492512dd4dcd) — Omar Obregon: feat: implement Niri and Hyprland compositor support with backend integration
-- [bfa1f943476e](https://github.com/t4lentles5/minflair/commit/bfa1f943476ea44e4b8f1ef28c1eaca593dde393) — Omar Obregon: feat: enhance Niri and Hyprland integration with improved workspace handling and event management
-- [6c2b87cf11e3](https://github.com/t4lentles5/minflair/commit/6c2b87cf11e3d2bb6bbdf6e8b664a6d491ca05d5) — Omar Obregon: feat: update startup configuration to launch Minflair bar and enhance key bindings for the launcher
-- [b4d94ccf05a2](https://github.com/t4lentles5/minflair/commit/b4d94ccf05a2cbe7722d946e2c49ecafd16d4b48) — Omar Obregon: feat: add FloatingOverlayStyle component and integrate with OverlayWindow; update widget loading logic in WidgetLoader and BarOverlayWindow
-- [5d67e19f42e8](https://github.com/t4lentles5/minflair/commit/5d67e19f42e817cf4e6c4cb142bba1e3dae51233) — Omar Obregon: feat: update Niri configuration to start additional services at startup and enhance clipboard and wallpaper selection hotkeys; add test for Niri-only installation retaining shared desktop packages
-- [9f89d7c859fa](https://github.com/t4lentles5/minflair/commit/9f89d7c859fae79bcc8aba1bab6667dd07192b0f) — Omar Obregon: feat: add swayidle configuration for session locking and idle management; enhance key bindings for power and screenshot menus
-- [3b1f0aba8d4e](https://github.com/t4lentles5/minflair/commit/3b1f0aba8d4eb83ced81a4296069ab0081e51933) — Omar Obregon: feat: enhance Niri integration with session locking, improved settings visibility, and updated screenshot handling
-- [d6f51bab5061](https://github.com/t4lentles5/minflair/commit/d6f51bab5061f6d40f07dc0132bf8d456bad07a3) — Omar Obregon: feat: add swayidle and swaylock to package installation; refactor test cases for improved readability
-- [652d9d5f9cd8](https://github.com/t4lentles5/minflair/commit/652d9d5f9cd811b9f02e64cd08f775dbf8c211c1) — Omar Obregon: feat: add Niri keyboard shortcuts documentation and update keybinds handling in the Keybinds Cheat Sheet
-- [b2079fc7f885](https://github.com/t4lentles5/minflair/commit/b2079fc7f885f741a6f755f37dba45fc22333592) — Omar Obregon: feat: Integrate Niri settings into Quickshell
-- [efaf1d316381](https://github.com/t4lentles5/minflair/commit/efaf1d31638165827b4353f7dcb53055f50c464c) — Omar Obregon: feat: enhance Niri recording capabilities with new commands and OCR support; update documentation and package requirements
-- [d06e440822d0](https://github.com/t4lentles5/minflair/commit/d06e440822d0939c2466e4e881072313c08efc68) — Omar Obregon: feat: add touchpad control and hardware key mappings; enhance session management in Niri
-- [9f06f500262f](https://github.com/t4lentles5/minflair/commit/9f06f500262f9a14c65607057b89eb5a026b5817) — Omar Obregon: feat: enhance night light functionality for Niri; adjust visibility in QuickSettings
-- [613734659f50](https://github.com/t4lentles5/minflair/commit/613734659f50df5a22d40c83155a2f456ede6513) — Omar Obregon: feat: update color picker functionality; replace command in keybinds and add pick-color script
-- [b65aa6dac868](https://github.com/t4lentles5/minflair/commit/b65aa6dac868795fe04cd7be994bd85c27d9c2b5) — Omar Obregon: feat: enhance Niri settings management; implement queued changes and improve theme application
-- [b8e38254155e](https://github.com/t4lentles5/minflair/commit/b8e38254155ed4f438b9fd7836717a4fc3c7cdb9) — Omar Obregon: feat: refine layout configuration; adjust window gaps, focus ring colors, and shadow properties
-- [704ee3bdcb29](https://github.com/t4lentles5/minflair/commit/704ee3bdcb295c8059be6127bb7133633a38ac93) — Omar Obregon: feat: update default column width for tiled windows; set to Niri&#x27;s default half width
-- [3df5468599ea](https://github.com/t4lentles5/minflair/commit/3df5468599ea9050915d4a5250cbd66678511bb7) — Omar Obregon: chore(release): prepare Minflair 2.5.0
-- [b6ccd69af44e](https://github.com/t4lentles5/minflair/commit/b6ccd69af44ed5cc06ca59075f31654c433ae6ab) — Omar Obregon: fix(niri): install Xwayland support
-- [493cb8e990cf](https://github.com/t4lentles5/minflair/commit/493cb8e990cfa2721a98e522ace82d39376268fc) — Omar Obregon: feat(niri): configure mouse, touchpad and cursor in Settings
-- [497cf677e5ba](https://github.com/t4lentles5/minflair/commit/497cf677e5ba2085776170ac9181ae092295c0af) — Omar Obregon: feat(niri): add keyboard layout picker and lock key feedback
-- [00f8ff21ccbb](https://github.com/t4lentles5/minflair/commit/00f8ff21ccbbce4520ddf151e14819303f5bf2db) — Omar Obregon: feat(niri): integrate compositor and shell effects controls
-- [6eeab54810d1](https://github.com/t4lentles5/minflair/commit/6eeab54810d13ea985daa0a05edfd8adf7ffff7b) — Omar Obregon: feat(niri): apply gaming and power-saving compositor profiles
-- [3f5e0c826592](https://github.com/t4lentles5/minflair/commit/3f5e0c8265925e265ad5da0d7c6fc2d8bc41ce1b) — Omar Obregon: feat(niri): add floating rules for apps and dialogs
-- [5ca5724593f1](https://github.com/t4lentles5/minflair/commit/5ca5724593f1a7342e18356a2e9a32e7ebdb4cbe) — Omar Obregon: feat(niri): edit configured displays and outer gaps
-- [1751160c0023](https://github.com/t4lentles5/minflair/commit/1751160c0023c25006f7be2883069cb5973a91cd) — Omar Obregon: fix(niri): let the compositor handle fullscreen and dismiss unfocused panels
-- [e9b7e730bed5](https://github.com/t4lentles5/minflair/commit/e9b7e730bed5b96f553963c4a40208db34669a95) — Omar Obregon: fix(niri): capture all displays and play screenshot feedback
-- [a99b837b7f42](https://github.com/t4lentles5/minflair/commit/a99b837b7f42e3a490e4c3cf2ae94b241d5d9376) — Omar Obregon: feat(niri): add a workspace scratchpad
-- [3d1a67edfc3c](https://github.com/t4lentles5/minflair/commit/3d1a67edfc3cc174bf8556900cd160a37b7fa9fb) — Omar Obregon: feat(niri): pin floating windows across workspaces
-- [9adc596ef869](https://github.com/t4lentles5/minflair/commit/9adc596ef869eb7ccbe9bf35a434181b494945c1) — Omar Obregon: fix(niri): retain managed settings across updates
-- [280bf2061ed4](https://github.com/t4lentles5/minflair/commit/280bf2061ed4c7f82557d4e6af7af01b1026d992) — Omar Obregon: docs(niri): document 2.5.0 integration and shortcuts
-- [7febd080287e](https://github.com/t4lentles5/minflair/commit/7febd080287e91a6570a7da6c97883cd2aed5103) — Omar Obregon: fix(niri): confine blur to visible shell surfaces
-- [c203117f1269](https://github.com/t4lentles5/minflair/commit/c203117f1269cab83e35c992d96494097198c656) — Omar Obregon: fix(niri): migrate existing fullscreen blur rules
-- [01c997fcf446](https://github.com/t4lentles5/minflair/commit/01c997fcf4464f298377cb51097fd83ff9598c00) — Omar Obregon: fix(niri): show when background blur is suspended
-- [13fb05f38910](https://github.com/t4lentles5/minflair/commit/13fb05f38910068f26987168b48994ebb65b6bc9) — Omar Obregon: fix(niri): read native KDL numbers and custom corner radii
-- [dce92729ba45](https://github.com/t4lentles5/minflair/commit/dce92729ba45e56e219850b3808e74fb70306a5f) — Omar Obregon: fix(niri): preserve per-application window rules
-- [ab8c93a8d494](https://github.com/t4lentles5/minflair/commit/ab8c93a8d494f6c6c69ff3f2523a05fa3e6cd0bf) — Omar Obregon: fix(niri): roll back failed compositor profile changes
-- [cccb00742655](https://github.com/t4lentles5/minflair/commit/cccb00742655080f77dc3a6869b0ede4a1ea0718) — Omar Obregon: fix(niri): import the blur region type in Convex
-- [b98a0b0f38fd](https://github.com/t4lentles5/minflair/commit/b98a0b0f38fd7df6594b5f396281f89da61281a2) — Omar Obregon: fix(niri): save full window opacity as a float
-- [4d6d1a92ce4f](https://github.com/t4lentles5/minflair/commit/4d6d1a92ce4f1ebd65beea75c5a5e63c6038ecb3) — Omar Obregon: feat(niri): share global opacity with Quickshell
-- [c4dcaf4d67c8](https://github.com/t4lentles5/minflair/commit/c4dcaf4d67c8fabbc2a66aa184c4abfc726b04a6) — Omar Obregon: fix(niri): launch tiled apps and the floating terminal in the right mode
-- [598d823b9a40](https://github.com/t4lentles5/minflair/commit/598d823b9a4032017935fa2b1ea153e6902ff69a) — Omar Obregon: fix(niri): keep background effects inside Convex panels
-- [dfd587318cef](https://github.com/t4lentles5/minflair/commit/dfd587318cef80f5d739055a15db262e40ca5bef) — t4lentles5: Set GitHub Sponsors username in FUNDING.yml
-- [59a36d831c57](https://github.com/t4lentles5/minflair/commit/59a36d831c575874dde962d416d5bc7ffb2a2956) — Omar Obregon: feat(desktop): add welcome and update notices
-- [eceac35a5cce](https://github.com/t4lentles5/minflair/commit/eceac35a5cce9979371713040e5ec0fffc95bcda) — Omar Obregon: fix(niri): skip the shortcut overlay at login
-- [b9e6873cb8ec](https://github.com/t4lentles5/minflair/commit/b9e6873cb8ec6bfa6131d68f183088ed85ea354c) — t4lentles5: Merge pull request #26 from t4lentles5/release-2.5.0
-- [cc379ff678de](https://github.com/t4lentles5/minflair/commit/cc379ff678def0258a5485118690a4bfaebc50df) — Omar Obregon: fix(update): load complete Quickshell configuration on first run
-- [2c8ff853e4eb](https://github.com/t4lentles5/minflair/commit/2c8ff853e4ebac8898d6e953684e90274c5b0c2c) — Omar Obregon: style(shell): normalize installer script formatting
-- [09f759293d16](https://github.com/t4lentles5/minflair/commit/09f759293d16672f9b822c987afdd52a24f4297a) — Omar Obregon: fix(niri): show OSD on keyboard layout changes
-- [fec664303b71](https://github.com/t4lentles5/minflair/commit/fec664303b710b28bcb04111e3cb4fc1b56e4d5c) — Omar Obregon: fix(update): explicitly reload Quickshell on Niri
-- [b1e8945891aa](https://github.com/t4lentles5/minflair/commit/b1e8945891aa3c4cbefa19f2e10bc23c8d957cb3) — Omar Obregon: fix(niri): sync recording indicator with the first frame
-- [a0a54657ab2d](https://github.com/t4lentles5/minflair/commit/a0a54657ab2db2838b437d71b6948bd982a7791d) — Omar Obregon: fix(lsp): set rounded borders for hover and signature help handlers
-- [ac28d2657c29](https://github.com/t4lentles5/minflair/commit/ac28d2657c29c64c06b1b5d1c4d9945cb8196b97) — Omar Obregon: refactor(readme): update project description and feature list for clarity
+- [f8171704e8ff](https://github.com/t4lentles5/minflair/commit/f8171704e8ffe6ad92503278ebcd0d272f707fee) — Omar Obregon: fix(shell): reorder IpcHandler target and adjust GamingBar visibility
+- [e59fe1b6797e](https://github.com/t4lentles5/minflair/commit/e59fe1b6797e613c5c58bde2f7fc65d24d2fcc5f) — Omar Obregon: fix(quote): refactor cycleQuote function and update text display properties
+- [92dd14dacbe2](https://github.com/t4lentles5/minflair/commit/92dd14dacbe227e403a1f17926ce6a2af230c726) — Omar Obregon: fix(clipboard): adjust item height and enhance URL handling in ClipboardItemDelegate
+- [f6dd10598307](https://github.com/t4lentles5/minflair/commit/f6dd1059830745ed964315d5527b9d6149d2bfb0) — Omar Obregon: fix(calendar): enhance visibility logic and improve month navigation in CalendarWidget
+- [4a17606e62ce](https://github.com/t4lentles5/minflair/commit/4a17606e62cec7ee4ae3d32fc103f0ac4fa4cbd5) — Omar Obregon: feat: Enhance Bluetooth and WiFi components with connection status handling and improved device details
+- [d1cdf80282db](https://github.com/t4lentles5/minflair/commit/d1cdf80282db9eacd8f2e6bd7ab2e23ce55b6ac5) — Omar Obregon: feat(audio): implement audio settings module with device management and volume control
+- [e1fb97883c3f](https://github.com/t4lentles5/minflair/commit/e1fb97883c3fc17391e7e0926c21a918fc4df18b) — Omar Obregon: refactor(WallpaperSelector): update properties and improve layout for better responsiveness
+- [d1974dd87410](https://github.com/t4lentles5/minflair/commit/d1974dd8741028159e59802a1e625106eac5fc5b) — Omar Obregon: feat: Add DashboardHeader and DashboardWeather components
+- [0fff466750fb](https://github.com/t4lentles5/minflair/commit/0fff466750fb86f4367921d503a2284f494d90b6) — Omar Obregon: feat(WallpaperSelector): enhance card selection logic and improve visual index handling
+- [3bea50e17e67](https://github.com/t4lentles5/minflair/commit/3bea50e17e6758ee530d2fdbae44fb11738413b7) — Omar Obregon: Refactor UI components and improve performance settings
+- [1a137e61471e](https://github.com/t4lentles5/minflair/commit/1a137e61471e8fd6e8670311eaa6ab53f31b89e7) — Omar Obregon: feat(AudioService): add support for Bluetooth audio outputs and update handling logic
+- [6b3dcce796f1](https://github.com/t4lentles5/minflair/commit/6b3dcce796f153e282ea99a1d97f266fc0c37a0a) — Omar Obregon: Refactor System Usage Module and Remove Unused Components
+- [f75efbc832c5](https://github.com/t4lentles5/minflair/commit/f75efbc832c5d215f82374a6ea2a126cd717ec98) — Omar Obregon: feat: enhance wallpaper preview functionality and add movie icon
+- [5f4b667f6755](https://github.com/t4lentles5/minflair/commit/5f4b667f6755645d7fa64100395020c876af95be) — Omar Obregon: feat: add new SVG icons for quickshell assets
+- [fa3f155a7696](https://github.com/t4lentles5/minflair/commit/fa3f155a769678b9507abb8a0ba2ed965c377ace) — Omar Obregon: feat(NotificationCenter): update layout and styling for improved notification display
+- [55f07907a29f](https://github.com/t4lentles5/minflair/commit/55f07907a29fce8d485bdd5b06cb32ee519020ab) — Omar Obregon: feat: enhance UI components with new properties and gradient effects
+- [8f11afb766eb](https://github.com/t4lentles5/minflair/commit/8f11afb766eb4c9c9d4f6434967e9830faf58e35) — Omar Obregon: feat: refactor music components for improved functionality and UI enhancements
+- [13a8048610f0](https://github.com/t4lentles5/minflair/commit/13a8048610f07e00cb50e3d41c60e9da73e5afab) — Omar Obregon: feat: enhance launcher components with improved properties and search functionality
+- [3185d1e1f96a](https://github.com/t4lentles5/minflair/commit/3185d1e1f96a16024e670f01af8a6525ec4c7bf7) — Omar Obregon: feat(Dashboard): update layout and styling for improved UI consistency and responsiveness
+- [92190a9d0f11](https://github.com/t4lentles5/minflair/commit/92190a9d0f110a300f698923877d13303107abbc) — Omar Obregon: feat(ControlCenter): update layout and styling for improved UI consistency and responsiveness
+- [f807609c9153](https://github.com/t4lentles5/minflair/commit/f807609c91530566121a9d11feafa0510a6418f6) — Omar Obregon: feat(CalendarWidget): enhance calendar functionality with improved date handling and UI elements
+- [ca9553d35862](https://github.com/t4lentles5/minflair/commit/ca9553d35862115e193f3959d7f843f2cc562dd7) — Omar Obregon: feat(BarComponents): adjust spacing and sizes for improved layout consistency
+- [bd9d894d88c9](https://github.com/t4lentles5/minflair/commit/bd9d894d88c9ddba069ed535585bb37dd1ba83a0) — Omar Obregon: feat(Clipboard): enhance filtering and preview functionality for clipboard items
+- [b522d417d58c](https://github.com/t4lentles5/minflair/commit/b522d417d58c81ff9402bea90d12f1a6fb08e7d4) — Omar Obregon: feat(MusicPlayerPicker): simplify player selection by removing custom command input
+- [b50c7b74c14a](https://github.com/t4lentles5/minflair/commit/b50c7b74c14aba998e9549b348c05b02c9d862ad) — Omar Obregon: feat(ActionMenu): adjust width and spacing calculations for improved layout
+- [4c62353140c5](https://github.com/t4lentles5/minflair/commit/4c62353140c5ec2027853e221d26697561ce733a) — Omar Obregon: Refactor Screen Capture Module and Remove Screenshot Functionality
+- [0df5daeaf1c0](https://github.com/t4lentles5/minflair/commit/0df5daeaf1c0a2d310d9164116ce6781c4db0160) — Omar Obregon: feat: enhance sidebar and navigation components with improved layout and search functionality
+- [cad6926a08ba](https://github.com/t4lentles5/minflair/commit/cad6926a08bad38878f87539a4f680fe8ddfa983) — Omar Obregon: feat(WallpaperSelector): enhance keyboard navigation and selection handling
+- [a1cf71180734](https://github.com/t4lentles5/minflair/commit/a1cf71180734ce87ef916d5c4f43b68c7ea7ff1b) — Omar Obregon: feat(SettingsSidebar): refactor sidebar structure and enhance search functionality feat(PersonalizationSettings): update descriptions and improve accessibility of settings feat(Settings): streamline tab metadata and enhance sidebar integration
+- [2f8618f1915b](https://github.com/t4lentles5/minflair/commit/2f8618f1915b492e24e2de8c9d489a05875e2022) — Omar Obregon: feat(ScreenCapture): adjust button radius for improved consistency in UI
+- [24e7a1fbef3c](https://github.com/t4lentles5/minflair/commit/24e7a1fbef3cf2844eefe01c12f12fcdd53c218e) — Omar Obregon: feat(Pomodoro): update AppHeader properties for improved clarity and layout
+- [f56b7faf32d6](https://github.com/t4lentles5/minflair/commit/f56b7faf32d6f731d7da803f2faf2dc39dedfcde) — Omar Obregon: feat(PackageManager): enhance terminal output handling and UI components for improved user experience
+- [fa4288a0c237](https://github.com/t4lentles5/minflair/commit/fa4288a0c23722b5a3b5942266d03bb53716fdff) — Omar Obregon: feat(KeybindsSidebar): enhance search functionality and improve UI consistency
+- [1b0f622b957a](https://github.com/t4lentles5/minflair/commit/1b0f622b957a7c28c60ba83cfd7ed1902b9c7f13) — Omar Obregon: feat(KeybindsCheatSheet): refactor search field handling and improve category selection logic
+- [f3ef90efbe10](https://github.com/t4lentles5/minflair/commit/f3ef90efbe10761beccb24f99b61ddd7c427fbaa) — Omar Obregon: feat(Dashboard): refactor layout and update properties for improved responsiveness
+- [9d0413639feb](https://github.com/t4lentles5/minflair/commit/9d0413639febdc538af4a9e0f466c87c55750652) — Omar Obregon: feat(profile): Add profile settings and image management features
+- [dfbef928db5f](https://github.com/t4lentles5/minflair/commit/dfbef928db5f2820d470c28da49f566230391236) — Omar Obregon: feat(wallpaper): enhance wallpaper settings and add video support
+- [c8e02b77a78a](https://github.com/t4lentles5/minflair/commit/c8e02b77a78ae7df587e546c1843a4cf55e57341) — Omar Obregon: feat(autostart): remove aww-daemon from startup services and streamline command execution
+- [945f3d8a6db0](https://github.com/t4lentles5/minflair/commit/945f3d8a6db0e1be3717881fead9a101105979f3) — Omar Obregon: feat(config): add QT_QPA_PLATFORMTHEME environment variable for Qt integration
+- [e18eae9cf711](https://github.com/t4lentles5/minflair/commit/e18eae9cf711ecf579866df03bf4700e66a2b190) — Omar Obregon: Refactor Lock Screen Components and Enhance Functionality
+- [813cad1febdd](https://github.com/t4lentles5/minflair/commit/813cad1febdd1e1c0313605a3db3153f9b55b15f) — Omar Obregon: feat(aeri): add Aeri theme support and update component manifest
+- [f4e1c063f876](https://github.com/t4lentles5/minflair/commit/f4e1c063f876f5928b727f35dd4d8fff87794642) — Omar Obregon: feat: update version to 2.6.0 and enhance component configurations
+- [6825674886d7](https://github.com/t4lentles5/minflair/commit/6825674886d749ca6a45f59e1ed507adfafeec92) — Omar Obregon: feat: update changelog for version 2.6.0 and enhance setup documentation
+- [bf5a709e9be8](https://github.com/t4lentles5/minflair/commit/bf5a709e9be85c0ac4389a12525b6d13154d937d) — Omar Obregon: refactor: remove preview command and associated QML file from deployment notice
+- [4f42352e9f4f](https://github.com/t4lentles5/minflair/commit/4f42352e9f4f4868807a95cc4dc54e5a68d7d6dd) — Omar Obregon: feat: enhance wallpaper optimization with new script and improved handling
+- [b32379f622fc](https://github.com/t4lentles5/minflair/commit/b32379f622fc9cc2038cd0a6d30b250b732da3bc) — Omar Obregon: feat: update wallpaper transition settings and effects in HyprlandService and WallpaperRenderer
+- [70a7e980099f](https://github.com/t4lentles5/minflair/commit/70a7e980099f76f8bc3c7f45e4065777561060cf) — Omar Obregon: feat: enhance page transition animations and loading behavior in Settings.qml
+- [cddb469b432d](https://github.com/t4lentles5/minflair/commit/cddb469b432d6ca4a5463fc27e95da084bfed099) — Omar Obregon: feat(components): Enhance interaction animations and scaling for buttons and cards
+- [2ea4a1c2f6ce](https://github.com/t4lentles5/minflair/commit/2ea4a1c2f6ce82fa8cafe721b6d4700dba2d78b0) — Omar Obregon: feat: enhance sidebar navigation with animated indicator and improved layout
+- [17d06c10f2d8](https://github.com/t4lentles5/minflair/commit/17d06c10f2d8d8bbff1f81fa2740554e537525a0) — Omar Obregon: feat: enhance GhostEmptyState components with improved messaging and animations
+- ... and 63 more. The full list is in `data/upstream/report.json`.
 
 </details>
 

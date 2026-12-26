@@ -371,6 +371,684 @@
       "sha": "ac28d2657c29c64c06b1b5d1c4d9945cb8196b97",
       "subject": "refactor(readme): update project description and feature list for clarity",
       "url": "https://github.com/t4lentles5/minflair/commit/ac28d2657c29c64c06b1b5d1c4d9945cb8196b97"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "f8171704e8ffe6ad92503278ebcd0d272f707fee",
+      "subject": "fix(shell): reorder IpcHandler target and adjust GamingBar visibility",
+      "url": "https://github.com/t4lentles5/minflair/commit/f8171704e8ffe6ad92503278ebcd0d272f707fee"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "e59fe1b6797e613c5c58bde2f7fc65d24d2fcc5f",
+      "subject": "fix(quote): refactor cycleQuote function and update text display properties",
+      "url": "https://github.com/t4lentles5/minflair/commit/e59fe1b6797e613c5c58bde2f7fc65d24d2fcc5f"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "92dd14dacbe227e403a1f17926ce6a2af230c726",
+      "subject": "fix(clipboard): adjust item height and enhance URL handling in ClipboardItemDelegate",
+      "url": "https://github.com/t4lentles5/minflair/commit/92dd14dacbe227e403a1f17926ce6a2af230c726"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "f6dd1059830745ed964315d5527b9d6149d2bfb0",
+      "subject": "fix(calendar): enhance visibility logic and improve month navigation in CalendarWidget",
+      "url": "https://github.com/t4lentles5/minflair/commit/f6dd1059830745ed964315d5527b9d6149d2bfb0"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "4a17606e62cec7ee4ae3d32fc103f0ac4fa4cbd5",
+      "subject": "feat: Enhance Bluetooth and WiFi components with connection status handling and improved device details",
+      "url": "https://github.com/t4lentles5/minflair/commit/4a17606e62cec7ee4ae3d32fc103f0ac4fa4cbd5"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "d1cdf80282db9eacd8f2e6bd7ab2e23ce55b6ac5",
+      "subject": "feat(audio): implement audio settings module with device management and volume control",
+      "url": "https://github.com/t4lentles5/minflair/commit/d1cdf80282db9eacd8f2e6bd7ab2e23ce55b6ac5"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "e1fb97883c3fc17391e7e0926c21a918fc4df18b",
+      "subject": "refactor(WallpaperSelector): update properties and improve layout for better responsiveness",
+      "url": "https://github.com/t4lentles5/minflair/commit/e1fb97883c3fc17391e7e0926c21a918fc4df18b"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "d1974dd8741028159e59802a1e625106eac5fc5b",
+      "subject": "feat: Add DashboardHeader and DashboardWeather components",
+      "url": "https://github.com/t4lentles5/minflair/commit/d1974dd8741028159e59802a1e625106eac5fc5b"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "0fff466750fb86f4367921d503a2284f494d90b6",
+      "subject": "feat(WallpaperSelector): enhance card selection logic and improve visual index handling",
+      "url": "https://github.com/t4lentles5/minflair/commit/0fff466750fb86f4367921d503a2284f494d90b6"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "3bea50e17e6758ee530d2fdbae44fb11738413b7",
+      "subject": "Refactor UI components and improve performance settings",
+      "url": "https://github.com/t4lentles5/minflair/commit/3bea50e17e6758ee530d2fdbae44fb11738413b7"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "1a137e61471e8fd6e8670311eaa6ab53f31b89e7",
+      "subject": "feat(AudioService): add support for Bluetooth audio outputs and update handling logic",
+      "url": "https://github.com/t4lentles5/minflair/commit/1a137e61471e8fd6e8670311eaa6ab53f31b89e7"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "6b3dcce796f153e282ea99a1d97f266fc0c37a0a",
+      "subject": "Refactor System Usage Module and Remove Unused Components",
+      "url": "https://github.com/t4lentles5/minflair/commit/6b3dcce796f153e282ea99a1d97f266fc0c37a0a"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "f75efbc832c5d215f82374a6ea2a126cd717ec98",
+      "subject": "feat: enhance wallpaper preview functionality and add movie icon",
+      "url": "https://github.com/t4lentles5/minflair/commit/f75efbc832c5d215f82374a6ea2a126cd717ec98"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "5f4b667f6755645d7fa64100395020c876af95be",
+      "subject": "feat: add new SVG icons for quickshell assets",
+      "url": "https://github.com/t4lentles5/minflair/commit/5f4b667f6755645d7fa64100395020c876af95be"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "fa3f155a769678b9507abb8a0ba2ed965c377ace",
+      "subject": "feat(NotificationCenter): update layout and styling for improved notification display",
+      "url": "https://github.com/t4lentles5/minflair/commit/fa3f155a769678b9507abb8a0ba2ed965c377ace"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "55f07907a29fce8d485bdd5b06cb32ee519020ab",
+      "subject": "feat: enhance UI components with new properties and gradient effects",
+      "url": "https://github.com/t4lentles5/minflair/commit/55f07907a29fce8d485bdd5b06cb32ee519020ab"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "8f11afb766eb4c9c9d4f6434967e9830faf58e35",
+      "subject": "feat: refactor music components for improved functionality and UI enhancements",
+      "url": "https://github.com/t4lentles5/minflair/commit/8f11afb766eb4c9c9d4f6434967e9830faf58e35"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "13a8048610f07e00cb50e3d41c60e9da73e5afab",
+      "subject": "feat: enhance launcher components with improved properties and search functionality",
+      "url": "https://github.com/t4lentles5/minflair/commit/13a8048610f07e00cb50e3d41c60e9da73e5afab"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "3185d1e1f96a16024e670f01af8a6525ec4c7bf7",
+      "subject": "feat(Dashboard): update layout and styling for improved UI consistency and responsiveness",
+      "url": "https://github.com/t4lentles5/minflair/commit/3185d1e1f96a16024e670f01af8a6525ec4c7bf7"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "92190a9d0f110a300f698923877d13303107abbc",
+      "subject": "feat(ControlCenter): update layout and styling for improved UI consistency and responsiveness",
+      "url": "https://github.com/t4lentles5/minflair/commit/92190a9d0f110a300f698923877d13303107abbc"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "f807609c91530566121a9d11feafa0510a6418f6",
+      "subject": "feat(CalendarWidget): enhance calendar functionality with improved date handling and UI elements",
+      "url": "https://github.com/t4lentles5/minflair/commit/f807609c91530566121a9d11feafa0510a6418f6"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "ca9553d35862115e193f3959d7f843f2cc562dd7",
+      "subject": "feat(BarComponents): adjust spacing and sizes for improved layout consistency",
+      "url": "https://github.com/t4lentles5/minflair/commit/ca9553d35862115e193f3959d7f843f2cc562dd7"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "bd9d894d88c9ddba069ed535585bb37dd1ba83a0",
+      "subject": "feat(Clipboard): enhance filtering and preview functionality for clipboard items",
+      "url": "https://github.com/t4lentles5/minflair/commit/bd9d894d88c9ddba069ed535585bb37dd1ba83a0"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b522d417d58c81ff9402bea90d12f1a6fb08e7d4",
+      "subject": "feat(MusicPlayerPicker): simplify player selection by removing custom command input",
+      "url": "https://github.com/t4lentles5/minflair/commit/b522d417d58c81ff9402bea90d12f1a6fb08e7d4"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b50c7b74c14aba998e9549b348c05b02c9d862ad",
+      "subject": "feat(ActionMenu): adjust width and spacing calculations for improved layout",
+      "url": "https://github.com/t4lentles5/minflair/commit/b50c7b74c14aba998e9549b348c05b02c9d862ad"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "4c62353140c5ec2027853e221d26697561ce733a",
+      "subject": "Refactor Screen Capture Module and Remove Screenshot Functionality",
+      "url": "https://github.com/t4lentles5/minflair/commit/4c62353140c5ec2027853e221d26697561ce733a"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "0df5daeaf1c0a2d310d9164116ce6781c4db0160",
+      "subject": "feat: enhance sidebar and navigation components with improved layout and search functionality",
+      "url": "https://github.com/t4lentles5/minflair/commit/0df5daeaf1c0a2d310d9164116ce6781c4db0160"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "cad6926a08bad38878f87539a4f680fe8ddfa983",
+      "subject": "feat(WallpaperSelector): enhance keyboard navigation and selection handling",
+      "url": "https://github.com/t4lentles5/minflair/commit/cad6926a08bad38878f87539a4f680fe8ddfa983"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "a1cf71180734ce87ef916d5c4f43b68c7ea7ff1b",
+      "subject": "feat(SettingsSidebar): refactor sidebar structure and enhance search functionality feat(PersonalizationSettings): update descriptions and improve accessibility of settings feat(Settings): streamline tab metadata and enhance sidebar integration",
+      "url": "https://github.com/t4lentles5/minflair/commit/a1cf71180734ce87ef916d5c4f43b68c7ea7ff1b"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "2f8618f1915b492e24e2de8c9d489a05875e2022",
+      "subject": "feat(ScreenCapture): adjust button radius for improved consistency in UI",
+      "url": "https://github.com/t4lentles5/minflair/commit/2f8618f1915b492e24e2de8c9d489a05875e2022"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "24e7a1fbef3cf2844eefe01c12f12fcdd53c218e",
+      "subject": "feat(Pomodoro): update AppHeader properties for improved clarity and layout",
+      "url": "https://github.com/t4lentles5/minflair/commit/24e7a1fbef3cf2844eefe01c12f12fcdd53c218e"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "f56b7faf32d6f731d7da803f2faf2dc39dedfcde",
+      "subject": "feat(PackageManager): enhance terminal output handling and UI components for improved user experience",
+      "url": "https://github.com/t4lentles5/minflair/commit/f56b7faf32d6f731d7da803f2faf2dc39dedfcde"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "fa4288a0c23722b5a3b5942266d03bb53716fdff",
+      "subject": "feat(KeybindsSidebar): enhance search functionality and improve UI consistency",
+      "url": "https://github.com/t4lentles5/minflair/commit/fa4288a0c23722b5a3b5942266d03bb53716fdff"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "1b0f622b957a7c28c60ba83cfd7ed1902b9c7f13",
+      "subject": "feat(KeybindsCheatSheet): refactor search field handling and improve category selection logic",
+      "url": "https://github.com/t4lentles5/minflair/commit/1b0f622b957a7c28c60ba83cfd7ed1902b9c7f13"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "f3ef90efbe10761beccb24f99b61ddd7c427fbaa",
+      "subject": "feat(Dashboard): refactor layout and update properties for improved responsiveness",
+      "url": "https://github.com/t4lentles5/minflair/commit/f3ef90efbe10761beccb24f99b61ddd7c427fbaa"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "9d0413639febdc538af4a9e0f466c87c55750652",
+      "subject": "feat(profile): Add profile settings and image management features",
+      "url": "https://github.com/t4lentles5/minflair/commit/9d0413639febdc538af4a9e0f466c87c55750652"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "dfbef928db5f2820d470c28da49f566230391236",
+      "subject": "feat(wallpaper): enhance wallpaper settings and add video support",
+      "url": "https://github.com/t4lentles5/minflair/commit/dfbef928db5f2820d470c28da49f566230391236"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "c8e02b77a78ae7df587e546c1843a4cf55e57341",
+      "subject": "feat(autostart): remove aww-daemon from startup services and streamline command execution",
+      "url": "https://github.com/t4lentles5/minflair/commit/c8e02b77a78ae7df587e546c1843a4cf55e57341"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "945f3d8a6db0e1be3717881fead9a101105979f3",
+      "subject": "feat(config): add QT_QPA_PLATFORMTHEME environment variable for Qt integration",
+      "url": "https://github.com/t4lentles5/minflair/commit/945f3d8a6db0e1be3717881fead9a101105979f3"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "e18eae9cf711ecf579866df03bf4700e66a2b190",
+      "subject": "Refactor Lock Screen Components and Enhance Functionality",
+      "url": "https://github.com/t4lentles5/minflair/commit/e18eae9cf711ecf579866df03bf4700e66a2b190"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "813cad1febdd1e1c0313605a3db3153f9b55b15f",
+      "subject": "feat(aeri): add Aeri theme support and update component manifest",
+      "url": "https://github.com/t4lentles5/minflair/commit/813cad1febdd1e1c0313605a3db3153f9b55b15f"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "f4e1c063f876f5928b727f35dd4d8fff87794642",
+      "subject": "feat: update version to 2.6.0 and enhance component configurations",
+      "url": "https://github.com/t4lentles5/minflair/commit/f4e1c063f876f5928b727f35dd4d8fff87794642"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "6825674886d749ca6a45f59e1ed507adfafeec92",
+      "subject": "feat: update changelog for version 2.6.0 and enhance setup documentation",
+      "url": "https://github.com/t4lentles5/minflair/commit/6825674886d749ca6a45f59e1ed507adfafeec92"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "bf5a709e9be85c0ac4389a12525b6d13154d937d",
+      "subject": "refactor: remove preview command and associated QML file from deployment notice",
+      "url": "https://github.com/t4lentles5/minflair/commit/bf5a709e9be85c0ac4389a12525b6d13154d937d"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "4f42352e9f4f4868807a95cc4dc54e5a68d7d6dd",
+      "subject": "feat: enhance wallpaper optimization with new script and improved handling",
+      "url": "https://github.com/t4lentles5/minflair/commit/4f42352e9f4f4868807a95cc4dc54e5a68d7d6dd"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b32379f622fc9cc2038cd0a6d30b250b732da3bc",
+      "subject": "feat: update wallpaper transition settings and effects in HyprlandService and WallpaperRenderer",
+      "url": "https://github.com/t4lentles5/minflair/commit/b32379f622fc9cc2038cd0a6d30b250b732da3bc"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "70a7e980099f76f8bc3c7f45e4065777561060cf",
+      "subject": "feat: enhance page transition animations and loading behavior in Settings.qml",
+      "url": "https://github.com/t4lentles5/minflair/commit/70a7e980099f76f8bc3c7f45e4065777561060cf"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "cddb469b432d6ca4a5463fc27e95da084bfed099",
+      "subject": "feat(components): Enhance interaction animations and scaling for buttons and cards",
+      "url": "https://github.com/t4lentles5/minflair/commit/cddb469b432d6ca4a5463fc27e95da084bfed099"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "2ea4a1c2f6ce82fa8cafe721b6d4700dba2d78b0",
+      "subject": "feat: enhance sidebar navigation with animated indicator and improved layout",
+      "url": "https://github.com/t4lentles5/minflair/commit/2ea4a1c2f6ce82fa8cafe721b6d4700dba2d78b0"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "17d06c10f2d8d8bbff1f81fa2740554e537525a0",
+      "subject": "feat: enhance GhostEmptyState components with improved messaging and animations",
+      "url": "https://github.com/t4lentles5/minflair/commit/17d06c10f2d8d8bbff1f81fa2740554e537525a0"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "27a945fd3b34c49939579f8aa27f9f8f3292f84f",
+      "subject": "feat: add caps lock indicator and functionality to AuthBox and LockContent components",
+      "url": "https://github.com/t4lentles5/minflair/commit/27a945fd3b34c49939579f8aa27f9f8f3292f84f"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "45dd48e816519b3a3f3e239cc020fe53a711a894",
+      "subject": "feat: refine PackageDelegate layout and styling for improved UI consistency",
+      "url": "https://github.com/t4lentles5/minflair/commit/45dd48e816519b3a3f3e239cc020fe53a711a894"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "dcb39d3a14e7f073b4afcff373d1116ff06585b5",
+      "subject": "feat: enhance package management components with improved dependency handling and UI adjustments",
+      "url": "https://github.com/t4lentles5/minflair/commit/dcb39d3a14e7f073b4afcff373d1116ff06585b5"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "bea4714ae58ea841187112742740c966ab037002",
+      "subject": "feat: update PackageManager and PackageInstallSession to streamline finished signal handling and remove inForeground property",
+      "url": "https://github.com/t4lentles5/minflair/commit/bea4714ae58ea841187112742740c966ab037002"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "39987fb1e28d8ea350ed922cf84f412fa507832b",
+      "subject": "feat: refactor tray item handling in AppState and related components for improved clarity and performance",
+      "url": "https://github.com/t4lentles5/minflair/commit/39987fb1e28d8ea350ed922cf84f412fa507832b"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "424ba5018fca4cbb3ffda439e696bc90bb586cfe",
+      "subject": "feat: implement centralized key handling for clipboard item navigation and actions",
+      "url": "https://github.com/t4lentles5/minflair/commit/424ba5018fca4cbb3ffda439e696bc90bb586cfe"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b7c77629dd9046b168f8c1ec774174901baa6493",
+      "subject": "feat: change currentBar properties to readonly for improved encapsulation",
+      "url": "https://github.com/t4lentles5/minflair/commit/b7c77629dd9046b168f8c1ec774174901baa6493"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "55891e9a043f2a922c7b3bd20a903c63f119658d",
+      "subject": "feat: refactor application and browser retrieval to use centralized desktop entry handling",
+      "url": "https://github.com/t4lentles5/minflair/commit/55891e9a043f2a922c7b3bd20a903c63f119658d"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "a8fe5a5c5445c9c5cb93f965f3907912f52217f3",
+      "subject": "feat: introduce AnimatedBarItem component for improved bar item handling and transitions",
+      "url": "https://github.com/t4lentles5/minflair/commit/a8fe5a5c5445c9c5cb93f965f3907912f52217f3"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "88dbe42d0b943245e8abad5abf7b383baff66e7c",
+      "subject": "feat: refactor Bluetooth and Wi-Fi list components to use ConnectionList for improved structure and consistency",
+      "url": "https://github.com/t4lentles5/minflair/commit/88dbe42d0b943245e8abad5abf7b383baff66e7c"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "e204c47e5935bbd33121418c9deca710855ff944",
+      "subject": "feat: refactor PackageManager components for improved structure and navigation handling",
+      "url": "https://github.com/t4lentles5/minflair/commit/e204c47e5935bbd33121418c9deca710855ff944"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "71357e92c21a85b7d78e84a9976d7ae16c469cb5",
+      "subject": "feat: implement CavaConsumer component for managing Cava service registration and state",
+      "url": "https://github.com/t4lentles5/minflair/commit/71357e92c21a85b7d78e84a9976d7ae16c469cb5"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "c3efc89da9a212ed14816421dd965ce7c6b3bf3a",
+      "subject": "feat: enhance media handling and optimize performance for game mode",
+      "url": "https://github.com/t4lentles5/minflair/commit/c3efc89da9a212ed14816421dd965ce7c6b3bf3a"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "6f0b5a4275405a592fe52763c26945639cb7a328",
+      "subject": "feat: improve widget management and state handling in Convex UI components",
+      "url": "https://github.com/t4lentles5/minflair/commit/6f0b5a4275405a592fe52763c26945639cb7a328"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b72607ba5fbfb8e8c325baf682d1c51ef3f56219",
+      "subject": "feat: implement EventRefresh component for improved signal handling and state management across various services",
+      "url": "https://github.com/t4lentles5/minflair/commit/b72607ba5fbfb8e8c325baf682d1c51ef3f56219"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "bc00aa4e93a49bea80d7ee2b2fb8bc73e4c655f3",
+      "subject": "feat: refactor media handling components for improved performance and state management",
+      "url": "https://github.com/t4lentles5/minflair/commit/bc00aa4e93a49bea80d7ee2b2fb8bc73e4c655f3"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "57bfd2292f6de5efdf03cf40dd2eee4875feeae0",
+      "subject": "feat: enhance media handling across components and improve responsiveness in profile and dashboard layouts",
+      "url": "https://github.com/t4lentles5/minflair/commit/57bfd2292f6de5efdf03cf40dd2eee4875feeae0"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "5feeb275581cc26bc04d68dec9e5aea838e3f636",
+      "subject": "feat: update environment settings to improve GTK blur handling and reset activation environments",
+      "url": "https://github.com/t4lentles5/minflair/commit/5feeb275581cc26bc04d68dec9e5aea838e3f636"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "753f8b0ef16d26c6819afe95c5555601ea65de02",
+      "subject": "feat: enhance shadow handling and blur effects across various components",
+      "url": "https://github.com/t4lentles5/minflair/commit/753f8b0ef16d26c6819afe95c5555601ea65de02"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "309c7a623ffb287f0501f6e521ca410bc8e7724e",
+      "subject": "feat: refactor blur handling in SidebarWindow and add SidebarBlurRegion for improved visual effects",
+      "url": "https://github.com/t4lentles5/minflair/commit/309c7a623ffb287f0501f6e521ca410bc8e7724e"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "c81d34527f9b822483073ebe0a01206ab263b0b4",
+      "subject": "feat: refactor Island components to improve structure and enhance panel handling",
+      "url": "https://github.com/t4lentles5/minflair/commit/c81d34527f9b822483073ebe0a01206ab263b0b4"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "b61733fccb889d696cc67e8bcc856bd22f3236e7",
+      "subject": "feat: implement auto-refresh functionality in GithubService and enhance refresh logic in DashboardWeather",
+      "url": "https://github.com/t4lentles5/minflair/commit/b61733fccb889d696cc67e8bcc856bd22f3236e7"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "a08f53268a2851b9499611b5994a779e277d8163",
+      "subject": "feat: add preloadMedia property to various components for improved media handling",
+      "url": "https://github.com/t4lentles5/minflair/commit/a08f53268a2851b9499611b5994a779e277d8163"
+    },
+    {
+      "author": "Emiliano Martinez",
+      "sha": "02ab20392824349d2ff1d390612bc51bdb9148ac",
+      "subject": "fix(launcher): tolerate repeated desktop entry metadata",
+      "url": "https://github.com/t4lentles5/minflair/commit/02ab20392824349d2ff1d390612bc51bdb9148ac"
+    },
+    {
+      "author": "Emiliano Martinez",
+      "sha": "6fb2d7ab7bf3ab0b64b0df228fd9d791129a30f8",
+      "subject": "fix(packages): keep the lock fallback available on Hyprland",
+      "url": "https://github.com/t4lentles5/minflair/commit/6fb2d7ab7bf3ab0b64b0df228fd9d791129a30f8"
+    },
+    {
+      "author": "Emiliano Martinez",
+      "sha": "9e8ec61dda7087aefb1d388f5d3c90a36059c682",
+      "subject": "feat(install): offer to enable SDDM on the next graphical boot",
+      "url": "https://github.com/t4lentles5/minflair/commit/9e8ec61dda7087aefb1d388f5d3c90a36059c682"
+    },
+    {
+      "author": "Emiliano Martinez",
+      "sha": "938657305b45a4471f21dec7ab45aaf86539adcf",
+      "subject": "fix(hyprland): reconcile enabled layouts and ignore stale startup events",
+      "url": "https://github.com/t4lentles5/minflair/commit/938657305b45a4471f21dec7ab45aaf86539adcf"
+    },
+    {
+      "author": "Emiliano Martinez",
+      "sha": "0f33e79364cc3d5d1c58db739a300d87a12d2fc6",
+      "subject": "fix(settings): reconcile the active layout on load and selection changes",
+      "url": "https://github.com/t4lentles5/minflair/commit/0f33e79364cc3d5d1c58db739a300d87a12d2fc6"
+    },
+    {
+      "author": "Emiliano Martinez",
+      "sha": "306c556e87fc697e6e1bd871e5d57d9941e5c956",
+      "subject": "fix(hypridle): use the session lock helper and wait for lock notification",
+      "url": "https://github.com/t4lentles5/minflair/commit/306c556e87fc697e6e1bd871e5d57d9941e5c956"
+    },
+    {
+      "author": "Emiliano Martinez",
+      "sha": "d845ff91c09c3542a93e3cdd5feb41972ae3f1b8",
+      "subject": "fix(browsers): use the same desktop entry parsing policy",
+      "url": "https://github.com/t4lentles5/minflair/commit/d845ff91c09c3542a93e3cdd5feb41972ae3f1b8"
+    },
+    {
+      "author": "Emiliano Martinez",
+      "sha": "cc79e1ed38faf2f19e4460f657bdc991bc51c58a",
+      "subject": "test(install): check the Hyprland-only lock dependencies",
+      "url": "https://github.com/t4lentles5/minflair/commit/cc79e1ed38faf2f19e4460f657bdc991bc51c58a"
+    },
+    {
+      "author": "Emiliano Martinez",
+      "sha": "fdf58fda216ee5e5b26be73a4e367985cd9502dd",
+      "subject": "fix(launcher): refresh cached applications when opening the menu",
+      "url": "https://github.com/t4lentles5/minflair/commit/fdf58fda216ee5e5b26be73a4e367985cd9502dd"
+    },
+    {
+      "author": "Emiliano Martinez",
+      "sha": "4211afd5b33472c8866a88fa8cd2cf3d4a85fbd1",
+      "subject": "feat(install): mirror the SDDM prompt in the Bash installer",
+      "url": "https://github.com/t4lentles5/minflair/commit/4211afd5b33472c8866a88fa8cd2cf3d4a85fbd1"
+    },
+    {
+      "author": "Emiliano Martinez",
+      "sha": "eb3f806f1b21f8c062d7f6e78fcfa24aadf89f79",
+      "subject": "test(launcher): cover duplicate metadata, hidden entries and removal",
+      "url": "https://github.com/t4lentles5/minflair/commit/eb3f806f1b21f8c062d7f6e78fcfa24aadf89f79"
+    },
+    {
+      "author": "Emiliano Martinez",
+      "sha": "8bca0baf22f123728310e7745363f28bc7771cee",
+      "subject": "docs: describe graphical login on fresh installations",
+      "url": "https://github.com/t4lentles5/minflair/commit/8bca0baf22f123728310e7745363f28bc7771cee"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "e0d6c3284cc0432870ea5cff4d67ba353ee02381",
+      "subject": "feat: enhance visibility checks for animations and properties across various components",
+      "url": "https://github.com/t4lentles5/minflair/commit/e0d6c3284cc0432870ea5cff4d67ba353ee02381"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "7f9272ad87c91f9f2d9a59d3c1be9d401761aa0e",
+      "subject": "feat: enhance caching logic for media files and improve probe handling in optimization script",
+      "url": "https://github.com/t4lentles5/minflair/commit/7f9272ad87c91f9f2d9a59d3c1be9d401761aa0e"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "3524b4bd20bae119c13e42edff0a40323049e15c",
+      "subject": "feat: enhance shadow handling across various components for improved visual effects",
+      "url": "https://github.com/t4lentles5/minflair/commit/3524b4bd20bae119c13e42edff0a40323049e15c"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "5febccca61621a6fda2814fa5147111bffa4cdfd",
+      "subject": "feat: enhance time and date handling across various components for improved consistency",
+      "url": "https://github.com/t4lentles5/minflair/commit/5febccca61621a6fda2814fa5147111bffa4cdfd"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "af67ac88bd86f82796de3cfb1cac808371e51781",
+      "subject": "feat: enhance clipboard service with image handling and optimize notification display",
+      "url": "https://github.com/t4lentles5/minflair/commit/af67ac88bd86f82796de3cfb1cac808371e51781"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "c0b7a263b845144aa8d076b31f6e1ca212d00714",
+      "subject": "feat: improve clipboard image handling by avoiding retention of last base64 payload and enhancing notification management",
+      "url": "https://github.com/t4lentles5/minflair/commit/c0b7a263b845144aa8d076b31f6e1ca212d00714"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "71d938e3033ad5923b75900d5f83ec1fec57e2ec",
+      "subject": "feat: enhance profile components with improved frame handling and layout adjustments",
+      "url": "https://github.com/t4lentles5/minflair/commit/71d938e3033ad5923b75900d5f83ec1fec57e2ec"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "664c97e70b57bdf51926f078b6c61116a92b9738",
+      "subject": "feat: improve active widget management by restoring previous widget state in AppState",
+      "url": "https://github.com/t4lentles5/minflair/commit/664c97e70b57bdf51926f078b6c61116a92b9738"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "bdc21b4d8e90e71f82a86677b972f11af5717337",
+      "subject": "feat: add Edge bar style and share drawer behavior across Quickshell modules",
+      "url": "https://github.com/t4lentles5/minflair/commit/bdc21b4d8e90e71f82a86677b972f11af5717337"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "12e39274e34fefa6ab6bb994292eeb2fdaebab99",
+      "subject": "build: include noto-fonts-cjk in the package list",
+      "url": "https://github.com/t4lentles5/minflair/commit/12e39274e34fefa6ab6bb994292eeb2fdaebab99"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "6e40a01f92e86a21b9320f96537efc604c981549",
+      "subject": "feat: implement dynamic bar style switching and enhance transition animations",
+      "url": "https://github.com/t4lentles5/minflair/commit/6e40a01f92e86a21b9320f96537efc604c981549"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "2519398e209a146bdbeaa821cf8bd840a6009584",
+      "subject": "feat: update workspace background color logic and adjust capacity calculation",
+      "url": "https://github.com/t4lentles5/minflair/commit/2519398e209a146bdbeaa821cf8bd840a6009584"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "911b0e9c50c152cb769f45b786b30af9cae12bba",
+      "subject": "feat: enhance ActiveApp component to display shell title and adjust maximum width logic",
+      "url": "https://github.com/t4lentles5/minflair/commit/911b0e9c50c152cb769f45b786b30af9cae12bba"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "1526a46822b2126da944079663e9bdcbd2ad9902",
+      "subject": "feat: update font handling in PersonalizationSettings and enhance ProfileSettings integration",
+      "url": "https://github.com/t4lentles5/minflair/commit/1526a46822b2126da944079663e9bdcbd2ad9902"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "5359ca5b2202fc96a75cf0356057453484f08e08",
+      "subject": "feat: enhance bar and dashboard components for improved media handling and stability during transitions",
+      "url": "https://github.com/t4lentles5/minflair/commit/5359ca5b2202fc96a75cf0356057453484f08e08"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "5bce68932729418ef43d5f0fd3e7baddc1f54d9b",
+      "subject": "feat: update changelog for version 2.6.0 release and enhance README with new features",
+      "url": "https://github.com/t4lentles5/minflair/commit/5bce68932729418ef43d5f0fd3e7baddc1f54d9b"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "2430e964cf276f16a6f203aa869e81a90c13f97e",
+      "subject": "feat: update roomForMeters property logic to remove dependency on RecorderService",
+      "url": "https://github.com/t4lentles5/minflair/commit/2430e964cf276f16a6f203aa869e81a90c13f97e"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "a753764ef4ccf1a646379ac41d29c0e98b0dde62",
+      "subject": "feat: enhance screenshot handling to manage pending photos and improve widget loading logic",
+      "url": "https://github.com/t4lentles5/minflair/commit/a753764ef4ccf1a646379ac41d29c0e98b0dde62"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "5137dfd975fb9efd59eea61e44afbb04732e3e0d",
+      "subject": "feat: update image assets and enhance README with new style previews",
+      "url": "https://github.com/t4lentles5/minflair/commit/5137dfd975fb9efd59eea61e44afbb04732e3e0d"
+    },
+    {
+      "author": "t4lentles5",
+      "sha": "f5f74b5a9376c9ae48f107f8b6913a5953c166d7",
+      "subject": "Merge branch 'main' into release-2.6.0",
+      "url": "https://github.com/t4lentles5/minflair/commit/f5f74b5a9376c9ae48f107f8b6913a5953c166d7"
+    },
+    {
+      "author": "t4lentles5",
+      "sha": "f258b76fc86657792c1f0eb384d48bc611c4fe87",
+      "subject": "Merge pull request #31 from t4lentles5/release-2.6.0",
+      "url": "https://github.com/t4lentles5/minflair/commit/f258b76fc86657792c1f0eb384d48bc611c4fe87"
+    },
+    {
+      "author": "t4lentles5",
+      "sha": "71f227ebc693abf9b491dce4c4192b4952ef3b5c",
+      "subject": "Simplify README description",
+      "url": "https://github.com/t4lentles5/minflair/commit/71f227ebc693abf9b491dce4c4192b4952ef3b5c"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "33f3574bad83ff954f77f1d67f0133fb0a54f91c",
+      "subject": "Merge #30: keep removed keyboard layouts disabled on Hyprland",
+      "url": "https://github.com/t4lentles5/minflair/commit/33f3574bad83ff954f77f1d67f0133fb0a54f91c"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "6630d12e1d9df34aec8202c5477fd31420791fd1",
+      "subject": "Merge #27: offer SDDM activation on fresh installations",
+      "url": "https://github.com/t4lentles5/minflair/commit/6630d12e1d9df34aec8202c5477fd31420791fd1"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "58b6e1ef251d1400ad7a9564c6b6b9f850e17234",
+      "subject": "Merge #28: lock Hyprland before suspend and share the swaylock fallback",
+      "url": "https://github.com/t4lentles5/minflair/commit/58b6e1ef251d1400ad7a9564c6b6b9f850e17234"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "4b6c2030154aaf601b922efb3bfc9ed0f055a875",
+      "subject": "Merge #29: refresh launcher apps and tolerate duplicate metadata in the shared parser",
+      "url": "https://github.com/t4lentles5/minflair/commit/4b6c2030154aaf601b922efb3bfc9ed0f055a875"
+    },
+    {
+      "author": "Omar Obregon",
+      "sha": "a8d2f5203d7629b8f57cf473cf725f9e06fbced2",
+      "subject": "docs: include PRs #27–30 in the 2.6.0 release notes",
+      "url": "https://github.com/t4lentles5/minflair/commit/a8d2f5203d7629b8f57cf473cf725f9e06fbced2"
+    },
+    {
+      "author": "t4lentles5",
+      "sha": "d840560cf774e43834989564a4ea1aa99f594c7e",
+      "subject": "Merge pull request #32 from t4lentles5/integration/2.6.0-prs",
+      "url": "https://github.com/t4lentles5/minflair/commit/d840560cf774e43834989564a4ea1aa99f594c7e"
     }
   ]
 }

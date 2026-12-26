@@ -6666,7 +6666,7 @@
       "id": "minflair",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "767efbe6d6e20f0f6ca3a14357d82d07679e766c28896bc26e73a950a8b27607",
+      "manifestSha256": "3d62b81e6cca764c6aaf9e7ee15bb86f0e427209d6d343be5be39c3c08cb6dff",
       "metadata": {
         "standaloneBar": true
       },
@@ -6675,93 +6675,93 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 946993,
-          "files": 330,
+          "bytes": 1022271,
+          "files": 379,
           "name": "Minflair"
         },
         "cheatsheet/minflair-keybindscheatsheet": {
-          "bytes": 288296,
-          "files": 164,
+          "bytes": 331988,
+          "files": 185,
           "name": "Minflair Keybinds"
         },
         "clipboard/minflair-clipboard": {
-          "bytes": 299534,
-          "files": 164,
+          "bytes": 358231,
+          "files": 192,
           "name": "Minflair Clipboard"
         },
         "colorscheme/minflair-default": {
-          "bytes": 116913,
-          "files": 116,
+          "bytes": 127468,
+          "files": 133,
           "name": "Default"
         },
         "colorscheme/minflair-default-light": {
-          "bytes": 116914,
-          "files": 116,
+          "bytes": 127469,
+          "files": 133,
           "name": "Default Light"
         },
         "desktop": {
-          "bytes": 2483744,
-          "files": 406,
+          "bytes": 2916183,
+          "files": 474,
           "name": "Minflair"
         },
         "launcher/minflair-launcher": {
-          "bytes": 318508,
-          "files": 170,
+          "bytes": 367736,
+          "files": 192,
           "name": "Minflair Launcher"
         },
         "lockscreen/minflair-lockscreen": {
-          "bytes": 276592,
-          "files": 153,
+          "bytes": 313628,
+          "files": 176,
           "name": "Minflair Lock"
         },
         "notification/minflair-notifications": {
-          "bytes": 247141,
-          "files": 149,
+          "bytes": 305113,
+          "files": 176,
           "name": "Minflair Notification"
         },
         "osd/minflair-osd": {
-          "bytes": 241441,
-          "files": 144,
+          "bytes": 285227,
+          "files": 164,
           "name": "Minflair OSD"
         },
         "powerMenu/minflair-powermenu": {
-          "bytes": 280093,
-          "files": 161,
+          "bytes": 340069,
+          "files": 189,
           "name": "Minflair Power"
         },
         "preset/minflair-dark": {
-          "bytes": 117428,
-          "files": 116,
+          "bytes": 127983,
+          "files": 133,
           "name": "Default"
         },
         "preset/minflair-default": {
-          "bytes": 117260,
-          "files": 116,
+          "bytes": 127815,
+          "files": 133,
           "name": "Minflair"
         },
         "preset/minflair-light": {
-          "bytes": 117435,
-          "files": 116,
+          "bytes": 127990,
+          "files": 133,
           "name": "Default Light"
         },
         "recording/minflair-recording": {
-          "bytes": 241959,
-          "files": 145,
+          "bytes": 285946,
+          "files": 165,
           "name": "Minflair Recording"
         },
         "settings/minflair-settings": {
-          "bytes": 121867,
-          "files": 116,
+          "bytes": 132422,
+          "files": 133,
           "name": "Minflair"
         },
         "sidebar/minflair-controlcenter": {
-          "bytes": 335899,
-          "files": 168,
+          "bytes": 383129,
+          "files": 194,
           "name": "Minflair Control Center"
         },
         "wallpaperPicker/minflair-wallpaperselector": {
-          "bytes": 297435,
-          "files": 164,
+          "bytes": 362731,
+          "files": 192,
           "name": "Minflair Wallpapers"
         }
       },

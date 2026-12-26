@@ -1,18 +1,13 @@
+import "Components"
 import QtQuick
-import QtQuick.Controls
-import QtQuick.Layouts
-import Quickshell
-import Quickshell.Io
-import Quickshell.Wayland
-import Quickshell.Widgets
 import "../../Core"
-import "../../Core/Components"
 import "../../Core/Services"
 import shell.services as Ryoku
 
 Item {
     id: root
 
+    readonly property int outerRadius: DisplayProfileService.gameModeActive ? 0 : Constants.sizeXl
     property var widget: null
     property var shotModel: {
         let items = [{
@@ -69,18 +64,10 @@ Item {
         }
         return items;
     }
-    property alias initialFocusItem: shotView
-    readonly property int buttonWidth: 64
-    readonly property int buttonHeight: Constants.size5Xl
 
-    function hideWidget() {
-        if (root.widget && typeof root.widget.close === "function")
-            root.widget.close();
-        else if (root.widget && root.widget.close !== undefined)
-            root.widget.close();
-        else if (root.widget && root.widget.isOpen !== undefined)
-            root.widget.isOpen = false;
-        AppState.activeWidget = "";
+    function close() {
+        controller.cancel();
+        AppState.closeWidget("screenshot");
     }
 
     // Ryoku: shots go through Ryoku.Capture (the shell's own selection overlays
@@ -101,52 +88,52 @@ Item {
         Quickshell.execDetached(["bash", scriptPath, mode]);
     }
 
-    function resetScreenCapture() {
-        shotView.currentIndex = 0;
-        shotView.forceActiveFocus();
+    CaptureController {
+        id: controller
+
+        onDismiss: root.close()
     }
 
-    implicitWidth: buttonWidth * root.shotModel.length
-    implicitHeight: buttonHeight
-    width: implicitWidth
-    height: implicitHeight
-    Keys.forwardTo: [shotView]
-    Keys.onEscapePressed: {
-        root.hideWidget();
-    }
-    Component.onCompleted: {
-        resetScreenCapture();
-    }
-
-    Connections {
-        function onRunningChanged() {
-            if (RecorderService.running)
-                root.hideWidget();
-
-        }
-
-        target: RecorderService
-    }
-
-    ActionMenu {
-        id: shotView
-
+    Rectangle {
         anchors.fill: parent
-        actionModel: root.shotModel
-        onActionTriggered: (index) => {
-            let item = root.shotModel[index];
-            if (item.actionType === "shot") {
-                root.runShot(item.shotMode);
-            } else if (item.actionType === "record") {
-                if (item.shotMode === "record_area")
-                    RecorderService.toggle(["-s", "-r"]);
-                else if (item.shotMode === "record_full")
-                    RecorderService.toggle(["-s"]);
-                else
-                    RecorderService.toggle();
-                root.hideWidget();
-            }
+        color: Qt.alpha(Theme.bg, 0)
+        radius: root.outerRadius
+        border.color: Theme.border
+        border.width: Constants.hairline
+    }
+
+    CaptureToolbar {
+        id: toolbar
+
+        anchors.centerIn: parent
+        controller: root.controllerRef
+        visible: !compact.active
+    }
+
+    Loader {
+        id: compact
+
+        anchors.centerIn: parent
+        active: root.counting || controller.busy
+        sourceComponent: root.counting ? countdown : recording
+    }
+
+    Component {
+        id: countdown
+
+        CaptureCountdown {
+            controller: root.controllerRef
         }
+
+    }
+
+    Component {
+        id: recording
+
+        RecordingControls {
+            controller: root.controllerRef
+        }
+
     }
 
 }
