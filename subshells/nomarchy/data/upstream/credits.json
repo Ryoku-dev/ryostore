@@ -5302,6 +5302,882 @@
       "sha": "fea278329ffaf72ca67fe2d3f967f874de1effc7",
       "subject": "Update translations (#24615)",
       "url": "https://github.com/basecamp/omarchy/commit/fea278329ffaf72ca67fe2d3f967f874de1effc7"
+    },
+    {
+      "author": "sanjyay",
+      "sha": "f7d6bb0ca45aeb47ceeaa536a16bc72fa58613fc",
+      "subject": "Keep notification image effects alive during reloads",
+      "url": "https://github.com/basecamp/omarchy/commit/f7d6bb0ca45aeb47ceeaa536a16bc72fa58613fc"
+    },
+    {
+      "author": "sanjyay",
+      "sha": "da326ec0b4f979cacb72616604f93fc2f5910c7a",
+      "subject": "Always resize the notification test image",
+      "url": "https://github.com/basecamp/omarchy/commit/da326ec0b4f979cacb72616604f93fc2f5910c7a"
+    },
+    {
+      "author": "sanjyay",
+      "sha": "683050018b45a19b1a2a73cd1267e31ffcfef669",
+      "subject": "Isolate notification reload test from desktop rounding",
+      "url": "https://github.com/basecamp/omarchy/commit/683050018b45a19b1a2a73cd1267e31ffcfef669"
+    },
+    {
+      "author": "sanjyay",
+      "sha": "84bb7a82051b8c6849b4a5ede85348c450a8302d",
+      "subject": "Give duplicate Kimchi test messages the same timestamp",
+      "url": "https://github.com/basecamp/omarchy/commit/84bb7a82051b8c6849b4a5ede85348c450a8302d"
+    },
+    {
+      "author": "z8",
+      "sha": "ef1c2cd9efad7248614e6c7a33fb11dc26238cd6",
+      "subject": "Stop a screen recording whose output folder is gone",
+      "url": "https://github.com/basecamp/omarchy/commit/ef1c2cd9efad7248614e6c7a33fb11dc26238cd6"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "b3530f7b3850477a8adb45460a1ea52be5629809",
+      "subject": "Merge quattro into the notification image fix",
+      "url": "https://github.com/basecamp/omarchy/commit/b3530f7b3850477a8adb45460a1ea52be5629809"
+    },
+    {
+      "author": "Yuri Trukhin",
+      "sha": "1ab63cd096a2f2274f2bed9e9579370f210664f6",
+      "subject": "Bring each monitor's workspaces back on Hyprland 0.57",
+      "url": "https://github.com/basecamp/omarchy/commit/1ab63cd096a2f2274f2bed9e9579370f210664f6"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "c42f5a83b4e76f5231b5628ecbea7b14a6921463",
+      "subject": "Cover saved-PID recording stops after the output directory disappears",
+      "url": "https://github.com/basecamp/omarchy/commit/c42f5a83b4e76f5231b5628ecbea7b14a6921463"
+    },
+    {
+      "author": "Andreas Adi",
+      "sha": "319332736e1c4c1507fd37f49570ec8ed2c9da41",
+      "subject": "Lift a video-to-video switch's cover once OWE shows the new video",
+      "url": "https://github.com/basecamp/omarchy/commit/319332736e1c4c1507fd37f49570ec8ed2c9da41"
+    },
+    {
+      "author": "Anandakrishnan CV",
+      "sha": "18641b6e6ecc56f85d9e9f36f4cab0e63ea0c33d",
+      "subject": "Give a session's own outputs a block, and hand it back at the next start",
+      "url": "https://github.com/basecamp/omarchy/commit/18641b6e6ecc56f85d9e9f36f4cab0e63ea0c33d"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "ecd4804dcdf68fb5bebda4a167ead43d232f9094",
+      "subject": "Clear temporary workspace marks when a physical monitor is recognised",
+      "url": "https://github.com/basecamp/omarchy/commit/ecd4804dcdf68fb5bebda4a167ead43d232f9094"
+    },
+    {
+      "author": "Mikhail Turov",
+      "sha": "6f8c649b13b4bc739d144b611840c1e6e99109da",
+      "subject": "Fix OverlayWindow scaleReady binding loop",
+      "url": "https://github.com/basecamp/omarchy/commit/6f8c649b13b4bc739d144b611840c1e6e99109da"
+    },
+    {
+      "author": "sanjyay",
+      "sha": "52032c820a84c59f9a2aec57d551f21394f26eed",
+      "subject": "Merge branch 'quattro' of https://github.com/omacom/omarchy into HEAD",
+      "url": "https://github.com/basecamp/omarchy/commit/52032c820a84c59f9a2aec57d551f21394f26eed"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "210c9f4a198648e6a54b546b3cc1f298e22460ae",
+      "subject": "Keep UHD selectable alongside DCI 4K in the Display panel",
+      "url": "https://github.com/basecamp/omarchy/commit/210c9f4a198648e6a54b546b3cc1f298e22460ae"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "3beebc2d52bb54255b43cb7d84d64a4051d78686",
+      "subject": "Make OverlayWindow readiness tests deterministic",
+      "url": "https://github.com/basecamp/omarchy/commit/3beebc2d52bb54255b43cb7d84d64a4051d78686"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "cc8835fd1e592c943648f17c3ff7efc8d166aa47",
+      "subject": "Restore saved monitor settings after leaving Mirror",
+      "url": "https://github.com/basecamp/omarchy/commit/cc8835fd1e592c943648f17c3ff7efc8d166aa47"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "a3dc8c770c44ce3260099898cc959c909b9be384",
+      "subject": "Hide titlebar minimize when the dock is off",
+      "url": "https://github.com/basecamp/omarchy/commit/a3dc8c770c44ce3260099898cc959c909b9be384"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "f2c3225b65c8371d24c52517f4c65794b9adbecd",
+      "subject": "Read dock state without starting a Hyprland child",
+      "url": "https://github.com/basecamp/omarchy/commit/f2c3225b65c8371d24c52517f4c65794b9adbecd"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "6660ce4f74e2c1047db3e0a0800a8f60b436e721",
+      "subject": "Prepare dock state before Hyprland loads titlebars",
+      "url": "https://github.com/basecamp/omarchy/commit/6660ce4f74e2c1047db3e0a0800a8f60b436e721"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "42dea1a9bee3d12e2f6016cffcfae5182b966b4f",
+      "subject": "Keep dock sync from waiting on the login path",
+      "url": "https://github.com/basecamp/omarchy/commit/42dea1a9bee3d12e2f6016cffcfae5182b966b4f"
+    },
+    {
+      "author": "z8",
+      "sha": "8b2c40392c7903b5430d3eae4a14364671f3ad4d",
+      "subject": "Merge quattro into #17318",
+      "url": "https://github.com/basecamp/omarchy/commit/8b2c40392c7903b5430d3eae4a14364671f3ad4d"
+    },
+    {
+      "author": "drsh4dow",
+      "sha": "835cd50e521aaeece545dc9bb345c9e6148d334d",
+      "subject": "Fix 15-minute CPU spike from repeated opencode scans",
+      "url": "https://github.com/basecamp/omarchy/commit/835cd50e521aaeece545dc9bb345c9e6148d334d"
+    },
+    {
+      "author": "drsh4dow",
+      "sha": "806b54852ad96fcfeb64f409ec801faac058f899",
+      "subject": "Rebuild opencode cache on file replacement and omit unreadable payloads",
+      "url": "https://github.com/basecamp/omarchy/commit/806b54852ad96fcfeb64f409ec801faac058f899"
+    },
+    {
+      "author": "drsh4dow",
+      "sha": "fb436ae5d034617357855a52118ef171d80e2302",
+      "subject": "Reread opencode.db whole on forced scans",
+      "url": "https://github.com/basecamp/omarchy/commit/fb436ae5d034617357855a52118ef171d80e2302"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "984702958b36e38e55c8435f6cf6cc73962c20b1",
+      "subject": "Keep OpenCode scans on one refresh after five minutes",
+      "url": "https://github.com/basecamp/omarchy/commit/984702958b36e38e55c8435f6cf6cc73962c20b1"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "5444d73ae97d888ed2c35dd98b3786886b386c15",
+      "subject": "Keep scan_opencode's two-argument interface",
+      "url": "https://github.com/basecamp/omarchy/commit/5444d73ae97d888ed2c35dd98b3786886b386c15"
+    },
+    {
+      "author": "drsh4dow",
+      "sha": "508130fcf724b98a52600d952b87dfdfa73412d0",
+      "subject": "Copy opencode message tables without time_updated whole on sync",
+      "url": "https://github.com/basecamp/omarchy/commit/508130fcf724b98a52600d952b87dfdfa73412d0"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "9fd2ee7912805b6c4e73a554c00d9f0d253720eb",
+      "subject": "Keep valid OpenCode tokens when a cached number overflows",
+      "url": "https://github.com/basecamp/omarchy/commit/9fd2ee7912805b6c4e73a554c00d9f0d253720eb"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "625ca61222187195eafdede6e687e390b226177f",
+      "subject": "Merge quattro into the video handoff fix",
+      "url": "https://github.com/basecamp/omarchy/commit/625ca61222187195eafdede6e687e390b226177f"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "6960d8e8781dcabbfd62f373ec0fe253917997ba",
+      "subject": "Wait for the wallpaper handoff in its regression test",
+      "url": "https://github.com/basecamp/omarchy/commit/6960d8e8781dcabbfd62f373ec0fe253917997ba"
+    },
+    {
+      "author": "Taksh",
+      "sha": "9458c020e66017d47fa35eb14210412c30c5044f",
+      "subject": "Skip window refocus when lid close leaves no active monitor",
+      "url": "https://github.com/basecamp/omarchy/commit/9458c020e66017d47fa35eb14210412c30c5044f"
+    },
+    {
+      "author": "Marcello Costagliola",
+      "sha": "8ba88f23c2055e4631ddac6426bf867e5cd6f3d3",
+      "subject": "Don't run a full wake for every key on the lock",
+      "url": "https://github.com/basecamp/omarchy/commit/8ba88f23c2055e4631ddac6426bf867e5cd6f3d3"
+    },
+    {
+      "author": "Yuri Trukhin",
+      "sha": "f5c7d395a7a3415923a2e9308df005ab1372682f",
+      "subject": "Merge remote-tracking branch 'origin/quattro' into pr-17549-20261222",
+      "url": "https://github.com/basecamp/omarchy/commit/f5c7d395a7a3415923a2e9308df005ab1372682f"
+    },
+    {
+      "author": "Taksh",
+      "sha": "8259386872aa0a409c34b0451722f4f6fd40e86a",
+      "subject": "Track pending monitor removals per connector in monitor-workspaces",
+      "url": "https://github.com/basecamp/omarchy/commit/8259386872aa0a409c34b0451722f4f6fd40e86a"
+    },
+    {
+      "author": "Taksh",
+      "sha": "65f94e7c0fd0d8dc1a2b0c894603d08fa9452984",
+      "subject": "Ignore stale deferred monitor removal timers",
+      "url": "https://github.com/basecamp/omarchy/commit/65f94e7c0fd0d8dc1a2b0c894603d08fa9452984"
+    },
+    {
+      "author": "Taksh",
+      "sha": "65db70a0d1c44237ac91ea7e219391919d7d73ed",
+      "subject": "Cancel pending monitor removal when a display arrives on the same connector",
+      "url": "https://github.com/basecamp/omarchy/commit/65db70a0d1c44237ac91ea7e219391919d7d73ed"
+    },
+    {
+      "author": "Taksh",
+      "sha": "d50bbb216bccf86127705eb4ee228c09d0fbed3d",
+      "subject": "Test replacing an external display on the same connector",
+      "url": "https://github.com/basecamp/omarchy/commit/d50bbb216bccf86127705eb4ee228c09d0fbed3d"
+    },
+    {
+      "author": "Taksh",
+      "sha": "965d1ba5678af64ebc4ca473587d45c180eec70b",
+      "subject": "Test replacing an external display on a different connector",
+      "url": "https://github.com/basecamp/omarchy/commit/965d1ba5678af64ebc4ca473587d45c180eec70b"
+    },
+    {
+      "author": "Vincent Koc",
+      "sha": "24d3a801c453738fd7dee0514e170a0e32f01e4c",
+      "subject": "fix(monitors): keep mirroring when Hyprland cannot report outputs",
+      "url": "https://github.com/basecamp/omarchy/commit/24d3a801c453738fd7dee0514e170a0e32f01e4c"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "36dd24b9b6235c33b74edaad78e5705467553bd2",
+      "subject": "Prove stale workspace removal callbacks do not reconcile",
+      "url": "https://github.com/basecamp/omarchy/commit/36dd24b9b6235c33b74edaad78e5705467553bd2"
+    },
+    {
+      "author": "Chris AtLee",
+      "sha": "70eab5ef5c578af96bf9db4c6b0a0777584914a9",
+      "subject": "Lock the session even when no screen is connected",
+      "url": "https://github.com/basecamp/omarchy/commit/70eab5ef5c578af96bf9db4c6b0a0777584914a9"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "a4c78be62b7c7b1bde84ac54359a66ccf4c8d5a1",
+      "subject": "Keep the laptop window in view when closing a mirrored panel",
+      "url": "https://github.com/basecamp/omarchy/commit/a4c78be62b7c7b1bde84ac54359a66ccf4c8d5a1"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "7603b11dea52c10f495652700c309bcceed1c965",
+      "subject": "Drop the lock timer that polled for a screen",
+      "url": "https://github.com/basecamp/omarchy/commit/7603b11dea52c10f495652700c309bcceed1c965"
+    },
+    {
+      "author": "Rico Christensen",
+      "sha": "3151a414903eb3ed5e98520965c42a7055e8615a",
+      "subject": "Keep a screen on its own workspaces with the laptop lid closed",
+      "url": "https://github.com/basecamp/omarchy/commit/3151a414903eb3ed5e98520965c42a7055e8615a"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "25f1cbf0e926f33f414e5b88e2117f667af2d97a",
+      "subject": "Keep a workspace moved to a full monitor on that monitor",
+      "url": "https://github.com/basecamp/omarchy/commit/25f1cbf0e926f33f414e5b88e2117f667af2d97a"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "3676af9b0fd40ff4f49155e4afad52a74c2a4892",
+      "subject": "Retry a pending lock after another plugin releases the session",
+      "url": "https://github.com/basecamp/omarchy/commit/3676af9b0fd40ff4f49155e4afad52a74c2a4892"
+    },
+    {
+      "author": "Andrés Villagrán",
+      "sha": "6c79b0d6a34a46dee0086cc932113b0d95cb6cd9",
+      "subject": "Collapse idle notification overlay to 1x1 to avoid empty Glassy blur",
+      "url": "https://github.com/basecamp/omarchy/commit/6c79b0d6a34a46dee0086cc932113b0d95cb6cd9"
+    },
+    {
+      "author": "z8",
+      "sha": "1f626a8a193cd27cc57ca8b5d04e85ed0895565d",
+      "subject": "Merge remote-tracking branch 'origin/quattro' into HEAD",
+      "url": "https://github.com/basecamp/omarchy/commit/1f626a8a193cd27cc57ca8b5d04e85ed0895565d"
+    },
+    {
+      "author": "tntmarket",
+      "sha": "e7ed59e2103f91625cb939b661734ec216bc6207",
+      "subject": "Prefer the notification sender's PID when matching urgent windows",
+      "url": "https://github.com/basecamp/omarchy/commit/e7ed59e2103f91625cb939b661734ec216bc6207"
+    },
+    {
+      "author": "tntmarket",
+      "sha": "49161bd3bf3c1a411e23f542cb350afac2a2460b",
+      "subject": "Match urgent windows by the notification's desktop entry",
+      "url": "https://github.com/basecamp/omarchy/commit/49161bd3bf3c1a411e23f542cb350afac2a2460b"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "207778c9dd0ca0e0d01eea6bb8970ff525d656a0",
+      "subject": "Rename the agents panel's \"Make something cool\" header to \"Vibe Studios\" (#24651)",
+      "url": "https://github.com/basecamp/omarchy/commit/207778c9dd0ca0e0d01eea6bb8970ff525d656a0"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "fc75a661afe79ca3815c5cfbd7589654d0b2951b",
+      "subject": "Update translations (#24672)",
+      "url": "https://github.com/basecamp/omarchy/commit/fc75a661afe79ca3815c5cfbd7589654d0b2951b"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "12ac45b9efe715bf5ee4486480670fce8daeac31",
+      "subject": "Open a requested account's desktop app without switching to it (#24671)",
+      "url": "https://github.com/basecamp/omarchy/commit/12ac45b9efe715bf5ee4486480670fce8daeac31"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "6e71181d714da977bca2c6437dc3baed378293ab",
+      "subject": "Update translations (#24678)",
+      "url": "https://github.com/basecamp/omarchy/commit/6e71181d714da977bca2c6437dc3baed378293ab"
+    },
+    {
+      "author": "Spencer Bull",
+      "sha": "953f67e3129ed3a94fcd8f484b2da1fc3b4a426e",
+      "subject": "Ignore GPU cap rounding in omarchy system stats memory (#24673)",
+      "url": "https://github.com/basecamp/omarchy/commit/953f67e3129ed3a94fcd8f484b2da1fc3b4a426e"
+    },
+    {
+      "author": "Spencer Bull",
+      "sha": "e6581bf487c43a63af6790688e4c56970cb7d267",
+      "subject": "Count free carved-out VRAM in omarchy system stats memory (#24674)",
+      "url": "https://github.com/basecamp/omarchy/commit/e6581bf487c43a63af6790688e4c56970cb7d267"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "4c7ded43ab819e25f49ff75378b959c848994971",
+      "subject": "Update translations (#24679)",
+      "url": "https://github.com/basecamp/omarchy/commit/4c7ded43ab819e25f49ff75378b959c848994971"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "bab54499665b4fdc1c899ff8f858f0aab0c30852",
+      "subject": "Add AirPods listening modes and battery to the audio panel (#24676)",
+      "url": "https://github.com/basecamp/omarchy/commit/bab54499665b4fdc1c899ff8f858f0aab0c30852"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "c7eaf921d669a45e4ccf5a43fe403bbe60932290",
+      "subject": "Uninstall from the menu without a terminal (#24654)",
+      "url": "https://github.com/basecamp/omarchy/commit/c7eaf921d669a45e4ccf5a43fe403bbe60932290"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "038a6bcb95c012aca09d65a6322e665b6f7858f5",
+      "subject": "Update translations (#24690)",
+      "url": "https://github.com/basecamp/omarchy/commit/038a6bcb95c012aca09d65a6322e665b6f7858f5"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "d034ad8d5f96200f46c6263074ca4d26bb069a47",
+      "subject": "Move the Google web apps to Install > Service > Google, and add Gmail, Meet and more (#24648)",
+      "url": "https://github.com/basecamp/omarchy/commit/d034ad8d5f96200f46c6263074ca4d26bb069a47"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "49f6fd508873c73a3defe0fd64d30a67e3be0980",
+      "subject": "Update translations (#24692)",
+      "url": "https://github.com/basecamp/omarchy/commit/49f6fd508873c73a3defe0fd64d30a67e3be0980"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "11b5baaa0e7d58523ccead591bb1bbb604e161eb",
+      "subject": "Update translations (#24695)",
+      "url": "https://github.com/basecamp/omarchy/commit/11b5baaa0e7d58523ccead591bb1bbb604e161eb"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "ec6f603f45ae8ca474ea60793d7e6739ccb05ea2",
+      "subject": "Show Mistral's mark for Mistral local models (#24691)",
+      "url": "https://github.com/basecamp/omarchy/commit/ec6f603f45ae8ca474ea60793d7e6739ccb05ea2"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "28a6604f0537141304416775c67f97e2240bd0c8",
+      "subject": "Move desktop app launching into omarchy agent desktop (#24694)",
+      "url": "https://github.com/basecamp/omarchy/commit/28a6604f0537141304416775c67f97e2240bd0c8"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "38b1e229e9926b2893698c2cb09beeeae35923ec",
+      "subject": "Update translations (#24706)",
+      "url": "https://github.com/basecamp/omarchy/commit/38b1e229e9926b2893698c2cb09beeeae35923ec"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "1e117a474c49d1ecce94403198de820eba7e982a",
+      "subject": "Pin a new AI subscription's desktop app to the dock, without a terminal launcher beside it (#24659)",
+      "url": "https://github.com/basecamp/omarchy/commit/1e117a474c49d1ecce94403198de820eba7e982a"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "912667d9c5d864047731e66bf7bf22513bc11e1e",
+      "subject": "Update translations (#24709)",
+      "url": "https://github.com/basecamp/omarchy/commit/912667d9c5d864047731e66bf7bf22513bc11e1e"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "e0aac9e9d34bf3fc6a9fac95932cd5c387094051",
+      "subject": "Shorten the message when no local model fits",
+      "url": "https://github.com/basecamp/omarchy/commit/e0aac9e9d34bf3fc6a9fac95932cd5c387094051"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "e5708d8b7fb652d7efea29c77281455449a99b9e",
+      "subject": "Update translations (#24710)",
+      "url": "https://github.com/basecamp/omarchy/commit/e5708d8b7fb652d7efea29c77281455449a99b9e"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "cbaa0693a664644b7c0ed985f01b76da4a114d6a",
+      "subject": "Bring the manual's local model picks up to date",
+      "url": "https://github.com/basecamp/omarchy/commit/cbaa0693a664644b7c0ed985f01b76da4a114d6a"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "03ffe599db5d2b83f27c283f97240e0a79ea64e1",
+      "subject": "Say how much memory a local model is short in the agents panel",
+      "url": "https://github.com/basecamp/omarchy/commit/03ffe599db5d2b83f27c283f97240e0a79ea64e1"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "f0f2c5af1f80d106491323cfc145a22da37d419b",
+      "subject": "Say when Omavoice downloads its local brain",
+      "url": "https://github.com/basecamp/omarchy/commit/f0f2c5af1f80d106491323cfc145a22da37d419b"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "396babc74e4fffca33e8bfe9a284a00e1cd6155e",
+      "subject": "Merge pull request #24712 from omacom/local-ai-memory-reason",
+      "url": "https://github.com/basecamp/omarchy/commit/396babc74e4fffca33e8bfe9a284a00e1cd6155e"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "5d2ad207b04e4071849110f91e034ad17ad80be4",
+      "subject": "Merge pull request #24713 from omacom/voice-brain-download",
+      "url": "https://github.com/basecamp/omarchy/commit/5d2ad207b04e4071849110f91e034ad17ad80be4"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "e2ae52b9b75166714d9751de92f4b7a9de2de3ad",
+      "subject": "Merge pull request #24714 from omacom/local-ai-manual",
+      "url": "https://github.com/basecamp/omarchy/commit/e2ae52b9b75166714d9751de92f4b7a9de2de3ad"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "d75fca2a27d12b5bd9e68b25f54a908ea7a7a9d5",
+      "subject": "Merge pull request #22643 from avillagran/fix/notifications-idle-blur-size",
+      "url": "https://github.com/basecamp/omarchy/commit/d75fca2a27d12b5bd9e68b25f54a908ea7a7a9d5"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "f6524dcc8cbb509556d204d7f162df0d03959c0f",
+      "subject": "Update translations (#24725)",
+      "url": "https://github.com/basecamp/omarchy/commit/f6524dcc8cbb509556d204d7f162df0d03959c0f"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "61fbe38093f396fe7e689f690cd80a93d92fe162",
+      "subject": "Cover Claude's notifications, which send no PID and a name unlike its class",
+      "url": "https://github.com/basecamp/omarchy/commit/61fbe38093f396fe7e689f690cd80a93d92fe162"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "b3c771c0d5425897c7880ce7329b6474cf7e3ea5",
+      "subject": "Merge pull request #24618 from tntmarket/fix/notification-urgent-desktop-entry",
+      "url": "https://github.com/basecamp/omarchy/commit/b3c771c0d5425897c7880ce7329b6474cf7e3ea5"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "e28472524fedd3f957e4e42671c7e3d239246c69",
+      "subject": "Merge branch 'quattro' into fix/notification-image-scale",
+      "url": "https://github.com/basecamp/omarchy/commit/e28472524fedd3f957e4e42671c7e3d239246c69"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "12bb2f7773fc06976ecd3c6a7c9de01a839cbd8d",
+      "subject": "Merge branch 'quattro' into fix/issue-22044",
+      "url": "https://github.com/basecamp/omarchy/commit/12bb2f7773fc06976ecd3c6a7c9de01a839cbd8d"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "f4a50af510f3602aa84f5bf89608a649e06092e2",
+      "subject": "Merge branch 'quattro' into fix/stop-recording-without-output-dir",
+      "url": "https://github.com/basecamp/omarchy/commit/f4a50af510f3602aa84f5bf89608a649e06092e2"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "82b281507eed38ca904d2a939ac074445ae3b4c8",
+      "subject": "Merge branch 'quattro' into fix/overlay-scale-ready-loop",
+      "url": "https://github.com/basecamp/omarchy/commit/82b281507eed38ca904d2a939ac074445ae3b4c8"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "84a9446c2731a416ed981780a4adf679caff6657",
+      "subject": "Merge branch 'quattro' into perf/lock-wake-per-key",
+      "url": "https://github.com/basecamp/omarchy/commit/84a9446c2731a416ed981780a4adf679caff6657"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "d66e67d1406e6c00129089f5a5c0862925a494df",
+      "subject": "Merge branch 'quattro' into lock-without-outputs",
+      "url": "https://github.com/basecamp/omarchy/commit/d66e67d1406e6c00129089f5a5c0862925a494df"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "bc83d7382dc6f958fbb72160fd65948ebfa5f0bc",
+      "subject": "Merge branch 'quattro' into fix-monitor-set-workspace-057",
+      "url": "https://github.com/basecamp/omarchy/commit/bc83d7382dc6f958fbb72160fd65948ebfa5f0bc"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "9a0213c8800feb3450768bf1bed535616235bfba",
+      "subject": "Merge branch 'quattro' into fix/18269-workspace-monitor-swap",
+      "url": "https://github.com/basecamp/omarchy/commit/9a0213c8800feb3450768bf1bed535616235bfba"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "9ec29dc741cc1030fa8c6a2077c984e4311a80b8",
+      "subject": "Merge branch 'quattro' into fix/opencode-usage-sqlite-index",
+      "url": "https://github.com/basecamp/omarchy/commit/9ec29dc741cc1030fa8c6a2077c984e4311a80b8"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "cee67cde0c7d8832672a7929373d9bf874b8d01a",
+      "subject": "Merge branch 'quattro' into fix-video-to-video-cover",
+      "url": "https://github.com/basecamp/omarchy/commit/cee67cde0c7d8832672a7929373d9bf874b8d01a"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "3d252e81d1ce35b97e37c2fb28b72fe5cd3b2e05",
+      "subject": "Keep saved glass settings from turning blur back on in Tiny",
+      "url": "https://github.com/basecamp/omarchy/commit/3d252e81d1ce35b97e37c2fb28b72fe5cd3b2e05"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "eb98635e82c4719f65221bc80ef5a4e5ee6fb705",
+      "subject": "Keep overlay geometry checks in the non-compositor suite",
+      "url": "https://github.com/basecamp/omarchy/commit/eb98635e82c4719f65221bc80ef5a4e5ee6fb705"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "8cacf4fdd89a82174f027469f7619b25a7ab85b7",
+      "subject": "Keep valid OpenCode counts beside non-finite token values",
+      "url": "https://github.com/basecamp/omarchy/commit/8cacf4fdd89a82174f027469f7619b25a7ab85b7"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "303f822d064049f56ad3a853e720796f8d825156",
+      "subject": "Merge branch 'quattro' into fix/issue-21816",
+      "url": "https://github.com/basecamp/omarchy/commit/303f822d064049f56ad3a853e720796f8d825156"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "6f71beb565ff97b930e6a932afc9ca5e5bbb9dda",
+      "subject": "Merge branch 'quattro' into fix/issue-21919-monitor-settings",
+      "url": "https://github.com/basecamp/omarchy/commit/6f71beb565ff97b930e6a932afc9ca5e5bbb9dda"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "4ca5da7f4b0cb677fffc830ae0e60c5076e1efb5",
+      "subject": "Merge branch 'quattro' into fix/23751-skip-focus-without-monitor",
+      "url": "https://github.com/basecamp/omarchy/commit/4ca5da7f4b0cb677fffc830ae0e60c5076e1efb5"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "4350f86a821769d8a4d84613433942623b059bb4",
+      "subject": "Merge branch 'quattro' into settle-off-closed-lid",
+      "url": "https://github.com/basecamp/omarchy/commit/4350f86a821769d8a4d84613433942623b059bb4"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "f2ae162719816f62c278111e1fed584046e8537b",
+      "subject": "Merge branch 'quattro' into fix/mirror-recovery-unknown",
+      "url": "https://github.com/basecamp/omarchy/commit/f2ae162719816f62c278111e1fed584046e8537b"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "90cc78940e90b9185255691d1cd72337de15f1f3",
+      "subject": "Merge branch 'quattro' into fix/headless-output-workspace-blocks",
+      "url": "https://github.com/basecamp/omarchy/commit/90cc78940e90b9185255691d1cd72337de15f1f3"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "8a645ebfca8c4406a650e5ebfea1829e7d410174",
+      "subject": "Document the video handoff and exercise it in the background intro tests",
+      "url": "https://github.com/basecamp/omarchy/commit/8a645ebfca8c4406a650e5ebfea1829e7d410174"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "f5749d5e9d46b35b92764ef90272874b5fcb03de",
+      "subject": "Merge pull request #17015 from sanjyay/fix/notification-image-scale",
+      "url": "https://github.com/basecamp/omarchy/commit/f5749d5e9d46b35b92764ef90272874b5fcb03de"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "086b830e9a40f4dc916f66766d3f43e98d16f0fc",
+      "subject": "Merge pull request #17318 from yamz8/fix/stop-recording-without-output-dir",
+      "url": "https://github.com/basecamp/omarchy/commit/086b830e9a40f4dc916f66766d3f43e98d16f0fc"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "f85ffe86661295fc64b189e9521721647f62d5de",
+      "subject": "Merge pull request #24114 from namespaceMarcello/perf/lock-wake-per-key",
+      "url": "https://github.com/basecamp/omarchy/commit/f85ffe86661295fc64b189e9521721647f62d5de"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "536a9348c6035d2731a30b74a91bc951610e45ee",
+      "subject": "Merge pull request #24420 from catlee/lock-without-outputs",
+      "url": "https://github.com/basecamp/omarchy/commit/536a9348c6035d2731a30b74a91bc951610e45ee"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "3534001aa06de3e69cb6f436c6c801975942af12",
+      "subject": "Merge pull request #17549 from trukhinyuri/fix-monitor-set-workspace-057",
+      "url": "https://github.com/basecamp/omarchy/commit/3534001aa06de3e69cb6f436c6c801975942af12"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "5cceb333605c021a566b7550d6f31be7a017565b",
+      "subject": "Merge pull request #24275 from chessing234/fix/18269-workspace-monitor-swap",
+      "url": "https://github.com/basecamp/omarchy/commit/5cceb333605c021a566b7550d6f31be7a017565b"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "495bb9577046c493132f46f571bd53fbc8bed6a2",
+      "subject": "Merge pull request #22047 from omacom/fix/issue-22044",
+      "url": "https://github.com/basecamp/omarchy/commit/495bb9577046c493132f46f571bd53fbc8bed6a2"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "46dc2f57c1c58c5a210dede48219c19796eee694",
+      "subject": "Merge pull request #22767 from drsh4dow/fix/opencode-usage-sqlite-index",
+      "url": "https://github.com/basecamp/omarchy/commit/46dc2f57c1c58c5a210dede48219c19796eee694"
+    },
+    {
+      "author": "Emir Beganovic",
+      "sha": "7c58518be0e4e08539d4e51c340be7a49b5c9311",
+      "subject": "Merge branch 'quattro' into fix/23751-skip-focus-without-monitor",
+      "url": "https://github.com/basecamp/omarchy/commit/7c58518be0e4e08539d4e51c340be7a49b5c9311"
+    },
+    {
+      "author": "Emir Beganovic",
+      "sha": "485b53410153d49f5a6ca5ec442e999df4c9fff6",
+      "subject": "Merge branch 'quattro' into fix/headless-output-workspace-blocks",
+      "url": "https://github.com/basecamp/omarchy/commit/485b53410153d49f5a6ca5ec442e999df4c9fff6"
+    },
+    {
+      "author": "Emir Beganovic",
+      "sha": "be6a83c4262fe00e2edbea2b115443eeb933638d",
+      "subject": "Avoid redundant state-dir mkdir and assert backend classification",
+      "url": "https://github.com/basecamp/omarchy/commit/be6a83c4262fe00e2edbea2b115443eeb933638d"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "3b2c385a56c24455c81f6f3f186346838e2311c6",
+      "subject": "Merge pull request #20892 from grold/fix/overlay-scale-ready-loop",
+      "url": "https://github.com/basecamp/omarchy/commit/3b2c385a56c24455c81f6f3f186346838e2311c6"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "b952fe7ed343da5fa4a7f2e514f34ca34f869e62",
+      "subject": "Merge pull request #21820 from omacom/fix/issue-21816",
+      "url": "https://github.com/basecamp/omarchy/commit/b952fe7ed343da5fa4a7f2e514f34ca34f869e62"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "cd16af43ed0a7c99ca381707410478df18a2287b",
+      "subject": "Merge pull request #19616 from AndreasAdi/fix-video-to-video-cover",
+      "url": "https://github.com/basecamp/omarchy/commit/cd16af43ed0a7c99ca381707410478df18a2287b"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "e7a20d80eec07d6f0b4e2e4a79c1d36f95549d47",
+      "subject": "Merge pull request #24468 from balousen/settle-off-closed-lid",
+      "url": "https://github.com/basecamp/omarchy/commit/e7a20d80eec07d6f0b4e2e4a79c1d36f95549d47"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "b8594c493c1d488ea24643c64d7d92aa59f824bf",
+      "subject": "Save temporary workspace marks once after assignment",
+      "url": "https://github.com/basecamp/omarchy/commit/b8594c493c1d488ea24643c64d7d92aa59f824bf"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "69fcbc73773c7b2db1fc76a625ebdd83077a1b2d",
+      "subject": "Merge pull request #21937 from omacom/fix/issue-21919-monitor-settings",
+      "url": "https://github.com/basecamp/omarchy/commit/69fcbc73773c7b2db1fc76a625ebdd83077a1b2d"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "164143c54c24665c7d23d6780b431aa31e5ccd45",
+      "subject": "Merge pull request #23808 from chessing234/fix/23751-skip-focus-without-monitor",
+      "url": "https://github.com/basecamp/omarchy/commit/164143c54c24665c7d23d6780b431aa31e5ccd45"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "f77c8c232e70e65e03b1028320e9e8f4c00c8a02",
+      "subject": "Bring the latest quattro monitor fixes into the workspace branch",
+      "url": "https://github.com/basecamp/omarchy/commit/f77c8c232e70e65e03b1028320e9e8f4c00c8a02"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "cb5b675ba302a06c333273a74327ab684446bb4c",
+      "subject": "Wait for the icon index before asking for themed icons",
+      "url": "https://github.com/basecamp/omarchy/commit/cb5b675ba302a06c333273a74327ab684446bb4c"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "2ab805c777a72bd72159351ee54bf18eb0bc3909",
+      "subject": "Merge pull request #24284 from vincentkoc/fix/mirror-recovery-unknown",
+      "url": "https://github.com/basecamp/omarchy/commit/2ab805c777a72bd72159351ee54bf18eb0bc3909"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "e62a4c2b928853a6c929b7a44fbf72aa7248806a",
+      "subject": "Count themed lookups in the icon index test",
+      "url": "https://github.com/basecamp/omarchy/commit/e62a4c2b928853a6c929b7a44fbf72aa7248806a"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "afdfd703d3ebacf006edbfbf019d8b14fd5004ec",
+      "subject": "Merge pull request #18334 from anandude/fix/headless-output-workspace-blocks",
+      "url": "https://github.com/basecamp/omarchy/commit/afdfd703d3ebacf006edbfbf019d8b14fd5004ec"
+    },
+    {
+      "author": "Emir Beganovic",
+      "sha": "a2ff6a04124b1f9bdce0e78c045a31089b6e6621",
+      "subject": "Run verify-lockfile on Namespace for repo PRs",
+      "url": "https://github.com/basecamp/omarchy/commit/a2ff6a04124b1f9bdce0e78c045a31089b6e6621"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "c0491fa9a0855bfaeb4c4744c7925b93762a4be5",
+      "subject": "Merge pull request #24747 from omacom/ci/verify-lockfile-namespace",
+      "url": "https://github.com/basecamp/omarchy/commit/c0491fa9a0855bfaeb4c4744c7925b93762a4be5"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "9805634550a457b1a2c21896a8bc3b3e0adf1180",
+      "subject": "Merge pull request #24741 from omacom/fix-icon-lookup-crash",
+      "url": "https://github.com/basecamp/omarchy/commit/9805634550a457b1a2c21896a8bc3b3e0adf1180"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "e9969677f1dca3eacffcd7c57ec92f23479215a3",
+      "subject": "Reject surplus arguments in disk speedtest (#24534)",
+      "url": "https://github.com/basecamp/omarchy/commit/e9969677f1dca3eacffcd7c57ec92f23479215a3"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "c799b4927fd9c3fd74fbf31625e880a28650e6b5",
+      "subject": "Align the audio panel on one row inset (#24754)",
+      "url": "https://github.com/basecamp/omarchy/commit/c799b4927fd9c3fd74fbf31625e880a28650e6b5"
+    },
+    {
+      "author": "Dylan Ironside",
+      "sha": "1a7edf9678710e3e215945a73f958475636566e1",
+      "subject": "Let the balanced CPU floor follow the smallest core (#19590)",
+      "url": "https://github.com/basecamp/omarchy/commit/1a7edf9678710e3e215945a73f958475636566e1"
+    },
+    {
+      "author": "Dylan Ironside",
+      "sha": "79890e73ad4bff1a57739b0edfc105e110dd56e7",
+      "subject": "Enable battery-only Wi-Fi power save on Apple Silicon BCM4388 (14e4:4434) (#24220)",
+      "url": "https://github.com/basecamp/omarchy/commit/79890e73ad4bff1a57739b0edfc105e110dd56e7"
+    },
+    {
+      "author": "Vincent Koc",
+      "sha": "a4edeebb42b217e9eb3d83ddfb7ccd8c931477cd",
+      "subject": "Honor the recording size limit with wf-recorder (#24322)",
+      "url": "https://github.com/basecamp/omarchy/commit/a4edeebb42b217e9eb3d83ddfb7ccd8c931477cd"
+    },
+    {
+      "author": "weissi29",
+      "sha": "8b3efdbe02d55fbbbb80ecd52c6bbaf933d4c075",
+      "subject": "Match translated picture-in-picture window titles (#23932)",
+      "url": "https://github.com/basecamp/omarchy/commit/8b3efdbe02d55fbbbb80ecd52c6bbaf933d4c075"
+    },
+    {
+      "author": "Ron Costa",
+      "sha": "510d753117952ac1f548bf67e3468aaeec0a0c87",
+      "subject": "Restore returning workspaces into empty persistent workspaces (#24200)",
+      "url": "https://github.com/basecamp/omarchy/commit/510d753117952ac1f548bf67e3468aaeec0a0c87"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "8579f3a228018b8b0886401c96c2094294d9e143",
+      "subject": "Reanchor Bar and Dock layer-shell surfaces across orientation flips (#23968)",
+      "url": "https://github.com/basecamp/omarchy/commit/8579f3a228018b8b0886401c96c2094294d9e143"
+    },
+    {
+      "author": "John Peña",
+      "sha": "d102d33c5fa989713c4c6c64da9cdc5d9a392948",
+      "subject": "Raise Glassy popup blur alpha cutoff to avoid Chromium shadow halos (#22189)",
+      "url": "https://github.com/basecamp/omarchy/commit/d102d33c5fa989713c4c6c64da9cdc5d9a392948"
+    },
+    {
+      "author": "Sanjay",
+      "sha": "589af3386cb484a0851bca6489bbee01324c13b5",
+      "subject": "Exclude covered windows from the screen-recording picker (#12512)",
+      "url": "https://github.com/basecamp/omarchy/commit/589af3386cb484a0851bca6489bbee01324c13b5"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "37a4a5771043da9f62279b8ce4d20dab10e16d78",
+      "subject": "Replace deprecated Qt.atob calls with a pure-JS base64 decoder (#24762)",
+      "url": "https://github.com/basecamp/omarchy/commit/37a4a5771043da9f62279b8ce4d20dab10e16d78"
+    },
+    {
+      "author": "Warwick",
+      "sha": "3153eb45c40590cf244f6216e0c51060143d4119",
+      "subject": "Mirror lock screen on LockView instead of WlSessionLockSurface.contentItem (#20634)",
+      "url": "https://github.com/basecamp/omarchy/commit/3153eb45c40590cf244f6216e0c51060143d4119"
+    },
+    {
+      "author": "Mikhail Turov",
+      "sha": "ab26ae19cc4381334f0804b5849f6383fc06baf8",
+      "subject": "Fix notifications placements binding loop (#20926)",
+      "url": "https://github.com/basecamp/omarchy/commit/ab26ae19cc4381334f0804b5849f6383fc06baf8"
+    },
+    {
+      "author": "chaitanyayeleti",
+      "sha": "7d1165894221a49c5e782c08a7d9d616e40e4512",
+      "subject": "Keep the region picker's take markers out of /tmp (#14590)",
+      "url": "https://github.com/basecamp/omarchy/commit/7d1165894221a49c5e782c08a7d9d616e40e4512"
+    },
+    {
+      "author": "Adrian Rangel",
+      "sha": "8dab8cf32447401be18d276760d4dee1747e1d85",
+      "subject": "Cancel Omarchy desktop Polkit requests when locking (#19052)",
+      "url": "https://github.com/basecamp/omarchy/commit/8dab8cf32447401be18d276760d4dee1747e1d85"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "9535cd2573f799a49f45fb17ed01da76dcc0f89c",
+      "subject": "Update translations (#24816)",
+      "url": "https://github.com/basecamp/omarchy/commit/9535cd2573f799a49f45fb17ed01da76dcc0f89c"
+    },
+    {
+      "author": "Taksh Kothari",
+      "sha": "ac58d0a81d8beea975b55ace1362d1b0544cd261",
+      "subject": "Fall back to volumeSinkName when defaultAudioSink is null (#24263)",
+      "url": "https://github.com/basecamp/omarchy/commit/ac58d0a81d8beea975b55ace1362d1b0544cd261"
+    },
+    {
+      "author": "Alexander Polle",
+      "sha": "cd697e5ced92410969456bf0a8bdbae0180012af",
+      "subject": "Keep volume above 100% when raising it (#24140)",
+      "url": "https://github.com/basecamp/omarchy/commit/cd697e5ced92410969456bf0a8bdbae0180012af"
+    },
+    {
+      "author": "Taksh Kothari",
+      "sha": "41fa25683bd933737e12180f1f38c90446bbf7b6",
+      "subject": "Name a muted output when the microphone is still live (#23884)",
+      "url": "https://github.com/basecamp/omarchy/commit/41fa25683bd933737e12180f1f38c90446bbf7b6"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "726ccd65e188ecbc0845140cbde45b73e40929bf",
+      "subject": "Update translations (#24825)",
+      "url": "https://github.com/basecamp/omarchy/commit/726ccd65e188ecbc0845140cbde45b73e40929bf"
     }
   ]
 }

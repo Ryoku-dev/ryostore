@@ -66,7 +66,7 @@ PopupWindow {
 
   default property alias contentItem: contentHolder.children
 
-  visible: open || card.opacity > 0
+  visible: (!anchorWindow || anchorWindow.visible) && (open || card.opacity > 0)
   color: "transparent"
   // A closing card stays mapped until its fade ends; it must not take clicks
   // meant for the bar underneath while it does.

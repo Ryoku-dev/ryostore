@@ -59,12 +59,18 @@ Item {
   // order.
   property var order: []
 
+  // The app list is read here so pins resolve again once the entries load.
+  function savedPins() {
+    var appsRevision = DesktopEntries.applications.values.length
+    return DockModel.pinnedIds(dockConfig, defaultDockConfig, function(id) { return !!DesktopEntries.byId(id) })
+  }
+
   // A reorder shows at once rather than when the saved config comes back.
   // Pins saved from outside the dock in another order, such as a reset to the
   // defaults, take over from the session's order.
   property var pendingPins: null
   onDockConfigChanged: {
-    if (!pendingPins && !DockModel.orderKeepsPins(order, DockModel.pinnedIds(dockConfig, defaultDockConfig))) order = []
+    if (!pendingPins && !DockModel.orderKeepsPins(order, savedPins())) order = []
     pendingPins = null
   }
 
@@ -105,7 +111,7 @@ Item {
   // out until it is. Windows are matched to the desktop entry that claims them.
   readonly property var items: {
     var appsRevision = DesktopEntries.applications.values.length
-    var pinned = (root.pendingPins || DockModel.pinnedIds(dockConfig, defaultDockConfig)).filter(function(id) {
+    var pinned = (root.pendingPins || root.savedPins()).filter(function(id) {
       return !!DesktopEntries.byId(id)
     })
 
@@ -293,16 +299,20 @@ Item {
     }
   }
 
-  function openApps() {
+  function openApps(search) {
     if (root.shell) root.shell.hide("omarchy.menu")
-    appGrid.open()
+    appGrid.open(search)
   }
 
   function closeApps() {
     if (appGrid.opened) appGrid.close()
   }
 
-  readonly property var pinnedKeys: root.pendingPins || DockModel.pinnedIds(root.dockConfig, root.defaultDockConfig)
+  function closeApps() {
+    if (appGrid.opened) appGrid.close()
+  }
+
+  readonly property var pinnedKeys: root.pendingPins || root.savedPins()
 
   function isPinned(key) {
     return root.pinnedKeys.indexOf(key) >= 0
