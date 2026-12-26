@@ -10,16 +10,16 @@ import "../../../common/widgets"
  * Settings -> Hyprland -> Input -> Advanced cursor.
  *
  * Zoom, warping and hardware-cursor overrides: niche behaviour past "hide when idle" that
- * almost nobody needs to reach for. The cursor's theme and size live in the Cursor & icons page,
+ * almost nobody needs to reach for. The cursor's theme and size live in the Environment tab,
  * since those are environment variables rather than compositor options.
  */
 HyprSubPage {
     title: Translation.tr("Advanced cursor")
     subtitle: Translation.tr("Zoom, warping and hardware overrides")
 
-    AppSettingsSection {
+    ContentSection {
         title: Translation.tr("Hiding & warping")
-        symbol: "my_location"
+        icon: "my_location"
 
         HyprSwitch {
             optionKey: "cursor:hide_on_key_press"
@@ -60,9 +60,9 @@ HyprSubPage {
             title: Translation.tr("Jump to the focused window when changing workspace")
             icon: "swap_horiz"
             options: [
-                { "label": Translation.tr("No"), "value": 0 },
-                { "label": Translation.tr("Yes"), "value": 1 },
-                { "label": Translation.tr("Force"), "value": 2 }
+                { "displayName": Translation.tr("No"), "value": 0 },
+                { "displayName": Translation.tr("Yes"), "value": 1 },
+                { "displayName": Translation.tr("Force"), "value": 2 }
             ]
         }
 
@@ -72,10 +72,9 @@ HyprSubPage {
         }
     }
 
-    AppSettingsSection {
-        Layout.topMargin: 12
+    ContentSection {
         title: Translation.tr("Zoom & hardware")
-        symbol: "zoom_in"
+        icon: "zoom_in"
 
         HyprSwitch {
             optionKey: "cursor:zoom_rigid"
@@ -90,7 +89,7 @@ HyprSubPage {
             defaultValue: 1
             buttonIcon: "zoom_in"
             text: Translation.tr("Screen zoom")
-            valueText: `${value.toFixed(1)}×`
+            tooltipContent: `${value.toFixed(1)}×`
             from: 1
             to: 5
             stepSize: 0.1
@@ -103,9 +102,9 @@ HyprSubPage {
             title: Translation.tr("Hardware cursor")
             icon: "memory"
             options: [
-                { "label": Translation.tr("Use it"), "value": 0 },
-                { "label": Translation.tr("Never"), "value": 1 },
-                { "label": Translation.tr("Decide automatically"), "value": 2 }
+                { "displayName": Translation.tr("Use it"), "value": 0 },
+                { "displayName": Translation.tr("Never"), "value": 1 },
+                { "displayName": Translation.tr("Decide automatically"), "value": 2 }
             ]
         }
 

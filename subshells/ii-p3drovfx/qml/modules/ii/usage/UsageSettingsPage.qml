@@ -502,24 +502,10 @@ Rectangle {
                     }
                 }
                 ClockSettingsRow {
-                    id: netRow
-                    readonly property var hb: AppStats.netHelperBuild
-                    // Not for "network data is off": a reinstall cannot fix that, and it
-                    // costs a password prompt.
-                    readonly property bool needsAction: !AppStats.netHelperInstalled || netRow.hb.outdated || AppStats.netError.length > 0
-                        || netRow.hb.buildResult === "failed" || netRow.hb.fetchResult === "failed"
                     last: true
                     symbol: "troubleshoot"
                     title: Translation.tr("Exact network counter")
                     description: {
-                        if (netRow.hb.fetching)
-                            return Translation.tr("Downloading…");
-                        if (netRow.hb.building)
-                            return netRow.hb.progressText || Translation.tr("Building…");
-                        if (netRow.hb.buildResult === "failed")
-                            return Translation.tr("The build failed: %1").arg(netRow.hb.failureSummary());
-                        if (netRow.hb.fetchResult === "failed")
-                            return Translation.tr("Download failed: %1").arg(netRow.hb.fetchOutput || Translation.tr("no connection"));
                         if (AppStats.netMode === "exact")
                             return Translation.tr("In use: every packet is counted in the kernel and credited to the process that owned its socket.");
                         if (AppStats.netHelperInstalled)

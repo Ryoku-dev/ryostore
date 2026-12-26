@@ -19,5 +19,3 @@ singleton WidgetAlign 1.0 WidgetAlign.qml
 singleton WidgetNudge 1.0 WidgetNudge.qml
 singleton WidgetPlacement 1.0 WidgetPlacement.qml
 singleton WorkspaceLockUtils 1.0 WorkspaceLockUtils.qml
-singleton SearchRanking 1.0 SearchRanking.qml
-singleton SymbolSearch 1.0 SymbolSearch.qml

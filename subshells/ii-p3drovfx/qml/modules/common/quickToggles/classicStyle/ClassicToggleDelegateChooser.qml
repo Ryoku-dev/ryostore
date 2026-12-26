@@ -1,5 +1,4 @@
 pragma ComponentBehavior: Bound
-import "../../../.."
 import "../.."
 import QtQuick
 import Quickshell

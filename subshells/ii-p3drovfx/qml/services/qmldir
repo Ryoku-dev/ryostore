@@ -10,12 +10,14 @@ singleton Battery 1.0 Battery.qml
 singleton BirthdaysService 1.0 BirthdaysService.qml
 singleton BluetoothAgent 1.0 BluetoothAgent.qml
 singleton BluetoothStatus 1.0 BluetoothStatus.qml
+BooruResponseData 1.0 BooruResponseData.qml
 singleton Brightness 1.0 Brightness.qml
 singleton BudsLinkService 1.0 BudsLinkService.qml
 singleton BudsService 1.0 BudsService.qml
 singleton CalendarService 1.0 CalendarService.qml
 singleton Cliphist 1.0 Cliphist.qml
 singleton ClosedWindows 1.0 ClosedWindows.qml
+singleton CommandsService 1.0 CommandsService.qml
 singleton ConflictKiller 1.0 ConflictKiller.qml
 singleton ContextMenus 1.0 ContextMenus.qml
 singleton CoverArt 1.0 CoverArt.qml
@@ -90,6 +92,7 @@ singleton PresetStore 1.0 PresetStore.qml
 singleton PresetTransition 1.0 PresetTransition.qml
 singleton Privacy 1.0 Privacy.qml
 singleton ProgressService 1.0 ProgressService.qml
+singleton QuickshellRebuild 1.0 QuickshellRebuild.qml
 singleton RemindersService 1.0 RemindersService.qml
 singleton ResourceUsage 1.0 ResourceUsage.qml
 singleton ScreenShader 1.0 ScreenShader.qml
@@ -115,6 +118,8 @@ singleton Updates 1.0 Updates.qml
 singleton VitalsService 1.0 VitalsService.qml
 singleton VitalsTypes 1.0 VitalsTypes.qml
 singleton VpnService 1.0 VpnService.qml
+singleton WallpaperBrowser 1.0 WallpaperBrowser.qml
+WallpaperResponseData 1.0 WallpaperResponseData.qml
 singleton Wallpapers 1.0 Wallpapers.qml
 singleton WaterReminderService 1.0 WaterReminderService.qml
 singleton Weather 1.0 Weather.qml
@@ -123,14 +128,7 @@ singleton WidgetColorScheme 1.0 WidgetColorScheme.qml
 singleton WidgetPhotoPicker 1.0 WidgetPhotoPicker.qml
 singleton WindowSwitcher 1.0 WindowSwitcher.qml
 singleton WorkspaceArranger 1.0 WorkspaceArranger.qml
+singleton WorkspaceProfileService 1.0 WorkspaceProfileService.qml
 singleton XdgDesktopPortal 1.0 XdgDesktopPortal.qml
 singleton XkbCatalog 1.0 XkbCatalog.qml
 singleton Ydotool 1.0 Ydotool.qml
-singleton IiLinkUsbService 1.0 IiLinkUsbService.qml
-singleton IiWebService 1.0 IiWebService.qml
-singleton LyricsTranslation 1.0 LyricsTranslation.qml
-singleton MonitorHistory 1.0 MonitorHistory.qml
-singleton SpaceSessions 1.0 SpaceSessions.qml
-singleton SpecialDates 1.0 SpecialDates.qml
-singleton StudyAutomations 1.0 StudyAutomations.qml
-singleton WellbeingService 1.0 WellbeingService.qml

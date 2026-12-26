@@ -41,14 +41,7 @@ ColumnLayout {
         if (conf.defaultPolicy === "hide" && !conf.alwaysShowApps.some(app => app.toLowerCase() === appName))
             return false;
         return true;
-    }).sort((a, b) => {
-        if (Notifications.importanceEnabled) {
-            const rankDiff = Notifications.sectionRank(a.section) - Notifications.sectionRank(b.section);
-            if (rankDiff !== 0)
-                return rankDiff;
-        }
-        return b.time - a.time;
-    })
+    }).sort((a, b) => b.time - a.time)
 
     // Notifications rendered with full content: everything in "full" mode,
     // otherwise only critical ones when the override allows them through

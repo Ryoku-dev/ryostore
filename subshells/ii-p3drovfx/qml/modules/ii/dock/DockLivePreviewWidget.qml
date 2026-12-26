@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import Qt5Compat.GraphicalEffects
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
@@ -20,7 +21,8 @@ Item {
     property bool dockRevealed: false
     property bool dockWindowVisible: true
     property int delegateIndex: -1
-    readonly property bool popupOpen: popupLoader.item?.active ?? false
+    property bool pickerOpen: false
+    signal pickerRequested()
 
     readonly property var screen: root.dockContent?.currentScreen ?? null
     readonly property string screenName: root.screen?.name ?? ""
@@ -39,7 +41,7 @@ Item {
     }
     readonly property bool hasSelectedApp: root.appId !== ""
     readonly property bool captureModeAllows: (Config.options?.dock?.livePreviewCaptureMode ?? "visible") !== "hover"
-        || root.hovered || root.popupOpen
+        || root.hovered
     readonly property bool dockPrivacyAllowsCapture: !GlobalStates.screenLocked
         && !(GlobalStates.oledSaverMonitors ?? []).includes(root.screenName)
         && !(root.screenName && GlobalStates.isMediaModeActiveForScreen(root.screenName))
@@ -65,7 +67,7 @@ Item {
     property real previewOpacity: 0.0
     readonly property bool captureReady: root.captureActive
         && root.displayedToplevel !== null
-        && windowView.hasContent
+        && screencopyView.hasContent
         && (root.transitionPhase === "stable" || root.transitionPhase === "enteringNew")
     property bool captureUnavailable: false
 
@@ -80,6 +82,12 @@ Item {
         : (root.buttonSize + root.dotMarginV * 2)
     readonly property real previewSlots: Math.max(2, Math.min(6, Config.options?.dock?.livePreviewSlots ?? 2))
     readonly property real iconSize: Math.min(root.buttonSize * 0.72, root.slotHeight - root.dotMarginV * 2)
+    // The compositor frame is intentionally captured above display size so
+    // the small dock surface stays readable after the requested crop/zoom.
+    readonly property real previewZoom: 1.55
+    // A 5x target made every live frame much larger than the dock surface.
+    // Keep one device-pixel minimum while capping the compositor workload.
+    readonly property real captureResolutionScale: Math.min(2.0, Math.max(1.0, root.screen?.devicePixelRatio ?? 1.0))
     readonly property real overlayInset: Math.max(3, Math.round(root.dotMarginV * 0.45))
     readonly property real widgetRadius: (Config.options?.dock?.widgetRadius ?? -1) >= 0
         ? Config.options.dock.widgetRadius
@@ -109,7 +117,6 @@ Item {
         // lease owned by a component that no longer exists.
         if (root.captureLease)
             DockLivePreviewService.releaseCapture(root.screenName);
-        root._holdDock(false);
     }
 
     function updateCaptureLease() {
@@ -168,16 +175,17 @@ Item {
             root.pendingToplevel = null;
     }
 
-    function goToWindow() {
-        if (root.hasSelectedApp)
+    function activateSelection() {
+        if (root.selectedToplevel) {
             DockLivePreviewService.activate(root.selectedToplevel);
-        else
-            root.openPopup();
+            return;
+        }
+        root.openPicker();
     }
 
-    function openPopup() {
-        root._popupWanted = true;
-        popupLoader.item?.open();
+    function openPicker() {
+        root.pickerOpen = true;
+        root.pickerRequested();
     }
 
     onCaptureRequestedChanged: root.updateCaptureLease()
@@ -190,61 +198,11 @@ Item {
     }
     onIsVerticalChanged: root.updateCaptureLease()
 
-    // ── Pointer, over the whole slot ─────────────────────────────────────────
-    // A press that travels drags the widget along the dock; one that stays
-    // opens the big view. The middle button goes straight to the window.
-    MouseArea {
-        id: interaction
-        anchors.fill: parent
-        z: 10
-        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-        preventStealing: true
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        property real pressCoord: 0
-        property bool dragActive: false
+    HoverHandler {
+        id: hoverHandler
+    }
 
-        onEntered: root.dockContent?.onButtonEntered?.(root)
-        onExited: root.dockContent?.onButtonExited?.(root)
-        onPressed: event => pressCoord = root.isVertical ? event.y : event.x
-        onPositionChanged: event => {
-            if (!pressed || !(pressedButtons & Qt.LeftButton))
-                return;
-            const at = root.isVertical ? event.y : event.x;
-            if (!dragActive && Math.abs(at - pressCoord) > 5 && root.delegateIndex >= 0) {
-                dragActive = true;
-                root.dockContent?.startItemDrag(root.delegateIndex, interaction, event.x, event.y);
-            }
-            if (dragActive)
-                root.dockContent?.moveItemDrag(interaction, event.x, event.y);
-        }
-        onReleased: event => {
-            if (dragActive) {
-                dragActive = false;
-                root.dockContent?.endItemDrag();
-            } else if (event.button === Qt.MiddleButton) {
-                root.goToWindow();
-            } else {
-                root.openPopup();
-            }
-        }
-        onCanceled: {
-            if (!dragActive)
-                return;
-            dragActive = false;
-            root.dockContent?.cancelDrag();
-        }
-    }
-    readonly property bool hovered: interaction.containsMouse
-    readonly property real pressProgress: interaction.pressed && !interaction.dragActive ? 1 : 0
-    onHoveredChanged: {
-        if (root.hovered)
-            root._popupWanted = true;
-        if (root.hovered)
-            popupLoader.item?.warm();
-        else
-            popupLoader.item?.cool();
-    }
+    readonly property bool hovered: hoverHandler.hovered
 
     Timer {
         id: captureTeardownTimer
@@ -300,44 +258,21 @@ Item {
         }
     }
 
-    // Built the first time the pointer comes by.
-    property bool _popupWanted: false
     Loader {
-        id: popupLoader
-        active: root._popupWanted
-        sourceComponent: DockLivePreviewPopup {
-            id: popup
-            anchorItem: root
-            originItem: root.isVertical ? verticalSurface : horizontalSurface
-            faceItem: originItem
-            originRadius: root.widgetRadius
-            originColor: root.surfaceColor
-            toplevel: root.selectedToplevel
-            captureAllowed: root.dockPrivacyAllowsCapture
-            knownAspect: windowView.aspect
-            slotAspect: root.isVertical ? 0 : horizontalSurface.width / Math.max(1, horizontalSurface.height)
-            onActiveChanged: root._holdDock(active)
-            Component.onDestruction: root._holdDock(false)
+        id: pickerLoader
+        active: root.pickerOpen
+        sourceComponent: Component {
+            DockLivePreviewPicker {
+                anchorItem: root
+                onDismissed: root.pickerOpen = false
+            }
         }
     }
-    // The dock stays up for as long as the card that grew out of it.
-    property bool _holding: false
-    function _holdDock(hold) {
-        if (root._holding === hold)
-            return;
-        root._holding = hold;
-        if (hold)
-            root.dockContent?.registerContextMenuOpen?.();
-        else
-            root.dockContent?.registerContextMenuClose?.();
-    }
 
-    readonly property color surfaceColor: Appearance.colors.colLayer1Base
-
+    // The rounded preview fills the surface; only an unconfigured slot has a background.
     ClippingRectangle {
         id: horizontalSurface
         visible: !root.isVertical
-        opacity: root.popupCovers ? 0 : 1
         anchors.fill: parent
         anchors.leftMargin: root.dotMargin
         anchors.rightMargin: root.dotMargin
@@ -345,66 +280,38 @@ Item {
         anchors.bottomMargin: root.dotMarginV
         radius: root.widgetRadius
         antialiasing: true
-        color: root.surfaceColor
+        color: root.hasSelectedApp ? "transparent" : Appearance.colors.colLayer3
 
-        // With nothing to show: which app it waits for.
-        Row {
-            anchors.centerIn: parent
-            spacing: 8
-            opacity: root.captureReady ? 1 - root.previewOpacity : 1
-            visible: opacity > 0
-            Item {
-                anchors.verticalCenter: parent.verticalCenter
-                width: Math.min(root.iconSize * 0.8, horizontalSurface.height * 0.7)
-                height: width
-                DockIcon {
-                    anchors.fill: parent
-                    visible: root.hasSelectedApp
-                    appId: root.appId
-                    desktopEntry: root.desktopEntry
-                    isRunning: root.selectedToplevel !== null
-                }
-                MaterialSymbol {
-                    anchors.centerIn: parent
-                    visible: !root.hasSelectedApp
-                    text: "live_tv"
-                    iconSize: parent.width * 0.86
-                    color: Appearance.colors.colOnLayer1
-                }
-            }
-            StyledText {
-                anchors.verticalCenter: parent.verticalCenter
-                width: Math.min(implicitWidth, horizontalSurface.width - root.iconSize - 20)
-                visible: root.selectedToplevel === null && width > 34
-                text: root.hasSelectedApp ? Translation.tr("Closed") : Translation.tr("Watch")
-                font.pixelSize: Appearance.font.pixelSize.smaller
-                color: Appearance.colors.colSubtext
-                elide: Text.ElideRight
-            }
-        }
-
-        DockWindowView {
-            id: windowView
+        Item {
+            id: captureContent
             anchors.fill: parent
             visible: root.captureActive
-            opacity: root.captureReady ? root.previewOpacity : 0
-            toplevel: root.captureActive ? root.displayedToplevel : null
-            // Under the open card the last frame waits for its return.
-            live: !root.popupCovers
-            paintCursor: Config.options?.dock?.livePreviewPaintCursor ?? false
-            zoom: DockLivePreviewService.frame.zoom
-            focusX: DockLivePreviewService.frame.x
-            focusY: DockLivePreviewService.frame.y
+            opacity: root.captureReady ? root.previewOpacity : 0.0
 
-            onHasContentChanged: {
-                if (!hasContent || root.transitionPhase !== "waitingForFrame")
-                    return;
-                root.transitionPhase = "enteringNew";
-                previewEnterAnimation.restart();
-            }
-            onStopped: {
-                root.captureUnavailable = true;
-                root.previewOpacity = 0.0;
+            ScreencopyView {
+                id: screencopyView
+                anchors.fill: parent
+                scale: root.previewZoom
+                transformOrigin: Item.Center
+                captureSource: root.captureActive ? root.displayedToplevel : null
+                live: true
+                paintCursor: Config.options?.dock?.livePreviewPaintCursor ?? false
+                constraintSize: Qt.size(
+                    Math.max(1, Math.round(horizontalSurface.width * root.captureResolutionScale)),
+                    Math.max(1, Math.round(horizontalSurface.height * root.captureResolutionScale))
+                )
+
+                onHasContentChanged: {
+                    if (!hasContent || root.transitionPhase !== "waitingForFrame")
+                        return;
+                    root.transitionPhase = "enteringNew";
+                    previewEnterAnimation.restart();
+                }
+
+                onStopped: {
+                    root.captureUnavailable = true;
+                    root.previewOpacity = 0.0;
+                }
             }
         }
 
@@ -422,49 +329,112 @@ Item {
             }
         }
 
-        // Which app this is, out of the way while it is being looked at.
-        DockIcon {
+        RippleButton {
+            id: collapseButton
+            visible: root.hovered
+            enabled: visible
+            anchors.top: parent.top
             anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            anchors.margins: root.overlayInset
-            width: Math.max(14, horizontalSurface.height * 0.36)
+            anchors.topMargin: root.overlayInset
+            anchors.rightMargin: root.overlayInset
+            width: Math.min(root.buttonSize * 0.34, parent.height * 0.72)
             height: width
-            visible: opacity > 0
-            opacity: root.captureReady && !root.hovered ? root.previewOpacity : 0
+            buttonRadius: Appearance.rounding.full
+            colBackground: "transparent"
+            colBackgroundHover: Appearance.colors.colLayer1Hover
+            colBackgroundActive: Appearance.colors.colLayer1Active
+            contentItem: MaterialSymbol {
+                renderType: Text.CurveRendering
+                anchors.centerIn: parent
+                text: "keyboard_arrow_down"
+                iconSize: Math.max(Appearance.font.pixelSize.smallest, parent.height * 0.68)
+                color: Appearance.colors.colOnLayer1
+            }
+            opacity: root.hovered ? 1.0 : 0.0
             Behavior on opacity {
-                enabled: root.transitionPhase === "stable"
                 animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
             }
-            appId: root.appId
-            desktopEntry: root.desktopEntry
-            isRunning: true
+            onClicked: root.openPicker()
+            z: 3
         }
-    }
-    readonly property bool popupCovers: popupLoader.item?.covering ?? false
-
-    // One slot has no readable width: a side dock shows the app, and the
-    // window in the popup.
-    Item {
-        id: verticalSurface
-        visible: root.isVertical
-        opacity: root.popupCovers ? 0 : 1
-        anchors.centerIn: parent
-        width: root.iconSize
-        height: width
 
         DockIcon {
-            anchors.fill: parent
             visible: root.hasSelectedApp
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            anchors.rightMargin: root.overlayInset
+            anchors.bottomMargin: root.overlayInset
+            width: Math.min(root.iconSize * 0.58, root.height * 0.46)
+            height: width
+            appId: root.appId
+            desktopEntry: root.desktopEntry
+            isRunning: root.selectedToplevel !== null
+            z: 2
+        }
+
+        MaterialSymbol {
+            renderType: Text.CurveRendering
+            visible: !root.hasSelectedApp
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            anchors.rightMargin: root.overlayInset
+            anchors.bottomMargin: root.overlayInset
+            text: "live_tv"
+            iconSize: Math.min(root.iconSize * 0.58, root.height * 0.46)
+            color: Appearance.colors.colOnLayer1
+            z: 2
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            z: 1
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: event => {
+                if (event.button === Qt.RightButton)
+                    root.openPicker();
+                else
+                    root.activateSelection();
+            }
+        }
+    }
+
+    // Vertical Dock keeps one compact app mark; capture is intentionally
+    // disabled there because the horizontal preview has no readable width.
+    Item {
+        visible: root.isVertical
+        anchors.fill: parent
+
+        DockIcon {
+            visible: root.hasSelectedApp
+            anchors.centerIn: parent
+            width: root.iconSize
+            height: width
             appId: root.appId
             desktopEntry: root.desktopEntry
             isRunning: root.selectedToplevel !== null
         }
+
         MaterialSymbol {
-            anchors.centerIn: parent
+            renderType: Text.CurveRendering
             visible: !root.hasSelectedApp
+            anchors.centerIn: parent
             text: "live_tv"
             iconSize: root.iconSize
             color: Appearance.colors.colOnLayer1
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            cursorShape: Qt.PointingHandCursor
+            onClicked: event => {
+                if (event.button === Qt.RightButton || !root.selectedToplevel)
+                    root.openPicker();
+                else
+                    root.activateSelection();
+            }
         }
     }
 }

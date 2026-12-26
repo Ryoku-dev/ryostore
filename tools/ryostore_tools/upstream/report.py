@@ -186,7 +186,7 @@ def _body(item_id: str, report: dict, room: int) -> str:
         lines += [f"{len(report['adopted'])} new files, most of them in " + ", ".join(f"`{inline(name)}` ({count})" for name, count in folders) + ". Leave out what Ryoku does not want with `excluded` in `data/upstream/integration.json`.", ""]
     lines += ["### Needs something Ryoku does not ship", ""]
     if needs:
-        lines += ["A fresh install has none of these. Leave the part out, make it work without (`docs/shells.md`), or ask for the package in the desktop first.", ""]
+        lines += ["Ryoku's packages do not install these, so a fresh install can lack them. Leave the part out, make it work without (`docs/shells.md`), or ask for the package in the desktop first.", ""]
         grouped: dict[tuple, list[str]] = {}
         for need in needs:
             grouped.setdefault((need["kind"], *need["files"]), []).append(need["name"])

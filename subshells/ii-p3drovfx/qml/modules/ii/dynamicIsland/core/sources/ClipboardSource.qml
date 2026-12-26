@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell.Wayland
 import "../../../../../services"
-import ".."
 
 /**
  * A new clipboard entry.
@@ -18,8 +17,7 @@ TransientSource {
     id: source
 
     activityId: "clipboard"
-    // In a bubble it is there to be used, not only read: long enough to reach it.
-    ttlMs: IslandPolicy.auxiliaryBubble ? 8000 : 2500
+    ttlMs: 2500
     cooldownMs: 400   // one copy can reach cliphist through several MIME watchers
 
     readonly property string entry: source.payload ? String(source.payload) : ""
@@ -28,9 +26,6 @@ TransientSource {
      *  desktop's, and it only does so while one of its windows — the mirror, an app,
      *  or the sidebar's embedded phone under the pointer — has the focus. */
     property bool fromPhone: false
-
-    Component.onCompleted: IslandPolicy.offerSource(source, true)
-    Component.onDestruction: IslandPolicy.offerSource(source, false)
 
     property Connections _cliphist: Connections {
         target: Cliphist

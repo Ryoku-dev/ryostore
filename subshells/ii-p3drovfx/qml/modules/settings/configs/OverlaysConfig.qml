@@ -30,7 +30,6 @@ Item {
     }
 
     readonly property bool modesAvailable: ["ii", "waffle"].includes(PanelFamily.current)
-    readonly property bool iiFamilyAvailable: PanelFamily.current === "ii"
 
     // Ryoku: upstream grepped ~/.config/hypr for its Super + Y bind. Ryoku binds the
     // item's keys from its keybindings catalogue (Settings > Windows > Keyboard
@@ -59,13 +58,9 @@ Item {
             Layout.leftMargin: 4
             spacing: 0
 
-            readonly property var allCards: [
-                shelf.notes, shelf.clock, shelf.easyEffects, shelf.liveDraw,
-                shelf.usage, shelf.modes, shelf.email, shelf.calendar,
-                shelf.gallery, shelf.music, shelf.fileManager, shelf.health, shelf.vitals, shelf.weather, shelf.calculator
-            ]
-            readonly property int loaded: allCards.filter(card => card && card.visible && card.checked).length
-            readonly property int total: allCards.filter(card => card && card.visible).length
+            readonly property int loaded: [shelf.notes, shelf.clock, shelf.easyEffects, shelf.liveDraw, shelf.usage, shelf.modes, shelf.email]
+                .filter(card => card.visible && card.checked).length
+            readonly property int total: overlaysConfigRoot.modesAvailable ? 7 : 6
 
             StyledText {
                 text: Translation.tr("Apps")
@@ -101,16 +96,6 @@ Item {
             property alias usage: usageCard
             property alias modes: modesCard
             property alias email: emailCard
-            property alias calendar: calendarCard
-            property alias gallery: galleryCard
-            property alias music: musicCard
-            property alias fileManager: fileManagerCard
-            property alias health: healthCard
-            property alias vitals: vitalsCard
-            property alias calculator: calculatorCard
-            property alias programs: programsCard
-            property alias monitor: monitorCard
-            property alias weather: weatherCard
 
             AppCard {
                 id: notesCard
@@ -118,57 +103,13 @@ Item {
                 height: shelf.cardHeight
                 accent: "primary"
                 symbol: "note_stack"
-                customLogoSource: Config.appIconUrl("notes") || `file://${overlaysConfigRoot.notesGeneratedLogoPath}?r=${overlaysConfigRoot.shellAppsBrandingRev}`
-                customLogoFallback: `file://${Quickshell.shellPath("assets/icons/ii-notes.svg")}`
                 shape: MaterialShape.Shape.Cookie9Sided
                 title: Translation.tr("Notes")
-                summary: Translation.tr("Markdown notes, drawings, AI and cloud backup. Runs in its own process and frees all RAM on close; widgets and services stay active in the shell.")
-                keys: {
-                    const bind = HyprlandBinds.effective.find(row => row.kind === "bind"
-                        && (String(row.action ?? "").includes("quickshell:notesOpen")
-                            || String(row.action ?? "").includes("quickshell:notesToggle")));
-                    if (!bind)
-                        return [];
-                    const mods = Array.from(bind.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
-                    return mods.concat([String(bind.key ?? "").toUpperCase()]).filter(Boolean);
-                }
+                summary: Translation.tr("Markdown notes, drawings and cloud backup. Editor and paper options are inside the app.")
+                keys: ["Super", "Alt", "N"]
                 checked: Config.options.notes?.enable ?? true
                 onToggled: value => { if (Config.ready && Config.options.notes) Config.options.notes.enable = value; }
                 onOpenRequested: GlobalStates.openNotes()
-
-                ColorsChip {
-                    readonly property bool isFloating: Config.options.notes?.openFloating ?? true
-                    symbol: isFloating ? "picture_in_picture_alt" : "grid_view"
-                    label: isFloating ? Translation.tr("Floating") : Translation.tr("Tiling")
-                    chosen: isFloating
-                    colContent: notesCard.colOnPlate
-                    colChosen: notesCard.colStrong
-                    colOnChosen: notesCard.colOnStrong
-                    onClicked: {
-                        if (Config.ready && Config.options.notes)
-                            Config.options.notes.openFloating = !isFloating;
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Toggle whether Notes opens as a centered floating window or tiled.")
-                    }
-                }
-
-                ColorsChip {
-                    readonly property bool hasShortcut: notesCard.keys.length > 0
-                    symbol: "keyboard"
-                    label: hasShortcut ? Translation.tr("Shortcut") : Translation.tr("Set shortcut")
-                    chosen: hasShortcut
-                    colContent: notesCard.colOnPlate
-                    colChosen: notesCard.colStrong
-                    colOnChosen: notesCard.colOnStrong
-                    onClicked: {
-                        HyprlandGui.openTab("shortcuts");
-                        GlobalStates.openSettingsPage("hyprland");
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Open Hyprland Shortcuts to enable or edit the Notes keybind.")
-                    }
-                }
             }
 
             AppCard {
@@ -177,8 +118,6 @@ Item {
                 height: shelf.cardHeight
                 accent: "secondary"
                 symbol: "alarm"
-                customLogoSource: Config.appIconUrl("clock") || `file://${overlaysConfigRoot.clockGeneratedLogoPath}?r=${overlaysConfigRoot.shellAppsBrandingRev}`
-                customLogoFallback: `file://${Quickshell.shellPath("assets/icons/ii-clock.svg")}`
                 shape: MaterialShape.Shape.Sunny
                 title: Translation.tr("Clock")
                 summary: Translation.tr("Alarms, world clock, timers, stopwatch and pomodoro. Runs in its own process and frees all RAM on close; services stay active in the shell.")
@@ -236,7 +175,6 @@ Item {
                 height: shelf.cardHeight
                 accent: "tertiary"
                 symbol: "graphic_eq"
-                customLogoSource: Config.appIconUrl("easyEffects")
                 shape: MaterialShape.Shape.Clover4Leaf
                 title: Translation.tr("EasyEffects")
                 summary: EasyEffects.available
@@ -295,7 +233,6 @@ Item {
                 height: shelf.cardHeight
                 accent: "secondary"
                 symbol: "bar_chart"
-                customLogoSource: Config.appIconUrl("usage")
                 shape: MaterialShape.Shape.Cookie12Sided
                 title: Translation.tr("App usage")
                 summary: Config.options.appStats.enable
@@ -327,7 +264,6 @@ Item {
                 height: shelf.cardHeight
                 accent: "tertiary"
                 symbol: "tune"
-                customLogoSource: Config.appIconUrl("modes")
                 shape: MaterialShape.Shape.SoftBurst
                 title: Translation.tr("Modes & Routines")
                 summary: {
@@ -364,8 +300,6 @@ Item {
                 height: shelf.cardHeight
                 accent: "primary"
                 symbol: "mail"
-                customLogoSource: Config.appIconUrl("email") || `file://${overlaysConfigRoot.emailGeneratedLogoPath}?r=${overlaysConfigRoot.shellAppsBrandingRev}`
-                customLogoFallback: `file://${Quickshell.shellPath("assets/icons/ii-email.svg")}`
                 shape: MaterialShape.Shape.Flower
                 title: Translation.tr("Email")
                 summary: EmailService.authenticated
@@ -426,8 +360,6 @@ Item {
                 height: shelf.cardHeight
                 accent: "secondary"
                 symbol: "calendar_month"
-                customLogoSource: Config.appIconUrl("calendar") || `file://${overlaysConfigRoot.calendarGeneratedLogoPath}?r=${overlaysConfigRoot.shellAppsBrandingRev}`
-                customLogoFallback: `file://${Quickshell.shellPath("assets/icons/ii-calendar.svg")}`
                 shape: MaterialShape.Shape.Cookie12Sided
                 title: Translation.tr("Calendar")
                 summary: CalendarService.khalAvailable
@@ -488,8 +420,6 @@ Item {
                 height: shelf.cardHeight
                 accent: "tertiary"
                 symbol: "photo_library"
-                customLogoSource: Config.appIconUrl("gallery") || `file://${overlaysConfigRoot.galleryGeneratedLogoPath}?r=${overlaysConfigRoot.galleryBrandingRev}`
-                customLogoFallback: `file://${Quickshell.shellPath("assets/icons/ii-gallery.svg")}`
                 shape: MaterialShape.Shape.Cookie9Sided
                 title: Translation.tr("Gallery")
                 summary: Translation.tr("Standalone photo & video gallery with Albums and ii tools Phone Gallery. Runs in its own process and frees all RAM on close.")
@@ -521,7 +451,7 @@ Item {
                             Config.options.galleryApp.openFloating = !isFloating;
                     }
                     StyledToolTip {
-                        text: Translation.tr("Toggle whether Gallery opens as a centered floating window or tiled.")
+                        text: Translation.tr("Toggle whether Gallery opens as a centered floating window (1240×780) or tiled.")
                     }
                 }
 
@@ -562,135 +492,11 @@ Item {
             }
 
             AppCard {
-                id: cameraCard
-                width: shelf.cardWidth
-                height: shelf.cardHeight
-                accent: "primary"
-                symbol: "photo_camera"
-                customLogoSource: `file://${overlaysConfigRoot.cameraGeneratedLogoPath}?r=${overlaysConfigRoot.shellAppsBrandingRev}`
-                customLogoFallback: `file://${Quickshell.shellPath("assets/icons/ii-camera.svg")}`
-                shape: MaterialShape.Shape.Cookie4Sided
-                title: Translation.tr("Camera")
-                summary: Translation.tr("V4L2 camera with live preview, photos and video with audio. Runs in its own process and frees all RAM on close.")
-                keys: {
-                    const bind = HyprlandBinds.effective.find(row => row.kind === "bind"
-                        && String(row.action ?? "").includes("quickshell:cameraOpen"));
-                    if (!bind)
-                        return [];
-                    const mods = Array.from(bind.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
-                    return mods.concat([String(bind.key ?? "").toUpperCase()]).filter(Boolean);
-                }
-                checked: Config.options.cameraApp?.enable ?? true
-                onToggled: value => {
-                    if (Config.ready && Config.options.cameraApp)
-                        Config.options.cameraApp.enable = value;
-                }
-                onOpenRequested: GlobalStates.openCameraApp()
-
-                ColorsChip {
-                    readonly property bool isFloating: Config.options.cameraApp?.openFloating ?? true
-                    symbol: isFloating ? "picture_in_picture_alt" : "grid_view"
-                    label: isFloating ? Translation.tr("Floating") : Translation.tr("Tiling")
-                    chosen: isFloating
-                    colContent: cameraCard.colOnPlate
-                    colChosen: cameraCard.colStrong
-                    colOnChosen: cameraCard.colOnStrong
-                    onClicked: {
-                        if (Config.ready && Config.options.cameraApp)
-                            Config.options.cameraApp.openFloating = !isFloating;
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Toggle whether Camera opens as a centered floating window or tiled.")
-                    }
-                }
-
-                ColorsChip {
-                    readonly property bool hasShortcut: cameraCard.keys.length > 0
-                    symbol: "keyboard"
-                    label: hasShortcut ? Translation.tr("Shortcut") : Translation.tr("Set shortcut")
-                    chosen: hasShortcut
-                    colContent: cameraCard.colOnPlate
-                    colChosen: cameraCard.colStrong
-                    colOnChosen: cameraCard.colOnStrong
-                    onClicked: {
-                        HyprlandGui.openTab("shortcuts");
-                        GlobalStates.openSettingsPage("hyprland");
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Open Hyprland Shortcuts to enable or edit the Camera keybind.")
-                    }
-                }
-            }
-
-            AppCard {
-                id: musicCard
-                width: shelf.cardWidth
-                height: shelf.cardHeight
-                accent: "primary"
-                symbol: "music_note"
-                customLogoSource: Config.appIconUrl("music") || `file://${overlaysConfigRoot.musicGeneratedLogoPath}?r=${overlaysConfigRoot.shellAppsBrandingRev}`
-                customLogoFallback: `file://${Quickshell.shellPath("assets/icons/ii-music.svg")}`
-                shape: MaterialShape.Shape.Flower
-                title: Translation.tr("Music")
-                summary: Translation.tr("Listen to YouTube Music, browse your library and play your playlists.")
-                keys: {
-                    const bind = HyprlandBinds.effective.find(row => row.kind === "bind"
-                        && String(row.action ?? "").includes("quickshell:musicOpen"));
-                    if (!bind)
-                        return [];
-                    const mods = Array.from(bind.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
-                    return mods.concat([String(bind.key ?? "").toUpperCase()]).filter(Boolean);
-                }
-                checked: Config.options.musicApp?.enable ?? true
-                onToggled: value => {
-                    if (Config.ready && Config.options.musicApp)
-                        Config.options.musicApp.enable = value;
-                }
-                onOpenRequested: GlobalStates.openMusicApp()
-
-                ColorsChip {
-                    readonly property bool isFloating: Config.options.musicApp?.openFloating ?? true
-                    symbol: isFloating ? "picture_in_picture_alt" : "grid_view"
-                    label: isFloating ? Translation.tr("Floating") : Translation.tr("Tiling")
-                    chosen: isFloating
-                    colContent: musicCard.colOnPlate
-                    colChosen: musicCard.colStrong
-                    colOnChosen: musicCard.colOnStrong
-                    onClicked: {
-                        if (Config.ready && Config.options.musicApp)
-                            Config.options.musicApp.openFloating = !isFloating;
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Toggle whether Music opens as a centered floating window or tiled.")
-                    }
-                }
-
-                ColorsChip {
-                    readonly property bool hasShortcut: musicCard.keys.length > 0
-                    symbol: "keyboard"
-                    label: hasShortcut ? Translation.tr("Shortcut") : Translation.tr("Set shortcut")
-                    chosen: hasShortcut
-                    colContent: musicCard.colOnPlate
-                    colChosen: musicCard.colStrong
-                    colOnChosen: musicCard.colOnStrong
-                    onClicked: {
-                        HyprlandGui.openTab("shortcuts");
-                        GlobalStates.openSettingsPage("hyprland");
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Open Hyprland Shortcuts to enable or edit the Music keybind.")
-                    }
-                }
-            }
-
-            AppCard {
                 id: fileManagerCard
                 width: shelf.cardWidth
                 height: shelf.cardHeight
                 accent: "primary"
                 symbol: "folder_open"
-                customLogoSource: Config.appIconUrl("filemanager") || `file://${overlaysConfigRoot.fmGeneratedLogoPath}?r=${overlaysConfigRoot.fmBrandingRev}`
-                customLogoFallback: `file://${Quickshell.shellPath("assets/icons/ii-filemanager.svg")}`
                 shape: MaterialShape.Shape.Sunny
                 title: Translation.tr("File Manager")
                 summary: Translation.tr("Standalone Material 3 Expressive file manager. Runs in its own process and frees all RAM on close.")
@@ -722,7 +528,7 @@ Item {
                             Config.options.fileManagerApp.openFloating = !isFloating;
                     }
                     StyledToolTip {
-                        text: Translation.tr("Toggle whether File Manager opens as a centered floating window or tiled.")
+                        text: Translation.tr("Toggle whether File Manager opens as a centered floating window (1440×860) or tiled.")
                     }
                 }
 
@@ -739,400 +545,6 @@ Item {
                     }
                     StyledToolTip {
                         text: Translation.tr("Open Hyprland Shortcuts to enable or edit the File Manager keybind.")
-                    }
-                }
-            }
-
-            AppCard {
-                id: textEditorCard
-                width: shelf.cardWidth
-                height: shelf.cardHeight
-                accent: "tertiary"
-                symbol: "edit_note"
-                customLogoSource: Config.appIconUrl("texteditor") || `file://${overlaysConfigRoot.textEditorGeneratedLogoPath}?r=${overlaysConfigRoot.shellAppsBrandingRev}`
-                customLogoFallback: `file://${Quickshell.shellPath("assets/icons/ii-texteditor.svg")}`
-                shape: MaterialShape.Shape.Cookie12Sided
-                title: Translation.tr("Text Editor")
-                summary: Translation.tr("Standalone Markdown text editor with Write, Split and Read modes. Runs in its own process and frees all RAM on close.")
-                keys: {
-                    const bind = HyprlandBinds.effective.find(row => row.kind === "bind"
-                        && String(row.action ?? "").includes("quickshell:textEditorOpen"));
-                    if (!bind)
-                        return [];
-                    const mods = Array.from(bind.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
-                    return mods.concat([String(bind.key ?? "").toUpperCase()]).filter(Boolean);
-                }
-                checked: Config.options.textEditorApp?.enable ?? true
-                onToggled: value => {
-                    if (Config.ready && Config.options.textEditorApp)
-                        Config.options.textEditorApp.enable = value;
-                }
-                onOpenRequested: GlobalStates.openTextEditorApp("")
-
-                ColorsChip {
-                    readonly property bool isFloating: Config.options.textEditorApp?.openFloating ?? true
-                    symbol: isFloating ? "picture_in_picture_alt" : "grid_view"
-                    label: isFloating ? Translation.tr("Floating") : Translation.tr("Tiling")
-                    chosen: isFloating
-                    colContent: textEditorCard.colOnPlate
-                    colChosen: textEditorCard.colStrong
-                    colOnChosen: textEditorCard.colOnStrong
-                    onClicked: {
-                        if (Config.ready && Config.options.textEditorApp)
-                            Config.options.textEditorApp.openFloating = !isFloating;
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Toggle whether Text Editor opens as a centered floating window or tiled.")
-                    }
-                }
-
-                ColorsChip {
-                    readonly property bool hasShortcut: textEditorCard.keys.length > 0
-                    symbol: "keyboard"
-                    label: hasShortcut ? Translation.tr("Shortcut") : Translation.tr("Set shortcut")
-                    chosen: hasShortcut
-                    colContent: textEditorCard.colOnPlate
-                    colChosen: textEditorCard.colStrong
-                    colOnChosen: textEditorCard.colOnStrong
-                    onClicked: {
-                        HyprlandGui.openTab("shortcuts");
-                        GlobalStates.openSettingsPage("hyprland");
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Open Hyprland Shortcuts to enable or edit the Text Editor keybind.")
-                    }
-                }
-
-                ColorsChip {
-                    symbol: overlaysConfigRoot.textEditorIsDefaultMarkdown ? "verified" : "markdown"
-                    label: overlaysConfigRoot.textEditorDefaultBusy
-                        ? Translation.tr("Updating…")
-                        : Translation.tr("Default MD")
-                    chosen: overlaysConfigRoot.textEditorIsDefaultMarkdown
-                    colContent: textEditorCard.colOnPlate
-                    colChosen: textEditorCard.colStrong
-                    colOnChosen: textEditorCard.colOnStrong
-                    onClicked: overlaysConfigRoot.toggleTextEditorDefaultMarkdown()
-                    StyledToolTip {
-                        text: overlaysConfigRoot.textEditorIsDefaultMarkdown
-                            ? Translation.tr("Text Editor is your default Markdown app. Click to restore your previous app.")
-                            : Translation.tr("Set Text Editor as the default app for Markdown files.")
-                    }
-                }
-            }
-
-            AppCard {
-                id: healthCard
-                visible: overlaysConfigRoot.iiFamilyAvailable
-                width: shelf.cardWidth
-                height: shelf.cardHeight
-                accent: "secondary"
-                symbol: "monitor_heart"
-                shape: MaterialShape.Shape.Cookie7Sided
-                title: Translation.tr("System Health")
-                summary: (Config.options.health?.enable ?? true)
-                    ? Translation.tr("Monitors failed services, crashes, journal errors, drives, firmware and updates.")
-                    : Translation.tr("Monitoring is off. The background watcher is stopped.")
-                keys: {
-                    const binds = HyprlandBinds.effective ?? [];
-                    if (binds.length === 0)
-                        return ["Super", "Ctrl", "H"];
-                    const bind = binds.find(row => row.kind === "bind"
-                        && (String(row.action ?? "").includes("quickshell:healthToggle")
-                            || String(row.action ?? "").includes("quickshell:healthOpen")));
-                    if (!bind)
-                        return [];
-                    const mods = Array.from(bind.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
-                    return mods.concat([String(bind.key ?? "").toUpperCase()]).filter(Boolean);
-                }
-                checked: Config.options.health?.enable ?? true
-                onToggled: value => {
-                    if (Config.ready && Config.options.health)
-                        Config.options.health.enable = value;
-                }
-                onOpenRequested: GlobalStates.openHealthApp("")
-
-                ColorsChip {
-                    readonly property bool alertsOn: Config.options.health?.alerts?.island ?? true
-                    symbol: "notifications_active"
-                    label: Translation.tr("Island alerts")
-                    chosen: alertsOn
-                    colContent: healthCard.colOnPlate
-                    colChosen: healthCard.colStrong
-                    colOnChosen: healthCard.colOnStrong
-                    onClicked: {
-                        if (Config.ready && Config.options.health?.alerts)
-                            Config.options.health.alerts.island = !alertsOn;
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Show a strip on the Dynamic Island when a new critical problem appears.")
-                    }
-                }
-            }
-
-            AppCard {
-                id: vitalsCard
-                width: shelf.cardWidth
-                height: shelf.cardHeight
-                accent: "tertiary"
-                symbol: "ecg_heart"
-                customLogoSource: Config.appIconUrl("vitals")
-                shape: MaterialShape.Shape.Flower
-                title: Translation.tr("ii Vitals")
-                summary: (Config.options.iiTools?.vitals?.enable ?? false)
-                    ? Translation.tr("Steps, sleep, heart rate and workouts from your phone. Runs in its own process and frees all RAM on close.")
-                    : Translation.tr("Phone sync is off. Runs in its own process and frees all RAM on close.")
-                keys: {
-                    const binds = HyprlandBinds.effective ?? [];
-                    if (binds.length === 0)
-                        return ["Super", "H"];
-                    const bind = binds.find(row => row.kind === "bind"
-                        && (String(row.action ?? "").includes("quickshell:vitalsToggle")
-                            || String(row.action ?? "").includes("quickshell:vitalsOpen")));
-                    if (!bind)
-                        return [];
-                    const mods = Array.from(bind.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
-                    return mods.concat([String(bind.key ?? "").toUpperCase()]).filter(Boolean);
-                }
-                checked: Config.options.vitals?.enable ?? true
-                onToggled: value => {
-                    if (Config.ready && Config.options.vitals)
-                        Config.options.vitals.enable = value;
-                }
-                onOpenRequested: GlobalStates.openVitalsApp("")
-
-                ColorsChip {
-                    readonly property bool isFloating: Config.options.vitals?.openFloating ?? true
-                    symbol: isFloating ? "picture_in_picture_alt" : "grid_view"
-                    label: isFloating ? Translation.tr("Floating") : Translation.tr("Tiling")
-                    chosen: isFloating
-                    colContent: vitalsCard.colOnPlate
-                    colChosen: vitalsCard.colStrong
-                    colOnChosen: vitalsCard.colOnStrong
-                    onClicked: {
-                        if (Config.ready && Config.options.vitals)
-                            Config.options.vitals.openFloating = !isFloating;
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Toggle whether ii Vitals opens as a centered floating window or tiled.")
-                    }
-                }
-
-                ColorsChip {
-                    readonly property bool syncOn: Config.options.iiTools?.vitals?.enable ?? false
-                    symbol: "sync"
-                    label: Translation.tr("Phone sync")
-                    chosen: syncOn
-                    colContent: vitalsCard.colOnPlate
-                    colChosen: vitalsCard.colStrong
-                    colOnChosen: vitalsCard.colOnStrong
-                    onClicked: {
-                        if (Config.ready && Config.options.iiTools?.vitals)
-                            Config.options.iiTools.vitals.enable = !syncOn;
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Sync steps, sleep, heart rate and workouts from your phone over the ii link.")
-                    }
-                }
-            }
-
-            AppCard {
-                id: calculatorCard
-                width: shelf.cardWidth
-                height: shelf.cardHeight
-                accent: "primary"
-                symbol: "calculate"
-                customLogoSource: Config.appIconUrl("calculator") || `file://${overlaysConfigRoot.calculatorGeneratedLogoPath}?r=${overlaysConfigRoot.shellAppsBrandingRev}`
-                customLogoFallback: `file://${Quickshell.shellPath("assets/icons/ii-calculator.svg")}`
-                shape: MaterialShape.Shape.Cookie12Sided
-                title: Translation.tr("Calculator")
-                summary: Translation.tr("Basic and scientific calculations, history and offline unit conversions.")
-                keys: {
-                    const binds = HyprlandBinds.effective ?? [];
-                    const bind = binds.find(row => row.kind === "bind"
-                        && (String(row.action ?? "").includes("quickshell:calculatorAppToggle")
-                            || String(row.action ?? "").includes("quickshell:calculatorAppOpen")));
-                    if (!bind)
-                        return [];
-                    const mods = Array.from(bind.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
-                    return mods.concat([String(bind.key ?? "").toUpperCase()]).filter(Boolean);
-                }
-                checked: Config.options.calculatorApp?.enable ?? true
-                onToggled: value => {
-                    if (Config.ready && Config.options.calculatorApp)
-                        Config.options.calculatorApp.enable = value;
-                }
-                onOpenRequested: GlobalStates.openCalculatorApp("calc")
-
-                ColorsChip {
-                    readonly property bool isFloating: Config.options.calculatorApp?.openFloating ?? true
-                    symbol: isFloating ? "picture_in_picture_alt" : "grid_view"
-                    label: isFloating ? Translation.tr("Floating") : Translation.tr("Tiling")
-                    chosen: isFloating
-                    colContent: calculatorCard.colOnPlate
-                    colChosen: calculatorCard.colStrong
-                    colOnChosen: calculatorCard.colOnStrong
-                    onClicked: {
-                        if (Config.ready && Config.options.calculatorApp)
-                            Config.options.calculatorApp.openFloating = !isFloating;
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Toggle whether Calculator opens as a centered floating window or tiled.")
-                    }
-                }
-            }
-
-            AppCard {
-                id: programsCard
-                width: shelf.cardWidth
-                height: shelf.cardHeight
-                accent: "secondary"
-                symbol: "apps"
-                customLogoSource: Config.appIconUrl("programs") || `file://${overlaysConfigRoot.programsGeneratedLogoPath}?r=${overlaysConfigRoot.shellAppsBrandingRev}`
-                customLogoFallback: `file://${Quickshell.shellPath("assets/icons/ii-programs.svg")}`
-                shape: MaterialShape.Shape.Cookie4Sided
-                title: Translation.tr("Programs")
-                summary: Translation.tr("Every program you installed, where it came from, and a clean uninstall.")
-                keys: {
-                    const binds = HyprlandBinds.effective ?? [];
-                    const bind = binds.find(row => row.kind === "bind"
-                        && (String(row.action ?? "").includes("quickshell:programsAppToggle")
-                            || String(row.action ?? "").includes("quickshell:programsAppOpen")));
-                    if (!bind)
-                        return [];
-                    const mods = Array.from(bind.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
-                    return mods.concat([String(bind.key ?? "").toUpperCase()]).filter(Boolean);
-                }
-                checked: Config.options.programsApp?.enable ?? true
-                onToggled: value => {
-                    if (Config.ready && Config.options.programsApp)
-                        Config.options.programsApp.enable = value;
-                }
-                onOpenRequested: GlobalStates.openProgramsApp("")
-
-                ColorsChip {
-                    readonly property bool isFloating: Config.options.programsApp?.openFloating ?? true
-                    symbol: isFloating ? "picture_in_picture_alt" : "grid_view"
-                    label: isFloating ? Translation.tr("Floating") : Translation.tr("Tiling")
-                    chosen: isFloating
-                    colContent: programsCard.colOnPlate
-                    colChosen: programsCard.colStrong
-                    colOnChosen: programsCard.colOnStrong
-                    onClicked: {
-                        if (Config.ready && Config.options.programsApp)
-                            Config.options.programsApp.openFloating = !isFloating;
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Toggle whether Programs opens as a centered floating window or tiled.")
-                    }
-                }
-            }
-
-            AppCard {
-                id: monitorCard
-                width: shelf.cardWidth
-                height: shelf.cardHeight
-                accent: "tertiary"
-                symbol: "monitoring"
-                customLogoSource: Config.appIconUrl("monitor") || `file://${overlaysConfigRoot.monitorGeneratedLogoPath}?r=${overlaysConfigRoot.shellAppsBrandingRev}`
-                customLogoFallback: `file://${Quickshell.shellPath("assets/icons/ii-monitor.svg")}`
-                shape: MaterialShape.Shape.Cookie7Sided
-                title: Translation.tr("System Monitor")
-                summary: Translation.tr("Every part of the computer live, what uses it most, its services and what starts with it.")
-                keys: {
-                    const binds = HyprlandBinds.effective ?? [];
-                    const bind = binds.find(row => row.kind === "bind"
-                        && (String(row.action ?? "").includes("quickshell:monitorAppToggle")
-                            || String(row.action ?? "").includes("quickshell:monitorAppOpen")));
-                    if (!bind)
-                        return [];
-                    const mods = Array.from(bind.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
-                    return mods.concat([String(bind.key ?? "").toUpperCase()]).filter(Boolean);
-                }
-                checked: Config.options.monitorApp?.enable ?? true
-                onToggled: value => {
-                    if (Config.ready && Config.options.monitorApp)
-                        Config.options.monitorApp.enable = value;
-                }
-                onOpenRequested: GlobalStates.openMonitorApp("")
-
-                ColorsChip {
-                    readonly property bool isFloating: Config.options.monitorApp?.openFloating ?? true
-                    symbol: isFloating ? "picture_in_picture_alt" : "grid_view"
-                    label: isFloating ? Translation.tr("Floating") : Translation.tr("Tiling")
-                    chosen: isFloating
-                    colContent: monitorCard.colOnPlate
-                    colChosen: monitorCard.colStrong
-                    colOnChosen: monitorCard.colOnStrong
-                    onClicked: {
-                        if (Config.ready && Config.options.monitorApp)
-                            Config.options.monitorApp.openFloating = !isFloating;
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Toggle whether System Monitor opens as a centered floating window or tiled.")
-                    }
-                }
-
-                ColorsChip {
-                    readonly property bool keeps: Config.options.monitorApp?.history ?? true
-                    symbol: "history"
-                    label: Translation.tr("History")
-                    chosen: keeps
-                    colContent: monitorCard.colOnPlate
-                    colChosen: monitorCard.colStrong
-                    colOnChosen: monitorCard.colOnStrong
-                    onClicked: {
-                        if (Config.ready && Config.options.monitorApp)
-                            Config.options.monitorApp.history = !keeps;
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Take one reading a minute while the app is closed, for its 1 hour and 24 hour charts and its warnings.")
-                    }
-                }
-            }
-
-            AppCard {
-                id: weatherCard
-                width: shelf.cardWidth
-                height: shelf.cardHeight
-                accent: "primary"
-                symbol: "partly_cloudy_day"
-                customLogoSource: Config.appIconUrl("weather") || `file://${overlaysConfigRoot.weatherGeneratedLogoPath}?r=${overlaysConfigRoot.shellAppsBrandingRev}`
-                customLogoFallback: `file://${Quickshell.shellPath("assets/icons/ii-weather.svg")}`
-                shape: MaterialShape.Shape.Cookie12Sided
-                title: Translation.tr("Weather")
-                summary: Translation.tr("Live conditions, 5-day 3-hour forecast, air quality and weather maps. Runs in its own process and frees all RAM on close.")
-                keys: {
-                    const binds = HyprlandBinds.effective ?? [];
-                    const bind = binds.find(row => row.kind === "bind"
-                        && (String(row.action ?? "").includes("quickshell:weatherAppToggle")
-                            || String(row.action ?? "").includes("quickshell:weatherAppOpen")));
-                    if (!bind)
-                        return [];
-                    const mods = Array.from(bind.mods ?? []).map(m => m.charAt(0) + m.slice(1).toLowerCase());
-                    return mods.concat([String(bind.key ?? "").toUpperCase()]).filter(Boolean);
-                }
-                checked: Config.options.weatherApp?.enable ?? true
-                onToggled: value => {
-                    if (Config.ready && Config.options.weatherApp)
-                        Config.options.weatherApp.enable = value;
-                }
-                onOpenRequested: GlobalStates.openWeatherApp("overview")
-
-                ColorsChip {
-                    readonly property bool isFloating: Config.options.weatherApp?.openFloating ?? true
-                    symbol: isFloating ? "picture_in_picture_alt" : "grid_view"
-                    label: isFloating ? Translation.tr("Floating") : Translation.tr("Tiling")
-                    chosen: isFloating
-                    colContent: weatherCard.colOnPlate
-                    colChosen: weatherCard.colStrong
-                    colOnChosen: weatherCard.colOnStrong
-                    onClicked: {
-                        if (Config.ready && Config.options.weatherApp)
-                            Config.options.weatherApp.openFloating = !isFloating;
-                    }
-                    StyledToolTip {
-                        text: Translation.tr("Toggle whether Weather opens as a centered floating window or tiled.")
                     }
                 }
             }

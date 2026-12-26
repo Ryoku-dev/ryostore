@@ -96,8 +96,7 @@ Singleton {
                     : root.thumbnailTitle !== "" ? root.thumbnailTitle
                     : Translation.tr("Downloading media"),
                 speedText: converting ? "" : (root.parsedStats.speed ?? ""),
-                etaText: converting ? "" : (root.parsedStats.eta ?? ""),
-                cancel: () => root.cancelDownload()
+                etaText: converting ? "" : (root.parsedStats.eta ?? "")
             });
             return;
         }

@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import "../../../../../services"
-import ".."
 
 /**
  * The charger was plugged in, the battery filled, or the power profile changed.
@@ -29,31 +28,16 @@ TransientSource {
         source.trigger({ reason: reason, pluggedIn: source.pluggedIn, percentage: Battery.percentage });
     }
 
-    /** The charging bubble says it is charging (ChargingSource): the centre has nothing to add. */
-    function chargingShownAside() {
-        return IslandPolicy.auxiliaryBubble && Battery.isCharging;
-    }
-
     onPluggedInChanged: {
-        if (source.pluggedIn && IslandPolicy.auxiliaryBubble)
-            source._plugged.restart();
-        else if (source.pluggedIn)
+        if (source.pluggedIn)
             source.announce("plugged");
-    }
-    // Whether it charges is known a moment after the plug is.
-    property Timer _plugged: Timer {
-        interval: 1200
-        onTriggered: {
-            if (source.pluggedIn && !source.chargingShownAside())
-                source.announce("plugged");
-        }
     }
 
     property Connections _battery: Connections {
         target: Battery
         function onChargeStateChanged() {
             // Reaching full, or starting to charge, while on the charger.
-            if (Battery.isPluggedIn && !source._plugged.running && !source.chargingShownAside())
+            if (Battery.isPluggedIn)
                 source.announce("chargeState");
         }
     }

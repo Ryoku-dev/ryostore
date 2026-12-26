@@ -6,10 +6,12 @@ BatterySource 1.0 BatterySource.qml
 BluetoothPhoneSource 1.0 BluetoothPhoneSource.qml
 BluetoothSource 1.0 BluetoothSource.qml
 ClipboardSource 1.0 ClipboardSource.qml
+ColorPickerSource 1.0 ColorPickerSource.qml
 ContinuousSource 1.0 ContinuousSource.qml
 DateGlanceSource 1.0 DateGlanceSource.qml
 DictationSource 1.0 DictationSource.qml
 DiscordVoiceSource 1.0 DiscordVoiceSource.qml
+DisplayModesSource 1.0 DisplayModesSource.qml
 EarbudsSource 1.0 EarbudsSource.qml
 EasyEffectsSource 1.0 EasyEffectsSource.qml
 FingerprintSource 1.0 FingerprintSource.qml
@@ -21,6 +23,7 @@ LocalSendSource 1.0 LocalSendSource.qml
 MediaSource 1.0 MediaSource.qml
 ModeSource 1.0 ModeSource.qml
 NotificationSource 1.0 NotificationSource.qml
+OsdSource 1.0 OsdSource.qml
 PhoneCallSource 1.0 PhoneCallSource.qml
 PhoneKeyboardSource 1.0 PhoneKeyboardSource.qml
 PhoneLinkSource 1.0 PhoneLinkSource.qml
@@ -32,6 +35,8 @@ ProgressSource 1.0 ProgressSource.qml
 RecordingSource 1.0 RecordingSource.qml
 ReminderSoonSource 1.0 ReminderSoonSource.qml
 ReminderSource 1.0 ReminderSource.qml
+SearchSource 1.0 SearchSource.qml
+SessionSource 1.0 SessionSource.qml
 ShelfSource 1.0 ShelfSource.qml
 SongRecSource 1.0 SongRecSource.qml
 SportsSource 1.0 SportsSource.qml
@@ -41,9 +46,8 @@ TimerSource 1.0 TimerSource.qml
 TransientSource 1.0 TransientSource.qml
 UpdateSource 1.0 UpdateSource.qml
 VpnSource 1.0 VpnSource.qml
+WallpaperSource 1.0 WallpaperSource.qml
 WeatherSource 1.0 WeatherSource.qml
 WifiSource 1.0 WifiSource.qml
+WindowSwitcherSource 1.0 WindowSwitcherSource.qml
 WorkspaceSource 1.0 WorkspaceSource.qml
-ChargingSource 1.0 ChargingSource.qml
-CoreSurfaceSources 1.0 CoreSurfaceSources.qml
-EventSoonSource 1.0 EventSoonSource.qml

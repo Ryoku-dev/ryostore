@@ -36,13 +36,6 @@ ContinuousSource {
         return null;
     }
 
-    /** The followed team is the visitor: its crest is the one worth a circle. */
-    readonly property bool followsAway: {
-        const names = source.teamFilter.toLowerCase().split(",").map(name => name.trim()).filter(name => name !== "");
-        const has = team => names.some(name => String(team?.name ?? "").toLowerCase().includes(name));
-        return !has(source.liveGame?.home) && has(source.liveGame?.away);
-    }
-
     condition: source.liveGame !== null
     payload: source.liveGame
 
@@ -57,17 +50,12 @@ ContinuousSource {
         const game = source.liveGame;
         if (!game)
             return;
-        const score = game.isLeaderboard
-            ? String(game.leaders?.[0]?.name ?? game.home?.name ?? "") + "|" + String(game.leaders?.[0]?.score ?? game.home?.score ?? "")
-            : String(game.home?.score ?? "") + "-" + String(game.away?.score ?? "");
+        const score = String(game.home?.score ?? "") + "-" + String(game.away?.score ?? "");
         const before = source._scores[game.id];
         const next = Object.assign({}, source._scores);
         next[game.id] = score;
         source._scores = next;
         if (before === undefined || before === score || IslandPolicy.quietWindowActive)
-            return;
-        // A piled bubble says it itself, in front of its pile (see BubbleNews).
-        if (IslandPolicy.auxiliaryBubble && IslandPolicy.bubbleStacked && IslandPolicy.bubbleNews)
             return;
         source.revision += 1;
         source.announcing = true;
@@ -152,12 +140,6 @@ ContinuousSource {
     }
 
     onWantedChanged: source._subscribe(source.wanted)
-    Component.onCompleted: {
-        source._subscribe(source.wanted);
-        IslandPolicy.offerSource(source, true);
-    }
-    Component.onDestruction: {
-        source._subscribe(false);
-        IslandPolicy.offerSource(source, false);
-    }
+    Component.onCompleted: source._subscribe(source.wanted)
+    Component.onDestruction: source._subscribe(false)
 }

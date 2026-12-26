@@ -161,7 +161,6 @@ Item {
                                 id: artBlurredUnderlay
                                 anchors.fill: parent
                                 source: cardRoot.artSource
-                                asynchronous: true
                                 fillMode: Image.PreserveAspectCrop
                                 visible: cardRoot.artSource !== ""
                                 layer.enabled: cardRoot.artVignetteBlur > 0
@@ -222,7 +221,6 @@ Item {
                                         id: artExpanded
                                         anchors.fill: parent
                                         source: cardRoot.artSource
-                                        asynchronous: true
                                         fillMode: Image.PreserveAspectCrop
                                         opacity: 0.85
                                         visible: cardRoot.artSource !== ""

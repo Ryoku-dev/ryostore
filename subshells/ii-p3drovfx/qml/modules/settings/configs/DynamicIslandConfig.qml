@@ -10,7 +10,6 @@ import "../../common/functions"
 import "../../common/widgets"
 import "../../ii/dynamicIsland/core"
 import "colors"
-import "features"
 import "island"
 import "../../../services"
 import "island/IslandCatalog.js" as Catalog
@@ -27,13 +26,6 @@ import "island/IslandCatalog.js" as Catalog
 Item {
     id: dynamicIslandConfigRoot
     anchors.fill: parent
-
-    TeleprompterRemote {
-        id: readerStatus
-        active: dynamicIslandConfigRoot.visible && !subPageOverlay.isOpen
-            && IslandPolicy.enabled && Config.options.dynamicIsland.widgets.teleprompter.enable
-        statusOnly: true
-    }
 
     property alias contentY: page.contentY
     property alias activeSubPage: subPageOverlay.activeSubPage
@@ -90,18 +82,17 @@ Item {
         }
     }
     /** The password-prompt tiles live in a block built on scroll; it hands them over when it is. */
-    property var insideItems: []
     property var askItems: []
     /** Most specific first: a chip before the tile it sits on. */
     function tryTargets() {
         const fn = dynamicIslandConfigRoot.fn;
         return [
-            { item: dynamicIslandConfigRoot.insideItems[0], host: "wallpaper", props: { "style": "row" } },
-            { item: dynamicIslandConfigRoot.insideItems[1], host: "wallpaper", props: { "style": "carousel" } },
-            { item: dynamicIslandConfigRoot.insideItems[2], host: "overview", props: {} },
-            { item: dynamicIslandConfigRoot.insideItems[3], host: "session", props: {} },
-            { item: dynamicIslandConfigRoot.insideItems[4], host: "switcher", props: {} },
-            { item: dynamicIslandConfigRoot.insideItems[5], host: "wallpaper", props: {} },
+            { item: rowChip, host: "wallpaper", props: { "style": "row" } },
+            { item: carouselChip, host: "wallpaper", props: { "style": "carousel" } },
+            { item: overviewTile, host: "overview", props: {} },
+            { item: sessionTile, host: "session", props: {} },
+            { item: switcherTile, host: "switcher", props: {} },
+            { item: wallpaperTile, host: "wallpaper", props: {} },
             { item: dynamicIslandConfigRoot.askItems[0], host: "askpass", props: { "kind": "polkit", "style": fn.askpassStyle } },
             { item: dynamicIslandConfigRoot.askItems[1], host: "askpass", props: { "kind": "polkit", "style": fn.askpassStyle } }
         ];
@@ -143,12 +134,13 @@ Item {
     }
 
     function goToBar() {
-        const win = dynamicIslandConfigRoot.QsWindow.window?.settingsController;
+        const win = dynamicIslandConfigRoot.QsWindow.window;
         if (!win || win.currentPage === undefined || win.pageIndexById === undefined)
             return;
         const idx = win.pageIndexById("bar");
         if (idx >= 0) {
-            win.openDestination(idx, "", Translation.tr("Bar position"));
+            win.pendingSectionHighlight = Translation.tr("Bar position");
+            win.currentPage = idx;
         }
     }
 
@@ -580,104 +572,100 @@ Item {
         }
 
         // ── Inside the island ─────────────────────────────────────────────
-        LazyBlock {
-            placeholderHeight: 470
+        AppSettingsSection {
             Layout.topMargin: 12
             visible: dynamicIslandConfigRoot.islandOn
-            AppSettingsSection {
-                Component.onCompleted: dynamicIslandConfigRoot.insideItems = [rowChip, carouselChip, overviewTile, sessionTile, switcherTile, wallpaperTile]
-                title: Translation.tr("Opens inside the island")
-                symbol: "open_in_full"
+            title: Translation.tr("Opens inside the island")
+            symbol: "open_in_full"
 
-                Item {
-                    id: tiles
-                    Layout.fillWidth: true
-                    implicitHeight: tileFlow.implicitHeight
+            Item {
+                id: tiles
+                Layout.fillWidth: true
+                implicitHeight: tileFlow.implicitHeight
 
-                    readonly property int gap: 12
-                    readonly property int fits: Math.max(1, Math.floor((width + gap) / (260 + gap)))
-                    // Four tiles: one row of four, two of two or a column, never 3 + 1.
-                    readonly property int columns: fits >= 4 ? 4 : fits >= 2 ? 2 : 1
-                    readonly property int tileWidth: Math.floor((width - gap * (columns - 1)) / columns)
-                    readonly property int tileHeight: 200
+                readonly property int gap: 12
+                readonly property int fits: Math.max(1, Math.floor((width + gap) / (260 + gap)))
+                // Four tiles: one row of four, two of two or a column, never 3 + 1.
+                readonly property int columns: fits >= 4 ? 4 : fits >= 2 ? 2 : 1
+                readonly property int tileWidth: Math.floor((width - gap * (columns - 1)) / columns)
+                readonly property int tileHeight: 200
 
-                    Flow {
-                        id: tileFlow
-                        width: parent.width
-                        spacing: tiles.gap
+                Flow {
+                    id: tileFlow
+                    width: parent.width
+                    spacing: tiles.gap
 
-                        ColorsFeatureTile {
-                            width: tiles.tileWidth
-                            height: tiles.tileHeight
-                            id: overviewTile
-                            symbol: "grid_view"
-                            shapeOn: MaterialShape.Shape.Cookie4Sided
-                            title: Translation.tr("Overview")
-                            summary: checked ? Translation.tr("A small fixed grid under the search field")
-                                : Translation.tr("The desktop overview keeps its own grid and animations")
-                            checked: dynamicIslandConfigRoot.fn.integratedOverview
-                            onToggled: value => dynamicIslandConfigRoot.fn.integratedOverview = value
+                    ColorsFeatureTile {
+                        width: tiles.tileWidth
+                        height: tiles.tileHeight
+                        id: overviewTile
+                        symbol: "grid_view"
+                        shapeOn: MaterialShape.Shape.Cookie4Sided
+                        title: Translation.tr("Overview")
+                        summary: checked ? Translation.tr("A small fixed grid under the search field")
+                            : Translation.tr("The desktop overview keeps its own grid and animations")
+                        checked: dynamicIslandConfigRoot.fn.integratedOverview
+                        onToggled: value => dynamicIslandConfigRoot.fn.integratedOverview = value
+                    }
+                    ColorsFeatureTile {
+                        width: tiles.tileWidth
+                        height: tiles.tileHeight
+                        id: sessionTile
+                        symbol: "power_settings_new"
+                        shapeOn: MaterialShape.Shape.SoftBurst
+                        title: Translation.tr("Session menu")
+                        summary: checked ? Translation.tr("The eight actions in a four-by-two grid, in the island")
+                            : Translation.tr("The power button opens the full-screen session screen")
+                        checked: dynamicIslandConfigRoot.fn.integratedSessionMenu
+                        onToggled: value => dynamicIslandConfigRoot.fn.integratedSessionMenu = value
+                    }
+                    ColorsFeatureTile {
+                        width: tiles.tileWidth
+                        height: tiles.tileHeight
+                        id: switcherTile
+                        symbol: "tab"
+                        shapeOn: MaterialShape.Shape.Clover4Leaf
+                        title: Translation.tr("Alt+Tab")
+                        summary: checked ? Translation.tr("A cover flow of live window previews")
+                            : Translation.tr("Alt+Tab opens the floating switcher panel")
+                        checked: !dynamicIslandConfigRoot.fn.disableWindowSwitcher
+                        onToggled: value => dynamicIslandConfigRoot.fn.disableWindowSwitcher = !value
+                    }
+                    ColorsFeatureTile {
+                        id: wallpaperTile
+                        width: tiles.tileWidth
+                        height: tiles.tileHeight
+                        symbol: "wallpaper"
+                        shapeOn: MaterialShape.Shape.Flower
+                        title: Translation.tr("Wallpaper picker")
+                        summary: checked ? Translation.tr("Browse in the island, the folder above and the toolbars below")
+                            : Translation.tr("Opens the full-screen wallpaper selector")
+                        checked: dynamicIslandConfigRoot.fn.integratedWallpaperBrowser
+                        onToggled: value => dynamicIslandConfigRoot.fn.integratedWallpaperBrowser = value
+
+                        ColorsChip {
+                            visible: wallpaperTile.checked
+                            implicitHeight: 32
+                            id: rowChip
+                            symbol: "view_column"
+                            label: Translation.tr("Row")
+                            chosen: dynamicIslandConfigRoot.fn.wallpaperBrowserStyle === "row"
+                            colContent: wallpaperTile.colContent
+                            colChosen: Appearance.colors.colPrimary
+                            colOnChosen: Appearance.colors.colOnPrimary
+                            onClicked: dynamicIslandConfigRoot.fn.wallpaperBrowserStyle = "row"
                         }
-                        ColorsFeatureTile {
-                            width: tiles.tileWidth
-                            height: tiles.tileHeight
-                            id: sessionTile
-                            symbol: "power_settings_new"
-                            shapeOn: MaterialShape.Shape.SoftBurst
-                            title: Translation.tr("Session menu")
-                            summary: checked ? Translation.tr("The eight actions in a four-by-two grid, in the island")
-                                : Translation.tr("The power button opens the full-screen session screen")
-                            checked: dynamicIslandConfigRoot.fn.integratedSessionMenu
-                            onToggled: value => dynamicIslandConfigRoot.fn.integratedSessionMenu = value
-                        }
-                        ColorsFeatureTile {
-                            width: tiles.tileWidth
-                            height: tiles.tileHeight
-                            id: switcherTile
-                            symbol: "tab"
-                            shapeOn: MaterialShape.Shape.Clover4Leaf
-                            title: Translation.tr("Alt+Tab")
-                            summary: checked ? Translation.tr("A cover flow of live window previews")
-                                : Translation.tr("Alt+Tab opens the floating switcher panel")
-                            checked: !dynamicIslandConfigRoot.fn.disableWindowSwitcher
-                            onToggled: value => dynamicIslandConfigRoot.fn.disableWindowSwitcher = !value
-                        }
-                        ColorsFeatureTile {
-                            id: wallpaperTile
-                            width: tiles.tileWidth
-                            height: tiles.tileHeight
-                            symbol: "wallpaper"
-                            shapeOn: MaterialShape.Shape.Flower
-                            title: Translation.tr("Wallpaper picker")
-                            summary: checked ? Translation.tr("Browse in the island, the folder above and the toolbars below")
-                                : Translation.tr("Opens the full-screen wallpaper selector")
-                            checked: dynamicIslandConfigRoot.fn.integratedWallpaperBrowser
-                            onToggled: value => dynamicIslandConfigRoot.fn.integratedWallpaperBrowser = value
-
-                            ColorsChip {
-                                visible: wallpaperTile.checked
-                                implicitHeight: 32
-                                id: rowChip
-                                symbol: "view_column"
-                                label: Translation.tr("Row")
-                                chosen: dynamicIslandConfigRoot.fn.wallpaperBrowserStyle === "row"
-                                colContent: wallpaperTile.colContent
-                                colChosen: Appearance.colors.colPrimary
-                                colOnChosen: Appearance.colors.colOnPrimary
-                                onClicked: dynamicIslandConfigRoot.fn.wallpaperBrowserStyle = "row"
-                            }
-                            ColorsChip {
-                                visible: wallpaperTile.checked
-                                implicitHeight: 32
-                                id: carouselChip
-                                symbol: "view_carousel"
-                                label: Translation.tr("Carousel")
-                                chosen: dynamicIslandConfigRoot.fn.wallpaperBrowserStyle === "carousel"
-                                colContent: wallpaperTile.colContent
-                                colChosen: Appearance.colors.colPrimary
-                                colOnChosen: Appearance.colors.colOnPrimary
-                                onClicked: dynamicIslandConfigRoot.fn.wallpaperBrowserStyle = "carousel"
-                            }
+                        ColorsChip {
+                            visible: wallpaperTile.checked
+                            implicitHeight: 32
+                            id: carouselChip
+                            symbol: "view_carousel"
+                            label: Translation.tr("Carousel")
+                            chosen: dynamicIslandConfigRoot.fn.wallpaperBrowserStyle === "carousel"
+                            colContent: wallpaperTile.colContent
+                            colChosen: Appearance.colors.colPrimary
+                            colOnChosen: Appearance.colors.colOnPrimary
+                            onClicked: dynamicIslandConfigRoot.fn.wallpaperBrowserStyle = "carousel"
                         }
                     }
                 }
@@ -721,94 +709,19 @@ Item {
                         ColorsFeatureTile {
                             width: extraTiles.tileWidth
                             height: 176
-                            visible: dynamicIslandConfigRoot.fn.auxiliaryBubble
-                            symbol: "stacks"
-                            shapeOn: MaterialShape.Shape.Clover4Leaf
-                            title: Translation.tr("Stacked bubbles")
-                            summary: checked ? Translation.tr("A liquid pile on each side: click a bubble to bring it to the front, or rest on it until it grows and one click opens it. Drag to reorder, scroll to turn the pile")
-                                : Translation.tr("Each bubble stands on its own beside the island")
-                            checked: dynamicIslandConfigRoot.fn.bubbleStyle === "stacked"
-                            onToggled: value => dynamicIslandConfigRoot.fn.bubbleStyle = value ? "stacked" : "classic"
-                        }
-                        ColorsFeatureTile {
-                            width: extraTiles.tileWidth
-                            height: 176
-                            visible: dynamicIslandConfigRoot.fn.auxiliaryBubble
-                            symbol: "timer"
-                            shapeOn: MaterialShape.Shape.Cookie9Sided
-                            title: Translation.tr("Timer at hand")
-                            summary: checked ? Translation.tr("The timer bubble is always there: open it to start a timer, a stopwatch or a focus session")
-                                : Translation.tr("The timer bubble shows up while something is counting or on hold")
-                            checked: dynamicIslandConfigRoot.fn.timerAtHand
-                            onToggled: value => dynamicIslandConfigRoot.fn.timerAtHand = value
-                        }
-                        ColorsFeatureTile {
-                            width: extraTiles.tileWidth
-                            height: 176
                             symbol: "subtitles"
                             shapeOn: MaterialShape.Shape.Cookie7Sided
                             title: Translation.tr("Teleprompter")
-                            summary: checked ? (readerStatus.running ? Translation.tr("Reading a script now") : Translation.tr("A script scrolling on the island, for recordings and interviews"))
+                            summary: checked ? (Teleprompter.running ? Translation.tr("Reading a script now") : Translation.tr("A script scrolling on the island, for recordings and interviews"))
                                 : Translation.tr("Read a script scrolling on the island, for recordings and interviews")
                             checked: Config.options.dynamicIsland.widgets.teleprompter.enable === true
                             configurable: true
                             onConfigureRequested: subPageOverlay.open(Qt.resolvedUrl("features/TeleprompterConfig.qml"))
-                            onToggled: value => Config.options.dynamicIsland.widgets.teleprompter.enable = value
-                        }
-                    }
-                }
-
-                ColumnLayout {
-                    visible: dynamicIslandConfigRoot.fn.auxiliaryBubble && dynamicIslandConfigRoot.fn.bubbleStyle === "stacked"
-                    Layout.fillWidth: true
-                    Layout.topMargin: 8
-                    spacing: Appearance.sizes.elevationMargin / 2
-
-                    Loader {
-                        Layout.fillWidth: true
-                        active: parent.visible
-                        sourceComponent: StackedBubblesStage {}
-                    }
-                    ConfigSwitch {
-                        buttonIcon: "expand_content"
-                        text: Translation.tr("Spread the pile on hover")
-                        checked: dynamicIslandConfigRoot.fn.bubbleStackFan
-                        onCheckedChanged: dynamicIslandConfigRoot.fn.bubbleStackFan = checked
-                        StyledToolTip {
-                            text: Translation.tr("Resting the pointer on a pile moves its bubbles apart, so the ones behind are easier to see and click")
-                        }
-                    }
-                    ConfigSwitch {
-                        buttonIcon: "campaign"
-                        text: Translation.tr("Bubbles announce what happens")
-                        checked: dynamicIslandConfigRoot.fn.bubbleNews
-                        onCheckedChanged: dynamicIslandConfigRoot.fn.bubbleNews = checked
-                        StyledToolTip {
-                            text: Translation.tr("A timer ending, a job finishing or a new track brings its bubble to the front for a moment, to say it")
-                        }
-                    }
-                    ConfigSpinBox {
-                        icon: "stacks"
-                        text: Translation.tr("Most bubbles per side")
-                        value: dynamicIslandConfigRoot.fn.bubbleStackSize
-                        from: 2
-                        to: 6
-                        stepSize: 1
-                        onValueChanged: dynamicIslandConfigRoot.fn.bubbleStackSize = value
-                        StyledToolTip {
-                            text: Translation.tr("Past this the last bubble counts the rest; click it to bring them forward")
-                        }
-                    }
-                    ConfigSpinBox {
-                        icon: "water_drop"
-                        text: Translation.tr("Liquid motion (%)")
-                        value: dynamicIslandConfigRoot.fn.bubbleLiquidity
-                        from: 0
-                        to: 150
-                        stepSize: 25
-                        onValueChanged: dynamicIslandConfigRoot.fn.bubbleLiquidity = value
-                        StyledToolTip {
-                            text: Translation.tr("How much the island and its bubbles stretch, wobble and cling to each other. At 0 they only slide")
+                            onToggled: value => {
+                                Config.options.dynamicIsland.widgets.teleprompter.enable = value;
+                                if (!value)
+                                    Teleprompter.stop();
+                            }
                         }
                     }
                 }
@@ -948,7 +861,7 @@ Item {
                         }
 
                         StyledToolTip {
-                            text: Translation.tr("How long the pointer rests on the island before the dashboard opens. Stacked bubbles behind the front one follow it too: they grow after a slightly longer hold")
+                            text: Translation.tr("Hold the pointer on the island to open the dashboard")
                         }
                     }
 

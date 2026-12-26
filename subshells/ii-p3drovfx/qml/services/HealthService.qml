@@ -47,10 +47,6 @@ Singleton {
     property bool _restarting: false
 
     readonly property RustHelperBuild helperBuild: RustHelperBuild {
-        /// Set once the setup page has downloaded the helper by itself: once per shell
-        /// start, so a download that failed stays failed on screen instead of retrying
-        /// every time the app opens. Here rather than on the page, which is rebuilt.
-        property bool autoInstalled: false
         label: "SystemHealth"
         sourceDir: `${root.helperDir}/health_watch_src`
         crateName: "health_watch"
@@ -511,7 +507,7 @@ Singleton {
                 ? { label: Translation.tr("Copy missing library names"), verb: "findLibs" } : null;
         }
         case "shellHelper":
-            return { label: Translation.tr("Update"), verb: "updateHelper" };
+            return { label: Translation.tr("Rebuild"), verb: "rebuildHelper" };
         case "config":
             return { label: Translation.tr("Open Settings"), verb: "openSettings" };
         default:
@@ -592,7 +588,7 @@ Singleton {
             return;
         }
         // Handed to a terminal or another window: nothing to wait for here.
-        if (verb === "rebuild" || verb === "diagnose" || verb === "findLibs" || verb === "updateHelper" || verb === "openSettings") {
+        if (verb === "rebuild" || verb === "diagnose" || verb === "findLibs" || verb === "rebuildHelper" || verb === "openSettings") {
             if (verb === "findLibs") {
                 Quickshell.clipboardText = root.missingPrebuiltLibs(d).join("\n");
             } else if (verb === "diagnose") {

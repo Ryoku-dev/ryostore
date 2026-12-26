@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 import "../../../.."
 import "../../../../services"
 import "../../../common"
@@ -12,8 +11,8 @@ import "."
 
 /*
  * One page for the People & dates widgets. Birthdays, photos and favorites
- * come from the phone's contacts, holidays from Calendar; the editor below
- * edits the same dates as the Calendar app (services/SpecialDates).
+ * come from the phone's contacts (KDE Connect), holidays from Calendar; the
+ * countdowns' dates are the one thing kept here, in the editor below.
  */
 ContentPage {
     id: root
@@ -22,10 +21,15 @@ ContentPage {
     signal goBack
 
     readonly property var widgets: Config.options.background.widgets
-    readonly property var events: SpecialDates.dates.filter(entry => entry.kind !== "birthday")
+    readonly property var events: Array.from(root.widgets.people_countdowns.events ?? [])
 
-    function editEvent(entry, changes) {
-        return SpecialDates.save(Object.assign({}, entry, changes)) !== "";
+    function saveEvents(list) {
+        root.widgets.people_countdowns.events = list;
+    }
+    function editEvent(index, changes) {
+        const list = root.events.map(entry => Object.assign({}, entry));
+        Object.assign(list[index], changes);
+        root.saveEvents(list);
     }
 
     WidgetPageHeader {
@@ -91,7 +95,7 @@ ContentPage {
 
         StyledText {
             Layout.fillWidth: true
-            text: Translation.tr("Dates as YYYY-MM-DD. The Calendar app shows them too; there you can also set birthdays, link contacts and choose reminders.")
+            text: Translation.tr("Dates as YYYY-MM-DD. A yearly date comes back every year (only its day and month count).")
             color: Appearance.colors.colOnSurfaceVariant
             font.pixelSize: Appearance.font.pixelSize.small
             wrapMode: Text.Wrap
@@ -103,6 +107,7 @@ ContentPage {
             delegate: RowLayout {
                 id: eventRow
                 required property var modelData
+                required property int index
                 Layout.fillWidth: true
                 spacing: 8
 
@@ -110,32 +115,29 @@ ContentPage {
                     Layout.fillWidth: true
                     placeholderText: Translation.tr("Title")
                     text: eventRow.modelData.title ?? ""
-                    onEditingFinished: if (text.trim() !== eventRow.modelData.title && !root.editEvent(eventRow.modelData, { title: text.trim() })) text = eventRow.modelData.title
+                    onEditingFinished: root.editEvent(eventRow.index, { title: text.trim() })
                 }
                 MaterialTextField {
                     Layout.preferredWidth: 140
                     placeholderText: "2026-12-25"
                     text: eventRow.modelData.date ?? ""
-                    onEditingFinished: if (text.trim() !== eventRow.modelData.date && !root.editEvent(eventRow.modelData, { date: text.trim() })) text = eventRow.modelData.date
+                    onEditingFinished: root.editEvent(eventRow.index, { date: text.trim() })
                 }
                 RippleButtonWithIcon {
                     materialIcon: eventRow.modelData.yearly ? "event_repeat" : "event"
                     mainText: eventRow.modelData.yearly ? Translation.tr("Yearly") : Translation.tr("Once")
-                    enabled: eventRow.modelData.kind !== "anniversary"
-                    onClicked: root.editEvent(eventRow.modelData, { yearly: !eventRow.modelData.yearly })
+                    onClicked: root.editEvent(eventRow.index, { yearly: !eventRow.modelData.yearly })
                 }
                 RippleButtonWithIcon {
                     materialIcon: "delete"
                     mainText: ""
-                    onClicked: SpecialDates.remove(eventRow.modelData.id)
+                    onClicked: {
+                        const list = root.events.slice();
+                        list.splice(eventRow.index, 1);
+                        root.saveEvents(list);
+                    }
                 }
             }
-        }
-
-        RippleButtonWithIcon {
-            materialIcon: "cake"
-            mainText: Translation.tr("Open People & dates in Calendar")
-            onClicked: Quickshell.execDetached(["qs", "-c", "ii", "ipc", "call", "calendar", "openDates", ""])
         }
 
         RippleButtonWithIcon {
@@ -144,7 +146,7 @@ ContentPage {
             onClicked: {
                 const d = new Date();
                 d.setDate(d.getDate() + 30);
-                SpecialDates.save({ kind: "countdown", title: Translation.tr("New date"), date: Qt.formatDate(d, "yyyy-MM-dd"), yearly: false, remind: [0] });
+                root.saveEvents(root.events.concat([{ title: Translation.tr("New date"), date: Qt.formatDate(d, "yyyy-MM-dd"), yearly: false }]));
             }
         }
     }

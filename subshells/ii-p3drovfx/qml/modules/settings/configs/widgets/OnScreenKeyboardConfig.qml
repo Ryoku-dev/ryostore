@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import "../../../.."
 import "../../../common"
 import "../../../common/widgets"
 import "../../../../services"
@@ -114,61 +113,43 @@ Item {
                 // The button matters more than the snippet here. Pasting a command into a
                 // terminal needs a keyboard, and the whole point of this switch is a
                 // device that has none — so the box that unblocks the keyboard cannot
-                // itself require one. A missing helper downloads by itself once the
-                // switch is on (OskAutoShow), so this mostly shows that happening, or
-                // why it did not.
+                // itself require one.
                 HelperCodeBox {
-                    id: oskHelperBox
-                    // Outdated counts as well as missing. An update replaces the helper's
-                    // sources while carrying the old binary across, so a keyboard that
-                    // raises itself the wrong way can be three fixes behind the shell
-                    // with nothing anywhere saying so.
+                    // Outdated counts as well as missing. The helper is built on this
+                    // machine and an update replaces its sources while carrying the old
+                    // binary across, so a keyboard that raises itself the wrong way can
+                    // be three fixes behind the shell with nothing anywhere saying so.
                     visible: Config.options.osk.autoShow.enable
                         && (!OskAutoShow.binaryExists || OskAutoShow.helperOutdated
-                            || OskAutoShow.building || OskAutoShow.fetching
-                            || OskAutoShow.buildResult === "failed")
+                            || OskAutoShow.building || OskAutoShow.buildResult === "failed")
                     Layout.fillWidth: true
                     Layout.topMargin: 4
                     Layout.bottomMargin: 4
                     icon: "terminal"
                     title: OskAutoShow.helperOutdated ? Translation.tr("Update the keyboard helper")
-                        : Translation.tr("Install the keyboard helper")
-                    text: OskAutoShow.helperState === "stale" ? Translation.tr("The helper on this machine is from an older version of its source. It keeps working as it is — updating it picks up whatever changed, with no restart.")
-                        : (OskAutoShow.helperState === "unknown" ? Translation.tr("The helper was installed before the shell started recording what it came from, so there is no way to tell whether it is current. Updating it settles that.")
-                        : Translation.tr("Wayland tells an input method when a text field is focused, and Quickshell has no binding for that protocol — so a small helper observes it. It only has to be installed once, and it starts working straight away — no restart."))
-                    codeSnippet: (Directories.scriptPath + "/rust-helpers.sh") + " install osk_autoshow"
+                        : Translation.tr("Compile the keyboard helper")
+                    text: OskAutoShow.helperState === "stale" ? Translation.tr("The helper on this machine was built from an older version of its source. It keeps working as it is — rebuilding takes about a minute and picks up whatever changed, with no restart.")
+                        : (OskAutoShow.helperState === "unknown" ? Translation.tr("The helper was built before the shell started recording what it was built from, so there is no way to tell whether it is current. Rebuilding settles it and takes about a minute.")
+                        : Translation.tr("Wayland tells an input method when a text field is focused, and Quickshell has no binding for that protocol — so a small helper observes it. It only has to be built once, and it starts working straight away — no restart."))
+                    codeSnippet: (Directories.scriptPath + "/rust-helpers.sh") + " build osk_autoshow"
                     snippetWrapMode: Text.Wrap
 
-                    // The download needs no toolchain, so it leads whenever there is one;
-                    // a helper compiled here stays compiled here, and install() rebuilds it.
-                    actionText: OskAutoShow.downloadable ? Translation.tr("Download")
-                        : (OskAutoShow.helperOutdated ? Translation.tr("Rebuild it now") : Translation.tr("Build it now"))
-                    actionIcon: OskAutoShow.downloadable ? "download" : "build"
-                    secondaryActionText: OskAutoShow.downloadable && OskAutoShow.cargoAvailable
-                        ? Translation.tr("Build here") : ""
-                    actionBusy: OskAutoShow.building || OskAutoShow.fetching
-                    busyText: OskAutoShow.fetching ? Translation.tr("Downloading…") : Translation.tr("Building…")
-                    // Every line below is a failure except the two progress ones.
-                    statusIsError: oskHelperBox.statusText !== "" && !oskHelperBox.actionBusy
+                    actionText: OskAutoShow.helperOutdated ? Translation.tr("Rebuild it now") : Translation.tr("Build it now")
+                    actionIcon: "build"
+                    actionBusy: OskAutoShow.building
+                    busyText: Translation.tr("Building…")
+                    statusIsError: OskAutoShow.buildResult === "failed" || !OskAutoShow.cargoAvailable
                     statusText: {
-                        if (OskAutoShow.fetching)
-                            return Translation.tr("Downloading the prebuilt helper…");
+                        if (!OskAutoShow.cargoAvailable)
+                            return Translation.tr("Rust and cargo are not installed, so the build cannot run here.");
                         if (OskAutoShow.building)
                             return Translation.tr("Compiling — this takes about a minute the first time.");
                         if (OskAutoShow.buildResult === "failed")
                             return Translation.tr("The build failed: %1").arg(
                                 OskAutoShow.buildOutput.split("\n").slice(-3).join(" "));
-                        // With cargo here a failed download has already become a build.
-                        if (OskAutoShow.fetchResult === "failed" && OskAutoShow.buildResult !== "ok")
-                            return Translation.tr("The download failed (%1), and Rust and cargo are not installed, so it cannot be built here instead.")
-                                .arg(OskAutoShow.fetchOutput || Translation.tr("no connection"));
-                        // Only worth saying when compiling is the one way left.
-                        if (!OskAutoShow.downloadable && !OskAutoShow.cargoAvailable)
-                            return Translation.tr("Rust and cargo are not installed, so the build cannot run here.");
                         return "";
                     }
-                    onActionClicked: OskAutoShow.installHelper()
-                    onSecondaryActionClicked: OskAutoShow.buildHelper()
+                    onActionClicked: OskAutoShow.buildHelper()
 
                     // Hashing the sources costs a process, so it is asked for when the
                     // page that shows the answer opens rather than on a timer.

@@ -25,14 +25,7 @@ Singleton {
     // prior session, or from a PID that beat a low seq) permanently outrank every
     // future request and freeze the swatches. A wall-clock seed is always greater
     // than whatever was written before, so it self-heals on the very next switch.
-    // Each request also takes the wall clock: callers without --request-seq
-    // (presets.sh, the CLI) bump the token file by one, and a plain counter
-    // behind them would lose the race and keep a stale terminal palette.
     property real _wallpaperRequestSeq: Date.now()
-    function _nextRequestSeq() {
-        root._wallpaperRequestSeq = Math.max(root._wallpaperRequestSeq + 1, Date.now());
-        return root._wallpaperRequestSeq;
-    }
 
     property string thumbgenScriptPath: `${FileUtils.trimFileProtocol(Directories.scriptPath)}/thumbnails/thumbgen-venv.sh`
     property string extractColorsScriptPath: FileUtils.trimFileProtocol(Directories.extractColorsScriptPath)
@@ -184,13 +177,9 @@ Singleton {
             return;
         }
 
-        // One stat for the whole folder. Lines are matched to paths by
-        // position, so a file that vanished meanwhile sends it back to one
-        // stat per file, which prints 0 in its place.
         creationTimesProc.command = [
             "bash", "-c",
-            "if out=$(stat -c '%W' -- \"$@\" 2>/dev/null); then printf '%s\\n' \"$out\"; "
-                + "else for path do stat -c '%W' -- \"$path\" 2>/dev/null || printf '0\\n'; done; fi",
+            "for path do stat -c '%W' -- \"$path\" 2>/dev/null || printf '0\\n'; done",
             "wallpaper-birth-times"
         ].concat(paths);
         creationTimesProc.running = true;
@@ -432,7 +421,7 @@ Singleton {
             "--mode", darkMode ? "dark" : "light"
         ];
         if (lockscreen) args.push("--lockscreen");
-        args.push("--request-seq", String(root._nextRequestSeq()));
+        args.push("--request-seq", String(++root._wallpaperRequestSeq));
         Quickshell.execDetached(args);
     }
 
@@ -460,8 +449,6 @@ Singleton {
                     optionsChanged = true;
                 }
             }
-            if (WallpaperLayout.clearSingleScreenOverrides())
-                optionsChanged = true;
         }
         if (optionsChanged) Config.saveOptionsNow();
         // Ryoku: Ryogami draws every wallpaper and its palette comes from Ryoku's theme daemon.
@@ -479,7 +466,7 @@ Singleton {
             }
         }
         if (optionsChanged) Config.saveOptionsNow();
-        const requestSeq = root._nextRequestSeq();
+        const requestSeq = ++root._wallpaperRequestSeq;
         Quickshell.execDetached([
             "env", "-u", "LD_LIBRARY_PATH", "-u", "PYTHONHOME", "-u", "PYTHONPATH",
             `PATH=${root.envBinPath}`, "bash", Directories.wallpaperSwitchScriptPath,
@@ -502,8 +489,6 @@ Singleton {
                 Config.options.background.lightModeWallpaperPath = path;
                 optionsChanged = true;
             }
-            if (WallpaperLayout.clearSingleScreenOverrides())
-                optionsChanged = true;
         }
         if (optionsChanged) Config.saveOptionsNow();
         if (RyokuHost.wallpaper) RyokuHost.wallpaper.apply(path, "");
@@ -513,7 +498,6 @@ Singleton {
     Connections {
         target: Appearance.m3colors
         function onDarkmodeChanged() {
-            if (Quickshell.env("II_SETTINGS_APP") === "1") return;
             if (!Config.options || !Config.options.background) return;
             if (!Config.options.background.useSeparateLightModeWallpaper) return;
             const lightPath = Config.options.background.lightModeWallpaperPath;
@@ -556,7 +540,7 @@ Singleton {
             root.applyLightModeWallpaper(cleanPath);
         } else {
             Quickshell.execDetached([Directories.wallpaperSwitchScriptPath, "--mode", darkMode ? "dark" : "light", "--image", cleanPath, "--lightmode", "--noswitch",
-                "--request-seq", String(root._nextRequestSeq())]);
+                "--request-seq", String(++root._wallpaperRequestSeq)]);
             root.changed()
         }
     }
@@ -586,7 +570,7 @@ Singleton {
             if (/^\/*$/.test(validateDirProc.nicePath)) validateDirProc.nicePath = "/";
             root.directoryError = "";
             validateDirProc.exec([
-                "stat", "-L", "-c", "%f", "--", validateDirProc.nicePath
+                "stat", "-c", "%f", "--", validateDirProc.nicePath
             ])
         }
         stdout: StdioCollector {

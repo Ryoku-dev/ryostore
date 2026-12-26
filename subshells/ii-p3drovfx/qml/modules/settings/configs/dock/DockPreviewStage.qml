@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Qt5Compat.GraphicalEffects
 import Quickshell
 import Quickshell.Widgets
 import "../../../.."
@@ -33,16 +32,7 @@ Item {
     property var hiddenTypes: []
     readonly property var items: {
         // Edit Mode's (+) tile is the live dock's, not part of its content.
-        if (!root.dockOn)
-            return [];
-        // The standalone process has no DockContent. Use the taskbar model
-        // for the app strip without starting another dock or its widgets.
-        if (!root.live) {
-            if (root.hiddenTypes.includes("app"))
-                return [];
-            return TaskbarApps.apps.slice(0, 9).map(app => ({type: "app", appData: app}));
-        }
-        const all = (root.live.modelItems ?? []).filter(item => item?.type !== "editAdd");
+        const all = root.dockOn && root.live ? (root.live.modelItems ?? []).filter(item => item?.type !== "editAdd") : [];
         return root.hiddenTypes.length === 0 ? all : all.filter(item => root.hiddenTypes.indexOf(item?.type) < 0);
     }
     readonly property int count: root.items.length
@@ -105,11 +95,6 @@ Item {
     readonly property real cornerRadius: (Config.options.dock.dockRadius ?? -1) >= 0
         ? Config.options.dock.dockRadius
         : (root.isAttached ? Appearance.rounding.windowRounding : Appearance.rounding.windowRounding + 12)
-    readonly property real islandCornerRadius: (Config.options.dock.dockRadius ?? -1) >= 0
-        ? Config.options.dock.dockRadius
-        : ((Config.options.dock.widgetRadius ?? -1) >= 0
-            ? Config.options.dock.widgetRadius
-            : Math.min(Appearance.rounding.windowRounding, Math.round(Math.min(root.slot, root.cross) * 0.32)))
     readonly property real concaveRadius: Math.min((Config.options.dock.dockRadius ?? -1) >= 0
         ? Config.options.dock.dockRadius : Appearance.rounding.large, root.cross * 0.8)
     readonly property int livePreviewSlots: Math.max(2, Math.min(6, Config.options.dock.livePreviewSlots ?? 2))
@@ -127,10 +112,6 @@ Item {
             return root.slot * ctx.sportsWidgetSlots;
         case "livePreview":
             return root.slot * root.livePreviewSlots;
-        case "phone":
-            return root.slot * DockUtilityCatalog.pillSlots;
-        case "action":
-            return root.slot * (item.actionId === "trash" ? DockUtilityCatalog.pillSlots : 1);
         case "widgetStack":
             return root.live ? root.live.widgetStackExtent : root.slot * 3;
         case "utility":
@@ -159,9 +140,7 @@ Item {
     readonly property var layout: {
         const list = root.items;
         const out = [];
-        const segments = !root.isIslands || !list.length ? []
-            : root.live ? root.live._buildIslandSegments(list)
-            : [{kind: "apps", startIndex: 0, endIndex: list.length - 1}];
+        const segments = root.isIslands && root.live ? root.live._buildIslandSegments(list) : [];
         const starts = {};
         for (const segment of segments)
             starts[segment.startIndex] = true;
@@ -210,157 +189,24 @@ Item {
         color: Appearance.colors.colLayer2
 
         Item {
-            id: wallpaperLayer
-            anchors.fill: parent
-
-            Item {
-                // The wallpaper at the screen's proportions, of which the stage sees the dock's edge.
-                width: parent.width
-                height: Math.max(parent.height, parent.width * 9 / 16)
-                y: root.pos === "bottom" ? parent.height - height
-                    : root.pos === "top" ? 0 : (parent.height - height) / 2
-                ColorsWallpaperImage {
-                    anchors.fill: parent
-                    targetMode: "desktop"
-                    visible: root.visible
-                }
-            }
-            // Keeps a light wallpaper from swallowing a light dock, and the other way round.
-            Rectangle {
+            // The wallpaper at the screen's proportions, of which the stage sees the dock's edge.
+            width: parent.width
+            height: Math.max(parent.height, parent.width * 9 / 16)
+            y: root.pos === "bottom" ? parent.height - height
+                : root.pos === "top" ? 0 : (parent.height - height) / 2
+            ColorsWallpaperImage {
                 anchors.fill: parent
-                color: Appearance.colors.colLayer0
-                opacity: root.dockOn ? 0.16 : 0.42
-                Behavior on opacity {
-                    animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
-                }
+                targetMode: "desktop"
+                visible: root.visible
             }
         }
-
-        // Live preview of the progressive edge blur behind the dock.
-        Loader {
-            id: blurPreviewLoader
+        // Keeps a light wallpaper from swallowing a light dock, and the other way round.
+        Rectangle {
             anchors.fill: parent
-            active: root.dockOn && (Config.options.dock.gradientBlur ?? false) && root.visible && backdrop.width > 1 && backdrop.height > 1
-            sourceComponent: Item {
-                id: previewBlurRoot
-                anchors.fill: parent
-
-                readonly property bool isVertical: root.vertical
-                readonly property bool isAtEnd: root.pos === "bottom" || root.pos === "right"
-                readonly property real dockExtent: Math.max(1, (root.edgeGap + root.cross + (root.isFullWidthConcave ? root.concaveRadius * 0.5 : 0)) * root.liveScale)
-                readonly property real fadeSpan: Math.round(125 * root.liveScale)
-                readonly property real overlaySpan: dockExtent + fadeSpan
-                readonly property real solidExtent: dockExtent * 0.85
-                readonly property int mediumRadius: 8
-                readonly property int strongRadius: 18
-                readonly property int padding: 2 * strongRadius * 2
-                readonly property int axisMax: Math.max(1, isVertical ? parent.width : parent.height)
-                readonly property int captureSpan: Math.min(axisMax, Math.round(overlaySpan) + padding)
-                readonly property int captureX: isVertical ? (isAtEnd ? parent.width - captureSpan : 0) : 0
-                readonly property int captureY: !isVertical ? (isAtEnd ? parent.height - captureSpan : 0) : 0
-                readonly property int captureW: isVertical ? captureSpan : parent.width
-                readonly property int captureH: !isVertical ? captureSpan : parent.height
-
-                Item {
-                    x: previewBlurRoot.captureX
-                    y: previewBlurRoot.captureY
-                    width: previewBlurRoot.captureW
-                    height: previewBlurRoot.captureH
-
-                    ShaderEffectSource {
-                        id: previewCapture
-                        sourceItem: wallpaperLayer
-                        sourceRect: Qt.rect(previewBlurRoot.captureX, previewBlurRoot.captureY,
-                            previewBlurRoot.captureW, previewBlurRoot.captureH)
-                        width: Math.max(1, Math.round(previewBlurRoot.captureW / 2))
-                        height: Math.max(1, Math.round(previewBlurRoot.captureH / 2))
-                        textureSize: Qt.size(width, height)
-                        live: true
-                        hideSource: false
-                        smooth: true
-                        visible: false
-                    }
-
-                    GaussianBlur {
-                        id: previewMediumBlur
-                        width: previewCapture.width
-                        height: previewCapture.height
-                        source: previewCapture
-                        radius: previewBlurRoot.mediumRadius
-                        samples: previewBlurRoot.mediumRadius * 2 + 1
-                        transparentBorder: false
-                    }
-
-                    GaussianBlur {
-                        id: previewStrongBlur
-                        width: previewCapture.width
-                        height: previewCapture.height
-                        source: previewCapture
-                        radius: previewBlurRoot.strongRadius
-                        samples: previewBlurRoot.strongRadius * 2 + 1
-                        transparentBorder: false
-                    }
-
-                    ShaderEffectSource {
-                        id: previewMediumTex
-                        sourceItem: previewMediumBlur
-                        hideSource: true
-                        live: true
-                        smooth: true
-                        visible: false
-                    }
-
-                    ShaderEffectSource {
-                        id: previewStrongTex
-                        sourceItem: previewStrongBlur
-                        hideSource: true
-                        live: true
-                        smooth: true
-                        visible: false
-                    }
-
-                    ShaderEffect {
-                        anchors.fill: parent
-                        property var mediumBlur: previewMediumTex
-                        property var strongBlur: previewStrongTex
-                        readonly property real axisLength: Math.max(1, previewBlurRoot.captureSpan)
-                        property real bandSolid: previewBlurRoot.solidExtent / axisLength
-                        property real bandSize: previewBlurRoot.overlaySpan / axisLength
-                        property real alongY: previewBlurRoot.isVertical ? 0 : 1
-                        property real fromEnd: previewBlurRoot.isAtEnd ? 1 : 0
-                        fragmentShader: Qt.resolvedUrl("../../../ii/background/shaders/barBlur.frag.qsb")
-                    }
-                }
-            }
-        }
-
-        // Live preview of the soft ambient edge shadow behind the dock.
-        Loader {
-            id: shadowPreviewLoader
-            anchors.fill: parent
-            active: root.dockOn && (Config.options.dock.edgeShadow ?? false) && root.visible && backdrop.width > 1 && backdrop.height > 1
-            sourceComponent: Item {
-                id: previewShadowRoot
-                anchors.fill: parent
-
-                readonly property bool isVertical: root.vertical
-                readonly property bool isAtEnd: root.pos === "bottom" || root.pos === "right"
-                readonly property real dockExtent: Math.max(1, (root.edgeGap + root.cross + (root.isFullWidthConcave ? root.concaveRadius * 0.5 : 0)) * root.liveScale)
-                readonly property real fadeSpan: Math.round(125 * root.liveScale)
-                readonly property int axisMax: Math.max(1, isVertical ? parent.width : parent.height)
-                readonly property int bandSpan: Math.min(axisMax, Math.round(dockExtent + fadeSpan))
-
-                ShaderEffect {
-                    x: previewShadowRoot.isVertical && previewShadowRoot.isAtEnd ? parent.width - width : 0
-                    y: !previewShadowRoot.isVertical && previewShadowRoot.isAtEnd ? parent.height - height : 0
-                    width: previewShadowRoot.isVertical ? previewShadowRoot.bandSpan : parent.width
-                    height: previewShadowRoot.isVertical ? parent.height : previewShadowRoot.bandSpan
-                    property real bandSolid: (previewShadowRoot.dockExtent * 0.5) / Math.max(1, previewShadowRoot.bandSpan)
-                    property real strength: 0.22
-                    property real alongY: previewShadowRoot.isVertical ? 0 : 1
-                    property real fromEnd: previewShadowRoot.isAtEnd ? 1 : 0
-                    fragmentShader: Qt.resolvedUrl("../../../ii/background/shaders/dockEdgeShadow.frag.qsb")
-                }
+            color: Appearance.colors.colLayer0
+            opacity: root.dockOn ? 0.16 : 0.42
+            Behavior on opacity {
+                animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
             }
         }
 
@@ -482,7 +328,7 @@ Item {
                     active: true
                     islandKind: modelData.kind
                     dockPosition: root.pos
-                    cornerRadius: root.islandCornerRadius
+                    cornerRadius: root.cornerRadius
                     x: root.vertical ? scene.trayCross : mainStart
                     y: root.vertical ? mainStart : scene.trayCross
                     width: root.vertical ? root.cross : mainLength
@@ -528,16 +374,11 @@ Item {
                         color: Appearance.colors.colOutlineVariant
                     }
 
-                    // DockItemView brings in the dock's app buttons, menus
-                    // and widgets. Never compile them for an empty stage.
-                    Loader {
+                    DockItemView {
                         anchors.fill: parent
-                        asynchronous: true
-                        Component.onCompleted: setSource(Qt.resolvedUrl("DockItemView.qml"), {
-                            itemData: Qt.binding(() => slotItem.modelData),
-                            itemIndex: Qt.binding(() => slotItem.index),
-                            context: ctx
-                        })
+                        itemData: slotItem.modelData
+                        itemIndex: slotItem.index
+                        context: ctx
                     }
                 }
             }

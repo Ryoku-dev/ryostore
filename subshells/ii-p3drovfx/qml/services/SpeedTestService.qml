@@ -68,8 +68,7 @@ Singleton {
                 appName: Translation.tr("Speed test"),
                 icon: "speed",
                 percent: Math.round(root.progress * 100),
-                message: root._islandJobMessage(),
-                cancel: () => root.cancelTest()
+                message: root._islandJobMessage()
             });
             return;
         }

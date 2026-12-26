@@ -28,19 +28,6 @@ Item {
     property alias contentY: page.contentY
     property alias activeSubPage: subPageOverlay.activeSubPage
 
-    // Compile the Widgets & buttons subpage off the main thread once this page
-    // settles, so opening it skips QML compilation on the click path.
-    property var utilitiesPageComponent: null
-    Timer {
-        interval: 120
-        running: dockConfigRoot.visible && !dockConfigRoot.utilitiesPageComponent
-        repeat: false
-        onTriggered: {
-            if (!dockConfigRoot.utilitiesPageComponent)
-                dockConfigRoot.utilitiesPageComponent = Qt.createComponent(Qt.resolvedUrl("widgets/DockUtilitiesConfig.qml"), Component.Asynchronous);
-        }
-    }
-
     readonly property var dock: Config.options.dock
     readonly property bool dockOn: Config.options.dock.enable
 
@@ -406,28 +393,6 @@ Item {
                             usePercentTooltip: false
                             value: dockConfigRoot.dock.islandSpacing ?? 8
                             onValueChanged: Config.options.dock.islandSpacing = value
-                        }
-                    }
-                }
-
-                ConfigRow {
-                    uniform: true
-                    ConfigSwitch {
-                        buttonIcon: "blur_on"
-                        text: Translation.tr("Blur gradient under dock")
-                        checked: dockConfigRoot.dock.gradientBlur ?? false
-                        onCheckedChanged: Config.options.dock.gradientBlur = checked
-                        StyledToolTip {
-                            text: Translation.tr("Adds a progressive blur fade behind the dock along its screen edge")
-                        }
-                    }
-                    ConfigSwitch {
-                        buttonIcon: "gradient"
-                        text: Translation.tr("Soft shadow under dock")
-                        checked: dockConfigRoot.dock.edgeShadow ?? false
-                        onCheckedChanged: Config.options.dock.edgeShadow = checked
-                        StyledToolTip {
-                            text: Translation.tr("Adds a subtle, non-directional ambient shadow behind the dock along its screen edge")
                         }
                     }
                 }

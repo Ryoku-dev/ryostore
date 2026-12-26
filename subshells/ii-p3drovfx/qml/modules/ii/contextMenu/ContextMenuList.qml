@@ -20,7 +20,6 @@ ColumnLayout {
     id: root
 
     property var rows: []
-    property QtObject entrance: null
     // false draws the rows as one run and ignores the separators in them.
     property bool separators: true
     readonly property var shownRows: root.separators ? root.rows : root.rows.filter(r => !r.separator)
@@ -73,15 +72,6 @@ ColumnLayout {
             required property int index
             readonly property bool isSeparator: slot.modelData.separator === true
             readonly property Item row: rowLoader.item
-
-            readonly property real arrival: root.entrance
-                ? root.entrance.arrival(root.x + slot.width / 2, root.y + slot.y + slot.height / 2, false) : 1
-            opacity: slot.arrival
-            enabled: slot.arrival > 0.5
-            scale: 0.94 + 0.06 * slot.arrival
-            transform: Translate {
-                y: root.entrance ? (root.entrance.fractionY - 0.5) * 28 * (1 - slot.arrival) : 0
-            }
 
             Layout.fillWidth: true
             implicitWidth: slot.isSeparator ? 0 : (rowLoader.item?.implicitWidth ?? 0)
