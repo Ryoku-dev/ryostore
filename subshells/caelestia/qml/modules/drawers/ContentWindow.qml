@@ -6,12 +6,11 @@ import QtQuick.Effects
 import Quickshell
 import "../../port/hyprland"
 import Quickshell.Wayland
+import Ryoku.Blobs
 import "../../config"
-import "../../port/core/Scheme"
 import "../../port/state"
 import "../../components"
 import "../../components/containers"
-import "../../components/effects"
 import "../../services"
 import "../bar"
 
@@ -20,7 +19,6 @@ StyledWindow {
 
     readonly property alias bar: bar
     readonly property alias interactionWrapper: interactions
-    readonly property alias panelBlobs: blobs
 
     readonly property ScreenState screenState: ShellState.forScreen(screen)
 
@@ -35,9 +33,8 @@ StyledWindow {
     readonly property real roundingScale: (RuntimeState.gameMode && GlobalConfig.utilities.gameMode.options["decoration:rounding"] === 0 ? 0 : 1) * (1 - fsTransitionProg)
     readonly property real shadowOpacity: 0.7 * (1 - fsTransitionProg)
     readonly property real borderLayoutThickness: hasFullscreen ? 0 : contentItem.Config.border.thickness
-    readonly property bool panelsAboveToplevels: !hasFullscreen || WlrLayershell.layer === WlrLayer.Overlay
 
-    property color surfaceColour: Colours.tPalette.surface
+    property color surfaceColour: Colours.tPalette.m3surface
 
     readonly property int dragMaskPadding: {
         if (focusGrab.active || panels.popouts.isDetached)
@@ -140,7 +137,7 @@ StyledWindow {
     StyledRect {
         anchors.fill: parent
         opacity: (root.screenState.session && !root.screenState.sessionHovered && Config.session.enabled) || panels.popouts.detachedMode !== "" ? 0.5 : 0
-        color: "black"
+        color: Colours.palette.m3scrim
 
         Behavior on opacity {
             Anim {
@@ -156,21 +153,98 @@ StyledWindow {
         layer.effect: MultiEffect {
             shadowEnabled: true
             blurMax: 15
-            shadowColor: Qt.alpha("black", Math.max(0, root.shadowOpacity))
+            shadowColor: Qt.alpha(Colours.palette.m3shadow, Math.max(0, root.shadowOpacity))
         }
 
-        PanelBlobs {
-            id: blobs
+        BlobGroup {
+            id: blobGroup
 
-            anchors.fill: parent
-            panels: panels
-            bar: bar
             color: root.surfaceColour
             smoothing: root.contentItem.Config.border.smoothing
-            deformScale: Config.appearance.deformScale
-            borderThickness: root.borderThickness
-            borderRounding: Config.border.rounding * root.roundingScale
-            sdfBorderOffset: root.sdfBorderOffset
+        }
+
+        BlobInvertedRect {
+            anchors.fill: parent
+            anchors.margins: -50 // Make border thicker to smooth out bulge from closed drawers
+            group: blobGroup
+            radius: Config.border.rounding * root.roundingScale
+            borderLeft: bar.implicitWidth - anchors.margins - root.sdfBorderOffset
+            borderRight: root.borderThickness - anchors.margins - root.sdfBorderOffset
+            borderTop: root.borderThickness - anchors.margins - root.sdfBorderOffset
+            borderBottom: root.borderThickness - anchors.margins - root.sdfBorderOffset
+        }
+
+        PanelBg {
+            id: dashBg
+
+            panel: panels.dashboard
+            deformAmount: 0.1
+        }
+
+        PanelBg {
+            id: launcherBg
+
+            panel: panels.launcher
+            deformAmount: 0.1
+        }
+
+        PanelBg {
+            id: sessionBg
+
+            panel: panels.sessionWrapper
+            deformAmount: 0.2
+            x: panels.sessionWrapper.x + panels.session.x + bar.implicitWidth
+            implicitWidth: panels.session.width
+        }
+
+        PanelBg {
+            id: sidebarBg
+
+            panel: panels.sidebar
+            deformAmount: 0.03
+            implicitHeight: panel.height * (1 / rawDeformMatrix.m22) + 2
+            exclude: panels.sidebar.offsetScale > 0.08 ? [] : [utilsBg]
+            bottomLeftRadius: Math.max(0, Math.min(1, panels.sidebar.offsetScale / 0.3)) * radius
+        }
+
+        PanelBg {
+            id: osdBg
+
+            panel: panels.osdWrapper
+            deformAmount: 0.25
+            x: panels.osdWrapper.x + panels.osd.x + bar.implicitWidth
+            implicitWidth: panels.osd.width
+        }
+
+        PanelBg {
+            id: notifsBg
+
+            panel: panels.notifications
+        }
+
+        PanelBg {
+            id: utilsBg
+
+            panel: panels.utilities
+            deformAmount: panels.sidebar.visible ? 0.1 : 0.15
+            exclude: panels.sidebar.offsetScale > 0.08 ? [] : [sidebarBg]
+            topLeftRadius: Math.max(0, Math.min(1, panels.sidebar.offsetScale / 0.3)) * radius
+        }
+
+        PanelBg {
+            id: popoutBg
+
+            // Extra width to prevent vertical movement deformation partially detaching panel from bar
+            property real extraWidth: panels.popouts.isDetached ? 0 : 0.2
+
+            panel: panels.popoutsWrapper
+            deformAmount: panels.popouts.isDetached ? 0.05 : panels.popouts.hasCurrent ? 0.15 : 0.1
+            x: panels.popoutsWrapper.x + panels.popouts.x + bar.implicitWidth - panels.popouts.width * extraWidth
+            implicitWidth: panels.popouts.width * (1 + extraWidth)
+
+            Behavior on extraWidth {
+                Anim {}
+            }
         }
     }
 
@@ -196,34 +270,33 @@ StyledWindow {
             screenState: root.screenState
             bar: bar
             borderThickness: root.borderThickness
-            fullscreen: root.hasFullscreen
 
-            utilities.horizontalStretch: (blobs.sidebar.rawDeformMatrix.m11 - 1) / 2 + 1
-            utilities.deformMatrix: blobs.utilities.rawDeformMatrix
+            utilities.horizontalStretch: (sidebarBg.rawDeformMatrix.m11 - 1) / 2 + 1
+            utilities.deformMatrix: utilsBg.rawDeformMatrix
 
             dashboard.transform: Matrix4x4 {
-                matrix: blobs.dashboard.deformMatrix
+                matrix: dashBg.deformMatrix
             }
             launcher.transform: Matrix4x4 {
-                matrix: blobs.launcher.deformMatrix
+                matrix: launcherBg.deformMatrix
             }
             session.transform: Matrix4x4 {
-                matrix: blobs.session.deformMatrix
+                matrix: sessionBg.deformMatrix
             }
             sidebar.transform: Matrix4x4 {
-                matrix: blobs.sidebar.deformMatrix
+                matrix: sidebarBg.deformMatrix
             }
             osd.transform: Matrix4x4 {
-                matrix: blobs.osd.deformMatrix
+                matrix: osdBg.deformMatrix
             }
             notifications.transform: Matrix4x4 {
-                matrix: blobs.notifications.deformMatrix
+                matrix: notifsBg.deformMatrix
             }
             utilities.transform: Matrix4x4 {
-                matrix: blobs.utilities.deformMatrix
+                matrix: utilsBg.deformMatrix
             }
             popouts.transform: Matrix4x4 {
-                matrix: blobs.popouts.deformMatrix
+                matrix: popoutBg.deformMatrix
             }
         }
 
@@ -241,9 +314,14 @@ StyledWindow {
         }
     }
 
-    InvertedCorners {
+    Loader {
         anchors.fill: parent
-        radius: Config.border.screenRounding * root.roundingScale
+        asynchronous: true
+        active: Config.border.screenRounding * root.roundingScale > 0
+
+        sourceComponent: ScreenCorners {
+            radius: Config.border.screenRounding * root.roundingScale
+        }
     }
 
     ShellState.ComponentRef {
@@ -268,5 +346,18 @@ StyledWindow {
         screen: root.screen
         slot: "panels"
         component: panels
+    }
+
+    component PanelBg: BlobRect {
+        required property Item panel
+        property real deformAmount: 0.15
+
+        group: blobGroup
+        x: panel.x + bar.implicitWidth
+        y: panel.y + root.borderThickness
+        implicitWidth: panel.width
+        implicitHeight: panel.height
+        radius: Tokens.rounding.extraLarge
+        deformScale: (deformAmount * Config.appearance.deformScale) / 10000
     }
 }

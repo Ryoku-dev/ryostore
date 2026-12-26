@@ -5,12 +5,9 @@ import QtQuick.Layouts
 import Quickshell
 import "../../config"
 import "../../port/i18n"
-import "../../port/models"
-import "../../port/core/Scheme"
 import "../../components"
 import "../../components/containers"
 import "../../components/effects"
-import "../../components/widgets/notifs"
 import "../../services"
 import "../../utils"
 
@@ -27,7 +24,7 @@ ColumnLayout {
     StyledText {
         Layout.fillWidth: true
         text: LockNotifs.list.length > 0 ? Tr.trN("%n notification", "%n notifications", LockNotifs.list.length) : Tr.tr("Notifications")
-        color: Colours.palette.outline
+        color: Colours.palette.m3outline
         font: Tokens.font.mono.builders.small.weight(Font.Medium).build()
         elide: Text.ElideRight
     }
@@ -58,7 +55,7 @@ ColumnLayout {
 
                     layer.enabled: true
                     layer.effect: Colouriser {
-                        colorizationColor: Colours.palette.outlineVariant
+                        colorizationColor: Colours.palette.m3outlineVariant
                         brightness: 1
                     }
                 }
@@ -66,7 +63,7 @@ ColumnLayout {
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: Config.lock.hideNotifs ? Tr.tr("Unlock for notifications") : Tr.tr("No notifications")
-                    color: Colours.palette.outlineVariant
+                    color: Colours.palette.m3outlineVariant
                     font: Tokens.font.mono.builders.large.weight(Font.Medium).build()
                 }
             }
@@ -79,8 +76,6 @@ ColumnLayout {
         }
 
         StyledListView {
-            id: list
-
             anchors.fill: parent
             visible: !Config.lock.hideNotifs
             spacing: Tokens.spacing.small
@@ -93,15 +88,7 @@ ColumnLayout {
                 }
             }
 
-            delegate: NotifGroupCard {
-                required property NotifGroup modelData
-
-                group: modelData
-                container: list
-                expanded: false
-                expandable: false
-                baseSurface: 1
-            }
+            delegate: NotifGroup {}
 
             add: Transition {
                 Anim {

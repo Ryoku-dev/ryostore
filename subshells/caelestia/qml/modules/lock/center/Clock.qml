@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../services"
 
@@ -24,7 +23,7 @@ Item {
 
         y: -root.calcTopOff(hourMetrics)
         text: Time.hourStr
-        color: Colours.palette.primary
+        color: Colours.palette.m3primary
         font: Tokens.font.headline.builders.large.scale(7 * root.centerScale).width(30).build()
 
         TextMetrics {
@@ -42,7 +41,7 @@ Item {
         y: -root.calcTopOff(minuteMetrics)
 
         text: Time.minuteStr
-        color: Colours.palette.secondary
+        color: Colours.palette.m3secondary
         font: Tokens.font.headline.builders.large.scale((Units.twelveHourClock ? 3.8 : 7) * root.centerScale).width(30).build()
 
         TextMetrics {
@@ -62,7 +61,7 @@ Item {
         asynchronous: true
 
         sourceComponent: StyledRect {
-            color: Colours.tPalette.surfaceContainerHigh
+            color: Colours.tPalette.m3surfaceContainerHigh
             radius: Tokens.rounding.large
 
             implicitWidth: minuteMetrics.tightBoundingRect.width
@@ -80,7 +79,7 @@ Item {
                 }
 
                 text: Time.amPmStr
-                color: Colours.palette.onSurface
+                color: Colours.palette.m3onSurface
                 font: Tokens.font.headline.builders.small.scale(2 * root.centerScale).width(30).build()
 
                 TextMetrics {

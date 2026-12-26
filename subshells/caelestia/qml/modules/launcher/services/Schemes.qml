@@ -4,7 +4,6 @@ import QtQuick
 import Quickshell
 import "../../../config"
 import "../../../port/state"
-import "../../../port/core/Scheme"
 import "../../../utils"
 import ".."
 
@@ -47,10 +46,9 @@ Searcher {
         required property var modelData
         readonly property string name: modelData.name
         readonly property string flavour: modelData.flavour
-        readonly property list<int> modes: modelData.modes
+        readonly property var colours: modelData.colours
 
         function onClicked(list: AppList): void {
-            Colours.setScheme(modelData.name, modelData.flavour);
             list.screenState.launcher = false;
             apply();
         }

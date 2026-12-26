@@ -2,14 +2,16 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import "../../../../port/components"
 import "../../../../config"
 import "../../../../port/i18n"
 import "../../../../port/models"
-import "../../../../port/core/Scheme"
 import "../../../../components"
 import "../../../../components/controls"
 import "../../../../components/filedialog"
+import "../../../../services"
+import "../../../../utils"
 import "../../common"
 
 PageBase {
@@ -42,8 +44,9 @@ PageBase {
                 FileDialog {
                     id: browseDialog
 
-                    title: Tr.tr("Select a wallpaper")
-                    filters: FileSystemModel.Images | FileSystemModel.Videos
+                    title: Tr.tr("Select an image")
+                    filterLabel: Tr.tr("Image files")
+                    filters: Images.validImageExtensions
                     onAccepted: path => {
                         Wallpapers.setWallpaper(path);
                         root.nState.closeSubPage();
@@ -61,7 +64,7 @@ PageBase {
                 verticalPadding: Tokens.padding.medium
                 type: IconTextButton.Tonal
                 onClicked: {
-                    Wallpapers.setRandom(); // TODO: add random
+                    Wallpapers.setRandom();
                     root.nState.closeSubPage();
                 }
             }
@@ -97,13 +100,13 @@ PageBase {
                 id: localWalls
 
                 model: {
-                    const walls = Wallpapers.model.entries;
-                    const baseDir = LibConfig.wallpapersDir;
+                    const walls = Wallpapers.list;
+                    const baseDir = Paths.wallsdir;
                     const categories = {};
                     const list = [];
                     for (const w of walls) {
                         if (w.parentDir !== baseDir) {
-                            const category = Wallpapers.categoryFor(w);
+                            const category = Wallpapers.getCategoryFor(w);
                             if (category && (!(category in categories) || categories[category].name.localeCompare(w.name) > 0))
                                 categories[category] = w;
                         } else {
@@ -129,15 +132,15 @@ PageBase {
                         if (!modelData)
                             return "";
 
-                        if (modelData.parentDir !== LibConfig.wallpapersDir) {
-                            const category = Wallpapers.categoryFor(modelData);
+                        if (modelData.parentDir !== Paths.wallsdir) {
+                            const category = Wallpapers.getCategoryFor(modelData);
                             return category.slice(0, 1).toUpperCase() + category.slice(1);
                         }
                         return modelData.name;
                     }
                     onClicked: {
-                        if (modelData.parentDir !== LibConfig.wallpapersDir) {
-                            root.nState.selectedWallpaperCategory = Wallpapers.categoryFor(modelData);
+                        if (modelData.parentDir !== Paths.wallsdir) {
+                            root.nState.selectedWallpaperCategory = Wallpapers.getCategoryFor(modelData);
                             root.nState.openSubPage(2); // Category page
                         } else {
                             Wallpapers.setWallpaper(modelData.path);
@@ -156,7 +159,7 @@ PageBase {
             visible: active
 
             sourceComponent: StyledRect {
-                color: Colours.tPalette.surfaceContainer
+                color: Colours.tPalette.m3surfaceContainer
                 radius: Tokens.rounding.extraLarge
                 implicitHeight: noWallsLayout.implicitHeight + Tokens.padding.extraExtraLarge * 2
 
@@ -169,14 +172,14 @@ PageBase {
                     MaterialIcon {
                         Layout.alignment: Qt.AlignHCenter
                         text: "hide_image"
-                        color: Colours.palette.outline
+                        color: Colours.palette.m3outline
                         fontStyle: Tokens.font.icon.extraLarge
                     }
 
                     StyledText {
                         Layout.alignment: Qt.AlignHCenter
                         text: Tr.tr("No local wallpapers found")
-                        color: Colours.palette.outline
+                        color: Colours.palette.m3outline
                         font: Tokens.font.title.small
                     }
                 }

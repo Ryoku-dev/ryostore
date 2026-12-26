@@ -5,7 +5,6 @@ import QtQuick.Layouts
 import Quickshell
 import "../../config"
 import "../../port/i18n"
-import "../../port/core/Scheme"
 import "../../components"
 import "../../components/containers"
 import "../../components/controls"
@@ -18,12 +17,12 @@ Item {
 
     required property Props props
     required property ScreenState screenState
-    readonly property int notifCount: Notifs.list.length
+    readonly property int notifCount: Notifs.list.reduce((acc, n) => n.closed ? acc : acc + 1, 0)
 
     anchors.fill: parent
     anchors.margins: Tokens.padding.medium
 
-    Component.onCompleted: Notifs.store.closePopups()
+    Component.onCompleted: Notifs.list.forEach(n => n.popup = false)
 
     Item {
         id: title
@@ -44,7 +43,7 @@ Item {
             opacity: root.notifCount > 0 ? 1 : 0
 
             text: root.notifCount
-            color: Colours.palette.outline
+            color: Colours.palette.m3outline
             font: Tokens.font.label.large
 
             Behavior on anchors.leftMargin {
@@ -68,7 +67,7 @@ Item {
 
             // TRANSLATORS: the count itself is rendered separately, immediately to the left
             text: root.notifCount > 0 ? Tr.trCtxN("notification", "notifications", root.notifCount, "notification count label, number shown separately") : Tr.tr("Notifications")
-            color: Colours.palette.outline
+            color: Colours.palette.m3outline
             font: Tokens.font.label.large
             elide: Text.ElideRight
         }
@@ -103,7 +102,7 @@ Item {
 
                     layer.enabled: true
                     layer.effect: Colouriser {
-                        colorizationColor: Colours.palette.outlineVariant
+                        colorizationColor: Colours.palette.m3outlineVariant
                         brightness: 1
                     }
                 }
@@ -111,7 +110,7 @@ Item {
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: Tr.tr("All up to date!")
-                    color: Colours.palette.outlineVariant
+                    color: Colours.palette.m3outlineVariant
                     font: Tokens.font.headline.builders.small.width(90).build()
                 }
             }
@@ -151,17 +150,18 @@ Item {
 
         repeat: true
         triggeredOnStart: true
-        interval: Math.max(15, Math.min(80, 69.8 - 12.3 * Math.log(Notifs.list.length)))
+        interval: Math.max(15, Math.min(80, 69.8 - 12.3 * Math.log(Notifs.notClosed.length)))
         onTriggered: {
-            const group = Notifs.groups[0];
-            if (!group) {
+            const first = Notifs.notClosed[0];
+            if (!first) {
                 stop();
                 return;
             }
 
+            const appName = first.appName;
             let cleared = 0;
-            for (const n of [...group.notifs]) {
-                n.dismiss();
+            for (const n of Notifs.notClosed.filter(n => n.appName === appName)) {
+                n.close();
                 cleared++;
                 if (cleared > 30) {
                     interval = 5;

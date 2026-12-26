@@ -5,7 +5,6 @@ import QtQuick.Layouts
 import Quickshell
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/controls"
 import "../../../services"
@@ -132,7 +131,7 @@ ColumnLayout {
         Layout.preferredWidth: 400
         implicitHeight: content.implicitHeight + Tokens.padding.extraLargeIncreased
         radius: Tokens.rounding.large
-        color: Colours.tPalette.surfaceContainer
+        color: Colours.tPalette.m3surfaceContainer
         visible: root.shouldBeVisible || root.isClosing
         opacity: root.shouldBeVisible && !root.isClosing ? 1 : 0
         scale: root.shouldBeVisible && !root.isClosing ? 1 : 0.7
@@ -205,7 +204,7 @@ ColumnLayout {
                     }
                     return Tr.tr("Unknown network");
                 }
-                color: Colours.palette.outline
+                color: Colours.palette.m3outline
                 font: Tokens.font.body.small
             }
 
@@ -253,7 +252,7 @@ ColumnLayout {
                     }
                     return "";
                 }
-                color: connectButton.hasError ? Colours.palette.error : Colours.palette.onSurfaceVariant
+                color: connectButton.hasError ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
                 font: Tokens.font.body.builders.small.weight(Font.Normal).build()
                 wrapMode: Text.WordWrap
                 Layout.maximumWidth: parent.width - Tokens.padding.extraLargeIncreased
@@ -341,16 +340,16 @@ ColumnLayout {
                 StyledRect {
                     anchors.fill: parent
                     radius: Tokens.rounding.large
-                    color: passwordContainer.activeFocus ? Qt.lighter(Colours.tPalette.surfaceContainer, 1.05) : Colours.tPalette.surfaceContainer
+                    color: passwordContainer.activeFocus ? Qt.lighter(Colours.tPalette.m3surfaceContainer, 1.05) : Colours.tPalette.m3surfaceContainer
                     border.width: passwordContainer.activeFocus || connectButton.hasError ? 4 : (root.shouldBeVisible ? 1 : 0)
                     border.color: {
                         if (connectButton.hasError) {
-                            return Colours.palette.error;
+                            return Colours.palette.m3error;
                         }
                         if (passwordContainer.activeFocus) {
-                            return Colours.palette.primary;
+                            return Colours.palette.m3primary;
                         }
-                        return root.shouldBeVisible ? Colours.palette.outline : "transparent";
+                        return root.shouldBeVisible ? Colours.palette.m3outline : "transparent";
                     }
 
                     Behavior on border.color {
@@ -378,7 +377,7 @@ ColumnLayout {
 
                     anchors.centerIn: parent
                     text: Tr.tr("Password")
-                    color: Colours.palette.outline
+                    color: Colours.palette.m3outline
                     font: Tokens.font.mono.medium
                     opacity: passwordContainer.passwordBuffer ? 0 : 1
 
@@ -412,7 +411,7 @@ ColumnLayout {
                         implicitWidth: implicitHeight
                         implicitHeight: charList.implicitHeight
 
-                        color: Colours.palette.onSurface
+                        color: Colours.palette.m3onSurface
                         radius: Tokens.rounding.medium / 2
 
                         opacity: 0
@@ -480,8 +479,8 @@ ColumnLayout {
 
                     Layout.fillWidth: true
                     Layout.minimumHeight: Tokens.font.body.medium.pointSize + Tokens.padding.medium * 2
-                    inactiveColour: Colours.palette.secondaryContainer
-                    inactiveOnColour: Colours.palette.onSecondaryContainer
+                    inactiveColour: Colours.palette.m3secondaryContainer
+                    inactiveOnColour: Colours.palette.m3onSecondaryContainer
                     text: Tr.trCtx("Cancel", "button")
 
                     onClicked: root.closeDialog()
@@ -495,8 +494,8 @@ ColumnLayout {
 
                     Layout.fillWidth: true
                     Layout.minimumHeight: Tokens.font.body.medium.pointSize + Tokens.padding.medium * 2
-                    inactiveColour: Colours.palette.primary
-                    inactiveOnColour: Colours.palette.onPrimary
+                    inactiveColour: Colours.palette.m3primary
+                    inactiveOnColour: Colours.palette.m3onPrimary
                     text: Tr.tr("Connect")
                     enabled: passwordContainer.passwordBuffer.length > 0 && !connecting
 

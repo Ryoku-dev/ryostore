@@ -6,7 +6,6 @@ import "../../../../port/hyprland"
 import "../../../../port/core"
 import "../../../../port/components"
 import "../../../../config"
-import "../../../../port/core/Scheme"
 import "../../../../components"
 import "../../../../components/effects"
 import "../../../../services"
@@ -166,7 +165,7 @@ Item {
             activeWsAddress: root.activeSpecialAddress
             ws: modelData
             monitor: root.monitor
-            offMonitorColour: Colours.palette.outline
+            offMonitorColour: Colours.palette.m3outline
             displayType: Config.bar.workspaces.specialDisplayType
             showWindows: Config.bar.workspaces.showWindowsOnSpecialWorkspaces
             iconRules: GlobalConfig.bar.workspaces.specialWorkspaceIcons
@@ -192,8 +191,8 @@ Item {
         sourceComponent: ActiveIndicator {
             activeWs: root.activeWs
             mask: view
-            color: Colours.palette.tertiary
-            contentColour: Colours.palette.onTertiary
+            color: Colours.palette.m3tertiary
+            contentColour: Colours.palette.m3onTertiary
         }
     }
 

@@ -4,9 +4,7 @@ import QtQuick
 import Quickshell
 import "../../port/components"
 import "../../config"
-import "../../port/models"
 import "../../components"
-import "../../components/widgets/notifs"
 import "../../services"
 
 LazyListView {
@@ -38,26 +36,25 @@ LazyListView {
     removeDuration: Tokens.anim.durations.normal
 
     model: ScriptModel {
-        values: [...Notifs.groups]
+        values: {
+            const map = new Map();
+            for (const n of Notifs.notClosed)
+                map.set(n.appName, null);
+            for (const n of Notifs.list)
+                map.set(n.appName, null);
+            return [...map.keys()];
+        }
     }
 
     delegate: Component {
-        NotifSwipeArea {
+        MouseArea {
             id: notif
 
             required property int index
-            required property NotifGroup modelData
+            required property string modelData
 
-            readonly property bool closed: card.notifs.length === 0
-
-            function toggleExpand(expand: bool): void {
-                if (expand) {
-                    if (!expanded)
-                        root.props.expandedNotifs.push(modelData.appName);
-                } else if (expanded) {
-                    root.props.expandedNotifs.splice(root.props.expandedNotifs.indexOf(modelData.appName), 1);
-                }
-            }
+            readonly property bool closed: notifInner.notifCount === 0
+            property int startY
 
             function closeAll(): void {
                 clearTimer.start();
@@ -73,23 +70,34 @@ LazyListView {
             opacity: lazy.removing || closed || lazy.adding ? 0 : 1
             scale: lazy.removing || closed ? 0.6 : lazy.adding ? 0 : 1
 
-            expanded: root.props.expandedNotifs.includes(modelData.appName)
+            hoverEnabled: true
+            cursorShape: pressed ? Qt.ClosedHandCursor : undefined
+            acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+            preventStealing: true
             enabled: !closed
 
-            onClosedChanged: {
-                if (closed)
-                    slideOut.start();
+            drag.target: this
+            drag.axis: Drag.XAxis
+
+            onPressed: event => {
+                startY = event.y;
+                if (event.button === Qt.RightButton)
+                    notifInner.toggleExpand(!notifInner.expanded);
+                else if (event.button === Qt.MiddleButton)
+                    closeAll();
             }
-            onRequestExpand: expand => toggleExpand(expand)
-            onSwiped: closeAll()
-            onDismissed: closeAll()
-
-            Anim {
-                id: slideOut
-
-                target: notif
-                property: "x"
-                to: notif.x >= 0 ? notif.width : -notif.width
+            onPositionChanged: event => {
+                if (pressed) {
+                    const diffY = event.y - startY;
+                    if (Math.abs(diffY) > Config.notifs.expandThreshold)
+                        notifInner.toggleExpand(diffY > 0);
+                }
+            }
+            onReleased: event => {
+                if (Math.abs(x) < width * Config.notifs.clearThreshold)
+                    x = 0;
+                else
+                    closeAll();
             }
 
             Timer {
@@ -99,27 +107,24 @@ LazyListView {
                 repeat: true
                 triggeredOnStart: true
                 onTriggered: {
-                    const notifs = [...notif.modelData.notifs];
+                    const notifs = Notifs.notClosed.filter(n => n.appName === notif.modelData);
                     if (notifs.length === 0) {
                         stop();
                         return;
                     }
 
                     for (const n of notifs.slice(0, 30))
-                        n.dismiss();
+                        n.close();
                 }
             }
 
-            NotifGroupCard {
-                id: card
+            NotifGroup {
+                id: notifInner
 
-                group: notif.modelData
+                modelData: notif.modelData
+                props: root.props
                 container: root.container
-                expanded: notif.expanded
-                baseLayer: 1
-                onRequestExpand: expand => notif.toggleExpand(expand)
-                onSwiped: notif => notif.dismiss()
-                onLinkActivated: root.screenState.sidebar = false
+                screenState: root.screenState
             }
 
             Behavior on y {
@@ -135,6 +140,10 @@ LazyListView {
             }
 
             Behavior on scale {
+                Anim {}
+            }
+
+            Behavior on x {
                 Anim {}
             }
         }

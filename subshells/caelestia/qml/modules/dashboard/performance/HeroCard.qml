@@ -3,9 +3,9 @@ import QtQuick.Layouts
 import "../../../port/shapes"
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/controls"
+import "../../../services"
 import "../../../utils"
 
 StyledRect {
@@ -18,7 +18,7 @@ StyledRect {
     required property real usage
     required property real temperature
 
-    color: Colours.tPalette.surfaceContainer
+    color: Colours.tPalette.m3surfaceContainer
     radius: Tokens.rounding.extraLarge
 
     implicitWidth: Tokens.sizes.dashboard.perfHeroCardWidth
@@ -69,7 +69,7 @@ StyledRect {
             Layout.fillWidth: true
             text: root.subLabel
             font: Tokens.font.body.small
-            color: Colours.palette.onSurfaceVariant
+            color: Colours.palette.m3onSurfaceVariant
             elide: Text.ElideRight
         }
     }
@@ -89,7 +89,7 @@ StyledRect {
             MaterialIcon {
                 Layout.topMargin: Math.round(fontInfo.pointSize * 0.08)
                 text: "thermometer" // Material Symbols has no thermometer_alert
-                color: root.temperature > 90 ? Colours.palette.error : root.accent
+                color: root.temperature > 90 ? Colours.palette.m3error : root.accent
                 fontStyle: Tokens.font.icon.medium
                 fill: 1
             }
@@ -116,7 +116,7 @@ StyledRect {
         anchors.margins: Tokens.padding.medium
 
         implicitSize: Tokens.sizes.dashboard.perfUsageShapeSize
-        color: Colours.palette.secondaryContainer
+        color: Colours.palette.m3secondaryContainer
         shape: {
             if (root.usage >= 0.8)
                 return MaterialShape.SoftBurst;
@@ -137,7 +137,7 @@ StyledRect {
 
             // TRANSLATORS: labels the CPU or GPU utilisation percentage shown below it
             text: Tr.trCtx("Usage", "resource usage")
-            color: Colours.palette.onSurfaceVariant
+            color: Colours.palette.m3onSurfaceVariant
             font: Tokens.font.body.small
         }
 
