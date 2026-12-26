@@ -1158,7 +1158,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "26c6f5b571b90bf28882c670afe0e5a57f8f8739cad40fc06b52a8333aa0c965",
+      "sha256": "512c3fd6da8e332cb641a4c420dd2dee684844d723628ceaf93ae84075228f75",
       "size": 6151,
       "source": "item.toml"
     },
@@ -9166,8 +9166,8 @@
       "destination": "qml/inir/modules/iris/components/IrisNetworkList.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d2f0ddf8ca2f4ffbcee2c8c9f0d8dee40a50f6f6e2f6442555dbcb19cab4be85",
-      "size": 9162,
+      "sha256": "ebbbd0b432119e77938b6263f7eb8e1418a8b83c481b6d9cca473ebdf6f4524c",
+      "size": 10895,
       "source": "qml/inir/modules/iris/components/IrisNetworkList.qml"
     },
     {
@@ -14318,7 +14318,7 @@
   "id": "iris",
   "parts": {
     "bar": {
-      "bytes": 20613292,
+      "bytes": 20615025,
       "files": [
         "qml/components/bar/iris/Main.qml",
         "qml/inir/VERSION",
@@ -15733,7 +15733,7 @@
       ]
     },
     "desktop": {
-      "bytes": 50280416,
+      "bytes": 50282149,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/iris-angel-light.json",
@@ -17077,7 +17077,7 @@
       ]
     },
     "sidebar/iris-control-center": {
-      "bytes": 19291912,
+      "bytes": 19293645,
       "files": [
         "qml/components/sidebar/iris-control-center/Main.qml",
         "qml/inir/modules/common/models/quickToggles/AntiFlashbangToggle.qml",
@@ -29554,5 +29554,5 @@
       "windowClose"
     ]
   },
-  "version": "3.0.5"
+  "version": "3.0.6"
 }
