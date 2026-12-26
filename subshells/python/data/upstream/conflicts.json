@@ -1581,16 +1581,6 @@
     },
     {
       "items": [
-        "IPC target updater in src/quickshell/singletons/system/Updater.qml",
-        "IPC target timer in qml/singletons/system/FocusTimer.qml"
-      ],
-      "kind": "shortcut",
-      "path": "data/keybindings.json",
-      "reason": "2 new global shortcut or IPC name(s) need a decision",
-      "target": "data/keybindings.json"
-    },
-    {
-      "items": [
         "formatGb (used by qml/guide/AboutTab.qml, qml/quickactions/actions/SystemUsage.qml, qml/widgets/faces/usage/UsageFaceBase.qml and more)"
       ],
       "kind": "adapter",
@@ -1648,6 +1638,29 @@
       "path": "src/quickshell/singletons/theme/ThemeBackend.qml",
       "reason": "the Ryoku adapter lacks 2 member(s) that merged files now use",
       "target": "qml/singletons/theme/ThemeBackend.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "src/quickshell/bar/BarModule.qml",
+      "places": [
+        {
+          "line": 29,
+          "upstream": "    property real maxLength: Infinity\n    readonly property real barOpacity: ThemeBackend.elementOpacity\n",
+          "was": "    readonly property real barOpacity: ThemeBackend.elementOpacity\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/bar/BarModule.qml"
+    },
+    {
+      "items": [
+        "IPC target updater in src/quickshell/singletons/system/Updater.qml",
+        "IPC target timer in qml/singletons/system/FocusTimer.qml"
+      ],
+      "kind": "shortcut",
+      "path": "data/keybindings.json",
+      "reason": "2 new global shortcut or IPC name(s) need a decision",
+      "target": "data/keybindings.json"
     }
   ],
   "schema": 1

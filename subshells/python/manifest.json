@@ -1558,16 +1558,16 @@
       "destination": "data/upstream/UPDATE.md",
       "install": true,
       "mode": "0644",
-      "sha256": "e28a645aa70f456bc631d75db8ff5b304209e6135be3d5845d2430517f7df67e",
-      "size": 43551,
+      "sha256": "230247c3faca03411c480bce243cc6f3b41a72297b6c61ffd9854a953cd7764c",
+      "size": 34497,
       "source": "data/upstream/UPDATE.md"
     },
     {
       "destination": "data/upstream/conflicts.json",
       "install": true,
       "mode": "0644",
-      "sha256": "db5f085979655a9670c3596b68d2e86d8f46e292eaad50efa4aa01c465441631",
-      "size": 272212,
+      "sha256": "34d97c5d8ca4dbe04541281331268bae2c71f322214d4953516d9e9712d47975",
+      "size": 272698,
       "source": "data/upstream/conflicts.json"
     },
     {
@@ -1590,8 +1590,8 @@
       "destination": "data/upstream/credits.json",
       "install": true,
       "mode": "0644",
-      "sha256": "56d1477d45956eeb9bede504f7feef78a2046f094a7d759baab4e5843e272f7a",
-      "size": 107635,
+      "sha256": "6d669eed891800cdadc21b444c458c2d4d670d1dedb266c286b8f24b66c9a65b",
+      "size": 109054,
       "source": "data/upstream/credits.json"
     },
     {
@@ -1606,7 +1606,7 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "917fa91ee9da3692e0eb59066122ef0fead8b1a512818531bf8fe2155c3db771",
+      "sha256": "f6f738e4eb72f58d8c135625b4ca4ce6ae86ffab6b8377284ae9007767803aaf",
       "size": 41796,
       "source": "data/upstream/integration.json"
     },
@@ -1614,16 +1614,16 @@
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "24fdf6130f321ae3a06dd03f7ef23ece26036cd9f71f0a7211640b3b1f8bfe0d",
-      "size": 328259,
+      "sha256": "9dae2000c82c4b9575fb336ffd87d014612561637b2ce1ece0a390274eb244ab",
+      "size": 328952,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "data/upstream/report.json",
       "install": true,
       "mode": "0644",
-      "sha256": "90a2f7aa9c12f8ddf57a7374633e27ac2df8379561ee36e02e2a362e4dad88fc",
-      "size": 613690,
+      "sha256": "359438ea816629a76b4382fe6941339a134dd22ed528b15c375d71d4aaf34a7d",
+      "size": 286951,
       "source": "data/upstream/report.json"
     },
     {
@@ -4062,8 +4062,8 @@
       "destination": "qml/bar/BarLayout.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7961a7990a3be6b83adabddf70b0f2a3f03897c39200ed26940a7381248f1fb7",
-      "size": 34015,
+      "sha256": "48778efa6eb837b8db73466df4b6aeb9cecb0bfbca3f462eb1874f464f9a32e4",
+      "size": 34789,
       "source": "qml/bar/BarLayout.qml"
     },
     {
@@ -4486,32 +4486,32 @@
       "destination": "qml/bar/faces/workspaces/MorphFace.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d3009d1d2979ca84bf06c0accb20cc8ead7b2c7b862a4d3c907b99fb89251db6",
-      "size": 13074,
+      "sha256": "7d300a50395ef69522fbf9158c5897be3d41db3da392ef95f9be1d5fffcb8650",
+      "size": 13131,
       "source": "qml/bar/faces/workspaces/MorphFace.qml"
     },
     {
       "destination": "qml/bar/faces/workspaces/NumbersFace.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "94c58a3e9ffc01dbe04511b37fa887ec62c076a6538e3045cdc70fd01317f570",
-      "size": 4772,
+      "sha256": "710f9d1b42fe5ffaa63fea84168cba23242c43f07a0f8a47fb07686e09feff18",
+      "size": 4831,
       "source": "qml/bar/faces/workspaces/NumbersFace.qml"
     },
     {
       "destination": "qml/bar/faces/workspaces/PacmanFace.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ac659c387226e284b2d04f17e7aad63aa62e6ed098bda15cca50a9636f6c39ad",
-      "size": 10550,
+      "sha256": "59df09ec55000ab23fdad08ce8fa69b6bae8aa011cbb1f8d5d2581c9023df262",
+      "size": 10607,
       "source": "qml/bar/faces/workspaces/PacmanFace.qml"
     },
     {
       "destination": "qml/bar/faces/workspaces/PillsFace.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b63f6b3e1719e9a84a2b1b005432f7c9fd5678950b584e5aa722126b0adb3a48",
-      "size": 4998,
+      "sha256": "79b78f826f2c3a281f41a6d608fd486daf10ee8178c40056fa04712a1a489288",
+      "size": 5057,
       "source": "qml/bar/faces/workspaces/PillsFace.qml"
     },
     {
@@ -4534,8 +4534,8 @@
       "destination": "qml/bar/faces/workspaces/TraceFace.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9315f7f959dea2cf6ed95f7adf15b9bbc4e850fe3104d27d91b16a0bab5503f2",
-      "size": 15053,
+      "sha256": "cfdd49687fa3c15025835da0ee0e2aff09bd3bab40981229bc94c567da7953d5",
+      "size": 15029,
       "source": "qml/bar/faces/workspaces/TraceFace.qml"
     },
     {
@@ -4550,8 +4550,8 @@
       "destination": "qml/bar/faces/workspaces/WorkspacesFace.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "46427107347bc9647f8701cbf5cc78b3480b52b52a6b02dc5233c79bd4b72bad",
-      "size": 6756,
+      "sha256": "5a5590a9d7e8997f652a287cbf22fb0782df9b25130715270d3c807b1c97f782",
+      "size": 8142,
       "source": "qml/bar/faces/workspaces/WorkspacesFace.qml"
     },
     {
@@ -10022,7 +10022,7 @@
   "id": "python",
   "parts": {
     "bar": {
-      "bytes": 71252958,
+      "bytes": 71255326,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -10628,7 +10628,7 @@
       ]
     },
     "clipboard/python-clipboard": {
-      "bytes": 71288422,
+      "bytes": 71290016,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -11917,7 +11917,7 @@
       ]
     },
     "desktop": {
-      "bytes": 89782374,
+      "bytes": 89451547,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/python-alexandrite.json",
@@ -13063,7 +13063,7 @@
       ]
     },
     "desktopWidgets/python": {
-      "bytes": 71240144,
+      "bytes": 71241738,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -13691,7 +13691,7 @@
       ]
     },
     "dock/python": {
-      "bytes": 71187663,
+      "bytes": 71189257,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -14291,7 +14291,7 @@
       ]
     },
     "launcher/python": {
-      "bytes": 71662496,
+      "bytes": 71664090,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -14905,7 +14905,7 @@
       ]
     },
     "notification/python-notifications": {
-      "bytes": 71190740,
+      "bytes": 71192334,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -15506,7 +15506,7 @@
       ]
     },
     "osd/python-osd": {
-      "bytes": 71189584,
+      "bytes": 71191178,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -16107,7 +16107,7 @@
       ]
     },
     "polkit/python-polkit": {
-      "bytes": 71195750,
+      "bytes": 71197344,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -17280,7 +17280,7 @@
       ]
     },
     "sidebar/python-syspanel": {
-      "bytes": 71189699,
+      "bytes": 71191293,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -17881,7 +17881,7 @@
       ]
     },
     "wallpaperPicker/python-wallpapers": {
-      "bytes": 73533106,
+      "bytes": 73534700,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",

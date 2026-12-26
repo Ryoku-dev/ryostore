@@ -1,32 +1,16 @@
 ## Upstream update: python
 
-- [ilyamiro/serpantinum](https://github.com/ilyamiro/serpantinum): [492ed93fbf57 → b7a5dbccc7ac](https://github.com/ilyamiro/serpantinum/compare/492ed93fbf57f8d4d0cf8a30ff07c51e97010511...b7a5dbccc7ac7a46183e669310bd9b82f13116f7)
+- [ilyamiro/serpantinum](https://github.com/ilyamiro/serpantinum): [b7a5dbccc7ac → d458d5eeb170](https://github.com/ilyamiro/serpantinum/compare/b7a5dbccc7ac7a46183e669310bd9b82f13116f7...d458d5eeb170a6ed1d4669719fdb27a7cd47acb9)
 
-**3 things Ryoku does not ship, 12 decisions, 177 places to merge by hand in 83 files, 5 problems to fix.** 361 port files touched, 33 overlaps settled by the bot.
+**0 things Ryoku does not ship, 12 decisions, 178 places to merge by hand in 84 files, 5 problems to fix.** 9 port files touched, 0 overlaps settled by the bot.
 
 ### Needs something Ryoku does not ship
 
-Ryoku's packages do not install these, so a fresh install can lack them. Leave the part out, make it work without (`docs/shells.md`), or ask for the package in the desktop first.
-
-- [ ] programs `audio_ctl`, `serpantinum-audio`, used by qml/media/equalizer.sh
-- [ ] program `serpantinum-core`, used by qml/notifications/NotificationManager.qml, qml/singletons/audio/Lyrics.qml
+Nothing new: no QML module, program, Python package or service this port did not already use.
 
 ### What changes for people
 
-- style and accent color settings for the privacy indicator
-- privacy indicator module showing which apps use the camera and microphone (#741)
-- show download progress in the preset install popup
-- show caps lock, num lock, airplane mode and keyboard layout in the vertical OSD
-- describe the temperature slider as night warmth in auto mode in every language
-- keep the temperature slider visible in auto mode so the night temperature can be adjusted
-- show a compact Serpantinum logo in the fastfetch theme
-- delete user presets on ban and add admin ban UI
-- add 2.7.4 release notes
-- add translated --help to every command that never runs the command
-- add timer, stopwatch and pomodoro CLI commands
-- add hand-drawn Christmas decorations to the homepage logo
-- ... and 55 more. The full list is in `data/upstream/report.json`.
-- Plus 154 fixes, such as: refresh the GitHub widget when it comes into view with data over an hour old
+- Plus 3 fixes, such as: stop two settings writes at once from corrupting settings.json
 
 ### Decide
 
@@ -140,6 +124,7 @@ When a file is right, run `python3 tools/upstream.py resolve python <file>`; it 
 - [ ] `qml/widgets/faces/usage/UsageFaceBase.qml`: line 42
 - [ ] `qml/widgets/faces/usage/UsageFaceCircleBase.qml`: line 40
 - [ ] `qml/widgets/faces/user/UserFaceMaterial.qml`: line 28, 61
+- [ ] `qml/bar/BarModule.qml`: line 29
 
 <details>
 <summary>What upstream changed at each place</summary>
@@ -502,6 +487,243 @@ Line 22:
 +    readonly property bool isCircleStyle: volStyle === "circle" || isWaveStyle
 ```
 
+`qml/bar/faces/wifi/WifiFace.qml`
+
+Line 34:
+
+```diff
+     property var wifiDevice: null
++    property var connectedNetwork: null
++    property bool _updateQueued: false
++
++    function scheduleUpdate() {
++        if (root._updateQueued) return;
++        root._updateQueued = true;
++        Qt.callLater(root._flushUpdate);
++    }
++
++    function _flushUpdate() {
++        root._updateQueued = false;
++        root.updateNetworkData();
++    }
+ 
+         if (!isWifiEnabled) {
++            if (root.connectedNetwork !== null) root.connectedNetwork = null;
+             wifiSsid = "";
+         }
++        if (root.connectedNetwork !== connectedNet) root.connectedNetwork = connectedNet;
+ 
+             ignoreUnknownSignals: true
+-            function onWifiEnabledChanged() { root.updateNetworkData(); }
++            function onWifiEnabledChanged() { root.scheduleUpdate(); }
+             function onDevicesChanged() {
+                 root.findDevices();
+-                root.updateNetworkData();
++                root.scheduleUpdate();
+             }
+                 root.findDevices();
+-                root.updateNetworkData();
++                root.scheduleUpdate();
+             }
+                 root.findDevices();
+-                root.updateNetworkData();
++                root.scheduleUpdate();
+             }
+                 root.findDevices();
+-                root.updateNetworkData();
++                root.scheduleUpdate();
+...
+```
+
+`qml/calendar/CalendarPopup.qml`
+
+```diff
+-    Rectangle {
+-        anchors.fill: parent
+-        radius: window.panelRadius
+-        topLeftRadius: window.cornerTopLeft
+-        topRightRadius: window.cornerTopRight
+-        bottomLeftRadius: window.cornerBottomLeft
+-        bottomRightRadius: window.cornerBottomRight
+-        color: window.backgroundColor
+-        clip: true
+-
+-        Blob {
+-            fx: 0.75; fy: 0.3; sizeFactor: 0.5; strength: 0.012
+-            rangeX: window.s(260); rangeY: window.s(150); period: 30000
+-            color: window.heroHex
+-        }
++    Component {
++        id: bodyComp
+```
+
+```diff
+-        }
+-
+-        GridLayout {
+-            anchors.fill: parent
+-            anchors.margins: window.vertical ? window.s(20) : window.s(28)
+-            columns: window.vertical ? 1 : 3
+-            rowSpacing: window.s(16)
+-            columnSpacing: window.s(24)
+-
+-            Rectangle {
+-                id: calendarRect
+-                Layout.row: window.vertical ? 2 : 0
+-                Layout.column: 0
+-                Layout.fillWidth: window.vertical
+-                Layout.preferredWidth: window.s(270)
+-                Layout.preferredHeight: window.vertical ? window.s(290) : window.s(330)
+-                Layout.alignment: Qt.AlignVCenter
+-                color: calendarGlass.active ? "transparent" : (Festive.decorations ? Qt.alpha(Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.16)), 0.28) :
+-                radius: window.calendarCardRadius
+-
+-                opacity: window.introCalendar
+-                transform: Translate { x: -window.s(40) * (1.0 - window.introCalendar) }
+```
+
+```diff
+-                    Item {
+-                        id: hourClip
+-                        readonly property real edgeRoom: window.s(14)
+-                        anchors.fill: parent
+-                        anchors.topMargin: -edgeRoom
+-                        anchors.bottomMargin: -edgeRoom
+-                        anchors.leftMargin: -edgeRoom * Math.max(0, Math.min(1, 1 - window.stripPos))
+-                        anchors.rightMargin: -edgeRoom * Math.max(0, Math.min(1, window.stripPos - (window.stripSlots.length - window.hourCount) + 1))
+-                        clip: true
+-
+-                    Row {
+-                        id: hourRow
+-                        y: Math.round((hourStrip.height - height) / 2) - hourClip.y
+-                        x: hourStrip.pad - window.stripPos * hourStrip.pillStep - hourClip.x
+-                        spacing: window.s(6)
+-
+-                        Repeater {
+-                            model: window.stripSlots
+-
+-                            delegate: Item {
+-                                id: hourPill
+-                                readonly property bool isHighlighted: index === window.liveHourIndex
+-
+-                                property real hoverScale: hrMa.containsMouse && !isHighlighted ? 1.04 : 1.0
+-                                Behavior on hoverScale { NumberAnimation { duration: 150 } }
+-
+-                                anchors.verticalCenter: parent.verticalCenter
+-                                width: window.s(46)
+-                                height: window.s(78)
+-                                z: isHighlighted ? 1 : 0
+-                                readonly property real arc: Math.max(-1.3, Math.min(1.3,
+-                                    (x + width / 2 - (window.stripPos * hourStrip.pillStep + (hourStrip.width / 2 - hourStrip.pad))) / (hourStrip.width / 2)))
+-                                readonly property real emphasis: Math.max(0, 1 - Math.abs(index - window.liveHourIndex) / 5)
+-                                scale: (isHighlighted ? 1.08 + 0.12 * window.focusStrength : 1.0 - (1.0 - (0.84 + 0.14 * emphasis)) * window.focusStrength) * hoverScale
+-                                opacity: isHighlighted ? 1.0 : 0.85 - (0.85 - (0.35 + 0.5 * emphasis)) * window.focusStrength
+-                                rotation: -arc * 9 + window.stripSpin
+-                                transform: Translate { y: (0.5 - hourPill.arc * hourPill.arc) * window.s(14) }
+-
+-                                Rectangle {
+-                                    anchors.fill: parent
+...
+```
+
+```diff
+                             Rectangle {
+-                                id: dayCell
+-                                Layout.fillWidth: true
+-                                Layout.fillHeight: true
+-                                Layout.preferredWidth: 1
++                                id: dayHighlight
++                                readonly property Item currentItem: dayRepeater.count > 0 ? dayRepeater.itemAt(Math.min(window.targetWeatherView, dayRepeater.count - 1)) : null
++                                property real targetLeft: currentItem ? currentItem.x : 0
++                                property real targetRight: currentItem ? currentItem.x + currentItem.width : 0
++                                property real actualLeft: targetLeft
++                                property real actualRight: targetRight
++                                property int prevIdx: window.targetWeatherView
++                                property int curIdx: window.targetWeatherView
++
++                                onCurIdxChanged: {
++                                    if (curIdx > prevIdx) { dayRightAnim.duration = 200; dayLeftAnim.duration = 350; }
++                                    else if (curIdx < prevIdx) { dayLeftAnim.duration = 200; dayRightAnim.duration = 350; }
++                                    prevIdx = curIdx;
++                                }
+```
+
+```diff
+-                            ClickButton {
+-                                Layout.fillWidth: true
+-                                Layout.preferredWidth: 1
+-                                Layout.preferredHeight: window.s(40)
+-                                cornerRadius: window.s(9)
+-                                horizontalPadding: window.s(8)
++                                ClickButton {
++                                    Layout.fillWidth: true
++                                    Layout.preferredWidth: 1
++                                    Layout.preferredHeight: window.s(40)
++                                    cornerRadius: window.s(9)
++                                    horizontalPadding: window.s(8)
+ 
+-                                buttonIcon: index === 0 ? "" : index === 1 ? "" : index === 2 ? "" : ""
+-                                buttonText: window.offline ? "--" : window.targetDayData ? (
+-                                    index === 0 ? window.targetDayData.wind + (Weather.unit === "imperial" ? "mph" : "m/s") :
+-                                    index === 1 ? window.targetDayData.humidity + "%" :
+-                                    index === 2 ? window.targetDayData.pop + "%" :
+-                                    window.targetDayData.feels_like + "°"
+-                                ) : ""
+-                                subText: index === 0 ? I18n.t("calendar.weather.wind") : index === 1 ? I18n.t("calendar.weather.humid") : index === 2 ? I18n.t("calendar.weather.rain") : I18n.t("calen
++                                    buttonIcon: index === 0 ? "" : index === 1 ? "" : index === 2 ? "" : ""
++                                    buttonText: window.offline ? "--" : window.targetDayData ? (
++                                        index === 0 ? window.targetDayData.wind + " " + (Weather.unit === "imperial" ? I18n.t("widgets.weather.mph", "mph") : I18n.t("widgets.weather.kmh", "km/h")) :
++                                        index === 1 ? window.targetDayData.humidity + "%" :
++                                        index === 2 ? window.targetDayData.pop + "%" :
++                                        window.targetDayData.feels_like + "°"
++                                    ) : ""
++                                    subText: index === 0 ? I18n.t("calendar.weather.wind") : index === 1 ? I18n.t("calendar.weather.humid") : index === 2 ? I18n.t("calendar.weather.rain") : I18n.t("c
+ 
+-                                iconFontSize: window.s(14)
+-                                textFontSize: window.s(11.5)
++                                    iconFontSize: window.s(14)
++                                    textFontSize: window.s(11.5)
+```
+
+`qml/dock/PythonDock.qml`
+
+Line 35:
+
+```diff
+     Connections {
+-        target: (typeof Config !== "undefined") ? Config : null
+-        function onSettingsLoaded() { dockRoot.configRevision++; }
++        target: Config
+         function onDataReadyChanged() { dockRoot.configRevision++; }
+```
+
+Line 40:
+
+```diff
+         let dummy = configRevision;
+-        if (typeof Config !== "undefined" && Config.dataReady === false) return false;
+-        if (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.dock && Config.rawSettings.dock.enabled !== undefined) {
++        if (Config.dataReady === false) return false;
++        if (Config.rawSettings && Config.rawSettings.dock && Config.rawSettings.dock.enabled !== undefined) {
+             return Boolean(Config.rawSettings.dock.enabled);
+```
+
+Line 858:
+
+```diff
+                     Scope {
+-                        DockExclusionWindow {
+-                            modelData: dockScope.modelData
+-                            dockWindow: dockPanel
++                        LazyLoader {
++                            active: dockPanel.dockExclusive
++
++                            DockExclusionWindow {
++                                modelData: dockScope.modelData
++                                dockWindow: dockPanel
++                            }
+```
+
 The other places are in `data/upstream/conflicts.json`.
 
 </details>
@@ -518,155 +740,9 @@ The other places are in `data/upstream/conflicts.json`.
 
 ### Warnings
 
-- Upstream changed the source of Ryoku adapter qml/panels/Host.qml: src/quickshell/Main.qml (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/bar/faces/dock/qmldir: src/quickshell/bar/faces/dock/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/bar/faces/focus/qmldir: src/quickshell/bar/faces/focus/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/bar/faces/vol/qmldir: src/quickshell/bar/faces/vol/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/bar/faces/workspaces/qmldir: src/quickshell/bar/faces/workspaces/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/guide/bar/modules/qmldir: src/quickshell/guide/bar/modules/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/qmldir: src/quickshell/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/reusables/qmldir: src/quickshell/reusables/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/singletons/audio/Spectrum.qml: src/quickshell/singletons/audio/Spectrum.qml (Ryoku seam: keeps upstream&#x27;s members over Ryoku&#x27;s services.)
-- Upstream changed the source of Ryoku adapter qml/singletons/environment/Gamma.qml: src/quickshell/singletons/environment/Gamma.qml (Ryoku seam: keeps upstream&#x27;s members over Ryoku&#x27;s services.)
-- Upstream changed the source of Ryoku adapter qml/singletons/environment/Location.qml: src/quickshell/singletons/environment/Location.qml (Ryoku seam: keeps upstream&#x27;s members over Ryoku&#x27;s services.)
-- Upstream changed the source of Ryoku adapter qml/singletons/environment/Weather.qml: src/quickshell/singletons/environment/Weather.qml (Ryoku seam: keeps upstream&#x27;s members over Ryoku&#x27;s services.)
-- Upstream changed the source of Ryoku adapter qml/singletons/info/SysData.qml: src/quickshell/singletons/info/SysData.qml (Ryoku seam: keeps upstream&#x27;s members over Ryoku&#x27;s services.)
-- Upstream changed the source of Ryoku adapter qml/singletons/system/Brightness.qml: src/quickshell/singletons/system/Brightness.qml (Ryoku seam: keeps upstream&#x27;s members over Ryoku&#x27;s services.)
-- Upstream changed the source of Ryoku adapter qml/singletons/system/Caching.qml: src/quickshell/singletons/system/Caching.qml (Ryoku seam: keeps upstream&#x27;s members over Ryoku&#x27;s services.)
-- Upstream changed the source of Ryoku adapter qml/singletons/system/Compositor.qml: src/quickshell/singletons/system/Compositor.qml (Ryoku seam: keeps upstream&#x27;s members over Ryoku&#x27;s services.)
-- Upstream changed the source of Ryoku adapter qml/singletons/system/Config.qml: src/quickshell/singletons/system/Config.qml (Ryoku seam: keeps upstream&#x27;s members over Ryoku&#x27;s services.)
-- Upstream changed the source of Ryoku adapter qml/singletons/system/Connectivity.qml: src/quickshell/singletons/system/Connectivity.qml (Ryoku seam: keeps upstream&#x27;s members over Ryoku&#x27;s services.)
-- Upstream changed the source of Ryoku adapter qml/singletons/system/Updater.qml: src/quickshell/singletons/system/Updater.qml (Ryoku seam: keeps upstream&#x27;s members over Ryoku&#x27;s services.)
-- Upstream changed the source of Ryoku adapter qml/singletons/theme/ThemeBackend.qml: src/quickshell/singletons/theme/ThemeBackend.qml (Ryoku seam: keeps upstream&#x27;s members over Ryoku&#x27;s services.)
-- Upstream changed the source of Ryoku adapter qml/widgets/faces/calendar/qmldir: src/quickshell/widgets/faces/calendar/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/widgets/faces/christmas/qmldir: src/quickshell/widgets/faces/christmas/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/widgets/faces/github/qmldir: src/quickshell/widgets/faces/github/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/widgets/faces/music/qmldir: src/quickshell/widgets/faces/music/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/widgets/faces/qmldir: src/quickshell/widgets/faces/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/widgets/faces/uptime/qmldir: src/quickshell/widgets/faces/uptime/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/widgets/faces/video/qmldir: src/quickshell/widgets/faces/video/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/widgets/faces/weather/qmldir: src/quickshell/widgets/faces/weather/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/widgets/faces/wellbeing/qmldir: src/quickshell/widgets/faces/wellbeing/qmldir (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/scripts/caching.sh: src/scripts/caching.sh (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/scripts/cli_help.sh: src/scripts/cli_help.sh (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter qml/scripts/config.sh: src/scripts/config.sh (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/scripts/gamma.sh: src/scripts/gamma.sh (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/scripts/i18n.sh: src/scripts/i18n.sh (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/scripts/migrate_cliphist.sh: src/scripts/migrate_cliphist.sh (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/scripts/migrate_easyeffects.sh: src/scripts/migrate_easyeffects.sh (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/scripts/migrate_niri_overview.sh: src/scripts/migrate_niri_overview.sh (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/scripts/qs_manager.sh: src/scripts/qs_manager.sh (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/scripts/system/camera_watch.py: src/scripts/system/camera_watch.py (Ryoku adapter (protected in schema 1).)
-- Upstream changed the source of Ryoku adapter qml/scripts/system/power.sh: src/scripts/system/power.sh (Ryoku adapter (protected in schema 1).)
-- ... and 20 more. The full list is in `data/upstream/report.json`.
-
-<details>
-<summary>33 overlaps settled by the bot</summary>
-
-**upstream edited lines Ryoku had removed; they stay out**
-
-- qml/bar/Bar.qml:102
-- qml/guide/theme/ThemeTabState.qml:294
-- qml/network/NetworkPopup.qml:612
-- qml/reusables/display/MaterialDigitGrid.qml:151
-- qml/reusables/display/WallpaperBlur.qml:58
-- qml/reusables/inputs/MonitorSelector.qml:123
-- qml/singletons/widgetcontrols/OsdController.qml:54
-
-**both sides changed different words**
-
-- qml/guide/AboutTab.qml:490
-- qml/guide/AboutTab.qml:573
-- qml/media/MusicAudioView.qml:211
-- qml/media/MusicAudioView.qml:287
-- qml/media/MusicCover.qml:143
-- qml/media/MusicEqView.qml:252
-- qml/media/MusicPlayerState.qml:195
-- qml/notifications/styles/MaterialDecor.qml:107
-- qml/notifications/types/Screenshot.qml:29
-- qml/quickactions/actions/DrawAction.qml:805
-- qml/reusables/display/WallpaperBlur.qml:114
-- qml/reusables/display/WallpaperBlur.qml:124
-- qml/reusables/inputs/Dropdown.qml:402
-- qml/reusables/inputs/Dropdown.qml:725
-- qml/reusables/inputs/Input.qml:267
-- qml/widgets/faces/battery/BatteryFace.qml:121
-- qml/widgets/faces/music/MusicFace.qml:97
-- qml/widgets/faces/music/MusicFaceLyrics.qml:219
-- qml/widgets/faces/user/UserFace.qml:32
-- qml/widgets/faces/weather/WeatherFaceCompact.qml:40
-- qml/widgets/faces/weather/WeatherFaceFull.qml:168
-- qml/widgets/faces/weather/WeatherFaceRound.qml:60
-
-**only the spacing differs**
-
-- qml/guide/wellbeing/WellbeingBottomPanel.qml:280
-- qml/notifications/styles/MaterialDecor.qml:97
-- qml/reusables/inputs/Input.qml:348
-
-**both sides&#x27; import changes are in**
-
-- qml/notifications/NotificationManager.qml:6
-
-
-</details>
-
-<details>
-<summary>42 new files</summary>
-
-- qml/assets/languages/bn.json
-- qml/assets/shaders/widgets/focus_prism.frag
-- qml/assets/shaders/widgets/focus_prism.frag.qsb
-- qml/bar/faces/dock/BarDockButton.qml
-- qml/bar/faces/dock/BarDockFace.qml
-- qml/bar/faces/focus/DefaultFace.qml
-- qml/bar/faces/focus/PrismFace.qml
-- qml/bar/faces/mic/MicFace.qml
-- qml/bar/faces/privacy/PrivacyFace.qml
-- qml/bar/faces/wellbeing/WellbeingFace.qml
-- qml/bar/faces/workspaces/SteppedMotion.qml
-- qml/guide/bar/modules/BarDockAppPicker.qml
-- qml/guide/bar/modules/BarDockAppsEditor.qml
-- qml/guide/bar/modules/BarDockCard.qml
-- qml/guide/bar/modules/BarWellbeingCard.qml
-- qml/notifications/types/Bluetooth.qml
-- qml/popouts/PrivacyPopout.qml
-- qml/reusables/display/WallpaperLayerProvider.qml
-- qml/reusables/inputs/AccentSelector.qml
-- qml/reusables/inputs/ColorPicker.qml
-- qml/reusables/inputs/ColorPickerPopup.qml
-- qml/singletons/info/ScreenTime.qml
-- qml/singletons/system/DirState.js
-- qml/singletons/system/Privacy.qml
-- qml/singletons/widgetcontrols/PrivacyMenuController.qml
-- qml/widgets/faces/calendar/CalendarCookie.qml
-- qml/widgets/faces/calendar/CalendarFace.qml
-- qml/widgets/faces/calendar/CalendarFaceMonth.qml
-- qml/widgets/faces/christmas/WidgetCardDecor.qml
-- qml/widgets/faces/github/GithubData.qml
-- qml/widgets/faces/github/GithubFaceCompact.qml
-- qml/widgets/faces/music/MusicFaceCover.qml
-- qml/widgets/faces/uptime/UptimeFace.qml
-- qml/widgets/faces/video/VideoFaceBase.qml
-- qml/widgets/faces/video/VideoFaceRect.qml
-- qml/widgets/faces/video/VideoFaceRound.qml
-- qml/widgets/faces/video/VideoFaceRounded.qml
-- qml/widgets/faces/weather/WeatherFaceMaterial.qml
-- qml/widgets/faces/wellbeing/WellbeingFace.qml
-- qml/widgets/faces/wellbeing/WellbeingFaceCircle.qml
-- qml/widgets/faces/wellbeing/WellbeingFaceCompact.qml
-- qml/widgets/faces/wellbeing/WellbeingFaceWeek.qml
-
-</details>
-
-<details>
-<summary>Files with changed shortcut definitions</summary>
-
-- src/quickshell/reusables/inputs/TimeSelector.qml: 4 added or changed, 4 removed or changed
-- src/quickshell/singletons/system/FocusTimer.qml: 1 added or changed, 0 removed or changed
-- src/quickshell/singletons/system/Updater.qml: 1 added or changed, 0 removed or changed
-
-</details>
+- Derive on upstream head failed: src/quickshell/widgets/WidgetRegistry.qml: types.visualizer: unrecognised key &#x27;defaultWidthRatio&#x27;
+- 2 keybinding ledger finding(s) still need a decision; see data/KEYBINDINGS.md
 
 ### Before accepting
 
@@ -678,59 +754,13 @@ The other places are in `data/upstream/conflicts.json`.
 The steps are in `docs/upstream-maintenance.md`.
 
 <details>
-<summary>Contributor credit: 348 upstream commits</summary>
+<summary>Contributor credit: 5 upstream commits</summary>
 
-- [decff4a8f1a7](https://github.com/ilyamiro/serpantinum/commit/decff4a8f1a75095ed26449d7cc7ea2a9aeaa86a) — ilyamiro: feat(widgets): opacity slider fades only the widget background
-- [e1a1776fa254](https://github.com/ilyamiro/serpantinum/commit/e1a1776fa254bd8b578341f3a13c84ae894dd86f) — ilyamiro: feat(bar): microphone module, circle volume style and ring thickness setting
-- [755e159602b3](https://github.com/ilyamiro/serpantinum/commit/755e159602b3b0cd30a7639841d5b58cfacdfcb5) — Goutham Krishna: fix(network): respect the selected tab when opening popup (#656)
-- [486675652260](https://github.com/ilyamiro/serpantinum/commit/486675652260c9ea86056f23303b3092657fc3af) — ilyamiro: feat(bar): wave style for the volume and microphone modules
-- [34dff0ffad42](https://github.com/ilyamiro/serpantinum/commit/34dff0ffad425eeef6fb5289ba8c8e26173cd68d) — ilyamiro: feat(media): add mini bar style with accent pill, album art and playback time
-- [f24267b60052](https://github.com/ilyamiro/serpantinum/commit/f24267b60052690926173c6ee879568f0569f294) — ilyamiro: feat(bar): wellbeing screen time module with pill, text, circle and wave styles
-- [f6bfee59ba48](https://github.com/ilyamiro/serpantinum/commit/f6bfee59ba483aa66a7a6bc8d3650028fb3dcbb9) — ilyamiro: feat(bar): ring thickness setting for the wellbeing module
-- [c3b15af7a9ef](https://github.com/ilyamiro/serpantinum/commit/c3b15af7a9ef1d528a32fdc8e045891a4293352b) — ilyamiro: feat(bar): custom accent colors with a reusable color picker supporting hex, RGB and HSL
-- [d677af94639b](https://github.com/ilyamiro/serpantinum/commit/d677af94639baebf778a7c1d88bfe271d6f257bc) — ilyamiro: perf(wallpaper): load cached thumbnails in grid and gallery cards and sharpen the selected gallery card
-- [39664d3a6e97](https://github.com/ilyamiro/serpantinum/commit/39664d3a6e974c60466c3d4b39320ea105cc8d0f) — ilyamiro: fix(wallpaper): focus the first item when the current wallpaper is not in the wallpaper folder
-- [f300b79bd44e](https://github.com/ilyamiro/serpantinum/commit/f300b79bd44e6f58ff4ac008c74778e48d12b75f) — ilyamiro: feat(update): add update engine foundation with object store and versioned trees
-- [fd9197b36316](https://github.com/ilyamiro/serpantinum/commit/fd9197b363167566c5daed8bcb1828e9d3ee05ed) — ilyamiro: feat(release): build and attach an update manifest to each release
-- [5fbbecea65c0](https://github.com/ilyamiro/serpantinum/commit/5fbbecea65c03a3db8fab6a2abb471cae6b3575f) — ilyamiro: feat(update): stage releases in the background with per-file downloads and tier detection
-- [ac33d38efcd4](https://github.com/ilyamiro/serpantinum/commit/ac33d38efcd40a442fb45a50e7286ece2fc71d98) — ilyamiro: feat(update): activate updates at shell start with migrations, rollback and telemetry
-- [b7194b564a24](https://github.com/ilyamiro/serpantinum/commit/b7194b564a242ee7f13ce7fba9e536c496b1f076) — ilyamiro: feat(install): deploy into versioned trees shared with the self-updater
-- [ca16ba7495ea](https://github.com/ilyamiro/serpantinum/commit/ca16ba7495ea01e999a7ef6bc88e633a4bfad502) — ilyamiro: feat(cli): add serpantinum update with check, status and rollback
-- [3966073b826c](https://github.com/ilyamiro/serpantinum/commit/3966073b826c030d8eaf0329cf1632113be3e5ad) — ilyamiro: feat(updater): show background update progress and restart to update in the shell
-- [e21dd9133ad3](https://github.com/ilyamiro/serpantinum/commit/e21dd9133ad3d4feb5a9a4ccb030e8492d49f54f) — ilyamiro: docs: describe automatic updates and serpantinum update
-- [f9832361b48b](https://github.com/ilyamiro/serpantinum/commit/f9832361b48b0d3b87e36da7bb05fe62b54cf3c3) — ilyamiro: fix(update): detect external install kind from running tree before user base
-- [370dec0c0402](https://github.com/ilyamiro/serpantinum/commit/370dec0c040210de3662579a7a8b8a3eef09f9d9) — ilyamiro: fix(update): preserve rollback versions in check output and notification
-- [6811a4e8e518](https://github.com/ilyamiro/serpantinum/commit/6811a4e8e518e6f169962075a11d64770f22a022) — ilyamiro: fix(install): remove plain-file daemons on uninstall and report failed command links
-- [3aca33b1be3a](https://github.com/ilyamiro/serpantinum/commit/3aca33b1be3aa4fa09dd68e552e5be23ad49e79b) — ilyamiro: fix(update): skip the crash rollback when the session is ending
-- [5dd591f1f109](https://github.com/ilyamiro/serpantinum/commit/5dd591f1f109e6387e02517ac856c5deec95f136) — ilyamiro: fix(updater): repair command links, find a terminal for password prompts and shorten the download label
-- [17205a690ca7](https://github.com/ilyamiro/serpantinum/commit/17205a690ca755541793ec5bfc43abeef27d5299) — ilyamiro: ci: attach the update manifest to each release
-- [74f0a01c8ea3](https://github.com/ilyamiro/serpantinum/commit/74f0a01c8ea3855f46683442eb07ee541182b51d) — ilyamiro: docs: describe command link repair, terminal fallback and logout handling
-- [9b0bea29a673](https://github.com/ilyamiro/serpantinum/commit/9b0bea29a673c8e367aa0b052a76075a440ee54c) — ilyamiro: fix(updater): close settings when repair opens the terminal
-- [9dafd49158fa](https://github.com/ilyamiro/serpantinum/commit/9dafd49158fa301cedbae40d58b4ebba91d83f60) — ilyamiro: fix(presets): render liquid glass correctly in captured widget previews
-- [811f4da460d3](https://github.com/ilyamiro/serpantinum/commit/811f4da460d3c9738827070f9bcf8ead0d798cfe) — ilyamiro: docs(telemetry): describe the update report and its method field
-- [039227833f3b](https://github.com/ilyamiro/serpantinum/commit/039227833f3b1197b5929486e2a9c0f5d655ca3d) — ilyamiro: feat(presets): growth-aware trending score and a fresh picks sidebar for new presets with traction
-- [5f669090484c](https://github.com/ilyamiro/serpantinum/commit/5f669090484c2732f3cee8480ec8e1422d0d39fb) — ilyamiro: feat(presets): suggest newer and smaller growing presets outside the trending page
-- [c36e58b74606](https://github.com/ilyamiro/serpantinum/commit/c36e58b7460696c59dccbad878b92a9619717b7e) — ilyamiro: style(presets): wider gallery with five columns and full names and stats in suggestions
-- [e44809eb75e6](https://github.com/ilyamiro/serpantinum/commit/e44809eb75e6a3b07d877280c442e39c6c3a87b6) — ilyamiro: style(presets): keep the suggestions panel pinned beside the whole page and show 8 entries
-- [5649794a1fe9](https://github.com/ilyamiro/serpantinum/commit/5649794a1fe9143a03a5bcd30f38a1ed4b639852) — ilyamiro: fix(presets): put the suggestions panel back beside the preset rows and keep it in view while scrolling
-- [2482396b12e5](https://github.com/ilyamiro/serpantinum/commit/2482396b12e5cb180762619d47d813dce8676f9f) — ilyamiro: fix(presets): let the suggestions panel scroll with the preset list
-- [d694e2b0d8f4](https://github.com/ilyamiro/serpantinum/commit/d694e2b0d8f49df26a0c8720bd72fe99c9d7091a) — ilyamiro: style(presets): show 10 suggestions
-- [95b5f805b036](https://github.com/ilyamiro/serpantinum/commit/95b5f805b0360bf1c79bb8a3733b61266c1f9af8) — ilyamiro: feat(presets): allow up to 10 images in shared presets and refuse sharing presets with more
-- [fe972efd3844](https://github.com/ilyamiro/serpantinum/commit/fe972efd384432cb50333ff12896c9aa452afc70) — ilyamiro: feat(presets): rank suggestions by a steeply decaying recent activity score
-- [0463e82c5c64](https://github.com/ilyamiro/serpantinum/commit/0463e82c5c6407d7ca47ca321ab37ef9e2b44435) — ilyamiro: feat(widgets): uptime and calendar widgets and a cover variant for the music widget
-- [13bbb0d3fa57](https://github.com/ilyamiro/serpantinum/commit/13bbb0d3fa575ea28a6bd85fbb688647ae42c177) — ilyamiro: feat(widgets): duplicate button in the widget redactor
-- [999cedd99709](https://github.com/ilyamiro/serpantinum/commit/999cedd99709fd5f78a1d9549d5bca27eddb1bf8) — ilyamiro: feat(widgets): show visualizer toggle for the full and cover music widgets
-- [29c7c01f283a](https://github.com/ilyamiro/serpantinum/commit/29c7c01f283a7383df9682011ad2911553386798) — ilyamiro: feat(widgets): month variant for the calendar widget, restyled date header and week number
-- [4795a40b26ce](https://github.com/ilyamiro/serpantinum/commit/4795a40b26cee7186565d63733c6641cac706753) — ilyamiro: fix(i18n): add missing launcher layout, Gentoo and wallpaper pack translations
-- [d0b676a31fa5](https://github.com/ilyamiro/serpantinum/commit/d0b676a31fa56df1a23af243859731bee0fbfed8) — ilyamiro: fix(update): restart into the active tree after rollback from the CLI
-- [d38524202ea7](https://github.com/ilyamiro/serpantinum/commit/d38524202ea7d2dded3f1d37300b60d7a1b5d83c) — ilyamiro: fix(update): report up to date when the latest release has no manifest
-- [ae8ebb2dcca7](https://github.com/ilyamiro/serpantinum/commit/ae8ebb2dcca75a52c1ddf28e002f72e4bccb8926) — ilyamiro: fix(config): turn do not disturb off by default
-- [e4141c8707e0](https://github.com/ilyamiro/serpantinum/commit/e4141c8707e00920bf4fa32c620924cf98da79d0) — ilyamiro: fix(whatsnew): skip the popup after rolling back to an older release
-- [2d6d6fd22c06](https://github.com/ilyamiro/serpantinum/commit/2d6d6fd22c061903972d18f4f44f0f2ef041bd81) — ilyamiro: feat(updater): leave updates to serpantinum update when automatic updates are off and restyle the rollback banner
-- [2b5bc7877f51](https://github.com/ilyamiro/serpantinum/commit/2b5bc7877f5125b62e483c28eb68eb0a7c3c2e04) — Illia Miroshnichenko: Merge pull request #662 from ilyamiro/feat/self-update
-- [4fcf722721cc](https://github.com/ilyamiro/serpantinum/commit/4fcf722721cc5d7240f518fa531c5bbb77c5df72) — ilyamiro: feat(whatsnew): add 2.7.0 release notes
-- [2a1613165bc0](https://github.com/ilyamiro/serpantinum/commit/2a1613165bc09193a363442b43a0f94990af6246) — ilyamiro: chore: release 2.7.0
-- ... and 298 more. The full list is in `data/upstream/report.json`.
+- [e2a83ae4a5e0](https://github.com/ilyamiro/serpantinum/commit/e2a83ae4a5e01582f086f15726f49dd09a171c6a) — ilyamiro: chore(aur): bundle Ski 0.7.15
+- [4f824a8d9789](https://github.com/ilyamiro/serpantinum/commit/4f824a8d9789a200c6bbdd625f7e93602d9eca29) — ilyamiro: chore(install): require Ski 0.7.15
+- [4aa9aa53fbd1](https://github.com/ilyamiro/serpantinum/commit/4aa9aa53fbd1a30230fa7f0b9f21ba12173f1be6) — ilyamiro: fix(bar): scroll the workspaces module instead of overlapping when the bar runs out of space (#744)
+- [5b4bdfeb059f](https://github.com/ilyamiro/serpantinum/commit/5b4bdfeb059fea06702773f17fc9dd594b555f07) — ilyamiro: fix(bar): never scroll away the configured number of workspaces (#744)
+- [d458d5eeb170](https://github.com/ilyamiro/serpantinum/commit/d458d5eeb170a6ed1d4669719fdb27a7cd47acb9) — ilyamiro: fix(settings): stop two settings writes at once from corrupting settings.json
 
 </details>
 

@@ -2245,6 +2245,36 @@
       "sha": "b7a5dbccc7ac7a46183e669310bd9b82f13116f7",
       "subject": "perf(workspaces): size morph steps by how far the outline really moves",
       "url": "https://github.com/ilyamiro/serpantinum/commit/b7a5dbccc7ac7a46183e669310bd9b82f13116f7"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "e2a83ae4a5e01582f086f15726f49dd09a171c6a",
+      "subject": "chore(aur): bundle Ski 0.7.15",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/e2a83ae4a5e01582f086f15726f49dd09a171c6a"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "4f824a8d9789a200c6bbdd625f7e93602d9eca29",
+      "subject": "chore(install): require Ski 0.7.15",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/4f824a8d9789a200c6bbdd625f7e93602d9eca29"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "4aa9aa53fbd1a30230fa7f0b9f21ba12173f1be6",
+      "subject": "fix(bar): scroll the workspaces module instead of overlapping when the bar runs out of space (#744)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/4aa9aa53fbd1a30230fa7f0b9f21ba12173f1be6"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5b4bdfeb059fea06702773f17fc9dd594b555f07",
+      "subject": "fix(bar): never scroll away the configured number of workspaces (#744)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5b4bdfeb059fea06702773f17fc9dd594b555f07"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "d458d5eeb170a6ed1d4669719fdb27a7cd47acb9",
+      "subject": "fix(settings): stop two settings writes at once from corrupting settings.json",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/d458d5eeb170a6ed1d4669719fdb27a7cd47acb9"
     }
   ]
 }

@@ -7752,7 +7752,7 @@
       "id": "python",
       "license": "AGPL-3.0-or-later",
       "manifest": "manifest.json",
-      "manifestSha256": "c3c871c45ed4d9cc4110abe2acfa6ef13f44914b0c475f38a481b5623c71b1ea",
+      "manifestSha256": "2858f02426f9944b2e8b2ae6817a0e14b8a4eda985d9d56f9293ee586c58d00f",
       "metadata": {
         "standaloneBar": true
       },
@@ -7761,12 +7761,12 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 71252958,
+          "bytes": 71255326,
           "files": 712,
           "name": "Python"
         },
         "clipboard/python-clipboard": {
-          "bytes": 71288422,
+          "bytes": 71290016,
           "files": 715,
           "name": "Python"
         },
@@ -8241,37 +8241,37 @@
           "name": "Zircon"
         },
         "desktop": {
-          "bytes": 89782374,
+          "bytes": 89451547,
           "files": 1252,
           "name": "Python"
         },
         "desktopWidgets/python": {
-          "bytes": 71240144,
+          "bytes": 71241738,
           "files": 734,
           "name": "python"
         },
         "dock/python": {
-          "bytes": 71187663,
+          "bytes": 71189257,
           "files": 706,
           "name": "Python"
         },
         "launcher/python": {
-          "bytes": 71662496,
+          "bytes": 71664090,
           "files": 720,
           "name": "Python"
         },
         "notification/python-notifications": {
-          "bytes": 71190740,
+          "bytes": 71192334,
           "files": 707,
           "name": "Python"
         },
         "osd/python-osd": {
-          "bytes": 71189584,
+          "bytes": 71191178,
           "files": 707,
           "name": "Python"
         },
         "polkit/python-polkit": {
-          "bytes": 71195750,
+          "bytes": 71197344,
           "files": 709,
           "name": "Python"
         },
@@ -8751,12 +8751,12 @@
           "name": "Zircon"
         },
         "sidebar/python-syspanel": {
-          "bytes": 71189699,
+          "bytes": 71191293,
           "files": 707,
           "name": "Python"
         },
         "wallpaperPicker/python-wallpapers": {
-          "bytes": 73533106,
+          "bytes": 73534700,
           "files": 732,
           "name": "Python Wallpapers"
         }
