@@ -1,11 +1,12 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
+import "base" as Base
 import "../services"
 import "osd" as Osd
 import "bar" as Bar
 
-PanelWindow {
+Base.LayerWindow {
     id: root
     // Release only after the surface has finished its visual close.
     readonly property bool releaseReady: !CenterState.osdVisible && CenterState.osdExpansion === 0
@@ -26,10 +27,20 @@ PanelWindow {
     readonly property real spanWidth: Math.min(Theme.levelOsdWidth,
                                                 Math.max(0, screenBounds.end - screenBounds.start - 2 * (Theme.largeRadius + 8)))
     readonly property real spanStart: (width - spanWidth) / 2
-    readonly property real attachmentY: ChromeLayout.topBarMode ? Theme.topBarHeight : ScreenGeometry.topBorderThickness
+    readonly property bool topBarShownOnOutput: ChromeLayout.topBarMode
+        && (!ChromeLayout.statusBarAutoHide || (!!modelData && ScreenGeometry.isStatusBarRevealed("top", modelData.name)))
+    property real attachmentY: topBarShownOnOutput ? Theme.topBarHeight : ScreenGeometry.topBorderThickness
+    Behavior on attachmentY {
+        NumberAnimation {
+            duration: Quickshell.env("HAKUSPACE_REDUCED_MOTION") === "1" ? 0
+                : (root.topBarShownOnOutput ? HAnimation.dockOpenDuration : HAnimation.dockCloseDuration)
+            easing.type: Easing.BezierSpline
+            easing.bezierCurve: root.topBarShownOnOutput ? HAnimation.dockOpenCurve : HAnimation.dockCloseCurve
+        }
+    }
 
     // Attach the Taskbar OSD bridge to the rounded frame’s inner top edge.
-    PanelWindow {
+    Base.LayerWindow {
         screen: root.modelData
         anchors { top: true; bottom: true; left: true; right: true }
         WlrLayershell.layer: WlrLayer.Top
@@ -38,7 +49,7 @@ PanelWindow {
         exclusionMode: ExclusionMode.Ignore
         exclusiveZone: 0
         color: "transparent"
-        visible: !ChromeLayout.topBarMode
+        visible: true
         mask: Region {}
         Bar.LevelOsdBridge { y: root.attachmentY }
     }

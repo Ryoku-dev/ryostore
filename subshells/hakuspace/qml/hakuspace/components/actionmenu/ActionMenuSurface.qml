@@ -169,6 +169,8 @@ Item {
         switch (flowId) {
         case "record":
         case "recordSelect": return "pages/RecordPage.qml";
+        case "displayShare":
+        case "display_share": return "pages/DisplaySharePage.qml";
         case "power": return "pages/PowerPage.qml";
         case "exit": return "pages/ExitPage.qml";
         case "theme": return "pages/ThemePage.qml";
@@ -193,13 +195,15 @@ Item {
         case "theme": return "option";
         case "record":
         case "recordSelect": return "option";
+        case "displayShare":
+        case "display_share": return "option";
         case "clipboard": return "option";
         case "niriAnimation":
         case "niri_animation": return "option";
         case "shell":
         case "shellSwitcher": return "option";
         case "backend":
-        case "shellBackend": return (typeof ShellHealth !== "undefined" && ShellHealth.degraded) ? "exitReport" : "option";
+        case "shellBackend": return (typeof ShellHealth !== "undefined" && (ShellHealth.degraded || ShellHealth.hasAdvisory)) ? "exitReport" : "option";
         case "emoji": return "emoji";
         default: return "option";
         }
@@ -698,20 +702,6 @@ Item {
         color: Theme.surface
         border.width: 0
         clip: true
-
-        // Match the static ink texture used by Settings.
-        Item {
-            anchors.fill: parent
-            opacity: 0.025
-            Repeater {
-                model: Math.floor(surfaceRect.height / 28)
-                Rectangle { required property int index; y: (index + 1) * 28; width: surfaceRect.width; height: 1; color: Theme.fg }
-            }
-            Repeater {
-                model: Math.floor(surfaceRect.width / 28)
-                Rectangle { required property int index; x: (index + 1) * 28; width: 1; height: surfaceRect.height; color: Theme.fg }
-            }
-        }
 
         // Permanent Page Stack Host (Layer 1, parent lives here underneath)
         Item {

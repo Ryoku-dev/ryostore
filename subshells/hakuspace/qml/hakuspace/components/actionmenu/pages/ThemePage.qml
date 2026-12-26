@@ -9,7 +9,7 @@ ActionMenu.ActionMenuPage {
 
     title: "Change Theme"
     subtitle: "Font and accent color"
-    icon: ""
+    icon: UiCatalog.icons.palette
     geometryProfile: "option"
 
     signal pushSubmenu(string pageUrl, var props, var seedGeom, string profile)
@@ -20,7 +20,7 @@ ActionMenu.ActionMenuPage {
     readonly property var items: UiCatalog.actionMenuThemeItems.map(function(item) {
         return Object.assign({}, item, {secondary: item.secondaryKey
             ? Theme[item.secondaryKey] + (item.secondarySuffix || "") : item.secondary})
-    }).filter(item => item.id !== "niriAnimation" || WM.backendName === "niri")
+    }).filter(item => item.id !== "niriAnimation" || WM.supportsAnimationControl)
 
     onItemsChanged: selectedIndex = Math.max(0, Math.min(selectedIndex, items.length - 1))
 

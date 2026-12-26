@@ -1,4 +1,5 @@
 import QtQuick
+import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
 
 Item {
@@ -113,8 +114,8 @@ Item {
                     spacing: 6
                     Text {
                         text: root.icon
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Math.max(13, Theme.fontSize)
+                        font.family: Theme.iconFontFamily
+                        font.pixelSize: Theme.iconSm
                         color: Theme.accent
                     }
                     Text {
@@ -127,12 +128,13 @@ Item {
                 }
 
                 SidebarMorphButton {
+                    fontFamily: Theme.iconFontFamily
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     width: 26
                     height: 26
                     radius: width / 2
-                    text: "×"
+                    text: UiCatalog.icons.close
                     fontSize: 16
                     onClicked: root.closeRequested()
                 }

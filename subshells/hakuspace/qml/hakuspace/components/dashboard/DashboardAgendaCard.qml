@@ -1,7 +1,9 @@
 import QtQuick
 import Quickshell
+import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
 import "../motion" as Motion
+import "../ui" as UI
 
 Rectangle {
     id: root
@@ -135,45 +137,26 @@ Rectangle {
                 elide: Text.ElideRight
             }
 
-            Rectangle {
+            UI.Button {
                 id: jumpTodayBtn
                 visible: AgendaStore.filterMode === "day" && AgendaStore.selectedDateKey !== AgendaStore.todayKey()
                 anchors.verticalCenter: parent.verticalCenter
                 width: 32
                 height: 32
                 radius: 16
-                color: "transparent"
-                scale: (jumpTodayMouse.containsMouse && !root.reducedMotion) ? 1.05 : 1.0
-
-                Behavior on scale {
-                    enabled: !root.reducedMotion
-                    NumberAnimation {
-                        duration: jumpTodayMouse.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
-                        easing.type: Easing.BezierSpline
-                        easing.bezierCurve: jumpTodayMouse.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
-                    }
+                variant: "ghost"
+                icon: UiCatalog.icons.refresh
+                iconSize: Theme.iconSm
+                foregroundColor: Theme.fgDim
+                reducedMotion: root.reducedMotion
+                Accessible.name: "Jump to today"
+                onHoveredChanged: {
+                    if (hovered) DashboardTooltip.show(jumpTodayBtn, "Jump to today")
+                    else DashboardTooltip.hide(jumpTodayBtn)
                 }
-
-                Text {
-                    anchors.centerIn: parent
-                    text: "󰑐"
-                    font.family: Theme.iconFontFamily
-                    font.pixelSize: 18
-                    color: Theme.fgDim
-                }
-
-                MouseArea {
-                    id: jumpTodayMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    acceptedButtons: Qt.LeftButton
-                    onEntered: DashboardTooltip.show(jumpTodayBtn, "Jump to today")
-                    onExited: DashboardTooltip.hide(jumpTodayBtn)
-                    onClicked: {
-                        DashboardTooltip.dismiss()
-                        AgendaStore.selectToday()
-                    }
+                onClicked: {
+                    DashboardTooltip.dismiss()
+                    AgendaStore.selectToday()
                 }
             }
         }
@@ -215,51 +198,26 @@ Rectangle {
                             { key: "all", label: "All" }
                         ]
 
-                        delegate: Item {
+                        delegate: UI.Button {
+                            id: filterButton
                             required property var modelData
-                            required property int index
-                            readonly property bool selected: AgendaStore.filterMode === modelData.key
-
                             width: Math.max(0, (segmentedLane.width - 2) / 2)
                             height: segmentedLane.height
-
-                            Text {
-                                anchors.centerIn: parent
-                                text: modelData.label
-                                font.family: Theme.fontFamily
-                                font.pixelSize: Math.max(11, Theme.fontSize - 1)
-                                font.weight: selected ? Font.DemiBold : Font.Normal
-                                color: selected ? Theme.onAccentColor : Theme.fgDim
-                                scale: (segMouse.containsMouse && !root.reducedMotion) ? 1.05 : 1.0
-
-                                Behavior on color {
-                                    enabled: !root.reducedMotion
-                                    ColorAnimation {
-                                        duration: HAnimation.selectionMorphDuration
-                                        easing.type: Easing.BezierSpline
-                                        easing.bezierCurve: HAnimation.selectionMorphCurve
-                                    }
-                                }
-                                Behavior on scale {
-                                    enabled: !root.reducedMotion
-                                    NumberAnimation {
-                                        duration: segMouse.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
-                                        easing.type: Easing.BezierSpline
-                                        easing.bezierCurve: segMouse.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
-                                    }
-                                }
-                            }
-
-                            MouseArea {
-                                id: segMouse
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                acceptedButtons: Qt.LeftButton
-                                onClicked: {
-                                    DashboardTooltip.dismiss()
-                                    AgendaStore.setFilterMode(modelData.key)
-                                }
+                            radius: Theme.radius
+                            variant: "ghost"
+                            text: modelData.label
+                            fontSize: Math.max(11, Theme.fontSize - 1)
+                            fontWeight: selected ? Font.DemiBold : Font.Normal
+                            selected: AgendaStore.filterMode === modelData.key
+                            selectedColor: "transparent"
+                            foregroundColor: Theme.fgDim
+                            reducedMotion: root.reducedMotion
+                            clickSound: ""
+                            Accessible.role: Accessible.RadioButton
+                            Accessible.checked: selected
+                            onClicked: {
+                                DashboardTooltip.dismiss()
+                                AgendaStore.setFilterMode(filterButton.modelData.key)
                             }
                         }
                     }
@@ -268,7 +226,7 @@ Rectangle {
         }
     }
 
-    Rectangle {
+    UI.Banner {
         id: errorBanner
         visible: AgendaStore.error.length > 0
         anchors.top: headerArea.bottom
@@ -277,62 +235,13 @@ Rectangle {
         anchors.leftMargin: root.hoverInsetX
         anchors.right: parent.right
         anchors.rightMargin: root.hoverInsetX
-        height: visible ? 30 : 0
-        radius: Theme.radius
-        color: Theme.surface
-
-        Text {
-            anchors.left: parent.left
-            anchors.leftMargin: 10
-            anchors.right: retryBtn.left
-            anchors.rightMargin: 8
-            anchors.verticalCenter: parent.verticalCenter
-            text: AgendaStore.error
-            font.family: Theme.fontFamily
-            font.pixelSize: Math.max(11, Theme.fontSize - 1)
-            color: Theme.danger
-            elide: Text.ElideRight
-        }
-
-        Rectangle {
-            id: retryBtn
-            anchors.right: parent.right
-            anchors.rightMargin: 6
-            anchors.verticalCenter: parent.verticalCenter
-            width: retryLabel.implicitWidth + 14
-            height: 22
-            radius: Theme.radius
-            color: "transparent"
-            scale: (retryMouse.containsMouse && !root.reducedMotion) ? 1.05 : 1.0
-
-            Behavior on scale {
-                enabled: !root.reducedMotion
-                NumberAnimation {
-                    duration: retryMouse.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
-                    easing.type: Easing.BezierSpline
-                    easing.bezierCurve: retryMouse.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
-                }
-            }
-
-            Text {
-                id: retryLabel
-                anchors.centerIn: parent
-                text: "Retry"
-                font.family: Theme.fontFamily
-                font.pixelSize: Math.max(10, Theme.fontSize - 2)
-                font.weight: Font.DemiBold
-                color: Theme.danger
-            }
-
-            MouseArea {
-                id: retryMouse
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                acceptedButtons: Qt.LeftButton
-                onClicked: AgendaStore.reload()
-            }
-        }
+        tone: "danger"
+        variant: "inline"
+        showIcon: false
+        message: AgendaStore.error
+        actionText: "Retry"
+        reducedMotion: root.reducedMotion
+        onActionClicked: AgendaStore.reload()
     }
 
     Item {
@@ -377,7 +286,7 @@ Rectangle {
                     id: rowItem
                     readonly property var itemData: taskDelegate.modelData
                     readonly property bool isDone: !!itemData.done
-                    readonly property bool rowHovered: rowHover.hovered || checkMouse.containsMouse || deleteMouse.containsMouse
+                    readonly property bool rowHovered: rowHover.hovered || checkbox.hovered || deleteBtn.hovered
 
                     anchors.centerIn: parent
                     width: Math.max(0, parent.width - root.hoverInsetX * 2)
@@ -401,7 +310,7 @@ Rectangle {
                         acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                     }
 
-                    Rectangle {
+                    UI.Button {
                         id: checkbox
                         anchors.left: parent.left
                         anchors.leftMargin: 6
@@ -409,42 +318,19 @@ Rectangle {
                         width: 20
                         height: 20
                         radius: 5
-                        color: rowItem.isDone ? Theme.accent : "transparent"
-                        border.width: rowItem.isDone ? 0 : 1.5
-                        border.color: checkMouse.containsMouse ? Theme.accent : Theme.fgMuted
-                        scale: (checkMouse.containsMouse && !root.reducedMotion) ? 1.05 : 1.0
-
-                        Behavior on color {
-                            enabled: !root.reducedMotion
-                            ColorAnimation { duration: HAnimation.fast }
-                        }
-                        Behavior on scale {
-                            enabled: !root.reducedMotion
-                            NumberAnimation {
-                                duration: checkMouse.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
-                                easing.type: Easing.BezierSpline
-                                easing.bezierCurve: checkMouse.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
-                            }
-                        }
-
-                        Text {
-                            anchors.centerIn: parent
-                            visible: rowItem.isDone
-                            text: "󰄬"
-                            font.family: Theme.iconFontFamily
-                            font.pixelSize: 14
-                            color: Theme.onAccentColor
-                        }
-
-                        MouseArea {
-                            id: checkMouse
-                            anchors.fill: parent
-                            anchors.margins: -5
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            acceptedButtons: Qt.LeftButton
-                            onClicked: AgendaStore.toggleItem(rowItem.itemData.id)
-                        }
+                        variant: "ghost"
+                        selected: rowItem.isDone
+                        icon: selected ? UiCatalog.icons.check : ""
+                        iconSize: 14
+                        bordered: !selected
+                        borderColor: Theme.fgMuted
+                        focusBorderColor: selected ? Theme.onAccentColor : Theme.borderFocus
+                        reducedMotion: root.reducedMotion
+                        pointerArea.anchors.margins: -5
+                        Accessible.role: Accessible.CheckBox
+                        Accessible.name: rowItem.itemData.title || ""
+                        Accessible.checked: selected
+                        onClicked: AgendaStore.toggleItem(rowItem.itemData.id)
                     }
 
                     Text {
@@ -474,7 +360,7 @@ Rectangle {
                         color: Theme.fgDim
                     }
 
-                    Rectangle {
+                    UI.Button {
                         id: deleteBtn
                         anchors.right: parent.right
                         anchors.rightMargin: 4
@@ -482,45 +368,19 @@ Rectangle {
                         width: 30
                         height: 30
                         radius: 15
-                        color: "transparent"
-                        opacity: rowItem.rowHovered ? 1.0 : 0.0
+                        variant: "ghost"
+                        icon: UiCatalog.icons.trash
+                        iconSize: 17
+                        foregroundColor: Theme.danger
+                        opacity: rowItem.rowHovered || checkbox.activeFocus || activeFocus ? 1.0 : 0.0
                         visible: opacity > 0.01
-                        scale: (deleteMouse.containsMouse && !root.reducedMotion) ? 1.05 : 1.0
+                        reducedMotion: root.reducedMotion
+                        Accessible.name: "Delete " + (rowItem.itemData.title || "task")
+                        onClicked: AgendaStore.removeItem(rowItem.itemData.id)
 
                         Behavior on opacity {
                             enabled: !root.reducedMotion
                             NumberAnimation { duration: HAnimation.fast }
-                        }
-                        Behavior on scale {
-                            enabled: !root.reducedMotion
-                            NumberAnimation {
-                                duration: deleteMouse.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
-                                easing.type: Easing.BezierSpline
-                                easing.bezierCurve: deleteMouse.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
-                            }
-                        }
-
-                        Text {
-                            anchors.centerIn: parent
-                            text: "󰆴"
-                            font.family: Theme.iconFontFamily
-                            font.pixelSize: 17
-                            color: deleteMouse.containsMouse ? Theme.danger : Theme.fgMuted
-
-                            Behavior on color {
-                                enabled: !root.reducedMotion
-                                ColorAnimation { duration: HAnimation.fast }
-                            }
-                        }
-
-                        MouseArea {
-                            id: deleteMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            enabled: rowItem.rowHovered
-                            cursorShape: Qt.PointingHandCursor
-                            acceptedButtons: Qt.LeftButton
-                            onClicked: AgendaStore.removeItem(rowItem.itemData.id)
                         }
                     }
                 }
@@ -589,7 +449,7 @@ Rectangle {
             onAccepted: root.submitTask()
         }
 
-        Rectangle {
+        UI.Button {
             id: addBtn
             readonly property bool canAdd: inputField.text.trim().length > 0
             anchors.right: parent.right
@@ -598,39 +458,16 @@ Rectangle {
             width: 32
             height: 32
             radius: Math.max(6, Theme.radius - 2)
-            color: canAdd ? Theme.accent : "transparent"
-            scale: (addMouse.containsMouse && canAdd && !root.reducedMotion) ? 1.05 : 1.0
-
-            Behavior on color {
-                enabled: !root.reducedMotion
-                ColorAnimation { duration: HAnimation.fast }
-            }
-            Behavior on scale {
-                enabled: !root.reducedMotion
-                NumberAnimation {
-                    duration: addMouse.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
-                    easing.type: Easing.BezierSpline
-                    easing.bezierCurve: addMouse.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
-                }
-            }
-
-            Text {
-                anchors.centerIn: parent
-                text: "󰐕"
-                font.family: Theme.iconFontFamily
-                font.pixelSize: 18
-                color: addBtn.canAdd ? Theme.onAccentColor : Theme.fgMuted
-            }
-
-            MouseArea {
-                id: addMouse
-                anchors.fill: parent
-                enabled: addBtn.canAdd
-                hoverEnabled: true
-                cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
-                acceptedButtons: Qt.LeftButton
-                onClicked: root.submitTask()
-            }
+            variant: "accent"
+            icon: UiCatalog.icons.add
+            iconSize: Theme.iconSm
+            enabled: canAdd
+            disabledColor: "transparent"
+            disabledForegroundColor: Theme.fgMuted
+            disabledOpacity: 1
+            reducedMotion: root.reducedMotion
+            Accessible.name: "Add task"
+            onClicked: root.submitTask()
         }
     }
 }

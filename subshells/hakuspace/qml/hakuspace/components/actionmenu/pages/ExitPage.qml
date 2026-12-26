@@ -1,17 +1,18 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Quickshell
 import Ryoku.Ui.Singletons
+import "../../../config/UiCatalog.js" as UiCatalog
 import "../../../services"
 import ".." as ActionMenu
+import "../../ui" as UI
 
 ActionMenu.ActionMenuPage {
     id: root
 
     title: "Exit Session"
     subtitle: "Active processes will be terminated"
-    icon: "󰍃"
+    icon: UiCatalog.icons.logout
     geometryProfile: "exitReport"
 
     property bool fromPower: false
@@ -58,7 +59,7 @@ ActionMenu.ActionMenuPage {
     }
 
     function doExit() {
-        if (root.exiting) return;
+        if (root.exiting || ShellActions.sessionBusy) return;
         root.exiting = true;
         RyokuSession.power("logout");
         root.requestClose();
@@ -182,7 +183,7 @@ ActionMenu.ActionMenuPage {
             Layout.fillWidth: true
             Layout.fillHeight: true
             radius: Theme.radius
-            color: Qt.rgba(0, 0, 0, 0.25)
+            color: Theme.surfaceQuiet
             clip: true
 
             Text {
@@ -197,12 +198,13 @@ ActionMenu.ActionMenuPage {
             ListView {
                 id: processList
                 anchors.fill: parent
-                anchors.margins: 6
+                anchors.margins: Theme.spaceSm
+                bottomMargin: Theme.spaceSm
                 spacing: Theme.actionLayerListSpacing
                 clip: true
                 model: root.processItems
 
-                ScrollBar.vertical: ActionMenu.ActionMenuScrollBar {
+                ScrollBar.vertical: UI.ScrollBar {
                     id: vbar
                 }
 
@@ -310,13 +312,10 @@ ActionMenu.ActionMenuPage {
                 selectedOverridesHover: true
 
                 idleColor: (selected || focused) ? "transparent" : Theme.surfaceSubtle(1.18)
-                hoverColor: (selected || focused) ? "transparent" : Theme.surfaceSubtle(1.35)
-                pressedColor: (selected || focused) ? "transparent" : Theme.surfaceSubtle(1.55)
                 selectedColor: "transparent"
                 focusColor: "transparent"
 
                 foregroundColor: (selected || focused) ? Theme.onAccentColor : Theme.fg
-                hoverForegroundColor: (selected || focused) ? Theme.onAccentColor : Theme.fg
                 selectedForegroundColor: Theme.onAccentColor
 
                 label: "Cancel"
@@ -345,17 +344,14 @@ ActionMenu.ActionMenuPage {
                 focused: selected
                 selectedOverridesHover: true
 
-                idleColor: (selected || focused) ? "transparent" : Qt.rgba(1.0, 0.3, 0.3, 0.15)
-                hoverColor: (selected || focused) ? "transparent" : Qt.rgba(1.0, 0.3, 0.3, 0.35)
-                pressedColor: (selected || focused) ? "transparent" : Qt.rgba(1.0, 0.3, 0.3, 0.5)
+                idleColor: (selected || focused) ? "transparent" : Theme.dangerBg
                 selectedColor: "transparent"
                 focusColor: "transparent"
 
-                foregroundColor: (selected || focused) ? "#ffffff" : Theme.danger
-                hoverForegroundColor: "#ffffff"
-                selectedForegroundColor: "#ffffff"
+                foregroundColor: (selected || focused) ? Theme.onDangerColor : Theme.danger
+                selectedForegroundColor: Theme.onDangerColor
 
-                label: "Exit Anyway"
+                label: root.exiting ? "Exiting…" : "Exit Anyway"
                 onPointerSelected: {
                     if (hovered) {
                         root.selectedActionIndex = 1;

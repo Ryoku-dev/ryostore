@@ -1,6 +1,7 @@
 import QtQuick
+import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
-import "../base" as Base
+import "../ui" as UI
 import "LockMotion.js" as LM
 
 Item {
