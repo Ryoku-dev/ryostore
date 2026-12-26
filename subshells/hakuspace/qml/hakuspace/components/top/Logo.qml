@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
 import ".."
 
@@ -15,7 +14,7 @@ TopModule {
         width: root.visualItem.width
         height: root.visualItem.height
     }
-    icon: UiCatalog.icons.logo
+    icon: "󰮯"
     isAccent: !ShellHealth.degraded
     color: ShellHealth.degraded ? Theme.dangerFill : Theme.accent
     foregroundColor: Theme.onAccentColor

@@ -1,5 +1,4 @@
 import QtQuick
-import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
 import ".."
 
@@ -13,13 +12,13 @@ TopModule {
     compactVisual: compact
 
     // Render custom centered row on horizontal bars so icon/label padding matches Logo and Workspaces.
-    icon: compact ? UiCatalog.icons.bug : ""
+    icon: compact ? "" : ""
     text: ""
     implicitWidth: verticalPresentation
         ? ScreenGeometry.leftModuleTouchSize
         : Math.max(implicitHeight, pillRow.implicitWidth + Theme.pad * 2 + (hovered ? 12 : 0))
     radius: compact ? Theme.radius : height / 2
-    color: hovered ? Theme.accent : Theme.dangerFill
+    color: hovered ? Theme.danger : Theme.dangerFill
     foregroundColor: Theme.onAccentColor
     tooltip: {
         if (!ShellHealth.hasIssues) return ""
@@ -44,7 +43,7 @@ TopModule {
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: UiCatalog.icons.bug
+            text: ""
             font.family: Theme.iconFontFamily
             font.pixelSize: Theme.fontSize
             font.weight: Font.Bold

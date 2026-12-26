@@ -78,7 +78,7 @@ class GitHub:
         except GitHubError as error:
             if error.code != 403:
                 raise
-            raise UpstreamError(f"{error}. The update is ready on {branch}, but this repository does not let workflows open pull requests: "
+            raise UpstreamError(f"{str(error).rstrip('.')}. The update is ready on {branch}, but this repository does not let workflows open pull requests: "
                                 "turn on Settings > Actions > General > Allow GitHub Actions to create and approve pull requests, "
                                 f"or open it by hand at https://github.com/{self.repository}/compare/{base}...{branch}") from error
 

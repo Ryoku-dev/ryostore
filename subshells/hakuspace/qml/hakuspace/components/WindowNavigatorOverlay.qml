@@ -7,9 +7,8 @@ import "windownav"
 
 PanelWindow {
     id: root
-    // Release only after the surface has finished its visual close and flushed dmabuf textures.
-    property bool texturesFlushed: true
-    readonly property bool releaseReady: !ownsSession && reveal === 0 && !WindowNavigator.pendingAddress && texturesFlushed
+    // Release only after the surface has finished its visual close.
+    readonly property bool releaseReady: !ownsSession && reveal === 0 && !WindowNavigator.pendingAddress
     required property var modelData
     // One logical session owns one visible surface and one keyboard grab.
     readonly property bool ownsSession: WindowNavigator.active && WindowNavigator.screenName === modelData.name
@@ -26,45 +25,18 @@ PanelWindow {
     WlrLayershell.namespace: "hakuspace-window-navigator"
     WlrLayershell.layer: ShellTransitionState.chromeOverlayLayer
     WlrLayershell.keyboardFocus: ownsSession ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-    visible: ownsSession || reveal > 0 || !texturesFlushed
+    visible: ownsSession || reveal > 0
     mask: Region { item: root.ownsSession ? inputSurface : null }
-
-    // Keep the window mapped briefly after ScreencopyView unloads so Qt releases
-    // dmabuf scene-graph textures while its OpenGL context is still current.
-    Timer {
-        id: flushTimer
-        interval: 120
-        repeat: false
-        onTriggered: root.texturesFlushed = true
-    }
-
-    Timer {
-        id: activateFallback
-        interval: 45
-        repeat: false
-        onTriggered: WindowNavigator.activatePending()
-    }
 
     // Reverse the fade continuously when reopening during dismissal.
     onOwnsSessionChanged: {
         if (ownsSession) {
-            flushTimer.stop()
-            texturesFlushed = false
-            activateFallback.stop()
             pointerNavigation = false
             lastPointer = Qt.point(-1, -1)
             visualMode = WindowNavigator.mode
             reveal = 1
             inputSurface.forceActiveFocus()
-        } else {
-            flushTimer.restart()
-            reveal = 0
-            if (WindowNavigator.pendingAddress) {
-                var win = root.contentItem.Window.window
-                if (!win || !win.active) Qt.callLater(WindowNavigator.activatePending)
-                else activateFallback.restart()
-            }
-        }
+        } else reveal = 0
     }
     onRevealChanged: {
         if (reveal === 0 && !ownsSession) WindowNavigator.finishClose(modelData.name)
@@ -73,10 +45,8 @@ PanelWindow {
     Connections {
         target: root.contentItem.Window.window
         function onActiveChanged() {
-            if (!root.ownsSession && !root.contentItem.Window.window.active) {
-                activateFallback.stop()
+            if (!root.ownsSession && !root.contentItem.Window.window.active)
                 WindowNavigator.activatePending()
-            }
         }
     }
     onVisibleChanged: if (!visible) Qt.callLater(function() {
@@ -117,15 +87,15 @@ PanelWindow {
             else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) WindowNavigator.commit()
             else if (event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab)
                 WindowNavigator.step(event.key === Qt.Key_Backtab || (event.modifiers & Qt.ShiftModifier) ? -1 : 1)
-            else if (event.key === Qt.Key_Home) WindowNavigator.select(0)
-            else if (event.key === Qt.Key_End) WindowNavigator.select(WindowNavigator.sessionWindows.length - 1)
-            else if (root.visualMode === "overview" && atlas.item) atlas.item.navigate(event.key)
-            else if (root.visualMode === "switcher" && switcher.item) switcher.item.navigate(event.key)
+            else if (root.visualMode === "overview") {
+                if (event.key === Qt.Key_Home) WindowNavigator.select(0)
+                else if (event.key === Qt.Key_End) WindowNavigator.select(WindowNavigator.sessionWindows.length - 1)
+                else if (atlas.item) atlas.item.navigate(event.key)
+            }
         }
         Keys.onReleased: event => {
             event.accepted = true
-            if (!event.isAutoRepeat && (event.key === Qt.Key_Alt || event.key === Qt.Key_AltGr || event.key === Qt.Key_Meta))
-                WindowNavigator.commitSwitcher()
+            if (!event.isAutoRepeat && event.key === Qt.Key_Alt) WindowNavigator.commitSwitcher()
         }
         // The full-output backdrop dismisses without leaking clicks or wheel events.
         MouseArea {
@@ -135,7 +105,6 @@ PanelWindow {
             onWheel: wheel => wheel.accepted = true
         }
         Loader {
-            id: switcher
             anchors.fill: parent
             active: root.visible && root.visualMode === "switcher"
             sourceComponent: QuickSwitcher { reveal: root.reveal; pointerNavigation: root.pointerNavigation }

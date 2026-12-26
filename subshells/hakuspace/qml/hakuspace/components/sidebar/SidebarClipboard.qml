@@ -1,5 +1,4 @@
 import QtQuick
-import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
 import "../motion" as Motion
 
@@ -133,11 +132,14 @@ FocusScope {
             selected: !root.fullMenuSelected && root.selectedIndex === index
             selectedOverridesHover: true
             idleColor: "transparent"
+            hoverColor: "transparent"
             selectedColor: "transparent"
             focusColor: "transparent"
+            pressedColor: "transparent"
             foregroundColor: Theme.accent
             selectedForegroundColor: Theme.onAccentColor
             focusForegroundColor: Theme.onAccentColor
+            hoverForegroundColor: selected ? Theme.onAccentColor : Theme.accent
             border.width: 0
             hoverScaleDelta: 0.003
             Component.onCompleted: if (selected) selectionPill.targetItem = this
@@ -151,9 +153,9 @@ FocusScope {
                 anchors.margins: 8
                 spacing: 8
                 Text {
-                    text: modelData.isImage ? UiCatalog.icons.wallpaper : UiCatalog.icons.textFile
+                    text: modelData.isImage ? "󰋩" : "󰉿"
                     color: parent.parent.foreground
-                    font.family: Theme.iconFontFamily
+                    font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontSize + 2
                 }
                 Text {
@@ -171,19 +173,18 @@ FocusScope {
     }
 
     SidebarMorphButton {
-        fontFamily: Theme.iconFontFamily
         id: fullMenuButton
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
         height: 36
         radius: Theme.radius
-        text: (UiCatalog.icons.clipboard + "  View all clipboard")
+        text: "󰅌  View all clipboard"
         fontSize: Math.max(10, Theme.fontSize - 1)
         selected: root.fullMenuSelected
         focused: root.fullMenuSelected && root.activeFocus
         focusColor: Theme.accent
         focusForegroundColor: Theme.onAccentColor
         border.width: 0
-        hoverScaleDelta: Theme.controlHoverScaleDelta
+        hoverScaleDelta: 0.02
         onClicked: root.openFullRequested()
     }
 }
