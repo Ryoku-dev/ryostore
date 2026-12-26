@@ -4,8 +4,8 @@ import QtQuick
 import QtQuick.Layouts
 import "../../config"
 import "../../port/i18n"
+import "../../port/core/Scheme"
 import "../../components"
-import "../../services"
 import "common"
 import "pages"
 import "pages/apps"
@@ -211,21 +211,21 @@ QtObject {
             MaterialIcon {
                 Layout.alignment: Qt.AlignHCenter
                 text: "handyman"
-                color: Colours.palette.m3outlineVariant
+                color: Colours.palette.outlineVariant
                 fontStyle: Tokens.font.icon.extraLarge
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
                 text: Tr.tr("Page under construction")
-                color: Colours.palette.m3outlineVariant
+                color: Colours.palette.outlineVariant
                 font: Tokens.font.title.large
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
                 text: Tr.tr("This page will be available in a future update.")
-                color: Colours.palette.m3outlineVariant
+                color: Colours.palette.outlineVariant
                 font: Tokens.font.body.large
             }
         }

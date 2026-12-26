@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell.Wayland
 import Quickshell.Widgets
 import "../../../config"
+import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../services"
 import "../../../utils"
@@ -53,7 +54,7 @@ Item {
                 StyledText {
                     Layout.fillWidth: true
                     text: Hypr.activeToplevel?.lastIpcObject.class ?? ""
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     elide: Text.ElideRight
                 }
             }
