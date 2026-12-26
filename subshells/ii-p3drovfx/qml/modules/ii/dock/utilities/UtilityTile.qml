@@ -37,12 +37,52 @@ Item {
     property string panelSubtitle: ""
     property real panelWidth: 340
     property var menuActions: []
+    // For a panel that is not the widget's own; empty keeps the widget's.
+    property string panelTitle: ""
+    property string panelSymbol: ""
+    property string panelAction: ""
+    // The wide face's length when its content sets it; 0 keeps the slot count.
+    property real preferredLength: 0
+    // Whether hovering may prepare the panel (see DockUtilityWidget).
+    property bool warmsPanel: true
+    // What the tile draws over its surface: the panel's opening carries it.
+    readonly property Item face: body
     function activate() { return false; }
     function menuAction(actionId) {}
 
+    // The real dock and its previews pass the same kind. A blank override
+    // leaves the tile's own shape (including its state changes) in control.
+    readonly property string widgetShape: Config.options?.dock?.utilities?.[tile.host?.kind]?.squareShape ?? ""
+    // Whether the square face brings a plate that can be the widget's whole outline.
+    property bool plated: tile.widgetShape !== ""
+    // "Square widget backgrounds" off leaves that plate alone. On Liquid Glass every widget
+    // is a piece of glass, so one without a plate keeps its card.
+    readonly property bool showSurface: tile.wide || (Config.options?.dock?.squareWidgetBackgrounds ?? true)
+        || (Appearance.dockGlassWidgets === true && !tile.plated)
+    // The plate is the outline: it takes the lit rim.
+    readonly property bool outlined: !tile.wide && !(tile.showSurface && tile.showCard)
+
+    // A bare plate takes the whole slot. Tiles with a progress ring reserve
+    // their own clearance while the ring is visible.
+    function plateSize(fraction) {
+        return tile.showSurface ? Math.round(tile.side * fraction) : tile.side;
+    }
+
     // Surface.
-    property color surfaceColor: ClockStyle.colSurfaceHigh
-    property color contentColor: ClockStyle.colOnSurface
+    readonly property DockWidgetColors theme: DockWidgetColors {
+        kind: tile.host?.kind ?? ""
+        hasCard: tile.showSurface && tile.showCard
+    }
+    property color originalSurface: ClockStyle.colSurfaceHigh
+    property color originalContent: ClockStyle.colOnSurface
+    property bool showCard: true
+    readonly property color surfaceColor: tile.showCard ? tile.theme.card(tile.originalSurface) : "transparent"
+    readonly property color contentColor: tile.theme.themed ? tile.theme.text : tile.originalContent
+    readonly property color primary: tile.theme.themed ? tile.theme.accent : ClockStyle.colPrimary
+    readonly property color primaryInk: tile.theme.themed ? tile.theme.accentText : ClockStyle.colOnPrimary
+    readonly property color tertiary: tile.theme.themed ? tile.theme.accent : ClockStyle.colTertiary
+    readonly property color tertiaryInk: tile.theme.themed ? tile.theme.accentText : ClockStyle.colOnTertiary
+    readonly property color softPlate: tile.theme.glass && !tile.theme.hasCard ? tile.theme.card("transparent") : tile.theme.tint(Qt.rgba(contentColor.r, contentColor.g, contentColor.b, 0.15))
     readonly property color captionColor: Qt.rgba(tile.contentColor.r, tile.contentColor.g, tile.contentColor.b, 0.72)
 
     // ── Size tokens ─────────────────────────────────────────────────────
@@ -67,21 +107,38 @@ Item {
     Rectangle {
         id: surface
         anchors.fill: parent
+        visible: tile.showSurface
         radius: tile.radius
         color: tile.surfaceColor
         Behavior on color {
             animation: ClockStyle.motionFast.colorAnimation.createObject(this)
         }
+
+        DockGlass {
+            radius: surface.radius
+            shown: tile.showCard
+        }
     }
 
+    // Hidden by this wrapper, never by `body` itself: the open panel takes its
+    // snapshots of `body`, and an item's own opacity would be in them.
     Item {
-        id: body
         anchors.fill: parent
+        opacity: (tile.host?.panelCovering ?? false) ? 0 : 1
+        // A square card on its way to a circle loses its corners: the content draws in with them.
+        readonly property real roundness: tile.wide || !tile.showSurface || !tile.showCard || tile.side <= 0 ? 0
+            : Math.max(0, Math.min(1, (tile.radius / tile.side - 0.32) / 0.18))
+        scale: 1 - 0.16 * roundness
 
-        Loader {
+        Item {
+            id: body
             anchors.fill: parent
-            active: (tile.wide ? tile.wideFace : tile.squareFace) !== null
-            sourceComponent: tile.wide ? tile.wideFace : tile.squareFace
+
+            Loader {
+                anchors.fill: parent
+                active: (tile.wide ? tile.wideFace : tile.squareFace) !== null
+                sourceComponent: tile.wide ? tile.wideFace : tile.squareFace
+            }
         }
     }
 }

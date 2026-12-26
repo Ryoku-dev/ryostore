@@ -5,6 +5,7 @@ import "../../../common/widgets"
 
 UtilityConfigPage {
     id: page
+    utilityKind: "timer"
     title: Translation.tr("Timer")
 
     function setPreset(index, minutes) {

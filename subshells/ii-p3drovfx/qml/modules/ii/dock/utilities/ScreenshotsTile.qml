@@ -19,6 +19,8 @@ import "UtilityFiles.js" as UtilityFiles
 UtilityTile {
     id: tile
 
+    plated: tile.latest === null
+
     readonly property string folder: {
         const chosen = String(Config.options?.dock?.utilities?.screenshots?.folder ?? "").trim();
         if (chosen.length > 0)
@@ -52,9 +54,6 @@ UtilityTile {
         extensions: ["png", "jpg", "jpeg", "webp", "avif"]
     }
 
-    surfaceColor: ClockStyle.colSurfaceHigh
-    contentColor: ClockStyle.colOnSurface
-
     tooltipText: tile.latest ? Translation.tr("Screenshots · drag off the dock to use the latest") : Translation.tr("Screenshots")
     panelSubtitle: tile.folder
     panelWidth: 400
@@ -80,7 +79,7 @@ UtilityTile {
         width: size
         height: size
         radius: size / 2
-        color: ClockStyle.colPrimary
+        color: tile.primary
     }
 
     // ── Square: the newest capture is the tile ─────────────────────────
@@ -89,21 +88,27 @@ UtilityTile {
         visible: !tile.wide
 
         FileThumb {
+            colPlate: tile.theme.plate(ClockStyle.colSecondaryContainer)
+            colSymbol: tile.theme.ink(ClockStyle.colOnSecondaryContainer)
+            shapeName: tile.widgetShape
             anchors.fill: parent
+            anchors.margins: tile.widgetShape ? (tile.side - tile.plateSize(0.8)) / 2 : tile.theme.glass ? Math.round(tile.side * 0.08) : 0
             visible: tile.latest !== null
             path: tile.latest?.path ?? ""
-            radius: tile.radius
+            radius: Math.max(4, tile.radius - anchors.margins)
             renderScale: tile.renderScale
         }
         TileBadge {
             anchors.centerIn: parent
             visible: tile.latest === null
-            width: Math.round(tile.side * 0.74)
+            width: tile.plateSize(0.74)
+            outlined: tile.outlined
             height: width
             renderScale: tile.renderScale
+            shapeName: tile.widgetShape
             shape: MaterialShape.Shape.Square
-            color: ClockStyle.colSecondaryContainer
-            colSymbol: ClockStyle.colOnSecondaryContainer
+            color: tile.theme.plate(ClockStyle.colSecondaryContainer)
+            colSymbol: tile.theme.ink(ClockStyle.colOnSecondaryContainer)
             text: "screenshot_region"
         }
         NewDot {
@@ -131,7 +136,12 @@ UtilityTile {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 FileThumb {
-                    anchors.fill: parent
+                    colPlate: tile.theme.plate(ClockStyle.colSecondaryContainer)
+                    colSymbol: tile.theme.ink(ClockStyle.colOnSecondaryContainer)
+                    shapeName: tile.widgetShape
+                    anchors.centerIn: parent
+                    width: tile.widgetShape ? Math.min(shot.width, shot.height) : shot.width
+                    height: tile.widgetShape ? width : shot.height
                     path: shot.modelData.path
                     radius: Math.max(4, tile.radius - Math.round(tile.pad * 0.7))
                     renderScale: tile.renderScale
@@ -157,9 +167,10 @@ UtilityTile {
             implicitWidth: tile.badgeSize
             implicitHeight: tile.badgeSize
             renderScale: tile.renderScale
+            shapeName: tile.widgetShape
             shape: MaterialShape.Shape.Square
-            color: ClockStyle.colSecondaryContainer
-            colSymbol: ClockStyle.colOnSecondaryContainer
+            color: tile.theme.plate(ClockStyle.colSecondaryContainer)
+            colSymbol: tile.theme.ink(ClockStyle.colOnSecondaryContainer)
             text: "screenshot_region"
         }
         ColumnLayout {

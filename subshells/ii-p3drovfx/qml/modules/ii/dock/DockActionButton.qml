@@ -7,19 +7,23 @@ import "../../common/functions"
 import "../../.."
 import "../../../services"
 import "./widgets"
+import "utilities" as Utility
 
 DockButton {
     id: root
+    readonly property Utility.DockWidgetColors theme: Utility.DockWidgetColors {
+        kind: root.actionId
+        hasCard: false
+    }
 
     property var dockContent: null
     property int delegateIndex: -1
     property string actionId: ""
-    property int trashCount: 0
     property int symbolSize: Math.round(root.buttonSize * 0.5)
     property string symbolName: ""
     property string toggledSymbolName: ""
-    property color activeColor: Appearance.m3colors.m3onPrimary
-    property color inactiveColor: Appearance.colors.colOnLayer0
+    property color activeColor: root.theme.ink(Appearance.m3colors.m3onPrimary)
+    property color inactiveColor: root.theme.glass ? root.theme.text : root.theme.themed ? root.theme.accent : Appearance.colors.colOnLayer0
     property bool dragActive: false
     property string dragSymbol: ""
     property int normalShape: MaterialShape.Shape.Pill
@@ -27,7 +31,6 @@ DockButton {
     property bool dragOver: false
     property string fileDropIcon: ""
     property bool fileDropActive: false
-    property string customImageSource: ""
     // A glyph-like picture in place of the symbol (the overview button's icon
     // from assets/icons); `-symbolic` files take the glyph's colour.
     property string customIconSource: ""
@@ -75,7 +78,9 @@ DockButton {
 
     onClicked: attention.playLaunch(root.launchAnimation)
 
-    scale: (_pressed ? 0.88 : 1.0) * magScale
+    // The slot's springs draw the press (DockItemSprings).
+    readonly property real pressProgress: _pressed ? 1 : 0
+    scale: magScale
     // Two tiers (see the delegate wrapper's z): no per-frame render stack reorder.
     z: magScale > 1.01 ? 2 : 1
 
@@ -132,9 +137,7 @@ DockButton {
                     return;
                 }
                 if (event.button === Qt.RightButton) {
-                    if (root.actionId === "trash")
-                        trashContextMenu.open();
-                    else if (root.actionId === "overview" || root.actionId === "pin")
+                    if (root.actionId === "overview" || root.actionId === "pin")
                         actionMenu.open();
                     return;
                 }
@@ -149,12 +152,6 @@ DockButton {
                 }
             }
         }
-    }
-
-    DockTrashContextMenu {
-        id: trashContextMenu
-        trashCount: root.trashCount
-        anchorItem: root
     }
 
     // Overview and pin: what they do, how the overview button looks, and
@@ -210,8 +207,8 @@ DockButton {
         Item {
             id: shapeSymbol
             anchors.centerIn: parent
-            visible: root.customImageSource === ""
-            implicitWidth: root.dragOver ? root.buttonSize * 1.1 : root.buttonSize * 0.9
+            // As large as the widgets beside it.
+            implicitWidth: root.dragOver ? root.buttonSize * 1.1 : root.buttonSize
             implicitHeight: implicitWidth
 
             MaterialShape {
@@ -227,9 +224,11 @@ DockButton {
                     : (root.toggled || root.isDragging) ? root.activeShape : root.normalShape
                 rotation: root.dragOver ? 90 : (root.isDragging ? 45 : (root.toggled && root.shapeName.length === 0 ? 90 : 0))
                 color: root.isDragging ? Appearance.colors.colSecondaryContainer
+                    : root.theme.glass ? root.theme.tint(root.hovered || root._pressed ? ColorUtils.applyAlpha(root.theme.surface, Math.min(1, root.theme.surface.a + 0.15)) : root.theme.surface)
+                    : root.theme.themed ? root.theme.tint(root.theme.highlight)
                     : root._pressed ? Appearance.colors.colPrimaryActive
                     : root.hovered ? Appearance.colors.colPrimaryHover : Appearance.colors.colPrimary
-                opacity: root.plateShown || root.isDragging ? 1 : 0
+                opacity: root.isDragging ? 1 : root.plateShown ? (root.theme.themed ? 1 : root.theme.backgroundOpacity) : 0
 
                 Behavior on opacity {
                     NumberAnimation {
@@ -251,6 +250,19 @@ DockButton {
                         easing.type: Appearance.animation.elementMoveFast.type
                         easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve
                     }
+                }
+            }
+
+            // The lit rim alone: the plate above is already drawn.
+            Loader {
+                anchors.fill: parent
+                active: Appearance.dockGlassWidgets === true && root.plateShown && !root.isDragging
+                sourceComponent: Utility.TileShape {
+                    shape: plateShape.shape
+                    rotation: plateShape.rotation
+                    color: "transparent"
+                    renderScale: root.renderScale
+                    outlined: true
                 }
             }
 
@@ -298,19 +310,6 @@ DockButton {
                     }
                 }
             }
-        }
-
-        // Custom image (for trash icon, etc.)
-        Image {
-            visible: root.customImageSource !== ""
-            source: root.customImageSource
-            anchors.centerIn: parent
-            width: root.buttonSize * 1.0 // Standard size
-            height: root.buttonSize * 1.0
-            fillMode: Image.PreserveAspectFit
-            smooth: true
-            antialiasing: true
-            mipmap: true
         }
     }
 }

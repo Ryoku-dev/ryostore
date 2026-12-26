@@ -16,6 +16,8 @@ import "../../clock/components"
 UtilityTile {
     id: tile
 
+    plated: tile.widgetShape !== "" || !tile.started
+
     readonly property bool running: TimerService.pomodoroRunning
     readonly property bool isBreak: TimerService.pomodoroBreak
     readonly property bool isLongBreak: TimerService.pomodoroLongBreak
@@ -33,10 +35,10 @@ UtilityTile {
 
     // The surface stays quiet; the phase colour is carried by the ring and
     // the digits (the timer is the one that fills its container).
-    surfaceColor: tile.started && !tile.running ? ClockStyle.colSecondaryContainer : ClockStyle.colSurfaceHigh
-    contentColor: tile.started && !tile.running ? ClockStyle.colOnSecondaryContainer : ClockStyle.colOnSurface
-    readonly property color accent: tile.isBreak ? ClockStyle.colTertiary : ClockStyle.colPrimary
-    readonly property color onAccent: tile.isBreak ? ClockStyle.colOnTertiary : ClockStyle.colOnPrimary
+    originalSurface: tile.started && !tile.running ? ClockStyle.colSecondaryContainer : ClockStyle.colSurfaceHigh
+    originalContent: tile.started && !tile.running ? ClockStyle.colOnSecondaryContainer : ClockStyle.colOnSurface
+    readonly property color accent: tile.isBreak ? tile.tertiary : tile.primary
+    readonly property color onAccent: tile.isBreak ? tile.tertiaryInk : tile.primaryInk
 
     tooltipText: tile.started
         ? Translation.tr("%1 · %2 left").arg(tile.phaseName).arg(tile.timeText)
@@ -48,6 +50,7 @@ UtilityTile {
         { id: "reset", icon: "restart_alt", text: Translation.tr("Reset"), visible: tile.started }
     ]
 
+    warmsPanel: tile.wide || !(Config.options?.dock?.utilities?.pomodoro?.clickToggles ?? true)
     function activate() {
         if (tile.wide || !(Config.options?.dock?.utilities?.pomodoro?.clickToggles ?? true))
             return false;
@@ -69,6 +72,15 @@ UtilityTile {
         anchors.fill: parent
         visible: !tile.wide
 
+        WidgetPlate {
+            anchors.centerIn: parent
+            width: tile.plateSize(0.78)
+            outlined: tile.outlined
+            height: width
+            shapeName: tile.started ? tile.widgetShape : ""
+            renderScale: tile.renderScale
+            color: tile.softPlate
+        }
         ClockProgressRing {
             multisample: true
             anchors.fill: parent
@@ -92,12 +104,14 @@ UtilityTile {
         TileBadge {
             anchors.centerIn: parent
             visible: !tile.started
-            width: Math.round(tile.side * 0.74)
+            width: tile.plateSize(0.74)
+            outlined: tile.outlined
             height: width
             renderScale: tile.renderScale
+            shapeName: tile.widgetShape
             shape: MaterialShape.Shape.Cookie9Sided
-            color: ClockStyle.colPrimaryContainer
-            colSymbol: ClockStyle.colOnPrimaryContainer
+            color: tile.theme.plate(ClockStyle.colPrimaryContainer)
+            colSymbol: tile.theme.ink(ClockStyle.colOnPrimaryContainer)
             text: "target"
             iconScale: 0.52
         }
@@ -125,6 +139,8 @@ UtilityTile {
                 colTrack: ColorUtils.applyAlpha(tile.contentColor, 0.14)
             }
             TileButton {
+                shapeName: tile.widgetShape
+                renderScale: tile.renderScale
                 anchors.centerIn: parent
                 width: Math.round(tile.badgeSize * 0.64)
                 height: width
@@ -180,6 +196,8 @@ UtilityTile {
         }
 
         TileButton {
+            shapeName: tile.widgetShape
+            renderScale: tile.renderScale
             implicitWidth: Math.round(tile.badgeSize * 0.84)
             implicitHeight: implicitWidth
             symbol: "skip_next"

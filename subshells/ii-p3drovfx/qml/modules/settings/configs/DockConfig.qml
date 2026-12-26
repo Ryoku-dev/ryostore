@@ -28,6 +28,19 @@ Item {
     property alias contentY: page.contentY
     property alias activeSubPage: subPageOverlay.activeSubPage
 
+    // Compile the Widgets & buttons subpage off the main thread once this page
+    // settles, so opening it skips QML compilation on the click path.
+    property var utilitiesPageComponent: null
+    Timer {
+        interval: 120
+        running: dockConfigRoot.visible && !dockConfigRoot.utilitiesPageComponent
+        repeat: false
+        onTriggered: {
+            if (!dockConfigRoot.utilitiesPageComponent)
+                dockConfigRoot.utilitiesPageComponent = Qt.createComponent(Qt.resolvedUrl("widgets/DockUtilitiesConfig.qml"), Component.Asynchronous);
+        }
+    }
+
     readonly property var dock: Config.options.dock
     readonly property bool dockOn: Config.options.dock.enable
 
@@ -354,45 +367,102 @@ Item {
                 GridLayout {
                     Layout.fillWidth: true
                     columns: lookPane.width >= 1000 ? 2 : 1
+                    uniformCellWidths: true
                     columnSpacing: 8
                     rowSpacing: 8
 
-                    ConfigSlider {
+                    ColumnLayout {
                         Layout.fillWidth: true
-                        buttonIcon: "height"
-                        text: Translation.tr("Dock height")
-                        from: 30
-                        to: Math.max(120, dockConfigRoot.dock.height)
-                        stepSize: 1
-                        usePercentTooltip: false
-                        value: dockConfigRoot.dock.height
-                        onValueChanged: Config.options.dock.height = value
-                    }
-                    ConfigSlider {
-                        Layout.fillWidth: true
-                        buttonIcon: "rounded_corner"
-                        text: Translation.tr("Corner radius") + (dockConfigRoot.dock.dockRadius < 0 ? " (" + Translation.tr("Auto") + ")" : "")
-                        from: 0
-                        to: 40
-                        stepSize: 1
-                        usePercentTooltip: false
-                        value: dockConfigRoot.dock.dockRadius < 0 ? 0 : dockConfigRoot.dock.dockRadius
-                        onValueChanged: Config.options.dock.dockRadius = value === 0 ? -1 : value
-                    }
-                    // Only the islands style has a gap between islands to set.
-                    Loader {
-                        Layout.fillWidth: true
-                        active: hero.savedStyle === "islands"
-                        visible: active
-                        sourceComponent: ConfigSlider {
-                            buttonIcon: "space_bar"
-                            text: Translation.tr("Island spacing")
-                            from: 4
-                            to: 32
+                        Layout.alignment: Qt.AlignTop
+                        spacing: 4
+
+                        ConfigSlider {
+                            Layout.fillWidth: true
+                            buttonIcon: "height"
+                            text: Translation.tr("Dock height")
+                            from: 30
+                            to: Math.max(120, dockConfigRoot.dock.height)
                             stepSize: 1
                             usePercentTooltip: false
-                            value: dockConfigRoot.dock.islandSpacing ?? 8
-                            onValueChanged: Config.options.dock.islandSpacing = value
+                            value: dockConfigRoot.dock.height
+                            onValueChanged: Config.options.dock.height = value
+                        }
+                        // Only the islands style has a gap between islands to set.
+                        Loader {
+                            Layout.fillWidth: true
+                            active: hero.savedStyle === "islands"
+                            visible: active
+                            sourceComponent: ConfigSlider {
+                                buttonIcon: "space_bar"
+                                text: Translation.tr("Island spacing")
+                                from: 4
+                                to: 32
+                                stepSize: 1
+                                usePercentTooltip: false
+                                value: dockConfigRoot.dock.islandSpacing ?? 8
+                                onValueChanged: Config.options.dock.islandSpacing = value
+                            }
+                        }
+                        ConfigSwitch {
+                            buttonIcon: "layers"
+                            text: Translation.tr("Square widget backgrounds")
+                            checked: dockConfigRoot.dock.squareWidgetBackgrounds
+                            onCheckedChanged: Config.options.dock.squareWidgetBackgrounds = checked
+                            StyledToolTip {
+                                text: Translation.tr("Show a background behind each 1×1 widget. Wide cards stay the same.")
+                            }
+                        }
+                    }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        Layout.alignment: Qt.AlignTop
+                        spacing: 4
+
+                        ConfigSlider {
+                            Layout.fillWidth: true
+                            buttonIcon: "rounded_corner"
+                            text: Translation.tr("Dock corner radius")
+                            badgeText: dockConfigRoot.dock.dockRadius < 0 ? Translation.tr("Auto") : ""
+                            from: 0
+                            to: 40
+                            stepSize: 1
+                            usePercentTooltip: false
+                            value: dockConfigRoot.dock.dockRadius < 0 ? 0 : dockConfigRoot.dock.dockRadius
+                            onValueChanged: Config.options.dock.dockRadius = value === 0 ? -1 : value
+                        }
+                        ConfigSlider {
+                            Layout.fillWidth: true
+                            buttonIcon: "crop_square"
+                            text: Translation.tr("Widget corner radius")
+                            badgeText: dockConfigRoot.dock.widgetRadius < 0 ? Translation.tr("Auto") : ""
+                            value: dockConfigRoot.dock.widgetRadius < 0 ? 0 : dockConfigRoot.dock.widgetRadius
+                            from: 0
+                            to: Appearance.sizes.dockMaxWidgetRadius
+                            stepSize: 1
+                            usePercentTooltip: false
+                            onValueChanged: Config.options.dock.widgetRadius = value === 0 ? -1 : value
+                        }
+                    }
+                }
+
+                ConfigRow {
+                    uniform: true
+                    ConfigSwitch {
+                        buttonIcon: "blur_on"
+                        text: Translation.tr("Blur gradient under dock")
+                        checked: dockConfigRoot.dock.gradientBlur ?? false
+                        onCheckedChanged: Config.options.dock.gradientBlur = checked
+                        StyledToolTip {
+                            text: Translation.tr("Adds a progressive blur fade behind the dock along its screen edge")
+                        }
+                    }
+                    ConfigSwitch {
+                        buttonIcon: "gradient"
+                        text: Translation.tr("Soft shadow under dock")
+                        checked: dockConfigRoot.dock.edgeShadow ?? false
+                        onCheckedChanged: Config.options.dock.edgeShadow = checked
+                        StyledToolTip {
+                            text: Translation.tr("Adds a subtle, non-directional ambient shadow behind the dock along its screen edge")
                         }
                     }
                 }
@@ -573,6 +643,53 @@ Item {
 
         // ── Behavior ──────────────────────────────────────────────────────
         // Search clones these controls out of context: nothing here may name a page id.
+        LazyBlock {
+            placeholderHeight: 380
+            Layout.topMargin: 12
+            ContentSection {
+                icon: "water_drop"
+                title: Translation.tr("Liquid Glass")
+                tooltip: Translation.tr("Used while Liquid Glass is on in Windows → Transparency & Blur.")
+
+                ConfigSwitch {
+                    buttonIcon: "widgets"
+                    text: Translation.tr("Glass widgets")
+                    checked: Config.options.dock.glass.widgets
+                    onCheckedChanged: Config.options.dock.glass.widgets = checked
+                    StyledToolTip {
+                        text: Translation.tr("Dock widgets and buttons become see-through, with a lit edge")
+                    }
+                }
+                ConfigSwitch {
+                    buttonIcon: "apps"
+                    text: Translation.tr("Glass app icons")
+                    checked: Config.options.dock.glass.icons
+                    onCheckedChanged: Config.options.dock.glass.icons = checked
+                    StyledToolTip {
+                        text: Translation.tr("Needs the ii-icon-pack icon theme. Apps it does not cover keep their icon.")
+                    }
+                }
+                ConfigSwitch {
+                    buttonIcon: "rounded_corner"
+                    text: Translation.tr("Plate behind the icons")
+                    enabled: Config.options.dock.glass.icons
+                    checked: Config.options.dock.glass.iconPlates
+                    onCheckedChanged: Config.options.dock.glass.iconPlates = checked
+                    StyledToolTip {
+                        text: Translation.tr("Off, only the logo is drawn, straight on the dock")
+                    }
+                }
+                ConfigSlider {
+                    buttonIcon: "opacity"
+                    text: Translation.tr("Glass tint")
+                    from: 0
+                    to: 1
+                    value: Config.options.dock.glass.tint
+                    onValueChanged: Config.options.dock.glass.tint = value
+                }
+            }
+        }
+
         LazyBlock {
             placeholderHeight: 380
             Layout.topMargin: 12

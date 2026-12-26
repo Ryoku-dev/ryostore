@@ -6,6 +6,7 @@ import QtQuick.Controls
 import "../../../../../services"
 import "../../../../common"
 import "../../../../common/widgets"
+import "../../../../common/functions"
 
 /**
  * Docker section for ExpressiveResourcesPopup.

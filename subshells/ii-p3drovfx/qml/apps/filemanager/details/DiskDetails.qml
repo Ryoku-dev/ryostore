@@ -31,23 +31,28 @@ ColumnLayout {
         const hues = ["primary", "tertiary", "blue", "amber", "violet", "rose"];
         const out = [];
         let known = 0;
+        let hasSystemBucket = false;
         for (let i = 0; i < items.length; i++) {
             const e = items[i];
-            known += Number(e.size ?? 0);
+            const sz = Number(e.size ?? 0);
+            known += sz;
+            const eid = String(e.path ?? e.id ?? "");
+            if (eid === "__other" || eid.startsWith("__system"))
+                hasSystemBucket = true;
             out.push({
-                id: String(e.path ?? ""),
+                id: eid,
                 name: String(e.name ?? ""),
-                size: Number(e.size ?? 0),
-                hue: hues[i % hues.length],
-                icon: e.isDir ? "folder" : "description"
+                size: sz,
+                hue: eid.startsWith("__system") ? "outline" : hues[i % hues.length],
+                icon: eid.startsWith("__system") ? "memory" : (e.isDir ? "folder" : "description")
             });
         }
-        if (root.hasStorage) {
+        if (root.hasStorage && !hasSystemBucket) {
             const other = Math.max(0, root.usedBytes - known);
-            if (other > 1024 * 1024 * 16) {
+            if (other > 1024 * 1024 * 64) {
                 out.push({
                     id: "__other",
-                    name: root.diskRoot?.type === "disk" ? Translation.tr("System & other") : Translation.tr("Other files"),
+                    name: root.mountPath === "/" ? Translation.tr("System (outside Home)") : Translation.tr("Other files"),
                     size: other,
                     hue: "outline",
                     icon: "more_horiz"
@@ -55,15 +60,17 @@ ColumnLayout {
             }
         }
         out.sort((a, b) => b.size - a.size);
-        return out;
+        return out.slice(0, 8);
     }
 
     readonly property bool isPhone: root.diskRoot?.type === "phone"
     readonly property bool hasStorage: Number(root.diskRoot?.total ?? 0) > 0
+    readonly property bool isMounted: root.diskRoot?.mounted !== false
+    readonly property bool hasKnownUsage: root.hasStorage && root.isMounted
     readonly property real totalBytes: Math.max(1, Number(root.diskRoot?.total ?? 1))
-    readonly property real usedBytes: root.hasStorage ? Math.max(0, Number(root.diskRoot?.used ?? 0)) : 0
-    readonly property real freeBytes: root.hasStorage ? Math.max(0, totalBytes - usedBytes) : 0
-    readonly property real pct: root.hasStorage ? Math.max(0, Math.min(1, usedBytes / totalBytes)) : 0
+    readonly property real usedBytes: root.hasKnownUsage ? Math.max(0, Number(root.diskRoot?.used ?? 0)) : 0
+    readonly property real freeBytes: root.hasKnownUsage ? Math.max(0, totalBytes - usedBytes) : 0
+    readonly property real pct: root.hasKnownUsage ? Math.max(0, Math.min(1, usedBytes / totalBytes)) : 0
     readonly property string mountPath: String(root.diskRoot?.mount ?? "")
     readonly property bool ejectable: root.diskRoot?.type === "external" || root.isPhone || !!root.diskRoot?.removable
 
@@ -128,15 +135,39 @@ ColumnLayout {
         root._rawDuItems = [];
         if (root.isPhone && !root.hasStorage && root.diskRoot?.iiLinkDev)
             FileManagerService.refreshPhoneStorage(String(root.diskRoot.iiLinkDev));
+        const isUsbMtp = root.mountPath.indexOf("/gvfs/mtp:") >= 0
+            || root.mountPath.indexOf("/gvfs/gphoto2:") >= 0
+            || root.mountPath.indexOf("/gvfs/afc:") >= 0;
+        if (isUsbMtp) {
+            root.duLoading = false;
+            return;
+        }
         const tok = ++root._duToken;
         root.duLoading = true;
-        FileManagerService.loadDu(root.mountPath, 6, res => {
-            if (tok !== root._duToken)
-                return;
-            root.duLoading = false;
-            if (res && res.ok && Array.isArray(res.items))
-                root._rawDuItems = res.items;
-        }, false);
+        if (root.mountPath === "/") {
+            FileManagerService.scanSpaceLens("/", false, res => {
+                if (tok !== root._duToken)
+                    return;
+                root.duLoading = false;
+                const ch = res?.tree?.children ?? [];
+                if (res && res.ok && Array.isArray(ch) && ch.length > 0) {
+                    root._rawDuItems = ch.slice(0, 8).map(c => ({
+                        path: String(c.id || ""),
+                        name: String(c.name || ""),
+                        size: Number(c.size || 0),
+                        isDir: !!c.isDir
+                    }));
+                }
+            });
+        } else {
+            FileManagerService.loadDu(root.mountPath, 7, res => {
+                if (tok !== root._duToken)
+                    return;
+                root.duLoading = false;
+                if (res && res.ok && Array.isArray(res.items))
+                    root._rawDuItems = res.items;
+            }, false);
+        }
     }
 
     onMountPathChanged: root.loadUsage()
@@ -158,7 +189,7 @@ ColumnLayout {
             amplitude: 4.5
             waves: 12
             indicatorColor: root.pct > 0.85 ? FileManagerStyle.colAmber : (root.isPhone ? FileManagerStyle.colTertiary : FileManagerStyle.colPrimary)
-            trackColor: FileManagerStyle.colSurfaceHighest
+            trackColor: FileManagerStyle.colLayer3
         }
 
         Column {
@@ -236,7 +267,7 @@ ColumnLayout {
                     color: FileManagerStyle.colOnPrimaryContainer
                 }
                 StyledText {
-                    text: root.hasStorage ? Fmt.fmtSize(root.usedBytes, 0) : "—"
+                    text: root.hasKnownUsage ? Fmt.fmtSize(root.usedBytes, 0) : "—"
                     font.family: FileManagerStyle.fontDigits
                     font.pixelSize: 30
                     font.weight: Font.Bold
@@ -249,7 +280,7 @@ ColumnLayout {
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: 82
-            color: FileManagerStyle.colSurfaceHighest
+            color: FileManagerStyle.colLayer2
             topLeftRadius: 6
             bottomLeftRadius: 6
             topRightRadius: 20
@@ -266,7 +297,7 @@ ColumnLayout {
                     color: FileManagerStyle.colOnSurfaceVariant
                 }
                 StyledText {
-                    text: root.hasStorage ? Fmt.fmtSize(root.freeBytes, 0) : "—"
+                    text: root.hasKnownUsage ? Fmt.fmtSize(root.freeBytes, 0) : "—"
                     font.family: FileManagerStyle.fontDigits
                     font.pixelSize: 30
                     font.weight: Font.Bold
@@ -283,7 +314,7 @@ ColumnLayout {
         title: Translation.tr("Folders by usage")
         trailing: root.duLoading
             ? Translation.tr("Scanning…")
-            : (root.hasStorage ? Translation.tr("of %1").arg(Fmt.fmtSize(root.usedBytes, 0)) : "")
+            : (root.hasKnownUsage ? Translation.tr("of %1").arg(Fmt.fmtSize(root.usedBytes, 0)) : "")
     }
 
     M3EWavyProgressBar {
@@ -300,7 +331,7 @@ ColumnLayout {
         visible: root.duRows.length > 0
         rows: root.duRows
         onRowClicked: id => {
-            if (id && id !== "__other")
+            if (id && !String(id).startsWith("__"))
                 root.store.navigate(id);
         }
     }

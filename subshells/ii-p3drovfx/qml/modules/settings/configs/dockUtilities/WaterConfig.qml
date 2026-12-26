@@ -4,6 +4,7 @@ import "../../../common"
 import "../../../common/widgets"
 
 UtilityConfigPage {
+    utilityKind: "water"
     title: Translation.tr("Water")
 
     ContentSection {

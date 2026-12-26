@@ -23,6 +23,17 @@ import "utilities/UtilityFiles.js" as UtilityFiles
  *   function activate(): bool           a click; false opens the panel
  *   function menuAction(id)
  *   function dropFiles(urls)            for kinds with `drops`
+ *   warmsPanel: bool                    false when a click does not open the
+ *                                       panel, or building it does real work:
+ *                                       hovering then prepares nothing
+ *   folderPanel: bool                   the panel is a folder the tile's own
+ *                                       pictures fly into, with
+ *   folderPictures, folderPicture(i)    the pictures that fly into it
+ *   panelTitle, panelSymbol, panelAction   when the panel is not the widget's
+ *                                       own (the dashboard's is the tray):
+ *                                       its header and its menu row
+ *   preferredLength: real               the wide face's length, when it follows
+ *                                       its content instead of a slot count
  *   function exportPaths(): [path]      files handed over when the widget is
  *                                       dragged off the dock
  */
@@ -51,9 +62,10 @@ Item {
     readonly property real widgetRadius: (Config.options?.dock?.widgetRadius ?? -1) >= 0
         ? Config.options.dock.widgetRadius
         : (Appearance.rounding.windowRounding + 12)
+    // A chosen radius goes all the way to a circle; Auto keeps the icons' squircle.
     readonly property real bodyRadius: root.wide
         ? root.widgetRadius
-        : Math.min(root.widgetRadius, Math.round(root.buttonSize * 0.3))
+        : Math.min(root.widgetRadius, (Config.options?.dock?.widgetRadius ?? -1) >= 0 ? root.buttonSize / 2 : Math.round(root.buttonSize * 0.3))
 
     // The lens's largest enlargement: tiles draw shapes and pictures this
     // much larger so they stay sharp while magnified.
@@ -65,6 +77,14 @@ Item {
     property bool dropHovering: false
     readonly property bool panelOpen: (panelLoaderHost.item?.active ?? false) && !(panelLoaderHost.item?.isClosing ?? false)
     readonly property Item tile: tileLoader.item
+    // Menus the panel opened in windows of their own.
+    property var panelWindows: []
+    readonly property real preferredLength: root.wide ? (root.tile?.preferredLength ?? 0) : 0
+    function _reportLength() {
+        root.dockContent?.setUtilityLength?.(root.kind, root.preferredLength > 0 ? Math.ceil(root.preferredLength) + root.dotMargin * 2 : 0);
+    }
+    onPreferredLengthChanged: root._reportLength()
+    onDotMarginChanged: root._reportLength()
     property bool _panelWanted: false
     property bool _menuWanted: false
 
@@ -85,6 +105,28 @@ Item {
     function closePanel() {
         panelLoaderHost.item?.close();
     }
+
+    // The panel is the tile grown (DockMorphPopup): it hides the tile's drawing
+    // while it holds it, and gets ready once the pointer rests on the tile.
+    readonly property bool panelCovering: panelLoaderHost.item?.covering ?? false
+    function warmPanel(pointerInside) {
+        if (!root.hasPanel)
+            return;
+        const warms = pointerInside && (root.tile?.warmsPanel ?? true);
+        if (!panelLoaderHost.item) {
+            if (!warms)
+                return;
+            root._panelWarmOnly = true;
+            root._panelWanted = true;
+            return;
+        }
+        if (warms)
+            panelLoaderHost.item.warm();
+        else if (!pointerInside)
+            panelLoaderHost.item.cool();
+    }
+    property bool _panelWarmOnly: false
+    onHoveredChanged: root.warmPanel(root.hovered)
 
     function openWidgetMenu() {
         if (widgetMenuLoader.item) {
@@ -140,6 +182,8 @@ Item {
     // ── Hover, click and drag-to-reorder, under the tile ───────────────────
     // A press that travels drags the widget; one that stays is a click. The
     // tile's own buttons sit above and take their presses first.
+    readonly property real pressProgress: interaction.pressed && (interaction.pressedButtons & Qt.LeftButton)
+        && !interaction.dragActive ? 1 : 0
     MouseArea {
         id: interaction
         anchors.fill: parent
@@ -260,27 +304,51 @@ Item {
     Loader {
         id: panelLoaderHost
         active: root.hasPanel && root._panelWanted
-        sourceComponent: DockContextMenuBase {
+        sourceComponent: DockMorphPopup {
             id: panel
+            readonly property bool folder: root.tile?.folderPanel ?? false
             anchorItem: root
-            headerText: root.title
-            headerSubtitle: root.tile?.panelSubtitle ?? ""
-            headerSymbol: root.symbol
-            menuWidth: root.tile?.panelWidth ?? 340
-            contentComponent: root.hasPanel ? panelComponent : null
-            Component.onCompleted: Qt.callLater(() => panel.open())
-        }
-    }
+            originItem: root.tile
+            originColor: root.tile?.showSurface === false ? "transparent"
+                : (root.tile?.surfaceColor ?? Appearance.colors.colLayer1Base)
+            originRadius: root.bodyRadius
+            originCount: root.tile?.folderPictures ?? 0
+            originItemAt: index => root.tile?.folderPicture?.(index) ?? null
+            faceItem: panel.originCount > 0 ? null : (root.tile?.face ?? null)
+            scalesContent: !panel.folder
+            growRoom: panel.folder ? 0 : 140
+            childWindows: root.panelWindows
+            contentComponent: panel.folder ? folderContent : panelContent
 
-    Component {
-        id: panelComponent
-        Loader {
-            id: panelLoader
-            width: parent?.width ?? 0
-            asynchronous: false
-            Component.onCompleted: panelLoader.setSource(Qt.resolvedUrl("utilities/" + root.info.file + "Panel.qml"), { host: root })
+            Component {
+                id: folderContent
+                Loader {
+                    Component.onCompleted: setSource(root.panelSource, { host: root, popup: panel })
+                }
+            }
+            Component {
+                id: panelContent
+                DockMorphPanel {
+                    popup: panel
+                    title: root.tile?.panelTitle || root.title
+                    subtitle: root.tile?.panelSubtitle ?? ""
+                    symbol: root.tile?.panelSymbol || root.symbol
+                    bodyWidth: (root.tile?.panelWidth ?? 340) - 16
+                    body: Loader {
+                        Component.onCompleted: setSource(root.panelSource, { host: root })
+                    }
+                }
+            }
+            Component.onCompleted: {
+                if (root._panelWarmOnly)
+                    panel.warm();
+                else
+                    panel.open();
+                root._panelWarmOnly = false;
+            }
         }
     }
+    readonly property url panelSource: root.info ? Qt.resolvedUrl("utilities/" + root.info.file + "Panel.qml") : ""
 
     // ── Widget menu: lazy-loaded only on first right-click ─────────────────
     Loader {
@@ -295,7 +363,7 @@ Item {
             menuId: "dockWidget"
             menuGroups: widgetMenu.menuOpen ? [
                 (root.tile?.menuActions ?? []).map(action => Object.assign({ "block": "widgetActions" }, action)).concat(root.hasPanel ? [
-                    { id: "__panel", icon: "open_in_full", text: Translation.tr("Open") }
+                    { id: "__panel", icon: "open_in_full", text: root.tile?.panelAction || Translation.tr("Open") }
                 ] : []),
                 root.isVertical ? [] : [
                     root.wide
@@ -348,11 +416,10 @@ Item {
             root.dockContent.registerContextMenuClose();
         }
     }
-    Connections {
-        target: panelLoaderHost.item
-        ignoreUnknownSignals: true
-        function onActiveChanged() { root._holdDock(panelLoaderHost.item?.active ?? false); }
-    }
+    // Not a Connections: the panel can open while its Loader is still
+    // building it, before anything could be connected.
+    readonly property bool _panelActive: panelLoaderHost.item?.active ?? false
+    on_PanelActiveChanged: root._holdDock(root._panelActive)
     Connections {
         target: widgetMenuLoader.item
         ignoreUnknownSignals: true

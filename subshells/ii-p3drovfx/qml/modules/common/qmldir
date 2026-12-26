@@ -22,3 +22,6 @@ singleton TouchGestureDragRegistry 1.0 TouchGestureDragRegistry.qml
 singleton TransientLayerRegistry 1.0 TransientLayerRegistry.qml
 singleton WeatherIcons 1.0 WeatherIcons.qml
 singleton WindowActionRegistry 1.0 WindowActionRegistry.qml
+BarStartupFrame 1.0 BarStartupFrame.qml
+DevToolsEngineHost 1.0 DevToolsEngineHost.qml
+ExclusiveZoneReserver 1.0 ExclusiveZoneReserver.qml

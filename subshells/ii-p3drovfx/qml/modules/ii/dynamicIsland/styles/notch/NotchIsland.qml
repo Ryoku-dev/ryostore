@@ -12,13 +12,15 @@ import Quickshell.Widgets
 import "../../../../common"
 import "../../../../common/widgets"
 import "../../../bar/shared"
+import "../../../bar/registry"
 import "../../core"
 import "../../dashboard"
 import "../../bubble"
-import "../../../overview"
 import "../../../../../services/launcherSearch"
 import "../../../../../services/askpassService"
 import "../../../../../services/localSend"
+import "../../bubble/stacked"
+import "../../bubble/stacked/StackOrder.js" as StackOrder
 
 /**
  * The notch: one surface hanging from the top edge, driven by the engine.
@@ -288,6 +290,8 @@ Scope {
      */
     readonly property bool holdToReveal: IslandPolicy.holdToReveal && !root.clickToExpand
         && !root.clickOpensDashboard
+        // A popup with buttons opens on the plain hover delay; see IslandRegistry.skipsHoldReveal.
+        && !IslandRegistry.skipsHoldReveal(root.pagedId)
     /**
      * The dashboard only opens on a left click; see IslandPolicy.clickToOpenDashboard.
      * Click to expand already makes every expansion a click, so it takes precedence.
@@ -425,41 +429,12 @@ Scope {
     }
 
     Connections {
-        target: controller.sources.search
-        function onActiveChanged() {
+        target: controller.sources.core
+        function onActivityChanged(activityId, active) {
+            if (["search", "wallpaper", "session", "askpass"].indexOf(activityId) === -1)
+                return;
             root.forceCollapse();
-            if (!controller.sources.search.active && !root.explicitSurfaceActive && !hoverIntent.hovered)
-                root.expandSuppressed = false;
-        }
-    }
-
-    // The wallpaper browser is the same kind of request: the user asked for it by name,
-    // so it takes the surface from whatever was expanded rather than queueing behind it.
-    Connections {
-        target: controller.sources.wallpaper
-        function onActiveChanged() {
-            root.forceCollapse();
-            if (!controller.sources.wallpaper.active && !root.explicitSurfaceActive && !hoverIntent.hovered)
-                root.expandSuppressed = false;
-        }
-    }
-
-    Connections {
-        target: controller.sources.session
-        function onActiveChanged() {
-            root.forceCollapse();
-            if (!controller.sources.session.active && !root.explicitSurfaceActive && !hoverIntent.hovered)
-                root.expandSuppressed = false;
-        }
-    }
-
-    // A password prompt is a question the user did not ask for, so it takes the surface
-    // from whatever was expanded - and from the dashboard - and gives it back after.
-    Connections {
-        target: controller.sources.askpass
-        function onActiveChanged() {
-            root.forceCollapse();
-            if (!controller.sources.askpass.active && !root.explicitSurfaceActive && !hoverIntent.hovered)
+            if (!active && !root.explicitSurfaceActive && !hoverIntent.hovered)
                 root.expandSuppressed = false;
         }
     }
@@ -731,8 +706,9 @@ Scope {
         // On the scrolling layouts the scrolloverview plugin stands behind the search.
         && !ScrollOverviewPlugin.hosting
         && !GlobalStates.scrollingLayoutActive
-    // The plugin's overview stays up behind the island's search from open to close.
-    readonly property bool pluginOverviewWanted: root.searchActive && GlobalStates.islandOwnsSearch
+    // The island can still show the search face while the launcher is closing.
+    readonly property bool pluginOverviewWanted: GlobalStates.overviewOpen
+        && root.searchActive && GlobalStates.islandOwnsSearch
         && GlobalStates.scrollingLayoutActive
         && !GlobalStates.searchOnlyMode && !GlobalStates.panelOpenedDirectly
     onPluginOverviewWantedChanged: {
@@ -998,15 +974,20 @@ Scope {
             const integratedOverviewVisible = root.integratedOverview && root.overviewVisible;
             const ovHeight = (root.integratedOverview && notchContent.overviewTargetHeight > 0
                 ? notchContent.overviewTargetHeight + notchContent.overviewGap
-                : 0) + 54;
+                : 0) + notchContent.searchFieldHeight;
             // When query is empty and no panel is active, we are in (or returning to) overview: target is immediately the overview height.
             // Only while the overview is actually shown inside the island: with it disabled or external
             // the loader still reports a height, and the island opened as a tall empty box.
             if (LauncherSearch.query === "" && !root.searchPanelOwned && integratedOverviewVisible)
                 return Math.min(root.heightCap, ovHeight);
+            // The same without a grid: straight back to the bare field. Asked of the search
+            // face, its height holds until the rows have faded, and the island stood there
+            // empty before it began a fold that closing starts at once.
+            if (LauncherSearch.query === "" && !root.searchPanelOwned)
+                return Math.min(root.heightCap, notchContent.searchFieldHeight);
 
             const wanted = notchContent.searchTargetHeight;
-            const search = wanted > 0 ? wanted : 54;
+            const search = wanted > 0 ? wanted : notchContent.searchFieldHeight;
             // While searching, hold at least ovHeight while overview is fading out so it doesn't dip
             const holdingOverview = root.integratedOverview && (root.overviewVisible || root.overviewFade > 0.001);
             return Math.min(root.heightCap, holdingOverview ? Math.max(search, ovHeight) : search);
@@ -1275,7 +1256,7 @@ Scope {
         // island out — over a fullscreen window included, because presenting from
         // the island is exactly what a fullscreen recording looks like. Its own
         // `holdVisible` switch decides, and a text drag hovering the drop area.
-        if (controller.sources.teleprompter.holdsSurface)
+        if (controller.sources.teleprompter?.holdsSurface ?? false)
             return false;
         // A text drag heading for the island must find the island: no hover
         // signal fires mid-drag, so the panel's own drag flag reveals it.
@@ -1438,6 +1419,166 @@ Scope {
     /** One entry per slot, "" for a hole. The index fixes the side and the chain. */
     readonly property int bubbleSlotCount: IslandPolicy.bubbleActivities.length
     property var bubbleSlots: []
+    // Keep the logical slot number even when the opposite side has no bubble.
+    // ListModel updates preserve existing delegates and their animation clocks.
+    property ListModel bubbleDelegateModel: ListModel {}
+
+    function bubbleAtSlot(slotNumber) {
+        for (let i = 0; i < bubbleDelegateModel.count; ++i) {
+            if (bubbleDelegateModel.get(i).slotNumber === slotNumber)
+                return bubbleRepeater.itemAt(i);
+        }
+        return null;
+    }
+
+    function syncBubbleDelegates() {
+        for (let i = bubbleDelegateModel.count - 1; i >= 0; --i) {
+            const slotNumber = bubbleDelegateModel.get(i).slotNumber;
+            const bubble = bubbleRepeater.itemAt(i);
+            // An outer bubble still returning needs its inner anchor even after
+            // that anchor itself has reached zero.
+            let hasOuterBubble = false;
+            for (let j = i + 1; j < bubbleDelegateModel.count; ++j) {
+                const other = bubbleDelegateModel.get(j).slotNumber;
+                if (other > slotNumber && other % 2 === slotNumber % 2) {
+                    hasOuterBubble = true;
+                    break;
+                }
+            }
+            if (!(root.bubbleSlots[slotNumber] ?? "") && !hasOuterBubble
+                    && (!bubble || bubble.progress <= 0.001))
+                bubbleDelegateModel.remove(i);
+        }
+        for (let slotNumber = 0; slotNumber < root.bubbleSlots.length; ++slotNumber) {
+            if (!root.bubbleSlots[slotNumber])
+                continue;
+            let at = 0;
+            while (at < bubbleDelegateModel.count && bubbleDelegateModel.get(at).slotNumber < slotNumber)
+                ++at;
+            if (at === bubbleDelegateModel.count || bubbleDelegateModel.get(at).slotNumber !== slotNumber)
+                bubbleDelegateModel.insert(at, { slotNumber: slotNumber });
+        }
+    }
+    onBubbleSlotsChanged: Qt.callLater(root.syncBubbleDelegates)
+
+    // ── Stacked bubbles: a pile a side instead of a chain ────────────────────
+    readonly property bool bubbleStacked: IslandPolicy.bubbleStacked
+    /** Each side's pile, front first. Which side is the activity's own (see StackOrder.sideOf). */
+    property var bubbleStacks: StackOrder.emptyOrder()
+    /** The bubble the user put in front of each pile: news waits behind it until it leaves. */
+    property var bubbleChosen: ({ right: "", left: "" })
+    /** Everything seated beside the island, whichever way it is laid out. */
+    readonly property var seatedBubbles: root.bubbleStacked
+        ? root.bubbleStacks.right.concat(root.bubbleStacks.left) : root.bubbleSlots
+
+    /**
+     * A side's pile as it is drawn, front first. A bubble with something to say, or with
+     * its card open, stands in front for the while without losing its place.
+     */
+    function shownStack(side) {
+        const list = root.bubbleStacks[side].filter(id => root.bubbleAway.indexOf(id) === -1);
+        const lead = list.indexOf(root.expandedBubbleId) !== -1 ? root.expandedBubbleId : (bubbleNews.current?.id ?? "");
+        return StackOrder.focus(list, lead);
+    }
+
+    BubbleNews {
+        id: bubbleNews
+        active: root.bubbleStacked && root.bubbleEnabled && IslandPolicy.bubbleNews
+        ready: !root.anyBubbleHovered && root.expandedBubbleId === "" && root.bubblesOut && !GlobalStates.screenLocked
+        held: root.anyBubbleHovered
+        onEnded: id => root.requestBubbleCollapse(id)
+        onIdsChanged: root.updateBubbles()
+    }
+    /** The island is at rest, with its bubbles beside it. */
+    readonly property bool bubblesOut: root.bubbleEnabled && !root.expanded && !root.largePageActive && !root.dashboardActive
+        && !root.hidden && !root.fullscreenOsdOnly
+
+    function setBubbleStack(side, ids) {
+        const next = { right: root.bubbleStacks.right, left: root.bubbleStacks.left };
+        next[side] = ids;
+        if (!StackOrder.sameOrder(next, root.bubbleStacks))
+            root.bubbleStacks = next;
+    }
+
+    function updateStacks() {
+        const now = Date.now();
+        const eligible = IslandPolicy.bubbleActivities;
+        const present = [];
+        let wait = -1;
+        for (const id of eligible) {
+            const activity = controller.activities.find(entry => entry.id === id);
+            const speaks = bubbleNews.ids.indexOf(id) !== -1;
+            if (!activity && !speaks)
+                continue;
+            if (activity && !speaks && root.seatedBubbles.indexOf(id) === -1) {
+                // The rules an arrival waits by are the chain's: see `updateBubbles`.
+                if (controller.holdsCenter(activity) || (root.expanded && root.pagedId === id))
+                    continue;
+                const settle = IslandPolicy.bubbleDirectActivities.indexOf(id) === -1 ? (activity.settleMs || 0) : 0;
+                const left = settle - (now - (activity.arrivedAt || 0));
+                if (left > 0) {
+                    wait = wait < 0 ? left : Math.min(wait, left);
+                    continue;
+                }
+            }
+            present.push(id);
+        }
+        // An open card, or the pile under the pointer, keeps its front as a chosen one does.
+        const held = {};
+        for (const side of ["right", "left"]) {
+            const front = root.bubbleStacks[side][0] ?? "";
+            const busy = front !== "" && (front === root.expandedBubbleId || root.bubblePointers[side === "right" ? 0 : 1] === true);
+            held[side] = busy ? front : root.bubbleChosen[side];
+        }
+        const next = StackOrder.arrange(root.bubbleStacks, present, eligible, held);
+        if (!StackOrder.sameOrder(next, root.bubbleStacks))
+            root.bubbleStacks = next;
+        if (wait > 0) {
+            bubbleSettleTimer.interval = Math.ceil(wait) + 20;
+            bubbleSettleTimer.restart();
+        }
+    }
+
+    /** Brings a bubble to the front, and an open card on to it. */
+    function focusBubble(side, activityId) {
+        // The hand decides from here on, not what a bubble had to say.
+        bubbleNews.dismiss();
+        const chosen = Object.assign({}, root.bubbleChosen);
+        chosen[side] = activityId;
+        root.bubbleChosen = chosen;
+        const wasOpen = root.expandedBubbleId !== "";
+        root.setBubbleStack(side, StackOrder.focus(root.bubbleStacks[side], activityId));
+        if (wasOpen)
+            root.expandedBubbleId = IslandRegistry.hasExpanded(activityId) ? activityId : "";
+    }
+    /** `index` counts the bubbles on show; one away holding the centre keeps its own place. */
+    function moveBubble(side, activityId, index) {
+        const at = root.shownStack(side).filter(id => id !== activityId)[index];
+        bubbleNews.dismiss();
+        const rest = root.bubbleStacks[side].filter(id => id !== activityId);
+        root.setBubbleStack(side, StackOrder.moveTo(root.bubbleStacks[side], activityId, at ? rest.indexOf(at) : rest.length));
+        root.chooseFront(side);
+    }
+    function cycleBubbles(side, step) {
+        bubbleNews.dismiss();
+        root.setBubbleStack(side, StackOrder.cycle(root.bubbleStacks[side], step));
+        root.chooseFront(side);
+    }
+    function chooseFront(side) {
+        const chosen = Object.assign({}, root.bubbleChosen);
+        chosen[side] = root.bubbleStacks[side][0] ?? "";
+        root.bubbleChosen = chosen;
+    }
+
+    // One way of laying them out never leaves its claims behind for the other.
+    onBubbleStackedChanged: {
+        root.expandedBubbleId = "";
+        root.bubblePointers = [];
+        root.bubbleReaches = [];
+        root.bubbleStacks = StackOrder.emptyOrder();
+        root.bubbleChosen = { right: "", left: "" };
+        root.updateBubbles();
+    }
     /**
      * Seated activities holding the island's centre for the moment (a turn announced, an
      * agent asking): their bubble goes in, but they keep their place in the chain.
@@ -1446,13 +1587,19 @@ Scope {
      * closer in, and the activity came back at the chain's tip - two bubbles traded
      * places and a third blinked, for an announcement.
      */
-    readonly property var bubbleAway: root.bubbleSlots.filter(id => id !== ""
+    readonly property var bubbleAway: root.seatedBubbles.filter(id => id !== ""
         && controller.activities.some(activity => activity.id === id && controller.holdsCenter(activity)))
-    readonly property var bubbleHeld: root.bubbleSlots.filter(id => id !== "" && root.bubbleAway.indexOf(id) === -1)
+    readonly property var bubbleHeld: root.seatedBubbles.filter(id => id !== "" && root.bubbleAway.indexOf(id) === -1)
 
     function updateBubbles() {
-        if (!root.bubbleEnabled) {
+        if (!root.bubbleEnabled || root.bubbleStacked)
             root.bubbleSlots = [];
+        if (!root.bubbleEnabled) {
+            root.bubbleStacks = StackOrder.emptyOrder();
+            return;
+        }
+        if (root.bubbleStacked) {
+            root.updateStacks();
             return;
         }
         const list = controller.activities;
@@ -1830,6 +1977,9 @@ Scope {
         root.bubblePointers = list;
     }
     readonly property bool anyBubbleHovered: root.bubblePointers.some(over => over === true)
+    /** What was copied leaves on a timer, but not from under the hand reaching for it. */
+    readonly property bool clipboardHeld: root.anyBubbleHovered || root.expandedBubbleId === "clipboard"
+    onClipboardHeldChanged: controller.sources.setHovered("clipboard", root.clipboardHeld)
 
     /** A bubble under the pointer always wins over the island around it. */
     readonly property bool pointerOnBody: !root.anyBubbleHovered
@@ -1863,6 +2013,11 @@ Scope {
             const slot = bubbleRepeater.itemAt(i);
             if (slot)
                 regions.push(slot.maskRegion);
+        }
+        for (let i = 0; i < bubbleStackRepeater.count; i++) {
+            const pile = bubbleStackRepeater.itemAt(i);
+            if (pile)
+                regions.push(...pile.maskRegions);
         }
         return regions;
     }
@@ -2012,12 +2167,12 @@ Scope {
             Loader {
                 anchors.fill: parent
                 active: root.realGnome
-                sourceComponent: RealGnomeWindowPicker {
-                    screenName: root.targetScreen?.name ?? ""
-                    shown: GlobalStates.overviewOpen && root.realGnomeSearchOpen
+                Component.onCompleted: setSource(Quickshell.shellPath("modules/ii/overview/RealGnomeWindowPicker.qml"), {
+                    screenName: Qt.binding(() => root.targetScreen?.name ?? ""),
+                    shown: Qt.binding(() => GlobalStates.overviewOpen && root.realGnomeSearchOpen
                         && GlobalStates.activeSearchQuery === "" && !GlobalStates.searchPanelActive
-                        && !!root.realGnomeController && root.realGnomeController.progress > 0.9
-                }
+                        && !!root.realGnomeController && root.realGnomeController.progress > 0.9)
+                })
             }
 
             Loader {
@@ -2025,12 +2180,12 @@ Scope {
                 readonly property var reserved: HyprlandData.monitors.find(m => m.name === (root.targetScreen?.name ?? ""))?.reserved ?? [0, 0, 0, 0]
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: parent.height - reserved[3] - root.realGnomeIndicatorRoom / 2 - (item ? item.height / 2 : 0)
-                sourceComponent: RealGnomeWorkspaceIndicator {
-                    screenName: root.targetScreen?.name ?? ""
-                    shown: GlobalStates.overviewOpen && root.realGnomeSearchOpen
+                Component.onCompleted: setSource(Quickshell.shellPath("modules/ii/overview/RealGnomeWorkspaceIndicator.qml"), {
+                    screenName: Qt.binding(() => root.targetScreen?.name ?? ""),
+                    shown: Qt.binding(() => GlobalStates.overviewOpen && root.realGnomeSearchOpen
                         && GlobalStates.activeSearchQuery === "" && !GlobalStates.searchPanelActive
-                        && !!root.realGnomeController && root.realGnomeController.progress > 0.6
-                }
+                        && !!root.realGnomeController && root.realGnomeController.progress > 0.6)
+                })
             }
         }
 
@@ -2183,15 +2338,16 @@ Scope {
         // is the island's own, so the surfaces read as one body pulling apart.
         Repeater {
             id: bubbleRepeater
-            model: root.bubbleSlotCount
+            model: root.bubbleDelegateModel
             AuxiliaryBubble {
-                side: index % 2 === 0 ? "right" : "left"
+                required property int slotNumber
+                side: slotNumber % 2 === 0 ? "right" : "left"
                 // Faded, not hidden: a bubble keeps its place and its hover.
                 opacity: root.oledFade
                 // Index 2 and beyond chain out of the bubble two places back.
-                parentBubble: index < 2 ? null : bubbleRepeater.itemAt(index - 2)
-                activityId: root.bubbleSlots[index] ?? ""
-                away: root.bubbleAway.indexOf(root.bubbleSlots[index] ?? "") !== -1
+                parentBubble: slotNumber < 2 ? null : root.bubbleAtSlot(slotNumber - 2)
+                activityId: root.bubbleSlots[slotNumber] ?? ""
+                away: root.bubbleAway.indexOf(root.bubbleSlots[slotNumber] ?? "") !== -1
                 enabledState: root.bubbleEnabled
                 islandHidden: root.hidden || root.fullscreenOsdOnly
                 expanded: root.expanded
@@ -2231,10 +2387,64 @@ Scope {
                 cutAtEdge: root.sculptedFlare
                 onExpandRequested: activityId => root.requestBubbleExpand(activityId)
                 onCollapseRequested: activityId => root.requestBubbleCollapse(activityId)
-                onPointerChanged: over => root.noteBubblePointer(index, over)
-                onReachChanged: (right, left) => root.noteBubbleReach(index, right, left)
+                onPointerChanged: over => root.noteBubblePointer(slotNumber, over)
+                onReachChanged: (right, left) => root.noteBubbleReach(slotNumber, right, left)
                 onWeightChanged: (activityId, width) =>
                     root.noteBubbleWeight(activityId, width, progress < 0.1)
+                onProgressChanged: {
+                    if (progress <= 0.001 && activityId === "")
+                        Qt.callLater(root.syncBubbleDelegates);
+                }
+            }
+        }
+
+        // The stacked ones: the same place and the same measures, a pile a side.
+        Repeater {
+            id: bubbleStackRepeater
+            model: root.bubbleStacked ? ["right", "left"] : []
+            BubbleStack {
+                id: pile
+                required property string modelData
+                required property int index
+                anchors.fill: parent
+                opacity: root.oledFade
+                side: pile.modelData
+                ids: root.shownStack(pile.modelData)
+                news: bubbleNews.current
+                onBodyKicked: amount => liquidBody.kick(amount)
+                out: root.bubblesOut
+                expandedBubbleId: root.expandedBubbleId
+                mayExpand: root.bubbleMayExpand
+                maxVisible: IslandPolicy.bubbleStackSize
+                fans: IslandPolicy.bubbleStackFan
+                liquidity: IslandPolicy.bubbleLiquidity
+                diameter: root.bubbleDiameter
+                gap: root.bubbleGap
+                centerY: container.y + container.scale * (Math.min(container.height / liquidBody.scaleY, root.bubbleRestHeight) / 2 + root.sculptBubbleDrop)
+                    - (root.centerInBar ? (1 - root.centerBarProgress) * root.bubbleDiameter : 0)
+                bodyCenterX: container.x + container.width / 2
+                bodyTop: container.y
+                bodyWidth: notchBody.bodyWidth * container.scale
+                bodyHeight: notchBody.height * container.scale
+                bodyRadius: notchBody.bodyRadius * container.scale
+                reservedEdge: container.x + container.width / 2
+                    + (pile.modelData === "right" ? 1 : -1) * IslandGeometry.centerWidth / 2
+                surfaceColor: notchBody.color
+                shadowEnabled: notchBody.layer.enabled
+                cutAtEdge: root.sculptedFlare
+                onExpandRequested: activityId => {
+                    // A click on the other pile moves the open card over to it.
+                    if (root.expandedBubbleId !== "" && root.expandedBubbleId !== activityId)
+                        root.expandedBubbleId = "";
+                    root.requestBubbleExpand(activityId);
+                }
+                onCollapseRequested: activityId => root.requestBubbleCollapse(activityId)
+                onFocusRequested: activityId => root.focusBubble(pile.modelData, activityId)
+                onMoveRequested: (activityId, index) => root.moveBubble(pile.modelData, activityId, index)
+                onCycleRequested: step => root.cycleBubbles(pile.modelData, step)
+                onPointerChanged: over => root.noteBubblePointer(pile.index, over)
+                onReachChanged: reach => root.noteBubbleReach(pile.index,
+                    pile.modelData === "right" ? reach : 0, pile.modelData === "right" ? 0 : reach)
             }
         }
 
@@ -2354,7 +2564,9 @@ Scope {
              * the bar closes the gap it leaves (the published width follows this). As
              * with the height, the size animates once and the reveal scales the result.
              */
-            property real animatedWidth: root.targetWidth + 2 * root.filletSize
+            property real animatedWidth: root.bubbleStacked ? liquidBody.drawnWidth : root.targetWidth + 2 * root.filletSize
+            /** The width the bar makes room for: without the liquid's jelly, or its groups would tremble. */
+            readonly property real layoutWidth: container.width / (root.bubbleStacked ? liquidBody.scaleX : 1)
             // The pill keeps its size and slides instead (see `y`).
             width: (root.centerInBar && !root.pillShape) ? root.centerBarProgress * container.animatedWidth : container.animatedWidth
             /**
@@ -2364,7 +2576,7 @@ Scope {
              * then animated the product - a second animation chasing a value the reveal
              * was already moving every frame, so hiding lagged and settled late.
              */
-            property real animatedHeight: root.targetHeight
+            property real animatedHeight: root.bubbleStacked ? liquidBody.drawnHeight : root.targetHeight
             height: (root.centerInBar && !root.pillShape) ? root.centerBarProgress * container.animatedHeight : container.animatedHeight
 
             y: {
@@ -2475,6 +2687,7 @@ Scope {
             readonly property int morphMs: Math.round((container.dampedMorph ? 420 : 500) * Appearance.animMultiplier)
 
             Behavior on animatedWidth {
+                enabled: !root.bubbleStacked
                 NumberAnimation {
                     duration: container.morphMs
                     easing.type: Easing.BezierSpline
@@ -2482,14 +2695,32 @@ Scope {
                 }
             }
 
+            /** The stacked engine's size: springs, and the jelly the bubbles have. */
+            LiquidBody {
+                id: liquidBody
+                active: root.bubbleStacked
+                targetWidth: root.targetWidth + 2 * root.filletSize
+                targetHeight: root.targetHeight
+                heavy: container.dampedMorph
+                hurried: container.closing || container.returningToOverview
+                pressed: bodyPress.active && !root.expanded
+                liquidity: IslandPolicy.bubbleLiquidity
+            }
+            // Passive: whatever the click is for still gets it.
+            PointHandler {
+                id: bodyPress
+                enabled: root.bubbleStacked
+            }
+
             readonly property bool returningToOverview: root.searchActive
                 && LauncherSearch.query === ""
                 && !root.searchPanelOwned
                 && root.integratedOverview
                 && root.overviewVisible
-                && container.animatedHeight > ((notchContent.overviewTargetHeight > 0 ? notchContent.overviewTargetHeight + notchContent.overviewGap : 0) + 54 + 10)
+                && container.animatedHeight > ((notchContent.overviewTargetHeight > 0 ? notchContent.overviewTargetHeight + notchContent.overviewGap : 0) + notchContent.searchFieldHeight + 10)
 
             Behavior on animatedHeight {
+                enabled: !root.bubbleStacked
                 NumberAnimation {
                     duration: container.closing ? root.centerBarCloseMs
                         : container.returningToOverview ? Appearance.animation.elementMoveFast.duration
@@ -2531,8 +2762,8 @@ Scope {
                 value: root.centerInBar
                     ? 2 * Math.round((root.pillShape
                         // No shoulders on a pill: only the body takes room in the bar.
-                        ? (container.width - 2 * root.filletSize) * root.centerBarProgress
-                        : container.width) * container.scale / 2)
+                        ? (container.layoutWidth - 2 * root.filletSize) * root.centerBarProgress
+                        : container.layoutWidth) * container.scale / 2)
                     : 0
                 restoreMode: Binding.RestoreBindingOrValue
             }
@@ -2602,7 +2833,7 @@ Scope {
 
                 color: Config.options.bar.amoledBackground ? "#000000"
                     : Config.options.bar.expressiveColors
-                    ? barThemes.getTheme(Config.options.bar.expressiveColorTheme).barBackground
+                    ? BarWidgetRegistry.getTheme(Config.options.bar.expressiveColorTheme).barBackground
                     : Appearance.colors.colLayer0
 
                 layer.enabled: (Config.options.bar.floatingNotch.dropShadow ?? false) && !root.hidden
@@ -2769,6 +3000,7 @@ Scope {
             readonly property bool needsShapeMask: !root.hidden && !root.dashboardActive
                 && !root.searchActive && !root.wallpaperActive && !root.sessionActive
                 && !root.windowSwitcherActive && notchContent.dashboardReveal <= 0.001
+                && !(root.restingFace && !root.expanded && notchContent.morphBlur <= 0.001)
 
             // The body's silhouette, rendered only as the content's mask.
             Item {
@@ -2893,14 +3125,14 @@ Scope {
                 }
             ]
 
-            sourceComponent: OverviewWidget {
-                panelWindow: win
-                monitorIndex: Quickshell.screens.indexOf(win.screen)
-                gridRows: root.integratedOverview ? root.overviewRows : Config.options.overview.rows
-                gridColumns: root.integratedOverview ? root.overviewColumns : Config.options.overview.columns
-                fixedScale: root.integratedOverview ? root.overviewScale : 0
-                suppressEntrance: root.integratedOverview
-            }
+            Component.onCompleted: setSource(Quickshell.shellPath("modules/ii/overview/OverviewWidget.qml"), {
+                panelWindow: win,
+                monitorIndex: Qt.binding(() => Quickshell.screens.indexOf(win.screen)),
+                gridRows: Qt.binding(() => root.integratedOverview ? root.overviewRows : Config.options.overview.rows),
+                gridColumns: Qt.binding(() => root.integratedOverview ? root.overviewColumns : Config.options.overview.columns),
+                fixedScale: Qt.binding(() => root.integratedOverview ? root.overviewScale : 0),
+                suppressEntrance: Qt.binding(() => root.integratedOverview)
+            })
         }
 
         // Reveals the notch again after it slid away, and the only thing the window
@@ -2930,7 +3162,4 @@ Scope {
         }
     }
 
-    BarThemes {
-        id: barThemes
-    }
 }

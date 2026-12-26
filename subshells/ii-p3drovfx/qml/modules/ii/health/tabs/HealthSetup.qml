@@ -12,11 +12,11 @@ import "../../../../services/healthService"
 /**
  * What the app shows before `health_watch` exists.
  *
- * The helper ships as source and is compiled on the machine that runs it, so a fresh
- * install has the window and nothing to fill it. The build is a button (the same
- * machinery as the keyboard and gesture helpers); without a Rust toolchain it is the
- * two commands instead. The page swaps itself for the real ones the moment the binary
- * appears — no restart.
+ * The helper ships as source with a CI build of it to download, so a fresh install has
+ * the window and nothing to fill it until that download lands. Opening the page starts
+ * it (the same machinery as the keyboard and gesture helpers); "Build here" compiles it
+ * instead, and without a download or a Rust toolchain it is the two commands. The page
+ * swaps itself for the real ones the moment the binary appears — no restart.
  */
 Item {
     id: root
@@ -31,7 +31,7 @@ ${(Directories.scriptPath + "/rust-helpers.sh")} build health_watch`
     Timer {
         interval: 4000
         repeat: true
-        running: !HealthService.binaryPresent && !root.build.building
+        running: !HealthService.binaryPresent && !root.build.busy
         onTriggered: HealthService.checkBinary()
     }
 
@@ -42,10 +42,10 @@ ${(Directories.scriptPath + "/rust-helpers.sh")} build health_watch`
 
         MaterialShapeWrappedMaterialSymbol {
             Layout.alignment: Qt.AlignHCenter
-            text: root.build.building ? "construction" : "monitor_heart"
+            text: root.build.building ? "construction" : root.build.fetching ? "download" : "monitor_heart"
             iconSize: 54
             padding: 34
-            shape: root.build.building ? MaterialShape.Shape.SoftBurst : MaterialShape.Shape.Cookie12Sided
+            shape: root.build.busy ? MaterialShape.Shape.SoftBurst : MaterialShape.Shape.Cookie12Sided
             color: ClockStyle.colPrimaryContainer
             colSymbol: ClockStyle.colOnPrimaryContainer
         }
@@ -53,7 +53,7 @@ ${(Directories.scriptPath + "/rust-helpers.sh")} build health_watch`
         StyledText {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
-            text: Translation.tr("Build the System Health helper")
+            text: Translation.tr("Install the System Health helper")
             font.family: ClockStyle.fontTitle
             font.variableAxes: ClockStyle.axesTitle
             font.pixelSize: ClockStyle.textTitle
@@ -63,20 +63,34 @@ ${(Directories.scriptPath + "/rust-helpers.sh")} build health_watch`
         StyledText {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
-            text: Translation.tr("A small program watches services, crashes, the journal, drives and firmware as you, without root. It is compiled here from its source, once, in about a minute.")
+            text: Translation.tr("A small program watches services, crashes, the journal, drives and firmware as you, without root. It is downloaded once, built for exactly this version of the shell; it can also be compiled here from its source.")
             wrapMode: Text.Wrap
             font.pixelSize: ClockStyle.textNormal + 1
             color: ClockStyle.colSubtext
         }
 
-        ClockButton {
+        RowLayout {
             Layout.alignment: Qt.AlignHCenter
-            visible: root.build.cargoAvailable
-            enabled: !root.build.building
-            variant: "filled"
-            symbol: "build"
-            label: root.build.building ? Translation.tr("Building…") : Translation.tr("Build now")
-            onClicked: root.build.build()
+            spacing: ClockStyle.gap
+
+            ClockButton {
+                visible: root.build.prebuilt
+                enabled: !root.build.busy
+                variant: "filled"
+                symbol: "download"
+                label: root.build.fetching ? Translation.tr("Downloading…") : Translation.tr("Download")
+                onClicked: root.build.install()
+            }
+
+            // The main action when there is nothing to download.
+            ClockButton {
+                visible: root.build.cargoAvailable
+                enabled: !root.build.busy
+                variant: root.build.prebuilt ? "tonal" : "filled"
+                symbol: "build"
+                label: root.build.building ? Translation.tr("Building…") : Translation.tr("Build here")
+                onClicked: root.build.build()
+            }
         }
 
         StyledProgressBar {
@@ -86,30 +100,36 @@ ${(Directories.scriptPath + "/rust-helpers.sh")} build health_watch`
         }
 
         StyledText {
+            id: statusLine
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
-            visible: root.build.building || root.build.buildResult === "failed"
-            text: root.build.building ? root.build.progressText : Translation.tr("The build failed. The last lines cargo printed:")
+            readonly property bool failed: !root.build.busy && (root.build.buildResult === "failed" || root.build.fetchResult === "failed")
+            visible: root.build.building || statusLine.failed
+            text: root.build.building ? root.build.progressText
+                : root.build.buildResult === "failed" ? Translation.tr("The build failed. The last lines cargo printed:")
+                : Translation.tr("Download failed: %1").arg(root.build.fetchOutput || Translation.tr("no connection"))
             wrapMode: Text.Wrap
             font.pixelSize: ClockStyle.textSmall
-            color: root.build.buildResult === "failed" ? ClockStyle.colError : ClockStyle.colSubtext
+            color: statusLine.failed ? ClockStyle.colError : ClockStyle.colSubtext
         }
 
         HealthLogBoxLite {
-            visible: root.build.buildResult === "failed"
+            visible: !root.build.busy && root.build.buildResult === "failed"
             text: root.build.buildOutput.split("\n").slice(-12).join("\n")
         }
 
-        // Without cargo: the commands, copyable.
+        // No download to be had and no cargo: the commands, copyable. Hidden while the
+        // download is still possible, so the page does not ask for Rust it may not need.
         ColumnLayout {
             Layout.fillWidth: true
-            visible: !root.build.cargoAvailable
+            visible: !root.build.cargoAvailable && !root.build.busy
+                && (!root.build.prebuilt || root.build.fetchResult === "failed")
             spacing: ClockStyle.gapSmall
 
             StyledText {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
-                text: Translation.tr("Rust is not installed. Run these, then come back:")
+                text: Translation.tr("Without the download, the helper is compiled here, which needs Rust. Run these, then come back:")
                 wrapMode: Text.Wrap
                 font.pixelSize: ClockStyle.textNormal
                 color: ClockStyle.colOnSurface
