@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "01abcd7296d97987ca7418b00f38719b606be149",
+  "from": "fcf93bda01c5365453213b50e01308fa27c542b3",
   "rices": [
     {
       "id": "bernina",
@@ -11983,7 +11983,7 @@
         }
       },
       "unstable": {
-        "commit": "7a3c61363808d507d8602f7c22eb66695f91578e",
+        "commit": "fcf93bda01c5365453213b50e01308fa27c542b3",
         "row": {
           "accent": "#c75a2b",
           "author": "snowarch and iNiR contributors",
@@ -11991,7 +11991,7 @@
           "id": "iris",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "6f3ccc8367d1e0ef90a65f5900067d22040db84b789ddd19da42363ad1e78d7a",
+          "manifestSha256": "40e3579e75cecc20c60f7e4f54a1e07f6d603ee874bc65c6873f69dc344a4624",
           "metadata": {
             "standaloneBar": true
           },
@@ -12000,7 +12000,7 @@
           "origin": "upstream",
           "parts": {
             "bar": {
-              "bytes": 20613292,
+              "bytes": 20615025,
               "files": 1111,
               "name": "Shima"
             },
@@ -12250,7 +12250,7 @@
               "name": "Zenburn"
             },
             "desktop": {
-              "bytes": 50280416,
+              "bytes": 50282149,
               "files": 1789,
               "name": "Shima"
             },
@@ -12670,7 +12670,7 @@
               "name": "Zenburn"
             },
             "sidebar/iris-control-center": {
-              "bytes": 19291912,
+              "bytes": 19293645,
               "files": 1037,
               "name": "Shima Control Center"
             },
@@ -12870,7 +12870,7 @@
           ],
           "upstream": "https://github.com/snowarch/iNiR",
           "upstreamTracked": true,
-          "version": "3.0.5",
+          "version": "3.0.6",
           "widgets": {
             "inir": [
               {
