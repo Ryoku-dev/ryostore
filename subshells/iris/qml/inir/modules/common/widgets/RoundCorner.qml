@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Shapes
-import inir.modules.common.widgets
 
 Item {
     id: root
@@ -14,8 +13,6 @@ Item {
 
     property int implicitSize: 25
     property color color: "#000000"
-    property Item wallpaperFill: null
-    property point wallpaperOrigin: Qt.point(0, 0)
 
     implicitWidth: implicitSize
     implicitHeight: implicitSize
@@ -37,19 +34,14 @@ Item {
             left: root.isLeft ? parent.left : undefined
             right: root.isRight ? parent.right : undefined
         }
-        antialiasing: true
+        layer.enabled: true
+        layer.smooth: true
         preferredRendererType: Shape.CurveRenderer
-        layer.enabled: root.wallpaperFill !== null && root.visible
-        layer.effect: WallpaperContourMaterial {
-            wallpaper: root.wallpaperFill
-            tint: root.color
-            origin: root.wallpaperOrigin
-        }
 
         ShapePath {
             id: shapePath
             strokeWidth: 0
-            fillColor: root.wallpaperFill ? "white" : root.color
+            fillColor: root.color
             pathHints: ShapePath.PathSolid & ShapePath.PathNonIntersecting
 
             startX: switch (root.corner) {

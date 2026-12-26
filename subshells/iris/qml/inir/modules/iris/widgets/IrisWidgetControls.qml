@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import inir.modules.background.widgets
@@ -10,21 +9,24 @@ import inir.modules.common
 import inir.modules.common.functions
 import inir.modules.iris.style
 import Ryoku.Ui.Singletons
-import inir.modules.iris.components
 import inir.modules.iris.prism.core
 import inir.modules.iris.prism.controls
 import inir.modules.iris.widgets.sheet
 
 // A widget's quick controls in Prism Settings' language (his 11-07): its mark and name, the pages as Prism's segmented
 // pill, then each page (`sheet/`): choices drawn as cards that stand on the solid when chosen, settings as the numbered
-// chart. Hosted by the edit panel's inspector (IrisWidgetBar) and by the lock's.
+// chart. Hosted by the edit sheet (IrisWidgetSheet) and by the lock's inspector.
 ColumnLayout {
     id: root
 
     required property var widget
+    // Hosted by the lock inspector: closing lets go of the selection and removing takes it off the lock only.
     property bool onLock: false
-    property Component headerActions: null
     signal closeRequested()
+    function close(): void {
+        if (root.onLock) root.closeRequested()
+        else root.widget.closeQuickControls()
+    }
     readonly property real d: IrisStyle.density
     // The corner of its plates: the sheet that hosts it sets it, so they stay concentric with that sheet (DI29).
     property real plateRadius: IrisStyle.radiusRow
@@ -32,7 +34,7 @@ ColumnLayout {
     property Component optionRows: null
     // The keys this sheet draws itself; every other row of the widget comes from the manifest, on its page.
     readonly property var drawn: ["sizeClass", DesktopWidgetDesign.spec.key, "widgetScale", "placementStrategy", "locked"]
-        .concat(root.widget.familyFaced ? ["showBackground", "cornerRadius", "iris.material", "iris.opacity"] : [])
+        .concat(root.widget.familyFaced ? ["showBackground", "iris.material"] : [])
         .concat(root.widget.ownControlKeys)
     readonly property var widgetRows: root.optionRows ? DesktopWidgetOptions.sheetRows(root.widget.configEntryName, "widget", root.drawn)
         .map(spec => Object.assign({}, spec, { group: "" })) : []
@@ -80,61 +82,62 @@ ColumnLayout {
         return ColorUtils.applyAlpha(IrisStyle.surface, IrisStyle.materialVeil[material] ?? 1)
     }
 
-    spacing: PrismTheme.dp(10)
-    onPageChanged: pagesView.contentY = 0
+    // A popover's measures: one width, as tall as the page in view (`pageHeight`), placed for the tallest (`restingHeight`)
+    // so its head never moves under the pointer while the body glides between pages. His 11-02: a sheet that jumped on
+    // every tab, then one held at its tallest page that left an empty box under Widget.
+    readonly property real resolvedWidth: PrismTheme.dp(344)
+    readonly property real restingHeight: Math.ceil(root.implicitHeight)
+    readonly property real pageHeight: Math.ceil(root.implicitHeight - pageStack.implicitHeight
+        + (pageStack.children[pageStack.currentIndex]?.implicitHeight ?? 0))
+    spacing: PrismTheme.dp(16)
     readonly property string designLabel: root.widget.stacked ? ""
         : I18n.tr(root.widget.designChoices.find(entry => entry.value === root.widget.widgetDesign)?.label ?? "")
 
+    // The sheet's head: the widget's mark and name over what it is now (its size and design), and the way out.
     RowLayout {
         Layout.fillWidth: true
-        spacing: PrismTheme.dp(8)
+        spacing: PrismTheme.dp(12)
 
-        IrisIconButton {
-            visible: !root.onLock
-            implicitWidth: PrismTheme.dp(34)
-            implicitHeight: implicitWidth
-            materialIcon: "arrow_back"
-            iconSize: PrismTheme.dp(20)
-            Accessible.name: Translation.tr("Back to widgets")
-            tooltip: Translation.tr("Back to widgets")
-            onClicked: root.closeRequested()
-        }
-        IrisSquircle {
-            Layout.preferredWidth: PrismTheme.dp(36)
+        Rectangle {
+            Layout.preferredWidth: PrismTheme.dp(38)
             Layout.preferredHeight: Layout.preferredWidth
-            tint: root.widget.identityTint
-            glyph: root.widget.identityGlyph
+            radius: Math.round(width * 0.26)
+            gradient: Gradient {
+                GradientStop { position: 0; color: Qt.lighter(root.widget.identityTint, 1.18) }
+                GradientStop { position: 1; color: Qt.darker(root.widget.identityTint, 1.22) }
+            }
+            PrismGlyph {
+                anchors.centerIn: parent
+                text: root.widget.identityGlyph
+                filled: true
+                iconSize: PrismTheme.dp(20)
+                color: PrismTheme.paper
+            }
         }
         ColumnLayout {
             Layout.fillWidth: true
-            Layout.minimumWidth: 0
-            spacing: PrismTheme.dp(2)
+            spacing: PrismTheme.dp(1)
             PrismText {
                 Layout.fillWidth: true
-                text: root.widget.displayName
-                font.pixelSize: PrismTheme.head
-                font.weight: Font.DemiBold
-            }
-            PrismText {
-                Layout.fillWidth: true
-                visible: text.length > 0
                 text: [root.widget.sizeChoices.length > 1 ? (root.widget.sizeLabels[root.widget.sizeClass] ?? "") : "",
                     root.designLabel].filter(part => part.length > 0).join(" · ")
                 color: PrismTheme.ink2
                 font.pixelSize: PrismTheme.small
             }
-        }
-        Loader {
-            active: root.headerActions !== null
-            sourceComponent: root.headerActions
+            PrismText {
+                Layout.fillWidth: true
+                text: root.widget.displayName
+                font.pixelSize: PrismTheme.head
+                font.weight: Font.Bold
+            }
         }
         PrismRound {
+            Layout.alignment: Qt.AlignTop
             implicitWidth: PrismTheme.dp(30)
             glyph: "close"
             glyphSize: PrismTheme.dp(16)
-            onClicked: root.closeRequested()
+            onClicked: root.close()
             Accessible.role: Accessible.Button
-            visible: root.onLock
             Accessible.name: Translation.tr("Close")
         }
     }
@@ -148,49 +151,37 @@ ColumnLayout {
         Accessible.name: Translation.tr("Quick controls")
     }
 
-    Flickable {
-        id: pagesView
+    StackLayout {
+        id: pageStack
         Layout.fillWidth: true
-        Layout.fillHeight: !root.onLock
-        Layout.preferredHeight: root.onLock ? contentHeight : 0
-        contentWidth: width
-        contentHeight: pageStack.height + PrismTheme.dp(8)
-        boundsBehavior: Flickable.StopAtBounds
-        interactive: !root.onLock
-        clip: !root.onLock
-        ScrollBar.vertical: IrisScrollBar { enabled: !root.onLock; visible: enabled }
+        Layout.fillHeight: false
+        Layout.topMargin: PrismTheme.dp(4)
+        currentIndex: Math.max(0, ["widget", "stack", "look", "arrange"].indexOf(root.page))
 
-        StackLayout {
-            id: pageStack
-            width: pagesView.width
-            height: children[currentIndex]?.implicitHeight ?? 0
-            currentIndex: Math.max(0, ["widget", "stack", "look", "arrange"].indexOf(root.page))
+        SheetWidgetPage { controls: root }
 
-            SheetWidgetPage { controls: root }
+        // Built only for a widget in a stack: the sheet measures every page, and an empty one counts nothing.
+        Loader {
+            Layout.fillWidth: true
+            Layout.fillHeight: false
+            Layout.alignment: Qt.AlignTop
+            active: root.widget.stacked
+            sourceComponent: IrisStackControls {
+                widget: root.widget
+                rowRadius: PrismTheme.dp(12)
+                part: "manage"
+            }
+        }
 
-            // Built only for a widget in a stack: the sheet measures every page, and an empty one counts nothing.
-            Loader {
-                Layout.fillWidth: true
-                Layout.fillHeight: false
-                Layout.alignment: Qt.AlignTop
-                active: root.widget.stacked
-                sourceComponent: IrisStackControls {
+        SheetLookPage { controls: root }
+
+        SheetArrangePage {
+            controls: root
+            joinControls: Component {
+                IrisStackControls {
                     widget: root.widget
                     rowRadius: PrismTheme.dp(12)
-                    part: "manage"
-                }
-            }
-
-            SheetLookPage { controls: root }
-
-            SheetArrangePage {
-                controls: root
-                joinControls: Component {
-                    IrisStackControls {
-                        widget: root.widget
-                        rowRadius: PrismTheme.dp(12)
-                        part: "join"
-                    }
+                    part: "join"
                 }
             }
         }

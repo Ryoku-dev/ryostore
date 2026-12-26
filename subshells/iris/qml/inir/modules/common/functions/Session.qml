@@ -33,7 +33,11 @@ Singleton {
         }
     }
 
-    // The native CLI chooses the power verbs of systemd or elogind.
+    // systemd's loginctl has no power verbs; elogind's (Void) has them and spells -i as --ignore-inhibitors.
+    // /run/systemd/system exists only when systemd is init (sd_booted).
+    readonly property string powerActionScript:
+        'if [ -d /run/systemd/system ]; then exec systemctl "$@" -i; fi; exec loginctl --ignore-inhibitors "$@"'
+
     function powerAction(args: var): void {
         Quickshell.execDetached(["sh", "-c", root.powerActionScript, "sh"].concat(args))
     }
@@ -100,14 +104,17 @@ Singleton {
     }
 
     function poweroff() {
+        closeAllWindows();
         powerAction(["poweroff"])
     }
 
     function reboot() {
+        closeAllWindows();
         powerAction(["reboot"])
     }
 
     function rebootToFirmware() {
+        closeAllWindows();
         powerAction(["reboot", "--firmware-setup"])
     }
 

@@ -112,7 +112,7 @@ Scope {
                 color: "transparent"
                 WlrLayershell.namespace: "quickshell:mediaControls"
                 WlrLayershell.layer: WlrLayer.Overlay
-                WlrLayershell.keyboardFocus: PolkitService.active ? WlrKeyboardFocus.None : GlobalStates.mediaControlsOpen
+                WlrLayershell.keyboardFocus: GlobalStates.mediaControlsOpen
                     && String(mediaControlsRoot.screen?.name ?? "") === root.keyboardScreenName
                     ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
@@ -122,15 +122,6 @@ Scope {
                     left: true
                     right: true
                 }
-
-                readonly property bool nativeBlurActive: !Appearance.gameModeMinimal
-                    && !Appearance.zzzEverywhere && !Appearance.regaliaEverywhere
-                    && Appearance.useCompositorBlur("panels", Appearance.blurTopology.islandsUnion)
-                property SurfaceBlurRegions nativeBlurRegion: SurfaceBlurRegions {
-                    surfaces: playerColumnLayout.plates
-                    active: mediaControlsRoot.nativeBlurActive && cardArea.opacity > 0.5
-                }
-                BackgroundEffect.blurRegion: CompositorService.blurRegions && nativeBlurActive ? nativeBlurRegion : null
 
                 // Click outside to close - covers entire screen
                 FocusScope {
@@ -252,19 +243,15 @@ Scope {
                         anchors.fill: parent
                         anchors.margins: cardArea.zzzFrameInset
                         spacing: 8
-                        property var plates: [placeholderBackground]
 
                         Repeater {
                             model: root.allPlayers
-                            onItemAdded: (index, item) => playerColumnLayout.plates = [...playerColumnLayout.plates, item.blurSurface]
-                            onItemRemoved: (index, item) => playerColumnLayout.plates = playerColumnLayout.plates.filter(plate => plate !== item.blurSurface)
                             delegate: PlayerControl {
                                 id: playerDelegate
                                 required property MprisPlayer modelData
                                 required property int index
 
                                 player: modelData
-                                nativeBlur: mediaControlsRoot.nativeBlurActive
                                 visualizerPoints: root.visualizerPoints
                                 outputName: String(mediaControlsRoot.screen?.name ?? "")
                                 implicitWidth: root.widgetWidth
@@ -289,23 +276,22 @@ Scope {
                             Rectangle {
                                 id: placeholderBackground
                                 anchors.centerIn: parent
-                                color: mediaControlsRoot.nativeBlurActive ? Appearance.glassTint(Appearance.colors.colLayer0, true)
-                                     : Appearance.zzzEverywhere ? Appearance.zzz.paper
+                                color: Appearance.zzzEverywhere ? Appearance.zzz.paper
                                      : Appearance.inirEverywhere ? Appearance.inir.colLayer1
                                      : Appearance.auroraEverywhere ? Appearance.aurora.colPopupSurface
                                      : Appearance.colors.colLayer0
                                 Behavior on color { enabled: Appearance.animationsEnabled; ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve } }
                                 radius: root.popupRounding
                                 border.width: Appearance.zzzEverywhere ? Appearance.zzz.borderThick
-                                    : Appearance.inirEverywhere || Appearance.auroraEverywhere || mediaControlsRoot.nativeBlurActive ? 1 : 0
+                                    : Appearance.inirEverywhere || Appearance.auroraEverywhere ? 1 : 0
                                 Behavior on border.width {
                                     enabled: Appearance.animationsEnabled
                                     NumberAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
                                 }
                                 border.color: Appearance.zzzEverywhere ? Appearance.zzz.hairlineStrong
                                             : Appearance.inirEverywhere ? Appearance.inir.colBorder
-                                            : Appearance.glassBorder(Appearance.auroraEverywhere
-                                                ? Appearance.aurora.colTooltipBorder : "transparent", mediaControlsRoot.nativeBlurActive)
+                                            : Appearance.auroraEverywhere ? Appearance.aurora.colTooltipBorder
+                                            : "transparent"
                                 Behavior on border.color {
                                     enabled: Appearance.animationsEnabled
                                     ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }

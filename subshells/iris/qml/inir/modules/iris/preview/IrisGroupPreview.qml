@@ -9,7 +9,6 @@ import inir.modules.iris.style
 import inir.modules.iris.components
 import inir.modules.iris.preview.scenes
 import inir.modules.iris.preview.parts
-import "IrisSceneMap.js" as SceneMap
 
 // The live preview a Settings group shows above its rows: picks the group's scene (preview/scenes, built from the parts
 // in preview/parts), decodes the wallpaper once for it and scales it to the frame.
@@ -24,33 +23,19 @@ ClippingRectangle {
     // Awake for a few seconds after it appears, after any change and while the pointer is on it; then every scene rests on
     // what it shows. Settings left open stops drawing (measured 2026-10-11: a scene looping in an idle Settings cost the
     // shell 16-18 % CPU, closed 1.4 %).
-    readonly property bool awake: root.visible && root.playing && root.animated && (wakeTimer.running || sceneHover.hovered)
-    function wake(): void { if (root.visible && root.playing && root.animated) wakeTimer.restart() }
-    Timer { id: wakeTimer; interval: 9000; running: root.visible && root.playing && root.animated }
+    readonly property bool awake: wakeTimer.running || sceneHover.hovered
+    function wake(): void { wakeTimer.restart() }
+    Timer { id: wakeTimer; interval: 9000; running: true }
     HoverHandler { id: sceneHover }
     Connections {
         target: Config
         function onRevisionChanged(): void { root.wake() }
     }
-    onPlayingChanged: {
-        if (root.playing) root.wake()
-        else wakeTimer.stop()
-    }
-    onVisibleChanged: {
-        if (root.visible) root.wake()
-        else {
-            wakeTimer.stop()
-            crossMotion.stop()
-            root.cross = 1
-            root.dropHidden()
-        }
-    }
+    onPlayingChanged: if (root.playing) root.wake()
     property bool compact: false
     property string caption: ""
     // The host prints the caption beside the stage: inside it a chip would sit on what it describes.
     property bool captionOutside: false
-    // The hairline round the scene; a host whose plate already frames it (Prism's stage card) leaves it off.
-    property bool framed: true
     // Niri's values for the scenes that draw them (windows, keyboard, the screen); Settings passes its reader in.
     property var niriValue: null
     property int niriRevision: 0
@@ -59,7 +44,7 @@ ClippingRectangle {
     property bool standIn: false
     readonly property string scene: root.sceneFor(root.section, root.group)
         || (root.standIn ? root.sceneFor(root.section, "") : "")
-    readonly property bool available: (root.animated || root.holdsStill) && root.scene.length > 0
+    readonly property bool available: (Config.options?.iris?.appearance?.previews ?? true) && root.scene.length > 0
     readonly property real wantedHeight: Math.round(Math.min(420 * root.d, Math.max(260 * root.d, Number(root.sceneItem?.naturalHeight ?? 0))))
     // Another group's scene takes the last one's place (DI48-R2): the old one leaves in the first 40 % (fading as it
     // settles back a little), and only then the new one, loaded in the free slot, grows in from just under its size: two
@@ -72,27 +57,11 @@ ClippingRectangle {
     readonly property real leaving: Math.min(1, root.cross / 0.4)
     readonly property real arriving: 1 - Math.pow(1 - Math.max(0, (root.cross - 0.4) / 0.6), 3)
     readonly property Item sceneItem: root.onB ? loaderB.item : loaderA.item
-    readonly property real cardHeight: Number(root.sceneItem?.cardHeight ?? 0)
     // The scene's subject in this preview's frame (the world is scaled from its top left).
     readonly property rect subject: {
         const r = root.sceneItem?.subject ?? Qt.rect(0, 0, 0, 0)
         return r.width > 0 && r.height > 0 ? Qt.rect(r.x * world.k, r.y * world.k, r.width * world.k, r.height * world.k) : Qt.rect(0, 0, 0, 0)
     }
-    // The scene's pointable parts (PreviewScene.spots) in this frame; none while two scenes cross.
-    readonly property var spots: {
-        const k = world.k
-        if (root.cross < 1 || !Array.isArray(root.sceneItem?.spots)) return []
-        return root.sceneItem.spots.filter(spot => spot && String(spot.group ?? "").length > 0).map(spot => {
-            const r = spot.part
-            const has = r !== undefined && r !== null && r.width > 0 && r.height > 0
-            return { group: String(spot.group), x: spot.x * k, y: spot.y * k, radius: Number(spot.radius ?? 0) * k,
-                part: has ? Qt.rect(r.x * k, r.y * k, r.width * k, r.height * k) : null }
-        })
-    }
-    // A host whose page opens on its scene (Prism's stage) draws it with the animated previews off too, held still:
-    // what moves costs, a scene at rest does not, and the page's parts are pointed at on it.
-    property bool holdsStill: false
-    readonly property bool animated: Config.options?.iris?.appearance?.previews ?? true
     onSceneChanged: {
         root.wake()
         const showing = root.onB ? root.sceneB : root.sceneA
@@ -181,7 +150,7 @@ ClippingRectangle {
                 islandInteraction: islandInteractionScene, islandPage: islandPageScene, bubbles: bubblesScene,
                 highlight: highlightScene, login: loginScene, material: materialScene, surfaces: surfacesScene,
                 windows: windowsScene, orbit: orbitScene, general: generalScene, capture: captureScene, sound: soundScene,
-                display: displayScene, keyboard: keyboardScene, pointer: pointerScene, battery: batteryScene, gaming: gamingScene, anime: animeScene,
+                display: displayScene, keyboard: keyboardScene, battery: batteryScene, gaming: gamingScene, anime: animeScene,
                 sources: sourcesScene, hub: hubScene
         })[name] ?? null
     }
@@ -189,7 +158,6 @@ ClippingRectangle {
     color: IrisStyle.surfaceHigh
 
     IrisWallpaperView {
-        reuseBackdrop: true
         live: false
         id: wallpaperImage
         anchors.fill: parent
@@ -258,7 +226,6 @@ ClippingRectangle {
         radius: root.radius
         color: "transparent"
         // A chamfered Design cuts the frame with its own die; this rule would run on through the cut corners.
-        visible: root.framed
         border.width: 1
         border.color: IrisStyle.border
     }
@@ -304,7 +271,6 @@ ClippingRectangle {
     Component { id: soundScene; SoundScene { preview: root } }
     Component { id: displayScene; DisplayScene { preview: root } }
     Component { id: keyboardScene; KeyboardScene { preview: root } }
-    Component { id: pointerScene; PointerScene { preview: root } }
     Component { id: batteryScene; BatteryScene { preview: root } }
     Component { id: gamingScene; GamingScene { preview: root } }
     Component { id: animeScene; AnimeScene { preview: root } }

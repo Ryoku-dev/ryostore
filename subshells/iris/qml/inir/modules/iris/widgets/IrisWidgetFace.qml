@@ -20,7 +20,6 @@ Item {
     readonly property string irisPlace: "widgets"
 
     required property var widget
-    opacity: root.widget.widgetOpacity * root.widget.dimOpacity
     property color light: "transparent"
     // A Design that prints this widget (`IrisDesign.skin`): its part draws the whole face, stock included, from this
     // face's state (`face: root`), and the plate, shadow, glass and leak below step aside for it.
@@ -69,91 +68,27 @@ Item {
     readonly property bool glass: root.material === "glass"
     readonly property bool clear: root.material === "clear"
     readonly property bool opaque: !root.glass && !root.clear
-    // On Rin, desktop widgets sit in Background's Bottom layer above the Background wallpaper layer
-    // (awww or rinWallpaperHost), so Rin's chosen GPU Blur or Liquid Glass blurs and refracts static,
-    // shader, GIF and live video wallpapers natively with zero per-widget Qt blur FBOs.
-    readonly property var _hostWindow: root.QsWindow?.window ?? null
-    readonly property bool rinBlurUsable: CompositorService.isRin
-        && IrisCompositorBlur.usable
-        && IrisCompositorBlur.background !== "solid"
-        && IrisCompositorBlur.background !== "none"
-    readonly property bool compositorGlass: root.glass && !root.ownPlate
-        && Boolean(root._hostWindow?.compositorWidgetGlass)
-        && (IrisStyle.glassCompositor || root.rinBlurUsable)
-    readonly property bool rinLiquid: root.compositorGlass && IrisCompositorBlur.background === "liquid"
-    // Liquid: the plate is the shell's lens over the wallpaper's own copy.
-    readonly property bool lensed: root.glass && !root.compositorGlass && IrisStyle.liquidGlass
-    readonly property string _blurKey: String(root.widget.configEntryName ?? root.widget.objectName ?? "") + "@" + String(root)
-    function _syncCompositorBlur(): void {
-        const win = root._hostWindow
-        if (!win || typeof win.setWidgetBlurRect !== "function") return
-        if (!root.compositorGlass || !root.plated || !root.visible || !(root.width >= 8) || !(root.height >= 8)) {
-            win.clearWidgetBlurRect(root._blurKey)
-            return
-        }
-        const pos = root.mapToItem(win.contentItem, 0, 0)
-        win.setWidgetBlurRect(root._blurKey, {
-            item: root, x: pos.x, y: pos.y, width: root.width, height: root.height, radius: root.radius
-        })
-    }
-    onCompositorGlassChanged: root._syncCompositorBlur()
-    onPlatedChanged: root._syncCompositorBlur()
-    onVisibleChanged: root._syncCompositorBlur()
-    onWidthChanged: if (root.compositorGlass) root._syncCompositorBlur()
-    onHeightChanged: if (root.compositorGlass) root._syncCompositorBlur()
-    onRadiusChanged: if (root.compositorGlass) root._syncCompositorBlur()
-    Connections {
-        target: root.widget
-        ignoreUnknownSignals: true
-        function onXChanged(): void { if (root.compositorGlass) root._syncCompositorBlur() }
-        function onYChanged(): void { if (root.compositorGlass) root._syncCompositorBlur() }
-        function onVisibleChanged(): void { root._syncCompositorBlur() }
-    }
-    Connections {
-        target: root.widget?.parent ?? null
-        ignoreUnknownSignals: true
-        function onXChanged(): void { if (root.compositorGlass) root._syncCompositorBlur() }
-        function onYChanged(): void { if (root.compositorGlass) root._syncCompositorBlur() }
-    }
-    Timer {
-        id: blurSettleTimer
-        interval: 80
-        repeat: false
-        onTriggered: if (root.compositorGlass) root._syncCompositorBlur()
-    }
-    Component.onCompleted: if (root.compositorGlass) { Qt.callLater(root._syncCompositorBlur); blurSettleTimer.restart() }
-    Component.onDestruction: {
-        const win = root._hostWindow
-        if (win && typeof win.clearWidgetBlurRect === "function") win.clearWidgetBlurRect(root._blurKey)
-    }
     readonly property real strength: root.widget.look.surfaceOpacity(root.widget)
     // Glass and transparent faces over a light region turn over: frost and near-black ink instead of
     // a veil darkened until the glass is gone. An opaque plate keeps its own polarity.
     // In the light scheme a plate is light, so its ink is the dark one; a bare widget still follows the wallpaper.
     // A glass face is the shell's material in every scheme, veiled as reading needs: turning it white over a bright region
     // left white cards among a dark shell. Only a transparent face, which has no material, follows the wallpaper.
-    readonly property bool lightBackdrop: root.widget.forceDarkInk ? true
-        : root.widget.forceLightInk ? false
-        : IrisStyle.light && !root.clear ? true
-        : root.clear ? root.widget.inkOnLight
-        : root.glass ? root.widget.glassInkOnLight
-        : false
-    readonly property bool ownInk: root.lightBackdrop !== IrisStyle.light || root.lightBackdrop || root.stockInk
+    readonly property bool lightBackdrop: IrisStyle.light && !root.clear ? true : root.clear ? root.widget.inkOnLight
+        : root.widget.forceDarkInk
+    readonly property bool ownInk: root.lightBackdrop || (IrisStyle.light && root.clear) || root.stockInk
     // A paper scheme's face is the shell's paper with the shell's own ink and accents, as the quick-controls sheet is;
     // the light-backdrop path (white frost, accents deepened to 0.3-0.4 lightness) turned orange brown there.
-    readonly property bool paper: IrisStyle.light && !root.clear && root.lightBackdrop
+    readonly property bool paper: IrisStyle.light && !root.clear
     readonly property real textShadow: root.clear ? 1
         : root.glass && !root.widget.legibleAlways ? Math.min(1, (1 - root.strength) * 1.4) : 0
     // Background off means no plate, Lume on every widget or not: there it only deepens the text's shadow (10-25).
-    // A worn Design's glass keeps at least its own share of the plate, as every body's does (IrisDesign.glassTint).
     readonly property real veil: root.opaque ? root.strength
         : root.clear ? 0
-        : root.rinLiquid || root.lensed ? IrisStyle.liquidVeil(root.strength, root.readMaterial, root.readLevel, root.readSpread, root.lightBackdrop)
-        : root.compositorGlass ? Math.max(0.14, Math.min(0.46, root.strength * 0.44))
-        : Math.max(IrisDesign.glassTint * root.strength, (root.paper ? IrisStyle.legibleVeil(root.readMaterial, root.frostLevel, root.readSpread, 1)
+        : (root.paper ? IrisStyle.legibleVeil(root.readMaterial, root.frostLevel, root.readSpread, 1)
             : root.lightBackdrop ? IrisStyle.legibleFrost(root.readMaterial, root.frostLevel, root.readSpread, 1)
             : IrisStyle.legibleVeil(root.readMaterial, root.readLevel, root.readSpread, 1))
-            * (root.widget.legibleAlways ? 1 : root.paperGlass ? 0.52 + 0.48 * root.strength : root.strength))
+            * (root.widget.legibleAlways ? 1 : root.paperGlass ? 0.52 + 0.48 * root.strength : root.strength)
     // On paper, Surface opacity thins a frost; it never turns the face into clear glass lit by the wallpaper's colour.
     readonly property bool paperGlass: root.paper && root.glass
     // Lume on every widget: the veil (light ink) is solved as if the region were bright and busy, the frost
@@ -164,15 +99,15 @@ Item {
     readonly property real frostLevel: root.widget.legibleAlways ? Math.min(0.5, root.widget.regionBrightness) : root.widget.regionBrightness
     readonly property real readSpread: root.widget.legibleAlways ? Math.max(0.24, root.widget.regionBrightnessSpread) : root.widget.regionBrightnessSpread
 
-    // One palette, solved for the face's actual backdrop polarity (light paper vs dark glass vs bare over any wallpaper).
-    // Bare faces over a mid-tone or busy patch are lifted by Lume to 4.5:1 so headings and figures never sink into it.
-    readonly property bool resolvesMarks: root.clear || (root.lightBackdrop && !root.paper)
+    // One palette: the widget's data colours and the shell's status colours. Only a face that is not paper and sits over a
+    // light region (a transparent face, or forced dark ink), or a light scheme's bare face over a dark one (its accents are
+    // deep for paper), solves them again, against what Lume read behind it.
+    readonly property bool resolvesMarks: root.lightBackdrop ? !root.paper : IrisStyle.light && root.clear
     readonly property real seenLevel: root.clear ? root.widget.regionBrightness
         : root.widget.regionBrightness * (1 - root.veil) + Math.pow(ColorUtils.relativeLuminance(IrisStyle.frost), 1 / 2.2) * root.veil
     function mark(seed: color): color {
-        return root.resolvesMarks ? Lume.mark(seed, root.seenLevel, root.clear ? root.readSpread : 0, root.lightBackdrop, root.clear ? 4.5 : 3) : seed
+        return root.resolvesMarks ? Lume.mark(seed, root.seenLevel, root.clear ? root.readSpread : 0, root.lightBackdrop, 3) : seed
     }
-    readonly property var facePalette: root.widget.look.paletteFor(root.lightBackdrop)
     // A Design's stock brings its own pigments for the data.
     readonly property bool stockInk: root.stocked && !root.clear && stockLoader.item !== null
     // Nothing worn on the desktop (DESIGN.md S1-S2): a monochrome face, ink levels for the data, the signal for the one
@@ -181,25 +116,20 @@ Item {
     // As text it must read (4.5:1 on the face), as a mark the pure red is enough; one token keeps both legible.
     readonly property color signal: root.mark(IrisStyle.signalInk)
     function inked(seed: color): color { return root.nothing ? root.ink : seed }
-    // Every widget's primary header and lead mark share `accent`, so sibling cards read as one desk.
-    readonly property color heading: root.nothing ? root.ink : root.accent
-    readonly property color accent: root.nothing ? root.ink : root.stockInk ? stockLoader.item.accent : root.mark(root.facePalette[0])
-    readonly property color highlight: root.nothing ? root.signal : root.stockInk ? stockLoader.item.ink : root.mark(root.facePalette[2])
-    readonly property color accent2: root.nothing ? root.inkSecondary : root.stockInk ? stockLoader.item.accent2 : root.mark(root.facePalette[1])
-    readonly property color warm: root.nothing ? root.ink
-        : root.stockInk ? stockLoader.item.accent
-        : root.widget.look.paletteName === "mono" ? root.accent2
-        : root.widget.look.paletteName === "wallpaper" ? root.accent
-        : root.mark(IrisStyle.widgetRoleFor("highlight", root.lightBackdrop, IrisStyle.secondaryAccent))
-    readonly property color danger: root.nothing ? root.signal : root.mark(IrisStyle.widgetRoleFor("danger", root.lightBackdrop, IrisStyle.danger))
+    // A heading in the highlight; under Nothing it is ink, so the signal is left for the face's one live value.
+    readonly property color heading: root.nothing ? root.ink : root.highlight
+    readonly property color accent: root.nothing ? root.ink : root.stockInk ? stockLoader.item.accent : root.mark(root.widget.look.accent)
+    readonly property color highlight: root.nothing ? root.signal : root.stockInk ? stockLoader.item.ink : root.mark(root.widget.look.accent3)
+    readonly property color accent2: root.nothing ? root.inkSecondary : root.stockInk ? stockLoader.item.accent2 : root.mark(root.widget.look.accent2)
+    readonly property color warm: root.nothing ? root.ink : root.mark(IrisStyle.secondaryAccent)
+    readonly property color danger: root.nothing ? root.signal : root.mark(IrisStyle.danger)
     // Every colour a face wears is one of these roles, from the widget palette the person picked (`iris.widgets.tint`):
-    // accent is the widget's own, accent2 and highlight a second and third series, warm stays inside the wallpaper or
-    // mono palette (or wears the highlight in system/spectrum), danger only past a limit.
+    // accent is the widget's own, accent2 and highlight a second and third series, warm the person's highlight for
+    // daylight and charge, danger only past a limit. A face never picks a hue of its own: a pink player, a yellow note
+    // and an indigo screen time side by side read as three apps, not one desk (his 11-11 "coherencia visual en todo").
     function skyOf(glyph: string): color {
         return glyph === "clear_day" ? root.warm
-            : ["bedtime", "partly_cloudy_night", "thunderstorm"].includes(glyph)
-                ? (root.nothing ? root.inkSecondary : ColorUtils.mix(root.accent, root.inkSecondary, 0.72))
-            : root.accent
+            : ["bedtime", "partly_cloudy_night", "thunderstorm"].includes(glyph) ? root.accent2 : root.accent
     }
     // Under Ryoku hosting the host may hand the face its ink (ryokuInkOverride) for the surface it draws.
     readonly property color ink: root.widget.ryokuInkOverride !== undefined && root.widget.ryokuInkOverride.a > 0
@@ -226,11 +156,9 @@ Item {
         && (IrisStyle.glassEdgeLight > 0 || IrisStyle.glassEdgeLine > 0)
     readonly property bool flatRim: root.rimShown && !root.glassEdge
         && !(root.glass && !root.lightBackdrop && root.widget.look.outline(root.widget) === "auto")
-    readonly property color plateBase: root.lightBackdrop && !root.paper ? IrisStyle.frost
-        : !root.lightBackdrop && IrisStyle.light ? IrisStyle.darkSurfaceOpaque
-        : root.opaque ? root.widget.look.plate(root.widget) : IrisStyle.surface
-    readonly property color plateColor: ColorUtils.applyAlpha(root.plateBase, root.veil)
-    readonly property color knockout: root.opaque ? root.plateColor : root.plateBase
+    readonly property color plateColor: ColorUtils.applyAlpha(root.opaque ? root.widget.look.plate(root.widget)
+        : root.lightBackdrop && !root.paper ? IrisStyle.frost : IrisStyle.surface, root.veil)
+    readonly property color knockout: root.opaque ? root.plateColor : root.lightBackdrop && !root.paper ? IrisStyle.frost : IrisStyle.surface
 
     // In a stack the plate stays and the pages' contents slide over it (DesktopWidgetStacks).
     readonly property bool stacked: root.widget.stacked
@@ -262,19 +190,16 @@ Item {
         sourceComponent: PlatformShape.StyleRect {
             clipContent: true
             id: glassPane
-            // The desktop's own cached texture is the native material source.
-            // Liquid reads it directly; cropped frost is only needed by blur
-            // and the legacy fallback for an uncached wallpaper.
+            // The desktop's own wallpaper layer, parallax included, no second decoder. It is copied again only when
+            // the layer or this widget moved, or on the layer's paced beat while it moves by itself (glyphs, a video:
+            // `wallpaperLayerFrame`, at most four a second, on its own frames): copying it every frame the desktop redraws (music playing, a clock)
+            // cost the shell 17 % CPU with Afterglow against 6 % for solid widgets.
             readonly property var host: root.QsWindow?.window ?? null
             readonly property Item desktopLayer: glassPane.host?.wallpaperLayer ?? null
             readonly property int layerRevision: glassPane.host?.wallpaperLayerRevision ?? 0
-            readonly property int layerFrame: glassPane.needsCrop ? glassPane.host?.wallpaperLayerFrame ?? 0 : 0
-            readonly property Item directTexture: root.lensed ? glassPane.host?.wallpaperTexture ?? null : null
-            readonly property bool needsCrop: glassPane.directTexture === null
-            onLayerFrameChanged: if (glassPane.needsCrop && !glassPane.moving) crop.scheduleUpdate()
-            // Copied live only while it flies to or from the shelf by a transform; arranging otherwise moves it by its place
-            // (`at`, below), which retakes the copy.
-            readonly property bool moving: settling.running || Boolean(root.widget._shelfMoving)
+            readonly property int layerFrame: glassPane.host?.wallpaperLayerFrame ?? 0
+            onLayerFrameChanged: if (!glassPane.moving) crop.scheduleUpdate()
+            readonly property bool moving: settling.running || GlobalStates.widgetEditMode
                 || Boolean(glassPane.host?.wallpaperLayerAnimating)
             readonly property point at: {
                 void (root.widget.ryokuScreenX + root.widget.ryokuScreenY + (root.widget.parent?.x ?? 0) + (root.widget.parent?.y ?? 0))
@@ -282,25 +207,14 @@ Item {
             }
             // Parallax and Afterglow's fade run up to about a second after the bump that announced them.
             Timer { id: settling; interval: 1500 }
-            onLayerRevisionChanged: if (glassPane.needsCrop) { crop.scheduleUpdate(); settling.restart() }
-            onAtChanged: if (glassPane.needsCrop) crop.scheduleUpdate()
+            onLayerRevisionChanged: settling.restart()
+            onAtChanged: crop.scheduleUpdate()
             onWidthChanged: crop.scheduleUpdate()
             onHeightChanged: crop.scheduleUpdate()
             visible: glassPane.desktopLayer !== null || wallpaper.status === Image.Ready
+            radius: root.radius
+            color: "transparent"
             readonly property Item frost: frostLoader.item?.texture ?? null
-            readonly property Item copy: crop
-            // The picture cut for this face. The lens mirrors past the screen's edge, so its cut stops there: past it the
-            // copy is empty and the rim came out black.
-            readonly property rect cut: {
-                const m = glassPane.margin, x = glassPane.at.x - m, y = glassPane.at.y - m
-                const w = root.width + 2 * m, h = root.height + 2 * m
-                if (!root.lensed) return Qt.rect(x, y, w, h)
-                const whole = glassPane.desktopLayer ?? wallpaper
-                const left = Math.max(0, x), top = Math.max(0, y)
-                return Qt.rect(left, top, Math.max(1, Math.min(whole.width, x + w) - left), Math.max(1, Math.min(whole.height, y + h) - top))
-            }
-            readonly property point into: Qt.point(glassPane.at.x - glassPane.cut.x, glassPane.at.y - glassPane.cut.y)
-            readonly property real blur: LiquidStyle.blur * root.widget.look.blur
             // the blur as an item of its own: a layered item hands out its source, never its effect
             Loader {
                 id: frostLoader
@@ -311,52 +225,23 @@ Item {
                 height: crop.height
                 sourceComponent: Item {
                     readonly property Item texture: frostSource
-                    // A Design consumes one material texture. Do not build
-                    // the unused MultiEffect pyramid alongside its lens.
-                    Loader {
-                        id: frostEffect
-                        x: root.lensed ? glassPane.into.x : 0
-                        y: root.lensed ? glassPane.into.y : 0
-                        width: root.lensed ? root.width : parent.width
-                        height: root.lensed ? root.height : parent.height
-                        sourceComponent: root.lensed ? lensComponent : blurComponent
-                    }
-                    Component {
-                        id: blurComponent
-                        MultiEffect {
-                            source: crop
-                            blurEnabled: true
-                            blur: root.widget.look.blur
-                            blurMax: IrisStyle.glassBlurMax
-                            saturation: IrisStyle.widgetGlassSaturation
-                        }
-                    }
-                    // The lens bends what its die cuts: the Design's plate lays its own colour over it.
-                    Component {
-                        id: lensComponent
-                        LiquidGlass {
-                            radius: root.radius
-                            backdrop: glassPane.directTexture ?? crop
-                            blur: glassPane.blur
-                            screenX: glassPane.directTexture ? glassPane.at.x : glassPane.into.x
-                            screenY: glassPane.directTexture ? glassPane.at.y : glassPane.into.y
-                            screenWidth: glassPane.directTexture?.width ?? crop.width
-                            screenHeight: glassPane.directTexture?.height ?? crop.height
-                            readable: false
-                            rimStrength: 0
-                            tintOpacity: 0
-                        }
+                    MultiEffect {
+                        id: frostBlur
+                        anchors.fill: parent
+                        source: crop
+                        blurEnabled: true
+                        blur: root.widget.look.blur
+                        blurMax: IrisStyle.glassBlurMax
+                        saturation: IrisStyle.widgetGlassSaturation
                     }
                     ShaderEffectSource {
                         id: frostSource
                         visible: false
                         width: root.width
                         height: root.height
-                        sourceItem: frostEffect.item
-                        textureSize: Qt.size(Math.max(1, Math.ceil(width / (glassPane.blur >= 8 ? 2 : 1))),
-                            Math.max(1, Math.ceil(height / (glassPane.blur >= 8 ? 2 : 1))))
+                        sourceItem: frostBlur
                         hideSource: true
-                        sourceRect: root.lensed ? Qt.rect(0, 0, 0, 0) : Qt.rect(glassPane.margin, glassPane.margin, root.width, root.height)
+                        sourceRect: Qt.rect(glassPane.margin, glassPane.margin, root.width, root.height)
                         live: true
                     }
                 }
@@ -364,7 +249,6 @@ Item {
             // Wide enough for the blur to find picture all round: a narrower margin blurred the edge into transparent
             // and the face darkened toward its rim.
             readonly property real margin: Math.ceil(2 * IrisStyle.glassBlurMax * root.widget.look.blur) + root.dp(8)
-                + (root.lensed ? Math.ceil(LiquidStyle.throwOf(root.width, root.height)) : 0)
 
             Image {
                 id: wallpaper
@@ -380,45 +264,21 @@ Item {
                 onStatusChanged: crop.scheduleUpdate()
             }
 
-            // The lens and a Design's own body already clip their own glass.
-            // A transparent ClippingRectangle around these texture producers
-            // captured an empty scene on every wallpaper sample.
-            Loader {
-                id: roundedFrost
-                anchors.fill: parent
-                active: !root.ownPlate && !root.lensed
-                sourceComponent: ClippingRectangle {
-                    radius: root.radius
-                    color: "transparent"
-                }
-            }
             ShaderEffectSource {
                 id: crop
-                parent: roundedFrost.item?.contentItem ?? glassPane
-                x: -glassPane.into.x
-                y: -glassPane.into.y
-                width: glassPane.cut.width
-                height: glassPane.cut.height
-                sourceItem: glassPane.needsCrop ? (glassPane.desktopLayer ?? wallpaper) : null
-                live: glassPane.needsCrop && glassPane.moving
-                sourceRect: glassPane.cut
-                // A settled crop is a snapshot. Switching Glass/Liquid changes its bounds,
-                // resolution and mipmaps without moving the widget or the wallpaper.
-                // Retake that snapshot when its inputs change, as when the widget moves.
-                function refreshCopy(): void { if (sourceItem && !live) scheduleUpdate() }
-                onSourceRectChanged: refreshCopy()
-                onTextureSizeChanged: refreshCopy()
-                onSourceItemChanged: refreshCopy()
-                onMipmapChanged: refreshCopy()
-                readonly property int grain: root.lensed && glassPane.blur < 8 ? 1 : 2
-                textureSize: Qt.size(Math.max(1, Math.round(crop.width / crop.grain)), Math.max(1, Math.round(crop.height / crop.grain)))
+                x: -glassPane.margin
+                y: -glassPane.margin
+                width: root.width + glassPane.margin * 2
+                height: root.height + glassPane.margin * 2
+                sourceItem: glassPane.desktopLayer ?? wallpaper
+                live: glassPane.moving
+                sourceRect: Qt.rect(glassPane.at.x - glassPane.margin, glassPane.at.y - glassPane.margin, crop.width, crop.height)
+                textureSize: Qt.size(Math.max(1, Math.round(crop.width / 2)), Math.max(1, Math.round(crop.height / 2)))
                 smooth: true
-                // The lens blurs the copy itself, from its mipmaps.
-                mipmap: root.lensed
-                visible: !root.ownPlate && !root.lensed
+                visible: !root.ownPlate
                 // The field's recipe: blurred at half resolution, so blurMax reaches as far on screen as the field's
                 // glass does (at full size it reached half as far and the face read as clear, not frosted).
-                layer.enabled: glassPane.needsCrop && !root.ownPlate && !root.lensed
+                layer.enabled: !root.ownPlate
                 layer.textureSize: crop.textureSize
                 layer.effect: MultiEffect {
                     blurEnabled: true
@@ -438,31 +298,11 @@ Item {
         onLoaded: item.face = root
     }
 
-    Loader {
-        anchors.fill: parent
-        active: root.lensed && root.plated && !root.ownPlate && glassLoader.item !== null
-        sourceComponent: LiquidGlass {
-            radius: root.radius
-            readonly property var pane: glassLoader.item
-            backdrop: pane?.directTexture ?? pane?.copy ?? null
-            blur: pane?.blur ?? 0
-            screenX: pane?.directTexture ? pane.at.x : pane?.into.x ?? 0
-            screenY: pane?.directTexture ? pane.at.y : pane?.into.y ?? 0
-            screenWidth: pane?.directTexture?.width ?? pane?.cut.width ?? 1
-            screenHeight: pane?.directTexture?.height ?? pane?.cut.height ?? 1
-            light: root.lightBackdrop
-            tint: root.plateBase
-            tintOpacity: root.veil
-            // The veil is solved for this face's own ink, and its edge is the shell's.
-            readable: false
-            rimStrength: 0
-        }
-    }
     IrisPlate {
         anchors.fill: parent
         visible: root.plated && !root.ownPlate && !root.ryokuBare
         radius: root.radius
-        color: root.lensed ? "transparent" : root.plateColor
+        color: root.plateColor
         border.width: root.flatRim ? 1 : 0
         border.color: root.lightBackdrop ? root.hairline : root.clear || IrisStyle.rim.a === 0 ? IrisStyle.clearRim : IrisStyle.rim
         Behavior on color { ColorAnimation { duration: IrisStyle.revealDuration; easing.type: IrisStyle.feedbackEasing } }
@@ -561,11 +401,9 @@ Item {
                 colorization: IrisStyle.glow > 0 && !root.lightBackdrop ? 1 : 0
                 colorizationColor: Qt.rgba(IrisStyle.plateShadow.r, IrisStyle.plateShadow.g, IrisStyle.plateShadow.b, 1)
                 blurEnabled: true
-                // A bare face has no plate, and a wallpaper is rarely one tone: over a light collar across a dark picture its
-                // white figures fell to a soft grey smudge. Drawn tight and dense, the shadow is an edge every glyph keeps.
-                blur: root.clear ? 0.15 : 0.5
+                blur: 0.5
                 autoPaddingEnabled: true
-                opacity: Math.min(1, (root.lightBackdrop ? IrisStyle.frostShadow : IrisStyle.plateShadow.a) * root.textShadow + (root.clear ? 0.45 : 0))
+                opacity: (root.lightBackdrop ? IrisStyle.frostShadow : IrisStyle.plateShadow.a) * root.textShadow
             }
 
             Loader {

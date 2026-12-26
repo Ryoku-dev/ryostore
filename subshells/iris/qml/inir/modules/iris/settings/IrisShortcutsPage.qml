@@ -12,7 +12,6 @@ import inir.modules.common
 import inir.modules.common.widgets
 import inir.modules.iris.components
 import inir.modules.iris.style
-import "IrisBinds.js" as IrisBinds
 
 // Ryoku: the shortcuts are Ryoku's keybind catalogue (`ryoku-hub keybinds`), one legend for every compositor Ryoku
 // drives, instead of a parse of the niri config. A rebind goes through Ryoku's single writer
@@ -133,26 +132,10 @@ Flickable {
 
     ColumnLayout {
         id: pageColumn
-        width: Math.min(root.width - 32 * root.d, root.measure)
+        width: Math.min(root.width - 32 * root.d, 820 * root.d)
         x: Math.round((root.width - width) / 2)
         y: Math.round(6 * root.d)
         spacing: 14 * root.d
-        Loader {
-            Layout.fillWidth: true
-            active: root.pageHeading !== null
-            visible: active
-            sourceComponent: root.pageHeading
-        }
-
-        // The keyboard first, on what Mod does: every key's bind at a glance, changed where it sits.
-        IrisKeyboardMap {
-            Layout.fillWidth: true
-            Layout.bottomMargin: Math.round(6 * root.d)
-            visible: root.hasEnriched
-            startHeld: ["Mod"]
-            choosing: false
-            bare: root.bare
-        }
 
         Rectangle {
             Layout.fillWidth: true
@@ -213,7 +196,7 @@ Flickable {
             Layout.fillWidth: true
             implicitHeight: categoryList.implicitHeight
             radius: IrisStyle.radiusTile
-            color: root.bare ? "transparent" : IrisStyle.readingCard
+            color: IrisStyle.readingCard
             visible: root.shownCategories.length > 0
             Column {
                 id: categoryList
@@ -239,7 +222,7 @@ Flickable {
             Layout.fillWidth: true
             implicitHeight: addHeader.height
             radius: IrisStyle.radiusTile
-            color: root.bare ? "transparent" : IrisStyle.readingCard
+            color: IrisStyle.readingCard
             MouseArea {
                 id: addHeader
                 width: parent.width
@@ -295,11 +278,13 @@ Flickable {
         width: parent ? parent.width : 0
         implicitHeight: categoryColumn.implicitHeight
 
-        IrisHairline {
+        Rectangle {
             visible: category.index > 0
             anchors.left: parent.left
             anchors.leftMargin: root.markInset
             anchors.right: parent.right
+            height: 1
+            color: IrisStyle.hairline
         }
         Column {
             id: categoryColumn
@@ -318,13 +303,12 @@ Flickable {
                     anchors.fill: parent
                     anchors.margins: 3 * root.d
                     radius: IrisStyle.radiusRow
-                    color: header.containsMouse ? IrisStyle.quietHover : "transparent"
+                    color: header.containsMouse ? IrisStyle.fillQuiet : "transparent"
                     Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
                 }
                 IrisSquircle {
                     plain: IrisStyle.settingsPlainMarks
                     id: mark
-                    visible: root.markDelegate === null
                     anchors.left: parent.left
                     anchors.leftMargin: 14 * root.d
                     anchors.verticalCenter: parent.verticalCenter
@@ -332,13 +316,6 @@ Flickable {
                     height: width
                     tint: root.categoryTint(category.modelData.name)
                     glyph: root.categoryGlyph(category.modelData.name)
-                }
-                Loader {
-                    readonly property string glyph: root.categoryGlyph(category.modelData.name)
-                    readonly property string name: String(category.modelData.name)
-                    anchors.centerIn: mark
-                    active: root.markDelegate !== null
-                    sourceComponent: root.markDelegate
                 }
                 IrisText {
                     anchors.left: parent.left
@@ -384,11 +361,13 @@ Flickable {
         implicitHeight: Math.round(40 * root.d) + (editorLoader.active ? editorLoader.implicitHeight : 0)
 
         HoverHandler { id: rowHover }
-        IrisHairline {
+        Rectangle {
             anchors.left: parent.left
             anchors.leftMargin: root.markInset
             anchors.right: parent.right
             anchors.top: parent.top
+            height: 1
+            color: IrisStyle.hairline
         }
         IrisText {
             anchors.left: parent.left

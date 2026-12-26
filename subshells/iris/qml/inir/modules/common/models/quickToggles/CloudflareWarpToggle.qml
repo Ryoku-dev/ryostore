@@ -126,6 +126,8 @@ QuickToggleModel {
         }
 
         onExited: (exitCode, exitStatus) => {
+            // If warp-cli doesn't exist, process fails silently
+            // Disable toggle in that case
             if (exitCode !== 0) {
                 root.available = false
                 root._daemonRunning = false
@@ -163,13 +165,5 @@ QuickToggleModel {
         }
     }
 
-    // Probe the optional provider once, before starting status polling.
-    Process {
-        command: ["sh", "-c", 'command -v "$1" >/dev/null', "sh", root.warpCliPath]
-        running: true
-        onExited: code => {
-            if (code === 0)
-                root.refreshStatus()
-        }
-    }
+    Component.onCompleted: root.refreshStatus()
 }

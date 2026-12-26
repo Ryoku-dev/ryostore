@@ -17,8 +17,6 @@ Item {
     id: root
 
     property var screen: null
-    // The standalone welcome has its own overlay and no Island chassis.
-    property bool embedded: false
     readonly property var targetScreen: {
         const name = GlobalStates.wallpaperSelectorTargetMonitor
         return (name ? Quickshell.screens.find(s => s.name === name) : null) ?? GlobalStates.focusedScreen
@@ -41,14 +39,6 @@ Item {
         // The layouts before these three: Strip and Showcase were a run, Wall a grid.
         return wanted === "wall" ? "browser" : wanted === "showcase" || wanted === "strip" ? "reel"
             : ["reel", "mosaic", "browser"].includes(wanted) ? wanted : "reel"
-    }
-
-    // The layout is built on open and kept two minutes after the close, then let go: resident, its thumbnails held some
-    // 3000 objects and their images all session for a picker opened now and then. The body waits for it (contentReady).
-    KeepWarm {
-        id: keep
-        wanted: root.morphOpen
-        busy: surface.progress > 0
     }
 
     // Asked for in one layout, kept across them for the session.
@@ -93,11 +83,10 @@ Item {
         enabled: root.armed
         onClicked: GlobalStates.wallpaperSelectorOpen = false
     }
-    // Escape, from the chassis's one Shortcut.
-    function escapeKey(): bool {
-        if (!root.morphOpen) return false
-        GlobalStates.wallpaperSelectorOpen = false
-        return true
+    Shortcut {
+        sequence: "Escape"
+        enabled: root.morphOpen
+        onActivated: GlobalStates.wallpaperSelectorOpen = false
     }
     Shortcut { sequence: "Alt+Left"; enabled: root.morphOpen && engine.source === "library" && engine.canGoBack; onActivated: engine.goBack() }
     Shortcut { sequence: "Alt+Right"; enabled: root.morphOpen && engine.source === "library" && engine.canGoForward; onActivated: engine.goForward() }
@@ -115,40 +104,32 @@ Item {
         opacity: IrisStyle.shadowAt(surface.progress)
     }
 
-    // Layouts have a minimum composition. Fit the entire composition, including
-    // the actions, on small logical outputs instead of cropping the loader.
-    readonly property real availableWidth: Math.max(1, root.width - (root.embedded ? 24 : 48) * root.d)
-    readonly property real availableHeight: Math.max(1, root.height - 24 * root.d
-        - (root.embedded ? 0 : surface.edgeGap + IrisFrame.musicReach(root.barBottom ? "bottom" : "top")))
-    readonly property real fit: Math.min(1, root.availableWidth / Math.max(1, layoutLoader.width),
-        root.availableHeight / Math.max(1, layoutLoader.height))
-
     // A layout switch or a fold reshapes the body on the gallery's own spring; opening lands at the size it opens to.
     IrisSpring {
         id: bodyWidth
         surface: "gallery"
         intent: "move"
         animate: IrisStyle.motionEnabled && surface.settled
-        to: layoutLoader.item ? Math.ceil(layoutLoader.width * root.fit) : Math.min(root.availableWidth, 960 * root.d)
+        to: Math.min(root.width - 48 * root.d, layoutLoader.item?.implicitWidth ?? 960 * root.d)
     }
     IrisSpring {
         id: bodyHeight
         surface: "gallery"
         intent: "move"
         animate: IrisStyle.motionEnabled && surface.settled
-        to: layoutLoader.item ? Math.ceil(layoutLoader.height * root.fit) : Math.min(root.availableHeight, 480 * root.d)
+        to: Math.min(root.height - surface.edgeGap - 24 * root.d, layoutLoader.item?.implicitHeight ?? 480 * root.d)
     }
 
     IrisMorphSurface {
         id: surface
         motionSurface: "gallery"
         settles: true
-        fieldBacked: !root.embedded
+        fieldBacked: true
         // Counted as an Overlay Place: a menu opened over its chips (the order) then draws its own body; leased to the
         // chassis it was drawn under the picker's content, which read straight through it.
-        overlay: !root.embedded
-        chassisKey: root.embedded ? "" : "gallery"
-        compositorBlurred: !root.embedded
+        overlay: true
+        chassisKey: "gallery"
+        compositorBlurred: true
         open: root.morphOpen
         contentReady: layoutLoader.status === Loader.Ready
         radius: IrisStyle.surfaceRadius("gallery", IrisStyle.radiusPanel)
@@ -159,9 +140,8 @@ Item {
         width: Math.round(bodyWidth.value)
         height: Math.round(bodyHeight.value)
         x: Math.round((root.width - width) / 2)
-        y: root.embedded ? Math.round((root.height - height) / 2)
-            : Math.round(root.barBottom ? root.height - height - edgeGap - IrisFrame.musicReach("bottom")
-            : edgeGap + IrisFrame.musicReach("top"))
+        y: root.barBottom ? root.height - height - edgeGap - IrisFrame.musicReach("bottom")
+            : edgeGap + IrisFrame.musicReach("top")
         onClosed: { engine.setQuery(""); root.detailsOpen = false }
         onSettledChanged: if (surface.settled && surface.open) layoutLoader.item?.focusSearch()
 
@@ -171,29 +151,13 @@ Item {
         Loader {
             id: layoutLoader
             x: Math.round((surface.width - width) / 2)
-            transformOrigin: Item.Top
-            scale: root.fit
             width: layoutLoader.item?.implicitWidth ?? 0
             height: layoutLoader.item?.implicitHeight ?? 0
-            active: keep.warm
-            asynchronous: true
             sourceComponent: root.layoutName === "mosaic" ? mosaic : root.layoutName === "browser" ? browser : reel
             onLoaded: if (root.morphOpen) layoutLoader.item.focusSearch()
         }
         Component { id: reel; WallpaperReel { engine: engine; host: root; maxWidth: root.width; maxHeight: root.height } }
-        Component {
-            id: mosaic
-            WallpaperMosaic {
-                id: mosaicLayout
-                readonly property real widthScale: Math.min(1, root.availableWidth / mosaicLayout.bodyWidth)
-                engine: engine
-                host: root
-                maxWidth: root.width
-                // The flickable scrolls only after its scaled height fills the output.
-                maxHeight: root.height / mosaicLayout.widthScale
-                maxBodyHeight: root.availableHeight / mosaicLayout.widthScale
-            }
-        }
+        Component { id: mosaic; WallpaperMosaic { engine: engine; host: root; maxWidth: root.width; maxHeight: root.height } }
         Component { id: browser; WallpaperBrowser { engine: engine; host: root; maxWidth: root.width; maxHeight: root.height } }
     }
 }

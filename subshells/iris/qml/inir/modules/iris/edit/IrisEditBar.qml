@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import QtQuick.Effects
 import Quickshell
 import inir
 import inir.services
@@ -25,8 +24,6 @@ Item {
     id: root
 
     property var screenData: null
-    property bool arrangingBar: false
-    property string barHover: ""
     // The chassis field's bodies: what the pointer is over, and what is selected, is outlined from them.
     property var shapes: []
     readonly property real d: IrisStyle.density
@@ -54,8 +51,7 @@ Item {
         root.tool = root.tool === name ? "" : name
     }
     function route(target: string): void {
-        if (target.length === 0) return
-        if (target === "island" || target === "dock") { root.tool = ""; return }
+        if (target.length === 0 || target === "island" || target === "dock") return
         if (target === "themes") root.tool = "themes"
         else if (target === "pieces") root.tool = "pieces"
         else if (root.lookTabs.some(tab => tab.id === target)) { root.lookTab = target; root.tool = "look" }
@@ -63,7 +59,6 @@ Item {
     Connections {
         target: IrisState
         function onEditTargetChanged(): void { root.route(IrisState.editTarget) }
-        function onEditSelectionChanged(): void { if (IrisState.editSelection.length > 0) root.tool = "" }
         function onEditChanged(): void { if (!IrisState.edit) root.tool = "" }
     }
     Component.onCompleted: {
@@ -82,7 +77,6 @@ Item {
     function labelFor(id: string): string {
         if (id === "island") return Translation.tr("Island")
         if (id === "dock") return Translation.tr("Dock")
-        if (id.startsWith("bar:")) return Translation.tr(IrisPieces.barLabel(id.slice(4)))
         if (id.startsWith("satellite:")) return Translation.tr(IrisPieces.labelOf(id.slice(10)))
         if (id.startsWith("piece:")) {
             const slot = id.slice(6)
@@ -95,7 +89,6 @@ Item {
         if (target === "island" || target === "dock") return target
         const selection = IrisState.editSelection
         if (selection.length === 0) return ""
-        if (selection.startsWith("bar:")) return selection
         if (["left", "right", "utility"].includes(selection)) return "satellite:" + selection
         return "piece:" + selection.replace(/^extra:/, "extra-")
     }
@@ -112,13 +105,8 @@ Item {
     // which is what a click there selects (IrisDock.editSelect).
     readonly property bool dockEntered: root.selectedId === "dock" || Boolean(root.selected?.inDock)
     readonly property var hovered: {
-        if (!root.present || root.arrangingBar || !pointer.hovered) return null
-        const p = pointer.point.position
-        if ([root.hitRect, root.sheetRect, root.inspectorRect].some(r => r.width > 0 && r.height > 0
-                && p.x >= r.x && p.x < r.x + r.width && p.y >= r.y && p.y < r.y + r.height)) return null
-        const hit = root.shapeAt(p.x, p.y)
-        if (hit?.id === "island" && IrisOptions.islandZoned()) return null
-        if (String(hit?.id ?? "").startsWith("bar:") && hit.id !== "bar:" + root.barHover) return null
+        if (!root.present || !pointer.hovered) return null
+        const hit = root.shapeAt(pointer.point.position.x, pointer.point.position.y)
         if (hit?.inDock && !root.dockEntered) return root.shapeOf("dock") ?? hit
         return hit
     }
@@ -138,52 +126,26 @@ Item {
     readonly property var selected: {
         if (!root.present || root.selectedId.length === 0) return null
         const face = root.shapeOf(root.selectedId)
-        if (face || !(root.selectedId.startsWith("piece:") || root.selectedId.startsWith("bar:"))) return face
+        if (face || !root.selectedId.startsWith("piece:")) return face
         return { id: root.selectedId, orphan: true, x: root.capsuleX, y: root.capsuleY, width: root.capsuleW, height: root.capsuleH, radius: root.capsuleH / 2 }
     }
     readonly property bool inspecting: root.selected !== null
     onInspectingChanged: if (root.inspecting) root.tool = ""
-    readonly property string selectionKind: IrisPieces.barKind(IrisState.editSelection.replace(/^(extra[:-]|bar:)/, ""))
-    Shortcut { sequences: ["Ctrl+Z"]; enabled: root.present; onActivated: IrisEditHistory.undo() }
-    Shortcut { sequences: ["Ctrl+Shift+Z", "Ctrl+Y"]; enabled: root.present; onActivated: IrisEditHistory.redo() }
-    readonly property bool islandInspector: root.selectedId === "island" || root.selectedId === "bar:island"
-    readonly property string barSelection: root.selectedId.startsWith("bar:") ? root.selectedId.slice(4) : ""
-    readonly property var barLists: root.barSelection.length ? IrisOptions.barZonesFor(root.screenData?.name ?? "") : [[], [], []]
-    readonly property int barZone: root.barLists.findIndex(list => list.includes(root.barSelection))
-    readonly property int barIndex: root.barZone < 0 ? -1 : root.barLists[root.barZone].indexOf(root.barSelection)
-    onBarZoneChanged: validateBarSelection.restart()
-    Timer {
-        id: validateBarSelection
-        interval: 0
-        onTriggered: if (root.barZone < 0 && root.barSelection.length && root.present) IrisState.editSelection = ""
-    }
-    function moveBarPiece(zone: int, before: string): void {
-        IrisOptions.moveBarPiece(root.barSelection, zone, before, root.screenData?.name ?? "")
-        if (zone < 0) IrisState.editSelection = ""
-    }
-    function stepBarPiece(delta: int): void {
-        if (root.barZone < 0) return
-        const list = root.barLists[root.barZone]
-        if (root.barIndex + delta >= 0 && root.barIndex + delta < list.length)
-            root.moveBarPiece(root.barZone, list[root.barIndex + (delta < 0 ? -1 : 2)] ?? "")
-    }
+    readonly property string selectionKind: IrisState.editSelection.replace(/^extra[:-]/, "")
     readonly property var inspectorSpecs: {
         Config.revision
         const id = root.selectedId
         // An app or piece in the Dock is shaped by the Dock: its inspector is the Dock's.
         if (id === "dock" || root.selected?.inDock) return IrisOptions.studio.filter(spec => spec.target === "dock")
-        if (id === "island" || id === "bar:island") return IrisOptions.studio.filter(spec => spec.target === "island")
+        if (id === "island") return IrisOptions.studio.filter(spec => spec.target === "island")
         if (id.length === 0) return []
         const own = IrisPieces.isApp(IrisState.editSelection) ? []
             : IrisOptions.behaviour.filter(spec => spec.piece === root.selectionKind)
                 .map(spec => Object.assign({}, spec, { group: spec.group ?? root.labelFor(id) }))
-        if (root.barSelection.length) return own.filter(spec => !String(spec.path ?? "").endsWith(".enable")
-            && !String(spec.path ?? "").endsWith(".place") && spec.kind !== "zone")
-            .map(spec => spec.kind === "icon" ? Object.assign({}, spec, { visibleWhen: "" }) : spec)
         return own.length > 0 ? own : IrisOptions.studio.filter(spec => spec.target === "pieces")
     }
     HoverHandler { id: pointer; enabled: root.present }
-    Outline { shape: root.selected?.orphan || root.barSelection.length || root.selectedId === "island" && IrisOptions.islandZoned() ? null : root.selected; strong: true }
+    Outline { shape: root.selected?.orphan ? null : root.selected; strong: true }
     Outline { shape: root.hovered && root.hovered.id !== root.selectedId ? root.hovered : null; strong: false }
 
     // ── Geometry ─────────────────────────────────────────────────────────
@@ -194,10 +156,8 @@ Item {
     readonly property real lo: IrisFrame.band + Math.round(12 * root.d)
     readonly property real loLeft: IrisFrame.wallOn("left") + Math.round(12 * root.d)
     readonly property real loRight: IrisFrame.wallOn("right") + Math.round(12 * root.d)
-    readonly property real floorInset: IrisFrame.dockEdge === "bottom" && root.edge !== "bottom" ? Math.max(root.lo, IrisFrame.inset("bottom") + root.gap) : root.lo
-    readonly property real ceilingInset: IrisFrame.dockEdge === "top" && root.edge !== "top" ? Math.max(root.lo, IrisFrame.inset("top") + root.gap) : root.lo
     function clampX(x: real, w: real): real { return Math.round(Math.max(root.loLeft, Math.min(root.width - root.loRight - w, x))) }
-    function clampY(y: real, h: real): real { return Math.round(Math.max(root.ceilingInset, Math.min(root.height - root.floorInset - h, y))) }
+    function clampY(y: real, h: real): real { return Math.round(Math.max(root.lo, Math.min(root.height - root.lo - h, y))) }
 
     readonly property real capsuleW: Math.round(capsuleRow.implicitWidth + 12 * root.d)
     readonly property real capsuleH: Math.round(44 * root.d)
@@ -215,12 +175,12 @@ Item {
     readonly property real capsuleY: root.capsuleRestY
 
     readonly property bool sheetShown: root.shown && root.tool.length > 0
-    readonly property real sheetW: Math.min(root.width - 2 * root.lo, Math.round((root.tool === "themes" ? 720 : root.tool === "look" ? 640 : 860) * root.d))
+    readonly property real sheetW: Math.min(root.width - 2 * root.lo, Math.round((root.tool === "themes" ? 640 : root.tool === "look" ? 600 : 520) * root.d))
     // Room on the side the sheet grows toward: away from the edge the Island rests on.
-    readonly property real sheetRoom: root.vertical ? root.height - root.ceilingInset - root.floorInset
-        : root.edge === "bottom" ? root.capsuleRestY - root.gap - root.ceilingInset
-        : root.height - root.capsuleRestY - root.capsuleH - root.floorInset
-    readonly property real sheetMaxH: Math.max(1, Math.round(Math.min(root.sheetRoom - root.gap, root.height * 0.70)))
+    readonly property real sheetRoom: root.vertical ? root.height
+        : root.edge === "bottom" ? root.capsuleRestY - root.gap - root.lo
+        : root.height - root.capsuleRestY - root.capsuleH
+    readonly property real sheetMaxH: Math.round(Math.min(root.sheetRoom, root.height * 0.62))
     readonly property real sheetFullH: Math.min(root.sheetMaxH, sheetContent.implicitHeight + Math.round(32 * root.d))
     readonly property real sheetLiveW: root.sheetW
     readonly property real sheetH: Math.round(root.sheetFullH)
@@ -231,14 +191,13 @@ Item {
         : root.edge === "bottom" ? root.capsuleY - root.gap - root.sheetH
         : root.clampY(root.capsuleY + root.capsuleH / 2 - root.sheetH / 2, root.sheetH)
 
-    IrisSpring { id: inspectorSpring; surface: "cards"; to: root.shown && root.inspecting && !root.arrangingBar ? 1 : 0; intent: "auto"; minimum: 0 }
+    IrisSpring { id: inspectorSpring; surface: "cards"; to: root.shown && root.inspecting ? 1 : 0; intent: "auto"; minimum: 0 }
     readonly property real inspectorP: inspectorSpring.value
     // The inspector grows from what was touched, but leaves with the mode at once, never after the capsule.
     readonly property bool inspectorShown: root.shown && root.inspectorP > 0.002
     property var anchorShape: null
     // Latched a tick later: the shapes `selected` is found in include the inspector's own body.
     onSelectedChanged: anchorLatch.restart()
-    onSelectedIdChanged: inspectorFlick.contentY = 0
     Timer {
         id: anchorLatch
         interval: 0
@@ -249,12 +208,12 @@ Item {
             if (!held || held.id !== shape.id || held.x !== shape.x || held.y !== shape.y
                     || held.width !== shape.width || held.height !== shape.height)
                 root.anchorShape = shape
-            const body = ["island", "bar:island"].includes(String(shape.id)) || shape.orphan ? "editcapsule" : root.holderOf(shape)
+            const body = String(shape.id) === "island" || shape.orphan ? "editcapsule" : root.holderOf(shape)
             if (body !== root.anchorBody) root.anchorBody = body
         }
     }
     // The Island's own options grow from the capsule it grew, never from the same edge as the capsule.
-    readonly property bool fromCapsule: ["island", "bar:island"].includes(String(root.anchorShape?.id ?? "")) || Boolean(root.anchorShape?.orphan)
+    readonly property bool fromCapsule: String(root.anchorShape?.id ?? "") === "island" || Boolean(root.anchorShape?.orphan)
     readonly property var a: root.fromCapsule
         ? ({ x: root.capsuleX, y: root.capsuleY, width: root.capsuleW, height: root.capsuleH, id: "editcapsule" })
         : root.anchorShape ?? ({ x: root.width / 2, y: root.height / 2, width: 0, height: 0 })
@@ -263,39 +222,28 @@ Item {
     property string anchorBody: ""
     function holderOf(shape: var): string {
         const id = String(shape?.id ?? "")
-        if (!id.startsWith("piece:") && !id.startsWith("bar:")) return id
+        if (!id.startsWith("piece:")) return id
         const cx = shape.x + shape.width / 2, cy = shape.y + shape.height / 2
-        const holder = (root.shapes ?? []).find(body => !String(body.id ?? "").startsWith("piece:") && !String(body.id ?? "").startsWith("bar:") && body.paints
+        const holder = (root.shapes ?? []).find(body => !String(body.id ?? "").startsWith("piece:") && body.paints
             && !["editcapsule", "editsheet", "inspector"].includes(String(body.id ?? ""))
             && cx >= body.x && cx <= body.x + body.width && cy >= body.y && cy <= body.y + body.height)
         return holder ? String(holder.id) : id
     }
     // Out of the object toward the middle of the screen, away from the edge it rests on.
     readonly property string inspectorSide: {
-        if (root.fromCapsule) {
-            if (!root.vertical) return root.edge === "bottom" ? "up" : "down"
-            const room = root.edge === "left" ? root.width - root.loRight - root.a.x - root.a.width - root.gap
-                : root.a.x - root.loLeft - root.gap
-            if (room >= Math.min(root.inspectorPreferredW, Math.round(460 * root.d)))
-                return root.edge === "left" ? "right" : "left"
-            return root.height - root.a.y - root.a.height >= root.a.y ? "down" : "up"
-        }
+        if (root.fromCapsule) return ({ top: "down", bottom: "up", left: "right", right: "left" })[root.edge] ?? "down"
         const cx = root.a.x + root.a.width / 2, cy = root.a.y + root.a.height / 2
         const near = [{ side: "down", gap: cy }, { side: "up", gap: root.height - cy }, { side: "right", gap: cx }, { side: "left", gap: root.width - cx }]
         near.sort((p, q) => p.gap - q.gap)
         return near[0].side
     }
-    readonly property real inspectorPreferredW: Math.round((root.islandInspector ? 820 : root.selectedId === "dock" ? 640 : 380)
-        * Math.max(root.d, IrisStyle.settingsDensity))
-    readonly property real inspectorAcross: root.inspectorSide === "right" ? root.width - root.loRight - root.a.x - root.a.width - root.gap
-        : root.inspectorSide === "left" ? root.a.x - root.loLeft - root.gap : root.width - root.loLeft - root.loRight
-    readonly property real inspectorW: Math.max(1, Math.min(root.inspectorPreferredW, root.inspectorAcross))
+    readonly property real inspectorW: Math.min(root.width - 2 * root.lo, Math.round(380 * root.d))
     // Room on the side it grows toward, past the capsule when the capsule is in the way.
-    readonly property real inspectorRoom: root.inspectorSide === "up" ? root.a.y - root.gap - root.ceilingInset
-        : root.inspectorSide === "down" ? root.height - root.floorInset - (root.a.y + root.a.height + root.gap)
-        : root.height - root.ceilingInset - root.floorInset
-    readonly property real inspectorFullH: Math.max(1, Math.min(Math.round(root.height * (root.islandInspector ? 0.80 : 0.64)), root.inspectorRoom,
-        inspectorHeader.implicitHeight + inspectorContent.implicitHeight + Math.round(38 * root.d)))
+    readonly property real inspectorRoom: root.inspectorSide === "up" ? root.a.y - root.gap - root.lo
+        : root.inspectorSide === "down" ? root.height - root.lo - (root.a.y + root.a.height + root.gap)
+        : root.height - 2 * root.lo
+    readonly property real inspectorFullH: Math.max(Math.round(120 * root.d), Math.min(Math.round(root.height * 0.64), root.inspectorRoom,
+        inspectorContent.implicitHeight + Math.round(28 * root.d)))
     readonly property real inspectorH: Math.round(Math.max(Math.round(36 * root.d), root.inspectorFullH * root.inspectorP))
     readonly property real inspectorRawX: root.inspectorSide === "right" ? Math.round(root.a.x + root.a.width + root.gap)
         : root.inspectorSide === "left" ? Math.round(root.a.x - root.gap - root.inspectorW)
@@ -348,12 +296,11 @@ Item {
             ToolChip { glyph: "palette"; label: Translation.tr("Look"); on: root.tool === "look"; onActivated: root.openTool("look") }
             ToolChip { glyph: "add_circle"; label: Translation.tr("Pieces"); on: root.tool === "pieces"; onActivated: root.openTool("pieces") }
             Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: Math.round(20 * root.d); Layout.leftMargin: Math.round(4 * root.d); Layout.rightMargin: Math.round(4 * root.d); color: IrisStyle.hairline }
-            IrisIconButton { materialIcon: "undo"; enabled: IrisEditHistory.undoStack.length > 0; opacity: enabled ? 1 : 0.35; Accessible.name: Translation.tr("Undo"); tooltip: Accessible.name; onClicked: IrisEditHistory.undo() }
-            IrisIconButton { materialIcon: "redo"; enabled: IrisEditHistory.redoStack.length > 0; opacity: enabled ? 1 : 0.35; Accessible.name: Translation.tr("Redo"); tooltip: Accessible.name; onClicked: IrisEditHistory.redo() }
+            IrisIconButton { materialIcon: "undo"; enabled: IrisEditHistory.undoStack.length > 0; opacity: enabled ? 1 : 0.35; Accessible.name: Translation.tr("Undo"); onClicked: IrisEditHistory.undo() }
+            IrisIconButton { materialIcon: "redo"; enabled: IrisEditHistory.redoStack.length > 0; opacity: enabled ? 1 : 0.35; Accessible.name: Translation.tr("Redo"); onClicked: IrisEditHistory.redo() }
             IrisIconButton {
                 materialIcon: "view_sidebar"
                 Accessible.name: Translation.tr("Open in Studio")
-                tooltip: Accessible.name
                 onClicked: {
                     IrisState.studioTarget = root.tool === "look" ? root.lookTab : root.tool
                     IrisState.studioOpen = true
@@ -398,15 +345,11 @@ Item {
                 anchors.margins: Math.round(16 * root.d)
                 contentHeight: sheetContent.implicitHeight
                 clip: true
-                ScrollBar.vertical: IrisScrollBar { showWhileActive: true; active: sheetFlick.moving || hovered || pressed }
+                ScrollBar.vertical: IrisScrollBar {}
                 ColumnLayout {
                     id: sheetContent
-                    // The sheet's height follows this content's implicit height.
-                    // Reserve the scroll gutter independently of overflow: a
-                    // width-dependent card height can otherwise toggle overflow
-                    // on and off indefinitely when filtering the theme grid.
-                    width: Math.max(0, sheetFlick.width - Math.round(10 * root.d))
-                    spacing: Math.round(16 * root.d)
+                    width: sheetFlick.width
+                    spacing: Math.round(12 * root.d)
                     Loader {
                         Layout.fillWidth: true
                         active: root.tool === "themes"
@@ -425,8 +368,8 @@ Item {
                         visible: active
                         sourceComponent: ColumnLayout {
                             spacing: Math.round(12 * root.d)
-                            TipLine { Layout.fillWidth: true; area: "pieces"; visible: !library.barred && tip.length > 0 }
-                            IrisPieceLibrary { id: library; Layout.fillWidth: true; screenName: root.screenData?.name ?? "" }
+                            TipLine { Layout.fillWidth: true; area: "pieces" }
+                            IrisPieceLibrary { Layout.fillWidth: true }
                         }
                     }
                 }
@@ -444,127 +387,40 @@ Item {
         clip: true
         opacity: IrisStyle.contentAt(root.inspectorP)
         MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons }
-        ColumnLayout {
+        Flickable {
+            IrisScrollFeel {}
+            id: inspectorFlick
             anchors.fill: parent
-            anchors.margins: Math.round((root.islandInspector ? 20 : 14) * root.d)
-            spacing: Math.round(14 * root.d)
+            anchors.margins: Math.round(14 * root.d)
+            contentHeight: inspectorContent.implicitHeight
+            clip: true
+            ScrollBar.vertical: IrisScrollBar {}
             ColumnLayout {
-                id: inspectorHeader
-                Layout.fillWidth: true
-                spacing: Math.round(8 * root.d)
+                id: inspectorContent
+                width: inspectorFlick.width
+                spacing: Math.round(10 * root.d)
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: Math.round(8 * root.d)
-                    IrisPlate {
-                        visible: !root.islandInspector
-                        Layout.preferredWidth: Math.round(36 * root.d)
-                        Layout.preferredHeight: width
-                        radius: IrisStyle.iconRadius(width)
-                        color: IrisStyle.tintFill(IrisStyle.accent)
-                        lit: true
-                        MaterialSymbol {
-                            anchors.centerIn: parent
-                            text: root.islandInspector ? "horizontal_rule" : root.selectedId === "dock" ? "dock"
-                                : IrisPieces.listGlyph(root.selectionKind)
-                            iconSize: Math.round(21 * root.d)
-                            color: IrisStyle.accent
-                        }
-                    }
                     IrisText {
                         Layout.fillWidth: true
+                        Layout.leftMargin: Math.round(4 * root.d)
                         text: root.labelFor(String(root.anchorShape?.id ?? ""))
-                        role: IrisText.Display
-                        font.pixelSize: root.islandInspector ? IrisStyle.typeTitleL : IrisStyle.typeTitle
+                        font.family: IrisStyle.fontTitle
+                        font.pixelSize: IrisStyle.typeHeadline
+                        font.weight: IrisStyle.weight(Font.DemiBold)
                         elide: Text.ElideRight
                     }
                     IrisIconButton {
                         materialIcon: "close"
                         Accessible.name: Translation.tr("Close")
-                        tooltip: Accessible.name
                         onClicked: { IrisState.editSelection = ""; IrisState.editTarget = "" }
                     }
                 }
-                IrisText {
-                    Layout.fillWidth: true
-                    visible: root.barZone >= 0 && text.length > 0
-                    text: root.barZone >= 0 ? Translation.tr(IrisOptions.barPieceWhy(root.barSelection).say) : ""
-                    color: IrisStyle.subtext
-                    font.pixelSize: IrisStyle.typeMeta
-                    wrapMode: Text.WordWrap
-                }
-                IrisPlate {
-                    Layout.fillWidth: true
-                    visible: root.barZone >= 0
-                    implicitHeight: placement.implicitHeight + Math.round(12 * root.d)
-                    radius: IrisStyle.radiusTile
-                    color: IrisStyle.fillQuiet
-                    GridLayout {
-                        id: placement
-                        anchors.fill: parent
-                        anchors.margins: Math.round(6 * root.d)
-                        columns: width >= Math.round(420 * root.d) ? 2 : 1
-                        columnSpacing: Math.round(8 * root.d)
-                        rowSpacing: Math.round(4 * root.d)
-                        IrisSegmented {
-                            Layout.fillWidth: true
-                            options: (root.vertical ? ["Top", "Middle", "Bottom"] : ["Left", "Centre", "Right"]).map((label, value) => ({ label: label, value: value }))
-                            current: root.barZone
-                            accessibleName: Translation.tr("Zones")
-                            onPicked: value => { if (Number(value) !== root.barZone) root.moveBarPiece(Number(value), "") }
-                        }
-                        RowLayout {
-                            Layout.fillWidth: placement.columns === 1
-                            spacing: Math.round(4 * root.d)
-                            IrisIconButton {
-                                materialIcon: root.vertical ? "arrow_upward" : "arrow_back"
-                                enabled: root.barIndex > 0
-                                Accessible.name: Translation.tr("Previous")
-                                tooltip: Accessible.name
-                                onClicked: root.stepBarPiece(-1)
-                            }
-                            IrisIconButton {
-                                materialIcon: root.vertical ? "arrow_downward" : "arrow_forward"
-                                enabled: root.barZone >= 0 && root.barIndex < root.barLists[root.barZone].length - 1
-                                Accessible.name: Translation.tr("Next")
-                                tooltip: Accessible.name
-                                onClicked: root.stepBarPiece(1)
-                            }
-                            Item { Layout.fillWidth: true; visible: placement.columns === 1 }
-                            IrisButton {
-                                quiet: true
-                                visible: root.barSelection !== "island"
-                                text: Translation.tr("Remove")
-                                Accessible.name: Translation.tr("Take %1 off the bar").arg(IrisPieces.labelOf(root.barSelection))
-                                onClicked: root.moveBarPiece(-1, "")
-                            }
-                        }
-                    }
-                }
-            }
-            Flickable {
-                IrisScrollFeel {}
-                id: inspectorFlick
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.minimumHeight: 0
-                contentWidth: width
-                contentHeight: inspectorContent.implicitHeight
-                clip: true
-                ScrollBar.vertical: IrisScrollBar { showWhileActive: true; active: inspectorFlick.moving || hovered || pressed }
                 IrisEditRows {
-                    id: inspectorContent
-                    width: Math.max(0, inspectorFlick.width - (inspectorFlick.contentHeight > inspectorFlick.height ? Math.round(10 * root.d) : 0))
+                    Layout.fillWidth: true
                     specs: root.inspectorSpecs
-                }
-                layer.enabled: root.inspectorShown && inspectorEdge.active
-                layer.effect: MultiEffect { maskEnabled: true; maskSource: inspectorEdge.mask }
-                IrisScrollEdge {
-                    id: inspectorEdge
-                    parent: inspectorFlick
-                    flick: inspectorFlick
-                    anchors.fill: parent
-                    reach: Math.round(16 * root.d)
-                    blurs: false
+                    tint: IrisOptions.customizeArea(root.selectedId === "dock" ? "dock" : root.selectedId === "island" ? "island" : "pieces").tint
                 }
             }
         }
@@ -607,7 +463,7 @@ Item {
             GridLayout {
                 id: cells
                 Layout.fillWidth: true
-                columns: Math.max(1, Math.min(3, Math.floor(width / Math.round(190 * root.d))))
+                columns: 3
                 rowSpacing: Math.round(12 * root.d)
                 columnSpacing: Math.round(10 * root.d)
                 Repeater {
@@ -615,7 +471,7 @@ Item {
                     IrisThemeCard {
                         required property var modelData
                         Layout.fillWidth: true
-                        Layout.preferredWidth: (cells.width - (cells.columns - 1) * cells.columnSpacing) / cells.columns
+                        Layout.preferredWidth: (cells.width - 2 * cells.columnSpacing) / 3
                         theme: modelData
                         screen: root.screenData
                         onShareRequested: {
@@ -706,13 +562,19 @@ Item {
         }
     }
 
-    component ToolChip: IrisChip {
+    component ToolChip: MouseArea {
         id: chip
+        property string glyph: ""
+        property string label: ""
         property bool on: false
         signal activated()
-        selected: chip.on
-        quiet: true
+        implicitWidth: chipRow.implicitWidth + Math.round(22 * root.d)
         implicitHeight: Math.round(32 * root.d)
+        hoverEnabled: true
+        cursorShape: Qt.PointingHandCursor
+        Accessible.role: Accessible.Button
+        Accessible.name: chip.label
+        Accessible.checked: chip.on
         onClicked: chip.activated()
         Rectangle {
             anchors.fill: parent
@@ -748,8 +610,7 @@ Item {
         readonly property real gap: Math.round(3 * root.d)
         readonly property bool below: (outline.shape?.y ?? 0) + (outline.shape?.height ?? 0) / 2 < root.height / 2
         // A piece is labelled beside itself, toward the middle; a wide body under or over it.
-        readonly property bool barPiece: String(outline.shape?.id ?? "").startsWith("bar:")
-        readonly property bool beside: outline.barPiece ? root.vertical : (outline.shape?.width ?? 0) < 2 * (outline.shape?.height ?? 0)
+        readonly property bool beside: (outline.shape?.width ?? 0) < 2 * (outline.shape?.height ?? 0)
         readonly property bool toRight: (outline.shape?.x ?? 0) + (outline.shape?.width ?? 0) / 2 < root.width / 2
         visible: outline.shape !== null
         opacity: outline.shape !== null ? 1 : 0
@@ -762,7 +623,7 @@ Item {
         // so it follows the silhouette instead of closing a capsule inside it or across the frame.
         readonly property real band: IrisFrame.band
         // A piece's face is a disc: its ring stays whole, it reads better than arms up to the band.
-        readonly property bool opens: outline.shape !== null && !outline.barPiece && !String(outline.shape.id ?? "").startsWith("piece:")
+        readonly property bool opens: outline.shape !== null && !String(outline.shape.id ?? "").startsWith("piece:")
         readonly property bool edgeTop: outline.opens && outline.shape.y <= outline.band + 1
         readonly property bool edgeBottom: outline.opens && outline.shape.y + outline.shape.height >= root.height - outline.band - 1
         readonly property bool edgeLeft: outline.opens && outline.shape.x <= outline.band + 1
@@ -824,7 +685,7 @@ Item {
             }
         }
         Rectangle {
-            visible: outline.openSides === 0 && !outline.barPiece && !String(outline.shape?.id ?? "").startsWith("piece:")
+            visible: outline.openSides === 0
             anchors.fill: parent
             radius: outline.ringRadius
             color: "transparent"
@@ -834,14 +695,8 @@ Item {
         Rectangle {
             // The inspector already names what is selected; the capsule is for what the pointer is over.
             visible: !outline.strong
-            readonly property real centred: Math.max(IrisFrame.band + outline.gap, Math.min(root.width - width - IrisFrame.band - outline.gap,
+            readonly property real along: Math.max(IrisFrame.band + outline.gap, Math.min(root.width - width - IrisFrame.band - outline.gap,
                 outline.x + (outline.width - width) / 2))
-            readonly property real level: outline.y + (outline.below ? outline.height + outline.gap : -height - outline.gap)
-            readonly property bool meetsCapsule: root.shown && level < root.capsuleY + root.capsuleH && level + height > root.capsuleY
-                && centred < root.capsuleX + root.capsuleW && centred + width > root.capsuleX
-            readonly property real past: root.capsuleX + root.capsuleW + 2 * outline.gap
-            readonly property real along: !meetsCapsule ? centred
-                : past + width <= root.width - IrisFrame.band ? past : root.capsuleX - width - 2 * outline.gap
             x: !outline.beside ? Math.round(along - outline.x)
                 : outline.toRight ? outline.width + outline.gap : -width - outline.gap
             y: outline.beside ? Math.round((outline.height - height) / 2)

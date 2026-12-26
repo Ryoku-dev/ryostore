@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import QtCore
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -39,18 +40,8 @@ Item {
         wallhaven: { id: "wallhaven", label: "Wallhaven", glyph: "travel_explore", web: true },
         konachan: { id: "konachan", label: "Konachan", glyph: "landscape", web: true },
         yandere: { id: "yandere", label: "yande.re", glyph: "photo_library", web: true },
-        commons: { id: "commons", label: "Commons", glyph: "public", web: true },
-        live: { id: "live", label: Translation.tr("Live"), glyph: "motion_photos_on", web: true },
-        moewalls: { id: "moewalls", label: "MoeWalls", glyph: "animation", web: true },
-        lw4f: { id: "lw4f", label: "LiveWallpapers4Free", glyph: "animation", web: true },
-        safebooru: { id: "safebooru", label: "Safebooru", glyph: "landscape", web: true },
-        danbooru: { id: "danbooru", label: "Danbooru", glyph: "photo_library", web: true },
-        desktophut: { id: "desktophut", label: "DesktopHut", glyph: "animation", web: true },
-        sakuga: { id: "sakuga", label: "Sakugabooru", glyph: "movie", web: true },
-        commonsvideo: { id: "commonsvideo", label: "Commons Video", glyph: "public", web: true }
+        live: { id: "live", label: Translation.tr("Live"), glyph: "motion_photos_on", web: true }
     })
-    // Every live catalog (MotionBGs as "live", MoeWalls, LiveWallpapers4Free) searches and applies the same way.
-    readonly property bool liveSource: Wallhaven.isLive(root.provider)
     readonly property var onlineSources: !root.onlineEnabled ? []
         : Array.from(root.options?.sources ?? ["wallhaven", "live"]).map(id => root.sourceCatalog[String(id)]).filter(Boolean)
     readonly property var sources: [
@@ -126,8 +117,9 @@ Item {
         function onDirectoryChanged(): void {
             Wallpapers.generateThumbnail("large")
             folderRead.restart()
+            root.folderInfo = ({})
             if (root.source === "library") root.restart()
-            if (root.open) Wallpapers.scanFolders()
+            if (root.open) folderScanDelay.restart()
         }
     }
     Timer { id: folderRead; interval: 40; onTriggered: root.readFolder() }
@@ -160,7 +152,7 @@ Item {
     readonly property string folderName: root.folderPath === root.wallpapersHome ? Translation.tr("Wallpapers")
         : root.folderPath === root.homePath ? Translation.tr("Home") : (root.folderPath.split("/").pop() || "/")
     readonly property string homePath: String(Quickshell.env("HOME") ?? "").replace(/\/+$/, "")
-    readonly property string wallpapersHome: Wallpapers.wallpapersHome
+    readonly property string wallpapersHome: FileUtils.trimFileProtocol(String(Wallpapers.defaultFolder ?? "")).replace(/\/+$/, "")
     readonly property var crumbs: {
         const path = root.folderPath
         const underHome = root.homePath.length > 0 && (path === root.homePath || path.startsWith(root.homePath + "/"))
@@ -174,8 +166,8 @@ Item {
         }
         return list.length > 4 ? [list[0], { label: "…", path: list[list.length - 3].path, home: false }].concat(list.slice(-2)) : list
     }
-    readonly property bool canGoBack: Wallpapers.canGoBack
-    readonly property bool canGoForward: Wallpapers.canGoForward
+    readonly property bool canGoBack: (Wallpapers.folderModel?.currentFolderHistoryIndex ?? 0) > 0
+    readonly property bool canGoForward: (Wallpapers.folderModel?.currentFolderHistoryIndex ?? 0) < (Wallpapers.folderModel?.folderHistory?.length ?? 0) - 1
     readonly property bool atWallpapersHome: root.folderPath === root.wallpapersHome
     function openFolder(path: string): void {
         if (root.source !== "library") root.setSource("library", "")
@@ -188,10 +180,57 @@ Item {
     function goForward(): void { if (root.canGoForward) Wallpapers.navigateForward() }
     function goUp(): void { if (root.source === "library") Wallpapers.navigateUp() }
 
-    readonly property bool pinned: Wallpapers.folderPinned(root.folderPath)
-    function togglePin(): void { Wallpapers.togglePinnedFolder(root.folderPath) }
-    readonly property var places: Wallpapers.places
-    readonly property var folderInfo: Wallpapers.folderInfo
+    readonly property var pinnedFolders: Array.from(root.options?.pinned ?? []).map(path => String(path))
+    readonly property bool pinned: root.pinnedFolders.includes(root.folderPath)
+    function togglePin(): void {
+        Config.setNestedValue("iris.wallpaper.pinned", root.pinned
+            ? root.pinnedFolders.filter(path => path !== root.folderPath)
+            : root.pinnedFolders.concat([root.folderPath]))
+    }
+    function standardPath(location: int): string {
+        return FileUtils.trimFileProtocol(String(StandardPaths.standardLocations(location)[0] ?? "")).replace(/\/+$/, "")
+    }
+    readonly property var placeCandidates: [
+        { path: root.wallpapersHome, label: Translation.tr("Wallpapers"), glyph: "wallpaper" },
+        { path: root.standardPath(StandardPaths.PicturesLocation), label: Translation.tr("Pictures"), glyph: "image" },
+        { path: root.standardPath(StandardPaths.MoviesLocation), label: Translation.tr("Videos"), glyph: "movie" },
+        { path: root.standardPath(StandardPaths.DownloadLocation), label: Translation.tr("Downloads"), glyph: "download" },
+        { path: root.homePath, label: Translation.tr("Home"), glyph: "home" }
+    ].concat(root.pinnedFolders.map(path => ({ path: path, label: path.split("/").pop() || path, glyph: "push_pin", pinned: true })))
+    property var existingPlaces: []
+    readonly property var places: root.placeCandidates.filter((place, i) => place.path.length > 0
+        && root.existingPlaces.includes(place.path)
+        && root.placeCandidates.findIndex(other => other.path === place.path) === i)
+    function checkPlaces(): void {
+        placeCheck.running = false
+        placeCheck.command = ["bash", "-c", 'for p; do [ -d "$p" ] && printf "%s\\n" "$p"; done', "_"].concat(root.placeCandidates.map(place => place.path))
+        placeCheck.running = true
+    }
+    onPlaceCandidatesChanged: if (root.open) root.checkPlaces()
+    Process {
+        id: placeCheck
+        stdout: StdioCollector { onStreamFinished: root.existingPlaces = text.split("\n").filter(line => line.length > 0) }
+    }
+
+    // Each subfolder's count and first picture, for its cover.
+    property var folderInfo: ({})
+    Timer { id: folderScanDelay; interval: 120; onTriggered: { folderScan.running = false; folderScan.running = true } }
+    Process {
+        id: folderScan
+        command: ["bash", "-c", 'find "$1" -mindepth 1 -maxdepth 1 -type d ! -name ".*" -print0 2>/dev/null | while IFS= read -r -d "" d; do '
+            + 'files=$(find "$d" -maxdepth 1 -type f \\( ' + Wallpapers.extensions.map(ext => "-iname '*." + ext + "'").join(" -o ") + ' \\) ! -name ".*" 2>/dev/null | sort); '
+            + 'n=$(printf "%s" "$files" | grep -c .); printf "%s\\t%s\\t%s\\n" "$d" "$n" "$(printf "%s" "$files" | head -n1)"; done', "_", root.folderPath]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const info = {}
+                for (const line of text.split("\n")) {
+                    const [path, count, cover] = line.split("\t")
+                    if (path) info[path] = { count: Number(count) || 0, cover: cover ?? "" }
+                }
+                root.folderInfo = info
+            }
+        }
+    }
     readonly property bool pathMode: root.local && /^[~\/]/.test(root.query)
     function jumpTo(text: string): void {
         const path = text.replace(/^~(?=\/|$)/, root.homePath).replace(/\/+$/, "") || "/"
@@ -244,12 +283,20 @@ Item {
 
     // ── The web ──────────────────────────────────────────────────────────
     // Off, online results keep to what anyone can have on screen: explicit art never shows (every source asks for safe
-    // ratings), and fan service rated safe is filtered by its tags or title (Wallhaven.safeImages).
+    // ratings), and fan service rated safe is filtered by its tags or title here.
     readonly property bool suggestive: root.options?.suggestive ?? false
+    readonly property var wallhavenExclusions: ["-bikini", "-swimwear", "-lingerie", "-underwear", "-cleavage", "-ecchi",
+        "-panties", "-ass", "-boobs", "-nude"]
+    readonly property var suggestivePattern: /(^|[\s_,.-])(bikinis?|swimsuits?|swimwear|lingerie|panties|pantsu|underwear|bra|cleavage|breasts?|boobs?|nipples?|nude|naked|topless|bottomless|ecchi|thong|sideboob|underboob|see[_-]through|bunny[_ ]girl|undressing|towel|onsen|bathing|ass|butt|sexy|seductive|lewd|erotic|sensual)([\s_,.-]|$)/i
+    function suggestiveImage(image): bool {
+        return root.suggestivePattern.test(String(image?.tags ?? "") + " " + String(image?.title ?? "") + " " + String(image?.slug ?? ""))
+    }
     onSuggestiveChanged: if (root.open && root.online) root.searchOnline(1, true)
 
     readonly property var onlineResponses: (Wallhaven.responses ?? []).filter(response => response && response.provider === root.provider)
-    readonly property var onlineImages: Wallhaven.safeImages(root.provider, root.suggestive)
+    readonly property var onlineImages: root.onlineResponses
+        .reduce((all, response) => all.concat((response.images ?? []).filter(image => image && !image.is_nsfw && image.file_url
+            && (root.suggestive || !root.suggestiveImage(image)))), [])
     readonly property string onlineMessage: {
         const messages = root.onlineResponses.filter(response => response.message)
         return messages.length > 0 ? String(messages[messages.length - 1].message) : ""
@@ -311,7 +358,7 @@ Item {
         const offered = root.orderChoices.map(entry => entry.value)
         return offered.includes(wanted) ? wanted : (offered[0] ?? "top")
     }
-    readonly property var orderChoices: root.liveSource ? []
+    readonly property var orderChoices: root.provider === "motionbgs" ? []
         : root.provider === "wallhaven"
         ? [{ value: "top", label: Translation.tr("Top rated"), glyph: "trending_up" }, { value: "hot", label: Translation.tr("Trending"), glyph: "local_fire_department" },
             { value: "newest", label: Translation.tr("Newest"), glyph: "schedule" }, { value: "views", label: Translation.tr("Most viewed"), glyph: "visibility" },
@@ -377,7 +424,7 @@ Item {
     readonly property bool narrowed: root.series !== null || root.pivotLabel.length > 0 || root.query.length > 0 || root.colour.length > 0
         || ((root.discoveries[root.discovery] ?? root.discoveries[0])?.tags ?? []).length > 0
     readonly property bool topNarrowed: root.provider === "wallhaven" && root.narrowed
-    readonly property bool ranged: root.online && root.onlineOrder === "top" && !root.liveSource && !root.topNarrowed
+    readonly property bool ranged: root.online && root.onlineOrder === "top" && root.provider !== "motionbgs" && !root.topNarrowed
     readonly property bool filtersShaped: root.provider === "wallhaven" || root.provider === "konachan" || root.provider === "yandere"
     readonly property int filtersOn: (root.ratio !== "screen" ? 1 : 0) + (root.colour.length > 0 ? 1 : 0)
     function setOrder(value: string): void {
@@ -450,7 +497,7 @@ Item {
         { label: Translation.tr("Sakura"), tags: ["tag:sakura"] },
         { label: Translation.tr("Night"), tags: ["tag:night"] }
     ]
-    readonly property var discoveries: root.liveSource ? root.liveDiscoveries
+    readonly property var discoveries: root.source === "live" ? root.liveDiscoveries
         : root.source === "wallhaven" ? root.wallhavenDiscoveries
         : root.source === "yandere" ? root.yandereDiscoveries
         : root.source === "konachan" ? root.konachanDiscoveries : []
@@ -487,7 +534,7 @@ Item {
         const romaji = root.seriesLabel({ title: anime.titleRomaji ?? "" })
         const slug = english.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
         const booru = root.source === "konachan" || root.source === "yandere"
-        const queries = root.liveSource
+        const queries = root.source === "live"
             ? [["tag:" + slug], [english], [romaji]]
             : booru ? [[slug.replace(/-/g, "_")], [romaji.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "")]]
             : [[english], [romaji]]
@@ -522,7 +569,7 @@ Item {
     }
     function searchTag(tag: string): void {
         if (!root.online) return
-        root.pivot("#" + tag, root.liveSource ? [tag] : [root.provider === "wallhaven" ? tag : tag.replace(/\s+/g, "_")])
+        root.pivot("#" + tag, root.provider === "motionbgs" ? [tag] : [root.provider === "wallhaven" ? tag : tag.replace(/\s+/g, "_")])
     }
     function searchUploader(name: string): void { if (root.provider === "wallhaven" && name) root.pivot("@" + name, ["@" + name]) }
     function similar(entry: var): void {
@@ -553,13 +600,13 @@ Item {
     function searchOnline(page: int, replace: bool): void {
         if (!root.online || !Network.online) return
         const option = root.discoveries[root.discovery] ?? root.discoveries[0] ?? { tags: [], category: "111" }
-        const live = root.liveSource
+        const live = root.provider === "motionbgs"
         const booru = root.provider === "konachan" || root.provider === "yandere"
         const tags = root.series !== null ? (root.seriesQueries[root.seriesAttempt] ?? [])
             : root.pivotLabel.length > 0 ? root.pivotTags
             : root.query.length > 0 ? (live ? [root.query] : booru ? root.query.toLowerCase().split(/\s+/).filter(Boolean) : root.query.split(/\s+/))
             : root.colour.length > 0 ? [] : option.tags
-        const asked = root.provider === "wallhaven" && !root.suggestive ? tags.concat(Wallhaven.wallhavenExclusions) : tags
+        const asked = root.provider === "wallhaven" && !root.suggestive ? tags.concat(root.wallhavenExclusions) : tags
         if (replace) { Wallhaven.beginSearch(); root.restart() }
         const screen = root.screen
         const fit = live ? { mode: "any" }
@@ -579,7 +626,7 @@ Item {
     // Keyed on the wallpaper, not the index: a list that arrives under a resting selection is a new choice too.
     readonly property string selectedKey: String(root.selected?.key ?? "")
     onSelectedKeyChanged: {
-        root.schedulePreview()
+        if (root.local) previewDelay.restart()
         detailDelay.restart()
     }
     Connections {
@@ -675,15 +722,14 @@ Item {
         root.previewArmed = false
         root.restart()
         folderRead.restart()
-        Wallpapers.checkPlaces()
-        Wallpapers.scanFolders()
+        root.checkPlaces()
+        folderScanDelay.restart()
         root.takeRequest()
         root.selectCurrent()
     }
     onOpenChanged: {
         if (root.open) root.prepare()
         else {
-            previewDelay.stop()
             root.prepared = false
             if (!root.committing) Wallpapers.cancelWallpaperPreview()
         }
@@ -705,46 +751,26 @@ Item {
     readonly property string currentPath: Wallpapers.currentWallpaperPathForTarget(root.selectionTarget, root.targetMonitor)
 
     readonly property bool livePreview: root.options?.livePreview ?? true
-    readonly property bool previewEligible: root.livePreview && root.previewArmed && root.local && !root.targetsOverview
-        && String(root.selected?.path ?? "").length > 0 && !root.isCurrent(root.selected)
-    readonly property bool previewing: root.previewEligible
-        && Wallpapers.internalPreviewPath === FileUtils.trimFileProtocol(String(root.selected?.path ?? ""))
-        && Wallpapers.internalPreviewMonitor === root.targetMonitor
-
-    function schedulePreview(): void {
-        previewDelay.stop()
-        if (!root.open || root.committing) return
-        // selectedKey and previewEligible both depend on selected. The first
-        // change can arrive before eligibility has caught up. Test the path
-        // only once the selection settles, including a return to the original.
-        if (root.livePreview && root.previewArmed && root.local && !root.targetsOverview) previewDelay.restart()
-        else Wallpapers.cancelWallpaperPreview()
-    }
-    onPreviewArmedChanged: root.schedulePreview()
-    onLivePreviewChanged: root.schedulePreview()
-    onTargetMonitorChanged: {
-        if (root.open && !root.committing) Wallpapers.cancelWallpaperPreview()
-        root.schedulePreview()
-    }
+    readonly property bool previewing: root.livePreview && root.previewArmed && root.local && !root.targetsOverview
+        && String(root.selected?.path ?? "").length > 0 && !(root.selected?.video ?? false) && !root.isCurrent(root.selected)
     property bool committing: false
     Timer {
         id: previewDelay
-        // Keep navigation and thumbnail feedback immediate; only a settled
-        // selection should start a desktop transition/decode.
-        interval: Wallpapers.pickerDelayFor(String(root.selected?.path ?? ""))
+        interval: 180
         onTriggered: {
-            if (!root.open || root.committing) return
-            if (!root.previewEligible) { Wallpapers.cancelWallpaperPreview(); return }
+            if (!root.open || !root.local || !root.livePreview || !root.previewArmed || root.targetsOverview) return
             const path = String(root.selected?.path ?? "")
-            Wallpapers.previewWallpaper(path, root.targetMonitor)
+            if (!path || Wallpapers.isVideoFile(path) || path === FileUtils.trimFileProtocol(String(root.currentPath ?? ""))) Wallpapers.cancelWallpaperPreview()
+            else Wallpapers.previewWallpaper(path, root.targetMonitor)
         }
     }
+    onLivePreviewChanged: if (!root.livePreview) Wallpapers.cancelWallpaperPreview()
 
     signal finished()
     function apply(entry: var): void {
         if (!entry) return
         if (entry.path.length === 0) { root.download(entry); return }
-        previewDelay.stop()
+        const target = root.selectionTarget
         root.committing = true
         // Ryoku's Wallpapers applies through ryogami (`ryogami wallpaper set`), which owns light/dark itself.
         Wallpapers.applySelectionTarget(entry.path, target, root.targetMonitor)
@@ -767,29 +793,60 @@ Item {
     function openPage(entry: var): void {
         const url = entry?.web || entry?.page ? String(entry.page ?? "") : ""
         if (url.length > 0) Qt.openUrlExternally(url)
-        else if (entry?.path) Qt.openUrlExternally(FileUtils.fileUrl(FileUtils.parentDirectory(entry.path)))
+        else if (entry?.path) Qt.openUrlExternally("file://" + FileUtils.parentDirectory(entry.path))
     }
     function openOrigin(entry: var): void { if (entry?.origin) Qt.openUrlExternally(entry.origin) }
 
-    // Web pictures land in the wallpapers folder (Wallhaven.fetch), then apply.
-    readonly property string downloadingKey: Wallhaven.fetchingKey
-    readonly property real downloadProgress: Wallhaven.fetchProgress
-    property var waiting: null
+    // Web pictures land in the wallpapers folder, then apply.
+    property string downloadingKey: ""
+    readonly property real downloadProgress: download.total > 0 ? Math.min(1, download.received / download.total) : 0
     function download(entry: var): void {
-        if (!entry?.web || !entry.file || Wallhaven.fetchingKey.length > 0) return
-        root.waiting = entry
-        Wallhaven.fetch(entry, String(root.options?.liveQuality ?? "best") !== "light")
+        if (!entry?.web || !entry.file || download.running) return
+        const folder = Directories.booruDownloads
+        const live = entry.video === true
+        const sharp = live && String(entry.file4k ?? "").length > 0 && String(root.options?.liveQuality ?? "best") !== "light"
+        const ext = String(entry.ext || entry.file.split("?")[0].split(".").pop() || "jpg").toLowerCase()
+        const name = live ? "motionbgs-" + String(entry.slug || entry.id) + (sharp ? "-4k" : "") + ".mp4"
+            : entry.provider + "-" + entry.id + "." + ext
+        download.entry = entry
+        download.localPath = folder + "/" + name
+        root.downloadingKey = entry.key
+        download.total = 0
+        download.received = 0
+        download.command = ["bash", "-c", 'mkdir -p "$1" && [ -s "$2" ] && exit 0; '
+            + 'echo "total $(curl -sIL -A "$4" "$3" | tr -d "\\r" | awk \'tolower($1)=="content-length:" { n = $2 } END { print n + 0 }\')"; '
+            + 'curl -fsSL -A "$4" "$3" -o "$2.part" && mv "$2.part" "$2"',
+            "_", folder, download.localPath, sharp ? entry.file4k : entry.file, Wallhaven.defaultUserAgent]
+        download.running = true
     }
-    Connections {
-        target: Wallhaven
-        enabled: root.waiting !== null
-        function onFetched(key: string, path: string): void {
-            const entry = root.waiting
-            if (key !== entry?.key) return
-            root.waiting = null
-            if (root.open) root.apply(Object.assign({}, entry, { path: path }))
+    Process {
+        id: download
+        property var entry: null
+        property string localPath: ""
+        property real total: 0
+        property real received: 0
+        stdout: SplitParser {
+            onRead: line => { if (line.startsWith("total ")) download.total = Number(line.slice(6)) || 0 }
         }
-        function onFetchFailed(key: string): void { if (key === root.waiting?.key) root.waiting = null }
+        onExited: exitCode => {
+            root.downloadingKey = ""
+            const entry = download.entry
+            download.entry = null
+            if (exitCode !== 0 || !entry) return
+            Wallpapers.favoriteLanded(entry.key, download.localPath)
+            if (root.open) root.apply(Object.assign({}, entry, { path: download.localPath }))
+        }
+    }
+    Timer {
+        interval: 350
+        repeat: true
+        running: download.running && download.total > 0
+        onTriggered: if (!downloadSize.running) downloadSize.running = true
+    }
+    Process {
+        id: downloadSize
+        command: ["stat", "-c", "%s", download.localPath + ".part"]
+        stdout: StdioCollector { onStreamFinished: download.received = Number(text.trim()) || download.received }
     }
 
     // ── Words the layouts share ──────────────────────────────────────────
@@ -845,7 +902,7 @@ Item {
         return out
     }
     function providerName(id: string): string {
-        return Wallhaven.isLive(id) ? Wallhaven.providerName(id) : (root.sourceCatalog[id]?.label ?? id)
+        return id === "motionbgs" ? "MotionBGs" : (root.sourceCatalog[id]?.label ?? id)
     }
     readonly property var categoryNames: ({ general: Translation.tr("General"), anime: Translation.tr("Anime"), people: Translation.tr("People") })
     function titleOf(entry: var): string {

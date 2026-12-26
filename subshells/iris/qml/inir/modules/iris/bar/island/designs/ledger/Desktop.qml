@@ -5,7 +5,6 @@ import Quickshell
 import inir
 import inir.services
 import inir.modules.common
-import inir.modules.common.functions
 import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
@@ -31,8 +30,7 @@ ColumnLayout {
     // Modules the person picked under "Your modules" (a hub widget's Island face).
     readonly property var customModules: ["left", "center", "right"]
         .reduce((all, slot) => all.concat(page.island?.options?.[slot + "Modules"] ?? []), [])
-        .filter(id => String(id).startsWith("custom:") && CustomWidgets.ready
-            && CustomWidgets.widgets.some(w => "custom:" + w.id === id && String(w.faces?.iris?.path ?? "").length > 0))
+        .filter(id => String(id).startsWith("custom:"))
     onLiveChanged: if (page.live) ResourceUsage.ensureRunning()
     spacing: 0
 
@@ -177,12 +175,6 @@ ColumnLayout {
                         color: IrisStyle.skyLight(text)
                     }
                     IrisText {
-                        text: Weather.probability(hour.modelData)
-                        visible: text.length > 0
-                        font.pixelSize: IrisStyle.typeMeta
-                        color: IrisStyle.textSecondary
-                    }
-                    IrisText {
                         text: String(hour.modelData.temp ?? "").replace(/[CF]$/, "")
                         font.pixelSize: IrisStyle.typeBody
                         font.family: IrisStyle.fontNumbers
@@ -200,7 +192,7 @@ ColumnLayout {
             spacing: Math.round(22 * page.d)
             Figure { value: String(Math.round(ResourceUsage.cpuUsage * 100)); unit: "%"; label: "Processor" }
             Figure { value: String(Math.round(ResourceUsage.memoryUsedPercentage * 100)); unit: "%"; label: "Memory" }
-            Figure { value: (DateTime.uptimeDisplayParts ?? String((DateTime.uptimeDisplay ?? DateTime.uptime)).split(","))[0]; unit: ""; label: "Uptime" }
+            Figure { value: String(DateTime.uptime).split(",")[0]; unit: ""; label: "Up" }
             Figure {
                 visible: Battery.available
                 value: String(Math.round(Battery.percentage * 100)); unit: "%"; label: Battery.isCharging ? "Charging" : "Battery"
@@ -215,7 +207,7 @@ ColumnLayout {
             width: parent.width
             spacing: Math.round(6 * page.d)
             Repeater {
-                model: ScriptModel { values: page.customModules }
+                model: page.customModules
                 IrisCustomModule {
                     required property string modelData
                     widgetId: modelData.slice("custom:".length)

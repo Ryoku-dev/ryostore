@@ -31,11 +31,22 @@ Loader {
     property real revealDistance: -1
     property int enterDuration: Appearance.animation.elementMoveEnter.duration
     property int exitDuration: Appearance.animation.elementMoveExit.duration
+    signal focusCleared()
+
     property real visualMargin: 8
     property bool popupAbove: true  // true = popup appears above anchor, false = below
     property int popupSide: 0  // For horizontal popup: Edges.Left or Edges.Right, 0 = vertical
     property real ambientShadowWidth: 1
     readonly property bool hasIcons: model.some(item => item.iconName !== undefined && item.iconName !== "")
+
+    onFocusCleared: {
+        if (!root.closeOnFocusLost) return;
+        root.close()
+    }
+
+    function grabFocus(): void {
+        if (item) item.grabFocus();
+    }
 
     function close(): void {
         if (item) item.close();
@@ -46,12 +57,6 @@ Loader {
         if (GlobalStates.activeContextMenu && GlobalStates.activeContextMenu !== root)
             GlobalStates.activeContextMenu.active = false
         root.active = true
-    }
-
-    function activateAction(action): void {
-        if (!root.active || root.item?.closing) return;
-        root.close();
-        if (action) action();
     }
 
     function updateAnchor(): void {
@@ -93,7 +98,6 @@ Loader {
             id: clickOutsideBackdrop
             visible: CompositorService.nativeOverview && popupWindow.visible
                 && (root.closeOnFocusLost || root.closeOnOutsideClick)
-            screen: popupWindow.screen
             color: "transparent"
             exclusiveZone: 0
             WlrLayershell.layer: WlrLayer.Top
@@ -109,31 +113,6 @@ Loader {
             MouseArea {
                 anchors.fill: parent
                 onClicked: root.close()
-            }
-        }
-
-        // A layer-anchored xdg-popup on Niri does not acquire seat keyboard
-        // focus just by setting Qt.Popup. Keep pointer placement and outside
-        // dismissal independent of an input-transparent keyboard surface.
-        PanelWindow {
-            visible: CompositorService.isNiri && popupWindow.visible
-            screen: popupWindow.screen
-            color: "transparent"
-            implicitWidth: 1
-            implicitHeight: 1
-            exclusionMode: ExclusionMode.Ignore
-            anchors { top: true; left: true }
-            mask: Region {}
-            WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.namespace: "quickshell:contextMenuKeyboard"
-            WlrLayershell.keyboardFocus: PolkitService.active ? WlrKeyboardFocus.None : WlrKeyboardFocus.Exclusive
-            Item {
-                anchors.fill: parent
-                focus: true
-                Keys.onEscapePressed: event => {
-                    event.accepted = true
-                    root.close()
-                }
             }
         }
 
@@ -200,6 +179,10 @@ Loader {
             }
         }
 
+        function grabFocus(): void {
+            focusGrab.active = true;
+        }
+
         implicitWidth: realContent.implicitWidth + (root.ambientShadowWidth * 2) + (root.visualMargin * 2)
         implicitHeight: realContent.implicitHeight + (root.ambientShadowWidth * 2) + (root.visualMargin * 2)
         mask: Region {
@@ -245,15 +228,12 @@ Loader {
         color: "transparent"
 
         // Blurred by the compositor where panels are (Niri); elsewhere the plate carries the wallpaper glass.
-        readonly property bool nativeBlurActive: !Appearance.regaliaEverywhere
-            && !(Appearance.zzzEverywhere && !Appearance.zzz.round)
-            && Appearance.useCompositorBlur("panels", Appearance.blurTopology.roundedRectangle)
-        property SurfaceBlurRegion nativeBlurRegion: SurfaceBlurRegion {
-            plate: realContent
-            active: popupWindow.nativeBlurActive && realContent.opacity > 0.01
+        readonly property bool nativeBlurActive: Appearance.useCompositorBlur("panels", Appearance.blurTopology.roundedRectangle)
+        property Region nativeBlurRegion: Region {
+            item: popupWindow.nativeBlurActive ? realContent : null
+            radius: realContent.radius
         }
-        BackgroundEffect.blurRegion: CompositorService.blurRegions && nativeBlurActive
-            ? nativeBlurRegion : null
+        BackgroundEffect.blurRegion: CompositorService.blurRegions ? nativeBlurRegion : null
 
         StyledRectangularShadow {
             target: realContent
@@ -278,7 +258,6 @@ Loader {
             }
             // The panel's own layer, so a menu reads as part of the bar or dock it opens from.
             followWindow: true
-            compositorBacked: popupWindow.nativeBlurActive
             fallbackColor: Appearance.regaliaEverywhere ? "transparent"
                 : Appearance.editorialEverywhere || Appearance.cookieEverywhere || Appearance.zzzEverywhere ? Appearance.colors.colSurfaceContainer
                 : Appearance.auroraEverywhere && popupWindow.nativeBlurActive ? ColorUtils.applyAlpha(Appearance.colors.colLayer0, 0.46)
@@ -314,9 +293,8 @@ Loader {
                 ? (popupWindow.isLeftSide ? Item.Left : Item.Right)
                 : (root.popupAbove ? Item.Bottom : Item.Top)
 
-            readonly property real rowInset: root.padding
-            implicitWidth: menuColumn.implicitWidth + (realContent.rowInset * 2)
-            implicitHeight: menuColumn.implicitHeight + (realContent.rowInset * 2)
+            implicitWidth: menuColumn.implicitWidth + (root.padding * 2)
+            implicitHeight: menuColumn.implicitHeight + (root.padding * 2)
 
             Behavior on opacity {
                 enabled: Appearance.animationsEnabled
@@ -408,9 +386,12 @@ Loader {
 
                                 onClicked: {
                                     if (!enabled) return;
-                                    // Leave the clicked delegate's event handler before
-                                    // closing its Loader. Actions may also destroy the owner.
-                                    Qt.callLater(root.activateAction, modelData.action);
+                                    // Some actions remove the delegate that owns this menu.
+                                    // Close first so the follow-up does not dereference a
+                                    // context-menu loader destroyed by its own action.
+                                    const action = modelData.action;
+                                    root.close();
+                                    if (action) action();
                                 }
 
                                 HoverHandler {

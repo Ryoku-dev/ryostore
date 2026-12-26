@@ -1,7 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import inir.modules.common.widgets
-import inir.services
 import inir.modules.iris.prism.core
 import inir.modules.iris.prism.controls
 
@@ -22,7 +20,7 @@ Item {
     property real controlWidth: control.children.length > 0 ? control.children[0].implicitWidth : 0
     default property alias control: control.data
     property alias under: underBox.data
-    readonly property bool hovered: root.tappable && hover.hovered
+    readonly property bool hovered: hover.hovered
     signal tapped()
     // The lit number of a changed line puts its factory value back.
     signal restore()
@@ -37,13 +35,11 @@ Item {
     implicitHeight: line.height + (root.underHeight > 0 ? root.underHeight + PrismTheme.dp(12) : 0)
     Behavior on implicitHeight { NumberAnimation { duration: PrismTheme.ms(220); easing.type: Easing.OutCubic } }
 
-    HoverHandler { id: hover; enabled: root.tappable; cursorShape: Qt.PointingHandCursor }
+    HoverHandler { id: hover; cursorShape: root.tappable ? Qt.PointingHandCursor : Qt.ArrowCursor }
     Rectangle {
-        anchors.fill: line
-        anchors.leftMargin: -PrismTheme.dp(4)
-        anchors.rightMargin: -PrismTheme.dp(4)
-        anchors.topMargin: PrismTheme.dp(2)
-        anchors.bottomMargin: PrismTheme.dp(2)
+        anchors.fill: parent
+        anchors.leftMargin: -PrismTheme.dp(8)
+        anchors.rightMargin: -PrismTheme.dp(8)
         radius: PrismTheme.dp(12)
         color: root.tappable && tap.pressed ? (root.danger ? Qt.alpha(PrismTheme.tint("red"), 0.18) : PrismTheme.fillPress)
             : root.hovered ? (root.danger ? Qt.alpha(PrismTheme.tint("red"), 0.1) : PrismTheme.fill) : "transparent"
@@ -58,31 +54,14 @@ Item {
 
         PrismText {
             id: figure
-            width: visible ? PrismTheme.dp(26) : 0
-            visible: root.number > 0 || root.changed
+            width: PrismTheme.dp(26)
             anchors.verticalCenter: parent.verticalCenter
-            text: root.number > 0 ? String(root.number).padStart(2, "0") : ""
-            PrismGlyph {
-                anchors.left: parent.left
-                anchors.verticalCenter: parent.verticalCenter
-                visible: root.number === 0 && root.changed
-                text: "restart_alt"
-                iconSize: PrismTheme.dp(16)
-                color: PrismTheme.accent
-            }
+            text: String(root.number).padStart(2, "0")
             figures: true
             color: root.changed ? PrismTheme.accent : PrismTheme.ink3
             font.pixelSize: PrismTheme.small
             font.weight: root.changed ? Font.Bold : Font.Normal
-            font.underline: root.changed && (restoreHover.hovered || activeFocus)
-            activeFocusOnTab: activeFocus || root.changed
-            Accessible.role: root.changed ? Accessible.Button : Accessible.StaticText
-            Accessible.name: root.changed ? Translation.tr("Revert") + " · " + root.label : text
-            Accessible.onPressAction: if (root.changed) root.restore()
-            Keys.onReturnPressed: if (root.changed) root.restore()
-            Keys.onSpacePressed: if (root.changed) root.restore()
-            HoverHandler { id: restoreHover; enabled: root.changed; cursorShape: Qt.PointingHandCursor }
-            StyledToolTip { text: figure.Accessible.name; extraVisibleCondition: restoreHover.hovered }
+            HoverHandler { enabled: root.changed; cursorShape: Qt.PointingHandCursor }
             TapHandler { enabled: root.changed; onTapped: root.restore() }
         }
         Column {
@@ -107,8 +86,6 @@ Item {
                 text: root.detail
                 color: PrismTheme.ink2
                 font.pixelSize: PrismTheme.caption
-                wrapMode: root.number > 0 ? Text.NoWrap : Text.WordWrap
-                maximumLineCount: root.number > 0 ? 1 : 3
             }
         }
         Item {

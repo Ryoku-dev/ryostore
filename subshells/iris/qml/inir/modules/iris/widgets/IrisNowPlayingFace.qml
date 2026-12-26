@@ -70,27 +70,6 @@ IrisWidgetFace {
         positionUpdatesActive: root.moving && root.playing && !root.small
     }
 
-    // The player's name, and a dot for each player that can take the face when more than one plays.
-    component SourceLine: RowLayout {
-        id: sourceLine
-        property color ink: root.inkTertiary
-        property color pagerInk: root.inkSecondary
-        spacing: root.dp(8)
-        FaceText {
-            face: root
-            Layout.fillWidth: true
-            text: root.source
-            color: sourceLine.ink
-            size: 11
-            weight: Font.DemiBold
-        }
-        PlayerPager {
-            Layout.alignment: Qt.AlignVCenter
-            color: sourceLine.pagerInk
-            dot: root.dp(5)
-        }
-    }
-
     component Transport: RowLayout {
         id: transport
         property real disc: root.dp(34)
@@ -194,6 +173,21 @@ IrisWidgetFace {
         }
     }
 
+    // What plays is kept (state dir), so at rest the face shows the song that played last, as Apple's shows what you
+    // played, instead of a record on an empty platter (7517f1c6): a picture of a record told nothing a glyph didn't.
+    readonly property string playedKey: root.playing && media.effectiveTitle.length > 0
+        ? [media.effectiveTitle, media.effectiveArtist, root.art, root.source].join("\u0001") : ""
+    onPlayedKeyChanged: if (root.playedKey.length > 0) root.remember()
+    onPlayingChanged: if (!root.playing && Persistent.states.lastPlayed.title === media.effectiveTitle) Persistent.states.lastPlayed.at = Date.now()
+    function remember(): void {
+        const last = Persistent.states.lastPlayed
+        last.title = media.effectiveTitle
+        last.artist = media.effectiveArtist
+        last.source = root.source
+        last.art = root.art
+        last.entry = String(root.player?.desktopEntry ?? "")
+        last.at = Date.now()
+    }
     function ago(at: real): string {
         const minutes = Math.round((DateTime.clock.date.getTime() - at) / 60000)
         return minutes < 1 ? Translation.tr("Now") : minutes < 60 ? Translation.tr("%1 min ago").arg(minutes)
@@ -203,7 +197,6 @@ IrisWidgetFace {
 
     component Cover: Item {
         IrisArtwork {
-            paper: root.lightBackdrop
             anchors.fill: parent
             visible: rest.cover
             source: rest.coverArt
@@ -409,81 +402,75 @@ IrisWidgetFace {
         }
     }
 
-    Loader {
+    Item {
         anchors.fill: parent
-        active: !root.resting && root.small && !root.ownStyle
-        sourceComponent: Item {
-            ClippingRectangle {
+        visible: !root.resting && root.small && !root.ownStyle
+
+        ClippingRectangle {
+            anchors.fill: parent
+            visible: root.art.length > 0
+            radius: root.radius
+            color: "transparent"
+            IrisImage {
                 anchors.fill: parent
-                visible: root.art.length > 0
-                radius: root.radius
-                color: "transparent"
-                IrisImage {
-                    anchors.fill: parent
-                    source: root.art
-                }
-                Rectangle {
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.bottom: parent.bottom
-                    height: parent.height * 0.62
-                    gradient: Gradient {
-                        GradientStop { position: 0; color: "transparent" }
-                        GradientStop { position: 1; color: IrisStyle.veilStrong }
-                    }
+                source: root.art
+            }
+            Rectangle {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                height: parent.height * 0.62
+                gradient: Gradient {
+                    GradientStop { position: 0; color: "transparent" }
+                    GradientStop { position: 1; color: IrisStyle.veilStrong }
                 }
             }
+        }
 
-            ColumnLayout {
-                anchors.fill: parent
-                anchors.margins: root.art.length > 0 ? root.dp(14) : 0
-                spacing: root.dp(1)
-                IrisArtwork {
-                    paper: root.lightBackdrop
-                    visible: root.art.length === 0
-                    circular: false
-                    radius: root.innerRadius
-                    Layout.preferredWidth: root.dp(56)
-                    Layout.preferredHeight: root.dp(56)
-                }
-                Item { Layout.fillHeight: true }
-                RowLayout {
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: root.art.length > 0 ? root.dp(14) : 0
+            spacing: root.dp(1)
+            IrisArtwork {
+                visible: root.art.length === 0
+                circular: false
+                radius: root.innerRadius
+                Layout.preferredWidth: root.dp(56)
+                Layout.preferredHeight: root.dp(56)
+            }
+            Item { Layout.fillHeight: true }
+            RowLayout {
+                Layout.fillHeight: false
+                Layout.fillWidth: true
+                spacing: root.dp(8)
+                ColumnLayout {
                     Layout.fillHeight: false
                     Layout.fillWidth: true
-                    spacing: root.dp(8)
-                    ColumnLayout {
-                        Layout.fillHeight: false
-                        Layout.fillWidth: true
-                        spacing: 0
-                        PlayerPager {
-                            color: IrisStyle.onMedia
-                            dot: root.dp(5)
-                        }
-                        FaceText {
-                            face: root
-                            Layout.fillWidth: true
-                            text: media.effectiveTitle
-                            color: IrisStyle.onMedia
-                            size: 13
-                            weight: Font.DemiBold
-                        }
-                        FaceText {
-                            face: root
-                            Layout.fillWidth: true
-                            text: media.effectiveArtist
-                            color: IrisStyle.onMediaSecondary
-                            size: 11.5
-                        }
-                    }
-                    FaceAction {
+                    spacing: 0
+                    FaceText {
                         face: root
-                        implicitWidth: root.dp(34)
-                        glyph: root.playing ? "pause" : "play_arrow"
-                        name: root.playing ? Translation.tr("Pause") : Translation.tr("Play")
-                        tint: IrisStyle.onMedia
-                        color: IrisStyle.onMediaFill
-                        onActivated: media.togglePlaying()
+                        Layout.fillWidth: true
+                        text: media.effectiveTitle
+                        color: IrisStyle.onMedia
+                        size: 13
+                        weight: Font.DemiBold
                     }
+                    FaceText {
+                        face: root
+                        Layout.fillWidth: true
+                        text: media.effectiveArtist
+                        color: IrisStyle.onMediaSecondary
+                        size: 11.5
+                    }
+                }
+                FaceAction {
+                    face: root
+                    implicitWidth: root.dp(34)
+                    glyph: root.playing ? "pause" : "play_arrow"
+                    name: root.playing ? Translation.tr("Pause") : Translation.tr("Play")
+                    tint: IrisStyle.onMedia
+                    color: IrisStyle.onMediaFill
+                    onActivated: media.togglePlaying()
                 }
             }
         }
@@ -491,11 +478,30 @@ IrisWidgetFace {
 
     // Medium: the cover is the play key (it settles back while paused), the song, and the lane with its times at
     // the ends and the keys on its centre.
-    Loader {
+    RowLayout {
         anchors.fill: parent
-        active: !root.resting && root.medium && !root.ownStyle
-        sourceComponent: RowLayout {
-            spacing: root.dp(14)
+        visible: !root.resting && root.medium && !root.ownStyle
+        spacing: root.dp(14)
+
+        Item {
+            Layout.preferredWidth: root.height - root.padding * 2
+            Layout.preferredHeight: Layout.preferredWidth
+            IrisArtwork {
+                id: mediumCover
+                anchors.fill: parent
+                source: root.art
+                circular: false
+                radius: root.innerRadius
+                scale: coverTap.pressed ? 0.9 : root.playing ? 1 : 0.94
+                Behavior on scale { NumberAnimation { duration: 260; easing.type: Easing.OutBack } }
+            }
+            HoverHandler { cursorShape: Qt.PointingHandCursor }
+            TapHandler { id: coverTap; onTapped: media.togglePlaying() }
+        }
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            spacing: root.dp(2)
 
             FaceText {
                 face: root
@@ -524,106 +530,47 @@ IrisWidgetFace {
                 Layout.fillWidth: true
                 visible: media.effectiveIsLive || media.effectiveLength > 0
             }
-            ColumnLayout {
+            KeysRow {
                 Layout.fillWidth: true
-                Layout.fillHeight: true
-                spacing: root.dp(2)
+                Layout.topMargin: root.dp(4)
+                disc: root.dp(30)
+            }
+        }
+    }
 
-                SourceLine {
-                    Layout.fillWidth: true
-                }
+    ColumnLayout {
+        anchors.fill: parent
+        visible: !root.resting && root.large && !root.coverLarge && !root.ownStyle
+        spacing: root.dp(12)
+
+        RowLayout {
+            Layout.fillHeight: false
+            Layout.fillWidth: true
+            spacing: root.dp(14)
+            IrisArtwork {
+                source: root.art
+                circular: false
+                radius: root.innerRadius
+                Layout.preferredWidth: root.dp(root.lyricsReady ? 112 : 148)
+                Layout.preferredHeight: Layout.preferredWidth
+            }
+            ColumnLayout {
+                Layout.fillHeight: false
+                Layout.fillWidth: true
+                spacing: root.dp(2)
                 FaceText {
                     face: root
                     Layout.fillWidth: true
-                    text: media.effectiveTitle
-                    size: 15
+                    text: root.source
+                    color: root.inkTertiary
+                    size: 11
                     weight: Font.DemiBold
                 }
                 FaceText {
                     face: root
                     Layout.fillWidth: true
-                    text: media.effectiveArtist
-                    color: root.inkSecondary
-                    size: 12.5
-                }
-                Item { Layout.fillHeight: true }
-                Progress {
-                    Layout.fillWidth: true
-                    visible: media.effectiveLength > 0
-                }
-                KeysRow {
-                    Layout.fillWidth: true
-                    Layout.topMargin: root.dp(4)
-                    disc: root.dp(30)
-                }
-            }
-        }
-    }
-
-    Loader {
-        anchors.fill: parent
-        active: !root.resting && root.large && !root.coverLarge && !root.ownStyle
-        sourceComponent: ColumnLayout {
-            spacing: root.dp(12)
-
-            RowLayout {
-                Layout.fillHeight: false
-                Layout.fillWidth: true
-                spacing: root.dp(14)
-                IrisArtwork {
-                    paper: root.lightBackdrop
-                    source: root.art
-                    circular: false
-                    radius: root.innerRadius
-                    Layout.preferredWidth: root.dp(root.lyricsReady ? 112 : 148)
-                    Layout.preferredHeight: Layout.preferredWidth
-                }
-                ColumnLayout {
-                    Layout.fillHeight: false
-                    Layout.fillWidth: true
-                    spacing: root.dp(2)
-                    SourceLine {
-                        Layout.fillWidth: true
-                    }
-                    FaceText {
-                        face: root
-                        Layout.fillWidth: true
-                        text: IrisFaceData.unwidowed(media.effectiveTitle)
-                        size: 17
-                        weight: Font.DemiBold
-                        wrapMode: Text.Wrap
-                        maximumLineCount: 2
-                    }
-                    FaceText {
-                        face: root
-                        Layout.fillWidth: true
-                        text: media.effectiveArtist
-                        color: root.inkSecondary
-                        size: 13
-                    }
-                }
-            }
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                spacing: root.dp(4)
-
-                Item { Layout.fillHeight: true }
-                FaceText {
-                    face: root
-                    Layout.fillWidth: true
-                    visible: root.lyricsReady
-                    text: LyricsService.slots[2] ?? ""
-                    color: root.inkTertiary
-                    size: 12.5
-                }
-                FaceText {
-                    face: root
-                    Layout.fillWidth: true
-                    text: IrisFaceData.unwidowed(LyricsService.slots[3] || "♪")
-                    visible: root.lyricsReady
-                    size: 16
+                    text: IrisFaceData.unwidowed(media.effectiveTitle)
+                    size: 17
                     weight: Font.DemiBold
                     wrapMode: Text.Wrap
                     maximumLineCount: 2
@@ -631,20 +578,44 @@ IrisWidgetFace {
                 FaceText {
                     face: root
                     Layout.fillWidth: true
-                    visible: root.lyricsReady
-                    text: LyricsService.slots[4] ?? ""
-                    color: root.inkTertiary
-                    size: 12.5
+                    text: media.effectiveArtist
+                    color: root.inkSecondary
+                    size: 13
                 }
-                Item { Layout.fillHeight: true }
             }
+        }
 
-            Progress {
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            spacing: root.dp(4)
+
+            Item { Layout.fillHeight: true }
+            FaceText {
+                face: root
                 Layout.fillWidth: true
-                visible: media.effectiveLength > 0
+                visible: root.lyricsReady
+                text: LyricsService.slots[2] ?? ""
+                color: root.inkTertiary
+                size: 12.5
             }
-            KeysRow {
+            FaceText {
+                face: root
                 Layout.fillWidth: true
+                text: IrisFaceData.unwidowed(LyricsService.slots[3] || "♪")
+                visible: root.lyricsReady
+                size: 16
+                weight: Font.DemiBold
+                wrapMode: Text.Wrap
+                maximumLineCount: 2
+            }
+            FaceText {
+                face: root
+                Layout.fillWidth: true
+                visible: root.lyricsReady
+                text: LyricsService.slots[4] ?? ""
+                color: root.inkTertiary
+                size: 12.5
             }
             Item { Layout.fillHeight: true }
         }
@@ -658,69 +629,71 @@ IrisWidgetFace {
         }
     }
 
-    Loader {
+    Item {
         anchors.fill: parent
-        active: root.coverLarge
-        sourceComponent: Item {
-            ClippingRectangle {
+        visible: root.coverLarge
+
+        ClippingRectangle {
+            anchors.fill: parent
+            radius: root.radius
+            color: "transparent"
+            IrisImage {
                 anchors.fill: parent
-                radius: root.radius
-                color: "transparent"
-                IrisImage {
-                    anchors.fill: parent
-                    source: root.art
-                }
-                Rectangle {
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.bottom: parent.bottom
-                    height: parent.height * 0.6
-                    gradient: Gradient {
-                        GradientStop { position: 0; color: "transparent" }
-                        GradientStop { position: 1; color: IrisStyle.veilStrong }
-                    }
+                source: root.art
+            }
+            Rectangle {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                height: parent.height * 0.6
+                gradient: Gradient {
+                    GradientStop { position: 0; color: "transparent" }
+                    GradientStop { position: 1; color: IrisStyle.veilStrong }
                 }
             }
+        }
 
-            ColumnLayout {
-                anchors.fill: parent
-                anchors.margins: root.edgePad
-                spacing: root.dp(2)
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: root.edgePad
+            spacing: root.dp(2)
 
-                Item { Layout.fillHeight: true }
-                SourceLine {
-                    Layout.fillWidth: true
-                    ink: IrisStyle.onMediaSecondary
-                    pagerInk: IrisStyle.onMedia
-                }
-                FaceText {
-                    face: root
-                    Layout.fillWidth: true
-                    text: IrisFaceData.unwidowed(media.effectiveTitle)
-                    color: IrisStyle.onMedia
-                    size: 19
-                    weight: Font.DemiBold
-                    wrapMode: Text.Wrap
-                    maximumLineCount: 2
-                }
-                FaceText {
-                    face: root
-                    Layout.fillWidth: true
-                    text: media.effectiveArtist
-                    color: IrisStyle.onMediaSecondary
-                    size: 13
-                }
-                Progress {
-                    Layout.fillWidth: true
-                    Layout.topMargin: root.dp(12)
-                    overMedia: true
-                    visible: media.effectiveIsLive || media.effectiveLength > 0
-                }
-                KeysRow {
-                    Layout.fillWidth: true
-                    Layout.topMargin: root.dp(8)
-                    overMedia: true
-                }
+            Item { Layout.fillHeight: true }
+            FaceText {
+                face: root
+                Layout.fillWidth: true
+                text: root.source
+                color: IrisStyle.onMediaSecondary
+                size: 11
+                weight: Font.DemiBold
+            }
+            FaceText {
+                face: root
+                Layout.fillWidth: true
+                text: IrisFaceData.unwidowed(media.effectiveTitle)
+                color: IrisStyle.onMedia
+                size: 19
+                weight: Font.DemiBold
+                wrapMode: Text.Wrap
+                maximumLineCount: 2
+            }
+            FaceText {
+                face: root
+                Layout.fillWidth: true
+                text: media.effectiveArtist
+                color: IrisStyle.onMediaSecondary
+                size: 13
+            }
+            Progress {
+                Layout.fillWidth: true
+                Layout.topMargin: root.dp(12)
+                overMedia: true
+                visible: media.effectiveIsLive || media.effectiveLength > 0
+            }
+            KeysRow {
+                Layout.fillWidth: true
+                Layout.topMargin: root.dp(8)
+                overMedia: true
             }
         }
     }

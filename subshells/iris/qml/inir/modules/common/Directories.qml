@@ -34,7 +34,6 @@ Singleton {
     readonly property string pictures: StandardPaths.standardLocations(StandardPaths.PicturesLocation)[0]
     readonly property string music: StandardPaths.standardLocations(StandardPaths.MusicLocation)[0]
     readonly property string videos: StandardPaths.standardLocations(StandardPaths.MoviesLocation)[0]
-    readonly property string genericData: StandardPaths.standardLocations(StandardPaths.GenericDataLocation)[0]
     readonly property string homePath: FileUtils.trimFileProtocol(home)
     readonly property string configPath: FileUtils.trimFileProtocol(config)
     readonly property string statePath: FileUtils.trimFileProtocol(state)
@@ -60,8 +59,6 @@ Singleton {
     property string stateUserPath: `${root.statePath}/ryoku/subshells/iris`
     property string wallpapersPath: `${root.picturesPath}/Wallpapers`
     property string screenshotsPath: `${root.picturesPath}/Screenshots`
-    // Your own sound packs, one folder each (Audio.qml)
-    readonly property string soundPacksPath: `${FileUtils.trimFileProtocol(genericData)}/inir/sounds`
     property string persistentStatesPath: `${root.stateUserPath}/states.json`
     // A plugin that is not a family keeps its own options here, never in config.json: removing it leaves the person's
     // settings as they were, and installing it again finds its options where it left them.

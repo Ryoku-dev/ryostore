@@ -4,7 +4,6 @@ import shell.barkit as PlatformShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Services.Notifications
 import inir
 import inir.services
 import inir.modules.common
@@ -13,19 +12,12 @@ import inir.modules.common.widgets
 import inir.modules.iris.components
 import inir.modules.iris.style
 import inir.modules.iris.state
-import inir.modules.iris.prism.controls
 
 ColumnLayout {
     id: root
 
+    onVisibleChanged: if (visible) Brightness.getMonitorForScreen(root.targetScreen)?.refresh()
     property var targetScreen
-    Timer {
-        interval: 3000
-        repeat: true
-        triggeredOnStart: true
-        running: root.visible
-        onTriggered: Brightness.getMonitorForScreen(root.targetScreen)?.refresh()
-    }
     readonly property real d: IrisStyle.density
     // The body it lies in (the Control Center, the Island's controls page): every plate on its edge rounds by what the
     // inset leaves of that body's corner, so the band between them is as wide round the curve as along the sides.
@@ -67,9 +59,9 @@ ColumnLayout {
             { key: "width", label: "Width", current: nearest,
                 options: [{ value: 340, label: "Slim" }, { value: 360, label: "Regular" }, { value: 400, label: "Roomy" }, { value: 440, label: "Broad" }] },
             { key: "accent", label: "Accent", current: IrisControlOptions.accentMode,
-                options: [{ value: "system", label: "Shima" }, { value: "accent", label: "Accent" }, { value: "highlight", label: "Highlight" }, { value: "wallpaper", label: "Wallpaper" }, { value: "colourful", label: "Colourful" }, { value: "mono", label: "Mono" }] },
-            { key: "sliders", label: "Slider fill", current: IrisControlOptions.sliderMode,
-                options: [{ value: "neutral", label: "Neutral" }, { value: "accent", label: "Accent" }, { value: "highlight", label: "Highlight" }, { value: "wallpaper", label: "Wallpaper" }] },
+                options: [{ value: "system", label: "Shima" }, { value: "accent", label: "Accent" }, { value: "colourful", label: "Colourful" }, { value: "mono", label: "Mono" }] },
+            { key: "sliders", label: "Slider fill", current: IrisControlOptions.accentSliders ? "accent" : "neutral",
+                options: [{ value: "neutral", label: "Neutral" }, { value: "accent", label: "Accent" }] },
             { key: "opens", label: "Opens as", current: String(IrisControlOptions.options?.opens ?? "island"),
                 options: [{ value: "island", label: "The Island" }, { value: "panel", label: "A panel" }] }
         ]
@@ -392,18 +384,21 @@ ColumnLayout {
                             readonly property bool editing: root.editing
                             readonly property int lines: notificationColumn.shown.length > 2 ? 1 : 2
                             function open(): void {
-                                if (!groupRow.newest) return
-                                GlobalStates.controlPanelOpen = false
-                                Notifications.open(groupRow.newest.notificationId)
+                                const actions = groupRow.newest?.actions ?? []
+                                const preferred = actions.find(action => action.identifier === "default")
+                                if (preferred) Notifications.attemptInvokeAction(groupRow.newest.notificationId, preferred.identifier)
+                                else GlobalStates.openSidebarRight(root.targetScreen?.name ?? "")
                             }
                             function dismissAll(): void {
                                 (groupRow.group?.notifications ?? []).slice().forEach(n => Notifications.discardNotification(n.notificationId))
                             }
                             IrisSkin { id: noticeSkin; part: "noticeRow"; host: groupRow; z: 1 }
-                            IrisHairline {
+                            Rectangle {
                                 visible: groupRow.index > 0 && !groupRow.skinned
                                 x: rowBody.x + icon.width + rowBody.spacing
                                 width: groupRow.width - x
+                                height: 1
+                                color: IrisStyle.hairline
                             }
                             PlatformShape.StyleRect {
                                 anchors.fill: parent
@@ -430,7 +425,7 @@ ColumnLayout {
                                     appName: String(groupRow.modelData ?? "")
                                     appIcon: String(groupRow.group?.appIcon ?? "")
                                     summary: String(groupRow.newest?.summary ?? "")
-                                    critical: groupRow.newest?.urgency === NotificationUrgency.Critical
+                                    critical: String(groupRow.newest?.urgency ?? "") === "critical"
                                 }
                                 ColumnLayout {
                                     Layout.fillWidth: true
@@ -467,21 +462,14 @@ ColumnLayout {
                                                 font.weight: IrisStyle.weight(Font.DemiBold)
                                             }
                                         }
-                                        // Always a key tall: showing it on hover never moves the row under the pointer, which re-read the hover mid-binding.
-                                        Item {
-                                            Layout.preferredWidth: rowDismiss.visible ? rowDismiss.implicitWidth : 0
-                                            implicitHeight: rowDismiss.implicitHeight
-                                            IrisIconButton {
-                                                id: rowDismiss
-                                                anchors.centerIn: parent
-                                                visible: rowHover.hovered && !root.editing
-                                                materialIcon: "close"
-                                                iconSize: Math.round(14 * root.d)
-                                                implicitWidth: Math.round(20 * root.d)
-                                                implicitHeight: Math.round(20 * root.d)
-                                                Accessible.name: Translation.tr("Dismiss")
-                                                onClicked: groupRow.dismissAll()
-                                            }
+                                        IrisIconButton {
+                                            visible: rowHover.hovered && !root.editing
+                                            materialIcon: "close"
+                                            iconSize: Math.round(14 * root.d)
+                                            implicitWidth: Math.round(20 * root.d)
+                                            implicitHeight: Math.round(20 * root.d)
+                                            Accessible.name: Translation.tr("Dismiss")
+                                            onClicked: groupRow.dismissAll()
                                         }
                                     }
                                     IrisText {
@@ -634,12 +622,23 @@ ColumnLayout {
                                 font.pixelSize: IrisStyle.typeLabel
                                 font.weight: IrisStyle.weight(Font.DemiBold)
                             }
-                            PrismChips {
+                            Flow {
                                 Layout.fillWidth: true
-                                choices: pickRow.modelData.ids.map(value => ({ value: value, label: IrisControlOptions.labelOf(value) }))
-                                current: pickRow.chosen
-                                multiple: true
-                                onPicked: value => IrisControlOptions.toggleIn(pickRow.modelData.key, value, pickRow.modelData.limit)
+                                spacing: Math.round(5 * root.d)
+                                Repeater {
+                                    model: pickRow.modelData.ids
+                                    delegate: IrisButton {
+                                        id: pick
+                                        required property string modelData
+                                        readonly property bool on: pickRow.chosen.includes(pick.modelData)
+                                        text: Translation.tr(IrisControlOptions.labelOf(pick.modelData))
+                                        quiet: !pick.on
+                                        selected: pick.on
+                                        implicitHeight: Math.round(28 * root.d)
+                                        buttonRadius: IrisStyle.capsule(height)
+                                        onClicked: IrisControlOptions.toggleIn(pickRow.modelData.key, pick.modelData, pickRow.modelData.limit)
+                                    }
+                                }
                             }
                         }
                     }
@@ -659,11 +658,14 @@ ColumnLayout {
                                 font.pixelSize: IrisStyle.typeLabel
                                 font.weight: IrisStyle.weight(Font.DemiBold)
                             }
-                            PrismChips {
+                            IrisSegmented {
                                 Layout.fillWidth: true
-                                choices: panelRow.modelData.options
-                                current: panelRow.modelData.current
-                                onPicked: value => IrisControlOptions.setPanel(panelRow.modelData.key, value)
+                                options: panelRow.modelData.options.map(option => ({ value: String(option.value), label: Translation.tr(option.label) }))
+                                current: String(panelRow.modelData.current)
+                                onPicked: value => {
+                                    const option = panelRow.modelData.options.find(entry => String(entry.value) === value)
+                                    if (option) IrisControlOptions.setPanel(panelRow.modelData.key, option.value)
+                                }
                             }
                         }
                     }
@@ -697,6 +699,8 @@ ColumnLayout {
             color: tileSkin.active ? "transparent"
                 : tile.on ? (tileArea.containsMouse ? IrisStyle.tintFillHover(IrisStyle.accent) : IrisStyle.tintFill(IrisStyle.accent))
                 : tileArea.containsMouse ? IrisStyle.fillHover : IrisStyle.fillQuiet
+            border.width: tile.on && !tileSkin.active ? 1 : 0
+            border.color: IrisStyle.tintBorder(IrisStyle.accent)
             scale: tileArea.pressed && !tileSkin.active ? IrisStyle.pressScale(0.92) : 1
             Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
             Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
@@ -791,6 +795,8 @@ ColumnLayout {
         radius: root.blockRadius
         color: presetSkin.active ? "transparent"
             : card.current ? IrisStyle.tintFill(IrisStyle.accent) : cardArea.containsMouse ? IrisStyle.fillHover : IrisStyle.fillQuiet
+        border.width: card.current && !presetSkin.active ? Math.max(1, Math.round(1.5 * root.d)) : 0
+        border.color: IrisStyle.tintBorder(IrisStyle.accent)
         Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
 
         IrisSkin {

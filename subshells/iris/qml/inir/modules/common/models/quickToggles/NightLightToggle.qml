@@ -10,10 +10,7 @@ QuickToggleModel {
     property bool auto: Nightlight.scheduled
 
     name: Translation.tr("Night Light")
-    statusText: {
-        const stateText = toggled ? Translation.tr("Active") : Translation.tr("Inactive")
-        return auto ? Translation.tr("Auto, %1").arg(stateText) : stateText
-    }
+    statusText: (auto ? Translation.tr("Auto, ") : "") + (toggled ? Translation.tr("Active") : Translation.tr("Inactive"))
 
     toggled: Nightlight.active
     icon: auto ? "night_sight_auto" : "bedtime"

@@ -24,16 +24,16 @@ Singleton {
     readonly property var presets: [
         {
             id: "auto",
-            name: Translation.tr("Auto (Wallpaper)"),
-            description: Translation.tr("Colors generated from your wallpaper"),
+            name: "Auto (Wallpaper)",
+            description: "Colors generated from your wallpaper",
             icon: "wallpaper",
             colors: null,
             tags: []
         },
         {
             id: "custom",
-            name: Translation.tr("Custom"),
-            description: Translation.tr("Your personalized color palette"),
+            name: "Custom",
+            description: "Your personalized color palette",
             icon: "edit",
             colors: "custom",
             tags: []
@@ -41,7 +41,7 @@ Singleton {
         {
             id: "angel",
             name: "Angel",
-            description: Translation.tr("Celestial twilight with warm golden halos"),
+            description: "Celestial twilight with warm golden halos",
             icon: "brightness_7",
             colors: angelColors,
             tags: ["dark", "pastel"],
@@ -53,7 +53,7 @@ Singleton {
         {
             id: "angel-light",
             name: "Angel Light",
-            description: Translation.tr("Ethereal dawn with warm cream tones"),
+            description: "Ethereal dawn with warm cream tones",
             icon: "wb_twilight",
             colors: angelLightColors,
             tags: ["light", "pastel"],
@@ -64,7 +64,7 @@ Singleton {
         {
             id: "regalia",
             name: "Regalia",
-            description: Translation.tr("Neutral-black chassis, warm ivory ink and restrained champagne hardware"),
+            description: "Neutral-black chassis, warm ivory ink and restrained champagne hardware",
             icon: "event_seat",
             colors: regaliaColors,
             tags: ["dark"],
@@ -75,7 +75,7 @@ Singleton {
         {
             id: "regalia-ivory",
             name: "Regalia Ivory",
-            description: Translation.tr("Warm ivory shell with black hardware and restrained champagne accents"),
+            description: "Warm ivory shell with black hardware and restrained champagne accents",
             icon: "event_seat",
             colors: regaliaIvoryColors,
             tags: ["light"],
@@ -86,7 +86,7 @@ Singleton {
         {
             id: "catppuccin-mocha",
             name: "Catppuccin Mocha",
-            description: Translation.tr("Pastel colors on dark backgrounds"),
+            description: "Pastel colors on dark backgrounds",
             icon: "palette",
             colors: catppuccinMochaColors,
             tags: ["dark", "pastel"],
@@ -97,7 +97,7 @@ Singleton {
         {
             id: "catppuccin-latte",
             name: "Catppuccin Latte",
-            description: Translation.tr("Pastel colors on light backgrounds"),
+            description: "Pastel colors on light backgrounds",
             icon: "palette",
             colors: catppuccinLatteColors,
             tags: ["light", "pastel"],
@@ -108,7 +108,7 @@ Singleton {
         {
             id: "iris-ink",
             name: "iRiS Ink",
-            description: Translation.tr("Washi and sumi, softer than white"),
+            description: "Washi and sumi, softer than white",
             icon: "ink_pen",
             colors: irisInkColors,
             tags: ["light", "minimal"],
@@ -119,7 +119,7 @@ Singleton {
         {
             id: "material-black",
             name: "Material Black",
-            description: Translation.tr("Pure black with elegant muted accents"),
+            description: "Pure black with elegant muted accents",
             icon: "palette",
             colors: materialBlackColors,
             tags: ["dark", "minimal"]
@@ -127,7 +127,7 @@ Singleton {
         {
             id: "gruvbox-material",
             name: "Gruvbox Material",
-            description: Translation.tr("Gruvbox with Material Design refinements"),
+            description: "Gruvbox with Material Design refinements",
             icon: "palette",
             colors: gruvboxMaterialColors,
             tags: ["dark", "retro"],
@@ -139,7 +139,7 @@ Singleton {
         {
             id: "nord",
             name: "Nord",
-            description: Translation.tr("Arctic blue-gray tones"),
+            description: "Arctic blue-gray tones",
             icon: "palette",
             colors: nordColors,
             tags: ["dark", "minimal"],
@@ -151,7 +151,7 @@ Singleton {
         {
             id: "kanagawa",
             name: "Kanagawa",
-            description: Translation.tr("Inspired by Katsushika Hokusai's Great Wave"),
+            description: "Inspired by Katsushika Hokusai's Great Wave",
             icon: "tsunami",
             colors: kanagawaColors,
             tags: ["dark", "nature"],
@@ -162,7 +162,7 @@ Singleton {
         {
             id: "kanagawa-dragon",
             name: "Kanagawa Dragon",
-            description: Translation.tr("Darker variant with dragon ink tones"),
+            description: "Darker variant with dragon ink tones",
             icon: "whatshot",
             colors: kanagawaDragonColors,
             tags: ["dark", "vibrant"],
@@ -173,7 +173,7 @@ Singleton {
         {
             id: "samurai",
             name: "Samurai",
-            description: Translation.tr("Deep crimson and steel inspired by bushido"),
+            description: "Deep crimson and steel inspired by bushido",
             icon: "swords",
             colors: samuraiColors,
             tags: ["dark", "vibrant"],
@@ -185,7 +185,7 @@ Singleton {
         {
             id: "tokyo-night",
             name: "Tokyo Night",
-            description: Translation.tr("Neon city lights on midnight blue"),
+            description: "Neon city lights on midnight blue",
             icon: "location_city",
             colors: tokyoNightColors,
             tags: ["dark", "neon"],
@@ -197,7 +197,7 @@ Singleton {
         {
             id: "sakura",
             name: "Sakura",
-            description: Translation.tr("Cherry blossom pink on soft cream"),
+            description: "Cherry blossom pink on soft cream",
             icon: "local_florist",
             colors: sakuraColors,
             tags: ["light", "pastel", "nature"],
@@ -208,7 +208,7 @@ Singleton {
         {
             id: "zen-garden",
             name: "Zen Garden",
-            description: Translation.tr("Tranquil moss greens and stone grays"),
+            description: "Tranquil moss greens and stone grays",
             icon: "spa",
             colors: zenGardenColors,
             tags: ["light", "nature", "minimal"],
@@ -220,7 +220,7 @@ Singleton {
         {
             id: "everforest",
             name: "Everforest",
-            description: Translation.tr("Natural, warm, and organic"),
+            description: "Natural, warm, and organic",
             icon: "forest",
             colors: everforestColors,
             tags: ["dark", "nature"]
@@ -228,7 +228,7 @@ Singleton {
         {
             id: "ayu",
             name: "Ayu",
-            description: Translation.tr("Bright and elegant"),
+            description: "Bright and elegant",
             icon: "wb_sunny",
             colors: ayuColors,
             tags: ["dark", "minimal"],
@@ -239,7 +239,7 @@ Singleton {
         {
             id: "catppuccin-macchiato",
             name: "Catppuccin Macchiato",
-            description: Translation.tr("Soft, warm high-contrast dark"),
+            description: "Soft, warm high-contrast dark",
             icon: "coffee",
             colors: catppuccinMacchiatoColors,
             tags: ["dark", "pastel"],
@@ -250,7 +250,7 @@ Singleton {
         {
             id: "matrix",
             name: "Matrix",
-            description: Translation.tr("Follow the white rabbit"),
+            description: "Follow the white rabbit",
             icon: "terminal",
             colors: matrixColors,
             tags: ["dark", "neon", "retro"],
@@ -263,7 +263,7 @@ Singleton {
         {
             id: "one-dark",
             name: "One Dark",
-            description: Translation.tr("Atom-inspired dark theme"),
+            description: "Atom-inspired dark theme",
             icon: "code",
             colors: oneDarkColors,
             tags: ["dark", "minimal"],
@@ -275,7 +275,7 @@ Singleton {
         {
             id: "gruvbox-dark",
             name: "Gruvbox Dark",
-            description: Translation.tr("Retro groove color scheme (Hard)"),
+            description: "Retro groove color scheme (Hard)",
             icon: "dataset",
             colors: gruvboxDarkColors,
             tags: ["dark", "retro"],
@@ -288,7 +288,7 @@ Singleton {
         {
             id: "crush-charm",
             name: "Crush Charm",
-            description: Translation.tr("Charm's Crush TUI palette (Charmtone Pantera)"),
+            description: "Charm's Crush TUI palette (Charmtone Pantera)",
             icon: "terminal",
             colors: crushCharmColors,
             tags: ["dark", "vibrant", "retro"],
@@ -300,7 +300,7 @@ Singleton {
         {
             id: "catppuccin-frappe",
             name: "Catppuccin Frappe",
-            description: Translation.tr("Soft, warm pastel palette"),
+            description: "Soft, warm pastel palette",
             icon: "icecream",
             colors: catppuccinFrappeColors,
             tags: ["dark", "pastel"],
@@ -311,7 +311,7 @@ Singleton {
         {
             id: "dracula",
             name: "Dracula",
-            description: Translation.tr("Dark theme for vampires"),
+            description: "Dark theme for vampires",
             icon: "nightlight",
             colors: draculaColors,
             tags: ["dark", "vibrant"],
@@ -323,7 +323,7 @@ Singleton {
         {
             id: "solarized-dark",
             name: "Solarized Dark",
-            description: Translation.tr("Precision colors for machines and people"),
+            description: "Precision colors for machines and people",
             icon: "wb_sunny",
             colors: solarizedDarkColors,
             tags: ["dark", "minimal"],
@@ -335,7 +335,7 @@ Singleton {
         {
             id: "monokai-pro",
             name: "Monokai Pro",
-            description: Translation.tr("Focus and code"),
+            description: "Focus and code",
             icon: "filter_vintage",
             colors: monokaiProColors,
             tags: ["dark", "vibrant"],
@@ -347,7 +347,7 @@ Singleton {
         {
             id: "rose-pine",
             name: "Rosé Pine",
-            description: Translation.tr("All natural pine, faux fur and bits of gold"),
+            description: "All natural pine, faux fur and bits of gold",
             icon: "local_florist",
             colors: rosePineColors,
             tags: ["dark", "pastel", "nature"],
@@ -358,7 +358,7 @@ Singleton {
         {
             id: "synthwave84",
             name: "Synthwave '84",
-            description: Translation.tr("Retro neon aesthetics"),
+            description: "Retro neon aesthetics",
             icon: "music_note",
             colors: synthwave84Colors,
             tags: ["dark", "neon", "retro"],
@@ -370,7 +370,7 @@ Singleton {
         {
             id: "nightowl",
             name: "Night Owl",
-            description: Translation.tr("For the night owls"),
+            description: "For the night owls",
             icon: "bedtime",
             colors: nightOwlColors,
             tags: ["dark", "minimal"],
@@ -382,7 +382,7 @@ Singleton {
         {
             id: "cobalt2",
             name: "Cobalt2",
-            description: Translation.tr("Blue perfection"),
+            description: "Blue perfection",
             icon: "water_drop",
             colors: cobalt2Colors,
             tags: ["dark", "vibrant"],
@@ -394,7 +394,7 @@ Singleton {
         {
             id: "github-dark",
             name: "GitHub Dark",
-            description: Translation.tr("The developer standard"),
+            description: "The developer standard",
             icon: "code",
             colors: githubDarkColors,
             tags: ["dark", "minimal"],
@@ -406,7 +406,7 @@ Singleton {
         {
             id: "vercel",
             name: "Vercel",
-            description: Translation.tr("Minimalist and high contrast"),
+            description: "Minimalist and high contrast",
             icon: "change_history",
             colors: vercelColors,
             tags: ["dark", "minimal"],
@@ -418,7 +418,7 @@ Singleton {
         {
             id: "zenburn",
             name: "Zenburn",
-            description: Translation.tr("Low contrast earth tones"),
+            description: "Low contrast earth tones",
             icon: "contrast",
             colors: zenburnColors,
             tags: ["dark", "nature"]
@@ -426,7 +426,7 @@ Singleton {
         {
             id: "mercury",
             name: "Mercury",
-            description: Translation.tr("Cold and metallic"),
+            description: "Cold and metallic",
             icon: "science",
             colors: mercuryColors,
             tags: ["dark", "minimal"],
@@ -438,7 +438,7 @@ Singleton {
         {
             id: "flexoki",
             name: "Flexoki",
-            description: Translation.tr("Inky blacks and warm paper"),
+            description: "Inky blacks and warm paper",
             icon: "history_edu",
             colors: flexokiColors,
             tags: ["dark", "nature"],
@@ -450,7 +450,7 @@ Singleton {
         {
             id: "cursor",
             name: "Cursor",
-            description: Translation.tr("Modern IDE aesthetic"),
+            description: "Modern IDE aesthetic",
             icon: "smart_toy",
             colors: cursorColors,
             tags: ["dark", "minimal"],
@@ -462,7 +462,7 @@ Singleton {
         {
             id: "material-ocean",
             name: "Material Ocean",
-            description: Translation.tr("Deep oceanic blue"),
+            description: "Deep oceanic blue",
             icon: "sailing",
             colors: materialOceanColors,
             tags: ["dark", "vibrant"],
@@ -473,7 +473,7 @@ Singleton {
         {
             id: "palenight",
             name: "Palenight",
-            description: Translation.tr("Elegant and mild"),
+            description: "Elegant and mild",
             icon: "night_shelter",
             colors: palenightColors,
             tags: ["dark", "pastel"],
@@ -484,7 +484,7 @@ Singleton {
         {
             id: "osaka-jade",
             name: "Osaka Jade",
-            description: Translation.tr("Fresh jade green"),
+            description: "Fresh jade green",
             icon: "park",
             colors: osakaJadeColors,
             tags: ["dark", "nature"],
@@ -495,7 +495,7 @@ Singleton {
         {
             id: "monokai",
             name: "Monokai",
-            description: Translation.tr("The classic"),
+            description: "The classic",
             icon: "cookie",
             colors: monokaiColors,
             tags: ["dark", "vibrant", "retro"],
@@ -507,7 +507,7 @@ Singleton {
         {
             id: "vesper",
             name: "Vesper",
-            description: Translation.tr("Dark and sophisticated"),
+            description: "Dark and sophisticated",
             icon: "church",
             colors: vesperColors,
             tags: ["dark", "minimal"],
@@ -518,7 +518,7 @@ Singleton {
         {
             id: "orng",
             name: "Orng",
-            description: Translation.tr("Vibrant orange focus"),
+            description: "Vibrant orange focus",
             icon: "local_fire_department",
             colors: orngColors,
             tags: ["dark", "vibrant", "neon"],
@@ -529,7 +529,7 @@ Singleton {
         {
             id: "lucent-orng",
             name: "Lucent Orng",
-            description: Translation.tr("Transparent orange focus"),
+            description: "Transparent orange focus",
             icon: "blur_on",
             colors: lucentOrngColors,
             tags: ["dark", "vibrant", "neon"],
@@ -541,7 +541,7 @@ Singleton {
         {
             id: "fields-of-the-shire",
             name: "Fields of the Shire",
-            description: Translation.tr("Warm earthy tones of the pastoral countryside"),
+            description: "Warm earthy tones of the pastoral countryside",
             icon: "grass",
             colors: fieldsOfTheShireDarkColors,
             tags: ["dark", "nature"],
@@ -553,7 +553,7 @@ Singleton {
         {
             id: "fields-of-the-shire-light",
             name: "Fields of the Shire Light",
-            description: Translation.tr("Morning sun over parchment meadows"),
+            description: "Morning sun over parchment meadows",
             icon: "wb_sunny",
             colors: fieldsOfTheShireLightColors,
             tags: ["light", "nature"],
@@ -565,7 +565,7 @@ Singleton {
         {
             id: "vitesse-dark",
             name: "Vitesse Dark",
-            description: Translation.tr("Refined and minimal, by Anthony Fu"),
+            description: "Refined and minimal, by Anthony Fu",
             icon: "code",
             colors: vitesseDarkColors,
             tags: ["dark", "minimal"],
@@ -577,7 +577,7 @@ Singleton {
         {
             id: "vitesse-light",
             name: "Vitesse Light",
-            description: Translation.tr("Clean and warm, by Anthony Fu"),
+            description: "Clean and warm, by Anthony Fu",
             icon: "code",
             colors: vitesseLightColors,
             tags: ["light", "minimal"],

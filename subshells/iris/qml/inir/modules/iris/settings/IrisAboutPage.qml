@@ -55,16 +55,10 @@ Flickable {
 
     ColumnLayout {
         id: pageColumn
-        width: Math.min(root.width - 32 * root.d, root.measure)
+        width: Math.min(root.width - 32 * root.d, 640 * root.d)
         x: Math.round((root.width - width) / 2)
         y: Math.round(18 * root.d)
         spacing: 18 * root.d
-        Loader {
-            Layout.fillWidth: true
-            active: root.pageHeading !== null
-            visible: active
-            sourceComponent: root.pageHeading
-        }
 
         ColumnLayout {
             Layout.fillWidth: true
@@ -195,7 +189,7 @@ Flickable {
         Layout.fillWidth: true
         implicitHeight: infoColumn.implicitHeight
         radius: IrisStyle.radiusTile
-        color: root.bare ? "transparent" : IrisStyle.readingCard
+        color: IrisStyle.readingCard
         Column {
             id: infoColumn
             width: parent.width
@@ -227,12 +221,14 @@ Flickable {
                         font.pixelSize: IrisStyle.typeLabel
                         elide: Text.ElideMiddle
                     }
-                    IrisHairline {
+                    Rectangle {
                         anchors.left: parent.left
                         anchors.leftMargin: 16 * root.d
                         anchors.right: parent.right
                         anchors.bottom: parent.bottom
+                        height: 1
                         visible: infoRow.index < card.rows.length - 1
+                        color: IrisStyle.hairline
                     }
                 }
             }

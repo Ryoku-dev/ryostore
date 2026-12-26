@@ -180,15 +180,28 @@ Item {
         else IrisControlOptions.move(id, modulesIndex)
     }
 
-    IrisEmpty {
+    ColumnLayout {
         id: empty
         anchors.centerIn: parent
         width: parent.width
         visible: root.layout.rows === 0
-        extent: Math.round(64 * root.d)
-        glyph: "dashboard_customize"
-        text: root.editing ? Translation.tr("Drag controls in from the side")
-            : Translation.tr("Nothing here yet. Arrange it from the header.")
+        spacing: Math.round(6 * root.d)
+        MaterialSymbol {
+            Layout.alignment: Qt.AlignHCenter
+            text: "dashboard_customize"
+            iconSize: Math.round(26 * root.d)
+            color: IrisStyle.muted
+        }
+        IrisText {
+            Layout.alignment: Qt.AlignHCenter
+            Layout.maximumWidth: parent.width
+            text: root.editing ? Translation.tr("Drag controls in from the side")
+                : Translation.tr("Nothing here yet. Arrange it from the header.")
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            color: IrisStyle.muted
+            font.pixelSize: IrisStyle.typeMeta
+        }
     }
 
     Rectangle {
@@ -201,8 +214,9 @@ Item {
         width: landing.area.width
         height: landing.area.height
         radius: IrisControlOptions.roundControls ? Math.min(width, height) / 2 : root.tileRadius
-        color: IrisStyle.tintFillHover(IrisStyle.accent)
-        border.width: 0
+        color: IrisStyle.fillQuiet
+        border.width: Math.max(1, Math.round(1.5 * root.d))
+        border.color: IrisStyle.tintBorder(IrisStyle.accent)
     }
 
     Repeater {
@@ -425,7 +439,6 @@ Item {
                 return
             }
             if (ctl.moduleId === "snip" || ctl.moduleId === "colorPicker") GlobalStates.controlPanelOpen = false
-            Audio.playEvent(ctl.lit ? "toggleOff" : "toggleOn")
             ctl.model?.mainAction()
         }
         function hover(on: bool): void {
@@ -714,7 +727,7 @@ Item {
             : level.moduleId === "microphone" ? Audio.source !== null : true
         vertical: level.height > level.width
         readout: level.ready && level.span >= Math.round(96 * root.d)
-        fillColor: IrisControlOptions.sliderFill
+        fillColor: IrisControlOptions.accentSliders ? IrisStyle.accent : IrisStyle.fillStrong
         cornerCap: level.thickness / 2
         enabled: level.ready && !root.editing
         opacity: level.ready ? 1 : 0.45
@@ -904,21 +917,6 @@ Item {
                     }
                 }
             }
-            // The cover as the tile's light: from its left side in a row, from its top in a square, gone where the words start.
-            IrisArtwork {
-                id: leadCover
-                readonly property bool leads: IrisStyle.coverMelts && nowPlaying.hasPlayer && !recordSkin.active && coverSlot.source.toString().length > 0
-                visible: leadCover.leads
-                source: leadCover.leads ? coverSlot.source : ""
-                width: playing.across ? Math.round(nowPlaying.height * 1.3) : nowPlaying.width
-                // On a square tile the last points stop where the title starts, however many lines it takes.
-                height: playing.across ? nowPlaying.height : Math.round(playing.y + words.y + title.y)
-                radius: nowPlaying.radius
-                melt: 1
-                way: playing.across ? 0 : 90
-                start: playing.across ? 0.5 : 0.34
-                end: 1
-            }
             // A strip and a wide tile set the cover, the words and the keys in one row. A square tile sets the cover as
             // large as the keys under it leave room for, with the title beside it, so no corner of the tile stays empty.
             GridLayout {
@@ -929,26 +927,25 @@ Item {
                 anchors.fill: parent
                 anchors.margins: nowPlaying.pad
                 flow: GridLayout.LeftToRight
-                columns: playing.across ? 3 : leadCover.leads ? 1 : 2
+                columns: playing.across ? 3 : 2
                 columnSpacing: Math.round((playing.across ? 12 : 10) * root.d)
                 rowSpacing: Math.round(6 * root.d)
                 // A Design that prints a record its own way (IrisDesign part `recordCover`) draws the cover; it reads
                 // `source`, `artist` and `circular` from here.
                 Item {
                     id: coverSlot
-                    visible: playing.across || !leadCover.leads
                     readonly property real side: playing.across ? nowPlaying.height - 2 * nowPlaying.pad
                         : Math.max(Math.round(40 * root.d), Math.min(Math.round(playing.width * 0.5),
                             playing.height - playing.keysHeight - playing.rowSpacing))
                     readonly property url source: MediaArtwork.displaySource
-                    readonly property bool circular: IrisStyle.coverRound && !nowPlaying.wide
+                    readonly property bool circular: (Config.options?.iris?.player?.roundCover ?? false) && !nowPlaying.wide
                     readonly property string artist: String(media.effectiveArtist ?? "")
-                    Layout.preferredWidth: leadCover.leads ? leadCover.width - nowPlaying.pad - playing.columnSpacing : side
+                    Layout.preferredWidth: side
                     Layout.preferredHeight: side
                     Layout.alignment: playing.across ? Qt.AlignVCenter : Qt.AlignLeft | Qt.AlignTop
                     IrisArtwork {
                         anchors.fill: parent
-                        visible: !recordSkin.active && !leadCover.leads
+                        visible: !recordSkin.active
                         source: coverSlot.source
                         circular: coverSlot.circular
                         radius: circular ? width / 2 : IrisStyle.radiusTile
@@ -956,7 +953,6 @@ Item {
                     IrisSkin { id: recordSkin; part: "recordCover"; host: coverSlot }
                 }
                 ColumnLayout {
-                    id: words
                     Layout.fillWidth: true
                     Layout.fillHeight: !nowPlaying.strip
                     Layout.maximumWidth: Number.POSITIVE_INFINITY
@@ -964,7 +960,6 @@ Item {
                     spacing: 0
                     Item { Layout.fillHeight: true; visible: !nowPlaying.strip }
                     IrisText {
-                        id: title
                         Layout.fillWidth: true
                         text: media.effectiveTitle
                         font.pixelSize: nowPlaying.wide ? IrisStyle.typeBody : IrisStyle.typeLabel
@@ -988,7 +983,7 @@ Item {
                         player: media
                         live: true
                     }
-                    Item { Layout.fillHeight: true; visible: !playing.across && !leadCover.leads }
+                    Item { Layout.fillHeight: true; visible: !playing.across }
                 }
                 Transport {
                     visible: nowPlaying.strip
@@ -998,7 +993,7 @@ Item {
                 }
                 Transport {
                     visible: !playing.across
-                    Layout.columnSpan: playing.columns
+                    Layout.columnSpan: 2
                     Layout.fillWidth: true
                     player: media
                     live: true

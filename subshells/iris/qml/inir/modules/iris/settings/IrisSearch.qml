@@ -94,8 +94,8 @@ Singleton {
         let best = 0
         for (let f = 0; f < lists.length; f++) {
             for (const token of lists[f]) {
-                const s = token === word ? 1 : (word.length >= 3 || /[^\x00-\x7F]/.test(word)) && token.startsWith(word) ? 0.8
-                    : (word.length >= 5 || /[^\x00-\x7F]/.test(word)) && token.includes(word) ? 0.5 : 0
+                const s = token === word ? 1 : word.length >= 3 && token.startsWith(word) ? 0.8
+                    : word.length >= 5 && token.includes(word) ? 0.5 : 0
                 if (s > 0) best = Math.max(best, s * weights[f])
             }
             if (best >= weights[f]) break
@@ -148,7 +148,7 @@ Singleton {
         if (typeof out.normalize === "function") out = out.normalize("NFD").replace(/[̀-ͯ]/g, "")
         return out
     }
-    function tokens(text: string): var { return root.fold(text).split(/[\s\u0000-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u007F\u2000-\u206F\u3000-\u303F]+/).filter(part => part.length > 0) }
+    function tokens(text: string): var { return root.fold(text).split(/[^a-z0-9]+/).filter(part => part.length > 0) }
 
     // One edit (insert, delete, substitute or swap) apart, for words long enough that a typo is likely.
     function near(a: string, b: string, limit: int): bool {
@@ -195,7 +195,6 @@ Singleton {
         let best = 0
         for (const token of entry.nameTokens) {
             if (token === word) return 1
-            if (/[^\x00-\x7F]/.test(word) && token.includes(word)) best = Math.max(best, 0.9)
             if (word.length >= 2 && token.startsWith(word)) best = Math.max(best, 0.92)
             else if (word.length >= 4) {
                 const head = token.slice(0, Math.max(word.length, Math.min(token.length, word.length + 1)))
@@ -209,14 +208,12 @@ Singleton {
             best = Math.max(best, entry.initials === word || word.length >= 3 ? 0.88 : 0.6)
         for (const token of entry.otherTokens) {
             if (token === word) best = Math.max(best, 0.8)
-            else if (/[^\x00-\x7F]/.test(word) && token.includes(word)) best = Math.max(best, 0.7)
-            else if ((word.length >= 3 || /[^\x00-\x7F]/.test(word)) && token.startsWith(word)) best = Math.max(best, 0.7)
+            else if (word.length >= 3 && token.startsWith(word)) best = Math.max(best, 0.7)
         }
         // A word that only turns up in the description ranks under one the row is named or keyworded by.
         for (const token of entry.describedTokens) {
             if (token === word) best = Math.max(best, 0.64)
-            else if (/[^\x00-\x7F]/.test(word) && token.includes(word)) best = Math.max(best, 0.6)
-            else if ((word.length >= 3 || /[^\x00-\x7F]/.test(word)) && token.startsWith(word)) best = Math.max(best, 0.6)
+            else if (word.length >= 3 && token.startsWith(word)) best = Math.max(best, 0.6)
         }
         if (best < 0.6 && word.length >= 3 && entry.flat.includes(word)) best = 0.6
         return best
@@ -251,9 +248,8 @@ Singleton {
     function prepare(entry: var): var {
         const name = String(entry.name ?? "")
         entry.foldedName = root.fold(name)
-        const words = entry.foldedName.split(/[\s\u0000-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u007F\u2000-\u206F\u3000-\u303F]+/).filter(part => part.length > 0)
-        entry.nameTokens = words.concat(root.tokens(entry.english ?? ""))
-        entry.initials = words.map(token => token[0]).join("")
+        entry.nameTokens = root.tokens(name + " " + (entry.english ?? ""))
+        entry.initials = root.tokens(name).map(token => token[0]).join("")
         entry.otherTokens = root.tokens([entry.detail ?? "", entry.areaName ?? "", entry.words ?? ""].join(" "))
         entry.describedTokens = root.tokens(entry.description ?? "")
         entry.flat = entry.nameTokens.join("")
@@ -322,23 +318,17 @@ Singleton {
             const group = String(spec.group ?? "")
             out.push(root.prepare({ name: Translation.tr(spec.label), english: spec.label,
                 detail: Translation.tr(section.title) + (group ? " › " + Translation.tr(group) : ""), area: section.id, areaName: Translation.tr(section.title),
-                words: [group, section.title].concat(spec.keywords ?? [], (spec.keywords ?? []).map(k => Translation.tr(k.charAt(0).toUpperCase() + k.slice(1)))).join(" "), description: [spec.description ?? "", Translation.tr(spec.description ?? "")].join(" "), icon: IrisOptions.groupGlyphs[group] ?? section.icon, tint: section.tint,
+                words: [group, section.title].concat(spec.keywords ?? []).join(" "), description: spec.description ?? "", icon: IrisOptions.groupGlyphs[group] ?? section.icon, tint: section.tint,
                 kind: "setting", keepOpen: false, priority: 400, run: () => root.openSettings(group ? section.id + "/" + group : section.id) }))
         }
         return out
     }
-    // Translations finish loading asynchronously after a config write. A
-    // search made during that load must not pin the old language in the cache.
-    readonly property var cache: ({ revision: -1, translations: null, settings: null, entries: [] })
+    // Rebuilt once per config revision, and only when someone searches.
+    readonly property var cache: ({ revision: -1, entries: [] })
     function entries(): var {
-        const translations = Translation.activeTranslations
-        const settings = IrisOptions.settings
-        if (root.cache.revision !== Config.revision || root.cache.translations !== translations
-            || root.cache.settings !== settings || root.cache.entries.length === 0) {
+        if (root.cache.revision !== Config.revision || root.cache.entries.length === 0) {
             root.cache.entries = root.build()
             root.cache.revision = Config.revision
-            root.cache.translations = translations
-            root.cache.settings = settings
         }
         return root.cache.entries
     }
@@ -349,7 +339,7 @@ Singleton {
         const whole = root.fold(query).trim()
         if (whole.length === 0) return []
         const areas = new Set(all.filter(entry => entry.kind === "section" && whole.length >= 3
-            && entry.nameTokens.some(token => token.startsWith(whole))).map(entry => entry.area))
+            && root.tokens(entry.name + " " + (entry.english ?? "")).some(token => token.startsWith(whole))).map(entry => entry.area))
         const hits = []
         for (const entry of all) {
             let s = root.score(query, entry)

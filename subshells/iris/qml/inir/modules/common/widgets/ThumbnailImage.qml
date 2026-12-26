@@ -7,7 +7,7 @@ import inir.modules.common.functions
 import inir.services
 
 /**
- * Thumbnail image backed by the shared, batched Freedesktop cache validator.
+ * Thumbnail image. It currently generates to the right place at the right size, but does not handle metadata/maintenance on modification.
  * See Freedesktop's spec: https://specifications.freedesktop.org/thumbnail-spec/thumbnail-spec-latest.html
  */
 StyledImage {
@@ -27,7 +27,18 @@ StyledImage {
         if (sourcePath.length === 0) return ""
         if (root._ownsStill) return Wallpapers.videoStillPath(sourcePath)
 
-        return FileUtils.fileUrl(Wallpapers.getExpectedThumbnailPath(sourcePath, thumbnailSizeName))
+        let cleanPath = FileUtils.trimFileProtocol(String(sourcePath ?? ""))
+        if (!cleanPath.startsWith("/"))
+            cleanPath = Quickshell.env("PWD") + "/" + cleanPath
+
+        const encodedParts = cleanPath.split("/").map(part => {
+            return encodeURIComponent(part).replace(/[!'()*]/g, function(c) {
+                return '%' + c.charCodeAt(0).toString(16)
+            })
+        })
+
+        const md5Hash = Qt.md5("file://" + encodedParts.join("/"))
+        return `${Directories.genericCache}/thumbnails/${thumbnailSizeName}/${md5Hash}.png`
     }
     source: {
         if (root.resolvedThumbnailSource.length > 0)
@@ -44,7 +55,6 @@ StyledImage {
     smooth: true
     mipmap: false
 
-    // Gated on Ready, not on painted: a reused tile must not show the picture it held before while the new one decodes.
     opacity: status === Image.Ready ? 1 : 0
     Behavior on opacity {
         enabled: Appearance.animationsEnabled
@@ -70,7 +80,6 @@ StyledImage {
     function _clearResolvedThumbnail() {
         root.thumbnailAvailable = false
         root.resolvedThumbnailSource = ""
-        root._cacheRevision = ""
     }
 
     function _startThumbnailCheck() {
@@ -130,8 +139,6 @@ StyledImage {
             if (checkedPath === currentThumbnailPath && exitCode === 0) {
                 Wallpapers.rememberThumbnail(currentThumbnailPath)
                 root.thumbnailAvailable = true
-                root._cacheRevision = typeof found[checked] === "string" ? found[checked]
-                    : "legacy-" + (root._ownsStill ? Wallpapers.stillRevision(root.sourcePath) : root.sourceRevision)
                 root.resolvedThumbnailSource = root.thumbnailPath
             } else if (checkedPath === currentThumbnailPath) {
                 Wallpapers.forgetThumbnail(currentThumbnailPath)
