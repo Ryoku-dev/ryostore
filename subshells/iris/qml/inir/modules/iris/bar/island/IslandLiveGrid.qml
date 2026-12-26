@@ -209,7 +209,7 @@ GridLayout {
             tint: IrisStyle.danger
             Accessible.name: Translation.tr("Stop")
             onClicked: {
-                Quickshell.execDetached(["ryoku-shell", "record", "stop"])
+                Quickshell.execDetached(Directories.recordCommand.concat(["ryoku-shell", "record", "stop"]))
                 RecorderStatus.scheduleQuickCheck()
             }
         }
@@ -291,7 +291,7 @@ GridLayout {
                     Layout.preferredWidth: Math.round(52 * grid.d)
                     Layout.preferredHeight: Layout.preferredWidth
                     source: MediaArtwork.displaySource
-                    circular: Config.options?.iris?.player?.roundCover ?? false
+                    circular: IrisStyle.coverRound
                     radius: circular ? width / 2 : Math.round(11 * grid.d)
                 }
                 ColumnLayout {

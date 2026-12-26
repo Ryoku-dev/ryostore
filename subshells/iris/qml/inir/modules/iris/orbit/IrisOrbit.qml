@@ -282,13 +282,12 @@ Item {
     onVisibleChanged: if (!visible) root.query = ""
     Component.onCompleted: if (root.wanted) root.opened()
 
-    Shortcut {
-        sequence: "Escape"
-        enabled: root.wanted
-        onActivated: {
-            if (root.query.length > 0) root.query = ""
-            else root.close()
-        }
+    // Escape, from the chassis's one Shortcut: the words first, then Orbit.
+    function escapeKey(): bool {
+        if (!root.wanted) return false
+        if (root.query.length > 0) root.query = ""
+        else root.close()
+        return true
     }
     MouseArea {
         anchors.fill: parent
@@ -297,10 +296,18 @@ Item {
         onClicked: root.close()
     }
 
+    // The stage is built on open and kept two minutes after the close, then let go; the model above stays built.
+    KeepWarm {
+        id: keep
+        wanted: root.wanted
+        busy: (content.item?.progress ?? 0) > 0
+    }
     Loader {
         id: content
         anchors.fill: parent
         focus: true
+        active: keep.warm
+        onLoaded: if (root.wanted) root.focusInput()
         sourceComponent: stageComponent
     }
 
@@ -542,12 +549,10 @@ Item {
                             }
                         }
                     }
-                    Rectangle {
+                    IrisHairline {
                         x: scene.pad
                         y: scene.fieldLast ? scene.headerY - 1 : scene.headerH
                         width: scene.width - scene.pad * 2
-                        height: 1
-                        color: IrisStyle.hairline
                     }
 
                     // ---- The stage: one strip per workspace, stacked the way Niri stacks them, the one you are on in the middle.

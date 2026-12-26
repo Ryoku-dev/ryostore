@@ -1,2 +1,4 @@
 module inir.modules.iris.prism.fx
-PrismRefraction 1.0 PrismRefraction.qml
+PrismEditorialImage 1.0 PrismEditorialImage.qml
+PrismFlow 1.0 PrismFlow.qml
+PrismLight 1.0 PrismLight.qml

@@ -14,6 +14,7 @@ import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
 import Ryoku.Ui.Singletons
+import inir.modules.iris.state
 
 Variants {
     id: root
@@ -30,7 +31,8 @@ Variants {
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.namespace: "quickshell:iris-session"
-        WlrLayershell.keyboardFocus: GlobalStates.sessionOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        // iris-menus: none. Its keys are its own: lock, sleep, restart, no menu over them.
+        WlrLayershell.keyboardFocus: PolkitService.active ? WlrKeyboardFocus.None : GlobalStates.sessionOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         anchors { top: true; bottom: true; left: true; right: true }
 
         function runAction(action: string): void {
@@ -120,6 +122,15 @@ Variants {
                     window.runAction(action.id)
                 }
 
+                function selectRequestedAction(): void {
+                    const index = stage.actions.findIndex(action => action.id === IrisState.sessionActionRequest)
+                    stage.focusIndex = Math.max(0, index)
+                    stage.keyboardNavigation = false
+                    stage.pending = index >= 0 ? stage.actions[index].id : ""
+                    if (index >= 0) pendingExpiry.restart()
+                    else pendingExpiry.stop()
+                }
+
                 // A Design that confirms its own way (AIRISU seals by holding) runs the action once it has confirmed.
                 function commit(index: int): void {
                     stage.focusIndex = index
@@ -129,7 +140,20 @@ Variants {
                 Timer { id: pendingExpiry; interval: 5000; onTriggered: stage.pending = "" }
 
                 focus: true
-                Component.onCompleted: Qt.callLater(() => stage.forceActiveFocus())
+                Component.onCompleted: {
+                    stage.selectRequestedAction()
+                    Qt.callLater(() => stage.forceActiveFocus())
+                }
+                Connections {
+                    target: GlobalStates
+                    function onSessionOpenChanged(): void {
+                        if (GlobalStates.sessionOpen) stage.selectRequestedAction()
+                        else {
+                            stage.pending = ""
+                            pendingExpiry.stop()
+                        }
+                    }
+                }
                 Keys.onPressed: event => {
                     const count = stage.actions.length
                     if (event.key === Qt.Key_Right || event.key === Qt.Key_Tab || (stage.scene.length > 0 && event.key === Qt.Key_Down)) {
@@ -307,7 +331,7 @@ Variants {
                         Layout.topMargin: 22 * stage.d
                         text: stage.pendingAction
                             ? Translation.tr("Press %1 again to continue").arg(stage.pendingAction.label)
-                            : Translation.tr("Up %1").arg(DateTime.uptime)
+                            : Translation.tr("Up %1").arg((DateTime.uptimeDisplay ?? DateTime.uptime))
                         color: stage.pendingAction ? IrisStyle.onScene : IrisStyle.onSceneTertiary
                         font.pixelSize: IrisStyle.typeLabel
                     }

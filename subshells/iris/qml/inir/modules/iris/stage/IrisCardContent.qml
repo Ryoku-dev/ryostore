@@ -29,6 +29,8 @@ Item {
     property string kind: ""
     property string screenName: ""
     property bool contentActive: true
+    property date initialCalendarDate: DateTime.clock.date
+    signal calendarDateSelected(date value)
     readonly property real d: IrisStyle.density
     // The card's body (IrisStage sets both): every plate on its edge rounds by what the inset leaves of the body's corner,
     // so the band between them is as wide round the curve as along the sides (DI29).
@@ -143,21 +145,11 @@ Item {
                     font.pixelSize: IrisStyle.typeFootnote
                 }
             }
-            Rectangle {
-                implicitWidth: Math.round(38 * root.d)
-                implicitHeight: Math.round(22 * root.d)
-                radius: IrisStyle.capsule(height)
-                color: vpnRow.on ? IrisStyle.identity.green : IrisStyle.fillHover
-                Behavior on color { ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
-                Rectangle {
-                    y: Math.round(3 * root.d)
-                    x: vpnRow.on ? parent.width - width - Math.round(3 * root.d) : Math.round(3 * root.d)
-                    width: parent.height - Math.round(6 * root.d)
-                    height: width
-                    radius: IrisStyle.capsule(width)
-                    color: IrisStyle.onTint
-                    Behavior on x { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
-                }
+            IrisSwitch {
+                on: vpnRow.on
+                name: vpnRow.label
+                enabled: vpnRow.enabled
+                onToggled: vpnRow.toggled()
             }
         }
     }
@@ -299,39 +291,72 @@ Item {
         id: level
         property bool input: false
         readonly property bool muted: level.input ? Audio.micMuted : (Audio.sink?.audio?.muted ?? false)
-        readonly property real value: Math.min(1, (level.input ? Audio.micVolume : Audio.value) ?? 0)
-        spacing: 12 * root.d
+        readonly property real value: Math.max(0, Math.min(1, (level.input ? Audio.micVolume : Audio.value) ?? 0))
+        readonly property string device: Audio.friendlyDeviceName(level.input ? Audio.source : Audio.defaultSink)
+        readonly property string name: level.input ? Translation.tr("Microphone") : Translation.tr("Sound")
+        readonly property string glyph: level.input ? (level.muted ? "mic_off" : "mic")
+            : level.muted ? "volume_off" : level.value < 0.34 ? "volume_mute" : level.value < 0.67 ? "volume_down" : "volume_up"
+        spacing: Math.round(12 * root.d)
         CardHeader {
             visible: root.cardOptions?.header ?? true
             glyph: level.input ? "mic" : "volume_up"
-            tint: level.input ? IrisStyle.identity.orange : IrisStyle.identity.indigo
-            title: level.input ? Translation.tr("Microphone") : Translation.tr("Sound")
-            detail: Audio.friendlyDeviceName(level.input ? Audio.source : Audio.defaultSink)
-            IrisNumber {
-                text: Math.round(level.value * 100) + "%"
-                // The level is the head's figure: it reads before the device under the title.
-                color: level.muted ? IrisStyle.textTertiary : IrisStyle.text
-                pixelSize: IrisStyle.typeHeadline
-                weight: IrisStyle.figureWeight
-            }
+            tint: IrisStyle.accent
+            title: level.name
+            detail: level.device
         }
-        IrisCapsuleSlider {
+        IrisPlate {
             Layout.fillWidth: true
-            implicitHeight: Math.round(48 * root.d)
-            muted: level.muted
-            icon: level.input ? (level.muted ? "mic_off" : "mic")
-                : level.muted ? "volume_off" : level.value < 0.34 ? "volume_mute" : level.value < 0.67 ? "volume_down" : "volume_up"
-            value: level.value
-            Accessible.name: level.input ? Translation.tr("Microphone") : Translation.tr("Volume")
-            onMoved: next => level.input ? Audio.setSourceVolume(next) : Audio.setSinkVolume(next)
-            onIconClicked: level.input ? Audio.toggleMicMute() : Audio.toggleMute()
+            implicitHeight: levelContent.implicitHeight + Math.round(24 * root.d)
+            radius: root.plateRadius
+            color: IrisStyle.fillQuiet
+            ColumnLayout {
+                id: levelContent
+                anchors.fill: parent
+                anchors.margins: Math.round(12 * root.d)
+                spacing: Math.round(10 * root.d)
+                RowLayout {
+                    Layout.fillWidth: true
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: Math.round(2 * root.d)
+                        IrisText {
+                            text: level.input ? Translation.tr("Microphone") : Translation.tr("Volume")
+                            role: IrisText.Meta
+                        }
+                        IrisNumber {
+                            text: Math.round(level.value * 100) + "%"
+                            pixelSize: Math.round(IrisStyle.typeTitleLarge * 1.5)
+                            weight: IrisStyle.figureWeight
+                            color: level.muted ? IrisStyle.textTertiary : IrisStyle.text
+                        }
+                    }
+                    IrisIconButton {
+                        materialIcon: level.glyph
+                        selected: !level.muted
+                        implicitWidth: Math.round(44 * root.d)
+                        implicitHeight: implicitWidth
+                        Accessible.name: level.input ? Translation.tr("Microphone") : Translation.tr("Volume")
+                        tooltip: Accessible.name
+                        onClicked: level.input ? Audio.toggleMicMute() : Audio.toggleMute()
+                    }
+                }
+                IrisCapsuleSlider {
+                    Layout.fillWidth: true
+                    implicitHeight: Math.round(38 * root.d)
+                    muted: level.muted
+                    icon: level.glyph
+                    value: level.value
+                    Accessible.name: level.input ? Translation.tr("Microphone") : Translation.tr("Volume")
+                    onMoved: next => level.input ? Audio.setSourceVolume(next) : Audio.setSinkVolume(next)
+                    onIconClicked: level.input ? Audio.toggleMicMute() : Audio.toggleMute()
+                }
+            }
         }
         IrisDeviceList {
             rowRadius: root.listRadius
             visible: root.cardOptions?.devices ?? true
             Layout.fillWidth: true
-            Layout.leftMargin: -6 * root.d
-            Layout.rightMargin: -6 * root.d
+            headings: true
             outputs: !level.input
             inputs: level.input
         }
@@ -347,7 +372,11 @@ Item {
     }
     Component {
         id: calendarCard
-        SectionCard { kind: "calendar" }
+        SectionCard {
+            kind: "calendar"
+            initialCalendarDate: root.initialCalendarDate
+            onCalendarDateSelected: value => root.calendarDateSelected(value)
+        }
     }
     Component {
         id: soundCard
@@ -529,33 +558,32 @@ Item {
             spacing: 12 * root.d
             ResourceUsageMonitor { target: vitalsBody; active: root.contentActive }
             CardHeader {
-                glyph: "monitoring"
-                tint: IrisStyle.identity.teal
+                glyph: "monitor_heart"
+                tint: IrisStyle.accent
                 title: Translation.tr("Vitals")
                 detail: ResourceUsage.cpuFrequencyGhz > 0 && ResourceUsage.cpuCoreCount > 0
                     ? Translation.tr("%1 cores · %2 GHz").arg(ResourceUsage.cpuCoreCount).arg(ResourceUsage.cpuFrequencyGhz.toFixed(1))
                     : Translation.tr("What this machine is doing")
             }
             // The processor over the last minute (Stats' and iStat's way): the figure large, its average beside it in
-            // grey, one line in one colour over its own glow, the average dashed. Red only past its warning.
+            // grey, one line in the accent over its own glow, the average dashed. Red only past its warning.
             Item {
                 id: chart
                 readonly property var history: Array.from(ResourceUsage.cpuUsageHistory ?? [])
                 readonly property real now: Math.round(ResourceUsage.cpuUsage * 100)
                 readonly property real average: chart.history.length > 0 ? chart.history.reduce((a, b) => a + b, 0) / chart.history.length : 0
-                readonly property color ink: ResourceUsage.cpuUsage >= 0.85 ? IrisStyle.danger : IrisStyle.identity.teal
+                readonly property color ink: ResourceUsage.cpuUsage >= 0.85 ? IrisStyle.danger : IrisStyle.accent
                 Layout.fillWidth: true
-                implicitHeight: Math.round(104 * root.d)
+                implicitHeight: chartHead.implicitHeight + (chart.history.length > 2 ? Math.round(68 * root.d) : 0)
                 RowLayout {
                     id: chartHead
                     width: parent.width
                     spacing: 10 * root.d
-                    Tabular {
+                    IrisNumber {
                         Layout.alignment: Qt.AlignBaseline
                         text: chart.now + "%"
-                        color: IrisStyle.text
-                        font.pixelSize: IrisStyle.typeTitleLarge
-                        font.weight: IrisStyle.weight(Font.DemiBold)
+                        pixelSize: IrisStyle.typeTitleLarge * 1.35
+                        weight: IrisStyle.figureWeight
                     }
                     IrisText {
                         Layout.alignment: Qt.AlignBaseline
@@ -580,7 +608,7 @@ Item {
                     anchors.top: chartHead.bottom
                     anchors.topMargin: 6 * root.d
                     width: parent.width
-                    height: parent.height - chartHead.height - 6 * root.d
+                    height: Math.max(0, parent.height - chartHead.height - 6 * root.d)
                     preferredRendererType: Shape.CurveRenderer
                     function px(i: int): real { return i / Math.max(1, chart.history.length - 1) * line.width }
                     // Scaled to the minute's own peak (never under a quarter), so a quiet machine still draws its shape.
@@ -620,14 +648,10 @@ Item {
                     }
                 }
             }
-            // The rest as four quiet tiles (Apple's Control Center grammar): the name small, the reading large, what it
-            // is out of under it, one thin bar in the vital's colour; past its warning the tile turns red.
-            GridLayout {
+            ColumnLayout {
                 id: meters
                 Layout.fillWidth: true
-                columns: 2
-                rowSpacing: 8 * root.d
-                columnSpacing: 8 * root.d
+                spacing: 0
                 Repeater {
                     // Keep delegates alive as readings change, so each bar retains its current fill.
                     model: ["memory", "heat", "disk", "secondary"]
@@ -701,11 +725,11 @@ Item {
                                     font.weight: IrisStyle.weight(Font.DemiBold)
                                 }
                                 IrisText {
-                                    Layout.alignment: Qt.AlignBaseline
                                     Layout.fillWidth: true
+                                    visible: text.length > 0
                                     text: meter.reading.detail
-                                    color: IrisStyle.textTertiary
-                                    font.pixelSize: IrisStyle.typeCaption
+                                    color: IrisStyle.textSecondary
+                                    font.pixelSize: IrisStyle.typeFootnote
                                     elide: Text.ElideRight
                                 }
                             }
@@ -761,8 +785,6 @@ Item {
                         Layout.preferredHeight: Layout.preferredWidth
                         radius: IrisStyle.tileRadius(width)
                         color: workspaceRow.modelData.is_active ? IrisStyle.tintFill(IrisStyle.accent) : IrisStyle.fillQuiet
-                        border.width: workspaceRow.modelData.is_active ? 0 : 1
-                        border.color: IrisStyle.border
                         IrisText {
                             anchors.centerIn: parent
                             text: workspaceRow.modelData.idx ?? "–"
@@ -1224,7 +1246,7 @@ Item {
                             color: IrisStyle.fillQuiet
                             IrisImage {
                                 anchors.fill: parent
-                                source: String(showRow.modelData.imageSmall ?? showRow.modelData.image ?? "")
+                                source: typeof AnimeService.coverSource === "function" ? AnimeService.coverSource(String(showRow.modelData.imageSmall || showRow.modelData.image || "")) : ""
                             }
                         }
                         ColumnLayout {

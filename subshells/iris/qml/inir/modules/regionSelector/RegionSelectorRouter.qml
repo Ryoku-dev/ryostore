@@ -34,6 +34,10 @@ Scope {
         target: "region"
         /// Take a rectangular region screenshot
         function screenshot(): void { root.screenshot() }
+        /// Screenshot the focused screen whole: saved and copied, nothing to draw
+        function screen(): void { root.screen() }
+        /// Screenshot the focused window: its own pixels, saved and copied
+        function window(): void { root.window() }
         /// Image search (Google Lens)
         function search(): void { root.search() }
         /// Start a region capture for Google Lens

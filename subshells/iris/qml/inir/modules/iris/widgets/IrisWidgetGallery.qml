@@ -7,6 +7,7 @@ import inir
 import inir.services
 import inir.modules.common
 import inir.modules.common.widgets
+import inir.modules.background.edit
 import inir.modules.background.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
@@ -53,16 +54,6 @@ ColumnLayout {
         else IrisFaceData.setWidgetOn(root.outputName, key, on)
     }
 
-    readonly property real longestWord: {
-        nameMetrics.font
-        let widest = 0
-        for (const entry of root.entries)
-            for (const word of String(entry.label ?? "").split(/\s+/))
-                widest = Math.max(widest, nameMetrics.advanceWidth(word))
-        return widest
-    }
-    FontMetrics { id: nameMetrics; font.family: IrisStyle.fontRead; font.pixelSize: IrisStyle.typeMeta; font.letterSpacing: IrisStyle.tracking(IrisStyle.typeMeta) }
-
     spacing: Math.round(12 * root.d)
 
     IrisSegmented {
@@ -74,19 +65,16 @@ ColumnLayout {
         onPicked: value => root.chosen = String(value)
     }
 
-    GridLayout {
+    Grid {
         id: grid
         Layout.fillWidth: true
-        // At least as wide as the longest word of any name: a name wraps between words, never inside one.
-        readonly property real tile: Math.max(Math.round(76 * root.d), Math.ceil(root.longestWord) + Math.round(8 * root.d))
-        columns: Math.max(3, Math.floor((width + columnSpacing) / (tile + columnSpacing)))
-        columnSpacing: Math.round(6 * root.d)
-        rowSpacing: Math.round(10 * root.d)
+        spacing: Math.round(10 * root.d)
+        columns: Math.max(2, Math.floor((width + spacing) / (Math.round(200 * root.d) + spacing)))
 
         Repeater {
             model: root.entries
 
-            Item {
+            IrisWidgetPoster {
                 id: entry
                 required property var modelData
                 readonly property bool on: { Config.revision; return root.isOn(entry.modelData.key) }
@@ -158,9 +146,17 @@ ColumnLayout {
                 HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
                 TapHandler { id: tap; onTapped: root.toggle(entry.modelData.key, !entry.on) }
                 Accessible.role: Accessible.CheckBox
-                Accessible.name: entry.modelData.label
-                Accessible.checked: entry.on
+                Accessible.checked: entry.chosen
+                Accessible.onPressAction: root.toggle(entry.modelData.key, !entry.chosen)
+                onClicked: root.toggle(entry.modelData.key, !entry.chosen)
             }
+        }
+        WidgetPortraits {
+            id: portraits
+            running: root.visible
+            keys: root.entries.map(entry => entry.key)
+            screenWidth: root.Screen.width
+            screenHeight: root.Screen.height
         }
     }
 

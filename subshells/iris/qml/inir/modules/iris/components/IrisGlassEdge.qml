@@ -2,13 +2,12 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import shell.barkit as PlatformShape
-import QtQuick.Effects
 import inir.modules.common.functions
 import inir.modules.iris.style
 
-// Native borders keep the curve antialiased; the light is faded downward by a smooth vertical mask, never a
-// ring mask (that pixelated every corner).
-Item {
+// The glass edge: a line all round and a light that fades smoothly down from the top, both antialiased along the
+// curve. One shader draws both; a masked layer per edge cost two offscreen textures and a MultiEffect each.
+ShaderEffect {
     id: root
     property real radius: 0
     readonly property real lineWidth: IrisStyle.edgeWidth * IrisStyle.devicePx

@@ -59,7 +59,7 @@ Item {
             if (window.workspace_id !== root.workspaceId) continue
             const pos = window.layout?.pos_in_scrolling_layout
             const size = window.layout?.tile_size
-            parts.push(window.id + ":" + (Array.isArray(pos) ? pos[0] + "." + pos[1] : "-") + ":" + (Array.isArray(size) ? Math.round(size[0]) : "-")
+            parts.push(window.id + ":" + (window.is_floating ? "floating:" : "tiled:") + (Array.isArray(pos) ? pos[0] + "." + pos[1] : "-") + ":" + (Array.isArray(size) ? Math.round(size[0]) : "-")
                 + (window.is_focused ? "f" : ""))
         }
         return parts.join("|")
@@ -67,6 +67,7 @@ Item {
     property var columns: []
     function rebuild(): void {
         const grouped = {}
+        const floating = []
         for (const window of root.windows) {
             if (window.workspace_id !== root.workspaceId) continue
             const pos = window.layout?.pos_in_scrolling_layout
@@ -77,6 +78,8 @@ Item {
             grouped[column].tiles.push({ id: window.id, row: Array.isArray(pos) ? Number(pos[1]) : 1, focused: root.isFocused(window) })
         }
         const list = Object.values(grouped).sort((a, b) => a.index - b.index)
+        for (const tile of floating)
+            list.push({ index: list.length, width: root.outputWidth / 3, tiles: [tile] })
         const minimum = Math.round(30 * root.d)
         let squeeze = 1
         if (root.fit && list.length > 0) {

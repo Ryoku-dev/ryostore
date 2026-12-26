@@ -11,7 +11,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | SUPER+ESCAPE | ryoku-shell quicksettings | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
 | SUPER+COMMA | ryoku-shell hub open | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
 | SUPER+PERIOD | ryoku-shell subshell-settings | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
-| dynamic / unnamed | not ported | excluded | Ryoku handles numbered workspaces in its window manager provider. The imported desktop does not bind workspaceNumber. |
+| dynamic / unnamed | not ported | excluded | The local zoom handler is reviewed separately. The original upstream shell is not launched alongside it. |
 | SUPER+TAB | ryoku-shell overview | platform | Ryoku owns SUPER+TAB and routes it to workspace.overview. The upstream assignment is not installed. |
 | SUPER+SHIFT+E | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+ESCAPE | ryoku-shell quicksettings | platform | Ryoku-owned chord keeps its canonical action; the upstream definition is retained. |
@@ -176,23 +176,19 @@ Unported definitions below are audit findings, not working shortcut claims.
 | ALT+RIGHT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | ALT+UP | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | qs -c shell ipc call brightness increment | ported | The loaded component exposes brightness.increment() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
-| dynamic / unnamed | qs -c shell ipc call brightness decrement | ported | The loaded component exposes brightness.decrement() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
+| dynamic / unnamed | not ported | excluded | The local brightness handler is reviewed separately. The original upstream shell is not launched alongside it. |
 | dynamic / unnamed | qs -c shell ipc call mpris playPause | ported | IPC target &#x27;mpris&#x27; (pauseAll, playPause, previous, next, select), live while a Shima part that shows media is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs -c shell ipc call iris toggle | ported | IPC target &#x27;iris&#x27; (open, page, close, toggle, card, theme, settings, wallpaper, bubble), live while the iRiS bar is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | qs -c shell ipc call region screenshot | ported | IPC target &#x27;region&#x27; (screenshot, search, googleLens, ocr, record, recordWithSound, menu, dismiss, current), live while Shima&#x27;s full panels are loaded; every verb opens ryoshot with the matching tool. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
-| dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
-| dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
-| dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
-| dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
-| dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
-| dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
 | dynamic / unnamed | qs -c shell ipc call region screenshot | ported | IPC target &#x27;region&#x27; (screenshot, search, googleLens, ocr, record, recordWithSound, menu, dismiss, current), live while Shima&#x27;s full panels are loaded; every verb opens ryoshot with the matching tool. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
-| dynamic / unnamed | not ported | excluded | The local zoom handler is reviewed separately. The original upstream shell is not launched alongside it. |
 | dynamic / unnamed | not ported | excluded | The local background handler is reviewed separately. The original upstream shell is not launched alongside it. |
 | dynamic / unnamed | not ported | excluded | The local iris handler is reviewed separately. The original upstream shell is not launched alongside it. |
 | dynamic / unnamed | not ported | excluded | The local bluetooth handler is reviewed separately. The original upstream shell is not launched alongside it. |
-| dynamic / unnamed | not ported | excluded | The local brightness handler is reviewed separately. The original upstream shell is not launched alongside it. |
 | dynamic / unnamed | not ported | excluded | The local widgetStacks handler is reviewed separately. The original upstream shell is not launched alongside it. |
 | dynamic / unnamed | not ported | excluded | The local gamemode handler is reviewed separately. The original upstream shell is not launched alongside it. |
 | dynamic / unnamed | not ported | excluded | The local globalActions handler is reviewed separately. The original upstream shell is not launched alongside it. |
@@ -200,11 +196,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | The upstream notifications IPC service is not a standalone keyboard action in this port. |
 | dynamic / unnamed | not ported | excluded | The local widgetpower handler is reviewed separately. The original upstream shell is not launched alongside it. |
 | dynamic / unnamed | not ported | excluded | The local packageSearch handler is reviewed separately. The original upstream shell is not launched alongside it. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | clipboard IPC. Ryoku routes clipboard requests to the selected provider with Super+V. |
 | dynamic / unnamed | not ported | excluded | cheatsheet IPC. Ryoku routes its shortcuts panel to the selected component with Super+K. |
 | dynamic / unnamed | qs -c shell ipc call overlay toggle | ported | The loaded component exposes overlay.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
@@ -220,9 +211,9 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | irisDev IPC. Developer simulations and test calls stay out of the keyboard shortcuts list. |
 | ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | CTRL+F | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
@@ -237,9 +228,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | SHIFT+UP | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | SHIFT+DOWN | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| BACKSPACE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
@@ -261,18 +250,14 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | CTRL+E | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | CTRL+SHIFT+Z | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | CTRL+F | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | ALT+LEFT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | ALT+RIGHT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | ALT+UP | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | RETURN | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | qs -c shell ipc call audio mute | ported | The loaded component exposes audio.mute() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
@@ -295,13 +280,25 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | widgetpower IPC. This service publishes state and contextual controls. A status query has no visible keyboard action. |
 | dynamic / unnamed | qs -c shell ipc call ytmusic playPause | ported | The loaded component exposes ytmusic.playPause() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
 | dynamic / unnamed | not ported | excluded | packageSearch IPC. The search provider needs a query and returns data to the launcher. |
+| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
+| CTRL+Z | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+SHIFT+Z | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 
 ## Upstream definitions
 
 ### GlobalStates.qml
 
-- L791 `sourceComponent: GlobalShortcut {`; keys: dynamic (5cf7585dd72ff7a8)
-- L804 `IpcHandler {`; keys: dynamic (0dda5385f9225e8c)
+- L676 `IpcHandler {`; keys: dynamic (0dda5385f9225e8c)
 
 ### defaults/niri/config.d/70-binds.kdl
 
@@ -639,17 +636,15 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### services/BluetoothStatus.qml
 
-- L28 `IpcHandler {`; keys: dynamic (6a482c7a10e62f49)
+- L30 `IpcHandler {`; keys: dynamic (6a482c7a10e62f49)
 
 ### services/Booru.qml
 
 
 ### services/Brightness.qml
 
-- L704 `+ &#x27; &amp;&amp; /usr/bin/grim -o &#x27;${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}&#x27; -&#x27;`; keys: dynamic (bd3cdfd9d0c436b7)
-- L722 `IpcHandler {`; keys: dynamic (06f64b9a525db150)
-- L762 `GlobalShortcut {`; keys: dynamic (0eac6bc6964ba186)
-- L768 `GlobalShortcut {`; keys: dynamic (ef6fa716c26b7222)
+- L749 `+ &#x27; &amp;&amp; grim -o &#x27;${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}&#x27; -&#x27;`; keys: dynamic (196a8c3e0fe5e644)
+- L766 `IpcHandler {`; keys: dynamic (06f64b9a525db150)
 
 ### services/CavaTheme.qml
 
@@ -668,18 +663,18 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### services/DesktopWidgetStacks.qml
 
-- L527 `IpcHandler {`; keys: dynamic (e0d61c437a8ddf28)
+- L546 `IpcHandler {`; keys: dynamic (e0d61c437a8ddf28)
 
 ### services/Events.qml
 
 
 ### services/GameMode.qml
 
-- L133 `IpcHandler {`; keys: dynamic (87d92a13eced93a1)
+- L175 `IpcHandler {`; keys: dynamic (87d92a13eced93a1)
 
 ### services/GlobalActions.qml
 
-- L113 `IpcHandler {`; keys: dynamic (2cd7e07ce87a5ab6)
+- L117 `IpcHandler {`; keys: dynamic (2cd7e07ce87a5ab6)
 
 ### services/Lume.qml
 
@@ -689,17 +684,18 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### services/MprisController.qml
 
-- L1530 `IpcHandler {`; keys: dynamic (1858c03d62277fd8)
+- L1647 `IpcHandler {`; keys: dynamic (1858c03d62277fd8)
 
 ### services/Notifications.qml
 
-- L738 `IpcHandler {`; keys: dynamic (c1dfd6f597c334ea)
+- L805 `IpcHandler {`; keys: dynamic (c1dfd6f597c334ea)
 
 ### services/ScreenTime.qml
 
 
 ### services/TimerService.qml
 
+- L376 `IpcHandler {`; keys: dynamic (b7ca76aa65c0f3db)
 
 ### services/Todo.qml
 
@@ -718,7 +714,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### services/WidgetPowerManager.qml
 
-- L112 `IpcHandler {`; keys: dynamic (077f65ba3b0732fd)
+- L114 `IpcHandler {`; keys: dynamic (077f65ba3b0732fd)
 
 ### services/WorldClock.qml
 
@@ -740,26 +736,20 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### services/deferred/PackageSearch.qml
 
-- L312 `IpcHandler {`; keys: dynamic (f8309af97d5419af)
+- L260 `IpcHandler {`; keys: dynamic (f8309af97d5419af)
 
 ### qml/inir/modules/iris/bar/IrisBar.qml
 
-- L79 `IpcHandler {`; keys: dynamic (2030edad9c3c0170)
-- L803 `+ AnimeWatch.subtitles.map((t, i) =&gt; &#x27;${t.id}\t${AnimeWatch.subtitleLabel(t, i)}&#x27;).join(&quot;\n&quot;)`; keys: dynamic (f043d0bda1f3d476)
-- L1233 `Shortcut {`; keys: dynamic (46fdc37b55e905f0)
-- L1234 `sequence: &quot;Escape&quot;`; keys: ESCAPE (87099719a355960c)
-- L1239 `Shortcut {`; keys: dynamic (a4f108ef3c2ef403)
-- L1240 `sequence: &quot;Escape&quot;`; keys: ESCAPE (7ca5ed63ce637444)
+- L81 `IpcHandler {`; keys: dynamic (2030edad9c3c0170)
+- L809 `+ AnimeWatch.subtitles.map((t, i) =&gt; &#x27;${t.id}\t${AnimeWatch.subtitleLabel(t, i)}&#x27;).join(&quot;\n&quot;)`; keys: dynamic (f043d0bda1f3d476)
+- L1256 `Shortcut {`; keys: dynamic (46fdc37b55e905f0)
+- L1257 `sequence: &quot;Escape&quot;`; keys: ESCAPE (87099719a355960c)
+- L1262 `Shortcut {`; keys: dynamic (a4f108ef3c2ef403)
+- L1263 `sequence: &quot;Escape&quot;`; keys: ESCAPE (7ca5ed63ce637444)
 
 ### modules/shared/regionSelector/RegionSelectorRouter.qml
 
-- L41 `IpcHandler {`; keys: dynamic (132f5fa545e02f7f)
-- L74 `GlobalShortcut { name: &quot;regionScreenshot&quot;; description: &quot;Takes a screenshot of the selected region&quot;; onPressed: root.screenshot() }`; keys: dynamic (b803ef8c313ea2d8)
-- L75 `GlobalShortcut { name: &quot;regionSearch&quot;; description: &quot;Searches the selected region&quot;; onPressed: root.search() }`; keys: dynamic (d33e52b32bd0999e)
-- L76 `GlobalShortcut { name: &quot;regionOcr&quot;; description: &quot;Recognizes text in the selected region&quot;; onPressed: root.ocr() }`; keys: dynamic (ef00031ea74aaf25)
-- L77 `GlobalShortcut { name: &quot;regionRecord&quot;; description: &quot;Records the selected region&quot;; onPressed: root.record() }`; keys: dynamic (5113e76e48175efb)
-- L78 `GlobalShortcut { name: &quot;regionRecordWithSound&quot;; description: &quot;Records the selected region with the configured audio profile&quot;; onPressed: root.recordWithSound() }`; keys: dynamic (bfe9e6b6d8689c35)
-- L79 `GlobalShortcut { name: &quot;regionMenu&quot;; description: &quot;Opens the unified snip menu&quot;; onPressed: root.menu() }`; keys: dynamic (3a0d11cf415af040)
+- L54 `IpcHandler {`; keys: dynamic (132f5fa545e02f7f)
 
 ### qml/inir/modules/regionSelector/RegionSelectorRouter.qml
 
@@ -801,10 +791,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L38 `+ &#x27;M ${w * 0.5} ${w * 0.36} L ${w * 0.5} ${w * 0.56} L ${w * 0.45} ${w * 0.56} &#x27;`; keys: dynamic (9b9bd633f0ad8f3f)
 - L39 `+ &#x27;M ${w * 0.34} ${w * 0.68} Q ${w * 0.5} ${w * 0.8} ${w * 0.66} ${w * 0.68}&#x27;`; keys: dynamic (5c6d48ce7e5a1cf3)
 
-### qml/inir/modules/iris/control/IrisControlCenter.qml
-
-- L81 `Shortcut { sequence: &quot;Escape&quot;; onActivated: GlobalStates.controlPanelOpen = false }`; keys: ESCAPE (83e9e1e475f60562)
-
 ### qml/inir/modules/iris/critical/IrisDevSims.qml
 
 - L36 `IpcHandler {`; keys: dynamic (5ff8226bcff0f80b)
@@ -815,19 +801,22 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/modules/iris/edit/IrisWidgetBar.qml
 
-- L32 `Shortcut { sequence: &quot;Ctrl+F&quot;; enabled: root.holdsKeyboard &amp;&amp; !shelf.searching; onActivated: shelf.openSearch() }`; keys: CTRL+F (d1c221bc104c2a60)
-- L33 `Shortcut {`; keys: dynamic (13bc04550cad36ef)
-- L34 `sequence: &quot;Escape&quot;`; keys: ESCAPE (45c88a63022ab2ce)
-- L42 `Shortcut { sequences: [StandardKey.Undo]; enabled: root.holdsKeyboard &amp;&amp; !shelf.searching; onActivated: DesktopEditHistory.undo() }`; keys: dynamic (ef851ed77266c9ec)
-- L43 `Shortcut { sequences: [StandardKey.Redo, &quot;Ctrl+Y&quot;]; enabled: root.holdsKeyboard &amp;&amp; !shelf.searching; onActivated: DesktopEditHistory.redo() }`; keys: CTRL+Y (d8b3694ab733f2a2)
-- L45 `Shortcut { sequence: &quot;Left&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(-1, 0) }`; keys: LEFT (28d7f459a1d196b5)
-- L46 `Shortcut { sequence: &quot;Right&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(1, 0) }`; keys: RIGHT (5d9af60e39f89a74)
-- L47 `Shortcut { sequence: &quot;Up&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, -1) }`; keys: UP (ac38d5da39cadc2c)
-- L48 `Shortcut { sequence: &quot;Down&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, 1) }`; keys: DOWN (abb182f2815990bf)
-- L49 `Shortcut { sequence: &quot;Shift+Left&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(-10, 0) }`; keys: SHIFT+LEFT (371889a482f6d35b)
-- L50 `Shortcut { sequence: &quot;Shift+Right&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(10, 0) }`; keys: SHIFT+RIGHT (cc353e5ee030ac2c)
-- L51 `Shortcut { sequence: &quot;Shift+Up&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, -10) }`; keys: SHIFT+UP (41d9522ac8888542)
-- L52 `Shortcut { sequence: &quot;Shift+Down&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, 10) }`; keys: SHIFT+DOWN (eb76d4a1a9d60967)
+- L97 `Shortcut {`; keys: dynamic (13bc04550cad36ef)
+- L98 `sequence: &quot;Ctrl+F&quot;`; keys: CTRL+F (cb30dec43a3020f0)
+- L106 `Shortcut {`; keys: dynamic (424c9953c11078f3)
+- L107 `sequence: &quot;Escape&quot;`; keys: ESCAPE (45c88a63022ab2ce)
+- L122 `Shortcut { sequences: [StandardKey.Undo]; enabled: root.holdsKeyboard &amp;&amp; !root.typing; onActivated: DesktopEditHistory.undo() }`; keys: dynamic (78187806658294d7)
+- L123 `Shortcut { sequences: [StandardKey.Redo, &quot;Ctrl+Y&quot;]; enabled: root.holdsKeyboard &amp;&amp; !root.typing; onActivated: DesktopEditHistory.redo() }`; keys: CTRL+Y (3645f9d7a4cd6103)
+- L125 `Shortcut { sequence: &quot;Left&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(-1, 0) }`; keys: LEFT (28d7f459a1d196b5)
+- L126 `Shortcut { sequence: &quot;Right&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(1, 0) }`; keys: RIGHT (5d9af60e39f89a74)
+- L127 `Shortcut { sequence: &quot;Up&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, -1) }`; keys: UP (ac38d5da39cadc2c)
+- L128 `Shortcut { sequence: &quot;Down&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, 1) }`; keys: DOWN (abb182f2815990bf)
+- L129 `Shortcut { sequence: &quot;Shift+Left&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(-10, 0) }`; keys: SHIFT+LEFT (371889a482f6d35b)
+- L130 `Shortcut { sequence: &quot;Shift+Right&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(10, 0) }`; keys: SHIFT+RIGHT (cc353e5ee030ac2c)
+- L131 `Shortcut { sequence: &quot;Shift+Up&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, -10) }`; keys: SHIFT+UP (41d9522ac8888542)
+- L132 `Shortcut { sequence: &quot;Shift+Down&quot;; enabled: root.nudging; onActivated: GlobalStates.desktopWidgetNudge(0, 10) }`; keys: SHIFT+DOWN (eb76d4a1a9d60967)
+- L133 `Shortcut {`; keys: dynamic (12331fb4b70a75af)
+- L134 `sequences: [StandardKey.Delete, &quot;Backspace&quot;]`; keys: BACKSPACE (30b9f26f4088896d)
 
 ### qml/inir/modules/iris/equalizer/IrisEqualizerPanel.qml
 
@@ -836,18 +825,8 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/modules/iris/lock/IrisLockRehearsal.qml
 
-- L50 `Shortcut {`; keys: dynamic (816ece73b85796f3)
-- L51 `sequence: &quot;Escape&quot;`; keys: ESCAPE (657c801b4035ca66)
-
-### qml/inir/modules/iris/orbit/IrisOrbit.qml
-
-- L285 `Shortcut {`; keys: dynamic (2f4b3e53784f4d36)
-- L286 `sequence: &quot;Escape&quot;`; keys: ESCAPE (c7056d58f94e8b65)
-
-### qml/inir/modules/iris/palette/IrisPalette.qml
-
-- L324 `Shortcut {`; keys: dynamic (b8328fb2bf6b9f54)
-- L325 `sequence: &quot;Escape&quot;`; keys: ESCAPE (1d6a3f778784a177)
+- L52 `Shortcut {`; keys: dynamic (816ece73b85796f3)
+- L53 `sequence: &quot;Escape&quot;`; keys: ESCAPE (657c801b4035ca66)
 
 ### qml/inir/modules/iris/preview/scenes/TextureScene.qml
 
@@ -855,35 +834,31 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/modules/iris/prism/PrismPanel.qml
 
-- L52 `Shortcut { sequences: [&quot;Ctrl+Z&quot;]; enabled: root.active &amp;&amp; IrisOptions.canUndo; onActivated: IrisOptions.undo() }`; keys: CTRL+Z (4f41d0b4f0f57e55)
-- L53 `Shortcut { sequences: [&quot;Ctrl+Shift+Z&quot;, &quot;Ctrl+Y&quot;]; enabled: root.active &amp;&amp; IrisOptions.canRedo; onActivated: IrisOptions.redo() }`; keys: CTRL+SHIFT+Z / CTRL+Y (cfa21b39bc181050)
+- L68 `Shortcut { sequences: [&quot;Ctrl+Z&quot;]; enabled: root.active &amp;&amp; IrisOptions.canUndo; onActivated: IrisOptions.undo() }`; keys: CTRL+Z (4f41d0b4f0f57e55)
+- L69 `Shortcut { sequences: [&quot;Ctrl+Shift+Z&quot;, &quot;Ctrl+Y&quot;]; enabled: root.active &amp;&amp; IrisOptions.canRedo; onActivated: IrisOptions.redo() }`; keys: CTRL+SHIFT+Z / CTRL+Y (cfa21b39bc181050)
 
 ### qml/inir/modules/iris/session/IrisSessionScreen.qml
 
-- L72 `Shortcut {`; keys: dynamic (36cef806055845ac)
-- L74 `sequences: [StandardKey.Cancel]`; keys: dynamic (f0d6fa3c6efedefb)
+- L74 `Shortcut {`; keys: dynamic (36cef806055845ac)
+- L76 `sequences: [StandardKey.Cancel]`; keys: dynamic (f0d6fa3c6efedefb)
 
 ### qml/inir/modules/iris/settings/IrisSettings.qml
 
-- L699 `Shortcut {`; keys: dynamic (0f18e7af43f1abe2)
-- L700 `sequence: &quot;Escape&quot;`; keys: ESCAPE (94293e7e01bcbe78)
-- L713 `Shortcut { sequence: &quot;Ctrl+F&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: searchField.forceActiveFocus() }`; keys: CTRL+F (1ea66530a561e863)
-- L715 `Shortcut { sequences: [&quot;Ctrl+Z&quot;]; enabled: GlobalStates.settingsOverlayOpen &amp;&amp; IrisOptions.canUndo; onActivated: IrisOptions.undo() }`; keys: CTRL+Z (c35d9b69c9c22c57)
-- L716 `Shortcut { sequences: [&quot;Ctrl+Shift+Z&quot;, &quot;Ctrl+Y&quot;]; enabled: GlobalStates.settingsOverlayOpen &amp;&amp; IrisOptions.canRedo; onActivated: IrisOptions.redo() }`; keys: CTRL+SHIFT+Z / CTRL+Y (40983ad3e0548c18)
-- L770 `Shortcut { sequence: &quot;Ctrl+Down&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(1) }`; keys: CTRL+DOWN (54b1b8e836945818)
-- L771 `Shortcut { sequence: &quot;Ctrl+Up&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(-1) }`; keys: CTRL+UP (4bb6eb6a81a3b1a9)
-- L772 `Shortcut { sequences: [&quot;Alt+Left&quot;, &quot;Ctrl+[&quot;]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goBack() }`; keys: ALT+LEFT / CTRL+[ (51e313500ca617bc)
-- L773 `Shortcut { sequences: [&quot;Alt+Right&quot;, &quot;Ctrl+]&quot;]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goForward() }`; keys: ALT+RIGHT (95cb0613606046f9)
+- L707 `Shortcut {`; keys: dynamic (0f18e7af43f1abe2)
+- L708 `sequence: &quot;Escape&quot;`; keys: ESCAPE (94293e7e01bcbe78)
+- L721 `Shortcut { sequence: &quot;Ctrl+F&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: searchField.forceActiveFocus() }`; keys: CTRL+F (1ea66530a561e863)
+- L723 `Shortcut { sequences: [&quot;Ctrl+Z&quot;]; enabled: GlobalStates.settingsOverlayOpen &amp;&amp; IrisOptions.canUndo; onActivated: IrisOptions.undo() }`; keys: CTRL+Z (c35d9b69c9c22c57)
+- L724 `Shortcut { sequences: [&quot;Ctrl+Shift+Z&quot;, &quot;Ctrl+Y&quot;]; enabled: GlobalStates.settingsOverlayOpen &amp;&amp; IrisOptions.canRedo; onActivated: IrisOptions.redo() }`; keys: CTRL+SHIFT+Z / CTRL+Y (40983ad3e0548c18)
+- L778 `Shortcut { sequence: &quot;Ctrl+Down&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(1) }`; keys: CTRL+DOWN (54b1b8e836945818)
+- L779 `Shortcut { sequence: &quot;Ctrl+Up&quot;; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.stepSection(-1) }`; keys: CTRL+UP (4bb6eb6a81a3b1a9)
+- L780 `Shortcut { sequences: [&quot;Alt+Left&quot;, &quot;Ctrl+[&quot;]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goBack() }`; keys: ALT+LEFT / CTRL+[ (51e313500ca617bc)
+- L781 `Shortcut { sequences: [&quot;Alt+Right&quot;, &quot;Ctrl+]&quot;]; enabled: GlobalStates.settingsOverlayOpen; onActivated: root.goForward() }`; keys: ALT+RIGHT (95cb0613606046f9)
 
 ### qml/inir/modules/iris/sidebar/IrisSidebar.qml
 
-- L151 `Shortcut {`; keys: dynamic (8217c1b5314d2d1e)
-- L152 `sequence: &quot;Escape&quot;`; keys: ESCAPE (d4dc6fa465cc94d3)
-- L156 `Shortcut { sequence: &quot;Ctrl+E&quot;; enabled: root.open; onActivated: root.editing = !root.editing }`; keys: CTRL+E (dbb8f9ac2ded577d)
-
-### qml/inir/modules/iris/stage/IrisStage.qml
-
-- L1879 `Shortcut { sequence: &quot;Escape&quot;; enabled: root.cardOpen; onActivated: root.closeCard() }`; keys: ESCAPE (1f7bd1491f374e8c)
+- L162 `Shortcut {`; keys: dynamic (8217c1b5314d2d1e)
+- L163 `sequence: &quot;Escape&quot;`; keys: ESCAPE (d4dc6fa465cc94d3)
+- L167 `Shortcut { sequence: &quot;Ctrl+E&quot;; enabled: root.open; onActivated: root.editing = !root.editing }`; keys: CTRL+E (dbb8f9ac2ded577d)
 
 ### qml/inir/modules/iris/studio/IrisStudio.qml
 
@@ -895,15 +870,9 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/modules/iris/wallpaper/IrisWallpaperPicker.qml
 
-- L86 `Shortcut {`; keys: dynamic (50cab1605d96ec4a)
-- L87 `sequence: &quot;Escape&quot;`; keys: ESCAPE (9dcd578fd9cfd820)
-- L91 `Shortcut { sequence: &quot;Alt+Left&quot;; enabled: root.morphOpen &amp;&amp; engine.source === &quot;library&quot; &amp;&amp; engine.canGoBack; onActivated: engine.goBack() }`; keys: ALT+LEFT (96e5075f2ad8a166)
-- L92 `Shortcut { sequence: &quot;Alt+Right&quot;; enabled: root.morphOpen &amp;&amp; engine.source === &quot;library&quot; &amp;&amp; engine.canGoForward; onActivated: engine.goForward() }`; keys: ALT+RIGHT (3681acf017fe7d9b)
-- L93 `Shortcut { sequence: &quot;Alt+Up&quot;; enabled: root.morphOpen &amp;&amp; engine.source === &quot;library&quot;; onActivated: engine.goUp() }`; keys: ALT+UP (b14273ab208ec7c5)
-
-### qml/inir/modules/iris/wallpaper/WallpaperEngine.qml
-
-- L817 `+ &#x27;echo &quot;total $(curl -sIL -A &quot;$4&quot; &quot;$3&quot; \| tr -d &quot;\\r&quot; \| awk \&#x27;tolower($1)==&quot;content-length:&quot; { n = $2 } END { print n + 0 }\&#x27;)&quot;; &#x27;`; keys: dynamic (665702de48b9ddaf)
+- L102 `Shortcut { sequence: &quot;Alt+Left&quot;; enabled: root.morphOpen &amp;&amp; engine.source === &quot;library&quot; &amp;&amp; engine.canGoBack; onActivated: engine.goBack() }`; keys: ALT+LEFT (96e5075f2ad8a166)
+- L103 `Shortcut { sequence: &quot;Alt+Right&quot;; enabled: root.morphOpen &amp;&amp; engine.source === &quot;library&quot; &amp;&amp; engine.canGoForward; onActivated: engine.goForward() }`; keys: ALT+RIGHT (3681acf017fe7d9b)
+- L104 `Shortcut { sequence: &quot;Alt+Up&quot;; enabled: root.morphOpen &amp;&amp; engine.source === &quot;library&quot;; onActivated: engine.goUp() }`; keys: ALT+UP (b14273ab208ec7c5)
 
 ### qml/inir/modules/livePins/LivePinFramer.qml
 
@@ -986,3 +955,21 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/inir/services/deferred/PackageSearch.qml
 
 - L359 `IpcHandler {`; keys: dynamic (68ab05ba53204dce)
+
+### qml/inir/modules/iris/edit/IrisEditBar.qml
+
+- L147 `Shortcut { sequences: [&quot;Ctrl+Z&quot;]; enabled: root.present; onActivated: IrisEditHistory.undo() }`; keys: CTRL+Z (63dc712445e461c0)
+- L148 `Shortcut { sequences: [&quot;Ctrl+Shift+Z&quot;, &quot;Ctrl+Y&quot;]; enabled: root.present; onActivated: IrisEditHistory.redo() }`; keys: CTRL+SHIFT+Z / CTRL+Y (caba21147525a92a)
+
+### qml/inir/modules/iris/edit/IrisEditStage.qml
+
+- L135 `+ &#x27; L ${x + w} ${y + h - c} A ${c} ${c} 0 0 1 ${x + w - c} ${y + h}&#x27;`; keys: dynamic (fc0726fb1814817d)
+- L136 `+ &#x27; L ${x + c} ${y + h} A ${c} ${c} 0 0 1 ${x} ${y + h - c}&#x27;`; keys: dynamic (e02b303fc7f2240e)
+- L137 `+ &#x27; L ${x} ${y + c} A ${c} ${c} 0 0 1 ${x + c} ${y} Z&#x27;`; keys: dynamic (517e12c1c9494b83)
+- L142 `+ &#x27; C ${x + w - q + s} ${y} ${x + w} ${y + q - s} ${x + w} ${y + q}&#x27;`; keys: dynamic (ad2e973265e44e2a)
+- L143 `+ &#x27; L ${x + w} ${y + h - q}&#x27;`; keys: dynamic (ed381911927b3762)
+- L144 `+ &#x27; C ${x + w} ${y + h - q + s} ${x + w - q + s} ${y + h} ${x + w - q} ${y + h}&#x27;`; keys: dynamic (f747d3a17c87a535)
+- L145 `+ &#x27; L ${x + q} ${y + h}&#x27;`; keys: dynamic (325bab086cbee9b0)
+- L146 `+ &#x27; C ${x + q - s} ${y + h} ${x} ${y + h - q + s} ${x} ${y + h - q}&#x27;`; keys: dynamic (299fcbd78df5cc95)
+- L147 `+ &#x27; L ${x} ${y + q}&#x27;`; keys: dynamic (aa7e21fa57f0b355)
+- L148 `+ &#x27; C ${x} ${y + q - s} ${x + q - s} ${y} ${x + q} ${y} Z&#x27;`; keys: dynamic (38522f7b6df02d0e)

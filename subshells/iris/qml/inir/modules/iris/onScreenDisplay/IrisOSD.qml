@@ -87,7 +87,7 @@ Scope {
     }
 
     readonly property real value: root.kind === "brightness"
-        ? (root.brightnessMonitor?.brightness ?? 0)
+        ? (root.brightnessMonitor?.ready ? root.brightnessMonitor.brightness : NaN)
         : root.kind === "mic"
             ? Math.max(0, Math.min(1, Audio.micVolume ?? 0))
             : Math.max(0, Math.min(1, Audio.value ?? 0))

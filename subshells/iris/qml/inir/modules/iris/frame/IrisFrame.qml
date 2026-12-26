@@ -22,6 +22,10 @@ QtObject {
     })
     readonly property var surround: Config.options?.iris?.surround ?? ({})
     readonly property real d: IrisStyle.density
+    // Rin draws the field itself (rin-glass-shape-v1, sent by qs-rs beside FieldRegion): its glass and lens follow the
+    // field's own bodies, necks and band, so nothing here bends to fit a compositor's guess.
+    readonly property bool rinField: CompositorService.isRin
+        && SystemInfo.runtimeHas(["field-region", "field-corners", "glass-shape"])
 
     // Bodies of Places that meet the frame, keyed by owner ({ screen, shapes }): the chassis of that
     // output draws them in its field, so the join, the shadow and the compositor blur are the frame's own.
@@ -283,6 +287,32 @@ QtObject {
     readonly property real bodyMargin: Math.round(8 * root.d)
     readonly property string placementMode: String(root.theme?.placement ?? "auto")
 
+    function feedbackPlacement(card, width, height, screenWidth, screenHeight, screen) {
+        const gap = Math.max(root.bodyAir, root.bodyMargin)
+        const left = root.safeInset("left", screen) + gap
+        const top = root.safeInset("top", screen) + gap
+        const right = screenWidth - root.safeInset("right", screen) - gap
+        const bottom = screenHeight - root.safeInset("bottom", screen) - gap
+        if (width <= 0 || height <= 0 || right - left < width || bottom - top < height) return null
+        const obstacles = (root.surfaces[screen] ?? []).concat(Object.keys(root.openBodies)
+            .filter(key => key !== "card:" + screen && root.openBodies[key].screen === screen)
+            .map(key => root.openBodies[key]), [card])
+        const clamp = (v, lo, hi) => Math.round(Math.max(lo, Math.min(hi, v)))
+        const cx = card.x + card.width / 2, cy = card.y + card.height / 2
+        const x = clamp(cx - width / 2, left, right - width)
+        const y = clamp(cy - height / 2, top, bottom - height)
+        const below = { x, y: Math.ceil(card.y + card.height + gap), side: "below" }
+        const above = { x, y: Math.floor(card.y - height - gap), side: "above" }
+        const after = { x: Math.ceil(card.x + card.width + gap), y, side: "right" }
+        const before = { x: Math.floor(card.x - width - gap), y, side: "left" }
+        const candidates = (cy <= screenHeight / 2 ? [below, above] : [above, below])
+            .concat(cx <= screenWidth / 2 ? [after, before] : [before, after])
+        return candidates.find(p => p.x >= left && p.y >= top && p.x + width <= right && p.y + height <= bottom
+            && !obstacles.some(b => b && b.width > 0 && b.height > 0
+                && p.x < b.x + b.width + gap && p.x + width + gap > b.x
+                && p.y < b.y + b.height + gap && p.y + height + gap > b.y)) ?? null
+    }
+
     function place(origin: var, width: real, height: real, screenWidth: real, screenHeight: real, radius: real, avoid: var, air: real, screen: string): var {
         if (!origin) return { sideways: false, towardsLeft: false, towardsUp: false, x: (screenWidth - width) / 2, y: (screenHeight - height) / 2 }
         const ob = origin.obstacle ?? origin
@@ -391,6 +421,28 @@ QtObject {
     // The fillet a body melted into a wall draws there: the field's polynomial smooth union of two perpendicular edges
     // bulges k/4 along the diagonal, which is a circular fillet of radius k / (4·(1 − 1/√2)).
     function filletRadius(fuse: real): real { return fuse / (4 * (1 - Math.SQRT1_2)) }
+    // On Rin the compositor draws the glass, and a body welded to the frame is one lens with the band there: square where
+    // it meets the band, its fillets as round as its far corners (Rin's joined glass). The field joins it with that fillet,
+    // and the blur region hands Rin the body squared to the band, so blur, lens and painted edge are one silhouette.
+    // { wall, far, fuse } for such a body (at ox, oy in a scene width × height), else null.
+    readonly property bool rinGlass: CompositorService.isRin && IrisStyle.glassCompositor
+    function rinWeld(body: var, ox: real, oy: real, width: real, height: real): var {
+        if (!root.rinGlass || !body || !(body.width > 0) || !(body.height > 0)) return null
+        const joins = !body.joins ? [] : Array.isArray(body.joins) ? body.joins : [body.joins]
+        const wantsFrame = joins.includes("frame")
+        const x = body.x + ox, y = body.y + oy
+        const wall = side => root.framed ? root.wallOn(side) : 0
+        const gaps = { top: y - wall("top"), bottom: height - wall("bottom") - y - body.height,
+            left: x - wall("left"), right: width - wall("right") - x - body.width }
+        const side = root.edges.reduce((a, k) => gaps[k] < gaps[a] ? k : a, "top")
+        const limit = wantsFrame ? Math.max(1, Number(body.fuse ?? IrisStyle.fuse)) : 2
+        if (gaps[side] > limit) return null
+        if (!wantsFrame && root.framed) return null
+        const c = root.cornersOf(body)
+        const far = side === "top" ? Math.max(c.bl, c.br) : side === "bottom" ? Math.max(c.tl, c.tr)
+            : side === "left" ? Math.max(c.tr, c.br) : Math.max(c.tl, c.bl)
+        return { wall: side, far: far, fuse: far * 4 * (1 - Math.SQRT1_2) }
+    }
     // How each corner of a body near the frame nests ({ tl, tr, bl, br }): the corner that faces the frame's own corner, or
     // the fillet of what stands on the wall beside it (its opener or any surface in `beside`), takes that curve less the air
     // between them; the others keep `radius`.

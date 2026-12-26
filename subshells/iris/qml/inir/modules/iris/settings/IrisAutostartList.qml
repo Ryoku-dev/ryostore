@@ -301,7 +301,7 @@ ColumnLayout {
         Rectangle {
             anchors.fill: parent
             radius: IrisStyle.radiusRow
-            color: row.containsMouse ? IrisStyle.fillQuiet : "transparent"
+            color: row.containsMouse ? IrisStyle.quietHover : "transparent"
         }
         Item {
             id: rowMark

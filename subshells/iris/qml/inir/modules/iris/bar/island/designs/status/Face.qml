@@ -38,7 +38,7 @@ Item {
         : root.carry === "headset" && root.level <= 0.2 ? IrisStyle.danger
         : Battery.isCharging && root.carry === "battery" ? IrisStyle.identity.green : IrisStyle.text
     readonly property string pillText: root.carry === "battery" || root.carry === "headset" ? String(Math.round(root.level * 100))
-        : root.carry === "sky" ? Math.round(parseFloat(String(Weather.data.temp))) + "°"
+        : root.carry === "sky" ? Weather.withRain(Math.round(parseFloat(String(Weather.data.temp))) + "°", true)
         : String(DateTime.clock.date.getDate())
     readonly property string lead: root.carry === "headset" ? "headphones"
         : root.carry === "sky" ? (Icons.getWeatherIcon(Weather.data.wCode, Weather.isNightNow()) ?? "cloud")

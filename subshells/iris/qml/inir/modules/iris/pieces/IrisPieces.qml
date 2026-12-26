@@ -8,6 +8,7 @@ import inir.services
 import inir.services.deferred
 import inir.modules.iris.state
 import inir.modules.common
+import inir.modules.common.functions
 import inir.modules.iris.frame
 import inir.modules.iris.style
 import shell.services as Ryoku
@@ -26,7 +27,7 @@ QtObject {
             "right-top": "Down from top right", "right-bottom": "Up from bottom right" }
         const choices = withIsland ? [{ label: "Island", value: "island" }] : []
         for (const zone of root.zones) choices.push({ label: labels[zone], value: zone })
-        choices.push({ label: "Free", value: "free" })
+        choices.push({ label: "Free placement", value: "free" })
         return choices
     }
 
@@ -47,26 +48,26 @@ QtObject {
         { id: "weather", label: "Weather", description: "The sky now; its card holds the details.", card: true },
         { id: "notifications", label: "Notifications", description: "A count of unread notifications; its card lists them.", card: true },
         { id: "controls", label: "Controls", description: "Opens the Control Center out of the bubble.", card: false },
-        { id: "sound", label: "Sound", description: "Output level as a ring; scroll to change it. Its card holds devices and apps.", card: true },
-        { id: "mic", label: "Microphone", description: "Input level as a ring; scroll to change it. Its card holds the inputs.", card: true },
+        { id: "sound", label: "Sound", description: "Volume as a ring; scroll to change it.", card: true },
+        { id: "mic", label: "Microphone", description: "Mic level as a ring; scroll to change it.", card: true },
         { id: "equalizer", label: "Equalizer", description: "The active curve at a glance; opens Shima's full ten-band equalizer.", card: false,
             keywords: ["equalizer", "ecualizador", "eq", "sound", "sonido", "audio", "bass", "graves", "treble", "preset", "presets", "preajuste"] },
         { id: "tools", label: "Timers", description: "Countdown presets, Focus and the stopwatch.", card: true },
         { id: "media", label: "Now playing", description: "The cover while something plays; opens its card.", card: true },
-        { id: "visualizer", label: "Visualizer", description: "What plays, drawn as it sounds: capsules, a rising equalizer, dots, a wave or a ring. Its look is in Now Playing; it opens the player's card.", card: true,
+        { id: "visualizer", label: "Visualizer", description: "What plays, drawn as it sounds.", card: true,
             keywords: ["visualizer", "visualiser", "cava", "spectrum", "equalizer", "ecualizador", "bars", "barras", "wave", "onda", "audio", "music", "musica"] },
         { id: "tray", label: "Tray", description: "The apps running in the tray, as their icons or a count.", card: true },
-        { id: "calendar", label: "Calendar", description: "Today's weekday over the date; its card holds the month and what is coming up.", card: true },
+        { id: "calendar", label: "Calendar", description: "Today's day and date; its card holds the month.", card: true },
         { id: "clock", label: "Clock", description: "An analog face; opens the Desktop page.", card: false },
-        { id: "battery", label: "Battery", description: "Charge as a ring that turns orange and red as it runs low; a bolt while charging.", card: false },
+        { id: "battery", label: "Battery", description: "Charge as a ring; a bolt while charging.", card: false },
         { id: "focus", label: "Do Not Disturb", description: "A moon that silences notifications with a tap.", card: false },
-        { id: "awake", label: "Stay awake", description: "A cup that keeps the screen on and the machine up while it is full.", card: false, keywords: ["caffeine", "coffee", "idle", "inhibit", "awake", "despierto", "cafe"] },
+        { id: "awake", label: "Stay awake", description: "A cup that keeps the screen on while full.", card: false, keywords: ["caffeine", "coffee", "idle", "inhibit", "awake", "despierto", "cafe"] },
         { id: "nightLight", label: "Night light", description: "Warms the screen for the evening with a tap.", card: false, keywords: ["night", "light", "warm", "blue light", "sunset", "noche", "luz nocturna"] },
         { id: "capture", label: "Screenshot", description: "Grab a part of the screen with a tap.", card: false, keywords: ["screenshot", "capture", "snip", "region", "captura"] },
         { id: "keyboard", label: "Keyboard layout", description: "The layout you type with; a tap moves to the next one.", card: false, keywords: ["keyboard", "layout", "language", "teclado", "idioma"] },
         { id: "wallpaper", label: "Wallpaper", description: "Your wallpaper in a drop; a tap opens the picker.", card: false, keywords: ["wallpaper", "background", "fondo", "picker"] },
         { id: "power", label: "Power", description: "Lock, sleep, restart or shut down.", card: false, keywords: ["power", "shutdown", "restart", "logout", "session", "apagar"] },
-        { id: "network", label: "Network", description: "The link you are on as a signal arc; its card holds the networks.", card: true },
+        { id: "network", label: "Network", description: "Your connection; its card holds the networks.", card: true },
         { id: "bluetooth", label: "Bluetooth", description: "What is connected; its card holds the devices.", card: true },
         { id: "vitals", label: "Vitals", description: "The load as a ring; its card holds processor, memory, heat and disk.", card: true },
         { id: "workspaces", label: "Workspaces", description: "This output's workspaces; tap for Overview or a workspace card.", card: true },
@@ -132,6 +133,7 @@ QtObject {
     property var focusTime: ({})
     readonly property Connections focusSeen: Connections {
         target: ScreenTime
+        enabled: IrisState.worn
         function onRangeLoaded(days: int, data: var): void {
             if (days !== 30) return
             const seconds = {}
@@ -144,7 +146,7 @@ QtObject {
     }
     readonly property Timer focusRead: Timer {
         interval: 3000
-        running: ScreenTime.enabled
+        running: IrisState.worn && ScreenTime.enabled
         onTriggered: ScreenTime.requestDays(30)
     }
     readonly property var musicApp: {
@@ -214,6 +216,7 @@ QtObject {
         try { root.listening = JSON.parse(root.listeningStore.text() || "{}") } catch (e) { root.listening = ({}) }
     }
     function available(id: string): bool {
+        if (id === "workspaces" && !CompositorService.isNiri) return false
         if (id === "media" || id === "visualizer") return root.hasPlayer
         if (id === "tray") return root.trayCount > 0
         if (id === "battery") return Battery.available
@@ -256,6 +259,52 @@ QtObject {
         default: return IrisStyle.accent
         }
     }
+    // The bar's groups, in the order its arrangement lists them. A piece's tonal plate takes its group's tone of the
+    // accent, so a bar reads by group and never as one colour per piece.
+    readonly property var barGroups: [
+        { id: "place", label: "Time and place", tone: 0, kinds: ["island", "workspaces", "window", "time", "clock", "calendar", "weather", "divider", "leftPanel", "rightPanel"] },
+        { id: "status", label: "Status", tone: 0.5, kinds: ["notifications", "controls", "sound", "mic", "network", "bluetooth", "vpn",
+            "battery", "keyboard", "vitals", "updates", "shellUpdate", "traffic"] },
+        { id: "tools", label: "Media and tools", tone: 1, kinds: ["media", "visualizer", "tray", "tools", "focus", "awake", "nightLight",
+            "capture", "wallpaper", "power", "anime", "watching", "dockApps"] }
+    ]
+    // Each copy keeps its own ID when the person moves or removes it. Existing unsuffixed IDs stay valid.
+    function barKind(id: string): string { return id.replace(/^(visualizer|divider):[0-9]+$/, "$1") }
+    function repeatable(kind: string): bool { return kind === "divider" || kind === "visualizer" }
+    function nextBarId(kind: string, placed: var): string {
+        if (!root.repeatable(kind) || !placed.includes(kind)) return kind
+        let copy = 2
+        while (placed.includes(kind + ":" + copy)) copy++
+        return kind + ":" + copy
+    }
+    function barGroupOf(kind: string): var { return root.barGroups.find(group => group.kinds.includes(root.barKind(kind))) ?? root.barGroups[1] }
+    function barTone(kind: string): color { return IrisStyle.toneContainer(root.barGroupOf(kind).tone) }
+    // What the bar's zones can hold beyond the extras: the Island itself, the focused window and the time as text.
+    readonly property var barOwn: [
+        { id: "divider", label: "Divider", description: "" },
+        { id: "leftPanel", label: "Focus panel", description: "Focus panel" },
+        { id: "rightPanel", label: "Today panel", description: "Today panel" },
+        { id: "traffic", label: "Traffic", description: "Network" },
+        { id: "dockApps", label: "Applications", description: "Pinned apps keep their place while open." },
+        { id: "island", label: "Island", description: "The clock and whatever is live; always on the bar." },
+        { id: "window", label: "Current window", description: "The focused window's app and title." },
+        { id: "time", label: "Time", description: "The time as text; the Island then rests without its clock." }
+    ]
+    function barLabel(kind: string): string { return root.barOwn.find(piece => piece.id === root.barKind(kind))?.label ?? root.labelOf(root.barKind(kind)) }
+    // The glyph that names a piece in a list (Edit Mode's library, the bar's arrangement): the one chosen for it, else
+    // its own. A list keeps it still; the bar's face may turn with the piece's state.
+    readonly property var listGlyphs: ({ divider: "horizontal_distribute", leftPanel: "left_panel_open", rightPanel: "right_panel_open", traffic: "network_check", dockApps: "apps", island: "pill", window: "select_window", time: "nest_clock_farsight_digital",
+        weather: "wb_sunny", notifications: "notifications", controls: "tune", sound: "volume_up", mic: "mic", tools: "timer",
+        media: "play_circle", visualizer: "graphic_eq", tray: "widgets", calendar: "calendar_month", clock: "schedule",
+        battery: "battery_full", focus: "bedtime", awake: "coffee", nightLight: "nightlight", capture: "screenshot_region",
+        keyboard: "keyboard", wallpaper: "wallpaper", power: "power_settings_new", network: "wifi", bluetooth: "bluetooth",
+        vitals: "monitoring", workspaces: "grid_view", updates: "deployed_code_update", vpn: "vpn_lock",
+        shellUpdate: "rocket_launch", anime: "live_tv", watching: "resume" })
+    function listGlyph(kind: string): string {
+        const base = root.barKind(kind)
+        const chosen = root.chosenGlyph(base)
+        return chosen.length > 0 ? chosen : String(root.listGlyphs[base] ?? "circle")
+    }
     function dependencyHint(id: string): string {
         if (id === "watching" && !(AnimeWatch.enabled && AnimeWatch.detected)) return ""
         return root.available(id) ? "" : String(root.dependencyHints[id] ?? "")
@@ -268,7 +317,7 @@ QtObject {
         "awake", "nightLight", "capture", "power"]
     readonly property var icons: Config.options?.iris?.pieces?.icons ?? []
     function defaultGlyph(kind: string): string {
-        if (kind === "controls") return Network.wifiEnabled ? "wifi" : "tune"
+        if (kind === "controls") return "tune"
         if (kind === "tools") return "timer"
         if (kind === "focus") return "bedtime"
         if (kind === "notifications") return "notifications"
@@ -288,7 +337,8 @@ QtObject {
         return String(root.icons.find(entry => entry && entry.kind === kind)?.glyph ?? "")
     }
     function glyphOf(kind: string, stateGlyph: string): string {
-        const chosen = root.chosenGlyph(kind)
+        const base = root.barKind(kind)
+        const chosen = root.chosenGlyph(base)
         if (chosen.length > 0) return chosen
         const state = String(stateGlyph ?? "")
         return state.length > 0 ? state : root.defaultGlyph(kind)
@@ -384,7 +434,11 @@ QtObject {
     // floating switch left on: a piece listed there is carried by the Island and its floating bubble is not drawn
     // (a list and a switch both on had left three pieces on the frame while Settings showed them in the Island).
     function listedOnIsland(id: string): bool {
-        return Array.from(Config.options?.iris?.bar?.pieces ?? []).map(entry => String(entry)).includes(id)
+        const bar = Config.options?.iris?.bar ?? ({})
+        const upright = ["left", "right"].includes(String(bar.position ?? "top"))
+        const zoned = bar.layout === "full" || !upright && ["pods", "menubar"].includes(String(bar.layout))
+        if (zoned && [bar.fullStart, bar.fullCenter, bar.fullEnd].some(list => Array.from(list ?? []).includes(id))) return true
+        return Array.from(bar.pieces ?? []).map(entry => String(entry)).includes(id)
     }
     function floats(options: var, id: string): bool {
         const extra = options?.extras?.[id]

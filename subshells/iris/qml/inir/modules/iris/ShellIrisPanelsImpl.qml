@@ -7,22 +7,15 @@ import inir.services
 import inir.modules.common
 import inir.modules.cheatsheet
 import inir.modules.ii.overlay
-import inir.modules.iris.notificationPopup
 import inir.modules.iris.onScreenDisplay
-import inir.modules.iris.session
 import inir.modules.iris.style
-import inir.modules.iris.pieces
-import inir.modules.iris.settings
-import inir.modules.iris.studio
 import inir.modules.iris.equalizer
 import inir.modules.iris.polkit
 import inir.modules.iris.sidebar
 import inir.modules.iris.lock
 import inir.modules.iris.orbit
-import inir.modules.iris.osk
 import inir.modules.iris.state
 import inir.modules.iris.frame
-import inir.modules.iris.prism
 import inir.modules.background.widgets
 import inir.modules.livePins
 import shell.services as Ryoku
@@ -50,13 +43,14 @@ Item {
         property bool requireEnabledPanel: true
         property int closeGraceMs: IrisStyle.revealDuration + 30
         // A panel is built when it opens and let go a while after it closes: reopened within `keepMs` it only shows
-        // again. Built at idle and kept for good (10-26), Settings, both sidebars and the overlay held ~16k objects and
+        // again. Each names its file by `source`, never an inline `component:`, so its types compile on first open
+        // rather than with this file. Built at idle and kept for good (10-26), Settings, both sidebars and the overlay held ~16k objects and
         // ~160 MB from start on a shell that never opened them.
         property bool keep: false
         property int keepMs: 60000
         property bool resident: open
         property Timer closeGrace: Timer {
-            interval: loader.keep ? Math.max(loader.closeGraceMs, loader.keepMs) : loader.closeGraceMs
+            interval: loader.keep && !MemoryPressureService.over ? Math.max(loader.closeGraceMs, loader.keepMs) : loader.closeGraceMs
             onTriggered: loader.resident = loader.open
         }
         readonly property bool enabledPanel: Config.ready
@@ -68,6 +62,8 @@ Item {
                 closeGrace.stop()
                 resident = true
             } else {
+                // Also while a background load is still pending: dropping `resident` then and reopening started a
+                // second load, and the first finished into a window nobody held, shown with every later open.
                 closeGrace.restart()
             }
         }
@@ -140,7 +136,7 @@ Item {
         open: GlobalStates.sidebarLeftOpen
         extraCondition: root.barPanels && (Config.options?.iris?.sidebars?.left?.enable ?? true)
         closeGraceMs: IrisStyle.settleDuration + 80
-        component: IrisSidebar { side: "left" }
+        source: "./sidebar/IrisSidebarLeft.qml"
     }
 
     OnDemandPanelLoader {
@@ -149,7 +145,7 @@ Item {
         open: GlobalStates.sidebarRightOpen
         extraCondition: root.barPanels && (Config.options?.iris?.sidebars?.right?.enable ?? true)
         closeGraceMs: IrisStyle.settleDuration + 80
-        component: IrisSidebar { side: "right" }
+        source: "./sidebar/IrisSidebarRight.qml"
     }
 
     OnDemandPanelLoader {
@@ -163,7 +159,17 @@ Item {
             && (!RyokuRuntime.barActive || !(Config.options?.enabledPanels ?? []).includes("irisBar")
                 || (GameMode.hasFullscreenOnOutput(GlobalStates.focusedScreen?.name ?? "") && !CompositorService.overviewOpen
                     && (Config.options?.iris?.notifications?.fullscreen ?? true)))
-        component: IrisNotificationPopup {}
+        source: "./notificationPopup/IrisNotificationPopup.qml"
+    }
+
+    // The rest screen: the base says when (Idle), iRiS draws it. The welcome at startup is the plugin.json part
+    // `greeting`: the base builds it first, before these.
+    OnDemandPanelLoader {
+        identifier: "irisRest"
+        requireEnabledPanel: false
+        open: GlobalStates.restOpen
+        closeGraceMs: 260
+        source: "./screens/IrisRest.qml"
     }
 
     OnDemandPanelLoader {
@@ -172,7 +178,7 @@ Item {
         requireEnabledPanel: false
         open: IrisState.studioOpen
         closeGraceMs: IrisStyle.settleDuration + 120
-        component: IrisStudio {}
+        source: "./studio/IrisStudio.qml"
     }
 
     // Prism, iRiS's Settings since 11-06: every area of iRiS Settings is a page of it. Only the host in use is built.
@@ -184,7 +190,7 @@ Item {
         open: GlobalStates.settingsOverlayOpen
         extraCondition: root.barPanels && root.prismOn && !root.settingsWindowed
         closeGraceMs: IrisStyle.settleDuration + 120
-        component: PrismWindow {}
+        source: "./prism/PrismWindow.qml"
     }
     OnDemandPanelLoader {
         identifier: "irisPrismWindow"
@@ -192,7 +198,7 @@ Item {
         open: GlobalStates.settingsOverlayOpen
         extraCondition: root.barPanels && root.prismOn && root.settingsWindowed
         closeGraceMs: IrisStyle.settleDuration + 120
-        component: PrismFloating {}
+        source: "./prism/PrismFloating.qml"
     }
     OnDemandPanelLoader {
         identifier: "irisSettings"
@@ -208,7 +214,7 @@ Item {
         open: GlobalStates.settingsOverlayOpen
         extraCondition: root.barPanels && !root.prismOn && root.settingsWindowed
         closeGraceMs: IrisStyle.settleDuration + 120
-        component: IrisSettingsWindow {}
+        source: "./settings/IrisSettingsWindow.qml"
     }
 
     OnDemandPanelLoader {
@@ -243,7 +249,7 @@ Item {
         identifier: "irisSessionScreen"
         open: GlobalStates.sessionOpen
         extraCondition: root.barPanels && (Config.options?.iris?.modules?.sessionScreen ?? true)
-        component: IrisSessionScreen {}
+        source: "./session/IrisSessionScreen.qml"
     }
 
     // Ryoku: the session lock is Ryoku's (PAM, suspend protection); Shima's lock look is this item's `lockscreen`
@@ -290,7 +296,7 @@ Item {
         open: GlobalStates.oskOpen
         requireEnabledPanel: false
         closeGraceMs: IrisStyle.settleDuration + 80
-        component: IrisOnScreenKeyboard {}
+        source: "./osk/IrisOnScreenKeyboard.qml"
     }
 
     LazyLoader {
