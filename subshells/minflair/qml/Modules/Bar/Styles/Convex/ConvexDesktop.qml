@@ -1,41 +1,45 @@
 import QtQuick
-import QtQuick.Effects
 import Quickshell
 import shell.barkit as Kit
 import Ryoku.Ui.Singletons as RyokuUi
 import Quickshell.Wayland
 import "../../../../Core"
+import "../../../../Core/Components"
 import "../../../../Core/Services"
 import "../.."
 import "../../Components"
+import "../Edge"
 
 PanelWindow {
     id: root
 
     required property var notificationService
+    required property real slideProgress
     property bool isShellReady: false
     property string activeBarStyle: "convex"
     // The cached settings are read asynchronously, so barStyle still holds its
     // "convex" default for the first frames. Require settingsLoaded so the
     // convex surface (content and mask) never flashes before the saved style
     // is known.
-    readonly property bool isConvexMode: SettingsService.settingsLoaded && SettingsService.barConvexMode && !DisplayProfileService.gameModeActive
-    readonly property bool isExiting: !isConvexMode
+    readonly property bool desktopActive: SettingsService.settingsLoaded && SettingsService.usesBottomDrawer && !DisplayProfileService.gameModeActive
+    readonly property bool isExiting: !desktopActive
     property int barHeight: BarStyleConfig.barHeight("convex")
     property real animatedBarHeight: barHeight
     property int bezelSize: Constants.sizeXs
     property bool hasFullscreen: RyokuUi.Wm.outputHasFullscreen(root.screen ? root.screen.name : "")
     property real fsTransitionProg: hasFullscreen ? 0 : 1
-    readonly property bool needsFocus: root.isConvexMode && AppState.isFocusWidgetOpen && convexPanels.hasAnyDrawerOpen
+    readonly property bool needsFocus: root.desktopActive && (SettingsService.barEdgeMode
+        ? AppState.isFocusWidget(convexPanels.drawerWidget)
+        : AppState.isFocusWidgetOpen && convexPanels.hasAnyDrawerOpen)
 
-    function triggerStyleSwitch() {
-        root.activeBarStyle = SettingsService.barStyle;
-    }
-
-    WlrLayershell.layer: WlrLayer.Top
+    WlrLayershell.layer: CompositorService.isNiri && needsFocus ? WlrLayer.Overlay : WlrLayer.Top
     WlrLayershell.exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.keyboardFocus: needsFocus ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-    focusable: needsFocus
+    WlrLayershell.keyboardFocus: {
+        if (!needsFocus)
+            return WlrKeyboardFocus.None;
+
+        return CompositorService.isHyprland ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.Exclusive;
+    }
     color: "transparent"
     Component.onCompleted: {
         activeBarStyle = SettingsService.barStyle;
@@ -43,16 +47,6 @@ PanelWindow {
             isShellReady = true;
         });
     }
-    onVisibleChanged: {
-        if (visible && SettingsService.barStyle === "convex") {
-            shellFrameContainer.enableTransitionAnim = false;
-            root.activeBarStyle = "convex";
-            barContainer.switchOpacity = 1;
-            barContainer.scale = 1;
-            convexBarTranslate.y = 0;
-        }
-    }
-
     Connections {
         function onSettingsLoadedChanged() {
             if (SettingsService.settingsLoaded)
@@ -61,7 +55,9 @@ PanelWindow {
         }
 
         function onBarStyleChanged() {
-            root.triggerStyleSwitch();
+            if (SettingsService.settingsLoaded && (root.activeBarStyle === "edge" || SettingsService.barEdgeMode))
+                AppState.closeAllWidgets();
+            root.activeBarStyle = SettingsService.barStyle;
         }
 
         target: SettingsService
@@ -88,7 +84,7 @@ PanelWindow {
     ConvexExclusions {
         hasFullscreen: root.hasFullscreen
         barHeight: root.barHeight
-        bezelSize: root.bezelSize
+        bezelSize: Constants.sizeXs
         isExiting: root.isExiting
     }
 
@@ -96,13 +92,16 @@ PanelWindow {
         id: unifiedShadowGroup
 
         anchors.fill: parent
-        opacity: root.isConvexMode ? 1 : 0
-        visible: root.isConvexMode || opacity > 0.001
-        layer.enabled: HyprlandService.hyprShadow && !DisplayProfileService.gameModeActive && (SystemInfoService.powerProfile !== "power-saver")
+        opacity: root.desktopActive ? 1 : 0
+        visible: root.desktopActive || opacity > 0.001
+        // Translucent backgrounds need one composite to avoid overlapping shadows.
+        layer.enabled: visible && CompositorService.shadowsActive && Theme.bg.a < 1
+            && (root.fsTransitionProg > 0 || shellFrameContainer.visible || convexPanels.hasAnyPanelOpen)
 
         ConvexPanels {
             id: convexPanels
 
+            enabled: root.desktopActive
             z: 1
             anchors.fill: parent
             barHeight: root.barHeight
@@ -110,11 +109,22 @@ PanelWindow {
             notificationService: root.notificationService
         }
 
+        Loader {
+            id: feedback
+            anchors.fill: parent
+            z: 5
+            active: root.desktopActive && SettingsService.barEdgeMode
+            sourceComponent: EdgeFeedback {
+                notificationService: root.notificationService
+            }
+        }
+
         ConvexFrameBezel {
             id: shellFrameContainer
 
-            z: 10
-            hasFrame: true
+            // Draw the frame over the bar shadow where the two corners meet.
+            z: barContainer.z + 1
+            hasFrame: !SettingsService.barEdgeMode
             isShellReady: root.isShellReady
             barHeight: Math.round(root.animatedBarHeight)
             activeBarStyle: root.activeBarStyle
@@ -126,31 +136,24 @@ PanelWindow {
             id: barContainer
 
             property QtObject activeItem: convexLoader.item
-            property real switchOpacity: 1
 
             z: 20
             anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
+            anchors.topMargin: -(1 - root.slideProgress) * (height + Constants.sizeXs)
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: SettingsService.barEdgeMode ? Math.round(parent.width * Constants.edgeBarWidthRatio) : parent.width
             height: (activeItem && (activeItem.centerHeight || 0) > root.barHeight) ? activeItem.centerHeight : root.barHeight
             transformOrigin: Item.Top
-            opacity: root.fsTransitionProg * switchOpacity
+            opacity: root.fsTransitionProg
             visible: opacity > 0.01
-            transform: [
-                Translate {
-                    id: convexBarTranslate
-
-                    y: 0
-                }
-            ]
 
             Loader {
                 id: convexLoader
 
                 anchors.fill: parent
-                active: true
+                active: root.desktopActive || unifiedShadowGroup.opacity > 0.001
                 visible: true
-                source: "ConvexBar.qml"
+                source: SettingsService.barStyle === "island" ? "" : (SettingsService.barEdgeMode ? "../Edge/EdgeBar.qml" : "ConvexBar.qml")
                 onLoaded: {
                     if (item) {
                         item.notificationService = root.notificationService;
@@ -170,6 +173,7 @@ PanelWindow {
         }
 
         Behavior on opacity {
+            enabled: root.slideProgress === 1 && SettingsService.barStyle !== "island"
             NumberAnimation {
                 duration: Constants.animFast
                 easing.type: Easing.OutCubic
@@ -177,14 +181,7 @@ PanelWindow {
 
         }
 
-        layer.effect: MultiEffect {
-            shadowEnabled: true
-            shadowColor: Qt.rgba(Theme.shadow.r, Theme.shadow.g, Theme.shadow.b, Theme.isDark ? 1 : Math.min(1, Theme.shadow.a * 1.6))
-            blurMax: HyprlandService.hyprShadowRange
-            shadowBlur: 1
-            shadowVerticalOffset: 0
-            shadowHorizontalOffset: 0
-        }
+        layer.effect: ConvexShadow {}
 
     }
 
@@ -196,42 +193,125 @@ PanelWindow {
 
     }
 
+    // Attaching BackgroundEffect, even with a null region, overrides
+    // Hyprland's alpha-based layer rule. Only Niri needs explicit regions.
+    Binding {
+        target: CompositorService.isNiri ? root.BackgroundEffect : null
+        property: "blurRegion"
+        value: root.convexBlur
+    }
+
+    property Region convexBlur: Region {
+        readonly property var barShape: barContainer.activeItem?.blurShape
+        readonly property bool barVisible: root.desktopActive && !!barShape
+            && Theme.bg.a > 0 && barContainer.opacity >= Constants.blurFadeThreshold
+
+        EdgeBarRegion {
+            bar: barContainer
+            shown: root.desktopActive && SettingsService.barEdgeMode && barContainer.visible && Theme.bg.a > 0
+        }
+
+        // The frame is a rounded cutout. Subtract it before adding the panels.
+        Region {
+            id: frameBlur
+            readonly property bool shown: root.desktopActive && Theme.bg.a > 0 && shellFrameContainer.opacity >= Constants.blurFadeThreshold
+            readonly property real bezel: shellFrameContainer.bezelSize * shellFrameContainer.fsTransitionProg
+            readonly property real offset: shellFrameContainer.expandOffset
+            y: shellFrameContainer.y
+            width: shown ? shellFrameContainer.width : 0
+            height: shown ? shellFrameContainer.height : 0
+
+            Region {
+                intersection: Intersection.Subtract
+                x: frameBlur.bezel - frameBlur.offset
+                y: frameBlur.y - frameBlur.offset
+                width: Math.max(0, frameBlur.width - 2 * x)
+                height: Math.max(0, frameBlur.height - frameBlur.bezel + 2 * frameBlur.offset)
+                radius: shellFrameContainer.innerRadius
+            }
+        }
+        Region {
+            y: barContainer.y
+            width: convexBlur.barVisible ? root.width : 0
+            height: convexBlur.barShape?.topBezel ?? 0
+        }
+        Region {
+            y: barContainer.y
+            width: convexBlur.barVisible ? Math.max(0, (convexBlur.barShape?.leftW ?? 0) - (convexBlur.barShape?.flareWidth ?? 0)) : 0
+            height: convexBlur.barShape?.baseHeight ?? 0
+            bottomRightRadius: convexBlur.barShape?.bottomRadius ?? 0
+        }
+        Region {
+            y: barContainer.y
+            width: convexBlur.barVisible ? Math.max(0, (convexBlur.barShape?.rightW ?? 0) - (convexBlur.barShape?.flareWidth ?? 0)) : 0
+            x: root.width - width
+            height: convexBlur.barShape?.baseHeight ?? 0
+            bottomLeftRadius: convexBlur.barShape?.bottomRadius ?? 0
+        }
+        Region {
+            readonly property real flare: convexBlur.barShape?.flareWidth ?? 0
+            x: (convexBlur.barShape?.centerX ?? 0) + flare
+            y: barContainer.y
+            width: convexBlur.barVisible ? Math.max(0, (convexBlur.barShape?.centerW ?? 0) - 2 * flare) : 0
+            height: convexBlur.barShape?.centerHeight ?? 0
+            bottomLeftRadius: convexBlur.barShape?.centerBottomRadius ?? 0
+            bottomRightRadius: bottomLeftRadius
+        }
+        SidebarBlurRegion {
+            panel: convexPanels.leftBlurItem
+        }
+        SidebarBlurRegion {
+            panel: convexPanels.rightBlurItem
+        }
+        SurfaceBlurRegion {
+            surfaceItem: convexPanels.bottomBlurItem
+            cornerRadius: surfaceItem?.cornerRadius ?? 0
+        }
+    }
+
     mask: Region {
-        // Top border + Bar
+        Region {
+            item: feedback.item?.popup.visible ? feedback.item.popup : null
+        }
+        EdgeBarRegion {
+            bar: barContainer
+            shown: root.desktopActive && SettingsService.barEdgeMode && barContainer.visible
+        }
+        // Convex top border and bar
         Region {
             x: 0
-            y: 0
-            width: root.isConvexMode ? root.width : 0
-            height: root.isConvexMode ? (root.barHeight * root.fsTransitionProg) : 0
+            y: barContainer.y
+            width: root.desktopActive && SettingsService.barConvexMode ? root.width : 0
+            height: root.desktopActive ? (root.barHeight * root.fsTransitionProg) : 0
         }
 
         // Left border
         Region {
             x: 0
             y: root.barHeight * root.fsTransitionProg
-            width: root.isConvexMode ? (root.bezelSize * root.fsTransitionProg) : 0
-            height: root.isConvexMode ? root.height : 0
+            width: root.desktopActive ? (root.bezelSize * root.fsTransitionProg) : 0
+            height: root.desktopActive ? root.height : 0
         }
 
         // Right border
         Region {
             x: root.width - (root.bezelSize * root.fsTransitionProg)
             y: root.barHeight * root.fsTransitionProg
-            width: root.isConvexMode ? (root.bezelSize * root.fsTransitionProg) : 0
-            height: root.isConvexMode ? root.height : 0
+            width: root.desktopActive ? (root.bezelSize * root.fsTransitionProg) : 0
+            height: root.desktopActive ? root.height : 0
         }
 
         // Bottom border
         Region {
             x: root.bezelSize * root.fsTransitionProg
             y: root.height - (root.bezelSize * root.fsTransitionProg)
-            width: root.isConvexMode ? (root.width - (2 * root.bezelSize * root.fsTransitionProg)) : 0
-            height: root.isConvexMode ? (root.bezelSize * root.fsTransitionProg) : 0
+            width: root.desktopActive ? (root.width - (2 * root.bezelSize * root.fsTransitionProg)) : 0
+            height: root.desktopActive ? (root.bezelSize * root.fsTransitionProg) : 0
         }
 
         // Active Panels Overlay (Full Screen for Clicks/Focus)
         Region {
-            property bool isActive: root.isConvexMode && (convexPanels.hasAnyPanelOpen || convexPanels.isConvexCenterOpen)
+            property bool isActive: root.desktopActive && (convexPanels.hasAnyPanelOpen || convexPanels.isConvexCenterOpen)
 
             x: 0
             y: 0
@@ -247,7 +327,7 @@ PanelWindow {
             readonly property real cH: (root.activeBarStyle === "convex" && barContainer.activeItem) ? (barContainer.activeItem.centerHeight || 0) : 0
 
             x: isConvexExpanded ? (cX - 8) : 0
-            y: 0
+            y: barContainer.y
             width: isConvexExpanded ? (cW + 16) : 0
             height: isConvexExpanded ? (cH + 16) : 0
         }

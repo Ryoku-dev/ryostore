@@ -9,8 +9,10 @@ import "../Services"
 Item {
     id: root
 
+    readonly property alias blurItem: animContainer
     property string widgetId: ""
     property bool isOpen: false
+    property bool convexShadow: false
     property bool positionAtLeft: false
     property int cornerRadius: Constants.sizeLg * 2
     property int contentPadding: Constants.sizeLg
@@ -32,8 +34,8 @@ Item {
     property real smoothHeight: targetHeight
     property int targetWidth: preferredWidth > 0 ? preferredWidth : widgetWidth
     property real smoothWidth: targetWidth
-    property int animationDuration: HyprlandService.enableAnimations ? Constants.animExpressive : 0
-    readonly property int closeDuration: HyprlandService.enableAnimations ? Constants.animNormal : 0
+    property int animationDuration: CompositorService.shellAnimationsEnabled ? Constants.animExpressive : 0
+    readonly property int closeDuration: CompositorService.shellAnimationsEnabled ? Constants.animNormal : 0
     property color backgroundColor: Theme.bg
     property bool animateHeight: false
     property bool _visible: false
@@ -68,7 +70,7 @@ Item {
             root.widgetOpened();
         } else {
             root.widgetClosed();
-            if (!HyprlandService.enableAnimations) {
+            if (!CompositorService.shellAnimationsEnabled) {
                 root._visible = false;
                 root.fullyClosed();
             } else {
@@ -80,7 +82,8 @@ Item {
     MouseArea {
         anchors.fill: parent
         acceptedButtons: Qt.AllButtons
-        enabled: root.isOpen
+        // Edge has one shared dismissal area behind all three panels.
+        enabled: root.isOpen && !(SettingsService.barEdgeMode && root.convexShadow)
         onClicked: root.close()
     }
 
@@ -101,31 +104,26 @@ Item {
         anchors.fill: parent
         clip: true
 
+        // Keep the shadow texture at the final panel size while the edge moves.
         Item {
-            id: animContainer
-
-            readonly property real openX: root.positionAtLeft ? 0 : (_screenWidth - smoothWidth)
-            readonly property real currentWidth: Math.max(smoothWidth * bounceProgress, 0.01)
-
-            width: Math.round(currentWidth)
-            height: Math.round(smoothHeight)
-            clip: true
-            x: Math.round(root.positionAtLeft ? openX : (openX + smoothWidth - currentWidth))
-            y: root.alignTop ? Math.round(root.topOffset) : Math.round((_screenHeight - targetHeight) / 2)
-
-            MouseArea {
-                anchors.fill: parent
-                acceptedButtons: Qt.AllButtons
-            }
+            width: root.smoothWidth
+            height: animContainer.height
+            x: root.positionAtLeft ? 0 : parent.width - width
+            y: animContainer.y
+            layer.enabled: root.visible && root.convexShadow && CompositorService.shadowsActive && Theme.bg.a === 1
 
             Shape {
                 id: bg
 
-                anchors.fill: parent
+                readonly property real bezel: SettingsService.barStyle === "convex" ? 8 : 0
+                readonly property real flareX: Math.min(root.flareWidth, Math.max(0, (width - bezel) * 0.35))
+                readonly property real flareY: Math.min(root.flareHeight, Math.max(0, height * 0.25))
+                readonly property real cornerRadius: Math.min(root.cornerRadius, Math.max(0, (width - bezel - flareX) * 0.5))
+
+                width: animContainer.width
+                height: parent.height
+                x: root.positionAtLeft ? 0 : parent.width - width
                 preferredRendererType: Shape.CurveRenderer
-                layer.enabled: true
-                layer.smooth: true
-                layer.samples: 4
 
                 ShapePath {
                     strokeWidth: 0
@@ -136,13 +134,13 @@ Item {
                         path: {
                             let w = bg.width;
                             let h = bg.height;
-                            let tb = (SettingsService.barStyle === "convex") ? 8 : 0;
+                            let tb = bg.bezel;
                             if (w <= tb || h <= 0)
                                 return "";
 
-                            let maxFw = Math.min(root.flareWidth, Math.max(0, (w - tb) * 0.35));
-                            let maxFh = Math.min(root.flareHeight, Math.max(0, h * 0.25));
-                            let maxR = Math.min(root.cornerRadius, Math.max(0, (w - tb - maxFw) * 0.5));
+                            let maxFw = bg.flareX;
+                            let maxFh = bg.flareY;
+                            let maxR = bg.cornerRadius;
                             let k = maxR * 0.552285;
                             let kf = maxFw * 0.552285;
                             let kh = maxFh * 0.552285;
@@ -176,6 +174,33 @@ Item {
 
             }
 
+            layer.effect: ConvexShadow {
+            }
+
+        }
+
+        Item {
+            id: animContainer
+
+            readonly property bool positionAtLeft: root.positionAtLeft
+            readonly property alias bezel: bg.bezel
+            readonly property alias flareX: bg.flareX
+            readonly property alias flareY: bg.flareY
+            readonly property alias cornerRadius: bg.cornerRadius
+            readonly property real openX: root.positionAtLeft ? 0 : (_screenWidth - smoothWidth)
+            readonly property real currentWidth: Math.max(smoothWidth * bounceProgress, 0.01)
+
+            width: Math.round(currentWidth)
+            height: Math.round(smoothHeight)
+            clip: true
+            x: Math.round(root.positionAtLeft ? openX : (openX + smoothWidth - currentWidth))
+            y: root.alignTop ? Math.round(root.topOffset) : Math.round((_screenHeight - targetHeight) / 2)
+
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+            }
+
             ColumnLayout {
                 id: innerLayout
 
@@ -186,7 +211,7 @@ Item {
             }
 
             Behavior on y {
-                enabled: HyprlandService.enableAnimations && root.isOpen && root.bounceProgress >= 0.99
+                enabled: CompositorService.shellAnimationsEnabled && root.isOpen && root.bounceProgress >= 0.99
 
                 NumberAnimation {
                     duration: Constants.animSlow
@@ -200,7 +225,7 @@ Item {
     }
 
     Behavior on bounceProgress {
-        enabled: HyprlandService.enableAnimations
+        enabled: CompositorService.shellAnimationsEnabled
 
         NumberAnimation {
             duration: root.isOpen ? root.animationDuration : root.closeDuration
@@ -218,7 +243,7 @@ Item {
     }
 
     Behavior on smoothHeight {
-        enabled: HyprlandService.enableAnimations && root.isOpen && root.bounceProgress >= 0.99
+        enabled: CompositorService.shellAnimationsEnabled && root.isOpen && root.bounceProgress >= 0.99
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -228,7 +253,7 @@ Item {
     }
 
     Behavior on smoothWidth {
-        enabled: HyprlandService.enableAnimations && root.isOpen && root.bounceProgress >= 0.99
+        enabled: CompositorService.shellAnimationsEnabled && root.isOpen && root.bounceProgress >= 0.99
 
         NumberAnimation {
             duration: Constants.animSlow
