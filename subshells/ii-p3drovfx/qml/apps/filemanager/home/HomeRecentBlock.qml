@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import Quickshell.Widgets
 import "../../services"
 import "../../modules/common"
 import "../../../modules/common/widgets"
@@ -16,7 +15,7 @@ import "../FileManagerFormat.js" as Fmt
  * Displays real recently used/modified files from FileManagerService.loadRecent()
  * along a vertical timeline with 22px Google Sans Flex clock digits.
  */
-ClippingRectangle {
+Rectangle {
     id: root
 
     required property var store
@@ -26,8 +25,6 @@ ClippingRectangle {
 
     function refreshRecent(): void {
         FileManagerService.loadRecent(7, res => {
-            if (!root)
-                return;
             if (res && res.ok && Array.isArray(res.items)) {
                 root.recentList = res.items;
                 FileManagerService.requestThumbs(res.items);
@@ -45,13 +42,11 @@ ClippingRectangle {
     }
     radius: 28
     color: FileManagerStyle.colSurfaceContainer
+    clip: true
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.leftMargin: 20
-        anchors.rightMargin: 20
-        anchors.topMargin: 18
-        anchors.bottomMargin: 0
+        anchors.margins: 20
         spacing: 10
 
         RowLayout {
@@ -107,7 +102,7 @@ ClippingRectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
             contentWidth: width
-            contentHeight: tlCol.implicitHeight + 12
+            contentHeight: tlCol.implicitHeight
             boundsBehavior: Flickable.StopAtBounds
             clip: true
 

@@ -331,8 +331,7 @@ Singleton {
                     summary: note.title.length > 0 ? note.title : Translation.tr("A note"),
                     body: note.preview.length > 0 ? note.preview : Translation.tr("You asked to be reminded about this note."),
                     appName: "Notes",
-                    appIcon: "note_stack",
-                    category: "reminder"
+                    appIcon: "note_stack"
                 });
                 root.updateMeta(note.id, { reminderDone: true });
             }

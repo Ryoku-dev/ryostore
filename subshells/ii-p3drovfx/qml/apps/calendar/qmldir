@@ -16,7 +16,14 @@ MonthView 1.0 MonthView.qml
 SportsEventDetails 1.0 SportsEventDetails.qml
 TaskChip 1.0 TaskChip.qml
 TimePickerPopup 1.0 TimePickerPopup.qml
+TimetableBlockGrab 1.0 TimetableBlockGrab.qml
+TimetableCurrentTime 1.0 TimetableCurrentTime.qml
+TimetableDayColumn 1.0 TimetableDayColumn.qml
+TimetableEdgeGrab 1.0 TimetableEdgeGrab.qml
+TimetableGesture 1.0 TimetableGesture.qml
+TimetableGestureLayer 1.0 TimetableGestureLayer.qml
 TimetableHeader 1.0 TimetableHeader.qml
 TimetableNextEventFAB 1.0 TimetableNextEventFAB.qml
+TimetableTimeColumn 1.0 TimetableTimeColumn.qml
 TimetableViewSwitch 1.0 TimetableViewSwitch.qml
 WeekView 1.0 WeekView.qml

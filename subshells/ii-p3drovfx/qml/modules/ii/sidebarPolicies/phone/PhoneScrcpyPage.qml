@@ -236,16 +236,14 @@ ContentPage {
             }
         }
 
-        // Quick actions, wrapping when the sidebar is too narrow
-        Flow {
+        // Quick actions row
+        RowLayout {
             Layout.fillWidth: true
             spacing: 8
 
             RippleButton {
-                implicitHeight: 44
-                leftPadding: 14
-                rightPadding: 14
-                implicitWidth: contentItem.implicitWidth + leftPadding + rightPadding
+                Layout.preferredHeight: 44
+                Layout.fillWidth: true
                 buttonRadius: Appearance.rounding.normal
                 colBackground: Appearance.colors.colLayer2
                 colBackgroundHover: Appearance.colors.colLayer2Hover
@@ -274,10 +272,8 @@ ContentPage {
             }
 
             RippleButton {
-                implicitHeight: 44
-                leftPadding: 14
-                rightPadding: 14
-                implicitWidth: contentItem.implicitWidth + leftPadding + rightPadding
+                Layout.preferredHeight: 44
+                Layout.fillWidth: true
                 buttonRadius: Appearance.rounding.normal
                 colBackground: Appearance.colors.colLayer2
                 colBackgroundHover: Appearance.colors.colLayer2Hover
@@ -308,10 +304,8 @@ ContentPage {
             }
 
             RippleButton {
-                implicitHeight: 44
-                leftPadding: 14
-                rightPadding: 14
-                implicitWidth: contentItem.implicitWidth + leftPadding + rightPadding
+                Layout.preferredHeight: 44
+                Layout.fillWidth: true
                 buttonRadius: Appearance.rounding.normal
                 colBackground: Appearance.colors.colLayer2
                 colBackgroundHover: Appearance.colors.colLayer2Hover

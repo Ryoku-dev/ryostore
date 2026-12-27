@@ -16,15 +16,14 @@ import "../../clock/components"
 UtilityTile {
     id: tile
 
-    plated: true
-
     readonly property var cfg: Config.options?.dock?.utilities?.search ?? null
-    readonly property bool background: tile.showSurface && (tile.cfg?.background ?? true)
-    theme.hasCard: tile.background
-    showCard: !tile.wide && tile.background
+    readonly property string squareShape: String(tile.cfg?.squareShape ?? "Cookie9Sided")
+    readonly property bool background: tile.cfg?.background ?? true
 
     // The wide face draws its own pill; the square keeps the tile's surface
     // unless the background is off.
+    surfaceColor: tile.wide || !tile.background ? "transparent" : ClockStyle.colSurfaceHigh
+    contentColor: ClockStyle.colOnSurface
 
     tooltipText: Translation.tr("Search")
 
@@ -39,13 +38,12 @@ UtilityTile {
     TileBadge {
         anchors.centerIn: parent
         visible: !tile.wide
-        outlined: tile.outlined
         width: tile.background ? Math.round(tile.side * 0.78) : tile.side
         height: width
         renderScale: tile.renderScale
-        shapeName: tile.widgetShape || "Cookie9Sided"
-        color: tile.theme.plate(ClockStyle.colPrimaryContainer)
-        colSymbol: tile.theme.ink(ClockStyle.colOnPrimaryContainer)
+        shapeName: tile.squareShape
+        color: ClockStyle.colPrimaryContainer
+        colSymbol: ClockStyle.colOnPrimaryContainer
         text: "search"
         iconScale: 0.5
     }
@@ -55,8 +53,7 @@ UtilityTile {
         anchors.fill: parent
         visible: tile.wide && tile.background
         radius: height / 2
-        color: tile.theme.card(tile.hovered ? ClockStyle.colSurfaceHover : ClockStyle.colSurfaceHigh)
-        DockGlass { radius: parent.radius }
+        color: tile.hovered ? ClockStyle.colSurfaceHover : ClockStyle.colSurfaceHigh
         Behavior on color {
             animation: ClockStyle.motionFast.colorAnimation.createObject(this)
         }
@@ -76,17 +73,16 @@ UtilityTile {
             implicitWidth: size
             implicitHeight: size
             renderScale: tile.renderScale
-            shapeName: tile.widgetShape
             shape: MaterialShape.Shape.Circle
-            color: tile.theme.plate(ClockStyle.colPrimaryContainer)
-            colSymbol: tile.theme.ink(ClockStyle.colOnPrimaryContainer)
+            color: ClockStyle.colPrimaryContainer
+            colSymbol: ClockStyle.colOnPrimaryContainer
             text: "search"
             iconScale: tile.background ? 0.52 : 0.46
         }
         TileText {
             Layout.fillWidth: true
             text: Translation.tr("Search")
-            color: tile.background && !tile.theme.themed ? ClockStyle.colOnSurfaceVariant : tile.contentColor
+            color: tile.background ? ClockStyle.colOnSurfaceVariant : tile.contentColor
             font.family: Appearance.font.family.title
             font.variableAxes: Appearance.font.variableAxes.titleRounded
             font.pixelSize: Math.round(tile.height * 0.34)

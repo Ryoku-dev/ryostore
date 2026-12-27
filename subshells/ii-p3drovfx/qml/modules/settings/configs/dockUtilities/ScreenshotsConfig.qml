@@ -5,7 +5,6 @@ import "../../../common"
 import "../../../common/widgets"
 
 UtilityConfigPage {
-    utilityKind: "screenshots"
     title: Translation.tr("Screenshots")
 
     ContentSection {

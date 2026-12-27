@@ -149,8 +149,8 @@ Item {
     visible: root.shown
 
     // ── Bar plumbing ─────────────────────────────────────────────────────────
-    // The bar slot keeps its own visibility flag, so it has to be reported, not
-    // bound. Guarded because the Settings page instantiates these designs
+    // The stored visibility flag lives in the layout, so it has to be written,
+    // not bound. Guarded because the Settings page instantiates these designs
     // for its live preview, where there is no BarComponent above them.
     function reportVisibility() {
         if (typeof rootItem === "undefined")
@@ -180,7 +180,7 @@ Item {
         anchors.centerIn: parent
         active: root.shown
         onLoaded: {
-            // Keep animatedLength bound when the timer replaces the loading icon.
+            root.animatedLength = root.targetLength;
             Qt.callLater(() => {
                 if (root.shown)
                     root._lengthReady = true;

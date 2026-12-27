@@ -4,7 +4,6 @@ import "../../../common"
 import "../../../common/widgets"
 
 UtilityConfigPage {
-    utilityKind: "pomodoro"
     title: Translation.tr("Pomodoro")
 
     ContentSection {

@@ -5,7 +5,6 @@ import QtQuick.Effects
 import ".."
 import "../widgets"
 import "../functions"
-import "../../../services"
 
 // Two decoded surfaces: never replace the displayed image with a loading one.
 Item {
@@ -33,7 +32,6 @@ Item {
     }
     readonly property var displayed: firstVisible ? first : second
     readonly property var pending: firstVisible ? second : first
-    readonly property bool artShown: displayed.wideReady
 
     onAnimationsEnabledChanged: {
         if (!root.initialized) return;
@@ -56,26 +54,9 @@ Item {
         root.pending.art = "";
         if (root.animationsEnabled) obscure.restart();
     }
-    Timer {
-        id: emptyArtTimer
-        interval: 450
-        repeat: false
-        onTriggered: {
-            if (root.artSource === "") {
-                obscure.stop();
-                reveal.stop();
-                first.art = "";
-                second.art = "";
-                root.waiting = false;
-                root.blurProgress = 0;
-            }
-        }
-    }
-
     function requestArt(allowSameCover = false): void {
         if (!root.initialized) return;
         if (!root.hasPlayer) {
-            emptyArtTimer.stop();
             obscure.stop();
             reveal.stop();
             first.art = "";
@@ -84,8 +65,6 @@ Item {
             root.blurProgress = 0;
             return;
         }
-        if (root.artSource !== "")
-            emptyArtTimer.stop();
         if (!root.waiting && root.displayed.art === root.artSource)
             return;
         // Nothing on screen yet - the tile was just built (the dashboard or the sidebar
@@ -107,13 +86,7 @@ Item {
         // prematurely; postTrackChanged confirms intentionally shared covers.
         if (!allowSameCover && root.artSource === root.displayed.art && root.displayed.art !== "")
             return;
-        // If the new track has no cover art, wait briefly for late-arriving art and then
-        // clear the previous track's cover instead of holding it blurred forever.
-        if (root.artSource === "") {
-            root.pending.art = "";
-            emptyArtTimer.restart();
-            return;
-        }
+        // Empty metadata is not a reason to drop the previous cover.
         root.pending.art = root.artSource;
         root.commitIfReady();
     }
@@ -169,19 +142,14 @@ Item {
     component Artwork: Item {
         id: surface
         property string art: ""
-        // The cover's one local copy. From the player's own url Qt downloaded it again
-        // and kept a second full-size picture beside the ones other surfaces load.
-        readonly property string localArt: CoverArt.source(surface.art)
         readonly property bool ready: art !== "" && compact.status === Image.Ready && expanded.artReady
-        // The compact image reloads on every resize (sourceSize), the backdrop does not.
-        readonly property bool wideReady: art !== "" && expanded.artReady
         onReadyChanged: root.commitIfReady()
         anchors.fill: parent
 
         Image {
             id: compact
             anchors.fill: parent
-            source: surface.localArt
+            source: surface.art
             asynchronous: true
             cache: true
             sourceSize: root.artSize
@@ -197,7 +165,7 @@ Item {
         AndroidMediaBackdrop {
             id: expanded
             anchors.fill: parent
-            artSource: surface.localArt
+            artSource: surface.art
             playing: root.playing
             opacity: root.wide
         }

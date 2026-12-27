@@ -17,8 +17,6 @@ import "UtilityFiles.js" as UtilityFiles
 UtilityTile {
     id: tile
 
-    plated: true
-
     readonly property var entries: Cliphist.entries ?? []
     readonly property var pinned: Cliphist.pinnedEntries ?? []
     readonly property var latest: tile.entries.length > 0 ? tile.entries[0] : ""
@@ -66,6 +64,9 @@ UtilityTile {
         }
     }
 
+    surfaceColor: ClockStyle.colSurfaceHigh
+    contentColor: ClockStyle.colOnSurface
+
     tooltipText: tile.latest !== "" ? Translation.tr("Clipboard · %1").arg(tile.labelOf(tile.latest).substring(0, 60)) : Translation.tr("Clipboard")
     panelSubtitle: tile.pinned.length > 0 ? Translation.tr("%1 pinned · %2 in history").arg(tile.pinned.length).arg(tile.entries.length)
         : Translation.tr("%1 in history").arg(tile.entries.length)
@@ -75,14 +76,12 @@ UtilityTile {
     TileBadge {
         anchors.centerIn: parent
         visible: !tile.wide
-        width: tile.plateSize(0.74)
-        outlined: tile.outlined
+        width: Math.round(tile.side * 0.74)
         height: width
         renderScale: tile.renderScale
-        shapeName: tile.widgetShape
         shape: MaterialShape.Shape.Gem
-        color: tile.theme.plate(ClockStyle.colPrimaryContainer)
-        colSymbol: tile.theme.ink(ClockStyle.colOnPrimaryContainer)
+        color: ClockStyle.colPrimaryContainer
+        colSymbol: ClockStyle.colOnPrimaryContainer
         text: tile.latest !== "" ? tile.symbolOf(tile.latest) : "content_paste"
         iconScale: 0.48
     }
@@ -99,10 +98,9 @@ UtilityTile {
             implicitWidth: tile.badgeSize
             implicitHeight: tile.badgeSize
             renderScale: tile.renderScale
-            shapeName: tile.widgetShape
             shape: MaterialShape.Shape.Gem
-            color: tile.theme.plate(ClockStyle.colPrimaryContainer)
-            colSymbol: tile.theme.ink(ClockStyle.colOnPrimaryContainer)
+            color: ClockStyle.colPrimaryContainer
+            colSymbol: ClockStyle.colOnPrimaryContainer
             text: tile.latest !== "" ? tile.symbolOf(tile.latest) : "content_paste"
             iconScale: 0.48
         }

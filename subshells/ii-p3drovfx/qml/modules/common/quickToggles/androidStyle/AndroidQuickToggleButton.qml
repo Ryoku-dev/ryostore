@@ -130,8 +130,6 @@ Item {
 
     // Optional custom layout for 1x2 (tall) size — set by subclasses to override tallLayout
     property Component tall1x2OverrideComponent: null
-    // Replaces ExpressiveQuickToggleContent when the expressive style is on (any size).
-    property Component expressiveOverrideComponent: null
 
     // Optional background icon for wifi signal effect (ghost behind foreground)
     property string backgroundIcon: ""
@@ -353,17 +351,13 @@ Item {
                 directionX: root.resizeDirectionX
                 directionY: root.resizeDirectionY
                 travel: root.scaled(12)
-                Component {
-                    id: expressiveDefaultFace
-                    ExpressiveQuickToggleContent {
-                        tile: root
-                        button: visualButton
-                    }
-                }
                 Loader {
                     anchors.fill: parent
                     active: root.expressive
-                    sourceComponent: root.expressiveOverrideComponent ?? expressiveDefaultFace
+                    sourceComponent: ExpressiveQuickToggleContent {
+                        tile: root
+                        button: visualButton
+                    }
                 }
             }
             Loader {
