@@ -1,0 +1,19 @@
+MusicBackend 1.0 MusicBackend.qml
+singleton MusicCatalogIndex 1.0 MusicCatalogIndex.qml
+MusicFamiliar 1.0 MusicFamiliar.qml
+singleton MusicHandoff 1.0 MusicHandoff.qml
+MusicHomeFeed 1.0 MusicHomeFeed.qml
+singleton MusicIntegrations 1.0 MusicIntegrations.qml
+singleton MusicLyricsTranslation 1.0 MusicLyricsTranslation.qml
+singleton MusicMpris 1.0 MusicMpris.qml
+singleton MusicNav 1.0 MusicNav.qml
+singleton MusicPlayer 1.0 MusicPlayer.qml
+MusicQuery 1.0 MusicQuery.qml
+MusicQueueLink 1.0 MusicQueueLink.qml
+singleton MusicSelection 1.0 MusicSelection.qml
+singleton MusicSources 1.0 MusicSources.qml
+MusicSpectrum 1.0 MusicSpectrum.qml
+singleton MusicStats 1.0 MusicStats.qml
+singleton MusicStore 1.0 MusicStore.qml
+singleton MusicStyle 1.0 MusicStyle.qml
+MusicSwap 1.0 MusicSwap.qml

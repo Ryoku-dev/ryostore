@@ -352,6 +352,7 @@ Item {
         "sessions": Translation.tr("Saved chats"),
         "keys": Translation.tr("API keys"),
         "ollamaModels": Translation.tr("Ollama models"),
+        "llamaCppModels": Translation.tr("llama.cpp models"),
         "shortcuts": Translation.tr("Keys"),
         "capabilities": Translation.tr("Capabilities"),
         "memory": Translation.tr("What it remembers"),
@@ -1228,6 +1229,8 @@ Item {
                             return modelPickerComponent;
                         if (root.activePopover === "ollamaModels")
                             return ollamaModelsComponent;
+                        if (root.activePopover === "llamaCppModels")
+                            return llamaCppModelsComponent;
                         if (root.activePopover === "regenerate")
                             return regenerateComponent;
                         if (root.activePopover === "thinking")
@@ -1272,6 +1275,15 @@ Item {
     Component {
         id: ollamaModelsComponent
         AiOllamaModelsPage {
+            active: true
+            showHeader: false
+            fillAvailableHeight: true
+        }
+    }
+
+    Component {
+        id: llamaCppModelsComponent
+        AiLlamaCppModelsPage {
             active: true
             showHeader: false
             fillAvailableHeight: true
@@ -1411,6 +1423,14 @@ Item {
                 label: Translation.tr("Ollama models")
                 valueText: Translation.tr("Browse and pull")
                 onTriggered: root.openView("ollamaModels", "more")
+            }
+
+            CanvasRow {
+                Layout.fillWidth: true
+                symbol: "memory"
+                label: Translation.tr("llama.cpp models")
+                valueText: Translation.tr("Models running locally")
+                onTriggered: root.openView("llamaCppModels", "more")
             }
 
             CanvasRow {

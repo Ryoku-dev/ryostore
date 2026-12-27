@@ -3,3 +3,8 @@ FileManagerSidebar 1.0 FileManagerSidebar.qml
 FileManagerTabBar 1.0 FileManagerTabBar.qml
 FileManagerToolbar 1.0 FileManagerToolbar.qml
 TransferDeck 1.0 TransferDeck.qml
+ArchivePasswordSheet 1.0 ArchivePasswordSheet.qml
+ConflictSheet 1.0 ConflictSheet.qml
+FileManagerMenuHost 1.0 FileManagerMenuHost.qml
+FileManagerOnboarding 1.0 FileManagerOnboarding.qml
+OpenWithDialog 1.0 OpenWithDialog.qml

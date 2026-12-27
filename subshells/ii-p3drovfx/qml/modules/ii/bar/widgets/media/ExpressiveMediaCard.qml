@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
 import Qt5Compat.GraphicalEffects
+import "../../../../.."
 import "../../../../common"
 import "../../../../common/widgets"
 import "../../../../common/functions"

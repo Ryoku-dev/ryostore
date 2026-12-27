@@ -106,6 +106,38 @@ Singleton {
     property bool netHelperInstalled: false
     readonly property string netHelperPath: "/usr/local/lib/ii/app_stats_net"
 
+    /// The sampler, downloaded or built from the setup page. Here rather than on the
+    /// page so a download outlives the page that started it.
+    readonly property RustHelperBuild helperBuild: RustHelperBuild {
+        /// The setup page downloads the sampler by itself once per shell start, so a
+        /// failed download stays failed on screen instead of retrying on every open.
+        property bool autoInstalled: false
+        label: "AppStats"
+        sourceDir: `${Directories.scriptPath}/appStats/app_stats_src`
+        crateName: "app_stats"
+        // A new binary over a running sampler is only picked up by a relaunch.
+        onFinished: ok => {
+            root.checkInstall();
+            if (ok)
+                root.restart();
+        }
+    }
+
+    /// The exact network counter. Its install asks for a password through polkit every
+    /// time, so it only ever runs from a click, never by itself.
+    readonly property RustHelperBuild netHelperBuild: RustHelperBuild {
+        label: "AppStatsNet"
+        sourceDir: `${Directories.scriptPath}/appStats/app_stats_net_src`
+        crateName: "app_stats_net"
+        // A first install flips netHelperInstalled, which relaunches the sampler through
+        // launchKey; a reinstall changes nothing it watches, hence the restart.
+        onFinished: ok => {
+            root.checkInstall();
+            if (ok)
+                root.restart();
+        }
+    }
+
     /// "YYYY-MM-DD" -> parsed day document, or null for a day with no data. The null
     /// matters: it is what stops a missing day from being requested forever.
     property var history: ({})
@@ -1189,9 +1221,24 @@ Singleton {
         return mj / 3600000;
     }
 
+    readonly property QtObject _desktopEntries: PanelSchedule.afterFirstPaint ? DesktopEntries : null
+    property int _desktopEntryRevision: 0
+
+    Connections {
+        target: root._desktopEntries
+        function onApplicationsChanged() {
+            root._desktopEntryRevision++;
+        }
+    }
+
     function entryFor(key) {
-        if (!key || key === root.systemKey) return null;
-        return DesktopEntries.heuristicLookup(key) ?? DesktopEntries.byId(key) ?? null;
+        // Rules may need a fallback label before the bar paints. Bindings
+        // then update when the gate opens and when Quickshell publishes the
+        // index, since the first lookup can still see an empty index.
+        if (!key || key === root.systemKey || !root._desktopEntries)
+            return null;
+        root._desktopEntryRevision;
+        return root._desktopEntries.heuristicLookup(key) ?? root._desktopEntries.byId(key) ?? null;
     }
 
     function displayName(key) {

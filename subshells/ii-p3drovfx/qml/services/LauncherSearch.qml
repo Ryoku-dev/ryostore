@@ -38,9 +38,12 @@ Singleton {
     // consumer exists no compute runs, so nothing can read `entries` yet; the
     // revision watch is armed in _scheduleResultsUpdate at the first compute.
     property bool watchQuickToggleRevision: false
+    property bool watchBrowserSites: false
+    property bool watchWebSuggest: false
+    property bool watchKeybinds: false
     readonly property int quickToggleRevision: root.watchQuickToggleRevision ? QuickToggleRegistry.revision : 0
-    readonly property int browserSitesRevision: BrowserSites.revision
-    readonly property int webSuggestRevision: WebSuggest.revision
+    readonly property int browserSitesRevision: root.watchBrowserSites ? BrowserSites.revision : 0
+    readonly property int webSuggestRevision: root.watchWebSuggest ? WebSuggest.revision : 0
     // Persistent owns user-created aliases. Config remains the boot-time
     // fallback and compatibility mirror, but must not be the canonical source
     // once states.json is ready.
@@ -148,7 +151,7 @@ Singleton {
      */
     Timer {
         id: coldPurgeTimer
-        interval: 5 * 60 * 1000
+        interval: 15 * 1000
         repeat: false
         onTriggered: {
             if (root.hasResultConsumer)
@@ -162,11 +165,15 @@ Singleton {
         root._publishedByKey = ({});
         root.watchSettingsIndex = false;
         root.watchQuickToggleRevision = false;
+        root.watchBrowserSites = false;
+        root.watchWebSuggest = false;
+        root.watchKeybinds = false;
+        root._phoneAppsWatched = false;
         AiSettingsIntegration.unload();
         QuickToggleRegistry.purge();
-        // Fuzzy's caches are not purged: they only hold prepared query
-        // strings (a few KB after a long session), and the targets it
-        // matches against stay prepared in AppSearch regardless.
+        if (typeof Fuzzy.cleanup === "function")
+            Fuzzy.cleanup();
+        AppSearch.purgeCaches();
         Qt.callLater(root.collectReleasedResults);
     }
 
@@ -454,6 +461,15 @@ Singleton {
      * it did. Each tier is also behind its own switch.
      */
     function matchApplications(query: string): var {
+        const matched = root._matchApplicationsImpl(query);
+        if (AppSearch.debugSearch && query.length > 0)
+            console.warn("[LauncherSearch] apps for", JSON.stringify(query), "->", matched.length,
+                JSON.stringify(matched.slice(0, 5).map(e => e.name)),
+                "shellApps=" + root.matchingShellApps(query).map(a => a.id).join(","));
+        return matched;
+    }
+
+    function _matchApplicationsImpl(query: string): var {
         const primary = AppSearch.fuzzyQuery(query);
         const settings = Config.options.search.typoTolerance;
         const layoutsEnabled = settings?.keyboardLayouts !== false;
@@ -502,13 +518,23 @@ Singleton {
         return primary.concat(extra);
     }
 
+    function shellActionMatchTier(action: var, queryText: string): int {
+        return SearchRanking.shellActionMatchTier(
+            action?.name ?? "",
+            Translation.tr(action?.name ?? ""),
+            action?.keywords ?? [],
+            queryText,
+            action?.app === true
+        );
+    }
+
     function shellActionMatches(action: var, queryLower: string): bool {
-        return action.keywords.some(keyword => String(keyword).toLowerCase().includes(queryLower));
+        return root.shellActionMatchTier(action, queryLower) >= 0;
     }
 
     function matchingShellApps(query: string): var {
         const queryLower = query.trim().toLowerCase();
-        if (!Config.options.search.modules.shellActions || queryLower.length < 2)
+        if (!Config.options.search.modules.shellActions || queryLower.length === 0)
             return [];
         return ShellActionRegistry.actions.filter(action => action.app && action.searchable && action.enabled()
             && root.shellActionMatches(action, queryLower));
@@ -616,6 +642,7 @@ Singleton {
             }
         }
 
+        root.watchKeybinds = true;
         if (Config.options.search.modules.keybinds.includeDefaultBinds)
             collect(HyprlandKeybinds.defaultKeybinds?.children, "default", "");
         if (Config.options.search.modules.keybinds.includeUserBinds)
@@ -688,7 +715,7 @@ Singleton {
     }
 
     function liveSportsResults(queryText: string): var {
-        if (!Config.options.search.modules.sports.enable || !SportsService.apiEnabled)
+        if (!Config.options.search.modules.sports.enable || !(Config.options?.bar?.sports?.apiEnabled ?? true) || !SportsService.apiEnabled)
             return [];
         const query = String(queryText ?? "").trim().toLocaleLowerCase();
         const cutoff = Date.now() + 3 * 60 * 60 * 1000;
@@ -1550,7 +1577,7 @@ Singleton {
     function noteMatches(queryText, limit) {
         const max = limit !== undefined ? limit : 5;
         const query = String(queryText ?? "").trim().toLocaleLowerCase();
-        if (query.length < 2 || !NotesService.ready || !(Config.options.notes?.enable ?? true))
+        if (query.length < 2 || !(Config.options.notes?.enable ?? true) || !NotesService.ready)
             return [];
         const allNotes = Array.from(NotesService.notes ?? []);
         const matches = [];
@@ -1587,9 +1614,15 @@ Singleton {
         text = text.replace(/(\d)\s*%\s+(?:of|de|do|da)\s+/gi, "$1% * ");
         const conversion = text.match(/^(.*\S)\s+(?:to|in|para|em|->)\s+(-?)(\S+)$/i);
         if (conversion) {
-            const target = conversion[3];
+            let source = conversion[1];
+            let target = conversion[3];
             const namedFormat = /^(hex|bin|oct|base|bases|roman|fraction|time|utc|calendars?|factors|partial|optimal|prefix)$/i.test(target);
-            text = `${conversion[1]} to ${namedFormat ? conversion[2] : "-"}${target}`;
+            // qalc reads lowercase "cup" as a volume; currency codes go uppercase.
+            if (!namedFormat && root.isCurrencyExpression(source) && /^[a-z]{3}$/i.test(target))
+                target = target.toUpperCase();
+            else if (root.isCurrencyExpression(target))
+                source = source.replace(/(\d\s*)([a-z]{3})$/i, (match, amount, code) => amount + code.toUpperCase());
+            text = `${source} to ${namedFormat ? conversion[2] : "-"}${target}`;
         }
         return text;
     }
@@ -1818,7 +1851,13 @@ Singleton {
     onQueryChanged: {
         if (SearchState.query !== root.query) SearchState.query = root.query;
         root.selectedResult = null;
-        WebSuggest.request(root._webSuggestText());
+        const suggestText = root._webSuggestText();
+        if (suggestText.length > 0) {
+            root.watchWebSuggest = true;
+            WebSuggest.request(suggestText);
+        } else if (root.watchWebSuggest) {
+            WebSuggest.request("");
+        }
         root.processConfirmKey = "";
         root._fileSearchGeneration++;
         nonAppResultsTimer.stop();
@@ -1940,8 +1979,9 @@ Singleton {
                     const target = conversion[1].toLowerCase();
                     const resultUnit = String(r.match(/([^\d\s.,+\-−×]+)\s*$/)?.[1] ?? "").toLowerCase();
                     const cleanUnit = resultUnit.replace(/[°º]/g, "");
-                    const currencySign = /[$€£¥₺₹₽₩₿¢]/;
-                    const isCurrency = (root.isCurrencyExpression(target) || /^[a-z]{3}$/i.test(target)) && currencySign.test(r);
+                    // A currency answer is its symbol and a plain number: "₸44316.68", "Kč 2144.2".
+                    const currencyAnswer = /^[−-]?[^\d\s()+\-−×\/·]{1,3} ?\d[\d.,]*(?:E[−-]?\d+)?$/;
+                    const isCurrency = (root.isCurrencyExpression(target) || /^[a-z]{3}$/i.test(target)) && currencyAnswer.test(r);
                     const namesTarget = r.toLowerCase().includes(target)
                         || (resultUnit.length > 0 && target.startsWith(resultUnit))
                         || (cleanUnit.length > 0 && target.startsWith(cleanUnit))
@@ -1981,7 +2021,9 @@ Singleton {
     property string fileSearchDirectoryOverride: ""
 
     readonly property bool fileSearchInlineEnabled: root.forceInlineFileSearch
-        || (Config.options.search.modules.fileSearch && (Config.options.search.fileSearch?.inlineResults ?? false))
+        || (Config.options.search.modules.fileSearch
+            && (Config.options.search.fileSearch?.inlineResults ?? false)
+            && SearchResultSectionRegistry.activeOrder.indexOf("files") !== -1)
 
     /// Never worth walking from "/": kernel and device views that are not files anyone
     /// saved, caches, and trees that are huge and belong to package managers. Anchored
@@ -2195,6 +2237,11 @@ Singleton {
         id: fileProc
         property int activeSearchGeneration: 0
         property var pending: []
+        // Safety cap for inline (non-prefixed) walks so a broad 3-letter query
+        // on a large /home cannot flood SplitParser and rankFilePaths with tens
+        // of thousands of paths on the main thread.
+        readonly property int inlineMaxMatches: 4000
+        property bool capped: false
 
         /**
          * Whitespace-separated tokens become an ordered "contains" pattern, so
@@ -2245,6 +2292,7 @@ Singleton {
 
             fileProc.running = false;
             fileProc.pending = [];
+            fileProc.capped = false;
             fileProc.activeSearchGeneration = generation;
             fileProc.command = command;
             fileProc.running = true;
@@ -2252,8 +2300,16 @@ Singleton {
 
         stdout: SplitParser {
             onRead: line => {
-                if (fileProc.activeSearchGeneration === root._fileSearchGeneration && line.length > 0)
-                    fileProc.pending.push(line);
+                if (fileProc.activeSearchGeneration !== root._fileSearchGeneration || line.length === 0)
+                    return;
+                if (!root._fileQueryPrefixed && fileProc.pending.length >= fileProc.inlineMaxMatches) {
+                    if (!fileProc.capped) {
+                        fileProc.capped = true;
+                        fileProc.running = false;
+                    }
+                    return;
+                }
+                fileProc.pending.push(line);
             }
         }
 
@@ -2619,7 +2675,7 @@ Singleton {
      * (by default) something an installed application already answers.
      */
     function _webSuggestText(): string {
-        if (!Config.options.search.modules.webSearch || !WebSuggest.enabled)
+        if (!Config.options.search.modules.webSearch || !(Config.options.search.webSuggestions?.enable ?? false))
             return "";
         const webPrefix = Config.options.search.prefix.webSearch;
         const explicit = webPrefix.length > 0 && root.query.startsWith(webPrefix);
@@ -2633,7 +2689,7 @@ Singleton {
             return "";
         if (!explicit && (root.engineShortcutMatch(root.query) !== null || root.addressFromQuery(text).length > 0))
             return "";
-        if (!explicit && WebSuggest.onlyWithoutLocalMatch && root.matchApplications(text).length > 0)
+        if (!explicit && (Config.options.search.webSuggestions?.onlyWithoutLocalMatch ?? true) && root.matchApplications(text).length > 0)
             return "";
         return text;
     }
@@ -2642,6 +2698,7 @@ Singleton {
         const text = root._webSuggestText();
         if (text.length === 0)
             return [];
+        root.watchWebSuggest = true;
         return WebSuggest.suggestionsFor(text).map(suggestion => resultComp.createObject(null, {
             key: "websuggest:" + suggestion,
             name: suggestion,
@@ -3021,19 +3078,17 @@ Singleton {
             return;
 
         root._resultsUpdateQueued = true;
-        Qt.callLater(function () {
-            root._resultsUpdateQueued = false;
-            if (root.hasResultConsumer) {
-                if (Config.options?.search?.modules?.quickToggles?.enable ?? false)
-                    QuickToggleRegistry.ensureLoaded();
-                // Arm the quick-toggle watch before computing: idle suggestions
-                // include toggle rows, so the first compute is the moment the
-                // registry (and its models) must exist.
-                if (!root.watchQuickToggleRevision && (Config.options?.search?.modules?.quickToggles?.enable ?? false))
-                    root.watchQuickToggleRevision = true;
-                root.results = root._reuseUnchangedResults(root._computeResults());
-            }
-        });
+        Qt.callLater(root.flushPendingResults);
+    }
+
+    // Enter can arrive in the same input batch as the last character. Consume
+    // the queued pass once, leaving its deferred callback harmless.
+    function flushPendingResults(): void {
+        if (!root._resultsUpdateQueued)
+            return;
+        root._resultsUpdateQueued = false;
+        if (root.hasResultConsumer)
+            root.results = root._reuseUnchangedResults(root._computeResults());
     }
 
     // The last published set, by key, so the next one can be compared to it.
@@ -3053,7 +3108,7 @@ Singleton {
         "isAlias", "isFallback", "keepOverviewOpen", "pinned", "pinnable", "blurImage", "shown",
         "runInTerminal", "genericName", "isPlaying", "canGoPrevious", "canGoNext",
         "canTogglePlaying", "trackTitle", "trackArtist", "trackAlbum", "trackArtUrl",
-        "playerIdentity"]
+        "playerIdentity", "matchTier"]
 
     function _resultsEquivalent(left, right): bool {
         const fields = root.comparedResultFields;
@@ -3167,6 +3222,8 @@ Singleton {
         }
 
         if (cfg.showToggles && Config.options.search.modules.quickToggles.enable) {
+            QuickToggleRegistry.ensureLoaded();
+            root.watchQuickToggleRevision = true;
             for (const entry of QuickToggleRegistry.entries) {
                 const model = entry.model;
                 result.push(resultComp.createObject(null, {
@@ -3463,6 +3520,14 @@ Singleton {
             iconType: LauncherSearchResult.IconType.Material,
             isMath: Config.options.search.enableMathPreview,
             comment: root.mathExpression,
+            actions: (Config.options.calculatorApp?.enable ?? true)
+                && /^(?:sin|cos|tan|ln|log|[0-9.,+*/×÷−^!%()πe√x\s-])+$/.test(root.mathExpression)
+                ? [resultComp.createObject(null, {
+                    name: Translation.tr("Open in Calculator"),
+                    iconName: "calculate",
+                    iconType: LauncherSearchResult.IconType.Material,
+                    execute: (expression => () => GlobalStates.openCalculatorApp("calc", expression))(root.mathExpression)
+                })] : [],
             // Captured now: running the row closes Search first, and the
             // query reset that follows clears `mathResult` before this runs.
             execute: ((result, expression) => () => {
@@ -3551,23 +3616,28 @@ Singleton {
         const phoneAppResultObjects = queryHasPrefix
             ? []
             : root.phoneAppMatches(root.query).map(app => root.createPhoneAppResult(app));
-        const browserSiteSearchActive = !queryHasPrefix;
+        const browserSiteSearchActive = !queryHasPrefix && (Config.options.search.browserSites?.enable ?? true);
+        if (browserSiteSearchActive)
+            root.watchBrowserSites = true;
         const browserSiteResultObjects = browserSiteSearchActive
             ? BrowserSites.matchSites(root.query).map(site => root.createBrowserSiteResult(site))
             : [];
         const settingsSearchActive = settingsQueryEligible
             && Config.options.search.modules.settingsToggles.enable;
+        const maxInlineSettings = Math.max(0, Config.options.search.modules.settingsToggles.maxInlineResults);
+        if (settingsSearchActive && maxInlineSettings > 0) {
+            root.watchSettingsIndex = true;
+            if (!root.settingsIndexReady)
+                AiSettingsIntegration.ensureIndex();
+        }
         const settingsMatches = settingsSearchActive && root.settingsIndexReady
             ? AiSettingsIntegration.search(root.query, 100)
             : [];
-        if (settingsSearchActive && !root.settingsIndexReady)
-            AiSettingsIntegration.ensureIndex();
-        const maxInlineSettings = Math.max(0, Config.options.search.modules.settingsToggles.maxInlineResults);
         const settingsResultObjects = settingsSearchActive && maxInlineSettings > 0
             ? settingsMatches.slice(0, maxInlineSettings).map(setting => root.createSettingsResultObject(setting))
             : [];
         const settingsPanelResultObjects = settingsSearchActive && maxInlineSettings === 0
-            && (!root.settingsIndexReady || settingsMatches.length > 0)
+            && (root.settingsIndexReady ? settingsMatches.length > 0 : appResultObjects.length === 0)
             ? [root.createSettingsPanelResultObject(settingsMatches.length)]
             : [];
         const launcherActionObjects = root.allActions.map(action => {
@@ -3789,7 +3859,9 @@ Singleton {
         }
 
         ////////// Hyprland keybinds //////////
-        if (Config.options.search.modules.keybinds.enable && settingsQueryEligible) {
+        if (Config.options.search.modules.keybinds.enable && settingsQueryEligible
+                && (root.watchKeybinds || appResultObjects.length === 0
+                    || /\b(super|ctrl|alt|shift|keybind|bind|shortcut|atalho|workspace|window|screenshot|volume|brightness|lock|focus|move|close|kill|toggle)\b/i.test(queryTrimmed))) {
             for (const binding of root.keybindMatches(root.query, 3))
                 result.push(root.createKeybindResultObject(binding));
         }
@@ -3799,8 +3871,11 @@ Singleton {
                 result.push(root.createSearchPanelResult(panel));
         }
 
-        for (const game of root.liveSportsResults(root.query))
-            result.push(root.createLiveSportsResult(game));
+        if (appResultObjects.length === 0
+                || /\b(sport|sports|esporte|game|jogo|match|live|score|placar|nba|nfl|nhl|mlb|f1|ufc|soccer|futebol|football|premier|champions|brasileir|libertadores|espn)\b/i.test(queryTrimmed)) {
+            for (const game of root.liveSportsResults(root.query))
+                result.push(root.createLiveSportsResult(game));
+        }
 
         for (const quicklink of root.quicklinkMatches(root.query))
             result.push(root.createQuicklinkResult(quicklink));
@@ -3832,12 +3907,11 @@ Singleton {
         ////////// Quick toggles //////////
         if (Config.options.search.modules.quickToggles.enable && queryTrimmed.length >= 2) {
             const quickToggleQuery = queryTrimmedLower;
-            for (const entry of QuickToggleRegistry.entries) {
+            const matchedToggles = QuickToggleRegistry.matchEntries(quickToggleQuery);
+            if (matchedToggles.length > 0 && !root.watchQuickToggleRevision)
+                root.watchQuickToggleRevision = true;
+            for (const entry of matchedToggles) {
                 const model = entry.model;
-                const matchesKeyword = entry.keywords.some(keyword => String(keyword).toLowerCase().includes(quickToggleQuery));
-                const matchesName = String(model.name).toLowerCase().includes(quickToggleQuery);
-                if (!matchesKeyword && !matchesName)
-                    continue;
                 result.push(resultComp.createObject(null, {
                     key: "qtoggle:" + entry.id,
                     name: model.name,
@@ -3855,26 +3929,50 @@ Singleton {
         }
 
         ////////// Shell actions //////////
-        if (Config.options.search.modules.shellActions && queryTrimmed.length >= 2) {
+        if (Config.options.search.modules.shellActions && queryTrimmed.length >= 1) {
             const shellActionQuery = queryTrimmedLower;
+            const matchedShellActions = [];
             for (const action of ShellActionRegistry.actions) {
                 if (!action.searchable || !action.enabled())
                     continue;
-                if (!root.shellActionMatches(action, shellActionQuery))
+                const tier = root.shellActionMatchTier(action, shellActionQuery);
+                if (tier < 0)
                     continue;
+                const localizedName = Translation.tr(action.name);
+                const usageScore = action.app ? AppUsage.getScore("shell:" + action.id) : 0;
+                const score = SearchRanking.shellActionScore(
+                    action.name,
+                    localizedName,
+                    tier,
+                    usageScore,
+                    AppSearch.frecencySearch
+                );
+                matchedShellActions.push({ action, localizedName, tier, score });
+            }
+            matchedShellActions.sort((left, right) => right.score - left.score);
+            for (const entry of matchedShellActions) {
+                const action = entry.action;
+                const useIiMono = String(Config.options?.appearance?.iconTheme ?? "") === "ii-icon-pack" && Boolean(action.customMonoLogo);
+                const resolvedShellLogo = useIiMono ? action.customMonoLogo : (action.customLogo || "");
                 result.push(resultComp.createObject(null, {
                     key: "shell:" + action.id,
                     id: "shell:" + action.id,
-                    name: Translation.tr(action.name),
+                    name: entry.localizedName,
                     type: action.app ? Translation.tr("App") : Translation.tr("Shell"),
                     comment: action.app ? Translation.tr("Shell app") : Translation.tr(action.category),
-                    iconName: action.icon,
-                    iconType: LauncherSearchResult.IconType.Material,
+                    iconName: resolvedShellLogo ? resolvedShellLogo : action.icon,
+                    fallbackIconName: action.icon,
+                    iconType: resolvedShellLogo ? LauncherSearchResult.IconType.Image : LauncherSearchResult.IconType.Material,
                     verb: Translation.tr("Open"),
                     controlKind: action.id === "barToggle" ? "switch" : "",
                     controlValue: action.id === "barToggle" ? GlobalStates.barOpen : null,
                     keepOverviewOpen: action.id === "barToggle",
-                    execute: () => ShellActionRegistry.trigger(action.id)
+                    matchTier: entry.tier,
+                    execute: () => {
+                        if (action.app)
+                            AppUsage.recordLaunch("shell:" + action.id);
+                        ShellActionRegistry.trigger(action.id);
+                    }
                 }));
             }
         }
@@ -4026,7 +4124,15 @@ Singleton {
     }
 
     Connections {
-        target: HyprlandKeybinds
+        target: AppUsage
+        function onLaunchDataChanged() {
+            if (root.hasResultConsumer)
+                root._scheduleResultsUpdate();
+        }
+    }
+
+    Connections {
+        target: root.watchKeybinds ? HyprlandKeybinds : null
         function onDefaultKeybindsChanged() {
             root._scheduleResultsUpdate();
         }
@@ -4083,7 +4189,8 @@ Singleton {
             playerIdentity: properties.playerIdentity || "",
             canGoPrevious: properties.canGoPrevious !== undefined ? !!properties.canGoPrevious : false,
             canGoNext: properties.canGoNext !== undefined ? !!properties.canGoNext : false,
-            canTogglePlaying: properties.canTogglePlaying !== undefined ? !!properties.canTogglePlaying : false
+            canTogglePlaying: properties.canTogglePlaying !== undefined ? !!properties.canTogglePlaying : false,
+            matchTier: properties.matchTier !== undefined ? properties.matchTier : -1
         };
     }
 

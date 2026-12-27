@@ -35,16 +35,16 @@ UtilityTile {
         : tile.low ? Translation.tr("Low") : Translation.tr("On battery")
     readonly property string timeText: !tile.available ? ""
         : tile.charging ? (Battery.timeToFull > 0 ? Translation.tr("Full in %1").arg(tile.duration(Battery.timeToFull)) : "")
-        : tile.plugged ? (Battery.chargeLimitReached ? Translation.tr("Held at %1%").arg(Battery.chargeLimit) : (Battery.isFullyCharged ? Translation.tr("Full") : ""))
+        : tile.plugged ? (Battery.chargeLimitReached ? (Battery.chargeLimitHeldBelow ? Translation.tr("Charging on hold") : Translation.tr("Held at %1%").arg(Battery.chargeLimit)) : (Battery.isFullyCharged ? Translation.tr("Full") : ""))
         : (Battery.timeToEmpty > 0 ? Translation.tr("%1 left").arg(tile.duration(Battery.timeToEmpty)) : "")
 
-    surfaceColor: tile.low ? ClockStyle.colErrorContainer
+    originalSurface: tile.low ? ClockStyle.colErrorContainer
         : tile.charging ? ClockStyle.colPrimaryContainer
         : ClockStyle.colSurfaceHigh
-    contentColor: tile.low ? ClockStyle.colOnErrorContainer
+    originalContent: tile.low ? ClockStyle.colOnErrorContainer
         : tile.charging ? ClockStyle.colOnPrimaryContainer
         : ClockStyle.colOnSurface
-    readonly property color barColor: tile.low ? ClockStyle.colError : ClockStyle.colPrimary
+    readonly property color barColor: tile.low ? ClockStyle.colError : tile.primary
 
     tooltipText: tile.available
         ? Translation.tr("Battery · %1%").arg(tile.percent) + " · " + tile.stateText + (tile.timeText ? " · " + tile.timeText : "")
@@ -75,6 +75,15 @@ UtilityTile {
         anchors.margins: Math.round(tile.side * 0.14)
         visible: !tile.wide
 
+        WidgetPlate {
+            anchors.centerIn: parent
+            width: tile.plateSize(0.9)
+            outlined: tile.outlined
+            height: width
+            shapeName: tile.widgetShape
+            renderScale: tile.renderScale
+            color: tile.softPlate
+        }
         TileValue {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.verticalCenter: parent.verticalCenter
@@ -93,7 +102,7 @@ UtilityTile {
             text: tile.charging ? "bolt" : "power"
             iconSize: Math.round(tile.side * 0.24)
             fill: 1
-            color: tile.charging ? ClockStyle.colPrimary : tile.captionColor
+            color: tile.charging ? tile.primary : tile.captionColor
         }
         LevelBar {
             visible: tile.available
@@ -121,21 +130,35 @@ UtilityTile {
             anchors.bottomMargin: Math.round(tile.pad * 0.4)
             spacing: tile.pad
 
-            RowLayout {
-                spacing: 0
-                TileValue {
-                    Layout.alignment: Qt.AlignBaseline
-                    text: tile.available ? String(tile.percent) : "—"
-                    color: tile.contentColor
-                    font.pixelSize: Math.round(tile.height * 0.5)
+            Item {
+                implicitWidth: percentRow.implicitWidth
+                implicitHeight: percentRow.implicitHeight
+                WidgetPlate {
+                    anchors.centerIn: parent
+                    width: Math.round(tile.height * 0.68)
+                    height: width
+                    shapeName: tile.widgetShape
+                    renderScale: tile.renderScale
+                    color: tile.softPlate
                 }
-                TileValue {
-                    Layout.alignment: Qt.AlignBaseline
-                    visible: tile.available
-                    text: "%"
-                    color: tile.captionColor
-                    font.variableAxes: ClockStyle.axesDigits
-                    font.pixelSize: Math.round(tile.height * 0.26)
+                RowLayout {
+                    id: percentRow
+                    anchors.centerIn: parent
+                    spacing: 0
+                    TileValue {
+                        Layout.alignment: Qt.AlignBaseline
+                        text: tile.available ? String(tile.percent) : "—"
+                        color: tile.contentColor
+                        font.pixelSize: Math.round(tile.height * 0.5)
+                    }
+                    TileValue {
+                        Layout.alignment: Qt.AlignBaseline
+                        visible: tile.available
+                        text: "%"
+                        color: tile.captionColor
+                        font.variableAxes: ClockStyle.axesDigits
+                        font.pixelSize: Math.round(tile.height * 0.26)
+                    }
                 }
             }
             ColumnLayout {
@@ -149,7 +172,7 @@ UtilityTile {
                         text: tile.charging ? "bolt" : "power"
                         iconSize: Math.round(tile.captionSize * 1.3)
                         fill: 1
-                        color: tile.charging ? ClockStyle.colPrimary : tile.captionColor
+                        color: tile.charging ? tile.primary : tile.captionColor
                     }
                     TileCaption {
                         text: tile.stateText

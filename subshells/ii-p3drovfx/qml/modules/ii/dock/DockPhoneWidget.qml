@@ -9,9 +9,11 @@ import "../../common/widgets"
 
 import "./widgets"
 import "../../../services/bluetoothImages"
+import "utilities" as Utility
+import "utilities/DockUtilityCatalog.js" as DockUtilityCatalog
 
 /**
- * Compact phone mirror shortcut for the dock.
+ * Compact phone mirror shortcut for the dock: a Pixel on a pill.
  *
  * KDE Connect remains the source of truth for the active reachable device;
  * scrcpy is launched through KdeConnectService so this shortcut shares the
@@ -19,6 +21,8 @@ import "../../../services/bluetoothImages"
  */
 Item {
     id: root
+    readonly property Utility.DockWidgetColors theme: Utility.DockWidgetColors { kind: "phone" }
+    readonly property string widgetShape: Config.options?.dock?.widgetShapes?.phone ?? ""
 
     property bool isVertical: false
     property var dockContent: null
@@ -33,7 +37,6 @@ Item {
         ? (root.isVertical ? root.dockContent.buttonSlotSize : root.dockContent.buttonSlotHeight)
         : (root.buttonSize + root.dotMarginV * 2)
     readonly property real magnification: root.dockContent ? root.dockContent._getSlotMagScale(root) : 1.0
-    readonly property real iconMagnification: 1.0 + (root.magnification - 1.0) * 1.08
     readonly property int magnificationTransformOrigin: {
         const pos = root.dockContent?.dockPos ?? "bottom";
         if (pos === "top")
@@ -47,16 +50,6 @@ Item {
     readonly property bool hasDevice: KdeConnectService.activeDeviceId !== "" && KdeConnectService.activeReachable
     readonly property string deviceName: KdeConnectService.activeDeviceDisplayName || Translation.tr("No connected phone")
     readonly property int deviceCharge: KdeConnectService.activeDevice?.charge ?? -1
-    // BluetoothDeviceImages owns the whole chain: the photo the user attached to
-    // this phone's Bluetooth device in Settings → Bluetooth Device Images first,
-    // then the drawing generated for the model KDE Connect reports, then the
-    // generic Android drawing.
-    readonly property string customImageSource: BluetoothDeviceImages.customImageForPhone(KdeConnectService.activeDeviceDisplayName)
-    readonly property string deviceImageSource: BluetoothDeviceImages.phoneImageFor(KdeConnectService.activeDeviceDisplayName, KdeConnectService.activeDevice?.name ?? "")
-    // A drawing shares the app tiles' 64-grid and takes the full button; a photo
-    // and the generic drawing keep the old, tighter box.
-    readonly property bool generatedIcon: customImageSource === ""
-
     readonly property bool isRunning: PhoneScrcpyService.mirrorRunning || KdeConnectService.scrcpyRunning
     readonly property bool isLaunching: PhoneScrcpyService.mirrorLaunching || KdeConnectService.scrcpyLaunching
 
@@ -76,7 +69,9 @@ Item {
         return root.deviceName + battery + " · KDE Connect\n" + root.mirrorStatus;
     }
 
-    width: root.slotWidth
+    readonly property real pressProgress: interactionArea.pressed && !interactionArea.dragActive ? 1 : 0
+
+    width: root.slotWidth * DockUtilityCatalog.buttonSlots(Config.options?.dock, "phone", root.isVertical)
     height: root.slotHeight
     implicitWidth: width
     implicitHeight: height
@@ -171,31 +166,49 @@ Item {
         }
     }
 
-    Item {
-        // Generated icons share the app tiles' 64-grid, so they take the full button;
-        // a custom Bluetooth photo keeps the old, tighter box
-        width: root.generatedIcon ? root.buttonSize : root.buttonSize * 0.86
-        height: root.generatedIcon ? root.buttonSize : root.buttonSize * 0.92
+    Rectangle {
+        id: pill
         anchors.centerIn: parent
-        scale: 1.0 + (root.magnification - 1.0) * 0.62
+        width: root.width - root.dotMargin * 2
+        height: root.isVertical ? root.buttonSize : root.height - root.dotMarginV * 2
+        // Lit while the phone's screen is open on this one.
+        radius: Math.min(width, height) / 2
+        color: !root.widgetShape ? pill.plateColor : "transparent"
+        property color plateColor: root.theme.card(root.isRunning ? Appearance.colors.colPrimaryContainer
+            : root.phoneHovered ? Appearance.colors.colSurfaceContainerHighest
+            : Appearance.colors.colSurfaceContainerHigh)
+        Behavior on plateColor {
+            animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
+        }
+        scale: root.magnification
         transformOrigin: root.magnificationTransformOrigin
-        opacity: root.hasDevice ? 1.0 : 0.45
 
-        Image {
-            id: phoneIcon
-            anchors.fill: parent
-            anchors.leftMargin: root.generatedIcon ? 0 : root.buttonSize * 0.06
-            anchors.rightMargin: root.generatedIcon ? 0 : root.buttonSize * 0.06
-            anchors.topMargin: root.generatedIcon ? 0 : root.buttonSize * 0.05
-            anchors.bottomMargin: root.generatedIcon ? 0 : root.buttonSize * 0.05
-            source: root.deviceImageSource
-            sourceSize: Qt.size(root.buttonSize * 2, root.buttonSize * 2)
-            fillMode: Image.PreserveAspectFit
-            scale: root.iconMagnification
-            transformOrigin: root.magnificationTransformOrigin
-            smooth: true
-            antialiasing: true
-            mipmap: true
+        Utility.DockGlass {
+            radius: pill.radius
+            shown: pill.color.a > 0
+        }
+
+        Utility.WidgetPlate {
+            anchors.centerIn: parent
+            width: Math.min(pill.width, pill.height)
+            height: width
+            shapeName: root.widgetShape
+            outlined: true
+            color: pill.plateColor
+            renderScale: root.dockContent?.magnificationRenderScale ?? 1
+        }
+
+        DockPixelPhone {
+            anchors.centerIn: parent
+            height: Math.round(Math.min(pill.width, pill.height) * 0.7)
+            width: implicitWidth
+            renderScale: root.dockContent?.magnificationRenderScale ?? 1
+            bodyColor: root.theme.themed ? root.theme.accent : root.isRunning ? Appearance.colors.colPrimary : Appearance.colors.colSecondary
+            cameraColor: root.theme.themed ? root.theme.accentText : root.isRunning ? Appearance.colors.colPrimaryContainer : Appearance.colors.colSecondaryContainer
+            opacity: root.hasDevice ? 1 : 0.4
+            Behavior on opacity {
+                animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
+            }
         }
     }
 
@@ -226,14 +239,14 @@ Item {
             }
         ]
         radius: Appearance.rounding.full
-        color: Appearance.colors.colPrimary
+        color: root.theme.themed ? root.theme.accent : Appearance.colors.colPrimary
     }
 
     DockPhoneContextMenu {
         id: phoneContextMenu
         anchorItem: root
-        // The icon carries the magnification; the widget itself never scales.
-        geometryItem: phoneIcon
+        // The pill carries the magnification; the widget itself never scales.
+        geometryItem: pill
     }
 
     Connections {
@@ -256,9 +269,9 @@ Item {
 
     DockTooltip {
         id: phoneTooltip
-        // Anchor to the transformed icon bounds so magnification is included
-        // when calculating the gap between the icon and the tooltip.
-        parentItem: phoneIcon
+        // Anchor to the transformed pill so magnification is included
+        // when calculating the gap between the pill and the tooltip.
+        parentItem: pill
         text: root.tooltipText
         // Follow the dock's "Hover content" setting like app buttons do. A phone
         // has no window to preview, so window-preview mode gives it the name too.

@@ -4,11 +4,12 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Effects
-import QtMultimedia
+import Quickshell
 import Quickshell.Widgets
 import "../modules/common"
 import "../../modules/common/widgets"
 import "../../modules/common/functions"
+import "../modules/common/video"
 import "../services"
 
 /**
@@ -16,9 +17,9 @@ import "../services"
  * Supports both local PC media and ii-tools Phone Gallery media:
  *   - Images: fast priority loading (main image decodes before filmstrip), rounded
  *     corners on fitted media, wheel zoom, double-click zoom, working drag pan, 90° rotate.
- *   - Videos: QtMultimedia MediaPlayer + AudioOutput with autoplay, M3E wavy seek bar,
- *     larger ±10s buttons, compact timer, snug volume slider w/ pointer cursor, centered
- *     speed pill, loop, and true edge-to-edge cinema fullscreen with auto-hiding chrome.
+ *   - Videos: shared qs.modules.common.video (VideoPlayer + CompactControls, loaded only
+ *     while a video is open), autoplay, volume/mute, speed/loop carryover, open in ii Video,
+ *     and true edge-to-edge cinema fullscreen with auto-hiding chrome.
  *   - Details side sheet slides smoothly from the right, shifting the media stage in sync.
  */
 FocusScope {
@@ -78,12 +79,25 @@ FocusScope {
     property real panX: 0
     property real panY: 0
 
-    // Video state (remembers persisted videoVolume across sessions!)
+    // Video state (volume 0..1 in store, converted to 0..100 for the engine in one place)
     property real volume: store.videoVolume
     property bool muted: store.startMuted || store.videoVolume <= 0.01
-    property int speedIdx: 1
-    readonly property var speeds: [0.5, 1.0, 1.5, 2.0]
+    property real videoSpeed: 1.0
     property bool loopVideo: false
+    property string _pendingVideoUrl: ""
+    property bool _videoLoaded: false
+
+    readonly property var videoPlayer: videoLoader.item
+    readonly property var videoEngine: videoLoader.item?.engine ?? null
+    readonly property bool videoPlaying: Boolean(root.videoEngine?.playing ?? false)
+
+    function _storeToEngineVol(v): real {
+        return Math.max(0, Math.min(100, Math.round(Number(v) * 100)));
+    }
+
+    function _engineToStoreVol(v): real {
+        return Math.max(0, Math.min(1, Number(v) / 100));
+    }
 
     // Cinema fullscreen auto-hide controls state
     property bool pointerActive: true
@@ -93,7 +107,7 @@ FocusScope {
     readonly property bool chromeVisible: !root.cinemaFullscreen
         || root.pointerActive
         || root.controlsHovered
-        || player.playbackState !== MediaPlayer.PlayingState
+        || !root.videoPlaying
         || root.infoOpen
         || root.confirmDeleteOpen
 
@@ -106,13 +120,14 @@ FocusScope {
     property real chromeReveal: 0.0
     property bool closing: false
     property int _openedIndex: -1
+    property string _loadedItemKey: ""
     readonly property var originRect: store.viewerOrigin ?? null
     readonly property bool useOriginFlip: originRect !== null && (!closing || store.viewerIndex === _openedIndex)
     readonly property bool heroAnimating: (useOriginFlip && openProgress < 0.999) || closing
 
     function bumpPointerActivity(): void {
         root.pointerActive = true;
-        if (root.cinemaFullscreen && player.playbackState === MediaPlayer.PlayingState && !root.controlsHovered)
+        if (root.cinemaFullscreen && root.videoPlaying && !root.controlsHovered)
             hideChromeTimer.restart();
     }
 
@@ -126,7 +141,7 @@ FocusScope {
 
     onCinemaFullscreenChanged: {
         root.pointerActive = true;
-        if (root.cinemaFullscreen && player.playbackState === MediaPlayer.PlayingState)
+        if (root.cinemaFullscreen && root.videoPlaying)
             hideChromeTimer.restart();
         else
             hideChromeTimer.stop();
@@ -136,7 +151,7 @@ FocusScope {
         if (root.controlsHovered) {
             hideChromeTimer.stop();
             root.pointerActive = true;
-        } else if (root.cinemaFullscreen && player.playbackState === MediaPlayer.PlayingState) {
+        } else if (root.cinemaFullscreen && root.videoPlaying) {
             hideChromeTimer.restart();
         }
     }
@@ -182,35 +197,55 @@ FocusScope {
     }
 
     function _loadCurrent(): void {
-        root.resetTransform();
-        root.gifPaused = false;
-        root.confirmDeleteOpen = false;
-        root.pendingPhoneAction = "";
-        player.stop();
-        player.source = "";
-
         const item = root.currentItem;
-        if (!item)
+        if (!item) {
+            root._loadedItemKey = "";
+            root._pendingVideoUrl = "";
+            root._videoLoaded = false;
+            clickToggleTimer.stop();
+            if (root.videoEngine)
+                root.videoEngine.stop();
             return;
+        }
 
-        // Compute video flag directly from `item` (never read stale `root.isVideo` binding
-        // inside onCurrentItemChanged when switching from a photo to a video in the filmstrip).
-        const itemIsVideo = root.isPhone ? (item.kind === "video") : (item.type === "video");
+        const itemKey = root.isPhone ? ("phone:" + String(item.id ?? "")) : ("local:" + String(item.path ?? ""));
+        const sameMedia = (itemKey === root._loadedItemKey);
+        root._loadedItemKey = itemKey;
 
-        if (root.isPhone) {
-            const sid = String(item.id);
-            const resolved = phoneBridge.localPathFor(item);
-            if (itemIsVideo) {
-                if (resolved)
-                    root._startVideo(resolved);
-                else
-                    phoneBridge.prepareItem(sid);
-            } else {
-                if (!resolved)
-                    phoneBridge.requestFull(sid);
+        if (!sameMedia) {
+            root.resetTransform();
+            root.gifPaused = false;
+            root.confirmDeleteOpen = false;
+            root.pendingPhoneAction = "";
+            root._pendingVideoUrl = "";
+            root._videoLoaded = false;
+            clickToggleTimer.stop();
+
+            // Compute video flag directly from `item` (never read stale `root.isVideo` binding
+            // inside onCurrentItemChanged when switching from a photo to a video in the filmstrip).
+            const itemIsVideo = root.isPhone ? (item.kind === "video") : (item.type === "video");
+
+            if (!itemIsVideo && root.videoEngine)
+                root.videoEngine.stop();
+
+            if (root.isPhone) {
+                const sid = String(item.id);
+                const resolved = phoneBridge.localPathFor(item);
+                if (itemIsVideo) {
+                    if (resolved) {
+                        root._startVideo(resolved);
+                    } else {
+                        if (root.videoEngine)
+                            root.videoEngine.stop();
+                        phoneBridge.prepareItem(sid);
+                    }
+                } else {
+                    if (!resolved)
+                        phoneBridge.requestFull(sid);
+                }
+            } else if (itemIsVideo) {
+                root._startVideo(String(item.path ?? ""));
             }
-        } else if (itemIsVideo) {
-            root._startVideo(String(item.path ?? ""));
         }
 
         if (root.filmstripReady && store.viewerIndex >= 0 && filmstrip.count > store.viewerIndex)
@@ -220,12 +255,41 @@ FocusScope {
     function _startVideo(path): void {
         if (!path)
             return;
-        const url = path.startsWith("file://") ? path : ("file://" + path);
-        player.source = url;
-        player.playbackRate = root.speeds[root.speedIdx];
-        player.loops = root.loopVideo ? MediaPlayer.Infinite : 1;
-        if (store.autoplay)
-            player.play();
+        // The engines take a plain path: a "#" or "%" in a name would break an unencoded file:// URL.
+        const url = path.startsWith("file://") ? decodeURIComponent(path.slice(7)) : path;
+        root._pendingVideoUrl = url;
+        root._videoLoaded = false;
+        root._applyPendingVideo();
+    }
+
+    function _applyPendingVideo(): void {
+        root._applyPendingVideoTo(root.videoPlayer);
+    }
+
+    function _applyPendingVideoTo(vp): void {
+        const e = vp?.engine ?? null;
+        if (!root._pendingVideoUrl || !vp || !e)
+            return;
+        vp.applySettings({
+            volume: root._storeToEngineVol(root.volume),
+            volumeMax: 100,
+            muted: root.muted,
+            speed: root.videoSpeed,
+            loopFile: root.loopVideo,
+            startAt: 0,
+            paused: !store.autoplay,
+            source: root._pendingVideoUrl
+        });
+    }
+
+    function openInVideoApp(): void {
+        const path = root.localResolvedPath;
+        if (!path || /^https?:\/\//i.test(path))
+            return;
+        if (root.videoEngine)
+            root.videoEngine.pause();
+        const launchPath = `${Directories.scriptPath}/video/launch.sh`;
+        Quickshell.execDetached([launchPath, "--", path]);
     }
 
     function triggerImageShellAction(actionKind): void {
@@ -257,7 +321,9 @@ FocusScope {
         openAnim.stop();
         filmstripDelayTimer.stop();
         hideChromeTimer.stop();
-        player.pause();
+        clickToggleTimer.stop();
+        if (root.videoEngine)
+            root.videoEngine.pause();
         root.infoOpen = false;
         root.confirmDeleteOpen = false;
         root.resetTransform();
@@ -283,10 +349,14 @@ FocusScope {
             closeAnim.stop();
             root.closing = false;
             root._openedIndex = -1;
+            root._loadedItemKey = "";
+            root._pendingVideoUrl = "";
+            root._videoLoaded = false;
             filmstripDelayTimer.stop();
             hideChromeTimer.stop();
-            player.stop();
-            player.source = "";
+            clickToggleTimer.stop();
+            if (root.videoEngine)
+                root.videoEngine.stop();
             // Do NOT assign `mainImg.source = ""` imperatively here: that would break its
             // declarative `root.open ? ... : ""` binding permanently on subsequent opens!
             root.filmstripReady = false;
@@ -299,7 +369,7 @@ FocusScope {
     onLocalResolvedPathChanged: {
         if (!root.open || !root.localResolvedPath)
             return;
-        if (root.isPhone && root.isVideo && String(player.source) === "") {
+        if (root.isPhone && root.isVideo && root._pendingVideoUrl === "") {
             root._startVideo(root.localResolvedPath);
         }
         if (root.pendingPhoneAction !== "" && !root.isVideo) {
@@ -319,8 +389,8 @@ FocusScope {
     }
 
     Component.onDestruction: {
-        player.stop();
-        player.source = "";
+        root._pendingVideoUrl = "";
+        clickToggleTimer.stop();
         mainImg.source = "";
     }
 
@@ -388,8 +458,19 @@ FocusScope {
         interval: 2400
         repeat: false
         onTriggered: {
-            if (root.cinemaFullscreen && player.playbackState === MediaPlayer.PlayingState)
+            if (root.cinemaFullscreen && root.videoPlaying)
                 root.pointerActive = false;
+        }
+    }
+
+    // Delays single-click play/pause so a double-click toggles fullscreen without blinking
+    Timer {
+        id: clickToggleTimer
+        interval: Qt.styleHints.mouseDoubleClickInterval > 0 ? Qt.styleHints.mouseDoubleClickInterval : 250
+        repeat: false
+        onTriggered: {
+            if (root.open && root.isVideo && root.videoEngine)
+                root.videoEngine.togglePause();
         }
     }
 
@@ -415,22 +496,30 @@ FocusScope {
             root.step(1);
             event.accepted = true;
         } else if ((event.key === Qt.Key_Space || event.key === Qt.Key_K) && root.isVideo) {
-            if (player.playbackState === MediaPlayer.PlayingState)
-                player.pause();
-            else
-                player.play();
+            if (root.videoEngine)
+                root.videoEngine.togglePause();
             event.accepted = true;
         } else if (event.key === Qt.Key_Space && root.isAnimatedGif) {
             root.gifPaused = !root.gifPaused;
             event.accepted = true;
         } else if (event.key === Qt.Key_J && root.isVideo) {
-            player.position = Math.max(0, player.position - 10000);
+            if (root.videoEngine)
+                root.videoEngine.seekRelative(-10);
             event.accepted = true;
         } else if (event.key === Qt.Key_L && root.isVideo) {
-            player.position = Math.min(player.duration, player.position + 10000);
+            if (root.videoEngine)
+                root.videoEngine.seekRelative(10);
             event.accepted = true;
         } else if (event.key === Qt.Key_M && root.isVideo) {
             root.muted = !root.muted;
+            if (!root.muted && root.volume <= 0.01) {
+                root.volume = 0.6;
+                store.setVideoVolume(0.6);
+                if (root.videoEngine)
+                    root.videoEngine.volume = root._storeToEngineVol(0.6);
+            }
+            if (root.videoEngine)
+                root.videoEngine.muted = root.muted;
             event.accepted = true;
         } else if (event.key === Qt.Key_F) {
             root.toggleFullscreenRequested();
@@ -453,24 +542,30 @@ FocusScope {
         }
     }
 
-    // Real QtMultimedia audio + video playback
-    MediaPlayer {
-        id: player
-        videoOutput: videoOutput
-        audioOutput: AudioOutput {
-            id: audioOut
-            volume: root.volume
-            muted: root.muted
+    Connections {
+        target: root.videoEngine
+        ignoreUnknownSignals: true
+        function onLoaded() {
+            root._videoLoaded = true;
+            if (root.cinemaFullscreen && root.videoPlaying)
+                hideChromeTimer.restart();
         }
-        onPlaybackStateChanged: {
-            if (root.cinemaFullscreen && playbackState === MediaPlayer.PlayingState)
+        function onPlayingChanged() {
+            if (root.cinemaFullscreen && root.videoPlaying)
                 hideChromeTimer.restart();
             else
                 root.pointerActive = true;
         }
-        onErrorOccurred: (error, errorString) => {
-            if (error !== MediaPlayer.NoError)
-                store.showSnack(Translation.tr("Playback error: %1").arg(errorString), "", null);
+        function onSpeedChanged() {
+            if (root.videoEngine)
+                root.videoSpeed = Number(root.videoEngine.speed);
+        }
+        function onLoopFileChanged() {
+            if (root.videoEngine)
+                root.loopVideo = Boolean(root.videoEngine.loopFile);
+        }
+        function onErrorOccurred(message) {
+            store.showSnack(Translation.tr("Playback error: %1").arg(message), "", null);
         }
     }
 
@@ -758,8 +853,8 @@ FocusScope {
                     anchors.bottomMargin: root.cinemaFullscreen ? 0 : 8
                     visible: root.isVideo
 
-                    readonly property real vidW: videoOutput.sourceRect.width > 0 ? videoOutput.sourceRect.width : 16
-                    readonly property real vidH: videoOutput.sourceRect.height > 0 ? videoOutput.sourceRect.height : 9
+                    readonly property real vidW: (root.videoEngine?.videoWidth ?? 0) > 0 ? root.videoEngine.videoWidth : 16
+                    readonly property real vidH: (root.videoEngine?.videoHeight ?? 0) > 0 ? root.videoEngine.videoHeight : 9
                     readonly property real vScale: Math.min(width / vidW, height / vidH)
                     readonly property real fittedW: root.cinemaFullscreen ? width : Math.max(1, Math.round(vidW * vScale))
                     readonly property real fittedH: root.cinemaFullscreen ? height : Math.max(1, Math.round(vidH * vScale))
@@ -788,20 +883,39 @@ FocusScope {
                         scale: !root.useOriginFlip ? (0.92 + 0.08 * root.openProgress) : 1.0
                         opacity: !root.useOriginFlip ? root.openProgress : 1.0
 
-                        // Video thumbnail poster underlay until first decoded frame arrives
+                        Loader {
+                            id: videoLoader
+                            anchors.fill: parent
+                            active: root.open && root.isVideo
+                            sourceComponent: VideoPlayer {
+                                id: vp
+                                active: true
+                                onEngineReady: {
+                                    const e = vp.engine;
+                                    if (!e)
+                                        return;
+                                    if (root._pendingVideoUrl && String(e.source || "") === root._pendingVideoUrl) {
+                                        e.volumeMax = 100;
+                                        e.muted = root.muted;
+                                        e.speed = root.videoSpeed;
+                                        e.loopFile = root.loopVideo;
+                                    } else {
+                                        root._applyPendingVideoTo(vp);
+                                    }
+                                }
+                            }
+                        }
+
+                        // Video thumbnail poster until first frame is ready (above opaque engine letterbox)
                         Image {
                             anchors.fill: parent
-                            visible: root.open && root.isVideo && player.position === 0 && source.toString().length > 0
+                            visible: root.open && root.isVideo && !root._videoLoaded
+                                && (root.videoEngine?.status ?? "idle") !== "error"
+                                && source.toString().length > 0
                             source: (root.originRect && root.originRect.thumb) ? String(root.originRect.thumb) : ""
                             fillMode: vidBox.flipActive ? Image.PreserveAspectCrop : Image.PreserveAspectFit
                             asynchronous: false
                             cache: true
-                        }
-
-                        VideoOutput {
-                            id: videoOutput
-                            anchors.fill: parent
-                            fillMode: VideoOutput.PreserveAspectFit
                         }
                     }
 
@@ -812,12 +926,13 @@ FocusScope {
                         onPositionChanged: mouse => root.handlePointerMove(mouse.x, mouse.y)
                         onClicked: {
                             root.bumpPointerActivity();
-                            if (player.playbackState === MediaPlayer.PlayingState)
-                                player.pause();
-                            else
-                                player.play();
+                            clickToggleTimer.restart();
                         }
-                        onDoubleClicked: root.toggleFullscreenRequested()
+                        onDoubleClicked: {
+                            clickToggleTimer.stop();
+                            root.bumpPointerActivity();
+                            root.toggleFullscreenRequested();
+                        }
                     }
 
                     // Phone video mounting pill
@@ -943,7 +1058,8 @@ FocusScope {
                         visible: false
                     }
 
-                    // Top linear blur band fading smoothly below the header (~70% tighter height)
+                    // Top progressive blur: wide soft feather + tighter header blur
+                    // Layered so blur ramps up organically with no visible cutoff line.
                     Item {
                         anchors.fill: parent
                         layer.enabled: true
@@ -951,8 +1067,30 @@ FocusScope {
                             verticalAxis: true
                             startClear: -0.01
                             startSolid: 0.0
-                            endSolid: 0.055
-                            endClear: 0.13
+                            endSolid: 0.02
+                            endClear: 0.22
+                        }
+
+                        MultiEffect {
+                            anchors.fill: parent
+                            source: stageBlurSrc
+                            autoPaddingEnabled: false
+                            blurEnabled: true
+                            blurMax: 48
+                            blur: 0.45
+                            saturation: 0.28
+                        }
+                    }
+
+                    Item {
+                        anchors.fill: parent
+                        layer.enabled: true
+                        layer.effect: EdgeFadeMask {
+                            verticalAxis: true
+                            startClear: -0.01
+                            startSolid: 0.0
+                            endSolid: 0.045
+                            endClear: 0.15
                         }
 
                         MultiEffect {
@@ -962,18 +1100,40 @@ FocusScope {
                             blurEnabled: true
                             blurMax: 64
                             blur: 0.85
-                            saturation: 0.15
+                            saturation: 0.25
                         }
                     }
 
-                    // Bottom linear blur band fading smoothly above the gallery roll (~70% tighter height)
+                    // Bottom progressive blur: wide soft feather + tighter filmstrip blur
                     Item {
                         anchors.fill: parent
                         layer.enabled: true
                         layer.effect: EdgeFadeMask {
                             verticalAxis: true
-                            startClear: 0.87
-                            startSolid: 0.945
+                            startClear: 0.78
+                            startSolid: 0.98
+                            endSolid: 1.0
+                            endClear: 1.01
+                        }
+
+                        MultiEffect {
+                            anchors.fill: parent
+                            source: stageBlurSrc
+                            autoPaddingEnabled: false
+                            blurEnabled: true
+                            blurMax: 48
+                            blur: 0.45
+                            saturation: 0.28
+                        }
+                    }
+
+                    Item {
+                        anchors.fill: parent
+                        layer.enabled: true
+                        layer.effect: EdgeFadeMask {
+                            verticalAxis: true
+                            startClear: 0.85
+                            startSolid: 0.955
                             endSolid: 1.0
                             endClear: 1.01
                         }
@@ -985,33 +1145,40 @@ FocusScope {
                             blurEnabled: true
                             blurMax: 64
                             blur: 0.85
-                            saturation: 0.15
+                            saturation: 0.25
                         }
                     }
 
-                    // Top contrast scrim for white icons/title over bright zoomed images
+                    // Soft eased top contrast scrim (keeps header readable over bright images
+                    // without looking like a harsh black bar)
                     Rectangle {
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.top: parent.top
-                        height: 84
+                        height: 148
                         gradient: Gradient {
-                            GradientStop { position: 0.0; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.36) }
-                            GradientStop { position: 0.6; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.72) }
-                            GradientStop { position: 1.0; color: "transparent" }
+                            GradientStop { position: 0.00; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.62) }
+                            GradientStop { position: 0.25; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.72) }
+                            GradientStop { position: 0.50; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.84) }
+                            GradientStop { position: 0.72; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.93) }
+                            GradientStop { position: 0.88; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.975) }
+                            GradientStop { position: 1.00; color: "transparent" }
                         }
                     }
 
-                    // Bottom contrast scrim for gallery roll thumbnails over bright zoomed images
+                    // Soft eased bottom contrast scrim above gallery roll
                     Rectangle {
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.bottom: parent.bottom
-                        height: 88
+                        height: 152
                         gradient: Gradient {
-                            GradientStop { position: 0.0; color: "transparent" }
-                            GradientStop { position: 0.4; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.70) }
-                            GradientStop { position: 1.0; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.34) }
+                            GradientStop { position: 0.00; color: "transparent" }
+                            GradientStop { position: 0.12; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.975) }
+                            GradientStop { position: 0.28; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.93) }
+                            GradientStop { position: 0.50; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.84) }
+                            GradientStop { position: 0.75; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.72) }
+                            GradientStop { position: 1.00; color: ColorUtils.transparentize(Appearance.m3colors.m3surfaceContainerLowest, 0.60) }
                         }
                     }
                 }
@@ -1217,277 +1384,40 @@ FocusScope {
                 transform: Translate { y: (1.0 - root.chromeReveal) * 20 }
                 Behavior on opacity { NumberAnimation { duration: 180 } }
 
-                // M3E Floating Video Controls Pill
-                Rectangle {
-                    visible: root.isVideo
+                // Shared video controls pill (lazy-loaded only while a video is open)
+                Loader {
+                    id: controlsLoader
+                    active: root.open && root.isVideo
+                    visible: active
                     Layout.fillWidth: true
                     Layout.leftMargin: 20
                     Layout.rightMargin: 20
-                    implicitHeight: 68
-                    radius: Appearance.rounding.full
-                    color: root.cinemaFullscreen
-                        ? Qt.rgba(Appearance.colors.colLayer1.r, Appearance.colors.colLayer1.g, Appearance.colors.colLayer1.b, 0.92)
-                        : Appearance.colors.colLayer1
-
-                    HoverHandler {
-                        onHoveredChanged: root.controlsHovered = hovered
-                    }
-
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: 8
-                        anchors.rightMargin: 12
-                        spacing: 6
-
-                        // Morphing Play / Pause button (snappy 110ms radius!)
-                        RippleButton {
-                            id: playPauseBtn
-                            readonly property bool playing: player.playbackState === MediaPlayer.PlayingState
-                            implicitWidth: 60
-                            implicitHeight: 52
-                            buttonRadius: playing ? 16 : 26
-                            colBackground: playing ? Appearance.colors.colPrimaryContainer : Appearance.colors.colPrimary
-                            colBackgroundHover: playing ? Appearance.colors.colPrimaryContainerHover : Appearance.colors.colPrimaryHover
-                            Behavior on buttonRadius { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
-                            onClicked: {
-                                if (playing)
-                                    player.pause();
-                                else
-                                    player.play();
-                            }
-                            contentItem: MaterialSymbol {
-                                anchors.centerIn: parent
-                                text: playPauseBtn.playing ? "pause" : "play_arrow"
-                                fill: 1
-                                iconSize: 28
-                                color: playPauseBtn.playing ? Appearance.colors.colOnPrimaryContainer : Appearance.colors.colOnPrimary
-                            }
-                            StyledToolTip {
-                                requireOverlay: false
-                                text: playPauseBtn.playing ? Translation.tr("Pause (Space)") : Translation.tr("Play (Space)")
+                    onActiveChanged: if (!active) root.controlsHovered = false
+                    sourceComponent: CompactControls {
+                        player: root.videoPlayer
+                        fullscreen: root.isFullscreen
+                        canOpenExternally: (Config.options.videoApp?.enable ?? true)
+                            && root.localResolvedPath.length > 0
+                            && !/^https?:\/\//i.test(root.localResolvedPath)
+                            && root.width >= 760
+                        previewSource: root.videoEngine?.source ?? ""
+                        onFullscreenRequested: root.toggleFullscreenRequested()
+                        onOpenExternallyRequested: root.openInVideoApp()
+                        onVolumeEdited: v => {
+                            const sv = root._engineToStoreVol(v);
+                            root.volume = sv;
+                            store.setVideoVolume(sv);
+                        }
+                        onMutedEdited: m => {
+                            root.muted = m;
+                            if (!m && root.volume <= 0.01) {
+                                root.volume = 0.6;
+                                store.setVideoVolume(0.6);
+                                if (root.videoEngine)
+                                    root.videoEngine.volume = root._storeToEngineVol(0.6);
                             }
                         }
-
-                        // Larger -10s / +10s buttons
-                        ViewerIconBtn {
-                            implicitWidth: 42
-                            implicitHeight: 42
-                            iconName: "replay_10"
-                            iconPixelSize: 26
-                            tipText: Translation.tr("Back 10s (J)")
-                            onClicked: player.position = Math.max(0, player.position - 10000)
-                        }
-
-                        ViewerIconBtn {
-                            implicitWidth: 42
-                            implicitHeight: 42
-                            iconName: "forward_10"
-                            iconPixelSize: 26
-                            tipText: Translation.tr("Forward 10s (L)")
-                            onClicked: player.position = Math.min(player.duration, player.position + 10000)
-                        }
-
-                        // Compact vertically-centered Current / Total time
-                        RowLayout {
-                            Layout.alignment: Qt.AlignVCenter
-                            Layout.leftMargin: 4
-                            Layout.rightMargin: 6
-                            spacing: 4
-                            StyledText {
-                                Layout.alignment: Qt.AlignVCenter
-                                text: store.formatTime(player.position / 1000)
-                                font.family: Appearance.font.family.main
-                                font.pixelSize: 22
-                                font.variableAxes: ({ "wght": 760, "wdth": 38, "ROND": 100 })
-                                color: Appearance.colors.colOnSurface
-                            }
-                            StyledText {
-                                Layout.alignment: Qt.AlignVCenter
-                                text: "/ " + store.formatTime(player.duration / 1000)
-                                font.family: Appearance.font.family.main
-                                font.pixelSize: 15
-                                font.variableAxes: ({ "wght": 520, "wdth": 38, "ROND": 100 })
-                                color: Appearance.colors.colSubtext
-                            }
-                        }
-
-                        // M3E Wavy Progress Bar (interactive seek)
-                        Item {
-                            id: seekTrack
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 40
-
-                            readonly property real progress: player.duration > 0
-                                ? Math.max(0, Math.min(1, player.position / player.duration))
-                                : 0
-                            readonly property real thumbX: Math.max(2, Math.min(width - 6, progress * width))
-
-                            Rectangle {
-                                x: Math.min(seekTrack.width - 2, seekTrack.thumbX + 8)
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: Math.max(0, seekTrack.width - x - 2)
-                                height: 4
-                                radius: 2
-                                color: Appearance.m3colors.m3surfaceContainerHighest
-                            }
-
-                            WavyLine {
-                                x: 2
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: Math.max(0, seekTrack.thumbX - 6)
-                                height: 24
-                                lineWidth: 4
-                                color: Appearance.colors.colPrimary
-                                frequency: Math.max(2, Math.round(seekTrack.width / 36))
-                                fullLength: Math.max(100, seekTrack.width)
-                                amplitudeMultiplier: player.playbackState === MediaPlayer.PlayingState ? 0.9 : 0.0
-                                animateWave: player.playbackState === MediaPlayer.PlayingState
-                                Behavior on amplitudeMultiplier { NumberAnimation { duration: 220 } }
-                            }
-
-                            Rectangle {
-                                x: seekTrack.thumbX - 2
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: 4
-                                height: 26
-                                radius: 2
-                                color: Appearance.colors.colPrimary
-                            }
-
-                            MouseArea {
-                                anchors.fill: parent
-                                cursorShape: Qt.PointingHandCursor
-                                function seekAt(mx): void {
-                                    if (player.duration <= 0 || seekTrack.width <= 0)
-                                        return;
-                                    const frac = Math.max(0, Math.min(1, mx / seekTrack.width));
-                                    player.position = Math.round(frac * player.duration);
-                                }
-                                onPressed: mouse => seekAt(mouse.x)
-                                onPositionChanged: mouse => { if (pressed) seekAt(mouse.x); }
-                            }
-                        }
-
-                        // Mute button + compact Volume slider with breathing room before speed pill
-                        RowLayout {
-                            Layout.rightMargin: 10
-                            spacing: 2
-
-                            ViewerIconBtn {
-                                implicitWidth: 38
-                                implicitHeight: 38
-                                iconName: (root.muted || root.volume <= 0.01)
-                                    ? "volume_off"
-                                    : (root.volume < 0.5 ? "volume_down" : "volume_up")
-                                tipText: (root.muted || root.volume <= 0.01)
-                                    ? Translation.tr("Unmute (M)")
-                                    : Translation.tr("Mute (M)")
-                                onClicked: {
-                                    root.muted = !root.muted;
-                                    if (!root.muted && root.volume <= 0.01) {
-                                        root.volume = 0.6;
-                                        store.setVideoVolume(0.6);
-                                    }
-                                }
-                            }
-
-                            Slider {
-                                id: volSlider
-                                Layout.preferredWidth: 64
-                                leftPadding: 0
-                                rightPadding: 0
-                                from: 0
-                                to: 1
-                                stepSize: 0.05
-                                value: root.muted ? 0 : root.volume
-                                onMoved: {
-                                    root.volume = value;
-                                    root.muted = value <= 0.01;
-                                    store.setVideoVolume(value);
-                                }
-
-                                HoverHandler {
-                                    cursorShape: Qt.PointingHandCursor
-                                }
-
-                                background: Rectangle {
-                                    x: volSlider.leftPadding
-                                    y: volSlider.topPadding + volSlider.availableHeight / 2 - height / 2
-                                    width: volSlider.availableWidth
-                                    height: 4
-                                    radius: 2
-                                    color: Appearance.m3colors.m3surfaceContainerHighest
-
-                                    Rectangle {
-                                        width: volSlider.visualPosition * parent.width
-                                        height: parent.height
-                                        radius: 2
-                                        color: Appearance.colors.colPrimary
-                                    }
-                                }
-                                handle: Rectangle {
-                                    x: volSlider.leftPadding + volSlider.visualPosition * (volSlider.availableWidth - width)
-                                    y: volSlider.topPadding + volSlider.availableHeight / 2 - height / 2
-                                    width: 14
-                                    height: 14
-                                    radius: 7
-                                    color: Appearance.colors.colPrimary
-                                }
-                            }
-                        }
-
-                        // Speed cycle pill (perfectly centered text)
-                        RippleButton {
-                            implicitWidth: 54
-                            implicitHeight: 38
-                            leftPadding: 0
-                            rightPadding: 0
-                            buttonRadius: hovered ? 13 : 19
-                            colBackground: Appearance.colors.colSecondaryContainer
-                            colBackgroundHover: Appearance.colors.colSecondaryContainerHover
-                            Behavior on buttonRadius { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
-                            onClicked: {
-                                root.speedIdx = (root.speedIdx + 1) % root.speeds.length;
-                                player.playbackRate = root.speeds[root.speedIdx];
-                            }
-                            contentItem: StyledText {
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                                text: `${root.speeds[root.speedIdx]}×`
-                                font.family: Appearance.font.family.main
-                                font.pixelSize: 14
-                                font.variableAxes: ({ "wght": 720, "wdth": 60, "ROND": 100 })
-                                color: Appearance.colors.colOnSecondaryContainer
-                            }
-                            StyledToolTip {
-                                requireOverlay: false
-                                text: Translation.tr("Playback speed")
-                            }
-                        }
-
-                        // Loop toggle
-                        ViewerIconBtn {
-                            implicitWidth: 38
-                            implicitHeight: 38
-                            activeState: root.loopVideo
-                            iconName: "repeat"
-                            iconPixelSize: 19
-                            tipText: Translation.tr("Repeat")
-                            onClicked: {
-                                root.loopVideo = !root.loopVideo;
-                                player.loops = root.loopVideo ? MediaPlayer.Infinite : 1;
-                            }
-                        }
-
-                        // Fullscreen toggle (adaptive icon)
-                        ViewerIconBtn {
-                            implicitWidth: 38
-                            implicitHeight: 38
-                            iconName: root.isFullscreen ? "fullscreen_exit" : "fullscreen"
-                            iconPixelSize: 21
-                            tipText: root.isFullscreen ? Translation.tr("Exit fullscreen (F)") : Translation.tr("Fullscreen (F)")
-                            onClicked: root.toggleFullscreenRequested()
-                        }
+                        onInteractingChanged: interacting => root.controlsHovered = interacting
                     }
                 }
 
@@ -1601,6 +1531,13 @@ FocusScope {
                     clip: true
                     cacheBuffer: 120
                     model: root.filmstripReady ? store.viewerList : []
+                    onCountChanged: {
+                        if (root.open && root.filmstripReady && store.viewerIndex >= 0 && count > store.viewerIndex)
+                            Qt.callLater(() => {
+                                if (root.open && store.viewerIndex >= 0 && filmstrip.count > store.viewerIndex)
+                                    filmstrip.positionViewAtIndex(store.viewerIndex, ListView.Center);
+                            });
+                    }
 
                     TouchpadScrollHandler {
                         flickable: filmstrip

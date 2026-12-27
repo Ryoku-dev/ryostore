@@ -8,6 +8,8 @@ import "../../../../.."
 import "../../../../common"
 import "../../../../common/widgets"
 import "../../core"
+// Opened by address below: stock Quickshell finds what these folders use only if they are imported.
+import "../../../sessionScreen" as SessionScreenFiles
 import "../../../../../services"
 import "../../../../../services/askpassService"
 import "../../../../../services/localSend"
@@ -286,9 +288,9 @@ Item {
     readonly property real overviewArea: (content.overviewVisible && content.overviewTargetHeight > 0)
         ? content.overviewTargetHeight + content.overviewGap : 0
 
-    /** The search bar's own collapsed height (54px). */
-    readonly property real searchFieldHeight: (searchLoader.item && searchLoader.item.collapsedHeight > 0)
-        ? searchLoader.item.collapsedHeight : 54
+    /** The search bar's own collapsed height including both vertical margins. */
+    readonly property real searchFieldHeight: (searchLoader.item && searchLoader.item.normalSearchChromeHeight > 0)
+        ? searchLoader.item.normalSearchChromeHeight : 56
 
     /**
      * Dynamic expansion progress of the overview following overviewFade.
@@ -310,7 +312,7 @@ Item {
      * exactly as it is for search on its own.
      */
     readonly property real searchFaceHeight: content.searchTargetHeight > 0
-        ? content.searchTargetHeight : 54
+        ? content.searchTargetHeight : content.searchFieldHeight
 
     /**
      * The size the wallpaper browser wants, declared rather than measured.
@@ -819,7 +821,7 @@ Item {
              * the island sized itself to the search field first and jumped again when
              * the grid arrived a few frames later.
              */
-            active: content.overviewBuilt
+            active: content.overviewBuilt && content.overviewPanelWindow !== null
             visible: (content.overviewVisible || content.overviewFade > 0.01) && opacity > 0.01
             opacity: content.overviewFade
             source: active ? Directories.shellPath("modules/ii/overview/OverviewWidget.qml") : ""
@@ -830,13 +832,11 @@ Item {
                 }
             ]
 
-            Binding { target: overviewLoader.item; property: "hosted"; value: true; when: overviewLoader.item !== null }
             Binding { target: overviewLoader.item; property: "panelWindow"; value: content.overviewPanelWindow; when: overviewLoader.item !== null }
             Binding { target: overviewLoader.item; property: "monitorIndex"; value: content.overviewMonitorIndex; when: overviewLoader.item !== null }
             Binding { target: overviewLoader.item; property: "gridRows"; value: content.overviewRows; when: overviewLoader.item !== null }
             Binding { target: overviewLoader.item; property: "gridColumns"; value: content.overviewColumns; when: overviewLoader.item !== null }
             Binding { target: overviewLoader.item; property: "fixedScale"; value: content.overviewScale; when: overviewLoader.item !== null }
-            Binding { target: overviewLoader.item; property: "suppressEntrance"; value: false; when: overviewLoader.item !== null }
         }
 
         // ── A picked colour, and an incoming transfer ────────────────────────────

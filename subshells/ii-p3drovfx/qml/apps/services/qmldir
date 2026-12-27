@@ -30,3 +30,13 @@ singleton TransferService 1.0 TransferService.qml
 singleton Translation 1.0 Translation.qml
 singleton Weather 1.0 Weather.qml
 singleton WorldClockService 1.0 WorldClockService.qml
+singleton ContextMenus 1.0 ContextMenus.qml
+singleton DictationService 1.0 DictationService.qml
+singleton LatexRenderer 1.0 LatexRenderer.qml
+singleton LyricsService 1.0 LyricsService.qml
+singleton SpacesService 1.0 SpacesService.qml
+singleton SpecialDates 1.0 SpecialDates.qml
+singleton StudyService 1.0 StudyService.qml
+singleton VitalsTypes 1.0 VitalsTypes.qml
+singleton WeatherAppService 1.0 WeatherAppService.qml
+singleton WellbeingService 1.0 WellbeingService.qml

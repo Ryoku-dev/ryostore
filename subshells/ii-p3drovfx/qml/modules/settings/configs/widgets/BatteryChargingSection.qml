@@ -20,6 +20,8 @@ ContentSection {
             return Translation.tr("This machine does not expose a charge limit");
         if (!Battery.chargeLimitActive)
             return Translation.tr("No charge limit — charges to 100 %");
+        if (Battery.chargeLimitHeldBelow)
+            return Translation.tr("Charging on hold below %1 %").arg(Battery.chargeLimit);
         if (Battery.chargeLimitReached)
             return Translation.tr("Holding at %1 %").arg(Battery.chargeLimit);
         return Translation.tr("Charging stops at %1 %").arg(Battery.chargeLimit);
@@ -27,7 +29,7 @@ ContentSection {
 
     readonly property string limitDetail: {
         if (!Battery.chargeLimitResolved)
-            return Translation.tr("Set one with your vendor's tool or TLP and it will be picked up here.");
+            return Translation.tr("The kernel offers no control for this battery.");
         if (!Battery.chargeLimitActive)
             return Translation.tr("Read from the kernel, not from UPower, which keeps stale values.");
         if (Battery.chargeLimitStart > 0)
@@ -38,7 +40,7 @@ ContentSection {
     ContentSubsection {
         title: Translation.tr("Firmware charge limit")
         icon: "battery_profile"
-        tooltip: Translation.tr("Read from /sys/class/power_supply. The shell only reports it; changing it is your vendor tool's or TLP's job.")
+        tooltip: Translation.tr("Read from /sys/class/power_supply. Change it in Power & Battery → Charge limit.")
         Layout.fillWidth: true
 
         RowLayout {
