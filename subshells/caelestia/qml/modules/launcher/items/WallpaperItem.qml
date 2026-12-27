@@ -2,10 +2,10 @@ import QtQuick
 import "../../../config"
 import "../../../port/models"
 import "../../../port/multimedia"
-import "../../../port/core/Scheme"
 import "../../../port/state"
 import "../../../components"
 import "../../../components/effects"
+import "../../../services"
 
 Item {
     id: root
@@ -53,7 +53,7 @@ Item {
 
         anchors.horizontalCenter: parent.horizontalCenter
         y: Tokens.padding.large
-        color: Colours.tPalette.surfaceContainer
+        color: Colours.tPalette.m3surfaceContainer
         radius: Tokens.rounding.large
 
         implicitWidth: Tokens.sizes.launcher.wallpaperWidth
@@ -62,7 +62,7 @@ Item {
         MaterialIcon {
             anchors.centerIn: parent
             text: "image"
-            color: Colours.tPalette.outline
+            color: Colours.tPalette.m3outline
             fontStyle: Tokens.font.icon.builders.extraLarge.scale(2).weight(Font.DemiBold).build()
         }
 

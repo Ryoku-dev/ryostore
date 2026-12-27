@@ -4,7 +4,6 @@ import QtQuick
 import "../../../port/components"
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
 import "../../../port/services"
 import "../../../components"
 import "../../../components/controls"
@@ -50,7 +49,7 @@ Item {
         anchors.centerIn: cover
         implicitSize: cover.width + root.arcCoverGap + thickness * 2
 
-        fgColour: Colours.palette.primary
+        fgColour: Colours.palette.m3primary
         strokeWidth: Tokens.sizes.dashboard.mediaProgressThickness
         startAngle: -90 - sweepAngle / 2
         sweepAngle: Tokens.sizes.dashboard.mediaProgressSweep
@@ -82,7 +81,7 @@ Item {
         animate: true
         horizontalAlignment: Text.AlignHCenter
         text: (Players.active?.trackTitle ?? Tr.tr("No media")) || Tr.tr("Unknown title")
-        color: Colours.palette.primary
+        color: Colours.palette.m3primary
         font: Tokens.font.title.small
 
         width: parent.implicitWidth - Tokens.padding.extraLargeIncreased
@@ -99,7 +98,7 @@ Item {
         animate: true
         horizontalAlignment: Text.AlignHCenter
         text: (Players.active?.trackAlbum ?? Tr.tr("No media")) || Tr.tr("Unknown album")
-        color: Colours.palette.outline
+        color: Colours.palette.m3outline
         font: Tokens.font.body.small
 
         width: parent.implicitWidth - Tokens.padding.extraLargeIncreased
@@ -116,7 +115,7 @@ Item {
         animate: true
         horizontalAlignment: Text.AlignHCenter
         text: (Players.active?.trackArtist ?? Tr.tr("No media")) || Tr.tr("Unknown artist")
-        color: Colours.palette.secondary
+        color: Colours.palette.m3secondary
 
         width: parent.implicitWidth - Tokens.padding.extraLargeIncreased
         elide: Text.ElideRight

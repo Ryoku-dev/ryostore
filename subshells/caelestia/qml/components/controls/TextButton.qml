@@ -1,7 +1,7 @@
 import QtQuick
 import "../../config"
-import "../../port/core/Scheme"
 import ".."
+import "../../services"
 
 ButtonBase {
     id: root
@@ -12,23 +12,23 @@ ButtonBase {
     horizontalPadding: Tokens.padding.medium
     verticalPadding: Tokens.padding.small
 
-    activeColour: type === TextButton.Filled ? Colours.palette.primary : Colours.palette.secondary
+    activeColour: type === TextButton.Filled ? Colours.palette.m3primary : Colours.palette.m3secondary
     inactiveColour: {
         if (!isToggle && type === TextButton.Filled)
-            return Colours.palette.primary;
-        return type === TextButton.Filled ? Colours.tPalette.surfaceContainer : Colours.palette.secondaryContainer;
+            return Colours.palette.m3primary;
+        return type === TextButton.Filled ? Colours.tPalette.m3surfaceContainer : Colours.palette.m3secondaryContainer;
     }
     activeOnColour: {
         if (type === TextButton.Text)
-            return Colours.palette.primary;
-        return type === TextButton.Filled ? Colours.palette.onPrimary : Colours.palette.onSecondary;
+            return Colours.palette.m3primary;
+        return type === TextButton.Filled ? Colours.palette.m3onPrimary : Colours.palette.m3onSecondary;
     }
     inactiveOnColour: {
         if (!isToggle && type === TextButton.Filled)
-            return Colours.palette.onPrimary;
+            return Colours.palette.m3onPrimary;
         if (type === TextButton.Text)
-            return Colours.palette.primary;
-        return type === TextButton.Filled ? Colours.palette.onSurface : Colours.palette.onSecondaryContainer;
+            return Colours.palette.m3primary;
+        return type === TextButton.Filled ? Colours.palette.m3onSurface : Colours.palette.m3onSecondaryContainer;
     }
 
     implicitWidth: label.implicitWidth + horizontalPadding * 2

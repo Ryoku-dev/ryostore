@@ -1,6 +1,5 @@
 import QtQuick
 import "../../config"
-import "../../port/core/Scheme"
 import "../../components"
 import "../../services"
 import "weather"
@@ -18,7 +17,7 @@ StyledRect {
         return base + brief.anchors.topMargin;
     }
     radius: Tokens.rounding.extraExtraLarge
-    color: Colours.tPalette.surfaceContainer
+    color: Colours.tPalette.m3surfaceContainer
 
     BriefInfo {
         id: brief

@@ -1,8 +1,8 @@
 import QtQuick
 import Quickshell
 import "../../port/shapes"
-import "../../port/core/Scheme"
 import ".."
+import "../../services"
 
 MaterialShape {
     id: root
@@ -53,7 +53,7 @@ MaterialShape {
     }
 
     implicitSize: 38
-    color: Colours.palette.primary
+    color: Colours.palette.m3primary
     toShape: shapes[0]
 
     ElapsedTimer {

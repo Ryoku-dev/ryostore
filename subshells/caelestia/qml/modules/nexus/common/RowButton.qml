@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import "../../../config"
-import "../../../port/core/Scheme"
 import "../../../components"
+import "../../../services"
 
 ConnectedRect {
     id: root
@@ -48,7 +48,7 @@ ConnectedRect {
         MaterialIcon {
             id: iconLabel
 
-            color: Colours.palette.onSurfaceVariant
+            color: Colours.palette.m3onSurfaceVariant
             fontStyle: Tokens.font.icon.medium
             fill: 1
         }
@@ -76,7 +76,7 @@ ConnectedRect {
                 anchors.right: parent.right
 
                 visible: text
-                color: Colours.palette.outline
+                color: Colours.palette.m3outline
                 font: Tokens.font.label.small
                 elide: Text.ElideRight
             }
@@ -89,7 +89,7 @@ ConnectedRect {
 
             sourceComponent: MaterialIcon {
                 text: root.trailingIcon
-                color: Colours.palette.onSurfaceVariant
+                color: Colours.palette.m3onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
             }
         }

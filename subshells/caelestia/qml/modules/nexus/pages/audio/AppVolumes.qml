@@ -6,7 +6,6 @@ import Quickshell
 import Quickshell.Services.Pipewire
 import "../../../../config"
 import "../../../../port/i18n"
-import "../../../../port/core/Scheme"
 import "../../../../components"
 import "../../../../services"
 import "../../../../utils"
@@ -29,7 +28,7 @@ PageBase {
             Layout.leftMargin: Tokens.padding.small
             Layout.bottomMargin: Tokens.spacing.medium
             text: Tr.tr("Adjust the volume of individual apps currently playing audio.")
-            color: Colours.palette.outline
+            color: Colours.palette.m3outline
             font: Tokens.font.body.small
             wrapMode: Text.WordWrap
         }
@@ -42,7 +41,7 @@ PageBase {
             showList: true
             placeholderIcon: "music_off"
             placeholderText: Tr.tr("No apps playing audio")
-            color: list.count === 0 ? Colours.tPalette.surfaceContainer : "transparent"
+            color: list.count === 0 ? Colours.tPalette.m3surfaceContainer : "transparent"
             list.spacing: Tokens.spacing.extraSmall / 2
 
             model: ScriptModel {

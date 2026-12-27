@@ -4,7 +4,6 @@ import QtQuick
 import QtQuick.Layouts
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../services"
 
@@ -25,14 +24,14 @@ Item {
             Layout.bottomMargin: -(font.pointSize * 0.4)
             Layout.alignment: Qt.AlignHCenter
             text: Time.hourStr
-            color: Colours.palette.secondary
+            color: Colours.palette.m3secondary
             font: Tokens.font.clock.size(28).weight(Font.DemiBold).build()
         }
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
             text: "•••"
-            color: Colours.palette.primary
+            color: Colours.palette.m3primary
             font: Tokens.font.clock.size(28 * 0.9).build()
         }
 
@@ -40,7 +39,7 @@ Item {
             Layout.topMargin: -(font.pointSize * 0.4)
             Layout.alignment: Qt.AlignHCenter
             text: Time.minuteStr
-            color: Colours.palette.secondary
+            color: Colours.palette.m3secondary
             font: Tokens.font.clock.size(28).weight(Font.DemiBold).build()
         }
 
@@ -53,7 +52,7 @@ Item {
 
             sourceComponent: StyledText {
                 text: "•••"
-                color: Colours.palette.primary
+                color: Colours.palette.m3primary
                 font: Tokens.font.clock.size(28 * 0.9).build()
             }
         }
@@ -66,7 +65,7 @@ Item {
 
             sourceComponent: StyledText {
                 text: Time.format("ss")
-                color: Colours.palette.secondary
+                color: Colours.palette.m3secondary
                 font: Tokens.font.clock.size(28).weight(Font.DemiBold).build()
             }
         }
@@ -80,7 +79,7 @@ Item {
 
             sourceComponent: StyledText {
                 text: Time.amPmStr
-                color: Colours.palette.primary
+                color: Colours.palette.m3primary
                 font: Tokens.font.clock.size(18).weight(Font.DemiBold).build()
             }
         }

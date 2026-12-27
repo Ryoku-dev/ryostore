@@ -6,10 +6,10 @@ import Quickshell
 import "../../../port/components"
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/controls"
 import "../../../components/widgets"
+import "../../../services"
 import "../common"
 
 PageBase {
@@ -37,7 +37,7 @@ PageBase {
                 return Math.min(Math.round(cWidth * 0.4), cWidth / screen.width * screen.height);
             }
 
-            color: Colours.tPalette.surfaceContainer
+            color: Colours.tPalette.m3surfaceContainer
             radius: Tokens.rounding.large
 
             Loader {
@@ -51,14 +51,14 @@ PageBase {
                     MaterialIcon {
                         Layout.alignment: Qt.AlignHCenter
                         text: "hide_image"
-                        color: Colours.palette.onSurfaceVariant
+                        color: Colours.palette.m3onSurfaceVariant
                         fontStyle: Tokens.font.icon.extraLarge
                     }
 
                     StyledText {
                         Layout.alignment: Qt.AlignHCenter
                         text: Tr.tr("Wallpaper disabled")
-                        color: Colours.palette.onSurfaceVariant
+                        color: Colours.palette.m3onSurfaceVariant
                         font: Tokens.font.body.large
                     }
                 }
@@ -126,19 +126,9 @@ PageBase {
 
             text: Tr.tr("Transparency")
             // TRANSLATORS: %1/%2 = opacity values from 0 to 1 for the base surface and layered surfaces
-            subtext: Tr.tr("Base %1, layers %2").arg(Tokens.transparency.base).arg(Tokens.transparency.layers)
-            checked: Tokens.transparency.enabled
+            subtext: Tr.tr("Base %1, layers %2").arg(Colours.transparency.base).arg(Colours.transparency.layers)
+            checked: Colours.transparency.enabled
             onToggled: GlobalConfig.appearance.transparency.enabled = checked
-        }
-
-        ToggleRow {
-            Layout.topMargin: Tokens.spacing.extraSmall / 2 - parent.spacing
-
-            text: Tr.tr("Blur")
-            subtext: Tr.tr("Blur shell surfaces")
-            disabled: !Tokens.transparency.enabled
-            checked: Tokens.transparency.blurEnabled
-            onToggled: GlobalConfig.appearance.transparency.blurEnabled = checked
         }
 
         ToggleRow {
@@ -146,8 +136,8 @@ PageBase {
 
             last: true
             text: Tr.tr("Dark theme")
-            checked: Colours.mode === ColoursImpl.Dark
-            onToggled: Colours.setMode(checked ? ColoursImpl.Dark : ColoursImpl.Light)
+            checked: !Colours.light
+            onToggled: Colours.setMode(checked ? "dark" : "light")
         }
     }
 }
